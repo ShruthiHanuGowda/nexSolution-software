@@ -1,0 +1,80 @@
+import { PaletteType } from '@flyksoft/design';
+
+export const darkPalette: PaletteType = {
+  mode: 'dark',
+  background: {
+    default: '#2A2A2A',
+    paper: '#1f1f1f',
+  },
+  text: {
+    primary: '#FFFFFF',
+    secondary: '#FF0000',
+    tertiary: '#000000',
+    disabled: '#EAEEF0',
+  },
+  line: {
+    primary: '#FFFFFF',
+    secondary: '#000000',
+    tertiary: '#FF0000',
+  },
+  primary: {
+    lighter: '#E4B88A',
+    light: '#E4B88A',
+    main: '#F60F02',
+    dark: '#B00B02',
+    darker: '#690601',
+    overlay: '#FED9D5',
+  },
+  secondary: {
+    lighter: '#727276',
+    light: '#323232',
+    main: '#2A2A2A',
+    dark: '#1F1F1F',
+    darker: '#0C0C0C',
+    overlay: '#AEAEB2',
+  },
+  success: {
+    lighter: '#4DB27B',
+    light: '#34A769',
+    main: '#019143',
+    dark: '#01833C',
+    darker: '#017436',
+    overlay: '#67BD8E',
+  },
+  error: {
+    lighter: '#FF4248',
+    light: '#FF1E25',
+    main: '#F90007',
+    dark: '#D60006',
+    darker: '#B20005',
+    overlay: '#FF898D',
+  },
+  warning: {
+    lighter: '#FFF2E0',
+    light: '#FFC066',
+    main: '#FF9500',
+    dark: '#FF8C00',
+    darker: '#4D2600',
+    overlay: '#FFFCF5',
+  },
+  info: {
+    lighter: '#4DBAE9',
+    light: '#34B0E5',
+    main: '#019CDF',
+    dark: '#018CC9',
+    darker: '#017DB2',
+    overlay: '#67C4EC',
+  },
+  common: {
+    white: '#FFFFFF',
+    black: '#000000',
+  },
+  gray: {
+    100: '#E5E5EA',
+    200: '#D1D1D6',
+    300: '#AEAEB2',
+    400: '#8E8E93',
+    500: '#727276',
+    600: '#3A3A3C',
+  },
+};

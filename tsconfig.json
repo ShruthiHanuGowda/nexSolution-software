@@ -1,0 +1,53 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "allowJs": true,
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "baseUrl": "src",
+    "paths": {
+      "@flyksoft/design/*": ["packages/design/*"],
+      "@flyksoft/design": ["packages/design/index.ts"],
+      "@flyksoft/api/*": ["packages/api/*"],
+      "@flyksoft/api": ["packages/api/index.ts"],
+      "@flyksoft/configs/*": ["packages/configs/*"],
+      "@flyksoft/configs": ["packages/configs/index.ts"],
+      "@flyksoft/icons/*": ["packages/icons/*"],
+      "@flyksoft/icons": ["packages/icons/index.ts"],
+      "@flyksoft/helpers/*": ["packages/helpers/*"],
+      "@flyksoft/helpers": ["packages/helpers/index.ts"],
+      "@flyksoft/hooks/*": ["packages/hooks/*"],
+      "@flyksoft/hooks": ["packages/hooks/index.ts"],
+      "@flyksoft/static/*": ["packages/static/*"],
+      "@flyksoft/static": ["packages/static/index.ts"],
+      "@flyksoft/system/*": ["packages/system/*"],
+      "@flyksoft/system": ["packages/system/index.ts"],
+      "@flyksoft/modules/*": ["modules/*"],
+      "@flyksoft/modules": ["modules/index.ts"],
+      "@flyksoft/routes/*": ["routes/*"],
+      "@flyksoft/routes": ["routes/index.ts"],
+      "@flyksoft/app/*": ["app/*"],
+      "@flyksoft/app": ["app/index.ts"]
+    },
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src", "src/**/*.d.ts", "src/**/*.ts"],
+  "references": [
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ]
+}
