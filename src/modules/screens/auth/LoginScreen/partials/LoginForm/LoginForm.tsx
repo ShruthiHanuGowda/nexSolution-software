@@ -9,6 +9,7 @@ import {
   Button,
   ButtonBase,
   CheckBox,
+  H2,
   InputText,
 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes/router';
@@ -26,6 +27,15 @@ export const LoginForm = () => {
         flexDirection: 'column',
       }}
     >
+      <H2
+        sx={{
+          color: (theme) => theme.palette.secondary.main,
+          fontWeight: '700',
+          mb: 3.5,
+        }}
+      >
+        Login
+      </H2>
       <InputText label='username' />
       <InputText
         type={showPassword ? 'text' : 'password'}
