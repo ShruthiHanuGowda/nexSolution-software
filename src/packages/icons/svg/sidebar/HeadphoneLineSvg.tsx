@@ -1,0 +1,16 @@
+import { FunctionComponent } from 'react';
+// TODO: ahould fix below import
+import { SvgIconProps } from '@mui/material';
+
+import { SvgTemplete } from '@flyksoft/icons';
+
+export const HeadphoneLineSvg: FunctionComponent<SvgIconProps> = (props) => {
+  return (
+    <SvgTemplete {...props}>
+      <path
+        d='M9.99996 3.33335C6.31806 3.33335 3.33329 6.31812 3.33329 10H5.83329C6.75377 10 7.49996 10.7462 7.49996 11.6667V15.8334C7.49996 16.7539 6.75377 17.5 5.83329 17.5H3.33329C2.41282 17.5 1.66663 16.7539 1.66663 15.8334V10C1.66663 5.39765 5.39758 1.66669 9.99996 1.66669C14.6023 1.66669 18.3333 5.39765 18.3333 10V15.8334C18.3333 16.7539 17.5871 17.5 16.6666 17.5H14.1666C13.2461 17.5 12.5 16.7539 12.5 15.8334V11.6667C12.5 10.7462 13.2461 10 14.1666 10H16.6666C16.6666 6.31812 13.6819 3.33335 9.99996 3.33335ZM3.33329 11.6667V15.8334H5.83329V11.6667H3.33329ZM14.1666 11.6667V15.8334H16.6666V11.6667H14.1666Z'
+        fill={props.fill ?? '#80848B'}
+      />
+    </SvgTemplete>
+  );
+};
