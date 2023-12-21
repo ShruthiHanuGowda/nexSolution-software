@@ -28,14 +28,14 @@ declare module '@mui/material/Typography' {
 
 const typographyOption: TypographyOptions = {
   fontFamily: [
-    'Inter, sans-serif',
+    '"Quicksand"',
+    'sans-serif',
     '-apple-system',
     'BlinkMacSystemFont',
     '"Segoe UI"',
     'Roboto',
     '"Helvetica Neue"',
     'Arial',
-    'sans-serif',
     '"Apple Color Emoji"',
     '"Segoe UI Emoji"',
     '"Segoe UI Symbol"',
