@@ -16,11 +16,6 @@ export const MuiCheckbox: Components['MuiCheckbox'] = {
 
   styleOverrides: {
     root: ({ theme }: StylePropsType<CheckboxProps>) => ({
-      '&:hover': {
-        '& path': {
-          fill: theme.palette.grey[500],
-        },
-      },
       [`&.${checkboxClasses.disabled}`]: {
         '& svg': {
           path: {

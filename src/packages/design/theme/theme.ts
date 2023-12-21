@@ -26,6 +26,6 @@ export const theme = ({ mode }: ThemeProps) => {
     palette: PALETTE_MODE[mode ?? 'light'],
     components,
     typography,
-    shadows: SHADOW_MODE[mode ?? 'dark'],
+    shadows: SHADOW_MODE[mode ?? 'light'],
   });
 };

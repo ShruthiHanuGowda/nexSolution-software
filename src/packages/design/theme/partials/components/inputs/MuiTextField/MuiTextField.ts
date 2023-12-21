@@ -12,32 +12,35 @@ export const MuiTextField: Components['MuiTextField'] = {
   defaultProps: {
     size: 'medium',
     margin: 'normal',
+    variant: 'outlined',
   },
   styleOverrides: {
     root: ({ theme }: StylePropsType<TextFieldProps>) => ({
-      ...theme.typography.body1,
       margin: 0,
-      boxSizing: 'border-box',
+      ...theme.typography.body1,
       width: '100%',
-      borderRadius: theme.spacing(0.75),
-      border: `${theme.spacing(0.125)} solid ${theme.palette.grey[200]}`,
-      '&:hover': {
-        border: `${theme.spacing(0.125)} solid ${theme.palette.grey[600]}`,
-      },
-      '&:focus-within': {
-        boxShadow: `0px 0px 0px 4px #F18E2E40`,
-        border: `${theme.spacing(0.125)} solid ${theme.palette.primary.main}`,
-      },
       fieldset: {
         display: 'none',
       },
       label: {
-        margin: 0,
-      },
-      input: {
-        padding: 0,
+        ...theme.typography.body1,
+        fontWeight: 500,
+        marginBottom: theme.spacing(2),
+        color: theme.palette.text.primary,
       },
       [`.${inputBaseClasses.root}`]: {
+        boxSizing: 'border-box',
+        borderRadius: theme.spacing(0.75),
+        border: `2px solid ${theme.palette.grey[200]}`,
+        '&:hover': {
+          border: `2px solid ${theme.palette.grey[400]}`,
+        },
+        '&:focus-within': {
+          border: `2px solid ${theme.palette.primary.main}`,
+        },
+        input: {
+          padding: `${theme.spacing(2.5)} ${theme.spacing(3)}`,
+        },
         paddingLeft: 0,
       },
       [`& .${inputBaseClasses.inputAdornedStart}`]: {

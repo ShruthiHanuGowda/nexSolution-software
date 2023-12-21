@@ -1,0 +1,72 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
+
+import {
+  Body2,
+  Box,
+  Button,
+  ButtonBase,
+  CheckBox,
+  InputText,
+} from '@flyksoft/design';
+import { ROUTES } from '@flyksoft/routes/router';
+
+export const LoginForm = () => {
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+  return (
+    <Box
+      sx={{
+        flex: 1,
+        display: 'flex',
+        px: 6,
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexDirection: 'column',
+      }}
+    >
+      <InputText label='username' />
+      <InputText
+        type={showPassword ? 'text' : 'password'}
+        InputProps={{
+          endAdornment: (
+            <ButtonBase
+              onClick={() => {
+                setShowPassword(!showPassword);
+              }}
+            >
+              {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+            </ButtonBase>
+          ),
+        }}
+        sx={{ mt: 6 }}
+        label='password'
+      />
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          width: '100%',
+          alignItems: 'center',
+          mt: 2,
+        }}
+      >
+        <CheckBox label={<Body2 color='text.secondary'>Remember Me</Body2>} />
+        <Box
+          sx={{
+            a: {
+              color: 'primary',
+              fontFamily: (theme) => theme.typography.fontFamily,
+            },
+          }}
+        >
+          <Link to={ROUTES.AUTH.forgot.href}>Forgot Password?</Link>
+        </Box>
+      </Box>
+      <Button sx={{ mt: 6 }} fullWidth size='large' variant='contained'>
+        Login
+      </Button>
+    </Box>
+  );
+};

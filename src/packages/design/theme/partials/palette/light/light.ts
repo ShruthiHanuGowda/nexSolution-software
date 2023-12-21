@@ -3,7 +3,7 @@ import { PaletteType } from '@flyksoft/design';
 export const lightPalette: PaletteType = {
   mode: 'light',
   background: {
-    default: '#FFFFFF',
+    default: '#FCFCFC',
     paper: '#ffffff',
   },
   text: {
