@@ -2,53 +2,74 @@ import { SxProps } from '@mui/material';
 
 import { Theme } from '@flyksoft/design/index';
 
-type MenuItemStylesOptions = {
-  square: boolean;
-};
-
-export const MenuItemStyles = (
-  options: MenuItemStylesOptions
-): SxProps<Theme> => ({
+export const MenuItemStyles = (): SxProps<Theme> => ({
   display: 'block',
   width: '100%',
   a: {
-    flexDirection: !options.square ? 'column' : 'row',
-    color: (theme) => theme.palette.grey[100],
-    px: !options.square ? 0 : 2,
+    flexDirection: 'row',
+    color: (theme) => theme.palette.common.white,
+    pr: 2,
+    pl: 3,
     display: 'flex',
     alignItems: 'center',
     height: '100%',
-    gap: !options.square ? 0 : 1,
+    gap: 4,
     py: 1.5,
-    overflow: 'hidden',
     position: 'relative',
-    border: '1px solid transparent',
-    borderRadius: (theme) => theme.spacing(1),
-    '&:hover': {
-      background: (theme) => theme.palette.common.white + '1A',
-      color: (theme) => theme.palette.grey[300],
-      '& path': {
-        fill: (theme) => theme.palette.grey[400],
-      },
-    },
+
     '&.active-link': {
-      '& .shape': {
+      '& span': {
         display: 'block',
+        '&:before': {
+          content: `""`,
+          display: 'block',
+          position: 'absolute',
+          height: 47,
+          width: 47,
+          background: (theme) => theme.palette.common.white,
+          right: 0,
+          top: 48,
+        },
+        '&:after': {
+          content: `""`,
+          display: 'block',
+          position: 'absolute',
+          height: 75,
+          width: 75,
+          background: (theme) => theme.palette.primary.main,
+          right: 0,
+          top: 48,
+          borderRadius: '0 50%',
+        },
       },
-      color: (theme) => theme.palette.primary.light,
+      color: (theme) => theme.palette.common.black,
       '& path': {
-        fill: (theme) => theme.palette.primary.light,
+        fill: (theme) => theme.palette.primary.main,
       },
-      background: '#282623',
-      border: '1px solid #90663D',
-      borderImageSource:
-        'linear-gradient(104.84deg, #90663D 4.33%, rgba(182, 139, 97, 0.07) 21.73%)',
+      background: (theme) => theme.palette.common.white,
+      borderTopLeftRadius: (theme) => theme.spacing(5),
+      borderBottomLeftRadius: (theme) => theme.spacing(5),
+      '&:before': {
+        content: `""`,
+        display: 'block',
+        position: 'absolute',
+        height: 47,
+        width: 47,
+        background: (theme) => theme.palette.common.white,
+        right: 0,
+        top: -47,
+      },
+      '&:after': {
+        content: `""`,
+        display: 'block',
+        position: 'absolute',
+        height: 75,
+        width: 75,
+        background: (theme) => theme.palette.primary.main,
+        right: 0,
+        top: -75,
+        borderRadius: '0 0 50%',
+      },
     },
-  },
-  '& .shape': {
-    display: 'none',
-    position: 'absolute',
-    top: 0,
-    left: 0,
   },
 });

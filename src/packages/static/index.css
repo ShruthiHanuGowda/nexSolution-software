@@ -1,6 +1,7 @@
 * {
   margin: 0;
   text-decoration: none;
+  box-sizing: border-box;
 }
 
 ::-webkit-scrollbar {
@@ -9,11 +10,13 @@
 }
 
 /* Track */
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 
 /* Handle */
+
 ::-webkit-scrollbar-thumb {
   background: #151b2a40;
   border-radius: 16px;
@@ -21,6 +24,7 @@
 }
 
 /* Handle on hover */
+
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
 }

@@ -1,24 +1,17 @@
-import { FunctionComponent } from 'react';
+import { Box, LeftSidebarMenuItem } from '@flyksoft/design';
+import { TurnOffSvg } from '@flyksoft/icons';
 
-import {
-  Divider,
-  LeftSidebarFooterProps,
-  LeftSidebarMenuItem,
-} from '@flyksoft/design';
-import { HeadphoneLineSvg } from '@flyksoft/icons';
-
-export const LeftSidebarFooter: FunctionComponent<LeftSidebarFooterProps> = (
-  props
-) => {
+export const LeftSidebarFooter = () => {
   return (
-    <>
-      <LeftSidebarMenuItem
-        icon={<HeadphoneLineSvg />}
-        title='Support'
-        href='#'
-        openLeftSidebar={props.openLeftSidebar}
-      />
-      <Divider />
-    </>
+    <Box
+      sx={{
+        a: {
+          gap: 1,
+          padding: '20px 45px',
+        },
+      }}
+    >
+      <LeftSidebarMenuItem icon={<TurnOffSvg />} title='Logout' href='#' />
+    </Box>
   );
 };

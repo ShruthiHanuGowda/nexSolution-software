@@ -1,5 +1,3 @@
-import { FunctionComponent } from 'react';
-
 import {
   Box,
   LeftSidebarMenuItem,
@@ -7,20 +5,21 @@ import {
 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes';
 
-import { LeftSidebarMenuItemsProps } from './LeftSidebarMenuItems.types';
-
-const MENU_ITEMS: LeftSidebarMenuItemProps[] = [ROUTES.DASHBOARD.main];
-export const LeftSidebarMenuItems: FunctionComponent<
-  LeftSidebarMenuItemsProps
-> = (props) => {
+const MENU_ITEMS: LeftSidebarMenuItemProps[] = [
+  ROUTES.DASHBOARD.main,
+  ROUTES.APPOINTMENT.main,
+  ROUTES.CUSTOMER.main,
+  ROUTES.MARKETING.main,
+  ROUTES.SERVICES.main,
+  ROUTES.EMPLOYEES.main,
+  ROUTES.REPORTS.main,
+  ROUTES.SETTING.main,
+];
+export const LeftSidebarMenuItems = () => {
   return (
-    <Box px={1} flexGrow={1}>
+    <Box flexGrow={1}>
       {MENU_ITEMS.map((route) => (
-        <LeftSidebarMenuItem
-          key={route.href}
-          openLeftSidebar={props.openLeftSidebar}
-          {...route}
-        />
+        <LeftSidebarMenuItem key={route.href} {...route} />
       ))}
     </Box>
   );

@@ -1,10 +1,4 @@
-import {
-  Avatar,
-  Body2,
-  ButtonBase,
-  Divider,
-  Subtitle2,
-} from '@flyksoft/design';
+import { Subtitle2 } from '@flyksoft/design';
 import { Box } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes';
 
@@ -17,15 +11,17 @@ export const TopHeader = () => {
     <>
       <Box
         sx={{
+          background: (theme) => theme.palette.background.default,
           display: 'flex',
           px: 2.5,
           py: 1.25,
           alignItems: 'center',
           justifyContent: 'space-between',
+          borderRadius: '45px 0 0 0',
         }}
       >
         <Subtitle2>{HEADER_TITLE}</Subtitle2>
-        <Box
+        {/* <Box
           sx={{
             display: 'flex',
             gap: 1,
@@ -58,10 +54,8 @@ export const TopHeader = () => {
               <Body2>David</Body2>
             </ButtonBase>
           </Box>
-        </Box>
+        </Box> */}
       </Box>
-
-      <Divider />
     </>
   );
 };

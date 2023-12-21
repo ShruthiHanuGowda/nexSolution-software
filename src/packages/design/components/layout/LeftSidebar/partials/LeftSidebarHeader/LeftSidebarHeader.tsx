@@ -1,24 +1,19 @@
-import { FunctionComponent } from 'react';
+import { Box, H3 } from '@flyksoft/design';
 
-import { Box, Divider, LeftSidebarHeaderProps } from '@flyksoft/design';
-
-export const LeftSidebarHeader: FunctionComponent<LeftSidebarHeaderProps> = (
-  props
-) => {
+export const LeftSidebarHeader = () => {
   return (
     <>
       <Box
         sx={{
-          position: 'relative',
           display: 'flex',
           gap: 2,
-          pr: 1.5,
-          justifyContent: !props.openLeftSidebar ? 'center' : 'space-between',
+          justifyContent: 'center',
+          pb: 8,
+          pt: 4,
         }}
       >
-        leftsidebar
+        <H3 sx={{ color: (theme) => theme.palette.common.white }}>LOGO</H3>
       </Box>
-      <Divider />
     </>
   );
 };
