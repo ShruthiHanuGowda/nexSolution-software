@@ -1,24 +1,29 @@
 import { FunctionComponent } from 'react';
+import { Typography } from '@mui/material';
 
-import { Box, H3 } from '@flyksoft/design';
+import { Box } from '@flyksoft/design';
 
-import { LeftSidebarHeaderProps } from './LeftSidebarHeader.types';
-
-export const LeftSidebarHeader: FunctionComponent<LeftSidebarHeaderProps> = (
-  props
-) => {
+export const LeftSidebarHeader: FunctionComponent<{
+  openLeftSidebar: boolean;
+}> = (props) => {
   return (
     <>
       <Box
         sx={{
           display: 'flex',
           gap: 2,
-          justifyContent: !props.openLeftSidebar ? 'center' : 'space-between',
-          pb: 8,
+          justifyContent: 'center',
+          pb: props.openLeftSidebar ? 8 : 11.75,
           pt: 4,
+          zIndex: 5,
         }}
       >
-        <H3 sx={{ color: (theme) => theme.palette.common.white }}>LOGO</H3>
+        <Typography
+          variant={props.openLeftSidebar ? 'h3' : 'subtitle2'}
+          sx={{ color: (theme) => theme.palette.common.white }}
+        >
+          LOGO
+        </Typography>
       </Box>
     </>
   );

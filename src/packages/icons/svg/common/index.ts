@@ -10,4 +10,5 @@ export * from './NotificationSvg';
 export * from './ReportsSvg';
 export * from './ServicesSvg';
 export * from './SettingHomeSvg';
+export * from './SidebarToggleSvg';
 export * from './TurnOffSvg';

@@ -15,7 +15,7 @@ export const LeftSidebarFooter: FunctionComponent<LeftSidebarFooterProps> = (
       sx={{
         a: {
           gap: 1,
-          padding: '20px 45px',
+          padding: props.openLeftSidebar ? '20px 45px' : '20px ',
         },
       }}
     >

@@ -2,6 +2,7 @@ import { Box } from '@flyksoft/design';
 
 import { DashboardClientInfo } from './DashboardClientInfo';
 import { DashboardSalesGraph } from './DashboardSalesGraph';
+import { DashboardTodoList } from './DashboardTodoList';
 
 const MainDashboardScreen = () => {
   return (
@@ -10,6 +11,7 @@ const MainDashboardScreen = () => {
         display: 'flex',
         p: 3,
         pl: 5,
+        gap: 5,
       }}
     >
       <Box
@@ -22,6 +24,7 @@ const MainDashboardScreen = () => {
         <DashboardClientInfo />
         <DashboardSalesGraph />
       </Box>
+      <DashboardTodoList />
     </Box>
   );
 };

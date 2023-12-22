@@ -1,21 +1,40 @@
+import { useState } from 'react';
+
 import {
   Box,
+  ButtonBase,
   LeftSidebarFooter,
   LeftSidebarHeader,
   LeftSidebarMenuItems,
   LeftSidebarStyles,
 } from '@flyksoft/design';
+import { SidebarToggleSvg } from '@flyksoft/icons/svg';
 
 export const LeftSidebar = () => {
+  const [openLeftSidebar, setOpenLeftSidebar] = useState<boolean>(true);
+  console.log(openLeftSidebar);
   return (
     <Box
       sx={{
         ...LeftSidebarStyles,
+        width: (theme) =>
+          openLeftSidebar ? theme.spacing(30) : theme.spacing(13),
       }}
     >
-      <LeftSidebarHeader openLeftSidebar={false} onToggleSidebar={undefined} />
-      <LeftSidebarMenuItems openLeftSidebar={false} />
-      <LeftSidebarFooter openLeftSidebar={false} />
+      <ButtonBase
+        onClick={() => setOpenLeftSidebar((prev) => !prev)}
+        sx={{
+          position: 'absolute',
+          top: 22,
+          right: -64,
+          maxWidth: 'max-content',
+        }}
+      >
+        <SidebarToggleSvg />
+      </ButtonBase>
+      <LeftSidebarHeader openLeftSidebar={openLeftSidebar} />
+      <LeftSidebarMenuItems openLeftSidebar={openLeftSidebar} />
+      <LeftSidebarFooter openLeftSidebar={openLeftSidebar} />
     </Box>
   );
 };

@@ -11,4 +11,5 @@ export const LeftSidebarStyles: SxProps<Theme> = {
   display: 'flex',
   flexDirection: 'column',
   paddingLeft: (theme) => theme.spacing(4),
+  position: 'relative',
 };

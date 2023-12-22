@@ -16,6 +16,7 @@ export const DashboardClientInfoCard: FunctionComponent<
         backgroundColor: (theme) => theme.palette.grey[100],
         border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
         p: 2,
+        pr: 3,
       }}
     >
       <Body2 sx={{ fontWeight: '600' }}>{props?.title}</Body2>
@@ -25,7 +26,7 @@ export const DashboardClientInfoCard: FunctionComponent<
           alignItems: 'center',
           justifyContent: 'space-between',
           pt: 2.5,
-          gap: 3,
+          gap: 5,
           overflow: 'hidden',
         }}
       >

@@ -30,7 +30,9 @@ export const TopHeader = () => {
             gap: 3,
           }}
         >
-          <Subtitle2 sx={{ fontWeight: '700' }}>{HEADER_TITLE}</Subtitle2>
+          <Subtitle2 sx={{ fontWeight: '700', pl: 7 }}>
+            {HEADER_TITLE}
+          </Subtitle2>
           <Box sx={{ display: 'flex' }}>
             <Body2 sx={{ fontWeight: '500' }}>Tuesday,</Body2>
             <Body2 sx={{ fontWeight: '300' }}>7 November 2023</Body2>
