@@ -23,7 +23,7 @@ export const ForgotPasswordForm = () => {
       </H2>
       <InputText label='Your Email' type='email' />
 
-      <Button sx={{ mt: 6 }} fullWidth size='large' variant='contained'>
+      <Button fullWidth size='large' variant='contained'>
         Reset Password
       </Button>
     </Box>

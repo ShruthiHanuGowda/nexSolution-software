@@ -28,6 +28,7 @@ import {
   MainMarketingScreen,
   MainReportsScreen,
 } from '@flyksoft/routes';
+import { Providers } from '@flyksoft/system';
 
 export const ROUTES = {
   DASHBOARD: {
@@ -119,7 +120,9 @@ export const router = createBrowserRouter([
     path: '/',
     element: (
       <QueryParamProvider adapter={ReactRouter6Adapter}>
-        <Outlet />
+        <Providers>
+          <Outlet />
+        </Providers>
       </QueryParamProvider>
     ),
     children: [

@@ -21,6 +21,7 @@ export const MenuItemStyles = (): SxProps<Theme> => ({
       '& span': {
         display: 'block',
         '&:before': {
+          pointerEvents: 'none',
           content: `""`,
           display: 'block',
           position: 'absolute',
@@ -31,6 +32,7 @@ export const MenuItemStyles = (): SxProps<Theme> => ({
           top: 48,
         },
         '&:after': {
+          pointerEvents: 'none',
           content: `""`,
           display: 'block',
           position: 'absolute',
@@ -50,6 +52,7 @@ export const MenuItemStyles = (): SxProps<Theme> => ({
       borderTopLeftRadius: (theme) => theme.spacing(5),
       borderBottomLeftRadius: (theme) => theme.spacing(5),
       '&:before': {
+        pointerEvents: 'none',
         content: `""`,
         display: 'block',
         position: 'absolute',
@@ -60,6 +63,7 @@ export const MenuItemStyles = (): SxProps<Theme> => ({
         top: -47,
       },
       '&:after': {
+        pointerEvents: 'none',
         content: `""`,
         display: 'block',
         position: 'absolute',

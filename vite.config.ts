@@ -15,6 +15,7 @@ const serverOptions: ServerOptions = {
 export default defineConfig({
   plugins: [react(), tsconfigPaths()],
   base: '/',
+  // base: '/.website_85dc0ab0/',
   preview: {
     port: 8080,
     strictPort: true,
