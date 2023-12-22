@@ -1,0 +1,71 @@
+import { FunctionComponent } from 'react';
+import { PieChart } from '@mui/x-charts';
+
+import { Body2, Box, H3, Subtitle2 } from '@flyksoft/design';
+
+import { DashboardClientInfoCardProps } from './DashboardClientInfoCard.types';
+
+export const DashboardClientInfoCard: FunctionComponent<
+  DashboardClientInfoCardProps
+> = (props) => {
+  return (
+    <Box
+      sx={{
+        borderRadius: (theme) => theme.spacing(2.5),
+        boxShadow: (theme) => theme.shadows[11],
+        backgroundColor: (theme) => theme.palette.grey[100],
+        border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
+        p: 2,
+      }}
+    >
+      <Body2 sx={{ fontWeight: '600' }}>{props?.title}</Body2>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          pt: 2.5,
+          gap: 3,
+          overflow: 'hidden',
+        }}
+      >
+        <Box sx={{ display: 'flex', alignItems: 'baseline' }}>
+          <H3 sx={{ color: (theme) => theme.palette.primary.main }}>
+            {props.statistics[0]}
+          </H3>
+          <Subtitle2
+            sx={{ color: (theme) => theme.palette.primary.main, opacity: 0.6 }}
+          >
+            /
+          </Subtitle2>
+          <Subtitle2
+            sx={{ color: (theme) => theme.palette.primary.main, opacity: 0.6 }}
+          >
+            {props?.statistics[1]}
+          </Subtitle2>
+        </Box>
+        <Box
+          sx={{
+            height: '54px',
+            width: '54px',
+            bottom: '36px',
+            position: 'relative',
+            right: ' 7px',
+          }}
+        >
+          <PieChart
+            legend={{ hidden: true }}
+            series={[
+              {
+                data: props?.chartData,
+                innerRadius: 20,
+              },
+            ]}
+            height={120}
+            width={160}
+          ></PieChart>
+        </Box>
+      </Box>
+    </Box>
+  );
+};

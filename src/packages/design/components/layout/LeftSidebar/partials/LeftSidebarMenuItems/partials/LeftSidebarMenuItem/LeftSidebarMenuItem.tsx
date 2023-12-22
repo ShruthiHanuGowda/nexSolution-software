@@ -1,12 +1,12 @@
 import { FunctionComponent } from 'react';
 
-import { LeftSidebarMenuItemProps, MenuItem } from '@flyksoft/design';
+import { LeftSidebarMenuItemProps, SidebarMenuItem } from '@flyksoft/design';
 
 export const LeftSidebarMenuItem: FunctionComponent<
   LeftSidebarMenuItemProps
 > = (props) => {
   return (
-    <MenuItem
+    <SidebarMenuItem
       icon={props.icon}
       href={props.href}
       title={props.title}

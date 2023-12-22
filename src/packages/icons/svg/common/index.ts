@@ -1,4 +1,6 @@
 export * from './AppointmentSvg';
+export * from './ArrowLeft';
+export * from './ArrowRight';
 export * from './CloseSvg';
 export * from './CustomerSvg';
 export * from './DashboardHomeSvg';

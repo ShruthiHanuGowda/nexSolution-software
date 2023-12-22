@@ -27,6 +27,7 @@
     "@mui/icons-material": "^5.14.18",
     "@mui/lab": "5.0.0-alpha.146",
     "@mui/material": "^5.14.8",
+    "@mui/x-charts": "^6.18.3",
     "@mui/x-data-grid": "^6.18.3",
     "i18next": "^23.5.1",
     "i18next-browser-languagedetector": "^7.1.0",

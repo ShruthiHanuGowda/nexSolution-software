@@ -8,7 +8,7 @@ import {
   Typography,
 } from '@flyksoft/design';
 
-export const MenuItem: FunctionComponent<MenuItemProps> = (props) => {
+export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
   const location = useLocation();
   return (
     <ButtonBase

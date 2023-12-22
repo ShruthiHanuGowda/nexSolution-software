@@ -24,7 +24,7 @@ export const lightPalette: PaletteType = {
     dark: '#5546A0',
     darker: '#2D264B',
     overlay: '#E0DDEE',
-    '100': '#FAF3EB',
+    '100': '#E0DDEE',
     '200': '#E0DDEE',
     '300': '#D0E3DE',
     '400': '#D0E3DE',
@@ -77,7 +77,7 @@ export const lightPalette: PaletteType = {
     black: '#000000',
   },
   grey: {
-    50: '#FAFAFA',
+    50: '#F0F0F0',
     100: '#F7F7F9',
     200: '#EEEFF0',
     300: '#E0E0E0',

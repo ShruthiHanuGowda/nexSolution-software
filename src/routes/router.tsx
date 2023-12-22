@@ -14,11 +14,11 @@ import {
   ServicesSvg,
   SettingHomeSvg,
 } from '@flyksoft/icons/svg';
-import TempScreen from '@flyksoft/modules/screens/temp/temp';
 import {
   AuthLayout,
   ForgotScreen,
   LoginScreen,
+  MainDashboardScreen,
   MainLayout,
 } from '@flyksoft/routes';
 
@@ -152,7 +152,7 @@ export const router = createBrowserRouter([
         children: [
           {
             path: defineRoutes(ROUTES.DASHBOARD.main.path) + '/',
-            element: <TempScreen />,
+            element: <MainDashboardScreen />,
           },
         ],
       },

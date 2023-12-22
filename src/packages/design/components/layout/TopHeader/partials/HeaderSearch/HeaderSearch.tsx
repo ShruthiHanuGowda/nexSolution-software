@@ -1,5 +1,6 @@
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import { MenuItem, Select } from '@mui/material';
+
+import { MenuItem, Select } from '@flyksoft/design';
 
 export const HeaderSearch = () => {
   return (

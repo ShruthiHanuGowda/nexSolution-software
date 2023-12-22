@@ -15,3 +15,10 @@ export const LoginScreen = lazy(
 export const ForgotScreen = lazy(
   () => import('@flyksoft/modules/screens/auth/ForgotScreen/ForgotScreen')
 );
+
+export const MainDashboardScreen = lazy(
+  () =>
+    import(
+      '@flyksoft/modules/screens/dashboard/MainDashboardScreen/MainDashboardScreen'
+    )
+);

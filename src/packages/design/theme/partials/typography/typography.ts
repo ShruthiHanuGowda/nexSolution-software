@@ -90,6 +90,7 @@ const typographyOption: TypographyOptions = {
     fontSize: rem(12),
     lineHeight: rem(20),
     fontWeight: 400,
+    fontFamily: '"Quicksand"',
   },
   body1: {
     fontSize: rem(16),
