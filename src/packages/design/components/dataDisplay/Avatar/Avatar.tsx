@@ -3,7 +3,7 @@ import {
   Avatar as MuiAvatar,
   AvatarProps,
   Badge,
-  badgeprops,
+  BadgeProps,
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
@@ -38,7 +38,7 @@ const StyledBadge = styled(Badge)(({ theme }) => ({
 
 export const Avatar: FunctionComponent<
   AvatarProps & {
-    badgeprops?: badgeprops;
+    badgeprops?: BadgeProps;
   }
 > = (props) => {
   return (

@@ -14,6 +14,7 @@ import {
   ServicesSvg,
   SettingHomeSvg,
 } from '@flyksoft/icons/svg';
+import MainAppointmentScreen from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 import {
   AuthLayout,
   ForgotScreen,
@@ -153,6 +154,10 @@ export const router = createBrowserRouter([
           {
             path: defineRoutes(ROUTES.DASHBOARD.main.path) + '/',
             element: <MainDashboardScreen />,
+          },
+          {
+            path: defineRoutes(ROUTES.APPOINTMENT.main.path) + '/',
+            element: <MainAppointmentScreen />,
           },
         ],
       },

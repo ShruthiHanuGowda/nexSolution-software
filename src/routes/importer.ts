@@ -22,3 +22,10 @@ export const MainDashboardScreen = lazy(
       '@flyksoft/modules/screens/dashboard/MainDashboardScreen/MainDashboardScreen'
     )
 );
+
+export const MainAppointmentScreen = lazy(
+  () =>
+    import(
+      '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen'
+    )
+);

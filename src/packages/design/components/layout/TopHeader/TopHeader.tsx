@@ -1,9 +1,12 @@
+import { useLocation } from 'react-router-dom';
+
 import { Body2, Box, Subtitle2 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes';
 
 import { HeaderLanguage, HeaderNotification, HeaderSearch } from './partials';
 
 export const TopHeader = () => {
+  const location = useLocation();
   const HEADER_TITLE = Object.values(ROUTES).find(
     (route) => route.main.href === location.pathname
   )?.main.title;

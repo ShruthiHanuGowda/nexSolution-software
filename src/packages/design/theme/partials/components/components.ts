@@ -13,7 +13,6 @@ import {
   MuiSwitch,
   MuiTextField,
 } from './inputs';
-import { MuiDataGrid } from './MuiDataGrid';
 import {
   MuiCircularProgress,
   MuiLinearProgress,
@@ -38,7 +37,6 @@ export const components: Components = {
   MuiAvatar,
   MuiAutocomplete,
   MuiFab,
-  MuiDataGrid,
   MuiRadio,
   MuiAccordion,
   MuiAccordionSummary,

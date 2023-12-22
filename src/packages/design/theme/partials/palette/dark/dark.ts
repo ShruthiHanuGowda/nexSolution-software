@@ -69,7 +69,7 @@ export const darkPalette: PaletteType = {
     white: '#FFFFFF',
     black: '#000000',
   },
-  gray: {
+  grey: {
     100: '#E5E5EA',
     200: '#D1D1D6',
     300: '#AEAEB2',
