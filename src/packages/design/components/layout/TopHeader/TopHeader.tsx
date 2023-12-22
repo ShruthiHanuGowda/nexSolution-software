@@ -1,6 +1,7 @@
-import { Subtitle2 } from '@flyksoft/design';
-import { Box } from '@flyksoft/design';
+import { Body2, Box, Subtitle2 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes';
+
+import { HeaderLanguage, HeaderNotification, HeaderSearch } from './partials';
 
 export const TopHeader = () => {
   const HEADER_TITLE = Object.values(ROUTES).find(
@@ -13,48 +14,40 @@ export const TopHeader = () => {
         sx={{
           background: (theme) => theme.palette.background.default,
           display: 'flex',
-          px: 2.5,
-          py: 1.25,
+          pl: 5,
+          pr: 4,
+          py: 2.5,
           alignItems: 'center',
           justifyContent: 'space-between',
           borderRadius: '45px 0 0 0',
         }}
       >
-        <Subtitle2>{HEADER_TITLE}</Subtitle2>
-        {/* <Box
+        <Box
           sx={{
             display: 'flex',
-            gap: 1,
+            justifyContent: 'space-between',
+            flexDirection: 'column',
+            gap: 3,
           }}
         >
-          <Box
-            sx={{
-              display: 'flex',
-              gap: 1,
-              alignItems: 'center',
-              cursor: 'pointer',
-            }}
-          >
-            <Avatar
-              badgeprops={{
-                anchorOrigin: { vertical: 'top', horizontal: 'right' },
-                overlap: 'circular',
-                variant: 'dot',
-              }}
-              sx={{ width: 32, height: 32 }}
-            />
-            <ButtonBase
-              sx={{
-                display: 'flex',
-                gap: 1,
-                alignItems: 'center',
-                cursor: 'pointer',
-              }}
-            >
-              <Body2>David</Body2>
-            </ButtonBase>
+          <Subtitle2 sx={{ fontWeight: '700' }}>{HEADER_TITLE}</Subtitle2>
+          <Box sx={{ display: 'flex' }}>
+            <Body2 sx={{ fontWeight: '500' }}>Tuesday,</Body2>
+            <Body2 sx={{ fontWeight: '300' }}>7 November 2023</Body2>
           </Box>
-        </Box> */}
+        </Box>
+        <Box
+          sx={{
+            display: 'flex',
+            gap: 2.5,
+          }}
+        >
+          <HeaderSearch />
+
+          <HeaderLanguage />
+
+          <HeaderNotification />
+        </Box>
       </Box>
     </>
   );

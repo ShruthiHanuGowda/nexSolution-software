@@ -78,7 +78,7 @@ export const lightPalette: PaletteType = {
   },
   grey: {
     50: '#FAFAFA',
-    100: '#F7F7F7',
+    100: '#F7F7F9',
     200: '#EEEFF0',
     300: '#E0E0E0',
     400: '#C0C0C0',

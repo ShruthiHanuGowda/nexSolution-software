@@ -13,9 +13,9 @@ export const LeftSidebar = () => {
         ...LeftSidebarStyles,
       }}
     >
-      <LeftSidebarHeader />
-      <LeftSidebarMenuItems />
-      <LeftSidebarFooter />
+      <LeftSidebarHeader openLeftSidebar={false} onToggleSidebar={undefined} />
+      <LeftSidebarMenuItems openLeftSidebar={false} />
+      <LeftSidebarFooter openLeftSidebar={false} />
     </Box>
   );
 };

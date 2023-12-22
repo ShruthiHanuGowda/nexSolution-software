@@ -1,7 +1,15 @@
-import { Box, LeftSidebarMenuItem } from '@flyksoft/design';
+import { FunctionComponent } from 'react';
+
+import {
+  Box,
+  LeftSidebarFooterProps,
+  LeftSidebarMenuItem,
+} from '@flyksoft/design';
 import { TurnOffSvg } from '@flyksoft/icons';
 
-export const LeftSidebarFooter = () => {
+export const LeftSidebarFooter: FunctionComponent<LeftSidebarFooterProps> = (
+  props
+) => {
   return (
     <Box
       sx={{
@@ -11,7 +19,12 @@ export const LeftSidebarFooter = () => {
         },
       }}
     >
-      <LeftSidebarMenuItem icon={<TurnOffSvg />} title='Logout' href='#' />
+      <LeftSidebarMenuItem
+        icon={<TurnOffSvg />}
+        title='Logout'
+        href='#'
+        openLeftSidebar={props.openLeftSidebar}
+      />
     </Box>
   );
 };

@@ -4,6 +4,7 @@ export * from './CustomerSvg';
 export * from './DashboardHomeSvg';
 export * from './EmployeesSvg';
 export * from './MarketingSvg';
+export * from './NotificationSvg';
 export * from './ReportsSvg';
 export * from './ServicesSvg';
 export * from './SettingHomeSvg';

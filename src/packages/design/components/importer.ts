@@ -3,6 +3,7 @@ export {
   AccordionDetails,
   AccordionSummary,
   Autocomplete,
+  Badge,
   Box,
   ButtonBase,
   Chip,
