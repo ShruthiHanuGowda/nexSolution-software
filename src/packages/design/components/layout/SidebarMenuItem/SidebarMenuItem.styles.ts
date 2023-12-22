@@ -38,7 +38,7 @@ export const MenuItemStyles = (): SxProps<Theme> => ({
           width: 75,
           background: (theme) => theme.palette.primary.main,
           right: 0,
-          top: 48,
+          top: 52,
           borderRadius: '0 50%',
         },
       },

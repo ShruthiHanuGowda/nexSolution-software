@@ -15,12 +15,18 @@ import {
   SettingHomeSvg,
 } from '@flyksoft/icons/svg';
 import MainAppointmentScreen from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
+import MainServicesScreen from '@flyksoft/modules/screens/services/MainServicesScreen/MainServicesScreen';
+import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
 import {
   AuthLayout,
   ForgotScreen,
   LoginScreen,
+  MainCustomerScreen,
   MainDashboardScreen,
+  MainEmployeesScreen,
   MainLayout,
+  MainMarketingScreen,
+  MainReportsScreen,
 } from '@flyksoft/routes';
 
 export const ROUTES = {
@@ -158,6 +164,31 @@ export const router = createBrowserRouter([
           {
             path: defineRoutes(ROUTES.APPOINTMENT.main.path) + '/',
             element: <MainAppointmentScreen />,
+          },
+          {
+            path: defineRoutes(ROUTES.CUSTOMER.main.path) + '/',
+            element: <MainCustomerScreen />,
+          },
+          {
+            path: defineRoutes(ROUTES.EMPLOYEES.main.path) + '/',
+            element: <MainEmployeesScreen />,
+          },
+          {
+            path: defineRoutes(ROUTES.MARKETING.main.path) + '/',
+            element: <MainMarketingScreen />,
+          },
+          {
+            path: defineRoutes(ROUTES.REPORTS.main.path) + '/',
+            element: <MainReportsScreen />,
+          },
+
+          {
+            path: defineRoutes(ROUTES.SERVICES.main.path) + '/',
+            element: <MainServicesScreen />,
+          },
+          {
+            path: defineRoutes(ROUTES.SETTING.main.path) + '/',
+            element: <MainSettingScreen />,
           },
         ],
       },

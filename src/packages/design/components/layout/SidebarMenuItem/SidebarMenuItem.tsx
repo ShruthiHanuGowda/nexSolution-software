@@ -2,7 +2,7 @@ import { FunctionComponent } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 
 import {
-  ButtonBase,
+  Box,
   MenuItemProps,
   MenuItemStyles,
   Typography,
@@ -11,7 +11,7 @@ import {
 export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
   const location = useLocation();
   return (
-    <ButtonBase
+    <Box
       sx={{
         ...MenuItemStyles(),
       }}
@@ -22,11 +22,18 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
         }
         to={props.href ?? '#'}
       >
-        {props.icon}
-        <Typography variant={!props.square ? 'caption' : 'body1'}>
+        <Box component='span' zIndex={100}>
+          {props.icon}
+        </Box>
+        <Typography
+          sx={{
+            zIndex: 100,
+          }}
+          variant={!props.square ? 'caption' : 'body1'}
+        >
           {props.title}
         </Typography>
       </NavLink>
-    </ButtonBase>
+    </Box>
   );
 };
