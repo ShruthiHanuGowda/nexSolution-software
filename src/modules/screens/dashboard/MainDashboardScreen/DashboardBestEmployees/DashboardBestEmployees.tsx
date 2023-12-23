@@ -11,9 +11,9 @@ export const DashboardBestEmployees = () => {
         boxShadow: (theme) => theme.shadows[11],
         backgroundColor: (theme) => theme.palette.grey[100],
         border: (theme) => `1px solid ${theme.palette.grey[300]}`,
-        p: 4,
         pt: 2,
-        pr: 8,
+        pr: { lg: 8, xs: 2 },
+        p: { lg: 4, xs: 2 },
       }}
     >
       <Box

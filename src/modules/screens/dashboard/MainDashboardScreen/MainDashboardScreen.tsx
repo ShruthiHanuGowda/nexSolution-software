@@ -13,7 +13,7 @@ const MainDashboardScreen = () => {
         spacing={5}
         sx={{
           p: { lg: 3, xs: 1 },
-          pl: { lg: 5, xs: 1 },
+          pl: { lg: 5, xs: 2 },
         }}
       >
         <Grid
@@ -38,8 +38,8 @@ const MainDashboardScreen = () => {
         lg={5}
         xs={12}
         sx={{
-          p: 3,
-          pl: 5,
+          p: { lg: 3, xs: 1 },
+          pl: { lg: 5, xs: 2 },
           pt: 0,
         }}
       >
