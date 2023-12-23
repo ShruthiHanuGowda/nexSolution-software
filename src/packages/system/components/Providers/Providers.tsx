@@ -7,7 +7,10 @@ export const Providers: FunctionComponent<{ children?: ReactNode }> = ({
 }) => {
   const navigate = useNavigate();
   useEffect(() => {
-    if (location.pathname === '/') {
+    if (
+      location.pathname === '/' ||
+      location.pathname === '/.website_85dc0ab0/'
+    ) {
       navigate(`/${Cookies.get('lang') ?? 'en'}/`);
     }
   }, []);

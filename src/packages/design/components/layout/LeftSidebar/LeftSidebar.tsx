@@ -12,7 +12,6 @@ import { SidebarToggleSvg } from '@flyksoft/icons/svg';
 
 export const LeftSidebar = () => {
   const [openLeftSidebar, setOpenLeftSidebar] = useState<boolean>(true);
-  console.log(openLeftSidebar);
   return (
     <Box
       sx={{

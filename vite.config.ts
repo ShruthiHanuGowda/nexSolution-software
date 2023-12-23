@@ -14,8 +14,8 @@ const serverOptions: ServerOptions = {
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), tsconfigPaths()],
-  base: '/',
-  // base: '/.website_85dc0ab0/',
+  // base: '/',
+  base: '/.website_85dc0ab0/',
   preview: {
     port: 8080,
     strictPort: true,

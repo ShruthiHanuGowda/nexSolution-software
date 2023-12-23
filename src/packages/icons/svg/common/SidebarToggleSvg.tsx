@@ -16,20 +16,20 @@ export const SidebarToggleSvg: FunctionComponent<SvgIconProps> = (props) => {
         <path
           d='M2 2H22'
           stroke='black'
-          stroke-width='2.5'
-          stroke-linecap='round'
+          strokeWidth='2.5'
+          strokeLinecap='round'
         />
         <path
           d='M9 9L26 9'
           stroke='black'
-          stroke-width='2.5'
-          stroke-linecap='round'
+          strokeWidth='2.5'
+          strokeLinecap='round'
         />
         <path
           d='M2 16H22'
           stroke='black'
-          stroke-width='2.5'
-          stroke-linecap='round'
+          strokeWidth='2.5'
+          strokeLinecap='round'
         />
       </svg>
     </SvgTemplete>

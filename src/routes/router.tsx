@@ -115,86 +115,91 @@ export const ROUTES = {
   },
 } as const;
 
-export const router = createBrowserRouter([
-  {
-    path: '/',
-    element: (
-      <QueryParamProvider adapter={ReactRouter6Adapter}>
-        <Providers>
-          <Outlet />
-        </Providers>
-      </QueryParamProvider>
-    ),
-    children: [
-      {
-        path: defineRoutes(ROUTES.AUTH.main.path),
-        element: (
-          <Suspense fallback={<></>}>
-            <AuthLayout />
-          </Suspense>
-        ),
-        children: [
-          {
-            path: defineRoutes(ROUTES.AUTH.login.path),
-            element: (
-              <Suspense fallback={<></>}>
-                <LoginScreen />
-              </Suspense>
-            ),
-          },
-          {
-            path: defineRoutes(ROUTES.AUTH.forgot.path),
-            element: (
-              <Suspense fallback={<></>}>
-                <ForgotScreen />
-              </Suspense>
-            ),
-          },
-        ],
-      },
-      {
-        path: defineRoutes(ROUTES.DASHBOARD.main.path),
-        element: (
-          <Suspense fallback={<></>}>
-            <MainLayout />
-          </Suspense>
-        ),
-        children: [
-          {
-            path: defineRoutes(ROUTES.DASHBOARD.main.path) + '/',
-            element: <MainDashboardScreen />,
-          },
-          {
-            path: defineRoutes(ROUTES.APPOINTMENT.main.path) + '/',
-            element: <MainAppointmentScreen />,
-          },
-          {
-            path: defineRoutes(ROUTES.CUSTOMER.main.path) + '/',
-            element: <MainCustomerScreen />,
-          },
-          {
-            path: defineRoutes(ROUTES.EMPLOYEES.main.path) + '/',
-            element: <MainEmployeesScreen />,
-          },
-          {
-            path: defineRoutes(ROUTES.MARKETING.main.path) + '/',
-            element: <MainMarketingScreen />,
-          },
-          {
-            path: defineRoutes(ROUTES.REPORTS.main.path) + '/',
-            element: <MainReportsScreen />,
-          },
+export const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      element: (
+        <QueryParamProvider adapter={ReactRouter6Adapter}>
+          <Providers>
+            <Outlet />
+          </Providers>
+        </QueryParamProvider>
+      ),
+      children: [
+        {
+          path: defineRoutes(ROUTES.AUTH.main.path),
+          element: (
+            <Suspense fallback={<></>}>
+              <AuthLayout />
+            </Suspense>
+          ),
+          children: [
+            {
+              path: defineRoutes(ROUTES.AUTH.login.path),
+              element: (
+                <Suspense fallback={<></>}>
+                  <LoginScreen />
+                </Suspense>
+              ),
+            },
+            {
+              path: defineRoutes(ROUTES.AUTH.forgot.path),
+              element: (
+                <Suspense fallback={<></>}>
+                  <ForgotScreen />
+                </Suspense>
+              ),
+            },
+          ],
+        },
+        {
+          path: defineRoutes(ROUTES.DASHBOARD.main.path),
+          element: (
+            <Suspense fallback={<></>}>
+              <MainLayout />
+            </Suspense>
+          ),
+          children: [
+            {
+              path: defineRoutes(ROUTES.DASHBOARD.main.path) + '/',
+              element: <MainDashboardScreen />,
+            },
+            {
+              path: defineRoutes(ROUTES.APPOINTMENT.main.path) + '/',
+              element: <MainAppointmentScreen />,
+            },
+            {
+              path: defineRoutes(ROUTES.CUSTOMER.main.path) + '/',
+              element: <MainCustomerScreen />,
+            },
+            {
+              path: defineRoutes(ROUTES.EMPLOYEES.main.path) + '/',
+              element: <MainEmployeesScreen />,
+            },
+            {
+              path: defineRoutes(ROUTES.MARKETING.main.path) + '/',
+              element: <MainMarketingScreen />,
+            },
+            {
+              path: defineRoutes(ROUTES.REPORTS.main.path) + '/',
+              element: <MainReportsScreen />,
+            },
 
-          {
-            path: defineRoutes(ROUTES.SERVICES.main.path) + '/',
-            element: <MainServicesScreen />,
-          },
-          {
-            path: defineRoutes(ROUTES.SETTING.main.path) + '/',
-            element: <MainSettingScreen />,
-          },
-        ],
-      },
-    ],
-  },
-]);
+            {
+              path: defineRoutes(ROUTES.SERVICES.main.path) + '/',
+              element: <MainServicesScreen />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING.main.path) + '/',
+              element: <MainSettingScreen />,
+            },
+          ],
+        },
+      ],
+    },
+  ],
+  {
+    basename: '/.website_85dc0ab0',
+  }
+);
