@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
 
-import { Box, LeftSidebar, TopHeader } from '@flyksoft/design';
+import { Box, Hidden, LeftSidebar, TopHeader } from '@flyksoft/design';
 
 const MainLayout = () => {
   return (
@@ -11,6 +11,8 @@ const MainLayout = () => {
         gridTemplateRows: 'max-content repeat(4, 1fr)',
         gridColumnGap: '0px',
         gridRowGap: '0px',
+        overflow: 'hidden',
+        height: '100vh',
         background: (theme) => theme.palette.primary.main,
         '& aside': {
           gridArea: '1 / 1 / 6 / 2',
@@ -23,16 +25,20 @@ const MainLayout = () => {
         },
       }}
     >
-      <aside>
-        <LeftSidebar />
-      </aside>
+      <Hidden lgDown>
+        <aside>
+          <LeftSidebar />
+        </aside>
+      </Hidden>
       <header>
         <TopHeader />
       </header>
       <Box
         sx={{
           background: (theme) => theme.palette.background.default,
-          borderRadius: '0 0 0  45px',
+          borderRadius: { lg: '0 0 0  45px', xs: 0 },
+          height: 'calc(100vh - 110px)',
+          overflow: 'auto',
         }}
         component='main'
       >

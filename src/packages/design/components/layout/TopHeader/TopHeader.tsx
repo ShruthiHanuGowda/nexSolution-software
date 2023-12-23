@@ -22,7 +22,7 @@ export const TopHeader = () => {
           py: 2.5,
           alignItems: 'center',
           justifyContent: 'space-between',
-          borderRadius: '45px 0 0 0',
+          borderRadius: { lg: '45px 0 0 0', xs: 0 },
         }}
       >
         <Box

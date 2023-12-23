@@ -24,9 +24,9 @@ export const DashboardSalesGraph = () => {
         boxShadow: (theme) => theme.shadows[11],
         backgroundColor: (theme) => theme.palette.grey[100],
         border: (theme) => `1px solid ${theme.palette.grey[300]}`,
-        p: 4,
-        pt: 4,
-        pr: 8,
+        p: { xs: 1, lg: 2 },
+        pr: { xs: 0, lg: 8 },
+        pt: { xs: 0, lg: 4 },
       }}
     >
       <H5
@@ -40,7 +40,7 @@ export const DashboardSalesGraph = () => {
         sx={{
           display: 'flex',
           justifyContent: 'space-between',
-          pb: 4,
+          pb: 3,
         }}
       >
         <Select
@@ -122,7 +122,7 @@ export const DashboardSalesGraph = () => {
             id: 'dash-chart',
           },
         ]}
-        height={200}
+        height={300}
         margin={{ top: 10, bottom: 20 }}
       >
         <defs>

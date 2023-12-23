@@ -1,31 +1,51 @@
-import { Box } from '@flyksoft/design';
+import { Grid } from '@flyksoft/design';
 
+import { DashboardBestEmployees } from './DashboardBestEmployees';
 import { DashboardClientInfo } from './DashboardClientInfo';
 import { DashboardSalesGraph } from './DashboardSalesGraph';
 import { DashboardTodoList } from './DashboardTodoList';
 
 const MainDashboardScreen = () => {
   return (
-    <Box
-      sx={{
-        display: 'flex',
-        p: 3,
-        pl: 5,
-        gap: 5,
-      }}
-    >
-      <Box
+    <>
+      <Grid
+        container
+        spacing={5}
         sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 3,
+          p: { lg: 3, xs: 1 },
+          pl: { lg: 5, xs: 1 },
         }}
       >
-        <DashboardClientInfo />
-        <DashboardSalesGraph />
-      </Box>
-      <DashboardTodoList />
-    </Box>
+        <Grid
+          item
+          lg={7}
+          xs={12}
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 3,
+          }}
+        >
+          <DashboardClientInfo />
+          <DashboardSalesGraph />
+        </Grid>
+        <Grid item lg={5} xs={12}>
+          <DashboardTodoList />
+        </Grid>
+      </Grid>
+      <Grid
+        item
+        lg={5}
+        xs={12}
+        sx={{
+          p: 3,
+          pl: 5,
+          pt: 0,
+        }}
+      >
+        <DashboardBestEmployees />
+      </Grid>
+    </>
   );
 };
 
