@@ -30,14 +30,16 @@ const MainLayout = () => {
           <LeftSidebar />
         </aside>
       </Hidden>
-      <header>
-        <TopHeader />
-      </header>
+      <Hidden lgDown>
+        <header>
+          <TopHeader />
+        </header>
+      </Hidden>
       <Box
         sx={{
           background: (theme) => theme.palette.background.default,
           borderRadius: { lg: '0 0 0  45px', xs: 0 },
-          height: 'calc(100vh - 110px)',
+          height: { lg: 'calc(100vh - 110px)', xs: 'initial' },
           overflow: 'auto',
         }}
         component='main'
