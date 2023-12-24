@@ -115,12 +115,12 @@ const typographyOption: TypographyOptions = {
     fontVariationSettings: "'dots' 1",
   },
   caption: {
-    fontSize: rem(12),
+    fontSize: rem(10),
     lineHeight: rem(16),
     fontWeight: 500,
   },
   overline: {
-    fontSize: rem(10),
+    fontSize: rem(8),
     lineHeight: rem(16),
     fontWeight: 400,
   },

@@ -12,8 +12,8 @@ const MainDashboardScreen = () => {
         container
         spacing={5}
         sx={{
-          p: { lg: 3, xs: 1 },
-          pl: { lg: 5, xs: 1 },
+          p: { lg: 3, xs: 2 },
+          pl: { lg: 5, xs: 2 },
         }}
       >
         <Grid
@@ -38,9 +38,10 @@ const MainDashboardScreen = () => {
         lg={5}
         xs={12}
         sx={{
-          p: 3,
-          pl: 5,
-          pt: 0,
+          p: { xs: 2, lg: 3 },
+          pl: { xs: 2, lg: 5 },
+          pt: { xs: 0, lg: 0 },
+          pb: { xs: 4, lg: 3 },
         }}
       >
         <DashboardBestEmployees />
