@@ -1,6 +1,12 @@
 import { Outlet } from 'react-router-dom';
 
-import { Box, Hidden, LeftSidebar, TopHeader } from '@flyksoft/design';
+import {
+  Box,
+  Hidden,
+  LeftSidebar,
+  TopHeader,
+  TopHeaderMobile,
+} from '@flyksoft/design';
 
 const MainLayout = () => {
   return (
@@ -30,11 +36,14 @@ const MainLayout = () => {
           <LeftSidebar />
         </aside>
       </Hidden>
-      <Hidden lgDown>
-        <header>
+      <header>
+        <Hidden lgDown>
           <TopHeader />
-        </header>
-      </Hidden>
+        </Hidden>
+        <Hidden lgUp>
+          <TopHeaderMobile />
+        </Hidden>
+      </header>
       <Box
         sx={{
           background: (theme) => theme.palette.background.default,

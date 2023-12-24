@@ -25,13 +25,20 @@ export const DashboardClientInfoCard: FunctionComponent<
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          pt: 2.5,
-          // gap: 5,
+          pt: { lg: 2.5, xs: 1 },
           overflow: 'hidden',
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'baseline' }}>
-          <H3 sx={{ color: (theme) => theme.palette.primary.main }}>
+          <H3
+            sx={{
+              color: (theme) => theme.palette.primary.main,
+              fontSize: {
+                lg: '32px',
+                xs: '24px',
+              },
+            }}
+          >
             {props.statistics[0]}
           </H3>
           <Subtitle2
@@ -40,7 +47,14 @@ export const DashboardClientInfoCard: FunctionComponent<
             /
           </Subtitle2>
           <Subtitle2
-            sx={{ color: (theme) => theme.palette.primary.main, opacity: 0.6 }}
+            sx={{
+              color: (theme) => theme.palette.primary.main,
+              opacity: 0.6,
+              fontSize: {
+                lg: '20px',
+                xs: '16px',
+              },
+            }}
           >
             {props?.statistics[1]}
           </Subtitle2>

@@ -29,9 +29,9 @@ export const TodoListCard: FunctionComponent<TodoListCardProps> = (props) => {
           display: 'flex',
           flexDirection: 'column',
           flex: 1,
-          py: 1.35,
-          pl: 4,
-          pr: 3,
+          py: { lg: 1.35, xs: 1.2 },
+          pl: { lg: 4, xs: 2 },
+          pr: { lg: 3, xs: 2 },
           borderRadius: (theme) => theme.spacing(2.5),
           boxShadow: (theme) => theme.shadows[12],
           backgroundColor: (theme) => theme.palette.grey['A100'],
@@ -53,6 +53,7 @@ export const TodoListCard: FunctionComponent<TodoListCardProps> = (props) => {
             sx={{
               color: (theme) => theme.palette.text.primary,
               fontWeight: '400',
+              fontSize: { xs: 12, lg: 14 },
             }}
           >
             {props.title}
@@ -62,6 +63,7 @@ export const TodoListCard: FunctionComponent<TodoListCardProps> = (props) => {
         <Subtitle3
           sx={{
             fontWeight: '300',
+            fontSize: { xs: 10, lg: 12 },
           }}
         >
           {props.status}

@@ -12,10 +12,11 @@ export const DashboardTodoList = () => {
         boxShadow: (theme) => theme.shadows[11],
         backgroundColor: (theme) => theme.palette.grey[100],
         border: (theme) => `1px solid ${theme.palette.grey[300]}`,
-        p: 4,
+        p: { lg: 4, xs: 2 },
+        pt: { lg: 4, xs: 3 },
         pb: 5,
         flex: 1,
-        height: '687px',
+        height: { lg: '687px', xs: '610px' },
         overflow: 'auto',
       }}
     >

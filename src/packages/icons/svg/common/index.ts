@@ -8,6 +8,7 @@ export * from './EmployeesSvg';
 export * from './EmptyStarSvg';
 export * from './FillStarSvg';
 export * from './MarketingSvg';
+export * from './MenuMobileIcon';
 export * from './MoreDotsSvg';
 export * from './NotificationSvg';
 export * from './ReportsSvg';
