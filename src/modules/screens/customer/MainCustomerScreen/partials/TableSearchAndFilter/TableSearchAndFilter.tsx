@@ -1,7 +1,13 @@
+import { useState } from 'react';
+
 import { Box, IconButton, InputText } from '@flyksoft/design';
 import { FilterSvg, SearchSvg } from '@flyksoft/icons/svg';
 
+import { TableFilterDrawer } from './partials';
+
 export const TableSearchAndFilter = () => {
+  const [openTableFilterDrawer, setOpenTableFilterDrawer] =
+    useState<boolean>(false);
   return (
     <>
       <Box sx={{ display: 'flex', gap: 1, alignItems: 'end' }}>
@@ -24,6 +30,7 @@ export const TableSearchAndFilter = () => {
           }}
         />
         <IconButton
+          onClick={() => setOpenTableFilterDrawer(true)}
           sx={{
             backgroundColor: (theme) => theme.palette.primary.main,
             boxShadow: (theme) => theme.shadows[13],
@@ -37,6 +44,10 @@ export const TableSearchAndFilter = () => {
         >
           <FilterSvg />
         </IconButton>
+        <TableFilterDrawer
+          open={openTableFilterDrawer}
+          onClose={() => setOpenTableFilterDrawer(false)}
+        />
       </Box>
     </>
   );

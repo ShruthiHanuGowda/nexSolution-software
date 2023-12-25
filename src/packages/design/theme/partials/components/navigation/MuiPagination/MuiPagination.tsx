@@ -5,7 +5,11 @@ export const MuiPagination: Components['MuiPagination'] = {
   styleOverrides: {
     root: ({ theme }: StylePropsType<PaginationProps>) => ({
       [`& button`]: {
-        color: theme.palette.grey[800],
+        color: theme.palette.primary.main,
+        backgroundColor: theme.palette.background.default,
+        border: `1px solid ${theme.palette.grey[300]}`,
+        margin: '0',
+        borderRadius: theme.spacing(1.3),
       },
       [`.MuiPaginationItem-previousNext`]: {
         border: `1px solid ${theme.palette.grey[300]}`,
@@ -14,7 +18,6 @@ export const MuiPagination: Components['MuiPagination'] = {
         },
       },
       [`& .Mui-selected`]: {
-        backgroundColor: `${theme.palette.primary[100]}!important`,
         color: theme.palette.primary.main,
         fontWeight: 600,
       },

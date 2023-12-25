@@ -1,5 +1,5 @@
-import { Box, H5, IconButton } from '@flyksoft/design';
-import { DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
+import { Box, H5, IconButton, Pagination } from '@flyksoft/design';
+import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
 
 import { CustomerOverviewTable } from './partials';
 
@@ -13,8 +13,10 @@ export const CustomerOverview = () => {
           backgroundColor: (theme) => theme.palette.grey[100],
           border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
           py: { lg: 5, xs: 2 },
-
           my: 3,
+          minHeight: '460px',
+          display: 'flex',
+          flexDirection: 'column',
         }}
       >
         <Box
@@ -39,7 +41,34 @@ export const CustomerOverview = () => {
             </IconButton>
           </Box>
         </Box>
-        <CustomerOverviewTable />
+        <Box sx={{ flex: 1 }}>
+          <CustomerOverviewTable />
+        </Box>
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            px: { lg: 4, xs: 4 },
+          }}
+        >
+          <Pagination size='large' count={10} shape='rounded' />
+
+          <IconButton
+            sx={{
+              backgroundColor: (theme) => theme.palette.primary.main,
+              boxShadow: (theme) => theme.shadows[13],
+              '&:hover': {
+                backgroundColor: (theme) => theme.palette.primary.main,
+              },
+              px: 1.5,
+              py: 1.3,
+              borderRadius: '15px',
+            }}
+          >
+            <AddSvg />
+          </IconButton>
+        </Box>
       </Box>
     </>
   );
