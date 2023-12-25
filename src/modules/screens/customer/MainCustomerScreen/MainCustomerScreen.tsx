@@ -1,16 +1,18 @@
 import { Box } from '@flyksoft/design';
 
+import { CustomerOverview } from './partials/CustomerOverview/CustomerOverview';
+import { TableSearchAndFilter } from './partials/TableSearchAndFilter';
+
 const MainCustomerScreen = () => {
   return (
     <Box
       sx={{
-        display: 'flex',
-        p: 3,
         pl: 5,
-        gap: 5,
+        pr: 3,
       }}
     >
-      MainCustomerScreen
+      <TableSearchAndFilter />
+      <CustomerOverview />
     </Box>
   );
 };
