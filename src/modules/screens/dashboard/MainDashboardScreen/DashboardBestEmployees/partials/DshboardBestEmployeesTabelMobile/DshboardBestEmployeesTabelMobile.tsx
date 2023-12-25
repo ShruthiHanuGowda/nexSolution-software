@@ -1,8 +1,14 @@
+import { useState } from 'react';
+
 import { Box, Button, List, Rating } from '@flyksoft/design';
+
+import { BestEmployeeMoreDetailsDrawer } from '../DashboardBestEmployeesTable/partials';
 
 import { BestEmployeesTabelListItem } from './partials';
 
 export const DshboardBestEmployeesTabelMobile = () => {
+  const [openEmployeeMoreDetailsDrawer, setOpenEmployeeMoreDetailsDrawer] =
+    useState<boolean>(false);
   return (
     <Box
       sx={{
@@ -39,6 +45,7 @@ export const DshboardBestEmployeesTabelMobile = () => {
         />
       </List>
       <Button
+        onClick={() => setOpenEmployeeMoreDetailsDrawer(true)}
         sx={{
           color: (theme) => theme.palette.secondary.main,
           fontSize: (theme) => theme.typography.caption.fontSize,
@@ -49,6 +56,10 @@ export const DshboardBestEmployeesTabelMobile = () => {
       >
         More Details
       </Button>
+      <BestEmployeeMoreDetailsDrawer
+        open={openEmployeeMoreDetailsDrawer}
+        onClose={() => setOpenEmployeeMoreDetailsDrawer(false)}
+      />
     </Box>
   );
 };

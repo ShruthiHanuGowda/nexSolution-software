@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Visibility from '@mui/icons-material/Visibility';
 
 import {
@@ -13,6 +14,8 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { EmptyStarSvg, FillStarSvg } from '@flyksoft/icons/index';
+
+import { BestEmployeeMoreDetailsDrawer } from './partials';
 
 const rows = [
   {
@@ -54,12 +57,13 @@ const rows = [
 ];
 
 export const DashboardBestEmployeesTable = () => {
+  const [openEmployeeMoreDetailsDrawer, setOpenEmployeeMoreDetailsDrawer] =
+    useState<boolean>(false);
   return (
     <TableContainer sx={{ borderRadius: '0' }} component={Paper}>
       <Table
         sx={{
           minWidth: 650,
-
           '& th': {
             padding: '8px 16px',
             lineHeight: 1,
@@ -122,6 +126,7 @@ export const DashboardBestEmployeesTable = () => {
               </TableCell>
               <TableCell>
                 <ButtonBase
+                  onClick={() => setOpenEmployeeMoreDetailsDrawer(true)}
                   sx={{
                     display: 'flex',
                     alignItems: 'center',
@@ -137,6 +142,10 @@ export const DashboardBestEmployeesTable = () => {
                     View
                   </Caption>
                 </ButtonBase>
+                <BestEmployeeMoreDetailsDrawer
+                  open={openEmployeeMoreDetailsDrawer}
+                  onClose={() => setOpenEmployeeMoreDetailsDrawer(false)}
+                />
               </TableCell>
             </TableRow>
           ))}

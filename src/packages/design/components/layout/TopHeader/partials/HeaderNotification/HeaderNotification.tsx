@@ -8,6 +8,7 @@ import { HeaderNotificationDrawer } from './partials';
 export const HeaderNotification = () => {
   const [openHeaderNotificationDrawer, setOpenHeaderNotificationDrawer] =
     useState<boolean>(false);
+
   return (
     <>
       <IconButton
