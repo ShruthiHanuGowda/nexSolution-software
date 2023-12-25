@@ -18,6 +18,7 @@ export {
   List,
   ListItem,
   ListItemButton,
+  ListItemIcon,
   ListItemText,
   MenuItem,
   Pagination,

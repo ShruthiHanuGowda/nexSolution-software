@@ -7,7 +7,7 @@ import {
 } from '@mui/material';
 
 import { StylePropsType } from '@flyksoft/design';
-const colors = ['primary', 'secondary', 'error', 'success'] as const;
+const colors = ['primary', 'secondary'] as const;
 
 const variations: ComponentsVariants['MuiButton'] = colors.flatMap((color) => {
   return [
@@ -96,6 +96,47 @@ export const MuiButton: Components['MuiButton'] = {
       },
       style: ({ theme }: StylePropsType<ButtonProps>) => ({
         color: `${theme.palette.common.white} !important`,
+      }),
+    },
+    {
+      props: {
+        variant: 'contained',
+        size: 'small',
+      },
+      style: {
+        borderRadius: '10px',
+        fontSize: '15px !important',
+        paddingInline: '40px !important',
+      },
+    },
+    {
+      props: {
+        variant: 'contained',
+        color: 'error',
+      },
+      style: ({ theme }: StylePropsType<ButtonProps>) => ({
+        color: `${theme.palette.error.main} !important`,
+        backgroundColor: theme.palette.error.light,
+
+        '&:hover': {
+          color: theme.palette.error.main,
+          backgroundColor: theme.palette.error.light,
+        },
+      }),
+    },
+    {
+      props: {
+        variant: 'contained',
+        color: 'success',
+      },
+      style: ({ theme }: StylePropsType<ButtonProps>) => ({
+        color: `${theme.palette.success.main} !important`,
+        backgroundColor: theme.palette.success.light,
+
+        '&:hover': {
+          color: theme.palette.success.main,
+          backgroundColor: theme.palette.success.light,
+        },
       }),
     },
     {

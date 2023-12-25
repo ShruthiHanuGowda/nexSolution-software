@@ -1,10 +1,17 @@
+import { useState } from 'react';
+
 import { Badge, IconButton } from '@flyksoft/design';
 import { NotificationSvg } from '@flyksoft/icons/svg';
 
+import { HeaderNotificationDrawer } from './partials';
+
 export const HeaderNotification = () => {
+  const [openHeaderNotificationDrawer, setOpenHeaderNotificationDrawer] =
+    useState<boolean>(false);
   return (
     <>
       <IconButton
+        onClick={() => setOpenHeaderNotificationDrawer(true)}
         sx={{
           border: (theme) => `1px solid ${theme.palette.grey[300]}`,
           borderRadius: '50%',
@@ -27,6 +34,10 @@ export const HeaderNotification = () => {
           <NotificationSvg />
         </Badge>
       </IconButton>
+      <HeaderNotificationDrawer
+        open={openHeaderNotificationDrawer}
+        onClose={() => setOpenHeaderNotificationDrawer(false)}
+      />
     </>
   );
 };
