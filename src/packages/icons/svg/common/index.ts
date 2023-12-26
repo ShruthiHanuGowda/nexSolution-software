@@ -1,4 +1,5 @@
 export * from './AddSvg';
+export * from './AngelDown';
 export * from './AppointmentSvg';
 export * from './ArrowLeft';
 export * from './ArrowRight';

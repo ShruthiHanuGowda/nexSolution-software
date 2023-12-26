@@ -1,9 +1,14 @@
-import { Box, H5, IconButton, Pagination } from '@flyksoft/design';
+import { useMediaQuery, useTheme } from '@mui/material';
+
+import { Box, H5, Hidden, IconButton, Pagination } from '@flyksoft/design';
 import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
 
-import { CustomerOverviewTable } from './partials';
+import { CustomerOverviewTable, CustomerOverviewTableMobile } from './partials';
 
 export const CustomerOverview = () => {
+  const theme = useTheme();
+  const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
+
   return (
     <>
       <Box
@@ -14,7 +19,7 @@ export const CustomerOverview = () => {
           border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
           py: { lg: 5, xs: 2 },
           my: 3,
-          minHeight: '460px',
+          minHeight: { lg: '460px', xs: '315px' },
           display: 'flex',
           flexDirection: 'column',
         }}
@@ -23,10 +28,11 @@ export const CustomerOverview = () => {
           sx={{
             display: 'flex',
             justifyContent: 'space-between',
-            px: { lg: 4, xs: 4 },
+            px: { lg: 4, xs: 2 },
+            pb: { lg: 2.5, xs: 1.5 },
           }}
         >
-          <H5>Overview</H5>
+          <H5 sx={{ fontWeight: 600 }}>Overview</H5>
           <Box
             sx={{
               display: 'flex',
@@ -41,18 +47,39 @@ export const CustomerOverview = () => {
             </IconButton>
           </Box>
         </Box>
-        <Box sx={{ flex: 1 }}>
-          <CustomerOverviewTable />
-        </Box>
+        <Hidden lgDown>
+          <Box sx={{ flex: 1 }}>
+            <CustomerOverviewTable />
+          </Box>
+        </Hidden>
+        <Hidden lgUp>
+          <CustomerOverviewTableMobile />
+        </Hidden>
+
         <Box
           sx={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            px: { lg: 4, xs: 4 },
+            px: { lg: 4, xs: 2 },
+            pt: 4,
+            '& button': {
+              fontWeight: 600,
+            },
+            pb: { lg: 0, xs: 3 },
           }}
         >
-          <Pagination size='large' count={10} shape='rounded' />
+          <Pagination
+            sx={{
+              '& .MuiPaginationItem-previousNext ': {
+                backgroundColor: '#FCFCFC !important',
+              },
+            }}
+            size={!isMatch ? 'large' : 'medium'}
+            count={4}
+            defaultPage={0}
+            shape='rounded'
+          />
 
           <IconButton
             sx={{
@@ -61,8 +88,9 @@ export const CustomerOverview = () => {
               '&:hover': {
                 backgroundColor: (theme) => theme.palette.primary.main,
               },
-              px: 1.5,
-              py: 1.3,
+
+              px: { lg: 1.5, xs: 1 },
+              py: { lg: 1.3, xs: 1 },
               borderRadius: '15px',
             }}
           >

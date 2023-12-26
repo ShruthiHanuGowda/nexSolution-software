@@ -7,8 +7,8 @@ const MainCustomerScreen = () => {
   return (
     <Box
       sx={{
-        pl: 5,
-        pr: 3,
+        pl: { lg: 5, xs: 2 },
+        pr: { lg: 3, xs: 2 },
       }}
     >
       <TableSearchAndFilter />

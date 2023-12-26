@@ -1,8 +1,5 @@
-import Visibility from '@mui/icons-material/Visibility';
-
 import {
   ButtonBase,
-  Caption,
   Paper,
   Table,
   TableBody,
@@ -11,31 +8,32 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { MoreDotsSvg } from '@flyksoft/icons/svg';
 
 const rows = [
   {
     id: '0',
-    idNumber: 'Saniya-V',
-    name: '11 Nov 2023 ',
-    phoneNumber: '17 h 25 min',
-    Email: '10',
-    Membership: 'test4',
+    idNumber: '1',
+    name: 'Martin Peter ',
+    phoneNumber: '+97470799177',
+    Email: 'martin12345@gmail.com',
+    Membership: 'Golden',
   },
   {
     id: '1',
-    idNumber: 'Saniya-V',
-    name: '11 Nov 2023 ',
-    phoneNumber: '17 h 25 min',
-    Email: '10',
-    Membership: 'test4',
+    idNumber: '2',
+    name: 'Martin Peter ',
+    phoneNumber: '+97470799177',
+    Email: 'martin12345@gmail.com',
+    Membership: 'Golden',
   },
   {
     id: '1',
-    idNumber: 'Saniya-V',
-    name: '11 Nov 2023 ',
-    phoneNumber: '17 h 25 min',
-    Email: '10',
-    Membership: 'test4',
+    idNumber: '3',
+    name: 'Martin Peter ',
+    phoneNumber: '+97470799177',
+    Email: 'martin12345@gmail.com',
+    Membership: 'Golden',
   },
 ];
 export const CustomerOverviewTable = () => {
@@ -49,7 +47,6 @@ export const CustomerOverviewTable = () => {
               fontSize: '16px',
               fontWeight: 600,
               color: (theme) => theme.palette.text.primary,
-              border: 'none',
             },
           }}
         >
@@ -65,6 +62,11 @@ export const CustomerOverviewTable = () => {
         <TableBody
           sx={{
             backgroundColor: (theme) => theme.palette.grey[100],
+            '& tr': {
+              '& td': {
+                fontSize: '13px',
+              },
+            },
             '& th': {
               fontSize: '16px',
               fontWeight: '500',
@@ -77,10 +79,7 @@ export const CustomerOverviewTable = () => {
           }}
         >
           {rows.map((row) => (
-            <TableRow
-              key={row.id}
-              sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-            >
+            <TableRow key={row.id}>
               <TableCell scope='row'>{row.idNumber}</TableCell>
               <TableCell>{row.name}</TableCell>
               <TableCell>{row.phoneNumber}</TableCell>
@@ -94,14 +93,7 @@ export const CustomerOverviewTable = () => {
                     gap: 0.5,
                   }}
                 >
-                  <Visibility color='primary' />
-                  <Caption
-                    sx={{
-                      color: (theme) => theme.palette.primary.main,
-                    }}
-                  >
-                    View
-                  </Caption>
+                  <MoreDotsSvg color='primary' />
                 </ButtonBase>
               </TableCell>
             </TableRow>

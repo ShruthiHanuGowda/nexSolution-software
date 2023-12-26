@@ -29,7 +29,7 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
           sx={{
             zIndex: 100,
           }}
-          variant={!props.square ? 'caption' : 'body1'}
+          variant={'body1'}
         >
           {props.title}
         </Typography>

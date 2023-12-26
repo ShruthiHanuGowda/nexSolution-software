@@ -14,13 +14,13 @@ export const TableSearchAndFilter = () => {
         <InputText
           size='tiny'
           sx={{
-            width: '360px',
+            width: '368px',
             '& .MuiInputBase-root': {
               borderRadius: (theme) => theme.spacing(1.9),
               backgroundColor: (theme) => theme.palette.background.paper,
 
               '& input ': {
-                padding: '10px 16px',
+                padding: '8px 16px',
               },
             },
           }}
@@ -37,8 +37,7 @@ export const TableSearchAndFilter = () => {
             '&:hover': {
               backgroundColor: (theme) => theme.palette.primary.main,
             },
-            px: 1.5,
-            py: 1.3,
+            p: 1,
             borderRadius: '15px',
           }}
         >
