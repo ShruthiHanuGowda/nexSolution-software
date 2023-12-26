@@ -7,4 +7,5 @@ export type MenuItemProps = {
   title: ReactNode;
   href?: string;
   sx?: SxProps;
+  hideTitle?: boolean;
 };

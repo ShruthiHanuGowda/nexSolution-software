@@ -16,7 +16,6 @@ export const MenuItemStyles = (): SxProps<Theme> => ({
     gap: 4,
     py: 1.5,
     position: 'relative',
-
     '&.active-link': {
       '& span': {
         display: 'block',

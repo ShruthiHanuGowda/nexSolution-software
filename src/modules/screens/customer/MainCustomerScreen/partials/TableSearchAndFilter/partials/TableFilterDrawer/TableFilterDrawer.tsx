@@ -45,10 +45,10 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
         <Select label='Any Time' placeholder='Had first appointment' fullWidth>
           {[
             { value: 'Any Time', lable: 'Any Time' },
-            { value: '2Today', lable: '2Today' },
-            { value: 'Yesterday', lable: 'Yesterday' },
-            { value: 'A week ago', lable: 'A week ago' },
-            { value: '2Today', lable: '2Today' },
+            { value: 'Any Time', lable: 'Any Time' },
+            { value: 'Any Time', lable: 'Any Time' },
+            { value: 'Any Time', lable: 'Any Time' },
+            { value: 'Any Time', lable: 'Any Time' },
           ].map((i) => (
             <MenuItem value={i.value}>{i.lable}</MenuItem>
           ))}
@@ -56,10 +56,10 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
         <Select label='Any Time' placeholder='Had first appointment' fullWidth>
           {[
             { value: 'Any Time', lable: 'Any Time' },
-            { value: '2Today', lable: '2Today' },
-            { value: 'Yesterday', lable: 'Yesterday' },
-            { value: 'A week ago', lable: 'A week ago' },
-            { value: '2Today', lable: '2Today' },
+            { value: 'Any Time', lable: 'Any Time' },
+            { value: 'Any Time', lable: 'Any Time' },
+            { value: 'Any Time', lable: 'Any Time' },
+            { value: 'Any Time', lable: 'Any Time' },
           ].map((i) => (
             <MenuItem value={i.value}>{i.lable}</MenuItem>
           ))}
@@ -67,10 +67,10 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
         <Select label='Any Time' placeholder='Had first appointment' fullWidth>
           {[
             { value: 'Any Time', lable: 'Any Time' },
-            { value: '2Today', lable: '2Today' },
-            { value: 'Yesterday', lable: 'Yesterday' },
-            { value: 'A week ago', lable: 'A week ago' },
-            { value: '2Today', lable: '2Today' },
+            { value: 'Any Time', lable: 'Any Time' },
+            { value: 'Any Time', lable: 'Any Time' },
+            { value: 'Any Time', lable: 'Any Time' },
+            { value: 'Any Time', lable: 'Any Time' },
           ].map((i) => (
             <MenuItem value={i.value}>{i.lable}</MenuItem>
           ))}
@@ -129,10 +129,10 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
             <Select defaultValue={'Any Time'} fullWidth>
               {[
                 { value: 'Any Time', lable: 'Any Time' },
-                { value: '2Today', lable: '2Today' },
-                { value: 'Yesterday', lable: 'Yesterday' },
-                { value: 'A week ago', lable: 'A week ago' },
-                { value: '2Today', lable: '2Today' },
+                { value: 'Any Time', lable: 'Any Time' },
+                { value: 'Any Time', lable: 'Any Time' },
+                { value: 'Any Time', lable: 'Any Time' },
+                { value: 'Any Time', lable: 'Any Time' },
               ].map((i) => (
                 <MenuItem value={i.value}>{i.lable}</MenuItem>
               ))}
@@ -155,10 +155,10 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
             <Select defaultValue={'Any Time'} fullWidth>
               {[
                 { value: 'Any Time', lable: 'Any Time' },
-                { value: '2Today', lable: '2Today' },
-                { value: 'Yesterday', lable: 'Yesterday' },
-                { value: 'A week ago', lable: 'A week ago' },
-                { value: '2Today', lable: '2Today' },
+                { value: 'Any Time', lable: 'Any Time' },
+                { value: 'Any Time', lable: 'Any Time' },
+                { value: 'Any Time', lable: 'Any Time' },
+                { value: 'Any Time', lable: 'Any Time' },
               ].map((i) => (
                 <MenuItem value={i.value}>{i.lable}</MenuItem>
               ))}
