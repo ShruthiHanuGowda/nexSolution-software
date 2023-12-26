@@ -238,6 +238,7 @@ export const AddCustomerFormBox = () => {
       <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
         <Button variant='outlined'>Cancel</Button>
         <Button
+          disabled
           sx={{ borderRadius: '10px !important', px: 3 }}
           variant='contained'
         >
