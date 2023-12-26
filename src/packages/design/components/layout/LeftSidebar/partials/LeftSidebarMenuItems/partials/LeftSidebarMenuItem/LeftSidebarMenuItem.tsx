@@ -9,7 +9,9 @@ export const LeftSidebarMenuItem: FunctionComponent<
     <SidebarMenuItem
       icon={props.icon}
       href={props.href}
-      title={props.openLeftSidebar ? props.title : null}
+      title={props.title}
+      hideTitle={props.openLeftSidebar}
+
     />
   );
 };

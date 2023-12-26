@@ -29,7 +29,7 @@ export const MuiPagination: Components['MuiPagination'] = {
         size: 'medium',
       },
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      style: ({ theme }: StylePropsType<PaginationProps>) => ({
+      style: ({
         '& .MuiPagination-ul': {
           gap: ' 2px',
         },
