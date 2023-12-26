@@ -1,15 +1,28 @@
+import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useRecoilState } from 'recoil';
 
 import { Body2, Box, Subtitle2 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes';
+import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
 import { HeaderLanguage, HeaderNotification, HeaderSearch } from './partials';
 
 export const TopHeader = () => {
+  const [headerTitle, setHeaderTitle] = useRecoilState(headerTitleAtom);
   const location = useLocation();
   const HEADER_TITLE = Object.values(ROUTES).find(
     (route) => route.main.href === location.pathname
   )?.main.title;
+
+  useEffect(() => {
+    if (HEADER_TITLE && !headerTitle.title) {
+      setHeaderTitle({
+        title: HEADER_TITLE,
+        subTitle: '',
+      });
+    }
+  }, [location]);
 
   return (
     <>
@@ -33,9 +46,20 @@ export const TopHeader = () => {
             gap: 3,
           }}
         >
-          <Subtitle2 sx={{ fontWeight: '700', pl: 7 }}>
-            {HEADER_TITLE}
-          </Subtitle2>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'flex-end',
+              gap: 1,
+            }}
+          >
+            <Subtitle2 sx={{ fontWeight: '700', pl: 7 }}>
+              {headerTitle.title}
+            </Subtitle2>
+            {headerTitle.subTitle && (
+              <Body2 sx={{ fontWeight: '500' }}>{headerTitle.subTitle}</Body2>
+            )}
+          </Box>
           <Box sx={{ display: 'flex' }}>
             <Body2 sx={{ fontWeight: '500' }}>Tuesday,</Body2>
             <Body2 sx={{ fontWeight: '300' }}>7 November 2023</Body2>

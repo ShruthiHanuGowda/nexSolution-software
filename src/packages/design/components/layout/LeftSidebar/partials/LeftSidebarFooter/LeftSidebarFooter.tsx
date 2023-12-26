@@ -22,7 +22,6 @@ export const LeftSidebarFooter: FunctionComponent<LeftSidebarFooterProps> = (
       <LeftSidebarMenuItem
         icon={<TurnOffSvg />}
         title='Logout'
-        href='#'
         openLeftSidebar={props.openLeftSidebar}
       />
     </Box>

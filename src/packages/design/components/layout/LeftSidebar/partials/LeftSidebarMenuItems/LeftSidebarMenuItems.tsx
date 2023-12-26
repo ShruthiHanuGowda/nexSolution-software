@@ -24,13 +24,15 @@ export const LeftSidebarMenuItems: FunctionComponent<
 > = (props) => {
   return (
     <Box flexGrow={1}>
-      {MENU_ITEMS.map((route) => (
-        <LeftSidebarMenuItem
-          key={route.href}
-          openLeftSidebar={props.openLeftSidebar}
-          {...route}
-        />
-      ))}
+      {MENU_ITEMS.map((route) => {
+        return (
+          <LeftSidebarMenuItem
+            key={route.href}
+            openLeftSidebar={props.openLeftSidebar}
+            {...route}
+          />
+        );
+      })}
     </Box>
   );
 };

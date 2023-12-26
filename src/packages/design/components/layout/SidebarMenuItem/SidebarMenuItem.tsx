@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 
 import {
   Box,
+  ButtonBase,
   MenuItemProps,
   MenuItemStyles,
   Typography,
@@ -10,15 +11,26 @@ import {
 
 export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
   const location = useLocation();
+  const Tag = props.href ? NavLink : ButtonBase;
   return (
     <Box
       sx={{
         ...MenuItemStyles(),
       }}
     >
-      <NavLink
-        className={({ isActive }) =>
-          isActive && location.pathname === props.href ? 'active-link' : ''
+      <Tag
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-ignore
+        className={
+          props.href
+            ? ({ isActive }) => {
+                if (props.title === 'Dashboard' && location.pathname === '/en/')
+                  return 'active-link';
+                return isActive && props.title !== 'Dashboard'
+                  ? 'active-link'
+                  : '';
+              }
+            : ''
         }
         to={props.href ?? '#'}
       >
@@ -33,7 +45,7 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
         >
           {props.title}
         </Typography>
-      </NavLink>
+      </Tag>
     </Box>
   );
 };

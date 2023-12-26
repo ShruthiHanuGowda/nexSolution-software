@@ -31,7 +31,7 @@ export const MuiTextField: Components['MuiTextField'] = {
       [`.${inputBaseClasses.root}`]: {
         boxSizing: 'border-box',
         borderRadius: theme.spacing(0.75),
-        border: `2px solid ${theme.palette.grey[200]}`,
+        border: `2px solid ${theme.palette.grey[400]}`,
         '&:hover': {
           border: `2px solid ${theme.palette.grey[400]}`,
         },
@@ -55,9 +55,13 @@ export const MuiTextField: Components['MuiTextField'] = {
       },
       style: ({ theme }: StylePropsType<InputTextProps>) => ({
         ...theme.typography.body2,
-        paddingLeft: theme.spacing(1),
         input: {
-          padding: `${theme.spacing(1)}`,
+          padding: `${theme.spacing(1)} ${theme.spacing(3)}!important `,
+        },
+        label: {
+          marginBottom: '8px',
+          color: theme.palette.text.primary,
+          fontSize: '14px',
         },
       }),
     },

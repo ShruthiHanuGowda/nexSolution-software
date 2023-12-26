@@ -1,14 +1,16 @@
+import { useNavigate } from 'react-router-dom';
 import { useMediaQuery, useTheme } from '@mui/material';
 
 import { Box, H5, Hidden, IconButton, Pagination } from '@flyksoft/design';
 import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
+import { ROUTES } from '@flyksoft/routes/router';
 
 import { CustomerOverviewTable, CustomerOverviewTableMobile } from './partials';
 
 export const CustomerOverview = () => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
-
+  const navigate = useNavigate();
   return (
     <>
       <Box
@@ -82,13 +84,13 @@ export const CustomerOverview = () => {
           />
 
           <IconButton
+            onClick={() => navigate(ROUTES.ADD_CUSTOMER.main.href)}
             sx={{
               backgroundColor: (theme) => theme.palette.primary.main,
               boxShadow: (theme) => theme.shadows[13],
               '&:hover': {
                 backgroundColor: (theme) => theme.palette.primary.main,
               },
-
               px: { lg: 1.5, xs: 1 },
               py: { lg: 1.3, xs: 1 },
               borderRadius: '15px',

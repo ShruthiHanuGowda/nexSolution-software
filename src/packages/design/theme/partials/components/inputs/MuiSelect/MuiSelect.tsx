@@ -11,12 +11,12 @@ export const MuiSelect: Components['MuiSelect'] = {
   },
   styleOverrides: {
     root: ({ theme }: StylePropsType<SelectProps>) => ({
-      borderRadius: theme.spacing(1),
+      borderRadius: '6px',
       width: '100%',
       padding: 0,
-      border: `${theme.spacing(0.125)} solid ${theme.palette.grey[200]}`,
+      border: `2px solid ${theme.palette.grey[400]}`,
       '&:hover': {
-        border: `${theme.spacing(0.125)} solid ${theme.palette.grey[600]}`,
+        border: `2px solid ${theme.palette.grey[600]}`,
       },
       [`&.${inputBaseClasses.adornedStart}`]: {
         '& svg:nth-of-type(1)': {

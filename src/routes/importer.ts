@@ -36,6 +36,12 @@ export const MainCustomerScreen = lazy(
       '@flyksoft/modules/screens/customer/MainCustomerScreen/MainCustomerScreen'
     )
 );
+export const AddCustomer = lazy(
+  () =>
+    import(
+      '@flyksoft/modules/screens/customer/AddCustomerScreen/AddCustomerScreen'
+    )
+);
 
 export const MainEmployeesScreen = lazy(
   () =>

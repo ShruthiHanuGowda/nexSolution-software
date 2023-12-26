@@ -39,7 +39,7 @@ const SelectComponent: ForwardRefRenderFunction<
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              background: (theme) => theme.palette.background.paper,
+              // background: (theme) => theme.palette.background.paper,
               position: 'relative',
               zIndex: 2,
             }}

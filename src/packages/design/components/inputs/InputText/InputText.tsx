@@ -2,7 +2,7 @@ import type { ForwardRefRenderFunction } from 'react';
 import { forwardRef } from 'react';
 import { TextField as MuiTextField } from '@mui/material';
 
-import { WidgetRenderer } from '@flyksoft/design';
+import { Box, WidgetRenderer } from '@flyksoft/design';
 
 import type { InputTextProps } from './types';
 const TextFieldComponent: ForwardRefRenderFunction<
@@ -15,7 +15,8 @@ const TextFieldComponent: ForwardRefRenderFunction<
       {...props}
       label={
         <WidgetRenderer startWidget={props.label}>
-          {props.helperText}
+          {props.helperText}{' '}
+          {props.lableStart && <Box sx={{ color: 'red' }}>*</Box>}
         </WidgetRenderer>
       }
       helperText={

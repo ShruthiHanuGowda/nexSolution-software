@@ -13,4 +13,5 @@ export interface InputTextProps
   variant?: 'outlined' | 'filled';
   helperText?: string;
   type?: MuiTextFieldProps['type'];
+  lableStart?: boolean;
 }
