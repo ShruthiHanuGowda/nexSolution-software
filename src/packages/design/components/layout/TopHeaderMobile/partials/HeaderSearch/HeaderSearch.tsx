@@ -1,6 +1,7 @@
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import { Select } from '@mui/material';
 
-import { MenuItem, Select } from '@flyksoft/design';
+import { MenuItem } from '@flyksoft/design';
 
 export const HeaderSearch = () => {
   return (
@@ -11,13 +12,9 @@ export const HeaderSearch = () => {
         sx={{
           borderRadius: (theme) => theme.spacing(1.3),
           height: '45px',
-          minWidth: '215px',
+          minWidth: '215px!important',
           boxShadow: (theme) => theme.shadows[10],
           backgroundColor: (theme) => theme.palette.grey[100],
-
-          '.MuiOutlinedInput-notchedOutline': {
-            border: (theme) => `1px solid ${theme.palette.grey[300]}`,
-          },
         }}
       >
         {[

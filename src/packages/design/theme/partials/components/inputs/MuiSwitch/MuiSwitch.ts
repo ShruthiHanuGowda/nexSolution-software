@@ -14,8 +14,7 @@ export const MuiSwitch: Components['MuiSwitch'] = {
   styleOverrides: {
     root: ({ theme }: StylePropsType<SwitchProps>) => ({
       padding: 8,
-      width: 'max-content',
-      height: 'max-content',
+
       [`& .${switchClasses.checked}+.${switchClasses.track}`]: {
         background: `${theme.palette.primary.main}!important`,
       },
@@ -26,8 +25,7 @@ export const MuiSwitch: Components['MuiSwitch'] = {
         opacity: '0.4!important',
       },
       [`& .${switchClasses.track}`]: {
-        width: rem(36),
-        height: rem(18),
+        height: rem(22),
         padding: `${rem(2)}`,
         borderRadius: theme.spacing(2),
         backgroundColor: theme.palette.grey[400],
@@ -35,16 +33,13 @@ export const MuiSwitch: Components['MuiSwitch'] = {
         position: 'relative',
       },
       [`& .${switchClasses.thumb}`]: {
-        filter: `drop-shadow(0px 2px 4px rgba(0, 35, 11, 0.20))`,
+        boxShadow: theme.shadows[3],
         background: theme.palette.common.white,
         width: rem(18),
         height: rem(18),
         margin: 2,
         display: 'flex',
         placeItems: 'center',
-      },
-      [`& .${switchClasses.checked} .${switchClasses.thumb}`]: {
-        margin: '2px 0px',
       },
     }),
   },
@@ -55,18 +50,13 @@ export const MuiSwitch: Components['MuiSwitch'] = {
         variant: 'simple',
       },
       style: {
+        width: rem(62),
         [`& .${switchClasses.track}`]: {
-          width: rem(44),
-          height: rem(22),
-          padding: `${rem(2)}`,
+          height: rem(26),
         },
         [`& .${switchClasses.thumb}`]: {
           width: rem(22),
           height: rem(22),
-          margin: 2,
-        },
-        [`& .${switchClasses.checked} .${switchClasses.thumb}`]: {
-          margin: '2px 4px',
         },
       },
     },
@@ -76,17 +66,13 @@ export const MuiSwitch: Components['MuiSwitch'] = {
         variant: 'simple',
       },
       style: {
+        width: rem(48),
         [`& .${switchClasses.track}`]: {
-          width: rem(30),
-          height: rem(16),
+          height: rem(20),
         },
         [`& .${switchClasses.thumb}`]: {
           width: rem(16),
           height: rem(16),
-          margin: 2,
-        },
-        [`& .${switchClasses.checked} .${switchClasses.thumb}`]: {
-          margin: '2px 0px',
         },
       },
     },

@@ -1,7 +1,8 @@
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import { Select } from '@mui/material';
 import { LineChart } from '@mui/x-charts';
 
-import { Box, H5, MenuItem, Select, Subtitle3 } from '@flyksoft/design';
+import { Box, H5, MenuItem, Subtitle3 } from '@flyksoft/design';
 import { ArrowLeft, ArrowRight } from '@flyksoft/icons/svg';
 
 const data = [700, 200, 300, 900, 600, 650, 300, 0, 0];
@@ -50,14 +51,9 @@ export const DashboardSalesGraph = () => {
           sx={{
             borderRadius: (theme) => theme.spacing(1),
             height: '32px',
-            minWidth: '98px',
-            px: 2,
-            py: 1,
+            width: '98px !important',
             boxShadow: (theme) => theme.shadows[11],
             backgroundColor: (theme) => theme.palette.grey[50],
-            '.MuiOutlinedInput-notchedOutline': {
-              border: (theme) => `1px solid ${theme.palette.grey[300]}`,
-            },
           }}
         >
           {[

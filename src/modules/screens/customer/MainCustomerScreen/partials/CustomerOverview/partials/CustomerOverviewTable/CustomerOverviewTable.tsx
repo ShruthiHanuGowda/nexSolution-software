@@ -1,4 +1,9 @@
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+
 import {
+  Body2,
   ButtonBase,
   Paper,
   Table,
@@ -9,7 +14,8 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { MoreDotsSvg } from '@flyksoft/icons/svg';
-
+import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
 const rows = [
   {
     id: '0',
@@ -86,15 +92,50 @@ export const CustomerOverviewTable = () => {
               <TableCell>{row.Email}</TableCell>
               <TableCell>{row.Membership}</TableCell>
               <TableCell>
-                <ButtonBase
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 0.5,
-                  }}
-                >
-                  <MoreDotsSvg color='primary' />
-                </ButtonBase>
+                <PopupState variant='popover' popupId='demo-popup-menu'>
+                  {(popupState) => (
+                    <>
+                      <ButtonBase
+                        {...bindTrigger(popupState)}
+                        sx={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 0.5,
+                        }}
+                      >
+                        <MoreDotsSvg color='primary' />
+                      </ButtonBase>
+                      <Menu
+                        slotProps={{
+                          paper: {
+                            sx: {
+                              border: (theme) =>
+                                `1px solid ${theme.palette.grey[400]}`,
+                              boxShadow: (theme) => theme.shadows[14],
+                              borderRadius: (theme) => theme.spacing(1.2),
+                            },
+                          },
+                        }}
+                        {...bindMenu(popupState)}
+                      >
+                        <MenuItem
+                          sx={{ gap: 1, py: 1 }}
+                          onClick={popupState.close}
+                        >
+                          <EditFillSvg />
+                          <Body2>Edit</Body2>
+                        </MenuItem>
+                        <MenuItem
+                          sx={{ gap: 1, py: 1 }}
+                          onClick={popupState.close}
+                        >
+                          <DeleteSvg />
+                          <Body2>Delete</Body2>
+                        </MenuItem>
+                      </Menu>
+                    </>
+                  )}
+                </PopupState>
               </TableCell>
             </TableRow>
           ))}

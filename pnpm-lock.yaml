@@ -53,6 +53,9 @@ dependencies:
   match-sorter:
     specifier: ^6.3.1
     version: 6.3.1
+  material-ui-popup-state:
+    specifier: ^5.0.10
+    version: 5.0.10(@emotion/react@11.11.1)(@emotion/styled@11.11.0)(@types/react@18.2.45)(react-dom@18.2.0)(react@18.2.0)
   radash:
     specifier: ^11.0.0
     version: 11.0.0
@@ -2470,6 +2473,13 @@ packages:
       }
     dev: true
 
+  /classnames@2.4.0:
+    resolution:
+      {
+        integrity: sha512-lWxiIlphgAhTLN657pwU/ofFxsUTOWc2CRIFeoV5st0MGRJHStUnWIUJgDHxjUO/F0mXzGufXIM4Lfu/8h+MpA==,
+      }
+    dev: false
+
   /cli-cursor@3.1.0:
     resolution:
       {
@@ -4836,6 +4846,26 @@ packages:
     dependencies:
       '@babel/runtime': 7.23.6
       remove-accents: 0.4.2
+    dev: false
+
+  /material-ui-popup-state@5.0.10(@emotion/react@11.11.1)(@emotion/styled@11.11.0)(@types/react@18.2.45)(react-dom@18.2.0)(react@18.2.0):
+    resolution:
+      {
+        integrity: sha512-gd0DI8skwCSdth/j/yndoIwNkS2eDusosTe5hyPZ3jbrMzDkbQBs+tBbwapQ9hLfgiVLwICd1mwyerUV9Y5Elw==,
+      }
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0
+    dependencies:
+      '@babel/runtime': 7.23.6
+      '@mui/material': 5.15.1(@emotion/react@11.11.1)(@emotion/styled@11.11.0)(@types/react@18.2.45)(react-dom@18.2.0)(react@18.2.0)
+      classnames: 2.4.0
+      prop-types: 15.8.1
+      react: 18.2.0
+    transitivePeerDependencies:
+      - '@emotion/react'
+      - '@emotion/styled'
+      - '@types/react'
+      - react-dom
     dev: false
 
   /memoize-one@5.2.1:

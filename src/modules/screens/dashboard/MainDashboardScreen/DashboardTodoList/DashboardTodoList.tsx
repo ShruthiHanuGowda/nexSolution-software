@@ -1,6 +1,7 @@
 import ArrowDownIcon from '@mui/icons-material/ArrowDropDown';
+import { Select } from '@mui/material';
 
-import { Box, Divider, MenuItem, Select, Subtitle2 } from '@flyksoft/design';
+import { Box, Divider, MenuItem, Subtitle2 } from '@flyksoft/design';
 
 import { TodoListCard } from './TodoListCard';
 
@@ -35,17 +36,12 @@ export const DashboardTodoList = () => {
           IconComponent={ArrowDownIcon}
           defaultValue={'Month'}
           sx={{
-            borderRadius: (theme) => theme.spacing(1),
             height: '32px',
-            minWidth: '98px',
-            px: 2,
-            py: 1,
+            width: '98px',
             color: (theme) => theme.palette.primary.main,
             fontWeight: '500',
             fontSize: '15px',
-            '.MuiOutlinedInput-notchedOutline': {
-              border: '1px solid transparent',
-            },
+            border: 'none',
             '& svg path': {
               fill: (theme) => theme.palette.primary.main,
             },

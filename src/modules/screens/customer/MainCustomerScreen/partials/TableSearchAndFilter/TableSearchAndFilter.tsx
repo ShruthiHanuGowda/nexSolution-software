@@ -10,7 +10,13 @@ export const TableSearchAndFilter = () => {
     useState<boolean>(false);
   return (
     <>
-      <Box sx={{ display: 'flex', gap: 1, alignItems: 'end' }}>
+      <Box
+        sx={{
+          display: 'flex',
+          gap: 1,
+          alignItems: 'end',
+        }}
+      >
         <InputText
           size='tiny'
           sx={{
@@ -18,7 +24,7 @@ export const TableSearchAndFilter = () => {
             '& .MuiInputBase-root': {
               borderRadius: (theme) => theme.spacing(1.9),
               backgroundColor: (theme) => theme.palette.background.paper,
-
+              boxShadow: (theme) => theme.shadows[11],
               '& input ': {
                 padding: '8px 16px',
               },
