@@ -22,6 +22,7 @@ export * from './MessageSvg';
 export * from './MoreDotsSvg';
 export * from './NotificationSvg';
 export * from './PhoneSvg';
+export * from './RefreshSvg';
 export * from './ReportsSvg';
 export * from './SearchSvg';
 export * from './ServicesSvg';

@@ -1,4 +1,8 @@
 import { FunctionComponent } from 'react';
+import { useNavigate } from 'react-router-dom';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import {
   Accordion,
@@ -13,12 +17,17 @@ import {
   Typography,
 } from '@flyksoft/design';
 import { AngelDown, MoreDotsSvg } from '@flyksoft/icons/svg';
+import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
+import { ROUTES } from '@flyksoft/routes/router';
 
 import { CustomerOverviewAccordionProps } from './CustomerOverviewAccordion.type';
 
 export const CustomerOverviewAccordion: FunctionComponent<
   CustomerOverviewAccordionProps
 > = (props) => {
+  const navigate = useNavigate();
+
   return (
     <Box>
       {props?.title && (
@@ -36,17 +45,71 @@ export const CustomerOverviewAccordion: FunctionComponent<
           aria-controls='panel1a-content'
           id='panel1a-header'
         >
-          <Typography sx={{ fontSize: '14px', fontWeight: 500 }}>
-            {props.accordionSummary}
-          </Typography>
-          <ButtonBase
-            sx={{ display: 'flex', justifyContent: 'end', flex: 1, pr: 2 }}
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              flex: 1,
+              pr: 2,
+            }}
           >
-            <MoreDotsSvg />
-          </ButtonBase>
+            <Typography sx={{ fontSize: '14px', fontWeight: 500 }}>
+              {props.accordionSummary}
+            </Typography>
+            <ButtonBase onClick={(event) => event.stopPropagation()}>
+              <PopupState variant='popover' popupId='demo-popup-menu'>
+                {(popupState) => (
+                  <>
+                    <ButtonBase
+                      {...bindTrigger(popupState)}
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 0.5,
+                      }}
+                    >
+                      <MoreDotsSvg color='primary' />
+                    </ButtonBase>
+                    <Menu
+                      slotProps={{
+                        paper: {
+                          sx: {
+                            border: (theme) =>
+                              `1px solid ${theme.palette.grey[400]}`,
+                            boxShadow: (theme) => theme.shadows[14],
+                            borderRadius: (theme) => theme.spacing(1.2),
+                          },
+                        },
+                      }}
+                      {...bindMenu(popupState)}
+                    >
+                      <MenuItem
+                        sx={{ gap: 1, py: 1 }}
+                        onClick={popupState.close}
+                      >
+                        <EditFillSvg />
+                        <Subtitle3>Edit</Subtitle3>
+                      </MenuItem>
+                      <MenuItem
+                        sx={{ gap: 1, py: 1 }}
+                        onClick={popupState.close}
+                      >
+                        <DeleteSvg />
+                        <Subtitle3>Delete</Subtitle3>
+                      </MenuItem>
+                    </Menu>
+                  </>
+                )}
+              </PopupState>
+            </ButtonBase>
+          </Box>
         </AccordionSummary>
         <AccordionDetails
-          sx={{ backgroundColor: (theme) => theme.palette.grey[100] }}
+          onClick={() => navigate(ROUTES.CUSTOMER_Details.main.href)}
+          sx={{
+            backgroundColor: (theme) => theme.palette.grey[100],
+            cursor: 'pointer',
+          }}
         >
           <List
             sx={{

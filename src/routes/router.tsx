@@ -16,6 +16,7 @@ import {
 } from '@flyksoft/icons/svg';
 import MainAppointmentScreen from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 import AddCustomerScreen from '@flyksoft/modules/screens/customer/AddCustomerScreen/AddCustomerScreen';
+import CustomerDetailsScreen from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/CustomerDetailsScreen';
 import MainServicesScreen from '@flyksoft/modules/screens/services/MainServicesScreen/MainServicesScreen';
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
 import {
@@ -61,6 +62,14 @@ export const ROUTES = {
       icon: <CustomerSvg />,
       path: '/customer/create',
       href: accessRoutes('/customer/create'),
+      title: 'Customer',
+    },
+  },
+  CUSTOMER_Details: {
+    main: {
+      icon: <CustomerSvg />,
+      path: '/customer/details',
+      href: accessRoutes('/customer/details'),
       title: 'Customer',
     },
   },
@@ -181,6 +190,10 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.ADD_CUSTOMER.main.path) + '/',
               element: <AddCustomerScreen />,
+            },
+            {
+              path: defineRoutes(ROUTES.CUSTOMER_Details.main.path) + '/',
+              element: <CustomerDetailsScreen />,
             },
             {
               path: defineRoutes(ROUTES.CUSTOMER.main.path) + '/',

@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
@@ -16,6 +17,7 @@ import {
 import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
+import { ROUTES } from '@flyksoft/routes/router';
 const rows = [
   {
     id: '0',
@@ -43,6 +45,8 @@ const rows = [
   },
 ];
 export const CustomerOverviewTable = () => {
+  const navigate = useNavigate();
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -85,7 +89,11 @@ export const CustomerOverviewTable = () => {
           }}
         >
           {rows.map((row) => (
-            <TableRow key={row.id}>
+            <TableRow
+              onClick={() => navigate(ROUTES.CUSTOMER_Details.main.href)}
+              sx={{ cursor: 'pointer' }}
+              key={row.id}
+            >
               <TableCell scope='row'>{row.idNumber}</TableCell>
               <TableCell>{row.name}</TableCell>
               <TableCell>{row.phoneNumber}</TableCell>
