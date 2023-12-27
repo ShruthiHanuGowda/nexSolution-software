@@ -15,7 +15,7 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
   return (
     <Box
       sx={{
-        ...MenuItemStyles(),
+        ...MenuItemStyles(props.mobileDeign),
       }}
     >
       <Tag
@@ -24,12 +24,12 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
         className={
           props.href
             ? ({ isActive }) => {
-              if (props.title === 'Dashboard' && location.pathname === '/en/')
-                return 'active-link';
-              return isActive && props.title !== 'Dashboard'
-                ? 'active-link'
-                : '';
-            }
+                if (props.title === 'Dashboard' && location.pathname === '/en/')
+                  return 'active-link';
+                return isActive && props.title !== 'Dashboard'
+                  ? 'active-link'
+                  : '';
+              }
             : ''
         }
         to={props.href ?? '#'}
@@ -37,14 +37,16 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
         <Box component='span' zIndex={100}>
           {props.icon}
         </Box>
-        {props.hideTitle && <Typography
-          sx={{
-            zIndex: 100,
-          }}
-          variant={'body1'}
-        >
-          {props.title}
-        </Typography>}
+        {props.hideTitle && (
+          <Typography
+            sx={{
+              zIndex: 100,
+            }}
+            variant={'body2'}
+          >
+            {props.title}
+          </Typography>
+        )}
       </Tag>
     </Box>
   );

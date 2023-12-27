@@ -23,12 +23,16 @@ export const CustomerDetailsBox = () => {
         backgroundColor: (theme) => theme.palette.grey[100],
         border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
         px: { lg: 4, xs: 3 },
-        my: 3,
+        my: { lg: 1.5, xs: 0 },
         display: 'flex',
         flexDirection: 'column',
       }}
     >
-      <Grid container rowSpacing={1} columnSpacing={{ xs: 1, sm: 2, md: 3 }}>
+      <Grid
+        container
+        rowSpacing={{ lg: 0, xs: 1 }}
+        columnSpacing={{ xs: 1, sm: 2, md: 3 }}
+      >
         <Grid item lg={4} xs={12}>
           <CustomerDetailsProfile
             phoneNumber={+97470799177}
@@ -43,7 +47,7 @@ export const CustomerDetailsBox = () => {
             point={70}
           />
         </Grid>
-        <Grid item lg={6} xs={12}>
+        <Grid item lg={8} xs={12}>
           <CustomerTabs />
         </Grid>
       </Grid>

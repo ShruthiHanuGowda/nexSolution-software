@@ -51,6 +51,7 @@ export const CustomerOverviewAccordion: FunctionComponent<
               justifyContent: 'space-between',
               flex: 1,
               pr: 2,
+              py: 0.8,
             }}
           >
             <Typography sx={{ fontSize: '14px', fontWeight: 500 }}>
@@ -114,7 +115,6 @@ export const CustomerOverviewAccordion: FunctionComponent<
           <List
             sx={{
               pt: 0,
-              pb: 1,
               '& li': {
                 pl: 5,
                 gap: 2,

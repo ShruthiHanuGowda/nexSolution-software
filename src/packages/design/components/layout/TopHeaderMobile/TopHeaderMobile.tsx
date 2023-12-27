@@ -1,9 +1,39 @@
-import { Body1, Box, Caption, Subtitle2 } from '@flyksoft/design';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { useRecoilState } from 'recoil';
+
+import {
+  Body1,
+  Box,
+  ButtonBase,
+  Caption,
+  Drawer,
+  H5,
+  LeftSidebarMenuItems,
+  Subtitle2,
+} from '@flyksoft/design';
 import { MenuMobileIcon } from '@flyksoft/icons/svg';
+import { ROUTES } from '@flyksoft/routes/router';
+import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
 import { HeaderLanguage, HeaderNotification, HeaderSearch } from './partials';
 
 export const TopHeaderMobile = () => {
+  const [openMenu, setOpenMenu] = useState<boolean>(false);
+  const [headerTitle, setHeaderTitle] = useRecoilState(headerTitleAtom);
+  const location = useLocation();
+  const HEADER_TITLE = Object.values(ROUTES).find(
+    (route) => route.main.href === location.pathname
+  )?.main.title;
+
+  useEffect(() => {
+    setHeaderTitle({
+      title: HEADER_TITLE!,
+      subTitle: '',
+    });
+    setOpenMenu(false);
+  }, [location]);
+
   return (
     <>
       <Box
@@ -15,8 +45,41 @@ export const TopHeaderMobile = () => {
           py: 1.5,
         }}
       >
+        <Drawer
+          sx={{
+            borderRadius: 0,
+            height: 'calc(100vh - 70px)',
+            top: 'unset',
+            bottom: 0,
+          }}
+          hideBackdrop
+          anchor='bottom'
+          open={openMenu}
+          onClose={() => {
+            setOpenMenu(false);
+          }}
+        >
+          <Box
+            sx={{
+              height: 'calc(100vh - 70px)',
+            }}
+          >
+            <H5
+              sx={{
+                px: 3,
+                py: 3,
+                pb: 2.5,
+              }}
+            >
+              Menu
+            </H5>
+            <LeftSidebarMenuItems mobileDeign openLeftSidebar={true} />
+          </Box>
+        </Drawer>
         <Box sx={{ display: 'flex', gap: 2.5 }}>
-          <MenuMobileIcon />
+          <ButtonBase onClick={() => setOpenMenu((prev) => !prev)}>
+            <MenuMobileIcon />
+          </ButtonBase>
           <Subtitle2 sx={{ color: (theme) => theme.palette.common.white }}>
             logo
           </Subtitle2>
@@ -41,7 +104,19 @@ export const TopHeaderMobile = () => {
             pb: 2,
           }}
         >
-          <Body1 sx={{ fontWeight: '700' }}>Dashboard</Body1>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'flex-end',
+            }}
+          >
+            <Body1 sx={{ fontWeight: '700' }}>{headerTitle.title}</Body1>
+            {headerTitle.subTitle && (
+              <Caption sx={{ fontWeight: 400, mb: 0.25 }}>
+                {headerTitle.subTitle}
+              </Caption>
+            )}
+          </Box>
           <Box sx={{ display: 'flex' }}>
             <Caption sx={{ fontWeight: '500' }}>Tuesday,</Caption>
             <Caption sx={{ fontWeight: '300' }}>7 November 2023</Caption>

@@ -28,6 +28,7 @@ export const LeftSidebarMenuItems: FunctionComponent<
         return (
           <LeftSidebarMenuItem
             key={route.href}
+            mobileDeign={props.mobileDeign}
             openLeftSidebar={props.openLeftSidebar}
             {...route}
           />

@@ -14,10 +14,12 @@ const TextFieldComponent: ForwardRefRenderFunction<
       ref={ref}
       {...props}
       label={
-        <WidgetRenderer startWidget={props.label}>
-          {props.helperText}{' '}
-          {props.lableStart && <Box sx={{ color: 'red' }}>*</Box>}
-        </WidgetRenderer>
+        props.label ? (
+          <WidgetRenderer startWidget={props.label}>
+            {props.helperText}{' '}
+            {props.lableStart && <Box sx={{ color: 'red' }}>*</Box>}
+          </WidgetRenderer>
+        ) : null
       }
       helperText={
         props.helperText && (

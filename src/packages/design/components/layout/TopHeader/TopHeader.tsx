@@ -16,12 +16,10 @@ export const TopHeader = () => {
   )?.main.title;
 
   useEffect(() => {
-    if (HEADER_TITLE && !headerTitle.title) {
-      setHeaderTitle({
-        title: HEADER_TITLE,
-        subTitle: '',
-      });
-    }
+    setHeaderTitle({
+      title: HEADER_TITLE!,
+      subTitle: '',
+    });
   }, [location]);
 
   return (
@@ -68,7 +66,7 @@ export const TopHeader = () => {
         <Box
           sx={{
             display: 'flex',
-            gap: 2.5,
+            gap: 1.3,
           }}
         >
           <HeaderSearch />

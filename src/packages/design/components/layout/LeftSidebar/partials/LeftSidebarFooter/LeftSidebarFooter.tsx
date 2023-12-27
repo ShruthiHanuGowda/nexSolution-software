@@ -15,12 +15,12 @@ export const LeftSidebarFooter: FunctionComponent<LeftSidebarFooterProps> = (
       sx={{
         a: {
           gap: 1,
-          padding: props.openLeftSidebar ? '20px 45px' : '20px ',
+          padding: props.openLeftSidebar ? '10px 45px 30px' : '20px ',
         },
       }}
     >
       <LeftSidebarMenuItem
-        icon={<TurnOffSvg />}
+        icon={<TurnOffSvg sx={{ height: '16px' }} fontSize='small' />}
         title='Logout'
         openLeftSidebar={props.openLeftSidebar}
       />

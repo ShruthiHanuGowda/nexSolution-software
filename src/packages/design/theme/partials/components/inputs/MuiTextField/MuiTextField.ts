@@ -67,6 +67,27 @@ export const MuiTextField: Components['MuiTextField'] = {
     },
     {
       props: {
+        multiline: true,
+      },
+      style: ({ theme }: StylePropsType<InputTextProps>) => ({
+        '& .MuiInputBase-root': {
+          padding: '16px',
+          [theme.breakpoints.down('md')]: {
+            padding: '8px',
+          },
+        },
+        '& textarea::placeHolder': {
+          fontSize: '16px',
+          fontWeight: 600,
+          color: theme.palette.grey[400],
+          [theme.breakpoints.down('md')]: {
+            fontSize: '12px',
+          },
+        },
+      }),
+    },
+    {
+      props: {
         select: true,
       },
       style: ({ theme }: StylePropsType<InputTextProps>) => ({

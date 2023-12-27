@@ -8,4 +8,5 @@ export type MenuItemProps = {
   href?: string;
   sx?: SxProps;
   hideTitle?: boolean;
+  mobileDeign?: boolean;
 };

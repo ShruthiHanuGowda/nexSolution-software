@@ -12,9 +12,9 @@ export const BestEmployeMoreDetailsDraweList: FunctionComponent<
         sx={{
           display: 'flex',
           width: '100%',
-          gap: { lg: 3.5, xs: 2.5 },
-          px: { lg: 5, xs: 3 },
-          pb: { lg: 5, xs: 3 },
+          gap: { lg: 4, xs: 3.2 },
+          px: { lg: 5.5, xs: 3 },
+          pb: { lg: 5, xs: 3.3 },
         }}
         key='test'
         disablePadding
@@ -28,7 +28,12 @@ export const BestEmployeMoreDetailsDraweList: FunctionComponent<
         </ListItemIcon>
         <ListItemText
           primary={props?.title}
-          sx={{ fontSize: '14px', fontWeight: '500' }}
+          sx={{
+            '.MuiTypography-root': {
+              fontSize: '14px !important',
+              fontWeight: '500',
+            },
+          }}
         />
       </ListItem>
     </>

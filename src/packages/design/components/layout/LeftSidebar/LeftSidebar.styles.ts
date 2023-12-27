@@ -5,7 +5,7 @@ import { Theme } from '@flyksoft/design';
 
 export const LeftSidebarStyles: SxProps<Theme> = {
   backgroundColor: (theme) => theme.palette.primary.main,
-  height: '100vh',
+  height: '100%',
   width: (theme) => theme.spacing(30),
   transition: 'all .3s ease',
   display: 'flex',

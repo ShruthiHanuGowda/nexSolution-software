@@ -1,6 +1,6 @@
 import { Components } from '@mui/material';
 
-import { MuiAvatar, MuiChip, MuiFab } from './dataDisplay';
+import { MuiAvatar, MuiChip, MuiFab, MuiTab, MuiTabs } from './dataDisplay';
 import {
   MuiAutocomplete,
   MuiButton,
@@ -46,4 +46,6 @@ export const components: Components = {
   MuiSwitch,
   MuiSelect,
   MuiChip,
+  MuiTab,
+  MuiTabs,
 };

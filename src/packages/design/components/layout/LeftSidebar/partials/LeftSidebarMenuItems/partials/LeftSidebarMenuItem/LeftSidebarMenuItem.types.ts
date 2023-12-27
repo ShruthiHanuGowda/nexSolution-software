@@ -5,4 +5,5 @@ export type LeftSidebarMenuItemProps = {
   title: ReactNode;
   href?: string;
   openLeftSidebar?: boolean;
+  mobileDeign?: boolean;
 };

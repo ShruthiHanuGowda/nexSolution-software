@@ -32,7 +32,9 @@ export const LeftSidebar = () => {
         <SidebarToggleSvg />
       </ButtonBase>
       <LeftSidebarHeader openLeftSidebar={openLeftSidebar} />
-      <LeftSidebarMenuItems openLeftSidebar={openLeftSidebar} />
+      <Box flex={1}>
+        <LeftSidebarMenuItems openLeftSidebar={openLeftSidebar} />
+      </Box>
       <LeftSidebarFooter openLeftSidebar={openLeftSidebar} />
     </Box>
   );

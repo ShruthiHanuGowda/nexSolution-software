@@ -15,6 +15,8 @@ export const HeaderSearch = () => {
           minWidth: '293px',
           boxShadow: (theme) => theme.shadows[10],
           backgroundColor: (theme) => theme.palette.grey[100],
+          borderWidth: '1px !important',
+          borderColor: (theme) => theme.palette.grey[300],
         }}
       >
         {[

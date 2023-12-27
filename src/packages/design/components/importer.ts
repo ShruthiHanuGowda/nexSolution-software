@@ -26,10 +26,12 @@ export {
   Paper,
   SvgIcon,
   Switch,
+  Tab,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
   TableRow,
+  Tabs,
 } from '@mui/material';

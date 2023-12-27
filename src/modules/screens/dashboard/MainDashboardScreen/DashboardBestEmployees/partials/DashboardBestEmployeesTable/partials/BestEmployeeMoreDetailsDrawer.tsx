@@ -38,7 +38,10 @@ export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
           display: 'flex',
           flexDirection: 'column',
           p: { lg: 4, xs: 3 },
-          pb: 0,
+          pb: {
+            lg: 8,
+            xs: 3,
+          },
         }}
       >
         <Box
@@ -76,6 +79,8 @@ export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
           <Button
             sx={{
               color: (theme) => theme.palette.primary.main + 'important',
+              backgroundColor: (theme) =>
+                theme.palette.common.white + 'important',
             }}
             variant='outlined'
             startIcon={<EditSvg />}
@@ -88,12 +93,14 @@ export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
             fontSize: { lg: 24, xs: 20 },
             pb: { lg: 3, xs: 2 },
             pt: { lg: 4, xs: 2 },
+            fontWeight: 600,
           }}
         >
           Guy Webb
         </H4>
         <Body2
           sx={{
+            fontWeight: 400,
             fontSize: { lg: 14, xs: 12 },
             color: (theme) => theme.palette.text.secondary,
           }}

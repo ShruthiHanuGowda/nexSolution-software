@@ -54,7 +54,7 @@ export const CustomerOverviewTable = () => {
           sx={{
             '& th': {
               backgroundColor: (theme) => theme.palette.grey[100],
-              fontSize: '16px',
+              fontSize: '14px',
               fontWeight: 600,
               color: (theme) => theme.palette.text.primary,
             },
@@ -99,7 +99,7 @@ export const CustomerOverviewTable = () => {
               <TableCell>{row.phoneNumber}</TableCell>
               <TableCell>{row.Email}</TableCell>
               <TableCell>{row.Membership}</TableCell>
-              <TableCell>
+              <TableCell onClick={(event) => event.stopPropagation()}>
                 <PopupState variant='popover' popupId='demo-popup-menu'>
                   {(popupState) => (
                     <>
@@ -109,6 +109,7 @@ export const CustomerOverviewTable = () => {
                           display: 'flex',
                           alignItems: 'center',
                           gap: 0.5,
+                          transform: 'rotate(90deg)',
                         }}
                       >
                         <MoreDotsSvg color='primary' />

@@ -11,7 +11,7 @@ export const LeftSidebarMenuItem: FunctionComponent<
       href={props.href}
       title={props.title}
       hideTitle={props.openLeftSidebar}
-
+      mobileDeign={props.mobileDeign}
     />
   );
 };
