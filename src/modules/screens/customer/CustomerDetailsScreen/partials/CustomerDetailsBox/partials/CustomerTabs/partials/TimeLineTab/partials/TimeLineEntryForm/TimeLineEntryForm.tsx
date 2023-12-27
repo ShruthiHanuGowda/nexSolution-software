@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+import { useEffect, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { useMediaQuery, useTheme } from '@mui/material';
@@ -24,6 +25,7 @@ export const TimeLineEntryForm = () => {
       'image/*': [],
     },
     onDrop: (acceptedFiles) => {
+      // @ts-ignore
       setFiles((prev) => [
         ...prev,
         ...acceptedFiles.map((file) =>
@@ -49,6 +51,7 @@ export const TimeLineEntryForm = () => {
         boxSizing: 'border-box',
         justifyContent: 'space-between',
       }}
+      // @ts-ignore
       key={file.name}
     >
       <Box
@@ -60,6 +63,7 @@ export const TimeLineEntryForm = () => {
       >
         <Box
           component='img'
+          // @ts-ignore
           src={file.preview}
           sx={{
             display: 'block',
@@ -70,6 +74,7 @@ export const TimeLineEntryForm = () => {
           }}
           // Revoke data uri after image is loaded
           onLoad={() => {
+            // @ts-ignore
             URL.revokeObjectURL(file.preview);
           }}
         />
@@ -84,6 +89,7 @@ export const TimeLineEntryForm = () => {
 
   useEffect(() => {
     // Make sure to revoke the data uris to avoid memory leaks, will run on unmount
+    // @ts-ignore
     return () => files.forEach((file) => URL.revokeObjectURL(file.preview));
   }, []);
 

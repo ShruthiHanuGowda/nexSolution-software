@@ -13,8 +13,8 @@ export const LeftSidebarHeader: FunctionComponent<{
           display: 'flex',
           gap: 2,
           justifyContent: 'center',
-          pb: props.openLeftSidebar ? '19%' : '80%',
-          pt: 3,
+          pb: props.openLeftSidebar ? '7%' : '50%',
+          pt: props.openLeftSidebar ? 1.5 : 2.5,
           zIndex: 5,
         }}
       >

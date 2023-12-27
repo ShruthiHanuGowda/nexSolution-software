@@ -13,6 +13,7 @@ export const LeftSidebarFooter: FunctionComponent<LeftSidebarFooterProps> = (
   return (
     <Box
       sx={{
+        zIndex: 200,
         a: {
           gap: 1,
           padding: props.openLeftSidebar ? '10px 45px 30px' : '20px ',
