@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 import {
   Badge,
   Body1,
@@ -6,6 +8,7 @@ import {
   ButtonBase,
   Subtitle3,
 } from '@flyksoft/design/components';
+import { ROUTES } from '@flyksoft/routes/router';
 
 export const MembershipTab = () => {
   return (
@@ -124,17 +127,20 @@ export const MembershipTab = () => {
           </Box>
         </Box>
       </Box>
-      <ButtonBase sx={{ justifyContent: 'start', pt: 3, pb: 2.5 }}>
-        <Body2
-          sx={{
-            color: (theme) => theme.palette.primary.main,
-            borderBottom: (theme) => `1px solid ${theme.palette.primary.main}`,
-            fontWeight: 600,
-          }}
-        >
-          See All Membership Details
-        </Body2>
-      </ButtonBase>
+      <Link to={ROUTES.CUSTOMER_DETAILS_ALL_MEMBERSHIP.main.href}>
+        <ButtonBase sx={{ justifyContent: 'start', pt: 3, pb: 2.5 }}>
+          <Body2
+            sx={{
+              color: (theme) => theme.palette.primary.main,
+              borderBottom: (theme) =>
+                `1px solid ${theme.palette.primary.main}`,
+              fontWeight: 600,
+            }}
+          >
+            See All Membership Details
+          </Body2>
+        </ButtonBase>
+      </Link>
     </Box>
   );
 };

@@ -19,6 +19,7 @@ export const TopHeader = () => {
     setHeaderTitle({
       title: HEADER_TITLE!,
       subTitle: '',
+      describe: '',
     });
   }, [location]);
 
@@ -56,6 +57,9 @@ export const TopHeader = () => {
             </Subtitle2>
             {headerTitle.subTitle && (
               <Body2 sx={{ fontWeight: '500' }}>{headerTitle.subTitle}</Body2>
+            )}
+            {headerTitle.describe && (
+              <Body2 sx={{ fontWeight: '500' }}>{headerTitle.describe}</Body2>
             )}
           </Box>
           <Box sx={{ display: 'flex' }}>

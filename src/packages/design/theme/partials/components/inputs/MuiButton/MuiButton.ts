@@ -74,6 +74,7 @@ export const MuiButton: Components['MuiButton'] = {
   },
   styleOverrides: {
     root: ({ theme }: StylePropsType<ButtonProps>) => ({
+      textTransform: 'none',
       ...theme.typography.body1,
       padding: `${theme.spacing(1)} ${theme.spacing(3)}`,
       fontWeight: '600',

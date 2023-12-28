@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Hidden, useMediaQuery, useTheme } from '@mui/material';
+import { useRecoilState } from 'recoil';
 
 import { Box, Pagination, Tab, Tabs } from '@flyksoft/design';
+import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
 import {
   AppoinmentTabMobile,
@@ -38,6 +40,14 @@ function a11yProps(index: number) {
 }
 export const CustomerDetailsHistory = () => {
   const [value, setValue] = React.useState(0);
+  const [, setHeaderTitle] = useRecoilState(headerTitleAtom);
+  useEffect(() => {
+    setHeaderTitle({
+      title: 'Customer',
+      subTitle: '. Customer Details',
+      describe: '. History',
+    });
+  }, []);
 
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);

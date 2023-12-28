@@ -12,6 +12,7 @@ export const CustomerDetailsBox = () => {
     setHeaderTitle({
       title: 'Customer',
       subTitle: 'add customer',
+      describe: '',
     });
   }, []);
 

@@ -12,6 +12,7 @@ const AddCustomerScreen = () => {
     setHeaderTitle({
       title: 'Customer',
       subTitle: 'add customer',
+      describe: '',
     });
   }, []);
   return (

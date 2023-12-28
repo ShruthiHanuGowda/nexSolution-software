@@ -5,5 +5,6 @@ export const headerTitleAtom = atom({
   default: {
     title: '',
     subTitle: '',
+    describe: '',
   },
 });

@@ -30,6 +30,7 @@ export const TopHeaderMobile = () => {
     setHeaderTitle({
       title: HEADER_TITLE!,
       subTitle: '',
+      describe: '',
     });
     setOpenMenu(false);
   }, [location]);
@@ -114,6 +115,11 @@ export const TopHeaderMobile = () => {
             {headerTitle.subTitle && (
               <Caption sx={{ fontWeight: 400, mb: 0.25 }}>
                 {headerTitle.subTitle}
+              </Caption>
+            )}
+            {headerTitle.describe && (
+              <Caption sx={{ fontWeight: 400, mb: 0.25 }}>
+                {headerTitle.describe}
               </Caption>
             )}
           </Box>
