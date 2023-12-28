@@ -1,8 +1,10 @@
 import { FunctionComponent, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Button, ButtonBase, Hidden } from '@mui/material';
 
 import { Avatar, Body1, Body2, Box, H5 } from '@flyksoft/design';
 import { EditSvg, RefreshSvg } from '@flyksoft/icons/svg';
+import { ROUTES } from '@flyksoft/routes/router';
 
 import { CustomerDetailsProfileProps } from './CustomerDetailsProfile.type';
 
@@ -17,13 +19,8 @@ export const CustomerDetailsProfile: FunctionComponent<
       <Box
         sx={{
           py: { lg: 3, xs: 2 },
-          pr: { lg: 3, xs: 0 },
           height: { xs: customerDetailsHeight, lg: 'auto' },
           overflow: 'hidden',
-          borderRight: {
-            lg: `2px solid #E0E0E0`,
-            xs: 'none',
-          },
         }}
       >
         <Box
@@ -47,14 +44,16 @@ export const CustomerDetailsProfile: FunctionComponent<
             alt='Remy Sharp'
             src={props.src}
           />
-          <Button
-            sx={{ px: 1, color: (theme) => theme.palette.secondary.main }}
-            color='error'
-            variant='text'
-            startIcon={<RefreshSvg />}
-          >
-            History
-          </Button>
+          <Link to={ROUTES.CUSTOMER_DETAILS_HISTORY.main.href}>
+            <Button
+              sx={{ px: 1, color: (theme) => theme.palette.secondary.main }}
+              color='error'
+              variant='text'
+              startIcon={<RefreshSvg />}
+            >
+              History
+            </Button>
+          </Link>
         </Box>
 
         <H5
@@ -215,6 +214,12 @@ export const CustomerDetailsProfile: FunctionComponent<
       </Box>
       <Hidden lgUp>
         <ButtonBase
+          sx={{
+            color: (theme) => theme.palette.primary.main,
+            borderBottom: (theme) => `1px solid ${theme.palette.primary.main}`,
+            fontSize: '12px',
+            fontWeight: '700',
+          }}
           onClick={() =>
             setCustomerDetailsHeight((prev) => {
               if (prev === 300) return 'auto';
@@ -222,7 +227,7 @@ export const CustomerDetailsProfile: FunctionComponent<
             })
           }
         >
-          {customerDetailsHeight === 300 ? 'more' : 'less'}
+          {customerDetailsHeight === 300 ? 'More Details' : 'Less Details'}
         </ButtonBase>
       </Hidden>
     </>

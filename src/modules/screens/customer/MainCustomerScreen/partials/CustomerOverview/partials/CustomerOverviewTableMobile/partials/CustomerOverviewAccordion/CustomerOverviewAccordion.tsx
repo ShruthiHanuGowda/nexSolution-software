@@ -106,7 +106,7 @@ export const CustomerOverviewAccordion: FunctionComponent<
           </Box>
         </AccordionSummary>
         <AccordionDetails
-          onClick={() => navigate(ROUTES.CUSTOMER_Details.main.href)}
+          onClick={() => navigate(ROUTES.CUSTOMER_DETAILS.main.href)}
           sx={{
             backgroundColor: (theme) => theme.palette.grey[100],
             cursor: 'pointer',

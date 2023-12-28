@@ -104,8 +104,7 @@ export const TimeLineEntryForm = () => {
           display: 'grid',
           gap: { lg: 2, xs: 0.5 },
           borderRadius: (theme) => theme.spacing(1.3),
-          boxShadow: (theme) => theme.shadows[11],
-          border: (theme) => `1px solid ${theme.palette.grey[300]}`,
+          boxShadow: (theme) => theme.shadows[15],
         }}
       >
         <Select

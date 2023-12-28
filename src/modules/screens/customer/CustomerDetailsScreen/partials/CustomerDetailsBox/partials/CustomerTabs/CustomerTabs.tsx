@@ -1,8 +1,15 @@
 import React from 'react';
 
-import { Box, Tab, Tabs } from '@flyksoft/design';
+import { Box, Hidden, Tab, Tabs } from '@flyksoft/design';
 
-import { CreditGiftCards, TimeLineTab } from './partials';
+import { PackageTabMobile } from './partials/PackagesTab/partials';
+import {
+  CreditGiftCardsTab,
+  MembershipMobile,
+  MembershipTab,
+  PackagesTab,
+  TimeLineTab,
+} from './partials';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -39,7 +46,7 @@ export const CustomerTabs = () => {
     setValue(newValue);
   };
   return (
-    <Box sx={{ py: { lg: 3, xs: 2 } }}>
+    <Box sx={{ py: { lg: 3, xs: 2 }, borderLeft: '1px solid #E0E0E0', pl: 2 }}>
       <Box sx={{ width: '100%' }}>
         <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
           <Tabs
@@ -58,13 +65,23 @@ export const CustomerTabs = () => {
             <TimeLineTab />
           </CustomTabPanel>
           <CustomTabPanel value={value} index={1}>
-            <CreditGiftCards />
+            <CreditGiftCardsTab />
           </CustomTabPanel>
           <CustomTabPanel value={value} index={2}>
-            3
+            <Hidden mdDown>
+              <PackagesTab />
+            </Hidden>
+            <Hidden mdUp>
+              <PackageTabMobile />
+            </Hidden>
           </CustomTabPanel>
           <CustomTabPanel value={value} index={3}>
-            4
+            <Hidden mdDown>
+              <MembershipTab />
+            </Hidden>
+            <Hidden mdUp>
+              <MembershipMobile />
+            </Hidden>
           </CustomTabPanel>
         </Box>
       </Box>

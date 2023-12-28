@@ -17,11 +17,15 @@ export const TimeLineEntryBox = () => {
         display: 'grid',
         gap: { lg: 3, xs: 2 },
         borderRadius: (theme) => theme.spacing(1.3),
-        boxShadow: (theme) => theme.shadows[11],
-        border: (theme) => `1px solid ${theme.palette.grey[300]}`,
+        boxShadow: (theme) => theme.shadows[15],
       }}
     >
-      <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
+      <Body2
+        sx={{
+          color: (theme) => theme.palette.text.secondary,
+          fontSize: { lg: 14, xs: 10 },
+        }}
+      >
         14 November, 2023 . Note
       </Body2>
 
@@ -70,7 +74,13 @@ export const TimeLineEntryBox = () => {
         </PopupState>
       </Box>
 
-      <Box sx={{ display: 'flex', gap: 5, mb: 2 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          gap: { lg: 5, xs: 1 },
+          mb: 2,
+        }}
+      >
         <Box sx={{ position: 'relative' }}>
           <Box
             sx={{

@@ -9,7 +9,7 @@ export const MuiTabs: Components['MuiTabs'] = {
       return {
         '& .MuiTabs-flexContainer ': {
           borderBottom: `2px solid ${theme.palette.grey[300]}`,
-          justifyContent: 'space-between !important',
+          justifyContent: 'space-between',
           [theme.breakpoints.down('sm')]: {
             gap: '8px',
           },

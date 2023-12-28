@@ -17,6 +17,7 @@ import {
 import MainAppointmentScreen from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 import AddCustomerScreen from '@flyksoft/modules/screens/customer/AddCustomerScreen/AddCustomerScreen';
 import CustomerDetailsScreen from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/CustomerDetailsScreen';
+import { CustomerDetailsHistory } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials';
 import MainServicesScreen from '@flyksoft/modules/screens/services/MainServicesScreen/MainServicesScreen';
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
 import {
@@ -65,11 +66,19 @@ export const ROUTES = {
       title: 'Customer',
     },
   },
-  CUSTOMER_Details: {
+  CUSTOMER_DETAILS: {
     main: {
       icon: <CustomerSvg />,
       path: '/customer/details',
       href: accessRoutes('/customer/details'),
+      title: 'Customer/details',
+    },
+  },
+  CUSTOMER_DETAILS_HISTORY: {
+    main: {
+      icon: <CustomerSvg />,
+      path: '/customer/details/history',
+      href: accessRoutes('/customer/details/history'),
       title: 'Customer',
     },
   },
@@ -192,8 +201,13 @@ export const router = createBrowserRouter(
               element: <AddCustomerScreen />,
             },
             {
-              path: defineRoutes(ROUTES.CUSTOMER_Details.main.path) + '/',
+              path: defineRoutes(ROUTES.CUSTOMER_DETAILS.main.path) + '/',
               element: <CustomerDetailsScreen />,
+            },
+            {
+              path:
+                defineRoutes(ROUTES.CUSTOMER_DETAILS_HISTORY.main.path) + '/',
+              element: <CustomerDetailsHistory />,
             },
             {
               path: defineRoutes(ROUTES.CUSTOMER.main.path) + '/',

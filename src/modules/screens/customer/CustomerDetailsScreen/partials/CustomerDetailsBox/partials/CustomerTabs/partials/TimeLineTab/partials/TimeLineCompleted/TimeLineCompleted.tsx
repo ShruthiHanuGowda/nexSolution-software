@@ -11,14 +11,14 @@ export const TimeLineCompleted = () => {
         display: 'grid',
         gap: { lg: 2, xs: 2 },
         borderRadius: (theme) => theme.spacing(1.3),
-        boxShadow: (theme) => theme.shadows[11],
-        border: (theme) => `1px solid ${theme.palette.grey[300]}`,
+        boxShadow: (theme) => theme.shadows[15],
       }}
     >
       <Body2
         sx={{
           pb: { lg: 1, xs: 0 },
           color: (theme) => theme.palette.text.secondary,
+          fontSize: { lg: 14, xs: 10 },
         }}
       >
         14 November, 2023 . Sale#2 (Completed)

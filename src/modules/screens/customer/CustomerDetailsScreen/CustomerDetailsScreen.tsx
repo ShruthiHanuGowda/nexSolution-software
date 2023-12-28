@@ -14,11 +14,13 @@ const CustomerDetailsScreen = () => {
       subTitle: 'Customer Details',
     });
   }, []);
+
   return (
     <Box
       sx={{
         pl: { lg: 5, xs: 2 },
         pr: { lg: 3, xs: 2 },
+        pb: 4,
       }}
     >
       <CustomerDetailsBox />
