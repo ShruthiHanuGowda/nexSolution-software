@@ -12,7 +12,7 @@ export const CustomerDetailsAllMembeship = () => {
     setHeaderTitle({
       title: 'Customer',
       subTitle: 'Customer Details',
-      describe: '',
+      describe: '. See All Membership',
     });
   }, []);
 

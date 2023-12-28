@@ -1,12 +1,23 @@
+import { useRecoilState } from 'recoil';
+
 import { Avatar, Box, H5 } from '@flyksoft/design';
+import { languageAtom } from '@flyksoft/system/store';
 
 export const HeaderLanguage = () => {
+  const [language, setLanguage] = useRecoilState(languageAtom);
   return (
     <>
       <Box
+        onClick={() =>
+          setLanguage((prev) => {
+            if (prev === 'en') return 'ar';
+            return 'en';
+          })
+        }
         sx={{
           display: 'flex',
           gap: 3,
+          flexDirection: language === 'en' ? 'row' : 'row-reverse',
           alignItems: 'center',
           cursor: 'pointer',
           border: (theme) => `1px solid ${theme.palette.grey[300]}`,
@@ -18,8 +29,7 @@ export const HeaderLanguage = () => {
         }}
       >
         <Avatar sx={{ width: 35, height: 35 }} />
-
-        <H5 sx={{ fontWeight: '600' }}>EN</H5>
+        <H5 sx={{ fontWeight: '600' }}>{language === 'en' ? 'EN' : 'AR'}</H5>
       </Box>
     </>
   );
