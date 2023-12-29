@@ -1,16 +1,16 @@
 import { Box } from '@flyksoft/design';
 
+import { EmployeeManegment } from './partials';
+
 const MainEmployeesScreen = () => {
   return (
     <Box
       sx={{
-        display: 'flex',
-        p: 3,
-        pl: 5,
-        gap: 5,
+        pl: { lg: 5, xs: 2 },
+        pr: { lg: 3, xs: 2 },
       }}
     >
-      MainEmployeesScreen
+      <EmployeeManegment />
     </Box>
   );
 };

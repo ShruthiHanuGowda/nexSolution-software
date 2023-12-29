@@ -25,8 +25,6 @@ export const CustomerDetailsBox = () => {
         border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
         px: { lg: 4, xs: 3 },
         my: { lg: 1.5, xs: 0 },
-        display: 'flex',
-        flexDirection: 'column',
       }}
     >
       <Grid
@@ -48,7 +46,12 @@ export const CustomerDetailsBox = () => {
             point={70}
           />
         </Grid>
-        <Grid item lg={8} xs={12}>
+        <Grid
+          sx={{ borderLeft: { lg: '1px solid #E0E0E0', xs: 'none' } }}
+          item
+          lg={8}
+          xs={12}
+        >
           <CustomerTabs />
         </Grid>
       </Grid>

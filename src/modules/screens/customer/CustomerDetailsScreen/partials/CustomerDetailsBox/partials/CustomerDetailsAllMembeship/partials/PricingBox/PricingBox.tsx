@@ -50,7 +50,14 @@ export const PricingBox: FunctionComponent<PricingBoxProps> = (props) => {
         </Body1>
       </Box>
       <Box
-        sx={{ pt: 15, pl: 9, display: 'grid', gap: 2, alignItems: 'center' }}
+        sx={{
+          pt: 15,
+          pl: 9,
+          pb: 5,
+          display: 'grid',
+          gap: 2,
+          alignItems: 'center',
+        }}
       >
         {props.options.map((i) => (
           <Body1 fontWeight={600}>{i}</Body1>
@@ -79,7 +86,11 @@ export const PricingBox: FunctionComponent<PricingBoxProps> = (props) => {
           <Subtitle2 fontWeight={500}>Membership Fee</Subtitle2>
           <Subtitle2 fontWeight={600}>AED 90.00</Subtitle2>
         </Box>
-        <Button sx={{ mt: 8, mb: 3 }} size='large' variant='contained'>
+        <Button
+          sx={{ mt: 5, mb: 3, py: 1.7 }}
+          size='medium'
+          variant='contained'
+        >
           Choose Membership
         </Button>
       </Box>

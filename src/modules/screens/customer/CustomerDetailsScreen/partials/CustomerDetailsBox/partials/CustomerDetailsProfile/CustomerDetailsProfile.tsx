@@ -21,6 +21,7 @@ export const CustomerDetailsProfile: FunctionComponent<
           py: { lg: 3, xs: 2 },
           height: { xs: customerDetailsHeight, lg: 'auto' },
           overflow: 'hidden',
+          pr: { lg: 2, xs: 0 },
         }}
       >
         <Box

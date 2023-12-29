@@ -3,7 +3,7 @@ import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import { Body1, Body2, Box, ButtonBase } from '@flyksoft/design/components';
-import { MoreDotsSvg, NavigatePicSvg } from '@flyksoft/icons/svg';
+import { MoreDotsSvg, NavigatePicSvg, UploadSvg } from '@flyksoft/icons/svg';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
 export const TimeLineEntryBox = () => {
@@ -67,6 +67,10 @@ export const TimeLineEntryBox = () => {
                 <MenuItem sx={{ gap: 1, py: 1 }} onClick={popupState.close}>
                   <DeleteSvg />
                   <Body2>Delete</Body2>
+                </MenuItem>
+                <MenuItem sx={{ gap: 1, py: 1 }} onClick={popupState.close}>
+                  <UploadSvg />
+                  <Body2>print</Body2>
                 </MenuItem>
               </Menu>
             </>

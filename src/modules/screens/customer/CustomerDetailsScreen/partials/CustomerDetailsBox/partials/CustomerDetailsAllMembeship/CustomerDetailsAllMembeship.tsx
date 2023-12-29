@@ -25,8 +25,8 @@ export const CustomerDetailsAllMembeship = () => {
         pb: 2,
       }}
     >
-      <Grid container spacing={2}>
-        <Grid item lg={4} md={2}>
+      <Grid container spacing={2} sx={{ justifyContent: 'center' }}>
+        <Grid item lg={4} md={6}>
           <PricingBox
             color='bronze'
             points={10}
@@ -37,7 +37,7 @@ export const CustomerDetailsAllMembeship = () => {
             off={10}
           />
         </Grid>
-        <Grid item lg={4} md={2}>
+        <Grid item lg={4} md={6}>
           <PricingBox
             color='silver'
             points={10}
@@ -48,7 +48,7 @@ export const CustomerDetailsAllMembeship = () => {
             off={10}
           />
         </Grid>
-        <Grid item lg={4} md={2}>
+        <Grid item lg={4} md={6}>
           <PricingBox
             color='gold'
             points={10}

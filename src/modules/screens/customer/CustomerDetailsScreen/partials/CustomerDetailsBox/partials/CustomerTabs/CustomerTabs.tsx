@@ -46,7 +46,11 @@ export const CustomerTabs = () => {
     setValue(newValue);
   };
   return (
-    <Box sx={{ py: { lg: 3, xs: 2 }, borderLeft: '1px solid #E0E0E0', pl: 2 }}>
+    <Box
+      sx={{
+        py: { lg: 3, xs: 2 },
+      }}
+    >
       <Box sx={{ width: '100%' }}>
         <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
           <Tabs

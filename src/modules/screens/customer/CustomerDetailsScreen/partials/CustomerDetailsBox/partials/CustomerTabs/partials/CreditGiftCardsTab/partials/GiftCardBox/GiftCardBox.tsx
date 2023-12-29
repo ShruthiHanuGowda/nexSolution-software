@@ -1,4 +1,11 @@
-import { Body1, Body2, Box, Subtitle2 } from '@flyksoft/design/components';
+import {
+  Body1,
+  Body2,
+  Box,
+  ButtonBase,
+  Subtitle2,
+} from '@flyksoft/design/components';
+import { EditSvg } from '@flyksoft/icons/svg';
 
 export const GiftCardBox = () => {
   return (
@@ -17,15 +24,20 @@ export const GiftCardBox = () => {
           boxShadow: (theme) => theme.shadows[15],
         }}
       >
-        <Body1
-          sx={{
-            color: (theme) => theme.palette.text.primary,
-            fontWeight: 600,
-            fontSize: { lg: 16, xs: 12 },
-          }}
-        >
-          Visa ending in 7032
-        </Body1>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+          <Body1
+            sx={{
+              color: (theme) => theme.palette.text.primary,
+              fontWeight: 600,
+              fontSize: { lg: 16, xs: 12 },
+            }}
+          >
+            Visa ending in 7032
+          </Body1>
+          <ButtonBase>
+            <EditSvg />
+          </ButtonBase>
+        </Box>
 
         <Box sx={{ display: 'flex', gap: { lg: 9, xs: 6.5 } }}>
           <Box sx={{ display: 'grid', gap: { lg: 2, xs: 1 } }}>

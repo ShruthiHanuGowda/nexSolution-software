@@ -97,6 +97,7 @@ export const MuiButton: Components['MuiButton'] = {
       },
       style: ({ theme }: StylePropsType<ButtonProps>) => ({
         color: `${theme.palette.common.white} !important`,
+        fontWeight: 500,
       }),
     },
     {

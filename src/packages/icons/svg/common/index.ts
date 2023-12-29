@@ -1,4 +1,5 @@
 export * from './AddSvg';
+export * from './AddSvg';
 export * from './AngelDown';
 export * from './AppointmentSvg';
 export * from './ArrowLeft';
@@ -23,6 +24,7 @@ export * from './MessageSvg';
 export * from './MoreDotsSvg';
 export * from './NavigatePicSvg';
 export * from './NotificationSvg';
+export * from './PasswordSvg';
 export * from './PhoneSvg';
 export * from './RefreshSvg';
 export * from './ReportsSvg';
