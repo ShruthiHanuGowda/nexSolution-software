@@ -45,8 +45,13 @@ export const EmployeeDetailsSection = () => {
       >
         <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
           <Subtitle1>Details</Subtitle1>
-          <Button>
-            <EditSvg />
+          <Button
+            sx={{
+              borderColor: (theme) => theme.palette.grey[300] + '!important',
+              boxShadow: '0px 2px 10px 0px #E0E0E066',
+            }}
+            startIcon={<EditSvg />}
+          >
             Edit
           </Button>
         </Box>

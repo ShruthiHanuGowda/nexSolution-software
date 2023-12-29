@@ -1,10 +1,17 @@
 import { FunctionComponent } from 'react';
-import { Avatar, ButtonBase, Divider } from '@mui/material';
+import { Avatar, ButtonBase, Divider, Hidden } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
-import { Body1, Box, Subtitle1, Subtitle3 } from '@flyksoft/design';
+import {
+  Body1,
+  Body2,
+  Box,
+  Caption,
+  Subtitle1,
+  Subtitle3,
+} from '@flyksoft/design';
 import { MoreDotsSvg, PasswordSvg } from '@flyksoft/icons/svg';
 import { ArchiveSvg } from '@flyksoft/icons/svg/common/ArchiveSvg';
 
@@ -14,14 +21,14 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   props
 ) => {
   return (
-    <Box sx={{ pr: 7, pl: 9 }}>
+    <Box sx={{ width: '100%', pr: { lg: 7, xs: 2 }, pl: { lg: 9, xs: 2 } }}>
       <Box
         sx={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           pb: 4,
-          pt: 3,
+          pt: { lg: 3, xs: 2 },
         }}
       >
         <Box
@@ -29,14 +36,25 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-            gap: 4,
+            gap: { lg: 4, xs: 1 },
           }}
         >
-          <Avatar src={props.src} sx={{ width: 128, height: 128 }} />
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-            <Subtitle1>{props.name}</Subtitle1>
-            <Body1 sx={{ fontWeight: 600 }}>{props.time}</Body1>
-          </Box>
+          <Avatar
+            src={props.src}
+            sx={{ width: { lg: 128, xs: 50 }, height: { lg: 128, xs: 50 } }}
+          />
+          <Hidden lgDown>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+              <Subtitle1>{props.name}</Subtitle1>
+              <Body1 sx={{ fontWeight: 600 }}>{props.time}</Body1>
+            </Box>
+          </Hidden>
+          <Hidden lgUp>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+              <Body2 sx={{ fontWeight: 600 }}>{props.name}</Body2>
+              <Caption>{props.time}</Caption>
+            </Box>
+          </Hidden>
         </Box>
         <ButtonBase onClick={(event) => event.stopPropagation()}>
           <PopupState variant='popover' popupId='demo-popup-menu'>
