@@ -16,11 +16,12 @@ export const TopHeader = () => {
   )?.main.title;
 
   useEffect(() => {
-    setHeaderTitle({
-      title: HEADER_TITLE!,
-      subTitle: '',
-      describe: '',
-    });
+    HEADER_TITLE &&
+      setHeaderTitle({
+        title: HEADER_TITLE!,
+        subTitle: '',
+        describe: '',
+      });
   }, [location]);
 
   return (

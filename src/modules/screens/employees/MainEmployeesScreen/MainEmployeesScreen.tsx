@@ -1,8 +1,21 @@
+import { useEffect } from 'react';
+import { Outlet } from 'react-router-dom';
+import { useRecoilState } from 'recoil';
+
 import { Box } from '@flyksoft/design';
+import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
 import { EmployeeManegment } from './partials';
 
 const MainEmployeesScreen = () => {
+  const [, setHeaderTitle] = useRecoilState(headerTitleAtom);
+  useEffect(() => {
+    setHeaderTitle({
+      title: 'Employees',
+      subTitle: ' ',
+      describe: '',
+    });
+  }, []);
   return (
     <Box
       sx={{
@@ -10,7 +23,7 @@ const MainEmployeesScreen = () => {
         pr: { lg: 3, xs: 2 },
       }}
     >
-      <EmployeeManegment />
+      <EmployeeManegment outlet={<Outlet />} />
     </Box>
   );
 };

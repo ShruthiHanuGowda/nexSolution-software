@@ -21,6 +21,8 @@ import {
   CustomerDetailsAllMembeship,
   CustomerDetailsHistory,
 } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials';
+import { EmployeeInfo } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials';
+import { AddEmployee } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/AddEmployee';
 import MainServicesScreen from '@flyksoft/modules/screens/services/MainServicesScreen/MainServicesScreen';
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
 import {
@@ -115,6 +117,22 @@ export const ROUTES = {
       path: '/employees',
       href: accessRoutes('/employees'),
       title: 'Employees',
+    },
+  },
+  EMPLOYEES_ADD: {
+    main: {
+      icon: <EmployeesSvg />,
+      path: '/employees/add',
+      href: accessRoutes('/employees/add'),
+      title: 'Add Employees',
+    },
+  },
+  EMPLOYEES_INFO: {
+    main: {
+      icon: <EmployeesSvg />,
+      path: '/employees/info/:id',
+      href: accessRoutes('/employees/info'),
+      title: 'Employee INFO',
     },
   },
   REPORTS: {
@@ -233,6 +251,16 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.EMPLOYEES.main.path) + '/',
               element: <MainEmployeesScreen />,
+              children: [
+                {
+                  path: defineRoutes(ROUTES.EMPLOYEES_ADD.main.path),
+                  element: <AddEmployee />,
+                },
+                {
+                  path: defineRoutes(ROUTES.EMPLOYEES_INFO.main.path),
+                  element: <EmployeeInfo />,
+                },
+              ],
             },
             {
               path: defineRoutes(ROUTES.MARKETING.main.path) + '/',

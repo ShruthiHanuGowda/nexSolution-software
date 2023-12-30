@@ -1,0 +1,135 @@
+import React, { useEffect } from 'react';
+import { useRecoilState } from 'recoil';
+import { NumberParam, useQueryParam } from 'use-query-params';
+
+import { Box, Grid, Hidden, Tab, Tabs } from '@flyksoft/design';
+import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
+
+import { EmployeeHeader } from '..';
+
+import { EmployeePermissions } from './partials/EmployeePermissions';
+import {
+  EmployeeInfoDetails,
+  EmployeeInfoMenu,
+  EmployeeLocation,
+  EmployeeMobileDetails,
+  EmployeeNotification,
+} from './partials';
+
+interface TabPanelProps {
+  children?: React.ReactNode;
+  index: number;
+  value: number;
+}
+function CustomTabPanel(props: TabPanelProps) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role='tabpanel'
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}
+    >
+      {value === index && <>{children}</>}
+    </div>
+  );
+}
+
+function a11yProps(index: number) {
+  return {
+    id: `simple-tab-${index}`,
+    'aria-controls': `simple-tabpanel-${index}`,
+  };
+}
+
+export const EmployeeInfo = () => {
+  const [, setHeaderTitle] = useRecoilState(headerTitleAtom);
+  useEffect(() => {
+    setHeaderTitle({
+      title: 'Employees',
+      subTitle: ' ',
+      describe: '',
+    });
+  }, []);
+
+  const [value, setValue] = React.useState(0);
+  const [infoBox] = useQueryParam('info-box', NumberParam);
+  const infoBoxes = [
+    <EmployeeInfoDetails />,
+    <EmployeeLocation />,
+    <EmployeeNotification />,
+    <EmployeePermissions />,
+  ];
+  const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+  return (
+    <Box
+      sx={{
+        borderLeft: (theme) => `2px solid ${theme.palette.grey[300]}`,
+      }}
+    >
+      <Grid container>
+        <Grid item xs={12}>
+          <EmployeeHeader name='Guy Webb' time='Employee since November 05' />
+        </Grid>
+        <Grid item xs={12}>
+          <Hidden lgDown>
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                py: 3,
+                pl: 9,
+                pr: 5.5,
+              }}
+            >
+              <Box sx={{ display: 'flex', pt: 4.5, gap: 4 }}>
+                <EmployeeInfoMenu />
+                <Box sx={{ flex: 1 }}>{infoBoxes[infoBox ?? 0]}</Box>
+              </Box>
+            </Box>
+          </Hidden>
+          <Hidden lgUp>
+            <Tabs
+              sx={{
+                px: 2.2,
+                '& button': {
+                  fontSize: 14,
+                  mr: 2,
+                  color: (theme) => theme.palette.text.secondary,
+                },
+                '& .Mui-selected': {
+                  color: (theme) => theme.palette.primary.main,
+                },
+                '& .Mui-disabled': {
+                  display: 'none',
+                },
+                '& .MuiTabs-flexContainer': {
+                  width: 'max-content',
+                },
+              }}
+              value={value}
+              onChange={handleChange}
+              variant='scrollable'
+              aria-label='basic tabs example'
+            >
+              <Tab label='Details' {...a11yProps(0)} />
+              <Tab label='Location' {...a11yProps(1)} />
+              <Tab label='Notifications' {...a11yProps(2)} />
+              <Tab label='Permissions' {...a11yProps(3)} />
+              <Tab label='Services' {...a11yProps(4)} />
+              <Tab label='Work Hours' {...a11yProps(5)} />
+              <Tab label='Compensation' {...a11yProps(6)} />
+            </Tabs>
+            <CustomTabPanel value={value} index={0}>
+              <EmployeeMobileDetails />
+            </CustomTabPanel>
+          </Hidden>
+        </Grid>
+      </Grid>
+    </Box>
+  );
+};

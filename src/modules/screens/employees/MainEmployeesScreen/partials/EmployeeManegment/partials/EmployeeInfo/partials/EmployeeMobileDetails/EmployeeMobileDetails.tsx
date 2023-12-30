@@ -1,0 +1,65 @@
+import { Body2, Box, Button, List } from '@flyksoft/design';
+import { EditSvg } from '@flyksoft/icons/svg';
+
+import { EmployeeInfoUserDetails } from '../EmployeeInfoDetails/partials';
+
+export const EmployeeMobileDetails = () => {
+  return (
+    <Box
+      sx={{
+        backgroundColor: (theme) => theme.palette.background.paper,
+        borderRadius: (theme) => theme.spacing(3),
+        m: 2,
+        p: 2,
+        pb: 0,
+        flex: 1,
+      }}
+    >
+      <Box
+        sx={{
+          display: 'flex',
+          borderBottom: (theme) => `1px solid ${theme.palette.grey[400]}`,
+          justifyContent: 'space-between',
+          pb: 1,
+          alignItems: 'center',
+        }}
+      >
+        <Body2 fontWeight={600}>Details</Body2>
+        <Button
+          size='small'
+          sx={{
+            fontSize: 10,
+            px: 1.5,
+            py: 0.3,
+            color: (theme) => theme.palette.primary.darker + '!important',
+            borderColor: (theme) => theme.palette.grey[300] + '!important',
+            boxShadow: '0px 2px 10px 0px #E0E0E066',
+          }}
+          startIcon={<EditSvg fontSize='small' />}
+          variant='outlined'
+        >
+          Edit
+        </Button>
+      </Box>
+      <List
+        sx={{
+          '& li': {
+            pb: 4,
+            pt: 0,
+          },
+          '& p': {
+            color: (theme) => theme.palette.text.secondary,
+          },
+        }}
+      >
+        <EmployeeInfoUserDetails title='email' desc='guy4747@gmail.com' />
+        <EmployeeInfoUserDetails title='User Type' desc='Normal' />
+        <EmployeeInfoUserDetails title='Is service provider' desc='Yes' />
+        <EmployeeInfoUserDetails
+          title='Online booking direct link'
+          desc='http://booking.Flyksoft.com/123456?Staffid=1'
+        />
+      </List>
+    </Box>
+  );
+};

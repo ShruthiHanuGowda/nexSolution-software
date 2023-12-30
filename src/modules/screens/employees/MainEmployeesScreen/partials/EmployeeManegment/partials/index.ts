@@ -1,3 +1,3 @@
-export * from './EmployeeDetails';
 export * from './EmployeeHeader';
-export * from './EmployeeManegmentSideBar';
+export * from './EmployeeInfo';
+export * from './EmployeeList';
