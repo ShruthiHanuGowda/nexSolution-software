@@ -33,6 +33,7 @@ export const EmployeeList = () => {
         <EmployeeListItem name='Jenny Cooper' />
         <EmployeeListItem name='Guy Webb' />
         <EmployeeListItem name='Jessica Wilson' />
+        <EmployeeListItem name='Jenny Cooper' />
       </Box>
 
       <Button

@@ -20,10 +20,11 @@ export const AddEmployee = () => {
         borderRadius: (theme) => theme.spacing(3),
         border: (theme) => `1px solid ${theme.palette.grey[300]}`,
         boxShadow: (theme) => theme.shadows[17],
-        my: 4.5,
-        mx: 10,
-        py: 4,
-        px: 7,
+
+        mx: { lg: 10, xs: 2 },
+        my: { lg: 4.5, xs: 2 },
+        py: { lg: 4, xs: 2 },
+        px: { lg: 7, xs: 3 },
       }}
     >
       <Subtitle2>New Employee</Subtitle2>

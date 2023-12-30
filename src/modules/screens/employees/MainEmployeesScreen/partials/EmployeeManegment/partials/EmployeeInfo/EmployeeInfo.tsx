@@ -14,6 +14,7 @@ import {
   EmployeeLocation,
   EmployeeMobileDetails,
   EmployeeNotification,
+  EmployeeServices,
 } from './partials';
 
 interface TabPanelProps {
@@ -61,6 +62,7 @@ export const EmployeeInfo = () => {
     <EmployeeLocation />,
     <EmployeeNotification />,
     <EmployeePermissions />,
+    <EmployeeServices />,
   ];
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
