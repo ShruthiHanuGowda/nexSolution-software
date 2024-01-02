@@ -24,6 +24,7 @@ export {
   ListItemIcon,
   ListItemText,
   MenuItem,
+  Modal,
   Pagination,
   Paper,
   SvgIcon,

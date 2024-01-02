@@ -64,6 +64,7 @@ export const HairTreatmentServices = () => {
                 m: 1,
                 minWidth: 120,
                 '& .MuiInputBase-root': {
+                  border: '2px solid transparent',
                   '&:hover': {
                     border: '2px solid transparent',
                   },
@@ -95,6 +96,7 @@ export const HairTreatmentServices = () => {
                 m: 1,
                 minWidth: 120,
                 '& .MuiInputBase-root': {
+                  border: '2px solid transparent',
                   '&:hover': {
                     border: '2px solid transparent',
                   },
@@ -155,6 +157,7 @@ export const HairTreatmentServices = () => {
                 m: 1,
                 minWidth: 120,
                 '& .MuiInputBase-root': {
+                  border: '2px solid transparent',
                   '&:hover': {
                     border: '2px solid transparent',
                   },
@@ -186,6 +189,7 @@ export const HairTreatmentServices = () => {
                 m: 1,
                 minWidth: 120,
                 '& .MuiInputBase-root': {
+                  border: '2px solid transparent',
                   '&:hover': {
                     border: '2px solid transparent',
                   },
@@ -246,6 +250,7 @@ export const HairTreatmentServices = () => {
                 m: 1,
                 minWidth: 120,
                 '& .MuiInputBase-root': {
+                  border: '2px solid transparent',
                   '&:hover': {
                     border: '2px solid transparent',
                   },
@@ -277,6 +282,7 @@ export const HairTreatmentServices = () => {
                 m: 1,
                 minWidth: 120,
                 '& .MuiInputBase-root': {
+                  border: '2px solid transparent',
                   '&:hover': {
                     border: '2px solid transparent',
                   },

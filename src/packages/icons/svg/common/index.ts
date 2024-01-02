@@ -24,6 +24,8 @@ export * from './MessageSvg';
 export * from './MoreDotsSvg';
 export * from './NavigatePicSvg';
 export * from './NotificationSvg';
+export * from './OutlineAddSvg';
+export * from './OutlineWarningSvg';
 export * from './PasswordSvg';
 export * from './PhoneSvg';
 export * from './RefreshSvg';

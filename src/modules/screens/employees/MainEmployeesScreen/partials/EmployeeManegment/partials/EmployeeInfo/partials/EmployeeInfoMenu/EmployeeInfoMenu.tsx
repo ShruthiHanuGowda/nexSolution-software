@@ -5,7 +5,7 @@ import { Box, List } from '@flyksoft/design/components';
 import { EmployeeInfoMenuList } from './partials';
 
 export const EmployeeInfoMenu = () => {
-  const [, setInfoBox] = useQueryParam('info-box', NumberParam);
+  const [infoBox, setInfoBox] = useQueryParam('info-box', NumberParam);
 
   return (
     <Box>
@@ -21,23 +21,39 @@ export const EmployeeInfoMenu = () => {
           },
         }}
       >
-        <EmployeeInfoMenuList onClick={() => setInfoBox(0)} title='Details' />
-        <EmployeeInfoMenuList onClick={() => setInfoBox(1)} title='Location' />
+        <EmployeeInfoMenuList
+          isActive={infoBox === 0}
+          onClick={() => setInfoBox(0)}
+          title='Details'
+        />
+        <EmployeeInfoMenuList
+          isActive={infoBox === 1}
+          onClick={() => setInfoBox(1)}
+          title='Location'
+        />
         <EmployeeInfoMenuList
           onClick={() => setInfoBox(2)}
+          isActive={infoBox === 2}
           title='Notifications'
         />
         <EmployeeInfoMenuList
           onClick={() => setInfoBox(3)}
+          isActive={infoBox === 3}
           title='Permissions'
         />
-        <EmployeeInfoMenuList onClick={() => setInfoBox(4)} title='Services' />
+        <EmployeeInfoMenuList
+          isActive={infoBox === 4}
+          onClick={() => setInfoBox(4)}
+          title='Services'
+        />
         <EmployeeInfoMenuList
           onClick={() => setInfoBox(5)}
+          isActive={infoBox === 5}
           title='Work Hours'
         />
         <EmployeeInfoMenuList
           onClick={() => setInfoBox(6)}
+          isActive={infoBox === 6}
           title='Compensation'
         />
       </List>

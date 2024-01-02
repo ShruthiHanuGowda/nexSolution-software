@@ -10,7 +10,17 @@ export const EmployeeInfoMenuList: FunctionComponent<
   return (
     <ListItem onClick={props.onClick}>
       <ButtonBase>
-        <Body1>{props.title}</Body1>
+        <Body1
+          sx={{
+            color: (theme) =>
+              props.isActive
+                ? theme.palette.text.primary + '!important'
+                : 'initial',
+            fontWeight: props.isActive ? 600 + '!important' : 'initial',
+          }}
+        >
+          {props.title}
+        </Body1>
       </ButtonBase>
     </ListItem>
   );

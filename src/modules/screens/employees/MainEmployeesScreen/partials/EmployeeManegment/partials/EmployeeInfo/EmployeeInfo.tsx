@@ -9,12 +9,14 @@ import { EmployeeHeader } from '..';
 
 import { EmployeePermissions } from './partials/EmployeePermissions';
 import {
+  EmployeeCompensation,
   EmployeeInfoDetails,
   EmployeeInfoMenu,
   EmployeeLocation,
   EmployeeMobileDetails,
   EmployeeNotification,
   EmployeeServices,
+  EmployeeWorkHours,
 } from './partials';
 
 interface TabPanelProps {
@@ -63,6 +65,8 @@ export const EmployeeInfo = () => {
     <EmployeeNotification />,
     <EmployeePermissions />,
     <EmployeeServices />,
+    <EmployeeWorkHours />,
+    <EmployeeCompensation />,
   ];
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
