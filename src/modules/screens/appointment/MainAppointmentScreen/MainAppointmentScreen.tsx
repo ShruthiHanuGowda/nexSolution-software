@@ -1,16 +1,20 @@
 import { Box } from '@flyksoft/design';
 
+import { HeaderAppointment } from './partials';
+
 const MainAppointmentScreen = () => {
   return (
     <Box
       sx={{
-        display: 'flex',
-        p: 3,
-        pl: 5,
-        gap: 5,
+        ml: 5,
+        mr: 3,
+        boxShadow: (theme) => theme.shadows[9],
+        backgroundColor: (theme) => theme.palette.grey[100],
+        borderRadius: (theme) => theme.spacing(3.5),
+        border: (theme) => `1px solid ${theme.palette.grey[300]}`,
       }}
     >
-      MainAppointmentScreen
+      <HeaderAppointment />
     </Box>
   );
 };
