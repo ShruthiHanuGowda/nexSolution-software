@@ -56,12 +56,20 @@ export const MuiTextField: Components['MuiTextField'] = {
       style: ({ theme }: StylePropsType<InputTextProps>) => ({
         ...theme.typography.body2,
         input: {
-          padding: `${theme.spacing(1)} ${theme.spacing(3)}!important `,
+          padding: `${theme.spacing(1)} ${theme.spacing(1.5)}!important `,
         },
         label: {
           marginBottom: '8px',
           color: theme.palette.text.primary,
           fontSize: '14px',
+        },
+        '& ::placeHolder': {
+          fontSize: '16px',
+          fontWeight: 600,
+          color: theme.palette.text.secondery,
+          [theme.breakpoints.down('md')]: {
+            fontSize: '12px',
+          },
         },
       }),
     },
