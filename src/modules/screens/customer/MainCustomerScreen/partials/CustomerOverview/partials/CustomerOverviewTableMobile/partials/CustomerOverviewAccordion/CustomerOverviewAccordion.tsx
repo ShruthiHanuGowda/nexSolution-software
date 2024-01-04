@@ -86,7 +86,9 @@ export const CustomerOverviewAccordion: FunctionComponent<
                     >
                       <MenuItem
                         sx={{ gap: 1, py: 1 }}
-                        onClick={popupState.close}
+                        onClick={() => {
+                          navigate(ROUTES.EDIT_CUSTOMER.main.href + '/ids');
+                        }}
                       >
                         <EditFillSvg />
                         <Subtitle3>Edit</Subtitle3>

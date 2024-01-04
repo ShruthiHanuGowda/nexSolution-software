@@ -87,7 +87,7 @@ export const EmployeeInfo = () => {
               sx={{
                 display: 'flex',
                 flexDirection: 'column',
-                py: 3,
+                pb: 3,
                 pl: 9,
                 pr: 5.5,
               }}

@@ -82,7 +82,7 @@ export const CalenderAppointmentOneDay = (
                 minWidth: '100%',
                 display: 'flex',
                 alignItems: 'flex-start',
-                borderBottom: (theme) => `1px solid ${theme.palette.grey[400]}`,
+                borderBottom: (theme) => `1px solid ${theme.palette.grey[300]}`,
               }}
             >
               <Body1
@@ -92,7 +92,7 @@ export const CalenderAppointmentOneDay = (
                   maxWidth: 70,
                   pl: 1,
                   borderRight: (theme) =>
-                    `1px solid ${theme.palette.grey[400]}`,
+                    `1px solid ${theme.palette.grey[300]}`,
                   height: '100%',
                 }}
               >
@@ -128,7 +128,7 @@ export const CalenderAppointmentOneDay = (
                     display: 'grid',
                     gridTemplateRows: 'repeat(4, 24px)',
                     borderRight: (theme) =>
-                      `1px solid ${theme.palette.grey[400]}`,
+                      `1px solid ${theme.palette.grey[300]}`,
                     width: '100%',
                     '& div:nth-last-child(1)': {
                       borderBottom: 'none',
@@ -139,7 +139,7 @@ export const CalenderAppointmentOneDay = (
                     <Box
                       sx={{
                         borderBottom: (theme) =>
-                          `1px solid ${theme.palette.grey[400]}`,
+                          `1px solid ${theme.palette.grey[300]}`,
                         width: '100%',
                       }}
                       key={i}

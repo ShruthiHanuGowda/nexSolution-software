@@ -79,6 +79,9 @@ export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
           <Button
             sx={{
               color: (theme) => theme.palette.primary.main + 'important',
+              boxShadow: (theme) => theme.shadows[11] + 'important',
+              borderRadius: '15px !important',
+              borderColor: '#E0E0E0 !important',
               backgroundColor: (theme) =>
                 theme.palette.common.white + 'important',
             }}

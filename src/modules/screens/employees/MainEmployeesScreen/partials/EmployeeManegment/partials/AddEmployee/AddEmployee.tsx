@@ -16,7 +16,7 @@ export const AddEmployee = () => {
   return (
     <Box
       sx={{
-        backgroundColor: (theme) => theme.palette.background.paper,
+        backgroundColor: (theme) => theme.palette.background.default,
         borderRadius: (theme) => theme.spacing(3),
         border: (theme) => `1px solid ${theme.palette.grey[300]}`,
         boxShadow: (theme) => theme.shadows[17],

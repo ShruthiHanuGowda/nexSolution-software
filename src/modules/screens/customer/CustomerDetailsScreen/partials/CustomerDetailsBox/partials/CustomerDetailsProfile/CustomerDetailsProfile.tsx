@@ -21,7 +21,7 @@ export const CustomerDetailsProfile: FunctionComponent<
           py: { lg: 3, xs: 2 },
           height: { xs: customerDetailsHeight, lg: 'auto' },
           overflow: 'hidden',
-          pr: { lg: 2, xs: 0 },
+          pr: { lg: 3, xs: 0 },
         }}
       >
         <Box
@@ -31,23 +31,44 @@ export const CustomerDetailsProfile: FunctionComponent<
             justifyContent: 'space-between',
           }}
         >
-          <Avatar
-            sx={{
-              width: {
-                lg: '136px',
-                xs: '84px',
-              },
-              height: {
-                lg: '136px',
-                xs: '84px',
-              },
-            }}
-            alt='Remy Sharp'
-            src={props.src}
-          />
+          <Box sx={{ position: 'relative' }}>
+            <Avatar
+              sx={{
+                width: {
+                  lg: '136px',
+                  xs: '84px',
+                },
+                height: {
+                  lg: '136px',
+                  xs: '84px',
+                },
+              }}
+              alt='Remy Sharp'
+              src={props.src}
+            />
+            <ButtonBase
+              sx={{
+                border: (theme) => `1px solid ${theme.palette.grey[300]}`,
+                backgroundColor: (theme) => theme.palette.grey[100],
+                boxShadow: (theme) => theme.shadows[19],
+                borderRadius: '50%',
+                p: 0.8,
+                position: 'absolute',
+                bottom: 4,
+                right: -4,
+              }}
+            >
+              <EditSvg />
+            </ButtonBase>
+          </Box>
+
           <Link to={ROUTES.CUSTOMER_DETAILS_HISTORY.main.href}>
             <Button
-              sx={{ px: 1, color: (theme) => theme.palette.secondary.main }}
+              sx={{
+                px: 1,
+                fontWeight: 700,
+                color: (theme) => theme.palette.secondary.main,
+              }}
               color='error'
               variant='text'
               startIcon={<RefreshSvg />}

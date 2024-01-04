@@ -5,6 +5,7 @@ import { Box, Hidden, Tab, Tabs } from '@flyksoft/design';
 import { PackageTabMobile } from './partials/PackagesTab/partials';
 import {
   CreditGiftCardsTab,
+  FormTab,
   MembershipMobile,
   MembershipTab,
   PackagesTab,
@@ -62,6 +63,7 @@ export const CustomerTabs = () => {
             <Tab label='Credit/Gift Cards' {...a11yProps(1)} />
             <Tab label='Packages' {...a11yProps(2)} />
             <Tab label='Membership' {...a11yProps(3)} />
+            <Tab label='form' {...a11yProps(4)} />
           </Tabs>
         </Box>
         <Box>
@@ -86,6 +88,9 @@ export const CustomerTabs = () => {
             <Hidden mdUp>
               <MembershipMobile />
             </Hidden>
+          </CustomTabPanel>
+          <CustomTabPanel value={value} index={4}>
+            <FormTab />
           </CustomTabPanel>
         </Box>
       </Box>

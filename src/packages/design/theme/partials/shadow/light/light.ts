@@ -21,7 +21,7 @@ export const lightShadow: ThemeOptions['shadows'] = [
   '0px 2px 10px 0px rgba(224, 224, 224, 0.25)',
   '0px 2px 10px 0px rgba(224, 224, 224, 0.45)',
   '-2px 1px 10px 0px rgba(224, 224, 224, 0.35)',
-  'none',
+  '0px 2px 10px rgba(224, 224, 224, 0.25)',
   'none',
   'none',
   'none',

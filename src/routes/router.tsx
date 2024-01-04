@@ -71,6 +71,14 @@ export const ROUTES = {
       title: 'Customer',
     },
   },
+  EDIT_CUSTOMER: {
+    main: {
+      icon: <CustomerSvg />,
+      path: '/customer/edit/:id',
+      href: accessRoutes('/customer/edit'),
+      title: 'Customer',
+    },
+  },
   CUSTOMER_DETAILS: {
     main: {
       icon: <CustomerSvg />,
@@ -227,6 +235,10 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(ROUTES.ADD_CUSTOMER.main.path) + '/',
+              element: <AddCustomerScreen />,
+            },
+            {
+              path: defineRoutes(ROUTES.EDIT_CUSTOMER.main.path) + '/',
               element: <AddCustomerScreen />,
             },
             {

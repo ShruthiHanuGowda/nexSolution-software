@@ -129,7 +129,9 @@ export const CustomerOverviewTable = () => {
                       >
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
-                          onClick={popupState.close}
+                          onClick={() => {
+                            navigate(ROUTES.EDIT_CUSTOMER.main.href + '/ids');
+                          }}
                         >
                           <EditFillSvg />
                           <Body2>Edit</Body2>
