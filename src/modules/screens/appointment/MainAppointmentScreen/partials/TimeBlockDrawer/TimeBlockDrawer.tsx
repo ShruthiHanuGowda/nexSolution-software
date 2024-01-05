@@ -17,6 +17,7 @@ type TimeBlockDrawerProps = {
   setTimeBox: Dispatch<SetStateAction<TimeBoxType>>;
   timeBox: TimeBoxType;
   reason?: string;
+  onCreate: () => void;
 };
 export const TimeBlockDrawer = (props: TimeBlockDrawerProps) => {
   return (
@@ -84,8 +85,9 @@ export const TimeBlockDrawer = (props: TimeBlockDrawerProps) => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
+          onClick={props.onCreate}
         >
-          Done
+          Create
         </Button>
       </Box>
     </Box>

@@ -5,6 +5,7 @@ import { Box } from '@flyksoft/design';
 import {
   CalenderAppointmentOneDay,
   HeaderAppointment,
+  ShowTimeBlockDrawer,
   TimeBlockDrawer,
 } from './partials';
 
@@ -16,6 +17,7 @@ export type TimeBoxType = {
 
 const MainAppointmentScreen = () => {
   const [timeBox, setTimeBox] = useState<TimeBoxType>(null);
+  const [timeBlockBox, setTimeBlockBox] = useState<boolean>(false);
 
   return (
     <>
@@ -35,7 +37,20 @@ const MainAppointmentScreen = () => {
         <HeaderAppointment />
         <CalenderAppointmentOneDay timeBox={timeBox} setTimeBox={setTimeBox} />
       </Box>
-      {timeBox && <TimeBlockDrawer timeBox={timeBox} setTimeBox={setTimeBox} />}
+      {timeBox && (
+        <TimeBlockDrawer
+          onCreate={() => {
+            setTimeBox(null);
+            setTimeBlockBox(true);
+          }}
+          timeBox={timeBox}
+          setTimeBox={setTimeBox}
+        />
+      )}
+
+      {timeBlockBox && (
+        <ShowTimeBlockDrawer onClose={() => setTimeBlockBox(false)} />
+      )}
     </>
   );
 };
