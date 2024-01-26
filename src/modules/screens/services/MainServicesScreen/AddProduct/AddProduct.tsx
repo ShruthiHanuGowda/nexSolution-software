@@ -1,0 +1,435 @@
+import { useState, useEffect, useRef } from 'react';
+import { Grid } from '@flyksoft/design/components/importer';
+import ImageList from '@mui/material/ImageList';
+import ImageListItem from '@mui/material/ImageListItem';
+import {
+  Body2,
+  InputText,
+  Select,
+  MenuItem,
+  Button,
+  Box,
+  Input,
+} from '@flyksoft/design/components';
+import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
+import { UploadSvg } from '@flyksoft/icons/svg/common/UploadSvg';
+import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import { SvgIcon } from '@flyksoft/design/components/importer';
+import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
+import { ImageFile } from './partials/imageFile';
+
+export const AddProduct = () => {
+  const [brand, setBrand] = useState<string>('');
+  const [category, setCategory] = useState<string>('');
+  const [vat, setVat] = useState<string>('');
+  const [vendor, setVendor] = useState<string>('');
+  const [date, setDate] = useState<string>('');
+  const [processingTime, setProcessingTime] = useState<string>('');
+  const [images, setImages] = useState<File[]>([]);
+  const [imageURLs, setImageURLs] = useState<string[]>([]);
+  const hiddenFileInput = useRef(null);
+  function handleProccesChange() {
+    setProcessingTime(1);
+  }
+
+  useEffect(() => {
+    if (images.length < 1) return;
+    const newImageUrls: any[] = [];
+    images.forEach((image) => newImageUrls.push(URL.createObjectURL(image)));
+    setImageURLs(newImageUrls);
+  }, [images]);
+
+  function onImageChange(e: any) {
+    setImages([...images, ...e.target.files]);
+  }
+
+  const handleClick = (event) => {
+    hiddenFileInput.current.click();
+  };
+
+  const handlePictureDelete = (link: string) => {
+    let newImagesUrls: any[] = [];
+    newImagesUrls = imageURLs.filter((image) => {
+      return image !== link;
+    });
+    setImageURLs(newImagesUrls);
+  };
+
+  return (
+    <Grid
+      container
+      m={5}
+      mr={25}
+      p={2}
+      sx={{
+        borderRadius: (theme: any) => theme.spacing(2.5),
+        border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+        backgroundColor: (theme: any) => theme.palette.background.paper,
+        width: '600px',
+      }}
+      direction='column'
+    >
+      <Grid item>
+        <Body2
+          sx={{
+            color: (theme: any) => theme.palette.text.primary,
+            fontWeight: 600,
+            fontSize: '20px',
+          }}
+          mb={2}
+        >
+          New Product
+        </Body2>
+        <Grid item mb={3}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={2}
+          >
+            Product Name
+          </Body2>
+          <InputText size='small' placeholder='Enter product name' />
+        </Grid>{' '}
+      </Grid>
+      <Grid item mb={2}>
+        <Body2
+          sx={{
+            color: (theme: any) => theme.palette.text.primary,
+            fontWeight: 600,
+          }}
+          mb={1}
+        >
+          Brand Name
+        </Body2>
+        <Select
+          onChange={(value) => {
+            setBrand(value);
+          }}
+          defaultValue='select brand'
+          fullWidth
+        >
+          {[
+            { value: 'GUCCI', lable: 'GUCCI' },
+            { value: 'RALF', lable: 'RALF' },
+          ].map((i) => (
+            <MenuItem value={i.value}>{i.lable}</MenuItem>
+          ))}
+        </Select>
+      </Grid>
+      <Grid item mb={3}>
+        <Body2
+          sx={{
+            color: (theme: any) => theme.palette.text.primary,
+            fontWeight: 600,
+          }}
+          mb={1}
+        >
+          Category Name
+        </Body2>
+        <Select
+          onChange={(value) => {
+            setCategory(value);
+          }}
+          defaultValue='select category'
+          fullWidth
+        >
+          {[
+            { value: 'first', lable: 'category one' },
+            { value: 'second', lable: 'category two' },
+          ].map((i) => (
+            <MenuItem value={i.value}>{i.lable}</MenuItem>
+          ))}
+        </Select>
+      </Grid>
+      <Grid container justifyContent='space-between'>
+        <Grid item lg={5.8} mb={3} mr={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            purchase cost optionaly
+          </Body2>
+          <InputText size='small' placeholder='e.g. AED 30.00' />
+        </Grid>
+        <Grid item lg={5.8} mb={3}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Sell price
+          </Body2>
+          <InputText size='small' placeholder='e.g. AED 30.00' />
+        </Grid>
+      </Grid>
+      <Grid item mb={3}>
+        <Body2
+          sx={{
+            color: (theme: any) => theme.palette.text.primary,
+            fontWeight: 600,
+          }}
+          mb={1}
+        >
+          Category Name
+        </Body2>
+        <Select
+          onChange={(value) => {
+            setVat(value);
+          }}
+          defaultValue='5%'
+          fullWidth
+        >
+          {[
+            { value: '5%', lable: '5%' },
+            { value: '10%', lable: '10%' },
+          ].map((i) => (
+            <MenuItem value={i.value}>{i.lable}</MenuItem>
+          ))}
+        </Select>
+      </Grid>
+      <Grid item mb={3}>
+        <Body2
+          sx={{
+            color: (theme: any) => theme.palette.text.primary,
+            fontWeight: 600,
+          }}
+          mb={1}
+        >
+          Vendor
+        </Body2>
+        <Select
+          onChange={(value) => {
+            setVendor(value);
+          }}
+          defaultValue='None'
+          fullWidth
+        >
+          {[
+            { value: 'v1', lable: 'v1' },
+            { value: 'v2', lable: 'v2' },
+          ].map((i) => (
+            <MenuItem value={i.value}>{i.lable}</MenuItem>
+          ))}
+        </Select>
+      </Grid>
+      <Grid item mb={3}>
+        <Body2
+          sx={{
+            color: (theme: any) => theme.palette.text.primary,
+            fontWeight: 600,
+          }}
+          mb={1}
+        >
+          Vendor
+        </Body2>
+        <Select
+          onChange={(value) => {
+            setDate(value);
+          }}
+          defaultValue='None'
+          fullWidth
+        >
+          {[
+            { value: '2024/1/1', lable: '2024/1/1' },
+            { value: '2024/1/2', lable: '2024/1/1' },
+          ].map((i) => (
+            <MenuItem value={i.value}>{i.lable}</MenuItem>
+          ))}
+        </Select>
+      </Grid>
+      <Grid item mb={3}>
+        <FormControlLabel
+          control={
+            <Switch
+              checked={processingTime}
+              onChange={handleProccesChange}
+              name='inventory'
+            />
+          }
+          label='Track Inventory'
+        />
+      </Grid>
+      <Grid container justifyContent='space-between'>
+        <Grid item lg={7.5} mb={3} mr={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Desired quantity on hand
+          </Body2>
+          <InputText
+            size='small'
+            placeholder='Enter the desired quantity on hand'
+          />
+        </Grid>
+        <Grid item lg={3.8} mb={3}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Low quantity warning
+          </Body2>
+          <InputText size='small' placeholder='Enter the number' />
+        </Grid>
+      </Grid>
+      <Grid item mb={3}>
+        <Body2
+          sx={{
+            color: (theme: any) => theme.palette.text.primary,
+            fontWeight: 600,
+          }}
+          mb={2}
+        >
+          Barcode(optional)
+        </Body2>
+        <InputText size='small' placeholder='Enter the barcode' />
+      </Grid>
+      <Grid item mb={3}>
+        <Body2
+          sx={{
+            color: (theme: any) => theme.palette.text.primary,
+            fontWeight: 600,
+          }}
+          mb={2}
+        >
+          Description(optional)
+        </Body2>
+        <InputText size='small' placeholder='Enter the description' />
+      </Grid>
+      <Grid item mb={3}>
+        <FormControlLabel
+          control={
+            <Switch
+              checked={processingTime}
+              onChange={handleProccesChange}
+              name='Backbar product'
+            />
+          }
+          label='Backbar product'
+        />
+      </Grid>
+      <Grid item mb={3}>
+        <FormControlLabel
+          control={
+            <Switch
+              checked={processingTime}
+              onChange={handleProccesChange}
+              name='Retail product'
+            />
+          }
+          label='Retail product'
+        />
+      </Grid>
+      <Grid item mb={3}>
+        <FormControlLabel
+          control={
+            <Switch
+              checked={processingTime}
+              onChange={handleProccesChange}
+              name='Sell product online'
+            />
+          }
+          label='Sell product online'
+        />
+      </Grid>
+      <Grid item mb={3}>
+        <FormControlLabel
+          control={
+            <Switch
+              checked={processingTime}
+              onChange={handleProccesChange}
+              name='Calculate Commission for Sales'
+            />
+          }
+          label='Calculate Commission for Sales'
+        />
+      </Grid>
+      <Grid item mb={3}>
+        <FormControlLabel
+          control={
+            <Switch
+              checked={processingTime}
+              onChange={handleProccesChange}
+              name='Assign an employee to sale'
+            />
+          }
+          label='Assign an employee to sale'
+        />
+      </Grid>
+      <Grid item mb={3}>
+        <FormControlLabel
+          control={
+            <Switch
+              checked={processingTime}
+              onChange={handleProccesChange}
+              name='Consider as sales revenue in reports'
+            />
+          }
+          label='Consider as sales revenue in reports'
+        />
+      </Grid>
+      <Grid item mb={3}>
+        <FormControlLabel
+          control={
+            <Switch
+              checked={processingTime}
+              onChange={handleProccesChange}
+              name='Automatically add to all new sales'
+            />
+          }
+          label='Automatically add to all new sales'
+        />
+      </Grid>
+      <Grid item mb={3}>
+        <Typography
+          sx={{
+            color: (theme) => theme.palette.primary.main,
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center', // Align items vertically in the center
+            position: 'relative',
+            zIndex: 1,
+          }}
+          onClick={handleClick}
+        >
+          <UploadFile
+            sx={{
+              p: 0,
+              m: 0,
+              mr: 1,
+              cursor: 'pointer',
+            }}
+          />
+          Upload image(s)
+          <input
+            id='fileInput'
+            style={{
+              display: 'none',
+            }}
+            ref={hiddenFileInput}
+            type='file'
+            onChange={onImageChange}
+          />
+        </Typography>
+        <Grid container mt={2}>
+          {imageURLs.map((item) => (
+            <ImageFile item={item} handleDelete={handlePictureDelete} />
+          ))}
+        </Grid>
+      </Grid>
+    </Grid>
+  );
+};

@@ -1,9 +1,7 @@
 import { useNavigate } from 'react-router-dom';
-
 import { Box, Button, Hidden } from '@flyksoft/design';
 import { AddSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
-
 import { EmployeeListItem } from './partials';
 
 export const EmployeeList = () => {

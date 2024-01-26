@@ -1,0 +1,47 @@
+import { useState } from 'react';
+import SideBarMenuItem from '../SideBarSections/SideBarMenuItem';
+import {
+  ListItemText,
+  ListItemIcon,
+} from '@flyksoft/design/components/importer';
+import { OutlineAddSvg, ArrowUp, ArrowDown } from '@flyksoft/icons';
+import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import Collapse from '@material-ui/core/Collapse';
+import { Link } from 'react-router-dom';
+
+export const SideBarSectionSub = ({ subSEC, open }) => {
+  const [childOpen, setChildOpen] = useState<boolean>(false);
+  function handleChildClick() {
+    setChildOpen(!childOpen);
+  }
+  const MenuItemChildChildren = subSEC?.subs?.length ? (
+    <Collapse in={childOpen} timeout='auto' unmountOnExit>
+      {subSEC.subs.map((sub) => (
+        <Link>
+          <Typography sx={{ ml: 2, mt: 1 }}>{sub.name}</Typography>
+        </Link>
+      ))}
+    </Collapse>
+  ) : null;
+  return (
+    <>
+      <SideBarMenuItem onClick={handleChildClick}>
+        {!!subSEC.Icon && <ListItemIcon>{subSEC.Icon}</ListItemIcon>}
+        <ListItemText
+          sx={{
+            alignItems: 'center',
+            '& .MuiTypography-root': {
+              fontSize: '14px',
+              fontWeight: 900,
+            },
+          }}
+          primary={subSEC.name}
+          inset={!subSEC.Icon}
+        />
+        {subSEC?.subs?.length && !childOpen && <ArrowDown />}
+        {subSEC?.subs?.length && childOpen && <ArrowUp />}
+      </SideBarMenuItem>
+      {MenuItemChildChildren}
+    </>
+  );
+};

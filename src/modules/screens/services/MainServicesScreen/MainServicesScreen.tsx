@@ -1,16 +1,14 @@
-import { Box } from '@flyksoft/design';
+import { useState } from 'react';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import ServiceSideBar from './ServiceSideBar/ServiceSideBar';
+import NewServiceCreation from './AddService/AddService';
+import { Outlet } from 'react-router-dom';
+import { ServiceManagement } from './partials/ServiceManagement/ServiceManagement';
 
 const MainServicesScreen = () => {
   return (
-    <Box
-      sx={{
-        display: 'flex',
-        p: 3,
-        pl: 5,
-        gap: 5,
-      }}
-    >
-      MainServicesScreen
+    <Box>
+      <ServiceManagement outlet={<Outlet />} />
     </Box>
   );
 };
