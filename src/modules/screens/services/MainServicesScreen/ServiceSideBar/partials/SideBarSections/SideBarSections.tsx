@@ -70,6 +70,7 @@ export const SideBarSections: React.FC<ISideSections> = ({ sbEl }) => {
             p: 1,
             py: 1.2,
             mt: 0,
+            mb: 3,
             fontSize: '18px !important',
           }}
           variant='contained'

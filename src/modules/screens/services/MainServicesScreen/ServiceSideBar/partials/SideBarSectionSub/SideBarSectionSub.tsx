@@ -18,7 +18,7 @@ export const SideBarSectionSub = ({ subSEC, open }) => {
     <Collapse in={childOpen} timeout='auto' unmountOnExit>
       {subSEC.subs.map((sub) => (
         <Link>
-          <Typography fontSize={12} sx={{ ml: 9, mt: 1 }}>{sub.name}</Typography>
+          <Typography fontSize={14} sx={{ ml: 9, mt: 1 }}>{sub.name}</Typography>
         </Link>
       ))}
     </Collapse>
