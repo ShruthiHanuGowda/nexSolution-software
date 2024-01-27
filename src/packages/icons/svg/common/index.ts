@@ -40,3 +40,4 @@ export * from './TurnOffSvg';
 export * from './UploadSvg';
 export * from './AddProduct';
 export * from './TrashSvg';
+export * from './AddSquare';

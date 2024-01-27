@@ -39,6 +39,7 @@ import {
   MainReportsScreen,
 } from '@flyksoft/routes';
 import { Providers } from '@flyksoft/system';
+import { AddCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/AddCategory/AddCategory';
 
 export const ROUTES = {
   DASHBOARD: {
@@ -124,9 +125,17 @@ export const ROUTES = {
   SERVICES_ADD: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/add',
-      href: accessRoutes('/services/add'),
+      path: '/services/',
+      href: accessRoutes('/services/'),
       title: 'Add Services',
+    },
+  },
+  CATEGORY_ADD: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/add_category',
+      href: accessRoutes('/services/add_category'),
+      title: 'Add Category',
     },
   },
   PRODUCT_ADD: {
@@ -308,6 +317,10 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.SERVICES_ADD.main.path),
                   element: <AddService />,
+                },
+                {
+                  path: defineRoutes(ROUTES.CATEGORY_ADD.main.path),
+                  element: <AddCategory />,
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_ADD.main.path),

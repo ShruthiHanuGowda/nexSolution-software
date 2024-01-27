@@ -38,8 +38,8 @@ export const ServiceManagement = (props: { outlet: ReactNode }) => {
         sm={12}
         xs={12}
       >
-        {/* {props.outlet} */}
-        <AddService />
+        {props.outlet}
+        {/* <AddService /> */}
       </Grid>
     </Grid>
   );

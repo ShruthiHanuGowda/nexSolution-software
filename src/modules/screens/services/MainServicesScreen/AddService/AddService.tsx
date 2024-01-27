@@ -10,8 +10,12 @@ import {
   Box,
 } from '@flyksoft/design/components';
 import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
-import { NewItemCreation } from '../NewItemCreation/NewItemCreation';
+import { NewItemCreation } from '../AddCategory/AddCategory';
 import { useTheme } from '@mui/system';
+import { Link } from 'react-router-dom';
+import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '@flyksoft/routes/router';
 
 export const AddService = (props: any) => {
   const [proccesingTime, setProccesingTime] = useState<boolean>(false);
@@ -22,6 +26,8 @@ export const AddService = (props: any) => {
   const [vat, setVat] = useState<string>('');
   const [branch, setBranch] = useState<string>('');
   const theme = useTheme();
+  const navigate = useNavigate();
+
   function handleProccesChange() {
     setProccesingTime(!proccesingTime);
   }
@@ -124,6 +130,25 @@ export const AddService = (props: any) => {
                 <MenuItem value={i.value}>{i.lable}</MenuItem>
               ))}
             </Select>
+            <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
+              <AddSquare
+                style={{ cursor: 'pointer' }}
+                onClick={() => navigate(ROUTES.CATEGORY_ADD.main.href)}
+              />{' '}
+              <Body2
+                alignItems='center'
+                justifyContent='center'
+                display='flex'
+                sx={{
+                  ml: 1,
+                  color: (theme: any) => theme.palette.primary.main,
+                  cursor: 'pointer',
+                }}
+                onClick={() => navigate(ROUTES.CATEGORY_ADD.main.href)}
+              >
+                Add Category
+              </Body2>
+            </Box>
           </Grid>
           <Grid item mb={2}>
             <Body2
