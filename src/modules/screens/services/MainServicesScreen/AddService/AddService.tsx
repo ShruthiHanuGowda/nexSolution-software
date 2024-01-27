@@ -14,7 +14,8 @@ import { NewItemCreation } from '../NewItemCreation/NewItemCreation';
 import { useTheme } from '@mui/system';
 
 export const AddService = (props: any) => {
-  const [proccesingTime, setProccesingTime] = useState<number>(0);
+  const [proccesingTime, setProccesingTime] = useState<boolean>(false);
+  const [bufferTime, setBufferingTime] = useState<boolean>(false);
   const [createNewCategory, setCreateNewCategory] = useState<boolean>(false);
   const [category, setCategory] = useState<string>('');
   const [duration, setDuration] = useState<string>('');
@@ -22,7 +23,11 @@ export const AddService = (props: any) => {
   const [branch, setBranch] = useState<string>('');
   const theme = useTheme();
   function handleProccesChange() {
-    setProccesingTime(1);
+    setProccesingTime(!proccesingTime);
+  }
+
+  function handleBufferingTime() {
+    setBufferingTime(!bufferTime);
   }
 
   function handleCloseShowTimeBlockModal() {
@@ -33,8 +38,9 @@ export const AddService = (props: any) => {
     <>
       <Grid
         container
-        m={{sm: 2, md : 2 , lg: 5 }}
-        mr={{sm: 0, md : 0 , lg: 25 }}
+        m={{ sm: 2, md: 2, lg: 5 }}
+        mr={{ sm: 0, md: 0, lg: 15 }}
+        ml={{ xl: 5, lg: 0 }}
         p={2}
         sx={{
           borderRadius: (theme: any) => theme.spacing(2.5),
@@ -58,25 +64,7 @@ export const AddService = (props: any) => {
           >
             New Service
           </Body2>
-          <Grid item mb={3}>
-            <Body2
-              sx={{
-                color: (theme: any) => theme.palette.text.primary,
-                fontWeight: 600,
-              }}
-              mb={2}
-            >
-              Service ID
-            </Body2>
-            <InputText
-              sx={{
-                border: (theme: any) => `.5px solid ${theme.palette.grey[200]}`,
-              }}
-              size='small'
-              placeholder='Enter your service id'
-            />
-          </Grid>
-          <Grid item mb={3}>
+          <Grid item mb={2}>
             <Body2
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
@@ -88,7 +76,7 @@ export const AddService = (props: any) => {
             </Body2>
             <InputText size='small' placeholder='Enter your service id' />
           </Grid>
-          <Grid item mb={3}>
+          <Grid item mb={2}>
             <Body2
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
@@ -100,7 +88,7 @@ export const AddService = (props: any) => {
             </Body2>
             <InputText size='small' placeholder='e.g. Long Cut' />
           </Grid>
-          <Grid item mb={3}>
+          <Grid item mb={2}>
             <Body2
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
@@ -112,7 +100,7 @@ export const AddService = (props: any) => {
             </Body2>
             <InputText size='small' placeholder='Enter your description' />
           </Grid>
-          <Grid item mb={3}>
+          <Grid item mb={2}>
             <Body2
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
@@ -137,7 +125,7 @@ export const AddService = (props: any) => {
               ))}
             </Select>
           </Grid>
-          <Grid item mb={3}>
+          <Grid item mb={2}>
             <Body2
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
@@ -163,7 +151,7 @@ export const AddService = (props: any) => {
               ))}
             </Select>
           </Grid>
-          <Grid item mb={3}>
+          <Grid item mb={2}>
             <FormControlLabel
               control={
                 <Switch
@@ -175,19 +163,19 @@ export const AddService = (props: any) => {
               label='Has processing time'
             />
           </Grid>
-          <Grid item mb={3}>
+          <Grid item mb={2}>
             <FormControlLabel
               control={
                 <Switch
-                  checked={proccesingTime}
-                  onChange={handleProccesChange}
+                  checked={bufferTime}
+                  onChange={handleBufferingTime}
                   name='buffer time'
                 />
               }
               label='Has buffer time'
             />
           </Grid>
-          <Grid item mb={3}>
+          <Grid item mb={2}>
             <Body2
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
@@ -213,7 +201,7 @@ export const AddService = (props: any) => {
               ))}
             </Select>
           </Grid>
-          <Grid item mb={3}>
+          <Grid item mb={2}>
             <Body2
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
@@ -225,7 +213,7 @@ export const AddService = (props: any) => {
             </Body2>
             <InputText size='small' placeholder='e.g. 10' />
           </Grid>
-          <Grid item mb={3}>
+          <Grid item mb={2}>
             <Body2
               sx={{
                 color: (theme: any) => theme.palette.text.primary,

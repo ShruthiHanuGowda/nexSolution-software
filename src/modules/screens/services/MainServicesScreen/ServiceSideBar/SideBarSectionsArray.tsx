@@ -26,13 +26,7 @@ const sideBarArray = [
         ],
       },
     ],
-  },
-  {
-    Icon: <ArrowUp />,
-    name: 'Product',
-    link: 'product_add',
-    buttonText: 'Add Product',
-  },
+  }
 ];
 const SideBarSectionsArray = () => {
   return (
