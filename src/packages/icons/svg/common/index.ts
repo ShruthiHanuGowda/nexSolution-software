@@ -41,3 +41,4 @@ export * from './UploadSvg';
 export * from './AddProduct';
 export * from './TrashSvg';
 export * from './AddSquare';
+export * from './MenuMeatballs';

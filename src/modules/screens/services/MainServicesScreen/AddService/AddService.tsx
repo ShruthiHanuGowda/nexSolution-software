@@ -177,6 +177,18 @@ export const AddService = (props: any) => {
             </Select>
           </Grid>
           <Grid item mb={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              Price
+            </Body2>
+            <InputText size='small' placeholder='AED 35.00' />
+          </Grid>
+          <Grid item mb={2}>
             <FormControlLabel
               control={
                 <Switch

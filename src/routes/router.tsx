@@ -26,6 +26,7 @@ import { AddEmployee } from '@flyksoft/modules/screens/employees/MainEmployeesSc
 import MainServicesScreen from '@flyksoft/modules/screens/services/MainServicesScreen/MainServicesScreen';
 import { AddService } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService/AddService';
 import { AddProduct } from '@flyksoft/modules/screens/services/MainServicesScreen/AddProduct/AddProduct';
+import { ServiceDetails } from '@flyksoft/modules/screens/services/MainServicesScreen/ServiceDetails/ServiceDetails';
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
 import {
   AuthLayout,
@@ -127,6 +128,14 @@ export const ROUTES = {
       icon: <ServicesSvg />,
       path: '/services/',
       href: accessRoutes('/services/'),
+      title: 'Add Services',
+    },
+  },
+  SERVICE_DETAILS: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/details/:name',
+      href: accessRoutes('/services/detalis/:name'),
       title: 'Add Services',
     },
   },
@@ -321,6 +330,10 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.CATEGORY_ADD.main.path),
                   element: <AddCategory />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SERVICE_DETAILS.main.path),
+                  element: <ServiceDetails />,
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_ADD.main.path),
