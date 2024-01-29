@@ -17,7 +17,7 @@ export const SideBarSectionSub = ({ subSEC, open }) => {
   const MenuItemChildChildren = subSEC?.subs?.length ? (
     <Collapse in={childOpen} timeout='auto' unmountOnExit>
       {subSEC.subs.map((sub) => (
-        <Link to={`details/${sub.name}`}>
+        <Link to={`categories/${sub.name}/details`}>
           <Typography fontSize={14} sx={{ ml: 9, mt: 1 }}>
             {sub.name}
           </Typography>

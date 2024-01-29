@@ -26,7 +26,11 @@ import { AddEmployee } from '@flyksoft/modules/screens/employees/MainEmployeesSc
 import MainServicesScreen from '@flyksoft/modules/screens/services/MainServicesScreen/MainServicesScreen';
 import { AddService } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService/AddService';
 import { AddProduct } from '@flyksoft/modules/screens/services/MainServicesScreen/AddProduct/AddProduct';
-import { ServiceDetails } from '@flyksoft/modules/screens/services/MainServicesScreen/ServiceDetails/ServiceDetails';
+import { ServiceDetails } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceDetails/ServiceDetails';
+import { ServiceCustomization } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCustomization/ServiceCustomization';
+import { ServiceOnlineBooking } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceOnlineBooking/ServiceOnlineBooking';
+import { ServiceEmployee } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/serviceEmployee/ServiceEmployee';
+import { ServiceResources } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceResources/ServiceResources';
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
 import {
   AuthLayout,
@@ -41,6 +45,7 @@ import {
 } from '@flyksoft/routes';
 import { Providers } from '@flyksoft/system';
 import { AddCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/AddCategory/AddCategory';
+import { ServiceCategoryScreen } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCategoryScreen/ServiceCategoryScreen';
 
 export const ROUTES = {
   DASHBOARD: {
@@ -131,12 +136,60 @@ export const ROUTES = {
       title: 'Add Services',
     },
   },
+  SERVICE_CATEGORY_SCREEN: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:name',
+      href: accessRoutes('/services/categories/:name'),
+      title: 'Services Category Screen',
+    },
+  },
   SERVICE_DETAILS: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/details/:name',
-      href: accessRoutes('/services/detalis/:name'),
+      path: '/services/categories/:name/details',
+      href: accessRoutes('/services/categories/:name'),
       title: 'Add Services',
+    },
+  },
+  SERVICE_CUSTOMIZATION: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:name/customization',
+      href: accessRoutes('/services/categories/:name/customization'),
+      title: 'Service Customization',
+    },
+  },
+  SERVICE_Employee: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:name/employee',
+      href: accessRoutes('/services/categories/:name/employee'),
+      title: 'Service Employee',
+    },
+  },
+  SERVICE_OnlineBooking: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:name/onlinebooking',
+      href: accessRoutes('/services/categories/:name/onlinebooking'),
+      title: 'Service Online Booking',
+    },
+  },
+  SERVICE_ONLINEBOOKING_EDIT: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:name/onlinebooking/edit',
+      href: accessRoutes('/services/categories/:name/onlinebooking/edit'),
+      title: 'Service Online Booking Edit',
+    },
+  },
+  SERVICE_RESOURCES: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:name/resources',
+      href: accessRoutes('/services/categories/:name/resources'),
+      title: 'Service Resources',
     },
   },
   CATEGORY_ADD: {
@@ -332,8 +385,34 @@ export const router = createBrowserRouter(
                   element: <AddCategory />,
                 },
                 {
-                  path: defineRoutes(ROUTES.SERVICE_DETAILS.main.path),
-                  element: <ServiceDetails />,
+                  path: defineRoutes(ROUTES.SERVICE_CATEGORY_SCREEN.main.path),
+                  element: <ServiceCategoryScreen />,
+                  children: [
+                    {
+                      path: defineRoutes(ROUTES.SERVICE_DETAILS.main.path),
+                      element: <ServiceDetails />,
+                    },
+                    {
+                      path: defineRoutes(ROUTES.SERVICE_Employee.main.path),
+                      element: <ServiceEmployee />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_OnlineBooking.main.path
+                      ),
+                      element: <ServiceOnlineBooking />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_CUSTOMIZATION.main.path
+                      ),
+                      element: <ServiceCustomization />,
+                    },
+                    {
+                      path: defineRoutes(ROUTES.SERVICE_RESOURCES.main.path),
+                      element: <ServiceResources />,
+                    },
+                  ],
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_ADD.main.path),
