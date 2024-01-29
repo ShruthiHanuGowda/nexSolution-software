@@ -31,6 +31,8 @@ import { ServiceCustomization } from '@flyksoft/modules/screens/services/MainSer
 import { ServiceOnlineBooking } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceOnlineBooking/ServiceOnlineBooking';
 import { ServiceEmployee } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/serviceEmployee/ServiceEmployee';
 import { ServiceResources } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceResources/ServiceResources';
+import { ServiceEditOnlineBooking } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceEditOnlineBooking/ServiceEditOnlineBooking';
+import { AddResourceRequirement } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddResourceRequirement/AddResourceRequirement';
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
 import {
   AuthLayout,
@@ -189,6 +191,14 @@ export const ROUTES = {
       icon: <ServicesSvg />,
       path: '/services/categories/:name/resources',
       href: accessRoutes('/services/categories/:name/resources'),
+      title: 'Service Resources',
+    },
+  },
+  SERVICE_ADD_RESOURCES_REQUIREMENT: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:name/resources/req',
+      href: accessRoutes('/services/categories/:name/req'),
       title: 'Service Resources',
     },
   },
@@ -411,6 +421,18 @@ export const router = createBrowserRouter(
                     {
                       path: defineRoutes(ROUTES.SERVICE_RESOURCES.main.path),
                       element: <ServiceResources />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_ONLINEBOOKING_EDIT.main.path
+                      ),
+                      element: <ServiceEditOnlineBooking />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_ADD_RESOURCES_REQUIREMENT.main.path
+                      ),
+                      element: <AddResourceRequirement />,
                     },
                   ],
                 },

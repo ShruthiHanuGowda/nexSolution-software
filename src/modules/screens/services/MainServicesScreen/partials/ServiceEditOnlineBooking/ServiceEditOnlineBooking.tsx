@@ -8,15 +8,38 @@ import { useTheme } from '@mui/system';
 import { useParams } from 'react-router-dom';
 import { FormControlLabel } from '@flyksoft/design/components/importer';
 import { Switch } from '@flyksoft/design/components/importer';
-import { MuiTextField } from '@flyksoft/design/theme/partials/components/inputs/MuiTextField/MuiTextField';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { Box } from '@flyksoft/design/components/importer';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { useNavigate } from 'react-router-dom';
 
 export const ServiceEditOnlineBooking = () => {
   const theme = useTheme();
   let { name } = useParams();
+  const navigate = useNavigate();
+
   const [availableInOnlineBooking, setAvailableInOnlineBooking] =
     useState<boolean>(false);
+  const [requireHome, setRequireHome] = useState<boolean>(false);
+
+  const [requireCredit, setRequireCredit] = useState<boolean>(false);
+
+  const [requirePayment, setRequirePayment] = useState<boolean>(false);
+
   function handleAvailableOnlineBooking() {
     setAvailableInOnlineBooking(!availableInOnlineBooking);
+  }
+
+  function handleRequireHome() {
+    setRequireHome(!requireHome);
+  }
+
+  function handleRequireCredit() {
+    setRequireCredit(!requireCredit);
+  }
+
+  function handleRequirePayment() {
+    setRequirePayment(!requirePayment);
   }
 
   return (
@@ -66,78 +89,80 @@ export const ServiceEditOnlineBooking = () => {
         >
           Description
         </Body1>
-        <MuiTextField />
+        <InputText
+          aria-label='description input'
+          multiline
+          placeholder='Enter service description that will be visible in online booking.'
+        />
       </Grid>
       <Grid item mt={3}>
-        <Body1
+        <FormControlLabel
           sx={{
-            color: (theme) => theme.palette.grey[600],
+            '& .MuiTypography-root': {
+              fontSize: '16px',
+              fontWeight: 600,
+            },
           }}
-          fontSize={16}
-          mb={0.5}
-        >
-          Category Name
-        </Body1>
-        <Body2 fontSize={15} fontWeight={500}>
-          Skin Care
-        </Body2>
+          control={
+            <Switch
+              checked={requireHome}
+              onChange={handleRequireHome}
+              name='Require home address '
+            />
+          }
+          label={'Require home address '}
+        />
       </Grid>
       <Grid item mt={3}>
-        <Body1
+        <FormControlLabel
           sx={{
-            color: (theme) => theme.palette.grey[600],
+            '& .MuiTypography-root': {
+              fontSize: '16px',
+              fontWeight: 600,
+            },
           }}
-          fontSize={16}
-          mb={0.5}
-        >
-          Duration
-        </Body1>
-        <Body2 fontSize={15} fontWeight={500}>
-          30 min
-        </Body2>
+          control={
+            <Switch
+              checked={requireCredit}
+              onChange={handleRequireCredit}
+              name='Require a credit card'
+            />
+          }
+          label={'Require a credit card'}
+        />
       </Grid>
       <Grid item mt={3}>
-        <Body1
+        <FormControlLabel
           sx={{
-            color: (theme) => theme.palette.grey[600],
+            '& .MuiTypography-root': {
+              fontSize: '16px',
+              fontWeight: 600,
+            },
           }}
-          fontSize={16}
-          mb={0.5}
-        >
-          Price
-        </Body1>
-        <Body2 fontSize={15} fontWeight={500}>
-          AED 35.00
-        </Body2>
+          control={
+            <Switch
+              checked={requirePayment}
+              onChange={handleRequirePayment}
+              name='Require payment at the time of booking'
+            />
+          }
+          label={'Require payment at the time of booking'}
+        />
       </Grid>
-      <Grid item mt={3}>
-        <Body1
-          sx={{
-            color: (theme) => theme.palette.grey[600],
-          }}
-          fontSize={16}
-          mb={0.5}
+      <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+        <Button
+          variant='outlined'
+          onClick={() => navigate(-1)}
         >
-          Vat
-        </Body1>
-        <Body2 fontSize={15} fontWeight={500}>
-          5%
-        </Body2>
-      </Grid>
-      <Grid item mt={3}>
-        <Body1
-          sx={{
-            color: (theme) => theme.palette.grey[600],
-          }}
-          fontSize={16}
-          mb={0.5}
+          Cancel
+        </Button>
+        <Button
+          sx={{ borderRadius: '10px !important', px: 4 }}
+          variant='contained'
         >
-          Points Need
-        </Body1>
-        <Body2 fontSize={15} fontWeight={500}>
-          15
-        </Body2>
-      </Grid>
+          Create
+        </Button>
+      </Box>
     </Grid>
   );
 };

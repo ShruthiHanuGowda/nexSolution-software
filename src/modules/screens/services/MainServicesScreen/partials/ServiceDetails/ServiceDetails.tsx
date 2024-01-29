@@ -31,7 +31,7 @@ export const ServiceDetails = () => {
         direction='column'
       >
         <Grid container justifyContent='space-between' alignItems='center'>
-          <Body2>Details</Body2>
+          <Body2 fontWeight={600} fontSize={20}>Details</Body2>
           <Button
             sx={{
               borderRadius: (theme) => theme.spacing(1.5),

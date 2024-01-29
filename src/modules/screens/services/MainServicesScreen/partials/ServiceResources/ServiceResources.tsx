@@ -1,13 +1,12 @@
-
-
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
 import { useTheme } from '@mui/system';
 import { Box } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
-
+import { useNavigate } from 'react-router-dom';
 export const ServiceResources = () => {
   const theme = useTheme();
+  const navigate = useNavigate();
 
   return (
     <Grid
@@ -43,7 +42,7 @@ export const ServiceResources = () => {
             color: (theme: any) => theme.palette.primary.main,
             cursor: 'pointer',
           }}
-          onClick={() => console.log('aididi')}
+          onClick={() => navigate('req')}
         >
           Add resource requirment
         </Body2>

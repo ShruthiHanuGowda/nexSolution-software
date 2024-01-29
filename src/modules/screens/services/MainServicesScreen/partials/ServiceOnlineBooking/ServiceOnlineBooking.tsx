@@ -7,10 +7,13 @@ import { useTheme } from '@mui/system';
 import { useParams } from 'react-router-dom';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '@flyksoft/routes/router';
 
 export const ServiceOnlineBooking = () => {
   const theme = useTheme();
   let { name } = useParams();
+  const navigate = useNavigate();
 
   return (
     <Grid
@@ -29,13 +32,15 @@ export const ServiceOnlineBooking = () => {
       direction='column'
     >
       <Grid container justifyContent='space-between' alignItems='center'>
-        <Body2 fontWeight={600} fontSize={20}>Online Booking</Body2>
+        <Body2 fontWeight={600} fontSize={20}>
+          Online Booking
+        </Body2>
         <Button
           sx={{
             borderRadius: (theme) => theme.spacing(1.5),
             backgroundColor: (theme: any) => theme.palette.background.paper,
             border: (theme: any) =>
-              `1px solid ${theme.palette.grey[400]} !important`,
+              `1px solid ${theme.palette.grey[500]} !important`,
             color: 'black !important',
             p: 1,
             py: 1,
@@ -46,7 +51,7 @@ export const ServiceOnlineBooking = () => {
           variant='outlined'
           size='small'
           startIcon={<EditSvg />}
-          onClick={() => console.log('hello')}
+          onClick={() => navigate('edit')}
         >
           Edit
         </Button>
@@ -54,7 +59,7 @@ export const ServiceOnlineBooking = () => {
       <Grid item mt={2.5}>
         <Body1
           sx={{
-            color: (theme) => theme.palette.grey[400],
+            color: '#808080',
           }}
           fontSize={16}
           mb={0.5}
@@ -69,7 +74,7 @@ export const ServiceOnlineBooking = () => {
       <Grid item mt={3}>
         <Body1
           sx={{
-            color: (theme) => theme.palette.grey[400],
+            color: '#808080',
           }}
           fontSize={16}
           mb={0.5}
@@ -77,17 +82,14 @@ export const ServiceOnlineBooking = () => {
         >
           Direct Link
         </Body1>
-        <Body2
-          fontSize={15}
-          fontWeight={600}
-        >
+        <Body2 fontSize={15} fontWeight={600}>
           http://booking.Flyksoft.com/123456?serviced=14
         </Body2>
       </Grid>
       <Grid item mt={3}>
         <Body1
           sx={{
-            color: (theme) => theme.palette.grey[400],
+            color: '#808080',
           }}
           fontSize={16}
           mb={0.5}
@@ -102,7 +104,7 @@ export const ServiceOnlineBooking = () => {
       <Grid item mt={3}>
         <Body1
           sx={{
-            color: (theme) => theme.palette.grey[400],
+            color: '#808080',
           }}
           fontSize={16}
           mb={0.5}
@@ -117,7 +119,7 @@ export const ServiceOnlineBooking = () => {
       <Grid item mt={3}>
         <Body1
           sx={{
-            color: (theme) => theme.palette.grey[400],
+            color: '#808080',
           }}
           fontSize={16}
           mb={0.5}
