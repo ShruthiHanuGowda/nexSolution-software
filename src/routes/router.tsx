@@ -33,6 +33,7 @@ import { ServiceEmployee } from '@flyksoft/modules/screens/services/MainServices
 import { ServiceResources } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceResources/ServiceResources';
 import { ServiceEditOnlineBooking } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceEditOnlineBooking/ServiceEditOnlineBooking';
 import { AddResourceRequirement } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddResourceRequirement/AddResourceRequirement';
+import { AddOptionGroup } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddOptionGroup/AddOptionGroup';
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
 import {
   AuthLayout,
@@ -198,7 +199,15 @@ export const ROUTES = {
     main: {
       icon: <ServicesSvg />,
       path: '/services/categories/:name/resources/req',
-      href: accessRoutes('/services/categories/:name/req'),
+      href: accessRoutes('/services/categories/:name/resources/req'),
+      title: 'Add Group Option',
+    },
+  },
+  SERVICE_ADD_OPTION_GROUP: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:name/customization/add',
+      href: accessRoutes('/services/categories/:name/customization/add'),
       title: 'Service Resources',
     },
   },
@@ -433,6 +442,12 @@ export const router = createBrowserRouter(
                         ROUTES.SERVICE_ADD_RESOURCES_REQUIREMENT.main.path
                       ),
                       element: <AddResourceRequirement />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_ADD_OPTION_GROUP.main.path
+                      ),
+                      element: <AddOptionGroup />,
                     },
                   ],
                 },

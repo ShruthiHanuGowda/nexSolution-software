@@ -3,9 +3,11 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { useTheme } from '@mui/system';
 import { Box } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+import { useNavigate } from 'react-router-dom';
 
 export const ServiceCustomization = () => {
   const theme = useTheme();
+  const navigate = useNavigate();
 
   return (
     <Grid
@@ -41,7 +43,7 @@ export const ServiceCustomization = () => {
             color: (theme: any) => theme.palette.primary.main,
             cursor: 'pointer',
           }}
-          onClick={() => console.log('aididi')}
+          onClick={() => navigate('add')}
         >
           Add Option Group
         </Body2>

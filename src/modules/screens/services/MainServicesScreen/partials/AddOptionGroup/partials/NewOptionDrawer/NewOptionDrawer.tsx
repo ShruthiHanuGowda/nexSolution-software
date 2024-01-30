@@ -1,0 +1,178 @@
+import { useState } from 'react';
+import { Drawer } from '@flyksoft/design/components/importer';
+import { Box } from '@flyksoft/design/components/importer';
+import { ButtonBase } from '@flyksoft/design/components/importer';
+import { CloseSvg } from '@flyksoft/icons/svg/common/CloseSvg';
+import { Subtitle2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { FormControlLabel } from '@flyksoft/design/components/importer';
+import { Switch } from '@flyksoft/design/components/importer';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+
+export const NewOptionDrawer = (props: any) => {
+  const [serviceDuration, setServiceDuration] = useState<boolean>(false);
+  const [servicePrice, setServicePrice] = useState<boolean>(false);
+  const [resourceReq, setResourceReq] = useState<boolean>(false);
+  const [someEmployee, setSomeEmployee] = useState<boolean>(false);
+
+  const list = () => (
+    <Box sx={{ width: { lg: '500px', xs: '100%' } }} role='presentation'>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          p: { lg: 4, xs: 3 },
+          pb: {
+            lg: 8,
+            xs: 3,
+          },
+          width: '100%',
+        }}
+      >
+        <Box
+          sx={{
+            display: 'flex',
+            gap: 3,
+          }}
+        >
+          <ButtonBase onClick={props.onClose}>
+            <CloseSvg />
+          </ButtonBase>
+          <Subtitle2 fontSize={20}>New Option</Subtitle2>
+        </Box>
+        <Grid container direction='column' mt={4}>
+          <Grid item mb={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              Option Name
+            </Body2>
+            <InputText size='small' placeholder='Enter option name' />
+          </Grid>
+          <Grid item mb={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              Description
+            </Body2>
+            <InputText size='small' placeholder='Enter your description' />
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 400,
+              }}
+              mb={1}
+              mt={1}
+            >
+              This description will be visible to customers in online booking
+            </Body2>
+          </Grid>
+          <Grid item mt={1}>
+            <FormControlLabel
+              sx={{
+                '& .MuiTypography-root': {
+                  fontSize: '14px',
+                  fontWeight: 500,
+                },
+              }}
+              control={
+                <Switch
+                  checked={serviceDuration}
+                  onChange={() => setServiceDuration(!serviceDuration)}
+                  name='This option changes the service duration'
+                />
+              }
+              label={'This option changes the service duration'}
+            />
+          </Grid>
+          <Grid item mt={2}>
+            <FormControlLabel
+              sx={{
+                '& .MuiTypography-root': {
+                  fontSize: '14px',
+                  fontWeight: 500,
+                },
+              }}
+              control={
+                <Switch
+                  checked={servicePrice}
+                  onChange={() => setServicePrice(!servicePrice)}
+                  name='This option changes the service price'
+                />
+              }
+              label={'This option changes the service price'}
+            />
+          </Grid>
+          <Grid item mt={2}>
+            <FormControlLabel
+              sx={{
+                '& .MuiTypography-root': {
+                  fontSize: '14px',
+                  fontWeight: 500,
+                },
+              }}
+              control={
+                <Switch
+                  checked={resourceReq}
+                  onChange={() => setResourceReq(!resourceReq)}
+                  name='This option adds a resource requirement'
+                />
+              }
+              label={'This option adds a resource requirement'}
+            />
+          </Grid>
+          <Grid item mt={2}>
+            <FormControlLabel
+              sx={{
+                '& .MuiTypography-root': {
+                  fontSize: '14px',
+                  fontWeight: 500,
+                },
+              }}
+              control={
+                <Switch
+                  checked={someEmployee}
+                  onChange={() => setSomeEmployee(!someEmployee)}
+                  name='Exclude some employees'
+                />
+              }
+              label={'Exclude some employees'}
+            />
+          </Grid>
+        </Grid>
+      </Box>
+    </Box>
+  );
+  return (
+    <>
+      <div>
+        <Drawer anchor='right' open={props.open} onClose={props.onClose}>
+          {list()}
+          <Box
+            sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4, m: 1 }}
+          >
+            <Button variant='outlined' onClick={() => props.onClose()}>
+              Cancel
+            </Button>
+            <Button
+              sx={{ borderRadius: '10px !important', px: 4 }}
+              variant='contained'
+            >
+              Create
+            </Button>
+          </Box>
+        </Drawer>
+      </div>
+    </>
+  );
+};
