@@ -4,16 +4,19 @@ import {
   ListItemText,
   ListItemIcon,
 } from '@flyksoft/design/components/importer';
-import { OutlineAddSvg, ArrowUp, ArrowDown } from '@flyksoft/icons';
+import { ArrowUp, ArrowDown } from '@flyksoft/icons';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import Collapse from '@material-ui/core/Collapse';
 import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
-export const SideBarSectionSub = ({ subSEC, open }) => {
+export const SideBarSectionSub = ({ subSEC }) => {
   const [childOpen, setChildOpen] = useState<boolean>(false);
   function handleChildClick() {
     setChildOpen(!childOpen);
   }
+  const navigate = useNavigate();
+
   const MenuItemChildChildren = subSEC?.subs?.length ? (
     <Collapse in={childOpen} timeout='auto' unmountOnExit>
       {subSEC.subs.map((sub) => (
@@ -37,6 +40,7 @@ export const SideBarSectionSub = ({ subSEC, open }) => {
               fontWeight: 900,
             },
           }}
+          onClick={() => navigate(subSEC.link)}
           primary={subSEC.name}
           inset={!subSEC.Icon}
         />

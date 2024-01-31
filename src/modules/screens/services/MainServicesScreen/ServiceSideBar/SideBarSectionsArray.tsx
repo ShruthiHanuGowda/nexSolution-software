@@ -10,10 +10,12 @@ const sideBarArray = [
       {
         name: 'HAIRCUTS',
         Icon: <AddProduct />,
+        link: 'category/haircut',
       },
       {
         name: 'NAILS',
         Icon: <AddProduct />,
+        link: 'category/nails',
         subs: [
           {
             name: 'Manicure',

@@ -10,11 +10,9 @@ import {
   Box,
 } from '@flyksoft/design/components';
 import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
-import { NewItemCreation } from '../AddCategory/AddCategory';
 import { useTheme } from '@mui/system';
-import { Link } from 'react-router-dom';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ROUTES } from '@flyksoft/routes/router';
 
 export const AddService = (props: any) => {
@@ -27,7 +25,10 @@ export const AddService = (props: any) => {
   const [branch, setBranch] = useState<string>('');
   const theme = useTheme();
   const navigate = useNavigate();
+  const location = useLocation();
+  const isInEditMode = location.pathname.includes('/edit'); // Update the condition based on your route structure
 
+  console.log('location: ', location);
   function handleProccesChange() {
     setProccesingTime(!proccesingTime);
   }
@@ -35,30 +36,26 @@ export const AddService = (props: any) => {
   function handleBufferingTime() {
     setBufferingTime(!bufferTime);
   }
-
-  function handleCloseShowTimeBlockModal() {
-    console.log('wer');
-  }
-
+  const containerStyles = {
+    m: isInEditMode ? 0 : { sm: 2, md: 2, lg: 5 },
+    mr: isInEditMode ? 0 : { sm: 0, md: 0, lg: 15 },
+    ml: isInEditMode ? 0 : { xl: 5, lg: 0 },
+    p: 2,
+    lg: isInEditMode ?  8 : null,
+    sx: {
+      borderRadius: (theme: any) => theme.spacing(2.5),
+      border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+      backgroundColor: (theme: any) => theme.palette.background.paper,
+      width: isInEditMode ? 'auto' : '600px',
+      [theme.breakpoints.down('sm')]: {
+        width: isInEditMode ? 'auto' : '600px', // Adjust as needed for screens under 800px
+      },
+    },
+    direction: 'column',
+  };
   return (
     <>
-      <Grid
-        container
-        m={{ sm: 2, md: 2, lg: 5 }}
-        mr={{ sm: 0, md: 0, lg: 15 }}
-        ml={{ xl: 5, lg: 0 }}
-        p={2}
-        sx={{
-          borderRadius: (theme: any) => theme.spacing(2.5),
-          border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
-          backgroundColor: (theme: any) => theme.palette.background.paper,
-          width: '600px', // Default width for larger screens
-          [theme.breakpoints.down('sm')]: {
-            width: 'auto', // Set width to auto for screens under 800px
-          },
-        }}
-        direction='column'
-      >
+      <Grid {...containerStyles} direction='column'>
         <Grid item mb={3}>
           <Body2
             sx={{

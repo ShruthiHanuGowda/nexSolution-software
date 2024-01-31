@@ -34,6 +34,7 @@ import { ServiceResources } from '@flyksoft/modules/screens/services/MainService
 import { ServiceEditOnlineBooking } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceEditOnlineBooking/ServiceEditOnlineBooking';
 import { AddResourceRequirement } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddResourceRequirement/AddResourceRequirement';
 import { AddOptionGroup } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddOptionGroup/AddOptionGroup';
+import { Category } from '@flyksoft/modules/screens/services/MainServicesScreen/Category/Category';
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
 import {
   AuthLayout,
@@ -147,11 +148,27 @@ export const ROUTES = {
       title: 'Services Category Screen',
     },
   },
+  SERVICE_CATEGORY_DETAIL: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/category/:name',
+      href: accessRoutes('/services/category/:name'),
+      title: 'Services Category',
+    },
+  },
   SERVICE_DETAILS: {
     main: {
       icon: <ServicesSvg />,
       path: '/services/categories/:name/details',
-      href: accessRoutes('/services/categories/:name'),
+      href: accessRoutes('/services/categories/:name/details'),
+      title: 'Add Services',
+    },
+  },
+  SERVICE_DETAILS_EDIT: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:name/details/edit',
+      href: accessRoutes('/services/categories/:name/details/edit'),
       title: 'Add Services',
     },
   },
@@ -404,12 +421,20 @@ export const router = createBrowserRouter(
                   element: <AddCategory />,
                 },
                 {
+                  path: defineRoutes(ROUTES.SERVICE_CATEGORY_DETAIL.main.path),
+                  element: <Category />,
+                },
+                {
                   path: defineRoutes(ROUTES.SERVICE_CATEGORY_SCREEN.main.path),
                   element: <ServiceCategoryScreen />,
                   children: [
                     {
                       path: defineRoutes(ROUTES.SERVICE_DETAILS.main.path),
                       element: <ServiceDetails />,
+                    },
+                    {
+                      path: defineRoutes(ROUTES.SERVICE_DETAILS_EDIT.main.path),
+                      element: <AddService />,
                     },
                     {
                       path: defineRoutes(ROUTES.SERVICE_Employee.main.path),

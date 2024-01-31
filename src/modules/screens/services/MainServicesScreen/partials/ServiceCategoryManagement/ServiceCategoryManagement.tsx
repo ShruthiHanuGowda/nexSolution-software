@@ -10,6 +10,14 @@ import { Divider } from '@flyksoft/design/components/importer';
 import { Link, useLocation } from 'react-router-dom';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 
+const SideTabs = [
+  'Details',
+  'Employee',
+  'Resources',
+  'Customization',
+  'OnlineBooking',
+];
+
 export const ServiceCategoryManagement = (props: any) => {
   const theme = useTheme();
   let { name } = useParams();
@@ -35,66 +43,26 @@ export const ServiceCategoryManagement = (props: any) => {
       </Grid>
       <Grid container direction='row' mt={4}>
         <Grid lg={4} container direction='column'>
-          <Grid item mb={5}>
-            <Link to={`details`}>
-              <Typography
-                style={{
-                  color: isActive('details') ? '#101010' : '#808080',
-                  fontWeight: isActive('details') ? 'bold' : 'normal',
-                }}
-              >
-                Details
-              </Typography>
-            </Link>
-          </Grid>
-          <Grid item mb={5}>
-            <Link to={`employee`}>
-              <Typography
-                style={{
-                  color: isActive('employee') ? '#101010' : '#808080',
-                  fontWeight: isActive('employee') ? 'bold' : 'normal',
-                }}
-              >
-                Employee
-              </Typography>
-            </Link>
-          </Grid>
-          <Grid item mb={5}>
-            <Link to={`resources`}>
-              <Typography
-                style={{
-                  color: isActive('resources') ? '#101010' : '#808080',
-                  fontWeight: isActive('resources') ? 'bold' : 'normal',
-                }}
-              >
-                Resources
-              </Typography>
-            </Link>
-          </Grid>
-          <Grid item mb={5}>
-            <Link to={`customization`}>
-              <Typography
-                style={{
-                  color: isActive('customization') ? '#101010' : '#808080',
-                  fontWeight: isActive('customization') ? 'bold' : 'normal',
-                }}
-              >
-                Customizations
-              </Typography>
-            </Link>
-          </Grid>
-          <Grid item mb={5}>
-            <Link to={`onlinebooking`}>
-              <Typography
-                style={{
-                  color: isActive('onlinebooking') ? '#101010' : '#808080',
-                  fontWeight: isActive('onlinebooking') ? 'bold' : 'normal',
-                }}
-              >
-                Online Booking
-              </Typography>
-            </Link>
-          </Grid>
+          {
+            <Grid container direction='row' mt={4}>
+              <Grid lg={4} container direction='column'>
+                {SideTabs.map((tab) => (
+                  <Grid item mb={5}>
+                    <Link to={tab}>
+                      <Typography
+                        style={{
+                          color: isActive(tab) ? '#101010' : '#808080',
+                          fontWeight: isActive(tab) ? 'bold' : 'normal',
+                        }}
+                      >
+                        {tab}
+                      </Typography>
+                    </Link>
+                  </Grid>
+                ))}
+              </Grid>
+            </Grid>
+          }
         </Grid>
         {props.outlet}
       </Grid>

@@ -1,16 +1,11 @@
 import React, { useState, ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  ListItemIcon,
-  ListItemText,
   Grid,
 } from '@flyksoft/design/components/importer';
 import Collapse from '@material-ui/core/Collapse';
 import { Button } from '@flyksoft/design';
 import { AddSvg } from '@flyksoft/icons/svg';
-import { OutlineAddSvg, ArrowUp, ArrowDown } from '@flyksoft/icons';
-import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
-import SideBarMenuItem from './SideBarMenuItem';
 import { SideBarSectionSub } from '../SideBarSectionSub';
 
 interface SubSection {
@@ -30,37 +25,8 @@ interface ISideSections {
 }
 export const SideBarSections: React.FC<ISideSections> = ({ sbEl }) => {
   const { name, link, Icon, buttonText, subSection = [] } = sbEl;
-
   const navigate = useNavigate();
-
-  const isExpandable = true;
   const [open, setOpen] = useState<boolean>(true);
-  const [childOpen, setChildOpen] = useState<boolean>(false);
-  function handleClick() {
-    setOpen(true);
-  }
-  function handleChildClick() {
-    setChildOpen(!childOpen);
-  }
-  const MenuItemRoot = (
-    <></>
-    // <SideBarMenuItem onClick={handleClick}>
-    //   <ListItemText
-    //     sx={{
-    //       alignItems: 'center',
-    //       '& .MuiTypography-root': {
-    //         fontSize: '20px',
-    //         fontWeight: 500,
-    //       },
-    //     }}
-    //     primary={name}
-    //     inset={!Icon}
-    //   />
-    //   {isExpandable && !open && <ArrowDown />}
-    //   {isExpandable && open && <ArrowUp />}
-    // </SideBarMenuItem>
-  );
-
   const MenuItemChildren = true ? (
     <Collapse in={open} timeout='auto' unmountOnExit>
       <Grid container alignItems="center" justifyContent="center">
@@ -89,7 +55,6 @@ export const SideBarSections: React.FC<ISideSections> = ({ sbEl }) => {
 
   return (
     <Grid item>
-      {MenuItemRoot}
       {MenuItemChildren}
     </Grid>
   );
