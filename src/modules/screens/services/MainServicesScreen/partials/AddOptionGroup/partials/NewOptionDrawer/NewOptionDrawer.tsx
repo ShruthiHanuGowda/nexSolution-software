@@ -10,6 +10,10 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 import { FormControlLabel } from '@flyksoft/design/components/importer';
 import { Switch } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { ServiceDuration } from './partials/ServiceDuration/ServiceDuration';
+import { ServicePrice } from './partials/ServicePrice/ServicePrice';
+import { ResourceRequirements } from './partials/ResourceRequirements/ResourceRequirements';
+import { EmployeeExclude } from './partials/EmployeeExclude/EmployeeExclude';
 
 export const NewOptionDrawer = (props: any) => {
   const [serviceDuration, setServiceDuration] = useState<boolean>(false);
@@ -94,6 +98,7 @@ export const NewOptionDrawer = (props: any) => {
               }
               label={'This option changes the service duration'}
             />
+            <ServiceDuration serviceDuration={serviceDuration} />
           </Grid>
           <Grid item mt={2}>
             <FormControlLabel
@@ -112,6 +117,7 @@ export const NewOptionDrawer = (props: any) => {
               }
               label={'This option changes the service price'}
             />
+            <ServicePrice servicePrice={servicePrice} />
           </Grid>
           <Grid item mt={2}>
             <FormControlLabel
@@ -130,6 +136,7 @@ export const NewOptionDrawer = (props: any) => {
               }
               label={'This option adds a resource requirement'}
             />
+            <ResourceRequirements resourceReq={resourceReq} />
           </Grid>
           <Grid item mt={2}>
             <FormControlLabel
@@ -148,6 +155,7 @@ export const NewOptionDrawer = (props: any) => {
               }
               label={'Exclude some employees'}
             />
+            <EmployeeExclude someEmployee={someEmployee} />
           </Grid>
         </Grid>
       </Box>
