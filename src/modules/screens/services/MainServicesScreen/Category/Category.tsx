@@ -9,12 +9,14 @@ import { Link } from 'react-router-dom';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { useNavigate } from 'react-router-dom';
 
 const SideTabs = ['Details', 'Advanced'];
 
 export const Category = () => {
   const theme = useTheme();
   let { name } = useParams();
+  const navigate = useNavigate();
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
@@ -86,7 +88,7 @@ export const Category = () => {
               variant='outlined'
               size='small'
               startIcon={<EditSvg />}
-              onClick={() => console.log('hello')}
+              onClick={() => navigate('edit')}
             >
               Edit
             </Button>

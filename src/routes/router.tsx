@@ -35,6 +35,8 @@ import { ServiceEditOnlineBooking } from '@flyksoft/modules/screens/services/Mai
 import { AddResourceRequirement } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddResourceRequirement/AddResourceRequirement';
 import { AddOptionGroup } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddOptionGroup/AddOptionGroup';
 import { Category } from '@flyksoft/modules/screens/services/MainServicesScreen/Category/Category';
+import { EditCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/EditCategory/EditCategory';
+import { AdvanceCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AdvanceCategory/AdvanceCategory';
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
 import {
   AuthLayout,
@@ -154,6 +156,22 @@ export const ROUTES = {
       path: '/services/category/:name',
       href: accessRoutes('/services/category/:name'),
       title: 'Services Category',
+    },
+  },
+  SERVICE_CATEGORY_DETAIL_EDIT: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/category/:name/edit',
+      href: accessRoutes('/services/category/:name/edit'),
+      title: 'Services Category Edit',
+    },
+  },
+  SERVICE_CATEGORY_DETAIL_ADVANCE: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/category/:name/advanced',
+      href: accessRoutes('/services/category/:name/advanced'),
+      title: 'Services Category Advance',
     },
   },
   SERVICE_DETAILS: {
@@ -423,6 +441,18 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.SERVICE_CATEGORY_DETAIL.main.path),
                   element: <Category />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SERVICE_CATEGORY_DETAIL_ADVANCE.main.path
+                  ),
+                  element: <AdvanceCategory />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SERVICE_CATEGORY_DETAIL_EDIT.main.path
+                  ),
+                  element: <EditCategory />,
                 },
                 {
                   path: defineRoutes(ROUTES.SERVICE_CATEGORY_SCREEN.main.path),

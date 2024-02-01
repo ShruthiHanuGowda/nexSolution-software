@@ -1,8 +1,6 @@
 import { useState } from 'react';
-
 import { Box, IconButton, InputText } from '@flyksoft/design';
 import { FilterSvg, SearchSvg } from '@flyksoft/icons/svg';
-
 import { TableFilterDrawer } from './partials';
 
 export const TableSearchAndFilter = () => {

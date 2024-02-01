@@ -8,6 +8,7 @@ import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { useNavigate } from 'react-router-dom';
 
+
 export const ServiceDetails = () => {
   const theme = useTheme();
   const navigate = useNavigate();
@@ -60,6 +61,7 @@ export const ServiceDetails = () => {
         >
           Edit
         </Button>
+
       </Grid>
       {categoryData.map((data) => (
         <Grid item mt={2.5}>

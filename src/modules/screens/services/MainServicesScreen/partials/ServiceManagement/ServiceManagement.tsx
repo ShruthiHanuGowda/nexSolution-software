@@ -2,7 +2,6 @@ import { ReactNode } from 'react';
 import { Grid } from '@flyksoft/design/components/importer';
 import ServiceSideBar from '../../ServiceSideBar/ServiceSideBar';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { AddService } from '../../AddService/AddService';
 
 export const ServiceManagement = (props: { outlet: ReactNode }) => {
   const matches = useMediaQuery('(min-width:900px)');

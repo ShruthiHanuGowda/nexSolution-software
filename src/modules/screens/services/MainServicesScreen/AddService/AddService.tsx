@@ -28,7 +28,6 @@ export const AddService = (props: any) => {
   const location = useLocation();
   const isInEditMode = location.pathname.includes('/edit'); // Update the condition based on your route structure
 
-  console.log('location: ', location);
   function handleProccesChange() {
     setProccesingTime(!proccesingTime);
   }

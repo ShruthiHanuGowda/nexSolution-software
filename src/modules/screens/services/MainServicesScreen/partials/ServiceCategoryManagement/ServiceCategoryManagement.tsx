@@ -3,12 +3,18 @@ import {
   Body2,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
-import { MenuMeatballs } from '@flyksoft/icons/svg/common/MenuMeatballs';
 import { useTheme } from '@mui/system';
 import { useParams } from 'react-router-dom';
 import { Divider } from '@flyksoft/design/components/importer';
 import { Link, useLocation } from 'react-router-dom';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import { ButtonBase } from '@flyksoft/design/components/importer';
+import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { MenuItem } from '@flyksoft/design/components/importer';
+import { MoreDotsSvg } from '@flyksoft/icons/svg/common/MoreDotsSvg';
+import Menu from '@mui/material/Menu';
+import { Subtitle3 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { DeleteSvg, ImportSvg, ExportSvg } from '@flyksoft/icons/svg/common';
 
 const SideTabs = [
   'Details',
@@ -31,7 +37,59 @@ export const ServiceCategoryManagement = (props: any) => {
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
         <Body2>Skin Care</Body2>
-        <MenuMeatballs />
+        <ButtonBase onClick={(event) => event.stopPropagation()}>
+          <PopupState variant='popover' popupId='demo-popup-menu'>
+            {(popupState) => (
+              <>
+                <ButtonBase
+                  {...bindTrigger(popupState)}
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 0.5,
+                  }}
+                >
+                  <MoreDotsSvg color='primary' />
+                </ButtonBase>
+                <Menu
+                  slotProps={{
+                    paper: {
+                      sx: {
+                        border: (theme) =>
+                          `1px solid ${theme.palette.grey[400]}`,
+                        boxShadow: (theme) => theme.shadows[14],
+                        borderRadius: (theme) => theme.spacing(1.2),
+                      },
+                    },
+                  }}
+                  {...bindMenu(popupState)}
+                >
+                  <MenuItem
+                    sx={{ gap: 1, py: 1 }}
+                    onClick={console.log('menue')}
+                  >
+                    <ImportSvg />
+                    <Subtitle3>import</Subtitle3>
+                  </MenuItem>
+                  <MenuItem
+                    sx={{ gap: 1, py: 1 }}
+                    onClick={console.log('pass')}
+                  >
+                    <ExportSvg />
+                    <Subtitle3>export</Subtitle3>
+                  </MenuItem>
+                  <MenuItem
+                    sx={{ gap: 1, py: 1 }}
+                    onClick={console.log('pass')}
+                  >
+                    <DeleteSvg />
+                    <Subtitle3>delete</Subtitle3>
+                  </MenuItem>
+                </Menu>
+              </>
+            )}
+          </PopupState>
+        </ButtonBase>
       </Grid>
       <Grid mt={1}>
         <Body1 fontSize={20} fontWeight={600}>
