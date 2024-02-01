@@ -34,9 +34,11 @@ import { ServiceResources } from '@flyksoft/modules/screens/services/MainService
 import { ServiceEditOnlineBooking } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceEditOnlineBooking/ServiceEditOnlineBooking';
 import { AddResourceRequirement } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddResourceRequirement/AddResourceRequirement';
 import { AddOptionGroup } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddOptionGroup/AddOptionGroup';
-import { Category } from '@flyksoft/modules/screens/services/MainServicesScreen/Category/Category';
+import { CategoryScreen } from '@flyksoft/modules/screens/services/MainServicesScreen/CategoryScreen/CategoryScreen';
+import { Category } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryManagement/partials/Category/Category';
+import { AdvanceCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryManagement/partials/AdvanceCategory/AdvanceCategory';
+import { AdvanceCategoryEdit } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryManagement/partials/AdvanceCategoryEdit/AdvanceCategoryEdit';
 import { EditCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/EditCategory/EditCategory';
-import { AdvanceCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AdvanceCategory/AdvanceCategory';
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
 import {
   AuthLayout,
@@ -150,12 +152,36 @@ export const ROUTES = {
       title: 'Services Category Screen',
     },
   },
-  SERVICE_CATEGORY_DETAIL: {
+  SERVICE_MAIN_CATEGORY_SCREEN: {
     main: {
       icon: <ServicesSvg />,
       path: '/services/category/:name',
       href: accessRoutes('/services/category/:name'),
+      title: 'Services Category Screen',
+    },
+  },
+  SERVICE_CATEGORY_DETAIL: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/category/:name/details',
+      href: accessRoutes('/services/category/:name/details'),
       title: 'Services Category',
+    },
+  },
+  SERVICE_CATEGORY_ADVANCED: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/category/:name/advanced',
+      href: accessRoutes('/services/category/:name/advanced'),
+      title: 'Services Category Advanced',
+    },
+  },
+  SERVICE_CATEGORY_ADVANCED_EDIT: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/category/:name/advanced/edit',
+      href: accessRoutes('/services/category/:name/advanced/edit'),
+      title: 'Services Category Advanced Edit',
     },
   },
   SERVICE_CATEGORY_DETAIL_EDIT: {
@@ -439,8 +465,30 @@ export const router = createBrowserRouter(
                   element: <AddCategory />,
                 },
                 {
-                  path: defineRoutes(ROUTES.SERVICE_CATEGORY_DETAIL.main.path),
-                  element: <Category />,
+                  path: defineRoutes(
+                    ROUTES.SERVICE_MAIN_CATEGORY_SCREEN.main.path
+                  ),
+                  element: <CategoryScreen />,
+                  children: [
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_CATEGORY_DETAIL.main.path
+                      ),
+                      element: <Category />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_CATEGORY_ADVANCED.main.path
+                      ),
+                      element: <AdvanceCategory />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_CATEGORY_ADVANCED_EDIT.main.path
+                      ),
+                      element: <AdvanceCategoryEdit />,
+                    },
+                  ],
                 },
                 {
                   path: defineRoutes(

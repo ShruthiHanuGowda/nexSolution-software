@@ -58,7 +58,18 @@ export const ShowTimeBlockDrawer = (props: any) => {
             <H5>Time Block</H5>
           </Box>
           <Box sx={{ display: 'flex', gap: 2 }}>
-            <PopupState variant='popover' popupId='demo-popup-menu'>
+            <PopupState
+              variant='popover'
+              anchorOrigin={{
+                vertical: 'center',
+                horizontal: 'left',
+              }}
+              transformOrigin={{
+                vertical: 'bottom',
+                horizontal: 'right',
+              }}
+              popupId='demo-popup-menu'
+            >
               {(popupState) => (
                 <>
                   <ButtonBase {...bindTrigger(popupState)}>

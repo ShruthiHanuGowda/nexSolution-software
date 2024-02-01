@@ -1,9 +1,13 @@
 import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  Body2,
+  Body1,
+} from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@flyksoft/design/hooks/importer';
+
 export const AdvanceCategory = () => {
   const navigate = useNavigate();
   const theme = useTheme();
@@ -47,6 +51,23 @@ export const AdvanceCategory = () => {
         >
           Edit
         </Button>
+      </Grid>
+      <Grid container>
+        <Grid item mt={3}>
+          <Body1
+            sx={{
+              color: '#808080',
+            }}
+            fontSize={16}
+            mb={0.5}
+            fontWeight={600}
+          >
+            Online booking direct link
+          </Body1>
+          <Body2 fontSize={15} fontWeight={500}>
+            http://booking.Flyksoft.com/123456?serviced=14{' '}
+          </Body2>
+        </Grid>
       </Grid>
     </Grid>
   );

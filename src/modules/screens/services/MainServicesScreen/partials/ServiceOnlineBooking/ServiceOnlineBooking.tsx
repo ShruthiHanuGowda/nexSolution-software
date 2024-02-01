@@ -4,15 +4,12 @@ import {
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
 import { useTheme } from '@mui/system';
-import { useParams } from 'react-router-dom';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { useNavigate } from 'react-router-dom';
-import { ROUTES } from '@flyksoft/routes/router';
 
 export const ServiceOnlineBooking = () => {
   const theme = useTheme();
-  let { name } = useParams();
   const navigate = useNavigate();
 
   return (
@@ -67,7 +64,7 @@ export const ServiceOnlineBooking = () => {
         >
           Available in online booking
         </Body1>
-        <Body2 fontSize={15} fontWeight={600}>
+        <Body2 fontSize={15} fontWeight={500}>
           On
         </Body2>
       </Grid>
@@ -82,7 +79,7 @@ export const ServiceOnlineBooking = () => {
         >
           Direct Link
         </Body1>
-        <Body2 fontSize={15} fontWeight={600}>
+        <Body2 fontSize={15} fontWeight={500}>
           http://booking.Flyksoft.com/123456?serviced=14
         </Body2>
       </Grid>
@@ -97,7 +94,7 @@ export const ServiceOnlineBooking = () => {
         >
           Require home address
         </Body1>
-        <Body2 fontSize={15} fontWeight={600}>
+        <Body2 fontSize={15} fontWeight={500}>
           Off
         </Body2>
       </Grid>
@@ -112,7 +109,7 @@ export const ServiceOnlineBooking = () => {
         >
           Require a credit card
         </Body1>
-        <Body2 fontSize={15} fontWeight={600}>
+        <Body2 fontSize={15} fontWeight={500}>
           On
         </Body2>
       </Grid>
@@ -127,7 +124,7 @@ export const ServiceOnlineBooking = () => {
         >
           Require payment at the time of booking
         </Body1>
-        <Body2 fontSize={15} fontWeight={600}>
+        <Body2 fontSize={15} fontWeight={500}>
           No
         </Body2>
       </Grid>

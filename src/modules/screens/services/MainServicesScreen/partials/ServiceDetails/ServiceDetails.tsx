@@ -67,8 +67,9 @@ export const ServiceDetails = () => {
         <Grid item mt={2.5}>
           <Body1
             sx={{
-              color: (theme) => theme.palette.grey[600],
+              color: "#808080",
             }}
+            fontWeight={600}
             fontSize={16}
             mb={0.5}
           >

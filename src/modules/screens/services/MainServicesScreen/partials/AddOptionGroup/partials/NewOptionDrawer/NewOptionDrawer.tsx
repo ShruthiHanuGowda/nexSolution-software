@@ -14,13 +14,21 @@ import { ServiceDuration } from './partials/ServiceDuration/ServiceDuration';
 import { ServicePrice } from './partials/ServicePrice/ServicePrice';
 import { ResourceRequirements } from './partials/ResourceRequirements/ResourceRequirements';
 import { EmployeeExclude } from './partials/EmployeeExclude/EmployeeExclude';
+import { Autocomplete } from '@flyksoft/design/components/importer';
+import TextField from '@mui/material/TextField';
 
 export const NewOptionDrawer = (props: any) => {
   const [serviceDuration, setServiceDuration] = useState<boolean>(false);
   const [servicePrice, setServicePrice] = useState<boolean>(false);
   const [resourceReq, setResourceReq] = useState<boolean>(false);
   const [someEmployee, setSomeEmployee] = useState<boolean>(false);
-
+  const [advanceOption, setAdvanceOption] = useState<boolean>(false);
+  const [commisionDeduction, setCommisionDeduction] = useState<boolean>(false);
+  const top100Films = [
+    { label: 'The Shawshank Redemption', year: 1994 },
+    { label: 'The Godfather', year: 1972 },
+    { label: 'The Godfather: Part II', year: 1974 },
+  ];
   const list = () => (
     <Box sx={{ width: { lg: '500px', xs: '100%' } }} role='presentation'>
       <Box
@@ -157,8 +165,52 @@ export const NewOptionDrawer = (props: any) => {
             />
             <EmployeeExclude someEmployee={someEmployee} />
           </Grid>
+          {/* <Grid item>
+            <Autocomplete
+              disablePortal
+              id='combo-box-demo'
+              options={top100Films}
+              sx={{ width: 300 }}
+              renderInput={(params) => <TextField {...params} label='Movie' />}
+            />
+          </Grid> */}
         </Grid>
       </Box>
+      {!advanceOption && (
+        <Body2
+          sx={{
+            color: (theme: any) => theme.palette.primary.main,
+            fontWeight: 500,
+            fontSize: '13px',
+            cursor: 'pointer',
+          }}
+          mb={1}
+          ml={4}
+          onClick={() => setAdvanceOption(true)}
+        >
+          Advance Options
+        </Body2>
+      )}
+      {advanceOption && (
+        <Grid item ml={4}>
+          <FormControlLabel
+            sx={{
+              '& .MuiTypography-root': {
+                fontSize: '14px',
+                fontWeight: 500,
+              },
+            }}
+            control={
+              <Switch
+                checked={commisionDeduction}
+                onChange={() => setCommisionDeduction(!commisionDeduction)}
+                name='This option has a commission deduction'
+              />
+            }
+            label={'This option has a commission deduction'}
+          />
+        </Grid>
+      )}
     </Box>
   );
   return (

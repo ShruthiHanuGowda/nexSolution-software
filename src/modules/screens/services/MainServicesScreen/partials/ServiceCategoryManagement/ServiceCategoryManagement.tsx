@@ -52,6 +52,25 @@ export const ServiceCategoryManagement = (props: any) => {
                   <MoreDotsSvg color='primary' />
                 </ButtonBase>
                 <Menu
+                  anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right',
+                  }}
+                  transformOrigin={{
+                    vertical: 'top',
+                    horizontal: 'left',
+                  }}
+                  anchorReference='anchorPosition'
+                  anchorPosition={{ top: 0, left: 0 }} // You may need to adjust these values
+                  MenuListProps={{
+                    style: {
+                      left: 'auto',
+                      right: 0,
+                    },
+                  }}
+                  PopoverClasses={{
+                    paper: 'left-menu-paper',
+                  }}
                   slotProps={{
                     paper: {
                       sx: {
@@ -66,24 +85,16 @@ export const ServiceCategoryManagement = (props: any) => {
                 >
                   <MenuItem
                     sx={{ gap: 1, py: 1 }}
-                    onClick={console.log('menue')}
-                  >
-                    <ImportSvg />
-                    <Subtitle3>import</Subtitle3>
-                  </MenuItem>
-                  <MenuItem
-                    sx={{ gap: 1, py: 1 }}
                     onClick={console.log('pass')}
                   >
-                    <ExportSvg />
-                    <Subtitle3>export</Subtitle3>
-                  </MenuItem>
-                  <MenuItem
-                    sx={{ gap: 1, py: 1 }}
-                    onClick={console.log('pass')}
-                  >
-                    <DeleteSvg />
-                    <Subtitle3>delete</Subtitle3>
+                    <DeleteSvg
+                      style={{
+                        width: '15px',
+                        height: '15px',
+                        marginRight: '15px',
+                      }}
+                    />
+                    <Subtitle3 fontSize={14}>delete</Subtitle3>
                   </MenuItem>
                 </Menu>
               </>
