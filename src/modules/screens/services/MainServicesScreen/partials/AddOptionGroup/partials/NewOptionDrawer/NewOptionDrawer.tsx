@@ -14,8 +14,6 @@ import { ServiceDuration } from './partials/ServiceDuration/ServiceDuration';
 import { ServicePrice } from './partials/ServicePrice/ServicePrice';
 import { ResourceRequirements } from './partials/ResourceRequirements/ResourceRequirements';
 import { EmployeeExclude } from './partials/EmployeeExclude/EmployeeExclude';
-import { Autocomplete } from '@flyksoft/design/components/importer';
-import TextField from '@mui/material/TextField';
 
 export const NewOptionDrawer = (props: any) => {
   const [serviceDuration, setServiceDuration] = useState<boolean>(false);
@@ -24,11 +22,7 @@ export const NewOptionDrawer = (props: any) => {
   const [someEmployee, setSomeEmployee] = useState<boolean>(false);
   const [advanceOption, setAdvanceOption] = useState<boolean>(false);
   const [commisionDeduction, setCommisionDeduction] = useState<boolean>(false);
-  const top100Films = [
-    { label: 'The Shawshank Redemption', year: 1994 },
-    { label: 'The Godfather', year: 1972 },
-    { label: 'The Godfather: Part II', year: 1974 },
-  ];
+
   const list = () => (
     <Box sx={{ width: { lg: '500px', xs: '100%' } }} role='presentation'>
       <Box
@@ -165,15 +159,7 @@ export const NewOptionDrawer = (props: any) => {
             />
             <EmployeeExclude someEmployee={someEmployee} />
           </Grid>
-          {/* <Grid item>
-            <Autocomplete
-              disablePortal
-              id='combo-box-demo'
-              options={top100Films}
-              sx={{ width: 300 }}
-              renderInput={(params) => <TextField {...params} label='Movie' />}
-            />
-          </Grid> */}
+         
         </Grid>
       </Box>
       {!advanceOption && (
