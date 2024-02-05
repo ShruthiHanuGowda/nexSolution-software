@@ -1,4 +1,4 @@
-import { FunctionComponent } from 'react';
+import { useState, FunctionComponent } from 'react';
 
 import {
   Body1,
@@ -11,11 +11,14 @@ import {
   Select,
   Subtitle1,
   Switch,
+  Body2,
 } from '@flyksoft/design/components';
 
 export const EmployeeEditDetails: FunctionComponent<{
   onCancel: () => void;
 }> = (props) => {
+  const [additionalOption, setAdditionalOption] = useState<boolean>(false);
+
   return (
     <>
       <Box
@@ -68,12 +71,44 @@ export const EmployeeEditDetails: FunctionComponent<{
             label='Enable in online booking'
           />
 
-          <ButtonBase sx={{ justifyContent: 'flex-start' }}>
-            <Body1 sx={{ color: (theme) => theme.palette.primary.main }}>
-              Additional options
-            </Body1>
-          </ButtonBase>
-
+          {!additionalOption && (
+            <ButtonBase
+              sx={{ justifyContent: 'flex-start' }}
+              onClick={() => setAdditionalOption(true)}
+            >
+              <Body1 sx={{ color: (theme) => theme.palette.primary.main }}>
+                Additional options
+              </Body1>
+            </ButtonBase>
+          )}
+          {additionalOption && (
+            <>
+              <FormControlLabel
+                sx={{
+                  alignItems: 'center',
+                  '& .MuiTypography-root': {
+                    fontSize: '16px',
+                    fontWeight: 500,
+                  },
+                }}
+                control={<Switch checked={true} sx={{ mr: 2 }} size='medium' />}
+                label='Require a credit card in online booking'
+              />
+              <Body2 fontSize={14} fontWeight={500} sx={{ color: '#808080' }}>
+                Turn off this setting if you don’t want to collect credit cards
+                for services booked with this employee online.
+              </Body2>
+              <Select label='Gender' fullWidth>
+                {[
+                  { value: 'Female', lable: 'Female' },
+                  { value: 'Male', lable: 'Male' },
+                  { value: 'Non-binary', lable: 'Non-binary' },
+                ].map((i) => (
+                  <MenuItem value={i.value}>{i.lable}</MenuItem>
+                ))}
+              </Select>
+            </>
+          )}
           <Box
             sx={{
               display: 'flex',

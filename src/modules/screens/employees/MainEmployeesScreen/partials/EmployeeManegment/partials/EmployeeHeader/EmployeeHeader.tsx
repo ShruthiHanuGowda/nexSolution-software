@@ -21,12 +21,16 @@ import { EmployeeArchiveModal, EmployeeChangePassModal } from './partials';
 export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   props
 ) => {
-  const [open, setOpen] = React.useState(false);
-  const handleOpenArchiveModal = () => setOpen(true);
-  const handleCloseArchiveModal = () => setOpen(false);
+  const [changePasswordOpen, setChangePasswordOpen] = React.useState(false);
+  const [archiveEmployeeOpen, setArchiveEmployeeOpen] = React.useState(false);
+  const [changePasswordMessageOpen, setChangePasswordMessageOpen] =
+    React.useState(false);
+  const [employeeHasArchived, setEmployeeHasArchived] = React.useState(false);
+  const handleOpenArchiveModal = () => setArchiveEmployeeOpen(true);
+  const handleCloseArchiveModal = () => setArchiveEmployeeOpen(false);
 
-  const handleOpenChangePassModal = () => setOpen(true);
-  const handleCloseChangePassModal = () => setOpen(false);
+  const handleOpenChangePassModal = () => setChangePasswordOpen(true);
+  const handleCloseChangePassModal = () => setChangePasswordOpen(false);
   return (
     <Box sx={{ width: '100%', pr: { lg: 7, xs: 2 }, pl: { lg: 9, xs: 2 } }}>
       <Box
@@ -126,11 +130,11 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
             )}
           </PopupState>
 
-          <Modal open={open} onClose={handleCloseArchiveModal}>
+          <Modal open={archiveEmployeeOpen} onClose={handleCloseArchiveModal}>
             <EmployeeArchiveModal />
           </Modal>
 
-          <Modal open={open} onClose={handleCloseChangePassModal}>
+          <Modal open={changePasswordOpen} onClose={handleCloseChangePassModal}>
             <EmployeeChangePassModal />
           </Modal>
         </ButtonBase>
