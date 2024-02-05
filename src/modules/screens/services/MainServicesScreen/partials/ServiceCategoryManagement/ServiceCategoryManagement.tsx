@@ -25,7 +25,6 @@ const SideTabs = [
 ];
 
 export const ServiceCategoryManagement = (props: any) => {
-  const theme = useTheme();
   let { name } = useParams();
   const location = useLocation();
 
@@ -117,11 +116,15 @@ export const ServiceCategoryManagement = (props: any) => {
               <Grid lg={4} container direction='column'>
                 {SideTabs.map((tab) => (
                   <Grid item mb={5}>
-                    <Link to={tab}>
+                    <Link to={tab.toLocaleLowerCase()}>
                       <Typography
                         style={{
-                          color: isActive(tab) ? '#101010' : '#808080',
-                          fontWeight: isActive(tab) ? 'bold' : 'normal',
+                          color: isActive(tab.toLocaleLowerCase())
+                            ? '#101010'
+                            : '#808080',
+                          fontWeight: isActive(tab.toLocaleLowerCase())
+                            ? 'bold'
+                            : 'normal',
                         }}
                       >
                         {tab}

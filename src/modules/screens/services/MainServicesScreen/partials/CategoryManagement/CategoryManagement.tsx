@@ -12,12 +12,15 @@ import Menu from '@mui/material/Menu';
 import { MenuItem } from '@flyksoft/design/components/importer';
 import { Subtitle3 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DeleteSvg, ImportSvg, ExportSvg } from '@flyksoft/icons/svg/common';
+import { useLocation } from 'react-router';
 
 const SideTabs = ['Details', 'Advanced'];
 
 export const CategoryManagement = (props: any) => {
   let { name } = useParams();
+  const location = useLocation();
   const isActive = (path) => {
+    console.log('path: ', path);
     return location.pathname.includes(path);
   };
   return (
@@ -127,11 +130,15 @@ export const CategoryManagement = (props: any) => {
         <Grid lg={4} container direction='column'>
           {SideTabs.map((tab) => (
             <Grid item mb={5}>
-              <Link to={tab}>
+              <Link to={tab.toLocaleLowerCase()}>
                 <Typography
                   style={{
-                    color: isActive(tab) ? '#101010' : '#808080',
-                    fontWeight: isActive(tab) ? 'bold' : 'normal',
+                    color: isActive(tab.toLocaleLowerCase())
+                      ? '#101010'
+                      : '#808080',
+                    fontWeight: isActive(tab.toLocaleLowerCase())
+                      ? 'bold'
+                      : 'normal',
                   }}
                 >
                   {tab}

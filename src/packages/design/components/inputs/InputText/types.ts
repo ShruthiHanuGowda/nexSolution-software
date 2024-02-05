@@ -10,7 +10,7 @@ export interface InputTextProps
   label?: ReactNode;
   disabled?: boolean;
   error?: MuiTextFieldProps['error'];
-  variant?: 'outlined' | 'filled';
+  variant?: 'outlined' | 'filled' | 'standard';
   helperText?: string;
   type?: MuiTextFieldProps['type'];
   lableStart?: boolean;

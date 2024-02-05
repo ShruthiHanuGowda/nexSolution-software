@@ -12,7 +12,7 @@ import {
   MarketingSvg,
   ReportsSvg,
   ServicesSvg,
-  SettingHomeSvg,
+  SettingHomeSvg, 
 } from '@flyksoft/icons/svg';
 import MainAppointmentScreen from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 import AddCustomerScreen from '@flyksoft/modules/screens/customer/AddCustomerScreen/AddCustomerScreen';
@@ -48,7 +48,7 @@ import {
   MainDashboardScreen,
   MainEmployeesScreen,
   MainLayout,
-  MainMarketingScreen,
+  MainProductScreen,
   MainReportsScreen,
 } from '@flyksoft/routes';
 import { Providers } from '@flyksoft/system';
@@ -120,12 +120,12 @@ export const ROUTES = {
       title: 'Customer',
     },
   },
-  MARKETING: {
+  PRODUCT: {
     main: {
       icon: <MarketingSvg />,
-      path: '/marketing',
-      href: accessRoutes('/marketing'),
-      title: 'Marketing',
+      path: '/product',
+      href: accessRoutes('/product'),
+      title: 'Product',
     },
   },
   SERVICES: {
@@ -187,8 +187,8 @@ export const ROUTES = {
   SERVICE_CATEGORY_DETAIL_EDIT: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/category/:name/edit',
-      href: accessRoutes('/services/category/:name/edit'),
+      path: '/services/category/:name/details/edit',
+      href: accessRoutes('/services/category/:name/details/edit'),
       title: 'Services Category Edit',
     },
   },
@@ -444,8 +444,8 @@ export const router = createBrowserRouter(
               ],
             },
             {
-              path: defineRoutes(ROUTES.MARKETING.main.path) + '/',
-              element: <MainMarketingScreen />,
+              path: defineRoutes(ROUTES.PRODUCT.main.path) + '/',
+              element: <MainProductScreen />,
             },
             {
               path: defineRoutes(ROUTES.REPORTS.main.path) + '/',

@@ -1,6 +1,6 @@
 import { Box } from '@flyksoft/design';
 
-const MainMarketingScreen = () => {
+const MainProductScreen = () => {
   return (
     <Box
       sx={{
@@ -10,9 +10,9 @@ const MainMarketingScreen = () => {
         gap: 5,
       }}
     >
-      MainMarketingScreen
+      MainProductScreen
     </Box>
   );
 };
 
-export default MainMarketingScreen;
+export default MainProductScreen;

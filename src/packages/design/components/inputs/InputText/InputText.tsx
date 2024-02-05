@@ -13,6 +13,7 @@ const TextFieldComponent: ForwardRefRenderFunction<
     <MuiTextField
       ref={ref}
       {...props}
+      variant={props.variant}
       label={
         props.label ? (
           <WidgetRenderer startWidget={props.label}>

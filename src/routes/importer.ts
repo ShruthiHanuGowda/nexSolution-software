@@ -56,10 +56,10 @@ export const MainEmployeesScreen = lazy(
     )
 );
 
-export const MainMarketingScreen = lazy(
+export const MainProductScreen = lazy(
   () =>
     import(
-      '@flyksoft/modules/screens/marketing/MainMarketingScreen/MainMarketingScreen'
+      '@flyksoft/modules/screens/product/MainProductScreen/MainProductScreen'
     )
 );
 
