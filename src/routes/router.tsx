@@ -12,7 +12,7 @@ import {
   MarketingSvg,
   ReportsSvg,
   ServicesSvg,
-  SettingHomeSvg, 
+  SettingHomeSvg,
 } from '@flyksoft/icons/svg';
 import MainAppointmentScreen from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 import AddCustomerScreen from '@flyksoft/modules/screens/customer/AddCustomerScreen/AddCustomerScreen';
@@ -25,8 +25,10 @@ import { EmployeeInfo } from '@flyksoft/modules/screens/employees/MainEmployeesS
 import { AddEmployee } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/AddEmployee';
 import MainServicesScreen from '@flyksoft/modules/screens/services/MainServicesScreen/MainServicesScreen';
 import { AddService } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService/AddService';
-import { AddProduct } from '@flyksoft/modules/screens/services/MainServicesScreen/AddProduct/AddProduct';
+import { ServiceHome } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceHome/ShowScreen';
+import { AddProduct } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/AddProduct';
 import { ServiceDetails } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceDetails/ServiceDetails';
+import { ServiceLocation } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceLocation/ServiceLocation';
 import { ServiceCustomization } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCustomization/ServiceCustomization';
 import { ServiceOnlineBooking } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceOnlineBooking/ServiceOnlineBooking';
 import { ServiceEmployee } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/serviceEmployee/ServiceEmployee';
@@ -34,10 +36,10 @@ import { ServiceResources } from '@flyksoft/modules/screens/services/MainService
 import { ServiceEditOnlineBooking } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceEditOnlineBooking/ServiceEditOnlineBooking';
 import { AddResourceRequirement } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddResourceRequirement/AddResourceRequirement';
 import { AddOptionGroup } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddOptionGroup/AddOptionGroup';
-import { CategoryScreen } from '@flyksoft/modules/screens/services/MainServicesScreen/CategoryScreen/CategoryScreen';
-import { Category } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryManagement/partials/Category/Category';
-import { AdvanceCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryManagement/partials/AdvanceCategory/AdvanceCategory';
-import { AdvanceCategoryEdit } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryManagement/partials/AdvanceCategoryEdit/AdvanceCategoryEdit';
+import { CategoryScreen } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/CategoryScreen';
+import { Category } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/partials/CategoryManagement/partials/Category/Category';
+import { AdvanceCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/partials/CategoryManagement/partials/AdvanceCategory/AdvanceCategory';
+import { AdvanceCategoryEdit } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/partials/CategoryManagement/partials/AdvanceCategoryEdit/AdvanceCategoryEdit';
 import { EditCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/EditCategory/EditCategory';
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
 import {
@@ -136,11 +138,19 @@ export const ROUTES = {
       title: 'Services',
     },
   },
-  SERVICES_ADD: {
+  SERVICES_HOME: {
     main: {
       icon: <ServicesSvg />,
       path: '/services/',
       href: accessRoutes('/services/'),
+      title: 'Services',
+    },
+  },
+  SERVICES_ADD: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/add-service',
+      href: accessRoutes('/services/add-service'),
       title: 'Add Services',
     },
   },
@@ -206,6 +216,14 @@ export const ROUTES = {
       path: '/services/categories/:name/details',
       href: accessRoutes('/services/categories/:name/details'),
       title: 'Add Services',
+    },
+  },
+  SERVICE_LOCATION: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:name/location',
+      href: accessRoutes('/services/categories/:name/location'),
+      title: 'Location',
     },
   },
   SERVICE_DETAILS_EDIT: {
@@ -457,6 +475,10 @@ export const router = createBrowserRouter(
               element: <MainServicesScreen />,
               children: [
                 {
+                  path: defineRoutes(ROUTES.SERVICES_HOME.main.path),
+                  element: <ServiceHome />,
+                },
+                {
                   path: defineRoutes(ROUTES.SERVICES_ADD.main.path),
                   element: <AddService />,
                 },
@@ -509,6 +531,10 @@ export const router = createBrowserRouter(
                     {
                       path: defineRoutes(ROUTES.SERVICE_DETAILS.main.path),
                       element: <ServiceDetails />,
+                    },
+                    {
+                      path: defineRoutes(ROUTES.SERVICE_LOCATION.main.path),
+                      element: <ServiceLocation />,
                     },
                     {
                       path: defineRoutes(ROUTES.SERVICE_DETAILS_EDIT.main.path),

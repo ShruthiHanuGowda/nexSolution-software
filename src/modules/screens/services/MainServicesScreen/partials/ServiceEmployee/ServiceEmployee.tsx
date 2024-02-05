@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
+import {
+  FormControlLabel,
+  Switch,
+  Box,
+  Grid,
+} from '@flyksoft/design/components/importer';
 import { useTheme } from '@mui/system';
-import { Box } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { InputText } from '@flyksoft/design/components';

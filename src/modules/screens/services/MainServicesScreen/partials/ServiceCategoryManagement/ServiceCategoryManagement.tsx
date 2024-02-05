@@ -2,22 +2,23 @@ import {
   Body1,
   Body2,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Grid } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
-import { useParams } from 'react-router-dom';
-import { Divider } from '@flyksoft/design/components/importer';
-import { Link, useLocation } from 'react-router-dom';
+import {
+  Grid,
+  Divider,
+  ButtonBase,
+  MenuItem,
+} from '@flyksoft/design/components/importer';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
-import { ButtonBase } from '@flyksoft/design/components/importer';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
-import { MenuItem } from '@flyksoft/design/components/importer';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common/MoreDotsSvg';
-import Menu from '@mui/material/Menu';
 import { Subtitle3 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { DeleteSvg, ImportSvg, ExportSvg } from '@flyksoft/icons/svg/common';
+import { DeleteSvg } from '@flyksoft/icons/svg/common';
+import Menu from '@mui/material/Menu';
 
 const SideTabs = [
   'Details',
+  'Location',
   'Employee',
   'Resources',
   'Customization',

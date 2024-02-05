@@ -4,7 +4,7 @@ const sideBarArray = [
   {
     Icon: <ArrowUp />,
     name: 'Service',
-    link: '',
+    link: 'add-service',
     buttonText: 'Add Service',
     subSection: [
       {

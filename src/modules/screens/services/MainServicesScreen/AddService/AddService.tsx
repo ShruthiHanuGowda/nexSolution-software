@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Grid } from '@flyksoft/design/components/importer';
-
 import {
   Body2,
   InputText,
@@ -40,7 +39,7 @@ export const AddService = (props: any) => {
     mr: isInEditMode ? 0 : { sm: 0, md: 0, lg: 15 },
     ml: isInEditMode ? 0 : { xl: 5, lg: 0 },
     p: 2,
-    lg: isInEditMode ?  8 : null,
+    lg: isInEditMode ? 8 : null,
     sx: {
       borderRadius: (theme: any) => theme.spacing(2.5),
       border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,

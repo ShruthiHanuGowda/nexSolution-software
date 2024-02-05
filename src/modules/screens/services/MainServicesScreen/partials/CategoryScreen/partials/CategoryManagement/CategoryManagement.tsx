@@ -1,26 +1,65 @@
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { useParams } from 'react-router-dom';
-import { Divider } from '@flyksoft/design/components/importer';
-import { Link } from 'react-router-dom';
+import {
+  Grid,
+  Divider,
+  ButtonBase,
+} from '@flyksoft/design/components/importer';
+import {
+  Body2,
+  Body1,
+  Subtitle3,
+} from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
-import { ButtonBase } from '@flyksoft/design/components/importer';
-import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common copy/MoreDotsSvg';
-import Menu from '@mui/material/Menu';
 import { MenuItem } from '@flyksoft/design/components/importer';
-import { Subtitle3 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DeleteSvg, ImportSvg, ExportSvg } from '@flyksoft/icons/svg/common';
 import { useLocation } from 'react-router';
+import { Link, useParams } from 'react-router-dom';
+import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import Menu from '@mui/material/Menu';
 
 const SideTabs = ['Details', 'Advanced'];
-
+const MenuItems = [
+  {
+    svg: (
+      <ImportSvg
+        style={{
+          width: '15px',
+          height: '15px',
+          marginRight: '15px',
+        }}
+      />
+    ),
+    subtitle: 'import',
+  },
+  {
+    svg: (
+      <ExportSvg
+        style={{
+          width: '15px',
+          height: '15px',
+          marginRight: '15px',
+        }}
+      />
+    ),
+    subtitle: 'export',
+  },
+  {
+    svg: (
+      <DeleteSvg
+        style={{
+          width: '15px',
+          height: '15px',
+          marginRight: '15px',
+        }}
+      />
+    ),
+    subtitle: 'delete',
+  },
+];
 export const CategoryManagement = (props: any) => {
   let { name } = useParams();
   const location = useLocation();
   const isActive = (path) => {
-    console.log('path: ', path);
     return location.pathname.includes(path);
   };
   return (
@@ -73,45 +112,15 @@ export const CategoryManagement = (props: any) => {
                   }}
                   {...bindMenu(popupState)}
                 >
-                  <MenuItem
-                    sx={{ gap: 1, py: 1 }}
-                    onClick={console.log('menue')}
-                  >
-                    <ImportSvg
-                      style={{
-                        width: '15px',
-                        height: '15px',
-                        marginRight: '15px',
-                      }}
-                    />
-                    <Subtitle3 fontSize={14}>import</Subtitle3>
-                  </MenuItem>
-                  <MenuItem
-                    sx={{ gap: 1, py: 1 }}
-                    onClick={console.log('pass')}
-                  >
-                    <ExportSvg
-                      style={{
-                        width: '15px',
-                        height: '15px',
-                        marginRight: '15px',
-                      }}
-                    />
-                    <Subtitle3 fontSize={14}>export</Subtitle3>
-                  </MenuItem>
-                  <MenuItem
-                    sx={{ gap: 1, py: 1 }}
-                    onClick={console.log('pass')}
-                  >
-                    <DeleteSvg
-                      style={{
-                        width: '15px',
-                        height: '15px',
-                        marginRight: '15px',
-                      }}
-                    />
-                    <Subtitle3 fontSize={14}>delete</Subtitle3>
-                  </MenuItem>
+                  {MenuItems.map((menuitem) => (
+                    <MenuItem
+                      sx={{ gap: 1, py: 1 }}
+                      onClick={console.log('menue')}
+                    >
+                      {menuitem.svg}
+                      <Subtitle3 fontSize={14}>{menuitem.subtitle}</Subtitle3>
+                    </MenuItem>
+                  ))}
                 </Menu>
               </>
             )}

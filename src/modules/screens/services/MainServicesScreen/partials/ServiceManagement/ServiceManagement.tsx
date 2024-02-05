@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { Grid } from '@flyksoft/design/components/importer';
-import ServiceSideBar from '../../ServiceSideBar/ServiceSideBar';
+import ServiceSideBar from '../ServiceSideBar/ServiceSideBar';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 export const ServiceManagement = (props: { outlet: ReactNode }) => {
@@ -19,8 +19,8 @@ export const ServiceManagement = (props: { outlet: ReactNode }) => {
         ml: { lg: 3, xs: 2 },
         width: 'auto',
         justifyContent: {
-          xs: 'center', // Set justifyContent to 'center' under 900px
-          lg: 'space-between', // Set justifyContent to 'space-between' above 900px
+          xs: 'center',
+          lg: 'space-between',
         },
       }}
     >
