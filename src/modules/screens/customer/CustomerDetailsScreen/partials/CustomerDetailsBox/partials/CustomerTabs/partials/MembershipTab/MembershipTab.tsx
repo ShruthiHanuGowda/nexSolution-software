@@ -150,15 +150,6 @@ export const MembershipTab = () => {
         </Link>
       </Box>
 
-      <ButtonBase
-        onClick={() => setOpenAddmembershipDrawer(true)}
-        sx={{ py: 4 }}
-      >
-        <OutlineAddSvg />
-        <Body1 sx={{ color: (theme) => theme.palette.primary.main }}>
-          Add Membership
-        </Body1>
-      </ButtonBase>
       <AddMembershipDrawer
         open={openAddmembershipDrawer}
         onClose={() => setOpenAddmembershipDrawer(false)}
