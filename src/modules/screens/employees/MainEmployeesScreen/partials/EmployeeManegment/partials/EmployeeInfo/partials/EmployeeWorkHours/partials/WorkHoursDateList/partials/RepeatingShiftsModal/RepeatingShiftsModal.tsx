@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Body1,
   Box,
@@ -9,8 +10,23 @@ import {
 } from '@flyksoft/design';
 import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import { Shift } from './partials/shift/shift';
+
+type ShiftItem = {
+  id: number;
+};
 
 export const RepeatingShiftsModal = () => {
+  const [shifts, setShifts] = useState<Array<ShiftItem>>([{ id: 1 }]);
+  const addShift = () => {
+    setShifts((prevState) => [
+      ...prevState,
+      { id: prevState[prevState?.length - 1]?.id + 1 || 1 },
+    ]);
+  };
+  const deleteShift = (id) => {
+    setShifts((prevState) => prevState.filter((item) => item.id !== id));
+  };
   return (
     <>
       <Box
@@ -54,48 +70,15 @@ export const RepeatingShiftsModal = () => {
           </Box>
 
           <Box sx={{ width: '100%' }}>
-            <Box
-              sx={{
-                display: 'flex',
-                alignItems: 'end',
-                gap: 3,
-                pb: 4,
-              }}
-            >
-              <Box sx={{ flex: 1 }}>
-                <Select label='Start Time'>
-                  {[
-                    { value: 'Start Time', lable: 'Start Time' },
-                    { value: 'Start Time', lable: 'Start Time' },
-                    { value: 'Start Time', lable: 'Start Time' },
-                    { value: 'Start Time', lable: 'Start Time' },
-                    { value: 'Start Time', lable: 'Start Time' },
-                  ].map((i) => (
-                    <MenuItem value={i.value}>{i.lable}</MenuItem>
-                  ))}
-                </Select>
-              </Box>
-              <Box sx={{ flex: 1 }}>
-                <Select label='End Time'>
-                  {[
-                    { value: 'End Time', lable: 'End Time' },
-                    { value: 'End Time', lable: 'End Time' },
-                    { value: 'End Time', lable: 'End Time' },
-                    { value: 'End Time', lable: 'End Time' },
-                    { value: 'End Time', lable: 'End Time' },
-                  ].map((i) => (
-                    <MenuItem value={i.value}>{i.lable}</MenuItem>
-                  ))}
-                </Select>
-              </Box>
-              <ButtonBase sx={{ mb: 1 }}>
-                <DeleteSvg />
-              </ButtonBase>
-            </Box>
-
+            {shifts.map((item) => (
+              <Shift handleDelete={deleteShift} id={item.id} />
+            ))}
             <ButtonBase sx={{ width: '100%' }}>
               <OutlineAddSvg />
-              <Body1 sx={{ color: (theme) => theme.palette.primary.main }}>
+              <Body1
+                onClick={() => addShift()}
+                sx={{ color: (theme) => theme.palette.primary.main }}
+              >
                 Add a shift
               </Body1>
             </ButtonBase>
