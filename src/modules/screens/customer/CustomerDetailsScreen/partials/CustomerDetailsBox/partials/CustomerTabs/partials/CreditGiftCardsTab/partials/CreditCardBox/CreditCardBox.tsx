@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
@@ -12,7 +13,12 @@ import {
 import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
+import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
+import { useNavigate } from 'react-router-dom';
+
 export const CreditCardBox = () => {
+  const [deletePermissionModal, setDeletePermissionModal] =
+    useState<boolean>(false);
   return (
     <Box sx={{ pt: { lg: 5, xs: 2 } }}>
       <Subtitle2 sx={{ fontSize: { lg: 20, xs: 14 }, fontWeight: 600 }}>
@@ -67,11 +73,10 @@ export const CreditCardBox = () => {
                   }}
                   {...bindMenu(popupState)}
                 >
-                  <MenuItem sx={{ gap: 1, py: 1 }} onClick={popupState.close}>
-                    <EditFillSvg />
-                    <Body2>Edit</Body2>
-                  </MenuItem>
-                  <MenuItem sx={{ gap: 1, py: 1 }} onClick={popupState.close}>
+                  <MenuItem
+                    sx={{ gap: 1, py: 1 }}
+                    onClick={() => setDeletePermissionModal(true)}
+                  >
                     <DeleteSvg />
                     <Body2>Delete</Body2>
                   </MenuItem>
@@ -122,6 +127,15 @@ export const CreditCardBox = () => {
           </Box>
         </Box>
       </Box>
+      <GetPermissionModal
+        open={deletePermissionModal}
+        onPermission={() => setDeletePermissionModal(false)}
+        onCancelation={() => setDeletePermissionModal(false)}
+        onClose={() => setDeletePermissionModal(false)}
+        title='Delete Card on File'
+        subtitle='Are you sure you want to delete this credit card on file?'
+        permButtonText='Confirm'
+      />
     </Box>
   );
 };

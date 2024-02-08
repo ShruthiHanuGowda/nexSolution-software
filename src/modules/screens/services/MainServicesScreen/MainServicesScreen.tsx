@@ -1,4 +1,4 @@
-import { Box, Grid } from '@flyksoft/design/components/importer';
+import { Box } from '@flyksoft/design/components/importer';
 import { Outlet } from 'react-router-dom';
 import { ServiceManagement } from './partials/ServiceManagement/ServiceManagement';
 

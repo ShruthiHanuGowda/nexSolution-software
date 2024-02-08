@@ -13,6 +13,7 @@ interface MyComponentProps {
   onClose: () => void;
   title: string;
   subtitle: string;
+  permButtonText: string;
 }
 
 export const GetPermissionModal: React.FunctionComponent<MyComponentProps> = ({
@@ -22,6 +23,7 @@ export const GetPermissionModal: React.FunctionComponent<MyComponentProps> = ({
   onClose,
   title,
   subtitle,
+  permButtonText = "save",
 }) => {
   return (
     <div>
@@ -93,7 +95,7 @@ export const GetPermissionModal: React.FunctionComponent<MyComponentProps> = ({
             >
               <Button
                 mr={1}
-                sx={{ px: 5}}
+                sx={{ px: 5 }}
                 variant='outlined'
                 onClick={() => onCancelation()}
               >
@@ -104,7 +106,7 @@ export const GetPermissionModal: React.FunctionComponent<MyComponentProps> = ({
                 variant='contained'
                 onClick={() => onPermission()}
               >
-                save
+                {permButtonText}
               </Button>
             </Grid>
           </Box>

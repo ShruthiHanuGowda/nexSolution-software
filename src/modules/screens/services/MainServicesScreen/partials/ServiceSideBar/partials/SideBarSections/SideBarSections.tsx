@@ -64,8 +64,12 @@ export const SideBarSections: React.FC<ISideSections> = ({ sbEl }) => {
           }}
         />
       </Grid>
-      {subSection.map((subSEC) => (
-        <SideBarSectionSub subSEC={subSEC} open={open}></SideBarSectionSub>
+      {subSection.map((subSEC, index) => (
+        <SideBarSectionSub
+          key={index}
+          subSEC={subSEC}
+          open={open}
+        ></SideBarSectionSub>
       ))}
     </Collapse>
   ) : null;

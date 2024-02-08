@@ -1,4 +1,4 @@
-import React, { FunctionComponent } from 'react';
+import React, { FunctionComponent, useRef } from 'react';
 import { Avatar, ButtonBase, Divider, Hidden, Modal } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
@@ -31,6 +31,7 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
 
   const handleOpenChangePassModal = () => setChangePasswordOpen(true);
   const handleCloseChangePassModal = () => setChangePasswordOpen(false);
+  const inputRef = useRef(null);
   return (
     <Box sx={{ width: '100%', pr: { lg: 7, xs: 2 }, pl: { lg: 9, xs: 2 } }}>
       <Box
@@ -66,9 +67,15 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
                 bottom: 4,
                 right: -4,
               }}
+              onClick={() => inputRef.current.click()}
             >
               <EditSvg />
             </ButtonBase>
+            <input
+              type='file'
+              ref={inputRef}
+              style={{ display: 'none' }} // Hide the file input
+            />
           </Box>
 
           <Hidden lgDown>

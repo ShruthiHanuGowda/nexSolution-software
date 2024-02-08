@@ -12,6 +12,7 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
   const [open, setOpen] = React.useState(false);
   const [openRepeatingShiftsModal, setOpenRepeatingShiftsModal] =
     React.useState(false);
+  const [thisDayOnly, setThisDayOnly] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
   return (
@@ -39,7 +40,8 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
       </Box>
       <Modal open={open} onClose={handleClose}>
         <WorkHourEditModal
-          onRepeating={() => {
+          onRepeating={(thisDayOnly) => {
+            setThisDayOnly(thisDayOnly);
             handleClose();
             setOpenRepeatingShiftsModal(true);
           }}
@@ -50,7 +52,7 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
         open={openRepeatingShiftsModal}
         onClose={() => setOpenRepeatingShiftsModal(false)}
       >
-        <RepeatingShiftsModal />
+        <RepeatingShiftsModal thisDayOnly={thisDayOnly} />
       </Modal>
     </>
   );

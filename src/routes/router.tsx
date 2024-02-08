@@ -131,6 +131,22 @@ export const ROUTES = {
       title: 'Product',
     },
   },
+  PRODUCT_ADD: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/add-product',
+      href: accessRoutes('/product/add-product'),
+      title: 'Add Products',
+    },
+  },
+  PRODUCT_HOME: {
+    main: {
+      icon: <MarketingSvg />,
+      path: '/product',
+      href: accessRoutes('/product'),
+      title: 'Product',
+    },
+  },
   SERVICES: {
     main: {
       icon: <ServicesSvg />,
@@ -297,14 +313,6 @@ export const ROUTES = {
       path: '/services/add_category',
       href: accessRoutes('/services/add_category'),
       title: 'Add Category',
-    },
-  },
-  PRODUCT_ADD: {
-    main: {
-      icon: <ServicesSvg />,
-      path: '/services/product_add',
-      href: accessRoutes('/services/product_add'),
-      title: 'Add Products',
     },
   },
   EMPLOYEES: {
@@ -477,6 +485,12 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.PRODUCT.main.path) + '/',
               element: <MainProductScreen />,
+              children: [
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_ADD.main.path),
+                  element: <AddProduct />,
+                },
+              ],
             },
             {
               path: defineRoutes(ROUTES.REPORTS.main.path) + '/',
@@ -592,10 +606,6 @@ export const router = createBrowserRouter(
                       element: <AddOptionGroup />,
                     },
                   ],
-                },
-                {
-                  path: defineRoutes(ROUTES.PRODUCT_ADD.main.path),
-                  element: <AddProduct />,
                 },
               ],
             },

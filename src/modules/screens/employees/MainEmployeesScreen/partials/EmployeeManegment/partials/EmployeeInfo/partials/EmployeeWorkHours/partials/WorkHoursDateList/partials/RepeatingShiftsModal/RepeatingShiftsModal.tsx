@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import {
   Body1,
   Box,
@@ -11,13 +11,19 @@ import {
 import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { Shift } from './partials/shift/shift';
+import { Switch, FormControlLabel } from '@flyksoft/design/components';
 
 type ShiftItem = {
   id: number;
 };
-
-export const RepeatingShiftsModal = () => {
+type RepeatingShiftsModalProps = {
+  thisDayOnly: boolean;
+};
+export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
+  props: any
+) => {
   const [shifts, setShifts] = useState<Array<ShiftItem>>([{ id: 1 }]);
+  const [notWorking, setNotWorking] = useState<boolean>(false);
   const addShift = () => {
     setShifts((prevState) => [
       ...prevState,
@@ -62,17 +68,53 @@ export const RepeatingShiftsModal = () => {
               alignItems: 'center',
             }}
           >
-            <Subtitle1 sx={{ pb: 4 }}>Edit shifts for Fridays</Subtitle1>
+            <Subtitle1 sx={{ pb: 4 }}>
+              {!props.thisDayOnly
+                ? 'Edit shifts for Fridays'
+                : 'Edit shift for Wednesday, Nov 22, 2023'}
+            </Subtitle1>
             <Body1>
-              Changes apply to all Fridays starting on Nov 24, 2023. This will
-              not affect days with manual schedule overrides.
+              {!props.thisDayOnly
+                ? 'Changes apply to all Fridays starting on Nov 24, 2023. This will not affect days with manual schedule overrides.'
+                : 'Changes only affect shifts on this day.'}
             </Body1>
           </Box>
+
+          {props.thisDayOnly ? (
+            <Box mb={-6} mt={-6} sx={{ width: '100%' }}>
+              <FormControlLabel
+                sx={{
+                  '& .MuiTypography-root': {
+                    fontSize: '14px',
+                    fontWeight: 600,
+                  },
+                }}
+                control={
+                  <Switch
+                    size='medium'
+                    checked={notWorking}
+                    onChange={setNotWorking}
+                  />
+                }
+                label='Not Working'
+              />
+            </Box>
+          ) : null}
 
           <Box sx={{ width: '100%' }}>
             {shifts.map((item) => (
               <Shift handleDelete={deleteShift} id={item.id} />
             ))}
+            {!shifts.length && (
+              <Body1
+                mb={3}
+                fontWeight={600}
+                fontSize={16}
+                sx={{ textAlign: 'center' }}
+              >
+                There are no shifts on this day
+              </Body1>
+            )}
             <ButtonBase sx={{ width: '100%' }}>
               <OutlineAddSvg />
               <Body1
@@ -82,21 +124,28 @@ export const RepeatingShiftsModal = () => {
                 Add a shift
               </Body1>
             </ButtonBase>
-            <Box
-              sx={{ display: 'flex', gap: 1, pt: 3, justifyContent: 'center' }}
-            >
-              <OutlineWarningSvg />
-              <Body1 sx={{ color: (theme) => theme.palette.error.main }}>
-                Overlapping shifts are not allowed.
-              </Body1>
-            </Box>
+            {!props.thisDayOnly && (
+              <Box
+                sx={{
+                  display: 'flex',
+                  gap: 1,
+                  pt: 3,
+                  justifyContent: 'center',
+                }}
+              >
+                <OutlineWarningSvg />
+                <Body1 sx={{ color: (theme) => theme.palette.error.main }}>
+                  Overlapping shifts are not allowed.
+                </Body1>
+              </Box>
+            )}
           </Box>
 
           <Box
             sx={{
               display: 'flex',
               gap: 2,
-              pt: 2.5,
+              pt: 0,
             }}
           >
             <Button sx={{ px: 5 }} variant='outlined'>

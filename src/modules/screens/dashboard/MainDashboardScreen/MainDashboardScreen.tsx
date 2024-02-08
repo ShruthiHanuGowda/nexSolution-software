@@ -5,7 +5,25 @@ import { DashboardClientInfo } from './DashboardClientInfo';
 import { DashboardSalesGraph } from './DashboardSalesGraph';
 import { DashboardTodoList } from './DashboardTodoList';
 
+import { useLoginMutation } from 'apis/Login/LoginApi';
+import { useEffect } from 'react';
+import { setUser } from 'reducers/loginReducer';
+import { useDispatch } from 'react-redux';
 const MainDashboardScreen = () => {
+  const [loginHandler] = useLoginMutation();
+  const dispatch = useDispatch();
+  useEffect(() => {
+    const fetchData = async () => {
+      const result = await loginHandler({
+        username: 'test',
+        password: '12345',
+        device: '1',
+      }).unwrap();
+      console.log('resres: ', result);
+      dispatch(setUser(result));
+    };
+    fetchData();
+  }, []);
   return (
     <>
       <Grid

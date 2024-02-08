@@ -1,23 +1,35 @@
 // src/app/api.ts
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { RootState } from '../../store/store';
 
-export const postsApi = createApi({
-  reducerPath: 'postsApi',
+type Service = {
+  name: string;
+  id: string;
+};
+
+export const servicesApi = createApi({
+  reducerPath: 'servicesApi',
   baseQuery: fetchBaseQuery({
     baseUrl: 'https://newadmin.flyksoft.com',
+    prepareHeaders: (headers, { getState }) => {
+      const user = (getState() as RootState).login.user;
+      headers.set('token', user.accessToken);
+      headers.set('branchId', '1');
+      return headers;
+    },
   }),
   endpoints: (builder) => ({
-    getPosts: builder.query<Post[], void>({
+    getServices: builder.query<Service[], void>({
       query: () => '/services',
     }),
-    createPost: builder.mutation<Post, Partial<Post>>({
+    createService: builder.mutation<Service, Partial<Service>>({
       query: (newPost) => ({
         url: '/services',
         method: 'POST',
         body: newPost,
       }),
     }),
-    updatePost: builder.mutation<
+    updateService: builder.mutation<
       Post,
       { id: number; updatedPost: Partial<Post> }
     >({
@@ -27,18 +39,30 @@ export const postsApi = createApi({
         body: updatedPost,
       }),
     }),
-    deletePost: builder.mutation<void, number>({
+    deleteService: builder.mutation<void, number>({
       query: (id) => ({
         url: `/service/${id}`,
         method: 'DELETE',
       }),
     }),
+    getServiceDetails: builder.query<Service[], void>({
+      query: ({ serviceId }) => `/service/${serviceId}/details`,
+    }),
+    getServiceEmployees: builder.query<Service[], void>({
+      query: ({ serviceId }) => `/service/${serviceId}/details`,
+    }),
+    getServiceOnlineBooking: builder.query<Service[], void>({
+      query: ({ serviceId }) => `/service/${serviceId}/details`,
+    }),
   }),
 });
 
 export const {
-  useGetPostsQuery,
-  useCreatePostMutation,
-  useUpdatePostMutation,
-  useDeletePostMutation,
-} = postsApi;
+  useGetServicesQuery,
+  useGetServiceDetailsQuery,
+  useGetServicesEmployeeQuery,
+  useGetServicesOnlineBookingQuery,
+  useCreateServiceMutation,
+  useUpdateServiceMutation,
+  useDeleteServiceMutation,
+} = servicesApi;

@@ -13,19 +13,40 @@ import { useTheme } from '@mui/system';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ROUTES } from '@flyksoft/routes/router';
+import { useCreateServiceMutation } from 'apis/Service/serviceApi';
+import { useGetServicesQuery } from 'apis/Service/serviceApi';
+import { useEffect } from 'react';
 
 export const AddService = (props: any) => {
+  const [serviceID, setServiceID] = useState('');
+  const [serviceName, setServiceName] = useState('');
+  const [description, setDescription] = useState('');
+  const [duration, setDuration] = useState<number>(0);
   const [proccesingTime, setProccesingTime] = useState<boolean>(false);
+  const [proccessingTimeVal, setProcessingTimeVal] = useState<number>(0);
+  const [finishTime, setFinishTime] = useState<number>(0);
   const [bufferTime, setBufferingTime] = useState<boolean>(false);
-  const [createNewCategory, setCreateNewCategory] = useState<boolean>(false);
-  const [category, setCategory] = useState<string>('');
-  const [duration, setDuration] = useState<string>('');
+  const [beforeBufferTime, setBeforeTime] = useState<number>(0);
+  const [afterBufferTime, setAfterBufferTime] = useState<number>(0);
+  const [categoryId, setCategoryId] = useState<string>('');
+  const [price, setPrice] = useState<boolean>(0);
   const [vat, setVat] = useState<string>('');
   const [branch, setBranch] = useState<string>('');
+  const [categoriesNames, setCategoriesNames] = useState<Array<string>>([]);
+  const result = useGetServicesQuery();
+  useEffect(() => {
+    let cNames = [];
+    cNames = result?.data?.results?.map((el) => ({
+      lable: el.name,
+      value: el.id,
+    }));
+    setCategoriesNames(cNames);
+  }, [result?.data?.results]);
   const theme = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const isInEditMode = location.pathname.includes('/edit'); // Update the condition based on your route structure
+  const [createService] = useCreateServiceMutation();
 
   function handleProccesChange() {
     setProccesingTime(!proccesingTime);
@@ -51,6 +72,17 @@ export const AddService = (props: any) => {
     },
     direction: 'column',
   };
+
+  const createServiceHandler = () => {
+    createService({
+      name: serviceName,
+      description: description,
+      categoryId: categoryId,
+      duration: duration,
+      price: price,
+      vatId : vat
+    });
+  };
   return (
     <>
       <Grid {...containerStyles} direction='column'>
@@ -75,7 +107,12 @@ export const AddService = (props: any) => {
             >
               Service ID
             </Body2>
-            <InputText size='small' placeholder='Enter your service id' />
+            <InputText
+              value={serviceID}
+              onChange={(e) => setServiceID(e.target.value)}
+              size='small'
+              placeholder='Enter your service id'
+            />
           </Grid>
           <Grid item mb={2}>
             <Body2
@@ -87,7 +124,12 @@ export const AddService = (props: any) => {
             >
               Service Name
             </Body2>
-            <InputText size='small' placeholder='e.g. Long Cut' />
+            <InputText
+              value={serviceName}
+              onChange={(e) => setServiceName(e.target.value)}
+              size='small'
+              placeholder='e.g. Long Cut'
+            />
           </Grid>
           <Grid item mb={2}>
             <Body2
@@ -99,7 +141,12 @@ export const AddService = (props: any) => {
             >
               Description
             </Body2>
-            <InputText size='small' placeholder='Enter your description' />
+            <InputText
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              size='small'
+              placeholder='Enter your description'
+            />
           </Grid>
           <Grid item mb={2}>
             <Body2
@@ -113,15 +160,12 @@ export const AddService = (props: any) => {
             </Body2>
             <Select
               onChange={(value) => {
-                setCategory(value);
+                setCategoryId(value);
               }}
               defaultValue='select category'
               fullWidth
             >
-              {[
-                { value: 'first', lable: 'category one' },
-                { value: 'second', lable: 'category two' },
-              ].map((i) => (
+              {categoriesNames?.map((i) => (
                 <MenuItem value={i.value}>{i.lable}</MenuItem>
               ))}
             </Select>
@@ -159,7 +203,7 @@ export const AddService = (props: any) => {
               onChange={(value) => {
                 setDuration(value);
               }}
-              defaultValue='15 min'
+              defaultValue='0'
               fullWidth
             >
               {[
@@ -181,7 +225,12 @@ export const AddService = (props: any) => {
             >
               Price
             </Body2>
-            <InputText size='small' placeholder='AED 35.00' />
+            <InputText
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              size='small'
+              placeholder='AED 35.00'
+            />
           </Grid>
           <Grid item mb={2}>
             <FormControlLabel
@@ -195,6 +244,65 @@ export const AddService = (props: any) => {
               label='Has processing time'
             />
           </Grid>
+          {proccesingTime ? (
+            <>
+              <Grid item mb={2}>
+                <Body2
+                  sx={{
+                    color: (theme: any) => theme.palette.text.primary,
+                    fontWeight: 600,
+                  }}
+                  mb={1}
+                >
+                  Processing time
+                </Body2>
+                <Select
+                  onChange={(value) => {
+                    setProcessingTimeVal(value);
+                  }}
+                  defaultValue='0'
+                  fullWidth
+                  value={proccessingTimeVal}
+                >
+                  {[
+                    { value: 15, lable: '15 min' },
+                    { value: 30, lable: '30 min' },
+                    { value: 45, lable: '45 min' },
+                  ].map((i) => (
+                    <MenuItem value={i.value}>{i.lable}</MenuItem>
+                  ))}
+                </Select>
+              </Grid>
+              <Grid item mb={2}>
+                {' '}
+                <Body2
+                  sx={{
+                    color: (theme: any) => theme.palette.text.primary,
+                    fontWeight: 600,
+                  }}
+                  mb={1}
+                >
+                  Finish time
+                </Body2>
+                <Select
+                  onChange={(value) => {
+                    setFinishTime(value);
+                  }}
+                  defaultValue='0'
+                  fullWidth
+                  value={finishTime}
+                >
+                  {[
+                    { value: 15, lable: '15 min' },
+                    { value: 30, lable: '30 min' },
+                    { value: 45, lable: '45 min' },
+                  ].map((i) => (
+                    <MenuItem value={i.value}>{i.lable}</MenuItem>
+                  ))}
+                </Select>
+              </Grid>
+            </>
+          ) : null}
           <Grid item mb={2}>
             <FormControlLabel
               control={
@@ -207,6 +315,65 @@ export const AddService = (props: any) => {
               label='Has buffer time'
             />
           </Grid>
+          {bufferTime ? (
+            <>
+              <Grid item mb={2}>
+                <Body2
+                  sx={{
+                    color: (theme: any) => theme.palette.text.primary,
+                    fontWeight: 600,
+                  }}
+                  mb={1}
+                >
+                  Before buffer time
+                </Body2>
+                <Select
+                  onChange={(value) => {
+                    setBeforeTime(value);
+                  }}
+                  defaultValue='0'
+                  fullWidth
+                  value={beforeBufferTime}
+                >
+                  {[
+                    { value: 15, lable: '15 min' },
+                    { value: 30, lable: '30 min' },
+                    { value: 45, lable: '45 min' },
+                  ].map((i) => (
+                    <MenuItem value={i.value}>{i.lable}</MenuItem>
+                  ))}
+                </Select>
+              </Grid>
+              <Grid item mb={2}>
+                {' '}
+                <Body2
+                  sx={{
+                    color: (theme: any) => theme.palette.text.primary,
+                    fontWeight: 600,
+                  }}
+                  mb={1}
+                >
+                  After buffer time
+                </Body2>
+                <Select
+                  onChange={(value) => {
+                    setAfterBufferTime(value);
+                  }}
+                  defaultValue='0'
+                  fullWidth
+                  value={afterBufferTime}
+                >
+                  {[
+                    { value: 15, lable: '15 min' },
+                    { value: 30, lable: '30 min' },
+                    { value: 45, lable: '45 min' },
+                  ].map((i) => (
+                    <MenuItem value={i.value}>{i.lable}</MenuItem>
+                  ))}
+                </Select>
+              </Grid>
+            </>
+          ) : null}
           <Grid item mb={2}>
             <Body2
               sx={{
@@ -221,13 +388,13 @@ export const AddService = (props: any) => {
               onChange={(value) => {
                 setVat(value);
               }}
-              defaultValue='5%'
+              defaultValue='5'
               fullWidth
             >
               {[
-                { value: 15, lable: '15%' },
-                { value: 30, lable: '30%' },
-                { value: 45, lable: '45%' },
+                { value: '15', lable: '15%' },
+                { value: '30', lable: '30%' },
+                { value: '45', lable: '45%' },
               ].map((i) => (
                 <MenuItem value={i.value}>{i.lable}</MenuItem>
               ))}

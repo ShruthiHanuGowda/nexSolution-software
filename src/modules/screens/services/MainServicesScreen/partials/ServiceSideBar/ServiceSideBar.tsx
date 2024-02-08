@@ -1,6 +1,5 @@
 import { Grid } from '@flyksoft/design/components/importer';
 import SideBarSectionsArray from './SideBarSectionsArray';
-
 const ServiceSideBar = (props: any) => {
   return (
     <Grid
