@@ -18,6 +18,8 @@ import {
   EmployeeServices,
   EmployeeWorkHours,
 } from './partials';
+import { useParams } from 'react-router';
+import { useGetEmployeeDetailsQuery } from 'apis/Employee/EmployeeApi';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -49,6 +51,8 @@ function a11yProps(index: number) {
 
 export const EmployeeInfo = () => {
   const [, setHeaderTitle] = useRecoilState(headerTitleAtom);
+  let { id } = useParams();
+
   useEffect(() => {
     setHeaderTitle({
       title: 'Employees',
@@ -56,11 +60,15 @@ export const EmployeeInfo = () => {
       describe: '',
     });
   }, []);
-
+  const {
+    data: employeeDetails,
+    error,
+    isLoading,
+  } = useGetEmployeeDetailsQuery({ id });
   const [value, setValue] = React.useState(0);
   const [infoBox] = useQueryParam('info-box', NumberParam);
   const infoBoxes = [
-    <EmployeeInfoDetails />,
+    <EmployeeInfoDetails employeeDetails={employeeDetails} />,
     <EmployeeLocation />,
     <EmployeeNotification />,
     <EmployeePermissions />,
@@ -71,71 +79,82 @@ export const EmployeeInfo = () => {
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
+
   return (
-    <Box
-      sx={{
-        borderLeft: (theme) => `2px solid ${theme.palette.grey[300]}`,
-      }}
-    >
-      <Grid container>
-        <Grid item xs={12}>
-          <EmployeeHeader name='Guy Webb' time='Employee since November 05' />
-        </Grid>
-        <Grid item xs={12}>
-          <Hidden lgDown>
-            <Box
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                pb: 3,
-                pl: 9,
-                pr: 5.5,
-              }}
-            >
-              <Box sx={{ display: 'flex', pt: 4.5, gap: 4 }}>
-                <EmployeeInfoMenu />
-                <Box sx={{ flex: 1 }}>{infoBoxes[infoBox ?? 0]}</Box>
-              </Box>
-            </Box>
-          </Hidden>
-          <Hidden lgUp>
-            <Tabs
-              sx={{
-                px: 2.2,
-                '& button': {
-                  fontSize: 14,
-                  mr: 2,
-                  color: (theme) => theme.palette.text.secondary,
-                },
-                '& .Mui-selected': {
-                  color: (theme) => theme.palette.primary.main,
-                },
-                '& .Mui-disabled': {
-                  display: 'none',
-                },
-                '& .MuiTabs-flexContainer': {
-                  width: 'max-content',
-                },
-              }}
-              value={value}
-              onChange={handleChange}
-              variant='scrollable'
-              aria-label='basic tabs example'
-            >
-              <Tab label='Details' {...a11yProps(0)} />
-              <Tab label='Location' {...a11yProps(1)} />
-              <Tab label='Notifications' {...a11yProps(2)} />
-              <Tab label='Permissions' {...a11yProps(3)} />
-              <Tab label='Services' {...a11yProps(4)} />
-              <Tab label='Work Hours' {...a11yProps(5)} />
-              <Tab label='Compensation' {...a11yProps(6)} />
-            </Tabs>
-            <CustomTabPanel value={value} index={0}>
-              <EmployeeMobileDetails />
-            </CustomTabPanel>
-          </Hidden>
-        </Grid>
-      </Grid>
-    </Box>
+    <>
+      {!isLoading && !error ? (
+        <Box
+          sx={{
+            borderLeft: (theme) => `2px solid ${theme.palette.grey[300]}`,
+          }}
+        >
+          <Grid container>
+            <Grid item xs={12}>
+              <EmployeeHeader
+                name={
+                  employeeDetails.firstName + ' ' + employeeDetails.lastName
+                }
+                time={`Employee since ${employeeDetails.employeeSince}`}
+                employeeId={employeeDetails.id}
+              />
+            </Grid>
+            <Grid item xs={12}>
+              <Hidden lgDown>
+                <Box
+                  sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    pb: 3,
+                    pl: 9,
+                    pr: 5.5,
+                  }}
+                >
+                  <Box sx={{ display: 'flex', pt: 4.5, gap: 4 }}>
+                    <EmployeeInfoMenu />
+                    <Box sx={{ flex: 1 }}>{infoBoxes[infoBox ?? 0]}</Box>
+                  </Box>
+                </Box>
+              </Hidden>
+              <Hidden lgUp>
+                <Tabs
+                  sx={{
+                    px: 2.2,
+                    '& button': {
+                      fontSize: 14,
+                      mr: 2,
+                      color: (theme) => theme.palette.text.secondary,
+                    },
+                    '& .Mui-selected': {
+                      color: (theme) => theme.palette.primary.main,
+                    },
+                    '& .Mui-disabled': {
+                      display: 'none',
+                    },
+                    '& .MuiTabs-flexContainer': {
+                      width: 'max-content',
+                    },
+                  }}
+                  value={value}
+                  onChange={handleChange}
+                  variant='scrollable'
+                  aria-label='basic tabs example'
+                >
+                  <Tab label='Details' {...a11yProps(0)} />
+                  <Tab label='Location' {...a11yProps(1)} />
+                  <Tab label='Notifications' {...a11yProps(2)} />
+                  <Tab label='Permissions' {...a11yProps(3)} />
+                  <Tab label='Services' {...a11yProps(4)} />
+                  <Tab label='Work Hours' {...a11yProps(5)} />
+                  <Tab label='Compensation' {...a11yProps(6)} />
+                </Tabs>
+                <CustomTabPanel value={value} index={0}>
+                  <EmployeeMobileDetails />
+                </CustomTabPanel>
+              </Hidden>
+            </Grid>
+          </Grid>
+        </Box>
+      ) : null}
+    </>
   );
 };

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Button } from '@mui/material';
 
 import { Box, List, Subtitle1 } from '@flyksoft/design/components';
@@ -6,7 +6,31 @@ import { EditSvg } from '@flyksoft/icons/svg';
 
 import { EmployeeEditDetails, EmployeeInfoUserDetails } from './partials';
 
-export const EmployeeInfoDetails = () => {
+type EmployeeInfoDetailsType = {
+  employeeDetails: {
+    id: string;
+    image: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone: {
+      prefix: string;
+      number: string;
+    };
+    userType: string;
+    timeClockPin: string;
+    employeeSince: string;
+    isServiceProvider: boolean;
+    enableInOnlineBooking: boolean;
+    requireACreditCardInOnline: boolean;
+    gender: string;
+    directLink: string;
+  };
+};
+
+export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
+  employeeDetails,
+}) => {
   const [editMode, setEditMode] = useState(false);
   return (
     <>
@@ -53,12 +77,21 @@ export const EmployeeInfoDetails = () => {
               },
             }}
           >
-            <EmployeeInfoUserDetails title='email' desc='guy4747@gmail.com' />
-            <EmployeeInfoUserDetails title='User Type' desc='Normal' />
-            <EmployeeInfoUserDetails title='Is service provider' desc='Yes' />
+            <EmployeeInfoUserDetails
+              title='email'
+              desc={employeeDetails.email}
+            />
+            <EmployeeInfoUserDetails
+              title='User Type'
+              desc={employeeDetails.userType}
+            />
+            <EmployeeInfoUserDetails
+              title='Is service provider'
+              desc={employeeDetails.isServiceProvider ? 'true' : 'false'}
+            />
             <EmployeeInfoUserDetails
               title='Online booking direct link'
-              desc='http://booking.Flyksoft.com/123456?Staffid=1'
+              desc={employeeDetails.directLink}
             />
           </List>
         </Box>

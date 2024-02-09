@@ -1,0 +1,81 @@
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { RootState } from '../../store/store';
+
+type Employee = {
+  name: string;
+  image: string;
+  id: string;
+};
+
+export const employeesApi = createApi({
+  reducerPath: 'employeesApi',
+  baseQuery: fetchBaseQuery({
+    baseUrl: 'https://newadmin.flyksoft.com',
+    prepareHeaders: (headers, { getState }) => {
+      const user = (getState() as RootState).login.user;
+      headers.set('token', user.accessToken);
+      headers.set('branchId', '1');
+      return headers;
+    },
+  }),
+  tagTypes: ['employees'],
+  endpoints: (builder) => ({
+    getEmployees: builder.query<Employee[], void>({
+      query: ({ showArchived = false, query, page = 1, itemCount }) =>
+        `/employees?showArchived=${showArchived}&query=${query}&page=${page}&itemCount=${itemCount}`,
+      providesTags: ['employees'],
+    }),
+    createEmployee: builder.mutation<Employee, Partial<Employee>>({
+      query: (newEmployee) => ({
+        url: '/employee',
+        method: 'POST',
+        body: newEmployee,
+      }),
+      invalidatesTags: ['employees'],
+    }),
+    updateEmployee: builder.mutation<
+      Post,
+      { id: number; updatedEmployee: Partial<Post> }
+    >({
+      query: ({ id, updatedPost }) => ({
+        url: `/employee/`,
+        method: 'PUT',
+        body: updatedEmployee,
+      }),
+      invalidatesTags: ['employees'],
+    }),
+    deleteEmployee: builder.mutation<void, number>({
+      query: (id) => ({
+        url: `/employee/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['employees'],
+    }),
+    archiveEmployee: builder.mutation<void, number>({
+      query: ({ id }) => ({
+        url: `/employee/${id}/archive`,
+        method: 'PATCH',
+        body: { isArchived: true },
+      }),
+      invalidatesTags: ['employees'],
+    }),
+    getEmployeeDetails: builder.query<Employee, void>({
+      query: ({ id }) => `/employee/${id}/details`,
+    }),
+    getEmployeenotificationOptions: builder.query<Employee, void>({
+      query: ({ id }) => `/employee/${id}/notificationOptions`,
+    }),
+  }),
+});
+
+console.log('employeesApi: ', employeesApi);
+
+export const {
+  useGetEmployeesQuery,
+  useCreateEmployeeMutation,
+  useUpdateEmployeeMutation,
+  useDeleteEmployeeMutation,
+  useArchiveEmployeeMutation,
+  useGetEmployeeDetailsQuery,
+  useGetEmployeenotificationOptionsQuery,
+} = employeesApi;

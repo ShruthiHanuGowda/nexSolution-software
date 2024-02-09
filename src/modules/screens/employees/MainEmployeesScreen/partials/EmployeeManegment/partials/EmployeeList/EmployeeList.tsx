@@ -3,8 +3,15 @@ import { Box, Button, Hidden } from '@flyksoft/design';
 import { AddSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 import { EmployeeListItem } from './partials';
+import { useGetEmployeesQuery } from 'apis/Employee/EmployeeApi';
 
 export const EmployeeList = () => {
+  const result = useGetEmployeesQuery({
+    showArchived: false,
+    query: '',
+    page: 1,
+    itemCount: 10,
+  });
   const navigate = useNavigate();
   return (
     <Box
@@ -28,10 +35,9 @@ export const EmployeeList = () => {
         </Button>
       </Hidden>
       <Box sx={{ display: 'grid', gap: 3, mt: { lg: 4, xs: 0 } }}>
-        <EmployeeListItem name='Jenny Cooper' />
-        <EmployeeListItem name='Guy Webb' />
-        <EmployeeListItem name='Jessica Wilson' />
-        <EmployeeListItem name='Jenny Cooper' />
+        {result?.data?.results?.map((emp) => (
+          <EmployeeListItem name={emp.name} employeeId={emp.id} />
+        ))}
       </Box>
 
       <Button

@@ -1,6 +1,31 @@
+import React, { useState } from 'react';
 import { Box, FormControlLabel, Subtitle2, Switch } from '@flyksoft/design';
+import { useParams } from 'react-router';
+import { useGetEmployeenotificationOptionsQuery } from 'apis/Employee/EmployeeApi';
+import { useEffect } from 'react';
 
 export const EmployeeNotification = () => {
+  const [enableSMSForOnline, setEnableSMSForOnline] = useState(false);
+  const [enableSMSForOther, setEnableSMSForOther] = useState(false);
+  const [enableEmailForOnline, setEmailForOnline] = useState(false);
+  const [enableWhatsappForNewMessages, setEnableWhatsappForNewMessages] =
+    useState(false);
+  const { id } = useParams();
+  const {
+    data: employeeNotification,
+    error,
+    isLoading,
+  } = useGetEmployeenotificationOptionsQuery({ id });
+  console.log('employeeNotification: ', employeeNotification);
+  useEffect(() => {
+    console.log('(:', employeeNotification?.enableSMSForOnline);
+    setEnableSMSForOnline(employeeNotification?.enableSMSForOnline);
+    setEnableSMSForOther(employeeNotification?.enableSMSForOther);
+    setEmailForOnline(employeeNotification?.enableEmailForOnline);
+    setEnableWhatsappForNewMessages(
+      employeeNotification?.enableWhatsappForNewMessages
+    );
+  }, []);
   return (
     <>
       <Box
@@ -22,7 +47,13 @@ export const EmployeeNotification = () => {
                 fontWeight: 500,
               },
             }}
-            control={<Switch sx={{ mr: 3 }} size='medium' />}
+            control={
+              <Switch
+                checked={enableSMSForOnline}
+                sx={{ mr: 3 }}
+                size='medium'
+              />
+            }
             label='Online booking are created, changed, or removed'
           />
           <FormControlLabel
@@ -32,7 +63,13 @@ export const EmployeeNotification = () => {
                 fontWeight: 500,
               },
             }}
-            control={<Switch sx={{ mr: 3 }} size='medium' />}
+            control={
+              <Switch
+                checked={enableSMSForOther}
+                sx={{ mr: 3 }}
+                size='medium'
+              />
+            }
             label='Other booking are created, changed, or removed'
           />
         </Box>
@@ -46,7 +83,13 @@ export const EmployeeNotification = () => {
                 fontWeight: 500,
               },
             }}
-            control={<Switch sx={{ mr: 3 }} size='medium' />}
+            control={
+              <Switch
+                checked={enableEmailForOnline}
+                sx={{ mr: 3 }}
+                size='medium'
+              />
+            }
             label='Online booking are created'
           />
         </Box>
@@ -60,7 +103,13 @@ export const EmployeeNotification = () => {
                 fontWeight: 500,
               },
             }}
-            control={<Switch sx={{ mr: 3 }} size='medium' />}
+            control={
+              <Switch
+                checked={enableWhatsappForNewMessages}
+                sx={{ mr: 3 }}
+                size='medium'
+              />
+            }
             label='New message is received'
           />
         </Box>

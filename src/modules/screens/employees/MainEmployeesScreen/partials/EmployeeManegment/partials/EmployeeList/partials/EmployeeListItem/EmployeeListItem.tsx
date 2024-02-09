@@ -13,7 +13,9 @@ export const EmployeeListItem: FunctionComponent<EmployeeListItemProps> = (
 
   return (
     <ButtonBase
-      onClick={() => navigate(ROUTES.EMPLOYEES_INFO.main.href + '/mhgjh')}
+      onClick={() =>
+        navigate(ROUTES.EMPLOYEES_INFO.main.href + '/' + props.employeeId)
+      }
       sx={{
         display: 'flex',
         gap: 2,

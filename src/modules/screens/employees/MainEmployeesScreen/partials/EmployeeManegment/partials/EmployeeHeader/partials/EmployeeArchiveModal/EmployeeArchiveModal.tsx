@@ -1,6 +1,21 @@
+import React from 'react';
 import { Body1, Box, Button, H4 } from '@flyksoft/design/components';
+import { useArchiveEmployeeMutation } from 'apis/Employee/EmployeeApi';
 
-export const EmployeeArchiveModal = () => {
+type EmployeeArchiveModalProps = {
+  employeeId: number;
+};
+
+export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
+  props
+) => {
+  const [archiveEmployee] = useArchiveEmployeeMutation();
+
+  const employeeArchiveHandler = async (employeeId: number) => {
+    const archiveRes = await archiveEmployee({ id: employeeId });
+    console.log('archiveRes: ', archiveRes);
+  };
+
   return (
     <>
       <Box
@@ -58,6 +73,7 @@ export const EmployeeArchiveModal = () => {
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
+              onClick={() => employeeArchiveHandler(props.employeeId)}
             >
               Archive
             </Button>

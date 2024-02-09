@@ -17,15 +17,11 @@ import { ArchiveSvg } from '@flyksoft/icons/svg/common/ArchiveSvg';
 
 import { EmployeeHeaderProps } from './EmployeeHeader.type';
 import { EmployeeArchiveModal, EmployeeChangePassModal } from './partials';
-
 export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   props
 ) => {
   const [changePasswordOpen, setChangePasswordOpen] = React.useState(false);
   const [archiveEmployeeOpen, setArchiveEmployeeOpen] = React.useState(false);
-  const [changePasswordMessageOpen, setChangePasswordMessageOpen] =
-    React.useState(false);
-  const [employeeHasArchived, setEmployeeHasArchived] = React.useState(false);
   const handleOpenArchiveModal = () => setArchiveEmployeeOpen(true);
   const handleCloseArchiveModal = () => setArchiveEmployeeOpen(false);
 
@@ -138,7 +134,7 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
           </PopupState>
 
           <Modal open={archiveEmployeeOpen} onClose={handleCloseArchiveModal}>
-            <EmployeeArchiveModal />
+            <EmployeeArchiveModal employeeId={props.employeeId} />
           </Modal>
 
           <Modal open={changePasswordOpen} onClose={handleCloseChangePassModal}>

@@ -17,6 +17,7 @@ import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/T
 import { SvgIcon } from '@flyksoft/design/components/importer';
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import { ImageFile } from './partials/imageFile';
+import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 
 export const AddProduct = () => {
   const [brand, setBrand] = useState<string>('');
@@ -80,7 +81,19 @@ export const AddProduct = () => {
         >
           New Product
         </Body2>
-        <Grid item mb={3}>
+        <Grid item mb={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={2}
+          >
+            Barcode
+          </Body2>
+          <InputText size='small' placeholder='Enter the barcode' />
+        </Grid>
+        <Grid item mb={2}>
           <Body2
             sx={{
               color: (theme: any) => theme.palette.text.primary,
@@ -92,6 +105,18 @@ export const AddProduct = () => {
           </Body2>
           <InputText size='small' placeholder='Enter product name' />
         </Grid>{' '}
+      </Grid>
+      <Grid item mb={2}>
+        <Body2
+          sx={{
+            color: (theme: any) => theme.palette.text.primary,
+            fontWeight: 600,
+          }}
+          mb={2}
+        >
+          Description
+        </Body2>
+        <InputText size='small' placeholder='Enter the description' />
       </Grid>
       <Grid item mb={2}>
         <Body2
@@ -117,8 +142,27 @@ export const AddProduct = () => {
             <MenuItem value={i.value}>{i.lable}</MenuItem>
           ))}
         </Select>
+        <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
+          <AddSquare
+            style={{ cursor: 'pointer' }}
+            onClick={() => console.log('')}
+          />{' '}
+          <Body2
+            alignItems='center'
+            justifyContent='center'
+            display='flex'
+            sx={{
+              ml: 1,
+              color: (theme: any) => theme.palette.primary.main,
+              cursor: 'pointer',
+            }}
+            onClick={() => console.log('')}
+          >
+            Add Brand
+          </Body2>
+        </Box>
       </Grid>
-      <Grid item mb={3}>
+      <Grid item mb={2}>
         <Body2
           sx={{
             color: (theme: any) => theme.palette.text.primary,
@@ -142,6 +186,25 @@ export const AddProduct = () => {
             <MenuItem value={i.value}>{i.lable}</MenuItem>
           ))}
         </Select>
+        <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
+          <AddSquare
+            style={{ cursor: 'pointer' }}
+            onClick={() => console.log('')}
+          />{' '}
+          <Body2
+            alignItems='center'
+            justifyContent='center'
+            display='flex'
+            sx={{
+              ml: 1,
+              color: (theme: any) => theme.palette.primary.main,
+              cursor: 'pointer',
+            }}
+            onClick={() => console.log('')}
+          >
+            Add Category
+          </Body2>
+        </Box>
       </Grid>
       <Grid container justifyContent='space-between'>
         <Grid item lg={5.8} mb={3} mr={2}>
@@ -152,7 +215,7 @@ export const AddProduct = () => {
             }}
             mb={1}
           >
-            purchase cost optionaly
+            purchase cost (Optional)
           </Body2>
           <InputText size='small' placeholder='e.g. AED 30.00' />
         </Grid>
@@ -169,7 +232,7 @@ export const AddProduct = () => {
           <InputText size='small' placeholder='e.g. AED 30.00' />
         </Grid>
       </Grid>
-      <Grid item mb={3}>
+      <Grid item mb={2}>
         <Body2
           sx={{
             color: (theme: any) => theme.palette.text.primary,
@@ -177,7 +240,7 @@ export const AddProduct = () => {
           }}
           mb={1}
         >
-          Category Name
+          Vat
         </Body2>
         <Select
           onChange={(value) => {
@@ -194,32 +257,7 @@ export const AddProduct = () => {
           ))}
         </Select>
       </Grid>
-      <Grid item mb={3}>
-        <Body2
-          sx={{
-            color: (theme: any) => theme.palette.text.primary,
-            fontWeight: 600,
-          }}
-          mb={1}
-        >
-          Vendor
-        </Body2>
-        <Select
-          onChange={(value) => {
-            setVendor(value);
-          }}
-          defaultValue='None'
-          fullWidth
-        >
-          {[
-            { value: 'v1', lable: 'v1' },
-            { value: 'v2', lable: 'v2' },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
-          ))}
-        </Select>
-      </Grid>
-      <Grid item mb={3}>
+      <Grid item mb={2}>
         <Body2
           sx={{
             color: (theme: any) => theme.palette.text.primary,
@@ -243,8 +281,27 @@ export const AddProduct = () => {
             <MenuItem value={i.value}>{i.lable}</MenuItem>
           ))}
         </Select>
+        <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
+          <AddSquare
+            style={{ cursor: 'pointer' }}
+            onClick={() => console.log('')}
+          />{' '}
+          <Body2
+            alignItems='center'
+            justifyContent='center'
+            display='flex'
+            sx={{
+              ml: 1,
+              color: (theme: any) => theme.palette.primary.main,
+              cursor: 'pointer',
+            }}
+            onClick={() => console.log('')}
+          >
+            Add Vendor
+          </Body2>
+        </Box>
       </Grid>
-      <Grid item mb={3}>
+      <Grid item mb={2}>
         <FormControlLabel
           control={
             <Switch
@@ -285,31 +342,7 @@ export const AddProduct = () => {
           <InputText size='small' placeholder='Enter the number' />
         </Grid>
       </Grid>
-      <Grid item mb={3}>
-        <Body2
-          sx={{
-            color: (theme: any) => theme.palette.text.primary,
-            fontWeight: 600,
-          }}
-          mb={2}
-        >
-          Barcode(optional)
-        </Body2>
-        <InputText size='small' placeholder='Enter the barcode' />
-      </Grid>
-      <Grid item mb={3}>
-        <Body2
-          sx={{
-            color: (theme: any) => theme.palette.text.primary,
-            fontWeight: 600,
-          }}
-          mb={2}
-        >
-          Description(optional)
-        </Body2>
-        <InputText size='small' placeholder='Enter the description' />
-      </Grid>
-      <Grid item mb={3}>
+      <Grid item mb={2}>
         <FormControlLabel
           control={
             <Switch
@@ -321,7 +354,7 @@ export const AddProduct = () => {
           label='Backbar product'
         />
       </Grid>
-      <Grid item mb={3}>
+      <Grid item mb={2}>
         <FormControlLabel
           control={
             <Switch
@@ -333,7 +366,7 @@ export const AddProduct = () => {
           label='Retail product'
         />
       </Grid>
-      <Grid item mb={3}>
+      <Grid item mb={2}>
         <FormControlLabel
           control={
             <Switch
@@ -345,7 +378,7 @@ export const AddProduct = () => {
           label='Sell product online'
         />
       </Grid>
-      <Grid item mb={3}>
+      <Grid item mb={2}>
         <FormControlLabel
           control={
             <Switch
@@ -357,7 +390,7 @@ export const AddProduct = () => {
           label='Calculate Commission for Sales'
         />
       </Grid>
-      <Grid item mb={3}>
+      <Grid item mb={2}>
         <FormControlLabel
           control={
             <Switch
@@ -369,7 +402,7 @@ export const AddProduct = () => {
           label='Assign an employee to sale'
         />
       </Grid>
-      <Grid item mb={3}>
+      <Grid item mb={2}>
         <FormControlLabel
           control={
             <Switch
@@ -381,7 +414,7 @@ export const AddProduct = () => {
           label='Consider as sales revenue in reports'
         />
       </Grid>
-      <Grid item mb={3}>
+      <Grid item mb={2}>
         <FormControlLabel
           control={
             <Switch
@@ -393,7 +426,8 @@ export const AddProduct = () => {
           label='Automatically add to all new sales'
         />
       </Grid>
-      <Grid item mb={3}>
+      <Grid item mb={2}>
+        <Body2 mb={4}>Photos</Body2>
         <Typography
           sx={{
             color: (theme) => theme.palette.primary.main,
