@@ -17,6 +17,8 @@ import { ArchiveSvg } from '@flyksoft/icons/svg/common/ArchiveSvg';
 
 import { EmployeeHeaderProps } from './EmployeeHeader.type';
 import { EmployeeArchiveModal, EmployeeChangePassModal } from './partials';
+import { useUpdateEmployeeProfileImageMutation } from 'apis/Employee/EmployeeApi';
+import { useParams } from 'react-router';
 export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   props
 ) => {
@@ -27,7 +29,29 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
 
   const handleOpenChangePassModal = () => setChangePasswordOpen(true);
   const handleCloseChangePassModal = () => setChangePasswordOpen(false);
+  const [imageFile, setImageFile] = React.useState(null);
   const inputRef = useRef(null);
+  const { id } = useParams();
+  const [updateEmployeeProfileImageMutation] =
+    useUpdateEmployeeProfileImageMutation();
+
+  const updateEmployeeProfileImage = async (file) => {
+    const formData = new FormData();
+    formData.append('image', file);
+    const imageUpdateResult = await updateEmployeeProfileImageMutation({
+      id: id,
+      image: file,
+    });
+    console.log('imageUpdateRes: ', imageUpdateResult);
+  };
+  const imageFileOnChangeHandler = (e) => {
+    console.log('targetfiles: ', e.target.files[0]);
+    const file = e.target.files[0];
+    if (file) {
+      setImageFile(file);
+    }
+    updateEmployeeProfileImage(file);
+  };
   return (
     <Box sx={{ width: '100%', pr: { lg: 7, xs: 2 }, pl: { lg: 9, xs: 2 } }}>
       <Box
@@ -70,7 +94,9 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
             <input
               type='file'
               ref={inputRef}
-              style={{ display: 'none' }} // Hide the file input
+              style={{ display: 'none' }}
+              accept='image/*'
+              onChange={(e) => imageFileOnChangeHandler(e)}
             />
           </Box>
 
@@ -134,7 +160,10 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
           </PopupState>
 
           <Modal open={archiveEmployeeOpen} onClose={handleCloseArchiveModal}>
-            <EmployeeArchiveModal employeeId={props.employeeId} />
+            <EmployeeArchiveModal
+              employeeId={props.employeeId}
+              onclose={handleCloseArchiveModal}
+            />
           </Modal>
 
           <Modal open={changePasswordOpen} onClose={handleCloseChangePassModal}>

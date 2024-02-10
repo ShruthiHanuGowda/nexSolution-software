@@ -1,3 +1,4 @@
+import { React, useState, useEffect } from 'react';
 import {
   Body1,
   Body2,
@@ -8,7 +9,22 @@ import {
   Switch,
 } from '@flyksoft/design';
 
-export const PermissionForm = () => {
+type PermissionFormType = {
+  manageFormTemplates: boolean;
+  viewAllFormSubmissions: boolean;
+  viewIndividualFormSubmissions: boolean;
+};
+
+export const PermissionForm: React.FC<PermissionFormType> = ({ perms }) => {
+  const [manageFormTemplates, setManageFormTemplates] = useState(false);
+  const [viewAllFormSubmissions, setViewAllFormSubmissions] = useState(false);
+  const [viewIndividualFormSubmissions, setViewIndividualFormSubmissions] =
+    useState(false);
+  useEffect(() => {
+    setManageFormTemplates(perms?.manageFormTemplates);
+    setViewAllFormSubmissions(perms?.viewAllFormSubmissions);
+    setViewIndividualFormSubmissions(perms?.viewIndividualFormSubmissions);
+  }, [perms]);
   return (
     <Box
       sx={{
@@ -32,7 +48,13 @@ export const PermissionForm = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={manageFormTemplates}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -54,7 +76,13 @@ export const PermissionForm = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={viewAllFormSubmissions}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -74,7 +102,13 @@ export const PermissionForm = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={viewIndividualFormSubmissions}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

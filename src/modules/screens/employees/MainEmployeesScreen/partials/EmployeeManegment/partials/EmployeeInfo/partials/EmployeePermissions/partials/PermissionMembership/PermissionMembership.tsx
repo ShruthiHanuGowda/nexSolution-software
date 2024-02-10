@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 import {
   Body1,
   Body2,
@@ -7,8 +8,22 @@ import {
   Subtitle2,
   Switch,
 } from '@flyksoft/design';
+import { useEffect } from 'react';
 
-export const PermissionMembership = () => {
+type PermissionMembershipProps = {
+  manageMembershipSetups: boolean;
+  manageMemberships: boolean;
+};
+
+export const PermissionMembership: React.FC<PermissionMembershipProps> = ({
+  perms,
+}) => {
+  const [manageMembershipSetups, setManageMembershipSetups] = useState(false);
+  const [manageMemberships, setManageMemberships] = useState(false);
+  useEffect(() => {
+    setManageMembershipSetups(perms?.manageMembershipSetups);
+    setManageMemberships(perms?.manageMemberships);
+  }, [perms]);
   return (
     <Box
       sx={{
@@ -32,7 +47,9 @@ export const PermissionMembership = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch checked={manageMemberships} sx={{ mr: 3 }} size='medium' />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -52,7 +69,13 @@ export const PermissionMembership = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={manageMembershipSetups}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

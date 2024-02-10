@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from 'react';
 import {
   Body1,
   Body2,
@@ -8,7 +9,25 @@ import {
   Switch,
 } from '@flyksoft/design';
 
-export const PermissionMessage = () => {
+type PermisssionMessageType = {
+  sendMessages: boolean;
+  viewAllConversations: boolean;
+  viewIndividualConversations: boolean;
+};
+
+export const PermissionMessage: React.FC<PermisssionMessageType> = ({
+  perms,
+}) => {
+  const [sendMessages, setSendMessages] = useState(false);
+  const [viewAllConversations, setViewAllConversations] = useState(false);
+  const [viewIndividualConversations, setViewIndividualConversations] =
+    useState(false);
+
+  useEffect(() => {
+    setSendMessages(perms?.sendMessages);
+    setViewAllConversations(perms?.viewAllConversations);
+    setViewIndividualConversations(perms?.viewAllConversations);
+  }, [perms]);
   return (
     <Box
       sx={{
@@ -31,7 +50,13 @@ export const PermissionMessage = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={viewIndividualConversations}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -52,7 +77,13 @@ export const PermissionMessage = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={viewAllConversations}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -73,7 +104,9 @@ export const PermissionMessage = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch checked={sendMessages} sx={{ mr: 3 }} size='medium' />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can send messages</Body1>

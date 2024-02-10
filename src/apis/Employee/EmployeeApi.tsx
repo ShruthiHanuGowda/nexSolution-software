@@ -65,6 +65,23 @@ export const employeesApi = createApi({
     getEmployeenotificationOptions: builder.query<Employee, void>({
       query: ({ id }) => `/employee/${id}/notificationOptions`,
     }),
+    getEmployeePermissions: builder.query<Employee, void>({
+      query: ({ id }) => `/employee/${id}/permissions`,
+    }),
+    updateEmployeeProfileImage: builder.mutation<void, void>({
+      query: ({ id, image }) => {
+        var bodyFormData = new FormData();
+        bodyFormData.append('image', image);
+        console.log({ bodyFormData, image });
+        return {
+          url: `/employee/${id}/image`,
+          method: 'PATCH',
+          body: { image: bodyFormData },
+          formData: true,
+        };
+      },
+      invalidatesTags: ['employees'],
+    }),
   }),
 });
 
@@ -78,4 +95,6 @@ export const {
   useArchiveEmployeeMutation,
   useGetEmployeeDetailsQuery,
   useGetEmployeenotificationOptionsQuery,
+  useGetEmployeePermissionsQuery,
+  useUpdateEmployeeProfileImageMutation,
 } = employeesApi;

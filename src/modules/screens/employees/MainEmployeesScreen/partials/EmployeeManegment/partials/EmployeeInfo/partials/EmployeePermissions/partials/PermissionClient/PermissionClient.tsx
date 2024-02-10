@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from 'react';
 import {
   Body1,
   Body2,
@@ -8,7 +9,20 @@ import {
   Switch,
 } from '@flyksoft/design';
 
-export const PermissionClient = () => {
+type PermissionClientType = {
+  accessContactDetails: boolean;
+  viewClientLastNames: boolean;
+};
+
+export const PermissionClient: React.FC<PermissionClientType> = ({ perms }) => {
+  const [accessContactDetails, setAccessContactDetails] = useState(false);
+  const [viewClientLastNames, setViewClientLastNames] = useState(false);
+
+  useEffect(() => {
+    setAccessContactDetails(perms?.accessContactDetails);
+    setViewClientLastNames(perms?.viewClientLastNames);
+  }, [perms]);
+
   return (
     <Box
       sx={{
@@ -31,7 +45,13 @@ export const PermissionClient = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={accessContactDetails}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

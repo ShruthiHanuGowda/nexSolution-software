@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from 'react';
 import {
   Body1,
   Body2,
@@ -8,7 +9,21 @@ import {
   Switch,
 } from '@flyksoft/design';
 
-export const PermissionProducts = () => {
+type PermissionProductType = {
+  manageProducts: boolean;
+  managePurchaseOrders: boolean;
+};
+
+export const PermissionProducts: React.FC<PermissionProductType> = ({
+  perms,
+}) => {
+  const [manageProducts, setManageProducts] = useState(false);
+  const [managePurchaseOrders, setManagePurchaseOrders] = useState(false);
+  useEffect(() => {
+    setManageProducts(perms?.manageProducts);
+    setManagePurchaseOrders(perms?.managePurchaseOrders);
+  }, [perms]);
+
   return (
     <Box
       sx={{
@@ -31,7 +46,9 @@ export const PermissionProducts = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch checked={manageProducts} sx={{ mr: 3 }} size='medium' />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can manage products</Body1>
@@ -50,7 +67,13 @@ export const PermissionProducts = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={managePurchaseOrders}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

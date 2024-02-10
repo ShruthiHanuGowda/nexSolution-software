@@ -30,9 +30,21 @@ export const AddEmployee = () => {
   const handleChange = (newValue: React.SetStateAction<string>) => {
     setPrefix(newValue);
   };
-  const createEmployeeSubmit = () => {
+  function onEmployeeCreationSuccess() {
+    setFirstName('');
+    setLastName('');
+    setEmail('');
+    setUserType('');
+    setTimeClock('');
+    setIsServiceProvider(false);
+    setEnableInOnlineBooking(false);
+    setRequireCredit(false);
+    setGender('');
+    setPrefix('');
+  }
+  const createEmployeeSubmit = async () => {
     let phoneSplited = prefix.split(' ');
-    const createResult = createEmployee({
+    const createResult = await createEmployee({
       firstName: firstName,
       lastName: lastName,
       email: email,
@@ -47,6 +59,9 @@ export const AddEmployee = () => {
       requireCreditCard: requireCredit,
       gender: gender.toLocaleLowerCase(),
     });
+    if (createResult.data.status) {
+      onEmployeeCreationSuccess();
+    }
   };
   return (
     <Box

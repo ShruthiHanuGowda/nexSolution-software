@@ -4,6 +4,7 @@ import { useArchiveEmployeeMutation } from 'apis/Employee/EmployeeApi';
 
 type EmployeeArchiveModalProps = {
   employeeId: number;
+  onclose: () => void;
 };
 
 export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
@@ -13,7 +14,9 @@ export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
 
   const employeeArchiveHandler = async (employeeId: number) => {
     const archiveRes = await archiveEmployee({ id: employeeId });
-    console.log('archiveRes: ', archiveRes);
+    if (archiveRes?.data?.status) {
+      props.onclose();
+    }
   };
 
   return (
@@ -67,7 +70,11 @@ export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
               pt: 2,
             }}
           >
-            <Button variant='outlined' sx={{ px: 4 }}>
+            <Button
+              variant='outlined'
+              sx={{ px: 4 }}
+              onClick={() => props.onclose()}
+            >
               Cancel
             </Button>
             <Button

@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import {
   Body1,
   Body2,
@@ -7,8 +8,47 @@ import {
   Subtitle2,
   Switch,
 } from '@flyksoft/design';
+type PermissionCashDrawerProps = {
+  perms: {
+    bookAndChangeOwnAppointments: boolean;
+    bookAndOtherPeoplesAppointments: boolean;
+    changeStatusOfAppointments: boolean;
+    createAndChangeOwnTimeBlocks: boolean;
+    createAndChangePeoplesTimeBlocks: boolean;
+    manageWaitlist: boolean;
+    viewOtherPeoplesCalendar: boolean;
+  };
+};
+export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = ({
+  perms,
+}) => {
+  const [bookAndChangeOwnAppointments, setBookAndChangeOwnAppointments] =
+    useState(false);
+  const [bookAndOtherPeoplesAppointments, setBookAndOtherPeoplesAppointments] =
+    useState(false);
+  const [changeStatusOfAppointments, setChangeStatusOfAppointments] =
+    useState(false);
+  const [createAndChangeOwnTimeBlocks, setCreateAndChangeOwnTimeBlocks] =
+    useState(false);
+  const [
+    createAndChangePeoplesTimeBlocks,
+    setCreateAndChangePeoplesTimeBlocks,
+  ] = useState(false);
+  const [manageWaitlist, setManageWaitlist] = useState(false);
+  const [viewOtherPeoplesCalendar, setViewOtherPeoplesCalendar] =
+    useState(false);
 
-export const PermissionsCalender = () => {
+  useEffect(() => {
+    setBookAndChangeOwnAppointments(perms?.bookAndChangeOwnAppointments);
+    setBookAndOtherPeoplesAppointments(perms?.bookAndOtherPeoplesAppointments);
+    setChangeStatusOfAppointments(perms?.changeStatusOfAppointments);
+    setCreateAndChangeOwnTimeBlocks(perms?.createAndChangeOwnTimeBlocks);
+    setCreateAndChangePeoplesTimeBlocks(
+      perms?.createAndChangePeoplesTimeBlocks
+    );
+    setManageWaitlist(perms?.manageWaitlist);
+    setViewOtherPeoplesCalendar(perms?.viewOtherPeoplesCalendar);
+  }, [perms]);
   return (
     <Box
       sx={{
@@ -31,7 +71,13 @@ export const PermissionsCalender = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={bookAndChangeOwnAppointments}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -52,7 +98,13 @@ export const PermissionsCalender = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={bookAndOtherPeoplesAppointments}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -73,7 +125,12 @@ export const PermissionsCalender = () => {
             },
           }}
           control={
-            <Switch defaultChecked={true} sx={{ mr: 3 }} size='medium' />
+            <Switch
+              checked={changeStatusOfAppointments}
+              defaultChecked={true}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
           }
           label={
             <>
@@ -95,7 +152,13 @@ export const PermissionsCalender = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={createAndChangeOwnTimeBlocks}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -116,7 +179,13 @@ export const PermissionsCalender = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={createAndChangePeoplesTimeBlocks}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -136,7 +205,9 @@ export const PermissionsCalender = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch checked={manageWaitlist} sx={{ mr: 3 }} size='medium' />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -156,7 +227,13 @@ export const PermissionsCalender = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={viewOtherPeoplesCalendar}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can manage waitlist</Body1>

@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from 'react';
 import {
   Body1,
   Body2,
@@ -8,7 +9,32 @@ import {
   Switch,
 } from '@flyksoft/design';
 
-export const PermissionSales = () => {
+type PermissionSalseType = {
+  refundPayments: boolean;
+  sellNonRetailProducts: boolean;
+  startCheckoutAndModifySales: boolean;
+  viewAllSales: boolean;
+  viewIndividualSales: boolean;
+  viewListOfOwnSales: boolean;
+};
+
+export const PermissionSales: React.FC<PermissionSalseType> = ({ perms }) => {
+  const [refundPayments, setRefundPayments] = useState(false);
+  const [sellNonRetailProducts, setSellNonRetailProducts] = useState(false);
+  const [startCheckoutAndModifySales, setStartCheckoutAndModifySales] =
+    useState(false);
+  const [viewAllSales, setViewAllSales] = useState(false);
+  const [viewIndividualSales, setViewIndividualSales] = useState(false);
+  const [viewListOfOwnSales, setViewListOfOwnSales] = useState(false);
+
+  useEffect(() => {
+    setRefundPayments(perms?.refundPayments);
+    setSellNonRetailProducts(perms?.sellNonRetailProducts);
+    setStartCheckoutAndModifySales(perms?.startCheckoutAndModifySales);
+    setViewAllSales(perms?.viewAllSales);
+    setViewIndividualSales(perms?.viewIndividualSales);
+    setViewListOfOwnSales(perms?.viewListOfOwnSales);
+  }, [perms]);
   return (
     <Box
       sx={{
@@ -32,7 +58,13 @@ export const PermissionSales = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={viewIndividualSales}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -53,7 +85,9 @@ export const PermissionSales = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch checked={viewListOfOwnSales} sx={{ mr: 3 }} size='medium' />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can view all sales </Body1>
@@ -73,7 +107,12 @@ export const PermissionSales = () => {
             },
           }}
           control={
-            <Switch defaultChecked={true} sx={{ mr: 3 }} size='medium' />
+            <Switch
+              checked={refundPayments}
+              defaultChecked={true}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
           }
           label={
             <>
@@ -95,7 +134,13 @@ export const PermissionSales = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={sellNonRetailProducts}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -117,7 +162,9 @@ export const PermissionSales = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch checked={viewAllSales} sx={{ mr: 3 }} size='medium' />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -137,7 +184,13 @@ export const PermissionSales = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={startCheckoutAndModifySales}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can refund payments</Body1>

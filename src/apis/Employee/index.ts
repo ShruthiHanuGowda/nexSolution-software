@@ -6,4 +6,6 @@ export {
   useArchiveEmployeeMutation,
   useGetEmployeeDetailsQuery,
   useGetEmployeenotificationOptionsQuery,
+  useGetEmployeePermissionsQuery,
+  useUpdateEmployeeProfileImageMutation,
 } from './EmployeeApi';

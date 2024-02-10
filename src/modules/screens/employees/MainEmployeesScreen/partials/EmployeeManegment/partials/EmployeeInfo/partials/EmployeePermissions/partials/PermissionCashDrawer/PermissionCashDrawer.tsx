@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from 'react';
 import {
   Body1,
   Body2,
@@ -8,7 +9,17 @@ import {
   Switch,
 } from '@flyksoft/design';
 
-export const PermissionCashDrawer = () => {
+type PermissionCashDrawerProps = {
+  manageCashDrawer: boolean;
+};
+
+export const PermissionCashDrawer: React.FC<PermissionCashDrawerProps> = ({
+  perms,
+}) => {
+  const [manageCashDrawer, setManageCashDrawer] = useState(false);
+  useEffect(() => {
+    setManageCashDrawer(perms?.manageCashDrawer);
+  }, [perms]);
   return (
     <Box
       sx={{
@@ -32,7 +43,9 @@ export const PermissionCashDrawer = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch checked={manageCashDrawer} sx={{ mr: 3 }} size='medium' />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

@@ -10,7 +10,7 @@ import {
 } from '@flyksoft/design/components';
 import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
 import { useTheme } from '@mui/system';
-Cimport { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ROUTES } from '@flyksoft/routes/router';
 import { useCreateServiceMutation } from 'apis/Service/serviceApi';
 import { useGetServicesQuery } from 'apis/Service/serviceApi';

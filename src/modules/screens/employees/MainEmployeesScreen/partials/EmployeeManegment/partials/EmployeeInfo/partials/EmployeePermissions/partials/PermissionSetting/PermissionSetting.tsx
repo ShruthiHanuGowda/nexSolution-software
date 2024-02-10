@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from 'react';
 import {
   Body1,
   Body2,
@@ -8,7 +9,23 @@ import {
   Switch,
 } from '@flyksoft/design';
 
-export const PermissionSetting = () => {
+type PermissionSettingType = {
+  manageEmployees: boolean;
+  managePaymentsAccounts: boolean;
+  manageServiceSettings: boolean;
+};
+
+export const PermissionSetting: React.FC<PermissionSettingType> = ({
+  perms,
+}) => {
+  const [manageEmployees, setManageEmployees] = useState(false);
+  const [managePaymentsAccounts, setManagePaymentsAccounts] = useState(false);
+  const [manageServiceSettings, setManageServiceSettings] = useState(false);
+  useEffect(() => {
+    setManageEmployees(perms?.manageEmployees);
+    setManagePaymentsAccounts(perms?.managePaymentsAccounts);
+    setManageServiceSettings(perms?.manageServiceSettings);
+  }, [perms]);
   return (
     <Box
       sx={{
@@ -32,7 +49,9 @@ export const PermissionSetting = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch checked={manageEmployees} sx={{ mr: 3 }} size='medium' />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -53,7 +72,13 @@ export const PermissionSetting = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={manageServiceSettings}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -73,7 +98,13 @@ export const PermissionSetting = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={managePaymentsAccounts}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

@@ -14,10 +14,12 @@ const MainDashboardScreen = () => {
   const dispatch = useDispatch();
   useEffect(() => {
     const fetchData = async () => {
+      const max = 1000000;
+      const randomInteger = Math.floor(Math.random() * max);
       const result = await loginHandler({
         username: 'test',
         password: '12345',
-        device: '1',
+        device: randomInteger,
       }).unwrap();
       console.log('resres: ', result);
       dispatch(setUser(result));

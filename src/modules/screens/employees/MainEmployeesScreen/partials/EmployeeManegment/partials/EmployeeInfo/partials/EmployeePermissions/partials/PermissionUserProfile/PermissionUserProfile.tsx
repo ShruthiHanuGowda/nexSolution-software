@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from 'react';
 import {
   Body1,
   Body2,
@@ -8,7 +9,26 @@ import {
   Switch,
 } from '@flyksoft/design';
 
-export const PermissionUserProfile = () => {
+type PermissionUserProfileType = {
+  changeOwnServiceAssignments: boolean;
+  changeOwnWorkSchedule: boolean;
+  viewOwnDailyOrWeeklyTotals: boolean;
+};
+
+export const PermissionUserProfile: React.FC<PermissionUserProfileType> = ({
+  perms,
+}) => {
+  const [changeOwnServiceAssignments, setChangeOwnServiceAssignments] =
+    useState(false);
+  const [changeOwnWorkSchedule, setChangeOwnWorkSchedule] = useState(false);
+  const [viewOwnDailyOrWeeklyTotals, setViewOwnDailyOrWeeklyTotals] =
+    useState(false);
+
+  useEffect(() => {
+    setChangeOwnServiceAssignments(perms?.changeOwnServiceAssignments);
+    setChangeOwnWorkSchedule(perms?.changeOwnWorkSchedule);
+    setViewOwnDailyOrWeeklyTotals(perms?.viewOwnDailyOrWeeklyTotals);
+  }, [perms]);
   return (
     <Box
       sx={{
@@ -32,7 +52,13 @@ export const PermissionUserProfile = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={changeOwnWorkSchedule}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -53,7 +79,13 @@ export const PermissionUserProfile = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={changeOwnServiceAssignments}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -74,7 +106,13 @@ export const PermissionUserProfile = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={viewOwnDailyOrWeeklyTotals}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
