@@ -33,11 +33,8 @@ export const employeesApi = createApi({
       }),
       invalidatesTags: ['employees'],
     }),
-    updateEmployee: builder.mutation<
-      Post,
-      { id: number; updatedEmployee: Partial<Post> }
-    >({
-      query: ({ id, updatedPost }) => ({
+    updateEmployee: builder.mutation<Post, { updatedEmployee: Partial<Post> }>({
+      query: ({ updatedEmployee }) => ({
         url: `/employee/`,
         method: 'PUT',
         body: updatedEmployee,
@@ -76,7 +73,7 @@ export const employeesApi = createApi({
         return {
           url: `/employee/${id}/image`,
           method: 'PATCH',
-          body: { image: bodyFormData },
+          body: bodyFormData,
           formData: true,
         };
       },

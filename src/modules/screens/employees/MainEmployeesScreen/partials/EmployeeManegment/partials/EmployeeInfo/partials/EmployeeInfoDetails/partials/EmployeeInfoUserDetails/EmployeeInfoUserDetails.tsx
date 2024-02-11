@@ -15,7 +15,7 @@ export const EmployeeInfoUserDetails: FunctionComponent<
           flexDirection: 'column',
           alignItems: 'start',
           textAlign: 'start',
-          gap: 1,
+          gap: 0,
         }}
       >
         <Body1 sx={{ fontWeight: 600, fontSize: { xs: 13 } }}>

@@ -68,7 +68,7 @@ export const EmployeeInfo = () => {
   const [value, setValue] = React.useState(0);
   const [infoBox] = useQueryParam('info-box', NumberParam);
   const infoBoxes = [
-    <EmployeeInfoDetails employeeDetails={employeeDetails} />,
+    <EmployeeInfoDetails employeeDetails={employeeDetails} employeeId={id} />,
     <EmployeeLocation />,
     <EmployeeNotification />,
     <EmployeePermissions />,

@@ -6,7 +6,7 @@ import { EditSvg } from '@flyksoft/icons/svg';
 
 import { EmployeeEditDetails, EmployeeInfoUserDetails } from './partials';
 
-type EmployeeInfoDetailsType = {
+export type EmployeeInfoDetailsType = {
   employeeDetails: {
     id: string;
     image: string;
@@ -26,12 +26,15 @@ type EmployeeInfoDetailsType = {
     gender: string;
     directLink: string;
   };
+  employeeId: string;
 };
 
 export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
   employeeDetails,
+  employeeId,
 }) => {
   const [editMode, setEditMode] = useState(false);
+  console.log('**: ', employeeDetails);
   return (
     <>
       {!editMode ? (
@@ -67,7 +70,7 @@ export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
           </Box>
           <List
             sx={{
-              pt: 4.8,
+              pt: 3,
               '& li': {
                 pb: 5,
                 pt: 0,
@@ -96,7 +99,11 @@ export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
           </List>
         </Box>
       ) : (
-        <EmployeeEditDetails onCancel={() => setEditMode(false)} />
+        <EmployeeEditDetails
+          employeeDetails={employeeDetails}
+          employeeId={employeeId}
+          onCancel={() => setEditMode(false)}
+        />
       )}
     </>
   );

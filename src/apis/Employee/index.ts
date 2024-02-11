@@ -3,6 +3,7 @@ export {
   useGetServiceDetailsQuery,
   useGetServicesEmployeeQuery,
   useGetServicesOnlineBookingQuery,
+  useUpdateEmployeeMutation,
   useArchiveEmployeeMutation,
   useGetEmployeeDetailsQuery,
   useGetEmployeenotificationOptionsQuery,
