@@ -25,7 +25,7 @@ export const AddEmployee = () => {
   const [isServiceProvider, setIsServiceProvider] = useState(true);
   const [enableInOnlineBooking, setEnableInOnlineBooking] = useState(true);
   const [requireCredit, setRequireCredit] = useState(true);
-  const [gender, setGender] = useState('male');
+  const [gender, setGender] = useState('');
   const [prefix, setPrefix] = useState('');
   const handleChange = (newValue: React.SetStateAction<string>) => {
     setPrefix(newValue);

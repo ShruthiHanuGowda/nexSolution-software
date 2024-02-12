@@ -61,6 +61,7 @@ export const EmployeeEditDetails: FunctionComponent<{
     setEmail(props?.employeeDetails?.email);
     setPhoneNumber(
       props?.employeeDetails?.phone.prefix +
+        ' ' +
         props?.employeeDetails?.phone.number
     );
     setTimeClock(props?.employeeDetails?.timeClockPin);
@@ -100,7 +101,6 @@ export const EmployeeEditDetails: FunctionComponent<{
       props.onEditSuccess();
     }
   };
-
   return (
     <>
       <Box
@@ -154,10 +154,12 @@ export const EmployeeEditDetails: FunctionComponent<{
             value={phoneNumber}
             onChange={handleChange}
           />
+          <Body2 mb={-2} fontSize={14} sx={{ color: '#101010' }}>
+            User Type
+          </Body2>
           <Select
             onChange={(value) => setUserType(value)}
             value={userType}
-            label='User type'
             fullWidth
           >
             {[
@@ -246,15 +248,18 @@ export const EmployeeEditDetails: FunctionComponent<{
                 Turn off this setting if you don’t want to collect credit cards
                 for services booked with this employee online.
               </Body2>
+              <Body2 mb={-2} fontSize={14} sx={{ color: '#101010' }}>
+                Gender
+              </Body2>
               <Select
                 onChange={(value) => setGender(value)}
                 value={gender}
-                label='Gender'
                 fullWidth
               >
                 {[
                   { value: 'female', lable: 'Female' },
                   { value: 'male', lable: 'Male' },
+                  { value: 'nonBinary', lable: 'nonBinary' },
                 ].map((i) => (
                   <MenuItem value={i.value}>{i.lable}</MenuItem>
                 ))}

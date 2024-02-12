@@ -18,7 +18,19 @@ import { useLoginMutation } from 'apis/Login/LoginApi';
 export const LoginForm = () => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [username, setUserName] = useState<string>('');
+  const [password, setPassword] = useState<string>('');
   const [loginHandler] = useLoginMutation();
+  const loginHandlerSubmit = async () => {
+    const max = 1000000;
+    const randomInteger = Math.floor(Math.random() * max);
+    let loginData = {
+      username: username,
+      password: password,
+      device: randomInteger,
+    };
+    let loginResult = await loginHandler(loginData);
+    console.log('loginRes: ', loginResult);
+  };
   return (
     <Box
       sx={{
@@ -39,9 +51,15 @@ export const LoginForm = () => {
       >
         Login
       </H2>
-      <InputText label='username' />
+      <InputText
+        value={username}
+        onChange={(e) => setUserName(e.target.value)}
+        label='username'
+      />
       <InputText
         type={showPassword ? 'text' : 'password'}
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
         InputProps={{
           endAdornment: (
             <ButtonBase
@@ -77,7 +95,13 @@ export const LoginForm = () => {
           <Link to={ROUTES.AUTH.forgot.href}>Forgot Password?</Link>
         </Box>
       </Box>
-      <Button sx={{ mt: 6 }} fullWidth size='large' variant='contained'>
+      <Button
+        onClick={() => loginHandlerSubmit()}
+        sx={{ mt: 6 }}
+        fullWidth
+        size='large'
+        variant='contained'
+      >
         Login
       </Button>
     </Box>
