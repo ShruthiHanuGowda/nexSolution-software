@@ -17,7 +17,7 @@ import { useLoginMutation } from 'apis/Login/LoginApi';
 
 export const LoginForm = () => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
-  const [username ,setUserName] = useState<>('')
+  const [username, setUserName] = useState<string>('');
   const [loginHandler] = useLoginMutation();
   return (
     <Box
