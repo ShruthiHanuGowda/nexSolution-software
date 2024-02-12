@@ -36,7 +36,11 @@ export const EmployeeList = () => {
       </Hidden>
       <Box sx={{ display: 'grid', gap: 3, mt: { lg: 4, xs: 0 } }}>
         {result?.data?.results?.map((emp) => (
-          <EmployeeListItem name={emp.name} employeeId={emp.id} />
+          <EmployeeListItem
+            image={emp?.image || ''}
+            name={emp.name}
+            employeeId={emp.id}
+          />
         ))}
       </Box>
 

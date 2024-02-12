@@ -23,7 +23,7 @@ export const EmployeeListItem: FunctionComponent<EmployeeListItemProps> = (
         justifyContent: 'start',
       }}
     >
-      <Avatar sx={{ width: 50, height: 50 }} src={props?.src} />
+      <Avatar sx={{ width: 50, height: 50 }} src={props?.image} />
       <Body1 sx={{ fontWeight: '600', fontSize: { lg: 16, xs: 14 } }}>
         {props.name}
       </Body1>

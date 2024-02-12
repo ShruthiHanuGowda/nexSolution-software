@@ -42,10 +42,8 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
       id: id,
       image: file,
     });
-    console.log('imageUpdateRes: ', imageUpdateResult);
   };
   const imageFileOnChangeHandler = (e) => {
-    console.log('targetfiles: ', e.target.files[0]);
     const file = e.target.files[0];
     if (file) {
       setImageFile(file);
@@ -73,7 +71,7 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
         >
           <Box sx={{ position: 'relative' }}>
             <Avatar
-              src={props.src}
+              src={props.image}
               sx={{ width: { lg: 128, xs: 50 }, height: { lg: 128, xs: 50 } }}
             />
             <ButtonBase

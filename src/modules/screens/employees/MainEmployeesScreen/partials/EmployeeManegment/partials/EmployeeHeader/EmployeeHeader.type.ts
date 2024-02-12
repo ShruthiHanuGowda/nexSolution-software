@@ -3,4 +3,5 @@ export type EmployeeHeaderProps = {
   name: string;
   time: string;
   employeeId: string;
+  image: string;
 };

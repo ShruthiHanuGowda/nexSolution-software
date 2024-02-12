@@ -96,6 +96,7 @@ export const EmployeeInfo = () => {
                 }
                 time={`Employee since ${employeeDetails.employeeSince}`}
                 employeeId={employeeDetails.id}
+                image={employeeDetails?.image || ''}
               />
             </Grid>
             <Grid item xs={12}>

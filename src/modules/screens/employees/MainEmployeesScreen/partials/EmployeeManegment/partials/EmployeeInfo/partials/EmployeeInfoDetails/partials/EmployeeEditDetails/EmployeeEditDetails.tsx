@@ -81,7 +81,7 @@ export const EmployeeEditDetails: FunctionComponent<{
       timeClockPin: timeClock,
       isServiceProvider: isServiceProvider,
       enableInOnlineBooking: enableInOnlineBooking,
-      requireACreditCardInOnline: false,
+      requireCreditCard: requireCredit,
       gender: gender,
     };
     console.log('updateEmp&*&*: ', updateEmp);
