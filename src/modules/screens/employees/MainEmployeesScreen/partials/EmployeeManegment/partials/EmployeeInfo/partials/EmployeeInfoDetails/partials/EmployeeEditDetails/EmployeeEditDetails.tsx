@@ -84,7 +84,7 @@ export const EmployeeEditDetails: FunctionComponent<{
       email: email,
       phone: {
         prefix: phoneSplitedPrefix,
-        number: phoneSplitedNumber,
+        number: phoneSplitedNumber.replace(/ /g, ''),
       },
       userType: userType,
       timeClockPin: timeClock,

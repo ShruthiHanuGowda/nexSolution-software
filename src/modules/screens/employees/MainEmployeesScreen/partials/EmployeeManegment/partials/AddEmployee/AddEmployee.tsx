@@ -43,14 +43,15 @@ export const AddEmployee = () => {
     setPrefix('');
   }
   const createEmployeeSubmit = async () => {
-    let phoneSplited = prefix.split(' ');
+    let phoneSplitedPrefix = prefix.split(/\s(.+)/)[0];
+    let phoneSplitedNumber = prefix.split(/\s(.+)/)[1];
     const createResult = await createEmployee({
       firstName: firstName,
       lastName: lastName,
       email: email,
       phone: {
-        prefix: phoneSplited[0],
-        number: phoneSplited[1],
+        prefix: phoneSplitedPrefix,
+        number: phoneSplitedNumber.replace(/ /g, ''),
       },
       userType: userType.toLocaleLowerCase(),
       timeClockPin: timeClock,

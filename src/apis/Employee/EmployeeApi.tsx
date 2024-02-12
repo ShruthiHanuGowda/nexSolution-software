@@ -18,7 +18,7 @@ export const employeesApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['employees'],
+  tagTypes: ['employees', 'employee'],
   endpoints: (builder) => ({
     getEmployees: builder.query<Employee[], void>({
       query: ({ showArchived = false, query, page = 1, itemCount }) =>
@@ -42,7 +42,7 @@ export const employeesApi = createApi({
           body: updatedEmployee,
         };
       },
-      invalidatesTags: ['employees'],
+      invalidatesTags: ['employees', 'employee'],
     }),
     deleteEmployee: builder.mutation<void, number>({
       query: (id) => ({
@@ -57,10 +57,11 @@ export const employeesApi = createApi({
         method: 'PATCH',
         body: { isArchived: true },
       }),
-      invalidatesTags: ['employees'],
+      invalidatesTags: ['employees', 'employee'],
     }),
     getEmployeeDetails: builder.query<Employee, void>({
       query: ({ id }) => `/employee/${id}/details`,
+      providesTags: ['employee'],
     }),
     getEmployeenotificationOptions: builder.query<Employee, void>({
       query: ({ id }) => `/employee/${id}/notificationOptions`,
@@ -80,7 +81,7 @@ export const employeesApi = createApi({
           formData: true,
         };
       },
-      invalidatesTags: ['employees'],
+      invalidatesTags: ['employees', 'employee'],
     }),
   }),
 });
