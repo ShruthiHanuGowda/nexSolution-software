@@ -33,7 +33,7 @@ export const ServiceCommission = () => {
           Compensation is calculated as a percentage of service sales
         </Body2>
 
-        <Box sx={{ pl: 7, pt: 6 }}>
+        <Box sx={{ pl: 7, pt: 2.5 }}>
           <FormControlLabel
             value='Basic service commission'
             control={<Radio />}
@@ -43,7 +43,7 @@ export const ServiceCommission = () => {
             A flat percentage of total sales
           </Body2>
         </Box>
-        <Box sx={{ pl: 7, pt: 6 }}>
+        <Box sx={{ pl: 7, pt: 2.5  }}>
           <FormControlLabel
             value='Sliding scale service commission'
             control={<Radio />}

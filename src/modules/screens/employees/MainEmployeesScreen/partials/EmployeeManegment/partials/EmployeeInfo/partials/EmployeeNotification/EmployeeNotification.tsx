@@ -38,7 +38,7 @@ export const EmployeeNotification = () => {
           p: 4,
         }}
       >
-        <Subtitle2>Send SMS when:</Subtitle2>
+        <Subtitle2 fontSize={20}>Send SMS when:</Subtitle2>
         <Box sx={{ pt: 3, display: 'grid', gap: 1, mb: 5 }}>
           <FormControlLabel
             sx={{
@@ -74,7 +74,7 @@ export const EmployeeNotification = () => {
           />
         </Box>
 
-        <Subtitle2>Send Email when:</Subtitle2>
+        <Subtitle2 fontSize={20}>Send Email when:</Subtitle2>
         <Box sx={{ pt: 3, display: 'grid', gap: 1, mb: 5 }}>
           <FormControlLabel
             sx={{
@@ -94,7 +94,7 @@ export const EmployeeNotification = () => {
           />
         </Box>
 
-        <Subtitle2>Send mobile app notification when:</Subtitle2>
+        <Subtitle2 fontSize={20}>Send mobile app notification when:</Subtitle2>
         <Box sx={{ pt: 3, display: 'grid', gap: 1, mb: 5 }}>
           <FormControlLabel
             sx={{

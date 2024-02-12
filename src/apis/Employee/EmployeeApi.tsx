@@ -33,12 +33,15 @@ export const employeesApi = createApi({
       }),
       invalidatesTags: ['employees'],
     }),
-    updateEmployee: builder.mutation<Post, { updatedEmployee: Partial<Post> }>({
-      query: ({ updatedEmployee }) => ({
-        url: `/employee/`,
-        method: 'PUT',
-        body: updatedEmployee,
-      }),
+    updateEmployee: builder.mutation<Employee, Partial<Employee>>({
+      query: ({ updatedEmployee }) => {
+        console.log('updateEmployee: ', updatedEmployee);
+        return {
+          url: `/employee`,
+          method: 'PUT',
+          body: updatedEmployee,
+        };
+      },
       invalidatesTags: ['employees'],
     }),
     deleteEmployee: builder.mutation<void, number>({

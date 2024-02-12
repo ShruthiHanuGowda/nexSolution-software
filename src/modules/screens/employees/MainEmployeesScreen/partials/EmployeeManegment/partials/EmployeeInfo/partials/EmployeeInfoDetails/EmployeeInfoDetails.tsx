@@ -34,7 +34,6 @@ export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
   employeeId,
 }) => {
   const [editMode, setEditMode] = useState(false);
-  console.log('**: ', employeeDetails);
   return (
     <>
       {!editMode ? (
@@ -72,7 +71,7 @@ export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
             sx={{
               pt: 3,
               '& li': {
-                pb: 5,
+                pb: 2.5,
                 pt: 0,
               },
               '& p': {
@@ -103,6 +102,7 @@ export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
           employeeDetails={employeeDetails}
           employeeId={employeeId}
           onCancel={() => setEditMode(false)}
+          onEditSuccess={() => setEditMode(false)}
         />
       )}
     </>

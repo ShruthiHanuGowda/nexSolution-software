@@ -15,6 +15,7 @@ import {
 } from '@flyksoft/design/components';
 import { useEffect } from 'react';
 import { useUpdateEmployeeMutation } from 'apis/Employee/EmployeeApi';
+import { MuiTelInput } from 'mui-tel-input';
 
 type employeeDetailsType = {
   id: string;
@@ -30,20 +31,21 @@ type employeeDetailsType = {
   timeClockPin: string;
   employeeSince: string;
   isServiceProvider: boolean;
-  enableInOnlineBooking: boolean;
-  requireACreditCardInOnline: boolean;
+  enableOnlineBooking: boolean;
+  requireCreditCard: boolean;
   gender: string;
   directLink: string;
 };
 
 export const EmployeeEditDetails: FunctionComponent<{
   onCancel: () => void;
+  onEditSuccess: () => void;
   employeeDetails: employeeDetailsType;
   employeeId: string;
 }> = (props) => {
   const [additionalOption, setAdditionalOption] = useState<boolean>(false);
   const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
+  const [userLastName, setUserLastName] = useState<string>('');
   const [email, setEmail] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [userType, setUserType] = useState('');
@@ -55,7 +57,7 @@ export const EmployeeEditDetails: FunctionComponent<{
 
   useEffect(() => {
     setFirstName(props?.employeeDetails?.firstName);
-    setLastName(props?.employeeDetails?.lastName);
+    setUserLastName(props?.employeeDetails?.lastName);
     setEmail(props?.employeeDetails?.email);
     setPhoneNumber(
       props?.employeeDetails?.phone.prefix +
@@ -63,30 +65,40 @@ export const EmployeeEditDetails: FunctionComponent<{
     );
     setTimeClock(props?.employeeDetails?.timeClockPin);
     setIsServiceProvider(props?.employeeDetails?.isServiceProvider);
-    setRequireCredit(props?.employeeDetails?.requireACreditCardInOnline);
+    setRequireCredit(props?.employeeDetails?.requireCreditCard);
+    setEnableInOnlineBooking(props?.employeeDetails?.enableOnlineBooking);
     setGender(props?.employeeDetails?.gender);
     setUserType(props?.employeeDetails?.userType);
   }, [props.employeeDetails]);
-
   const [updateEmployee] = useUpdateEmployeeMutation();
-
+  const handleChange = (newValue: React.SetStateAction<string>) => {
+    setPhoneNumber(newValue);
+  };
   const updateEmployeeSubmit = async () => {
+    let phoneSplitedPrefix = phoneNumber.split(/\s(.+)/)[0];
+    let phoneSplitedNumber = phoneNumber.split(/\s(.+)/)[1];
     let updateEmp = {
       id: props.employeeId,
       firstName: firstName,
-      lastName: lastName,
+      lastName: userLastName,
       email: email,
-      phone: phoneNumber,
+      phone: {
+        prefix: phoneSplitedPrefix,
+        number: phoneSplitedNumber,
+      },
       userType: userType,
       timeClockPin: timeClock,
       isServiceProvider: isServiceProvider,
-      enableInOnlineBooking: enableInOnlineBooking,
+      enableOnlineBooking: enableInOnlineBooking,
       requireCreditCard: requireCredit,
       gender: gender,
     };
-    console.log('updateEmp&*&*: ', updateEmp);
-    const updatedEmployee = await updateEmployee(updateEmp);
-    console.log('updatedEmployee: ', updatedEmployee);
+    const result = await updateEmployee({
+      updatedEmployee: updateEmp,
+    });
+    if (result?.data?.status) {
+      props.onEditSuccess();
+    }
   };
 
   return (
@@ -112,8 +124,8 @@ export const EmployeeEditDetails: FunctionComponent<{
             size='small'
           />
           <InputText
-            value={lastName}
-            onChange={(e) => setLastName(e.target.vlaue)}
+            value={userLastName}
+            onChange={(e) => setUserLastName(e.target.value)}
             label='Last name'
             type='text'
             size='small'
@@ -125,11 +137,22 @@ export const EmployeeEditDetails: FunctionComponent<{
             type='email'
             size='small'
           />
-          <InputText
-            onChange={(e) => setPhoneNumber(e.target.value)}
-            value={phoneNumber}
-            label='Phone number'
+          <MuiTelInput
+            defaultCountry='AE'
+            sx={{
+              '& .MuiButtonBase-root': {
+                border: 'none',
+                backgroundColor: 'inherit',
+                borderRadius: 0,
+                '&:hover': {
+                  backgroundColor: 'transparent',
+                },
+              },
+            }}
             size='small'
+            label='phone Number'
+            value={phoneNumber}
+            onChange={handleChange}
           />
           <Select
             onChange={(value) => setUserType(value)}
@@ -212,7 +235,7 @@ export const EmployeeEditDetails: FunctionComponent<{
                 control={
                   <Switch
                     checked={requireCredit}
-                    onChange={(e) => setRequireCredit(e.target.value)}
+                    onChange={(e) => setRequireCredit(!requireCredit)}
                     sx={{ mr: 2 }}
                     size='medium'
                   />
