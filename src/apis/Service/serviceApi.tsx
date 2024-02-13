@@ -16,6 +16,31 @@ export const servicesApi = createApi({
       headers.set('branchId', '1');
       return headers;
     },
+    // async onQueryFailed({ error, query }) {
+    //   if (error.status === 401) {
+    //     try {
+    //       const response = await fetch(
+    //         'https://newadmin.flyksoft.com/get/refreshToken',
+    //         {
+    //           method: 'POST',
+    //           headers: {
+    //             'Content-Type': 'application/json',
+    //           },
+    //           body:{token:query.token}
+    //         }
+    //       );
+    //       if (!response.ok) {
+    //         throw new Error('Failed to refresh token');
+    //       }
+    //       const { accessToken } = await response.json();
+    //       console.log('acToken-refresh: ' ,accessToken)
+    //       return fetchBaseQuery.originalQuery(query);
+    //     } catch (error) {
+    //       console.error('Failed to refresh token:', error.message);
+    //     }
+    //   }
+    //   throw error;
+    // },
   }),
   endpoints: (builder) => ({
     getServices: builder.query<Service[], void>({

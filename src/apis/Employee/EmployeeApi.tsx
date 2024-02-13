@@ -1,18 +1,49 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { RootState } from '../../store/store';
+import { setUser } from 'reducers/loginReducer';
 
 type Employee = {
   name: string;
   image: string;
   id: string;
 };
-
+const baseQuery = fetchBaseQuery({
+  baseUrl: 'https://newadmin.flyksoft.com',
+  prepareHeaders: (headers, { getState }) => {
+    const user = (getState() as RootState).login.user;
+    console.log('uuuuuuu: ', user);
+    headers.set('token', user.accessToken);
+    headers.set('branchId', '1');
+    return headers;
+  },
+});
+// const baseQueryWithReauth = async (args, api, extraOptions) => {
+//   let result = await baseQuery(args, api, extraOptions);
+//   if (result.error && result.error.status === 401) {
+//     // try to get a new token
+//     const refreshResult = await baseQuery(
+//       '/get/refreshToken',
+//       api,
+//       extraOptions
+//     );
+//     if (refreshResult.data) {
+//       // store the new token
+//       api.dispatch(setUser(refreshResult.data));
+//       // retry the initial query
+//       result = await baseQuery(args, api, extraOptions);
+//     } else {
+//       // api.dispatch(loggedOut());
+//     }
+//   }
+//   return result;
+// };
 export const employeesApi = createApi({
   reducerPath: 'employeesApi',
-  baseQuery: fetchBaseQuery({
+  baseQuery : fetchBaseQuery({
     baseUrl: 'https://newadmin.flyksoft.com',
     prepareHeaders: (headers, { getState }) => {
       const user = (getState() as RootState).login.user;
+      console.log('uuuuuuu: ', user);
       headers.set('token', user.accessToken);
       headers.set('branchId', '1');
       return headers;

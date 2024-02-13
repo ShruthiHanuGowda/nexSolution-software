@@ -8,14 +8,17 @@ import { Provider } from 'react-redux';
 import store from '../store/store';
 
 import '@flyksoft/static/index.css';
+import Wrapper from './Wrapper';
 
 export const App = () => {
   return (
     <RecoilRoot>
       <Provider store={store}>
-        <ThemeProvider>
-          <RouterProvider router={router} />
-        </ThemeProvider>
+          <Wrapper>
+            <ThemeProvider>
+              <RouterProvider router={router} />
+            </ThemeProvider>
+          </Wrapper>
       </Provider>
     </RecoilRoot>
   );

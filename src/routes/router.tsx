@@ -57,7 +57,6 @@ import {
 import { Providers } from '@flyksoft/system';
 import { AddCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/AddCategory/AddCategory';
 import { ServiceCategoryScreen } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCategoryScreen/ServiceCategoryScreen';
-
 export const ROUTES = {
   DASHBOARD: {
     main: {

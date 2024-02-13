@@ -14,12 +14,17 @@ import {
 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes/router';
 import { useLoginMutation } from 'apis/Login/LoginApi';
+import { useDispatch } from 'react-redux';
+import { setUser } from 'reducers/loginReducer';
+import { useNavigate } from 'react-router-dom';
 
 export const LoginForm = () => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [username, setUserName] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [loginHandler] = useLoginMutation();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const loginHandlerSubmit = async () => {
     const max = 1000000;
     const randomInteger = Math.floor(Math.random() * max);
@@ -28,8 +33,11 @@ export const LoginForm = () => {
       password: password,
       device: randomInteger,
     };
-    let loginResult = await loginHandler(loginData);
-    console.log('loginRes: ', loginResult);
+    let loginResult = await loginHandler(loginData).unwrap();
+    if (loginResult?.accessToken) {
+      dispatch(setUser(loginResult));
+      navigate('/en');
+    }
   };
   return (
     <Box

@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-  user: null, // Initially, no user is logged in
+  user: {}, // Initially, no user is logged in
 };
 
 const loginSlice = createSlice({
@@ -10,9 +10,18 @@ const loginSlice = createSlice({
   reducers: {
     setUser(state, action) {
       state.user = action.payload;
+      localStorage.setItem('user', JSON.stringify(action.payload));
+      localStorage.setItem(
+        'accessToken',
+        JSON.stringify(action.payload.accessToken)
+      );
+      localStorage.setItem(
+        'refreshToken',
+        JSON.stringify(action.payload.refreshToken)
+      );
     },
     clearUser(state) {
-      state.user = null;
+      state.user = {};
     },
   },
 });
