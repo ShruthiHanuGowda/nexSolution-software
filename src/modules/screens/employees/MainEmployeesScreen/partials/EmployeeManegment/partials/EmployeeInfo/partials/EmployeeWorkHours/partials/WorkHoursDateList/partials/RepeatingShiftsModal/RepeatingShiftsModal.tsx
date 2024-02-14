@@ -1,29 +1,61 @@
 import React, { useState } from 'react';
-import {
-  Body1,
-  Box,
-  Button,
-  ButtonBase,
-  MenuItem,
-  Select,
-  Subtitle1,
-} from '@flyksoft/design';
+import { Body1, Box, Button, ButtonBase, Subtitle1 } from '@flyksoft/design';
 import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
-import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { Shift } from './partials/shift/shift';
 import { Switch, FormControlLabel } from '@flyksoft/design/components';
+import { useCreateWorkingHoursMutation } from 'apis/Employee/';
+import { useParams } from 'react-router';
+import { useGetWorkingHoursForDateQuery } from 'apis/Employee';
+import { useEffect } from 'react';
 
 type ShiftItem = {
-  id: number;
+  id: string;
+  startAt: string;
+  endAt: string;
 };
 type RepeatingShiftsModalProps = {
   thisDayOnly: boolean;
+  date: string;
+  onClose: () => void;
+};
+
+type CreateWorkingHour = {
+  employee: string;
+  type: string;
+  times: ShiftItem[];
+  date: string;
+  isNotWorking?: boolean;
 };
 export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   props: any
 ) => {
-  const [shifts, setShifts] = useState<Array<ShiftItem>>([{ id: 1 }]);
+  const [createWorkingHours] = useCreateWorkingHoursMutation();
+  const [shifts, setShifts] = useState<Array<ShiftItem>>([]);
   const [notWorking, setNotWorking] = useState<boolean>(false);
+  const { id } = useParams();
+  const {
+    data: allShiftsForDate,
+    error,
+    isLoading,
+  } = useGetWorkingHoursForDateQuery({
+    employeeId: id,
+    date: props.date,
+  });
+  const generateRandomId = () => {
+    return Math.floor(Math.random() * 1000000); // Adjust the range as needed
+  };
+
+  useEffect(() => {
+    console.log('allShiftsForDate: ', allShiftsForDate);
+    if (allShiftsForDate) {
+      setNotWorking(allShiftsForDate?.isNotWorking);
+      const shiftsWithId = allShiftsForDate?.times?.map((item) => ({
+        ...item,
+        id: generateRandomId(),
+      }));
+      setShifts(shiftsWithId);
+    }
+  }, [allShiftsForDate]);
   const addShift = () => {
     setShifts((prevState) => [
       ...prevState,
@@ -32,6 +64,45 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   };
   const deleteShift = (id) => {
     setShifts((prevState) => prevState.filter((item) => item.id !== id));
+  };
+  const submit = async () => {
+    let data: CreateWorkingHour = {
+      employee: id,
+      type: props.thisDayOnly ? 'dayOnly' : 'repeating',
+      times: shifts,
+      date: props.date,
+    };
+    if (props.thisDayOnly) {
+      data.isNotWorking = notWorking;
+    }
+    const result = await createWorkingHours({ createWoringHourBody: data });
+    if (result?.data?.status) {
+      props.onClose();
+    }
+  };
+  const handleStartTime = (value: string, id: string) => {
+    setShifts((prevState) =>
+      prevState?.map((shift) => {
+        if (shift.id === id) {
+          return {
+            ...shift,
+            startAt: value,
+          };
+        } else return shift;
+      })
+    );
+  };
+  const handleEndTime = (value: string, id: string) => {
+    setShifts((prevState) =>
+      prevState?.map((shift) => {
+        if (shift.id === id) {
+          return {
+            ...shift,
+            endAt: value,
+          };
+        } else return shift;
+      })
+    );
   };
   return (
     <>
@@ -93,7 +164,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
                   <Switch
                     size='medium'
                     checked={notWorking}
-                    onChange={setNotWorking}
+                    onChange={() => setNotWorking(!notWorking)}
                   />
                 }
                 label='Not Working'
@@ -102,10 +173,21 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
           ) : null}
 
           <Box sx={{ width: '100%' }}>
-            {shifts.map((item) => (
-              <Shift handleDelete={deleteShift} id={item.id} />
+            {shifts?.map((item) => (
+              <Shift
+                handleStartTimeChange={(value: string) =>
+                  handleStartTime(value, item.id)
+                }
+                handleEndTimeChange={(value: string) =>
+                  handleEndTime(value, item.id)
+                }
+                handleDelete={deleteShift}
+                id={item.id}
+                startAt={item?.startAt}
+                endAt={item?.endAt}
+              />
             ))}
-            {!shifts.length && (
+            {!shifts?.length && (
               <Body1
                 mb={3}
                 fontWeight={600}
@@ -148,12 +230,17 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               pt: 0,
             }}
           >
-            <Button sx={{ px: 5 }} variant='outlined'>
+            <Button
+              sx={{ px: 5 }}
+              variant='outlined'
+              onClick={() => props.onClose()}
+            >
               Cancel
             </Button>
             <Button
               sx={{ borderRadius: '10px !important', px: 6 }}
               variant='contained'
+              onClick={() => submit()}
             >
               Save
             </Button>

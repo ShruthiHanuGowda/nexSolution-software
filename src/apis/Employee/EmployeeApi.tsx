@@ -41,7 +41,6 @@ export const employeesApi = createApi({
     baseUrl: 'https://newadmin.flyksoft.com',
     prepareHeaders: (headers, { getState }) => {
       const user = (getState() as RootState).login.user;
-      console.log('uuuuuuu: ', user);
       headers.set('token', user.accessToken);
       headers.set('branchId', '1');
       return headers;
@@ -64,7 +63,6 @@ export const employeesApi = createApi({
     }),
     updateEmployee: builder.mutation<Employee, Partial<Employee>>({
       query: ({ updatedEmployee }) => {
-        console.log('updateEmployee: ', updatedEmployee);
         return {
           url: `/employee`,
           method: 'PUT',
@@ -115,6 +113,21 @@ export const employeesApi = createApi({
     getWorkingHours: builder.query<void, void>({
       query: ({ id, startDate, endDate }) =>
         `/employee/${id}/workingHours?startDate=${startDate}&endDate=${endDate}`,
+      providesTags: ['workingHours'],
+    }),
+    createWorkingHours: builder.mutation<void, void>({
+      query: ({ createWoringHourBody }) => {
+        return {
+          url: `/employee/workingHours`,
+          method: 'POST',
+          body: createWoringHourBody,
+        };
+      },
+      invalidatesTags: ['workingHours'],
+    }),
+    getWorkingHoursForDate: builder.query<void, void>({
+      query: ({ employeeId, date }) =>
+        `/employee/${employeeId}/workingHour/${date}`,
     }),
   }),
 });
@@ -132,4 +145,6 @@ export const {
   useGetEmployeePermissionsQuery,
   useUpdateEmployeeProfileImageMutation,
   useGetWorkingHoursQuery,
+  useCreateWorkingHoursMutation,
+  useGetWorkingHoursForDateQuery,
 } = employeesApi;

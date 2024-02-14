@@ -135,7 +135,7 @@ export const CreditCardModal: React.FC<MyComponentProps> = ({
               <Button
                 sx={{ borderRadius: '10px !important', px: 6 }}
                 variant='contained'
-                onClick={() => console.log('how ar u')}
+                onClick={() => console.log('')}
               >
                 Add
               </Button>

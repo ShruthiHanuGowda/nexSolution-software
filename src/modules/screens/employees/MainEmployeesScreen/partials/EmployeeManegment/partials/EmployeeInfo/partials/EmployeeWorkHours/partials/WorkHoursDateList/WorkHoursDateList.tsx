@@ -43,7 +43,7 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
               {moment(time.endAt, 'HH:mm:ss').format('h:mm A')}
             </Body2>
           ))}
-          {props.times.length === 0 && (
+          {props?.times?.length === 0 && (
             <Body2 sx={{ fontWeight: 600 }}> </Body2>
           )}
           <ButtonBase onClick={handleOpen}>
@@ -65,7 +65,11 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
         open={openRepeatingShiftsModal}
         onClose={() => setOpenRepeatingShiftsModal(false)}
       >
-        <RepeatingShiftsModal thisDayOnly={thisDayOnly} />
+        <RepeatingShiftsModal
+          onClose={() => setOpenRepeatingShiftsModal(false)}
+          date={props.date}
+          thisDayOnly={thisDayOnly}
+        />
       </Modal>
     </>
   );

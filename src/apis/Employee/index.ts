@@ -1,8 +1,4 @@
 export {
-  useGetServicesQuery,
-  useGetServiceDetailsQuery,
-  useGetServicesEmployeeQuery,
-  useGetServicesOnlineBookingQuery,
   useUpdateEmployeeMutation,
   useArchiveEmployeeMutation,
   useGetEmployeeDetailsQuery,
@@ -10,4 +6,6 @@ export {
   useGetEmployeePermissionsQuery,
   useUpdateEmployeeProfileImageMutation,
   useGetWorkingHoursQuery,
+  useCreateWorkingHoursMutation,
+  useGetWorkingHoursForDateQuery,
 } from './EmployeeApi';
