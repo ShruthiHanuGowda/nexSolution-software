@@ -1,6 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { RootState } from '../../store/store';
-import { setUser } from 'reducers/loginReducer';
 
 type Employee = {
   name: string;
@@ -11,7 +10,6 @@ const baseQuery = fetchBaseQuery({
   baseUrl: 'https://newadmin.flyksoft.com',
   prepareHeaders: (headers, { getState }) => {
     const user = (getState() as RootState).login.user;
-    console.log('uuuuuuu: ', user);
     headers.set('token', user.accessToken);
     headers.set('branchId', '1');
     return headers;
@@ -39,7 +37,7 @@ const baseQuery = fetchBaseQuery({
 // };
 export const employeesApi = createApi({
   reducerPath: 'employeesApi',
-  baseQuery : fetchBaseQuery({
+  baseQuery: fetchBaseQuery({
     baseUrl: 'https://newadmin.flyksoft.com',
     prepareHeaders: (headers, { getState }) => {
       const user = (getState() as RootState).login.user;
@@ -49,7 +47,7 @@ export const employeesApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['employees', 'employee'],
+  tagTypes: ['employees', 'employee', 'workingHours'],
   endpoints: (builder) => ({
     getEmployees: builder.query<Employee[], void>({
       query: ({ showArchived = false, query, page = 1, itemCount }) =>
@@ -114,6 +112,10 @@ export const employeesApi = createApi({
       },
       invalidatesTags: ['employees', 'employee'],
     }),
+    getWorkingHours: builder.query<void, void>({
+      query: ({ id, startDate, endDate }) =>
+        `/employee/${id}/workingHours?startDate=${startDate}&endDate=${endDate}`,
+    }),
   }),
 });
 
@@ -129,4 +131,5 @@ export const {
   useGetEmployeenotificationOptionsQuery,
   useGetEmployeePermissionsQuery,
   useUpdateEmployeeProfileImageMutation,
+  useGetWorkingHoursQuery,
 } = employeesApi;

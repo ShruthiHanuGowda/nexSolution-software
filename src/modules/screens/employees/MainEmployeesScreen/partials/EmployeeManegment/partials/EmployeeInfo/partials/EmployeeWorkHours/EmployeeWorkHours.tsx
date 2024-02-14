@@ -1,17 +1,41 @@
+import { useState } from 'react';
 import { Body1, Box, ButtonBase } from '@flyksoft/design';
 import { ArrowLeft, ArrowRight } from '@flyksoft/icons/svg';
-
 import { WorkHoursDateList } from './partials';
-
+import { useParams } from 'react-router';
+import { useGetWorkingHoursQuery } from 'apis/Employee/EmployeeApi';
+import moment from 'moment';
 export const EmployeeWorkHours = () => {
+  const { id } = useParams();
+  const [filterDays, setFilterDays] = useState(new Date());
+  const {
+    data: employeeHours,
+    error,
+    isLoading,
+  } = useGetWorkingHoursQuery({
+    id,
+    startDate: moment(filterDays).toDate().toISOString(),
+    endDate: moment(filterDays).add(7, 'days').toDate().toISOString(),
+  });
+  const getAfterSevenDays = () => {
+    const newFilterDays = moment(filterDays).add(7, 'days').toDate();
+    setFilterDays(newFilterDays);
+  };
+  const getBeforeSevenDays = () => {
+    const newFilterDays = moment(filterDays).subtract(7, 'days').toDate();
+    setFilterDays(newFilterDays);
+  };
   return (
     <>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-        <ButtonBase>
+        <ButtonBase onClick={() => getBeforeSevenDays()}>
           <ArrowLeft />
         </ButtonBase>
-        <Body1 sx={{ fontWeight: '600' }}>November 19- 25, 2023</Body1>
-        <ButtonBase>
+        <Body1 sx={{ fontWeight: '600' }}>
+          {moment(filterDays).format('MMMM DD YYYY')} -
+          {moment(filterDays).add(7, 'days').format('MMMM DD YYYY')}
+        </Body1>
+        <ButtonBase onClick={() => getAfterSevenDays()}>
           <ArrowRight />
         </ButtonBase>
       </Box>
@@ -26,13 +50,9 @@ export const EmployeeWorkHours = () => {
           p: 3,
         }}
       >
-        <WorkHoursDateList date='Sun' time='11/19' clock='8:00 AM - 11:00 PM' />
-        <WorkHoursDateList date='Mon' time='11/20' clock='8:00 AM - 11:00 PM' />
-        <WorkHoursDateList date='Tue' time='11/21' clock='8:00 AM - 11:00 PM' />
-        <WorkHoursDateList date='Wed' time='11/22' clock='8:00 AM - 11:00 PM' />
-        <WorkHoursDateList date='Thu' time='11/23' clock='8:00 AM - 11:00 PM' />
-        <WorkHoursDateList date='Fri' time='11/24' clock='8:00 AM - 11:00 PM' />
-        <WorkHoursDateList date='Sat' time='11/25' clock='8:00 AM - 11:00 PM' />
+        {employeeHours?.results?.map((workingHrs) => (
+          <WorkHoursDateList date={workingHrs.date} times={workingHrs.times} />
+        ))}
       </Box>
     </>
   );

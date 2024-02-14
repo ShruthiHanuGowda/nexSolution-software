@@ -9,4 +9,5 @@ export {
   useGetEmployeenotificationOptionsQuery,
   useGetEmployeePermissionsQuery,
   useUpdateEmployeeProfileImageMutation,
+  useGetWorkingHoursQuery,
 } from './EmployeeApi';

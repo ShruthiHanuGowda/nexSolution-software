@@ -127,7 +127,7 @@ export const ROUTES = {
       icon: <MarketingSvg />,
       path: '/product',
       href: accessRoutes('/product'),
-      title: 'Product',
+      title: 'Products',
     },
   },
   PRODUCT_ADD: {
@@ -359,7 +359,7 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting',
       href: accessRoutes('/setting'),
-      title: 'Setting',
+      title: 'Settings',
     },
   },
 

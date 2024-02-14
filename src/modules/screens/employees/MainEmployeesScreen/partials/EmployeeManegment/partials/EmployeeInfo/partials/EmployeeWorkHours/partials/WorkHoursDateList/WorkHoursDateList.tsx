@@ -5,6 +5,7 @@ import { EditSvg } from '@flyksoft/icons/svg';
 
 import { RepeatingShiftsModal, WorkHourEditModal } from './partials';
 import { WorkHoursDateListProps } from '.';
+import moment from 'moment';
 
 export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
   props
@@ -15,12 +16,15 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
   const [thisDayOnly, setThisDayOnly] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+  const parsedDate = moment(props.date);
   return (
     <>
       <Box sx={{ display: 'flex', gap: 3, pb: 2, alignItems: 'center' }}>
         <Box sx={{ display: 'grid', gap: 0.5, width: '50px' }}>
-          <H6 sx={{ fontWeight: 700 }}>{props.date}</H6>
-          <Subtitle3>{props.time}</Subtitle3>
+          <H6 sx={{ fontWeight: 700 }}>{parsedDate.format('ddd')}</H6>
+          <Subtitle3 fontWeight={500} fontSize={12}>
+            {parsedDate.format('MM/DD')}
+          </Subtitle3>
         </Box>
         <Box
           sx={{
@@ -32,7 +36,16 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
             p: 3,
           }}
         >
-          <Body2 sx={{ fontWeight: 600 }}>{props.clock}</Body2>
+          {props?.times?.map((time) => (
+            <Body2 sx={{ fontWeight: 600 }}>
+              {' '}
+              {moment(time.startAt, 'HH:mm:ss').format('h:mm A')} -
+              {moment(time.endAt, 'HH:mm:ss').format('h:mm A')}
+            </Body2>
+          ))}
+          {props.times.length === 0 && (
+            <Body2 sx={{ fontWeight: 600 }}> </Body2>
+          )}
           <ButtonBase onClick={handleOpen}>
             <EditSvg />
           </ButtonBase>
