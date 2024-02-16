@@ -28,6 +28,9 @@ import MainServicesScreen from '@flyksoft/modules/screens/services/MainServicesS
 import { AddService } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService/AddService';
 import { ServiceHome } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceHome/ShowScreen';
 import { AddProduct } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/AddProduct';
+import { ProductHome } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductHome/ProductHome';
+import { NewPurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder/NewPurchaseOrder';
+import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder/PurchaseOrder';
 import { ServiceDetails } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceDetails/ServiceDetails';
 import { ServiceLocation } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceLocation/ServiceLocation';
 import { ServiceCustomization } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCustomization/ServiceCustomization';
@@ -130,6 +133,14 @@ export const ROUTES = {
       title: 'Products',
     },
   },
+  PRODUCT_HOME: {
+    main: {
+      icon: <MarketingSvg />,
+      path: '/product/',
+      href: accessRoutes('/product/'),
+      title: 'Product',
+    },
+  },
   PRODUCT_ADD: {
     main: {
       icon: <ServicesSvg />,
@@ -138,12 +149,20 @@ export const ROUTES = {
       title: 'Add Products',
     },
   },
-  PRODUCT_HOME: {
+  PRODUCT_NEW_PURCHASE: {
     main: {
-      icon: <MarketingSvg />,
-      path: '/product',
-      href: accessRoutes('/product'),
-      title: 'Product',
+      icon: <ServicesSvg />,
+      path: '/product/new-purchase',
+      href: accessRoutes('/product/new-purchase'),
+      title: 'New Purchase',
+    },
+  },
+  PRODUCT_PURCHASE_ORDER: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/purchase-order',
+      href: accessRoutes('/product/purchase-order'),
+      title: 'Purchase Order',
     },
   },
   SERVICES: {
@@ -486,8 +505,20 @@ export const router = createBrowserRouter(
               element: <MainProductScreen />,
               children: [
                 {
+                  path: defineRoutes(ROUTES.PRODUCT_HOME.main.path),
+                  element: <ProductHome />,
+                },
+                {
                   path: defineRoutes(ROUTES.PRODUCT_ADD.main.path),
                   element: <AddProduct />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_NEW_PURCHASE.main.path),
+                  element: <NewPurchaseOrder />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_PURCHASE_ORDER.main.path),
+                  element: <PurchaseOrder />,
                 },
               ],
             },

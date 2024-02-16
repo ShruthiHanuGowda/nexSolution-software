@@ -15,7 +15,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { useCreateServiceMutation } from 'apis/Service/serviceApi';
 import { useGetServicesQuery } from 'apis/Service/serviceApi';
 import { useEffect } from 'react';
-
+import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 export const AddService = (props: any) => {
   const [serviceID, setServiceID] = useState('');
   const [serviceName, setServiceName] = useState('');
@@ -79,7 +79,7 @@ export const AddService = (props: any) => {
       categoryId: categoryId,
       duration: duration,
       price: price,
-      vatId : vat
+      vatId: vat,
     });
   };
   return (

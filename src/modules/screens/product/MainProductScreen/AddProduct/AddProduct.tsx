@@ -1,20 +1,14 @@
 import { useState, useEffect, useRef } from 'react';
 import { Grid } from '@flyksoft/design/components/importer';
-import ImageList from '@mui/material/ImageList';
-import ImageListItem from '@mui/material/ImageListItem';
 import {
   Body2,
   InputText,
   Select,
   MenuItem,
-  Button,
   Box,
-  Input,
 } from '@flyksoft/design/components';
 import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
-import { UploadSvg } from '@flyksoft/icons/svg/common/UploadSvg';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
-import { SvgIcon } from '@flyksoft/design/components/importer';
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import { ImageFile } from './partials/imageFile';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
@@ -158,7 +152,7 @@ export const AddProduct = () => {
             }}
             onClick={() => console.log('')}
           >
-            Add Brand
+            Add purchase order
           </Body2>
         </Box>
       </Grid>
