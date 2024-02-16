@@ -10,8 +10,8 @@ import {
   useGetEmployeeCompensationQuery,
   useUpdateActiveCommissionTypesEmpmloyeeMutation,
 } from 'apis/Employee';
-import { CommissionTypes } from 'types/compensation';
-import { CompensationReducer } from 'reducers/appReducers/compensation';
+import { CommissionTypes } from 'types/Employee/Compensation';
+import { CompensationReducer } from 'reducers/appReducers/Employee/Compensation';
 import { useEffect } from 'react';
 
 const initialState: CommissionTypes = {

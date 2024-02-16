@@ -46,7 +46,13 @@ export const employeesApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['employees', 'employee', 'workingHours', 'employeeCompensation'],
+  tagTypes: [
+    'employees',
+    'employee',
+    'workingHours',
+    'employeeCompensation',
+    'notificationOptions',
+  ],
   endpoints: (builder) => ({
     getEmployees: builder.query<Employee[], void>({
       query: ({ showArchived = false, query, page = 1, itemCount }) =>
@@ -92,6 +98,7 @@ export const employeesApi = createApi({
     }),
     getEmployeenotificationOptions: builder.query<Employee, void>({
       query: ({ id }) => `/employee/${id}/notificationOptions`,
+      providesTags: ['notificationOptions'],
     }),
     getEmployeePermissions: builder.query<Employee, void>({
       query: ({ id }) => `/employee/${id}/permissions`,
@@ -140,6 +147,17 @@ export const employeesApi = createApi({
       }),
       invalidatesTags: ['employeeCompensation'],
     }),
+    updateNotificationOptionsEmployee: builder.mutation<void, number>({
+      query: ({ id, notificationOptions }) => {
+        console.log('notificationOptinnos: ', notificationOptions);
+        return {
+          url: `/employee/${id}/notificationOptions`,
+          method: 'PATCH',
+          body: notificationOptions,
+        };
+      },
+      invalidatesTags: ['notificationOptions'],
+    }),
   }),
 });
 
@@ -160,4 +178,5 @@ export const {
   useGetWorkingHoursForDateQuery,
   useGetEmployeeCompensationQuery,
   useUpdateActiveCommissionTypesEmpmloyeeMutation,
+  useUpdateNotificationOptionsEmployeeMutation,
 } = employeesApi;

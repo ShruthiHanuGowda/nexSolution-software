@@ -1,5 +1,5 @@
-import { CommissionTypes } from 'types/compensation';
-import { CommissionAction } from 'actions/compensation';
+import { CommissionTypes } from 'types/Employee/Compensation';
+import { CommissionAction } from 'actions/Employee/Compensation';
 
 export const CompensationReducer = (
   state: CommissionTypes,

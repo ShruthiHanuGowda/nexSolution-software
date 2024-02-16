@@ -1,1 +1,2 @@
-export * from './compensation';
+export * from './Employee/Compensation';
+export * from './Employee'

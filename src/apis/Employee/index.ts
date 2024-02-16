@@ -10,4 +10,5 @@ export {
   useGetWorkingHoursForDateQuery,
   useGetEmployeeCompensationQuery,
   useUpdateActiveCommissionTypesEmpmloyeeMutation,
+  useUpdateNotificationOptionsEmployeeMutation,
 } from './EmployeeApi';

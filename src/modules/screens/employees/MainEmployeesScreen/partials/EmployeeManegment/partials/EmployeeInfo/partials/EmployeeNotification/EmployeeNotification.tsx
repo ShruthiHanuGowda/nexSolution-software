@@ -1,31 +1,62 @@
-import React, { useState } from 'react';
+import { useState, useReducer } from 'react';
 import { Box, FormControlLabel, Subtitle2, Switch } from '@flyksoft/design';
 import { useParams } from 'react-router';
 import { useGetEmployeenotificationOptionsQuery } from 'apis/Employee/EmployeeApi';
 import { useEffect } from 'react';
+import { NotificationReducer } from 'reducers/appReducers/Employee/Notification';
+import { NotificationTypes } from 'types/Employee/EmployeeNotification';
+import { useUpdateNotificationOptionsEmployeeMutation } from 'apis/Employee/EmployeeApi';
+const initialState: NotificationTypes = {
+  enableSMSForOnline: false,
+  enableSMSForOther: false,
+  enableEmailForOnline: false,
+  enableWhatsappForNewMessages: false,
+};
 
 export const EmployeeNotification = () => {
-  const [enableSMSForOnline, setEnableSMSForOnline] = useState(false);
-  const [enableSMSForOther, setEnableSMSForOther] = useState(false);
-  const [enableEmailForOnline, setEmailForOnline] = useState(false);
-  const [enableWhatsappForNewMessages, setEnableWhatsappForNewMessages] =
-    useState(false);
+  const [state, dispatch] = useReducer(NotificationReducer, initialState);
+  const [dispatchCompleted, setDispatchCompleted] = useState(false);
   const { id } = useParams();
+  const [updateNotification] = useUpdateNotificationOptionsEmployeeMutation();
   const {
     data: employeeNotification,
     error,
     isLoading,
   } = useGetEmployeenotificationOptionsQuery({ id });
-  console.log('employeeNotification: ', employeeNotification);
   useEffect(() => {
-    console.log('(:', employeeNotification?.enableSMSForOnline);
-    setEnableSMSForOnline(employeeNotification?.enableSMSForOnline);
-    setEnableSMSForOther(employeeNotification?.enableSMSForOther);
-    setEmailForOnline(employeeNotification?.enableEmailForOnline);
-    setEnableWhatsappForNewMessages(
-      employeeNotification?.enableWhatsappForNewMessages
-    );
-  }, []);
+    if (dispatchCompleted) {
+      submit();
+    }
+    return () => {
+      setDispatchCompleted(false);
+    };
+  }, [dispatchCompleted]);
+  useEffect(() => {
+    if (employeeNotification) {
+      dispatch({
+        type: 'UPDATE_ENABLE_SMS_ONLINE',
+        payload: employeeNotification.enableSMSForOnline,
+      });
+      dispatch({
+        type: 'UPDATE_ENABLE_FOR_OTHER',
+        payload: employeeNotification.enableSMSForOther,
+      });
+      dispatch({
+        type: 'UPDATE_ENABLE_EMAIL_ONLINE',
+        payload: employeeNotification.enableEmailForOnline,
+      });
+      dispatch({
+        type: 'UPDATE_ENABLE_WHATS_APP_FOR_NEW_MESSAGES',
+        payload: employeeNotification.enableWhatsappForNewMessages,
+      });
+    }
+  }, [employeeNotification]);
+  const submit = async () => {
+    const notifRes = await updateNotification({
+      id: id,
+      notificationOptions: state,
+    });
+  };
   return (
     <>
       <Box
@@ -49,7 +80,14 @@ export const EmployeeNotification = () => {
             }}
             control={
               <Switch
-                checked={enableSMSForOnline}
+                checked={state.enableSMSForOnline}
+                onChange={() => {
+                  dispatch({
+                    type: 'UPDATE_ENABLE_SMS_ONLINE',
+                    payload: !state.enableSMSForOnline,
+                  });
+                  setDispatchCompleted(true);
+                }}
                 sx={{ mr: 3 }}
                 size='medium'
               />
@@ -65,7 +103,14 @@ export const EmployeeNotification = () => {
             }}
             control={
               <Switch
-                checked={enableSMSForOther}
+                checked={state.enableSMSForOther}
+                onChange={() => {
+                  dispatch({
+                    type: 'UPDATE_ENABLE_FOR_OTHER',
+                    payload: !state.enableSMSForOther,
+                  });
+                  setDispatchCompleted(true);
+                }}
                 sx={{ mr: 3 }}
                 size='medium'
               />
@@ -85,7 +130,14 @@ export const EmployeeNotification = () => {
             }}
             control={
               <Switch
-                checked={enableEmailForOnline}
+                checked={state.enableEmailForOnline}
+                onChange={() => {
+                  dispatch({
+                    type: 'UPDATE_ENABLE_EMAIL_ONLINE',
+                    payload: !state.enableEmailForOnline,
+                  });
+                  setDispatchCompleted(true);
+                }}
                 sx={{ mr: 3 }}
                 size='medium'
               />
@@ -105,7 +157,14 @@ export const EmployeeNotification = () => {
             }}
             control={
               <Switch
-                checked={enableWhatsappForNewMessages}
+                checked={state.enableWhatsappForNewMessages}
+                onChange={() => {
+                  dispatch({
+                    type: 'UPDATE_ENABLE_WHATS_APP_FOR_NEW_MESSAGES',
+                    payload: !state.enableWhatsappForNewMessages,
+                  });
+                  setDispatchCompleted(true);
+                }}
                 sx={{ mr: 3 }}
                 size='medium'
               />
