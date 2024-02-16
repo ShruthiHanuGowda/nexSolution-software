@@ -46,7 +46,7 @@ export const employeesApi = createApi({
       return headers;
     },
   }),
-  tagTypes: ['employees', 'employee', 'workingHours'],
+  tagTypes: ['employees', 'employee', 'workingHours', 'employeeCompensation'],
   endpoints: (builder) => ({
     getEmployees: builder.query<Employee[], void>({
       query: ({ showArchived = false, query, page = 1, itemCount }) =>
@@ -100,7 +100,6 @@ export const employeesApi = createApi({
       query: ({ id, image }) => {
         var bodyFormData = new FormData();
         bodyFormData.append('image', image);
-        console.log({ bodyFormData, image });
         return {
           url: `/employee/${id}/image`,
           method: 'PATCH',
@@ -129,6 +128,18 @@ export const employeesApi = createApi({
       query: ({ employeeId, date }) =>
         `/employee/${employeeId}/workingHour/${date}`,
     }),
+    getEmployeeCompensation: builder.query<void, void>({
+      query: ({ employeeId }) => `/employee/${employeeId}/compensation`,
+      providesTags: ['employeeCompensation'],
+    }),
+    updateActiveCommissionTypesEmpmloyee: builder.mutation<void, number>({
+      query: ({ id, activeCommissionTypes }) => ({
+        url: `/employee/${id}/activeCommissionTypes`,
+        method: 'PATCH',
+        body: activeCommissionTypes,
+      }),
+      invalidatesTags: ['employeeCompensation'],
+    }),
   }),
 });
 
@@ -147,4 +158,6 @@ export const {
   useGetWorkingHoursQuery,
   useCreateWorkingHoursMutation,
   useGetWorkingHoursForDateQuery,
+  useGetEmployeeCompensationQuery,
+  useUpdateActiveCommissionTypesEmpmloyeeMutation,
 } = employeesApi;

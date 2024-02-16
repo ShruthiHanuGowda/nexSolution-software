@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import {
   Body2,
   Box,
@@ -6,7 +7,16 @@ import {
   Switch,
 } from '@flyksoft/design/components';
 
-export const ServiceCommission = () => {
+export const ServiceCommission = (props: any) => {
+  const [dispatchCompleted, setDispatchCompleted] = useState(false);
+  useEffect(() => {
+    if (dispatchCompleted) {
+      props.submit();
+    }
+    return () => {
+      setDispatchCompleted(false);
+    };
+  }, [dispatchCompleted]);
   return (
     <Box
       sx={{
@@ -26,8 +36,21 @@ export const ServiceCommission = () => {
               fontWeight: 600,
             },
           }}
-          control={<Switch sx={{ mr: 1 }} size='medium' />}
-          label='service Commission'
+          control={
+            <Switch
+              checked={props.service}
+              onChange={() => {
+                props.dispatch({
+                  type: 'UPDATE_ENABLE_SERVICE_COMMISSION',
+                  payload: !props.service,
+                });
+                setDispatchCompleted(true);
+              }}
+              sx={{ mr: 1 }}
+              size='medium'
+            />
+          }
+          label='Service Commission'
         />
         <Body2 sx={{ color: (theme) => theme.palette.text.secondary, pl: 7 }}>
           Compensation is calculated as a percentage of service sales
@@ -43,7 +66,7 @@ export const ServiceCommission = () => {
             A flat percentage of total sales
           </Body2>
         </Box>
-        <Box sx={{ pl: 7, pt: 2.5  }}>
+        <Box sx={{ pl: 7, pt: 2.5 }}>
           <FormControlLabel
             value='Sliding scale service commission'
             control={<Radio />}

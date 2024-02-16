@@ -22,9 +22,9 @@ export const AddEmployee = () => {
   const [email, setEmail] = useState('');
   const [userType, setUserType] = useState('');
   const [timeClock, setTimeClock] = useState('');
-  const [isServiceProvider, setIsServiceProvider] = useState(true);
-  const [enableInOnlineBooking, setEnableInOnlineBooking] = useState(true);
-  const [requireCredit, setRequireCredit] = useState(true);
+  const [isServiceProvider, setIsServiceProvider] = useState(false);
+  const [enableInOnlineBooking, setEnableInOnlineBooking] = useState(false);
+  const [requireCredit, setRequireCredit] = useState(false);
   const [gender, setGender] = useState('');
   const [prefix, setPrefix] = useState('');
   const handleChange = (newValue: React.SetStateAction<string>) => {
@@ -100,7 +100,7 @@ export const AddEmployee = () => {
         />
         <InputText
           size='small'
-          label='email'
+          label='Email'
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
@@ -117,12 +117,12 @@ export const AddEmployee = () => {
             },
           }}
           size='small'
-          label='phone Number'
+          label='Phone Number'
           value={prefix}
           onChange={handleChange}
         />
         <Body2 mb={-2} fontSize={14} sx={{ color: '#101010' }}>
-          user Type
+          User Type
         </Body2>
         <Select
           defaultValue='None'

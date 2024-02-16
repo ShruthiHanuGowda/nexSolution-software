@@ -46,7 +46,6 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   };
 
   useEffect(() => {
-    console.log('allShiftsForDate: ', allShiftsForDate);
     if (allShiftsForDate) {
       setNotWorking(allShiftsForDate?.isNotWorking);
       const shiftsWithId = allShiftsForDate?.times?.map((item) => ({

@@ -80,7 +80,7 @@ export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
             }}
           >
             <EmployeeInfoUserDetails
-              title='email'
+              title='Email'
               desc={employeeDetails.email}
             />
             <EmployeeInfoUserDetails

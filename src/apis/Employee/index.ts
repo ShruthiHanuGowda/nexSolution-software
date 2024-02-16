@@ -8,4 +8,6 @@ export {
   useGetWorkingHoursQuery,
   useCreateWorkingHoursMutation,
   useGetWorkingHoursForDateQuery,
+  useGetEmployeeCompensationQuery,
+  useUpdateActiveCommissionTypesEmpmloyeeMutation,
 } from './EmployeeApi';

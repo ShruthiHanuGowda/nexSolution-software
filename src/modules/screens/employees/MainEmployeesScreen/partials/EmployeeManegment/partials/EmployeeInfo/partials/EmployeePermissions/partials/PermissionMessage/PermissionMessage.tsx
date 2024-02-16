@@ -39,7 +39,7 @@ export const PermissionMessage: React.FC<PermisssionMessageType> = ({
         p: 4,
       }}
     >
-      <Subtitle2 sx={{ pb: 4 }}>message</Subtitle2>
+      <Subtitle2 sx={{ pb: 4 }}>Message</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <FormControlLabel
