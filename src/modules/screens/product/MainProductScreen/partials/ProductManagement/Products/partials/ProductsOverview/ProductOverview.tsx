@@ -37,13 +37,13 @@ export const ProductsOverview = () => {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            px: { lg: 4, xs: 2 },
             pt: 4,
             '& button': {
               fontWeight: 600,
             },
-            pb: { lg: 0, xs: 3 },
           }}
+          ml={4}
+          mb={4}
         >
           <Pagination
             sx={{
@@ -56,22 +56,6 @@ export const ProductsOverview = () => {
             defaultPage={0}
             shape='rounded'
           />
-
-          <IconButton
-            onClick={() => navigate(ROUTES.ADD_CUSTOMER.main.href)}
-            sx={{
-              backgroundColor: (theme) => theme.palette.primary.main,
-              boxShadow: (theme) => theme.shadows[13],
-              '&:hover': {
-                backgroundColor: (theme) => theme.palette.primary.main,
-              },
-              px: { lg: 1.5, xs: 1 },
-              py: { lg: 1.3, xs: 1 },
-              borderRadius: '15px',
-            }}
-          >
-            <AddSvg />
-          </IconButton>
         </Box>
       </Box>
     </>

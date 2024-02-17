@@ -99,11 +99,11 @@ export const ProductOverviewTable = () => {
               key={row.id}
             >
               <TableCell scope='row'>{row.idNumber}</TableCell>
-              <TableCell>{row.name}</TableCell>
-              <TableCell>{row.phoneNumber}</TableCell>
-              <TableCell>{row.Email}</TableCell>
-              <TableCell>{row.Membership}</TableCell>
-              <TableCell>{row.QTY}</TableCell>
+              <TableCell>&nbsp;</TableCell>
+              <TableCell>&nbsp;</TableCell>
+              <TableCell>&nbsp;</TableCell>
+              <TableCell>&nbsp;</TableCell>
+              <TableCell>&nbsp;</TableCell>
               <TableCell onClick={(event) => event.stopPropagation()}>
                 <PopupState variant='popover' popupId='demo-popup-menu'>
                   {(popupState) => (

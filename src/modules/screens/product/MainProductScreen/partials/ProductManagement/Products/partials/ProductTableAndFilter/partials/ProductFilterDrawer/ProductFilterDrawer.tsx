@@ -42,7 +42,7 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
         <Subtitle2>Filter</Subtitle2>
       </Box>
       <Box sx={{ display: 'grid', gap: 4 }}>
-        <Select label='Any Time' placeholder='Had first appointment' fullWidth>
+        <Select label='Categories' placeholder='Select Category' fullWidth>
           {[
             { value: 'Any Time', lable: 'Any Time' },
             { value: 'Any Time', lable: 'Any Time' },
@@ -53,7 +53,7 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
             <MenuItem value={i.value}>{i.lable}</MenuItem>
           ))}
         </Select>
-        <Select label='Any Time' placeholder='Had first appointment' fullWidth>
+        <Select label='Vendor' placeholder='none' fullWidth>
           {[
             { value: 'Any Time', lable: 'Any Time' },
             { value: 'Any Time', lable: 'Any Time' },
@@ -64,7 +64,7 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
             <MenuItem value={i.value}>{i.lable}</MenuItem>
           ))}
         </Select>
-        <Select label='Any Time' placeholder='Had first appointment' fullWidth>
+        <Select label='Sort by' placeholder='category' fullWidth>
           {[
             { value: 'Any Time', lable: 'Any Time' },
             { value: 'Any Time', lable: 'Any Time' },
@@ -75,104 +75,13 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
             <MenuItem value={i.value}>{i.lable}</MenuItem>
           ))}
         </Select>
-        <Box>
-          <FormControlLabel
-            sx={{
-              alignContent: 'center',
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 600,
-              },
-            }}
-            control={<Switch size='medium' />}
-            label='Last appointment'
-          />
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'flex-end',
-              fontWeight: 600,
-              pl: { lg: 6, xs: 4 },
-              color: (theme) => theme.palette.grey[400],
-              gap: 1,
-            }}
-          >
-            <Body2>More than</Body2>
-            <InputText
-              sx={{
-                width: '40px',
-                alignSelf: 'flex-start',
-                pl: '0 !important',
-                '& input': {
-                  p: '0 !important',
-                },
-              }}
-              size='small'
-              variant='outlined'
-            />
-            <Body2>days ago</Body2>
-          </Box>
-        </Box>
-        <Box>
-          <FormControlLabel
-            sx={{
-              alignContent: 'center',
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 600,
-              },
-            }}
-            control={<Switch size='medium' />}
-            label='Future appointment'
-          />
-          <Box sx={{ pl: { lg: 5, xs: 4 } }}>
-            <Select defaultValue={'Any Time'} fullWidth>
-              {[
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
-              ))}
-            </Select>
-          </Box>
-        </Box>
-        <Box>
-          <FormControlLabel
-            sx={{
-              alignContent: 'center',
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 600,
-              },
-            }}
-            control={<Switch size='medium' />}
-            label='Had service'
-          />
-          <Box sx={{ pl: { lg: 5, xs: 4 } }}>
-            <Select defaultValue={'Any Time'} fullWidth>
-              {[
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
-              ))}
-            </Select>
-          </Box>
-        </Box>
-
-        <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>
+        <Box mt={20} sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>
           <Button variant='outlined'>Cancel</Button>
           <Button
             sx={{ borderRadius: '10px !important', px: 4 }}
             variant='contained'
           >
-            Done
+            Apply
           </Button>
         </Box>
       </Box>

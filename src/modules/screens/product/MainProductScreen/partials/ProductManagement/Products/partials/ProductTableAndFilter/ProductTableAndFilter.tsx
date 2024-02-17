@@ -12,6 +12,7 @@ import { ButtonBase } from '@flyksoft/design/components/importer';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { RotateLeftSvg } from '@flyksoft/icons/svg/common/RotateLeft';
 
 export const ProductTableAndFilter = () => {
   const [openTableFilterDrawer, setOpenTableFilterDrawer] =
@@ -24,7 +25,6 @@ export const ProductTableAndFilter = () => {
           gap: 1,
           alignItems: 'center',
           justifyContent: 'space-between',
-
         }}
         mb={4}
         ml={4}
@@ -58,61 +58,68 @@ export const ProductTableAndFilter = () => {
                 backgroundColor: (theme) => theme.palette.primary.main,
               },
               p: 1,
+              ml: 3,
               borderRadius: '15px',
             }}
           >
             <FilterSvg />
           </IconButton>
         </Box>
-
-        <PopupState variant='popover' popupId='demo-popup-menu'>
-          {(popupState) => (
-            <>
-              <ButtonBase
-                {...bindTrigger(popupState)}
-                sx={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 0.5,
-                  transform: 'rotate(90deg)',
-                }}
-              >
-                <MoreDotsSvg color='primary' />
-              </ButtonBase>
-              <Menu
-                slotProps={{
-                  paper: {
-                    sx: {
-                      border: (theme) => `1px solid ${theme.palette.grey[400]}`,
-                      boxShadow: (theme) => theme.shadows[14],
-                      borderRadius: (theme) => theme.spacing(1.2),
-                    },
-                  },
-                }}
-                {...bindMenu(popupState)}
-              >
-                <MenuItem
-                  sx={{ gap: 1, py: 1 }}
-                  onClick={() => {
-                    console.log('here i am');
+        <Box mr={10}>
+          <PopupState variant='popover' popupId='demo-popup-menu'>
+            {(popupState) => (
+              <>
+                <ButtonBase
+                  {...bindTrigger(popupState)}
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 0.5,
+                    transform: 'rotate(90deg)',
                   }}
                 >
-                  <EditFillSvg />
-                  <Body2>Edit</Body2>
-                </MenuItem>
-                <MenuItem sx={{ gap: 1, py: 1 }} onClick={popupState.close}>
-                  <DeleteSvg />
-                  <Body2>Delete</Body2>
-                </MenuItem>
-              </Menu>
-            </>
-          )}
-        </PopupState>
-        <ProductFilterDrawer
-          open={openTableFilterDrawer}
-          onClose={() => setOpenTableFilterDrawer(false)}
-        />
+                  <MoreDotsSvg color='primary' />
+                </ButtonBase>
+                <Menu
+                  slotProps={{
+                    paper: {
+                      sx: {
+                        border: (theme) =>
+                          `1px solid ${theme.palette.grey[400]}`,
+                        boxShadow: (theme) => theme.shadows[14],
+                        borderRadius: (theme) => theme.spacing(1.2),
+                      },
+                    },
+                  }}
+                  {...bindMenu(popupState)}
+                >
+                  <MenuItem sx={{ gap: 1, py: 1 }} onClick={popupState.close}>
+                    <RotateLeftSvg style={{ width: 18, height: 18 }} />
+                    <Body2>Restore</Body2>
+                  </MenuItem>
+                  <MenuItem
+                    sx={{ gap: 1, py: 1 }}
+                    onClick={() => {
+                      console.log('here i am');
+                    }}
+                  >
+                    <EditFillSvg />
+                    <Body2>Edit</Body2>
+                  </MenuItem>
+                  <MenuItem sx={{ gap: 1, py: 1 }} onClick={popupState.close}>
+                    <DeleteSvg />
+                    <Body2>Delete</Body2>
+                  </MenuItem>
+                </Menu>
+              </>
+            )}
+          </PopupState>
+        </Box>
       </Box>
+      <ProductFilterDrawer
+        open={openTableFilterDrawer}
+        onClose={() => setOpenTableFilterDrawer(false)}
+      />
     </>
   );
 };

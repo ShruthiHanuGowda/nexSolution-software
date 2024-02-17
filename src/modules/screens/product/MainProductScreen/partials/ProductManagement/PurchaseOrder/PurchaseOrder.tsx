@@ -182,7 +182,7 @@ export const PurchaseOrder = () => {
           <Table sx={{ minWidth: 650 }} aria-label='simple table'>
             <TableHead>
               <TableRow>
-                <TableCell sx={{ fontWeight: 600 }}>Product</TableCell>
+                <TableCell sx={{ fontWeight: 600 }}>Product Name</TableCell>
                 <TableCell sx={{ fontWeight: 600 }} align='left'>
                   QTY
                 </TableCell>
@@ -211,7 +211,7 @@ export const PurchaseOrder = () => {
                 >
                   <TableCell
                     component='th'
-                    sx={{ fontWeight: 600, fontSize: 16 }}
+                    sx={{ fontWeight: 600, fontSize: 14 }}
                     scope='row'
                   >
                     <Box
