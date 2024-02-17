@@ -4,12 +4,7 @@ import { ProductsOverview } from './partials/ProductsOverview/ProductOverview';
 
 export const Products = () => {
   return (
-    <Box
-      sx={{
-        pl: { lg: 5, xs: 2 },
-        pr: { lg: 3, xs: 2 },
-      }}
-    >
+    <Box>
       <ProductTableAndFilter />
       <ProductsOverview />
     </Box>

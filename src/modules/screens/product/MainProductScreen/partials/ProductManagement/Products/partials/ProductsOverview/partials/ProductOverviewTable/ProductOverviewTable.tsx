@@ -26,6 +26,7 @@ const rows = [
     phoneNumber: '+97470799177',
     Email: 'martin12345@gmail.com',
     Membership: 'Golden',
+    QTY: 'Golden',
   },
   {
     id: '1',
@@ -34,6 +35,7 @@ const rows = [
     phoneNumber: '+97470799177',
     Email: 'martin12345@gmail.com',
     Membership: 'Golden',
+    QTY: 'Golden',
   },
   {
     id: '1',
@@ -42,6 +44,7 @@ const rows = [
     phoneNumber: '+97470799177',
     Email: 'martin12345@gmail.com',
     Membership: 'Golden',
+    QTY: 'Golden',
   },
 ];
 export const ProductOverviewTable = () => {
@@ -67,7 +70,7 @@ export const ProductOverviewTable = () => {
             <TableCell>Name</TableCell>
             <TableCell>Price</TableCell>
             <TableCell>QTY</TableCell>
-            <TableCell></TableCell>
+            <TableCell>&nbsp;</TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -100,6 +103,7 @@ export const ProductOverviewTable = () => {
               <TableCell>{row.phoneNumber}</TableCell>
               <TableCell>{row.Email}</TableCell>
               <TableCell>{row.Membership}</TableCell>
+              <TableCell>{row.QTY}</TableCell>
               <TableCell onClick={(event) => event.stopPropagation()}>
                 <PopupState variant='popover' popupId='demo-popup-menu'>
                   {(popupState) => (

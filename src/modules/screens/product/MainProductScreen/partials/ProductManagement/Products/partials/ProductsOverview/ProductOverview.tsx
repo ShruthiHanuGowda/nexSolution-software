@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { useMediaQuery, useTheme } from '@mui/material';
 
-import { Box, H5, Hidden, IconButton, Pagination } from '@flyksoft/design';
-import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
+import { Box, Hidden, IconButton, Pagination } from '@flyksoft/design';
+import { AddSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import { ProductOverviewTableMobile } from './partials/ProductOverviewMobile/ProductOverviewMobile';
@@ -20,22 +20,10 @@ export const ProductsOverview = () => {
           boxShadow: (theme) => theme.shadows[11],
           backgroundColor: (theme) => theme.palette.grey[100],
           border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
-          py: { lg: 5, xs: 2 },
-          my: 3,
-          minHeight: { lg: '460px', xs: '315px' },
           display: 'flex',
           flexDirection: 'column',
         }}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            px: { lg: 4, xs: 2 },
-            pb: { lg: 2.5, xs: 1.5 },
-          }}
-        >
-        </Box>
         <Hidden lgDown>
           <Box sx={{ flex: 1 }}>
             <ProductOverviewTable />
@@ -44,7 +32,6 @@ export const ProductsOverview = () => {
         <Hidden lgUp>
           <ProductOverviewTableMobile />
         </Hidden>
-
         <Box
           sx={{
             display: 'flex',

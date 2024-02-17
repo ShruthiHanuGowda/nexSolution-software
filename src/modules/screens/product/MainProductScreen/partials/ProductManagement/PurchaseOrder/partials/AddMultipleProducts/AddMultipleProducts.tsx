@@ -73,11 +73,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
           >
             {'Add Multiple Products'}
           </Typography>
-          <Grid
-            mt={2}
-            container
-            justifyContent='space-around'
-          >
+          <Grid mt={2} container justifyContent='space-around'>
             <Grid
               item
               lg={12}
@@ -97,7 +93,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
                   onChange={(value) => {
                     console.log(value);
                   }}
-                  defaultValue='0'
+                  defaultValue='All categories'
                   fullWidth
                 >
                   {[
@@ -123,7 +119,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
                   onChange={(value) => {
                     console.log(value);
                   }}
-                  defaultValue='0'
+                  defaultValue='All brands'
                   fullWidth
                 >
                   {[
@@ -135,24 +131,25 @@ export const AddMultipleProductModal: React.FunctionComponent<
                   ))}
                 </Select>
               </Grid>
-              <Box  mb={2} ml={13}>
+              <Box mb={2} mt={4} ml={13}>
                 <FormControlLabel
-                  value='Basic service commission'
+                  value='All products'
                   control={<Radio />}
-                  label='Basic service commission'
+                  label='All products'
                 />
                 <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
-                  A flat percentage of total sales
+                  Add all products for the selected category and brand
                 </Body2>
               </Box>
-              <Box  mb={6} ml={13}>
+              <Box mb={10} mt={4} ml={13}>
                 <FormControlLabel
-                  value='Basic service commission'
+                  value='Use desired quantity'
                   control={<Radio />}
-                  label='Basic service commission'
+                  label='Use desired quantity'
                 />
                 <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
-                  A flat percentage of total sales
+                  Add all products that are below their specified desired
+                  quantity on hand
                 </Body2>
               </Box>
             </Grid>
