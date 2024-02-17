@@ -152,7 +152,7 @@ export const AddProduct = () => {
             }}
             onClick={() => console.log('')}
           >
-            Add purchase order
+            Add Brand
           </Body2>
         </Box>
       </Grid>
