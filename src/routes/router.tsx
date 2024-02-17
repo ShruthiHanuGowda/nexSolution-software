@@ -31,6 +31,7 @@ import { AddProduct } from '@flyksoft/modules/screens/product/MainProductScreen/
 import { ProductHome } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductHome/ProductHome';
 import { NewPurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder/NewPurchaseOrder';
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder/PurchaseOrder';
+import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products/Products';
 import { ServiceDetails } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceDetails/ServiceDetails';
 import { ServiceLocation } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceLocation/ServiceLocation';
 import { ServiceCustomization } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCustomization/ServiceCustomization';
@@ -163,6 +164,14 @@ export const ROUTES = {
       path: '/product/purchase-order',
       href: accessRoutes('/product/purchase-order'),
       title: 'Purchase Order',
+    },
+  },
+  PRODUCT_TABLE: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/home',
+      href: accessRoutes('/product/home'),
+      title: 'Product Home',
     },
   },
   SERVICES: {
@@ -515,6 +524,10 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.PRODUCT_NEW_PURCHASE.main.path),
                   element: <NewPurchaseOrder />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_TABLE.main.path),
+                  element: <Products />,
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_PURCHASE_ORDER.main.path),
