@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTheme } from '@mui/system';
 import { Grid } from '@flyksoft/design/components/importer';
 import {
@@ -28,6 +28,10 @@ import { useNavigate } from 'react-router-dom';
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 import { Divider } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { AddMultipleProductModal } from './partials/AddMultipleProducts/AddMultipleProducts';
+import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
+import { AddSingleProduct } from './partials/AddSingleProduct/AddSingleProduct';
+
 function createData(
   name: string,
   calories: number,
@@ -50,7 +54,10 @@ const rows = [
 export const PurchaseOrder = () => {
   const theme = useTheme();
   const navigate = useNavigate();
-
+  const [addMultipleProductModal, setAddMultipleProductModal] =
+    useState<boolean>(false);
+  const [getPerm, setGetPerm] = useState<boolean>(false);
+  const [addSingleProd, setAddSingleProd] = useState<boolean>(false);
   return (
     <Grid
       container
@@ -280,11 +287,12 @@ export const PurchaseOrder = () => {
               color: (theme: any) => theme.palette.primary.main,
               cursor: 'pointer',
             }}
-            onClick={() => navigate(ROUTES.PRODUCT_NEW_PURCHASE.main.href)}
+            onClick={() => setAddSingleProd(true)}
           >
-            Add purchase order
+            Add Single Product
           </Body2>
         </Box>
+        {addSingleProd && <AddSingleProduct />}
       </Grid>
       <Grid>
         <Box
@@ -310,9 +318,9 @@ export const PurchaseOrder = () => {
               color: (theme: any) => theme.palette.primary.main,
               cursor: 'pointer',
             }}
-            onClick={() => navigate(ROUTES.PRODUCT_NEW_PURCHASE.main.href)}
+            onClick={() => setAddMultipleProductModal(true)}
           >
-            Add purchase order
+            Add Multiple Product
           </Body2>
         </Box>
       </Grid>
@@ -352,10 +360,26 @@ export const PurchaseOrder = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 5 }}
           variant='contained'
+          onClick={() => setGetPerm(true)}
         >
           Save
         </Button>
       </Box>
+      <AddMultipleProductModal
+        open={addMultipleProductModal}
+        onClose={() => setAddMultipleProductModal(false)}
+      />
+      <GetPermissionModal
+        open={getPerm}
+        onPermission={() => setGetPerm(false)}
+        onCancelation={() => setGetPerm(false)}
+        onClose={() => setGetPerm(false)}
+        title='Receive all & Close'
+        subtitle='Confirm that all products are received. Inventory will be
+updated automatically and the purchase order will be
+marked as closed.'
+        permButtonText='confirm'
+      />
     </Grid>
   );
 };
