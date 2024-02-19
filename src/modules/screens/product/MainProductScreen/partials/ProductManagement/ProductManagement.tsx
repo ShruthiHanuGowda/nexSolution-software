@@ -19,7 +19,7 @@ export const ProductManagement = (props: { outlet: ReactNode }) => {
         width: 'auto',
         justifyContent: {
           xs: 'center',
-          lg: 'space-between',
+          lg: 'start',
         },
       }}
     >

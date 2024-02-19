@@ -22,6 +22,7 @@ export const ProductsOverview = () => {
           border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
           display: 'flex',
           flexDirection: 'column',
+          justifyContent: 'start',
         }}
       >
         <Hidden lgDown>

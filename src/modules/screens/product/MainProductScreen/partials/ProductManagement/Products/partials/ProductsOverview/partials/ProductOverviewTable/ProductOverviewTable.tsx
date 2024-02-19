@@ -94,7 +94,7 @@ export const ProductOverviewTable = () => {
         >
           {rows.map((row) => (
             <TableRow
-              onClick={() => navigate(ROUTES.CUSTOMER_DETAILS.main.href)}
+              onClick={() => navigate(ROUTES.PRODUCT_DETAILS.main.href)}
               sx={{ cursor: 'pointer' }}
               key={row.id}
             >

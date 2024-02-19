@@ -34,6 +34,7 @@ import { AddProductVendor } from '@flyksoft/modules/screens/product/MainProductS
 import { ProductHome } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductHome/ProductHome';
 import { NewPurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder/NewPurchaseOrder';
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder/PurchaseOrder';
+import { ProductDetails } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductDetails/ProductDetails';
 import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products/Products';
 import { ServiceDetails } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceDetails/ServiceDetails';
 import { ServiceLocation } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceLocation/ServiceLocation';
@@ -151,6 +152,14 @@ export const ROUTES = {
       path: '/product/add-product',
       href: accessRoutes('/product/add-product'),
       title: 'Add Products',
+    },
+  },
+  PRODUCT_DETAILS: {
+    main: {
+      icon: <MarketingSvg />,
+      path: '/product/product_detail',
+      href: accessRoutes('/product/product_detail'),
+      title: 'Product',
     },
   },
   PRODUCT_ADD_ADD_BRAND: {
@@ -572,13 +581,16 @@ export const router = createBrowserRouter(
                   path: defineRoutes(ROUTES.PRODUCT_PURCHASE_ORDER.main.path),
                   element: <PurchaseOrder />,
                 },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_DETAILS.main.path),
+                  element: <ProductDetails />,
+                },
               ],
             },
             {
               path: defineRoutes(ROUTES.REPORTS.main.path) + '/',
               element: <MainReportsScreen />,
             },
-
             {
               path: defineRoutes(ROUTES.SERVICES.main.path) + '/',
               element: <MainServicesScreen />,
