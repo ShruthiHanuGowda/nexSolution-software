@@ -14,6 +14,8 @@ import {
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { CloseSvg } from '@flyksoft/icons/svg';
+import { AddProductModalTable } from './AddProductModalTable/AddProductModalTable';
+
 interface MyComponentProps {
   open: boolean;
   onClose: () => void;
@@ -43,7 +45,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
             top: '50%',
             left: '50%',
             transform: 'translate(-50%, -50%)',
-            width: 600,
+            width: 800,
             bgcolor: 'background.paper',
             boxShadow: 24,
             p: 4,
@@ -71,15 +73,19 @@ export const AddMultipleProductModal: React.FunctionComponent<
             fontSize={20}
             fontWeight={600}
           >
-            {'Add Multiple Products'}
+            {'Add Product'}
           </Typography>
           <Grid mt={2} container justifyContent='space-around'>
             <Grid
               item
               lg={12}
-              sx={{ justifyContent: 'center', alignItems: 'center' }}
+              sx={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
             >
-              <Grid item mb={2} ml={12} mt={2} lg={8}>
+              <Grid item mr={1} lg={8}>
                 <Body2
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
@@ -105,7 +111,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
                   ))}
                 </Select>
               </Grid>
-              <Grid item mb={2} ml={12} lg={8}>
+              <Grid item lg={8}>
                 <Body2
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
@@ -131,39 +137,20 @@ export const AddMultipleProductModal: React.FunctionComponent<
                   ))}
                 </Select>
               </Grid>
-              <Box mb={2} mt={4} ml={13}>
-                <FormControlLabel
-                  value='All products'
-                  control={<Radio />}
-                  label='All products'
-                />
-                <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
-                  Add all products for the selected category and brand
-                </Body2>
-              </Box>
-              <Box mb={10} mt={4} ml={13}>
-                <FormControlLabel
-                  value='Use desired quantity'
-                  control={<Radio />}
-                  label='Use desired quantity'
-                />
-                <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
-                  Add all products that are below their specified desired
-                  quantity on hand
-                </Body2>
-              </Box>
+            </Grid>
+            <Grid item lg={12} mt={4}>
+              <AddProductModalTable />
             </Grid>
             <Grid
               item
               sx={{
                 display: 'flex',
                 flexDirection: 'row',
-                justifyContent: 'space-between',
-                width: '80%',
+                justifyContent: 'center',
               }}
             >
               <Button
-                mr={1}
+                mr={3}
                 sx={{ px: 5 }}
                 variant='outlined'
                 onClick={() => console.log()}

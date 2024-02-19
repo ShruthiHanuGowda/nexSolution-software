@@ -31,6 +31,7 @@ import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { AddMultipleProductModal } from './partials/AddMultipleProducts/AddMultipleProducts';
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
 import { AddSingleProduct } from './partials/AddSingleProduct/AddSingleProduct';
+import { ROUTES } from '@flyksoft/routes/router';
 
 function createData(
   name: string,
@@ -54,8 +55,6 @@ const rows = [
 export const PurchaseOrder = () => {
   const theme = useTheme();
   const navigate = useNavigate();
-  const [addMultipleProductModal, setAddMultipleProductModal] =
-    useState<boolean>(false);
   const [getPerm, setGetPerm] = useState<boolean>(false);
   const [addSingleProd, setAddSingleProd] = useState<boolean>(false);
   return (
@@ -289,60 +288,20 @@ export const PurchaseOrder = () => {
             }}
             onClick={() => setAddSingleProd(true)}
           >
-            Add Single Product
+            Add Product
           </Body2>
         </Box>
         {addSingleProd && <AddSingleProduct />}
-      </Grid>
-      <Grid>
-        <Box
-          ml={1.5}
-          mt={4}
-          display='flex'
-          sx={{ mt: 4 }}
-          mb={2}
-          flexDirection='row'
-        >
-          <AddSquare
-            style={{ cursor: 'pointer', width: 20, height: 20 }}
-            onClick={() => navigate(ROUTES.PRODUCT_NEW_PURCHASE.main.href)}
-          />{' '}
-          <Body2
-            alignItems='center'
-            justifyContent='center'
-            display='flex'
-            fontSize={15}
-            fontWeight={500}
-            sx={{
-              ml: 1,
-              color: (theme: any) => theme.palette.primary.main,
-              cursor: 'pointer',
-            }}
-            onClick={() => setAddMultipleProductModal(true)}
-          >
-            Add Multiple Product
-          </Body2>
-        </Box>
       </Grid>
       <Divider />
       <Grid
         mt={2}
         sx={{
           display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
+          justifyContent: 'end',
+          alignItems: 'start',
         }}
       >
-        <Body1
-          sx={{
-            borderRadius: (theme: any) => theme.spacing(0.5),
-            border: (theme: any) => `1px solid ${theme.palette.grey[400]}`,
-          }}
-          p={1}
-          fontWeight={500}
-        >
-          Receive all & Close
-        </Body1>
         <Body1 fontWeight={600}>Total: AED 00.00</Body1>
       </Grid>
       <Box
@@ -366,8 +325,8 @@ export const PurchaseOrder = () => {
         </Button>
       </Box>
       <AddMultipleProductModal
-        open={addMultipleProductModal}
-        onClose={() => setAddMultipleProductModal(false)}
+        open={addSingleProd}
+        onClose={() => setAddSingleProd(false)}
       />
       <GetPermissionModal
         open={getPerm}
