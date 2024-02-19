@@ -34,23 +34,22 @@ import { AddSingleProduct } from './partials/AddSingleProduct/AddSingleProduct';
 import { ROUTES } from '@flyksoft/routes/router';
 
 function createData(
-  name: string,
-  calories: number,
-  fat: number,
-  carbs: number,
-  protein: number,
-  price: number,
-  count: string
+  productName: string,
+  businessCost: string,
+  stock: number,
+  QTY: number,
+  price: string,
+  vat: string,
+  total: string
 ) {
-  return { name, calories, fat, carbs, protein, price, count };
+  return { productName, businessCost, stock, QTY, price, vat, total };
 }
 
 const rows = [
-  createData('Shampoo', 159, 6.0, 24, 4.0, 10, 'AED 10.00'),
-  createData('Hair Color', 237, 9.0, 37, 4.3, 9, 'AED 4.00'),
-  createData('Mask', 262, 16.0, 24, 6.0, 12, 'AED 4.00'),
-  createData('Cream', 305, 3.7, 67, 4.3, 10, 'AED 7.00'),
-  createData('Nail Color', 356, 16.0, 49, 3.9, 6, 'AED 8.00'),
+  createData('Shampoo', 'AED 50.00', 1, 1, 'AED 50.00', '5%', 'AED 52.00'),
+  createData('Shampoo', 'AED 50.00', 1, 1, 'AED 50.00', '5%', 'AED 52.00'),
+  createData('Shampoo', 'AED 50.00', 1, 1, 'AED 50.00', '5%', 'AED 52.00'),
+  createData('Shampoo', 'AED 50.00', 1, 1, 'AED 50.00', '5%', 'AED 52.00'),
 ];
 export const PurchaseOrder = () => {
   const theme = useTheme();
@@ -182,20 +181,24 @@ export const PurchaseOrder = () => {
             <TableHead>
               <TableRow>
                 <TableCell sx={{ fontWeight: 600 }}>Product Name</TableCell>
+
                 <TableCell sx={{ fontWeight: 600 }} align='left'>
-                  QTY
-                </TableCell>
-                <TableCell sx={{ fontWeight: 600 }} align='left'>
-                  Received&nbsp;
+                  Business Cost&nbsp;
                 </TableCell>
                 <TableCell sx={{ fontWeight: 600 }} align='center'>
                   Stock&nbsp;
+                </TableCell>
+                <TableCell sx={{ fontWeight: 600 }} align='left'>
+                  QTY
                 </TableCell>
                 <TableCell sx={{ fontWeight: 600 }} align='center'>
                   Desired&nbsp;
                 </TableCell>
                 <TableCell sx={{ fontWeight: 600 }} align='center'>
-                  On Order&nbsp;
+                  Price&nbsp;
+                </TableCell>
+                <TableCell sx={{ fontWeight: 600 }} align='center'>
+                  Vat&nbsp;
                 </TableCell>
                 <TableCell sx={{ fontWeight: 600 }} align='right'>
                   Total&nbsp;
@@ -205,7 +208,7 @@ export const PurchaseOrder = () => {
             <TableBody>
               {rows.map((row) => (
                 <TableRow
-                  key={row.name}
+                  key={row.productName}
                   sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
                 >
                   <TableCell
@@ -220,26 +223,15 @@ export const PurchaseOrder = () => {
                         alignItems: 'center',
                       }}
                     >
-                      {row.name}&nbsp;
+                      {row.productName}&nbsp;
                       <TrashSvg />
                     </Box>
                   </TableCell>
-                  <TableCell align='left'>
-                    <InputText
-                      sx={{
-                        width: '50px',
-                      }}
-                      inputProps={{
-                        style: {
-                          padding: '.3rem',
-                          height: '30px',
-                        },
-                      }}
-                      value={5}
-                    />
-                  </TableCell>
-                  <TableCell align='left'>
-                    {' '}
+                  <TableCell align='left'>{row.businessCost}</TableCell>
+                  <TableCell align='left'>{row.stock}</TableCell>
+                  <TableCell align='center'>{row.stock}</TableCell>
+                  <TableCell align='center'>{row.QTY}</TableCell>
+                  <TableCell align='center'>
                     <InputText
                       inputProps={{
                         style: {
@@ -247,14 +239,12 @@ export const PurchaseOrder = () => {
                           height: '30px',
                         },
                       }}
-                      sx={{ width: '50px' }}
-                      value={3}
+                      sx={{ width: '100px' }}
+                      value={row.price}
                     />
                   </TableCell>
-                  <TableCell align='center'>{row.carbs}</TableCell>
-                  <TableCell align='center'>{row.protein}</TableCell>
-                  <TableCell align='center'>{row.price}</TableCell>
-                  <TableCell align='right'>{row.count}</TableCell>
+                  <TableCell align='right'>{row.vat}</TableCell>
+                  <TableCell align='right'>{row.total}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

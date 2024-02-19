@@ -57,50 +57,86 @@ export const AddProductModalTable = () => {
         <Table sx={{ border: 'none' }}>
           <TableHead>
             <TableRow>
-              <TableCell sx={{ fontWeight: 600, fontSize: 15 }}>#</TableCell>
-              <TableCell sx={{ fontWeight: 600, fontSize: 15 }}>
+              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+                #
+              </TableCell>
+              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
                 Product Name
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, fontSize: 15 }}>
+              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
                 Business Cost
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, fontSize: 15 }}>QTY</TableCell>
-              <TableCell sx={{ fontWeight: 600, fontSize: 15 }}>
+              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+                QTY
+              </TableCell>
+              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
                 Low QTY Alert
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, fontSize: 15 }}>Tax</TableCell>
+              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+                Tax
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {addProductList.map((info) => (
               <TableRow sx={{ border: 'none' }}>
                 <TableCell
-                  sx={{ fontSize: 14, color: '#808080', border: 'none' }}
+                  sx={{
+                    fontSize: 13,
+                    fontWeight: 500,
+                    border: 'none',
+                    p: 0,
+                  }}
                 >
                   <CheckBox disabled checked={info.checked} />
                 </TableCell>
                 <TableCell
-                  sx={{ fontSize: 14, color: '#808080', border: 'none' }}
+                  sx={{
+                    fontSize: 13,
+                    fontWeight: 500,
+                    border: 'none',
+                    p: 0,
+                  }}
                 >
                   {info.productName}
                 </TableCell>
                 <TableCell
-                  sx={{ fontSize: 14, color: '#808080', border: 'none' }}
+                  sx={{
+                    fontSize: 13,
+                    fontWeight: 500,
+                    border: 'none',
+                    p: 0,
+                  }}
                 >
                   {info.BusinessCost}
                 </TableCell>
                 <TableCell
-                  sx={{ fontSize: 14, color: '#808080', border: 'none' }}
+                  sx={{
+                    fontSize: 13,
+                    fontWeight: 500,
+                    border: 'none',
+                    p: 0,
+                  }}
                 >
                   {info.QTY}
                 </TableCell>
                 <TableCell
-                  sx={{ fontSize: 14, color: '#808080', border: 'none' }}
+                  sx={{
+                    fontSize: 13,
+                    fontWeight: 500,
+                    border: 'none',
+                    p: 0,
+                  }}
                 >
                   {info.LowQTYAlert}
                 </TableCell>
                 <TableCell
-                  sx={{ fontSize: 14, color: '#808080', border: 'none' }}
+                  sx={{
+                    fontSize: 13,
+                    fontWeight: 500,
+                    border: 'none',
+                    p: 0,
+                  }}
                 >
                   {info.Tax}
                 </TableCell>

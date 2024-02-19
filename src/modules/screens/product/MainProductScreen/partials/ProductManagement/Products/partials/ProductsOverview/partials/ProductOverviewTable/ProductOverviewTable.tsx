@@ -21,30 +21,12 @@ import { ROUTES } from '@flyksoft/routes/router';
 const rows = [
   {
     id: '0',
-    idNumber: '1',
-    name: 'Martin Peter ',
-    phoneNumber: '+97470799177',
-    Email: 'martin12345@gmail.com',
-    Membership: 'Golden',
-    QTY: 'Golden',
-  },
-  {
-    id: '1',
-    idNumber: '2',
-    name: 'Martin Peter ',
-    phoneNumber: '+97470799177',
-    Email: 'martin12345@gmail.com',
-    Membership: 'Golden',
-    QTY: 'Golden',
-  },
-  {
-    id: '1',
-    idNumber: '3',
-    name: 'Martin Peter ',
-    phoneNumber: '+97470799177',
-    Email: 'martin12345@gmail.com',
-    Membership: 'Golden',
-    QTY: 'Golden',
+    PO: '1',
+    Date: '2/19/2024',
+    Vendor: 'San Pick LLC',
+    Status: 'Open',
+    Received: '20',
+    Total: 'AED 1000.00',
   },
 ];
 export const ProductOverviewTable = () => {
@@ -64,12 +46,12 @@ export const ProductOverviewTable = () => {
           }}
         >
           <TableRow>
-            <TableCell>ID</TableCell>
-            <TableCell>Category</TableCell>
-            <TableCell>Brand</TableCell>
-            <TableCell>Name</TableCell>
-            <TableCell>Price</TableCell>
-            <TableCell>QTY</TableCell>
+            <TableCell>PO</TableCell>
+            <TableCell>Date</TableCell>
+            <TableCell>Vendor</TableCell>
+            <TableCell>Status</TableCell>
+            <TableCell>Received</TableCell>
+            <TableCell>Total</TableCell>
             <TableCell>&nbsp;</TableCell>
           </TableRow>
         </TableHead>
@@ -98,12 +80,12 @@ export const ProductOverviewTable = () => {
               sx={{ cursor: 'pointer' }}
               key={row.id}
             >
-              <TableCell scope='row'>{row.idNumber}</TableCell>
-              <TableCell>&nbsp;</TableCell>
-              <TableCell>&nbsp;</TableCell>
-              <TableCell>&nbsp;</TableCell>
-              <TableCell>&nbsp;</TableCell>
-              <TableCell>&nbsp;</TableCell>
+              <TableCell scope='row'>{row.PO}</TableCell>
+              <TableCell>{row.Date}&nbsp;</TableCell>
+              <TableCell>{row.Vendor}&nbsp;</TableCell>
+              <TableCell>{row.Status}&nbsp;</TableCell>
+              <TableCell>{row.Received}&nbsp;</TableCell>
+              <TableCell>{row.Total}&nbsp;</TableCell>
               <TableCell onClick={(event) => event.stopPropagation()}>
                 <PopupState variant='popover' popupId='demo-popup-menu'>
                   {(popupState) => (
@@ -138,14 +120,36 @@ export const ProductOverviewTable = () => {
                             navigate(ROUTES.EDIT_CUSTOMER.main.href + '/ids');
                           }}
                         >
-                          <EditFillSvg />
-                          <Body2>Edit</Body2>
+                          <Body2>View</Body2>
                         </MenuItem>
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
                           onClick={popupState.close}
                         >
-                          <DeleteSvg />
+                          <Body2>Received</Body2>
+                        </MenuItem>
+                        <MenuItem
+                          sx={{ gap: 1, py: 1 }}
+                          onClick={popupState.close}
+                        >
+                          <Body2>Print</Body2>
+                        </MenuItem>
+                        <MenuItem
+                          sx={{ gap: 1, py: 1 }}
+                          onClick={popupState.close}
+                        >
+                          <Body2>Email</Body2>
+                        </MenuItem>
+                        <MenuItem
+                          sx={{ gap: 1, py: 1 }}
+                          onClick={popupState.close}
+                        >
+                          <Body2>Record</Body2>
+                        </MenuItem>
+                        <MenuItem
+                          sx={{ gap: 1, py: 1 }}
+                          onClick={popupState.close}
+                        >
                           <Body2>Delete</Body2>
                         </MenuItem>
                       </Menu>

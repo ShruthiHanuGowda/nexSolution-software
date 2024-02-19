@@ -9,6 +9,7 @@ import {
   Body2,
   MenuItem,
   FormControlLabel,
+  Divider,
   Radio,
 } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
@@ -141,6 +142,9 @@ export const AddMultipleProductModal: React.FunctionComponent<
             <Grid item lg={12} mt={4}>
               <AddProductModalTable />
             </Grid>
+            <Grid item lg={12} mb={2} mt={6}>
+              <Divider />
+            </Grid>
             <Grid
               item
               sx={{
@@ -150,19 +154,20 @@ export const AddMultipleProductModal: React.FunctionComponent<
               }}
             >
               <Button
-                mr={3}
-                sx={{ px: 5 }}
+                mr={2}
+                sx={{ mr: 1 }}
                 variant='outlined'
                 onClick={() => console.log()}
               >
                 Cancel
               </Button>
               <Button
+                ml={2}
                 sx={{ borderRadius: '10px !important' }}
                 variant='contained'
                 onClick={() => console.log()}
               >
-                {'Add products'}
+                {'create'}
               </Button>
             </Grid>
           </Grid>
