@@ -12,6 +12,8 @@ import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/T
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import { ImageFile } from './partials/imageFile';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '@flyksoft/routes/router';
 
 export const AddProduct = () => {
   const [brand, setBrand] = useState<string>('');
@@ -26,7 +28,7 @@ export const AddProduct = () => {
   function handleProccesChange() {
     setProcessingTime(1);
   }
-
+  const navigate = useNavigate();
   useEffect(() => {
     if (images.length < 1) return;
     const newImageUrls: any[] = [];
@@ -139,7 +141,7 @@ export const AddProduct = () => {
         <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
           <AddSquare
             style={{ cursor: 'pointer' }}
-            onClick={() => console.log('')}
+            onClick={() => navigate(ROUTES.PRODUCT_ADD_ADD_BRAND.main.href)}
           />{' '}
           <Body2
             alignItems='center'
@@ -150,7 +152,7 @@ export const AddProduct = () => {
               color: (theme: any) => theme.palette.primary.main,
               cursor: 'pointer',
             }}
-            onClick={() => console.log('')}
+            onClick={() => navigate(ROUTES.PRODUCT_ADD_ADD_BRAND.main.href)}
           >
             Add Brand
           </Body2>
@@ -183,7 +185,7 @@ export const AddProduct = () => {
         <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
           <AddSquare
             style={{ cursor: 'pointer' }}
-            onClick={() => console.log('')}
+            onClick={() => navigate(ROUTES.PRODUCT_ADD_ADD_CATEGORY.main.href)}
           />{' '}
           <Body2
             alignItems='center'
@@ -194,7 +196,7 @@ export const AddProduct = () => {
               color: (theme: any) => theme.palette.primary.main,
               cursor: 'pointer',
             }}
-            onClick={() => console.log('')}
+            onClick={() => navigate(ROUTES.PRODUCT_ADD_ADD_CATEGORY.main.href)}
           >
             Add Category
           </Body2>
@@ -278,7 +280,7 @@ export const AddProduct = () => {
         <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
           <AddSquare
             style={{ cursor: 'pointer' }}
-            onClick={() => console.log('')}
+            onClick={() => navigate(ROUTES.PRODUCT_ADD_ADD_VENDOR.main.href)}
           />{' '}
           <Body2
             alignItems='center'
@@ -289,7 +291,7 @@ export const AddProduct = () => {
               color: (theme: any) => theme.palette.primary.main,
               cursor: 'pointer',
             }}
-            onClick={() => console.log('')}
+            onClick={() => navigate(ROUTES.PRODUCT_ADD_ADD_VENDOR.main.href)}
           >
             Add Vendor
           </Body2>

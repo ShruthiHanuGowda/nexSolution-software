@@ -28,6 +28,9 @@ import MainServicesScreen from '@flyksoft/modules/screens/services/MainServicesS
 import { AddService } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService/AddService';
 import { ServiceHome } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceHome/ShowScreen';
 import { AddProduct } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/AddProduct';
+import { AddProductBrand } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddProductBrand/AddProductBrand';
+import { AddProductCategory } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddProductCategory/AddProductCategory';
+import { AddProductVendor } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddProductVendor/AddProductVendor';
 import { ProductHome } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductHome/ProductHome';
 import { NewPurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder/NewPurchaseOrder';
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder/PurchaseOrder';
@@ -148,6 +151,30 @@ export const ROUTES = {
       path: '/product/add-product',
       href: accessRoutes('/product/add-product'),
       title: 'Add Products',
+    },
+  },
+  PRODUCT_ADD_ADD_BRAND: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/add-product/add-brand',
+      href: accessRoutes('/product/add-product/add-brand'),
+      title: 'Add Products Brands',
+    },
+  },
+  PRODUCT_ADD_ADD_CATEGORY: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/add-product/add-category',
+      href: accessRoutes('/product/add-product/add-category'),
+      title: 'Add Products Categories',
+    },
+  },
+  PRODUCT_ADD_ADD_VENDOR: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/add-product/add-vendor',
+      href: accessRoutes('/product/add-product/add-vendor'),
+      title: 'Add Products Vendors',
     },
   },
   PRODUCT_NEW_PURCHASE: {
@@ -520,6 +547,18 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.PRODUCT_ADD.main.path),
                   element: <AddProduct />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_ADD_ADD_BRAND.main.path),
+                  element: <AddProductBrand />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_ADD_ADD_CATEGORY.main.path),
+                  element: <AddProductCategory />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_ADD_ADD_VENDOR.main.path),
+                  element: <AddProductVendor />,
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_NEW_PURCHASE.main.path),
