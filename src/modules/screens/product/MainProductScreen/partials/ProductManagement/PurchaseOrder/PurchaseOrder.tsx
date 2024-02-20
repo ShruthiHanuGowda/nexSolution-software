@@ -309,7 +309,7 @@ export const PurchaseOrder = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 5 }}
           variant='contained'
-          onClick={() => setGetPerm(true)}
+          onClick={() => navigate('/en/product/purchase-send')}
         >
           Next
         </Button>
