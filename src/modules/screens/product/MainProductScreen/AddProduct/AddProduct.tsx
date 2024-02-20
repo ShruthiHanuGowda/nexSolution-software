@@ -24,7 +24,17 @@ export const AddProduct = () => {
   const [processingTime, setProcessingTime] = useState<string>('');
   const [images, setImages] = useState<File[]>([]);
   const [imageURLs, setImageURLs] = useState<string[]>([]);
+  const [trackInventory, setTrackInventory] = useState<boolean>(false);
+  const [backBarProduct, setBackBarProduct] = useState<boolean>(false);
+  const [retailProduct, setRetailProduct] = useState<boolean>(false);
+  const [sellProductOnline, setSellProductOnline] = useState<boolean>(false);
+  const [calculateCommission, setCalculateCommission] =
+    useState<boolean>(false);
+  const [assignAnEmployee, setAssignAnEmployee] = useState<boolean>(false);
+  const [considerRevenue, setConsiderRevnue] = useState<boolean>(false);
+  const [automaticalyAdd, setAutomaticalyAdd] = useState<boolean>(false);
   const hiddenFileInput = useRef(null);
+
   function handleProccesChange() {
     setProcessingTime(1);
   }
@@ -301,8 +311,8 @@ export const AddProduct = () => {
         <FormControlLabel
           control={
             <Switch
-              checked={processingTime}
-              onChange={handleProccesChange}
+              checked={trackInventory}
+              onChange={() => setTrackInventory(!trackInventory)}
               name='inventory'
             />
           }
@@ -342,8 +352,8 @@ export const AddProduct = () => {
         <FormControlLabel
           control={
             <Switch
-              checked={processingTime}
-              onChange={handleProccesChange}
+              checked={backBarProduct}
+              onChange={() => setBackBarProduct(!backBarProduct)}
               name='Backbar product'
             />
           }
@@ -354,8 +364,8 @@ export const AddProduct = () => {
         <FormControlLabel
           control={
             <Switch
-              checked={processingTime}
-              onChange={handleProccesChange}
+              checked={retailProduct}
+              onChange={() => setRetailProduct(!retailProduct)}
               name='Retail product'
             />
           }
@@ -366,8 +376,8 @@ export const AddProduct = () => {
         <FormControlLabel
           control={
             <Switch
-              checked={processingTime}
-              onChange={handleProccesChange}
+              checked={sellProductOnline}
+              onChange={() => setSellProductOnline(!sellProductOnline)}
               name='Sell product online'
             />
           }
@@ -378,8 +388,8 @@ export const AddProduct = () => {
         <FormControlLabel
           control={
             <Switch
-              checked={processingTime}
-              onChange={handleProccesChange}
+              checked={calculateCommission}
+              onChange={() => setCalculateCommission(!calculateCommission)}
               name='Calculate Commission for Sales'
             />
           }
@@ -390,8 +400,8 @@ export const AddProduct = () => {
         <FormControlLabel
           control={
             <Switch
-              checked={processingTime}
-              onChange={handleProccesChange}
+              checked={assignAnEmployee}
+              onChange={() => setAssignAnEmployee(!assignAnEmployee)}
               name='Assign an employee to sale'
             />
           }
@@ -402,8 +412,8 @@ export const AddProduct = () => {
         <FormControlLabel
           control={
             <Switch
-              checked={processingTime}
-              onChange={handleProccesChange}
+              checked={considerRevenue}
+              onChange={() => setConsiderRevnue(!considerRevenue)}
               name='Consider as sales revenue in reports'
             />
           }
@@ -414,8 +424,8 @@ export const AddProduct = () => {
         <FormControlLabel
           control={
             <Switch
-              checked={processingTime}
-              onChange={handleProccesChange}
+              checked={automaticalyAdd}
+              onChange={() => setAutomaticalyAdd(!automaticalyAdd)}
               name='Automatically add to all new sales'
             />
           }
