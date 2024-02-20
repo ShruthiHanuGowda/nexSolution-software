@@ -33,6 +33,7 @@ import { AddProductCategory } from '@flyksoft/modules/screens/product/MainProduc
 import { AddProductVendor } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddProductVendor/AddProductVendor';
 import { ProductHome } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductHome/ProductHome';
 import { NewPurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder/NewPurchaseOrder';
+import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseSendReady/PurchaseSendReady';
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder/PurchaseOrder';
 import { ProductDetails } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductDetails/ProductDetails';
 import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products/Products';
@@ -199,6 +200,14 @@ export const ROUTES = {
       icon: <ServicesSvg />,
       path: '/product/purchase-order',
       href: accessRoutes('/product/purchase-order'),
+      title: 'Purchase Order',
+    },
+  },
+  PRODUCT_PURCHASE_SEND_READY: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/purchase-send',
+      href: accessRoutes('/product/purchase-send'),
       title: 'Purchase Order',
     },
   },
@@ -580,6 +589,12 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.PRODUCT_PURCHASE_ORDER.main.path),
                   element: <PurchaseOrder />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.PRODUCT_PURCHASE_SEND_READY.main.path
+                  ),
+                  element: <PurchaseSendReady />,
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_DETAILS.main.path),

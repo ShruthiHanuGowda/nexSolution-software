@@ -311,7 +311,7 @@ export const PurchaseOrder = () => {
           variant='contained'
           onClick={() => setGetPerm(true)}
         >
-          Save
+          Next
         </Button>
       </Box>
       <AddMultipleProductModal
@@ -320,7 +320,10 @@ export const PurchaseOrder = () => {
       />
       <GetPermissionModal
         open={getPerm}
-        onPermission={() => setGetPerm(false)}
+        onPermission={() => {
+          setGetPerm(false);
+          navigate('/en/product/purchase-send');
+        }}
         onCancelation={() => setGetPerm(false)}
         onClose={() => setGetPerm(false)}
         title='Receive all & Close'
