@@ -37,6 +37,7 @@ import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProduct
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder/PurchaseOrder';
 import { ProductDetails } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductDetails/ProductDetails';
 import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products/Products';
+import { ProductPurchaseCheckout } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductPurchaseCheckout/ProductPurchaseCheckout';
 import { ServiceDetails } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceDetails/ServiceDetails';
 import { ServiceLocation } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceLocation/ServiceLocation';
 import { ServiceCustomization } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCustomization/ServiceCustomization';
@@ -66,6 +67,7 @@ import {
 import { Providers } from '@flyksoft/system';
 import { AddCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/AddCategory/AddCategory';
 import { ServiceCategoryScreen } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCategoryScreen/ServiceCategoryScreen';
+
 export const ROUTES = {
   DASHBOARD: {
     main: {
@@ -208,6 +210,14 @@ export const ROUTES = {
       icon: <ServicesSvg />,
       path: '/product/purchase-send',
       href: accessRoutes('/product/purchase-send'),
+      title: 'Purchase Order',
+    },
+  },
+  PRODUCT_PURCHASE_CHECKOUT: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/purchase-checkout',
+      href: accessRoutes('/product/purchase-checkout'),
       title: 'Purchase Order',
     },
   },
@@ -595,6 +605,12 @@ export const router = createBrowserRouter(
                     ROUTES.PRODUCT_PURCHASE_SEND_READY.main.path
                   ),
                   element: <PurchaseSendReady />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.PRODUCT_PURCHASE_CHECKOUT.main.path
+                  ),
+                  element: <ProductPurchaseCheckout />,
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_DETAILS.main.path),
