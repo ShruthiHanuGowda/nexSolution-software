@@ -10,6 +10,7 @@ import {
   Box,
 } from '@flyksoft/design/components';
 import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '@flyksoft/routes/router';
 
 export const NewPurchaseOrder = () => {
   const navigate = useNavigate();
@@ -66,7 +67,9 @@ export const NewPurchaseOrder = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
-          onClick={() => navigate('/en/product/purchase-order')}
+          onClick={() =>
+            navigate(ROUTES.PRODUCT_ADD_NEW_PURCHASE_ORDER.main.href)
+          }
         >
           Create
         </Button>

@@ -198,6 +198,14 @@ export const ROUTES = {
       title: 'New Purchase',
     },
   },
+  PRODUCT_ADD_NEW_PURCHASE_ORDER: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/new-purchase-order',
+      href: accessRoutes('/product/new-purchase-order'),
+      title: 'New Purchase',
+    },
+  },
   PRODUCT_PRODUCTS: {
     main: {
       icon: <ServicesSvg />,
@@ -592,6 +600,12 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.PRODUCT_NEW_PURCHASE.main.path),
                   element: <NewPurchaseOrder />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.PRODUCT_ADD_NEW_PURCHASE_ORDER.main.path
+                  ),
+                  element: <Products />,
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_PRODUCTS.main.path),

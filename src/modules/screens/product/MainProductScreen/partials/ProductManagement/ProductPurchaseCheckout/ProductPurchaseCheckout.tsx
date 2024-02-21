@@ -180,14 +180,15 @@ export const ProductPurchaseCheckout = () => {
           </TableContainer>
         </Grid>
         <Divider />
-        <Grid ml={2} item mt={2}>
+        <Grid
+          mt={2}
+          sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end' }}
+        >
           <Body2>Sub Total: AED 70.00</Body2>
-        </Grid>
-        <Grid ml={2} item mt={2}>
-          <Body2>Vat: AED 30.00</Body2>
-        </Grid>
-        <Grid ml={2} item mt={2}>
-          <Body2 fontWeight={600}>Total: AED 1000.00</Body2>
+          <Body2 mt={2}>Vat: AED 30.00</Body2>
+          <Body2 mt={2} fontWeight={600}>
+            Total: AED 1000.00
+          </Body2>
         </Grid>
       </Grid>
       <Box

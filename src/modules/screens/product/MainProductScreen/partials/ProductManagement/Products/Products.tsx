@@ -182,7 +182,6 @@ export const Products = () => {
               <TableHead>
                 <TableRow>
                   <TableCell sx={{ fontWeight: 600 }}>Product Name</TableCell>
-
                   <TableCell sx={{ fontWeight: 600 }} align='left'>
                     Business Cost&nbsp;
                   </TableCell>
@@ -190,10 +189,7 @@ export const Products = () => {
                     Stock&nbsp;
                   </TableCell>
                   <TableCell sx={{ fontWeight: 600 }} align='left'>
-                    QTY
-                  </TableCell>
-                  <TableCell sx={{ fontWeight: 600 }} align='center'>
-                    Desired&nbsp;
+                    &nbsp;QTY
                   </TableCell>
                   <TableCell sx={{ fontWeight: 600 }} align='center'>
                     Price&nbsp;
@@ -204,6 +200,7 @@ export const Products = () => {
                   <TableCell sx={{ fontWeight: 600 }} align='right'>
                     Total&nbsp;
                   </TableCell>
+                  <TableCell sx={{ fontWeight: 600 }} align='right'></TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -225,13 +222,22 @@ export const Products = () => {
                         }}
                       >
                         {row.productName}&nbsp;
-                        <TrashSvg />
                       </Box>
                     </TableCell>
                     <TableCell align='left'>{row.businessCost}</TableCell>
-                    <TableCell align='left'>{row.stock}</TableCell>
                     <TableCell align='center'>{row.stock}</TableCell>
-                    <TableCell align='center'>{row.QTY}</TableCell>
+                    <TableCell align='center'>
+                      <InputText
+                        inputProps={{
+                          style: {
+                            padding: '.3rem',
+                            height: '30px',
+                          },
+                        }}
+                        sx={{ width: '50px' }}
+                        value={row.QTY}
+                      />
+                    </TableCell>
                     <TableCell align='center'>
                       <InputText
                         inputProps={{
@@ -246,6 +252,10 @@ export const Products = () => {
                     </TableCell>
                     <TableCell align='right'>{row.vat}</TableCell>
                     <TableCell align='right'>{row.total}</TableCell>
+                    <TableCell align='right'>
+                      {' '}
+                      <TrashSvg />
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -289,11 +299,14 @@ export const Products = () => {
           mt={2}
           sx={{
             display: 'flex',
-            justifyContent: 'end',
-            alignItems: 'start',
+            justifyContent: 'start',
+            alignItems: 'end',
+            flexDirection : 'column'
           }}
         >
-          <Body1 fontWeight={600}>Total: AED 00.00</Body1>
+          <Body1 mb={2} fontWeight={500}>Sub Total: AED 50.00</Body1>
+          <Body1 mb={2} fontWeight={500}>Vat: AED 2.50</Body1>
+          <Body1 fontWeight={600}>Total: AED 25.00</Body1>
         </Grid>
         <Box
           sx={{
