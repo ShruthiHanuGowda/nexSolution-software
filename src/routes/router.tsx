@@ -594,11 +594,11 @@ export const router = createBrowserRouter(
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_PRODUCTS.main.path),
-                  element: <PurchaseOrder />,
+                  element: <Products />,
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_PURCHASE_ORDER.main.path),
-                  element: <Products />,
+                  element: <PurchaseOrder />,
                 },
                 {
                   path: defineRoutes(
