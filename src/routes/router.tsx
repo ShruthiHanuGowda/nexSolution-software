@@ -38,6 +38,7 @@ import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScre
 import { ProductDetails } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductDetails/ProductDetails';
 import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products';
 import { ProductPurchaseCheckout } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductPurchaseCheckout/ProductPurchaseCheckout';
+import { ProductList } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductList/ProductList';
 import { ServiceDetails } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceDetails/ServiceDetails';
 import { ServiceLocation } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceLocation/ServiceLocation';
 import { ServiceCustomization } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCustomization/ServiceCustomization';
@@ -594,7 +595,7 @@ export const router = createBrowserRouter(
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_PRODUCTS.main.path),
-                  element: <Products />,
+                  element: <ProductList />,
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_PURCHASE_ORDER.main.path),
