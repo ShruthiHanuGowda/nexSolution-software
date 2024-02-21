@@ -43,7 +43,7 @@ const OrderAddress = [
   { Title: 'Phone Number', desc: '+971552237236' },
 ];
 export const PurchaseSendReady = () => {
-  const [address, setAddress] = useState<string>('');
+  const [address, setAddress] = useState<string>('businessAddress');
   const navigate = useNavigate();
 
   function handleAddressChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -184,18 +184,20 @@ export const PurchaseSendReady = () => {
           {address === 'newAddress' && <NewAddressForm />}
         </Grid>
       </Grid>
-      <Box
+      <Grid
+        container
+        lg={8}
         sx={{
-          display: 'flex',
-          gap: 2,
-          pt: 1,
+          width: 'auto',
+          maxWidth: '600px !important',
           justifyContent: 'end',
         }}
-        mr={50}
-        mt={5}
-        mb={4}
+        direction='row'
+        mt={2}
+        mb={2}
+        ml={2}
       >
-        <Button variant='outlined' sx={{ px: 4 }}>
+        <Button variant='outlined' sx={{ px: 4, mr: '1rem !important' }}>
           Cancel
         </Button>
         <Button
@@ -205,7 +207,7 @@ export const PurchaseSendReady = () => {
         >
           Next
         </Button>
-      </Box>
+      </Grid>
     </>
   );
 };
