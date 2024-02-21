@@ -23,6 +23,7 @@ import { Divider } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { ROUTES } from '@flyksoft/routes/router';
 import { ProductPurchaseCheckoutModal } from './partials/ProductPurchaseCheckoutModal';
+import { NavigatePicSvg } from '@flyksoft/icons/svg/common/NavigatePicSvg';
 
 function createData(
   Barcode: string,
@@ -49,6 +50,7 @@ const rows = [
 ];
 export const ProductPurchaseCheckout = () => {
   const [modal, setModal] = useState<boolean>(false);
+  const navigate = useNavigate()
   return (
     <>
       <Grid
@@ -202,7 +204,7 @@ export const ProductPurchaseCheckout = () => {
         mt={10}
         mb={4}
       >
-        <Button variant='outlined' sx={{ px: 4 }}>
+        <Button variant='outlined' sx={{ px: 4 }} onClick={() => navigate(ROUTES.PRODUCT_PURCHASE_ORDER.main.href)}>
           View all PO
         </Button>
         <Button
