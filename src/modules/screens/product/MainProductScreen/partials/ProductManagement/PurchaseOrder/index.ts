@@ -1,2 +1,1 @@
-export * from './PurchaseOrder';
-export * from './partials';
+export * from './PurchaseOrder'

@@ -34,9 +34,9 @@ import { AddProductVendor } from '@flyksoft/modules/screens/product/MainProductS
 import { ProductHome } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductHome/ProductHome';
 import { NewPurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder/NewPurchaseOrder';
 import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseSendReady/PurchaseSendReady';
-import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder/PurchaseOrder';
+import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder';
 import { ProductDetails } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductDetails/ProductDetails';
-import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products/Products';
+import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products';
 import { ProductPurchaseCheckout } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductPurchaseCheckout/ProductPurchaseCheckout';
 import { ServiceDetails } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceDetails/ServiceDetails';
 import { ServiceLocation } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceLocation/ServiceLocation';
@@ -144,8 +144,8 @@ export const ROUTES = {
   PRODUCT_HOME: {
     main: {
       icon: <MarketingSvg />,
-      path: '/product/home',
-      href: accessRoutes('/product/home'),
+      path: '/product/',
+      href: accessRoutes('/product/'),
       title: 'Product',
     },
   },
@@ -197,11 +197,11 @@ export const ROUTES = {
       title: 'New Purchase',
     },
   },
-  PRODUCT_PURCHASE_ORDER: {
+  PRODUCT_PRODUCTS: {
     main: {
       icon: <ServicesSvg />,
-      path: '/product/purchase-order',
-      href: accessRoutes('/product/purchase-order'),
+      path: '/product/products',
+      href: accessRoutes('/product/products'),
       title: 'Purchase Order',
     },
   },
@@ -221,11 +221,11 @@ export const ROUTES = {
       title: 'Purchase Order',
     },
   },
-  PRODUCT_TABLE: {
+  PRODUCT_PURCHASE_ORDER: {
     main: {
       icon: <ServicesSvg />,
-      path: '/product/',
-      href: accessRoutes('/product/'),
+      path: '/product/purchase-order',
+      href: accessRoutes('/product/purchase-order'),
       title: 'Product Home',
     },
   },
@@ -593,12 +593,12 @@ export const router = createBrowserRouter(
                   element: <NewPurchaseOrder />,
                 },
                 {
-                  path: defineRoutes(ROUTES.PRODUCT_TABLE.main.path),
-                  element: <Products />,
+                  path: defineRoutes(ROUTES.PRODUCT_PRODUCTS.main.path),
+                  element: <PurchaseOrder />,
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_PURCHASE_ORDER.main.path),
-                  element: <PurchaseOrder />,
+                  element: <Products />,
                 },
                 {
                   path: defineRoutes(

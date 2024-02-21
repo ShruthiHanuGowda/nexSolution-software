@@ -1,2 +1,2 @@
-export * from './AddMultipleProducts';
-export * from './AddSingleProduct';
+export * from './ProductTableAndFilter';
+export * from './ProductsOverview';
