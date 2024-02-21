@@ -51,6 +51,21 @@ export const AddProductModalTable = () => {
       Tax: '5%',
     },
   ]);
+  const checkBoxHandler = (id: number) => {
+    console.log(addProductList);
+    setAddProductList((prevState) => {
+      return prevState.map((item) => {
+        if (item.id === id) {
+          return {
+            ...item,
+            checked: !item.checked,
+          };
+        } else {
+          return item;
+        }
+      });
+    });
+  };
   return (
     <Box>
       <TableContainer component={Paper}>
@@ -88,7 +103,10 @@ export const AddProductModalTable = () => {
                     p: 0,
                   }}
                 >
-                  <CheckBox disabled checked={info.checked} />
+                  <CheckBox
+                    onChange={() => checkBoxHandler(info.id)}
+                    checked={info.checked}
+                  />
                 </TableCell>
                 <TableCell
                   sx={{

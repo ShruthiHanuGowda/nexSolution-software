@@ -157,7 +157,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
                 mr={2}
                 sx={{ mr: 1 }}
                 variant='outlined'
-                onClick={() => console.log()}
+                onClick={() => onClose()}
               >
                 Cancel
               </Button>
@@ -165,7 +165,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
                 ml={2}
                 sx={{ borderRadius: '10px !important' }}
                 variant='contained'
-                onClick={() => console.log()}
+                onClick={() => onClose()}
               >
                 {'create'}
               </Button>
