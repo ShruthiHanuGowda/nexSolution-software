@@ -1,1 +1,2 @@
-export * from './ProductPurchaseCheckout'
+export * from './ProductPurchaseCheckout';
+export * from './partials';

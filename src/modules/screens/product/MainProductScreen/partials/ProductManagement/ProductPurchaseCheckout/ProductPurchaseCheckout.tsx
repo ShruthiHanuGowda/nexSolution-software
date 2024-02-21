@@ -22,6 +22,7 @@ import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 import { Divider } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { ROUTES } from '@flyksoft/routes/router';
+import { ProductPurchaseCheckoutModal } from './partials/ProductPurchaseCheckoutModal';
 
 function createData(
   Barcode: string,
@@ -47,6 +48,7 @@ const rows = [
   ),
 ];
 export const ProductPurchaseCheckout = () => {
+  const [modal, setModal] = useState<boolean>(false);
   return (
     <>
       <Grid
@@ -205,11 +207,22 @@ export const ProductPurchaseCheckout = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 5 }}
           variant='contained'
-          onClick={() => console.log('send po')}
+          onClick={() => setModal(true)}
         >
           Send PO
         </Button>
       </Box>
+      <ProductPurchaseCheckoutModal
+        open={modal}
+        onPermission={() => console.log('')}
+        onCancelation={() => console.log('')}
+        onClose={() => setModal(false)}
+        title={'Purchase order PO#1.'}
+        subtitle={
+          'Would you like to print the purchase order for your records?'
+        }
+        permButtonText={'save'}
+      />
     </>
   );
 };
