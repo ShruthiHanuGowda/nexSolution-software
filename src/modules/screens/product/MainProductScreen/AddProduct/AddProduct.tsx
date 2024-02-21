@@ -34,7 +34,8 @@ export const AddProduct = () => {
   const [considerRevenue, setConsiderRevnue] = useState<boolean>(false);
   const [automaticalyAdd, setAutomaticalyAdd] = useState<boolean>(false);
   const hiddenFileInput = useRef(null);
-
+  const [branch, setBranch] = useState<string>('');
+  const [storage, setStorage] = useState<string>('');
   function handleProccesChange() {
     setProcessingTime(1);
   }
@@ -237,6 +238,97 @@ export const AddProduct = () => {
           </Body2>
           <InputText size='small' placeholder='e.g. AED 30.00' />
         </Grid>
+      </Grid>
+      <Grid container justifyContent='space-between'>
+        <Grid item lg={5.8} mb={3} mr={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Quantity
+          </Body2>
+          <InputText
+            size='small'
+            placeholder='Enter the desired quantity on hand'
+          />
+        </Grid>
+        <Grid item lg={5.8} mb={3}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Reorder Level
+          </Body2>
+          <InputText size='small' placeholder='Enter the number' />
+        </Grid>
+      </Grid>
+      <Grid item mb={2}>
+        <Body2
+          sx={{
+            color: (theme: any) => theme.palette.text.primary,
+            fontWeight: 600,
+          }}
+          mb={1}
+        >
+          Branch
+        </Body2>
+        <Select
+          onChange={(value) => {
+            setBranch(value);
+          }}
+          defaultValue='Beautiful Minds Salon'
+          fullWidth
+        >
+          {[
+            { value: '5%', lable: 'salon1' },
+            { value: '10%', lable: 'salon2' },
+          ].map((i) => (
+            <MenuItem value={i.value}>{i.lable}</MenuItem>
+          ))}
+        </Select>
+      </Grid>
+      <Grid item mb={2}>
+        <Body2
+          sx={{
+            color: (theme: any) => theme.palette.text.primary,
+            fontWeight: 600,
+          }}
+          mb={1}
+        >
+          Storage
+        </Body2>
+        <Select
+          onChange={(value) => {
+            setStorage(value);
+          }}
+          defaultValue='Beautiful Minds Salon'
+          fullWidth
+        >
+          {[
+            { value: '5%', lable: 'salon1' },
+            { value: '10%', lable: 'salon2' },
+          ].map((i) => (
+            <MenuItem value={i.value}>{i.lable}</MenuItem>
+          ))}
+        </Select>
+      </Grid>
+      <Grid item mb={2}>
+        <Body2
+          sx={{
+            color: (theme: any) => theme.palette.text.primary,
+            fontWeight: 600,
+          }}
+          mb={2}
+        >
+          Points
+        </Body2>
+        <InputText size='small' placeholder='e.g. 10' />
       </Grid>
       <Grid item mb={2}>
         <Body2
