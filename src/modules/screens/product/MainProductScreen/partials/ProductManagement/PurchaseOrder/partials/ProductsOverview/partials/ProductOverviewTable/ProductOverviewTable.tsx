@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
@@ -18,6 +19,7 @@ import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
 import { ROUTES } from '@flyksoft/routes/router';
+import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
 const rows = [
   {
     id: '0',
@@ -31,6 +33,8 @@ const rows = [
 ];
 export const ProductOverviewTable = () => {
   const navigate = useNavigate();
+  const [deleteModal, setDeleteModal] = useState<boolean>(false);
+  const [reorderModal, setReorderModal] = useState<boolean>(false);
 
   return (
     <TableContainer component={Paper}>
@@ -117,7 +121,9 @@ export const ProductOverviewTable = () => {
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
                           onClick={() => {
-                            navigate(ROUTES.EDIT_CUSTOMER.main.href + '/ids');
+                            navigate(
+                              ROUTES.PRODUCT_PURCHASE_CHECKOUT.main.href
+                            );
                           }}
                         >
                           <Body2>View</Body2>
@@ -142,13 +148,19 @@ export const ProductOverviewTable = () => {
                         </MenuItem>
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
-                          onClick={popupState.close}
+                          onClick={() => {
+                            popupState.close();
+                            setReorderModal(true);
+                          }}
                         >
-                          <Body2>Record</Body2>
+                          <Body2>Reorder</Body2>
                         </MenuItem>
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
-                          onClick={popupState.close}
+                          onClick={() => {
+                            popupState.close();
+                            setDeleteModal(true);
+                          }}
                         >
                           <Body2>Delete</Body2>
                         </MenuItem>
@@ -161,6 +173,24 @@ export const ProductOverviewTable = () => {
           ))}
         </TableBody>
       </Table>
+      <GetPermissionModal
+        open={deleteModal}
+        onPermission={() => setDeleteModal(false)}
+        onCancelation={() => setDeleteModal(false)}
+        onClose={() => setDeleteModal(false)}
+        title='Delete Purchase Order'
+        subtitle='Are you sure you want to delete this purchase order?'
+        permButtonText='confirm'
+      />
+      <GetPermissionModal
+        open={reorderModal}
+        onPermission={() => setReorderModal(false)}
+        onCancelation={() => setReorderModal(false)}
+        onClose={() => setReorderModal(false)}
+        title='Reorder Purchase Order'
+        subtitle='Are you sure you want to reorder this purchase order?'
+        permButtonText='Reorder'
+      />
     </TableContainer>
   );
 };

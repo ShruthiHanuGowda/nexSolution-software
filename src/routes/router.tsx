@@ -211,7 +211,7 @@ export const ROUTES = {
       icon: <ServicesSvg />,
       path: '/product/products',
       href: accessRoutes('/product/products'),
-      title: 'Purchase Order',
+      title: 'Product',
     },
   },
   PRODUCT_PURCHASE_SEND_READY: {
@@ -235,7 +235,7 @@ export const ROUTES = {
       icon: <ServicesSvg />,
       path: '/product/purchase-order',
       href: accessRoutes('/product/purchase-order'),
-      title: 'Product Home',
+      title: 'Purchase Order',
     },
   },
   SERVICES: {

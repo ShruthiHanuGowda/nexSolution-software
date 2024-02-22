@@ -2,8 +2,6 @@ import { useNavigate } from 'react-router-dom';
 import { useMediaQuery, useTheme } from '@mui/material';
 
 import { Box, Hidden, IconButton, Pagination } from '@flyksoft/design';
-import { AddSvg } from '@flyksoft/icons/svg';
-import { ROUTES } from '@flyksoft/routes/router';
 
 import { ProductOverviewTableMobile } from './partials/ProductOverviewMobile/ProductOverviewMobile';
 
