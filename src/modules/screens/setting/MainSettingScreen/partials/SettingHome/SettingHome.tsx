@@ -11,7 +11,7 @@ export const SettingHome = () => {
       container
       sx={{ backgroundColor: (theme: any) => theme.palette.grey[100] }}
       gap={4}
-      justifyContent="center"
+      justifyContent='center'
     >
       {settingList.map((settingItem) => {
         return (
@@ -23,11 +23,11 @@ export const SettingHome = () => {
               justifyContent: 'center',
               alignItems: 'center',
               flexDirection: 'column',
-              minWidth: '300px',
-              minHeight: '250px'
+              minWidth: '350px',
+              minHeight: '250px',
             }}
             p={2}
-            mt={4}
+            mt={2}
           >
             {settingItem.icon}
             <Body1 mb={2} fontSize={20} fontWeight={500} mt={2}>
