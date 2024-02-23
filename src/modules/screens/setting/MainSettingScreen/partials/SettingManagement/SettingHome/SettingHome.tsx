@@ -1,0 +1,163 @@
+import { Grid } from '@flyksoft/design/components/importer';
+import {
+  Body2,
+  Body1,
+} from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  CalendarCheckSvg,
+  WrenchSvg,
+  IdentificationSvg,
+  CardHolderSvg,
+  PaperPlaneSvg,
+  GlobeSvg,
+  WalletSvg,
+  MoneySvg,
+  ClipBoardSvg,
+  ModalSvg,
+  GiftSvg,
+  StackSvg,
+  TagSvg,
+  SelectionBackgroundSvg,
+} from '@flyksoft/icons/svg/common';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '@flyksoft/routes/router';
+
+export const SettingHome = () => {
+  const navigate = useNavigate();
+  const settingList = [
+    {
+      icon: <WrenchSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
+      title: 'Business Setup',
+      sub: 'Business details, Branches, Phone numbers, and more',
+    },
+    {
+      icon: (
+        <CalendarCheckSvg
+          style={{ width: 40, height: 40, marginTop: '2rem' }}
+        />
+      ),
+      title: 'Calendar & Appointments',
+      sub: 'Calendar preferences, and appointment setting',
+    },
+    {
+      icon: (
+        <IdentificationSvg
+          style={{ width: 40, height: 40, marginTop: '2rem' }}
+        />
+      ),
+      title: 'Time Clock',
+      sub: 'Time clock',
+    },
+    {
+      icon: (
+        <CardHolderSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />
+      ),
+      title: 'Payments & Checkouts',
+      sub: 'Payments account, and checkout settings',
+    },
+    {
+      icon: (
+        <PaperPlaneSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />
+      ),
+      title: 'Marketing',
+      sub: 'Email marketing, Photos, Integrations',
+    },
+    {
+      icon: <GlobeSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
+      title: 'Online Booking',
+      sub: 'Online booking preferences, website integration, and more',
+    },
+    {
+      icon: <WalletSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
+      title: 'Cash Drawer',
+      sub: 'Cash Drawer',
+    },
+    {
+      icon: <MoneySvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
+      title: 'Payroll',
+      sub: 'Payroll',
+    },
+    {
+      icon: (
+        <ClipBoardSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />
+      ),
+      title: 'Form Templates',
+      sub: 'Create custom forms to gather important customer information',
+    },
+    {
+      icon: <ModalSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
+      title: 'Membership Setup',
+      sub: 'Configure membership plans, pricing, and member perks',
+      onClick: () => navigate(ROUTES.SETTING_MEMBERSHIP_HOME.main.href),
+    },
+    {
+      icon: <GiftSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
+      title: 'Gift Cards',
+      sub: 'Configure online gift cards, design templates, and more',
+    },
+    {
+      icon: <StackSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
+      title: 'Package Setup',
+      sub: 'Create service bundles, customize pricing, and more',
+    },
+    {
+      icon: <TagSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
+      title: 'Discount',
+      sub: 'Discount, Daily deals',
+    },
+    {
+      icon: (
+        <SelectionBackgroundSvg
+          style={{ width: 40, height: 40, marginTop: '2rem' }}
+        />
+      ),
+      title: 'Resources',
+      sub: 'Rooms, Equipment, and other types of limited resources',
+    },
+  ];
+  return (
+    <Grid
+      container
+      sx={{ backgroundColor: (theme: any) => theme.palette.grey[100] }}
+      gap={4}
+      justifyContent='center'
+    >
+      {settingList.map((settingItem) => {
+        return (
+          <Grid
+            sx={{
+              borderRadius: (theme: any) => theme.spacing(2.5),
+              backgroundColor: (theme: any) => theme.palette.background.paper,
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              flexDirection: 'column',
+              minWidth: '350px',
+              minHeight: '250px',
+            }}
+            p={2}
+            mt={2}
+            onClick={settingItem.onClick}
+          >
+            {settingItem.icon}
+            <Body1 mb={2} fontSize={20} fontWeight={500} mt={2}>
+              {settingItem.title}
+            </Body1>
+            <Body2
+              fontSize={14}
+              fontWeight={500}
+              sx={{
+                color: '#808080',
+                maxWidth: '250px',
+                textAlign: 'center',
+                marginBottom: '2rem',
+              }}
+            >
+              {settingItem.sub}
+            </Body2>
+          </Grid>
+        );
+      })}
+    </Grid>
+  );
+};

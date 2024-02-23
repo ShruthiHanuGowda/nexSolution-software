@@ -45,3 +45,17 @@ export * from './MenuMeatballs';
 export * from './ImportSvg';
 export * from './ExportSvg';
 export * from './DeleteSvg';
+export * from './CalendarCheckSvg';
+export * from './WrenchSvg'
+export * from './IdentificationSvg';
+export * from './CardHolderSvg';
+export * from './PaperPlane';
+export * from './Globe';
+export * from './WalletSvg';
+export * from './MoneySvg';
+export * from './ClipBoard';
+export * from './GiftSvg';
+export * from './StackSvg';
+export * from './TagSvg';
+export * from './SelectionBackground';
+export * from './ModalSvg';

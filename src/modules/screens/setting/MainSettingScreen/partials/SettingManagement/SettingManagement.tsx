@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import { Grid } from '@flyksoft/design/components/importer';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import ServiceSideBar from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceSideBar/ServiceSideBar';
+import SettingSideBar from '../SettingSideBar/SettingSideBar';
 
 export const SettingManagement = (props: { outlet: ReactNode }) => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -26,7 +26,7 @@ export const SettingManagement = (props: { outlet: ReactNode }) => {
     >
       {matches && (
         <Grid item xl={2.5} lg={3} md={3}>
-          <ServiceSideBar />
+          <SettingSideBar />
         </Grid>
       )}
       <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}>

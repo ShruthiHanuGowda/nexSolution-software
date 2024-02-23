@@ -37,7 +37,6 @@ export const AddProduct = () => {
   const [branch, setBranch] = useState<string>('');
   const [storage, setStorage] = useState<string>('');
   const location = useLocation();
-  console.log('location: ', location);
   function handleProccesChange() {
     setProcessingTime(1);
   }
