@@ -28,6 +28,9 @@ import {
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '@flyksoft/routes/router';
+
 const productDetails = [
   { title: 'Name', desc: 'Shampoo' },
   { title: 'Brand Name', desc: 'ogx' },
@@ -60,6 +63,7 @@ const productDetailsInfo = [
 export const ProductDetails = () => {
   const [addChange, setAddChange] = useState<boolean>(false);
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
+  const navigate = useNavigate();
   return (
     <Grid
       container
@@ -117,11 +121,19 @@ export const ProductDetails = () => {
                   }}
                   {...bindMenu(popupState)}
                 >
-                  <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => {}}>
+                  <MenuItem
+                    sx={{ gap: 1, py: 1 }}
+                    onClick={() => navigate(ROUTES.PRODUCT_EDIT.main.href)}
+                  >
                     <EditSvg />
                     <Subtitle3>Edit</Subtitle3>
                   </MenuItem>
-                  <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => {setDeleteModal(true)}}>
+                  <MenuItem
+                    sx={{ gap: 1, py: 1 }}
+                    onClick={() => {
+                      setDeleteModal(true);
+                    }}
+                  >
                     <DeleteSvg />
                     <Subtitle3>Delete</Subtitle3>
                   </MenuItem>

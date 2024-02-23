@@ -12,7 +12,7 @@ import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/T
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import { ImageFile } from './partials/imageFile';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ROUTES } from '@flyksoft/routes/router';
 
 export const AddProduct = () => {
@@ -36,6 +36,8 @@ export const AddProduct = () => {
   const hiddenFileInput = useRef(null);
   const [branch, setBranch] = useState<string>('');
   const [storage, setStorage] = useState<string>('');
+  const location = useLocation();
+  console.log('location: ', location);
   function handleProccesChange() {
     setProcessingTime(1);
   }

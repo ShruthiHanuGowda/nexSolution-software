@@ -50,7 +50,7 @@ const rows = [
 ];
 export const ProductPurchaseCheckout = () => {
   const [modal, setModal] = useState<boolean>(false);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   return (
     <>
       <Grid
@@ -63,7 +63,7 @@ export const ProductPurchaseCheckout = () => {
           border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
           backgroundColor: (theme: any) => theme.palette.background.paper,
           width: 'auto',
-          maxWidth: '80% !important',
+          maxWidth: '85% !important',
         }}
         direction='column'
         m={2}
@@ -204,7 +204,11 @@ export const ProductPurchaseCheckout = () => {
         mt={10}
         mb={4}
       >
-        <Button variant='outlined' sx={{ px: 4 }} onClick={() => navigate(ROUTES.PRODUCT_PURCHASE_ORDER.main.href)}>
+        <Button
+          variant='outlined'
+          sx={{ px: 4 }}
+          onClick={() => navigate(ROUTES.PRODUCT_PURCHASE_ORDER.main.href)}
+        >
           View all PO
         </Button>
         <Button
