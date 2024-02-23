@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
-
 import {
   Body2,
   ButtonBase,
@@ -16,10 +15,9 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { MoreDotsSvg } from '@flyksoft/icons/svg';
-import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
-import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
 import { ROUTES } from '@flyksoft/routes/router';
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
+
 const rows = [
   {
     id: '0',
@@ -80,7 +78,7 @@ export const ProductOverviewTable = () => {
         >
           {rows.map((row) => (
             <TableRow
-              onClick={() => navigate(ROUTES.PRODUCT_DETAILS.main.href)}
+              onClick={() => navigate(ROUTES.PRODUCT_PURCHASE_CHECKOUT.main.href)}
               sx={{ cursor: 'pointer' }}
               key={row.id}
             >

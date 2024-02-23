@@ -1,7 +1,10 @@
-import React from 'react';
-import { Box, Hidden, IconButton, Pagination } from '@flyksoft/design';
+import { Box, Hidden, useTheme } from '@flyksoft/design';
+import { ProductOverviewTable } from './partials/ProductOverViewTable';
+import { ProductOverviewTableMobile } from './partials/ProductOverviewTableMobile';
 
 export const ProductOverview = () => {
+  const theme = useTheme();
+
   return (
     <>
       <Hidden lgDown>

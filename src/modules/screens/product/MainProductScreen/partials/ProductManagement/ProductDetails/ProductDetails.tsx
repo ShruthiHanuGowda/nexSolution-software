@@ -27,7 +27,7 @@ import {
 } from '@mui/material';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-
+import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
 const productDetails = [
   { title: 'Name', desc: 'Shampoo' },
   { title: 'Brand Name', desc: 'ogx' },
@@ -59,6 +59,7 @@ const productDetailsInfo = [
 
 export const ProductDetails = () => {
   const [addChange, setAddChange] = useState<boolean>(false);
+  const [deleteModal, setDeleteModal] = useState<boolean>(false);
   return (
     <Grid
       container
@@ -120,7 +121,7 @@ export const ProductDetails = () => {
                     <EditSvg />
                     <Subtitle3>Edit</Subtitle3>
                   </MenuItem>
-                  <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => {}}>
+                  <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => {setDeleteModal(true)}}>
                     <DeleteSvg />
                     <Subtitle3>Delete</Subtitle3>
                   </MenuItem>
@@ -265,6 +266,15 @@ export const ProductDetails = () => {
           </Table>
         </TableContainer>
       </Grid>
+      <GetPermissionModal
+        open={deleteModal}
+        onPermission={() => setDeleteModal(false)}
+        onCancelation={() => setDeleteModal(false)}
+        onClose={() => setDeleteModal(false)}
+        title='Delete product?'
+        subtitle='Are you sure you want to delete your products?'
+        permButtonText='Delete'
+      />
     </Grid>
   );
 };

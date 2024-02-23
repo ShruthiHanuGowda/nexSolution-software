@@ -12,15 +12,6 @@ import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import { MoreDotsSvg, PasswordSvg } from '@flyksoft/icons/svg';
 import { ArchiveSvg } from '@flyksoft/icons/svg/common/ArchiveSvg';
 import { Subtitle3 } from '@flyksoft/design';
-import {
-  Table,
-  TableBody,
-  TableHead,
-  TableCell,
-  TableContainer,
-  TableRow,
-} from '@flyksoft/design/components/importer';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { Paper } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { Box } from '@flyksoft/design/components/importer';
@@ -32,25 +23,8 @@ import { AddMultipleProductModal } from './partials/AddMultipleProducts/AddMulti
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
 import { AddSingleProduct } from './partials/AddSingleProduct/AddSingleProduct';
 import { ROUTES } from '@flyksoft/routes/router';
+import { ProductOverview } from './partials/ProductOverview/ProductOverview';
 
-function createData(
-  productName: string,
-  businessCost: string,
-  stock: number,
-  QTY: number,
-  price: string,
-  vat: string,
-  total: string
-) {
-  return { productName, businessCost, stock, QTY, price, vat, total };
-}
-
-const rows = [
-  createData('Shampoo', 'AED 50.00', 1, 1, 'AED 50.00', '5%', 'AED 52.00'),
-  createData('Shampoo', 'AED 50.00', 1, 1, 'AED 50.00', '5%', 'AED 52.00'),
-  createData('Shampoo', 'AED 50.00', 1, 1, 'AED 50.00', '5%', 'AED 52.00'),
-  createData('Shampoo', 'AED 50.00', 1, 1, 'AED 50.00', '5%', 'AED 52.00'),
-];
 export const Products = () => {
   const theme = useTheme();
   const navigate = useNavigate();
@@ -68,6 +42,9 @@ export const Products = () => {
           backgroundColor: (theme: any) => theme.palette.background.paper,
           width: 'auto',
           maxWidth: '100% !important',
+          [theme.breakpoints.down('xl')]: {
+            width: '100%',
+          },
         }}
         direction='column'
         m={2}
@@ -177,90 +154,8 @@ export const Products = () => {
           </Grid>
         </Grid>
         <Grid Item mt={4}>
-          <TableContainer component={Paper}>
-            <Table sx={{ minWidth: 650 }} aria-label='simple table'>
-              <TableHead>
-                <TableRow>
-                  <TableCell sx={{ fontWeight: 600 }}>Product Name</TableCell>
-                  <TableCell sx={{ fontWeight: 600 }} align='left'>
-                    Business Cost&nbsp;
-                  </TableCell>
-                  <TableCell sx={{ fontWeight: 600 }} align='center'>
-                    Stock&nbsp;
-                  </TableCell>
-                  <TableCell sx={{ fontWeight: 600 }} align='left'>
-                    &nbsp;QTY
-                  </TableCell>
-                  <TableCell sx={{ fontWeight: 600 }} align='center'>
-                    Price&nbsp;
-                  </TableCell>
-                  <TableCell sx={{ fontWeight: 600 }} align='center'>
-                    Vat&nbsp;
-                  </TableCell>
-                  <TableCell sx={{ fontWeight: 600 }} align='right'>
-                    Total&nbsp;
-                  </TableCell>
-                  <TableCell sx={{ fontWeight: 600 }} align='right'></TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {rows.map((row) => (
-                  <TableRow
-                    key={row.productName}
-                    sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-                  >
-                    <TableCell
-                      component='th'
-                      sx={{ fontWeight: 600, fontSize: 14 }}
-                      scope='row'
-                    >
-                      <Box
-                        sx={{
-                          display: 'flex',
-                          justifyContent: 'start',
-                          alignItems: 'center',
-                        }}
-                      >
-                        {row.productName}&nbsp;
-                      </Box>
-                    </TableCell>
-                    <TableCell align='left'>{row.businessCost}</TableCell>
-                    <TableCell align='center'>{row.stock}</TableCell>
-                    <TableCell align='center'>
-                      <InputText
-                        inputProps={{
-                          style: {
-                            padding: '.3rem',
-                            height: '30px',
-                          },
-                        }}
-                        sx={{ width: '50px' }}
-                        value={row.QTY}
-                      />
-                    </TableCell>
-                    <TableCell align='center'>
-                      <InputText
-                        inputProps={{
-                          style: {
-                            padding: '.3rem',
-                            height: '30px',
-                          },
-                        }}
-                        sx={{ width: '100px' }}
-                        value={row.price}
-                      />
-                    </TableCell>
-                    <TableCell align='right'>{row.vat}</TableCell>
-                    <TableCell align='right'>{row.total}</TableCell>
-                    <TableCell align='right'>
-                      {' '}
-                      <TrashSvg />
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+          <ProductOverview />
+          {/* if im sure about anything is that we gotta get to a similar undrestanding and mutual workign environment */}
         </Grid>
         <Divider />
         <Grid item>
@@ -301,11 +196,15 @@ export const Products = () => {
             display: 'flex',
             justifyContent: 'start',
             alignItems: 'end',
-            flexDirection : 'column'
+            flexDirection: 'column',
           }}
         >
-          <Body1 mb={2} fontWeight={500}>Sub Total: AED 50.00</Body1>
-          <Body1 mb={2} fontWeight={500}>Vat: AED 2.50</Body1>
+          <Body1 mb={2} fontWeight={500}>
+            Sub Total: AED 50.00
+          </Body1>
+          <Body1 mb={2} fontWeight={500}>
+            Vat: AED 2.50
+          </Body1>
           <Body1 fontWeight={600}>Total: AED 25.00</Body1>
         </Grid>
         <Box

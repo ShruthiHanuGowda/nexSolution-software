@@ -54,6 +54,7 @@ import { AdvanceCategory } from '@flyksoft/modules/screens/services/MainServices
 import { AdvanceCategoryEdit } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/partials/CategoryManagement/partials/AdvanceCategoryEdit/AdvanceCategoryEdit';
 import { EditCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/EditCategory/EditCategory';
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
+import { SettingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingHome/SettingHome';
 import {
   AuthLayout,
   ForgotScreen,
@@ -454,6 +455,14 @@ export const ROUTES = {
       title: 'Settings',
     },
   },
+  SETTING_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/home',
+      href: accessRoutes('/setting/home'),
+      title: 'Settings',
+    },
+  },
 
   AUTH: {
     main: {
@@ -751,6 +760,10 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(ROUTES.SETTING.main.path) + '/',
+              element: <SettingHome />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_HOME.main.path) + '/',
               element: <MainSettingScreen />,
             },
           ],

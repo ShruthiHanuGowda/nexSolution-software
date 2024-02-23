@@ -1,2 +1,2 @@
 export * from './ProductOverViewTable'
-export * from './ProductOverviewTableMobile'
+export * from './ProductOverviewTableMobile';
