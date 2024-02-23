@@ -232,6 +232,14 @@ export const ROUTES = {
       title: 'Purchase Order',
     },
   },
+  PRODUCT_PURCHASE_RECEIVED: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/purchase-received',
+      href: accessRoutes('/product/purchase-received'),
+      title: 'Purchase Order',
+    },
+  },
   PRODUCT_PURCHASE_ORDER: {
     main: {
       icon: <ServicesSvg />,
@@ -646,6 +654,12 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(
                     ROUTES.PRODUCT_PURCHASE_CHECKOUT.main.path
+                  ),
+                  element: <ProductPurchaseCheckout />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.PRODUCT_PURCHASE_RECEIVED.main.path
                   ),
                   element: <ProductPurchaseCheckout />,
                 },

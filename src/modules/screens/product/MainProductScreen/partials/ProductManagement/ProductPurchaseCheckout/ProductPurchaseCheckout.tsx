@@ -17,7 +17,7 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 import { Paper } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { Box } from '@flyksoft/design/components/importer';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 import { Divider } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
@@ -30,11 +30,12 @@ function createData(
   Brand: string,
   ProductName: string,
   OrderQTY: number,
+  Received?: number,
   Price: string,
   Vat: string,
   total: string
 ) {
-  return { Barcode, Brand, ProductName, OrderQTY, Price, Vat, total };
+  return { Barcode, Brand, ProductName, OrderQTY, Received, Price, Vat, total };
 }
 
 const rows = [
@@ -43,6 +44,7 @@ const rows = [
     'Ogx',
     'Shampoo',
     150,
+    50,
     'AED 50.00',
     '5%',
     'AED 1000.00'
@@ -51,6 +53,7 @@ const rows = [
 export const ProductPurchaseCheckout = () => {
   const [modal, setModal] = useState<boolean>(false);
   const navigate = useNavigate();
+  const location = useLocation();
   return (
     <>
       <Grid
@@ -63,7 +66,7 @@ export const ProductPurchaseCheckout = () => {
           border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
           backgroundColor: (theme: any) => theme.palette.background.paper,
           width: 'auto',
-          maxWidth: '85% !important',
+          maxWidth: '100% !important',
         }}
         direction='column'
         m={2}
@@ -145,6 +148,11 @@ export const ProductPurchaseCheckout = () => {
                   <TableCell sx={{ fontWeight: 600 }} align='left'>
                     Order QTY
                   </TableCell>
+                  {location.pathname.includes('purchase-received') && (
+                    <TableCell sx={{ fontWeight: 600 }} align='left'>
+                      Received
+                    </TableCell>
+                  )}
                   <TableCell sx={{ fontWeight: 600 }} align='center'>
                     Price
                   </TableCell>
@@ -172,6 +180,20 @@ export const ProductPurchaseCheckout = () => {
                     <TableCell align='left'>{row.Brand}</TableCell>
                     <TableCell align='left'>{row.ProductName}</TableCell>
                     <TableCell align='center'>{row.OrderQTY}</TableCell>
+                    {location.pathname.includes('purchase-received') && (
+                      <TableCell align='center'>
+                        <InputText
+                          inputProps={{
+                            style: {
+                              padding: '.3rem',
+                              height: '30px',
+                            },
+                          }}
+                          sx={{ width: '40px' }}
+                          value={row.Received}
+                        />
+                      </TableCell>
+                    )}
                     <TableCell align='center'>{row.Price}</TableCell>
                     <TableCell align='right'>{row.Vat}</TableCell>
                     <TableCell align='right'>{row.total}</TableCell>
@@ -200,7 +222,7 @@ export const ProductPurchaseCheckout = () => {
           pt: 1,
           justifyContent: 'end',
         }}
-        mr={23}
+        mr={2}
         mt={10}
         mb={4}
       >

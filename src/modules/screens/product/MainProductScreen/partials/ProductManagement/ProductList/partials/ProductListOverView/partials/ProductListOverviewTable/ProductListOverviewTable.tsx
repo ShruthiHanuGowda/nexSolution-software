@@ -118,7 +118,7 @@ export const ProductListOverviewTable = () => {
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
                           onClick={() => {
-                            navigate(ROUTES.EDIT_CUSTOMER.main.href + '/ids');
+                            popupState.close();
                           }}
                         >
                           <RefreshSvg style={{ width: 15, height: 15 }} />

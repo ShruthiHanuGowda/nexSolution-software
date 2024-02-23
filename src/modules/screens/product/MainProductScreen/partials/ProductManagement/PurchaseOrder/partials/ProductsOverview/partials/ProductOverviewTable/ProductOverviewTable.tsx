@@ -33,7 +33,6 @@ export const ProductOverviewTable = () => {
   const navigate = useNavigate();
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const [reorderModal, setReorderModal] = useState<boolean>(false);
-
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -78,7 +77,9 @@ export const ProductOverviewTable = () => {
         >
           {rows.map((row) => (
             <TableRow
-              onClick={() => navigate(ROUTES.PRODUCT_PURCHASE_CHECKOUT.main.href)}
+              onClick={() =>
+                navigate(ROUTES.PRODUCT_PURCHASE_CHECKOUT.main.href)
+              }
               sx={{ cursor: 'pointer' }}
               key={row.id}
             >
@@ -128,7 +129,12 @@ export const ProductOverviewTable = () => {
                         </MenuItem>
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
-                          onClick={popupState.close}
+                          onClick={() => {
+                            popupState.close();
+                            navigate(
+                              ROUTES.PRODUCT_PURCHASE_RECEIVED.main.href
+                            );
+                          }}
                         >
                           <Body2>Received</Body2>
                         </MenuItem>
