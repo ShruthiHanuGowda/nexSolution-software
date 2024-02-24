@@ -1,7 +1,10 @@
 import { ArrowUp } from '@flyksoft/icons';
 import { Grid } from '@flyksoft/design/components/importer';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { SettingSideBarSection } from './partials/SettingSideBarSection';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { ROUTES } from '@flyksoft/routes/router';
+import { AwardSvg } from '@flyksoft/icons/svg/common/AwardSvg';
 
 const sideBarArray = [
   {
@@ -13,6 +16,11 @@ const sideBarArray = [
 ];
 const SettingSideBar = () => {
   const location = useLocation();
+  const isActive = (path) => {
+    return location.pathname.includes(path);
+  };
+  const navigate = useNavigate();
+
   return (
     <Grid
       container
@@ -31,6 +39,42 @@ const SettingSideBar = () => {
       {sideBarArray?.map((sbEl, index) => (
         <SettingSideBarSection key={index} sbEl={sbEl}></SettingSideBarSection>
       ))}
+      <Body2
+        ml={4.5}
+        fontWeight={600}
+        fontSize={16}
+        mb={2}
+        p={1.5}
+        sx={{
+          cursor: 'pointer',
+          background: isActive('membership')
+            ? (theme) => theme.palette.grey[100]
+            : (theme) => theme.palette.background.paper,
+          display: 'flex',
+          alignItems: 'center',
+        }}
+        onClick={() => navigate(ROUTES.SETTING_MEMBERSHIP.main.href)}
+      >
+        <AwardSvg /> Monthly Nails
+      </Body2>
+      <Body2
+        ml={4.5}
+        fontWeight={600}
+        fontSize={16}
+        mb={2}
+        p={1.5}
+        sx={{
+          cursor: 'pointer',
+          background: isActive('membership')
+            ? (theme) => theme.palette.grey[100]
+            : (theme) => theme.palette.background.paper,
+          display: 'flex',
+          alignItems: 'center',
+        }}
+        onClick={() => navigate(ROUTES.SETTING_MEMBERSHIP.main.href)}
+      >
+        <AwardSvg /> Lip Flipper
+      </Body2>
     </Grid>
   );
 };

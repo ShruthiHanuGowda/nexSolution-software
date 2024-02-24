@@ -58,6 +58,7 @@ import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScre
 import { SettingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/SettingHome/SettingHome';
 import { AddMemberShip } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddMembership/AddMembership';
 import { MembershipHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MembershipHome/MembershipHome';
+import { Membership } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Membership/Membership';
 import {
   AuthLayout,
   ForgotScreen,
@@ -485,8 +486,8 @@ export const ROUTES = {
   SETTING_MEMBERSHIP_HOME: {
     main: {
       icon: <SettingHomeSvg />,
-      path: '/setting/membership',
-      href: accessRoutes('/setting/membership'),
+      path: '/setting/home-membership',
+      href: accessRoutes('/setting/home-membership'),
       title: 'Settings',
     },
   },
@@ -496,6 +497,15 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/add-membership',
       href: accessRoutes('/setting/add-membership'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_MEMBERSHIP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/membership',
+      href: accessRoutes('/setting/membership'),
       title: 'Settings',
     },
   },
@@ -822,6 +832,10 @@ export const router = createBrowserRouter(
                   path:
                     defineRoutes(ROUTES.SETTING_ADD_MEMBERSHIP.main.path) + '/',
                   element: <AddMemberShip />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_MEMBERSHIP.main.path) + '/',
+                  element: <Membership />,
                 },
               ],
             },

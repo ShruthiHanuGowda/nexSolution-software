@@ -74,8 +74,9 @@ export const AddMemberShip = () => {
           fullWidth
         >
           {[
-            { value: 'GUCCI', lable: 'GUCCI' },
-            { value: 'RALF', lable: 'RALF' },
+            { value: 'Every month', lable: 'Every month' },
+            { value: 'Every quarterly', lable: 'Every quarterly' },
+            { value: 'Every yearly', lable: 'Every yearly' },
           ].map((i) => (
             <MenuItem value={i.value}>{i.lable}</MenuItem>
           ))}
@@ -99,8 +100,11 @@ export const AddMemberShip = () => {
           fullWidth
         >
           {[
-            { value: 'GUCCI', lable: 'GUCCI' },
-            { value: 'RALF', lable: 'RALF' },
+            { value: 'Beautiful Minds Salon', lable: 'Beautiful Minds Salon' },
+            {
+              value: 'Beautiful Minds Salon Business Bay',
+              lable: 'Beautiful Minds Salon Business Bay',
+            },
           ].map((i) => (
             <MenuItem value={i.value}>{i.lable}</MenuItem>
           ))}
@@ -175,8 +179,11 @@ export const AddMemberShip = () => {
           fullWidth
         >
           {[
-            { value: 'GUCCI', lable: 'GUCCI' },
-            { value: 'RALF', lable: 'RALF' },
+            { value: 'After 1 month', lable: 'After 1 month' },
+            { value: 'After 2 month', lable: 'After 2 month' },
+            { value: 'After 3 month', lable: 'After 3 month' },
+            { value: 'After 4 month', lable: 'After 4 month' },
+            { value: 'After 5 month', lable: 'After 5 month' },
           ].map((i) => (
             <MenuItem value={i.value}>{i.lable}</MenuItem>
           ))}
@@ -193,6 +200,34 @@ export const AddMemberShip = () => {
           }
           label='Product purchase get a discount'
         />
+        {ProductPurchase && (
+          <Box mt={1} mr={70}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 500,
+                fontSize: 13,
+              }}
+              mb={2}
+            >
+              Product discount
+            </Body2>
+            <Select
+              onChange={(value) => {
+                setVat(value);
+              }}
+              defaultValue='0%'
+              fullWidth
+            >
+              {[
+                { value: 'GUCCI', lable: 'GUCCI' },
+                { value: 'RALF', lable: 'RALF' },
+              ].map((i) => (
+                <MenuItem value={i.value}>{i.lable}</MenuItem>
+              ))}
+            </Select>
+          </Box>
+        )}
       </Grid>
       <Grid item mb={2}>
         <FormControlLabel
@@ -205,6 +240,34 @@ export const AddMemberShip = () => {
           }
           label='Additional services get a discount'
         />
+        {additional && (
+          <Box mt={1} mr={70}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 500,
+                fontSize: 13,
+              }}
+              mb={2}
+            >
+              Service discount
+            </Body2>
+            <Select
+              onChange={(value) => {
+                setVat(value);
+              }}
+              defaultValue='0%'
+              fullWidth
+            >
+              {[
+                { value: 'GUCCI', lable: 'GUCCI' },
+                { value: 'RALF', lable: 'RALF' },
+              ].map((i) => (
+                <MenuItem value={i.value}>{i.lable}</MenuItem>
+              ))}
+            </Select>
+          </Box>
+        )}
       </Grid>
       <Grid item mb={2}>
         <FormControlLabel

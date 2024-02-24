@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Body2,
@@ -15,6 +16,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 
 export const TableMembership = () => {
+  const [AddGroupActivated, setAddGroupActivated] = useState(false);
   const navigate = useNavigate();
   return (
     <TableContainer component={Paper}>
@@ -56,36 +58,53 @@ export const TableMembership = () => {
             },
           }}
         >
-          <TableRow
-            onClick={() => navigate(ROUTES.PRODUCT_PURCHASE_CHECKOUT.main.href)}
-            sx={{ cursor: 'pointer' }}
-            key={'idmy2'}
-          >
-            <TableCell scope='row'>
-              <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
-                <AddSquare
-                  style={{ cursor: 'pointer' }}
-                  onClick={() =>
-                    navigate(ROUTES.PRODUCT_ADD_ADD_VENDOR.main.href)
-                  }
-                />{' '}
-                <Body2
-                  alignItems='center'
-                  justifyContent='center'
-                  display='flex'
-                  sx={{
-                    ml: 1,
-                    color: (theme: any) => theme.palette.primary.main,
-                    cursor: 'pointer',
-                  }}
-                  onClick={() =>
-                    navigate(ROUTES.PRODUCT_ADD_ADD_VENDOR.main.href)
-                  }
-                >
-                  Add Vendor
-                </Body2>
-              </Box>
-            </TableCell>
+          <TableRow sx={{ cursor: 'pointer' }} key={'idmy2'}>
+            {!AddGroupActivated && (
+              <TableCell scope='row'>
+                <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
+                  <AddSquare
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => setAddGroupActivated(true)}
+                  />{' '}
+                  <Body2
+                    alignItems='center'
+                    justifyContent='center'
+                    display='flex'
+                    sx={{
+                      ml: 1,
+                      color: (theme: any) => theme.palette.primary.main,
+                      cursor: 'pointer',
+                    }}
+                    onClick={() => setAddGroupActivated(true)}
+                  >
+                    Add Group
+                  </Body2>
+                </Box>
+              </TableCell>
+            )}
+            {AddGroupActivated && (
+              <TableCell scope='row'>
+                <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
+                  <AddSquare
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => setAddGroupActivated(true)}
+                  />{' '}
+                  <Body2
+                    alignItems='center'
+                    justifyContent='center'
+                    display='flex'
+                    sx={{
+                      ml: 1,
+                      color: (theme: any) => theme.palette.primary.main,
+                      cursor: 'pointer',
+                    }}
+                    onClick={() => setAddGroupActivated(true)}
+                  >
+                    Add Group
+                  </Body2>
+                </Box>
+              </TableCell>
+            )}
             <TableCell>&nbsp;</TableCell>
             <TableCell>&nbsp;</TableCell>
             <TableCell>&nbsp;</TableCell>
