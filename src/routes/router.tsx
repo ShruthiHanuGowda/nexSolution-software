@@ -59,6 +59,8 @@ import { SettingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen
 import { AddMemberShip } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddMembership/AddMembership';
 import { MembershipHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MembershipHome/MembershipHome';
 import { Membership } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Membership/Membership';
+import { PackageSetup } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PackageSetup/PackageSetup';
+import { AddPackageSetup } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddPackageSetup/AddPackageSetup';
 import {
   AuthLayout,
   ForgotScreen,
@@ -510,6 +512,24 @@ export const ROUTES = {
     },
   },
 
+  SETTING_PACKAGE_SETUP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/package_setup',
+      href: accessRoutes('/setting/package_setup'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_ADD_PACKAGE_SETUP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/add_package_setup',
+      href: accessRoutes('/setting/add_package_setup'),
+      title: 'Settings',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -836,6 +856,17 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.SETTING_MEMBERSHIP.main.path) + '/',
                   element: <Membership />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_PACKAGE_SETUP.main.path) + '/',
+                  element: <PackageSetup />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_ADD_PACKAGE_SETUP.main.path) +
+                    '/',
+                  element: <AddPackageSetup />,
                 },
               ],
             },

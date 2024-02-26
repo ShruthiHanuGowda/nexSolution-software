@@ -99,6 +99,7 @@ export const SettingHome = () => {
       icon: <StackSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
       title: 'Package Setup',
       sub: 'Create service bundles, customize pricing, and more',
+      onClick: () => navigate(ROUTES.SETTING_PACKAGE_SETUP.main.href),
     },
     {
       icon: <TagSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,

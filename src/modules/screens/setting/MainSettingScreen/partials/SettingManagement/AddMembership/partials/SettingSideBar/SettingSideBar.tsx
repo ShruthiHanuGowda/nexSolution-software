@@ -1,5 +1,6 @@
 import { ArrowUp } from '@flyksoft/icons';
 import { Grid } from '@flyksoft/design/components/importer';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { SettingSideBarSection } from './partials/SettingSideBarSection';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -15,6 +16,7 @@ const sideBarArray = [
   },
 ];
 const SettingSideBar = () => {
+  const matches = useMediaQuery('(min-width:900px)');
   const location = useLocation();
   const isActive = (path) => {
     return location.pathname.includes(path);

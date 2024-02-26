@@ -4,7 +4,7 @@ import { Grid } from '@flyksoft/design/components/importer';
 import Collapse from '@material-ui/core/Collapse';
 import { Button } from '@flyksoft/design';
 import { AddSvg } from '@flyksoft/icons/svg';
-import { ProductSideBarSectionSub } from '../../../../../product/MainProductScreen/partials/ProductSideBar/partials/ProductSideBarSectionSub';
+import { ProductSideBarSectionSub } from '../../../../../../../../product/MainProductScreen/partials/ProductSideBar/partials/ProductSideBarSectionSub';
 
 interface SubSection {
   name: string;
