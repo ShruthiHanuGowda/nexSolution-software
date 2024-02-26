@@ -12,14 +12,25 @@ import {
   InputText,
   MenuItem,
   Select,
+  Body2,
+  Grid,
 } from '@flyksoft/design/components';
 import { AddSvg, DocumentUpload } from '@flyksoft/icons/svg';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import RadioGroup from '@mui/material/RadioGroup';
+import { FormControlLabel } from '@flyksoft/design/components/importer';
+import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
 
 export const TimeLineEntryForm = () => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const [files, setFiles] = useState([]);
+  const [date, setDate] = useState('');
+  const [type, setType] = useState('');
+
+  function handleAddressChange(event: React.ChangeEvent<HTMLInputElement>) {
+    setType((event.target as HTMLInputElement).value);
+  }
   const { getRootProps, getInputProps } = useDropzone({
     accept: {
       'image/*': [],
@@ -107,41 +118,118 @@ export const TimeLineEntryForm = () => {
           boxShadow: (theme) => theme.shadows[15],
         }}
       >
-        <Select
-          IconComponent={ArrowDropDownIcon}
-          defaultValue={'November 14'}
-          sx={{
-            fontWeight: '600 !important',
-            border: '2px solid transparent',
-            '&:hover': {
-              border: '2px solid transparent',
-            },
-            height: '32px',
-            width: '140px !important',
-            '& .MuiInputBase-input': {
-              color: 'black !important',
-              pl: '0 !important',
-            },
-          }}
-        >
-          {[
-            {
-              value: 'November 14',
-              label: 'November 14',
-            },
-            {
-              value: 'November 14',
-              label: 'November 14',
-            },
-          ].map((option) => (
-            <MenuItem key={option.value} value={option.value}>
-              {option.label}
-            </MenuItem>
-          ))}
-        </Select>
+        <Body2 fontSize={16} fontWeight={600}>
+          Note
+        </Body2>
+        <Grid container>
+          <Grid item lg={3.5} mr={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              Date
+            </Body2>
+            <Select
+              onChange={(value) => {
+                setDate(value);
+              }}
+              defaultValue='2/10/2024'
+              fullWidth
+            >
+              {[
+                { value: '2/10/2024', lable: '2/10/2024' },
+                { value: '3/10/2024', lable: '3/10/2024' },
+              ].map((i) => (
+                <MenuItem value={i.value}>{i.lable}</MenuItem>
+              ))}
+            </Select>
+          </Grid>
+          <Grid item lg={3.5} mr={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              Duration(minutes)
+            </Body2>
+            <InputText size='small' placeholder='e.g. 30 min' />
+          </Grid>
+          <Grid item lg={3.5} mr={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              Employee
+            </Body2>
+            <Select
+              onChange={(value) => {
+                setDate(value);
+              }}
+              defaultValue='Select employee'
+              fullWidth
+            >
+              {[
+                { value: '2/10/2024', lable: '2/10/2024' },
+                { value: '3/10/2024', lable: '3/10/2024' },
+              ].map((i) => (
+                <MenuItem value={i.value}>{i.lable}</MenuItem>
+              ))}
+            </Select>
+          </Grid>
+        </Grid>
+        <Grid container>
+          <RadioGroup
+            aria-labelledby='demo-controlled-radio-buttons-group'
+            name='controlled-radio-buttons-group'
+            value={type}
+            onChange={handleAddressChange}
+            sx={{
+              display: 'flex',
+              flexDirection: 'row',
+              width: '100%',
+              '.MuiFormControlLabel-root': {
+                marginRight: 2,
+                marginLeft: -0.5,
+              },
+            }}
+          >
+            <FormControlLabel
+              value={'Allergy'}
+              control={<Radio />}
+              label='Allergy'
+              onChange={handleAddressChange}
+            />
 
+            <FormControlLabel
+              value={'Formula'}
+              control={<Radio />}
+              label='Formula'
+              onChange={handleAddressChange}
+            />
+            <FormControlLabel
+              value={'General'}
+              control={<Radio />}
+              label='General'
+              onChange={handleAddressChange}
+            />
+            <FormControlLabel
+              value={'Pop-Up Notes'}
+              control={<Radio />}
+              label='Pop-Up Notes'
+              onChange={handleAddressChange}
+            />
+          </RadioGroup>
+        </Grid>
         <InputText
-          placeholder='Write on entry or drag in a file....'
+          placeholder='Write on entry....'
           multiline
           rows={!isMatch ? 4 : 2}
         />
@@ -156,21 +244,13 @@ export const TimeLineEntryForm = () => {
           >
             {thumbs}
           </Box>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-            <div {...getRootProps({ className: 'dropzone' })}>
-              <input multiple {...getInputProps()} />
-              <ButtonBase>
-                <DocumentUpload />
-                <H6
-                  sx={{
-                    fontSize: { lg: '16px', xs: '10px' },
-                    px: { lg: 1.2, xs: 0.5 },
-                  }}
-                >
-                  Upload File
-                </H6>
-              </ButtonBase>
-            </div>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'end',
+              alignItems: 'start',
+            }}
+          >
             <Button variant='contained' startIcon={<AddSvg />}>
               Add
             </Button>
