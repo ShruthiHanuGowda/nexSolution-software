@@ -274,12 +274,40 @@ export const AddMemberShip = () => {
           control={
             <Switch
               checked={autoRenew}
-              onChange={() => setAutoRenew(!ProductPurchase)}
+              onChange={() => setAutoRenew(!autoRenew)}
               name='Auto Renew'
             />
           }
           label='Auto Renew'
         />
+        {autoRenew && (
+          <Box mt={1} mr={70}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 500,
+                fontSize: 13,
+              }}
+              mb={2}
+            >
+              Service discount
+            </Body2>
+            <Select
+              onChange={(value) => {
+                setAutoRenew(value);
+              }}
+              defaultValue='unlimited'
+              fullWidth
+            >
+              {[
+                { value: 'GUCCI', lable: 'GUCCI' },
+                { value: 'RALF', lable: 'RALF' },
+              ].map((i) => (
+                <MenuItem value={i.value}>{i.lable}</MenuItem>
+              ))}
+            </Select>
+          </Box>
+        )}
       </Grid>
       <Grid item mb={2}>
         <FormControlLabel
