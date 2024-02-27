@@ -46,7 +46,6 @@ type ServiceType = {
 };
 export const TableMembership = () => {
   const [AddGroupActivated, setAddGroupActivated] = useState(false);
-  const [addServiceToGroup, setAddServiceToGroup] = useState(false);
   const [services, setServices] = useState<ServiceType[]>([]);
 
   const handleOptionSelect = (id) => {

@@ -23,6 +23,8 @@ import {
 } from '@flyksoft/design/components/importer';
 import { MuiTextField } from '@flyksoft/design/theme/partials/components/inputs/MuiTextField/MuiTextField';
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 
 const options = [
   {
@@ -38,11 +40,151 @@ const options = [
     subcategories: ['Haircut', 'Coloring', 'Styling'],
   },
 ];
-export const TablePackage = () => {
-  const [AddGroupActivated, setAddGroupActivated] = useState(false);
-  const [addServiceToGroup, setAddServiceToGroup] = useState(false);
-  const [services, setServices] = useState([]);
 
+const optionsProduct = [
+  {
+    category: 'Cleanser',
+    subcategories: ['Manicure', 'Pedicure'],
+  },
+  {
+    category: 'Hair Care',
+    subcategories: ['Treatment', 'Conditioner', 'Hair Mask'],
+  },
+];
+
+type ServiceType = {
+  id: number;
+  serviceOptions: string[];
+  addActivated: boolean;
+};
+export const TablePackage = () => {
+  const [addServiceType, setAddServiceType] = useState(false);
+  const [AddGroupActivated, setAddGroupActivated] = useState(false);
+  const [services, setServices] = useState<ServiceType[]>([]);
+
+  const handleOptionSelect = (id) => {
+    setServices((prevState) => {
+      return prevState.map((service) => {
+        if (service.id === id) {
+          return {
+            ...service,
+            serviceOptions: [...service.serviceOptions, 'Pedicure'],
+          };
+        } else {
+          return service;
+        }
+      });
+    });
+  };
+
+  const DeleteServiceOption = (id) => {
+    setServices((prevState) => {
+      return prevState.map((serv) => {
+        if (serv.id === id) {
+          let updatedArr: string[] = [];
+          if (serv.serviceOptions.length > 1) {
+            updatedArr = serv?.serviceOptions?.slice(0, -1);
+          } else {
+            updatedArr = [];
+          }
+          return {
+            ...serv,
+            serviceOptions: updatedArr,
+          };
+        } else {
+          return serv;
+        }
+      });
+    });
+  };
+
+  const ShowServiceOption = (service) => {
+    if (service?.serviceOptions?.length > 1) {
+      return (
+        <>
+          <Box sx={{ display: 'flex', flexDirection: 'row' }}>
+            <Box mb={2}>
+              Pedicure
+              <TrashSvg
+                style={{ width: 14, height: 14 }}
+                onClick={() => DeleteServiceOption(service.id)}
+              />
+            </Box>
+          </Box>
+          {service?.serviceOptions?.slice(1)?.map(() => {
+            return (
+              <Box ml={2} sx={{ display: 'flex', flexDirection: 'row' }}>
+                <Body2 sx={{ color: '#808080' }} mr={1}>
+                  Or
+                </Body2>
+                <Box mb={2}>
+                  Pedicure
+                  <TrashSvg
+                    style={{ width: 14, height: 14 }}
+                    onClick={() => DeleteServiceOption(service.id)}
+                  />
+                </Box>
+              </Box>
+            );
+          })}
+        </>
+      );
+    } else if (service?.serviceOptions?.length === 1) {
+      return (
+        <Box mb={2}>
+          Pedicure
+          <TrashSvg
+            style={{ width: 14, height: 14 }}
+            onClick={() => DeleteServiceOption(service.id)}
+          />
+        </Box>
+      );
+    }
+  };
+  const handleServiceClick = (id) => {
+    setAddServiceType(true);
+    setServices((prevState) => {
+      return prevState.map((ser) => {
+        if (ser.id === id) {
+          return {
+            ...ser,
+            addActivated: !ser.addActivated,
+          };
+        } else {
+          return ser;
+        }
+      });
+    });
+  };
+  const handleOptionClose = (id) => {
+    setServices((prevState) => {
+      return prevState.map((ser) => {
+        if (ser.id === id) {
+          return {
+            ...ser,
+            addActivated: !ser.addActivated,
+          };
+        } else {
+          return ser;
+        }
+      });
+    });
+  };
+  const handleProductClick = (id) => {
+    setAddServiceType(false);
+    setServices((prevState) => {
+      return prevState.map((ser) => {
+        if (ser.id === id) {
+          return {
+            ...ser,
+            addActivated: !ser.addActivated,
+          };
+        } else {
+          return ser;
+        }
+      });
+    });
+  };
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -87,44 +229,42 @@ export const TablePackage = () => {
             return (
               <TableRow sx={{ cursor: 'pointer' }} key={'idmy2'}>
                 <TableCell scope='row'>
+                  {ShowServiceOption(service)}
                   {!service?.addActivated ? (
-                    <Box display='flex' sx={{ mt: 1 }} flexDirection='column'>
-                      <Box mb={2}>
-                        Pedicure
-                        <TrashSvg
-                          style={{ width: 14, height: 14 }}
-                          onClick={() => console.log('item')}
-                        />
-                      </Box>
-                      <Body2
+                    <Box display='flex' sx={{ mt: 1 , width: '300px' }} flexDirection='column'>
+                      <Typography
                         sx={{
-                          color: (theme: any) => theme.palette.primary.main,
-                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
                         }}
-                        onClick={() =>
-                          setServices((prevState) => {
-                            return prevState.map((ser) => {
-                              if (ser.id === service.id) {
-                                console.log('ser.id: ', ser.id);
-                                console.log('service.id: ', service.id);
-                                return {
-                                  ...ser,
-                                  addActivated: !ser.addActivated,
-                                };
-                              } else {
-                                return ser;
-                              }
-                            });
-                          })
-                        }
+                        variant='body2'
                       >
-                        Add service to group
-                      </Body2>
+                        Add
+                        <Button
+                          sx={{ px: 0.5, m: 0 }}
+                          onClick={() => handleServiceClick(service.id)}
+                          color='primary'
+                        >
+                          service
+                        </Button>
+                        or
+                        <Button
+                          sx={{ px: 0.5, m: 0 }}
+                          onClick={() => handleProductClick(service.id)}
+                          color='primary'
+                        >
+                          product
+                        </Button>
+                        to group
+                      </Typography>
                     </Box>
                   ) : (
                     <AutoComplete
                       id='search-input'
-                      options={options}
+                      onChange={(value) => handleOptionSelect(service.id)}
+                      onClose={(value) => handleOptionClose(service.id)}
+                      options={!addServiceType ? optionsProduct : options}
                       getOptionLabel={(option) => option.category}
                       ListboxComponent={(props) => (
                         <List
@@ -210,7 +350,11 @@ export const TablePackage = () => {
                     onClick={() =>
                       setServices((prevState) => [
                         ...prevState,
-                        { id: services.length + 1, addActivated: false },
+                        {
+                          id: services.length + 1,
+                          addActivated: false,
+                          serviceOptions: [],
+                        },
                       ])
                     }
                   >

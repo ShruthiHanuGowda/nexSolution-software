@@ -11,17 +11,14 @@ import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { AddSvg } from '@flyksoft/icons/svg';
 export const AddPackageSetup = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const [billing, setBilling] = useState('');
   const [branch, setBranch] = useState('');
   const [vat, setVat] = useState('');
   const [expireDate, setExpireDate] = useState('');
   const [ProductPurchase, setProductPurchase] = useState(false);
   const [additional, setAdditional] = useState(false);
-  const [autoRenew, setAutoRenew] = useState(false);
-  const [showMembership, setShowMembership] = useState(false);
-  const [allowMembership, setAllowMembership] = useState(false);
-  const [allowMembershipDiscounts, setAllowMembershipDiscounts] =
-    useState(false);
+  useState(false);
+  const [showPackageOnline, setShowPackageOnline] = useState(false);
+  const [discountPayment, setDiscountPayment] = useState(false);
   return (
     <Grid
       container
@@ -116,35 +113,9 @@ export const AddPackageSetup = () => {
               }}
               mb={2}
             >
-              Membership Name
+              Package Name
             </Body2>
-            <InputText size='small' placeholder='Enter the membership name' />
-          </Grid>
-          <Grid item mb={2} mr={30}>
-            <Body2
-              sx={{
-                color: (theme: any) => theme.palette.text.primary,
-                fontWeight: 600,
-              }}
-              mb={2}
-            >
-              Billing Period
-            </Body2>
-            <Select
-              onChange={(value) => {
-                setBilling(value);
-              }}
-              defaultValue='Every month'
-              fullWidth
-            >
-              {[
-                { value: 'Every month', lable: 'Every month' },
-                { value: 'Every quarterly', lable: 'Every quarterly' },
-                { value: 'Every yearly', lable: 'Every yearly' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
-              ))}
-            </Select>
+            <InputText size='small' placeholder='Enter the package name ' />
           </Grid>
           <Grid item mb={2} mr={30}>
             <Body2
@@ -260,156 +231,38 @@ export const AddPackageSetup = () => {
             <FormControlLabel
               control={
                 <Switch
-                  checked={ProductPurchase}
-                  onChange={() => setProductPurchase(!ProductPurchase)}
-                  name='Product purchase get a discount'
+                  checked={discountPayment}
+                  onChange={() => setDiscountPayment(!discountPayment)}
+                  name='Discount initial payments'
                 />
               }
-              label='Product purchase get a discount'
+              label='Discount initial payments'
             />
-            {ProductPurchase && (
-              <Box mt={1} mr={70}>
+            {discountPayment ? (
+              <Box ml={6} mt={2} mr={65}>
                 <Body2
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
-                    fontWeight: 500,
-                    fontSize: 13,
+                    fontWeight: 600,
                   }}
                   mb={2}
                 >
-                  Product discount
+                  Discount
                 </Body2>
-                <Select
-                  onChange={(value) => {
-                    setVat(value);
-                  }}
-                  defaultValue='0%'
-                  fullWidth
-                >
-                  {[
-                    { value: 'GUCCI', lable: 'GUCCI' },
-                    { value: 'RALF', lable: 'RALF' },
-                  ].map((i) => (
-                    <MenuItem value={i.value}>{i.lable}</MenuItem>
-                  ))}
-                </Select>
+                <InputText size='small' placeholder='e.g. 20' />
               </Box>
-            )}
+            ) : null}
           </Grid>
           <Grid item mb={2}>
             <FormControlLabel
               control={
                 <Switch
-                  checked={additional}
-                  onChange={() => setAdditional(!additional)}
-                  name='Additional services get a discount'
+                  checked={showPackageOnline}
+                  onChange={() => setShowPackageOnline(!showPackageOnline)}
+                  name='Show package online'
                 />
               }
-              label='Additional services get a discount'
-            />
-            {additional && (
-              <Box mt={1} mr={70}>
-                <Body2
-                  sx={{
-                    color: (theme: any) => theme.palette.text.primary,
-                    fontWeight: 500,
-                    fontSize: 13,
-                  }}
-                  mb={2}
-                >
-                  Service discount
-                </Body2>
-                <Select
-                  onChange={(value) => {
-                    setVat(value);
-                  }}
-                  defaultValue='0%'
-                  fullWidth
-                >
-                  {[
-                    { value: 'GUCCI', lable: 'GUCCI' },
-                    { value: 'RALF', lable: 'RALF' },
-                  ].map((i) => (
-                    <MenuItem value={i.value}>{i.lable}</MenuItem>
-                  ))}
-                </Select>
-              </Box>
-            )}
-          </Grid>
-          <Grid item mb={2}>
-            <FormControlLabel
-              control={
-                <Switch
-                  checked={autoRenew}
-                  onChange={() => setAutoRenew(!autoRenew)}
-                  name='Auto Renew'
-                />
-              }
-              label='Auto Renew'
-            />
-            {autoRenew && (
-              <Box mt={1} mr={70}>
-                <Body2
-                  sx={{
-                    color: (theme: any) => theme.palette.text.primary,
-                    fontWeight: 500,
-                    fontSize: 13,
-                  }}
-                  mb={2}
-                >
-                  Service discount
-                </Body2>
-                <Select
-                  onChange={(value) => {
-                    setAutoRenew(value);
-                  }}
-                  defaultValue='unlimited'
-                  fullWidth
-                >
-                  {[
-                    { value: 'GUCCI', lable: 'GUCCI' },
-                    { value: 'RALF', lable: 'RALF' },
-                  ].map((i) => (
-                    <MenuItem value={i.value}>{i.lable}</MenuItem>
-                  ))}
-                </Select>
-              </Box>
-            )}
-          </Grid>
-          <Grid item mb={2}>
-            <FormControlLabel
-              control={
-                <Switch
-                  checked={showMembership}
-                  onChange={() => setShowMembership(!showMembership)}
-                  name='Show memberships online'
-                />
-              }
-              label='Show memberships online'
-            />
-          </Grid>
-          <Grid item mb={2}>
-            <FormControlLabel
-              control={
-                <Switch
-                  checked={allowMembership}
-                  onChange={() => setAllowMembership(!showMembership)}
-                  name='Allow membership discount on top of daily deals'
-                />
-              }
-              label='Allow membership discount on top of daily deals'
-            />
-          </Grid>
-          <Grid item mb={2}>
-            <FormControlLabel
-              control={
-                <Switch
-                  checked={allowMembershipDiscounts}
-                  onChange={() => setAllowMembershipDiscounts(!showMembership)}
-                  name='Allow membership discount on top of other discounts'
-                />
-              }
-              label='Allow membership discount on top of other discounts'
+              label='Show package online'
             />
           </Grid>
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
