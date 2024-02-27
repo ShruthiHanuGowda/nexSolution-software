@@ -38,10 +38,77 @@ const options = [
     subcategories: ['Haircut', 'Coloring', 'Styling'],
   },
 ];
+
+type ServiceType = {
+  id: number;
+  serviceOptions: string[];
+  addActivated: boolean;
+};
 export const TableMembership = () => {
   const [AddGroupActivated, setAddGroupActivated] = useState(false);
   const [addServiceToGroup, setAddServiceToGroup] = useState(false);
-  const [services, setServices] = useState([]);
+  const [services, setServices] = useState<ServiceType[]>([]);
+
+  const handleOptionSelect = (id) => {
+    setServices((prevState) => {
+      return prevState.map((service) => {
+        if (service.id === id) {
+          return {
+            ...service,
+            serviceOptions: [...service.serviceOptions, 'Pedicure'],
+          };
+        } else {
+          return service;
+        }
+      });
+    });
+  };
+
+  console.log('services: ', services);
+
+  const ShowServiceOption = (service) => {
+    if (service?.serviceOptions?.length > 1) {
+      return (
+        <>
+          <Box sx={{ display: 'flex', flexDirection: 'row' }}>
+            <Box mb={2}>
+              Pedicure
+              <TrashSvg
+                style={{ width: 14, height: 14 }}
+                onClick={() => console.log('item')}
+              />
+            </Box>
+          </Box>
+          {service?.serviceOptions?.slice(1)?.map(() => {
+            return (
+              <Box ml={2} sx={{ display: 'flex', flexDirection: 'row' }}>
+                <Body2 sx={{ color: '#808080' }} mr={1}>
+                  Or
+                </Body2>
+                <Box mb={2}>
+                  Pedicure
+                  <TrashSvg
+                    style={{ width: 14, height: 14 }}
+                    onClick={() => console.log('item')}
+                  />
+                </Box>
+              </Box>
+            );
+          })}
+        </>
+      );
+    } else if (service?.serviceOptions?.length === 1) {
+      return (
+        <Box mb={2}>
+          Pedicure
+          <TrashSvg
+            style={{ width: 14, height: 14 }}
+            onClick={() => console.log('item')}
+          />
+        </Box>
+      );
+    }
+  };
 
   return (
     <TableContainer component={Paper}>
@@ -87,15 +154,9 @@ export const TableMembership = () => {
             return (
               <TableRow sx={{ cursor: 'pointer' }} key={'idmy2'}>
                 <TableCell scope='row'>
+                  {ShowServiceOption(service)}
                   {!service?.addActivated ? (
                     <Box display='flex' sx={{ mt: 1 }} flexDirection='column'>
-                      <Box mb={2}>
-                        Pedicure
-                        <TrashSvg
-                          style={{ width: 14, height: 14 }}
-                          onClick={() => console.log('item')}
-                        />
-                      </Box>
                       <Body2
                         sx={{
                           color: (theme: any) => theme.palette.primary.main,
@@ -105,8 +166,6 @@ export const TableMembership = () => {
                           setServices((prevState) => {
                             return prevState.map((ser) => {
                               if (ser.id === service.id) {
-                                console.log('ser.id: ', ser.id);
-                                console.log('service.id: ', service.id);
                                 return {
                                   ...ser,
                                   addActivated: !ser.addActivated,
@@ -124,6 +183,7 @@ export const TableMembership = () => {
                   ) : (
                     <AutoComplete
                       id='search-input'
+                      onChange={(value) => handleOptionSelect(service.id)}
                       options={options}
                       getOptionLabel={(option) => option.category}
                       ListboxComponent={(props) => (
@@ -210,7 +270,11 @@ export const TableMembership = () => {
                     onClick={() =>
                       setServices((prevState) => [
                         ...prevState,
-                        { id: services.length + 1, addActivated: false },
+                        {
+                          id: services.length + 1,
+                          addActivated: false,
+                          serviceOptions: [],
+                        },
                       ])
                     }
                   >

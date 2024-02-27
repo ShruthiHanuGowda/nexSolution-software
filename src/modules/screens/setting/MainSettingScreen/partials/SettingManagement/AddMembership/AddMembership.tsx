@@ -22,6 +22,7 @@ export const AddMemberShip = () => {
   const [allowMembership, setAllowMembership] = useState(false);
   const [allowMembershipDiscounts, setAllowMembershipDiscounts] =
     useState(false);
+
   return (
     <Grid
       container

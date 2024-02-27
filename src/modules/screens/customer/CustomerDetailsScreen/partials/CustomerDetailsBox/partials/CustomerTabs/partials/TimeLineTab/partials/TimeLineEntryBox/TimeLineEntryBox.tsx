@@ -1,14 +1,11 @@
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
-
-import { Body1, Body2, Box, ButtonBase } from '@flyksoft/design/components';
-import { MoreDotsSvg, NavigatePicSvg, UploadSvg } from '@flyksoft/icons/svg';
-import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
-import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
+import { useState } from 'react';
+import { Body2, Box } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
 import { TimeLineTable } from './partials/TimeLineTable/TimeLineTable';
+import { TimeLineDrawer } from './partials/TimeLineDrawer/TimeLineDrawer';
 export const TimeLineEntryBox = () => {
+  const [openNewNoteDrawer, setOpenNewNoteDrawer] = useState(false);
+
   return (
     <>
       <Grid item mt={5}>
@@ -50,15 +47,21 @@ export const TimeLineEntryBox = () => {
           boxShadow: (theme) => theme.shadows[15],
         }}
       >
-          <Grid item>
-            <Body2 fontWeight={500} fontSize={14} sx={{ color: '#808080' }}>
-              14 November, 2023 . Note
-            </Body2>
-          </Grid>
-          <Grid item>
-            <TimeLineTable />
-          </Grid>
+        <Grid item>
+          <Body2 fontWeight={500} fontSize={14} sx={{ color: '#808080' }}>
+            14 November, 2023 . Note
+          </Body2>
+        </Grid>
+        <Grid item>
+          <TimeLineTable
+            openDrawer={() => setOpenNewNoteDrawer(true)}
+          />
+        </Grid>
       </Box>
+      <TimeLineDrawer
+        open={openNewNoteDrawer}
+        onClose={() => setOpenNewNoteDrawer(false)}
+      />
     </>
   );
 };

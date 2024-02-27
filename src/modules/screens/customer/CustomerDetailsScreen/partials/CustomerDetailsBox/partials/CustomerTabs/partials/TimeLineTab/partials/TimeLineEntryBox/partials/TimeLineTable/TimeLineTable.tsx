@@ -11,7 +11,7 @@ import {
 } from '@flyksoft/design';
 import { ShowSvg } from '@flyksoft/icons/svg/common/ShowSvg';
 import { Box } from '@flyksoft/design/components/importer';
-export const TimeLineTable = () => {
+export const TimeLineTable = (props) => {
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -75,7 +75,7 @@ export const TimeLineTable = () => {
                     height: 12,
                     marginTop: 5,
                   }}
-                  onClick={() => console.log('hi')}
+                  onClick={() => props.openDrawer()}
                 />{' '}
                 <Body2
                   alignItems='center'
@@ -86,7 +86,7 @@ export const TimeLineTable = () => {
                     color: (theme: any) => theme.palette.primary.main,
                     cursor: 'pointer',
                   }}
-                  onClick={() => console.log('hello')}
+                  onClick={() => props.openDrawer()}
                 >
                   view
                 </Body2>
