@@ -64,7 +64,26 @@ export const TableMembership = () => {
     });
   };
 
-  console.log('services: ', services);
+  const DeleteServiceOption = (id) => {
+    setServices((prevState) => {
+      return prevState.map((serv) => {
+        if (serv.id === id) {
+          let updatedArr: string[] = [];
+          if (serv.serviceOptions.length > 1) {
+            updatedArr = serv?.serviceOptions?.slice(0, -1);
+          } else {
+            updatedArr = [];
+          }
+          return {
+            ...serv,
+            serviceOptions: updatedArr,
+          };
+        } else {
+          return serv;
+        }
+      });
+    });
+  };
 
   const ShowServiceOption = (service) => {
     if (service?.serviceOptions?.length > 1) {
@@ -75,7 +94,7 @@ export const TableMembership = () => {
               Pedicure
               <TrashSvg
                 style={{ width: 14, height: 14 }}
-                onClick={() => console.log('item')}
+                onClick={() => DeleteServiceOption(service.id)}
               />
             </Box>
           </Box>
@@ -89,7 +108,7 @@ export const TableMembership = () => {
                   Pedicure
                   <TrashSvg
                     style={{ width: 14, height: 14 }}
-                    onClick={() => console.log('item')}
+                    onClick={() => DeleteServiceOption(service.id)}
                   />
                 </Box>
               </Box>
@@ -103,13 +122,12 @@ export const TableMembership = () => {
           Pedicure
           <TrashSvg
             style={{ width: 14, height: 14 }}
-            onClick={() => console.log('item')}
+            onClick={() => DeleteServiceOption(service.id)}
           />
         </Box>
       );
     }
   };
-
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
