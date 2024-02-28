@@ -61,6 +61,7 @@ import { MembershipHome } from '@flyksoft/modules/screens/setting/MainSettingScr
 import { Membership } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Membership/Membership';
 import { PackageSetup } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PackageSetup/PackageSetup';
 import { AddPackageSetup } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddPackageSetup/AddPackageSetup';
+import { PackageList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PackagesList/PackageList';
 import {
   AuthLayout,
   ForgotScreen,
@@ -530,6 +531,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_PACKAGE_LIST: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/package_list',
+      href: accessRoutes('/setting/package_list'),
+      title: 'Settings',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -867,6 +877,11 @@ export const router = createBrowserRouter(
                     defineRoutes(ROUTES.SETTING_ADD_PACKAGE_SETUP.main.path) +
                     '/',
                   element: <AddPackageSetup />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_PACKAGE_LIST.main.path) + '/',
+                  element: <PackageList />,
                 },
               ],
             },

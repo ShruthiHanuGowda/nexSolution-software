@@ -7,6 +7,7 @@ import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { AddSvg } from '@flyksoft/icons/svg';
+import { AddColoredSvg } from '@flyksoft/icons/svg/common/AddColoredSvg';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@flyksoft/routes/router';
 
@@ -67,7 +68,7 @@ export const PackageSetup = () => {
                   variant='outlined'
                   size='small'
                   fullWidth
-                  startIcon={<AddSvg />}
+                  startIcon={<AddColoredSvg />}
                   onClick={() => console.log('hi')}
                 >
                   Manual Package

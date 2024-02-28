@@ -60,3 +60,5 @@ export * from './TagSvg';
 export * from './SelectionBackground';
 export * from './ModalSvg';
 export * from './AwardSvg';
+export * from './AddColoredSvg';
+export * from './AddFolder';
