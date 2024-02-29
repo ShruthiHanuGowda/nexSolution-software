@@ -21,6 +21,7 @@ import { ExportSvg } from '@flyksoft/icons/svg/common/ExportSvg';
 import { RefreshSvg } from '@flyksoft/icons/svg/common/RefreshSvg';
 
 export const TableSimple = (props) => {
+  const navigate = useNavigate();
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -62,7 +63,7 @@ export const TableSimple = (props) => {
         >
           {props.rows.map((row, index) => (
             <TableRow
-              onClick={() => navigate(ROUTES.PRODUCT_DETAILS.main.href)}
+              onClick={() => navigate(ROUTES.SETTING_PACKAGE_DETAILS.main.href)}
               sx={{
                 cursor: 'pointer',
                 '& td': {

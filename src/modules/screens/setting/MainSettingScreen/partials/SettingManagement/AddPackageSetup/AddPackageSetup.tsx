@@ -74,7 +74,7 @@ export const AddPackageSetup = () => {
                 size='small'
                 fullWidth
                 onClick={() =>
-                  navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href)
+                  navigate(ROUTES.SETTING_PACKAGE_LIST.main.href)
                 }
               >
                 Manual Package

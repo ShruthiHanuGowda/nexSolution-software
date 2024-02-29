@@ -4,6 +4,7 @@ import { useTheme } from '@mui/system';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+
 const categoryData = [
   { title: 'Business Name', description: 'flyksoft' },
   { title: 'Business Email', description: 'mohammadib2024@gmail.com' },

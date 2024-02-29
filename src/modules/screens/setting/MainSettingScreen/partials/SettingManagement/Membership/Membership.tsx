@@ -8,8 +8,7 @@ import {
   Body2,
   Body1,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { MoreDotsSvg, PasswordSvg } from '@flyksoft/icons/svg';
-import { ArchiveSvg } from '@flyksoft/icons/svg/common/ArchiveSvg';
+import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { Subtitle3 } from '@flyksoft/design';
 import {
   Table,

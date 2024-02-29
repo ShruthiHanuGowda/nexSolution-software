@@ -102,6 +102,7 @@ export const PackageList = () => {
                 <Box
                   mt={2}
                   sx={{ display: 'flex', justifyContent: 'space-around' }}
+                  onClick={() => console.log('')}
                 >
                   <AddFolder />
                   <Body2 fontWeight={600} fontSize={14}>
