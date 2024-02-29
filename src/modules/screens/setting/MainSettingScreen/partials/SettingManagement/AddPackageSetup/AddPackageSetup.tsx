@@ -9,16 +9,19 @@ import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { AddSvg } from '@flyksoft/icons/svg';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '@flyksoft/routes/router';
+
 export const AddPackageSetup = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const [branch, setBranch] = useState('');
   const [vat, setVat] = useState('');
   const [expireDate, setExpireDate] = useState('');
-  const [ProductPurchase, setProductPurchase] = useState(false);
-  const [additional, setAdditional] = useState(false);
   useState(false);
   const [showPackageOnline, setShowPackageOnline] = useState(false);
   const [discountPayment, setDiscountPayment] = useState(false);
+  const navigate = useNavigate();
+
   return (
     <Grid
       container
@@ -70,8 +73,9 @@ export const AddPackageSetup = () => {
                 variant='outlined'
                 size='small'
                 fullWidth
-                startIcon={<AddSvg />}
-                onClick={() => console.log('hi')}
+                onClick={() =>
+                  navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href)
+                }
               >
                 Manual Package
               </Button>

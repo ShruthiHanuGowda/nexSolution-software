@@ -69,7 +69,9 @@ export const PackageSetup = () => {
                   size='small'
                   fullWidth
                   startIcon={<AddColoredSvg />}
-                  onClick={() => console.log('hi')}
+                  onClick={() =>
+                    navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href)
+                  }
                 >
                   Manual Package
                 </Button>

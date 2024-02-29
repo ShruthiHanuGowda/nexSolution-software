@@ -909,6 +909,12 @@ export const router = createBrowserRouter(
                     '/',
                   element: <PackagDetails />,
                 },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.path) +
+                    '/',
+                  element: <AddManualPackage />,
+                },
               ],
             },
           ],

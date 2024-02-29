@@ -5,6 +5,7 @@ import Collapse from '@material-ui/core/Collapse';
 import { Button } from '@flyksoft/design';
 import { AddSvg } from '@flyksoft/icons/svg';
 import { ProductSideBarSectionSub } from '../../../../../../../../product/MainProductScreen/partials/ProductSideBar/partials/ProductSideBarSectionSub';
+import { ROUTES } from '@flyksoft/routes/router';
 
 interface SubSection {
   name: string;
@@ -59,7 +60,7 @@ export const ManualPackageSideBarSection: React.FC<ISideSections> = ({
           variant='outlined'
           size='small'
           fullWidth
-          onClick={() => console.log('')}
+          onClick={() => navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href)}
         >
           Manual Package
         </Button>

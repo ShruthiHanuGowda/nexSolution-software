@@ -1,18 +1,15 @@
 import { ArrowUp } from '@flyksoft/icons';
 import { Grid } from '@flyksoft/design/components/importer';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { ManualPackageSideBarSection } from './partials/ManualPackageSideBarSection';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { ROUTES } from '@flyksoft/routes/router';
-import { AwardSvg } from '@flyksoft/icons/svg/common/AwardSvg';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 
 const sideBarArray = [
   {
     Icon: <ArrowUp />,
     name: 'Product',
-    link: 'add-package',
+    link: ROUTES.SETTING_ADD_PACKAGE_SETUP.main.href,
     buttonText: 'Add Package',
   },
 ];
@@ -22,7 +19,6 @@ const ManualPackageSideBar = () => {
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
-  const navigate = useNavigate();
 
   return (
     <Grid
