@@ -6,3 +6,4 @@ export * from './PackageSetup';
 export * from './PackagesList';
 export * from './NewManualPackage';
 export * from './PacakgeDetails';
+export * from './BusinessDetails';

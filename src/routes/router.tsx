@@ -64,6 +64,7 @@ import { AddPackageSetup } from '@flyksoft/modules/screens/setting/MainSettingSc
 import { PackageList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PackagesList/PackageList';
 import { AddManualPackage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddManualPackage/AddManualPackage';
 import { PackagDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PacakgeDetails/PackageDetails';
+import { BusinessDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/BusinessDetails/BusinessDetails';
 import {
   AuthLayout,
   ForgotScreen,
@@ -560,6 +561,15 @@ export const ROUTES = {
     },
   },
 
+  BUSSINES_DETAILS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/business_details',
+      href: accessRoutes('/setting/business_details'),
+      title: 'Settings',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -914,6 +924,10 @@ export const router = createBrowserRouter(
                     defineRoutes(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.path) +
                     '/',
                   element: <AddManualPackage />,
+                },
+                {
+                  path: defineRoutes(ROUTES.BUSSINES_DETAILS.main.path),
+                  element: <BusinessDetails />,
                 },
               ],
             },

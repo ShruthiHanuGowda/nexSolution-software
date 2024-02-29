@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Grid, Box, Divider } from '@flyksoft/design/components/importer';
 import {
   Body1,
@@ -14,10 +15,40 @@ import { AddFolder } from '@flyksoft/icons/svg/common/AddFolder';
 import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
 import { PackageDetailList } from './partials/PackageDetailList/PackageDetailList';
 import { Avatar } from '@flyksoft/design/components/dataDisplay/Avatar/Avatar';
+import { Hidden, Tab, Tabs } from '@flyksoft/design';
+import { PackagePaymentList } from './partials/PackagePaymentList/PackagePaymentList';
+
+function CustomTabPanel(props: any) {
+  const { children, value, index, ...other } = props;
+  return (
+    <div
+      role='tabpanel'
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}
+    >
+      {value === index && <>{children}</>}
+    </div>
+  );
+}
+
+function a11yProps(index: number) {
+  return {
+    id: `simple-tab-${index}`,
+    'aria-controls': `simple-tabpanel-${index}`,
+  };
+}
 
 export const PackagDetails = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
+  const [value, setValue] = useState(0);
+
+  const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
   return (
     <>
       <Grid
@@ -73,7 +104,9 @@ export const PackagDetails = () => {
                   size='small'
                   fullWidth
                   startIcon={<AddColoredSvg />}
-                  onClick={() => console.log('hi')}
+                  onClick={() =>
+                    navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href)
+                  }
                 >
                   Manual Package
                 </Button>
@@ -122,34 +155,86 @@ export const PackagDetails = () => {
               </Body2>
             </Grid>
             <Divider />
-            <Grid item ml={2} mt={2} mb={2} sx={{display : 'flex' , alignItems: 'center'}}>
-              <Avatar
-                sx={{ width: { lg: 66, xs: 40 }, height: { lg: 66, xs: 40 } }}
-              />
-              <Box ml={3} sx={{ display: 'flex', flexDirection: 'column' }}>
-                <Body2 fontWeight={600} fontSize={16}>
-                  Martin Peter
-                </Body2>
-                <Body2 mt={2} sx={{ color: '#808080' }} fontSize={12} fontWeight={500}>
-                  Customer since November 2023
-                </Body2>
+            <Grid item my={3}>
+              <Box
+                sx={{ borderBottom: 1, borderColor: 'divider', width: '400px' }}
+              >
+                <Tabs
+                  value={value}
+                  onChange={handleChange}
+                  aria-label='basic tabs example'
+                  sx={{
+                    justifyContent: 'start !important',
+                    '&.MuiTabs-scroller': {
+                      '&.MuiTabs-flexContainer': {
+                        justifyContent: 'start !important',
+                      },
+                    },
+                  }}
+                >
+                  <Tab label='Details' {...a11yProps(0)} />
+                  <Tab label='Payment' {...a11yProps(1)} />
+                </Tabs>
               </Box>
             </Grid>
-            <Grid item ml={2} mt={2}>
-              <Body2
-                mb={2}
-                sx={{ color: '#808080' }}
-                fontSize={15}
-                fontWeight={500}
-              >
-                Expire Date
-              </Body2>
-              <Body1 fontSize={14} fontWeight={500}>
-                After 3 month
-              </Body1>
-            </Grid>
-            <Grid item mt={2}>
-              <PackageDetailList />
+            <Grid item>
+              <Box>
+                <CustomTabPanel value={value} index={0}>
+                  <Hidden mdDown>
+                    <>
+                      <Grid
+                        item
+                        ml={2}
+                        mt={2}
+                        mb={2}
+                        sx={{ display: 'flex', alignItems: 'center' }}
+                      >
+                        <Avatar
+                          sx={{
+                            width: { lg: 66, xs: 40 },
+                            height: { lg: 66, xs: 40 },
+                          }}
+                        />
+                        <Box
+                          ml={3}
+                          sx={{ display: 'flex', flexDirection: 'column' }}
+                        >
+                          <Body2 fontWeight={600} fontSize={16}>
+                            Martin Peter
+                          </Body2>
+                          <Body2
+                            mt={2}
+                            sx={{ color: '#808080' }}
+                            fontSize={12}
+                            fontWeight={500}
+                          >
+                            Customer since November 2023
+                          </Body2>
+                        </Box>
+                      </Grid>
+                      <Grid item ml={2} mt={2}>
+                        <Body2
+                          mb={2}
+                          sx={{ color: '#808080' }}
+                          fontSize={15}
+                          fontWeight={500}
+                        >
+                          Expire Date
+                        </Body2>
+                        <Body1 fontSize={14} fontWeight={500}>
+                          After 3 month
+                        </Body1>
+                      </Grid>
+                      <Grid item mt={2}>
+                        <PackageDetailList />
+                      </Grid>
+                    </>
+                  </Hidden>
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={1}>
+                  <PackagePaymentList />
+                </CustomTabPanel>
+              </Box>
             </Grid>
           </Grid>
         </Grid>

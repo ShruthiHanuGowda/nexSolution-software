@@ -3,8 +3,9 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import { Subtitle3 } from '@flyksoft/design';
-import { MoreDotsSvg, PasswordSvg } from '@flyksoft/icons/svg';
-import { ArchiveSvg } from '@flyksoft/icons/svg/common/ArchiveSvg';
+import { MoreDotsSvg } from '@flyksoft/icons/svg';
+import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 
 export const DropMenue = () => {
   return (
@@ -35,15 +36,15 @@ export const DropMenue = () => {
               {...bindMenu(popupState)}
             >
               <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => console.log('')}>
-                <ArchiveSvg />
-                <Subtitle3>Archive</Subtitle3>
+                <EditSvg />
+                <Subtitle3>Edit</Subtitle3>
               </MenuItem>
               <MenuItem
                 sx={{ gap: 1, py: 1 }}
                 onClick={() => console.log('sd')}
               >
-                <PasswordSvg />
-                <Subtitle3>Change password</Subtitle3>
+                <DeleteSvg />
+                <Subtitle3>Delete</Subtitle3>
               </MenuItem>
             </Menu>
           </>

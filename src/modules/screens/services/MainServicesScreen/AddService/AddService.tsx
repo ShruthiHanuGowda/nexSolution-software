@@ -33,6 +33,7 @@ export const AddService = (props: any) => {
   const [branch, setBranch] = useState<string>('');
   const [categoriesNames, setCategoriesNames] = useState<Array<string>>([]);
   const result = useGetServicesQuery();
+
   useEffect(() => {
     let cNames = [];
     cNames = result?.data?.results?.map((el) => ({
@@ -41,10 +42,11 @@ export const AddService = (props: any) => {
     }));
     setCategoriesNames(cNames);
   }, [result?.data?.results]);
+
   const theme = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
-  const isInEditMode = location.pathname.includes('/edit'); // Update the condition based on your route structure
+  const isInEditMode = location.pathname.includes('/edit');
   const [createService] = useCreateServiceMutation();
 
   function handleProccesChange() {
