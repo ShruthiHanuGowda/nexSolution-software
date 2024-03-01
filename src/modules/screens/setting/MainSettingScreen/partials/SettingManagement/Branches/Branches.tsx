@@ -14,6 +14,7 @@ import { Switch } from '@flyksoft/design/components/importer';
 import { Box } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '@flyksoft/routes/router';
 
 const BranchInfo = [
   {
@@ -203,11 +204,11 @@ export const Branches = () => {
               />
             </Grid>
           </Grid>
-          <Grid item ml={1} mb={4} mt={2}>
+          <Grid item ml={1} mb={4} mt={3}>
             <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
               <AddSquare
                 style={{ cursor: 'pointer' }}
-                onClick={() => navigate(ROUTES.CATEGORY_ADD.main.href)}
+                onClick={() => navigate(ROUTES.SETTING_ADD_BRANCHES.main.href)}
               />{' '}
               <Body2
                 alignItems='center'
@@ -218,9 +219,9 @@ export const Branches = () => {
                   color: (theme: any) => theme.palette.primary.main,
                   cursor: 'pointer',
                 }}
-                onClick={() => navigate(ROUTES.CATEGORY_ADD.main.href)}
+                onClick={() => navigate(ROUTES.SETTING_ADD_BRANCHES.main.href)}
               >
-                Add Category
+                Add Branch
               </Body2>
             </Box>
           </Grid>

@@ -8,41 +8,31 @@ import {
   Button,
   Box,
 } from '@flyksoft/design/components';
-import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
 import { useTheme } from '@mui/system';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import { ROUTES } from '@flyksoft/routes/router';
-import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 
 export const AddBranchAddPart = (props: any) => {
-  const [serviceID, setServiceID] = useState('');
-  const [serviceName, setServiceName] = useState('');
+  const [branchName, setBranchName] = useState('');
+  const [address, setAddress] = useState('');
+  const [city, setCity] = useState('');
+  const [state, setState] = useState('');
+  const [zipCode, setZipCode] = useState('');
+  const [branchType, setBranchType] = useState('');
+  const [gender, setGender] = useState('');
   const [description, setDescription] = useState('');
-  const [duration, setDuration] = useState<number>(0);
-  const [proccesingTime, setProccesingTime] = useState<boolean>(false);
-  const [proccessingTimeVal, setProcessingTimeVal] = useState<number>(0);
-  const [finishTime, setFinishTime] = useState<number>(0);
-  const [bufferTime, setBufferingTime] = useState<boolean>(false);
-  const [beforeBufferTime, setBeforeTime] = useState<number>(0);
-  const [afterBufferTime, setAfterBufferTime] = useState<number>(0);
-  const [categoryId, setCategoryId] = useState<string>('');
-  const [price, setPrice] = useState<boolean>(0);
-  const [vat, setVat] = useState<string>('');
-  const [branch, setBranch] = useState<string>('');
-  const [categoriesNames, setCategoriesNames] = useState<Array<string>>([]);
+  const [email, setEmail] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [serviceTaxRate, setServiceTaxRate] = useState('');
+  const [productTaxRate, setProductTaxRate] = useState('');
+  const [verEmail, setVerEmail] = useState('');
+  const [verPhone, setVerPhone] = useState('');
 
   const theme = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const isInEditMode = location.pathname.includes('/edit');
-
-  function handleProccesChange() {
-    setProccesingTime(!proccesingTime);
-  }
-
-  function handleBufferingTime() {
-    setBufferingTime(!bufferTime);
-  }
   const containerStyles = {
     m: isInEditMode ? 0 : { sm: 2, md: 2, lg: 5 },
     mr: isInEditMode ? 0 : { sm: 0, md: 0, lg: 15 },
@@ -71,7 +61,8 @@ export const AddBranchAddPart = (props: any) => {
               fontWeight: 600,
               fontSize: '20px',
             }}
-            mb={2}
+            mb={4}
+            mt={2}
           >
             New Branch
           </Body2>
@@ -80,14 +71,15 @@ export const AddBranchAddPart = (props: any) => {
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
                 fontWeight: 600,
+                fontSize: 13,
               }}
               mb={1}
             >
               Branch Name
             </Body2>
             <InputText
-              value={serviceID}
-              onChange={(e) => setServiceID(e.target.value)}
+              value={branchName}
+              onChange={(e) => setBranchName(e.target.value)}
               size='small'
               placeholder='Beautiful Minds Salon'
             />
@@ -97,14 +89,15 @@ export const AddBranchAddPart = (props: any) => {
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
                 fontWeight: 600,
+                fontSize: 13,
               }}
               mb={1}
             >
               Address
             </Body2>
             <InputText
-              value={serviceName}
-              onChange={(e) => setServiceName(e.target.value)}
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
               size='small'
               placeholder='address'
             />
@@ -114,14 +107,15 @@ export const AddBranchAddPart = (props: any) => {
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
                 fontWeight: 600,
+                fontSize: 13,
               }}
               mb={1}
             >
               City
             </Body2>
             <InputText
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
               size='small'
               placeholder='city'
             />
@@ -133,14 +127,15 @@ export const AddBranchAddPart = (props: any) => {
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
                     fontWeight: 600,
+                    fontSize: 13,
                   }}
                   mb={1}
                 >
                   State
                 </Body2>
                 <InputText
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
+                  value={state}
+                  onChange={(e) => setState(e.target.value)}
                   size='small'
                   placeholder='State'
                 />
@@ -150,14 +145,15 @@ export const AddBranchAddPart = (props: any) => {
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
                     fontWeight: 600,
+                    fontSize: 13,
                   }}
                   mb={1}
                 >
                   Zip Code
                 </Body2>
                 <InputText
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
+                  value={zipCode}
+                  onChange={(e) => setZipCode(e.target.value)}
                   size='small'
                   placeholder='Zip Code'
                 />
@@ -169,6 +165,7 @@ export const AddBranchAddPart = (props: any) => {
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
                 fontWeight: 600,
+                fontSize: 13,
               }}
               mb={1}
             >
@@ -176,7 +173,7 @@ export const AddBranchAddPart = (props: any) => {
             </Body2>
             <Select
               onChange={(value) => {
-                setDuration(value);
+                setBranchName(value);
               }}
               defaultValue='Spa'
               fullWidth
@@ -195,6 +192,7 @@ export const AddBranchAddPart = (props: any) => {
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
                 fontWeight: 600,
+                fontSize: 13,
               }}
               mb={1}
             >
@@ -202,7 +200,7 @@ export const AddBranchAddPart = (props: any) => {
             </Body2>
             <Select
               onChange={(value) => {
-                setDuration(value);
+                setGender(value);
               }}
               defaultValue='Female'
               fullWidth
@@ -221,6 +219,7 @@ export const AddBranchAddPart = (props: any) => {
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
                 fontWeight: 600,
+                fontSize: 13,
               }}
               mb={1}
             >
@@ -233,7 +232,7 @@ export const AddBranchAddPart = (props: any) => {
               placeholder='Enter description'
             />
           </Grid>
-          <Grid item mt={3} mb={3}>
+          <Grid item mt={4} mb={4}>
             <Body2 fontSize={16} fontWeight={600}>
               Contact Details
             </Body2>
@@ -243,14 +242,15 @@ export const AddBranchAddPart = (props: any) => {
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
                 fontWeight: 600,
+                fontSize: 13,
               }}
               mb={1}
             >
               Email
             </Body2>
             <InputText
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               size='small'
               placeholder='mohammadib2024@gmail.com'
             />
@@ -260,90 +260,127 @@ export const AddBranchAddPart = (props: any) => {
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
                 fontWeight: 600,
+                fontSize: 13,
               }}
               mb={1}
             >
               Phone Number
             </Body2>
             <InputText
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              value={phoneNumber}
+              onChange={(e) => setPhoneNumber(e.target.value)}
               size='small'
               placeholder='+971546879201'
             />
           </Grid>
-          <Grid item>
-            <Body2 fontSize={16} fontWeight={600}>
+          <Grid item mt={2} mb={4}>
+            <Body2 mb={2} fontSize={16} fontWeight={600}>
               Taxes
             </Body2>
-            <Body2>
+            <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
               Tax rates will be automatically applied at checkout. You can turn
               them off for specific services and products if needed.
             </Body2>
           </Grid>
-          <Grid item mb={2}>
+          <Grid item mt={2} mb={2}>
             <Body2
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
                 fontWeight: 600,
+                fontSize: 13,
               }}
               mb={1}
             >
-              Vat
+              Service Tax Rate
             </Body2>
-            <Select
-              onChange={(value) => {
-                setVat(value);
-              }}
-              defaultValue='5'
-              fullWidth
-            >
-              {[
-                { value: '15', lable: '15%' },
-                { value: '30', lable: '30%' },
-                { value: '45', lable: '45%' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
-              ))}
-            </Select>
+            <InputText
+              value={serviceTaxRate}
+              onChange={(e) => setServiceTaxRate(e.target.value)}
+              size='small'
+              placeholder='5%'
+            />
           </Grid>
           <Grid item mb={2}>
             <Body2
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
                 fontWeight: 600,
+                fontSize: 13,
               }}
               mb={1}
             >
-              loyalty points
+              Product Tax Rate
             </Body2>
-            <InputText size='small' placeholder='e.g. 10' />
+            <InputText
+              value={productTaxRate}
+              onChange={(e) => setProductTaxRate(e.target.value)}
+              size='small'
+              placeholder='5%'
+            />
+          </Grid>
+
+          <Grid item mb={4} mt={4}>
+            <Body2 fontSize={16} fontWeight={600}>
+              Verification
+            </Body2>
           </Grid>
           <Grid item mb={2}>
             <Body2
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
                 fontWeight: 600,
+                fontSize: 13,
               }}
               mb={1}
             >
-              Branch
+              Enter the 6-digit code we sent to mohammadib2024@gmail.com
             </Body2>
-            <Select
-              onChange={(value) => {
-                setBranch(value);
+            <InputText
+              value={verEmail}
+              onChange={(e) => setVerEmail(e.target.value)}
+              size='small'
+              placeholder='Verification code'
+            />
+            <Body2 fontSize={11} fontWeight={500}>
+              Send a new code
+            </Body2>
+          </Grid>
+          <Grid item mb={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+                fontSize: 13,
               }}
-              defaultValue='beautiful minds salon'
-              fullWidth
+              mb={1}
             >
-              {[
-                { value: 1, lable: 'beautiful minds salon1' },
-                { value: 2, lable: 'beautiful minds salon2' },
-                { value: 3, lable: 'beautiful minds salon3' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
-              ))}
-            </Select>
+              Enter the 6-digit code we sent to +971546879201
+            </Body2>
+            <InputText
+              value={verPhone}
+              onChange={(e) => setVerPhone(e.target.value)}
+              size='small'
+              placeholder='Verification code'
+            />
+            <Body2 fontSize={11} fontWeight={500}>
+              Send a new code
+            </Body2>
+          </Grid>
+          <Grid item>
+            <Body2 fontSize={16} fontWeight={600}>
+              Photos
+            </Body2>
+          </Grid>
+          <Grid item mt={4} sx={{ display: 'flex', justifyContent: 'row' }}>
+            <UploadFile
+              sx={{
+                p: 0,
+                m: 0,
+                mr: 1,
+                cursor: 'pointer',
+              }}
+            />
+            <Body2 sx={{ color: '#5546A0' }}>Upload image(s)</Body2>
           </Grid>
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
             <Button variant='outlined'>Cancel</Button>
