@@ -26,7 +26,7 @@ export const PackageSetupSideBar = () => {
           size='small'
           fullWidth
           startIcon={<AddSvg />}
-          onClick={() => navigate(ROUTES.SETTING_PACKAGE_SETUP.main.href)}
+          onClick={() => navigate(ROUTES.SETTING_ADD_PACKAGE_SETUP.main.href)}
         >
           Add Package
         </Button>
