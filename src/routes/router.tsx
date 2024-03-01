@@ -67,6 +67,10 @@ import { PackagDetails } from '@flyksoft/modules/screens/setting/MainSettingScre
 import { BusinessDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/BusinessDetails/BusinessDetails';
 import { Branches } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Branches/Branches';
 import { AddBranch } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddBranch/AddBranch';
+import { PhoneNumbers } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PhoneNumbers/PhoneNumbers';
+import { LogoAndBranding } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/LogoAndBranding/LogoAndBranding';
+import { AdvancedSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AdvancedSetting/AdvancedSetting';
+import { ToDoList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/ToDoList';
 import {
   AuthLayout,
   ForgotScreen,
@@ -590,6 +594,42 @@ export const ROUTES = {
     },
   },
 
+  SETTING_PHONE_NUMBERS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/phone_numbers',
+      href: accessRoutes('/setting/phone_numbers'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_LOGO_AND_BRANDING: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/logo_branding',
+      href: accessRoutes('/setting/logo_branding'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_ADVANCED_SETTING: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/advanced_setting',
+      href: accessRoutes('/setting/advanced_setting'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_TODO_LIST: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/todo_list',
+      href: accessRoutes('/setting/todo_list'),
+      title: 'Settings',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -956,6 +996,24 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.SETTING_ADD_BRANCHES.main.path),
                   element: <AddBranch />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_PHONE_NUMBERS.main.path),
+                  element: <PhoneNumbers />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_LOGO_AND_BRANDING.main.path
+                  ),
+                  element: <LogoAndBranding />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_ADVANCED_SETTING.main.path),
+                  element: <AdvancedSetting />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_TODO_LIST.main.path),
+                  element: <ToDoList />,
                 },
               ],
             },

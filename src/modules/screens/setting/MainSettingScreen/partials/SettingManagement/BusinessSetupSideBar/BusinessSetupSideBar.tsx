@@ -13,11 +13,17 @@ export const BusinessSetupSideBar = () => {
       url: ROUTES.SETTING_BUSSINES_DETAILS.main.href,
     },
     { title: 'Branches', url: ROUTES.SETTING_BRANCHES.main.href },
-    { title: 'Phone Numbers', url: 'phone_numbers' },
-    { title: 'Logo & Branding', url: 'logo' },
+    { title: 'Phone Numbers', url: ROUTES.SETTING_PHONE_NUMBERS.main.href },
+    {
+      title: 'Logo & Branding',
+      url: ROUTES.SETTING_LOGO_AND_BRANDING.main.href,
+    },
     { title: 'TO-DO-List', url: 'todo' },
     { title: 'Expenses', url: 'expenses' },
-    { title: 'Advanced Setting', url: 'advanced' },
+    {
+      title: 'Advanced Setting',
+      url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
+    },
   ];
 
   const isActive = (path) => {
