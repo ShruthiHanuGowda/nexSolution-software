@@ -4,6 +4,9 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { useNavigate } from 'react-router-dom';
 import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
 import { ROUTES } from '@flyksoft/routes/router';
+import { AddFolder } from '@flyksoft/icons/svg/common/AddFolder';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Box } from '@flyksoft/design/components/importer';
 
 export const PackageSetupSideBar = () => {
   const navigate = useNavigate();
@@ -43,6 +46,10 @@ export const PackageSetupSideBar = () => {
         >
           Manual Package
         </Button>
+        <Box mt={1.5} sx={{display : 'flex' , flexDirection : 'row' , justifyContent: 'center'}}>
+          <AddFolder />
+          <Body2 fontWeight={600} ml={2}>Christmas Special</Body2>
+        </Box>
       </Grid>
     </SideBar>
   );
