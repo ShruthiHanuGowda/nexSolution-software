@@ -173,15 +173,16 @@ export const AddBranchAddPart = (props: any) => {
             </Body2>
             <Select
               onChange={(value) => {
-                setBranchName(value);
+                setBranchType(value);
               }}
               defaultValue='Spa'
               fullWidth
             >
               {[
-                { value: 15, lable: 'Spa' },
-                { value: 30, lable: 'Spa2' },
-                { value: 45, lable: 'Spa3' },
+                { value: 'Spa', lable: 'Spa' },
+                { value: 'Medspa', lable: 'Medspa' },
+                { value: 'Salon', lable: 'Salon' },
+                { value: 'Fitness', lable: 'Fitness' },
               ].map((i) => (
                 <MenuItem value={i.value}>{i.lable}</MenuItem>
               ))}
@@ -206,9 +207,9 @@ export const AddBranchAddPart = (props: any) => {
               fullWidth
             >
               {[
-                { value: 15, lable: 'Female' },
-                { value: 30, lable: 'Male' },
-                { value: 45, lable: 'BiSexual' },
+                { value: 'Female', lable: 'Female' },
+                { value: 'Male', lable: 'Male' },
+                { value: 'None', lable: 'None' },
               ].map((i) => (
                 <MenuItem value={i.value}>{i.lable}</MenuItem>
               ))}

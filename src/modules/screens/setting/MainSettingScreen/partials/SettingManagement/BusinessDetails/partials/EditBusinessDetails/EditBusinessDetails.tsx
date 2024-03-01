@@ -107,7 +107,7 @@ export const EditBusinessDetails = (props: any) => {
           onChange={(value) => {
             setCountry(value);
           }}
-          defaultValue='0'
+          defaultValue='United Arab Emirates'
           fullWidth
         >
           {[
@@ -133,7 +133,7 @@ export const EditBusinessDetails = (props: any) => {
           onChange={(value) => {
             setCurrecy(value);
           }}
-          defaultValue='0'
+          defaultValue='AED'
           fullWidth
         >
           {[
