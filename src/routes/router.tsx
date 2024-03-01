@@ -66,6 +66,7 @@ import { AddManualPackage } from '@flyksoft/modules/screens/setting/MainSettingS
 import { PackagDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PacakgeDetails/PackageDetails';
 import { BusinessDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/BusinessDetails/BusinessDetails';
 import { Branches } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Branches/Branches';
+import { AddBranch } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddBranch/AddBranch';
 import {
   AuthLayout,
   ForgotScreen,
@@ -580,6 +581,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_ADD_BRANCHES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/branches/add_branch',
+      href: accessRoutes('/setting/branches/add_branch'),
+      title: 'Settings',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -942,6 +952,10 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.SETTING_BRANCHES.main.path),
                   element: <Branches />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_ADD_BRANCHES.main.path),
+                  element: <AddBranch />,
                 },
               ],
             },

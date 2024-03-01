@@ -1,20 +1,12 @@
 import { Grid, Box } from '@flyksoft/design/components/importer';
-import {
-  Body1,
-  Body2,
-} from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { AddSvg } from '@flyksoft/icons/svg';
-import { AddColoredSvg } from '@flyksoft/icons/svg/common/AddColoredSvg';
 import { useNavigate } from 'react-router-dom';
-import { ROUTES } from '@flyksoft/routes/router';
-import { AddFolder } from '@flyksoft/icons/svg/common/AddFolder';
 import { TableSimple } from '@flyksoft/modules/Components/TableSimple/TableSimple';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { IconButton } from '@flyksoft/design/components/importer';
-import { FilterSvg, SearchSvg } from '@flyksoft/icons/svg';
+import { SearchSvg } from '@flyksoft/icons/svg';
+import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
+import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
+import { ROUTES } from '@flyksoft/routes/router';
 
 const TABLE_HEADERS = [
   'ID',
@@ -61,59 +53,19 @@ export const PackageList = () => {
       >
         {matches && (
           <Grid item xl={2.5} lg={3} md={3}>
-            <SideBar>
-              <Grid container p={2} direction='column'>
-                <Button
-                  sx={{
-                    borderRadius: (theme) => theme.spacing(1.5),
-                    p: 0.5,
-                    py: 1.2,
-                    mt: 0,
-                    mb: 3,
-                    fontSize: '14px !important',
-                  }}
-                  variant='contained'
-                  size='small'
-                  fullWidth
-                  startIcon={<AddSvg />}
-                  onClick={() =>
-                    navigate(ROUTES.SETTING_ADD_PACKAGE_SETUP.main.href)
-                  }
-                >
-                  Add Package
-                </Button>
-                <Button
-                  sx={{
-                    borderRadius: (theme) => theme.spacing(1.5),
-                    p: 0.5,
-                    py: 1.2,
-                    mt: 0,
-                    mb: 3,
-                    fontSize: '14px !important',
-                  }}
-                  variant='outlined'
-                  size='small'
-                  fullWidth
-                  startIcon={<AddColoredSvg />}
-                  onClick={() => console.log('hi')}
-                >
-                  Manual Package
-                </Button>
-                <Box
-                  mt={2}
-                  sx={{ display: 'flex', justifyContent: 'space-around' }}
-                  onClick={() => console.log('')}
-                >
-                  <AddFolder />
-                  <Body2 fontWeight={600} fontSize={14}>
-                    Christmas Special
-                  </Body2>
-                </Box>
-              </Grid>
-            </SideBar>
+            <PackageSetupSideBar />
           </Grid>
         )}
-        <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12} mb={20}>
+        <Grid
+          sx={{ position: 'relative' }}
+          item
+          xl={9.5}
+          lg={8.5}
+          md={9}
+          sm={12}
+          xs={12}
+          pb={45}
+        >
           <Box
             sx={{
               display: 'flex',
@@ -147,6 +99,22 @@ export const PackageList = () => {
             </Box>
           </Box>
           <TableSimple headers={TABLE_HEADERS} rows={TABLE_ROWS} />
+          <Grid item sx={{ position: 'absolute', bottom: '1.5rem', right :'1.5rem' }}>
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'end',
+                backgroundColor: (theme: any) => theme.palette.primary.main,
+                borderRadius: (theme: any) => theme.spacing(1),
+                cursor : 'pointer'
+              }}
+              p={1}
+              mt={30}
+              onClick={() => navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href)}
+            >
+              <AddSvg />
+            </Box>
+          </Grid>
         </Grid>
       </Grid>
     </>

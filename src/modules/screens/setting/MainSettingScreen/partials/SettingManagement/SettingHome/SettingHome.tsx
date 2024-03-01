@@ -29,6 +29,9 @@ export const SettingHome = () => {
       icon: <WrenchSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
       title: 'Business Setup',
       sub: 'Business details, Branches, Phone numbers, and more',
+      onClick: () => {
+        navigate(ROUTES.SETTING_BUSSINES_DETAILS.main.href);
+      },
     },
     {
       icon: (

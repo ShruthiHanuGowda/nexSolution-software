@@ -11,11 +11,8 @@ import { TableManualPackage } from './partials/TableManualPackage';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { ListItemText } from '@flyksoft/design/components/importer';
-import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
-import { ROUTES } from '@flyksoft/routes/router';
-import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
-import { AddColoredSvg } from '@flyksoft/icons/svg/common/AddColoredSvg';
 import { useNavigate } from 'react-router-dom';
+import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 
 export const AddManualPackage = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -45,48 +42,7 @@ export const AddManualPackage = () => {
     >
       {matches && (
         <Grid item xl={2.5} lg={3} md={3}>
-          <SideBar>
-            <Grid container p={2} direction='column'>
-              <Button
-                sx={{
-                  borderRadius: (theme) => theme.spacing(1.5),
-                  p: 0.5,
-                  py: 1.2,
-                  mt: 0,
-                  mb: 3,
-                  fontSize: '14px !important',
-                }}
-                variant='contained'
-                size='small'
-                fullWidth
-                startIcon={<AddSvg />}
-                onClick={() =>
-                  navigate(ROUTES.SETTING_ADD_PACKAGE_SETUP.main.href)
-                }
-              >
-                Add Package
-              </Button>
-              <Button
-                sx={{
-                  borderRadius: (theme) => theme.spacing(1.5),
-                  p: 0.5,
-                  py: 1.2,
-                  mt: 0,
-                  mb: 3,
-                  fontSize: '14px !important',
-                }}
-                variant='outlined'
-                size='small'
-                fullWidth
-                startIcon={<AddColoredSvg />}
-                onClick={() =>
-                  navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href)
-                }
-              >
-                Manual Package
-              </Button>
-            </Grid>
-          </SideBar>
+          <PackageSetupSideBar />
         </Grid>
       )}
       <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}>

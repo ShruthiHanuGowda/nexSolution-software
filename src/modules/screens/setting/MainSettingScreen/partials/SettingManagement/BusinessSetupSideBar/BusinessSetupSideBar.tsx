@@ -12,7 +12,7 @@ export const BusinessSetupSideBar = () => {
       title: 'Business Details',
       url: ROUTES.SETTING_BUSSINES_DETAILS.main.href,
     },
-    { title: 'Branches', url: 'branches' },
+    { title: 'Branches', url: ROUTES.SETTING_BRANCHES.main.href },
     { title: 'Phone Numbers', url: 'phone_numbers' },
     { title: 'Logo & Branding', url: 'logo' },
     { title: 'TO-DO-List', url: 'todo' },

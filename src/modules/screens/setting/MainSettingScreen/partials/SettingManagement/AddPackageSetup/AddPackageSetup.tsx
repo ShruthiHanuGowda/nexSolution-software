@@ -11,6 +11,7 @@ import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { AddSvg } from '@flyksoft/icons/svg';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@flyksoft/routes/router';
+import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 
 export const AddPackageSetup = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -42,45 +43,7 @@ export const AddPackageSetup = () => {
     >
       {matches && (
         <Grid item xl={2.5} lg={3} md={3}>
-          <SideBar>
-            <Grid container p={2} direction='column'>
-              <Button
-                sx={{
-                  borderRadius: (theme) => theme.spacing(1.5),
-                  p: 0.5,
-                  py: 1.2,
-                  mt: 0,
-                  mb: 3,
-                  fontSize: '14px !important',
-                }}
-                variant='contained'
-                size='small'
-                fullWidth
-                startIcon={<AddSvg />}
-                onClick={() => navigate(ROUTES.SETTING_PACKAGE_SETUP.main.href)}
-              >
-                Add Package
-              </Button>
-              <Button
-                sx={{
-                  borderRadius: (theme) => theme.spacing(1.5),
-                  p: 0.5,
-                  py: 1.2,
-                  mt: 0,
-                  mb: 3,
-                  fontSize: '14px !important',
-                }}
-                variant='outlined'
-                size='small'
-                fullWidth
-                onClick={() =>
-                  navigate(ROUTES.SETTING_PACKAGE_LIST.main.href)
-                }
-              >
-                Manual Package
-              </Button>
-            </Grid>
-          </SideBar>
+          <PackageSetupSideBar />
         </Grid>
       )}
       <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}>
