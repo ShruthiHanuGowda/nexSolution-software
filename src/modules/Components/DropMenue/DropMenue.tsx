@@ -21,7 +21,7 @@ export const DropMenue = () => {
                 gap: 0.5,
               }}
             >
-              <MoreDotsSvg color='primary' />
+              <MoreDotsSvg color='primary'  />
             </ButtonBase>
             <Menu
               slotProps={{

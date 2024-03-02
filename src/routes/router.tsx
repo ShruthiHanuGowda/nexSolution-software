@@ -71,6 +71,9 @@ import { PhoneNumbers } from '@flyksoft/modules/screens/setting/MainSettingScree
 import { LogoAndBranding } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/LogoAndBranding/LogoAndBranding';
 import { AdvancedSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AdvancedSetting/AdvancedSetting';
 import { ToDoList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/ToDoList';
+import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo/AddToDo';
+import { Expenses } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/Expenses';
+import { AddExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/AddExpense/AddExpense';
 import {
   AuthLayout,
   ForgotScreen,
@@ -630,6 +633,33 @@ export const ROUTES = {
     },
   },
 
+  SETTING_ADD_TODO_LIST: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/todo_list/add',
+      href: accessRoutes('/setting/todo_list/add'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_EXPENSES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/expenses',
+      href: accessRoutes('/setting/expenses'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_ADD_EXPENSES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/expenses/add',
+      href: accessRoutes('/setting/expenses/add'),
+      title: 'Settings',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1014,6 +1044,18 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.SETTING_TODO_LIST.main.path),
                   element: <ToDoList />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_ADD_TODO_LIST.main.path),
+                  element: <AddToDo />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_EXPENSES.main.path),
+                  element: <Expenses />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_ADD_EXPENSES.main.path),
+                  element: <AddExpense />,
                 },
               ],
             },

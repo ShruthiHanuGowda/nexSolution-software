@@ -7,6 +7,11 @@ import { useTheme } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
+import { ArrowLeft } from '@flyksoft/icons/svg/common copy/ArrowLeft';
+import { ArrowRight } from '@flyksoft/icons/svg/common/ArrowRight';
+import { Box } from '@flyksoft/design/components/importer';
+import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
+import { ROUTES } from '@flyksoft/routes/router';
 
 export const ToDoList = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -63,10 +68,63 @@ export const ToDoList = () => {
               size='small'
               fullWidth
               startIcon={<AddSvg />}
-              onClick={() => console.log('hi  ')}
+              onClick={() => navigate(ROUTES.SETTING_ADD_TODO_LIST.main.href)}
             >
               Add To-Do-List
             </Button>
+          </Grid>
+          <Grid item mb={2}>
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                justifyContent: 'start',
+              }}
+            >
+              <ArrowLeft />
+              <Body2 fontSize={15} fontWeight={500}>
+                November, 2024
+              </Body2>
+              <ArrowRight />
+            </Box>
+          </Grid>
+          <Grid
+            container
+            p={2}
+            lg={8}
+            sx={{
+              borderRadius: (theme: any) => theme.spacing(2.5),
+              border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+              backgroundColor: (theme: any) => theme.palette.background.paper,
+              width: '550px',
+              [theme.breakpoints.down('sm')]: {
+                width: 'auto',
+              },
+            }}
+            direction='column'
+          >
+            <Grid
+              item
+              sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                width: '100%',
+              }}
+            >
+              <Body2>Cleaning the massage room</Body2>
+              <DropMenue />
+            </Grid>
+            <Grid item>
+              <Body2 fontWeight={400} fontSize={12}>
+                Done
+              </Body2>
+            </Grid>
+            <Grid item>
+              <Body2 fontWeight={400} fontSize={12}>
+                11/5/2023
+              </Body2>
+            </Grid>
           </Grid>
         </Grid>
       </Grid>

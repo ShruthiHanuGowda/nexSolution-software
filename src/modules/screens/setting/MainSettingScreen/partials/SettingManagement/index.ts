@@ -10,3 +10,4 @@ export * from './BusinessDetails';
 export * from './LogoAndBranding';
 export * from './AdvancedSetting';
 export * from './ToDoList';
+export * from './Expenses';

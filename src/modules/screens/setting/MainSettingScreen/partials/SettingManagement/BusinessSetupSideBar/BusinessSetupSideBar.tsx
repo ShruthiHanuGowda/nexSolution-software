@@ -18,8 +18,8 @@ export const BusinessSetupSideBar = () => {
       title: 'Logo & Branding',
       url: ROUTES.SETTING_LOGO_AND_BRANDING.main.href,
     },
-    { title: 'TO-DO-List', url: 'todo' },
-    { title: 'Expenses', url: 'expenses' },
+    { title: 'TO-DO-List', url: ROUTES.SETTING_TODO_LIST.main.href },
+    { title: 'Expenses', url: ROUTES.SETTING_EXPENSES.main.href },
     {
       title: 'Advanced Setting',
       url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
