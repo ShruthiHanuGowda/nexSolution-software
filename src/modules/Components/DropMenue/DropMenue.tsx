@@ -7,7 +7,7 @@ import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 
-export const DropMenue = () => {
+export const DropMenue = (props) => {
   return (
     <ButtonBase onClick={(event) => event.stopPropagation()}>
       <PopupState variant='popover' popupId='demo-popup-menu'>
@@ -21,7 +21,7 @@ export const DropMenue = () => {
                 gap: 0.5,
               }}
             >
-              <MoreDotsSvg color='primary'  />
+              <MoreDotsSvg color='primary' />
             </ButtonBase>
             <Menu
               slotProps={{
@@ -35,14 +35,11 @@ export const DropMenue = () => {
               }}
               {...bindMenu(popupState)}
             >
-              <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => console.log('')}>
+              <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => props.edit()}>
                 <EditSvg />
                 <Subtitle3>Edit</Subtitle3>
               </MenuItem>
-              <MenuItem
-                sx={{ gap: 1, py: 1 }}
-                onClick={() => console.log('sd')}
-              >
+              <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => props.delete()}>
                 <DeleteSvg />
                 <Subtitle3>Delete</Subtitle3>
               </MenuItem>

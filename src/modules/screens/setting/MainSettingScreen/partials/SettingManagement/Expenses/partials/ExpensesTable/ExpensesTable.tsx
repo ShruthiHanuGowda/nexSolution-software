@@ -11,6 +11,7 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
+import { ROUTES } from '@flyksoft/routes/router';
 
 const TABLE_HEADERS = [
   'Date',
@@ -94,7 +95,7 @@ export const ExpensesTable = (props) => {
               <TableCell>{row.Price}&nbsp;</TableCell>
               <TableCell>{row.Total}</TableCell>
               <TableCell onClick={(event) => event.stopPropagation()}>
-                <DropMenue />
+                <DropMenue edit={() => navigate(ROUTES.SETTING_EDIT_EXPENSES.main.href)}  />
               </TableCell>
             </TableRow>
           ))}

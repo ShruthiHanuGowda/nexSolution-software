@@ -74,6 +74,9 @@ import { ToDoList } from '@flyksoft/modules/screens/setting/MainSettingScreen/pa
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo/AddToDo';
 import { Expenses } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/Expenses';
 import { AddExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/AddExpense/AddExpense';
+import { EditExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/EditExpense/EditExpense';
+import { FormTemplateHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateHome/FormTemplateHome';
+import { AddFormTemplate } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddFormTemplate/AddFormTemplate';
 import {
   AuthLayout,
   ForgotScreen,
@@ -597,6 +600,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_EDIT_BRANCHES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/branches/edit',
+      href: accessRoutes('/setting/branches/edit'),
+      title: 'Settings',
+    },
+  },
+
   SETTING_PHONE_NUMBERS: {
     main: {
       icon: <SettingHomeSvg />,
@@ -656,6 +668,33 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/expenses/add',
       href: accessRoutes('/setting/expenses/add'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_EDIT_EXPENSES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/expenses/edit',
+      href: accessRoutes('/setting/expenses/edit'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-template',
+      href: accessRoutes('/setting/form-template'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_ADD_FORM_TEMPLATE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-template/add',
+      href: accessRoutes('/setting/form-template/add'),
       title: 'Settings',
     },
   },
@@ -1028,6 +1067,10 @@ export const router = createBrowserRouter(
                   element: <AddBranch />,
                 },
                 {
+                  path: defineRoutes(ROUTES.SETTING_EDIT_BRANCHES.main.path),
+                  element: <AddBranch />,
+                },
+                {
                   path: defineRoutes(ROUTES.SETTING_PHONE_NUMBERS.main.path),
                   element: <PhoneNumbers />,
                 },
@@ -1056,6 +1099,20 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.SETTING_ADD_EXPENSES.main.path),
                   element: <AddExpense />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_EDIT_EXPENSES.main.path),
+                  element: <EditExpense />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_FORM_TEMPLATE.main.path),
+                  element: <FormTemplateHome />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_ADD_FORM_TEMPLATE.main.path
+                  ),
+                  element: <AddFormTemplate />,
                 },
               ],
             },

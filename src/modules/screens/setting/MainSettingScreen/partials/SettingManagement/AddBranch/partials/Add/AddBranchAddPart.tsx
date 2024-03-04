@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Grid } from '@flyksoft/design/components/importer';
 import {
   Body2,
@@ -12,8 +12,10 @@ import { useTheme } from '@mui/system';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import { ROUTES } from '@flyksoft/routes/router';
+import { ImageFile } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/imageFile';
 
 export const AddBranchAddPart = (props: any) => {
+  const hiddenFileInput = useRef(null);
   const [branchName, setBranchName] = useState('');
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
@@ -28,15 +30,17 @@ export const AddBranchAddPart = (props: any) => {
   const [productTaxRate, setProductTaxRate] = useState('');
   const [verEmail, setVerEmail] = useState('');
   const [verPhone, setVerPhone] = useState('');
-
+  const [images, setImages] = useState<File[]>([]);
+  const [imageURLs, setImageURLs] = useState<string[]>([]);
   const theme = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const isInEditMode = location.pathname.includes('/edit');
+  console.log('editmode: ', isInEditMode);
   const containerStyles = {
-    m: isInEditMode ? 0 : { sm: 2, md: 2, lg: 5 },
-    mr: isInEditMode ? 0 : { sm: 0, md: 0, lg: 15 },
-    ml: isInEditMode ? 0 : { xl: 5, lg: 5 },
+    m: { sm: 2, md: 2, lg: 5 },
+    mr: { sm: 0, md: 0, lg: 15 },
+    ml: { xl: 5, lg: 5 },
     p: 2,
     lg: isInEditMode ? 8 : null,
     sx: {
@@ -49,6 +53,29 @@ export const AddBranchAddPart = (props: any) => {
       },
     },
     direction: 'column',
+  };
+
+  useEffect(() => {
+    if (images.length < 1) return;
+    const newImageUrls: any[] = [];
+    images.forEach((image) => newImageUrls.push(URL.createObjectURL(image)));
+    setImageURLs(newImageUrls);
+  }, [images]);
+
+  function onImageChange(e: any) {
+    setImages([...images, ...e.target.files]);
+  }
+
+  const handleClick = (event) => {
+    hiddenFileInput.current.click();
+  };
+
+  const handlePictureDelete = (link: string) => {
+    let newImagesUrls: any[] = [];
+    newImagesUrls = imageURLs.filter((image) => {
+      return image !== link;
+    });
+    setImageURLs(newImagesUrls);
   };
 
   return (
@@ -64,7 +91,7 @@ export const AddBranchAddPart = (props: any) => {
             mb={4}
             mt={2}
           >
-            New Branch
+            {isInEditMode ? 'Edit Branch' : 'New Branch'}
           </Body2>
           <Grid item mb={2}>
             <Body2
@@ -380,8 +407,28 @@ export const AddBranchAddPart = (props: any) => {
                 mr: 1,
                 cursor: 'pointer',
               }}
+              onClick={handleClick}
             />
-            <Body2 sx={{ color: '#5546A0' }}>Upload image(s)</Body2>
+            <Body2
+              onClick={handleClick}
+              sx={{ color: '#5546A0', cursor: 'pointer' }}
+            >
+              Upload image(s)
+            </Body2>
+            <input
+              id='fileInput'
+              style={{
+                display: 'none',
+              }}
+              ref={hiddenFileInput}
+              type='file'
+              onChange={onImageChange}
+            />
+          </Grid>
+          <Grid container mt={2}>
+            {imageURLs.map((item) => (
+              <ImageFile item={item} handleDelete={handlePictureDelete} />
+            ))}
           </Grid>
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
             <Button variant='outlined'>Cancel</Button>

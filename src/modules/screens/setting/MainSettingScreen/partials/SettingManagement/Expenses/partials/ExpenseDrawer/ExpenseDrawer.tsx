@@ -83,7 +83,7 @@ export const ExpenseDrawer: FunctionComponent<TableFilterDrawerProps> = (
               <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
                 {inf.title}
               </Body2>
-              <Body2 fontSize={15} fontWeight={500} mt={1}>
+              <Body2 fontSize={15} fontWeight={500} mt={2}>
                 {inf.info}
               </Body2>
             </Grid>

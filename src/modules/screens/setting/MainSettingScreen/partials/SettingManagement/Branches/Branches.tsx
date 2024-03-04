@@ -143,7 +143,9 @@ export const Branches = () => {
                   variant='outlined'
                   size='small'
                   startIcon={<EditSvg />}
-                  onClick={() => props.setEditMode(true)}
+                  onClick={() =>
+                    navigate(ROUTES.SETTING_EDIT_BRANCHES.main.href)
+                  }
                 >
                   Edit
                 </Button>

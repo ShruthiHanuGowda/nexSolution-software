@@ -86,6 +86,7 @@ export const SettingHome = () => {
       ),
       title: 'Form Templates',
       sub: 'Create custom forms to gather important customer information',
+      onClick: () => navigate(ROUTES.SETTING_FORM_TEMPLATE.main.href),
     },
     {
       icon: <ModalSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
