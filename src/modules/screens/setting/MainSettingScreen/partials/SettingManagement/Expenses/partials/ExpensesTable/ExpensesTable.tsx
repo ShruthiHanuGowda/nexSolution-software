@@ -1,8 +1,4 @@
 import { useNavigate } from 'react-router-dom';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
-
 import {
   Body2,
   ButtonBase,
@@ -14,11 +10,6 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { MoreDotsSvg } from '@flyksoft/icons/svg';
-import { ROUTES } from '@flyksoft/routes/router';
-import { ImportSvg } from '@flyksoft/icons/svg/common/ImportSvg';
-import { ExportSvg } from '@flyksoft/icons/svg/common/ExportSvg';
-import { RefreshSvg } from '@flyksoft/icons/svg/common/RefreshSvg';
 import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
 
 const TABLE_HEADERS = [
@@ -86,7 +77,7 @@ export const ExpensesTable = (props) => {
         >
           {TABLE_ROWS.map((row, index) => (
             <TableRow
-              onClick={() => navigate(ROUTES.SETTING_PACKAGE_DETAILS.main.href)}
+              onClick={() => props.openDrawer()}
               sx={{
                 cursor: 'pointer',
                 '& td': {

@@ -1,9 +1,8 @@
+import { useState } from 'react';
 import { Grid, Box } from '@flyksoft/design/components/importer';
 import { useNavigate } from 'react-router-dom';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { SearchSvg } from '@flyksoft/icons/svg';
-import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
-import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
 import { ROUTES } from '@flyksoft/routes/router';
 import { ExpensesTable } from './partials/ExpensesTable/ExpensesTable';
 import { UploadSvg } from '@flyksoft/icons/svg/common/UploadSvg';
@@ -11,12 +10,15 @@ import { FlashDiskSvg } from '@flyksoft/icons/svg/common/FlashDiskSvg';
 import { AddBottomButton } from '@flyksoft/modules/Components/AddBottomButton/AddBottomButton';
 import { useMediaQuery, useTheme } from '@mui/material';
 import { Pagination } from '@flyksoft/design/components/importer';
+import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
+import { ExpenseDrawer } from './partials/ExpenseDrawer/ExpenseDrawer';
+
 export const Expenses = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
-
+  const [openDrawer, setOpenDrawer] = useState(false);
   return (
     <>
       <Grid
@@ -38,7 +40,7 @@ export const Expenses = () => {
       >
         {matches && (
           <Grid item xl={2.5} lg={3} md={3}>
-            <PackageSetupSideBar />
+            <BusinessSetupSideBar />
           </Grid>
         )}
         <Grid
@@ -110,7 +112,7 @@ export const Expenses = () => {
               </Box>
             </Box>
           </Box>
-          <ExpensesTable />
+          <ExpensesTable openDrawer={() => setOpenDrawer(true)} />
           <Grid
             item
             sx={{
@@ -140,6 +142,7 @@ export const Expenses = () => {
           </Grid>
         </Grid>
       </Grid>
+      <ExpenseDrawer open={openDrawer} onClose={() => setOpenDrawer(false)} />
     </>
   );
 };
