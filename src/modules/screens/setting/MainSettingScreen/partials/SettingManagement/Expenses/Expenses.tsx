@@ -47,7 +47,7 @@ export const Expenses = () => {
           sx={{ position: 'relative' }}
           item
           xl={9.5}
-          lg={8.5}
+          lg={9}
           md={9}
           sm={12}
           xs={12}
