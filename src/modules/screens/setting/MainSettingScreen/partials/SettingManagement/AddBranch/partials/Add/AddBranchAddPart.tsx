@@ -36,7 +36,7 @@ export const AddBranchAddPart = (props: any) => {
   const containerStyles = {
     m: isInEditMode ? 0 : { sm: 2, md: 2, lg: 5 },
     mr: isInEditMode ? 0 : { sm: 0, md: 0, lg: 15 },
-    ml: isInEditMode ? 0 : { xl: 5, lg: 0 },
+    ml: isInEditMode ? 0 : { xl: 5, lg: 5 },
     p: 2,
     lg: isInEditMode ? 8 : null,
     sx: {
