@@ -139,6 +139,7 @@ export const SettingHome = () => {
               flexDirection: 'column',
               minWidth: '350px',
               minHeight: '250px',
+              cursor: 'pointer',
             }}
             p={2}
             mt={2}

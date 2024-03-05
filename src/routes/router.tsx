@@ -77,6 +77,8 @@ import { AddExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/
 import { EditExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/EditExpense/EditExpense';
 import { FormTemplateHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateHome/FormTemplateHome';
 import { AddFormTemplate } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddFormTemplate/AddFormTemplate';
+import { FormTemplateScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/FormTemplateScreen';
+import { FormTemplateDetail } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateDetail/FormTemplateDetail';
 import {
   AuthLayout,
   ForgotScreen,
@@ -699,6 +701,24 @@ export const ROUTES = {
     },
   },
 
+  SETTING_FORM_TEMPLATE_SCREEN: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/',
+      href: accessRoutes('/setting/form-templates/:name/'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE_DETAIL: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/detail',
+      href: accessRoutes('/setting/form-templates/:name/detail'),
+      title: 'Settings',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1113,6 +1133,20 @@ export const router = createBrowserRouter(
                     ROUTES.SETTING_ADD_FORM_TEMPLATE.main.path
                   ),
                   element: <AddFormTemplate />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_FORM_TEMPLATE_SCREEN.main.path
+                  ),
+                  element: <FormTemplateScreen />,
+                  children: [
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_DETAIL.main.path
+                      ),
+                      element: <FormTemplateDetail />,
+                    },
+                  ],
                 },
               ],
             },

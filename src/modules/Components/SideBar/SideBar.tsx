@@ -2,13 +2,12 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 
-export const SideBar = ({ children }) => {
+export const SideBar = ({ children, lean = false }) => {
   const location = useLocation();
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
   const navigate = useNavigate();
-
   return (
     <Grid
       container
@@ -20,7 +19,7 @@ export const SideBar = ({ children }) => {
         overFlow: 'hidden',
       }}
       mt={0}
-      p={1}
+      p={lean ? 0 : 1}
       direction='column'
     >
       {children}
