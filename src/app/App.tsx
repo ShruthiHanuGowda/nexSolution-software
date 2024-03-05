@@ -1,25 +1,33 @@
+import { QueryClient, QueryClientProvider } from 'react-query';
+import { Provider } from 'react-redux';
 import { RouterProvider } from 'react-router-dom';
+import { Provider as JotaiProvider } from 'jotai';
 import { RecoilRoot } from 'recoil';
 
 import { ThemeProvider } from '@flyksoft/design/theme';
 import { router } from '@flyksoft/routes';
 
-import { Provider } from 'react-redux';
 import store from '../store/store';
 
-import '@flyksoft/static/index.css';
-import Wrapper from './Wrapper';
+import Authentication from './Authentication';
 
+import '@flyksoft/static/index.css';
+
+const queryClient = new QueryClient();
 export const App = () => {
   return (
-    <RecoilRoot>
-      <Provider store={store}>
-          <Wrapper>
-            <ThemeProvider>
-              <RouterProvider router={router} />
-            </ThemeProvider>
-          </Wrapper>
-      </Provider>
-    </RecoilRoot>
+    <QueryClientProvider client={queryClient}>
+      <JotaiProvider>
+        <RecoilRoot>
+          <Provider store={store}>
+            <Authentication>
+              <ThemeProvider>
+                <RouterProvider router={router} />
+              </ThemeProvider>
+            </Authentication>
+          </Provider>
+        </RecoilRoot>
+      </JotaiProvider>
+    </QueryClientProvider>
   );
 };
