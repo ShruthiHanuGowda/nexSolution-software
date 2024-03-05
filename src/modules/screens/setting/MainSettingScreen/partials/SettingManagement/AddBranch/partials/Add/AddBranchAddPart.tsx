@@ -1,18 +1,17 @@
-import { useState, useEffect, useRef } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
 import {
   Body2,
-  InputText,
-  Select,
-  MenuItem,
-  Button,
   Box,
+  Button,
+  InputText,
+  MenuItem,
+  Select,
 } from '@flyksoft/design/components';
-import { useTheme } from '@mui/system';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Grid } from '@flyksoft/design/components/importer';
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
-import { ROUTES } from '@flyksoft/routes/router';
-import { ImageFile } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/imageFile';
+import { ImageFile } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/ImageFile';
+import { useTheme } from '@mui/system';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 export const AddBranchAddPart = (props: any) => {
   const hiddenFileInput = useRef(null);
