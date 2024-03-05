@@ -80,6 +80,7 @@ import { AddFormTemplate } from '@flyksoft/modules/screens/setting/MainSettingSc
 import { FormTemplateScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/FormTemplateScreen';
 import { FormTemplateDetail } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateDetail/FormTemplateDetail';
 import { FormTemplateFormField } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/FormTemplateFormField';
+import { FormTemplateAdvance } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateAdvance/FormTemplateAdvance';
 import {
   AuthLayout,
   ForgotScreen,
@@ -719,12 +720,21 @@ export const ROUTES = {
       title: 'Settings',
     },
   },
-  
+
   SETTING_FORM_TEMPLATE_FORM_FIELD: {
     main: {
       icon: <SettingHomeSvg />,
       path: '/setting/form-templates/:name/form-fields',
       href: accessRoutes('/setting/form-templates/:name/form-fields'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE_ADVANCE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/advance',
+      href: accessRoutes('/setting/form-templates/:name/advance'),
       title: 'Settings',
     },
   },
@@ -1161,6 +1171,12 @@ export const router = createBrowserRouter(
                         ROUTES.SETTING_FORM_TEMPLATE_FORM_FIELD.main.path
                       ),
                       element: <FormTemplateFormField />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_ADVANCE.main.path
+                      ),
+                      element: <FormTemplateAdvance />,
                     },
                   ],
                 },
