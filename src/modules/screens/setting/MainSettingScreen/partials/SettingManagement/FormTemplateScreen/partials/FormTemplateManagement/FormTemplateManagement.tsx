@@ -17,7 +17,12 @@ import { Link, useParams } from 'react-router-dom';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import Menu from '@mui/material/Menu';
 
-const SideTabs = ['Detail', 'FormFields', 'Preview', 'Advanced'];
+const SideTabs = [
+  { title: 'Detail', route: 'Detail' },
+  { title: 'Form Fields', route: 'form-fields' },
+  { title: 'Preview', route: 'preview' },
+  { title: 'Advanced', route: 'advance' },
+];
 const MenuItems = [
   {
     svg: (
@@ -145,18 +150,18 @@ export const FormTemplateManagement = (props: any) => {
         <Grid lg={2} container direction='column'>
           {SideTabs.map((tab) => (
             <Grid item mb={5}>
-              <Link to={tab.toLocaleLowerCase()}>
+              <Link to={tab.route.toLocaleLowerCase()}>
                 <Typography
                   style={{
-                    color: isActive(tab.toLocaleLowerCase())
+                    color: isActive(tab.route.toLocaleLowerCase())
                       ? '#101010'
                       : '#808080',
-                    fontWeight: isActive(tab.toLocaleLowerCase())
+                    fontWeight: isActive(tab.route.toLocaleLowerCase())
                       ? 'bold'
                       : 'normal',
                   }}
                 >
-                  {tab}
+                  {tab.title}
                 </Typography>
               </Link>
             </Grid>

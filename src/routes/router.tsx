@@ -79,6 +79,7 @@ import { FormTemplateHome } from '@flyksoft/modules/screens/setting/MainSettingS
 import { AddFormTemplate } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddFormTemplate/AddFormTemplate';
 import { FormTemplateScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/FormTemplateScreen';
 import { FormTemplateDetail } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateDetail/FormTemplateDetail';
+import { FormTemplateFormField } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/FormTemplateFormField';
 import {
   AuthLayout,
   ForgotScreen,
@@ -718,6 +719,15 @@ export const ROUTES = {
       title: 'Settings',
     },
   },
+  
+  SETTING_FORM_TEMPLATE_FORM_FIELD: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/form-fields',
+      href: accessRoutes('/setting/form-templates/:name/form-fields'),
+      title: 'Settings',
+    },
+  },
 
   AUTH: {
     main: {
@@ -1145,6 +1155,12 @@ export const router = createBrowserRouter(
                         ROUTES.SETTING_FORM_TEMPLATE_DETAIL.main.path
                       ),
                       element: <FormTemplateDetail />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_FORM_FIELD.main.path
+                      ),
+                      element: <FormTemplateFormField />,
                     },
                   ],
                 },
