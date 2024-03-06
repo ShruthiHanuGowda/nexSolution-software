@@ -1,19 +1,19 @@
-import { useState, useEffect, useRef } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
 import {
   Body2,
-  InputText,
-  Select,
-  MenuItem,
   Box,
+  InputText,
+  MenuItem,
+  Select,
 } from '@flyksoft/design/components';
-import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
-import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
-import { ImageFile } from './partials/imageFile';
+import { FormControlLabel, Grid, Switch } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import { ROUTES } from '@flyksoft/routes/router';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { ImageFile } from './partials/ImageFile';
+
 
 export const AddProduct = () => {
   const [brand, setBrand] = useState<string>('');

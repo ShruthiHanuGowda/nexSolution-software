@@ -1,2 +1,2 @@
-export * from './ProductListOverView';
+export * from './ProductListOverview';
 export * from './ProductListTableAndFilter';

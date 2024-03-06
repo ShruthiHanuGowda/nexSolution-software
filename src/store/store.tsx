@@ -1,21 +1,21 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { servicesApi } from 'apis/Service/serviceApi';
-import { loginApi } from 'apis/Login/LoginApi';
-import { employeesApi } from 'apis/Employee/EmployeeApi';
-import loginReducer from 'reducers/loginReducer';
 import { setupListeners } from '@reduxjs/toolkit/query';
+import { employeesApi } from 'apis/Employee/EmployeeApi';
+// import { loginApi } from 'apis/Login/LoginApi';
+import { servicesApi } from 'apis/Service/serviceApi';
+import loginReducer from 'reducers/loginReducer';
 
 const store = configureStore({
   reducer: {
     [servicesApi.reducerPath]: servicesApi.reducer,
-    [loginApi.reducerPath]: loginApi.reducer,
+    // [loginApi.reducerPath]: loginApi.reducer,
     [employeesApi.reducerPath]: employeesApi.reducer,
     login: loginReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(
       servicesApi.middleware,
-      loginApi.middleware,
+      // loginApi.middleware,
       employeesApi.middleware
     ),
 });

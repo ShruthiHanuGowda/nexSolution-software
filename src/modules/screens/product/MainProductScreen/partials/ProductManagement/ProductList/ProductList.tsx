@@ -1,6 +1,6 @@
 import { Box } from '@flyksoft/design';
-import { ProductListTableAndFilter } from './partials/ProductListTableAndFilter/ProductListTableAndFilter';
 import { ProductListOverview } from './partials/ProductListOverview/ProductListOverview';
+import { ProductListTableAndFilter } from './partials/ProductListTableAndFilter/ProductListTableAndFilter';
 
 export const ProductList = () => {
   return (

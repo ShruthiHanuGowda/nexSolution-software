@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
+import { useLoginMutation } from 'apis';
+import { atom, useAtom } from 'jotai';
 
 import {
   Body2,
@@ -13,31 +15,32 @@ import {
   InputText,
 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes/router';
-import { useLoginMutation } from 'apis/Login/LoginApi';
-import { useDispatch } from 'react-redux';
-import { setUser } from 'reducers/loginReducer';
-import { useNavigate } from 'react-router-dom';
+
+const usernameAtom = atom<string>('');
+const passwordAtom = atom<string>('');
 
 export const LoginForm = () => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
-  const [username, setUserName] = useState<string>('');
-  const [password, setPassword] = useState<string>('');
-  const [loginHandler] = useLoginMutation();
-  const dispatch = useDispatch();
+  const [username, setUsername] = useAtom(usernameAtom);
+  const [password, setPassword] = useAtom(passwordAtom);
+
   const navigate = useNavigate();
-  const loginHandlerSubmit = async () => {
-    const max = 1000000;
-    const randomInteger = Math.floor(Math.random() * max);
-    let loginData = {
-      username: username,
-      password: password,
-      device: randomInteger,
-    };
-    let loginResult = await loginHandler(loginData).unwrap();
-    if (loginResult?.accessToken) {
-      dispatch(setUser(loginResult));
-      navigate('/en');
-    }
+
+  const loginMutation = useLoginMutation();
+
+  const loginHandlerSubmit = () => {
+    loginMutation.mutate(
+      {
+        username,
+        password,
+        device: Math.floor(Math.random() * 1000000).toString(),
+      },
+      {
+        onSuccess: () => {
+          navigate('/en');
+        },
+      }
+    );
   };
   return (
     <Box
@@ -61,7 +64,7 @@ export const LoginForm = () => {
       </H2>
       <InputText
         value={username}
-        onChange={(e) => setUserName(e.target.value)}
+        onChange={(e) => setUsername(e.target.value)}
         label='username'
       />
       <InputText
