@@ -8,14 +8,14 @@ interface WrapperProps {
 
 const Authentication: React.FC<WrapperProps> = ({ children }) => {
   const loginResponse = useAtomValue(loginResponseAtom);
-  useEffect(() => {
-    if (
-      !loginResponse?.accessToken &&
-      window.location.pathname != '/.website_85dc0ab0/en/auth/login'
-    ) {
-      window.location.href = 'en/auth/login';
-    }
-  }, [loginResponse]);
+  // useEffect(() => {
+  //   if (
+  //     !loginResponse?.accessToken &&
+  //     window.location.pathname != '/.website_85dc0ab0/en/auth/login'
+  //   ) {
+  //     window.location.href = 'en/auth/login';
+  //   }
+  // }, [loginResponse]);
 
   return <>{children}</>;
 };
