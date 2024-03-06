@@ -81,6 +81,10 @@ import { FormTemplateScreen } from '@flyksoft/modules/screens/setting/MainSettin
 import { FormTemplateDetail } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateDetail/FormTemplateDetail';
 import { FormTemplateFormField } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/FormTemplateFormField';
 import { FormTemplateAdvance } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateAdvance/FormTemplateAdvance';
+import { FormNameChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormNameChange/FormNameChange';
+import { FormEmailChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormEmailChange/FormEmailChange';
+import { FormPhoneNumberChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormPhoneNumberChange/FormPhoneNumberChange';
+import { FormAnswerChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormAnswerChange/FormAnswerChange';
 import {
   AuthLayout,
   ForgotScreen,
@@ -739,6 +743,42 @@ export const ROUTES = {
     },
   },
 
+  SETTING_FORM_TEMPLATE_NAME_FORM_CHANGE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/name-form',
+      href: accessRoutes('/setting/form-templates/:name/name-form'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE_EMAIL_FORM_CHANGE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/email-form',
+      href: accessRoutes('/setting/form-templates/:name/email-form'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE_PHONE_NUMBER_FORM_CHANGE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/phonenumber-form',
+      href: accessRoutes('/setting/form-templates/:name/phonenumber-form'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE_ANSWER_FORM_CHANGE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/answer-form',
+      href: accessRoutes('/setting/form-templates/:name/answer-form'),
+      title: 'Settings',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1177,6 +1217,32 @@ export const router = createBrowserRouter(
                         ROUTES.SETTING_FORM_TEMPLATE_ADVANCE.main.path
                       ),
                       element: <FormTemplateAdvance />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_NAME_FORM_CHANGE.main.path
+                      ),
+                      element: <FormNameChange />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_EMAIL_FORM_CHANGE.main.path
+                      ),
+                      element: <FormEmailChange />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_PHONE_NUMBER_FORM_CHANGE
+                          .main.path
+                      ),
+                      element: <FormPhoneNumberChange />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_ANSWER_FORM_CHANGE.main
+                          .path
+                      ),
+                      element: <FormAnswerChange />,
                     },
                   ],
                 },
