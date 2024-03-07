@@ -3,11 +3,15 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { useTheme } from '@mui/system';
 import { Body2, Box, Button, FormControlLabel, Switch } from '@flyksoft/design';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { addItem } from 'reducers/index';
+import { useDispatch } from 'react-redux';
 
-export const FormAnswerChange = () => {
+export const FormAnswerChange = (props) => {
   const [email, setEmail] = useState('');
   const [emailAdd, setEmailAdd] = useState('');
   const theme = useTheme();
+  const dispatch = useDispatch();
+
   return (
     <>
       <Grid container direction=' column' lg={10}>
@@ -34,7 +38,12 @@ export const FormAnswerChange = () => {
         >
           <Grid item my={2}>
             <Body2 fontSize={16} fontWeight={600}>
-              Short Answer
+              {props.type} Answer
+            </Body2>
+          </Grid>
+          <Grid item my={2}>
+            <Body2 sx={{ color: "#808080" }} fontWeight={500} fontSize={14}>
+              Displays a single line textbox for up to 250 characters.
             </Body2>
           </Grid>
           <Grid item my={2}>
@@ -87,10 +96,11 @@ export const FormAnswerChange = () => {
           </Grid>
           <Grid item>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-              <Button variant='outlined'>Cancel</Button>
+              <Button variant='outlined' onClick={() => { props.onChange() }}>Cancel</Button>
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
+                onClick={() => { { dispatch(addItem(props.type)); props.onChange() } }}
               >
                 Save
               </Button>
