@@ -40,7 +40,7 @@ export interface Service {
   loyaltyPoint: number;
   processingTime: Time;
   bufferTime: Time;
-  image: string;
+  image: null;
 }
 export const serviceStateAtom = atom<Service>({
   code: '',
@@ -62,7 +62,7 @@ export const serviceStateAtom = atom<Service>({
     start: 0,
     end: 0,
   },
-  image: 'sd',
+  image: null,
 });
 
 export const AddService = () => {

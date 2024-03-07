@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Collapse from '@material-ui/core/Collapse';
+import Collapse from '@mui/material/Collapse';
 
 import { Box } from '@flyksoft/design';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';

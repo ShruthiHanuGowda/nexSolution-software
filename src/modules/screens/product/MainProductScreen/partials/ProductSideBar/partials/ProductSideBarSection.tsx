@@ -1,14 +1,16 @@
-import React, { useState, ReactNode } from 'react';
+import React, { ReactNode, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Grid } from '@flyksoft/design/components/importer';
-import Collapse from '@material-ui/core/Collapse';
+import Collapse from '@mui/material/Collapse';
+
 import { Button } from '@flyksoft/design';
-import { AddSvg } from '@flyksoft/icons/svg';
-import { ProductSideBarSectionSub } from './ProductSideBarSectionSub';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+import { Grid } from '@flyksoft/design/components/importer';
 import { Box } from '@flyksoft/design/components/importer';
+import { AddSvg } from '@flyksoft/icons/svg';
+import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { ROUTES } from '@flyksoft/routes/router';
+
+import { ProductSideBarSectionSub } from './ProductSideBarSectionSub';
 
 interface SubSection {
   name: string;
