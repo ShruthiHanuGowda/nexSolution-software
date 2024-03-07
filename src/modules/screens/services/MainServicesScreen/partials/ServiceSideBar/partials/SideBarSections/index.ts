@@ -1,2 +1,1 @@
-export * from './SideBarSections';
-export * from './SideBarMenuItem'
+export * from './SideBarMenuItem';

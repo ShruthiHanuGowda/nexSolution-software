@@ -1,67 +1,64 @@
-import { useEffect, useState } from 'react';
-import { SideBarSections } from './partials/SideBarSections/SideBarSections';
-import { ArrowUp, AddProduct } from '@flyksoft/icons';
-import { useGetServicesQuery } from 'apis/Service/serviceApi';
+import { useNavigate } from 'react-router-dom';
+import { useGetServicesQuery } from 'apis/Service/serviceApis';
 
-// const sideBarArray = [
-//   {
-//     Icon: <ArrowUp />,
-//     name: 'Service',
-//     link: 'add-service',
-//     buttonText: 'Add Service',
-//     subSection: [
-//       {
-//         name: 'HAIRCUTS',
-//         Icon: <AddProduct />,
-//         link: 'category/haircut/details',
-//       },
-//       {
-//         name: 'NAILS',
-//         Icon: <AddProduct />,
-//         link: 'category/nails/details',
-//         subs: [
-//           {
-//             name: 'Manicure',
-//             Icon: <ArrowUp />,
-//           },
-//           {
-//             name: 'Pedicure',
-//             Icon: <ArrowUp />,
-//           },
-//         ],
-//       },
-//     ],
-//   },
-// ];
+import { Button, InputText } from '@flyksoft/design';
+import { Grid } from '@flyksoft/design/components/importer';
+import { AddSvg, SearchSvg } from '@flyksoft/icons/svg';
+
+import { SideBarSectionSub } from './partials';
+
 const SideBarSectionsArray = () => {
-  const result = useGetServicesQuery();
-  const [array, setArray] = useState([]);
-  useEffect(() => {
-    let mynextArray = result?.data?.results || [];
-    mynextArray = mynextArray.map((el) => {
-      return {
-        ...el,
-        link: `category/${el.name}/details`,
-        Icon: <AddProduct />,
-        subs: el?.services?.map((sub) => ({ ...sub, Icon: <ArrowUp /> })),
-      };
-    });
-    setArray([
-      {
-        Icon: <ArrowUp />,
-        name: 'Service',
-        link: 'add-service',
-        buttonText: 'Add Service',
-        subSection: mynextArray,
-      },
-    ]);
-  }, [result?.data?.results]);
+  const { data } = useGetServicesQuery();
+  console.log('data', data);
+  const navigate = useNavigate();
+
   return (
-    <>
-      {array?.map((sbEl, index) => (
-        <SideBarSections key={index} sbEl={sbEl}></SideBarSections>
+    <Grid item>
+      <Grid container alignItems='center' justifyContent='center'>
+        <Button
+          sx={{
+            borderRadius: (theme) => theme.spacing(1.5),
+            p: 1,
+            py: 1.2,
+            mt: 0,
+            mb: 3,
+            fontSize: '18px !important',
+          }}
+          variant='contained'
+          size='small'
+          fullWidth
+          startIcon={<AddSvg />}
+          onClick={() => navigate('add-service')}
+        >
+          Add Service
+        </Button>
+        <InputText
+          size='tiny'
+          sx={{
+            width: '100%',
+            '& .MuiInputBase-root': {
+              borderRadius: (theme) => theme.spacing(1.9),
+              backgroundColor: (theme) => theme.palette.background.paper,
+              boxShadow: (theme) => theme.shadows[11],
+              '& input ': {
+                padding: '8px 16px',
+              },
+            },
+            marginBottom: '24px',
+          }}
+          placeholder='Search by Category'
+          InputProps={{
+            endAdornment: <SearchSvg />,
+          }}
+        />
+      </Grid>
+      {data?.results?.map((category) => (
+        <SideBarSectionSub
+          key={category.name}
+          category={category}
+        ></SideBarSectionSub>
       ))}
-    </>
+    </Grid>
   );
 };
 

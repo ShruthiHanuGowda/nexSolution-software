@@ -1,37 +1,37 @@
 import { useState } from 'react';
-import SideBarMenuItem from '../SideBarSections/SideBarMenuItem';
-import {
-  ListItemText,
-  ListItemIcon,
-} from '@flyksoft/design/components/importer';
-import { ArrowUp, ArrowDown } from '@flyksoft/icons';
-import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import { Link, useNavigate } from 'react-router-dom';
 import Collapse from '@material-ui/core/Collapse';
-import { Link } from 'react-router-dom';
-import { useNavigate } from 'react-router-dom';
 
-export const SideBarSectionSub = ({ subSEC }) => {
-  const [childOpen, setChildOpen] = useState<boolean>(false);
-  function handleChildClick() {
-    setChildOpen(!childOpen);
+import { Box } from '@flyksoft/design';
+import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import {
+  ListItemIcon,
+  ListItemText,
+} from '@flyksoft/design/components/importer';
+import { AddProduct, ArrowDown, ArrowUp } from '@flyksoft/icons';
+
+export const SideBarSectionSub = ({ category }) => {
+  const [open, setOpen] = useState<boolean>(false);
+
+  function handleClick() {
+    setOpen(!open);
   }
   const navigate = useNavigate();
 
-  const MenuItemChildChildren = subSEC?.subs?.length ? (
-    <Collapse in={childOpen} timeout='auto' unmountOnExit>
-      {subSEC.subs.map((sub) => (
-        <Link to={`categories/${sub.name}/details`}>
-          <Typography fontSize={14} sx={{ ml: 9, mt: 1 , color : "black"}}>
-            {sub.name}
-          </Typography>
-        </Link>
-      ))}
-    </Collapse>
-  ) : null;
   return (
     <>
-      <SideBarMenuItem onClick={handleChildClick}>
-        {!!subSEC.Icon && <ListItemIcon>{subSEC.Icon}</ListItemIcon>}
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          p: 1,
+        }}
+        onClick={handleClick}
+      >
+        <ListItemIcon>
+          <AddProduct />
+        </ListItemIcon>
         <ListItemText
           sx={{
             alignItems: 'center',
@@ -40,14 +40,26 @@ export const SideBarSectionSub = ({ subSEC }) => {
               fontWeight: 900,
             },
           }}
-          onClick={() => navigate(subSEC.link)}
-          primary={subSEC.name}
-          inset={!subSEC.Icon}
+          onClick={() => navigate(category.link)}
+          primary={category.name}
         />
-        {subSEC?.subs?.length && !childOpen && <ArrowDown />}
-        {subSEC?.subs?.length && childOpen && <ArrowUp />}
-      </SideBarMenuItem>
-      {MenuItemChildChildren}
+        {category?.services?.length > 0 ? (
+          open ? (
+            <ArrowUp />
+          ) : (
+            <ArrowDown />
+          )
+        ) : null}
+      </Box>
+      <Collapse in={open} timeout='auto' unmountOnExit>
+        {category?.services?.map((service: { name: string; is: string }) => (
+          <Link to={`categories/${service.name}/details`}>
+            <Typography fontSize={14} sx={{ ml: 9, mt: 1, color: 'black' }}>
+              {service.name}
+            </Typography>
+          </Link>
+        ))}
+      </Collapse>
     </>
   );
 };
