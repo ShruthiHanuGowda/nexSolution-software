@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
 
@@ -149,12 +150,13 @@ export const useGetServicesQuery = () => {
 export const useCreateServiceMutation = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
-
+  const navigate = useNavigate();
   return useMutation(
     (newService) => createService(newService, loginResponse?.accessToken),
     {
       onSuccess: () => {
         queryClient.refetchQueries('services');
+        navigate('../');
       },
     }
   );
