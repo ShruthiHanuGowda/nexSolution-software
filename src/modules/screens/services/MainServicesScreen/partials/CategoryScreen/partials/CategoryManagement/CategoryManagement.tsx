@@ -1,8 +1,10 @@
 import { useLocation } from 'react-router';
 import { Link, useParams } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
-import { useDeleteServiceMutation } from 'apis/Category/categoryApi';
-import { useGetServicesQuery } from 'apis/Service/serviceApis';
+import {
+  useDeleteServiceMutation,
+  useGetCategoryDetailsQuery,
+} from 'apis/Category/categoryApi';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
@@ -62,13 +64,12 @@ const MenuItems = [
 export const CategoryManagement = (props: any) => {
   const { id } = useParams();
   const location = useLocation();
-  const { data } = useGetServicesQuery();
   const deleteCategoryMutation = useDeleteServiceMutation();
+  const { data: categoryDetail } = useGetCategoryDetailsQuery(id);
 
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
-  const catTitle = data?.results?.find((cat) => cat.id === id).name || '';
 
   const handleDelete = () => {
     deleteCategoryMutation.mutate(id);
@@ -76,7 +77,7 @@ export const CategoryManagement = (props: any) => {
   return (
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
-        <Body2>{catTitle}</Body2>
+        <Body2>{categoryDetail?.name}</Body2>
         <ButtonBase onClick={(event) => event.stopPropagation()}>
           <PopupState variant='popover' popupId='demo-popup-menu'>
             {(popupState) => (

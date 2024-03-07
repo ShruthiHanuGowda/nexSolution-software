@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTheme } from '@mui/system';
-import { useGetServicesQuery } from 'apis/Service/serviceApis';
+import { useGetCategoryDetailsQuery } from 'apis/Category/categoryApi';
 
 import {
   Body1,
@@ -15,9 +15,7 @@ export const Category = () => {
 
   const { id } = useParams();
 
-  const { data } = useGetServicesQuery();
-
-  const catTitle = data?.results?.find((cat) => cat.id === id).name || '';
+  const { data: categoryDetail } = useGetCategoryDetailsQuery(id);
 
   const navigate = useNavigate();
 
@@ -73,7 +71,21 @@ export const Category = () => {
           Category Name
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
-          {catTitle}
+          {categoryDetail?.name}
+        </Body2>
+      </Grid>
+      <Grid item mt={2.5}>
+        <Body1
+          sx={{
+            color: (theme) => theme.palette.grey[600],
+          }}
+          fontSize={16}
+          mb={0.5}
+        >
+          Category Type
+        </Body1>
+        <Body2 fontSize={15} fontWeight={500}>
+          {categoryDetail?.type}
         </Body2>
       </Grid>
     </Grid>

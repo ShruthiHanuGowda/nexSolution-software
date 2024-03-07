@@ -1,5 +1,6 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useTheme } from '@mui/system';
+import { useGetServiceDetailsQuery } from 'apis/Service/serviceApis';
 
 import {
   Body1,
@@ -11,15 +12,19 @@ import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 
 export const ServiceDetails = () => {
   const theme = useTheme();
+
   const navigate = useNavigate();
+  const { id } = useParams();
+  const { data: serviceDetail } = useGetServiceDetailsQuery(id);
+
   const categoryData = [
-    { title: 'Service ID', description: '1234' },
-    { title: 'Service Name', description: 'Facial Treatment' },
-    { title: 'Category Name', description: 'Skin Care' },
-    { title: 'Duration', description: '30 min' },
-    { title: 'Price', description: 'AED 35.00' },
-    { title: 'Vat', description: '5 %' },
-    { title: 'Points Need', description: '15' },
+    { title: 'Service Code', description: serviceDetail?.code },
+    { title: 'Service Name', description: serviceDetail?.name },
+    { title: 'Category Name', description: serviceDetail?.category.name },
+    { title: 'Duration', description: serviceDetail?.duration },
+    { title: 'Price', description: serviceDetail?.price },
+    { title: 'Vat', description: serviceDetail?.vat?.amount },
+    { title: 'Loyalty Point', description: serviceDetail?.loyaltyPoint },
   ];
   return (
     <Grid

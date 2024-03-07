@@ -10,6 +10,10 @@ export interface Category {
   name: string;
   type: string;
 }
+interface CategoryResponse extends Category {
+  directLink: 'string';
+  enableOnlineBooking: true;
+}
 const createCategory = async (
   { name, type }: { name: string; type: string },
   token: string
@@ -83,6 +87,22 @@ const deleteCategory = async (id: string, token: string) => {
   }
   return response.json();
 };
+
+const fetchCategoryDetails = async (
+  id: string,
+  token: string
+): Promise<CategoryResponse> => {
+  const response = await fetch(`${BASE_URL}/category/${id}/details`, {
+    headers: {
+      token: token,
+      branchId: '1',
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json() as Promise<CategoryResponse>;
+};
 export const useCreateCategoryMutation = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
@@ -134,4 +154,15 @@ export const useDeleteServiceMutation = () => {
       navigate('/en/services');
     },
   });
+};
+
+export const useGetCategoryDetailsQuery = (serviceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery<CategoryResponse>(
+    ['categoryDetails', serviceId],
+    () => fetchCategoryDetails(serviceId, loginResponse?.accessToken),
+    {
+      enabled: !!serviceId,
+    }
+  );
 };

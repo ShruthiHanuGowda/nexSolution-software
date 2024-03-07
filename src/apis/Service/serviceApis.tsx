@@ -3,7 +3,27 @@ import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
-import { Service } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService';
+import {
+  Service,
+  Time,
+} from '@flyksoft/modules/screens/services/MainServicesScreen/AddService';
+
+export interface ServiceResponse {
+  code: string;
+  name: string;
+  description: string;
+  category: { name: string; id: string };
+  duration: number;
+  price: number;
+  branches: { name: string; id: string }[];
+  vat: { amount: number; id: string };
+  loyaltyPoint: number;
+  processingTime: Time;
+  bufferTime: Time;
+  image: null;
+  directLinkSlug: string;
+  currencyType: string;
+}
 
 const fetchServices = async (token: string) => {
   const response = await fetch(`${BASE_URL}/services`, {
@@ -19,7 +39,7 @@ const fetchServices = async (token: string) => {
 };
 
 const createService = async (newService: Service, token: string) => {
-  const response = await fetch('https://newadmin.flyksoft.com/service', {
+  const response = await fetch(`${BASE_URL}/service`, {
     method: 'POST',
     headers: {
       token: token,
@@ -35,7 +55,7 @@ const createService = async (newService: Service, token: string) => {
 };
 
 const updateService = async ({ id, updatedService }, token) => {
-  const response = await fetch(`https://newadmin.flyksoft.com/service/${id}`, {
+  const response = await fetch(`${BASE_URL}/service/${id}`, {
     method: 'PUT',
     headers: {
       token: token,
@@ -51,7 +71,7 @@ const updateService = async ({ id, updatedService }, token) => {
 };
 
 const deleteService = async (id, token) => {
-  const response = await fetch(`https://newadmin.flyksoft.com/service/${id}`, {
+  const response = await fetch(`${BASE_URL}/service/${id}`, {
     method: 'DELETE',
     headers: {
       token: token,
@@ -64,32 +84,29 @@ const deleteService = async (id, token) => {
   return response.json();
 };
 
-const fetchServiceDetails = async (serviceId, token) => {
-  const response = await fetch(
-    `https://newadmin.flyksoft.com/service/${serviceId}/details`,
-    {
-      headers: {
-        token: token,
-        branchId: '1',
-      },
-    }
-  );
+const fetchServiceDetails = async (
+  serviceId: string,
+  token: string
+): Promise<ServiceResponse> => {
+  const response = await fetch(`${BASE_URL}/service/${serviceId}/details`, {
+    headers: {
+      token: token,
+      branchId: '1',
+    },
+  });
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<ServiceResponse>;
 };
 
 const fetchServiceEmployees = async (serviceId, token) => {
-  const response = await fetch(
-    `https://newadmin.flyksoft.com/service/${serviceId}/employees`,
-    {
-      headers: {
-        token: token,
-        branchId: '1',
-      },
-    }
-  );
+  const response = await fetch(`${BASE_URL}/service/${serviceId}/employees`, {
+    headers: {
+      token: token,
+      branchId: '1',
+    },
+  });
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
@@ -98,7 +115,7 @@ const fetchServiceEmployees = async (serviceId, token) => {
 
 const fetchServiceOnlineBooking = async (serviceId, token) => {
   const response = await fetch(
-    `https://newadmin.flyksoft.com/service/${serviceId}/onlineBooking`,
+    `${BASE_URL}/service/${serviceId}/onlineBooking`,
     {
       headers: {
         token: token,
@@ -155,10 +172,14 @@ export const useDeleteServiceMutation = () => {
   return useMutation((id) => deleteService(id, loginResponse?.accessToken));
 };
 
-export const useGetServiceDetailsQuery = (serviceId) => {
+export const useGetServiceDetailsQuery = (serviceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery(['serviceDetails', serviceId], () =>
-    fetchServiceDetails(serviceId, loginResponse?.accessToken)
+  return useQuery<ServiceResponse>(
+    ['serviceDetails', serviceId],
+    () => fetchServiceDetails(serviceId, loginResponse?.accessToken),
+    {
+      enabled: !!serviceId,
+    }
   );
 };
 

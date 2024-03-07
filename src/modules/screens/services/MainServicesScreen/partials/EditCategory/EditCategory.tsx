@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { useParams } from 'react-router';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@mui/system';
-import { useUpdateCategoryMutation } from 'apis/Category/categoryApi';
-import { useGetServicesQuery } from 'apis/Service/serviceApis';
+import {
+  useGetCategoryDetailsQuery,
+  useUpdateCategoryMutation,
+} from 'apis/Category/categoryApi';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid } from '@flyksoft/design/components/importer';
@@ -17,11 +19,9 @@ export const EditCategory = () => {
 
   const { id } = useParams();
 
-  const { data } = useGetServicesQuery();
-
   const updateCategoryMutation = useUpdateCategoryMutation();
 
-  const catTitle = data?.results?.find((cat) => cat.id === id).name || '';
+  const { data: categoryDetail } = useGetCategoryDetailsQuery(id);
 
   const navigate = useNavigate();
 
@@ -75,7 +75,7 @@ export const EditCategory = () => {
         </Body2>
         <InputText
           size='small'
-          placeholder={catTitle}
+          placeholder={categoryDetail?.name}
           onChange={(e) => setCatName(e.target.value)}
         />
       </Grid>

@@ -22,7 +22,7 @@ import {
 } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { ROUTES } from '@flyksoft/routes/router';
-interface Time {
+export interface Time {
   isActive: boolean;
   start: number;
   end: number;
