@@ -12,12 +12,11 @@ import { AddProduct, ArrowDown, ArrowUp } from '@flyksoft/icons';
 
 export const SideBarSectionSub = ({ category }) => {
   const [open, setOpen] = useState<boolean>(false);
+  const navigate = useNavigate();
 
   function handleClick() {
     setOpen(!open);
   }
-  const navigate = useNavigate();
-
   return (
     <>
       <Box
@@ -40,7 +39,7 @@ export const SideBarSectionSub = ({ category }) => {
               fontWeight: 900,
             },
           }}
-          onClick={() => navigate(category.link)}
+          onClick={() => navigate(`category/${category.id}/details`)}
           primary={category.name}
         />
         {category?.services?.length > 0 ? (
@@ -52,8 +51,8 @@ export const SideBarSectionSub = ({ category }) => {
         ) : null}
       </Box>
       <Collapse in={open} timeout='auto' unmountOnExit>
-        {category?.services?.map((service: { name: string; is: string }) => (
-          <Link to={`categories/${service.name}/details`}>
+        {category?.services?.map((service: { name: string; id: string }) => (
+          <Link to={`categories/${service.id}/details`}>
             <Typography fontSize={14} sx={{ ml: 9, mt: 1, color: 'black' }}>
               {service.name}
             </Typography>

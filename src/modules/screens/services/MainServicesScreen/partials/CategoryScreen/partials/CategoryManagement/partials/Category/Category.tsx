@@ -1,21 +1,24 @@
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useTheme } from '@mui/system';
-import { useParams } from 'react-router-dom';
+import { useGetCategoryDetailsQuery } from 'apis/Category/categoryApi';
+
+import {
+  Body1,
+  Body2,
+} from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
-import { useNavigate } from 'react-router-dom';
-
-const SideTabs = ['Details', 'Advanced'];
 
 export const Category = () => {
   const theme = useTheme();
-  let { name } = useParams();
+
+  const { id } = useParams();
+
+  const { data: categoryDetail } = useGetCategoryDetailsQuery(id);
+
   const navigate = useNavigate();
-  const isActive = (path) => {
-    return location.pathname.includes(path);
-  };
+
   return (
     <Grid
       container
@@ -68,7 +71,21 @@ export const Category = () => {
           Category Name
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
-          Nails
+          {categoryDetail?.name}
+        </Body2>
+      </Grid>
+      <Grid item mt={2.5}>
+        <Body1
+          sx={{
+            color: (theme) => theme.palette.grey[600],
+          }}
+          fontSize={16}
+          mb={0.5}
+        >
+          Category Type
+        </Body1>
+        <Body2 fontSize={15} fontWeight={500}>
+          {categoryDetail?.type}
         </Body2>
       </Grid>
     </Grid>

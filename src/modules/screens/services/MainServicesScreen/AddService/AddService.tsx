@@ -1,9 +1,12 @@
-import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTheme } from '@mui/system';
 import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
 import {} from 'apis/Service/serviceApi';
-import { useCreateServiceMutation } from 'apis/Service/serviceApis';
+import {
+  useCreateServiceMutation,
+  useGetServiceDetailsQuery,
+} from 'apis/Service/serviceApis';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { atom, useAtom } from 'jotai';
 
@@ -22,7 +25,7 @@ import {
 } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { ROUTES } from '@flyksoft/routes/router';
-interface Time {
+export interface Time {
   isActive: boolean;
   start: number;
   end: number;
@@ -42,7 +45,7 @@ export interface Service {
   bufferTime: Time;
   image: null;
 }
-export const serviceStateAtom = atom<Service>({
+const initialState = {
   code: '',
   name: '',
   description: '',
@@ -63,7 +66,8 @@ export const serviceStateAtom = atom<Service>({
     end: 0,
   },
   image: null,
-});
+};
+export const serviceStateAtom = atom<Service>(initialState);
 
 export const AddService = () => {
   const [serviceState, setServiceState] = useAtom(serviceStateAtom);
@@ -71,6 +75,8 @@ export const AddService = () => {
   const [proccesingTime, setProccesingTime] = useState<boolean>(false);
 
   const [bufferTime, setBufferingTime] = useState<boolean>(false);
+  const { id } = useParams();
+  const { data: serviceDetail } = useGetServiceDetailsQuery(id);
 
   const { data: categories } = useFetchCategoriesQuery(1, 'service');
 
@@ -78,6 +84,24 @@ export const AddService = () => {
 
   const createServiceMutation = useCreateServiceMutation();
 
+  useEffect(() => {
+    if (serviceDetail) {
+      setServiceState({
+        code: serviceDetail.code,
+        name: serviceDetail.name,
+        description: serviceDetail.description,
+        category: serviceDetail.category.id,
+        duration: serviceDetail.duration,
+        price: serviceDetail.price,
+        branches: serviceDetail.branches,
+        vat: serviceDetail.id,
+        loyaltyPoint: serviceDetail.loyaltyPoint,
+        processingTime: serviceDetail.processingTime,
+        bufferTime: serviceDetail.bufferTime,
+        image: null,
+      });
+    }
+  }, [serviceDetail]);
   const handleInputChange = (e) => {
     setServiceState((oldState) => ({
       ...oldState,
@@ -119,6 +143,7 @@ export const AddService = () => {
     e.preventDefault();
     try {
       await createServiceMutation.mutateAsync(serviceState);
+      setServiceState(initialState);
       // Handle success (e.g., show a success message, clear the form)
     } catch (error) {
       // Handle error (e.g., show an error message)

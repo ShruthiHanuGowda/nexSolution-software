@@ -1,20 +1,22 @@
+import { Link, useLocation, useParams } from 'react-router-dom';
+import Menu from '@mui/material/Menu';
+import { useGetServiceDetailsQuery } from 'apis/Service/serviceApis';
+import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+
+import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import {
   Body1,
   Body2,
+  Subtitle3,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import {
-  Grid,
-  Divider,
   ButtonBase,
+  Divider,
+  Grid,
   MenuItem,
 } from '@flyksoft/design/components/importer';
-import { useParams, Link, useLocation } from 'react-router-dom';
-import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
-import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
-import { MoreDotsSvg } from '@flyksoft/icons/svg/common/MoreDotsSvg';
-import { Subtitle3 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DeleteSvg } from '@flyksoft/icons/svg/common';
-import Menu from '@mui/material/Menu';
+import { MoreDotsSvg } from '@flyksoft/icons/svg/common/MoreDotsSvg';
 
 const SideTabs = [
   'Details',
@@ -26,9 +28,9 @@ const SideTabs = [
 ];
 
 export const ServiceCategoryManagement = (props: any) => {
-  let { name } = useParams();
   const location = useLocation();
-
+  const { id } = useParams();
+  const { data: serviceDetail } = useGetServiceDetailsQuery(id);
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
@@ -36,7 +38,7 @@ export const ServiceCategoryManagement = (props: any) => {
   return (
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
-        <Body2>Skin Care</Body2>
+        <Body2>{serviceDetail?.category?.name}</Body2>
         <ButtonBase onClick={(event) => event.stopPropagation()}>
           <PopupState variant='popover' popupId='demo-popup-menu'>
             {(popupState) => (
@@ -104,7 +106,7 @@ export const ServiceCategoryManagement = (props: any) => {
       </Grid>
       <Grid mt={1}>
         <Body1 fontSize={20} fontWeight={600}>
-          {name}
+          {serviceDetail?.name}
         </Body1>
       </Grid>
       <Grid mt={3}>

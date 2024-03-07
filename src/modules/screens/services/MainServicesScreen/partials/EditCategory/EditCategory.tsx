@@ -1,15 +1,37 @@
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { useState } from 'react';
 import { useParams } from 'react-router';
 import { useNavigate } from 'react-router-dom';
+import { useTheme } from '@mui/system';
+import {
+  useGetCategoryDetailsQuery,
+  useUpdateCategoryMutation,
+} from 'apis/Category/categoryApi';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 
 export const EditCategory = () => {
+  const [catName, setCatName] = useState();
+
   const theme = useTheme();
-  const { name } = useParams();
+
+  const { id } = useParams();
+
+  const updateCategoryMutation = useUpdateCategoryMutation();
+
+  const { data: categoryDetail } = useGetCategoryDetailsQuery(id);
+
   const navigate = useNavigate();
+
+  const handleClick = () => {
+    updateCategoryMutation.mutate({
+      id: id,
+      name: catName,
+      type: 'service',
+    });
+  };
   return (
     <Grid
       container
@@ -51,7 +73,11 @@ export const EditCategory = () => {
         >
           Category Name
         </Body2>
-        <InputText size='small' placeholder={`${name}`} />
+        <InputText
+          size='small'
+          placeholder={categoryDetail?.name}
+          onChange={(e) => setCatName(e.target.value)}
+        />
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
         <Button variant='outlined' onClick={() => navigate(-1)}>
@@ -60,8 +86,9 @@ export const EditCategory = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
+          onClick={handleClick}
         >
-          Create
+          Save
         </Button>
       </Box>
     </Grid>

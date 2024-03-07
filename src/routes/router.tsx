@@ -312,15 +312,15 @@ export const ROUTES = {
   SERVICE_CATEGORY_SCREEN: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/categories/:name',
-      href: accessRoutes('/services/categories/:name'),
+      path: '/services/categories/:id',
+      href: accessRoutes('/services/categories/:id'),
       title: 'Services Category Screen',
     },
   },
   SERVICE_MAIN_CATEGORY_SCREEN: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/category/:name',
+      path: '/services/category/:id',
       href: accessRoutes('/services/category/:name'),
       title: 'Services Category Screen',
     },
@@ -328,120 +328,120 @@ export const ROUTES = {
   SERVICE_CATEGORY_DETAIL: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/category/:name/details',
-      href: accessRoutes('/services/category/:name/details'),
+      path: '/services/category/:id/details',
+      href: accessRoutes('/services/id/:name/details'),
       title: 'Services Category',
     },
   },
   SERVICE_CATEGORY_ADVANCED: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/category/:name/advanced',
-      href: accessRoutes('/services/category/:name/advanced'),
+      path: '/services/category/:id/advanced',
+      href: accessRoutes('/services/category/:id/advanced'),
       title: 'Services Category Advanced',
     },
   },
   SERVICE_CATEGORY_ADVANCED_EDIT: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/category/:name/advanced/edit',
-      href: accessRoutes('/services/category/:name/advanced/edit'),
+      path: '/services/category/:id/advanced/edit',
+      href: accessRoutes('/services/category/:id/advanced/edit'),
       title: 'Services Category Advanced Edit',
     },
   },
   SERVICE_CATEGORY_DETAIL_EDIT: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/category/:name/details/edit',
-      href: accessRoutes('/services/category/:name/details/edit'),
+      path: '/services/category/:id/details/edit',
+      href: accessRoutes('/services/category/:id/details/edit'),
       title: 'Services Category Edit',
     },
   },
   SERVICE_CATEGORY_DETAIL_ADVANCE: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/category/:name/advanced',
-      href: accessRoutes('/services/category/:name/advanced'),
+      path: '/services/category/:id/advanced',
+      href: accessRoutes('/services/category/:id/advanced'),
       title: 'Services Category Advance',
     },
   },
   SERVICE_DETAILS: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/categories/:name/details',
-      href: accessRoutes('/services/categories/:name/details'),
+      path: '/services/categories/:id/details',
+      href: accessRoutes('/services/categories/:id/details'),
       title: 'Add Services',
     },
   },
   SERVICE_LOCATION: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/categories/:name/location',
-      href: accessRoutes('/services/categories/:name/location'),
+      path: '/services/categories/:id/location',
+      href: accessRoutes('/services/categories/:id/location'),
       title: 'Location',
     },
   },
   SERVICE_DETAILS_EDIT: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/categories/:name/details/edit',
-      href: accessRoutes('/services/categories/:name/details/edit'),
+      path: '/services/categories/:id/details/edit',
+      href: accessRoutes('/services/categories/:id/details/edit'),
       title: 'Add Services',
     },
   },
   SERVICE_CUSTOMIZATION: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/categories/:name/customization',
-      href: accessRoutes('/services/categories/:name/customization'),
+      path: '/services/categories/:id/customization',
+      href: accessRoutes('/services/categories/:id/customization'),
       title: 'Service Customization',
     },
   },
   SERVICE_Employee: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/categories/:name/employee',
-      href: accessRoutes('/services/categories/:name/employee'),
+      path: '/services/categories/:id/employee',
+      href: accessRoutes('/services/categories/:id/employee'),
       title: 'Service Employee',
     },
   },
   SERVICE_OnlineBooking: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/categories/:name/onlinebooking',
-      href: accessRoutes('/services/categories/:name/onlinebooking'),
+      path: '/services/categories/:id/onlinebooking',
+      href: accessRoutes('/services/categories/:id/onlinebooking'),
       title: 'Service Online Booking',
     },
   },
   SERVICE_ONLINEBOOKING_EDIT: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/categories/:name/onlinebooking/edit',
-      href: accessRoutes('/services/categories/:name/onlinebooking/edit'),
+      path: '/services/categories/:id/onlinebooking/edit',
+      href: accessRoutes('/services/categories/:id/onlinebooking/edit'),
       title: 'Service Online Booking Edit',
     },
   },
   SERVICE_RESOURCES: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/categories/:name/resources',
-      href: accessRoutes('/services/categories/:name/resources'),
+      path: '/services/categories/:id/resources',
+      href: accessRoutes('/services/categories/:id/resources'),
       title: 'Service Resources',
     },
   },
   SERVICE_ADD_RESOURCES_REQUIREMENT: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/categories/:name/resources/req',
-      href: accessRoutes('/services/categories/:name/resources/req'),
+      path: '/services/categories/:id/resources/req',
+      href: accessRoutes('/services/categories/:id/resources/req'),
       title: 'Add Group Option',
     },
   },
   SERVICE_ADD_OPTION_GROUP: {
     main: {
       icon: <ServicesSvg />,
-      path: '/services/categories/:name/customization/add',
-      href: accessRoutes('/services/categories/:name/customization/add'),
+      path: '/services/categories/:id/customization/add',
+      href: accessRoutes('/services/categories/:id/customization/add'),
       title: 'Service Resources',
     },
   },
