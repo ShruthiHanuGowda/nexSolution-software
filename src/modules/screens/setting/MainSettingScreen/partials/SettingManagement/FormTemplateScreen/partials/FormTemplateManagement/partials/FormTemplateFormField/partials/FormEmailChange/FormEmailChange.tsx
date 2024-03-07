@@ -1,12 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Grid } from '@flyksoft/design/components/importer';
 import { useTheme } from '@mui/system';
 import { Body2, Box, Button, FormControlLabel, Switch } from '@flyksoft/design';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-export const FormEmailChange = () => {
+import { addItem } from 'reducers/index';
+import { useDispatch } from 'react-redux';
+
+export const FormEmailChange = (props) => {
   const [email, setEmail] = useState('');
   const [emailAdd, setEmailAdd] = useState('');
   const theme = useTheme();
+  const dispatch = useDispatch();
+  // const formField = useSelector((state) => state.formfield);
+
   return (
     <>
       <Grid container direction=' column' lg={10}>
@@ -100,10 +106,11 @@ export const FormEmailChange = () => {
           </Grid>
           <Grid item>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-              <Button variant='outlined'>Cancel</Button>
+              <Button variant='outlined' onClick={() => props.onChange()}>Cancel</Button>
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
+                onClick={() => { { dispatch(addItem('email')); props.onChange() } }}
               >
                 Save
               </Button>

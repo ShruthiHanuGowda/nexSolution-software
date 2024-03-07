@@ -4,13 +4,14 @@ import { employeesApi } from 'apis/Employee/EmployeeApi';
 import { loginApi } from 'apis/Login/LoginApi';
 import { servicesApi } from 'apis/Service/serviceApi';
 import loginReducer from 'reducers/loginReducer';
-
+import FormFieldReducer from 'reducers/appReducers/Setting/FormFieldReducer/FormFieldReducer';
 const store = configureStore({
   reducer: {
     [servicesApi.reducerPath]: servicesApi.reducer,
     [loginApi.reducerPath]: loginApi.reducer,
     [employeesApi.reducerPath]: employeesApi.reducer,
     login: loginReducer,
+    formField: FormFieldReducer
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(

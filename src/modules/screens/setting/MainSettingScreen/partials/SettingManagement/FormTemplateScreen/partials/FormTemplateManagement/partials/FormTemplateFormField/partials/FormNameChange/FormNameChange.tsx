@@ -7,8 +7,12 @@ import {
   FormControlLabel,
   Switch,
 } from '@flyksoft/design';
-export const FormNameChange = () => {
+import { useDispatch } from 'react-redux';
+import { addItem } from 'reducers/index';
+export const FormNameChange = (props) => {
   const theme = useTheme();
+  const dispatch = useDispatch();
+
   return (
     <>
       <Grid container direction=' column' lg={10}>
@@ -69,10 +73,11 @@ export const FormNameChange = () => {
           </Grid>
           <Grid item>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-              <Button variant='outlined'>Cancel</Button>
+              <Button variant='outlined' onClick={() => props.onChange()}>Cancel</Button>
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
+                onClick={() => { dispatch(addItem('name')); props.onChange() }}
               >
                 Save
               </Button>

@@ -3,11 +3,14 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { useTheme } from '@mui/system';
 import { Body2, Box, Button, FormControlLabel, Switch } from '@flyksoft/design';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-
-export const FormPhoneNumberChange = () => {
+import { useDispatch } from 'react-redux';
+import { addItem } from 'reducers/index';
+export const FormPhoneNumberChange = (props) => {
   const [email, setEmail] = useState('');
   const [emailAdd, setEmailAdd] = useState('');
   const theme = useTheme();
+  const dispatch = useDispatch();
+
   return (
     <>
       <Grid container direction=' column' lg={10}>
@@ -107,10 +110,11 @@ export const FormPhoneNumberChange = () => {
           </Grid>
           <Grid item>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-              <Button variant='outlined'>Cancel</Button>
+              <Button variant='outlined' onClick={() => props.onChange()}>Cancel</Button>
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
+                onClick={() => { dispatch(addItem('phoneNumber')), props.onChange() }}
               >
                 Save
               </Button>
