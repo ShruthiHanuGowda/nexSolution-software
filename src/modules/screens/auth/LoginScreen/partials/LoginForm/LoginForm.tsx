@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
-import { useLoginMutation } from 'apis';
+import { useLoginMutation } from 'apis/Login/AuthApi';
 import { atom, useAtom } from 'jotai';
+import { setUser } from 'reducers';
 
 import {
   Body2,
@@ -28,6 +30,8 @@ export const LoginForm = () => {
 
   const loginMutation = useLoginMutation();
 
+  const dispatch = useDispatch();
+
   const loginHandlerSubmit = () => {
     loginMutation.mutate(
       {
@@ -36,7 +40,9 @@ export const LoginForm = () => {
         device: Math.floor(Math.random() * 1000000).toString(),
       },
       {
-        onSuccess: () => {
+        onSuccess: (loginResult) => {
+          //TODO:remove after migrate to react query
+          dispatch(setUser(loginResult));
           navigate('/en');
         },
       }

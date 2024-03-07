@@ -1,53 +1,94 @@
 import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useTheme } from '@mui/system';
+import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
+import {} from 'apis/Service/serviceApi';
+import { useCreateServiceMutation } from 'apis/Service/serviceApis';
+import { useGetVatsQuery } from 'apis/Vat/vatApis';
+import { atom, useAtom } from 'jotai';
+
 import {
   Body2,
-  InputText,
-  Select,
-  MenuItem,
-  Button,
   Box,
+  Button,
+  InputText,
+  MenuItem,
+  Select,
 } from '@flyksoft/design/components';
-import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { ROUTES } from '@flyksoft/routes/router';
-import { useCreateServiceMutation } from 'apis/Service/serviceApi';
-import { useGetServicesQuery } from 'apis/Service/serviceApi';
-import { useEffect } from 'react';
+import {
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
-export const AddService = (props: any) => {
-  const [serviceID, setServiceID] = useState('');
-  const [serviceName, setServiceName] = useState('');
-  const [description, setDescription] = useState('');
-  const [duration, setDuration] = useState<number>(0);
-  const [proccesingTime, setProccesingTime] = useState<boolean>(false);
-  const [proccessingTimeVal, setProcessingTimeVal] = useState<number>(0);
-  const [finishTime, setFinishTime] = useState<number>(0);
-  const [bufferTime, setBufferingTime] = useState<boolean>(false);
-  const [beforeBufferTime, setBeforeTime] = useState<number>(0);
-  const [afterBufferTime, setAfterBufferTime] = useState<number>(0);
-  const [categoryId, setCategoryId] = useState<string>('');
-  const [price, setPrice] = useState<boolean>(0);
-  const [vat, setVat] = useState<string>('');
-  const [branch, setBranch] = useState<string>('');
-  const [categoriesNames, setCategoriesNames] = useState<Array<string>>([]);
-  const result = useGetServicesQuery();
+import { ROUTES } from '@flyksoft/routes/router';
+interface Time {
+  isActive: boolean;
+  start: number;
+  end: number;
+}
 
-  useEffect(() => {
-    let cNames = [];
-    cNames = result?.data?.results?.map((el) => ({
-      lable: el.name,
-      value: el.id,
+export interface Service {
+  code: string;
+  name: string;
+  description: string;
+  category: string;
+  duration: number;
+  price: number;
+  branches: string[];
+  vat: string;
+  loyaltyPoint: number;
+  processingTime: Time;
+  bufferTime: Time;
+  image: null;
+}
+export const serviceStateAtom = atom<Service>({
+  code: '',
+  name: '',
+  description: '',
+  category: '',
+  duration: 0,
+  price: 0,
+  branches: [],
+  vat: '',
+  loyaltyPoint: 0,
+  processingTime: {
+    isActive: false,
+    start: 0,
+    end: 0,
+  },
+  bufferTime: {
+    isActive: false,
+    start: 0,
+    end: 0,
+  },
+  image: null,
+});
+
+export const AddService = () => {
+  const [serviceState, setServiceState] = useAtom(serviceStateAtom);
+
+  const [proccesingTime, setProccesingTime] = useState<boolean>(false);
+
+  const [bufferTime, setBufferingTime] = useState<boolean>(false);
+
+  const { data: categories } = useFetchCategoriesQuery(1, 'service');
+
+  const { data: vats } = useGetVatsQuery(1);
+
+  const createServiceMutation = useCreateServiceMutation();
+
+  const handleInputChange = (e) => {
+    setServiceState((oldState) => ({
+      ...oldState,
+      [e.target.name]: e.target.value,
     }));
-    setCategoriesNames(cNames);
-  }, [result?.data?.results]);
+  };
 
   const theme = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const isInEditMode = location.pathname.includes('/edit');
-  const [createService] = useCreateServiceMutation();
 
   function handleProccesChange() {
     setProccesingTime(!proccesingTime);
@@ -74,15 +115,14 @@ export const AddService = (props: any) => {
     direction: 'column',
   };
 
-  const createServiceHandler = () => {
-    createService({
-      name: serviceName,
-      description: description,
-      categoryId: categoryId,
-      duration: duration,
-      price: price,
-      vatId: vat,
-    });
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await createServiceMutation.mutateAsync(serviceState);
+      // Handle success (e.g., show a success message, clear the form)
+    } catch (error) {
+      // Handle error (e.g., show an error message)
+    }
   };
   return (
     <>
@@ -109,10 +149,11 @@ export const AddService = (props: any) => {
               Service ID
             </Body2>
             <InputText
-              value={serviceID}
-              onChange={(e) => setServiceID(e.target.value)}
+              value={serviceState.code}
+              onChange={handleInputChange}
               size='small'
               placeholder='Enter your service id'
+              name='code'
             />
           </Grid>
           <Grid item mb={2}>
@@ -126,10 +167,11 @@ export const AddService = (props: any) => {
               Service Name
             </Body2>
             <InputText
-              value={serviceName}
-              onChange={(e) => setServiceName(e.target.value)}
+              value={serviceState.name}
+              onChange={handleInputChange}
               size='small'
               placeholder='e.g. Long Cut'
+              name='name'
             />
           </Grid>
           <Grid item mb={2}>
@@ -143,10 +185,11 @@ export const AddService = (props: any) => {
               Description
             </Body2>
             <InputText
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              value={serviceState.description}
+              onChange={handleInputChange}
               size='small'
               placeholder='Enter your description'
+              name='description'
             />
           </Grid>
           <Grid item mb={2}>
@@ -160,14 +203,29 @@ export const AddService = (props: any) => {
               Category Name
             </Body2>
             <Select
+              value={
+                categories?.results.find(
+                  (cat) => cat.id === serviceState.category
+                )?.name || ''
+              }
               onChange={(value) => {
-                setCategoryId(value);
+                const selectedCategoryName = value;
+                const selectedCategory = categories?.results?.find(
+                  (cat) => cat.name === selectedCategoryName
+                );
+                setServiceState((oldState) => ({
+                  ...oldState,
+                  category: selectedCategory?.id as string,
+                }));
               }}
               defaultValue='select category'
               fullWidth
+              name='category'
             >
-              {categoriesNames?.map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
+              {categories?.results?.map((cat: { name: string; id: string }) => (
+                <MenuItem id={cat.id} value={cat.name}>
+                  {cat.name}
+                </MenuItem>
               ))}
             </Select>
             <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
@@ -201,11 +259,16 @@ export const AddService = (props: any) => {
               Duration
             </Body2>
             <Select
+              value={serviceState.duration}
               onChange={(value) => {
-                setDuration(value);
+                setServiceState((oldState) => ({
+                  ...oldState,
+                  duration: value as number,
+                }));
               }}
               defaultValue='0'
               fullWidth
+              name='duration'
             >
               {[
                 { value: 15, lable: '15 min' },
@@ -227,10 +290,16 @@ export const AddService = (props: any) => {
               Price
             </Body2>
             <InputText
-              value={price}
-              onChange={(e) => setPrice(e.target.value)}
+              value={serviceState.price}
+              onChange={(e) => {
+                setServiceState((oldState) => ({
+                  ...oldState,
+                  price: Number(e.target.value),
+                }));
+              }}
               size='small'
               placeholder='AED 35.00'
+              name='price'
             />
           </Grid>
           <Grid item mb={2}>
@@ -258,12 +327,19 @@ export const AddService = (props: any) => {
                   Processing time
                 </Body2>
                 <Select
+                  value={serviceState.processingTime.start}
                   onChange={(value) => {
-                    setProcessingTimeVal(value);
+                    setServiceState((oldState) => ({
+                      ...oldState,
+                      processingTime: {
+                        ...oldState.processingTime,
+                        isActive: true,
+                        start: value,
+                      } as Time,
+                    }));
                   }}
                   defaultValue='0'
                   fullWidth
-                  value={proccessingTimeVal}
                 >
                   {[
                     { value: 15, lable: '15 min' },
@@ -286,12 +362,18 @@ export const AddService = (props: any) => {
                   Finish time
                 </Body2>
                 <Select
+                  value={serviceState.processingTime.end}
                   onChange={(value) => {
-                    setFinishTime(value);
+                    setServiceState((oldState) => ({
+                      ...oldState,
+                      processingTime: {
+                        ...oldState.processingTime,
+                        end: value,
+                      } as any,
+                    }));
                   }}
                   defaultValue='0'
                   fullWidth
-                  value={finishTime}
                 >
                   {[
                     { value: 15, lable: '15 min' },
@@ -329,12 +411,19 @@ export const AddService = (props: any) => {
                   Before buffer time
                 </Body2>
                 <Select
+                  value={serviceState.bufferTime.start}
                   onChange={(value) => {
-                    setBeforeTime(value);
+                    setServiceState((oldState) => ({
+                      ...oldState,
+                      bufferTime: {
+                        ...oldState.bufferTime,
+                        isActive: true,
+                        start: value,
+                      } as any,
+                    }));
                   }}
                   defaultValue='0'
                   fullWidth
-                  value={beforeBufferTime}
                 >
                   {[
                     { value: 15, lable: '15 min' },
@@ -357,12 +446,19 @@ export const AddService = (props: any) => {
                   After buffer time
                 </Body2>
                 <Select
+                  value={serviceState.bufferTime.end}
                   onChange={(value) => {
-                    setAfterBufferTime(value);
+                    setServiceState((oldState) => ({
+                      ...oldState,
+                      bufferTime: {
+                        ...oldState.bufferTime,
+                        isActive: true,
+                        end: value,
+                      } as any,
+                    }));
                   }}
                   defaultValue='0'
                   fullWidth
-                  value={afterBufferTime}
                 >
                   {[
                     { value: 15, lable: '15 min' },
@@ -386,18 +482,27 @@ export const AddService = (props: any) => {
               Vat
             </Body2>
             <Select
+              value={
+                vats?.results.find((vat) => vat.id === serviceState.vat)
+                  ?.name || ''
+              }
               onChange={(value) => {
-                setVat(value);
+                const selectedVatAmount = value;
+                const selectedVat = vats?.results?.find(
+                  (vat) => vat.amount === selectedVatAmount
+                );
+                setServiceState((oldState) => ({
+                  ...oldState,
+                  vat: selectedVat?.id as string,
+                }));
               }}
               defaultValue='5'
               fullWidth
             >
-              {[
-                { value: '15', lable: '15%' },
-                { value: '30', lable: '30%' },
-                { value: '45', lable: '45%' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
+              {vats?.results?.map((vat) => (
+                <MenuItem key={vat.id} value={vat.amount}>
+                  {vat.amount}
+                </MenuItem>
               ))}
             </Select>
           </Grid>
@@ -411,7 +516,18 @@ export const AddService = (props: any) => {
             >
               loyalty points
             </Body2>
-            <InputText size='small' placeholder='e.g. 10' />
+            <InputText
+              size='small'
+              placeholder='e.g. 10'
+              value={serviceState.loyaltyPoint}
+              onChange={(e) => {
+                setServiceState((oldState) => ({
+                  ...oldState,
+                  loyaltyPoint: Number(e.target.value),
+                }));
+              }}
+              name='loyaltyPoint'
+            />
           </Grid>
           <Grid item mb={2}>
             <Body2
@@ -424,18 +540,32 @@ export const AddService = (props: any) => {
               Branch
             </Body2>
             <Select
+              value={serviceState.branches}
+              //Todo: add dynamic branches
               onChange={(value) => {
-                setBranch(value);
+                setServiceState((oldState) => ({
+                  ...oldState,
+                  branches: ['65b210a44d8776c7e1c87ed2'],
+                }));
               }}
               defaultValue='beautiful minds salon'
               fullWidth
             >
               {[
-                { value: 1, lable: 'beautiful minds salon1' },
-                { value: 2, lable: 'beautiful minds salon2' },
-                { value: 3, lable: 'beautiful minds salon3' },
+                {
+                  value: '65b210a44d8776c7e1c87ed2',
+                  lable: 'beautiful minds salon1',
+                },
+                {
+                  value: '65b210a44d8776c7e1c87ed2',
+                  lable: 'beautiful minds salon2',
+                },
+                {
+                  value: '65b210a44d8776c7e1c87ed2',
+                  lable: 'beautiful minds salon3',
+                },
               ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
+                <MenuItem value={i.lable}>{i.lable}</MenuItem>
               ))}
             </Select>
           </Grid>
@@ -444,6 +574,7 @@ export const AddService = (props: any) => {
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
+              onClick={handleSubmit}
             >
               Create
             </Button>

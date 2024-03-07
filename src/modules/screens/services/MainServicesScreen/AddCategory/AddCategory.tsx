@@ -1,19 +1,33 @@
-import { Grid } from '@flyksoft/design/components/importer';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@mui/system';
-import { Divider } from '@flyksoft/design/components/importer';
+import { useCreateCategoryMutation } from 'apis/Category/categoryApi';
+
 import {
   Body1,
   Body2,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { Box, Divider, Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { Box } from '@flyksoft/design/components/importer';
-import { useNavigate } from 'react-router-dom';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 
-export const AddCategory = (props: any) => {
+export const AddCategory = () => {
   const theme = useTheme();
+  const [catName, setCatName] = useState('');
   const navigate = useNavigate();
-
+  const createCategoryMutation = useCreateCategoryMutation();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await createCategoryMutation.mutateAsync({
+        name: catName,
+        type: 'service',
+      });
+      // Handle success (e.g., show a success message, clear the form)
+    } catch (error) {
+      // Handle error (e.g., show an error message)
+    }
+  };
   return (
     <Grid
       container
@@ -46,13 +60,21 @@ export const AddCategory = (props: any) => {
         >
           Category Name
         </Body2>
-        <InputText size='small' placeholder='e.g. Haricut' />
+        <InputText
+          size='small'
+          placeholder='e.g. Haricut'
+          value={catName}
+          onChange={(e) => setCatName(e.target.value)}
+        />
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-        <Button variant='outlined' onClick={() => navigate('/en/services')}>Cancel</Button>
+        <Button variant='outlined' onClick={() => navigate('/en/services')}>
+          Cancel
+        </Button>
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
+          onClick={handleSubmit}
         >
           Create
         </Button>

@@ -1,13 +1,13 @@
+import { useNavigate } from 'react-router-dom';
+import { useTheme } from '@mui/system';
+
 import {
   Body1,
   Body2,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
-import { useNavigate } from 'react-router-dom';
-
 
 export const ServiceDetails = () => {
   const theme = useTheme();
@@ -61,13 +61,12 @@ export const ServiceDetails = () => {
         >
           Edit
         </Button>
-
       </Grid>
       {categoryData.map((data) => (
         <Grid item mt={2.5}>
           <Body1
             sx={{
-              color: "#808080",
+              color: '#808080',
             }}
             fontWeight={600}
             fontSize={16}

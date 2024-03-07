@@ -1,14 +1,15 @@
 import { useState } from 'react';
-import { ProductSideBarSectionMenuItem } from './ProductSideBarSectionMenuItem';
-import {
-  ListItemText,
-  ListItemIcon,
-} from '@flyksoft/design/components/importer';
-import { ArrowUp, ArrowDown } from '@flyksoft/icons';
+import { Link, useNavigate } from 'react-router-dom';
+import Collapse from '@mui/material/Collapse';
+
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
-import Collapse from '@material-ui/core/Collapse';
-import { Link } from 'react-router-dom';
-import { useNavigate } from 'react-router-dom';
+import {
+  ListItemIcon,
+  ListItemText,
+} from '@flyksoft/design/components/importer';
+import { ArrowDown, ArrowUp } from '@flyksoft/icons';
+
+import { ProductSideBarSectionMenuItem } from './ProductSideBarSectionMenuItem';
 
 export const ProductSideBarSectionSub = ({ subSEC }) => {
   const [childOpen, setChildOpen] = useState<boolean>(false);
