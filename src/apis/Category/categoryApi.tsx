@@ -5,11 +5,15 @@ import { useAtomValue } from 'jotai';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
-interface Category {
+export interface Category {
+  id: string;
   name: string;
   type: string;
 }
-const createCategory = async ({ name, type }: Category, token: string) => {
+const createCategory = async (
+  { name, type }: { name: string; type: string },
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/category`, {
     method: 'POST',
     headers: {
@@ -50,6 +54,35 @@ const fetchCategories = async (
 
   return response.json();
 };
+const updateCategory = async ({ id, name, type }: Category, token: string) => {
+  const response = await fetch(`${BASE_URL}/category`, {
+    method: 'PUT',
+    headers: {
+      token: token,
+      branchId: '1',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ id, name, type }),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+const deleteCategory = async (id: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/category/${id}`, {
+    method: 'DELETE',
+    headers: {
+      token: token,
+      branchId: '1',
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
 export const useCreateCategoryMutation = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
@@ -59,9 +92,8 @@ export const useCreateCategoryMutation = () => {
       createCategory({ name, type }, loginResponse?.accessToken),
     {
       onSuccess: () => {
-        queryClient.refetchQueries('categories');
+        queryClient.refetchQueries('services');
         navigate('../add-service');
-        console.log('test invalidate');
       },
     }
   );
@@ -72,4 +104,34 @@ export const useFetchCategoriesQuery = (branchId: string, type: string) => {
   return useQuery('categories', () =>
     fetchCategories(loginResponse?.accessToken, branchId, type)
   );
+};
+
+export const useUpdateCategoryMutation = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  return useMutation(
+    ({ id, name, type }) =>
+      updateCategory({ id, name, type }, loginResponse?.accessToken),
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('services');
+        navigate(-1);
+      },
+    }
+  );
+};
+
+export const useDeleteServiceMutation = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  return useMutation((id) => deleteCategory(id, loginResponse?.accessToken), {
+    onSuccess: () => {
+      queryClient.refetchQueries('services');
+      navigate('/en/services');
+    },
+  });
 };

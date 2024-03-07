@@ -1,21 +1,26 @@
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useTheme } from '@mui/system';
-import { useParams } from 'react-router-dom';
+import { useGetServicesQuery } from 'apis/Service/serviceApis';
+
+import {
+  Body1,
+  Body2,
+} from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
-import { useNavigate } from 'react-router-dom';
-
-const SideTabs = ['Details', 'Advanced'];
 
 export const Category = () => {
   const theme = useTheme();
-  let { name } = useParams();
+
+  const { id } = useParams();
+
+  const { data } = useGetServicesQuery();
+
+  const catTitle = data?.results?.find((cat) => cat.id === id).name || '';
+
   const navigate = useNavigate();
-  const isActive = (path) => {
-    return location.pathname.includes(path);
-  };
+
   return (
     <Grid
       container
@@ -68,7 +73,7 @@ export const Category = () => {
           Category Name
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
-          Nails
+          {catTitle}
         </Body2>
       </Grid>
     </Grid>

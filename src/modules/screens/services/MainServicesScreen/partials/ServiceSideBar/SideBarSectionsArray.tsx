@@ -9,7 +9,6 @@ import { SideBarSectionSub } from './partials';
 
 const SideBarSectionsArray = () => {
   const { data } = useGetServicesQuery();
-  console.log('data', data);
   const navigate = useNavigate();
 
   return (

@@ -1,21 +1,24 @@
-import {
-  Grid,
-  Divider,
-  ButtonBase,
-} from '@flyksoft/design/components/importer';
-import {
-  Body2,
-  Body1,
-  Subtitle3,
-} from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
-import { MoreDotsSvg } from '@flyksoft/icons/svg/common copy/MoreDotsSvg';
-import { MenuItem } from '@flyksoft/design/components/importer';
-import { DeleteSvg, ImportSvg, ExportSvg } from '@flyksoft/icons/svg/common';
 import { useLocation } from 'react-router';
 import { Link, useParams } from 'react-router-dom';
-import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import Menu from '@mui/material/Menu';
+import { useDeleteServiceMutation } from 'apis/Category/categoryApi';
+import { useGetServicesQuery } from 'apis/Service/serviceApis';
+import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+
+import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import {
+  Body1,
+  Body2,
+  Subtitle3,
+} from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  ButtonBase,
+  Divider,
+  Grid,
+  MenuItem,
+} from '@flyksoft/design/components/importer';
+import { DeleteSvg, ExportSvg, ImportSvg } from '@flyksoft/icons/svg/common';
+import { MoreDotsSvg } from '@flyksoft/icons/svg/common copy/MoreDotsSvg';
 
 const SideTabs = ['Details', 'Advanced'];
 const MenuItems = [
@@ -57,15 +60,23 @@ const MenuItems = [
   },
 ];
 export const CategoryManagement = (props: any) => {
-  let { name } = useParams();
+  const { id } = useParams();
   const location = useLocation();
+  const { data } = useGetServicesQuery();
+  const deleteCategoryMutation = useDeleteServiceMutation();
+
   const isActive = (path) => {
     return location.pathname.includes(path);
+  };
+  const catTitle = data?.results?.find((cat) => cat.id === id).name || '';
+
+  const handleDelete = () => {
+    deleteCategoryMutation.mutate(id);
   };
   return (
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
-        <Body2>Skin Care</Body2>
+        <Body2>{catTitle}</Body2>
         <ButtonBase onClick={(event) => event.stopPropagation()}>
           <PopupState variant='popover' popupId='demo-popup-menu'>
             {(popupState) => (
@@ -112,13 +123,17 @@ export const CategoryManagement = (props: any) => {
                   }}
                   {...bindMenu(popupState)}
                 >
-                  {MenuItems.map((menuitem) => (
+                  {MenuItems.map((item) => (
                     <MenuItem
                       sx={{ gap: 1, py: 1 }}
-                      onClick={console.log('menue')}
+                      onClick={() => {
+                        if (item.subtitle === 'delete') {
+                          handleDelete();
+                        } else console.log('item clicked');
+                      }}
                     >
-                      {menuitem.svg}
-                      <Subtitle3 fontSize={14}>{menuitem.subtitle}</Subtitle3>
+                      {item.svg}
+                      <Subtitle3 fontSize={14}>{item.subtitle}</Subtitle3>
                     </MenuItem>
                   ))}
                 </Menu>
@@ -129,7 +144,7 @@ export const CategoryManagement = (props: any) => {
       </Grid>
       <Grid mt={1}>
         <Body1 fontSize={20} fontWeight={600}>
-          {name}
+          {/* {catTitle} */}
         </Body1>
       </Grid>
       <Grid mt={3}>
