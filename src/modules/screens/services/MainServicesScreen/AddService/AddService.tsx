@@ -6,6 +6,7 @@ import {} from 'apis/Service/serviceApi';
 import {
   useCreateServiceMutation,
   useGetServiceDetailsQuery,
+  useUpdateServiceMutation,
 } from 'apis/Service/serviceApis';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { atom, useAtom } from 'jotai';
@@ -23,6 +24,7 @@ import {
   Grid,
   Switch,
 } from '@flyksoft/design/components/importer';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { ROUTES } from '@flyksoft/routes/router';
 export interface Time {
@@ -70,20 +72,31 @@ const initialState = {
 export const serviceStateAtom = atom<Service>(initialState);
 
 export const AddService = () => {
+  const theme = useTheme();
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [serviceState, setServiceState] = useAtom(serviceStateAtom);
 
   const [proccesingTime, setProccesingTime] = useState<boolean>(false);
 
   const [bufferTime, setBufferingTime] = useState<boolean>(false);
+
   const { id } = useParams();
+
   const { data: serviceDetail } = useGetServiceDetailsQuery(id);
 
-  const { data: categories } = useFetchCategoriesQuery(1, 'service');
+  const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'service');
 
-  const { data: vats } = useGetVatsQuery(1);
+  const { data: vats } = useGetVatsQuery(BRANCH_ID);
 
-  const createServiceMutation = useCreateServiceMutation();
+  const createServiceMutation = useCreateServiceMutation(BRANCH_ID);
 
+  const updateServiceMutation = useUpdateServiceMutation();
+  // updateServiceMutation({ updatedService: serviceState, serviceId: id! });
+
+  console.log('serviceState', serviceState);
+  console.log('serviceDetail', serviceDetail);
   useEffect(() => {
     if (serviceDetail) {
       setServiceState({
@@ -93,7 +106,7 @@ export const AddService = () => {
         category: serviceDetail.category.id,
         duration: serviceDetail.duration,
         price: serviceDetail.price,
-        branches: serviceDetail.branches,
+        branches: serviceDetail?.branches?.map((branch) => branch.id),
         vat: serviceDetail.id,
         loyaltyPoint: serviceDetail.loyaltyPoint,
         processingTime: serviceDetail.processingTime,
@@ -102,6 +115,7 @@ export const AddService = () => {
       });
     }
   }, [serviceDetail]);
+
   const handleInputChange = (e) => {
     setServiceState((oldState) => ({
       ...oldState,
@@ -109,9 +123,6 @@ export const AddService = () => {
     }));
   };
 
-  const theme = useTheme();
-  const navigate = useNavigate();
-  const location = useLocation();
   const isInEditMode = location.pathname.includes('/edit');
 
   function handleProccesChange() {
@@ -139,14 +150,13 @@ export const AddService = () => {
     direction: 'column',
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e: any) => {
     e.preventDefault();
-    try {
-      await createServiceMutation.mutateAsync(serviceState);
+    if (isInEditMode) {
+      updateServiceMutation({ ...serviceState, id });
+    } else {
+      createServiceMutation.mutate(serviceState);
       setServiceState(initialState);
-      // Handle success (e.g., show a success message, clear the form)
-    } catch (error) {
-      // Handle error (e.g., show an error message)
     }
   };
   return (
@@ -595,13 +605,24 @@ export const AddService = () => {
             </Select>
           </Grid>
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-            <Button variant='outlined'>Cancel</Button>
+            <Button
+              variant='outlined'
+              onClick={() => {
+                if (isInEditMode) {
+                  navigate(-1);
+                } else {
+                  navigate('/en/services');
+                }
+              }}
+            >
+              Cancel
+            </Button>
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
               onClick={handleSubmit}
             >
-              Create
+              {isInEditMode ? 'Save' : 'Create'}
             </Button>
           </Box>
         </Grid>

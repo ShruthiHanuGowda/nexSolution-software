@@ -2,7 +2,7 @@ import { useLocation } from 'react-router';
 import { Link, useParams } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import {
-  useDeleteServiceMutation,
+  useDeleteCategoryMutation,
   useGetCategoryDetailsQuery,
 } from 'apis/Category/categoryApi';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
@@ -64,8 +64,8 @@ const MenuItems = [
 export const CategoryManagement = (props: any) => {
   const { id } = useParams();
   const location = useLocation();
-  const deleteCategoryMutation = useDeleteServiceMutation();
-  const { data: categoryDetail } = useGetCategoryDetailsQuery(id);
+  const deleteCategoryMutation = useDeleteCategoryMutation();
+  const { data: categoryDetail } = useGetCategoryDetailsQuery(id!);
 
   const isActive = (path) => {
     return location.pathname.includes(path);

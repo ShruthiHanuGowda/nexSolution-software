@@ -1,9 +1,9 @@
-import { loginResponseAtom } from 'apis/Login/AuthApi';
-import { useAtomValue } from 'jotai';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
+import { useAtomValue } from 'jotai';
 
-import { BASE_URL } from '@flyksoft/helpers/constants';
+import { BASE_URL, BRANCH_ID } from '@flyksoft/helpers/constants';
 import {
   Service,
   Time,
@@ -26,11 +26,11 @@ export interface ServiceResponse {
   currencyType: string;
 }
 
-const fetchServices = async (token: string) => {
+const fetchServices = async (branchId: string, token: string) => {
   const response = await fetch(`${BASE_URL}/services`, {
     headers: {
       token: token,
-      branchId: '1',
+      branchId: branchId,
     },
   });
   if (!response.ok) {
@@ -39,12 +39,16 @@ const fetchServices = async (token: string) => {
   return response.json();
 };
 
-const createService = async (newService: Service, token: string) => {
+const createService = async (
+  branchId: string,
+  newService: Service,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/service`, {
     method: 'POST',
     headers: {
       token: token,
-      branchId: '1',
+      branchId: branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(newService),
@@ -55,12 +59,16 @@ const createService = async (newService: Service, token: string) => {
   return response.json();
 };
 
-const updateService = async ({ id, updatedService }, token) => {
-  const response = await fetch(`${BASE_URL}/service/${id}`, {
+const updateService = async (
+  branchId: string,
+  updatedService: Service,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/service`, {
     method: 'PUT',
     headers: {
       token: token,
-      branchId: '1',
+      branchId: branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(updatedService),
@@ -130,16 +138,15 @@ const fetchServiceOnlineBooking = async (serviceId, token) => {
   return response.json();
 };
 
-export const useGetServicesQuery = () => {
+export const useGetServicesQuery = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     'services',
     () => {
-      if (loginResponse?.accessToken) {
-        return fetchServices(loginResponse.accessToken);
-      } else {
+      if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
+      return fetchServices(branchId, loginResponse.accessToken);
     },
     {
       enabled: !!loginResponse?.accessToken,
@@ -147,12 +154,17 @@ export const useGetServicesQuery = () => {
   );
 };
 
-export const useCreateServiceMutation = () => {
+export const useCreateServiceMutation = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   return useMutation(
-    (newService) => createService(newService, loginResponse?.accessToken),
+    (newService: Service) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return createService(branchId, newService, loginResponse.accessToken);
+    },
     {
       onSuccess: () => {
         queryClient.refetchQueries('services');
@@ -164,9 +176,29 @@ export const useCreateServiceMutation = () => {
 
 export const useUpdateServiceMutation = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useMutation(({ id, updatedService }) =>
-    updateService({ id, updatedService }, loginResponse?.accessToken)
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  const mutation = useMutation(
+    (updatedService: Service) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateService(
+        BRANCH_ID,
+        updatedService,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('serviceDetails');
+        navigate(-1);
+      },
+    }
   );
+
+  return mutation.mutate;
 };
 
 export const useDeleteServiceMutation = () => {
@@ -178,9 +210,15 @@ export const useGetServiceDetailsQuery = (serviceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery<ServiceResponse>(
     ['serviceDetails', serviceId],
-    () => fetchServiceDetails(serviceId, loginResponse?.accessToken),
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchServiceDetails(serviceId, loginResponse?.accessToken);
+    },
     {
-      enabled: !!serviceId,
+      enabled: !!serviceId && !!loginResponse?.accessToken,
     }
   );
 };
