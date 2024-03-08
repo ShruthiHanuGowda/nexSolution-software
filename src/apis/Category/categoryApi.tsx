@@ -137,7 +137,11 @@ export const useUpdateCategoryMutation = () => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('services');
+        queryClient.refetchQueries('categoryDetails');
         navigate(-1);
+      },
+      onError: (error) => {
+        console.error(error);
       },
     }
   );
