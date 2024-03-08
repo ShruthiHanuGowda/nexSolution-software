@@ -15,6 +15,9 @@ import { FormChooseOne } from './partials/FormChooseOne/FormChooseOne';
 import { FormToggleChange } from './partials/FormToggleChange/FormToggleChange';
 import { FormImageMarkup } from './partials/FormImageMarkup/FormImageMarkup';
 import { FormImageUpload } from './partials/FormImageUpload/FormImageUpload';
+import { FormSignatureChange } from './partials/FormSignatureChange/FormSignatureChange';
+import { FormTextBlock } from './partials/FormTextBlockChange/FormTextBlockChange';
+import { FormAppointmentDetails } from './partials/FormAppointmentDetails/FormAppointmentDetails';
 import { ROUTES } from '@flyksoft/routes/router';
 
 export const FormTemplateFormField = () => {
@@ -68,13 +71,13 @@ export const FormTemplateFormField = () => {
       case 'Image Markup':
         return <FormImageMarkup onChange={() => setFormType('')} />
       case 'Signature':
-        return <FormEmailChange onChange={() => setFormType('')} />
+        return <FormSignatureChange onChange={() => setFormType('')} />
       case 'Logout/Section Title':
         return <FormEmailChange onChange={() => setFormType('')} />
       case 'Layout- Text Block':
-        return <FormEmailChange onChange={() => setFormType('')} />
+        return <FormTextBlock onChange={() => setFormType('')} />
       case 'Appointment Details':
-        return <FormEmailChange onChange={() => setFormType('')} />
+        return <FormAppointmentDetails onChange={() => setFormType('')} />
         break;
       default:
         break;
