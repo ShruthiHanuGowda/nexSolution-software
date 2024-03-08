@@ -10,17 +10,36 @@ import {
   InputText,
   MenuItem,
   Select,
+  Switch
 } from '@flyksoft/design/components';
 import { FormControlLabel } from '@flyksoft/design/components/importer';
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
+import { UploadSvg } from '@flyksoft/icons/svg/common/UploadSvg';
+import Checkbox from '@mui/material/Checkbox';
+import ListItemText from '@mui/material/ListItemText';
+
+const markuptools = [
+  'Pen',
+  'Highlighter',
+  'Note',
+  'Text',
+  'Arrow',
+  'Line',
+  'Rectangle',
+  'Ellipse'
+]
 
 export const FormImageMarkup = (props) => {
   const [email, setEmail] = useState('');
-  const [selectMarkup, setSelectMarkup] = useState('Select markup tools')
+  const [selectMarkup, setSelectMarkup] = useState<string[]>(['Select markup tools']);
+  const [imageType, setImageType] = useState('')
   const theme = useTheme();
   const dispatch = useDispatch();
 
+  function handleImageTypeChange(event: React.ChangeEvent<HTMLInputElement>) {
+    setImageType((event.target as HTMLInputElement).value);
+  }
   return (
     <>
       <Grid container direction=' column' lg={10}>
@@ -92,13 +111,13 @@ export const FormImageMarkup = (props) => {
               defaultValue='Select markup tools'
               fullWidth
               name='duration'
+              multiple
             >
-              {[
-                { value: 'tool1', lable: 'tool1' },
-                { value: 'tool2', lable: 'tool2' },
-                { value: 'tool3', lable: 'tool3' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
+              {markuptools.map((name) => (
+                <MenuItem key={name} value={name}>
+                  <Checkbox checked={selectMarkup.indexOf(name) > -1} />
+                  <ListItemText primary={name} />
+                </MenuItem>
               ))}
             </Select>
           </Grid>
@@ -111,8 +130,8 @@ export const FormImageMarkup = (props) => {
             <RadioGroup
               aria-labelledby='demo-controlled-radio-buttons-group'
               name='controlled-radio-buttons-group'
-              value={""}
-              onChange={() => {}}
+              value={imageType}
+              onChange={handleImageTypeChange}
               sx={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -131,7 +150,7 @@ export const FormImageMarkup = (props) => {
                   },
                   marginLeft: '8px',
                 }}
-                value={'all'}
+                value={'template'}
                 control={<Radio />}
                 label='Template'
               />
@@ -145,8 +164,33 @@ export const FormImageMarkup = (props) => {
               >
                 Provide an image to mark up when filling out the form
               </Body2>
+              {
+                imageType === 'template' ?
+                  <Box ml={5} mb={4} display='flex' mt={2} flexDirection='row'>
+                    <UploadSvg
+                      style={{ cursor: 'pointer' }}
+                      onClick={() => console.log('ads')}
+                    />{' '}
+                    <Body2
+                      alignItems='center'
+                      justifyContent='center'
+                      display='flex'
+                      fontSize={15}
+                      fontWeight={500}
+                      sx={{
+                        ml: 1,
+                        color: (theme: any) => theme.palette.primary.main,
+                        cursor: 'pointer',
+                      }}
+                      onClick={() => console.log('add op')}
+                    >
+                      Upload an image
+                    </Body2>
+                  </Box>
+                  : null
+              }
               <FormControlLabel
-                value={'repeating'}
+                value={'userprovider'}
                 sx={{
                   '& .MuiTypography-root': {
                     fontSize: '14px',
@@ -168,6 +212,19 @@ export const FormImageMarkup = (props) => {
                 Select the resources that can be used for this service.
               </Body2>
             </RadioGroup>
+          </Grid>
+          <Grid item ml={2}>
+            <FormControlLabel
+              sx={{
+                '& .MuiTypography-root': {
+                  fontSize: '14px',
+                  fontWeight: 600,
+                },
+                mt: 2,
+              }}
+              control={<Switch size='medium' />}
+              label='Require this field'
+            />
           </Grid>
           <Grid item>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
