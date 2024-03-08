@@ -1,11 +1,7 @@
-import { Box } from '@flyksoft/design/components/importer';
-import { ServiceCategoryManagement } from '../ServiceCategoryManagement/ServiceCategoryManagement';
 import { Outlet } from 'react-router-dom';
 
+import { ServiceCategoryManagement } from '../ServiceCategoryManagement/ServiceCategoryManagement';
+
 export const ServiceCategoryScreen = () => {
-  return (
-    <Box>
-      <ServiceCategoryManagement outlet={<Outlet />} />
-    </Box>
-  );
+  return <ServiceCategoryManagement outlet={<Outlet />} />;
 };

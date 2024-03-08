@@ -3,12 +3,13 @@ import { useGetServicesQuery } from 'apis/Service/serviceApis';
 
 import { Button, InputText } from '@flyksoft/design';
 import { Grid } from '@flyksoft/design/components/importer';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSvg, SearchSvg } from '@flyksoft/icons/svg';
 
 import { SideBarSectionSub } from './partials';
 
 const SideBarSectionsArray = () => {
-  const { data } = useGetServicesQuery();
+  const { data } = useGetServicesQuery(BRANCH_ID);
   const navigate = useNavigate();
 
   return (

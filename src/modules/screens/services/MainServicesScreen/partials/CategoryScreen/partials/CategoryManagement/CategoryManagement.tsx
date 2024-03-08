@@ -2,7 +2,7 @@ import { useLocation } from 'react-router';
 import { Link, useParams } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import {
-  useDeleteServiceMutation,
+  useDeleteCategoryMutation,
   useGetCategoryDetailsQuery,
 } from 'apis/Category/categoryApi';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
@@ -19,6 +19,7 @@ import {
   Grid,
   MenuItem,
 } from '@flyksoft/design/components/importer';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { DeleteSvg, ExportSvg, ImportSvg } from '@flyksoft/icons/svg/common';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common copy/MoreDotsSvg';
 
@@ -64,15 +65,15 @@ const MenuItems = [
 export const CategoryManagement = (props: any) => {
   const { id } = useParams();
   const location = useLocation();
-  const deleteCategoryMutation = useDeleteServiceMutation();
-  const { data: categoryDetail } = useGetCategoryDetailsQuery(id);
+  const deleteCategoryMutation = useDeleteCategoryMutation(BRANCH_ID);
+  const { data: categoryDetail } = useGetCategoryDetailsQuery(id!);
 
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
 
   const handleDelete = () => {
-    deleteCategoryMutation.mutate(id);
+    deleteCategoryMutation.mutate(id!);
   };
   return (
     <Grid container p={5} direction='column'>

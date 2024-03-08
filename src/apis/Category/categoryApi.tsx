@@ -58,12 +58,16 @@ const fetchCategories = async (
 
   return response.json();
 };
-const updateCategory = async ({ id, name, type }: Category, token: string) => {
+const updateCategory = async (
+  branchId: string,
+  { id, name, type }: Category,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/category`, {
     method: 'PUT',
     headers: {
       token: token,
-      branchId: '1',
+      branchId: branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({ id, name, type }),
@@ -74,12 +78,12 @@ const updateCategory = async ({ id, name, type }: Category, token: string) => {
   return response.json();
 };
 
-const deleteCategory = async (id: string, token: string) => {
+const deleteCategory = async (branchId: string, id: string, token: string) => {
   const response = await fetch(`${BASE_URL}/category/${id}`, {
     method: 'DELETE',
     headers: {
       token: token,
-      branchId: '1',
+      branchId: branchId,
     },
   });
   if (!response.ok) {
@@ -108,11 +112,16 @@ export const useCreateCategoryMutation = () => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   return useMutation(
-    ({ name, type }: Category) =>
-      createCategory({ name, type }, loginResponse?.accessToken),
+    ({ name, type }: Category) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return createCategory({ name, type }, loginResponse?.accessToken);
+    },
     {
       onSuccess: () => {
         queryClient.refetchQueries('services');
+        queryClient.refetchQueries('categories');
         navigate('../add-service');
       },
     }
@@ -121,19 +130,36 @@ export const useCreateCategoryMutation = () => {
 
 export const useFetchCategoriesQuery = (branchId: string, type: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery('categories', () =>
-    fetchCategories(loginResponse?.accessToken, branchId, type)
+  return useQuery(
+    'categories',
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchCategories(loginResponse?.accessToken, branchId, type);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
   );
 };
 
-export const useUpdateCategoryMutation = () => {
+export const useUpdateCategoryMutation = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
   return useMutation(
-    ({ id, name, type }) =>
-      updateCategory({ id, name, type }, loginResponse?.accessToken),
+    ({ id, name, type }: { id: string; name: string; type: string }) => {
+      if (!loginResponse?.accessToken || !id) {
+        throw new Error('Access token is not available');
+      }
+      return updateCategory(
+        branchId,
+        { id, name, type },
+        loginResponse?.accessToken
+      );
+    },
     {
       onSuccess: () => {
         queryClient.refetchQueries('services');
@@ -147,24 +173,37 @@ export const useUpdateCategoryMutation = () => {
   );
 };
 
-export const useDeleteServiceMutation = () => {
+export const useDeleteCategoryMutation = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
-  return useMutation((id) => deleteCategory(id, loginResponse?.accessToken), {
-    onSuccess: () => {
-      queryClient.refetchQueries('services');
-      navigate('/en/services');
+  return useMutation(
+    (serviceId: string) => {
+      if (!loginResponse?.accessToken || !serviceId) {
+        throw new Error('Access token or serviceId is not available');
+      }
+      return deleteCategory(branchId, serviceId, loginResponse?.accessToken);
     },
-  });
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('services');
+        navigate('/en/services');
+      },
+    }
+  );
 };
 
 export const useGetCategoryDetailsQuery = (serviceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery<CategoryResponse>(
     ['categoryDetails', serviceId],
-    () => fetchCategoryDetails(serviceId, loginResponse?.accessToken),
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchCategoryDetails(serviceId, loginResponse?.accessToken);
+    },
     {
       enabled: !!serviceId,
     }

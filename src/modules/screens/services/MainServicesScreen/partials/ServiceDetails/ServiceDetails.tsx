@@ -1,4 +1,5 @@
 import { useNavigate, useParams } from 'react-router-dom';
+import { Theme } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useGetServiceDetailsQuery } from 'apis/Service/serviceApis';
 
@@ -15,7 +16,7 @@ export const ServiceDetails = () => {
 
   const navigate = useNavigate();
   const { id } = useParams();
-  const { data: serviceDetail } = useGetServiceDetailsQuery(id);
+  const { data: serviceDetail } = useGetServiceDetailsQuery(id!);
 
   const categoryData = [
     { title: 'Service Code', description: serviceDetail?.code },
@@ -32,9 +33,9 @@ export const ServiceDetails = () => {
       p={2}
       lg={8}
       sx={{
-        borderRadius: (theme: any) => theme.spacing(2.5),
-        border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
-        backgroundColor: (theme: any) => theme.palette.background.paper,
+        borderRadius: (theme: Theme) => theme.spacing(2.5),
+        border: (theme: Theme) => `2px solid ${theme.palette.grey[200]}`,
+        backgroundColor: (theme: Theme) => theme.palette.background.paper,
         width: '600px', // Default width for larger screens
         [theme.breakpoints.down('sm')]: {
           width: 'auto', // Set width to auto for screens under 800px
@@ -49,8 +50,8 @@ export const ServiceDetails = () => {
         <Button
           sx={{
             borderRadius: (theme) => theme.spacing(1.5),
-            backgroundColor: (theme: any) => theme.palette.background.paper,
-            border: (theme: any) =>
+            backgroundColor: (theme: Theme) => theme.palette.background.paper,
+            border: (theme: Theme) =>
               `1px solid ${theme.palette.grey[400]} !important`,
             color: 'black !important',
             p: 1,

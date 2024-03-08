@@ -24,7 +24,16 @@ const fetchVats = async (accessToken: string, branchId: string) => {
 
 export const useGetVatsQuery = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery('vats', () =>
-    fetchVats(loginResponse?.accessToken, branchId)
+  return useQuery(
+    'vats',
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchVats(loginResponse?.accessToken, branchId);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
   );
 };
