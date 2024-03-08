@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
 
-import { BASE_URL, BRANCH_ID } from '@flyksoft/helpers/constants';
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import {
   Service,
   Time,
@@ -79,12 +79,12 @@ const updateService = async (
   return response.json();
 };
 
-const deleteService = async (id, token) => {
+const deleteService = async (branchId: string, id: string, token: string) => {
   const response = await fetch(`${BASE_URL}/service/${id}`, {
     method: 'DELETE',
     headers: {
       token: token,
-      branchId: '1',
+      branchId: branchId,
     },
   });
   if (!response.ok) {
@@ -174,7 +174,7 @@ export const useCreateServiceMutation = (branchId: string) => {
   );
 };
 
-export const useUpdateServiceMutation = () => {
+export const useUpdateServiceMutation = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -185,7 +185,7 @@ export const useUpdateServiceMutation = () => {
         throw new Error('Access token is not available');
       }
       return updateService(
-        BRANCH_ID,
+        branchId,
         updatedService,
         loginResponse?.accessToken
       );
@@ -201,9 +201,25 @@ export const useUpdateServiceMutation = () => {
   return mutation.mutate;
 };
 
-export const useDeleteServiceMutation = () => {
+export const useDeleteServiceMutation = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useMutation((id) => deleteService(id, loginResponse?.accessToken));
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  return useMutation(
+    (id: string) => {
+      if (!loginResponse?.accessToken || !id) {
+        throw new Error('Access token is not available');
+      }
+      return deleteService(branchId, id, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('services');
+        navigate('/en/services');
+      },
+    }
+  );
 };
 
 export const useGetServiceDetailsQuery = (serviceId: string) => {

@@ -19,6 +19,7 @@ import {
   Grid,
   MenuItem,
 } from '@flyksoft/design/components/importer';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { DeleteSvg, ExportSvg, ImportSvg } from '@flyksoft/icons/svg/common';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common copy/MoreDotsSvg';
 
@@ -64,7 +65,7 @@ const MenuItems = [
 export const CategoryManagement = (props: any) => {
   const { id } = useParams();
   const location = useLocation();
-  const deleteCategoryMutation = useDeleteCategoryMutation();
+  const deleteCategoryMutation = useDeleteCategoryMutation(BRANCH_ID);
   const { data: categoryDetail } = useGetCategoryDetailsQuery(id!);
 
   const isActive = (path) => {
@@ -72,7 +73,7 @@ export const CategoryManagement = (props: any) => {
   };
 
   const handleDelete = () => {
-    deleteCategoryMutation.mutate(id);
+    deleteCategoryMutation.mutate(id!);
   };
   return (
     <Grid container p={5} direction='column'>

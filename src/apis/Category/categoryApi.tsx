@@ -58,12 +58,16 @@ const fetchCategories = async (
 
   return response.json();
 };
-const updateCategory = async ({ id, name, type }: Category, token: string) => {
+const updateCategory = async (
+  branchId: string,
+  { id, name, type }: Category,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/category`, {
     method: 'PUT',
     headers: {
       token: token,
-      branchId: '1',
+      branchId: branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({ id, name, type }),
@@ -74,12 +78,12 @@ const updateCategory = async ({ id, name, type }: Category, token: string) => {
   return response.json();
 };
 
-const deleteCategory = async (id: string, token: string) => {
+const deleteCategory = async (branchId: string, id: string, token: string) => {
   const response = await fetch(`${BASE_URL}/category/${id}`, {
     method: 'DELETE',
     headers: {
       token: token,
-      branchId: '1',
+      branchId: branchId,
     },
   });
   if (!response.ok) {
@@ -140,17 +144,21 @@ export const useFetchCategoriesQuery = (branchId: string, type: string) => {
   );
 };
 
-export const useUpdateCategoryMutation = () => {
+export const useUpdateCategoryMutation = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
   return useMutation(
     ({ id, name, type }: { id: string; name: string; type: string }) => {
-      if (!loginResponse?.accessToken) {
+      if (!loginResponse?.accessToken || !id) {
         throw new Error('Access token is not available');
       }
-      return updateCategory({ id, name, type }, loginResponse?.accessToken);
+      return updateCategory(
+        branchId,
+        { id, name, type },
+        loginResponse?.accessToken
+      );
     },
     {
       onSuccess: () => {
@@ -165,7 +173,7 @@ export const useUpdateCategoryMutation = () => {
   );
 };
 
-export const useDeleteCategoryMutation = () => {
+export const useDeleteCategoryMutation = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -175,7 +183,7 @@ export const useDeleteCategoryMutation = () => {
       if (!loginResponse?.accessToken || !serviceId) {
         throw new Error('Access token or serviceId is not available');
       }
-      return deleteCategory(serviceId, loginResponse?.accessToken);
+      return deleteCategory(branchId, serviceId, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {

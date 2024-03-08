@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useParams } from 'react-router';
 import { useNavigate } from 'react-router-dom';
+import { Theme } from '@mui/material';
 import { useTheme } from '@mui/system';
 import {
   useGetCategoryDetailsQuery,
@@ -11,24 +12,25 @@ import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 export const EditCategory = () => {
-  const [catName, setCatName] = useState();
+  const [catName, setCatName] = useState('');
 
   const theme = useTheme();
 
   const { id } = useParams();
 
-  const updateCategoryMutation = useUpdateCategoryMutation();
+  const updateCategoryMutation = useUpdateCategoryMutation(BRANCH_ID);
 
-  const { data: categoryDetail } = useGetCategoryDetailsQuery(id);
+  const { data: categoryDetail } = useGetCategoryDetailsQuery(id!);
 
   const navigate = useNavigate();
 
   const handleClick = () => {
     updateCategoryMutation.mutate({
-      id: id,
-      name: catName,
+      id: id!,
+      name: catName!,
       type: 'service',
     });
   };
@@ -38,9 +40,9 @@ export const EditCategory = () => {
       p={2}
       lg={8}
       sx={{
-        borderRadius: (theme: any) => theme.spacing(2.5),
-        border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
-        backgroundColor: (theme: any) => theme.palette.background.paper,
+        borderRadius: (theme: Theme) => theme.spacing(2.5),
+        border: (theme: Theme) => `2px solid ${theme.palette.grey[200]}`,
+        backgroundColor: (theme: Theme) => theme.palette.background.paper,
         width: '600px', // Default width for larger screens
         [theme.breakpoints.down('sm')]: {
           width: 'auto', // Set width to auto for screens under 800px
@@ -53,7 +55,7 @@ export const EditCategory = () => {
       <Grid item>
         <Body2
           sx={{
-            color: (theme: any) => theme.palette.text.primary,
+            color: (theme: Theme) => theme.palette.text.primary,
             fontWeight: 600,
             fontSize: '20px',
           }}
@@ -66,7 +68,7 @@ export const EditCategory = () => {
       <Grid item ml={2}>
         <Body2
           sx={{
-            color: (theme: any) => theme.palette.text.primary,
+            color: (theme: Theme) => theme.palette.text.primary,
             fontWeight: 600,
           }}
           mb={1}

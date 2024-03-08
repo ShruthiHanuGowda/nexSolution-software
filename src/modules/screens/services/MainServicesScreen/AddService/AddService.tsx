@@ -92,8 +92,7 @@ export const AddService = () => {
 
   const createServiceMutation = useCreateServiceMutation(BRANCH_ID);
 
-  const updateServiceMutation = useUpdateServiceMutation();
-  // updateServiceMutation({ updatedService: serviceState, serviceId: id! });
+  const updateServiceMutation = useUpdateServiceMutation(BRANCH_ID);
 
   console.log('serviceState', serviceState);
   console.log('serviceDetail', serviceDetail);

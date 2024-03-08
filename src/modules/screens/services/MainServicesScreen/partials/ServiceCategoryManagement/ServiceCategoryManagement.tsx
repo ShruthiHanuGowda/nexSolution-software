@@ -1,6 +1,9 @@
 import { Link, useLocation, useParams } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
-import { useGetServiceDetailsQuery } from 'apis/Service/serviceApis';
+import {
+  useDeleteServiceMutation,
+  useGetServiceDetailsQuery,
+} from 'apis/Service/serviceApis';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
@@ -30,11 +33,14 @@ const SideTabs = [
 export const ServiceCategoryManagement = (props: any) => {
   const location = useLocation();
   const { id } = useParams();
-  const { data: serviceDetail } = useGetServiceDetailsQuery(id);
-  const isActive = (path) => {
+  const { data: serviceDetail } = useGetServiceDetailsQuery(id!);
+  const deleteServiceMutation = useDeleteServiceMutation(id!);
+  const isActive = (path: any) => {
     return location.pathname.includes(path);
   };
-
+  const handleDelete = () => {
+    deleteServiceMutation.mutate(id!);
+  };
   return (
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
@@ -85,10 +91,7 @@ export const ServiceCategoryManagement = (props: any) => {
                   }}
                   {...bindMenu(popupState)}
                 >
-                  <MenuItem
-                    sx={{ gap: 1, py: 1 }}
-                    onClick={console.log('pass')}
-                  >
+                  <MenuItem sx={{ gap: 1, py: 1 }} onClick={handleDelete}>
                     <DeleteSvg
                       style={{
                         width: '15px',
