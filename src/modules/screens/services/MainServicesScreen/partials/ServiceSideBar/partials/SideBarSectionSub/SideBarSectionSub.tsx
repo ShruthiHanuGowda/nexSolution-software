@@ -16,6 +16,7 @@ export const SideBarSectionSub = ({ category }) => {
 
   function handleClick() {
     setOpen(!open);
+    navigate(`category/${category.id}/details`);
   }
   return (
     <>
@@ -24,6 +25,7 @@ export const SideBarSectionSub = ({ category }) => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
+          cursor: 'pointer',
           p: 1,
         }}
         onClick={handleClick}
@@ -39,7 +41,6 @@ export const SideBarSectionSub = ({ category }) => {
               fontWeight: 900,
             },
           }}
-          onClick={() => navigate(`category/${category.id}/details`)}
           primary={category.name}
         />
         {category?.services?.length > 0 ? (
