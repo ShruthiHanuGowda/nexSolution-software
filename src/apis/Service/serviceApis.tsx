@@ -193,6 +193,7 @@ export const useUpdateServiceMutation = (branchId: string) => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('serviceDetails');
+        queryClient.refetchQueries('services');
         navigate(-1);
       },
     }

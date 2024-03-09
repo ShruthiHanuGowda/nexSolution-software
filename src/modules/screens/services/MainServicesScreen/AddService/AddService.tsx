@@ -99,11 +99,39 @@ export const AddService = () => {
 
   const updateServiceMutation = useUpdateServiceMutation(BRANCH_ID);
 
-  console.log('serviceState', serviceState);
-  console.log('serviceDetail', serviceDetail);
+  const schema = yup
+    .object({
+      code: yup.string().required('required'),
+      name: yup.string().required('required'),
+      description: yup.string().required('required'),
+      category: yup.string().required('required'),
+      duration: yup
+        .number()
+        .required('required')
+        .typeError('Duration must be a number'),
+      price: yup
+        .number()
+        .required('required')
+        .typeError('Price must be a number'),
+      branches: yup.array().of(yup.string().required()),
+      vat: yup.string().required('required'),
+    })
+    .required();
+
+  const {
+    handleSubmit,
+    control,
+    clearErrors,
+    reset,
+    formState: { errors },
+  } = useForm({
+    mode: 'onBlur',
+    resolver: yupResolver(schema),
+  });
+
   useEffect(() => {
     if (serviceDetail) {
-      setServiceState({
+      const newState = {
         code: serviceDetail.code,
         name: serviceDetail.name,
         description: serviceDetail.description,
@@ -111,38 +139,17 @@ export const AddService = () => {
         duration: serviceDetail.duration,
         price: serviceDetail.price,
         branches: serviceDetail?.branches?.map((branch) => branch.id),
-        vat: serviceDetail.id,
+        vat: serviceDetail?.vat?.id,
         loyaltyPoint: serviceDetail.loyaltyPoint,
         processingTime: serviceDetail.processingTime,
         bufferTime: serviceDetail.bufferTime,
         image: null,
-      });
+      };
+      setServiceState(newState);
+      reset(newState);
+      clearErrors();
     }
-  }, [serviceDetail]);
-
-  const schema = yup
-    .object({
-      code: yup.string().required('required'),
-      name: yup.string().required('required'),
-      description: yup.string().required('required'),
-      category: yup.string().required('required'),
-      duration: yup.number().required('required'),
-      price: yup.number().required('required'),
-      branches: yup.string().required('required'),
-      vat: yup.string().required('required'),
-    })
-    .required();
-
-  const {
-    register,
-    handleSubmit,
-    control,
-    clearErrors,
-    formState: { errors },
-  } = useForm({
-    mode: 'onBlur',
-    resolver: yupResolver(schema),
-  });
+  }, [serviceDetail, reset, clearErrors]);
 
   const handleInputChange = (e) => {
     setServiceState((oldState) => ({
@@ -184,8 +191,8 @@ export const AddService = () => {
       updateServiceMutation({ ...serviceState, id });
     } else {
       createServiceMutation.mutate(serviceState);
-      setServiceState(initialState);
     }
+    setServiceState(initialState);
   };
   const requiredError = (
     <Body2
@@ -199,7 +206,6 @@ export const AddService = () => {
       !required
     </Body2>
   );
-  console.log('errors', errors);
   return (
     <Grid {...containerStyles} direction='column'>
       <form autoComplete='off' noValidate onSubmit={handleSubmit(onSubmit)}>
@@ -622,8 +628,8 @@ export const AddService = () => {
                 <Select
                   {...field}
                   value={
-                    vats?.results.find((vat) => vat.id === serviceState.vat)
-                      ?.name || ''
+                    vats?.results.find((vat) => vat.id === serviceState?.vat)
+                      ?.amount || ''
                   }
                   onChange={(value) => {
                     const selectedVatAmount = value;
@@ -638,6 +644,8 @@ export const AddService = () => {
                   }}
                   defaultValue='5'
                   fullWidth
+                  label='Select Vat'
+                  showLabel={false}
                   helperText={errors?.vat?.message}
                   error={!!errors?.vat}
                 >
@@ -689,7 +697,12 @@ export const AddService = () => {
               control={control}
               render={({ field }) => (
                 <Select
-                  value={serviceState.branches}
+                  value={
+                    branches?.results.find((branch) => {
+                      const isMatch = branch.id === serviceState?.branches?.[0];
+                      return isMatch;
+                    })?.name || ''
+                  }
                   label='Select Branch'
                   onChange={(value) => {
                     const selectedBranchName = value;

@@ -120,8 +120,8 @@ export const ServiceCategoryManagement = (props: any) => {
           {
             <Grid container direction='row' mt={4}>
               <Grid lg={4} container direction='column'>
-                {SideTabs.map((tab) => (
-                  <Grid item mb={5}>
+                {SideTabs.map((tab, i) => (
+                  <Grid item mb={5} key={tab + i}>
                     <Link to={tab.toLocaleLowerCase()}>
                       <Typography
                         style={{

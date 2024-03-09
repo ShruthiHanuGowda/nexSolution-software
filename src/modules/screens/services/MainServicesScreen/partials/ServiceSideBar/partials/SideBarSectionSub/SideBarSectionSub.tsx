@@ -52,7 +52,7 @@ export const SideBarSectionSub = ({ category }) => {
       </Box>
       <Collapse in={open} timeout='auto' unmountOnExit>
         {category?.services?.map((service: { name: string; id: string }) => (
-          <Link to={`categories/${service.id}/details`}>
+          <Link to={`categories/${service.id}/details`} key={service.id}>
             <Typography fontSize={14} sx={{ ml: 9, mt: 1, color: 'black' }}>
               {service.name}
             </Typography>
