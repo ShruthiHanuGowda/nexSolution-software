@@ -124,6 +124,9 @@ export const useCreateCategoryMutation = () => {
         queryClient.refetchQueries('categories');
         navigate('../add-service');
       },
+      onError: (error) => {
+        console.error('errrr2', error);
+      },
     }
   );
 };

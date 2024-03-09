@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { yupResolver } from '@hookform/resolvers/yup';
 import { useTheme } from '@mui/system';
+import { useGetBranchesQuery } from 'apis/Branch/branchApis';
 import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
 import {} from 'apis/Service/serviceApi';
 import {
@@ -10,6 +13,7 @@ import {
 } from 'apis/Service/serviceApis';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { atom, useAtom } from 'jotai';
+import * as yup from 'yup';
 
 import {
   Body2,
@@ -34,28 +38,28 @@ export interface Time {
 }
 
 export interface Service {
-  code: string;
-  name: string;
-  description: string;
-  category: string;
+  code: string | null;
+  name: string | null;
+  description: string | null;
+  category: string | null;
   duration: number;
-  price: number;
-  branches: string[];
-  vat: string;
+  price: number | null;
+  branches: string[] | null;
+  vat: string | null;
   loyaltyPoint: number;
   processingTime: Time;
   bufferTime: Time;
   image: null;
 }
 const initialState = {
-  code: '',
-  name: '',
-  description: '',
-  category: '',
-  duration: 0,
-  price: 0,
-  branches: [],
-  vat: '',
+  code: null,
+  name: null,
+  description: null,
+  category: null,
+  duration: null,
+  price: null,
+  branches: null,
+  vat: null,
   loyaltyPoint: 0,
   processingTime: {
     isActive: false,
@@ -89,6 +93,7 @@ export const AddService = () => {
   const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'service');
 
   const { data: vats } = useGetVatsQuery(BRANCH_ID);
+  const { data: branches } = useGetBranchesQuery(BRANCH_ID);
 
   const createServiceMutation = useCreateServiceMutation(BRANCH_ID);
 
@@ -115,11 +120,36 @@ export const AddService = () => {
     }
   }, [serviceDetail]);
 
+  const schema = yup
+    .object({
+      code: yup.string().required('required'),
+      name: yup.string().required('required'),
+      description: yup.string().required('required'),
+      category: yup.string().required('required'),
+      duration: yup.number().required('required'),
+      price: yup.number().required('required'),
+      branches: yup.string().required('required'),
+      vat: yup.string().required('required'),
+    })
+    .required();
+
+  const {
+    register,
+    handleSubmit,
+    control,
+    clearErrors,
+    formState: { errors },
+  } = useForm({
+    mode: 'onBlur',
+    resolver: yupResolver(schema),
+  });
+
   const handleInputChange = (e) => {
     setServiceState((oldState) => ({
       ...oldState,
       [e.target.name]: e.target.value,
     }));
+    clearErrors(e.target.name);
   };
 
   const isInEditMode = location.pathname.includes('/edit');
@@ -149,8 +179,7 @@ export const AddService = () => {
     direction: 'column',
   };
 
-  const handleSubmit = (e: any) => {
-    e.preventDefault();
+  const onSubmit = () => {
     if (isInEditMode) {
       updateServiceMutation({ ...serviceState, id });
     } else {
@@ -158,9 +187,22 @@ export const AddService = () => {
       setServiceState(initialState);
     }
   };
+  const requiredError = (
+    <Body2
+      sx={{
+        color: '#D50000',
+        fontWeight: 500,
+        fontSize: '12px',
+      }}
+      mb={1}
+    >
+      !required
+    </Body2>
+  );
+  console.log('errors', errors);
   return (
-    <>
-      <Grid {...containerStyles} direction='column'>
+    <Grid {...containerStyles} direction='column'>
+      <form autoComplete='off' noValidate onSubmit={handleSubmit(onSubmit)}>
         <Grid item mb={3}>
           <Body2
             sx={{
@@ -180,16 +222,28 @@ export const AddService = () => {
               }}
               mb={1}
             >
-              Service ID
+              Service Code
             </Body2>
-            <InputText
-              value={serviceState.code}
-              onChange={handleInputChange}
-              size='small'
-              placeholder='Enter your service id'
+            <Controller
               name='code'
+              control={control}
+              render={({ field }) => (
+                <InputText
+                  {...field}
+                  value={serviceState.code}
+                  onChange={(e) => {
+                    handleInputChange(e);
+                    field.onChange(e); // Pass the change back to react-hook-form
+                  }}
+                  size='small'
+                  placeholder='Enter your service code'
+                  helperText={errors?.code?.message}
+                  error={!!errors?.code}
+                />
+              )}
             />
           </Grid>
+
           <Grid item mb={2}>
             <Body2
               sx={{
@@ -200,12 +254,23 @@ export const AddService = () => {
             >
               Service Name
             </Body2>
-            <InputText
-              value={serviceState.name}
-              onChange={handleInputChange}
-              size='small'
-              placeholder='e.g. Long Cut'
+            <Controller
               name='name'
+              control={control}
+              render={({ field }) => (
+                <InputText
+                  {...field}
+                  value={serviceState.name}
+                  onChange={(e) => {
+                    handleInputChange(e);
+                    field.onChange(e);
+                  }}
+                  size='small'
+                  placeholder='e.g. Long Cut'
+                  helperText={errors?.name?.message}
+                  error={!!errors?.name}
+                />
+              )}
             />
           </Grid>
           <Grid item mb={2}>
@@ -218,12 +283,23 @@ export const AddService = () => {
             >
               Description
             </Body2>
-            <InputText
-              value={serviceState.description}
-              onChange={handleInputChange}
-              size='small'
-              placeholder='Enter your description'
+            <Controller
               name='description'
+              control={control}
+              render={({ field }) => (
+                <InputText
+                  {...field}
+                  value={serviceState.description}
+                  onChange={(e) => {
+                    handleInputChange(e);
+                    field.onChange(e);
+                  }}
+                  size='small'
+                  placeholder='Enter your description'
+                  helperText={errors?.description?.message}
+                  error={!!errors?.description}
+                />
+              )}
             />
           </Grid>
           <Grid item mb={2}>
@@ -236,32 +312,46 @@ export const AddService = () => {
             >
               Category Name
             </Body2>
-            <Select
-              value={
-                categories?.results.find(
-                  (cat) => cat.id === serviceState.category
-                )?.name || ''
-              }
-              onChange={(value) => {
-                const selectedCategoryName = value;
-                const selectedCategory = categories?.results?.find(
-                  (cat) => cat.name === selectedCategoryName
-                );
-                setServiceState((oldState) => ({
-                  ...oldState,
-                  category: selectedCategory?.id as string,
-                }));
-              }}
-              defaultValue='select category'
-              fullWidth
+            <Controller
               name='category'
-            >
-              {categories?.results?.map((cat: { name: string; id: string }) => (
-                <MenuItem id={cat.id} value={cat.name}>
-                  {cat.name}
-                </MenuItem>
-              ))}
-            </Select>
+              control={control}
+              render={({ field }) => (
+                <Select
+                  {...field}
+                  value={
+                    categories?.results.find(
+                      (cat) => cat.id === serviceState.category
+                    )?.name || ''
+                  }
+                  onChange={(value) => {
+                    const selectedCategoryName = value;
+                    const selectedCategory = categories?.results?.find(
+                      (cat) => cat.name === selectedCategoryName
+                    );
+                    setServiceState((oldState) => ({
+                      ...oldState,
+                      category: selectedCategory?.id as string,
+                    }));
+                    field.onChange(value);
+                  }}
+                  label='Select Category'
+                  showLabel={false}
+                  fullWidth
+                  helperText={errors?.category?.message}
+                  error={!!errors?.category}
+                >
+                  {categories?.results?.map(
+                    (cat: { name: string; id: string }) => (
+                      <MenuItem id={cat.id} value={cat.name}>
+                        {cat.name}
+                      </MenuItem>
+                    )
+                  )}
+                </Select>
+              )}
+            />
+            {errors?.category && requiredError}
+
             <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
               <AddSquare
                 style={{ cursor: 'pointer' }}
@@ -292,26 +382,25 @@ export const AddService = () => {
             >
               Duration
             </Body2>
-            <Select
-              value={serviceState.duration}
-              onChange={(value) => {
-                setServiceState((oldState) => ({
-                  ...oldState,
-                  duration: value as number,
-                }));
-              }}
-              defaultValue='0'
-              fullWidth
+            <Controller
               name='duration'
-            >
-              {[
-                { value: 15, lable: '15 min' },
-                { value: 30, lable: '30 min' },
-                { value: 45, lable: '45 min' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
-              ))}
-            </Select>
+              control={control}
+              render={({ field }) => (
+                <InputText
+                  {...field}
+                  value={serviceState.duration}
+                  onChange={(e) => {
+                    handleInputChange(e);
+                    field.onChange(e);
+                  }}
+                  size='small'
+                  placeholder='Enter Duration in min'
+                  name='duration'
+                  helperText={errors?.duration?.message}
+                  error={!!errors?.duration}
+                />
+              )}
+            />
           </Grid>
           <Grid item mb={2}>
             <Body2
@@ -323,17 +412,28 @@ export const AddService = () => {
             >
               Price
             </Body2>
-            <InputText
-              value={serviceState.price}
-              onChange={(e) => {
-                setServiceState((oldState) => ({
-                  ...oldState,
-                  price: Number(e.target.value),
-                }));
-              }}
-              size='small'
-              placeholder='AED 35.00'
+            <Controller
               name='price'
+              control={control}
+              render={({ field }) => (
+                <InputText
+                  {...field}
+                  value={serviceState.price}
+                  onChange={(e) => {
+                    setServiceState((oldState) => ({
+                      ...oldState,
+                      price: Number(e.target.value),
+                    }));
+                    clearErrors('price');
+                    field.onChange(e.target.value);
+                  }}
+                  size='small'
+                  placeholder='AED 35.00'
+                  name='price'
+                  helperText={errors?.price?.message}
+                  error={!!errors?.price}
+                />
+              )}
             />
           </Grid>
           <Grid item mb={2}>
@@ -515,30 +615,41 @@ export const AddService = () => {
             >
               Vat
             </Body2>
-            <Select
-              value={
-                vats?.results.find((vat) => vat.id === serviceState.vat)
-                  ?.name || ''
-              }
-              onChange={(value) => {
-                const selectedVatAmount = value;
-                const selectedVat = vats?.results?.find(
-                  (vat) => vat.amount === selectedVatAmount
-                );
-                setServiceState((oldState) => ({
-                  ...oldState,
-                  vat: selectedVat?.id as string,
-                }));
-              }}
-              defaultValue='5'
-              fullWidth
-            >
-              {vats?.results?.map((vat) => (
-                <MenuItem key={vat.id} value={vat.amount}>
-                  {vat.amount}
-                </MenuItem>
-              ))}
-            </Select>
+            <Controller
+              name='vat'
+              control={control}
+              render={({ field }) => (
+                <Select
+                  {...field}
+                  value={
+                    vats?.results.find((vat) => vat.id === serviceState.vat)
+                      ?.name || ''
+                  }
+                  onChange={(value) => {
+                    const selectedVatAmount = value;
+                    const selectedVat = vats?.results?.find(
+                      (vat) => vat.amount === selectedVatAmount
+                    );
+                    setServiceState((oldState) => ({
+                      ...oldState,
+                      vat: selectedVat?.id as string,
+                    }));
+                    field.onChange(value);
+                  }}
+                  defaultValue='5'
+                  fullWidth
+                  helperText={errors?.vat?.message}
+                  error={!!errors?.vat}
+                >
+                  {vats?.results?.map((vat) => (
+                    <MenuItem key={vat.id} value={vat.amount}>
+                      {vat.amount}
+                    </MenuItem>
+                  ))}
+                </Select>
+              )}
+            />
+            {errors?.vat && requiredError}
           </Grid>
           <Grid item mb={2}>
             <Body2
@@ -573,40 +684,45 @@ export const AddService = () => {
             >
               Branch
             </Body2>
-            <Select
-              value={serviceState.branches}
-              //Todo: add dynamic branches
-              onChange={(value) => {
-                setServiceState((oldState) => ({
-                  ...oldState,
-                  branches: ['65b210a44d8776c7e1c87ed2'],
-                }));
-              }}
-              defaultValue='beautiful minds salon'
-              fullWidth
-            >
-              {[
-                {
-                  value: '65b210a44d8776c7e1c87ed2',
-                  lable: 'beautiful minds salon1',
-                },
-                {
-                  value: '65b210a44d8776c7e1c87ed2',
-                  lable: 'beautiful minds salon2',
-                },
-                {
-                  value: '65b210a44d8776c7e1c87ed2',
-                  lable: 'beautiful minds salon3',
-                },
-              ].map((i) => (
-                <MenuItem value={i.lable}>{i.lable}</MenuItem>
-              ))}
-            </Select>
+            <Controller
+              name='branches'
+              control={control}
+              render={({ field }) => (
+                <Select
+                  value={serviceState.branches}
+                  label='Select Branch'
+                  onChange={(value) => {
+                    const selectedBranchName = value;
+                    const selectedBranch = branches?.results?.find(
+                      (branch) => branch.name === selectedBranchName
+                    );
+                    setServiceState((oldState) => ({
+                      ...oldState,
+                      branches: [selectedBranch?.id],
+                    }));
+                    field.onChange(value);
+                  }}
+                  showLabel={false}
+                  placeholder='Select Branch'
+                  fullWidth
+                  helperText={errors?.branches?.message}
+                  error={!!errors?.branches}
+                >
+                  {branches?.results?.map((branch) => (
+                    <MenuItem key={branch.id} value={branch.name}>
+                      {branch.name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              )}
+            />
+            {errors.branches && requiredError}
           </Grid>
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
             <Button
               variant='outlined'
               onClick={() => {
+                setServiceState(initialState);
                 if (isInEditMode) {
                   navigate(-1);
                 } else {
@@ -619,13 +735,13 @@ export const AddService = () => {
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
-              onClick={handleSubmit}
+              type='submit'
             >
               {isInEditMode ? 'Save' : 'Create'}
             </Button>
           </Box>
         </Grid>
-      </Grid>
-    </>
+      </form>
+    </Grid>
   );
 };
