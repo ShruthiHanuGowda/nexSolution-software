@@ -8,18 +8,12 @@ import { useDispatch } from 'react-redux';
 
 export const FormToggleChange = (props) => {
   const [email, setEmail] = useState('');
-  const [emailAdd, setEmailAdd] = useState('');
   const theme = useTheme();
   const dispatch = useDispatch();
 
   return (
     <>
       <Grid container direction=' column' lg={10}>
-        <Grid item>
-          <Body2 fontSize={16} fontWeight={600}>
-            Form Fields
-          </Body2>
-        </Grid>
         <Grid
           container
           p={3}
