@@ -6,7 +6,7 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 import { addItem } from 'reducers/index';
 import { useDispatch } from 'react-redux';
 
-export const FormToggleChange = (props) => {
+export const FormLayoutChange = (props) => {
   const [email, setEmail] = useState('');
   const theme = useTheme();
   const dispatch = useDispatch();

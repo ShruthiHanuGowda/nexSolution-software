@@ -18,6 +18,7 @@ import { FormImageUpload } from './partials/FormImageUpload/FormImageUpload';
 import { FormSignatureChange } from './partials/FormSignatureChange/FormSignatureChange';
 import { FormTextBlock } from './partials/FormTextBlockChange/FormTextBlockChange';
 import { FormAppointmentDetails } from './partials/FormAppointmentDetails/FormAppointmentDetails';
+import { FormLayoutChange } from './partials/FormLayoutChange/FormLayoutChange';
 import { ROUTES } from '@flyksoft/routes/router';
 
 export const FormTemplateFormField = () => {
@@ -38,7 +39,7 @@ export const FormTemplateFormField = () => {
     { title: 'Image/PDF Upload', visited: false },
     { title: 'Image Markup', visited: false },
     { title: 'Signature', visited: false },
-    { title: 'Logout/Section Title', visited: false },
+    { title: 'Loyout/Section Title', visited: false },
     { title: 'Layout- Text Block', visited: false },
     { title: 'Appointment Details', visited: false },
   ]);
@@ -72,8 +73,8 @@ export const FormTemplateFormField = () => {
         return <FormImageMarkup onChange={() => setFormType('')} />
       case 'Signature':
         return <FormSignatureChange onChange={() => setFormType('')} />
-      case 'Logout/Section Title':
-        return <FormEmailChange onChange={() => setFormType('')} />
+      case 'Loyout/Section Title':
+        return <FormLayoutChange onChange={() => setFormType('')} />
       case 'Layout- Text Block':
         return <FormTextBlock onChange={() => setFormType('')} />
       case 'Appointment Details':
