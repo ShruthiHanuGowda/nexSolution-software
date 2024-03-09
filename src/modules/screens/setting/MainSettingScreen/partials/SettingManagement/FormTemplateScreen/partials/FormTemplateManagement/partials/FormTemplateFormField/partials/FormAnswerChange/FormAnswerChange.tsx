@@ -94,7 +94,7 @@ export const FormAnswerChange = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem(props.type)); props.onChange() } }}
+                onClick={() => { { dispatch(addItem(props.type)); props.onChange(`${props.type} Answer`) } }}
               >
                 Save
               </Button>

@@ -74,7 +74,7 @@ export const FormSignatureChange = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem('Signature')); props.onChange() } }}
+                onClick={() => { { dispatch(addItem('Signature')); props.onChange('Signature') } }}
               >
                 Save
               </Button>

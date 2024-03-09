@@ -84,7 +84,7 @@ export const FormBirthdayChange = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem('birthday')); props.onChange() } }}
+                onClick={() => { { dispatch(addItem('birthday')); props.onChange('Birthday') } }}
               >
                 Save
               </Button>

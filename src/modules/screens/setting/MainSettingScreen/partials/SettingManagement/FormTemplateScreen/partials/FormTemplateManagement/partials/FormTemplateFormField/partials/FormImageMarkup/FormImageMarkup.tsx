@@ -226,7 +226,7 @@ export const FormImageMarkup = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem('markup')); props.onChange() } }}
+                onClick={() => { { dispatch(addItem('markup')); props.onChange('Image Markup') } }}
               >
                 Save
               </Button>

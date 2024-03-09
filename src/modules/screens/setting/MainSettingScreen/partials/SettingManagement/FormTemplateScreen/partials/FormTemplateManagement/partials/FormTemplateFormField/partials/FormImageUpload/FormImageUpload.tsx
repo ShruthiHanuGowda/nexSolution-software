@@ -76,7 +76,7 @@ export const FormImageUpload = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem('toggle')); props.onChange() } }}
+                onClick={() => { { dispatch(addItem('toggle')); props.onChange('Image/PDF Upload') } }}
               >
                 Save
               </Button>

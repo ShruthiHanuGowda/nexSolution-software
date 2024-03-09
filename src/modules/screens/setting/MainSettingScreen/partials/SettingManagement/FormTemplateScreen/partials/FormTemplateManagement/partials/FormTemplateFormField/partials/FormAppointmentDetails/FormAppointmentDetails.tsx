@@ -46,7 +46,7 @@ export const FormAppointmentDetails = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem('appointment')); props.onChange() } }}
+                onClick={() => { { dispatch(addItem('appointment')); props.onChange('Appointment Details') } }}
               >
                 Save
               </Button>

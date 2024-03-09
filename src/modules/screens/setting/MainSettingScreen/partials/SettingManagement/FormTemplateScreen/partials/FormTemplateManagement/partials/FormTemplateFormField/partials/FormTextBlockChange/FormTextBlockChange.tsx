@@ -48,7 +48,7 @@ export const FormTextBlock = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem('text block')); props.onChange() } }}
+                onClick={() => { { dispatch(addItem('text block')); props.onChange('Layout- Text Block') } }}
               >
                 Save
               </Button>

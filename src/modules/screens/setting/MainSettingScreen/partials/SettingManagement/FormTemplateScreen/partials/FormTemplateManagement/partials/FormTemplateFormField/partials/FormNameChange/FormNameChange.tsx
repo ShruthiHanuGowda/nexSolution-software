@@ -71,7 +71,7 @@ export const FormNameChange = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { dispatch(addItem('name')); props.onChange() }}
+                onClick={() => { dispatch(addItem('name')); props.onChange('First/Last Name') }}
               >
                 Save
               </Button>

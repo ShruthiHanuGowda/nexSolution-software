@@ -103,7 +103,7 @@ export const FormEmailChange = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem('email')); props.onChange() } }}
+                onClick={() => { { dispatch(addItem('email')); props.onChange('Email') } }}
               >
                 Save
               </Button>

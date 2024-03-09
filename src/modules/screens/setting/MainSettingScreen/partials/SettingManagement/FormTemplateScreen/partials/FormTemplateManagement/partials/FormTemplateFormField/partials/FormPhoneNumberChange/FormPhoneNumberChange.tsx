@@ -108,7 +108,7 @@ export const FormPhoneNumberChange = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { dispatch(addItem('phoneNumber')), props.onChange() }}
+                onClick={() => { dispatch(addItem('phoneNumber')), props.onChange('Phone Number') }}
               >
                 Save
               </Button>

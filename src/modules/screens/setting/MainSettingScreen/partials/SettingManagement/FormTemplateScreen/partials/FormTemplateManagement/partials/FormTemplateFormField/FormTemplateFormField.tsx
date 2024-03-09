@@ -19,7 +19,8 @@ import { FormSignatureChange } from './partials/FormSignatureChange/FormSignatur
 import { FormTextBlock } from './partials/FormTextBlockChange/FormTextBlockChange';
 import { FormAppointmentDetails } from './partials/FormAppointmentDetails/FormAppointmentDetails';
 import { FormLayoutChange } from './partials/FormLayoutChange/FormLayoutChange';
-import { ROUTES } from '@flyksoft/routes/router';
+import { ClickText } from '@flyksoft/modules/Components/ClickText/ClickText';
+import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 
 export const FormTemplateFormField = () => {
   const navigate = useNavigate();
@@ -43,46 +44,64 @@ export const FormTemplateFormField = () => {
     { title: 'Layout- Text Block', visited: false },
     { title: 'Appointment Details', visited: false },
   ]);
-
+  const [addState, setAddState] = useState(false)
+  const addFormHandler = (title) => {
+    setFormType('');
+    setAddState(true);
+    changeFieldToVisited(title)
+  }
+  const changeFieldToVisited = (title) => {
+    setFormList(prevState => prevState.map((field) => {
+      if (title === field.title) {
+        return {
+          ...field,
+          visited: true
+        }
+      } else return field
+    }))
+  }
   const FormHandler = () => {
-    if (!formType.length) return
+    if (!formType.length) { return null }
     switch (formType) {
       case 'First/Last Name':
-        return <FormNameChange onChange={() => setFormType('')} />
+        return <FormNameChange onChange={(title) => addFormHandler(title)} />
       case 'Email':
-        return <FormEmailChange onChange={() => setFormType('')} />
+        return <FormEmailChange onChange={(title) => addFormHandler(title)} />
       case 'Phone Number':
-        return <FormPhoneNumberChange onChange={() => setFormType('')} />
+        return <FormPhoneNumberChange onChange={(title) => addFormHandler(title)} />
       case 'Birthday':
-        return <FormBirthdayChange onChange={() => setFormType('')} />
+        return <FormBirthdayChange onChange={(title) => addFormHandler(title)} />
       case 'Short Answer':
-        return <FormAnswerChange type={"Short"} onChange={() => setFormType('')} />
+        return <FormAnswerChange type={"Short"} onChange={(title) => addFormHandler(title)} />
       case 'Long Answer':
-        return <FormAnswerChange type={"Long"} onChange={() => setFormType('')} />
+        return <FormAnswerChange type={"Long"} onChange={(title) => addFormHandler(title)} />
       case 'Dropdown':
-        return <FormDropdownChange onChange={() => setFormType('')} />
+        return <FormDropdownChange onChange={(title) => addFormHandler(title)} />
       case 'Multiple Choice':
-        return <FormMultipleChoices onChange={() => setFormType('')} />
+        return <FormMultipleChoices onChange={(title) => addFormHandler(title)} />
       case 'Choose One':
-        return <FormChooseOne onChange={() => setFormType('')} />
+        return <FormChooseOne onChange={(title) => addFormHandler(title)} />
       case 'Toggle':
-        return <FormToggleChange onChange={() => setFormType('')} />
+        return <FormToggleChange onChange={(title) => addFormHandler(title)} />
       case 'Image/PDF Upload':
-        return <FormImageUpload onChange={() => setFormType('')} />
+        return <FormImageUpload onChange={(title) => addFormHandler(title)} />
       case 'Image Markup':
-        return <FormImageMarkup onChange={() => setFormType('')} />
+        return <FormImageMarkup onChange={(title) => addFormHandler(title)} />
       case 'Signature':
-        return <FormSignatureChange onChange={() => setFormType('')} />
+        return <FormSignatureChange onChange={(title) => addFormHandler(title)} />
       case 'Loyout/Section Title':
-        return <FormLayoutChange onChange={() => setFormType('')} />
+        return <FormLayoutChange onChange={(title) => addFormHandler(title)} />
       case 'Layout- Text Block':
-        return <FormTextBlock onChange={() => setFormType('')} />
+        return <FormTextBlock onChange={(title) => addFormHandler(title)} />
       case 'Appointment Details':
-        return <FormAppointmentDetails onChange={() => setFormType('')} />
+        return <FormAppointmentDetails onChange={(title) => addFormHandler(title)} />
         break;
       default:
         break;
     }
+  }
+  const printFields = () => {
+    return !formType.length && !addState
   }
 
   return (
@@ -122,26 +141,34 @@ export const FormTemplateFormField = () => {
         </Grid>)}
       </Grid>
       <Grid mt={3} container gap={2}>
-        {!formType.length && FormList.map((item) => {
+        {printFields() ? FormList.map((item) => {
           return (
             <Grid
               sx={{
                 borderRadius: '15px',
                 border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
                 backgroundColor: (theme: any) => theme.palette.background.paper,
-                cursor: 'pointer'
+                cursor: 'pointer',
+                color: (theme: any) => item.visited ? theme.palette.grey[400] : 'black'
               }}
               py={2}
               px={2}
               lg={5}
               xl={5}
-              onClick={() => setFormType(item.title)}
+              onClick={() => { if (!item.visited) { setFormType(item.title); setAddState(true) } }}
             >
               {item.title}
             </Grid>
           );
-        })}
+        }) : null}
         {FormHandler()}
+        {
+          (!formType.length && addState) && <ClickText
+            ClickIcon={<AddSquare style={{ width: '20px', height: '20px', cursor: 'pointer' }} onClick={() => setAddState(false)} />}
+            text={'Add Form Field'}
+            onClick={() => setAddState(false)}
+          />
+        }
       </Grid>
     </Grid>
   );

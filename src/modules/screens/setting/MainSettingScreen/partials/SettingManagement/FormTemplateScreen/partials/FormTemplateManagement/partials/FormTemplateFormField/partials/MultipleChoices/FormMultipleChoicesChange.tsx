@@ -141,7 +141,7 @@ export const FormMultipleChoices = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem('dropdown')); props.onChange() } }}
+                onClick={() => { { dispatch(addItem('dropdown')); props.onChange('Multiple Choice') } }}
               >
                 Save
               </Button>

@@ -63,7 +63,7 @@ export const FormLayoutChange = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem('layout')); props.onChange() } }}
+                onClick={() => { { dispatch(addItem('layout')); props.onChange('Loyout/Section Title') } }}
               >
                 Save
               </Button>
