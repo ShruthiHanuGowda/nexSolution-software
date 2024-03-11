@@ -73,6 +73,7 @@ import { FormTemplateScreen } from '@flyksoft/modules/screens/setting/MainSettin
 import { FormTemplateAdvance } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateAdvance/FormTemplateAdvance';
 import { FormTemplateDetail } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateDetail/FormTemplateDetail';
 import { FormTemplateFormField } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/FormTemplateFormField';
+import { FormTemplatePreview } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplatePreview/FormTemplatePreview';
 import { FormAnswerChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormAnswerChange/FormAnswerChange';
 import { FormEmailChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormEmailChange/FormEmailChange';
 import { FormNameChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormNameChange/FormNameChange';
@@ -743,6 +744,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_FORM_TEMPLATE_Preview: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/preview',
+      href: accessRoutes('/setting/form-templates/:name/preview'),
+      title: 'Settings',
+    },
+  },
+
   SETTING_FORM_TEMPLATE_NAME_FORM_CHANGE: {
     main: {
       icon: <SettingHomeSvg />,
@@ -1217,6 +1227,12 @@ export const router = createBrowserRouter(
                         ROUTES.SETTING_FORM_TEMPLATE_ADVANCE.main.path
                       ),
                       element: <FormTemplateAdvance />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_Preview.main.path
+                      ),
+                      element: <FormTemplatePreview />,
                     },
                     {
                       path: defineRoutes(
