@@ -6,6 +6,8 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { useTheme } from '@mui/system';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { AddProduct } from '@flyksoft/icons/svg';
+import { SideBarSectionSub } from './partials/SideBarSectionSub/SideBarSectionSub';
 
 export const ResourcesSideBar = () => {
   const navigate = useNavigate();
@@ -14,6 +16,33 @@ export const ResourcesSideBar = () => {
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
+  const sideBarItems = [
+    {
+      id: 1,
+      name: 'Room',
+      icon: <AddProduct />,
+      href: '/en/setting/resources/screen/room/details',
+      subs: [
+        {
+          id: 2,
+          name: 'vip1',
+          href: ROUTES.SETTING_RESOURCES_HOME.main.href,
+        },
+        {
+          id: 3,
+          name: 'vip2',
+          href: ROUTES.SETTING_RESOURCES_HOME.main.href,
+        },
+      ],
+    },
+    {
+      id: 4,
+      name: 'House',
+      icon: <AddProduct />,
+      href: '/en/setting/resources/screen/house/details',
+    },
+  ];
+
   return (
     <SideBar lean={true}>
       <Grid container mt={2} direction='column' p={1}>
@@ -35,6 +64,12 @@ export const ResourcesSideBar = () => {
           Add Resource
         </Button>
       </Grid>
+      {sideBarItems?.map((resource) => (
+        <SideBarSectionSub
+          key={resource.name}
+          resource={resource}
+        ></SideBarSectionSub>
+      ))}
     </SideBar>
   );
 };

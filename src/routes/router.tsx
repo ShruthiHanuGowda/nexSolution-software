@@ -91,6 +91,9 @@ import { ToDoList } from '@flyksoft/modules/screens/setting/MainSettingScreen/pa
 import { ResourcesHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourcesHome/ResourcesHome';
 import { AddEditResource } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddEditResource';
 import { AddGroupResource } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddGroupResource/AddGroupResource';
+import { ResourceScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/ResourceScreen';
+import { ResourceDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceDetails/ResourceDetails';
+import { ResourceAdvanced } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceAdvanced/ResourceAdvanced';
 import {
   AuthLayout,
   ForgotScreen,
@@ -820,6 +823,33 @@ export const ROUTES = {
     },
   },
 
+  SETTING_RESOURCES_SCREEN: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen',
+      href: accessRoutes('/setting/resources/screen'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_SCREEN_DETAIL: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen/:name/details',
+      href: accessRoutes('/setting/resources/screen/:name/details'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_SCREEN_ADVANCED: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen/:name/advanced',
+      href: accessRoutes('/setting/resources/screen/:name/advanced'),
+      title: 'Settings',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1310,6 +1340,26 @@ export const router = createBrowserRouter(
                     ROUTES.SETTING_RESOURCES_ADD_GROUP.main.path
                   ),
                   element: <AddGroupResource />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_RESOURCES_SCREEN.main.path
+                  ),
+                  element: <ResourceScreen />,
+                  children: [
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_RESOURCES_SCREEN_DETAIL.main.path
+                      ),
+                      element: <ResourceDetails />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_RESOURCES_SCREEN_ADVANCED.main.path
+                      ),
+                      element: <ResourceAdvanced />,
+                    },
+                  ],
                 },
               ],
             },
