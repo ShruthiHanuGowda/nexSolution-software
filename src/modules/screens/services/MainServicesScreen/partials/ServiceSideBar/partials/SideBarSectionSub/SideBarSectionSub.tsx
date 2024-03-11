@@ -16,6 +16,7 @@ export const SideBarSectionSub = ({ category }) => {
 
   function handleClick() {
     setOpen(!open);
+    navigate(`category/${category.id}/details`);
   }
   return (
     <>
@@ -24,6 +25,7 @@ export const SideBarSectionSub = ({ category }) => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
+          cursor: 'pointer',
           p: 1,
         }}
         onClick={handleClick}
@@ -39,7 +41,6 @@ export const SideBarSectionSub = ({ category }) => {
               fontWeight: 900,
             },
           }}
-          onClick={() => navigate(`category/${category.id}/details`)}
           primary={category.name}
         />
         {category?.services?.length > 0 ? (
@@ -52,7 +53,7 @@ export const SideBarSectionSub = ({ category }) => {
       </Box>
       <Collapse in={open} timeout='auto' unmountOnExit>
         {category?.services?.map((service: { name: string; id: string }) => (
-          <Link to={`categories/${service.id}/details`}>
+          <Link to={`categories/${service.id}/details`} key={service.id}>
             <Typography fontSize={14} sx={{ ml: 9, mt: 1, color: 'black' }}>
               {service.name}
             </Typography>

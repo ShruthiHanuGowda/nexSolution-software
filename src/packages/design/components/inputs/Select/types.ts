@@ -11,4 +11,5 @@ export interface SelectComponentProps
   disabled?: MuiTextFieldProps['disabled'];
   success?: boolean;
   chip?: boolean;
+  showLabel?: boolean;
 }

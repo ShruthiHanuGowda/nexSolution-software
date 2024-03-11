@@ -16,6 +16,8 @@ export const AddCategory = () => {
   const [catName, setCatName] = useState('');
   const navigate = useNavigate();
   const createCategoryMutation = useCreateCategoryMutation();
+  const error = createCategoryMutation.error;
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -23,10 +25,8 @@ export const AddCategory = () => {
         name: catName,
         type: 'service',
       });
-      // Handle success (e.g., show a success message, clear the form)
-    } catch (error) {
-      // Handle error (e.g., show an error message)
-    }
+      navigate('/en/services/add-service');
+    } catch (error) {}
   };
   return (
     <Grid
@@ -79,6 +79,7 @@ export const AddCategory = () => {
           Create
         </Button>
       </Box>
+      {error && <p>{error}</p>}
     </Grid>
   );
 };
