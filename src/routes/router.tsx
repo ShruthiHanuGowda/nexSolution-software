@@ -88,6 +88,9 @@ import { PhoneNumbers } from '@flyksoft/modules/screens/setting/MainSettingScree
 import { SettingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/SettingHome/SettingHome';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo/AddToDo';
 import { ToDoList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/ToDoList';
+import { ResourcesHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourcesHome/ResourcesHome';
+import { AddEditResource } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddEditResource';
+import { AddGroupResource } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddGroupResource/AddGroupResource';
 import {
   AuthLayout,
   ForgotScreen,
@@ -100,6 +103,7 @@ import {
   MainReportsScreen,
 } from '@flyksoft/routes';
 import { Providers } from '@flyksoft/system';
+import { AddGroupPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddGroupResource/partials/AddGroupPage/AddGroupPage';
 
 export const ROUTES = {
   DASHBOARD: {
@@ -789,6 +793,33 @@ export const ROUTES = {
     },
   },
 
+  SETTING_RESOURCES_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources',
+      href: accessRoutes('/setting/resources'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_ADD_EDIT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/add',
+      href: accessRoutes('/setting/resources/add'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_ADD_GROUP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/group',
+      href: accessRoutes('/setting/resources/group'),
+      title: 'Settings',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1261,6 +1292,24 @@ export const router = createBrowserRouter(
                       element: <FormAnswerChange />,
                     },
                   ],
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_RESOURCES_HOME.main.path
+                  ),
+                  element: <ResourcesHome />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_RESOURCES_ADD_EDIT.main.path
+                  ),
+                  element: <AddEditResource />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_RESOURCES_ADD_GROUP.main.path
+                  ),
+                  element: <AddGroupResource />,
                 },
               ],
             },

@@ -1,7 +1,14 @@
+import { ReactNode } from 'react';
 import { Box } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-export const ClickText = (props: any) => {
-  console.log('propsclickIcon: ' , props.ClickIcon)
+
+interface ClickTextPropsType {
+  ClickIcon: ReactNode;
+  onClick: () => void;
+  text: string
+}
+
+export const ClickText: React.FC<ClickTextPropsType> = (props) => {
   return (
     <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
       {props.ClickIcon}
