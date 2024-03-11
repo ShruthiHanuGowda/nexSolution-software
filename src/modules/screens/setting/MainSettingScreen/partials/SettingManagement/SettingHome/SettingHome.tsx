@@ -118,6 +118,8 @@ export const SettingHome = () => {
       ),
       title: 'Resources',
       sub: 'Rooms, Equipment, and other types of limited resources',
+      onClick: () => navigate(ROUTES.SETTING_RESOURCES_HOME.main.href),
+
     },
   ];
   return (
