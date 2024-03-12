@@ -91,10 +91,12 @@ import { ToDoList } from '@flyksoft/modules/screens/setting/MainSettingScreen/pa
 import { ResourcesHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourcesHome/ResourcesHome';
 import { AddEditResource } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddEditResource';
 import { AddGroupResource } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddGroupResource/AddGroupResource';
-import { ResourceScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/ResourceScreen';
-import { ResourceDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceDetails/ResourceDetails';
-import { ResourceAdvanced } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceAdvanced/ResourceAdvanced';
-import { ResourceEditAdvancedPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceEditAdvanced/partials/ResourceEditAdvancedPage/ResourceEditAdvancedPage';
+import { ResourceGroupScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/ResourceGroupScreen';
+import { ResourceGroupDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/partials/ResourceGroupManagement/partials/ResourceGroupDetails/ResourceGroupDetails';
+import { ResourceGroupAdvanced } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/partials/ResourceGroupManagement/partials/ResourceGroupAdvanced/ResourceGroupAdvanced';
+import { ResourceEditAdvancedPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/partials/ResourceGroupManagement/partials/ResourceEditAdvanced/ResourceEditAdvancedPage';
+import { ResourceScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen';
+import { ResourceDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceDetails/ResourceDerails';
 import {
   AuthLayout,
   ForgotScreen,
@@ -107,7 +109,6 @@ import {
   MainReportsScreen,
 } from '@flyksoft/routes';
 import { Providers } from '@flyksoft/system';
-import { AddGroupPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddGroupResource/partials/AddGroupPage/AddGroupPage';
 
 export const ROUTES = {
   DASHBOARD: {
@@ -824,6 +825,42 @@ export const ROUTES = {
     },
   },
 
+  SETTING_RESOURCES_SCREEN_GROUP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen-group',
+      href: accessRoutes('/setting/resources/screen-group'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_SCREEN_GROUP_DETAIL: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen-group/:name/details',
+      href: accessRoutes('/setting/resources/screen-group/:name/details'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_SCREEN_GROUP_ADVANCED: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen-group/:name/advanced',
+      href: accessRoutes('/setting/resources/screen-group/:name/advanced'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_GROUP_EDIT_ADVANCED: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen-group/:name/advanced/edit',
+      href: accessRoutes('/setting/resources/screen-group/:name/advanced/edit'),
+      title: 'Settings',
+    },
+  },
+
   SETTING_RESOURCES_SCREEN: {
     main: {
       icon: <SettingHomeSvg />,
@@ -833,29 +870,11 @@ export const ROUTES = {
     },
   },
 
-  SETTING_RESOURCES_SCREEN_DETAIL: {
+  SETTING_RESOURCES_SCREEN_DETAILS: {
     main: {
       icon: <SettingHomeSvg />,
       path: '/setting/resources/screen/:name/details',
       href: accessRoutes('/setting/resources/screen/:name/details'),
-      title: 'Settings',
-    },
-  },
-
-  SETTING_RESOURCES_SCREEN_ADVANCED: {
-    main: {
-      icon: <SettingHomeSvg />,
-      path: '/setting/resources/screen/:name/advanced',
-      href: accessRoutes('/setting/resources/screen/:name/advanced'),
-      title: 'Settings',
-    },
-  },
-
-  SETTING_RESOURCES_EDIT_ADVANCED: {
-    main: {
-      icon: <SettingHomeSvg />,
-      path: '/setting/resources/screen/:name/advanced/edit',
-      href: accessRoutes('/setting/resources/screen/:name/advanced/edit'),
       title: 'Settings',
     },
   },
@@ -1353,29 +1372,43 @@ export const router = createBrowserRouter(
                 },
                 {
                   path: defineRoutes(
+                    ROUTES.SETTING_RESOURCES_SCREEN_GROUP.main.path
+                  ),
+                  element: <ResourceGroupScreen />,
+                  children: [
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_RESOURCES_SCREEN_GROUP_DETAIL.main.path
+                      ),
+                      element: <ResourceGroupDetails />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_RESOURCES_SCREEN_GROUP_ADVANCED.main.path
+                      ),
+                      element: <ResourceGroupAdvanced />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_RESOURCES_GROUP_EDIT_ADVANCED.main.path
+                      ),
+                      element: <ResourceEditAdvancedPage />,
+                    },
+                  ],
+                },
+                {
+                  path: defineRoutes(
                     ROUTES.SETTING_RESOURCES_SCREEN.main.path
                   ),
                   element: <ResourceScreen />,
                   children: [
                     {
                       path: defineRoutes(
-                        ROUTES.SETTING_RESOURCES_SCREEN_DETAIL.main.path
+                        ROUTES.SETTING_RESOURCES_SCREEN_DETAILS.main.path
                       ),
                       element: <ResourceDetails />,
                     },
-                    {
-                      path: defineRoutes(
-                        ROUTES.SETTING_RESOURCES_SCREEN_ADVANCED.main.path
-                      ),
-                      element: <ResourceAdvanced />,
-                    },
-                    {
-                      path: defineRoutes(
-                        ROUTES.SETTING_RESOURCES_EDIT_ADVANCED.main.path
-                      ),
-                      element: <ResourceEditAdvancedPage />,
-                    },
-                  ],
+                  ]
                 },
               ],
             },

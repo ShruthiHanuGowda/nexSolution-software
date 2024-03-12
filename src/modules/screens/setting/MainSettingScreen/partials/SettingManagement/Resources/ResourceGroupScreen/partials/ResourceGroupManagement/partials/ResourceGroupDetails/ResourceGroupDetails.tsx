@@ -11,7 +11,7 @@ import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import { EditSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 
-export const ResourceDetails = () => {
+export const ResourceGroupDetails = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const [openModal, setOpenModal] = useState<boolean>(false);

@@ -3,7 +3,6 @@ import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { Grid } from '@flyksoft/design/components/importer';
 import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
 import { ROUTES } from '@flyksoft/routes/router';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { useTheme } from '@mui/system';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AddProduct } from '@flyksoft/icons/svg';
@@ -21,17 +20,17 @@ export const ResourcesSideBar = () => {
       id: 1,
       name: 'Room',
       icon: <AddProduct />,
-      href: '/en/setting/resources/screen/room/details',
+      href: '/en/setting/resources/screen-group/room/details',
       subs: [
         {
           id: 2,
           name: 'vip1',
-          href: ROUTES.SETTING_RESOURCES_HOME.main.href,
+          href: '/en/setting/resources/screen/room/details',
         },
         {
           id: 3,
           name: 'vip2',
-          href: ROUTES.SETTING_RESOURCES_HOME.main.href,
+          href: '/en/setting/resources/screen/room/details',
         },
       ],
     },
@@ -39,7 +38,7 @@ export const ResourcesSideBar = () => {
       id: 4,
       name: 'House',
       icon: <AddProduct />,
-      href: '/en/setting/resources/screen/house/details',
+      href: '/en/setting/resources/screen-group/house/details',
     },
   ];
 

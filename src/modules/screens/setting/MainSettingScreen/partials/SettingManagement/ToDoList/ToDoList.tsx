@@ -12,12 +12,24 @@ import { ArrowRight } from '@flyksoft/icons/svg/common/ArrowRight';
 import { Box } from '@flyksoft/design/components/importer';
 import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
 import { ROUTES } from '@flyksoft/routes/router';
-
+import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 export const ToDoList = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const navigate = useNavigate();
-
+  const DropMenueItems = [
+    {
+      lable: 'Edit',
+      icon: <EditSvg />,
+      onClick: () => navigate(ROUTES.SETTING_EDIT_EXPENSES.main.href),
+    },
+    {
+      lable: 'Delete',
+      icon: <DeleteSvg />,
+      onClick: () => console.log('deletion'),
+    },
+  ];
   return (
     <>
       <Grid
@@ -113,7 +125,7 @@ export const ToDoList = () => {
               }}
             >
               <Body2>Cleaning the massage room</Body2>
-              <DropMenue />
+              <DropMenue items={DropMenueItems} />
             </Grid>
             <Grid item>
               <Body2 fontWeight={400} fontSize={12}>

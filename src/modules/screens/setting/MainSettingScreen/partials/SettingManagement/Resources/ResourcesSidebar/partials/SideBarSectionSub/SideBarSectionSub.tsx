@@ -69,7 +69,7 @@ export const SideBarSectionSub: React.FC<SideBarSectionSubPropsType> = ({ resour
       </Box>
       <Collapse in={open} timeout='auto' unmountOnExit>
         {resource?.subs?.map((sub: MenuItemsType) => (
-          <Link to={`categories/${sub.id}/details`} key={sub.id}>
+          <Link to={sub.href} key={sub.id}>
             <Typography fontSize={14} sx={{ ml: 9, mt: 1, color: 'black' }}>
               {sub.name}
             </Typography>

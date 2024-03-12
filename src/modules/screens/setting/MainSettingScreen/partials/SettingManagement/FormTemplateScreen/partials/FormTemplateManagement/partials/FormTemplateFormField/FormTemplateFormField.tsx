@@ -21,8 +21,22 @@ import { FormAppointmentDetails } from './partials/FormAppointmentDetails/FormAp
 import { FormLayoutChange } from './partials/FormLayoutChange/FormLayoutChange';
 import { ClickText } from '@flyksoft/modules/Components/ClickText/ClickText';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
-
+import { ROUTES } from '@flyksoft/routes/router';
+import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 export const FormTemplateFormField = () => {
+  const DropMenueItems = [
+    {
+      lable: 'Edit',
+      icon: <EditSvg />,
+      onClick: () => navigate(ROUTES.SETTING_EDIT_EXPENSES.main.href),
+    },
+    {
+      lable: 'Delete',
+      icon: <DeleteSvg />,
+      onClick: () => console.log('deletion'),
+    },
+  ];
   const navigate = useNavigate();
   const formField = useSelector((formField) => formField.formField);
   const [formType, setFormType] = useState('')
@@ -137,7 +151,7 @@ export const FormTemplateFormField = () => {
           <Body2>
             {item}
           </Body2>
-          <DropMenue />
+          <DropMenue items={DropMenueItems} />
         </Grid>)}
       </Grid>
       <Grid mt={3} container gap={2}>

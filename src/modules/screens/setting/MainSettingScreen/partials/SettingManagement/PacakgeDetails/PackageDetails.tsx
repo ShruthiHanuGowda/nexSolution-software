@@ -12,6 +12,9 @@ import { Avatar } from '@flyksoft/design/components/dataDisplay/Avatar/Avatar';
 import { Hidden, Tab, Tabs } from '@flyksoft/design';
 import { PackagePaymentList } from './partials/PackagePaymentList/PackagePaymentList';
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
+import { ROUTES } from '@flyksoft/routes/router';
+import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import './PackageDetail.css';
 function CustomTabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -36,6 +39,18 @@ function a11yProps(index: number) {
 }
 
 export const PackagDetails = () => {
+  const DropMenueItems = [
+    {
+      lable: 'Edit',
+      icon: <EditSvg />,
+      onClick: () => navigate(ROUTES.SETTING_EDIT_EXPENSES.main.href),
+    },
+    {
+      lable: 'Delete',
+      icon: <DeleteSvg />,
+      onClick: () => console.log('deletion'),
+    },
+  ];
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
   const [value, setValue] = useState(0);
@@ -91,7 +106,7 @@ export const PackagDetails = () => {
                 Manual package name
               </Body2>
               <Box mr={5}>
-                <DropMenue />
+                <DropMenue items={DropMenueItems} />
               </Box>
             </Grid>
             <Grid item mt={4} mb={4}>

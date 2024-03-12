@@ -3,7 +3,6 @@ import { Outlet } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { ResourcesSideBar } from '../ResourcesSidebar/ResourcesSidebar';
 import { ResourceManagement } from './partials/ResourceManagement/ResourceManagement';
-
 export const ResourceScreen = () => {
   const matches = useMediaQuery('(min-width:900px)');
 

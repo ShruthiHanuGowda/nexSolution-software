@@ -4,10 +4,19 @@ import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import { Subtitle3 } from '@flyksoft/design';
 import { MoreDotsSvg } from '@flyksoft/icons/svg';
-import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
-import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import { ReactNode } from 'react';
 
-export const DropMenue = (props) => {
+interface ItemOptionType {
+  lable: string;
+  onClick: () => void;
+  icon: ReactNode;
+}
+
+interface DropMenueType {
+  items: ItemOptionType[];
+}
+
+export const DropMenue: React.FC<DropMenueType> = (props) => {
   return (
     <ButtonBase onClick={(event) => event.stopPropagation()}>
       <PopupState variant='popover' popupId='demo-popup-menu'>
@@ -35,14 +44,14 @@ export const DropMenue = (props) => {
               }}
               {...bindMenu(popupState)}
             >
-              <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => props.edit()}>
-                <EditSvg />
-                <Subtitle3>Edit</Subtitle3>
-              </MenuItem>
-              <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => props.delete()}>
-                <DeleteSvg />
-                <Subtitle3>Delete</Subtitle3>
-              </MenuItem>
+              {
+                props.items?.map((item) =>
+                  <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => item.onClick()}>
+                    {item.icon}
+                    <Subtitle3>{item.lable}</Subtitle3>
+                  </MenuItem>
+                )
+              }
             </Menu>
           </>
         )}

@@ -12,6 +12,8 @@ import {
 } from '@flyksoft/design';
 import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
 import { ROUTES } from '@flyksoft/routes/router';
+import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 
 const TABLE_HEADERS = [
   'Date',
@@ -37,6 +39,18 @@ const TABLE_ROWS = [
 
 export const ExpensesTable = (props) => {
   const navigate = useNavigate();
+  const DropMenueItems = [
+    {
+      lable: 'Edit',
+      icon: <EditSvg />,
+      onClick: () => navigate(ROUTES.SETTING_EDIT_EXPENSES.main.href),
+    },
+    {
+      lable: 'Delete',
+      icon: <DeleteSvg />,
+      onClick: () => console.log('deletion'),
+    },
+  ];
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -95,7 +109,7 @@ export const ExpensesTable = (props) => {
               <TableCell>{row.Price}&nbsp;</TableCell>
               <TableCell>{row.Total}</TableCell>
               <TableCell onClick={(event) => event.stopPropagation()}>
-                <DropMenue edit={() => navigate(ROUTES.SETTING_EDIT_EXPENSES.main.href)}  />
+                <DropMenue items={DropMenueItems} />
               </TableCell>
             </TableRow>
           ))}
