@@ -1,33 +1,187 @@
-import { useState } from 'react';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Grid } from '@flyksoft/design/components/importer';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { useTheme } from '@mui/system';
-import { Box } from '@flyksoft/design/components/importer';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
-import { useNavigate } from 'react-router-dom';
-import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import RadioGroup from '@mui/material/RadioGroup';
-import { NewOptionDrawer } from './partials/NewOptionDrawer/NewOptionDrawer';
-import { Switch } from '@flyksoft/design/components/importer';
+import { useTheme } from '@mui/system';
+import { useGetServicesCustomization } from 'apis/Service/serviceApis';
+import { atom, useAtom } from 'jotai';
 
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  Box,
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design/components/importer';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+
+import { NewOptionDrawer } from './partials/NewOptionDrawer/NewOptionDrawer';
+
+interface OptionDuration {
+  isActive: boolean;
+  type: string;
+}
+interface OptionPrice {
+  isActive: boolean;
+  type: string;
+  amount: 0;
+  currencyType: string;
+}
+interface ResourceGroup {
+  id: string;
+  name: string;
+}
+interface OptionResource {
+  isActive: boolean;
+  resourceGroup: ResourceGroup[];
+}
+interface Employee {
+  id: string;
+  name: string;
+  image: string;
+}
+interface OptionExcludeEmployees {
+  isActive: boolean;
+  employees: Employee[];
+}
+
+interface Option {
+  name: string;
+  description: string;
+  changeDuration: OptionDuration;
+  changePrice: OptionPrice;
+  addAResource: OptionResource;
+  excludeEmployees: OptionExcludeEmployees;
+  enableCommissionDeduction: boolean;
+}
+interface Optional {
+  isActive: boolean;
+  selectAtMost: number;
+}
+interface Required {
+  isActive: boolean;
+  selectAtMost: number;
+  selectAtLeast: number;
+}
+interface OptionService {
+  name: string;
+  customerPrompt: string;
+  optional: Optional;
+  required: Required;
+  showOptionPrice: boolean;
+  showOptionAsBasePrice: boolean;
+  showDurationChanges: boolean;
+  internalOnly: boolean;
+  showIconOnCalendar: boolean;
+  options: Option[];
+}
+const defaultOptionService: OptionService = {
+  name: '',
+  customerPrompt: '',
+  optional: {
+    isActive: true,
+    selectAtMost: 0,
+  },
+  required: {
+    isActive: false,
+    selectAtMost: 0,
+    selectAtLeast: 0,
+  },
+  showOptionPrice: false,
+  showOptionAsBasePrice: false,
+  showDurationChanges: false,
+  internalOnly: false,
+  showIconOnCalendar: false,
+  options: [
+    {
+      name: '',
+      description: '',
+      changeDuration: {
+        isActive: true,
+        type: 'increase',
+      },
+      changePrice: {
+        isActive: true,
+        type: 'increase',
+        amount: 0,
+        currencyType: 'AED',
+      },
+      addAResource: {
+        isActive: true,
+        resourceGroup: [
+          {
+            id: '',
+            name: '',
+          },
+        ],
+      },
+      excludeEmployees: {
+        isActive: true,
+        employees: [
+          {
+            id: '',
+            name: '',
+            image: '',
+          },
+        ],
+      },
+      enableCommissionDeduction: true,
+    },
+  ],
+};
+export const optionServiceAtom = atom<OptionService>(defaultOptionService);
 export const AddOptionGroup = () => {
   const theme = useTheme();
+  const { id } = useParams();
+  const { data: serviceCustomization } = useGetServicesCustomization(
+    BRANCH_ID,
+    id!
+  );
   const navigate = useNavigate();
-  const [optionalOrRequired, setOptionalOrRequired] = useState('');
+  const [newOption, setNewOption] = useAtom(optionServiceAtom);
+  const [radioValue, setRadioValue] = useState(
+    newOption?.optional?.isActive ? 'optional' : 'required'
+  );
+
   const [optionDrawer, setOptionDrawer] = useState(false);
   const [advanceShow, setAdvanceShow] = useState(false);
-  const [showOptionPrices, setShowOptionPrices] = useState<boolean>(false);
-  const [showBasePrices, setShowBasePrices] = useState<boolean>(false);
-  const [showDurationChanges, setShowDurationChanges] =
-    useState<boolean>(false);
-  const [internalyOnly, setInternalyOnly] = useState<boolean>(false);
-  const [showIconOnCalendar, setShowIconOnCalendar] = useState<boolean>(false);
 
+  useEffect(() => {
+    if (serviceCustomization) {
+      if (
+        serviceCustomization.options &&
+        serviceCustomization.options.length === 0
+      ) {
+        // If options array is empty, replace options in newOption with options from defaultOptionService
+        setNewOption((prevState) => ({
+          ...prevState,
+          options: defaultOptionService.options,
+        }));
+      } else {
+        // If options array is not empty, set newOption with serviceCustomization
+        setNewOption(serviceCustomization);
+      }
+    }
+  }, [serviceCustomization]);
+
+  console.log('new option', newOption);
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setOptionalOrRequired((event.target as HTMLInputElement).value);
+    const value = (event.target as HTMLInputElement).value;
+    setRadioValue(value);
+    setNewOption((prevOption) => ({
+      ...prevOption,
+      required: {
+        ...prevOption.required,
+        isActive: value === 'required',
+      },
+      optional: {
+        ...prevOption.optional,
+        isActive: value !== 'required',
+      },
+    }));
   };
 
   return (
@@ -62,7 +216,14 @@ export const AddOptionGroup = () => {
         >
           Prompt for customers
         </Body2>
-        <InputText size='small' placeholder='e.g. Choose your add-ons' />
+        <InputText
+          size='small'
+          placeholder='e.g. Choose your add-ons'
+          value={newOption?.customerPrompt}
+          onChange={(e) =>
+            setNewOption({ ...newOption, customerPrompt: e.target.value })
+          }
+        />
         <Body2
           sx={{
             color: (theme: any) => theme.palette.text.primary,
@@ -84,7 +245,12 @@ export const AddOptionGroup = () => {
         >
           Group Name
         </Body2>
-        <InputText size='small' placeholder='e.g. Add-ons' />
+        <InputText
+          size='small'
+          placeholder='e.g. Add-ons'
+          value={newOption?.name}
+          onChange={(e) => setNewOption({ ...newOption, name: e.target.value })}
+        />
       </Grid>
       <Grid item mt={4}>
         <Body2
@@ -135,20 +301,20 @@ export const AddOptionGroup = () => {
         <RadioGroup
           aria-labelledby='demo-controlled-radio-buttons-group'
           name='controlled-radio-buttons-group'
-          value={optionalOrRequired}
+          value={radioValue}
           onChange={handleRadioChange}
         >
           <FormControlLabel
             value={'required'}
             control={<Radio />}
             label='Required'
-            onChange={handleRadioChange}
+            // onChange={handleRadioChange}
           />
           <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
             Choosing an option for this group will be required in online booking
             and when booking an appointment through the calendar.
           </Body2>
-          {optionalOrRequired === 'required' ? (
+          {newOption?.required?.isActive ? (
             <Grid container mt={2} justifyContent={'space-between'}>
               <Grid item lg={5}>
                 <Body2
@@ -160,7 +326,20 @@ export const AddOptionGroup = () => {
                 >
                   Select at least
                 </Body2>
-                <InputText size='small' placeholder='1' />
+                <InputText
+                  size='small'
+                  placeholder='1'
+                  value={newOption?.required?.selectAtLeast}
+                  onChange={(e) =>
+                    setNewOption({
+                      ...newOption,
+                      required: {
+                        ...newOption.required,
+                        selectAtLeast: Number(e.target.value),
+                      },
+                    })
+                  }
+                />
               </Grid>
               <Grid item lg={5}>
                 <Body2
@@ -172,7 +351,20 @@ export const AddOptionGroup = () => {
                 >
                   Select at most
                 </Body2>
-                <InputText size='small' placeholder='1' />
+                <InputText
+                  size='small'
+                  placeholder='1'
+                  value={newOption?.required?.selectAtMost}
+                  onChange={(e) =>
+                    setNewOption({
+                      ...newOption,
+                      required: {
+                        ...newOption.required,
+                        selectAtMost: Number(e.target.value),
+                      },
+                    })
+                  }
+                />
                 <Body2
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
@@ -190,13 +382,13 @@ export const AddOptionGroup = () => {
             value={'optional'}
             control={<Radio />}
             label='Optional'
-            onChange={handleRadioChange}
+            // onChange={handleRadioChange}
           />
           <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
             An appointment can be booked without making a selection for this
             group.
           </Body2>
-          {optionalOrRequired === 'optional' ? (
+          {newOption?.optional?.isActive ? (
             <Grid container mt={2} justifyContent={'space-between'}>
               <Grid item lg={5}>
                 <Body2
@@ -208,7 +400,20 @@ export const AddOptionGroup = () => {
                 >
                   Select at most
                 </Body2>
-                <InputText size='small' placeholder='e.g. 3' />
+                <InputText
+                  size='small'
+                  placeholder='e.g. 3'
+                  value={newOption?.optional?.selectAtMost}
+                  onChange={(e) =>
+                    setNewOption({
+                      ...newOption,
+                      optional: {
+                        ...newOption.optional,
+                        selectAtMost: Number(e.target.value),
+                      },
+                    })
+                  }
+                />
                 <Body2
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
@@ -231,7 +436,7 @@ export const AddOptionGroup = () => {
               color: (theme: any) => theme.palette.primary.main,
               fontWeight: 600,
               fontSize: '13px',
-              cursor:  'pointer'
+              cursor: 'pointer',
             }}
             mb={1}
             onClick={() => setAdvanceShow(!advanceShow)}
@@ -252,8 +457,13 @@ export const AddOptionGroup = () => {
               }}
               control={
                 <Switch
-                  checked={showOptionPrices}
-                  onChange={() => setShowOptionPrices(!showOptionPrices)}
+                  checked={newOption?.showOptionPrice}
+                  onChange={() =>
+                    setNewOption({
+                      ...newOption,
+                      showOptionPrice: !newOption.showOptionPrice,
+                    })
+                  }
                   name='Show option prices in online booking'
                 />
               }
@@ -279,8 +489,13 @@ export const AddOptionGroup = () => {
               }}
               control={
                 <Switch
-                  checked={showBasePrices}
-                  onChange={() => setShowBasePrices(!showBasePrices)}
+                  checked={newOption?.showOptionAsBasePrice}
+                  onChange={() =>
+                    setNewOption({
+                      ...newOption,
+                      showOptionAsBasePrice: !newOption.showOptionAsBasePrice,
+                    })
+                  }
                   name='Show as base prices in online booking'
                 />
               }
@@ -307,8 +522,13 @@ export const AddOptionGroup = () => {
               }}
               control={
                 <Switch
-                  checked={showDurationChanges}
-                  onChange={() => setShowDurationChanges(!showDurationChanges)}
+                  checked={newOption?.showDurationChanges}
+                  onChange={() =>
+                    setNewOption({
+                      ...newOption,
+                      showDurationChanges: !newOption.showDurationChanges,
+                    })
+                  }
                   name='Show duration changes in online booking'
                 />
               }
@@ -334,8 +554,13 @@ export const AddOptionGroup = () => {
               }}
               control={
                 <Switch
-                  checked={internalyOnly}
-                  onChange={() => setInternalyOnly(!internalyOnly)}
+                  checked={newOption?.internalOnly}
+                  onChange={() =>
+                    setNewOption({
+                      ...newOption,
+                      internalOnly: !newOption.internalOnly,
+                    })
+                  }
                   name='Internal only'
                 />
               }
@@ -362,8 +587,13 @@ export const AddOptionGroup = () => {
               }}
               control={
                 <Switch
-                  checked={showIconOnCalendar}
-                  onChange={() => setShowIconOnCalendar(!showIconOnCalendar)}
+                  checked={newOption?.showIconOnCalendar}
+                  onChange={() =>
+                    setNewOption({
+                      ...newOption,
+                      showIconOnCalendar: !newOption.showIconOnCalendar,
+                    })
+                  }
                   name='show icon on calendar when selected'
                 />
               }

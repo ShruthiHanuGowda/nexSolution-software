@@ -1,19 +1,39 @@
 import React, { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
 import RadioGroup from '@mui/material/RadioGroup';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
+import { useAtom } from 'jotai';
+
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Select } from '@flyksoft/design/components/inputs/Select/Select';
-import { MenuItem } from '@flyksoft/design/components/importer';
+import {
+  FormControlLabel,
+  Grid,
+  MenuItem,
+} from '@flyksoft/design/components/importer';
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
+import { Select } from '@flyksoft/design/components/inputs/Select/Select';
+
+import { optionServiceAtom } from '../../../..';
 
 export const ServiceDuration = (props: any) => {
   const { serviceDuration } = props;
-  const [incOrdec, setIncOrDec] = useState<string>('');
   const [time, setTime] = useState<number>(0);
-
+  const [newOption, setNewOption] = useAtom(optionServiceAtom);
   function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
-    setIncOrDec((event.target as HTMLInputElement).value);
+    setNewOption((prevOption) => ({
+      ...prevOption,
+      options: prevOption.options.map((option, index) =>
+        index === 0
+          ? {
+              ...option,
+              changeDuration: {
+                ...option.changeDuration,
+                isActive: true,
+                type:
+                  event.target.value === 'increase' ? 'increase' : 'decrease',
+              },
+            }
+          : option
+      ),
+    }));
   }
 
   return (
@@ -24,7 +44,7 @@ export const ServiceDuration = (props: any) => {
             <RadioGroup
               aria-labelledby='demo-controlled-radio-buttons-group'
               name='controlled-radio-buttons-group'
-              value={incOrdec}
+              value={newOption?.options?.[0]?.changeDuration?.type}
               onChange={handleIncDecRadioChange}
               sx={{
                 display: 'flex',

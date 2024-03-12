@@ -1,13 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
-import { useAtomValue } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import {
   Service,
   Time,
 } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService';
+import { optionServiceAtom } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddOptionGroup';
 
 export interface ServiceResponse {
   code: string;
@@ -109,13 +110,57 @@ const fetchServiceDetails = async (
   return response.json() as Promise<ServiceResponse>;
 };
 
-const fetchServiceEmployees = async (serviceId, token) => {
-  const response = await fetch(`${BASE_URL}/service/${serviceId}/employees`, {
+const fetchServiceEmployees = async (
+  branchId: string,
+  id: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/service/${id}/employees`, {
     headers: {
       token: token,
-      branchId: '1',
+      branchId: branchId,
     },
   });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+const fetchServiceCustomization = async (
+  branchId: string,
+  id: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/service/${id}/customization`, {
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+const updateEmployeesService = async (
+  { employeeId, updatedService }: { employeeId: string; updatedService: any },
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/employee/${employeeId}/servicesInformation`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        branchId: branchId,
+        id: employeeId,
+      },
+      body: JSON.stringify(updatedService),
+    }
+  );
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
@@ -240,16 +285,84 @@ export const useGetServiceDetailsQuery = (serviceId: string) => {
   );
 };
 
-export const useGetServicesEmployeeQuery = (serviceId) => {
+export const useGetServicesEmployeeQuery = (
+  branchId: string,
+  serviceId: string
+) => {
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery(['serviceEmployees', serviceId], () =>
-    fetchServiceEmployees(serviceId, loginResponse?.accessToken)
+  return useQuery(
+    ['serviceEmployees', serviceId],
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchServiceEmployees(
+        branchId,
+        serviceId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!serviceId && !!loginResponse?.accessToken,
+    }
   );
 };
 
-export const useGetServicesOnlineBookingQuery = (serviceId) => {
+export const useUpdateEmployeesService = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  const mutation = useMutation(
+    ({ employeeId, updatedService }) => {
+      if (!loginResponse?.accessToken || !employeeId) {
+        throw new Error('Access token is not available');
+      }
+      return updateEmployeesService(
+        { employeeId, updatedService },
+        branchId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('serviceDetails');
+        queryClient.refetchQueries('services');
+        navigate(-1);
+      },
+    }
+  );
+
+  return mutation.mutate;
+};
+
+export const useGetServicesOnlineBookingQuery = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(['serviceOnlineBooking', serviceId], () =>
     fetchServiceOnlineBooking(serviceId, loginResponse?.accessToken)
+  );
+};
+
+export const useGetServicesCustomization = (
+  branchId: string,
+  serviceId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const setNewOptionService = useSetAtom(optionServiceAtom);
+  return useQuery(
+    ['serviceCustomization', serviceId],
+    () => {
+      if (!loginResponse?.accessToken || !serviceId) {
+        throw new Error('Access token is not available');
+      }
+      return fetchServiceCustomization(
+        branchId,
+        serviceId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!serviceId && !!loginResponse?.accessToken,
+    }
   );
 };

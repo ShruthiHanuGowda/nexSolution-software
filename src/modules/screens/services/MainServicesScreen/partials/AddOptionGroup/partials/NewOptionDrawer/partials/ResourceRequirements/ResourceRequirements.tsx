@@ -1,12 +1,16 @@
 import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
+import { useAtom } from 'jotai';
+
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid, MenuItem } from '@flyksoft/design/components/importer';
 import { Select } from '@flyksoft/design/components/inputs/Select/Select';
-import { MenuItem } from '@flyksoft/design/components/importer';
+
+import { optionServiceAtom } from '../../../..';
 
 export const ResourceRequirements = (props: any) => {
   const { resourceReq } = props;
   const [resourceGroup, setResourceGroup] = useState<string>('');
+  const [newOption, setNewOption] = useAtom(optionServiceAtom);
 
   return (
     <>

@@ -1,20 +1,39 @@
-import React, { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
+import React from 'react';
 import RadioGroup from '@mui/material/RadioGroup';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
+import { useAtom } from 'jotai';
+
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
+import { FormControlLabel, Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
+
+import { optionServiceAtom } from '../../../..';
 
 export const ServicePrice = (props: any) => {
   const { servicePrice } = props;
-  const [incOrDecPrice, setIncOrDecPrice] = useState<string>('');
+  const [newOption, setNewOption] = useAtom(optionServiceAtom);
 
   function handleIncDecPriceRadioChange(
     event: React.ChangeEvent<HTMLInputElement>
   ) {
-    setIncOrDecPrice((event.target as HTMLInputElement).value);
+    setNewOption((prevOption) => ({
+      ...prevOption,
+      options: prevOption.options.map((option, index) =>
+        index === 0
+          ? {
+              ...option,
+              changePrice: {
+                ...option.changePrice,
+                isActive: true,
+                type:
+                  event.target.value === 'increase' ? 'increase' : 'decrease',
+              },
+            }
+          : option
+      ),
+    }));
   }
+  console.log('newOption', newOption);
   return (
     <>
       {servicePrice ? (
@@ -23,7 +42,7 @@ export const ServicePrice = (props: any) => {
             <RadioGroup
               aria-labelledby='demo-controlled-radio-buttons-group'
               name='controlled-radio-buttons-group'
-              value={incOrDecPrice}
+              value={newOption?.options?.[0]?.changePrice?.type}
               onChange={handleIncDecPriceRadioChange}
               sx={{
                 display: 'flex',
@@ -59,7 +78,27 @@ export const ServicePrice = (props: any) => {
             >
               Increase Price by
             </Body2>
-            <InputText size='small' placeholder='e.g. AED 10.00' />
+            <InputText
+              size='small'
+              placeholder='e.g. AED 10.00'
+              value={newOption?.options?.[0]?.changePrice?.amount}
+              onChange={(e) =>
+                setNewOption({
+                  ...newOption,
+                  options: newOption.options.map((option, index) =>
+                    index === 0
+                      ? {
+                          ...option,
+                          changePrice: {
+                            ...option.changePrice,
+                            amount: e.target.value,
+                          },
+                        }
+                      : option
+                  ),
+                })
+              }
+            />
           </Grid>
         </Grid>
       ) : null}
