@@ -154,11 +154,36 @@ const updateEmployeesService = async (
     {
       method: 'PATCH',
       headers: {
+        'Content-Type': 'application/json',
         token: token,
         branchId: branchId,
         id: employeeId,
       },
       body: JSON.stringify(updatedService),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+const updateCustomizationOption = async (
+  { serviceId, updatedOption }: { serviceId: string; updatedOption: any },
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/service/${serviceId}/customization`,
+    {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        token: token,
+        branchId: branchId,
+        id: serviceId,
+      },
+      body: JSON.stringify(updatedOption),
     }
   );
   if (!response.ok) {
@@ -326,9 +351,9 @@ export const useUpdateEmployeesService = (branchId: string) => {
     },
     {
       onSuccess: () => {
-        queryClient.refetchQueries('serviceDetails');
-        queryClient.refetchQueries('services');
-        navigate(-1);
+        // queryClient.refetchQueries('serviceDetails');
+        // queryClient.refetchQueries('services');
+        // navigate(-1);
       },
     }
   );
@@ -365,4 +390,32 @@ export const useGetServicesCustomization = (
       enabled: !!serviceId && !!loginResponse?.accessToken,
     }
   );
+};
+
+export const useUpdateCustomizationOption = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  const mutation = useMutation(
+    ({ serviceId, updatedOption }) => {
+      if (!loginResponse?.accessToken || !serviceId) {
+        throw new Error('Access token is not available');
+      }
+      return updateCustomizationOption(
+        { serviceId, updatedOption },
+        branchId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        // queryClient.refetchQueries('serviceDetails');
+        // queryClient.refetchQueries('services');
+        // navigate(-1);
+      },
+    }
+  );
+
+  return mutation.mutate;
 };

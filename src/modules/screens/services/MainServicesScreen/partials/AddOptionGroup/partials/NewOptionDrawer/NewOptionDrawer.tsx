@@ -1,5 +1,10 @@
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { useUpdateCustomizationOption } from 'apis/Service/serviceApis';
 import { useAtom } from 'jotai';
+import * as yup from 'yup';
 
 import {
   Body2,
@@ -15,6 +20,7 @@ import {
 } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg/common/CloseSvg';
 
 import { optionServiceAtom } from '../..';
@@ -26,15 +32,40 @@ import { ServicePrice } from './partials/ServicePrice/ServicePrice';
 
 export const NewOptionDrawer = (props: any) => {
   const [newOption, setNewOption] = useAtom(optionServiceAtom);
-  const [optionName, setOptionName] = useState('');
-  const [optionDescription, setOptionDescription] = useState('');
   const [serviceDuration, setServiceDuration] = useState<boolean>(false);
   const [servicePrice, setServicePrice] = useState<boolean>(false);
   const [resourceReq, setResourceReq] = useState<boolean>(false);
   const [someEmployee, setSomeEmployee] = useState<boolean>(false);
   const [advanceOption, setAdvanceOption] = useState<boolean>(false);
-  const [commisionDeduction, setCommisionDeduction] = useState<boolean>(false);
   console.log('newOption', newOption);
+  const { id } = useParams();
+
+  const schema = yup
+    .object({
+      // name: yup.string().required('required'),
+      // customerPrompt: yup.string().required('required'),
+    })
+    .required();
+
+  const {
+    handleSubmit,
+    control,
+    clearErrors,
+    reset,
+    formState: { errors },
+  } = useForm({
+    mode: 'onBlur',
+    resolver: yupResolver(schema),
+  });
+  console.log('errors111', errors);
+
+  const updateCustomizationMutation = useUpdateCustomizationOption(BRANCH_ID);
+
+  const onSubmit = () => {
+    console.log('222222', errors);
+
+    updateCustomizationMutation({ serviceId: id, updatedOption: newOption });
+  };
   const list = () => (
     <Box sx={{ width: { lg: '500px', xs: '100%' } }} role='presentation'>
       <Box
@@ -249,25 +280,35 @@ export const NewOptionDrawer = (props: any) => {
       )}
     </Box>
   );
+
   return (
     <>
       <div>
-        <Drawer anchor='right' open={props.open} onClose={props.onClose}>
-          {list()}
-          <Box
-            sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4, m: 1 }}
-          >
-            <Button variant='outlined' onClick={() => props.onClose()}>
-              Cancel
-            </Button>
-            <Button
-              sx={{ borderRadius: '10px !important', px: 4 }}
-              variant='contained'
+        <form autoComplete='off' noValidate onSubmit={handleSubmit(onSubmit)}>
+          <Drawer anchor='right' open={props.open} onClose={props.onClose}>
+            {list()}
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'end',
+                gap: 2,
+                py: 4,
+                m: 1,
+              }}
             >
-              Create
-            </Button>
-          </Box>
-        </Drawer>
+              <Button variant='outlined' onClick={() => props.onClose()}>
+                Cancel
+              </Button>
+              <Button
+                sx={{ borderRadius: '10px !important', px: 4 }}
+                variant='contained'
+                type='submit'
+              >
+                Create
+              </Button>
+            </Box>
+          </Drawer>
+        </form>
       </div>
     </>
   );
