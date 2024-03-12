@@ -29,11 +29,6 @@ export const ResourceManagement = (props: any) => {
   const navigate = useNavigate();
   const DropMenueItems = [
     {
-      lable: 'Edit',
-      icon: <EditSvg />,
-      onClick: () => navigate(ROUTES.SETTING_EDIT_EXPENSES.main.href),
-    },
-    {
       lable: 'Delete',
       icon: <DeleteSvg />,
       onClick: () => console.log('deletion'),

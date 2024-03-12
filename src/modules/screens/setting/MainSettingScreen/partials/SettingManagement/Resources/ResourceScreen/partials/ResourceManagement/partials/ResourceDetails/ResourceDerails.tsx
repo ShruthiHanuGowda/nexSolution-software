@@ -13,9 +13,10 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { FormControlLabel } from '@flyksoft/design/components/importer';
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
-
+import { InputText } from '@flyksoft/design/components';
 export const ResourceDetails = () => {
   const [resourceType, setResourceType] = useState<string>('');
+  const [numberOfAppointments, setNumberOfAppointments] = useState<number>(1)
   const theme = useTheme();
   const navigate = useNavigate();
   function handleResourceTypeRadioChange(
@@ -156,6 +157,28 @@ export const ResourceDetails = () => {
           >
             Capacity for multiple appointments at once, i.e. shared rooms.
           </Body2>
+          {
+            resourceType === 'more' ?
+              <Grid item ml={5} my={3}>
+                <Body2
+                  sx={{
+                    color: (theme: any) => theme.palette.text.primary,
+                    fontWeight: 600,
+                  }}
+                  mb={1}
+                >
+                  Number of appointments
+                </Body2>
+                <InputText
+                  value={numberOfAppointments}
+                  onChange={(e) => setNumberOfAppointments(e.target.value)}
+                  size='small'
+                  placeholder='1'
+                />
+              </Grid>
+
+              : null
+          }
           <FormControlLabel
             value={'nolimit'}
             sx={{

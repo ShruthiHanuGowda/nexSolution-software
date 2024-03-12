@@ -25,13 +25,8 @@ export const ResourceGroupManagement = (props: any) => {
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const DropMenueItems = [
-    {
-      lable: 'Edit',
-      icon: <EditSvg />,
-      onClick: () => navigate(ROUTES.SETTING_EDIT_EXPENSES.main.href),
-    },
     {
       lable: 'Delete',
       icon: <DeleteSvg />,
