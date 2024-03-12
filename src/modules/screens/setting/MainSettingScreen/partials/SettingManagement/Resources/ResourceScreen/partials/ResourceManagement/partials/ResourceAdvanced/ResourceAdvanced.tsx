@@ -56,7 +56,7 @@ export const ResourceAdvanced = () => {
               variant='outlined'
               size='small'
               startIcon={<EditSvg />}
-              onClick={() => console.log('edit')}
+              onClick={() => navigate('edit')}
             >
               Edit
             </Button>
