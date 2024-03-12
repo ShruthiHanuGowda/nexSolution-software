@@ -1,14 +1,20 @@
 import { useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useTheme } from '@mui/material';
 import {
-  FormControlLabel,
-  Switch,
-  Box,
-  Grid,
-} from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
-import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+  useGetServicesEmployeeQuery,
+  useUpdateEmployeesService,
+} from 'apis/Service/serviceApis';
+
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { InputText } from '@flyksoft/design/components';
+import {
+  Box,
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design/components/importer';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 
 interface settingOpt {
   id: number;
@@ -19,54 +25,54 @@ interface settingOpt {
 }
 
 export const ServiceEmployee = () => {
-  const [proccesingTime, setProccesingTime] = useState<boolean>(false);
-  const [settingArr, setSettingArr] = useState<Array<settingOpt>>([
-    {
-      id: 1,
-      duration: '45 min',
-      price: '20',
-      lable: 'Saniya-V',
-      additionalOptionActive: false,
-    },
-    {
-      id: 2,
-      duration: '30 min',
-      price: '21',
-      lable: 'Tini-Mose',
-      additionalOptionActive: false,
-    },
-    {
-      id: 3,
-      duration: '45 min',
-      price: '21',
-      lable: 'Tina-Sam',
-      additionalOptionActive: false,
-    },
-    {
-      id: 4,
-      duration: '30 min',
-      price: '21',
-      lable: 'Maria-Ela',
-      additionalOptionActive: false,
-    },
-  ]);
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { data: servicesEmployee } = useGetServicesEmployeeQuery(
+    BRANCH_ID,
+    id!
+  );
   const theme = useTheme();
+  const updateEmployeeServiceMutation = useUpdateEmployeesService(BRANCH_ID);
 
-  function handleProccesChange() {
-    setProccesingTime(!proccesingTime);
-  }
-  function handleAdditionalOptionActivation(id: number) {
-    setSettingArr((prevState) =>
-      prevState.map((setting) => {
-        if (setting.id === id) {
-          return {
-            ...setting,
-            additionalOptionActive: true,
-          };
-        } else return setting;
-      })
-    );
-  }
+  const toggleActiveService = (employeeId: string) => {
+    // const selectedEmployee = servicesEmployee.results.find(
+    //   (item) => item?.employee?.id === id
+    // );
+    const newService = {
+      items: [
+        {
+          isActive: true,
+          service: id,
+          duration: 0,
+          processingTime: 0,
+          finishingTime: 0,
+          price: 0,
+          enableOnlineBooking: true,
+        },
+      ],
+    };
+    // console.log('newService', newService, id);
+    // console.log('selectedEmployee', selectedEmployee);
+    updateEmployeeServiceMutation({
+      employeeId: employeeId,
+      updatedService: newService,
+    });
+  };
+  console.log('servicesEmployee', servicesEmployee);
+
+  const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
+  const toggleAdditionalOptionsVisibility = (employeeId) => {
+    setVisibleAdditionalOptions((prevState) => {
+      if (prevState.includes(employeeId)) {
+        // If the ID is already in the array, remove it
+        return prevState.filter((id) => id !== employeeId);
+      } else {
+        // If the ID is not in the array, add it
+        return [...prevState, employeeId];
+      }
+    });
+  };
+  console.log('visibleAdditionalOptions', visibleAdditionalOptions);
   return (
     <Grid
       container
@@ -81,7 +87,7 @@ export const ServiceEmployee = () => {
       direction='column'
       spacing={2}
     >
-      {settingArr.map((el) => (
+      {servicesEmployee?.results?.map((employee) => (
         <Grid
           container
           direction='column'
@@ -92,6 +98,7 @@ export const ServiceEmployee = () => {
             borderRadius: (theme: any) => theme.spacing(2.5),
           }}
           mb={2}
+          key={employee?.employee?.id}
         >
           <Grid item mb={4}>
             <FormControlLabel
@@ -103,12 +110,12 @@ export const ServiceEmployee = () => {
               }}
               control={
                 <Switch
-                  checked={proccesingTime}
-                  onChange={handleProccesChange}
+                  checked={employee.isActive}
+                  onChange={() => toggleActiveService(employee.employee.id)}
                   name='Saniya-V'
                 />
               }
-              label={el.label}
+              label={employee?.employee?.name}
             />
           </Grid>
           <Grid container justifyContent='space-between' direction='row' mb={4}>
@@ -128,7 +135,7 @@ export const ServiceEmployee = () => {
                     `2px solid ${theme.palette.grey[300]}`,
                 }}
               >
-                {el.duration}
+                {employee.duration}
               </Body2>
             </Grid>
           </Grid>
@@ -148,11 +155,11 @@ export const ServiceEmployee = () => {
                     `2px solid ${theme.palette.grey[300]}`,
                 }}
               >
-                AED {el.price}
+                AED {employee.price}
               </Body2>
             </Grid>
           </Grid>
-          {!el.additionalOptionActive ? (
+          {!visibleAdditionalOptions?.includes(employee.employee.id) ? (
             <Grid item ml={6}>
               <Body2
                 fontWeight={500}
@@ -161,14 +168,16 @@ export const ServiceEmployee = () => {
                   cursor: 'pointer',
                 }}
                 fontSize={16}
-                onClick={() => handleAdditionalOptionActivation(el.id)}
+                onClick={() => {
+                  toggleAdditionalOptionsVisibility(employee.employee.id);
+                }}
               >
                 Additional Option
               </Body2>
             </Grid>
           ) : null}
-          {el.additionalOptionActive ? (
-            <Grid container direction='row'>
+          {visibleAdditionalOptions?.includes(employee.employee.id) ? (
+            <Grid id='additional' container direction='row'>
               <Grid
                 item
                 lg={12}
@@ -192,8 +201,8 @@ export const ServiceEmployee = () => {
                   }}
                   control={
                     <Switch
-                      checked={proccesingTime}
-                      onChange={handleProccesChange}
+                      // checked={proccesingTime}
+                      // onChange={handleProccesChange}
                       name='Saniya-V'
                     />
                   }
@@ -241,7 +250,7 @@ export const ServiceEmployee = () => {
             color: (theme: any) => theme.palette.primary.main,
             cursor: 'pointer',
           }}
-          onClick={() => console.log('aididi')}
+          onClick={() => navigate('/en/employees/add')}
         >
           Add New Employee
         </Body2>

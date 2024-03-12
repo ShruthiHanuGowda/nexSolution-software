@@ -1,28 +1,40 @@
 import { useState } from 'react';
-import { Drawer } from '@flyksoft/design/components/importer';
-import { Box } from '@flyksoft/design/components/importer';
-import { ButtonBase } from '@flyksoft/design/components/importer';
-import { CloseSvg } from '@flyksoft/icons/svg/common/CloseSvg';
-import { Subtitle2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
+import { useAtom } from 'jotai';
+
+import {
+  Body2,
+  Subtitle2,
+} from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  Box,
+  ButtonBase,
+  Drawer,
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { CloseSvg } from '@flyksoft/icons/svg/common/CloseSvg';
+
+import { optionServiceAtom } from '../..';
+
+import { EmployeeExclude } from './partials/EmployeeExclude/EmployeeExclude';
+import { ResourceRequirements } from './partials/ResourceRequirements/ResourceRequirements';
 import { ServiceDuration } from './partials/ServiceDuration/ServiceDuration';
 import { ServicePrice } from './partials/ServicePrice/ServicePrice';
-import { ResourceRequirements } from './partials/ResourceRequirements/ResourceRequirements';
-import { EmployeeExclude } from './partials/EmployeeExclude/EmployeeExclude';
 
 export const NewOptionDrawer = (props: any) => {
+  const [newOption, setNewOption] = useAtom(optionServiceAtom);
+  const [optionName, setOptionName] = useState('');
+  const [optionDescription, setOptionDescription] = useState('');
   const [serviceDuration, setServiceDuration] = useState<boolean>(false);
   const [servicePrice, setServicePrice] = useState<boolean>(false);
   const [resourceReq, setResourceReq] = useState<boolean>(false);
   const [someEmployee, setSomeEmployee] = useState<boolean>(false);
   const [advanceOption, setAdvanceOption] = useState<boolean>(false);
   const [commisionDeduction, setCommisionDeduction] = useState<boolean>(false);
-
+  console.log('newOption', newOption);
   const list = () => (
     <Box sx={{ width: { lg: '500px', xs: '100%' } }} role='presentation'>
       <Box
@@ -59,7 +71,19 @@ export const NewOptionDrawer = (props: any) => {
             >
               Option Name
             </Body2>
-            <InputText size='small' placeholder='Enter option name' />
+            <InputText
+              size='small'
+              placeholder='Enter option name'
+              value={newOption?.options?.[0]?.name}
+              onChange={(e) =>
+                setNewOption({
+                  ...newOption,
+                  options: newOption.options.map((option, index) =>
+                    index === 0 ? { ...option, name: e.target.value } : option
+                  ),
+                })
+              }
+            />
           </Grid>
           <Grid item mb={2}>
             <Body2
@@ -71,7 +95,21 @@ export const NewOptionDrawer = (props: any) => {
             >
               Description
             </Body2>
-            <InputText size='small' placeholder='Enter your description' />
+            <InputText
+              size='small'
+              placeholder='Enter your description'
+              value={newOption?.options?.[0]?.description}
+              onChange={(e) =>
+                setNewOption({
+                  ...newOption,
+                  options: newOption.options.map((option, index) =>
+                    index === 0
+                      ? { ...option, description: e.target.value }
+                      : option
+                  ),
+                })
+              }
+            />
             <Body2
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
@@ -159,7 +197,6 @@ export const NewOptionDrawer = (props: any) => {
             />
             <EmployeeExclude someEmployee={someEmployee} />
           </Grid>
-         
         </Grid>
       </Box>
       {!advanceOption && (
@@ -188,8 +225,21 @@ export const NewOptionDrawer = (props: any) => {
             }}
             control={
               <Switch
-                checked={commisionDeduction}
-                onChange={() => setCommisionDeduction(!commisionDeduction)}
+                checked={newOption?.options?.[0]?.enableCommissionDeduction}
+                onChange={(e) =>
+                  setNewOption({
+                    ...newOption,
+                    options: newOption.options.map((option, index) =>
+                      index === 0
+                        ? {
+                            ...option,
+                            enableCommissionDeduction:
+                              !option.enableCommissionDeduction,
+                          }
+                        : option
+                    ),
+                  })
+                }
                 name='This option has a commission deduction'
               />
             }
