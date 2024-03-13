@@ -98,6 +98,7 @@ import { ResourceEditAdvancedPage } from '@flyksoft/modules/screens/setting/Main
 import { ResourceScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen';
 import { ResourceDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceDetails/ResourceDerails';
 import { ResourceSchedule } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceSchedule/ResourceSchedule';
+import { ResourceServices } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceServices/ResourceServices';
 import {
   AuthLayout,
   ForgotScreen,
@@ -889,6 +890,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_RESOURCES_SCREEN_SERVICES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen/:name/services',
+      href: accessRoutes('/setting/resources/screen/:name/services'),
+      title: 'Settings',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1424,7 +1434,13 @@ export const router = createBrowserRouter(
                       ),
                       element: <ResourceSchedule />,
                     },
-                  ]
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_RESOURCES_SCREEN_SERVICES.main.path
+                      ),
+                      element: <ResourceServices />,
+                    },
+                  ],
                 },
               ],
             },

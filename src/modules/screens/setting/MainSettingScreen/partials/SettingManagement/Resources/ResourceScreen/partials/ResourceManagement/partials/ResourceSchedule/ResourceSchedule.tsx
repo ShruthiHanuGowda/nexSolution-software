@@ -1,19 +1,16 @@
 import { useState } from 'react';
-import {
-  Grid,
-  Box,
-} from '@flyksoft/design/components/importer';
 import { useTheme } from '@flyksoft/design/hooks/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { useNavigate } from 'react-router-dom';
-import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
 import { WorkHoursDateList } from '@flyksoft/modules/Components/WorkHoursDateList/WorkHoursDateList';
-import { ButtonBase } from '@flyksoft/design';
 import { ArrowLeft, ArrowRight } from '@flyksoft/icons/svg';
 import moment from 'moment';
+import { Grid, Body2, Body1, Box, ButtonBase, Modal } from '@flyksoft/design';
+import { FormControlLabel } from '@flyksoft/design/components';
+import { WorkHourEditModal } from '@flyksoft/modules/Components/WorkHourEditModal/WorkHourEditModal';
+import { RepeatingShiftsModal } from '@flyksoft/modules/Components/RepeatingShiftsModal/RepeatingShiftsModal';
+import { OverrideEditModal } from '@flyksoft/modules/Components/OverrideEditModal/OverrideEditModal';
 
 const workhoursarray = [
   {
@@ -67,7 +64,7 @@ const workhoursarray = [
     "times": [],
     "isNotWorking": false,
     "reason": "other",
-    "isOverridden": false
+    "isOverridden": true
   },
   {
     "isNotWorking": false,
@@ -118,13 +115,19 @@ const workhoursarray = [
     "date": "2024-03-19",
     "isOverridden": false
   }
-]
+];
 
 export const ResourceSchedule = () => {
   const [resourceType, setResourceType] = useState<string>('');
-  const [numberOfAppointments, setNumberOfAppointments] = useState<number>(1)
+  const [open, setOpen] = useState<boolean>(false);
+  const [thisDayOnly, setThisDayOnly] = useState<boolean>(false);
   const theme = useTheme();
   const navigate = useNavigate();
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+  const [openRepeatingShiftsModal, setOpenRepeatingShiftsModal] = useState(false);
+  const [openOverrideModal, setOpenOverrideModal] = useState<boolean>(false);
+
   function handleResourceTypeRadioChange(
     event: React.ChangeEvent<HTMLInputElement>
   ) {
@@ -214,7 +217,6 @@ export const ResourceSchedule = () => {
       </Grid>
       {resourceType === 'more' ?
         <>
-
           <Box mt={3} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <ButtonBase onClick={() => console.log()}>
               <ArrowLeft />
@@ -239,9 +241,48 @@ export const ResourceSchedule = () => {
             }}
           >
             {workhoursarray?.map((workingHrs) => (
-              <WorkHoursDateList date={workingHrs.date} times={workingHrs.times} />
+              <WorkHoursDateList
+                date={workingHrs.date}
+                times={workingHrs.times}
+                isOverridden={workingHrs.isOverridden}
+                handleOpen={() => setOpen(true)}
+                handleOpenOverriddenModal={() => setOpenOverrideModal(true)}
+              />
             ))}
           </Box>
+          <Modal open={open} onClose={handleClose}>
+            <WorkHourEditModal
+              onRepeating={(thisDayOnly) => {
+                setThisDayOnly(thisDayOnly);
+                handleClose();
+                setOpenRepeatingShiftsModal(true);
+              }}
+              onClose={handleClose}
+            />
+          </Modal>
+
+          <Modal
+            open={openRepeatingShiftsModal}
+            onClose={() => setOpenRepeatingShiftsModal(false)}
+          >
+            <RepeatingShiftsModal
+              onClose={() => setOpenRepeatingShiftsModal(false)}
+              date={'2024-03-12T12:36:46.397Z'}
+              thisDayOnly={thisDayOnly}
+            />
+          </Modal>
+
+          <Modal
+            open={openOverrideModal}
+            onClose={() => setOpenOverrideModal(false)}
+          >
+            <OverrideEditModal
+              onRevert={(thisDayOnly) => {
+                setOpenOverrideModal(false)
+              }}
+              onClose={() => setOpenOverrideModal(false)}
+            />
+          </Modal>
         </>
         : null}
     </Grid >

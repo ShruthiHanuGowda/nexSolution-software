@@ -1,10 +1,10 @@
 import { Dispatch, SetStateAction } from 'react';
 
 import { Body1, Box, ButtonBase, Subtitle1 } from '@flyksoft/design';
-
+import { CloseSvg } from '@flyksoft/icons/svg';
 export const WorkHourEditModal = (props: {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   onRepeating: Dispatch<SetStateAction<any>>;
+  onClose: () => void;
 }) => {
   return (
     <>
@@ -30,8 +30,18 @@ export const WorkHourEditModal = (props: {
             justifyContent: 'center',
             alignItems: 'center',
             gap: 6,
+            position: 'relative'
           }}
         >
+          <ButtonBase sx={{
+            position: 'absolute',
+            top: '.1rem',
+            right: '1rem'
+          }}
+            onClick={() => props.onClose()}
+          >
+            <CloseSvg />
+          </ButtonBase>
           <Subtitle1 sx={{ pb: 4 }}>What would you like to edit?</Subtitle1>
           <ButtonBase onClick={() => props.onRepeating(false)}>
             <Box
