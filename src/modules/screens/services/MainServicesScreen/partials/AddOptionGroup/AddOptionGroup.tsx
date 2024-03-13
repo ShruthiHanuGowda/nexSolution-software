@@ -188,7 +188,20 @@ export const AddOptionGroup = () => {
         }));
       } else {
         // If options array is not empty, set newOption with serviceCustomization
-        setNewOption(serviceCustomization);
+        const updatedServiceCustomization = {
+          ...serviceCustomization,
+          options: serviceCustomization.options.map((option) => ({
+            ...option,
+            excludeEmployees: {
+              ...option.excludeEmployees,
+              employees: option.excludeEmployees.employees.map(
+                (employee) => employee.id
+              ),
+            },
+          })),
+        };
+        setNewOption(updatedServiceCustomization);
+        // setNewOption(serviceCustomization);
         reset(serviceCustomization);
         clearErrors();
       }

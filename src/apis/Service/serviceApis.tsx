@@ -424,7 +424,7 @@ export const useUpdateCustomizationOption = (branchId: string) => {
     },
     {
       onSuccess: () => {
-        // queryClient.refetchQueries('serviceDetails');
+        queryClient.refetchQueries('serviceCustomization');
         // queryClient.refetchQueries('services');
         // navigate(-1);
       },

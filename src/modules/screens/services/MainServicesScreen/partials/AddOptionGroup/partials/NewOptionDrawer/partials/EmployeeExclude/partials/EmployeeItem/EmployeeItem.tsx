@@ -4,7 +4,11 @@ import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import { Grid } from '@flyksoft/design/components/importer';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 
-export const EmployeeItem = ({ employee }) => {
+export const EmployeeItem = ({
+  employee,
+  excludedEmployees,
+  onRemoveEmployee,
+}) => {
   return (
     <Grid
       p={2}
@@ -34,9 +38,19 @@ export const EmployeeItem = ({ employee }) => {
           }}
           alt='employee list'
         />
-        <Body2 ml={1}>{employee}</Body2>
+        <Body2 ml={1}>{employee.label}</Body2>
       </Grid>
-      <Grid item lg={2} justifyContent='center' alignItems='center'>
+      <Grid
+        item
+        lg={2}
+        justifyContent='center'
+        alignItems='center'
+        onClick={() => {
+          onRemoveEmployee(
+            excludedEmployees.filter((item) => item.id !== employee.id)
+          );
+        }}
+      >
         <DeleteSvg />
       </Grid>
     </Grid>

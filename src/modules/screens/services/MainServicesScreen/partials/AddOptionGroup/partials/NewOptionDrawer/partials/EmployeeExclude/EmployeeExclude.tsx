@@ -1,5 +1,9 @@
-import { useState } from 'react';
-import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import {
+  useGetEmployeesSearch,
+  useGetServicesCustomization,
+} from 'apis/Service/serviceApis';
 import { useAtom } from 'jotai';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -10,20 +14,36 @@ import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 
 import { optionServiceAtom } from '../../../..';
 
-import { EmployeeItem } from './partials/EmployeeItem/EmployeeItem';
+import { EmployeeItem } from './partials';
 
 export const EmployeeExclude = (props: any) => {
   const { someEmployee } = props;
   const [query, setQuery] = useState('');
   const [newOption, setNewOption] = useAtom(optionServiceAtom);
+  const { id } = useParams();
 
   const { data: searchEmployee } = useGetEmployeesSearch(query, BRANCH_ID);
+
+  const { data: serviceCustomization } = useGetServicesCustomization(
+    BRANCH_ID,
+    id!
+  );
+  const [excludedEmployees, setExcludedEmployees] = useState([]);
+  useEffect(() => {
+    if (serviceCustomization) {
+      setExcludedEmployees(
+        serviceCustomization.options[0]?.excludeEmployees?.employees.map(
+          ({ id, name }) => ({ id, label: name })
+        ) || []
+      );
+    }
+  }, [serviceCustomization]);
+
   const employeesList =
     searchEmployee?.results?.map((employee) => ({
       label: employee.name,
       id: employee.id,
     })) || [];
-
   return (
     <>
       {someEmployee ? (
@@ -66,6 +86,10 @@ export const EmployeeExclude = (props: any) => {
                 options={employeesList}
                 sx={{ width: 300 }}
                 onChange={(event, newValue) => {
+                  console.log(
+                    'excludedEmployees vvvv',
+                    excludedEmployees?.map((em) => em.id)
+                  );
                   setNewOption((prevOption) => ({
                     ...prevOption,
                     options: prevOption.options.map((option, index) =>
@@ -74,16 +98,23 @@ export const EmployeeExclude = (props: any) => {
                             ...option,
                             excludeEmployees: {
                               isActive: true,
-                              employees: [
-                                ...prevOption.options[0].excludeEmployees
-                                  .employees,
-                                newValue.id,
-                              ],
+                              employees: excludedEmployees?.map((em) => em.id),
                             },
                           }
                         : option
                     ),
                   }));
+                  setExcludedEmployees((prevEmployees) => {
+                    const employeeExists = prevEmployees.some(
+                      (employee) => employee.id === newValue.id
+                    );
+
+                    if (!employeeExists) {
+                      return [...prevEmployees, newValue];
+                    }
+
+                    return prevEmployees;
+                  });
                 }}
                 renderInput={(params) => (
                   <InputText
@@ -102,11 +133,14 @@ export const EmployeeExclude = (props: any) => {
               />
             )}
             <Grid mt={4}>
-              {newOption?.options[0]?.excludeEmployees?.employees?.map(
-                (employee) => (
-                  <EmployeeItem employee={employee} key={employee} />
-                )
-              )}
+              {excludedEmployees.map((employee) => (
+                <EmployeeItem
+                  employee={employee}
+                  key={employee.id}
+                  excludedEmployees={excludedEmployees}
+                  onRemoveEmployee={setExcludedEmployees}
+                />
+              ))}
             </Grid>
           </Grid>
         </Grid>
