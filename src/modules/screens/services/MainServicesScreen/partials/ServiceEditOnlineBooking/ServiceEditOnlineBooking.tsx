@@ -77,11 +77,11 @@ export const ServiceEditOnlineBooking = () => {
     updateOnlineBooking({
       serviceId: id,
       newService: {
-        enableOnlineBooking: true,
-        description: 'string',
-        requireHomeAddress: true,
-        requireACreditCard: true,
-        requirePaymentAtBooking: true,
+        enableOnlineBooking: availableInOnlineBooking,
+        description: description,
+        requireHomeAddress: requireHome,
+        requireACreditCard: requireCredit,
+        requirePaymentAtBooking: requirePayment,
       },
     });
   };
