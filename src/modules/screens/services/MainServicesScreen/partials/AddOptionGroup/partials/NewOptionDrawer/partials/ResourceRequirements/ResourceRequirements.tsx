@@ -1,17 +1,23 @@
 import { useState } from 'react';
+import { useGetResourcesGroups } from 'apis/Resource/resourseApi';
 import { useAtom } from 'jotai';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid, MenuItem } from '@flyksoft/design/components/importer';
 import { Select } from '@flyksoft/design/components/inputs/Select/Select';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 import { optionServiceAtom } from '../../../..';
 
 export const ResourceRequirements = (props: any) => {
   const { resourceReq } = props;
-  const [resourceGroup, setResourceGroup] = useState<string>('');
+  // const [resourceGroup, setResourceGroup] = useState<string>('');
+  const [group, setGroup] = useState<string | null>(
+    'Select group to get started'
+  );
   const [newOption, setNewOption] = useAtom(optionServiceAtom);
-
+  const { data: resourcesGroups } = useGetResourcesGroups(BRANCH_ID);
+  console.log('newOption', newOption);
   return (
     <>
       {resourceReq ? (
@@ -38,20 +44,41 @@ export const ResourceRequirements = (props: any) => {
               }}
               mb={1}
             >
-              Increase Price by
+              Resource Group
             </Body2>
             <Select
               onChange={(value) => {
-                setResourceGroup(value);
+                const selectedItem = resourcesGroups?.results?.find(
+                  (item) => item.name === value
+                );
+                setGroup(selectedItem?.name || null);
+                setNewOption((prevOption) => ({
+                  ...prevOption,
+                  options: prevOption.options.map((option, index) =>
+                    index === 0
+                      ? {
+                          ...option,
+                          addAResource: {
+                            isActive: true,
+                            resourceGroup: [
+                              ...prevOption.options[0].addAResource
+                                .resourceGroup,
+                              selectedItem?.id,
+                            ],
+                          },
+                        }
+                      : option
+                  ),
+                }));
               }}
-              defaultValue='Select group to get started '
+              value={group}
+              fullWidth
+              sx={{
+                marginBottom: '10px',
+              }}
             >
-              {[
-                { value: 'group one', lable: 'group one' },
-                { value: 'group two', lable: 'group two' },
-                { value: 'group three', lable: 'group three' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
+              {resourcesGroups?.results?.map((item) => (
+                <MenuItem value={item.name}>{item.name}</MenuItem>
               ))}
             </Select>
           </Grid>
