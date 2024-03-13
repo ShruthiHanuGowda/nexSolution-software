@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { Select } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useGetBranchesQuery } from 'apis/Branch/branchApis';
 import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
@@ -21,7 +22,6 @@ import {
   Button,
   InputText,
   MenuItem,
-  Select,
 } from '@flyksoft/design/components';
 import {
   FormControlLabel,
@@ -99,6 +99,8 @@ export const AddService = () => {
 
   const updateServiceMutation = useUpdateServiceMutation(BRANCH_ID);
 
+  console.log('serviceState', serviceState);
+
   const schema = yup
     .object({
       code: yup.string().required('required'),
@@ -114,6 +116,10 @@ export const AddService = () => {
         .required('required')
         .typeError('Price must be a number'),
       branches: yup.array().of(yup.string().required()),
+      branches: yup
+        .array()
+        .of(yup.string().required())
+        .notOneOf([null], 'Branches cannot be null'),
       vat: yup.string().required('required'),
     })
     .required();
@@ -329,8 +335,12 @@ export const AddService = () => {
                       (cat) => cat.id === serviceState.category
                     )?.name || ''
                   }
-                  onChange={(value) => {
-                    const selectedCategoryName = value;
+                  onChange={(e) => {
+                    const selectedCategoryName = e.target.value;
+                    console.log(
+                      'serviceStateserviceState',
+                      selectedCategoryName
+                    );
                     const selectedCategory = categories?.results?.find(
                       (cat) => cat.name === selectedCategoryName
                     );
@@ -338,10 +348,10 @@ export const AddService = () => {
                       ...oldState,
                       category: selectedCategory?.id as string,
                     }));
-                    field.onChange(value);
+                    field.onChange(e);
                   }}
-                  label='Select Category'
-                  showLabel={false}
+                  // label='Select Category'
+                  // showLabel={false}
                   fullWidth
                   helperText={errors?.category?.message}
                   error={!!errors?.category}
@@ -428,7 +438,7 @@ export const AddService = () => {
                   onChange={(e) => {
                     setServiceState((oldState) => ({
                       ...oldState,
-                      price: Number(e.target.value),
+                      price: e.target.value,
                     }));
                     clearErrors('price');
                     field.onChange(e.target.value);
@@ -631,8 +641,8 @@ export const AddService = () => {
                     vats?.results.find((vat) => vat.id === serviceState?.vat)
                       ?.amount || ''
                   }
-                  onChange={(value) => {
-                    const selectedVatAmount = value;
+                  onChange={(e) => {
+                    const selectedVatAmount = e.target.value;
                     const selectedVat = vats?.results?.find(
                       (vat) => vat.amount === selectedVatAmount
                     );
@@ -640,12 +650,12 @@ export const AddService = () => {
                       ...oldState,
                       vat: selectedVat?.id as string,
                     }));
-                    field.onChange(value);
+                    field.onChange(e);
                   }}
                   defaultValue='5'
                   fullWidth
-                  label='Select Vat'
-                  showLabel={false}
+                  // label='Select Vat'
+                  // showLabel={false}
                   helperText={errors?.vat?.message}
                   error={!!errors?.vat}
                 >
@@ -703,9 +713,9 @@ export const AddService = () => {
                       return isMatch;
                     })?.name || ''
                   }
-                  label='Select Branch'
-                  onChange={(value) => {
-                    const selectedBranchName = value;
+                  // label='Select Branch'
+                  onChange={(e) => {
+                    const selectedBranchName = e.target.value;
                     const selectedBranch = branches?.results?.find(
                       (branch) => branch.name === selectedBranchName
                     );
@@ -713,9 +723,9 @@ export const AddService = () => {
                       ...oldState,
                       branches: [selectedBranch?.id],
                     }));
-                    field.onChange(value);
+                    field.onChange(e);
                   }}
-                  showLabel={false}
+                  // showLabel={false}
                   placeholder='Select Branch'
                   fullWidth
                   helperText={errors?.branches?.message}
