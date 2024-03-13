@@ -1,20 +1,32 @@
 import { useState } from 'react';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Grid, Switch } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
-import { Select } from '@flyksoft/design/components/inputs/Select/Select';
-import { MenuItem } from '@flyksoft/design/components/importer';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
-import { Box } from '@flyksoft/design/components/importer';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { useNavigate, useParams } from 'react-router-dom';
 import RadioGroup from '@mui/material/RadioGroup';
-import { useNavigate } from 'react-router-dom';
+import { useTheme } from '@mui/system';
+import {
+  useGetResourceGroupItems,
+  useGetResourcesGroups,
+  useUpdateServiceResource,
+} from 'apis/Resource/resourseApi';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  Box,
+  FormControlLabel,
+  Grid,
+  MenuItem,
+  Switch,
+} from '@flyksoft/design/components/importer';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
+import { Select } from '@flyksoft/design/components/inputs/Select/Select';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 export const AddResourceRequirement = () => {
   const [group, setGroup] = useState<string | null>(
     'Select group to get started'
   );
+  const [groupId, setGroupId] = useState<string | null>(null);
+  const [activeResources, setActiveResources] = useState<string[]>([]);
   const [resourceType, setResourceType] = useState<string>('');
   function handleResourceTypeRadioChange(
     event: React.ChangeEvent<HTMLInputElement>
@@ -24,6 +36,27 @@ export const AddResourceRequirement = () => {
 
   const theme = useTheme();
   const navigate = useNavigate();
+  const { id } = useParams();
+  const { data: resourcesGroups } = useGetResourcesGroups(BRANCH_ID);
+  const { data: resourcesGroupsItems } = useGetResourceGroupItems(
+    groupId,
+    BRANCH_ID
+  );
+  const updateServiceResources = useUpdateServiceResource(BRANCH_ID);
+
+  const handleSubmit = () => {
+    updateServiceResources({
+      serviceId: id,
+      newResource: {
+        resourceGroups: {
+          group: groupId,
+          type: 'all',
+          resources: activeResources,
+        },
+      },
+    });
+  };
+
   return (
     <Grid
       container
@@ -67,7 +100,11 @@ export const AddResourceRequirement = () => {
         </Body2>
         <Select
           onChange={(value) => {
-            setGroup(value);
+            const selectedItem = resourcesGroups?.results?.find(
+              (item) => item.name === value
+            );
+            setGroup(selectedItem?.name || null);
+            setGroupId(selectedItem?.id || null);
           }}
           value={group}
           fullWidth
@@ -75,20 +112,12 @@ export const AddResourceRequirement = () => {
             marginBottom: '10px',
           }}
         >
-          {[
-            {
-              value: 'Select group to get started',
-              lable: 'Select group to get started',
-            },
-            { value: 'room VIP', lable: 'room VIP' },
-            { value: 'group two', lable: 'group two' },
-            { value: 'group three', lable: 'group three' },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
+          {resourcesGroups?.results?.map((item) => (
+            <MenuItem value={item.name}>{item.name}</MenuItem>
           ))}
         </Select>
       </Grid>
-      {group !== 'Select group to get started' && (
+      {groupId && (
         <Grid item>
           {' '}
           <Body2
@@ -162,21 +191,37 @@ export const AddResourceRequirement = () => {
               Select the resources that can be used for this service.
             </Body2>
           </RadioGroup>
-          {resourceType === 'repeating' && (
-            <FormControlLabel
-              value={'vip1'}
-              sx={{
-                '& .MuiTypography-root': {
-                  fontSize: '14px',
-                  fontWeight: 600,
-                },
-                marginLeft: '30px',
-                marginTop : '20px'
-              }}
-              control={<Switch />}
-              label='VIP1'
-            />
-          )}
+          {resourceType === 'repeating' &&
+            resourcesGroupsItems?.results?.map((resource) => (
+              <FormControlLabel
+                value={resource.name}
+                sx={{
+                  '& .MuiTypography-root': {
+                    fontSize: '14px',
+                    fontWeight: 600,
+                  },
+                  marginLeft: '30px',
+                  marginTop: '20px',
+                }}
+                control={
+                  <Switch
+                    checked={activeResources.includes(resource.id)}
+                    onChange={() => {
+                      if (activeResources.includes(resource.id)) {
+                        // If the resource is currently active, remove it from the array
+                        setActiveResources(
+                          activeResources.filter((id) => id !== resource.id)
+                        );
+                      } else {
+                        // If the resource is currently inactive, add it to the array
+                        setActiveResources([...activeResources, resource.id]);
+                      }
+                    }}
+                  />
+                }
+                label={resource.name}
+              />
+            ))}
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
             <Button variant='outlined' onClick={() => navigate(-1)}>
               Cancel
@@ -184,6 +229,7 @@ export const AddResourceRequirement = () => {
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
+              onClick={handleSubmit}
             >
               Create
             </Button>

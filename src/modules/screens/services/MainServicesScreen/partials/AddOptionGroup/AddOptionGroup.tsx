@@ -84,7 +84,7 @@ interface OptionService {
   showIconOnCalendar: boolean;
   options: Option[];
 }
-const defaultOptionService: OptionService = {
+export const defaultOptionService: OptionService = {
   name: '',
   customerPrompt: '',
   optional: {
@@ -160,6 +160,8 @@ export const AddOptionGroup = () => {
     .object({
       name: yup.string().required('required'),
       customerPrompt: yup.string().required('required'),
+      optionName: yup.string().required('required'),
+      optionDesc: yup.string().required('required'),
     })
     .required();
 
@@ -193,13 +195,10 @@ export const AddOptionGroup = () => {
     }
   }, [serviceCustomization]);
 
-  console.log('errors', errors);
-
   const onSubmit = () => {
     updateCustomizationMutation({ serviceId: id, updatedOption: newOption });
   };
 
-  console.log('new option', newOption);
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = (event.target as HTMLInputElement).value;
     setRadioValue(value);
@@ -685,6 +684,12 @@ export const AddOptionGroup = () => {
         <NewOptionDrawer
           open={optionDrawer}
           onClose={() => setOptionDrawer(false)}
+          control={control}
+          errors={errors}
+          clearErrors={clearErrors}
+          handleSubmit={handleSubmit}
+          onSubmit={onSubmit}
+          reset={reset}
         />
       </form>
     </Grid>

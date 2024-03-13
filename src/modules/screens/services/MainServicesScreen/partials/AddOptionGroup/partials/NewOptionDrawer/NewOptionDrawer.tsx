@@ -1,10 +1,8 @@
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useEffect, useState } from 'react';
+import { Controller } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useUpdateCustomizationOption } from 'apis/Service/serviceApis';
+import { useGetServicesCustomization } from 'apis/Service/serviceApis';
 import { useAtom } from 'jotai';
-import * as yup from 'yup';
 
 import {
   Body2,
@@ -23,7 +21,7 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg/common/CloseSvg';
 
-import { optionServiceAtom } from '../..';
+import { defaultOptionService, optionServiceAtom } from '../..';
 
 import { EmployeeExclude } from './partials/EmployeeExclude/EmployeeExclude';
 import { ResourceRequirements } from './partials/ResourceRequirements/ResourceRequirements';
@@ -37,35 +35,32 @@ export const NewOptionDrawer = (props: any) => {
   const [resourceReq, setResourceReq] = useState<boolean>(false);
   const [someEmployee, setSomeEmployee] = useState<boolean>(false);
   const [advanceOption, setAdvanceOption] = useState<boolean>(false);
-  console.log('newOption', newOption);
+  const { control, errors, clearErrors, handleSubmit, onSubmit, reset } = props;
+
   const { id } = useParams();
-
-  const schema = yup
-    .object({
-      // name: yup.string().required('required'),
-      // customerPrompt: yup.string().required('required'),
-    })
-    .required();
-
-  const {
-    handleSubmit,
-    control,
-    clearErrors,
-    reset,
-    formState: { errors },
-  } = useForm({
-    mode: 'onBlur',
-    resolver: yupResolver(schema),
-  });
-  console.log('errors111', errors);
-
-  const updateCustomizationMutation = useUpdateCustomizationOption(BRANCH_ID);
-
-  const onSubmit = () => {
-    console.log('222222', errors);
-
-    updateCustomizationMutation({ serviceId: id, updatedOption: newOption });
-  };
+  const { data: serviceCustomization } = useGetServicesCustomization(
+    BRANCH_ID,
+    id!
+  );
+  useEffect(() => {
+    if (serviceCustomization) {
+      if (
+        serviceCustomization.options &&
+        serviceCustomization.options.length === 0
+      ) {
+        // If options array is empty, replace options in newOption with options from defaultOptionService
+        setNewOption((prevState) => ({
+          ...prevState,
+          options: defaultOptionService.options,
+        }));
+      } else {
+        // If options array is not empty, set newOption with serviceCustomization
+        setNewOption(serviceCustomization);
+        reset(serviceCustomization);
+        clearErrors();
+      }
+    }
+  }, [serviceCustomization]);
   const list = () => (
     <Box sx={{ width: { lg: '500px', xs: '100%' } }} role='presentation'>
       <Box
@@ -102,18 +97,30 @@ export const NewOptionDrawer = (props: any) => {
             >
               Option Name
             </Body2>
-            <InputText
-              size='small'
-              placeholder='Enter option name'
-              value={newOption?.options?.[0]?.name}
-              onChange={(e) =>
-                setNewOption({
-                  ...newOption,
-                  options: newOption.options.map((option, index) =>
-                    index === 0 ? { ...option, name: e.target.value } : option
-                  ),
-                })
-              }
+            <Controller
+              name='optionName'
+              control={control}
+              render={({ field }) => (
+                <InputText
+                  {...field}
+                  size='small'
+                  placeholder='Enter option name'
+                  value={newOption?.options?.[0]?.name}
+                  onChange={(e) => {
+                    setNewOption({
+                      ...newOption,
+                      options: newOption.options.map((option, index) =>
+                        index === 0
+                          ? { ...option, name: e.target.value }
+                          : option
+                      ),
+                    });
+                    field.onChange(e);
+                  }}
+                  helperText={errors?.optionName?.message}
+                  error={!!errors?.optionName}
+                />
+              )}
             />
           </Grid>
           <Grid item mb={2}>
@@ -126,20 +133,30 @@ export const NewOptionDrawer = (props: any) => {
             >
               Description
             </Body2>
-            <InputText
-              size='small'
-              placeholder='Enter your description'
-              value={newOption?.options?.[0]?.description}
-              onChange={(e) =>
-                setNewOption({
-                  ...newOption,
-                  options: newOption.options.map((option, index) =>
-                    index === 0
-                      ? { ...option, description: e.target.value }
-                      : option
-                  ),
-                })
-              }
+            <Controller
+              name='optionDesc'
+              control={control}
+              render={({ field }) => (
+                <InputText
+                  {...field}
+                  size='small'
+                  placeholder='Enter your description'
+                  value={newOption?.options?.[0]?.description}
+                  onChange={(e) => {
+                    setNewOption({
+                      ...newOption,
+                      options: newOption.options.map((option, index) =>
+                        index === 0
+                          ? { ...option, description: e.target.value }
+                          : option
+                      ),
+                    });
+                    field.onChange(e);
+                  }}
+                  helperText={errors?.optionDesc?.message}
+                  error={!!errors?.optionDesc}
+                />
+              )}
             />
             <Body2
               sx={{
@@ -284,31 +301,30 @@ export const NewOptionDrawer = (props: any) => {
   return (
     <>
       <div>
-        <form autoComplete='off' noValidate onSubmit={handleSubmit(onSubmit)}>
-          <Drawer anchor='right' open={props.open} onClose={props.onClose}>
-            {list()}
-            <Box
-              sx={{
-                display: 'flex',
-                justifyContent: 'end',
-                gap: 2,
-                py: 4,
-                m: 1,
-              }}
+        <Drawer anchor='right' open={props.open} onClose={props.onClose}>
+          {list()}
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'end',
+              gap: 2,
+              py: 4,
+              m: 1,
+            }}
+          >
+            <Button variant='outlined' onClick={() => props.onClose()}>
+              Cancel
+            </Button>
+            <Button
+              sx={{ borderRadius: '10px !important', px: 4 }}
+              variant='contained'
+              type='submit'
+              onClick={handleSubmit(onSubmit)}
             >
-              <Button variant='outlined' onClick={() => props.onClose()}>
-                Cancel
-              </Button>
-              <Button
-                sx={{ borderRadius: '10px !important', px: 4 }}
-                variant='contained'
-                type='submit'
-              >
-                Create
-              </Button>
-            </Box>
-          </Drawer>
-        </form>
+              Create
+            </Button>
+          </Box>
+        </Drawer>
       </div>
     </>
   );

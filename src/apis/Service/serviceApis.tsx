@@ -167,6 +167,23 @@ const updateEmployeesService = async (
   }
   return response.json();
 };
+const fetchEmployeesQuery = async (
+  query: string,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/search/employee/${query}`, {
+    headers: {
+      token: token,
+      branchId: branchId,
+      query: query,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
 
 const updateCustomizationOption = async (
   { serviceId, updatedOption }: { serviceId: string; updatedOption: any },
@@ -336,7 +353,6 @@ export const useGetServicesEmployeeQuery = (
 export const useUpdateEmployeesService = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
 
   const mutation = useMutation(
     ({ employeeId, updatedService }) => {
@@ -351,9 +367,7 @@ export const useUpdateEmployeesService = (branchId: string) => {
     },
     {
       onSuccess: () => {
-        // queryClient.refetchQueries('serviceDetails');
-        // queryClient.refetchQueries('services');
-        // navigate(-1);
+        queryClient.refetchQueries('serviceEmployees');
       },
     }
   );
@@ -418,4 +432,20 @@ export const useUpdateCustomizationOption = (branchId: string) => {
   );
 
   return mutation.mutate;
+};
+
+export const useGetEmployeesSearch = (query: string, branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['searchEmployees', query],
+    () => {
+      if (!loginResponse?.accessToken || !query) {
+        throw new Error('Access token is not available');
+      }
+      return fetchEmployeesQuery(query, branchId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!query && !!loginResponse?.accessToken,
+    }
+  );
 };
