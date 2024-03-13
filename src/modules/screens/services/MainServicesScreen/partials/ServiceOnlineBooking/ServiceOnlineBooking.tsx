@@ -1,16 +1,46 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useTheme } from '@mui/system';
+import { useGetOnlineBooking } from 'apis/OnlineBooking/onlineBookingApi';
+
 import {
   Body1,
   Body2,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { BASE_URL, BRANCH_ID } from '@flyksoft/helpers/constants';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
-import { useNavigate } from 'react-router-dom';
+
+export interface OnlineBooking {
+  enableOnlineBooking: boolean;
+  description: string;
+  requireHomeAddress: boolean;
+  requireACreditCard: boolean;
+  requirePaymentAtBooking: boolean;
+  directLink: string;
+}
 
 export const ServiceOnlineBooking = () => {
   const theme = useTheme();
   const navigate = useNavigate();
+  const { id } = useParams();
+  const { data: onlineBooking } = useGetOnlineBooking(id!, BRANCH_ID);
+  const [newOnlineBooking, setNewOnlineBooking] =
+    useState<OnlineBooking | null>(null);
+
+  useEffect(() => {
+    if (onlineBooking) {
+      setNewOnlineBooking({
+        enableOnlineBooking: onlineBooking.enableOnlineBooking,
+        description: onlineBooking.description,
+        requireHomeAddress: onlineBooking.requireHomeAddress,
+        requireACreditCard: onlineBooking.requireACreditCard,
+        requirePaymentAtBooking: onlineBooking.requirePaymentAtBooking,
+        directLink: onlineBooking.directLink,
+      });
+    }
+  }, [onlineBooking]);
 
   return (
     <Grid
@@ -65,7 +95,7 @@ export const ServiceOnlineBooking = () => {
           Available in online booking
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
-          On
+          {newOnlineBooking?.enableOnlineBooking ? 'Yes' : 'No'}
         </Body2>
       </Grid>
       <Grid item mt={3}>
@@ -80,7 +110,7 @@ export const ServiceOnlineBooking = () => {
           Direct Link
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
-          http://booking.Flyksoft.com/123456?serviced=14
+          {`${BASE_URL}/${newOnlineBooking?.directLink}`}
         </Body2>
       </Grid>
       <Grid item mt={3}>
@@ -95,7 +125,7 @@ export const ServiceOnlineBooking = () => {
           Require home address
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
-          Off
+          {newOnlineBooking?.requireHomeAddress ? 'Yes' : 'No'}
         </Body2>
       </Grid>
       <Grid item mt={3}>
@@ -110,7 +140,7 @@ export const ServiceOnlineBooking = () => {
           Require a credit card
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
-          On
+          {newOnlineBooking?.requireACreditCard ? 'Yes' : 'No'}
         </Body2>
       </Grid>
       <Grid item mt={3}>
@@ -125,7 +155,7 @@ export const ServiceOnlineBooking = () => {
           Require payment at the time of booking
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
-          No
+          {newOnlineBooking?.requirePaymentAtBooking ? 'Yes' : 'No'}
         </Body2>
       </Grid>
     </Grid>

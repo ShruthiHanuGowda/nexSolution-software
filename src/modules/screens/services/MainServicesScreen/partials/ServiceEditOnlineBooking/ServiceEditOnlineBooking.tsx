@@ -1,30 +1,51 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useTheme } from '@mui/system';
+import {
+  useGetOnlineBooking,
+  useUpdateOnlineBooking,
+} from 'apis/OnlineBooking/onlineBookingApi';
+
 import {
   Body1,
   Body2,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Grid } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
-import { useParams } from 'react-router-dom';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { Box } from '@flyksoft/design/components/importer';
+import {
+  Box,
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { useNavigate } from 'react-router-dom';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
+
+import { OnlineBooking } from '../ServiceOnlineBooking';
 
 export const ServiceEditOnlineBooking = () => {
   const theme = useTheme();
-  let { name } = useParams();
+
   const navigate = useNavigate();
+
+  const { id } = useParams();
+
+  const { data: onlineBooking } = useGetOnlineBooking(id!, BRANCH_ID);
+
+  const updateOnlineBooking = useUpdateOnlineBooking(BRANCH_ID);
+
+  const [newOnlineBooking, setNewOnlineBooking] =
+    useState<OnlineBooking | null>(null);
 
   const [availableInOnlineBooking, setAvailableInOnlineBooking] =
     useState<boolean>(false);
+
   const [requireHome, setRequireHome] = useState<boolean>(false);
 
   const [requireCredit, setRequireCredit] = useState<boolean>(false);
 
   const [requirePayment, setRequirePayment] = useState<boolean>(false);
+
+  const [description, setDescription] = useState<string>();
 
   function handleAvailableOnlineBooking() {
     setAvailableInOnlineBooking(!availableInOnlineBooking);
@@ -41,6 +62,29 @@ export const ServiceEditOnlineBooking = () => {
   function handleRequirePayment() {
     setRequirePayment(!requirePayment);
   }
+
+  useEffect(() => {
+    if (onlineBooking) {
+      setRequireHome(onlineBooking.requireHomeAddress);
+      setRequireCredit(onlineBooking.requireACreditCard);
+      setRequirePayment(onlineBooking.requirePaymentAtBooking);
+      setAvailableInOnlineBooking(onlineBooking.enableOnlineBooking);
+      setDescription(onlineBooking.description);
+    }
+  }, [onlineBooking]);
+
+  const handleEdit = () => {
+    updateOnlineBooking({
+      serviceId: id,
+      newService: {
+        enableOnlineBooking: availableInOnlineBooking,
+        description: description,
+        requireHomeAddress: requireHome,
+        requireACreditCard: requireCredit,
+        requirePaymentAtBooking: requirePayment,
+      },
+    });
+  };
 
   return (
     <Grid
@@ -90,6 +134,8 @@ export const ServiceEditOnlineBooking = () => {
           Description
         </Body1>
         <InputText
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
           aria-label='description input'
           multiline
           placeholder='Enter service description that will be visible in online booking.'
@@ -150,15 +196,13 @@ export const ServiceEditOnlineBooking = () => {
         />
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-        <Button
-          variant='outlined'
-          onClick={() => navigate(-1)}
-        >
+        <Button variant='outlined' onClick={() => navigate(-1)}>
           Cancel
         </Button>
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
+          onClick={handleEdit}
         >
           Create
         </Button>

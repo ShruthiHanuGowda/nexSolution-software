@@ -1,8 +1,14 @@
+import { Avatar } from '@mui/material';
+
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 
-export const EmployeeItem = () => {
+export const EmployeeItem = ({
+  employee,
+  excludedEmployees,
+  onRemoveEmployee,
+}) => {
   return (
     <Grid
       p={2}
@@ -24,22 +30,27 @@ export const EmployeeItem = () => {
         }}
         direction='row'
       >
-        {/* <img
-          style={{ width: '20px', height: '20px' }}
-          src={require('../../../../../../../../../../../../../src/sanya.jpg')}
-          alt='sanya'
-        /> */}
-        <div
-          style={{
-            width: 40,
-            height: 40,
-            backgroundColor: 'black',
-            borderRadius: '100px ',
+        <Avatar
+          sx={{
+            width: 36,
+            height: 36,
+            backgroundColor: '#808080',
           }}
-        ></div>
-        <Body2 ml={1}>Timi-Mose</Body2>
+          alt='employee list'
+        />
+        <Body2 ml={1}>{employee.label}</Body2>
       </Grid>
-      <Grid item lg={2} justifyContent="center" alignItems="center">
+      <Grid
+        item
+        lg={2}
+        justifyContent='center'
+        alignItems='center'
+        onClick={() => {
+          onRemoveEmployee(
+            excludedEmployees.filter((item) => item.id !== employee.id)
+          );
+        }}
+      >
         <DeleteSvg />
       </Grid>
     </Grid>

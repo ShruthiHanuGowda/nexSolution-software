@@ -34,31 +34,21 @@ export const ServiceEmployee = () => {
   const theme = useTheme();
   const updateEmployeeServiceMutation = useUpdateEmployeesService(BRANCH_ID);
 
-  const toggleActiveService = (employeeId: string) => {
-    // const selectedEmployee = servicesEmployee.results.find(
-    //   (item) => item?.employee?.id === id
-    // );
+  const toggleActiveService = (employeeId: string, newOption) => {
     const newService = {
       items: [
         {
-          isActive: true,
+          ...newOption,
           service: id,
-          duration: 0,
-          processingTime: 0,
-          finishingTime: 0,
-          price: 0,
-          enableOnlineBooking: true,
         },
       ],
     };
-    // console.log('newService', newService, id);
-    // console.log('selectedEmployee', selectedEmployee);
+
     updateEmployeeServiceMutation({
       employeeId: employeeId,
       updatedService: newService,
     });
   };
-  console.log('servicesEmployee', servicesEmployee);
 
   const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
   const toggleAdditionalOptionsVisibility = (employeeId) => {
@@ -72,7 +62,6 @@ export const ServiceEmployee = () => {
       }
     });
   };
-  console.log('visibleAdditionalOptions', visibleAdditionalOptions);
   return (
     <Grid
       container
@@ -111,8 +100,13 @@ export const ServiceEmployee = () => {
               control={
                 <Switch
                   checked={employee.isActive}
-                  onChange={() => toggleActiveService(employee.employee.id)}
-                  name='Saniya-V'
+                  onChange={() =>
+                    toggleActiveService(employee.employee.id, {
+                      ...employee,
+                      isActive: event.target.checked,
+                    })
+                  }
+                  name='employeeStatus'
                 />
               }
               label={employee?.employee?.name}
@@ -201,9 +195,14 @@ export const ServiceEmployee = () => {
                   }}
                   control={
                     <Switch
-                      // checked={proccesingTime}
-                      // onChange={handleProccesChange}
-                      name='Saniya-V'
+                      checked={employee.enableOnlineBooking}
+                      onChange={() =>
+                        toggleActiveService(employee.employee.id, {
+                          ...employee,
+                          enableOnlineBooking: event.target.checked,
+                        })
+                      }
+                      name='enableOnlineBooking'
                     />
                   }
                 />
