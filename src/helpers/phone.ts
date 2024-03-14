@@ -1,0 +1,17 @@
+export function parsePhoneNumber(phoneNumberString: string) {
+  // Remove the '+' sign if it exists
+  const cleaned = phoneNumberString.startsWith('+')
+    ? phoneNumberString.slice(1)
+    : phoneNumberString;
+
+  // Find the index of the first space
+  const spaceIndex = cleaned.indexOf(' ');
+
+  // Everything before the first space is the prefix
+  const prefix = cleaned.slice(0, spaceIndex);
+
+  // Everything after the first space is the number
+  const number = cleaned.slice(spaceIndex + 1);
+
+  return { prefix, number };
+}
