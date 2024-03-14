@@ -99,6 +99,10 @@ import { ResourceScreen } from '@flyksoft/modules/screens/setting/MainSettingScr
 import { ResourceDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceDetails/ResourceDerails';
 import { ResourceSchedule } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceSchedule/ResourceSchedule';
 import { ResourceServices } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceServices/ResourceServices';
+import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockPin';
+import { TimeClockApproval } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockApproval';
+import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockCheckedIn';
+import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import {
   AuthLayout,
   ForgotScreen,
@@ -899,6 +903,42 @@ export const ROUTES = {
     },
   },
 
+  TIME_CLOCK_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/timeclock/home',
+      href: accessRoutes('/setting/timeclock/home'),
+      title: 'Time Clock',
+    },
+  },
+
+  TIME_CLOCK_APPROVAL: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/timeclock/approval',
+      href: accessRoutes('/setting/timeclock/approval'),
+      title: 'Time Clock',
+    },
+  },
+
+  TIME_CLOCK_CHECK_IN: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/timeclock/checkedin',
+      href: accessRoutes('/setting/timeclock/checkedin'),
+      title: 'Time Clock',
+    },
+  },
+
+  TIME_CLOCK_TABLE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/timeclock/table',
+      href: accessRoutes('/setting/timeclock/table'),
+      title: 'Time Clock',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1443,6 +1483,30 @@ export const router = createBrowserRouter(
                   ],
                 },
               ],
+            },
+            {
+              path: defineRoutes(
+                ROUTES.TIME_CLOCK_HOME.main.path
+              ),
+              element: <TimeClockPin />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.TIME_CLOCK_APPROVAL.main.path
+              ),
+              element: <TimeClockApproval />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.TIME_CLOCK_CHECK_IN.main.path
+              ),
+              element: <TimeClockCheckedIn />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.TIME_CLOCK_TABLE.main.path
+              ),
+              element: <TimeClockTable />,
             },
           ],
         },
