@@ -68,7 +68,6 @@ export const TableOverview = () => {
             <TableCell>Clock-in</TableCell>
             <TableCell>Clock-Out</TableCell>
             <TableCell>Paid Hours</TableCell>
-            <TableCell>&nbsp;</TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -98,96 +97,12 @@ export const TableOverview = () => {
               sx={{ cursor: 'pointer' }}
               key={row.id}
             >
-              <TableCell scope='row'>{row.PO}</TableCell>
-              <TableCell>{row.Date}&nbsp;</TableCell>
-              <TableCell>{row.Vendor}&nbsp;</TableCell>
-              <TableCell>{row.Status}&nbsp;</TableCell>
-              <TableCell>{row.Received}&nbsp;</TableCell>
-              <TableCell>{row.Total}&nbsp;</TableCell>
-              <TableCell onClick={(event) => event.stopPropagation()}>
-                <PopupState variant='popover' popupId='demo-popup-menu'>
-                  {(popupState) => (
-                    <>
-                      <ButtonBase
-                        {...bindTrigger(popupState)}
-                        sx={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 0.5,
-                          transform: 'rotate(90deg)',
-                        }}
-                      >
-                        <MoreDotsSvg color='primary' />
-                      </ButtonBase>
-                      <Menu
-                        slotProps={{
-                          paper: {
-                            sx: {
-                              border: (theme) =>
-                                `1px solid ${theme.palette.grey[400]}`,
-                              boxShadow: (theme) => theme.shadows[14],
-                              borderRadius: (theme) => theme.spacing(1.2),
-                            },
-                          },
-                        }}
-                        {...bindMenu(popupState)}
-                      >
-                        <MenuItem
-                          sx={{ gap: 1, py: 1 }}
-                          onClick={() => {
-                            navigate(
-                              ROUTES.PRODUCT_PURCHASE_CHECKOUT.main.href
-                            );
-                          }}
-                        >
-                          <Body2>View</Body2>
-                        </MenuItem>
-                        <MenuItem
-                          sx={{ gap: 1, py: 1 }}
-                          onClick={() => {
-                            popupState.close();
-                            navigate(
-                              ROUTES.PRODUCT_PURCHASE_RECEIVED.main.href
-                            );
-                          }}
-                        >
-                          <Body2>Received</Body2>
-                        </MenuItem>
-                        <MenuItem
-                          sx={{ gap: 1, py: 1 }}
-                          onClick={popupState.close}
-                        >
-                          <Body2>Print</Body2>
-                        </MenuItem>
-                        <MenuItem
-                          sx={{ gap: 1, py: 1 }}
-                          onClick={popupState.close}
-                        >
-                          <Body2>Email</Body2>
-                        </MenuItem>
-                        <MenuItem
-                          sx={{ gap: 1, py: 1 }}
-                          onClick={() => {
-                            popupState.close();
-                            setReorderModal(true);
-                          }}
-                        >
-                          <Body2>Reorder</Body2>
-                        </MenuItem>
-                        <MenuItem
-                          sx={{ gap: 1, py: 1 }}
-                          onClick={() => {
-                            popupState.close();
-                            setDeleteModal(true);
-                          }}
-                        >
-                          <Body2>Delete</Body2>
-                        </MenuItem>
-                      </Menu>
-                    </>
-                  )}
-                </PopupState>
-              </TableCell>
+              <TableCell scope='row'>{row.Date}</TableCell>
+              <TableCell>{row.Employee}&nbsp;</TableCell>
+              <TableCell>{row.Location}&nbsp;</TableCell>
+              <TableCell>{row.Clock_In}&nbsp;</TableCell>
+              <TableCell>{row.Clock_Out}&nbsp;</TableCell>
+              <TableCell>{row.PaidHours}&nbsp;</TableCell>
             </TableRow>
           ))}
         </TableBody>

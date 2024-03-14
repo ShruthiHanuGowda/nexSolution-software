@@ -17,7 +17,7 @@ export const InfoGetter = (props: { title: string, inputPlaceHolder: string, but
       }}
       p={2}
       mt={2}
-      onClick={() => console.log('hi')}
+      onClick={() => console.log()}
     >
       <Body2 p={2} fontSize={20} fontWeight={600}>
         Clock In/ Clock Out
@@ -36,7 +36,7 @@ export const InfoGetter = (props: { title: string, inputPlaceHolder: string, but
           variant='contained'
           size='small'
           fullWidth
-          onClick={() => console.log('hi')}
+          onClick={() => props.onClick()}
         >
           Next
         </Button>

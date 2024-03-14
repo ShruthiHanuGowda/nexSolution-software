@@ -1,12 +1,17 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import { useMediaQuery, useTheme } from '@mui/material';
 import { Box, Pagination } from '@flyksoft/design';
 import { TableOverview } from './partials/TableOverview/TableOverview';
+import { TimeDrawerAndFilter } from './partials/TimeDrawerAndFilter/TimeDrawerAndFilter';
+import { AddBottomButton } from '@flyksoft/modules/Components';
+import { NewTimeDrawer } from './partials/NewTimeDrawer/NewTimeDrawer';
 
 export const TimeClockTable = () => {
+  const [newTimeDrawerOpen, setNewTimeDrawerOpen] = useState(false);
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
-  const navigate = useNavigate();
+
   return (
     <>
       <Box
@@ -20,6 +25,7 @@ export const TimeClockTable = () => {
           justifyContent: 'start',
         }}
       >
+        <TimeDrawerAndFilter />
         <Box sx={{ flex: 1 }}>
           <TableOverview />
         </Box>
@@ -33,7 +39,7 @@ export const TimeClockTable = () => {
               fontWeight: 600,
             },
           }}
-          ml={4}
+          mx={4}
           mb={4}
         >
           <Pagination
@@ -47,7 +53,9 @@ export const TimeClockTable = () => {
             defaultPage={0}
             shape='rounded'
           />
+          <AddBottomButton onclick={() => setNewTimeDrawerOpen(true)} />
         </Box>
+        <NewTimeDrawer open={newTimeDrawerOpen} onClose={() => setNewTimeDrawerOpen(false)} />
       </Box>
     </>
   );

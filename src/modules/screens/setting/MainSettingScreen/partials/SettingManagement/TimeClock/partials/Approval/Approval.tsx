@@ -35,7 +35,7 @@ export const Approval = (props: { title: string, inputPlaceHolder: string, butto
         variant='contained'
         size='small'
         fullWidth
-        onClick={() => console.log('hi')}
+        onClick={() => props.onClick()}
       >
         Ok
       </Button>

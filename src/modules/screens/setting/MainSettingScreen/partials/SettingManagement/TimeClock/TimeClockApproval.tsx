@@ -2,8 +2,11 @@ import { InfoGetter } from "./partials/InfoGetter/InfoGetter"
 import { Grid, Box } from '@flyksoft/design/components/importer';
 import { Body2 } from "@flyksoft/design/components";
 import { Approval } from "./partials/Approval/Approval";
+import { ROUTES } from "@flyksoft/routes/router";
+import { useNavigate } from "react-router";
 
 export const TimeClockApproval = () => {
+  const navigate = useNavigate();
   return (
     <Grid
       container
@@ -27,7 +30,7 @@ export const TimeClockApproval = () => {
       <Grid item lg={12} sx={{ display: 'flex', flexDirection: "column", justifyContent: 'start', alignItems: 'center' }}>
         <Box>
           <Box>
-            <Approval />
+            <Approval onClick={() => navigate(ROUTES.SETTING_TIME_CLOCK_CHECK_IN.main.href)} />
           </Box>
           <Body2 sx={{
             color: '#5546A0',

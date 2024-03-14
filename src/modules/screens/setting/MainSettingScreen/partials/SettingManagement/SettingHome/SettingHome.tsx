@@ -50,6 +50,9 @@ export const SettingHome = () => {
       ),
       title: 'Time Clock',
       sub: 'Time clock',
+      onClick: () => {
+        navigate(ROUTES.SETTING_TIME_CLOCK_HOME.main.href);
+      },
     },
     {
       icon: (

@@ -1,8 +1,12 @@
 import { Grid, Box } from '@flyksoft/design/components/importer';
 import { Body2 } from "@flyksoft/design/components";
 import { CheckIn } from "./partials/CheckIn/CheckIn";
+import { useNavigate } from 'react-router';
+import { ROUTES } from "@flyksoft/routes/router";
+
 
 export const TimeClockCheckedIn = () => {
+  const navigate = useNavigate();
   return (
     <Grid
       container
@@ -26,7 +30,7 @@ export const TimeClockCheckedIn = () => {
       <Grid item lg={12} sx={{ display: 'flex', flexDirection: "column", justifyContent: 'start', alignItems: 'center' }}>
         <Box>
           <Box>
-            <CheckIn />
+            <CheckIn onClick={() => navigate(ROUTES.SETTING_TIME_CLOCK_APPROVAL.main.href)} />
           </Box>
           <Body2 sx={{
             color: '#5546A0',

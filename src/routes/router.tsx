@@ -903,7 +903,7 @@ export const ROUTES = {
     },
   },
 
-  TIME_CLOCK_HOME: {
+  SETTING_TIME_CLOCK_HOME: {
     main: {
       icon: <SettingHomeSvg />,
       path: '/setting/timeclock/home',
@@ -912,7 +912,7 @@ export const ROUTES = {
     },
   },
 
-  TIME_CLOCK_APPROVAL: {
+  SETTING_TIME_CLOCK_APPROVAL: {
     main: {
       icon: <SettingHomeSvg />,
       path: '/setting/timeclock/approval',
@@ -921,7 +921,7 @@ export const ROUTES = {
     },
   },
 
-  TIME_CLOCK_CHECK_IN: {
+  SETTING_TIME_CLOCK_CHECK_IN: {
     main: {
       icon: <SettingHomeSvg />,
       path: '/setting/timeclock/checkedin',
@@ -930,7 +930,7 @@ export const ROUTES = {
     },
   },
 
-  TIME_CLOCK_TABLE: {
+  SETTING_TIME_CLOCK_TABLE: {
     main: {
       icon: <SettingHomeSvg />,
       path: '/setting/timeclock/table',
@@ -1486,25 +1486,25 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(
-                ROUTES.TIME_CLOCK_HOME.main.path
+                ROUTES.SETTING_TIME_CLOCK_HOME.main.path
               ),
               element: <TimeClockPin />,
             },
             {
               path: defineRoutes(
-                ROUTES.TIME_CLOCK_APPROVAL.main.path
+                ROUTES.SETTING_TIME_CLOCK_APPROVAL.main.path
               ),
               element: <TimeClockApproval />,
             },
             {
               path: defineRoutes(
-                ROUTES.TIME_CLOCK_CHECK_IN.main.path
+                ROUTES.SETTING_TIME_CLOCK_CHECK_IN.main.path
               ),
               element: <TimeClockCheckedIn />,
             },
             {
               path: defineRoutes(
-                ROUTES.TIME_CLOCK_TABLE.main.path
+                ROUTES.SETTING_TIME_CLOCK_TABLE.main.path
               ),
               element: <TimeClockTable />,
             },

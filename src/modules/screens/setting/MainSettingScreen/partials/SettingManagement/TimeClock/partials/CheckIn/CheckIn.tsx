@@ -18,7 +18,7 @@ export const CheckIn = (props: { title: string, inputPlaceHolder: string, button
       }}
       p={2}
       mt={2}
-      onClick={() => console.log('hi')}
+      onClick={() => console.log('')}
     >
       <Body2 p={2} fontSize={20} fontWeight={600}>
         Hello, Saniya-V!
@@ -53,11 +53,11 @@ export const CheckIn = (props: { title: string, inputPlaceHolder: string, button
               py: 1.2,
               mt: 0,
               fontSize: '14px !important',
-              width: '150px'
+              width: '150px',
             }}
             variant='contained'
             size='small'
-            onClick={() => console.log('hi')}
+            onClick={() => props.onClick()}
           >
             Clock out
           </Button>

@@ -1,8 +1,11 @@
 import { InfoGetter } from "./partials/InfoGetter/InfoGetter"
 import { Grid, Box } from '@flyksoft/design/components/importer';
 import { Body2 } from "@flyksoft/design/components";
+import { ROUTES } from "@flyksoft/routes/router";
+import { useNavigate } from "react-router";
 
 export const TimeClockPin = () => {
+  const navigate = useNavigate();
   return (
     <Grid
       container
@@ -26,7 +29,7 @@ export const TimeClockPin = () => {
       <Grid item lg={12} sx={{ display: 'flex', flexDirection: "column", justifyContent: 'start', alignItems: 'center' }}>
         <Box>
           <Box>
-            <InfoGetter />
+            <InfoGetter onClick={() => navigate(ROUTES.SETTING_TIME_CLOCK_APPROVAL.main.href)} />
           </Box>
           <Body2 sx={{
             color: '#5546A0',
