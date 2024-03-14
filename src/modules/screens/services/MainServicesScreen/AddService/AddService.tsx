@@ -116,10 +116,10 @@ export const AddService = () => {
         .required('required')
         .typeError('Price must be a number'),
       branches: yup.array().of(yup.string().required()),
-      branches: yup
-        .array()
-        .of(yup.string().required())
-        .notOneOf([null], 'Branches cannot be null'),
+      // branches: yup
+      //   .array()
+      //   .of(yup.string().required())
+      //   .notOneOf([null], 'Branches cannot be null'),
       vat: yup.string().required('required'),
     })
     .required();
