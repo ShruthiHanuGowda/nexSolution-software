@@ -44,9 +44,13 @@ const rows = [
     Membership: 'Golden',
   },
 ];
-export const CustomerOverviewTable = () => {
+export const CustomerOverviewTable = ({ customers }) => {
   const navigate = useNavigate();
+  // const filteredCustomerQuery = useGetFilteredCustomer(BRANCH_ID);
 
+  // // Access the data
+  // const customers = filteredCustomerQuery.data?.customers || [];
+  console.log('customers  customers ', customers);
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -65,7 +69,7 @@ export const CustomerOverviewTable = () => {
             <TableCell>Name</TableCell>
             <TableCell>Phone Number</TableCell>
             <TableCell>Email</TableCell>
-            <TableCell>membership</TableCell>
+            {/* <TableCell>membership</TableCell> */}
             <TableCell></TableCell>
           </TableRow>
         </TableHead>
@@ -88,17 +92,17 @@ export const CustomerOverviewTable = () => {
             },
           }}
         >
-          {rows.map((row) => (
+          {customers?.map((row, i) => (
             <TableRow
               onClick={() => navigate(ROUTES.CUSTOMER_DETAILS.main.href)}
               sx={{ cursor: 'pointer' }}
               key={row.id}
             >
-              <TableCell scope='row'>{row.idNumber}</TableCell>
+              <TableCell scope='row'>{i}</TableCell>
               <TableCell>{row.name}</TableCell>
-              <TableCell>{row.phoneNumber}</TableCell>
-              <TableCell>{row.Email}</TableCell>
-              <TableCell>{row.Membership}</TableCell>
+              <TableCell>{row.phone}</TableCell>
+              <TableCell>{row.email}</TableCell>
+              {/* <TableCell>{row.Membership}</TableCell> */}
               <TableCell onClick={(event) => event.stopPropagation()}>
                 <PopupState variant='popover' popupId='demo-popup-menu'>
                   {(popupState) => (

@@ -58,37 +58,13 @@ export const useCreateCustomer = (branchId: string) => {
     },
     {
       onSuccess: () => {
-        // queryClient.refetchQueries('services');
-        // navigate('../');
+        queryClient.refetchQueries('filteredCustomers');
+        navigate('/en/customer');
       },
     }
   );
 };
 
-// export const useGetFilteredCustomer = (branchId: string) => {
-//   const loginResponse = useAtomValue(loginResponseAtom);
-//   const queryClient = useQueryClient();
-
-//   const mutation = useMutation(
-//     (filter) => {
-//       if (!loginResponse?.accessToken) {
-//         throw new Error('Access token is not available');
-//       }
-//       return fetchFilteredCustomers(
-//         branchId,
-//         filter,
-//         loginResponse?.accessToken
-//       );
-//     },
-//     {
-//       onSuccess: () => {
-//         // queryClient.refetchQueries('serviceEmployees');
-//       },
-//     }
-//   );
-
-//   return mutation;
-// };
 export const useGetFilteredCustomer = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
 

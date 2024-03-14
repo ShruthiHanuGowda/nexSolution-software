@@ -1,7 +1,9 @@
 import { useNavigate } from 'react-router-dom';
 import { useMediaQuery, useTheme } from '@mui/material';
+import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
 
-import { Box, H5, Hidden, IconButton, Pagination } from '@flyksoft/design';
+import { Box, H5, Hidden, IconButton } from '@flyksoft/design';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 
@@ -11,6 +13,11 @@ export const CustomerOverview = () => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const navigate = useNavigate();
+  const filteredCustomerQuery = useGetFilteredCustomer(BRANCH_ID);
+
+  // Access the data
+  const customers = filteredCustomerQuery.data?.results || [];
+  console.log('filteredCustomer.data?.customers', customers);
   return (
     <>
       <Box
@@ -51,7 +58,7 @@ export const CustomerOverview = () => {
         </Box>
         <Hidden lgDown>
           <Box sx={{ flex: 1 }}>
-            <CustomerOverviewTable />
+            <CustomerOverviewTable customers={customers} />
           </Box>
         </Hidden>
         <Hidden lgUp>
@@ -71,7 +78,7 @@ export const CustomerOverview = () => {
             pb: { lg: 0, xs: 3 },
           }}
         >
-          <Pagination
+          {/* <Pagination
             sx={{
               '& .MuiPaginationItem-previousNext ': {
                 backgroundColor: '#FCFCFC !important',
@@ -81,7 +88,7 @@ export const CustomerOverview = () => {
             count={4}
             defaultPage={0}
             shape='rounded'
-          />
+          /> */}
 
           <IconButton
             onClick={() => navigate(ROUTES.ADD_CUSTOMER.main.href)}
