@@ -26,7 +26,9 @@ export const GiftCardsTable = () => {
         }}
       >
         <GiftCardFilter />
-        <Box sx={{ flex: 1 }}>
+        <Box sx={{ flex: 1 }}
+          pb={40}
+        >
           <TableOverview />
         </Box>
         <Box

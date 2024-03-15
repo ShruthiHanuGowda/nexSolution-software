@@ -103,6 +103,8 @@ import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScree
 import { TimeClockApproval } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockApproval';
 import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockCheckedIn';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
+import { GiftCardScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/GiftCardScreen';
+import { GiftCardsTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsTable/GiftCardsTable';
 import {
   AuthLayout,
   ForgotScreen,
@@ -939,6 +941,24 @@ export const ROUTES = {
     },
   },
 
+  SETTING_GIFT_CARD_SCREEN: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/giftcard/screen',
+      href: accessRoutes('/setting/giftcard/screen'),
+      title: 'Time Clock',
+    },
+  },
+
+  SETTING_GIFT_CARD_SCREEN_GIFTCARDS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/giftcard/screen/giftcards',
+      href: accessRoutes('/setting/giftcard/screen/giftcards'),
+      title: 'Time Clock',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1507,6 +1527,20 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_TIME_CLOCK_TABLE.main.path
               ),
               element: <TimeClockTable />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_GIFT_CARD_SCREEN.main.path
+              ),
+              element: <GiftCardScreen />,
+              children: [
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_GIFT_CARD_SCREEN_GIFTCARDS.main.path
+                  ),
+                  element: <GiftCardsTable />,
+                },
+              ]
             },
           ],
         },

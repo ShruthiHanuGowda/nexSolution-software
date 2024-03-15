@@ -3,6 +3,8 @@ import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ROUTES } from '@flyksoft/routes/router';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { AddSvg } from '@flyksoft/icons/svg';
 
 export const GiftCardSidebar = () => {
   const location = useLocation();
@@ -26,6 +28,22 @@ export const GiftCardSidebar = () => {
   };
   return (
     <SideBar>
+      <Button
+        sx={{
+          borderRadius: (theme) => theme.spacing(1.5),
+          p: 0.5,
+          py: 1.2,
+          mt: 2,
+          fontSize: '14px !important',
+        }}
+        variant='contained'
+        size='small'
+        fullWidth
+        startIcon={<AddSvg />}
+        onClick={() => navigate(ROUTES.SETTING_ADD_PACKAGE_SETUP.main.href)}
+      >
+        Add Package
+      </Button>
       <Grid container p={2} direction='column'>
         {SideBarItem.map((item) => {
           return (
