@@ -1,11 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import {
-  Body2,
-  ButtonBase,
   Paper,
   Table,
   TableBody,
@@ -14,9 +9,8 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { MoreDotsSvg } from '@flyksoft/icons/svg';
-import { ROUTES } from '@flyksoft/routes/router';
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
+import { AppointmentDrawer } from '../AppointmentDrawer/AppointmentDrawer';
 
 const rows = [
   {
@@ -48,6 +42,7 @@ export const TableOverview = () => {
   const navigate = useNavigate();
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const [reorderModal, setReorderModal] = useState<boolean>(false);
+  const [appointmentDrawerOpen, setAppointmentDrawer] = useState(false);
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -92,7 +87,7 @@ export const TableOverview = () => {
           {rows.map((row) => (
             <TableRow
               onClick={() =>
-                navigate(ROUTES.PRODUCT_PURCHASE_CHECKOUT.main.href)
+                setAppointmentDrawer(true)
               }
               sx={{ cursor: 'pointer' }}
               key={row.id}
@@ -125,6 +120,7 @@ export const TableOverview = () => {
         subtitle='Are you sure you want to reorder this purchase order?'
         permButtonText='Reorder'
       />
+      <AppointmentDrawer open={appointmentDrawerOpen} onClose={() => setAppointmentDrawer(false)} />
     </TableContainer>
   );
 };

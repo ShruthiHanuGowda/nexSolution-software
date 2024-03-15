@@ -6,15 +6,14 @@ import {
   Button,
   ButtonBase,
   Drawer,
-  FormControlLabel,
   InputText,
   MenuItem,
   Select,
   Subtitle2,
-  Switch,
 } from '@flyksoft/design';
 import { CloseSvg } from '@flyksoft/icons/svg';
-import { TextField } from '@mui/material';
+import { SimpleTextField } from './partials/SimpleTextField/SimpleTextField';
+
 import './NewTimeDrawer.css'
 export const NewTimeDrawer: FunctionComponent<any> = (
   props
@@ -82,13 +81,52 @@ export const NewTimeDrawer: FunctionComponent<any> = (
               fontWeight: 600,
               fontSize: 13,
             }}
-            mb={1}
           >
             Clock-In
           </Body2>
           <Box sx={{ display: 'flex', alignItems: 'center', flexDirection: 'row' }}>
-            <TextField
-              sx={{ width: '50px' }} id="standard-basic" label="Standard" variant="standard" value="08" />
+            <SimpleTextField value='08' onChange={(value) => console.log(value)} />
+            <Box>
+              <Body2 sx={{ display: 'flex', alignItems: 'center', justifyContent: " center", width: '20px', marginTop: '1rem', fontWeight: 500 }}>:</Body2>
+            </Box>
+            <SimpleTextField value='00' onChange={(value) => console.log(value)} />
+            <Box ml={2} sx={{ minWidth: '150px' }}>
+              <Select value='AM' fullWidth>
+                {[
+                  { value: 'AM', lable: 'AM' },
+                  { value: 'PM', lable: 'PM' },
+                ].map((i) => (
+                  <MenuItem value={i.value}>{i.lable}</MenuItem>
+                ))}
+              </Select>
+            </Box>
+          </Box>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+              fontSize: 13,
+            }}
+            mt={2}
+          >
+            Clock-Out
+          </Body2>
+          <Box sx={{ display: 'flex', alignItems: 'center', flexDirection: 'row' }}>
+            <SimpleTextField value='08' onChange={(value) => console.log(value)} />
+            <Box>
+              <Body2 sx={{ display: 'flex', alignItems: 'center', justifyContent: " center", width: '20px', marginTop: '1rem', fontWeight: 500 }}>:</Body2>
+            </Box>
+            <SimpleTextField value='00' onChange={(value) => console.log(value)} />
+            <Box ml={2} sx={{ minWidth: '150px' }}>
+              <Select value='AM' fullWidth>
+                {[
+                  { value: 'AM', lable: 'AM' },
+                  { value: 'PM', lable: 'PM' },
+                ].map((i) => (
+                  <MenuItem value={i.value}>{i.lable}</MenuItem>
+                ))}
+              </Select>
+            </Box>
           </Box>
         </Box>
         <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: "center" }}>
@@ -116,7 +154,7 @@ export const NewTimeDrawer: FunctionComponent<any> = (
             sx={{ borderRadius: '10px !important', px: 4 }}
             variant='contained'
           >
-            Apply
+            Add
           </Button>
         </Box>
       </Box>
