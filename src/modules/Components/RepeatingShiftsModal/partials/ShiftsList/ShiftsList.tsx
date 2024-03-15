@@ -9,8 +9,19 @@ interface ShiftsListPropsType {
   thisDayOnly: boolean;
   handleStartTime: () => void;
   handleEndTime: () => void;
+  commandTitle: string;
+  showShiftAlaram: boolean
 }
-export const ShiftsList: React.FC<ShiftsListPropsType> = ({ shifts, addShift, deleteShift, thisDayOnly, handleStartTime, handleEndTime }) => {
+export const ShiftsList: React.FC<ShiftsListPropsType> = (
+  { shifts,
+    addShift,
+    deleteShift,
+    thisDayOnly,
+    handleStartTime,
+    handleEndTime,
+    commandTitle,
+    showShiftAlaram
+  }) => {
   return (
     <Box sx={{ width: '100%' }}>
       {shifts?.map((item) => (
@@ -43,10 +54,10 @@ export const ShiftsList: React.FC<ShiftsListPropsType> = ({ shifts, addShift, de
           onClick={() => addShift()}
           sx={{ color: (theme) => theme.palette.primary.main }}
         >
-          Add a shift
+          {commandTitle}
         </Body1>
       </ButtonBase>
-      {!thisDayOnly && (
+      {(!thisDayOnly && showShiftAlaram) && (
         <Box
           sx={{
             display: 'flex',
@@ -55,10 +66,12 @@ export const ShiftsList: React.FC<ShiftsListPropsType> = ({ shifts, addShift, de
             justifyContent: 'center',
           }}
         >
-          <OutlineWarningSvg />
-          <Body1 sx={{ color: (theme) => theme.palette.error.main }}>
-            Overlapping shifts are not allowed.
-          </Body1>
+          <>
+            <OutlineWarningSvg />
+            <Body1 sx={{ color: (theme) => theme.palette.error.main }}>
+              Overlapping shifts are not allowed.
+            </Body1>
+          </>
         </Box>
       )}
     </Box>

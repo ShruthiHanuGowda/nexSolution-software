@@ -16,6 +16,10 @@ type RepeatingShiftsModalProps = {
   thisDayOnly: boolean;
   date: string;
   onClose: () => void;
+  title: string;
+  subtitle: string;
+  commandTitle: string;
+  showShiftAlaram: boolean;
 };
 
 type CreateWorkingHour = {
@@ -112,14 +116,10 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             }}
           >
             <Subtitle1 sx={{ pb: 4 }}>
-              {!props.thisDayOnly
-                ? 'Edit shifts for Fridays'
-                : 'Edit shift for Wednesday, Nov 22, 2023'}
+              {props.title}
             </Subtitle1>
             <Body1>
-              {!props.thisDayOnly
-                ? 'Changes apply to all Fridays starting on Nov 24, 2023. This will not affect days with manual schedule overrides.'
-                : 'Changes only affect shifts on this day.'}
+              {props.subtitle}
             </Body1>
           </Box>
 
@@ -154,6 +154,8 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
                 addShfit={addShift}
                 thisDayOnly={props?.thisDayOnly}
                 deleteShift={deleteShift}
+                commandTitle={props.commandTitle}
+                showShiftAlaram={props.showShiftAlaram}
               />
           }
           <Box

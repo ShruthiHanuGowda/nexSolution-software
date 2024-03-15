@@ -269,6 +269,11 @@ export const ResourceSchedule = () => {
               onClose={() => setOpenRepeatingShiftsModal(false)}
               date={'2024-03-12T12:36:46.397Z'}
               thisDayOnly={thisDayOnly}
+              title='Edit shifts for Wednesdays'
+              subtitle='Changes apply to all Wednesdays starting on Jan 31, 2024.
+This will not affect days with manual schedule overrides.'
+              commandTitle="Add a schedule"
+              showShiftAlaram={false}
             />
           </Modal>
 
