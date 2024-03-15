@@ -1,17 +1,13 @@
 import { FunctionComponent } from 'react';
 
 import {
-  Body2,
   Box,
   Button,
   ButtonBase,
   Drawer,
-  FormControlLabel,
-  InputText,
   MenuItem,
   Select,
   Subtitle2,
-  Switch,
 } from '@flyksoft/design';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
