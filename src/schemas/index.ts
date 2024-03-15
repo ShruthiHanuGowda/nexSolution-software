@@ -9,7 +9,7 @@ export const customerSchema = yup.object().shape({
   birthday: yup.string(),
   email: yup.string().email(),
   phone: yup.string().required(),
-  gender: yup.string().oneOf(['male', 'female', 'nonBinary']),
+  gender: yup.string().required(),
   country: yup.string().required(),
   address: yup.string(),
   reminderByEmail: yup.boolean().required(),

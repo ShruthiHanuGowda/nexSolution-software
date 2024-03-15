@@ -249,6 +249,9 @@ export const AddCustomerFormBox = () => {
             onChange={(value) => setFieldValue('phone', value)}
             onBlur={handleBlur}
           />
+          {errors.phone && touched.phone && (
+            <ErrorTitle>{errors.phone}</ErrorTitle>
+          )}
           <Box
             sx={{
               '& label': {
@@ -281,6 +284,9 @@ export const AddCustomerFormBox = () => {
                 <MenuItem value={i.value}>{i.label}</MenuItem>
               ))}
             </Select>
+            {errors.gender && touched.gender && (
+              <ErrorTitle>{errors.gender}</ErrorTitle>
+            )}
           </Box>
 
           <Body2
@@ -322,6 +328,9 @@ export const AddCustomerFormBox = () => {
                 <MenuItem value={i.code}>{i.label}</MenuItem>
               ))}
             </Select>
+            {errors.country && touched.country && (
+              <ErrorTitle>{errors.country}</ErrorTitle>
+            )}
           </Box>
           <InputText
             label='address'
