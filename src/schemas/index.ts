@@ -9,13 +9,6 @@ export const customerSchema = yup.object().shape({
   birthday: yup.string(),
   email: yup.string().email(),
   phone: yup.string().required(),
-  //   phone: yup
-  //     .object()
-  //     .shape({
-  //       prefix: yup.string().required(),
-  //       number: yup.string().required(),
-  //     })
-  //     .required(),
   gender: yup.string().oneOf(['male', 'female', 'nonBinary']),
   country: yup.string().required(),
   address: yup.string(),

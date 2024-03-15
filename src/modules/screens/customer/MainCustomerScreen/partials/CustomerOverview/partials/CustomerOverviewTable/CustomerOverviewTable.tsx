@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import { atom, useSetAtom } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import {
@@ -18,39 +19,12 @@ import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
 import { ROUTES } from '@flyksoft/routes/router';
-const rows = [
-  {
-    id: '0',
-    idNumber: '1',
-    name: 'Martin Peter ',
-    phoneNumber: '+97470799177',
-    Email: 'martin12345@gmail.com',
-    Membership: 'Golden',
-  },
-  {
-    id: '1',
-    idNumber: '2',
-    name: 'Martin Peter ',
-    phoneNumber: '+97470799177',
-    Email: 'martin12345@gmail.com',
-    Membership: 'Golden',
-  },
-  {
-    id: '1',
-    idNumber: '3',
-    name: 'Martin Peter ',
-    phoneNumber: '+97470799177',
-    Email: 'martin12345@gmail.com',
-    Membership: 'Golden',
-  },
-];
+
+export const selectDeleteCustomerAtom = atom<boolean>(false);
 export const CustomerOverviewTable = ({ customers }) => {
   const navigate = useNavigate();
-  // const filteredCustomerQuery = useGetFilteredCustomer(BRANCH_ID);
+  const setDeleteCustomer = useSetAtom(selectDeleteCustomerAtom);
 
-  // // Access the data
-  // const customers = filteredCustomerQuery.data?.customers || [];
-  console.log('customers  customers ', customers);
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -134,7 +108,9 @@ export const CustomerOverviewTable = ({ customers }) => {
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
                           onClick={() => {
-                            navigate(ROUTES.EDIT_CUSTOMER.main.href + '/ids');
+                            navigate(
+                              `${ROUTES.EDIT_CUSTOMER.main.href}/${row.id}`
+                            );
                           }}
                         >
                           <EditFillSvg />
@@ -142,7 +118,10 @@ export const CustomerOverviewTable = ({ customers }) => {
                         </MenuItem>
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
-                          onClick={popupState.close}
+                          onClick={() => {
+                            popupState.close;
+                            setDeleteCustomer(row);
+                          }}
                         >
                           <DeleteSvg />
                           <Body2>Delete</Body2>

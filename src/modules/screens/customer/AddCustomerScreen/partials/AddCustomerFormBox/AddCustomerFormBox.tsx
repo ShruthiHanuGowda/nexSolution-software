@@ -1,7 +1,14 @@
 import { useEffect } from 'react';
-import { useCreateCustomer } from 'apis/Customer/customerApi';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Select, styled } from '@mui/material';
+import {
+  useCreateCustomer,
+  useGetCustomerDetails,
+  useUpdateCustomerMutation,
+} from 'apis/Customer/customerApi';
 import { useFormik } from 'formik';
-import { parsePhoneNumber } from 'helpers/phone';
+import { countries } from 'helpers/countries';
+import { parsePhoneNumber, stringifyPhoneNumber } from 'helpers/phone';
 import { MuiTelInput } from 'mui-tel-input';
 import { useRecoilState } from 'recoil';
 import { customerSchema } from 'schemas';
@@ -13,13 +20,19 @@ import {
   FormControlLabel,
   InputText,
   MenuItem,
-  Select,
   Switch,
+  Typography,
 } from '@flyksoft/design';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 export const AddCustomerFormBox = () => {
   const [, setHeaderTitle] = useRecoilState(headerTitleAtom);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const { id } = useParams();
+  const isEditMode = location?.pathname.includes('edit');
   useEffect(() => {
     setHeaderTitle({
       title: 'Customer',
@@ -27,23 +40,26 @@ export const AddCustomerFormBox = () => {
       describe: '',
     });
   }, []);
-
+  const { data: customerDetail, isLoading } = useGetCustomerDetails(id!);
   const createCustomer = useCreateCustomer(BRANCH_ID);
+  const updateCustomerMutation = useUpdateCustomerMutation(BRANCH_ID);
 
   const onSubmit = async (values, actions) => {
-    console.log('valuesvalues', values);
-    console.log('actionsvalues', actions);
-    console.log('actionsvalues', {
-      ...values,
-      birthday: values.day + values.month + values.year,
-      phone: parsePhoneNumber(values.phone),
-    });
-    createCustomer.mutate({
-      ...values,
-      birthday: values.day + values.month + values.year,
-      phone: parsePhoneNumber(values.phone),
-    });
-    actions.resetForm();
+    if (isEditMode) {
+      updateCustomerMutation({
+        ...values,
+        id: customerDetail?.id,
+        birthday: values.day + values.month + values.year,
+        phone: parsePhoneNumber(values.phone),
+      });
+    } else {
+      createCustomer.mutate({
+        ...values,
+        birthday: values.day + values.month + values.year,
+        phone: parsePhoneNumber(values.phone),
+      });
+      actions.resetForm();
+    }
   };
 
   const {
@@ -55,6 +71,7 @@ export const AddCustomerFormBox = () => {
     handleChange,
     handleSubmit,
     setFieldValue,
+    setValues,
   } = useFormik({
     initialValues: {
       firstName: '',
@@ -75,7 +92,32 @@ export const AddCustomerFormBox = () => {
     validationSchema: customerSchema,
     onSubmit,
   });
-  console.log('erorrrrrrrrrrrr', errors);
+
+  useEffect(() => {
+    if (customerDetail) {
+      // Set Formik values based on customerDetail
+      setValues({
+        firstName: customerDetail?.firstName,
+        lastName: customerDetail?.lastName,
+        day: customerDetail?.birthday.slice(0, 2),
+        month: customerDetail?.birthday.slice(2, 4),
+        year: customerDetail?.birthday.slice(4),
+        email: customerDetail?.email,
+        phone: stringifyPhoneNumber(customerDetail?.phone),
+        gender: customerDetail?.gender,
+        country: customerDetail?.country,
+        address: customerDetail?.address,
+        reminderByEmail: customerDetail?.reminderByEmail,
+        reminderBySms: customerDetail?.reminderBySms,
+        reminderByWhatsapp: customerDetail?.reminderByWhatsapp,
+        allowOnlineBooking: customerDetail?.allowOnlineBooking,
+      });
+    }
+  }, [customerDetail, id, isEditMode]);
+
+  if (isEditMode && isLoading) {
+    return <Loading />;
+  }
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Box
@@ -116,7 +158,9 @@ export const AddCustomerFormBox = () => {
             onChange={handleChange}
             onBlur={handleBlur}
           />
-          {errors.firstName && touched.firstName && <p>{errors.firstName}</p>}
+          {errors.firstName && touched.firstName && (
+            <ErrorTitle>{errors.firstName}</ErrorTitle>
+          )}
           <InputText
             lableStart
             label='Last Name'
@@ -126,7 +170,9 @@ export const AddCustomerFormBox = () => {
             onChange={handleChange}
             onBlur={handleBlur}
           />
-          {errors.lastName && touched.lastName && <p>{errors.lastName}</p>}
+          {errors.lastName && touched.lastName && (
+            <ErrorTitle>{errors.lastName}</ErrorTitle>
+          )}
 
           <Body2 sx={{ color: (theme) => theme.palette.text.primary }}>
             Date Of Birth
@@ -142,7 +188,9 @@ export const AddCustomerFormBox = () => {
                 onChange={handleChange}
                 onBlur={handleBlur}
               />
-              {errors.day && touched.day && <p>{errors.day}</p>}
+              {errors.day && touched.day && (
+                <ErrorTitle>{errors.day}</ErrorTitle>
+              )}
             </Box>
             <Box sx={{ flex: 1 }}>
               <InputText
@@ -154,7 +202,9 @@ export const AddCustomerFormBox = () => {
                 onChange={handleChange}
                 onBlur={handleBlur}
               />
-              {errors.month && touched.month && <p>{errors.month}</p>}
+              {errors.month && touched.month && (
+                <ErrorTitle>{errors.month}</ErrorTitle>
+              )}
             </Box>
             <Box sx={{ flex: 1 }}>
               <InputText
@@ -166,7 +216,9 @@ export const AddCustomerFormBox = () => {
                 onChange={handleChange}
                 onBlur={handleBlur}
               />
-              {errors.year && touched.year && <p>{errors.year}</p>}
+              {errors.year && touched.year && (
+                <ErrorTitle>{errors.year}</ErrorTitle>
+              )}
             </Box>
           </Box>
           <InputText
@@ -204,12 +256,21 @@ export const AddCustomerFormBox = () => {
               },
             }}
           >
+            <Typography
+              sx={{
+                fontSize: '14px',
+                color: '#101010',
+                fontWeight: '500',
+                mb: 1,
+              }}
+            >
+              Gender
+            </Typography>
             <Select
-              label='Gender'
               fullWidth
               value={values.gender}
               id='gender'
-              onChange={(value) => setFieldValue('gender', value)}
+              onChange={(e) => setFieldValue('gender', e.target.value)}
               onBlur={handleBlur}
             >
               {[
@@ -229,7 +290,7 @@ export const AddCustomerFormBox = () => {
               pt: 2,
             }}
           >
-            address
+            Address
           </Body2>
           <Box
             sx={{
@@ -238,27 +299,27 @@ export const AddCustomerFormBox = () => {
               },
             }}
           >
+            <Typography
+              sx={{
+                fontSize: '14px',
+                color: '#101010',
+                fontWeight: '500',
+                mb: 1,
+              }}
+            >
+              Country
+            </Typography>
             <Select
-              label='Country'
               fullWidth
               value={values.country}
               id='country'
-              onChange={(value) => setFieldValue('country', value)}
+              onChange={(e) => {
+                setFieldValue('country', e.target.value);
+              }}
               onBlur={handleBlur}
             >
-              {[
-                { value: 'IR', label: 'Iran' },
-                { value: 'AE', label: 'United Arab Emirates' },
-                { value: 'IN', label: 'India' },
-                { value: 'US', label: 'United States' },
-                { value: 'GB', label: 'United Kingdom' },
-                { value: 'DE', label: 'Germany' },
-                { value: 'FR', label: 'France' },
-                { value: 'JP', label: 'Japan' },
-                { value: 'CN', label: 'China' },
-                { value: 'RU', label: 'Russia' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.label}</MenuItem>
+              {countries.map((i) => (
+                <MenuItem value={i.code}>{i.label}</MenuItem>
               ))}
             </Select>
           </Box>
@@ -394,17 +455,23 @@ export const AddCustomerFormBox = () => {
           </Box>
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
-          <Button variant='outlined'>Cancel</Button>
+          <Button variant='outlined' onClick={() => navigate('/en/customer')}>
+            Cancel
+          </Button>
           <Button
             sx={{ borderRadius: '10px !important', px: 3 }}
             variant='contained'
             disabled={isSubmitting}
             type='submit'
           >
-            Create
+            {isEditMode ? 'Save' : 'Create'}
           </Button>
         </Box>
       </Box>
     </form>
   );
 };
+
+const ErrorTitle = styled('p')({
+  color: 'red',
+});

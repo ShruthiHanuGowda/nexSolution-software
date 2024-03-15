@@ -22,7 +22,7 @@ import {
 import { DeleteSvg } from '@flyksoft/icons/svg/common';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common/MoreDotsSvg';
 
-import AlertModal from '../../AlertModal';
+import AlertModal from '../../../../../Components/Share/AlertModal';
 
 const SideTabs = [
   'Details',
