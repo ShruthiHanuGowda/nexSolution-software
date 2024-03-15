@@ -1,9 +1,13 @@
+import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
+
 import { Box } from '@flyksoft/design';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 import { CustomerOverview } from './partials/CustomerOverview/CustomerOverview';
 import { TableSearchAndFilter } from './partials/TableSearchAndFilter';
 
 const MainCustomerScreen = () => {
+  const { data: customers } = useGetFilteredCustomer(BRANCH_ID);
   return (
     <Box
       sx={{
@@ -12,7 +16,7 @@ const MainCustomerScreen = () => {
       }}
     >
       <TableSearchAndFilter />
-      <CustomerOverview />
+      <CustomerOverview customers={customers?.results} />
     </Box>
   );
 };

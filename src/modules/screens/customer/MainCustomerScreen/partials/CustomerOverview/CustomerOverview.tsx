@@ -1,25 +1,51 @@
 import { useNavigate } from 'react-router-dom';
 import { useMediaQuery, useTheme } from '@mui/material';
-import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
+import { useDeleteCustomerMutation } from 'apis/Customer/customerApi';
+import { useAtom } from 'jotai';
 
 import { Box, H5, Hidden, IconButton } from '@flyksoft/design';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
-import { CustomerOverviewTable, CustomerOverviewTableMobile } from './partials';
+import {
+  CustomerOverviewTable,
+  CustomerOverviewTableMobile,
+  selectDeleteCustomerAtom,
+} from './partials';
 
-export const CustomerOverview = () => {
+export const CustomerOverview = ({ customers }) => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const navigate = useNavigate();
-  const filteredCustomerQuery = useGetFilteredCustomer(BRANCH_ID);
 
-  // Access the data
-  const customers = filteredCustomerQuery.data?.results || [];
-  console.log('filteredCustomer.data?.customers', customers);
+  const [selectedDeleteCustomer, setSelectedDeleteCustomer] = useAtom(
+    selectDeleteCustomerAtom
+  );
+
+  const deleteCustomer = useDeleteCustomerMutation(BRANCH_ID);
+  const handleDelete = () => {
+    deleteCustomer.mutate(selectedDeleteCustomer.id!);
+    setSelectedDeleteCustomer(null);
+  };
+  if (!customers) {
+    return <Loading />;
+  }
+
   return (
     <>
+      <AlertModal
+        body='This action cannot be undone. Are you sure you want to proceed?'
+        title={`Delete Customer ${selectedDeleteCustomer?.name}`}
+        isOpen={selectedDeleteCustomer?.id}
+        onClose={() => setSelectedDeleteCustomer(null)}
+        onCancel={() => setSelectedDeleteCustomer(null)}
+        onSubmit={handleDelete}
+        cancelText='Cancel'
+        submitText='Delete'
+      />
       <Box
         sx={{
           borderRadius: (theme) => theme.spacing(2.5),

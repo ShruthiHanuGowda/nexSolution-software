@@ -185,6 +185,24 @@ const fetchEmployeesQuery = async (
   return response.json();
 };
 
+const fetchSearchServiceQuery = async (
+  query: string,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/search/service/${query}`, {
+    headers: {
+      token: token,
+      branchId: branchId,
+      query: query,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
 const updateCustomizationOption = async (
   { serviceId, updatedOption }: { serviceId: string; updatedOption: any },
   branchId: string,
@@ -443,6 +461,26 @@ export const useGetEmployeesSearch = (query: string, branchId: string) => {
         throw new Error('Access token is not available');
       }
       return fetchEmployeesQuery(query, branchId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!query && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+export const useGetSearchServiceQuery = (query: string, branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['searchService', query],
+    () => {
+      if (!loginResponse?.accessToken || !query) {
+        throw new Error('Access token is not available');
+      }
+      return fetchSearchServiceQuery(
+        query,
+        branchId,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!query && !!loginResponse?.accessToken,

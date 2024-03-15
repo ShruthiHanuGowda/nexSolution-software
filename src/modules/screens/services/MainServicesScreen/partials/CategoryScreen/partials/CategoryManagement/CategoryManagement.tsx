@@ -24,7 +24,7 @@ import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { DeleteSvg, ExportSvg, ImportSvg } from '@flyksoft/icons/svg/common';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common copy/MoreDotsSvg';
 
-import AlertModal from '../../../../AlertModal';
+import AlertModal from '../../../../../../../Components/Share/AlertModal';
 
 const SideTabs = ['Details', 'Advanced'];
 const MenuItems = [

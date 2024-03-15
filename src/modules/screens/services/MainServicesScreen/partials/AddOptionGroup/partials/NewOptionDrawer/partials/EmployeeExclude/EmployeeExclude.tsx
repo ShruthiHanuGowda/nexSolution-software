@@ -121,7 +121,7 @@ export const EmployeeExclude = (props: any) => {
                     {...params}
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder='Search services...'
+                    placeholder='Search employee...'
                     sx={{
                       '& .MuiAutocomplete-endAdornment': {
                         display: 'none',
