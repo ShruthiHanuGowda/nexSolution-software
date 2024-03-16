@@ -105,6 +105,7 @@ import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettin
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { GiftCardScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/GiftCardScreen';
 import { GiftCardsTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsTable/GiftCardsTable';
+import { GiftCArdsOnlineSales } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsOnlineSales/GiftCardsOnlineSales';
 import {
   AuthLayout,
   ForgotScreen,
@@ -959,6 +960,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_GIFT_CARD_SCREEN_ONLINESALES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/giftcard/screen/onlinesales',
+      href: accessRoutes('/setting/giftcard/screen/onlinesales'),
+      title: 'Time Clock',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1539,6 +1549,12 @@ export const router = createBrowserRouter(
                     ROUTES.SETTING_GIFT_CARD_SCREEN_GIFTCARDS.main.path
                   ),
                   element: <GiftCardsTable />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_GIFT_CARD_SCREEN_ONLINESALES.main.path
+                  ),
+                  element: <GiftCArdsOnlineSales />,
                 },
               ]
             },

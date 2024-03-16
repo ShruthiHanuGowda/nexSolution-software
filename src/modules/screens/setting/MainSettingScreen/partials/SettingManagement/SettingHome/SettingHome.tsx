@@ -101,6 +101,7 @@ export const SettingHome = () => {
       icon: <GiftSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
       title: 'Gift Cards',
       sub: 'Configure online gift cards, design templates, and more',
+      onClick: () => navigate(ROUTES.SETTING_GIFT_CARD_SCREEN_GIFTCARDS.main.href),
     },
     {
       icon: <StackSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,

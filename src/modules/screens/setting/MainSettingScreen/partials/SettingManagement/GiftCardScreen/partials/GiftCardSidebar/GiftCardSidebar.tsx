@@ -12,9 +12,9 @@ export const GiftCardSidebar = () => {
   const SideBarItem = [
     {
       title: 'Gift Cards',
-      url: ROUTES.SETTING_BUSSINES_DETAILS.main.href,
+      url: ROUTES.SETTING_GIFT_CARD_SCREEN_GIFTCARDS.main.href,
     },
-    { title: 'Online Sales', url: ROUTES.SETTING_BRANCHES.main.href },
+    { title: 'Online Sales', url: ROUTES.SETTING_GIFT_CARD_SCREEN_ONLINESALES.main.href },
     { title: 'Artwork', url: ROUTES.SETTING_PHONE_NUMBERS.main.href },
     {
       title: 'Preferences',
