@@ -88,7 +88,7 @@ export const CustomerOverview = ({ customers }) => {
           </Box>
         </Hidden>
         <Hidden lgUp>
-          <CustomerOverviewTableMobile />
+          <CustomerOverviewTableMobile customers={customers} />
         </Hidden>
 
         <Box
