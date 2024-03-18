@@ -99,9 +99,9 @@ export const AddCustomerFormBox = () => {
       setValues({
         firstName: customerDetail?.firstName,
         lastName: customerDetail?.lastName,
-        day: customerDetail?.birthday.slice(0, 2),
-        month: customerDetail?.birthday.slice(2, 4),
-        year: customerDetail?.birthday.slice(4),
+        day: customerDetail?.birthday?.slice(0, 2),
+        month: customerDetail?.birthday?.slice(2, 4),
+        year: customerDetail?.birthday?.slice(4),
         email: customerDetail?.email,
         phone: stringifyPhoneNumber(customerDetail?.phone),
         gender: customerDetail?.gender,
@@ -230,6 +230,7 @@ export const AddCustomerFormBox = () => {
             onChange={handleChange}
             onBlur={handleBlur}
           />
+
           <MuiTelInput
             defaultCountry='AE'
             sx={{

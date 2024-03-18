@@ -1,3 +1,5 @@
+import dayjs from 'dayjs';
+
 export function parsePhoneNumber(phoneNumberString: string) {
   // Remove the '+' sign if it exists
   const cleaned = phoneNumberString.startsWith('+')
@@ -31,3 +33,19 @@ export function stringifyPhoneNumber(phoneNumberObject: {
 
   return phoneNumberString;
 }
+
+export const parseDate = (date) => {
+  let formattedStartDate;
+  let formattedEndDate;
+
+  if (date?.start && dayjs(date?.start).isValid()) {
+    formattedStartDate = dayjs(date?.start).format('YYYY-MM-DD');
+  }
+  if (date?.end && dayjs(date?.end).isValid()) {
+    formattedEndDate = dayjs(date?.end).format('YYYY-MM-DD');
+  }
+  return {
+    start: formattedStartDate,
+    end: formattedEndDate,
+  };
+};
