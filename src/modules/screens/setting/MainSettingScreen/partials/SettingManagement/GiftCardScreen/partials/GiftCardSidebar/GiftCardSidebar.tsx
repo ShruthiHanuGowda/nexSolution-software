@@ -15,12 +15,12 @@ export const GiftCardSidebar = () => {
       url: ROUTES.SETTING_GIFT_CARD_SCREEN_GIFTCARDS.main.href,
     },
     { title: 'Online Sales', url: ROUTES.SETTING_GIFT_CARD_SCREEN_ONLINESALES.main.href },
-    { title: 'Artwork', url: ROUTES.SETTING_PHONE_NUMBERS.main.href },
+    { title: 'Artwork', url: ROUTES.SETTING_GIFT_CARD_SCREEN_ARTWORK.main.href },
     {
       title: 'Preferences',
-      url: ROUTES.SETTING_LOGO_AND_BRANDING.main.href,
+      url: ROUTES.SETTING_GIFT_CARD_SCREEN_PREFERENCES.main.href,
     },
-    { title: 'Promotions', url: ROUTES.SETTING_TODO_LIST.main.href },
+    { title: 'Promotions', url: ROUTES.SETTING_GIFT_CARD_SCREEN_PROMOTION.main.href },
   ];
 
   const isActive = (path) => {
@@ -40,9 +40,9 @@ export const GiftCardSidebar = () => {
         size='small'
         fullWidth
         startIcon={<AddSvg />}
-        onClick={() => navigate(ROUTES.SETTING_ADD_PACKAGE_SETUP.main.href)}
+        onClick={() => console.log('hi')}
       >
-        Add Package
+        Add Gift Card
       </Button>
       <Grid container p={2} direction='column'>
         {SideBarItem.map((item) => {

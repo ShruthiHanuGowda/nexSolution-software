@@ -16,13 +16,10 @@ export const GiftCardsTable = () => {
     <>
       <Box
         sx={{
-          borderRadius: (theme) => theme.spacing(2.5),
-          boxShadow: (theme) => theme.shadows[11],
-          backgroundColor: (theme) => theme.palette.grey[100],
-          border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'start',
+          width: '100%'
         }}
       >
         <GiftCardFilter />

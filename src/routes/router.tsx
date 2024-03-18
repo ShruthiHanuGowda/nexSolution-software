@@ -106,6 +106,10 @@ import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScr
 import { GiftCardScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/GiftCardScreen';
 import { GiftCardsTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsTable/GiftCardsTable';
 import { GiftCArdsOnlineSales } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsOnlineSales/GiftCardsOnlineSales';
+import { GiftCardsArtwork } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsArtwork/GiftCardsArtwork';
+import { GiftCardsPreferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardPreferences/GiftCardPreferences';
+import { GiftCardsPromotion } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardPromotion/GiftCardPromotion';
+import { NewGiftPromotion } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/NewGiftPromotion/NewGiftPromotion';
 import {
   AuthLayout,
   ForgotScreen,
@@ -969,6 +973,42 @@ export const ROUTES = {
     },
   },
 
+  SETTING_GIFT_CARD_SCREEN_ARTWORK: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/giftcard/screen/artwork',
+      href: accessRoutes('/setting/giftcard/screen/artwork'),
+      title: 'Time Clock',
+    },
+  },
+
+  SETTING_GIFT_CARD_SCREEN_PREFERENCES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/giftcard/screen/preferences',
+      href: accessRoutes('/setting/giftcard/screen/preferences'),
+      title: 'Time Clock',
+    },
+  },
+
+  SETTING_GIFT_CARD_SCREEN_PROMOTION: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/giftcard/screen/promotion',
+      href: accessRoutes('/setting/giftcard/screen/promotion'),
+      title: 'Time Clock',
+    },
+  },
+
+  SETTING_GIFT_CARD_SCREEN_NEW_GIFT_PROMOTION: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/giftcard/screen/new_gift_promotion',
+      href: accessRoutes('/setting/giftcard/screen/new_gift_promotion'),
+      title: 'Time Clock',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1555,6 +1595,30 @@ export const router = createBrowserRouter(
                     ROUTES.SETTING_GIFT_CARD_SCREEN_ONLINESALES.main.path
                   ),
                   element: <GiftCArdsOnlineSales />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_GIFT_CARD_SCREEN_ARTWORK.main.path
+                  ),
+                  element: <GiftCardsArtwork />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_GIFT_CARD_SCREEN_PREFERENCES.main.path
+                  ),
+                  element: <GiftCardsPreferences />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_GIFT_CARD_SCREEN_PROMOTION.main.path
+                  ),
+                  element: <GiftCardsPromotion />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_GIFT_CARD_SCREEN_NEW_GIFT_PROMOTION.main.path
+                  ),
+                  element: <NewGiftPromotion />,
                 },
               ]
             },

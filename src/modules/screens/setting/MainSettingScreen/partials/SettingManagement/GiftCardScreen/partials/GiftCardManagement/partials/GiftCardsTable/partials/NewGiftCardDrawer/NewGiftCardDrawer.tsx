@@ -50,7 +50,7 @@ export const NewGiftCardDrawer: FunctionComponent<any> = (
               <ButtonBase onClick={props.onClose}>
                 <CloseSvg />
               </ButtonBase>
-              <Subtitle2>Filter</Subtitle2>
+              <Subtitle2>New Gift Card</Subtitle2>
             </Box>
             <Grid>
               <Grid item lg={12}>

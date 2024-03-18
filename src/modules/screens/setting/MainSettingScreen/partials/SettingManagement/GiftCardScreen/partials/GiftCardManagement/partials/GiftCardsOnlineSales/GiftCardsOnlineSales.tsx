@@ -1,26 +1,27 @@
-import { Body2 } from '@flyksoft/design/components';
-import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
+import { useState } from 'react'
+import { Body2, InputText } from '@flyksoft/design/components';
 import {
   Box,
   FormControlLabel,
   Grid,
   Switch,
 } from '@flyksoft/design/components/importer';
-import RadioGroup from '@mui/material/RadioGroup';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { useTheme } from '@mui/system';
 import { Link } from 'react-router-dom';
+import { useTheme } from '@mui/system';
+
 export const GiftCArdsOnlineSales = () => {
   const theme = useTheme();
+  const [note, setNote] = useState('')
   return (
     <>
       <Grid
         container
-        p={3}
+        px={3}
+        pb={0}
         direction={"column"}
       >
         <Grid item>
-          <Body2 fontSize={20} fontWeight={600} >
+          <Body2 mt={4} fontSize={20} fontWeight={600} >
             Online Sales
           </Body2>
         </Grid>
@@ -47,7 +48,7 @@ export const GiftCArdsOnlineSales = () => {
               </Body2>
             </Grid>
             <Grid>
-              <Body2 fontWeight={600} sx={{ color: '#808080' }} fontSize={15} mt={3}>
+              <Body2 fontWeight={500} sx={{ color: '#808080' }} fontSize={15} mt={3}>
                 Allow customers to purchase gift cards through a direct link, embedded
                 on your website, or through online booking (if enabled).
               </Body2>
@@ -103,7 +104,114 @@ export const GiftCArdsOnlineSales = () => {
                 <Body2 fontSize={14} fontWeight={600}>
                   A Flyksoft pay account is required to use Online Gift Cards.
                 </Body2>
+                <Body2 mt={2} sx={{
+                  color: '#5546A0',
+                  borderBottom: '1px solid #5546A0',
+                  width: 'fit-content'
+                }}>
+                  Sign up for Flyksoft pay
+                </Body2>
               </Box>
+            </Grid>
+          </Grid>
+        </Grid>
+      </Grid >
+      <Grid
+        container
+        px={3}
+        pt={0}
+        direction={"column"}
+      >
+        <Grid item mt={1}>
+          <Grid
+            container
+            p={2}
+            lg={8}
+            sx={{
+              borderRadius: (theme: any) => theme.spacing(2.5),
+              border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+              backgroundColor: (theme: any) => theme.palette.background.paper,
+              width: '600px', // Default width for larger screens
+              [theme.breakpoints.down('sm')]: {
+                width: 'auto', // Set width to auto for screens under 800px
+              },
+              height: 'fit-content',
+            }}
+            direction='column'
+          >
+            <Grid item>
+              <Body2 fontWeight={600} fontSize={20} mt={2}>
+                Website Integration
+              </Body2>
+            </Grid>
+            <Grid>
+              <Body2 fontWeight={500} sx={{ color: '#808080' }} fontSize={15} mt={3}>
+                Integrate online sales of gift cards directly on your website as an overlay
+                window that appears when people click any button or link, allowing them
+                to buy a gift card without leaving your website.
+              </Body2>
+            </Grid>
+            <Grid item>
+              <Body2 fontWeight={600} fontSize={20} mt={3}>
+                Step 1
+              </Body2>
+            </Grid>
+            <Grid>
+              <Body2 mb={2} fontWeight={500} sx={{ color: '#808080' }} fontSize={15} mt={3}>
+                Add this code to your website (copy & paste to HTML header):
+              </Body2>
+            </Grid>
+            <Grid item>
+              <InputText
+                size='small'
+                placeholder=''
+                value={note}
+                onChange={(e) => { setNote(e.target.value) }}
+                multiline
+                rows={3}
+              />
+            </Grid>
+            <Grid item mt={2}>
+              <Body2 sx={{
+                color: '#808080'
+              }}
+                mb={1}
+              >
+                Please note: if you have already added this code for embedded online booking,
+                this step is not needed and you can just use the embed link below.
+              </Body2>
+            </Grid>
+            <Grid item mt={2}>
+              <Body2 fontWeight={600} fontSize={20} my={2}>
+                Step 2
+              </Body2>
+            </Grid>
+            <Grid item>
+              <Body2 sx={{
+                color: '#808080'
+              }}
+                mb={1}
+                fontSize={14}
+                fontWeight={500}
+              >
+                Use this link for any buttons or links that you would like to open in
+                an overlay:
+              </Body2>
+            </Grid>
+            <Grid item mt={1.5}>
+              <Body2 sx={{
+                color: '#808080'
+              }}
+                fontSize={16}
+                fontWeight={500}
+              >
+                Gift Cards link for sharing
+              </Body2>
+            </Grid>
+            <Grid item mt={.3}>
+              <Body2 fontSize={15} mt={1}>
+                http://customers.flyksoft.com/gift-cards/897beauty
+              </Body2>
             </Grid>
           </Grid>
         </Grid>
