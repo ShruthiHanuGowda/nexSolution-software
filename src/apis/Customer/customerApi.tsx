@@ -4,6 +4,10 @@ import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import {
+  customerAppointmentHistoryFilter,
+  customerProductHistoryFilter,
+} from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerDetailsHistory/partials/HistoryFilterDrawer';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 
 const createCustomer = async (
@@ -138,11 +142,15 @@ export const useUpdateCustomerMutation = (branchId: string) => {
   return mutation.mutate;
 };
 
-const fetchCustomerDetails = async (customerId: string, token: string) => {
+const fetchCustomerDetails = async (
+  customerId: string,
+  branchId: string,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/customer/${customerId}/details`, {
     headers: {
       token: token,
-      branchId: '1',
+      branchId: branchId,
     },
   });
   if (!response.ok) {
@@ -150,7 +158,7 @@ const fetchCustomerDetails = async (customerId: string, token: string) => {
   }
   return response.json();
 };
-export const useGetCustomerDetails = (customerId: string) => {
+export const useGetCustomerDetails = (customerId: string, branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     ['customerDetails', customerId],
@@ -159,7 +167,11 @@ export const useGetCustomerDetails = (customerId: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchCustomerDetails(customerId, loginResponse?.accessToken);
+      return fetchCustomerDetails(
+        customerId,
+        branchId,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!customerId && !!loginResponse?.accessToken,
@@ -200,4 +212,143 @@ export const useDeleteCustomerMutation = (branchId: string) => {
       },
     }
   );
+};
+
+const fetchCustomerSummary = async (
+  customerId: string,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/customer/${customerId}/summary`, {
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetCustomerSummary = (customerId: string, branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['customerSummary', customerId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchCustomerSummary(
+        customerId,
+        branchId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!customerId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const fetchCustomerAppointmentHistory = async (
+  branchId: string,
+  customerId: string,
+  filter: any,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/customer/${customerId}/history/appointment`,
+    {
+      method: 'POST',
+      headers: {
+        token: token,
+        branchId: branchId,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(filter),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetFilteredHistoryAppointment = (
+  branchId: string,
+  customerId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const filter = useAtomValue(customerAppointmentHistoryFilter);
+  const query = useQuery(
+    ['filteredCustomerHistoryAppointment', branchId, filter],
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchCustomerAppointmentHistory(
+        branchId,
+        customerId,
+        filter,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {},
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+
+  return query;
+};
+
+const fetchCustomerProductHistory = async (
+  branchId: string,
+  customerId: string,
+  filter: any,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/customer/${customerId}/history/product`,
+    {
+      method: 'POST',
+      headers: {
+        token: token,
+        branchId: branchId,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(filter),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetFilteredHistoryProduct = (
+  branchId: string,
+  customerId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const filter = useAtomValue(customerProductHistoryFilter);
+  const query = useQuery(
+    ['filteredCustomerHistoryProduct', branchId, filter],
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchCustomerProductHistory(
+        branchId,
+        customerId,
+        filter,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {},
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+
+  return query;
 };

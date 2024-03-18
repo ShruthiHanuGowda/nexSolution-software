@@ -1,3 +1,6 @@
+import { useParams } from 'react-router-dom';
+import { useGetFilteredHistoryProduct } from 'apis/Customer/customerApi';
+
 import {
   Paper,
   Table,
@@ -7,6 +10,7 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 const rows = [
   {
     id: '0',
@@ -54,6 +58,11 @@ const rows = [
   },
 ];
 export const ProductTab = () => {
+  const { id } = useParams();
+  const { data: customerProducts } = useGetFilteredHistoryProduct(
+    BRANCH_ID,
+    id
+  );
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -97,16 +106,16 @@ export const ProductTab = () => {
             },
           }}
         >
-          {rows.map((row) => (
+          {customerProducts?.results?.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.id}>
-              <TableCell scope='row'>{row.PurchaseDate}</TableCell>
-              <TableCell>{row.BranchName}</TableCell>
-              <TableCell>{row.Barcode}</TableCell>
-              <TableCell>{row.Product}</TableCell>
-              <TableCell>{row.InvoiceNo}</TableCell>
-              <TableCell>{row.Qty}</TableCell>
-              <TableCell>{row.Price}</TableCell>
-              <TableCell>{row.TotalAmount}</TableCell>
+              <TableCell scope='row'>{row.purchaseDate}</TableCell>
+              <TableCell>-</TableCell>
+              <TableCell>{row.barcode}</TableCell>
+              <TableCell>{row.name}</TableCell>
+              <TableCell>{row.invoiceNumber}</TableCell>
+              <TableCell>{row.quantity}</TableCell>
+              <TableCell>{row.price}</TableCell>
+              <TableCell>{row.total}</TableCell>
             </TableRow>
           ))}
         </TableBody>

@@ -40,7 +40,10 @@ export const AddCustomerFormBox = () => {
       describe: '',
     });
   }, []);
-  const { data: customerDetail, isLoading } = useGetCustomerDetails(id!);
+  const { data: customerDetail, isLoading } = useGetCustomerDetails(
+    id!,
+    BRANCH_ID
+  );
   const createCustomer = useCreateCustomer(BRANCH_ID);
   const updateCustomerMutation = useUpdateCustomerMutation(BRANCH_ID);
 
