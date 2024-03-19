@@ -24,6 +24,7 @@ export const TimeClockTable = () => {
           flexDirection: 'column',
           justifyContent: 'start',
         }}
+        m={4}
       >
         <TimeDrawerAndFilter />
         <Box sx={{ flex: 1 }}>

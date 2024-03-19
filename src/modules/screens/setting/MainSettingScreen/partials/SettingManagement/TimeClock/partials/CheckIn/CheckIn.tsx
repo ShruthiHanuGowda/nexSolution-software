@@ -3,7 +3,7 @@ import { Button } from "@flyksoft/design/components";
 import { Grid, Box } from '@flyksoft/design/components/importer';
 import { EditSvg } from "@flyksoft/icons/svg";
 
-export const CheckIn = (props: { title: string, inputPlaceHolder: string, buttonText: string, onClick: () => void }) => {
+export const CheckIn = (props: { title: string, inputPlaceHolder: string, buttonText: string, onClick: () => void, onBack: () => {} }) => {
   return (
     <Grid
       sx={{
@@ -42,7 +42,7 @@ export const CheckIn = (props: { title: string, inputPlaceHolder: string, button
             }}
             variant='outlined'
             size='small'
-            onClick={() => console.log('')}
+            onClick={() => props.onBack()}
           >
             Back
           </Button>

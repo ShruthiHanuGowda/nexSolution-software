@@ -29,7 +29,10 @@ export const TimeClockCheckedIn = () => {
       <Grid item lg={12} sx={{ display: 'flex', flexDirection: "column", justifyContent: 'start', alignItems: 'center' }}>
         <Box>
           <Box>
-            <CheckIn onClick={() => navigate(ROUTES.SETTING_TIME_CLOCK_TABLE.main.href)} />
+            <CheckIn
+              onClick={() => navigate(ROUTES.SETTING_TIME_CLOCK_TABLE.main.href)}
+              onBack={() => navigate(-1)}
+            />
           </Box>
           <Body2 sx={{
             color: '#5546A0',

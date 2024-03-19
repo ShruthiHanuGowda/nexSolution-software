@@ -928,12 +928,21 @@ export const ROUTES = {
     },
   },
 
+  SETTING_TIME_CLOCK_CLOCKIN: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/timeclock/clockin',
+      href: accessRoutes('/setting/timeclock/clockin'),
+      title: 'Time Clock',
+    },
+  },
+
   SETTING_TIME_CLOCK_CHECK_IN: {
     main: {
       icon: <SettingHomeSvg />,
       path: '/setting/timeclock/checkedin',
       href: accessRoutes('/setting/timeclock/checkedin'),
-      title: 'Time Clock',
+      title: 'Setting',
     },
   },
 
@@ -942,7 +951,7 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/timeclock/table',
       href: accessRoutes('/setting/timeclock/table'),
-      title: 'Time Clock',
+      title: 'Setting',
     },
   },
 
@@ -951,7 +960,7 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/giftcard/screen',
       href: accessRoutes('/setting/giftcard/screen'),
-      title: 'Time Clock',
+      title: 'Setting',
     },
   },
 
@@ -960,7 +969,7 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/giftcard/screen/giftcards',
       href: accessRoutes('/setting/giftcard/screen/giftcards'),
-      title: 'Time Clock',
+      title: 'Setting',
     },
   },
 
@@ -969,7 +978,7 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/giftcard/screen/onlinesales',
       href: accessRoutes('/setting/giftcard/screen/onlinesales'),
-      title: 'Time Clock',
+      title: 'Setting',
     },
   },
 
@@ -978,7 +987,7 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/giftcard/screen/artwork',
       href: accessRoutes('/setting/giftcard/screen/artwork'),
-      title: 'Time Clock',
+      title: 'Setting',
     },
   },
 
@@ -987,7 +996,7 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/giftcard/screen/preferences',
       href: accessRoutes('/setting/giftcard/screen/preferences'),
-      title: 'Time Clock',
+      title: 'Setting',
     },
   },
 
@@ -996,7 +1005,7 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/giftcard/screen/promotion',
       href: accessRoutes('/setting/giftcard/screen/promotion'),
-      title: 'Time Clock',
+      title: 'Setting',
     },
   },
 
@@ -1005,7 +1014,7 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/giftcard/screen/new_gift_promotion',
       href: accessRoutes('/setting/giftcard/screen/new_gift_promotion'),
-      title: 'Time Clock',
+      title: 'Setting',
     },
   },
 
@@ -1565,6 +1574,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_TIME_CLOCK_APPROVAL.main.path
               ),
               element: <TimeClockApproval />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_TIME_CLOCK_CLOCKIN.main.path
+              ),
+              element: <TimeClockPin />,
             },
             {
               path: defineRoutes(

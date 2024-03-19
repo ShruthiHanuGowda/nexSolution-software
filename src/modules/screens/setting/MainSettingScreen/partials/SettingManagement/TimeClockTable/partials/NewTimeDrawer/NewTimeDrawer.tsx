@@ -38,7 +38,7 @@ export const NewTimeDrawer: FunctionComponent<any> = (
         <ButtonBase onClick={props.onClose}>
           <CloseSvg />
         </ButtonBase>
-        <Subtitle2>Filter</Subtitle2>
+        <Subtitle2>New Time Card</Subtitle2>
       </Box>
       <Box sx={{ display: 'grid', gap: 4 }}>
         <Select label='Location' value='Beautiful minds salon' fullWidth>
@@ -78,7 +78,7 @@ export const NewTimeDrawer: FunctionComponent<any> = (
           <Body2
             sx={{
               color: (theme: any) => theme.palette.text.primary,
-              fontWeight: 600,
+              fontWeight: 500,
               fontSize: 13,
             }}
           >
@@ -104,7 +104,7 @@ export const NewTimeDrawer: FunctionComponent<any> = (
           <Body2
             sx={{
               color: (theme: any) => theme.palette.text.primary,
-              fontWeight: 600,
+              fontWeight: 500,
               fontSize: 13,
             }}
             mt={2}
