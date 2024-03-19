@@ -1,3 +1,4 @@
+import { useState } from 'recat';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { Outlet } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';

@@ -10,32 +10,6 @@ import {
   TableRow,
 } from '@flyksoft/design';
 
-// const rows = [
-//   {
-//     Date: 'Sat, feb 3, 2024',
-//     Employee: 'Saniya-V',
-//     Location: 'Beautiful Minds Salon',
-//     Clock_In: '8:30 AM',
-//     Clock_Out: '11:00 PM',
-//     PaidHours: '14 hr 30 min',
-//   },
-//   {
-//     Date: 'Sat, feb 3, 2024',
-//     Employee: 'Maria-Ela',
-//     Location: 'Beautiful Minds Salon Business Bay',
-//     Clock_In: '8:30 AM',
-//     Clock_Out: '11:00 PM',
-//     PaidHours: '14 hr 30 min',
-//   },
-//   {
-//     Date: 'Sat, feb 3, 2024',
-//     Employee: 'Saniya-V',
-//     Location: 'Beautiful Minds Salon',
-//     Clock_In: '8:30 AM',
-//     Clock_Out: '11:00 PM',
-//     PaidHours: '14 hr 30 min',
-//   },
-// ];
 export const TableOverview = () => {
   return (
     <TableContainer component={Paper}>
@@ -76,22 +50,6 @@ export const TableOverview = () => {
             },
           }}
         >
-          {/* {rows.map((row) => (
-            <TableRow
-              onClick={() =>
-                console.log();
-              }
-          sx={{ cursor: 'pointer' }}
-          key={row.id}
-            >
-          <TableCell scope='row'>{row.Date}</TableCell>
-          <TableCell>{row.Employee}&nbsp;</TableCell>
-          <TableCell>{row.Location}&nbsp;</TableCell>
-          <TableCell>{row.Clock_In}&nbsp;</TableCell>
-          <TableCell>{row.Clock_Out}&nbsp;</TableCell>
-          <TableCell>{row.PaidHours}&nbsp;</TableCell>
-        </TableRow>
-          ))} */}
         </TableBody>
       </Table>
     </TableContainer >

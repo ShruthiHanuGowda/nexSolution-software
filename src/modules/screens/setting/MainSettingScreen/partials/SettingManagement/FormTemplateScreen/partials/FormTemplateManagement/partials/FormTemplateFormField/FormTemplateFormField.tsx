@@ -29,7 +29,7 @@ export const FormTemplateFormField = () => {
     {
       lable: 'Edit',
       icon: <EditSvg />,
-      onClick: () => navigate(ROUTES.SETTING_EDIT_EXPENSES.main.href),
+      onClick: () => console.log('edit clicked'),
     },
     {
       lable: 'Delete',
