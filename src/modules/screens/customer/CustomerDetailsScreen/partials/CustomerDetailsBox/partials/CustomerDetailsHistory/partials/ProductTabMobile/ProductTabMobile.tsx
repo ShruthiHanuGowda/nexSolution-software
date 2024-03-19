@@ -1,8 +1,18 @@
+import { useParams } from 'react-router-dom';
+import { useGetFilteredHistoryProduct } from 'apis/Customer/customerApi';
+
 import { Box, List } from '@flyksoft/design';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 import { ProductTabMobileList } from './partials';
 
 export const ProductTabMobile = () => {
+  const { id } = useParams();
+
+  const { data: customerProducts } = useGetFilteredHistoryProduct(
+    BRANCH_ID,
+    id
+  );
   return (
     <Box
       sx={{
@@ -12,65 +22,27 @@ export const ProductTabMobile = () => {
         },
       }}
     >
-      <List
-        sx={{
-          pt: 0,
-          gap: 1,
-          borderTop: (theme) => `1px solid ${theme.palette.grey[300]}`,
-        }}
-      >
-        <ProductTabMobileList title='Purchase Date' desc='16-11-2023' />
-        <ProductTabMobileList
-          title='Branch Name'
-          desc='Beautiful Minds Salon'
-        />
-        <ProductTabMobileList title='Barcode' desc='32876592' />
-        <ProductTabMobileList title='Product' desc='Shampoo' />
-        <ProductTabMobileList title='Invoice no' desc='10-25' />
-        <ProductTabMobileList title='Qty' desc='1' />
-        <ProductTabMobileList title='Price' desc='250.00 AED' />
-        <ProductTabMobileList title='Total Amount' desc='250.00 AED' />
-      </List>
-
-      <List
-        sx={{
-          pt: 0,
-          gap: 1,
-          borderTop: (theme) => `1px solid ${theme.palette.grey[300]}`,
-        }}
-      >
-        <ProductTabMobileList title='Purchase Date' desc='16-11-2023' />
-        <ProductTabMobileList
-          title='Branch Name'
-          desc='Beautiful Minds Salon'
-        />
-        <ProductTabMobileList title='Barcode' desc='32876592' />
-        <ProductTabMobileList title='Product' desc='Shampoo' />
-        <ProductTabMobileList title='Invoice no' desc='10-25' />
-        <ProductTabMobileList title='Qty' desc='1' />
-        <ProductTabMobileList title='Price' desc='250.00 AED' />
-        <ProductTabMobileList title='Total Amount' desc='250.00 AED' />
-      </List>
-
-      <List
-        sx={{
-          pt: 0,
-          gap: 1,
-          borderTop: (theme) => `1px solid ${theme.palette.grey[300]}`,
-        }}
-      >
-        <ProductTabMobileList title='Purchase Date' desc='16-11-2023' />
-        <ProductTabMobileList
-          title='Branch Name'
-          desc='Beautiful Minds Salon'
-        />
-        <ProductTabMobileList title='Barcode' desc='32876592' />
-        <ProductTabMobileList title='Product' desc='Shampoo' />
-        <ProductTabMobileList title='Invoice no' desc='10-25' />
-        <ProductTabMobileList title='Qty' desc='1' />
-        <ProductTabMobileList title='Price' desc='250.00 AED' />
-        <ProductTabMobileList title='Total Amount' desc='250.00 AED' />
-      </List>
+      {customerProducts?.results?.map((row) => (
+        <List
+          sx={{
+            pt: 0,
+            gap: 1,
+            borderTop: (theme) => `1px solid ${theme.palette.grey[300]}`,
+          }}
+        >
+          <ProductTabMobileList title='Purchase Date' desc={row.purchaseDate} />
+          <ProductTabMobileList
+            title='Branch Name'
+            desc='Beautiful Minds Salon'
+          />
+          <ProductTabMobileList title='Barcode' desc={row.barcode} />
+          <ProductTabMobileList title='Product' desc={row.name} />
+          <ProductTabMobileList title='Invoice no' desc={row.invoiceNumber} />
+          <ProductTabMobileList title='Qty' desc={row.quantity} />
+          <ProductTabMobileList title='Price' desc={row.price} />
+          <ProductTabMobileList title='Total Amount' desc={row.total} />
+        </List>
+      ))}
     </Box>
   );
 };
