@@ -58,3 +58,9 @@ export const initialCustomerProductHistoryFilter: customerProductHistoryFilter =
     page: 1,
     itemCount: 100,
   };
+
+export interface Balance {
+  amount: number | null;
+  method: 'creditCard' | 'cash' | 'cheque';
+  type: 'payable' | 'receiveable';
+}

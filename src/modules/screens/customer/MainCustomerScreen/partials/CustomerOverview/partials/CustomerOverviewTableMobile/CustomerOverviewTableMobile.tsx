@@ -19,7 +19,6 @@ export const CustomerOverviewTableMobile = ({ customers }) => {
     deleteCustomer.mutate(selectDeleteCustomer.id!);
     setSelectDeleteCustomer(null);
   };
-  console.log('selectDeleteCustomer', selectDeleteCustomer);
   return (
     <>
       <AlertModal

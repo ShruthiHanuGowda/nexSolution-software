@@ -99,8 +99,6 @@ export const AddService = () => {
 
   const updateServiceMutation = useUpdateServiceMutation(BRANCH_ID);
 
-  console.log('serviceState', serviceState);
-
   const schema = yup
     .object({
       code: yup.string().required('required'),
@@ -337,10 +335,6 @@ export const AddService = () => {
                   }
                   onChange={(e) => {
                     const selectedCategoryName = e.target.value;
-                    console.log(
-                      'serviceStateserviceState',
-                      selectedCategoryName
-                    );
                     const selectedCategory = categories?.results?.find(
                       (cat) => cat.name === selectedCategoryName
                     );

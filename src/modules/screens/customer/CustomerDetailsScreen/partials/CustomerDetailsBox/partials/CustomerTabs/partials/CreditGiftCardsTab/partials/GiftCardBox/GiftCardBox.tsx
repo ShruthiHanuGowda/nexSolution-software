@@ -1,16 +1,19 @@
-import {
-  Body1,
-  Body2,
-  Box,
-  ButtonBase,
-  Subtitle2,
-} from '@flyksoft/design/components';
+import { Body1, Body2, Box, ButtonBase } from '@flyksoft/design/components';
 import { EditSvg } from '@flyksoft/icons/svg';
 
-export const GiftCardBox = () => {
+interface Card {
+  cardNumber: string;
+  date: string;
+  id: string;
+  name: string;
+  type: string;
+}
+export const GiftCardBox = ({ card }: Card) => {
+  const date = new Date(card?.purchaseDate);
+  const purchaseDate = date.toLocaleString();
   return (
-    <Box sx={{ pt: { lg: 9, xs: 10 }, pb: 2 }}>
-      <Subtitle2 sx={{ fontSize: { lg: 20, xs: 14 } }}>Gift Cards</Subtitle2>
+    <Box sx={{ pb: 2 }}>
+      {/* <Subtitle2 sx={{ fontSize: { lg: 20, xs: 14 } }}>Gift Cards</Subtitle2> */}
 
       <Box
         sx={{
@@ -32,7 +35,7 @@ export const GiftCardBox = () => {
               fontSize: { lg: 16, xs: 12 },
             }}
           >
-            Visa ending in 7032
+            Gift Card #123
           </Body1>
           <ButtonBase>
             <EditSvg />
@@ -47,7 +50,7 @@ export const GiftCardBox = () => {
                 color: (theme) => theme.palette.text.secondary,
               }}
             >
-              Expires
+              Balance
             </Body2>
             <Body2
               sx={{
@@ -56,7 +59,7 @@ export const GiftCardBox = () => {
                 fontWeight: 600,
               }}
             >
-              8/10/2024
+              {card?.balance}
             </Body2>
           </Box>
           <Box sx={{ display: 'grid', gap: { lg: 2, xs: 1 } }}>
@@ -66,7 +69,7 @@ export const GiftCardBox = () => {
                 color: (theme) => theme.palette.text.secondary,
               }}
             >
-              Cardholder Name
+              Purchase date
             </Body2>
             <Body2
               sx={{
@@ -75,7 +78,7 @@ export const GiftCardBox = () => {
                 fontWeight: 600,
               }}
             >
-              Martin Peter
+              {purchaseDate}
             </Body2>
           </Box>
         </Box>
