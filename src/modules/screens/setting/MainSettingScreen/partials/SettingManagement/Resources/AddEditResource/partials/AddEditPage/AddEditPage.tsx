@@ -15,18 +15,34 @@ import { AddSquare } from '@flyksoft/icons/svg';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
 import { useNavigate } from 'react-router';
+import { SelectChangeEvent } from '@mui/material/Select';
 
 const BRANCHES = [
   'Beautiful Minds Salon',
   'Beautiful Minds Salon Business Bay'
-]
+];
+
+const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: 48 * 4.5 + 8,
+      width: 250,
+    },
+  },
+};
 
 export const AddEditPage = (props: any) => {
   const theme = useTheme();
   const [businessName, setBusinessName] = useState('');
-  const [branch, setBranch] = useState<string[]>(['Select markup tools']);
+  const [branch, setBranch] = useState<string[]>([]);
   const [country, setCountry] = useState('');
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const handleChange = (event: SelectChangeEvent<typeof branch>) => {
+    const value = event;
+    setBranch(
+      typeof value === 'string' ? value.split(',') : value,
+    );
+  };
   return (
     <Grid
       container
@@ -36,10 +52,11 @@ export const AddEditPage = (props: any) => {
         borderRadius: (theme: any) => theme.spacing(2.5),
         border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
         backgroundColor: (theme: any) => theme.palette.background.paper,
-        width: '550px',
+        width: 'auto',
         [theme.breakpoints.down('sm')]: {
           width: 'auto',
         },
+        overflow: 'hidden',
       }}
       direction='column'
       mt={4}
@@ -95,7 +112,11 @@ export const AddEditPage = (props: any) => {
         </Select>
       </Grid>
       <Grid item mt={1}>
-        <ClickText text="Add group" ClickIcon={<AddSquare />} onClick={() => navigate(ROUTES.SETTING_RESOURCES_ADD_GROUP.main.href)} />
+        <ClickText
+          text="Add group"
+          ClickIcon={<AddSquare />}
+          onClick={() => navigate(ROUTES.SETTING_RESOURCES_ADD_GROUP.main.href)}
+        />
       </Grid>
       <Grid item mt={2}>
         <Body2
@@ -111,18 +132,20 @@ export const AddEditPage = (props: any) => {
           value={branch}
           defaultValue='Select markup tools'
           fullWidth
-          onChange={(value) => {
-            setBranch(value);
-          }}
+          onChange={handleChange}
           name='branch'
+          renderValue={(selected) => selected.join(', ')}
           multiple
+          MenuProps={MenuProps}
         >
-          {BRANCHES.map((name) => (
-            <MenuItem key={name} value={name}>
-              <Checkbox checked={branch.indexOf(name) > -1} />
-              <ListItemText primary={name} />
-            </MenuItem>
-          ))}
+          {
+            BRANCHES.map((name) => (
+              <MenuItem key={name} value={name} sx={{ py: 0 }}>
+                <Checkbox checked={branch.indexOf(name) > -1} />
+                <ListItemText primary={name} />
+              </MenuItem>
+            ))
+          }
         </Select>
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>

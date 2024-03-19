@@ -17,6 +17,7 @@ import {
 } from '@flyksoft/design/components/importer';
 import { Autocomplete } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { TextField } from '@mui/material';
 
 const employeeList = [
   'All employee',
@@ -38,6 +39,7 @@ export const TimeDrawer: FunctionComponent<any> = (
         pl: { lg: 3, xs: 2 },
         pt: { lg: 5, xs: 2 },
         pr: { lg: 3, xs: 2 },
+        overflow: 'hidden',
       }}
       role='presentation'
     >
@@ -77,12 +79,12 @@ export const TimeDrawer: FunctionComponent<any> = (
           disablePortal
           id='combo-box-demo'
           options={employeeList}
-          sx={{ width: 300, marginTop: '-1rem' }}
+          sx={{ width: 320, marginTop: '-1rem' }}
           onChange={(event, newValue) => {
             console.log('newValue')
           }}
           renderInput={(params) => (
-            <InputText
+            <TextField
               {...params}
               value={employeeVal}
               onChange={(e) => setEmployeeVal(e)
@@ -92,10 +94,15 @@ export const TimeDrawer: FunctionComponent<any> = (
             />
           )}
         />
-        <Select label='Time Period' value={timePeriod} defaultValue={"All time"} onChange={(e) => {
-          console.log('eeee: ', e)
-          setTimePeriod(e)
-        }} fullWidth>
+        <Select
+          label='Time Period'
+          value={timePeriod}
+          defaultValue={"All time"}
+          onChange={(e) => {
+            setTimePeriod(e)
+          }}
+          fullWidth
+        >
           {[
             { value: 'All time', lable: 'All time' },
             { value: 'Today', lable: 'Today' },
@@ -152,11 +159,12 @@ export const TimeDrawer: FunctionComponent<any> = (
   );
   return (
     <>
-      <div>
+      <div >
         <Drawer
           sx={{
             '.MuiPaper-root': {
               width: { lg: '360px', xs: '100%' },
+              overflow: 'hidden'
             },
           }}
           anchor='right'

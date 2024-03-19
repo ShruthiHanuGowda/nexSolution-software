@@ -5,7 +5,7 @@ import { Shift } from '@flyksoft/modules/Components/Shift/Shift';
 
 interface ShiftsListPropsType {
   shifts: [];
-  addShfit: () => void;
+  addShift: () => void;
   thisDayOnly: boolean;
   handleStartTime: () => void;
   handleEndTime: () => void;

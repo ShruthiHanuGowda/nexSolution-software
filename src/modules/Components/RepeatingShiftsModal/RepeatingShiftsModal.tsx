@@ -35,7 +35,6 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
 ) => {
   const [shifts, setShifts] = useState<Array<ShiftItem>>([]);
   const [notWorking, setNotWorking] = useState<boolean>(false);
-  console.log('notWorking: ', notWorking)
   const { id } = useParams();
   const addShift = () => {
     setShifts((prevState) => [
@@ -151,7 +150,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
                 shifts={shifts}
                 handleEndTime={handleEndTime}
                 handleStartTime={handleStartTime}
-                addShfit={addShift}
+                addShift={addShift}
                 thisDayOnly={props?.thisDayOnly}
                 deleteShift={deleteShift}
                 commandTitle={props.commandTitle}

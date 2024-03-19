@@ -17,13 +17,13 @@ export const NotScheduleSelect = () => {
           }}
           mb={1}
         >
-          Branch Type
+          Reason
         </Body2>
         <Select
           onChange={(value) => {
             setReason(value);
           }}
-          defaultValue='Spa'
+          defaultValue='Other'
           fullWidth
         >
           {[
