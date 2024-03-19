@@ -1,3 +1,6 @@
+import { useParams } from 'react-router-dom';
+import { useGetFilteredHistoryAppointment } from 'apis/Customer/customerApi';
+
 import {
   Paper,
   Table,
@@ -7,6 +10,7 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 const rows = [
   {
     id: '0',
@@ -54,6 +58,11 @@ const rows = [
   },
 ];
 export const AppointmentTab = () => {
+  const { id } = useParams();
+  const { data: customerAppointments } = useGetFilteredHistoryAppointment(
+    BRANCH_ID,
+    id
+  );
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -97,7 +106,7 @@ export const AppointmentTab = () => {
             },
           }}
         >
-          {rows.map((row) => (
+          {customerAppointments?.results?.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.id}>
               <TableCell scope='row'>{row.idNumber}</TableCell>
               <TableCell>{row.CheckoutDate}</TableCell>

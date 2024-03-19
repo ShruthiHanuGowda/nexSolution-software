@@ -1,19 +1,25 @@
-import { FunctionComponent, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { Button, ButtonBase, Hidden } from '@mui/material';
+import { useGetCustomerSummary } from 'apis/Customer/customerApi';
+import { stringifyPhoneNumber } from 'helpers/phone';
 
 import { Avatar, Body1, Body2, Box, H5 } from '@flyksoft/design';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { EditSvg, RefreshSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 
-import { CustomerDetailsProfileProps } from './CustomerDetailsProfile.type';
-
-export const CustomerDetailsProfile: FunctionComponent<
-  CustomerDetailsProfileProps
-> = (props) => {
+export const CustomerDetailsProfile = () => {
   const [customerDetailsHeight, setCustomerDetailsHeight] = useState<
     string | number
   >(300);
+  const { id } = useParams();
+  const { data: customerSummary } = useGetCustomerSummary(id!, BRANCH_ID);
+  const customerSinceDate = new Date(customerSummary?.customerSince);
+  const lastVisitDate = new Date(customerSummary?.lastVisit);
+  const customerSince = customerSinceDate.toLocaleString();
+  const lastVisit = lastVisitDate.toLocaleString();
+
   return (
     <>
       <Box
@@ -44,7 +50,7 @@ export const CustomerDetailsProfile: FunctionComponent<
                 },
               }}
               alt='Remy Sharp'
-              src={props.src}
+              src={customerSummary?.image}
             />
             <ButtonBase
               sx={{
@@ -62,7 +68,9 @@ export const CustomerDetailsProfile: FunctionComponent<
             </ButtonBase>
           </Box>
 
-          <Link to={ROUTES.CUSTOMER_DETAILS_HISTORY.main.href}>
+          <Link
+            to={`${ROUTES.CUSTOMER_DETAILS_HISTORY.main.href}/${customerSummary?.id}`}
+          >
             <Button
               sx={{
                 px: 1,
@@ -81,7 +89,7 @@ export const CustomerDetailsProfile: FunctionComponent<
         <H5
           sx={{ fontWeight: '700', pt: { lg: 3, xs: 1 }, pb: { lg: 5, xs: 3 } }}
         >
-          Martin Peter
+          {customerSummary?.name}
         </H5>
 
         <Box sx={{ display: 'grid', gap: { lg: 4, xs: 2 } }}>
@@ -94,11 +102,13 @@ export const CustomerDetailsProfile: FunctionComponent<
             >
               Phone Number
             </Body2>
-            <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
-            >
-              {props.phoneNumber}
-            </Body1>
+            {customerSummary?.phone && (
+              <Body1
+                sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              >
+                {stringifyPhoneNumber(customerSummary?.phone)}
+              </Body1>
+            )}
           </Box>
           <Box sx={{ display: 'grid', gap: { lg: 1, xs: 0.5 } }}>
             <Body2
@@ -112,7 +122,7 @@ export const CustomerDetailsProfile: FunctionComponent<
             <Body1
               sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
             >
-              {props.address}
+              {customerSummary?.address}
             </Body1>
           </Box>
           <Box sx={{ display: 'grid', gap: { lg: 1, xs: 0.5 } }}>
@@ -127,7 +137,7 @@ export const CustomerDetailsProfile: FunctionComponent<
             <Body1
               sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
             >
-              {props.birthday}
+              {customerSummary?.birthday}
             </Body1>
           </Box>
           <Box sx={{ display: 'grid', gap: { lg: 1, xs: 0.5 } }}>
@@ -142,7 +152,7 @@ export const CustomerDetailsProfile: FunctionComponent<
             <Body1
               sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
             >
-              {props.customerSince}
+              {customerSince}
             </Body1>
           </Box>
           <Box sx={{ display: 'grid', gap: { lg: 1, xs: 0.5 } }}>
@@ -157,7 +167,7 @@ export const CustomerDetailsProfile: FunctionComponent<
             <Body1
               sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
             >
-              {props.lastVisit}
+              {lastVisit}
             </Body1>
           </Box>
           <Box sx={{ display: 'grid', gap: { lg: 1, xs: 0.5 } }}>
@@ -172,7 +182,7 @@ export const CustomerDetailsProfile: FunctionComponent<
             <Body1
               sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
             >
-              {props.sales}
+              {customerSummary?.sales}
             </Body1>
           </Box>
 
@@ -195,7 +205,7 @@ export const CustomerDetailsProfile: FunctionComponent<
               <Body1
                 sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
               >
-                {props.balance}
+                {customerSummary?.balance}
               </Body1>
             </Box>
             <ButtonBase>
@@ -214,7 +224,7 @@ export const CustomerDetailsProfile: FunctionComponent<
             <Body1
               sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
             >
-              {props.cancelation}
+              {customerSummary?.cancellations}
             </Body1>
           </Box>
           <Box sx={{ display: 'grid', gap: { lg: 1, xs: 0.5 } }}>
@@ -229,7 +239,7 @@ export const CustomerDetailsProfile: FunctionComponent<
             <Body1
               sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
             >
-              {props.point}
+              {customerSummary?.points}
             </Body1>
           </Box>
         </Box>

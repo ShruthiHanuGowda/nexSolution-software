@@ -57,6 +57,7 @@ import { ServiceLocation } from '@flyksoft/modules/screens/services/MainServices
 import { ServiceOnlineBooking } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceOnlineBooking/ServiceOnlineBooking';
 import { ServiceResources } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceResources/ServiceResources';
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
+import { ToDoList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials';
 import { AddBranch } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddBranch/AddBranch';
 import { AddFormTemplate } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddFormTemplate/AddFormTemplate';
 import { AddManualPackage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddManualPackage/AddManualPackage';
@@ -73,11 +74,18 @@ import { FormTemplateScreen } from '@flyksoft/modules/screens/setting/MainSettin
 import { FormTemplateAdvance } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateAdvance/FormTemplateAdvance';
 import { FormTemplateDetail } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateDetail/FormTemplateDetail';
 import { FormTemplateFormField } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/FormTemplateFormField';
-import { FormTemplatePreview } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplatePreview/FormTemplatePreview';
 import { FormAnswerChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormAnswerChange/FormAnswerChange';
 import { FormEmailChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormEmailChange/FormEmailChange';
 import { FormNameChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormNameChange/FormNameChange';
 import { FormPhoneNumberChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormPhoneNumberChange/FormPhoneNumberChange';
+import { FormTemplatePreview } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplatePreview/FormTemplatePreview';
+import { GiftCardScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/GiftCardScreen';
+import { GiftCardsPreferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardPreferences/GiftCardPreferences';
+import { GiftCardsPromotion } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardPromotion/GiftCardPromotion';
+import { GiftCardsArtwork } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsArtwork/GiftCardsArtwork';
+import { GiftCArdsOnlineSales } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsOnlineSales/GiftCardsOnlineSales';
+import { GiftCardsTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsTable/GiftCardsTable';
+import { NewGiftPromotion } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/NewGiftPromotion/NewGiftPromotion';
 import { LogoAndBranding } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/LogoAndBranding/LogoAndBranding';
 import { Membership } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Membership/Membership';
 import { MembershipHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MembershipHome/MembershipHome';
@@ -85,31 +93,23 @@ import { PackagDetails } from '@flyksoft/modules/screens/setting/MainSettingScre
 import { PackageSetup } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PackageSetup/PackageSetup';
 import { PackageList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PackagesList/PackageList';
 import { PhoneNumbers } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PhoneNumbers/PhoneNumbers';
-import { SettingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/SettingHome/SettingHome';
-import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo/AddToDo';
-import { ToDoList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/ToDoList';
-import { ResourcesHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourcesHome/ResourcesHome';
 import { AddEditResource } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddEditResource';
 import { AddGroupResource } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddGroupResource/AddGroupResource';
-import { ResourceGroupScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/ResourceGroupScreen';
-import { ResourceGroupDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/partials/ResourceGroupManagement/partials/ResourceGroupDetails/ResourceGroupDetails';
-import { ResourceGroupAdvanced } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/partials/ResourceGroupManagement/partials/ResourceGroupAdvanced/ResourceGroupAdvanced';
 import { ResourceEditAdvancedPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/partials/ResourceGroupManagement/partials/ResourceEditAdvanced/ResourceEditAdvancedPage';
+import { ResourceGroupAdvanced } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/partials/ResourceGroupManagement/partials/ResourceGroupAdvanced/ResourceGroupAdvanced';
+import { ResourceGroupDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/partials/ResourceGroupManagement/partials/ResourceGroupDetails/ResourceGroupDetails';
+import { ResourceGroupScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/ResourceGroupScreen';
 import { ResourceScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen';
 import { ResourceDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceDetails/ResourceDerails';
 import { ResourceSchedule } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceSchedule/ResourceSchedule';
 import { ResourceServices } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceServices/ResourceServices';
-import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockPin';
+import { ResourcesHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourcesHome/ResourcesHome';
+import { SettingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/SettingHome/SettingHome';
 import { TimeClockApproval } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockApproval';
 import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockCheckedIn';
+import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockPin';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
-import { GiftCardScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/GiftCardScreen';
-import { GiftCardsTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsTable/GiftCardsTable';
-import { GiftCArdsOnlineSales } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsOnlineSales/GiftCardsOnlineSales';
-import { GiftCardsArtwork } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsArtwork/GiftCardsArtwork';
-import { GiftCardsPreferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardPreferences/GiftCardPreferences';
-import { GiftCardsPromotion } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardPromotion/GiftCardPromotion';
-import { NewGiftPromotion } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/NewGiftPromotion/NewGiftPromotion';
+import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
 import {
   AuthLayout,
   ForgotScreen,
@@ -167,7 +167,7 @@ export const ROUTES = {
   CUSTOMER_DETAILS: {
     main: {
       icon: <CustomerSvg />,
-      path: '/customer/details',
+      path: '/customer/details/:id',
       href: accessRoutes('/customer/details'),
       title: 'Customer/details',
     },
@@ -175,7 +175,7 @@ export const ROUTES = {
   CUSTOMER_DETAILS_HISTORY: {
     main: {
       icon: <CustomerSvg />,
-      path: '/customer/details/history',
+      path: '/customer/details/history/:id',
       href: accessRoutes('/customer/details/history'),
       title: 'Customer',
     },
@@ -1492,9 +1492,7 @@ export const router = createBrowserRouter(
                   ],
                 },
                 {
-                  path: defineRoutes(
-                    ROUTES.SETTING_RESOURCES_HOME.main.path
-                  ),
+                  path: defineRoutes(ROUTES.SETTING_RESOURCES_HOME.main.path),
                   element: <ResourcesHome />,
                 },
                 {
@@ -1536,9 +1534,7 @@ export const router = createBrowserRouter(
                   ],
                 },
                 {
-                  path: defineRoutes(
-                    ROUTES.SETTING_RESOURCES_SCREEN.main.path
-                  ),
+                  path: defineRoutes(ROUTES.SETTING_RESOURCES_SCREEN.main.path),
                   element: <ResourceScreen />,
                   children: [
                     {
@@ -1564,15 +1560,11 @@ export const router = createBrowserRouter(
               ],
             },
             {
-              path: defineRoutes(
-                ROUTES.SETTING_TIME_CLOCK_HOME.main.path
-              ),
+              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_HOME.main.path),
               element: <TimeClockPin />,
             },
             {
-              path: defineRoutes(
-                ROUTES.SETTING_TIME_CLOCK_APPROVAL.main.path
-              ),
+              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_APPROVAL.main.path),
               element: <TimeClockApproval />,
             },
             {
@@ -1588,15 +1580,11 @@ export const router = createBrowserRouter(
               element: <TimeClockCheckedIn />,
             },
             {
-              path: defineRoutes(
-                ROUTES.SETTING_TIME_CLOCK_TABLE.main.path
-              ),
+              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_TABLE.main.path),
               element: <TimeClockTable />,
             },
             {
-              path: defineRoutes(
-                ROUTES.SETTING_GIFT_CARD_SCREEN.main.path
-              ),
+              path: defineRoutes(ROUTES.SETTING_GIFT_CARD_SCREEN.main.path),
               element: <GiftCardScreen />,
               children: [
                 {
@@ -1635,7 +1623,7 @@ export const router = createBrowserRouter(
                   ),
                   element: <NewGiftPromotion />,
                 },
-              ]
+              ],
             },
           ],
         },
