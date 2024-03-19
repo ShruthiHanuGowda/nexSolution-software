@@ -58,7 +58,7 @@ export const ResourcesSideBar = () => {
           size='small'
           fullWidth
           startIcon={<AddSvg />}
-          onClick={() => navigate(ROUTES.SETTING_RESOURCES_ADD_EDIT.main.href)}
+          onClick={() => navigate(ROUTES.SETTING_RESOURCES_ADD.main.href)}
         >
           Add Resource
         </Button>

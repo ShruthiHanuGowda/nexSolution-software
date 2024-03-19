@@ -31,7 +31,7 @@ const MenuProps = {
   },
 };
 
-export const AddEditPage = (props: any) => {
+export const AddEditPage = (props: { edit: boolean }) => {
   const theme = useTheme();
   const [businessName, setBusinessName] = useState('');
   const [branch, setBranch] = useState<string[]>([]);
@@ -65,7 +65,7 @@ export const AddEditPage = (props: any) => {
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          New Resource
+          {props.edit ? "Edit Resource" : "New Resource"}
         </Body2>
       </Grid>
       <Grid item mt={3}>

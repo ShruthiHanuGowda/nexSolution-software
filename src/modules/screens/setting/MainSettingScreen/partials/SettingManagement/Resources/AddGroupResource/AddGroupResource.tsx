@@ -2,9 +2,9 @@ import { PageLayout } from "@flyksoft/modules/layouts/PageLayout/PageLayout"
 import { ResourcesSideBar } from "../ResourcesSidebar/ResourcesSidebar"
 import { AddGroupPage } from "./partials/AddGroupPage/AddGroupPage";
 
-export const AddGroupResource = () => {
+export const AddGroupResource = (props: { edit: boolean }) => {
   return <PageLayout
     sidebar={<ResourcesSideBar />}
-    page={<AddGroupPage />}
+    page={<AddGroupPage edit={props.edit} />}
   />
 };

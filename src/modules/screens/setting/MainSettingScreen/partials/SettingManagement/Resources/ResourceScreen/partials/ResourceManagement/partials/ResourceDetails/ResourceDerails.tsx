@@ -65,7 +65,7 @@ export const ResourceDetails = () => {
               variant='outlined'
               size='small'
               startIcon={<EditSvg />}
-              onClick={() => navigate(ROUTES.SETTING_RESOURCES_ADD_GROUP.main.href)}
+              onClick={() => navigate(ROUTES.SETTING_RESOURCES_EDIT.main.href)}
             >
               Edit
             </Button>

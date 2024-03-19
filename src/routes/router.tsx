@@ -820,11 +820,20 @@ export const ROUTES = {
     },
   },
 
-  SETTING_RESOURCES_ADD_EDIT: {
+  SETTING_RESOURCES_ADD: {
     main: {
       icon: <SettingHomeSvg />,
       path: '/setting/resources/add',
       href: accessRoutes('/setting/resources/add'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_EDIT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/edit',
+      href: accessRoutes('/setting/resources/edit'),
       title: 'Settings',
     },
   },
@@ -834,6 +843,15 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/resources/group',
       href: accessRoutes('/setting/resources/group'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_EDIT_GROUP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/group/edit',
+      href: accessRoutes('/setting/resources/group/edit'),
       title: 'Settings',
     },
   },
@@ -1497,15 +1515,27 @@ export const router = createBrowserRouter(
                 },
                 {
                   path: defineRoutes(
-                    ROUTES.SETTING_RESOURCES_ADD_EDIT.main.path
+                    ROUTES.SETTING_RESOURCES_ADD.main.path
                   ),
-                  element: <AddEditResource />,
+                  element: <AddEditResource edit={false} />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_RESOURCES_EDIT.main.path
+                  ),
+                  element: <AddEditResource edit={true} />,
                 },
                 {
                   path: defineRoutes(
                     ROUTES.SETTING_RESOURCES_ADD_GROUP.main.path
                   ),
-                  element: <AddGroupResource />,
+                  element: <AddGroupResource edit={false} />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_RESOURCES_EDIT_GROUP.main.path
+                  ),
+                  element: <AddGroupResource edit={true} />,
                 },
                 {
                   path: defineRoutes(

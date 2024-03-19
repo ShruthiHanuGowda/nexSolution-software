@@ -8,10 +8,11 @@ import {
 import { useTheme } from '@mui/system';
 import { useNavigate } from 'react-router';
 
-export const AddGroupPage = (props: any) => {
+export const AddGroupPage = (props: { edit: boolean }) => {
   const theme = useTheme();
   const [group, setGroup] = useState('');
   const navigate = useNavigate();
+
   return (
     <Grid
       container
@@ -33,7 +34,7 @@ export const AddGroupPage = (props: any) => {
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          New Resource Group
+          {props?.edit ? "Edit Resource Group" : "New Resource Group"}
         </Body2>
       </Grid>
       <Grid item mt={2}>
