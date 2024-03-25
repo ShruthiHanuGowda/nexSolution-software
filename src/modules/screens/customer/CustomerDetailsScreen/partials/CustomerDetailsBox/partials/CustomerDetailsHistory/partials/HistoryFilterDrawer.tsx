@@ -50,7 +50,7 @@ const HistoryFilterDrawer = (props) => {
   const [filteredProductHistory, setFilteredProductHistory] = useAtom(
     customerProductHistoryFilter
   );
-  const setSelectedHistoryTab = useAtomValue(selectedHistoryTabAtom);
+  const selectedHistoryTab = useAtomValue(selectedHistoryTabAtom);
 
   const [periodDate, setPeriodDate] = useState();
   const [employee, setEmployee] = useState('');
@@ -64,7 +64,7 @@ const HistoryFilterDrawer = (props) => {
     employeeQuery,
     BRANCH_ID
   );
-  const isAppointment = setSelectedHistoryTab === 'appointment';
+  const isAppointment = selectedHistoryTab === 'appointment';
   const employeesList =
     searchEmployee?.results?.map((employee) => ({
       label: employee.name,

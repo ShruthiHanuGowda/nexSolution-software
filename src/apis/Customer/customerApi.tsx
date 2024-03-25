@@ -473,3 +473,43 @@ export const useGetCustomerBalance = (branchId: string, customerId: string) => {
 
   return mutation.mutate;
 };
+
+const fetchBalanceHistory = async (
+  customerId: string,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/customer/${customerId}/history/balance`,
+    {
+      headers: {
+        token: token,
+        branchId: branchId,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetBalanceHistory = (customerId: string, branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['balanceHistory', customerId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchBalanceHistory(
+        customerId,
+        branchId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!customerId && !!loginResponse?.accessToken,
+    }
+  );
+};

@@ -15,6 +15,7 @@ import HistoryFilterDrawer, {
   customerAppointmentHistoryFilter,
   customerProductHistoryFilter,
 } from './partials/HistoryFilterDrawer';
+import { BalanceTab } from './BalanceTab';
 import {
   AppoinmentTabMobile,
   AppointmentTab,
@@ -192,6 +193,7 @@ export const CustomerDetailsHistory = () => {
                 >
                   <Tab label='Appointment' {...a11yProps(0)} />
                   <Tab label='Product' {...a11yProps(1)} />
+                  <Tab label='Balance' {...a11yProps(2)} />
                 </Tabs>
               </Box>
               <Box>
@@ -210,6 +212,14 @@ export const CustomerDetailsHistory = () => {
                   <Hidden smUp>
                     <ProductTabMobile />
                   </Hidden>
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={2}>
+                  <Hidden smDown>
+                    <BalanceTab />
+                  </Hidden>
+                  {/* <Hidden smUp>
+                    <ProductTabMobile />
+                  </Hidden> */}
                 </CustomTabPanel>
               </Box>
             </Box>
