@@ -513,3 +513,50 @@ export const useGetBalanceHistory = (customerId: string, branchId: string) => {
     }
   );
 };
+
+const addTimeLine = async (
+  branchId: string,
+  customerId: string,
+  timeLine: any,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/customer/${customerId}/timeLine`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      branchId: branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(timeLine),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useAddTimeLine = (branchId: string, customerId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation(
+    (timeLine) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return addTimeLine(
+        branchId,
+        customerId,
+        timeLine,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        // queryClient.refetchQueries('customerSummary');
+      },
+    }
+  );
+
+  return mutation.mutate;
+};
