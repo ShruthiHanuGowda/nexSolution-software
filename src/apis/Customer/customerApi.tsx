@@ -352,3 +352,124 @@ export const useGetFilteredHistoryProduct = (
 
   return query;
 };
+
+const fetchCustomerCards = async (
+  customerId: string,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/customer/${customerId}/cards`, {
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetCustomerCards = (customerId: string, branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['customerCards', customerId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchCustomerCards(
+        customerId,
+        branchId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!customerId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const deleteCustomerCard = async (
+  branchId: string,
+  id: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/card/${id}`, {
+    method: 'DELETE',
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useDeleteCustomerCardMutation = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (id: string) => {
+      if (!loginResponse?.accessToken || !id) {
+        throw new Error('Access token is not available');
+      }
+      return deleteCustomerCard(branchId, id, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('customerCards');
+      },
+    }
+  );
+};
+
+const updateCustomerBalance = async (
+  branchId: string,
+  customerId: string,
+  balance: any,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/customer/${customerId}/balance`, {
+    method: 'PATCH',
+    headers: {
+      token: token,
+      branchId: branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(balance),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetCustomerBalance = (branchId: string, customerId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation(
+    (balance) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateCustomerBalance(
+        branchId,
+        customerId,
+        balance,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('customerSummary');
+      },
+    }
+  );
+
+  return mutation.mutate;
+};

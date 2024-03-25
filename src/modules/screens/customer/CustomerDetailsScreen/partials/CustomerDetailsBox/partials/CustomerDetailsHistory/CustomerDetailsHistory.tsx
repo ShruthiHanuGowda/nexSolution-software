@@ -3,7 +3,7 @@ import { Hidden, IconButton, useMediaQuery, useTheme } from '@mui/material';
 import { atom, useAtom, useSetAtom } from 'jotai';
 import { useRecoilState } from 'recoil';
 
-import { Box, InputText, Pagination, Tab, Tabs } from '@flyksoft/design';
+import { Box, InputText, Tab, Tabs } from '@flyksoft/design';
 import { FilterSvg, SearchSvg } from '@flyksoft/icons/svg';
 import {
   initialCustomerAppointmentHistoryFilter,
@@ -215,7 +215,7 @@ export const CustomerDetailsHistory = () => {
             </Box>
           </Box>
 
-          <Box sx={{ px: { lg: 4, xs: 2 }, pb: 2 }}>
+          {/* <Box sx={{ px: { lg: 4, xs: 2 }, pb: 2 }}>
             <Pagination
               sx={{
                 '& .MuiPaginationItem-previousNext ': {
@@ -228,7 +228,7 @@ export const CustomerDetailsHistory = () => {
               defaultPage={0}
               shape='rounded'
             />
-          </Box>
+          </Box> */}
         </Box>
       </Box>
     </>

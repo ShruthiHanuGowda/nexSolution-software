@@ -1,33 +1,40 @@
-import React, { useState } from 'react';
-import { Box, Button, H5 } from '@flyksoft/design/components';
-import { AddSvg } from '@flyksoft/icons/svg';
+import { useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { useGetCustomerCards } from 'apis/Customer/customerApi';
 
-import { GiftCardBox } from './partials/GiftCardBox';
-import { CreditCardBox } from './partials';
+import { Box, H5 } from '@flyksoft/design/components';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 import { CreditCardModal } from './partials/CreditCardModal/CreditCardModal';
+import { GiftCardBox } from './partials/GiftCardBox';
 
 export const CreditGiftCardsTab = () => {
   const [openCreditModal, setOpenCreditModal] = useState<boolean>(false);
+  const { id } = useParams();
+  const { data: cards } = useGetCustomerCards(id, BRANCH_ID);
+
   return (
     <>
       <Box sx={{ pt: { lg: 5, xs: 2 } }}>
-        <Box sx={{ display: 'gride', gap: { lg: 4, xs: 2 } }}>
+        {/* <Box sx={{ display: 'gride', gap: { lg: 4, xs: 2 } }}>
           <H5 sx={{ fontWeight: 500, fontSize: { lg: '20px', xs: '14px' } }}>
             Credit Cards
           </H5>
-          <H5
-            sx={{
-              fontWeight: { lg: 500, xs: 400 },
-              fontSize: { lg: '20px', xs: '14px' },
-            }}
-          >
-            This customer doesn’t have any gift cards.{' '}
-          </H5>
-        </Box>
+          {cards?.creditCards?.length > 0 ? (
+            cards?.creditCards?.map((card) => <CreditCardBox card={card} />)
+          ) : (
+            <H5
+              sx={{
+                fontWeight: { lg: 500, xs: 400 },
+                fontSize: { lg: '20px', xs: '14px' },
+              }}
+            >
+              This customer doesn’t have any credit cards on file.{' '}
+            </H5>
+          )}
+        </Box> */}
 
-        <CreditCardBox />
-        <Button
+        {/* <Button
           sx={{ py: { lg: 1.5, xs: 1 }, mt: { lg: 6, xs: 3 }, mb: 9 }}
           size='medium'
           variant='contained'
@@ -35,20 +42,23 @@ export const CreditGiftCardsTab = () => {
           onClick={() => setOpenCreditModal(true)}
         >
           Add Credit Card
-        </Button>
-        <GiftCardBox />
+        </Button> */}
         <Box sx={{ display: 'gride', gap: { lg: 4, xs: 2 } }}>
           <H5 sx={{ fontWeight: 500, fontSize: { lg: '20px', xs: '14px' } }}>
-            Credit Cards
+            Gift Cards
           </H5>
-          <H5
-            sx={{
-              fontWeight: { lg: 500, xs: 400 },
-              fontSize: { lg: '20px', xs: '14px' },
-            }}
-          >
-            This customer doesn’t have any gift cards.{' '}
-          </H5>
+          {cards?.giftCards?.length > 0 ? (
+            cards?.giftCards?.map((card) => <GiftCardBox card={card} />)
+          ) : (
+            <H5
+              sx={{
+                fontWeight: { lg: 500, xs: 400 },
+                fontSize: { lg: '20px', xs: '14px' },
+              }}
+            >
+              This customer doesn’t have any gift cards.{' '}
+            </H5>
+          )}
         </Box>
       </Box>
       <CreditCardModal

@@ -9,6 +9,8 @@ import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { EditSvg, RefreshSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import AddBalanceModal from './AddBalanceModal';
+
 export const CustomerDetailsProfile = () => {
   const [customerDetailsHeight, setCustomerDetailsHeight] = useState<
     string | number
@@ -19,9 +21,15 @@ export const CustomerDetailsProfile = () => {
   const lastVisitDate = new Date(customerSummary?.lastVisit);
   const customerSince = customerSinceDate.toLocaleString();
   const lastVisit = lastVisitDate.toLocaleString();
+  const [showBalance, setShowBalance] = useState(false);
 
   return (
     <>
+      <AddBalanceModal
+        open={showBalance}
+        onClose={() => setShowBalance(false)}
+        customerId={id}
+      />
       <Box
         sx={{
           py: { lg: 3, xs: 2 },
@@ -208,7 +216,7 @@ export const CustomerDetailsProfile = () => {
                 {customerSummary?.balance}
               </Body1>
             </Box>
-            <ButtonBase>
+            <ButtonBase onClick={() => setShowBalance(true)}>
               <EditSvg />
             </ButtonBase>
           </Box>

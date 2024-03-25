@@ -1,30 +1,37 @@
 import { useState } from 'react';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import { useDeleteCustomerCardMutation } from 'apis/Customer/customerApi';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
-import {
-  Body1,
-  Body2,
-  Box,
-  ButtonBase,
-  Subtitle2,
-} from '@flyksoft/design/components';
+import { Body1, Body2, Box, ButtonBase } from '@flyksoft/design/components';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
-import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
-import { useNavigate } from 'react-router-dom';
 
-export const CreditCardBox = () => {
+interface Card {
+  cardNumber: string;
+  date: string;
+  id: string;
+  name: string;
+  type: string;
+}
+export const CreditCardBox = ({ card }: Card) => {
   const [deletePermissionModal, setDeletePermissionModal] =
     useState<boolean>(false);
-  return (
-    <Box sx={{ pt: { lg: 5, xs: 2 } }}>
-      <Subtitle2 sx={{ fontSize: { lg: 20, xs: 14 }, fontWeight: 600 }}>
-        Gift Cards
-      </Subtitle2>
 
+  const deleteCustomerCard = useDeleteCustomerCardMutation(BRANCH_ID);
+
+  const handleDelete = () => {
+    deleteCustomerCard.mutate(card.id!);
+    setDeletePermissionModal(false);
+  };
+  const date = new Date(card?.date);
+  const expireDate = date.toLocaleString();
+
+  return (
+    <Box>
       <Box
         sx={{
           mt: { lg: 3, xs: 2 },
@@ -45,7 +52,7 @@ export const CreditCardBox = () => {
               fontSize: { lg: 16, xs: 12 },
             }}
           >
-            Visa ending in 7032
+            Visa ending in -
           </Body1>
           <PopupState variant='popover' popupId='demo-popup-menu'>
             {(popupState) => (
@@ -103,7 +110,7 @@ export const CreditCardBox = () => {
                 fontWeight: 600,
               }}
             >
-              8/10/2024
+              {expireDate}
             </Body2>
           </Box>
           <Box sx={{ display: 'grid', gap: { lg: 2, xs: 1 } }}>
@@ -122,14 +129,14 @@ export const CreditCardBox = () => {
                 fontWeight: 600,
               }}
             >
-              Martin Peter
+              {card?.name}
             </Body2>
           </Box>
         </Box>
       </Box>
       <GetPermissionModal
         open={deletePermissionModal}
-        onPermission={() => setDeletePermissionModal(false)}
+        onPermission={() => handleDelete()}
         onCancelation={() => setDeletePermissionModal(false)}
         onClose={() => setDeletePermissionModal(false)}
         title='Delete Card on File'
