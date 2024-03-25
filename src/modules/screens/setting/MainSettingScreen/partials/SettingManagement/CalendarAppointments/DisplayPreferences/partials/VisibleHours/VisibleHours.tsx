@@ -1,0 +1,94 @@
+import { useState } from 'react'
+import { Grid, Box } from '@flyksoft/design/components/importer';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { useTheme } from '@mui/system';
+import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
+import {
+  Button,
+} from '@flyksoft/design/components';
+import {
+  MenuItem,
+  Select,
+} from '@flyksoft/design';
+
+export const VisiblityHours = () => {
+  const [editMode, setEditMode] = useState<boolean>(false)
+  const theme = useTheme();
+
+  return (
+    <Grid
+      item
+      p={2}
+      lg={11}
+      sx={{
+        borderRadius: (theme: any) => theme.spacing(2.5),
+        border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+        backgroundColor: (theme: any) => theme.palette.background.paper,
+        width: '550px',
+        [theme.breakpoints.down('sm')]: {
+          width: 'auto',
+        },
+      }}
+      direction='column'
+      mt={4}
+    >
+      <Grid container justifyContent='space-between' alignItems='center'>
+        <Body2 fontWeight={600} fontSize={20}>
+          Visible Hours
+        </Body2>
+        <EditButton onClick={() => setEditMode(true)} />
+      </Grid>
+      <Grid item mt={2}>
+        <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
+          Select the hours that are visible on the calendar. These hours are usually
+          different from business hours and only determine when your calendar
+          starts and ends.
+        </Body2>
+      </Grid>
+      {editMode ?
+        <Grid container direction={"column"}>
+          <Grid
+            mt={2}
+            item
+            sx={{ display: 'flex', justifyContent: "flex-start", flexDirection: 'row' }}>
+            <Select sx={{ width: '200px', marginRight: '1rem' }} label='From' value='8:00 AM' fullWidth>
+              {[
+                { value: '9:00 AM', lable: '9:00 AM' },
+                { value: '10:00 AM', lable: '10:00 AM' },
+              ].map((i) => (
+                <MenuItem value={i.value}>{i.lable}</MenuItem>
+              ))}
+            </Select>
+            <Select sx={{ width: '200px' }} label='Until' value='11:00 PM' fullWidth>
+              {[
+                { value: '9:00 AM', lable: '9:00 AM' },
+                { value: '10:00 AM', lable: '10:00 AM' },
+              ].map((i) => (
+                <MenuItem value={i.value}>{i.lable}</MenuItem>
+              ))}
+            </Select>
+          </Grid>
+          <Grid>
+            <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+              <Button variant='outlined' onClick={() => setEditMode(false)}>
+                Cancel
+              </Button>
+              <Button
+                sx={{ borderRadius: '10px !important', px: 4 }}
+                variant='contained'
+              >
+                Save
+              </Button>
+            </Box>
+          </Grid>
+        </Grid> : <Grid item mt={2}>
+          <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
+            Visible Hours
+          </Body2>
+          <Body2 mt={1} fontSize={15} fontWeight={500}>
+            8:00 AM - 11:00 PM
+          </Body2>
+        </Grid>}
+    </Grid>
+  )
+}

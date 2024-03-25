@@ -1,0 +1,27 @@
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { EditSvg } from '@flyksoft/icons/svg';
+
+export const EditButton = (props: { onClick: () => void }) => {
+  return (
+    <Button
+      sx={{
+        borderRadius: (theme) => theme.spacing(1.5),
+        backgroundColor: (theme: any) => theme.palette.background.paper,
+        border: (theme: any) =>
+          `1px solid ${theme.palette.grey[400]} !important`,
+        color: 'black !important',
+        p: 1,
+        py: 1,
+        pl: 2,
+        pr: 2,
+        fontSize: '16px !important',
+      }}
+      variant='outlined'
+      size='small'
+      startIcon={<EditSvg />}
+      onClick={props.onClick}
+    >
+      Edit
+    </Button>
+  )
+}
