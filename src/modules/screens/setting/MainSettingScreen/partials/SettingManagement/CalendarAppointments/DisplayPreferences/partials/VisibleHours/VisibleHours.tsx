@@ -10,6 +10,7 @@ import {
   MenuItem,
   Select,
 } from '@flyksoft/design';
+import { FormLabel } from '@mui/material';
 
 export const VisiblityHours = () => {
   const [editMode, setEditMode] = useState<boolean>(false)
@@ -51,22 +52,32 @@ export const VisiblityHours = () => {
             mt={2}
             item
             sx={{ display: 'flex', justifyContent: "flex-start", flexDirection: 'row' }}>
-            <Select sx={{ width: '200px', marginRight: '1rem' }} label='From' value='8:00 AM' fullWidth>
-              {[
-                { value: '9:00 AM', lable: '9:00 AM' },
-                { value: '10:00 AM', lable: '10:00 AM' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
-              ))}
-            </Select>
-            <Select sx={{ width: '200px' }} label='Until' value='11:00 PM' fullWidth>
-              {[
-                { value: '9:00 AM', lable: '9:00 AM' },
-                { value: '10:00 AM', lable: '10:00 AM' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
-              ))}
-            </Select>
+            <Box>
+              <FormLabel sx={{ marginBottom: '1rem', color: 'black', fontWeight: 500, fontSize: '14px' }}>From</FormLabel>
+              <Select sx={{ width: '200px', marginRight: '1rem', marginTop: '.4rem' }} value='8:00 AM' fullWidth>
+                {[
+                  { value: '9:00 AM', lable: '9:00 AM' },
+                  { value: '10:00 AM', lable: '10:00 AM' },
+                ].map((i) => (
+                  <MenuItem value={i.value}>{i.lable}</MenuItem>
+                ))}
+              </Select>
+            </Box>
+            <Box>
+              <FormLabel sx={{ marginBottom: '1rem', marginTop: '.4rem', color: 'black', fontWeight: 500, fontSize: '14px' }}>Until</FormLabel>
+              <Select sx={{
+                width: '200px',
+                marginTop: '.4rem'
+              }} value='11:00 PM' fullWidth>
+                {[
+                  { value: '9:00 AM', lable: '9:00 AM' },
+                  { value: '10:00 AM', lable: '10:00 AM' },
+                ].map((i) => (
+                  <MenuItem value={i.value}>{i.lable}</MenuItem>
+                ))}
+              </Select>
+            </Box>
+
           </Grid>
           <Grid>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
@@ -88,7 +99,8 @@ export const VisiblityHours = () => {
           <Body2 mt={1} fontSize={15} fontWeight={500}>
             8:00 AM - 11:00 PM
           </Body2>
-        </Grid>}
-    </Grid>
+        </Grid>
+      }
+    </Grid >
   )
 }

@@ -41,6 +41,9 @@ export const SettingHome = () => {
       ),
       title: 'Calendar & Appointments',
       sub: 'Calendar preferences, and appointment setting',
+      onClick: () => {
+        navigate(ROUTES.SETTING_CALENDAR_APPOINTMENT_DISPLAY_PREFERENCES.main.href);
+      },
     },
     {
       icon: (
