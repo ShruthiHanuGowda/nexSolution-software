@@ -64,3 +64,19 @@ export interface Balance {
   method: 'creditCard' | 'cash' | 'cheque';
   type: 'payable' | 'receiveable';
 }
+
+export interface TimeLine {
+  date: string | null;
+  duration: number | null;
+  category: string | null;
+  employee: string | null;
+  note: string | null;
+}
+
+export const initialTimeLine: TimeLine = {
+  date: null,
+  duration: null,
+  category: null,
+  employee: null,
+  note: null,
+};

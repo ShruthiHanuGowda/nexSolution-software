@@ -1,6 +1,8 @@
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { Provider } from 'react-redux';
 import { RouterProvider } from 'react-router-dom';
+import { LocalizationProvider } from '@mui/x-date-pickers';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { Provider as JotaiProvider } from 'jotai';
 import { RecoilRoot } from 'recoil';
 
@@ -36,7 +38,9 @@ export const App = () => {
           <Provider store={store}>
             <Authentication>
               <ThemeProvider>
-                <RouterProvider router={router} />
+                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                  <RouterProvider router={router} />
+                </LocalizationProvider>
               </ThemeProvider>
             </Authentication>
           </Provider>
