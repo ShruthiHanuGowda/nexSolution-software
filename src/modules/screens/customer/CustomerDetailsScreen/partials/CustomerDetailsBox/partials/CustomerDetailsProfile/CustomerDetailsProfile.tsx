@@ -60,7 +60,7 @@ export const CustomerDetailsProfile = () => {
               alt='Remy Sharp'
               src={customerSummary?.image}
             />
-            <ButtonBase
+            {/* <ButtonBase
               sx={{
                 border: (theme) => `1px solid ${theme.palette.grey[300]}`,
                 backgroundColor: (theme) => theme.palette.grey[100],
@@ -73,7 +73,7 @@ export const CustomerDetailsProfile = () => {
               }}
             >
               <EditSvg />
-            </ButtonBase>
+            </ButtonBase> */}
           </Box>
 
           <Link

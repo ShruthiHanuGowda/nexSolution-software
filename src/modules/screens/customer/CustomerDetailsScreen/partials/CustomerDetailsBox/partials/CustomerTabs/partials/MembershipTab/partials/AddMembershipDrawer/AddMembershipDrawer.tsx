@@ -1,30 +1,62 @@
-import { FunctionComponent } from 'react';
+import { FunctionComponent, useState } from 'react';
+import { styled } from '@mui/material';
 
 import {
-  Body2,
+  Badge,
   Box,
-  Button,
   ButtonBase,
+  Divider,
   Drawer,
-  FormControlLabel,
-  InputText,
-  MenuItem,
-  Select,
   Subtitle2,
-  Switch,
+  Subtitle3,
+  Tab,
+  Tabs,
 } from '@flyksoft/design';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
+import DetailTab from './DetailTab';
+import HistoryTab from './HistoryTab';
 import { AddMembershipDrawerProps } from '.';
-
+interface TabPanelProps {
+  children?: React.ReactNode;
+  index: number;
+  value: number;
+}
 export const AddMembershipDrawer: FunctionComponent<
   AddMembershipDrawerProps
 > = (props) => {
+  const [value, setValue] = useState(0);
+
+  const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+  function a11yProps(index: number) {
+    return {
+      id: `simple-tab-${index}`,
+      'aria-controls': `simple-tabpanel-${index}`,
+    };
+  }
+
+  function CustomTabPanel(props: TabPanelProps) {
+    const { children, value, index, ...other } = props;
+
+    return (
+      <div
+        role='tabpanel'
+        hidden={value !== index}
+        id={`simple-tabpanel-${index}`}
+        aria-labelledby={`simple-tab-${index}`}
+        {...other}
+      >
+        {value === index && <>{children}</>}
+      </div>
+    );
+  }
   const list = () => (
     <Box
       sx={{
         pl: { lg: 3, xs: 2 },
-        pt: { lg: 5, xs: 2 },
+        pt: { lg: 3, xs: 2 },
         pr: { lg: 3, xs: 2 },
       }}
       role='presentation'
@@ -32,168 +64,121 @@ export const AddMembershipDrawer: FunctionComponent<
       <Box
         sx={{
           display: 'flex',
-          gap: 3,
-          pb: { lg: 5, xs: 4 },
+          gap: 1,
+          pb: { lg: 2, xs: 4 },
         }}
       >
         <ButtonBase onClick={props.onClose}>
           <CloseSvg />
         </ButtonBase>
-        <Subtitle2>Filter</Subtitle2>
+        <Subtitle2>Membership Details</Subtitle2>
       </Box>
-      <Box sx={{ display: 'grid', gap: 4 }}>
-        <Select label='Any Time' placeholder='Had first appointment' fullWidth>
-          {[
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
-          ))}
-        </Select>
-        <Select label='Any Time' placeholder='Had first appointment' fullWidth>
-          {[
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
-          ))}
-        </Select>
-        <Select label='Any Time' placeholder='Had first appointment' fullWidth>
-          {[
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
-          ))}
-        </Select>
-        <Box>
-          <FormControlLabel
+      <Divider />
+      <Box sx={{ display: 'grid', gap: 2, pt: { lg: 2, xs: 4 } }}>
+        {/* <Subtitle2>Membership Details</Subtitle2> */}
+        <Box
+          sx={{
+            display: 'flex',
+            // pb: 4,
+            gap: 1,
+            alignItems: 'center',
+          }}
+        >
+          <Badge
             sx={{
-              alignContent: 'center',
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 600,
+              pl: 1,
+              mr: 0.5,
+              '& .MuiBadge-badge': {
+                width: '10px',
+                height: '10px',
+                borderRadius: '50%',
               },
             }}
-            control={<Switch size='medium' />}
-            label='Last appointment'
-          />
-          <Box
+            color='success'
+            overlap='circular'
+            badgeContent=' '
+            variant='dot'
+          ></Badge>
+          <Subtitle3
             sx={{
-              display: 'flex',
-              alignItems: 'flex-end',
-              fontWeight: 600,
-              pl: { lg: 6, xs: 4 },
-              color: (theme) => theme.palette.grey[400],
-              gap: 1,
+              fontWeight: 500,
+              color: (theme) => theme.palette.text.secondary,
+              fontSize: { lg: 12, xs: 10 },
             }}
           >
-            <Body2>More than</Body2>
-            <InputText
-              sx={{
-                width: '40px',
-                alignSelf: 'flex-start',
-                pl: '0 !important',
-                '& input': {
-                  p: '0 !important',
-                },
-              }}
-              size='small'
-              variant='outlined'
-            />
-            <Body2>days ago</Body2>
-          </Box>
-        </Box>
-        <Box>
-          <FormControlLabel
+            Active
+          </Subtitle3>
+          <Subtitle3
             sx={{
-              alignContent: 'center',
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 600,
-              },
+              fontWeight: 500,
+              color: (theme) => theme.palette.text.secondary,
             }}
-            control={<Switch size='medium' />}
-            label='Future appointment'
-          />
-          <Box sx={{ pl: { lg: 5, xs: 4 } }}>
-            <Select defaultValue={'Any Time'} fullWidth>
-              {[
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
-              ))}
-            </Select>
-          </Box>
-        </Box>
-        <Box>
-          <FormControlLabel
-            sx={{
-              alignContent: 'center',
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 600,
-              },
-            }}
-            control={<Switch size='medium' />}
-            label='Had service'
-          />
-          <Box sx={{ pl: { lg: 5, xs: 4 } }}>
-            <Select defaultValue={'Any Time'} fullWidth>
-              {[
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-                { value: 'Any Time', lable: 'Any Time' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
-              ))}
-            </Select>
-          </Box>
-        </Box>
-
-        <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>
-          <Button variant='outlined'>Cancel</Button>
-          <Button
-            sx={{ borderRadius: '10px !important', px: 4 }}
-            variant='contained'
           >
-            Done
-          </Button>
+            |
+          </Subtitle3>
+          <Subtitle3
+            sx={{
+              fontWeight: 500,
+              color: (theme) => theme.palette.text.secondary,
+            }}
+          >
+            Next Billing on: May 10
+          </Subtitle3>
+        </Box>
+      </Box>
+      <Box sx={{ width: '100%', pb: 3 }}>
+        <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+          <Tabs
+            sx={{
+              width: { lg: '599px', xs: '100%' },
+              pt: 3,
+              '.MuiTabs-indicator': {
+                height: 3,
+              },
+              '.MuiTabs-flexContainer': {
+                borderBottom: 0,
+              },
+            }}
+            value={value}
+            onChange={handleChange}
+            aria-label='basic tabs example'
+          >
+            <Tab label='Details' {...a11yProps(0)} />
+            <Tab label='History' {...a11yProps(1)} />
+          </Tabs>
+        </Box>
+        <Box>
+          <CustomTabPanel value={value} index={0}>
+            <DetailTab />
+          </CustomTabPanel>
+          <CustomTabPanel value={value} index={1}>
+            <HistoryTab />
+          </CustomTabPanel>
         </Box>
       </Box>
     </Box>
   );
   return (
     <>
-      <div>
-        <Drawer
-          sx={{
-            '.MuiPaper-root': {
-              width: { lg: '360px', xs: '100%' },
-            },
-          }}
+      <Box>
+        <StyledDrawer
+          hideBackdrop
           anchor='right'
           open={props.open}
           onClose={props.onClose}
         >
           {list()}
-        </Drawer>
-      </div>
+        </StyledDrawer>
+      </Box>
     </>
   );
 };
+
+const StyledDrawer = styled(Drawer)({
+  '& .MuiDrawer-paperAnchorRight': {
+    // width: { lg: '599px', xs: '100%' },
+    top: '123px',
+    borderRadius: '0px 22px 30px 0px',
+    right: '36px',
+  },
+});
