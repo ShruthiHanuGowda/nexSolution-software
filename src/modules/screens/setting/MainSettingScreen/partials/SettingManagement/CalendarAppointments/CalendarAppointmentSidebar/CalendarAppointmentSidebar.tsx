@@ -12,7 +12,7 @@ export const CalendarAppointmentSidebar = () => {
       title: 'Display Preferences',
       url: ROUTES.SETTING_CALENDAR_APPOINTMENT_DISPLAY_PREFERENCES.main.href,
     },
-    { title: 'Scheduling Options', url: ROUTES.SETTING_BRANCHES.main.href },
+    { title: 'Scheduling Options', url: ROUTES.SETTING_CALENDAR_APPOINTMENT_SCHEDULING_OPTIONS.main.href },
     { title: 'Cancelations', url: ROUTES.SETTING_PHONE_NUMBERS.main.href },
     {
       title: 'Quick Tools',

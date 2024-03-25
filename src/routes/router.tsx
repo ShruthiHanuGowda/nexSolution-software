@@ -111,6 +111,7 @@ import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScree
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
 import { DisplayPreferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/DisplayPreferences/DisplayPreferences';
+import { SchedulingOptions } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/SchedulingOptions/SchedulingOptions';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1046,6 +1047,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_CALENDAR_APPOINTMENT_SCHEDULING_OPTIONS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/calendar_appointment/scheduling_options',
+      href: accessRoutes('/setting/calendar_appointment/scheduling_options'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1668,6 +1678,10 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.SETTING_CALENDAR_APPOINTMENT_DISPLAY_PREFERENCES.main.path),
               element: <DisplayPreferences />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_CALENDAR_APPOINTMENT_SCHEDULING_OPTIONS.main.path),
+              element: <SchedulingOptions />,
             },
           ],
         },

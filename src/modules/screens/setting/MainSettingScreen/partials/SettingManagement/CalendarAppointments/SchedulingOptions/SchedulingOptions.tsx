@@ -3,6 +3,9 @@ import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { CalendarAppointmentSidebar } from '../CalendarAppointmentSidebar/CalendarAppointmentSidebar';
 import { useTheme } from '@mui/system';
+import { AppointmentIncreament } from './partial/AppointmentIncreament/AppointmentIncreament';
+import { BufferTime } from './partial/BufferTime/BufferTime';
+import { PFTime } from './partial/PFTime/PFTime';
 
 export const SchedulingOptions = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -32,12 +35,15 @@ export const SchedulingOptions = () => {
             <CalendarAppointmentSidebar />
           </Grid>
         )}
-        <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}>
+        <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2} mb={4}>
           <Grid item mt={4}>
             <Body2 fontWeight={600} fontSize={20}>
-              Display Preferences
+              Scheduling Options
             </Body2>
           </Grid>
+          <AppointmentIncreament />
+          <BufferTime />
+          <PFTime />
         </Grid>
       </Grid>
     </>
