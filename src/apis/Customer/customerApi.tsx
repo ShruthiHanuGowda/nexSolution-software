@@ -560,3 +560,137 @@ export const useAddTimeLine = (branchId: string, customerId: string) => {
 
   return mutation.mutate;
 };
+
+const fetchMemberShips = async (
+  customerId: string,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/customer/${customerId}/memberships`,
+    {
+      headers: {
+        token: token,
+        branchId: branchId,
+        page: 1,
+        itemCount: 100,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetMemberships = (customerId: string, branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['memberships', customerId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchMemberShips(customerId, branchId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!customerId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const fetchMemberShipDetails = async (
+  customerId: string,
+  membershipId: string,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/customer/${customerId}/membership/${membershipId}/details`,
+    {
+      headers: {
+        token: token,
+        branchId: branchId,
+        page: 1,
+        itemCount: 100,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetMembershipDetails = (
+  customerId: string,
+  membershipId: string,
+  branchId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['membershipDetails', customerId, membershipId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchMemberShipDetails(
+        customerId,
+        membershipId,
+        branchId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!customerId && !!membershipId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const fetchMemberShipHistory = async (
+  customerId: string,
+  membershipId: string,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/customer/${customerId}/membership/${membershipId}/history`,
+    {
+      headers: {
+        token: token,
+        branchId: branchId,
+        page: 1,
+        itemCount: 100,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetMembershipHistory = (
+  customerId: string,
+  membershipId: string,
+  branchId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['membershipHistory', customerId, membershipId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchMemberShipHistory(
+        customerId,
+        membershipId,
+        branchId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!customerId && !!membershipId && !!loginResponse?.accessToken,
+    }
+  );
+};

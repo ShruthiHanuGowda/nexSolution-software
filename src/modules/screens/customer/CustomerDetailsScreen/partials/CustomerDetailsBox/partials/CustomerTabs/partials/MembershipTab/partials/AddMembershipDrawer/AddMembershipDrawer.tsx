@@ -1,5 +1,7 @@
 import { FunctionComponent, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { styled } from '@mui/material';
+import { useGetMembershipDetails } from 'apis/Customer/customerApi';
 
 import {
   Badge,
@@ -12,6 +14,7 @@ import {
   Tab,
   Tabs,
 } from '@flyksoft/design';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 import DetailTab from './DetailTab';
@@ -26,7 +29,12 @@ export const AddMembershipDrawer: FunctionComponent<
   AddMembershipDrawerProps
 > = (props) => {
   const [value, setValue] = useState(0);
-
+  const { id } = useParams();
+  const { data: membershipDetails } = useGetMembershipDetails(
+    id,
+    props?.membershipId,
+    BRANCH_ID
+  );
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -75,7 +83,7 @@ export const AddMembershipDrawer: FunctionComponent<
       </Box>
       <Divider />
       <Box sx={{ display: 'grid', gap: 2, pt: { lg: 2, xs: 4 } }}>
-        {/* <Subtitle2>Membership Details</Subtitle2> */}
+        <Subtitle2>{membershipDetails?.membership}</Subtitle2>
         <Box
           sx={{
             display: 'flex',
@@ -94,7 +102,7 @@ export const AddMembershipDrawer: FunctionComponent<
                 borderRadius: '50%',
               },
             }}
-            color='success'
+            color={membershipDetails?.status === 'active' ? 'success' : 'error'}
             overlap='circular'
             badgeContent=' '
             variant='dot'
@@ -106,7 +114,7 @@ export const AddMembershipDrawer: FunctionComponent<
               fontSize: { lg: 12, xs: 10 },
             }}
           >
-            Active
+            {membershipDetails?.status}
           </Subtitle3>
           <Subtitle3
             sx={{
@@ -122,7 +130,7 @@ export const AddMembershipDrawer: FunctionComponent<
               color: (theme) => theme.palette.text.secondary,
             }}
           >
-            Next Billing on: May 10
+            Next Billing on: {membershipDetails?.expires}
           </Subtitle3>
         </Box>
       </Box>
@@ -149,10 +157,10 @@ export const AddMembershipDrawer: FunctionComponent<
         </Box>
         <Box>
           <CustomTabPanel value={value} index={0}>
-            <DetailTab />
+            <DetailTab membershipDetails={membershipDetails} />
           </CustomTabPanel>
           <CustomTabPanel value={value} index={1}>
-            <HistoryTab />
+            <HistoryTab membershipId={props?.membershipId} />
           </CustomTabPanel>
         </Box>
       </Box>
