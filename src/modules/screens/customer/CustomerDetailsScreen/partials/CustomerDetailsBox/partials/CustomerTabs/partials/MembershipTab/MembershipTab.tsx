@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useGetMemberships } from 'apis/Customer/customerApi';
+import { atom, useAtom } from 'jotai';
 
 import {
   Badge,
@@ -12,13 +13,16 @@ import {
 } from '@flyksoft/design/components';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import CancelModal from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerTabs/partials/MembershipTab/CancelModal';
 
 import { AddMembershipDrawer } from './partials';
 
+export const cancelModalAtom = atom<boolean>(false);
 export const MembershipTab = () => {
   const [openAddmembershipDrawer, setOpenAddmembershipDrawer] =
     useState<boolean>(false);
   const [currentMembership, setCurrentMemberships] = useState('');
+  const [cancelModal, setCancelModal] = useAtom(cancelModalAtom);
   const { id } = useParams();
   const { data: memberships, isLoading } = useGetMemberships(id, BRANCH_ID);
 
@@ -182,6 +186,13 @@ export const MembershipTab = () => {
         open={openAddmembershipDrawer}
         onClose={() => setOpenAddmembershipDrawer(false)}
         membershipId={currentMembership}
+      />
+      <CancelModal
+        open={cancelModal}
+        onClose={() => setCancelModal(false)}
+        onSubmit={() => {
+          setCancelModal(false);
+        }}
       />
     </>
   );

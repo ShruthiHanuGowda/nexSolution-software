@@ -1,7 +1,9 @@
 import { FunctionComponent, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { styled } from '@mui/material';
+import { Menu, MenuItem, styled } from '@mui/material';
 import { useGetMembershipDetails } from 'apis/Customer/customerApi';
+import { useSetAtom } from 'jotai';
+import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import {
   Badge,
@@ -15,7 +17,9 @@ import {
   Tabs,
 } from '@flyksoft/design';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
-import { CloseSvg } from '@flyksoft/icons/svg';
+import { CloseSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
+
+import { cancelModalAtom } from '../..';
 
 import DetailTab from './DetailTab';
 import HistoryTab from './HistoryTab';
@@ -30,6 +34,8 @@ export const AddMembershipDrawer: FunctionComponent<
 > = (props) => {
   const [value, setValue] = useState(0);
   const { id } = useParams();
+  const setCancelModal = useSetAtom(cancelModalAtom);
+
   const { data: membershipDetails } = useGetMembershipDetails(
     id,
     props?.membershipId,
@@ -79,7 +85,64 @@ export const AddMembershipDrawer: FunctionComponent<
         <ButtonBase onClick={props.onClose}>
           <CloseSvg />
         </ButtonBase>
-        <Subtitle2>Membership Details</Subtitle2>
+        <Subtitle2 sx={{ mr: 'auto' }}>Membership Details</Subtitle2>
+        <ButtonBase sx={{ mr: 2 }} onClick={(event) => event.stopPropagation()}>
+          <PopupState variant='popover' popupId='demo-popup-menu'>
+            {(popupState) => (
+              <>
+                <ButtonBase
+                  {...bindTrigger(popupState)}
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 0.5,
+                  }}
+                >
+                  <MoreDotsSvg color='primary' />
+                </ButtonBase>
+                <Menu
+                  anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right',
+                  }}
+                  transformOrigin={{
+                    vertical: 'top',
+                    horizontal: 'left',
+                  }}
+                  anchorReference='anchorPosition'
+                  anchorPosition={{ top: 0, left: 0 }} // You may need to adjust these values
+                  MenuListProps={{
+                    style: {
+                      left: 'auto',
+                      right: 0,
+                    },
+                  }}
+                  PopoverClasses={{
+                    paper: 'left-menu-paper',
+                  }}
+                  slotProps={{
+                    paper: {
+                      sx: {
+                        border: (theme) =>
+                          `1px solid ${theme.palette.grey[400]}`,
+                        boxShadow: (theme) => theme.shadows[14],
+                        borderRadius: (theme) => theme.spacing(1.2),
+                      },
+                    },
+                  }}
+                  {...bindMenu(popupState)}
+                >
+                  <MenuItem
+                    sx={{ gap: 1, py: 1 }}
+                    onClick={() => setCancelModal(true)}
+                  >
+                    <Subtitle3 fontSize={14}>Cancel Membership</Subtitle3>
+                  </MenuItem>
+                </Menu>
+              </>
+            )}
+          </PopupState>
+        </ButtonBase>
       </Box>
       <Divider />
       <Box sx={{ display: 'grid', gap: 2, pt: { lg: 2, xs: 4 } }}>
