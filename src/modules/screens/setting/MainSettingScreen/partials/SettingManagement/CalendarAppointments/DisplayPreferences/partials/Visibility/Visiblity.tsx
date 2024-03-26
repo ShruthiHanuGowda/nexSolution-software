@@ -45,7 +45,7 @@ export const Visiblity = () => {
         <Body2 fontWeight={600} fontSize={20}>
           Visibility of Canceled Appointments
         </Body2>
-        <EditButton onClick={() => setEditMode(true)} />
+        {!editMode && <EditButton onClick={() => setEditMode(true)} />}
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>

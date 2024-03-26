@@ -38,7 +38,7 @@ export const StartOfWeek = () => {
         <Body2 fontWeight={600} fontSize={20}>
           Start of the Week
         </Body2>
-        <EditButton onClick={() => setEditMode(true)} />
+        {!editMode && <EditButton onClick={() => setEditMode(true)} />}
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
