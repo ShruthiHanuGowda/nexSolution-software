@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 
 import {
   Badge,
@@ -9,8 +8,6 @@ import {
   ButtonBase,
   Subtitle3,
 } from '@flyksoft/design/components';
-import { OutlineAddSvg } from '@flyksoft/icons/svg';
-import { ROUTES } from '@flyksoft/routes/router';
 
 import { AddMembershipDrawer } from './partials';
 
@@ -134,26 +131,30 @@ export const MembershipTab = () => {
             </Box>
           </Box>
         </Box>
-        <Link to={ROUTES.CUSTOMER_DETAILS_ALL_MEMBERSHIP.main.href}>
-          <ButtonBase sx={{ justifyContent: 'start', pt: 3, pb: 2.5 }}>
-            <Body2
-              sx={{
-                color: (theme) => theme.palette.primary.main,
-                borderBottom: (theme) =>
-                  `1px solid ${theme.palette.primary.main}`,
-                fontWeight: 600,
-              }}
-            >
-              See All Membership Details
-            </Body2>
-          </ButtonBase>
-        </Link>
+        {/* <Link to={ROUTES.CUSTOMER_DETAILS_ALL_MEMBERSHIP.main.href}> */}
+        <ButtonBase
+          sx={{ justifyContent: 'start', pt: 3, pb: 2.5 }}
+          onClick={() => setOpenAddmembershipDrawer(true)}
+        >
+          <Body2
+            sx={{
+              color: (theme) => theme.palette.primary.main,
+              borderBottom: (theme) =>
+                `1px solid ${theme.palette.primary.main}`,
+              fontWeight: 600,
+            }}
+          >
+            See Membership Details
+          </Body2>
+        </ButtonBase>
+        {/* </Link> */}
       </Box>
 
       <AddMembershipDrawer
         open={openAddmembershipDrawer}
         onClose={() => setOpenAddmembershipDrawer(false)}
       />
+      {/* <MemberShipDetailDrawer/> */}
     </>
   );
 };
