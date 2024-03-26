@@ -7,6 +7,7 @@ export const Loading = () => {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
+        pt: 5,
       }}
     >
       <CircularProgress />

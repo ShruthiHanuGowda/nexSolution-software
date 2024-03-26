@@ -1,5 +1,8 @@
 import { FunctionComponent, useState } from 'react';
-import { styled } from '@mui/material';
+import { useParams } from 'react-router-dom';
+import { Menu, MenuItem, styled } from '@mui/material';
+import { useGetMembershipDetails } from 'apis/Customer/customerApi';
+import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import {
   Badge,
@@ -12,7 +15,8 @@ import {
   Tab,
   Tabs,
 } from '@flyksoft/design';
-import { CloseSvg } from '@flyksoft/icons/svg';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { CloseSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 
 import DetailTab from './DetailTab';
 import HistoryTab from './HistoryTab';
@@ -26,7 +30,13 @@ export const AddMembershipDrawer: FunctionComponent<
   AddMembershipDrawerProps
 > = (props) => {
   const [value, setValue] = useState(0);
+  const { id } = useParams();
 
+  const { data: membershipDetails } = useGetMembershipDetails(
+    id,
+    props?.membershipId,
+    BRANCH_ID
+  );
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -71,11 +81,68 @@ export const AddMembershipDrawer: FunctionComponent<
         <ButtonBase onClick={props.onClose}>
           <CloseSvg />
         </ButtonBase>
-        <Subtitle2>Membership Details</Subtitle2>
+        <Subtitle2 sx={{ mr: 'auto' }}>Membership Details</Subtitle2>
+        <ButtonBase sx={{ mr: 2 }} onClick={(event) => event.stopPropagation()}>
+          <PopupState variant='popover' popupId='demo-popup-menu'>
+            {(popupState) => (
+              <>
+                <ButtonBase
+                  {...bindTrigger(popupState)}
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 0.5,
+                  }}
+                >
+                  <MoreDotsSvg color='primary' />
+                </ButtonBase>
+                <Menu
+                  anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right',
+                  }}
+                  transformOrigin={{
+                    vertical: 'top',
+                    horizontal: 'left',
+                  }}
+                  anchorReference='anchorPosition'
+                  anchorPosition={{ top: 0, left: 0 }} // You may need to adjust these values
+                  MenuListProps={{
+                    style: {
+                      left: 'auto',
+                      right: 0,
+                    },
+                  }}
+                  PopoverClasses={{
+                    paper: 'left-menu-paper',
+                  }}
+                  slotProps={{
+                    paper: {
+                      sx: {
+                        border: (theme) =>
+                          `1px solid ${theme.palette.grey[400]}`,
+                        boxShadow: (theme) => theme.shadows[14],
+                        borderRadius: (theme) => theme.spacing(1.2),
+                      },
+                    },
+                  }}
+                  {...bindMenu(popupState)}
+                >
+                  <MenuItem
+                    sx={{ gap: 1, py: 1 }}
+                    onClick={() => props?.onCancelClick()}
+                  >
+                    <Subtitle3 fontSize={14}>Cancel Membership</Subtitle3>
+                  </MenuItem>
+                </Menu>
+              </>
+            )}
+          </PopupState>
+        </ButtonBase>
       </Box>
       <Divider />
       <Box sx={{ display: 'grid', gap: 2, pt: { lg: 2, xs: 4 } }}>
-        {/* <Subtitle2>Membership Details</Subtitle2> */}
+        <Subtitle2>{membershipDetails?.membership}</Subtitle2>
         <Box
           sx={{
             display: 'flex',
@@ -94,7 +161,7 @@ export const AddMembershipDrawer: FunctionComponent<
                 borderRadius: '50%',
               },
             }}
-            color='success'
+            color={membershipDetails?.status === 'active' ? 'success' : 'error'}
             overlap='circular'
             badgeContent=' '
             variant='dot'
@@ -106,7 +173,7 @@ export const AddMembershipDrawer: FunctionComponent<
               fontSize: { lg: 12, xs: 10 },
             }}
           >
-            Active
+            {membershipDetails?.status}
           </Subtitle3>
           <Subtitle3
             sx={{
@@ -122,7 +189,7 @@ export const AddMembershipDrawer: FunctionComponent<
               color: (theme) => theme.palette.text.secondary,
             }}
           >
-            Next Billing on: May 10
+            Next Billing on: {membershipDetails?.expires}
           </Subtitle3>
         </Box>
       </Box>
@@ -149,10 +216,10 @@ export const AddMembershipDrawer: FunctionComponent<
         </Box>
         <Box>
           <CustomTabPanel value={value} index={0}>
-            <DetailTab />
+            <DetailTab membershipDetails={membershipDetails} />
           </CustomTabPanel>
           <CustomTabPanel value={value} index={1}>
-            <HistoryTab />
+            <HistoryTab membershipId={props?.membershipId} />
           </CustomTabPanel>
         </Box>
       </Box>

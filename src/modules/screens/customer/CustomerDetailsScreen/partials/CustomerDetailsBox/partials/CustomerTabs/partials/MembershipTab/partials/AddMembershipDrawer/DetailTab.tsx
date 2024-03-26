@@ -2,7 +2,7 @@ import { Avatar, Grid, Typography } from '@mui/material';
 
 import { Body1, Box, Subtitle2, Subtitle3 } from '@flyksoft/design';
 
-const DetailTab = () => {
+const DetailTab = ({ membershipDetails }) => {
   return (
     <Box sx={{ pt: 3 }}>
       <Box sx={{ display: 'flex', gap: 2, pb: 5 }}>
@@ -28,7 +28,8 @@ const DetailTab = () => {
               fontSize: { lg: 16, xs: 10 },
             }}
           >
-            User
+            {membershipDetails?.customer?.firstName}{' '}
+            {membershipDetails?.customer?.lastName}
           </Subtitle2>
           <Subtitle3
             sx={{
@@ -37,7 +38,7 @@ const DetailTab = () => {
               fontSize: { lg: 12, xs: 10 },
             }}
           >
-            Customer since November 2023
+            Customer since {membershipDetails?.customer?.customerSince}
           </Subtitle3>
         </Box>
       </Box>
@@ -52,7 +53,7 @@ const DetailTab = () => {
           >
             Start Date
           </Subtitle3>
-          <Typography>December 23, 2023</Typography>
+          <Typography>{membershipDetails?.createdAt}</Typography>
         </Grid>
         <Grid item xs={4}>
           <Subtitle3
@@ -64,7 +65,7 @@ const DetailTab = () => {
           >
             Price
           </Subtitle3>
-          <Typography>AED 40.00</Typography>
+          <Typography>{membershipDetails?.price}</Typography>
         </Grid>
         <Grid item xs={4}>
           <Subtitle3
@@ -76,7 +77,7 @@ const DetailTab = () => {
           >
             Expire Date
           </Subtitle3>
-          <Typography>Never</Typography>
+          <Typography>{membershipDetails?.expires}</Typography>
         </Grid>
         <Grid item xs={4}>
           <Subtitle3
@@ -88,7 +89,7 @@ const DetailTab = () => {
           >
             Product Discount
           </Subtitle3>
-          <Typography>0%</Typography>
+          <Typography>{membershipDetails?.productDiscount}</Typography>
         </Grid>
         <Grid item xs={4}>
           <Subtitle3
@@ -100,7 +101,7 @@ const DetailTab = () => {
           >
             Service Discount
           </Subtitle3>
-          <Typography>1%</Typography>
+          <Typography>{membershipDetails?.serviceDiscount}</Typography>
         </Grid>
       </Grid>
       <Box
