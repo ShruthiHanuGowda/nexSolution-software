@@ -467,6 +467,7 @@ export const useGetCustomerBalance = (branchId: string, customerId: string) => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('customerSummary');
+        queryClient.refetchQueries('balanceHistory');
       },
     }
   );
@@ -691,6 +692,54 @@ export const useGetMembershipHistory = (
     },
     {
       enabled: !!customerId && !!membershipId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const cancelMembership = async (
+  branchId: string,
+  customerId: string,
+  { date, membershipId }: { date: any; membershipId: string },
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/customer/${customerId}/membership/${membershipId}/cancel`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        branchId: branchId,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(date),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useCancelMembership = (branchId: string, customerId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  return useMutation(
+    ({ date, membershipId }: { date: any; membershipId: string }) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return cancelMembership(
+        branchId,
+        customerId,
+        { date, membershipId },
+        loginResponse.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        // queryClient.refetchQueries('membershipDetails');
+        queryClient.refetchQueries('memberships');
+      },
     }
   );
 };

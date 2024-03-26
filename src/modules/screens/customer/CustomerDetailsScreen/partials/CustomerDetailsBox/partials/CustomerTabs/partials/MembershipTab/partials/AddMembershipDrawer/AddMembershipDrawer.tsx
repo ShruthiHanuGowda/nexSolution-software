@@ -2,7 +2,6 @@ import { FunctionComponent, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Menu, MenuItem, styled } from '@mui/material';
 import { useGetMembershipDetails } from 'apis/Customer/customerApi';
-import { useSetAtom } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import {
@@ -19,8 +18,6 @@ import {
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 
-import { cancelModalAtom } from '../..';
-
 import DetailTab from './DetailTab';
 import HistoryTab from './HistoryTab';
 import { AddMembershipDrawerProps } from '.';
@@ -34,7 +31,6 @@ export const AddMembershipDrawer: FunctionComponent<
 > = (props) => {
   const [value, setValue] = useState(0);
   const { id } = useParams();
-  const setCancelModal = useSetAtom(cancelModalAtom);
 
   const { data: membershipDetails } = useGetMembershipDetails(
     id,
@@ -134,7 +130,7 @@ export const AddMembershipDrawer: FunctionComponent<
                 >
                   <MenuItem
                     sx={{ gap: 1, py: 1 }}
-                    onClick={() => setCancelModal(true)}
+                    onClick={() => props?.onCancelClick()}
                   >
                     <Subtitle3 fontSize={14}>Cancel Membership</Subtitle3>
                   </MenuItem>

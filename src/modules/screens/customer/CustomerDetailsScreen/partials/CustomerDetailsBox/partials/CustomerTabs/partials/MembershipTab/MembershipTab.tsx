@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useGetMemberships } from 'apis/Customer/customerApi';
-import { atom, useAtom } from 'jotai';
+import { atom } from 'jotai';
 
 import {
   Badge,
@@ -22,7 +22,7 @@ export const MembershipTab = () => {
   const [openAddmembershipDrawer, setOpenAddmembershipDrawer] =
     useState<boolean>(false);
   const [currentMembership, setCurrentMemberships] = useState('');
-  const [cancelModal, setCancelModal] = useAtom(cancelModalAtom);
+  const [cancelModal, setCancelModal] = useState(false);
   const { id } = useParams();
   const { data: memberships, isLoading } = useGetMemberships(id, BRANCH_ID);
 
@@ -186,6 +186,7 @@ export const MembershipTab = () => {
         open={openAddmembershipDrawer}
         onClose={() => setOpenAddmembershipDrawer(false)}
         membershipId={currentMembership}
+        onCancelClick={() => setCancelModal(true)}
       />
       <CancelModal
         open={cancelModal}
@@ -193,6 +194,8 @@ export const MembershipTab = () => {
         onSubmit={() => {
           setCancelModal(false);
         }}
+        currentMembership={currentMembership}
+        customerId={id}
       />
     </>
   );

@@ -17,26 +17,49 @@ import {
 } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { DatePicker } from '@mui/x-date-pickers';
+import { useCancelMembership } from 'apis/Customer/customerApi';
+import dayjs from 'dayjs';
 
 import { Body2, Subtitle3 } from '@flyksoft/design/components';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
-interface AlertModalCenterProps {
+interface CancelModalProps {
   open: boolean;
   onClose: () => void;
   onSubmit?: () => void;
+  currentMembership: string;
+  customerId: string;
 }
 
-const AlertModalCenter = ({ open, onClose }: AlertModalCenterProps) => {
+const CancelModal = ({
+  open,
+  onClose,
+  onSubmit,
+  currentMembership,
+  customerId,
+}: CancelModalProps) => {
   const theme = useTheme();
 
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const [value, setValue] = useState();
-
+  const [value, setValue] = useState('Immediately');
+  const today = new Date();
+  const parseDate = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+  const [date, setDate] = useState(parseDate);
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setValue((event.target as HTMLInputElement).value);
+
+    if (
+      (event.target as HTMLInputElement).value === 'Immediately' ||
+      (event.target as HTMLInputElement).value === 'End of current period'
+    ) {
+      setDate(parseDate);
+    } else {
+      setDate(dayjs(date).format('YYYY-MM-DD'));
+    }
   };
 
+  const cancelMembership = useCancelMembership(BRANCH_ID, customerId);
   return (
     <Dialog
       fullScreen={fullScreen}
@@ -124,7 +147,9 @@ const AlertModalCenter = ({ open, onClose }: AlertModalCenterProps) => {
             </Body2>
             <StyledDatePicker
               // value={timeLine?.date}
-              onChange={(date) => {}}
+              onChange={(date) => {
+                setDate(date);
+              }}
               renderInput={(params) => <TextField {...params} />}
             />
           </Grid>
@@ -143,7 +168,15 @@ const AlertModalCenter = ({ open, onClose }: AlertModalCenterProps) => {
           Cancel
         </Button>
         <Button
-          onClick={() => onSubmit()}
+          onClick={() => {
+            onSubmit();
+            cancelMembership.mutate({
+              date: { date: date },
+              membershipId: currentMembership,
+            });
+            setDate(parseDate);
+            setValue('Immediately');
+          }}
           autoFocus
           variant='contained'
           color='primary'
@@ -155,7 +188,7 @@ const AlertModalCenter = ({ open, onClose }: AlertModalCenterProps) => {
   );
 };
 
-export default AlertModalCenter;
+export default CancelModal;
 
 const StyledDatePicker = styled(DatePicker)({
   width: '288px',
