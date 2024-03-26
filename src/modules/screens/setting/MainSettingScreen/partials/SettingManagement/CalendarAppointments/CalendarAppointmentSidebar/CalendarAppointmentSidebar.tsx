@@ -16,7 +16,7 @@ export const CalendarAppointmentSidebar = () => {
     { title: 'Cancelations', url: ROUTES.SETTING_CALENDAR_APPOINTMENT_CANCELLATIONS.main.href },
     {
       title: 'Quick Tools',
-      url: ROUTES.SETTING_LOGO_AND_BRANDING.main.href,
+      url: ROUTES.SETTING_CALENDAR_APPOINTMENT_QUICK_TOOLS.main.href,
     },
   ];
 

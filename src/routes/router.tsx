@@ -113,6 +113,7 @@ import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/par
 import { DisplayPreferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/DisplayPreferences/DisplayPreferences';
 import { SchedulingOptions } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/SchedulingOptions/SchedulingOptions';
 import { Cancellations } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/Cancellations/Cancellations';
+import { QuickTools } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/QuickTools/QuickTools';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1066,6 +1067,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_CALENDAR_APPOINTMENT_QUICK_TOOLS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/calendar_appointment/quick_tools',
+      href: accessRoutes('/setting/calendar_appointment/quick_tools'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1696,6 +1706,10 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.SETTING_CALENDAR_APPOINTMENT_CANCELLATIONS.main.path),
               element: <Cancellations />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_CALENDAR_APPOINTMENT_QUICK_TOOLS.main.path),
+              element: <QuickTools />,
             },
           ],
         },
