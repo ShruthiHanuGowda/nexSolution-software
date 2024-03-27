@@ -743,3 +743,46 @@ export const useCancelMembership = (branchId: string, customerId: string) => {
     }
   );
 };
+
+const fetchCustomerPackages = async (
+  customerId: string,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/customer/${customerId}/packages`, {
+    headers: {
+      token: token,
+      branchId: branchId,
+      customerId: customerId,
+      page: 1,
+      itemCount: 100,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetCustomerPackages = (
+  customerId: string,
+  branchId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['customerPackages', customerId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchCustomerPackages(
+        customerId,
+        branchId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!customerId && !!loginResponse?.accessToken,
+    }
+  );
+};
