@@ -114,6 +114,8 @@ import { DisplayPreferences } from '@flyksoft/modules/screens/setting/MainSettin
 import { SchedulingOptions } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/SchedulingOptions/SchedulingOptions';
 import { Cancellations } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/Cancellations/Cancellations';
 import { QuickTools } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/QuickTools/QuickTools';
+import { SetupIntegration } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/SetupIntegration/SetupIntegration';
+import { Preferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/Preferences/Preferences';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1076,6 +1078,24 @@ export const ROUTES = {
     },
   },
 
+  SETTING_ONLINE_BOOKING_SETUPINTEGRATION: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/online_booking/setup_integration',
+      href: accessRoutes('/setting/online_booking/setup_integration'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_ONLINE_BOOKING_PREFERENCES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/online_booking/preferences',
+      href: accessRoutes('/setting/online_booking/preferences'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1710,6 +1730,14 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.SETTING_CALENDAR_APPOINTMENT_QUICK_TOOLS.main.path),
               element: <QuickTools />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_ONLINE_BOOKING_SETUPINTEGRATION.main.path),
+              element: <SetupIntegration />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_ONLINE_BOOKING_PREFERENCES.main.path),
+              element: <Preferences />,
             },
           ],
         },

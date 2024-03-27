@@ -75,6 +75,9 @@ export const SettingHome = () => {
       icon: <GlobeSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
       title: 'Online Booking',
       sub: 'Online booking preferences, website integration, and more',
+      onClick: () => {
+        navigate(ROUTES.SETTING_ONLINE_BOOKING_SETUPINTEGRATION.main.href);
+      },
     },
     {
       icon: <WalletSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
