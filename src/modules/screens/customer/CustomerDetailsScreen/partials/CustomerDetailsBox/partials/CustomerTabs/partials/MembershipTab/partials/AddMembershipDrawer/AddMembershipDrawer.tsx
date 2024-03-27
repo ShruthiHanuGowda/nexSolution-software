@@ -32,7 +32,7 @@ export const AddMembershipDrawer: FunctionComponent<
   const [value, setValue] = useState(0);
   const { id } = useParams();
 
-  const { data: membershipDetails } = useGetMembershipDetails(
+  const { data: membershipDetails, isLoading } = useGetMembershipDetails(
     id,
     props?.membershipId,
     BRANCH_ID
@@ -216,7 +216,10 @@ export const AddMembershipDrawer: FunctionComponent<
         </Box>
         <Box>
           <CustomTabPanel value={value} index={0}>
-            <DetailTab membershipDetails={membershipDetails} />
+            <DetailTab
+              membershipDetails={membershipDetails}
+              loading={isLoading}
+            />
           </CustomTabPanel>
           <CustomTabPanel value={value} index={1}>
             <HistoryTab membershipId={props?.membershipId} />
@@ -225,6 +228,7 @@ export const AddMembershipDrawer: FunctionComponent<
       </Box>
     </Box>
   );
+
   return (
     <>
       <Box>

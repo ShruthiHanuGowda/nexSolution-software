@@ -14,6 +14,7 @@ import { DatePicker } from '@mui/x-date-pickers';
 import { useAddTimeLine } from 'apis/Customer/customerApi';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
 import dayjs from 'dayjs';
+import { atom } from 'jotai';
 
 import {
   Body2,
@@ -31,14 +32,14 @@ import {
   TimeLine,
 } from '@flyksoft/modules/screens/customer/types';
 
+export const timelineAtom = atom();
 export const TimeLineEntryForm = () => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const [files, setFiles] = useState([]);
-  const [date, setDate] = useState('');
-  const [type, setType] = useState('');
   const [timeLine, setTimeLine] = useState<TimeLine>(initialTimeLine);
   const [employeeQuery, setEmployeeQuery] = useState('');
+  // const currentTimeline = useAtomValue(timelineAtom);
   const { data: searchEmployee } = useGetEmployeesSearch(
     employeeQuery,
     BRANCH_ID
@@ -46,7 +47,19 @@ export const TimeLineEntryForm = () => {
   const { id } = useParams();
   const addTimeLine = useAddTimeLine(BRANCH_ID, id);
 
-  console.log('timeLine', timeLine);
+  // useEffect(() => {
+  //   if (currentTimeline?.id) {
+  //     setTimeLine({
+  //       ...timeLine,
+  //       note: currentTimeline?.note,
+  //       // date: currentTimeline?.date,
+  //       duration: 0,
+  //       category: currentTimeline?.category,
+  //       employee: currentTimeline?.employee,
+  //     });
+  //   }
+  // }, [currentTimeline]);
+
   function handleAddressChange(event: React.ChangeEvent<HTMLInputElement>) {
     // setType((event.target as HTMLInputElement).value);
     setTimeLine({
@@ -167,7 +180,6 @@ export const TimeLineEntryForm = () => {
             <StyledDatePicker
               value={timeLine?.date}
               onChange={(date) => {
-                console.log('data', date);
                 setTimeLine({
                   ...timeLine,
                   date: dayjs(date).format('YYYY-MM-DD'),
@@ -176,7 +188,7 @@ export const TimeLineEntryForm = () => {
               renderInput={(params) => <TextField {...params} />}
             />
           </Grid>
-          <Grid item lg={3.5} mr={2}>
+          {/* <Grid item lg={3.5} mr={2}>
             <Body2
               sx={{
                 color: (theme: any) => theme.palette.text.primary,
@@ -198,7 +210,7 @@ export const TimeLineEntryForm = () => {
                 });
               }}
             />
-          </Grid>
+          </Grid> */}
           <Grid item lg={3.5} mr={2}>
             <Body2
               sx={{
@@ -207,7 +219,7 @@ export const TimeLineEntryForm = () => {
               }}
               mb={1}
             >
-              Employee
+              Note by
             </Body2>
             <Autocomplete
               disablePortal
@@ -247,7 +259,7 @@ export const TimeLineEntryForm = () => {
                     setEmployeeQuery(e.target.value);
                     // setHadAppointmentWith(e.target.value);
                   }}
-                  placeholder='Search employee...'
+                  placeholder='Note by ...'
                   sx={{
                     '& .MuiAutocomplete-endAdornment': {
                       display: 'none',

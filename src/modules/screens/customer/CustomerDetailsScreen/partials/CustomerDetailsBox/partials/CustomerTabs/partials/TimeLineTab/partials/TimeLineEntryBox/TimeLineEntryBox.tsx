@@ -1,40 +1,16 @@
 import { useState } from 'react';
+
 import { Body2, Box } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
-import { TimeLineTable } from './partials/TimeLineTable/TimeLineTable';
+
 import { TimeLineDrawer } from './partials/TimeLineDrawer/TimeLineDrawer';
-export const TimeLineEntryBox = () => {
+import { TimeLineTable } from './partials';
+
+export const TimeLineEntryBox = ({ timeLine }) => {
   const [openNewNoteDrawer, setOpenNewNoteDrawer] = useState(false);
 
   return (
     <>
-      <Grid item mt={5}>
-        <Body2 fontSize={16} fontWeight={500} sx={{ textAlign: 'center' }}>
-          Filter by:
-        </Body2>
-      </Grid>
-      <Grid container justifyContent='center' mt={3}>
-        <Grid item mr={1} pr={1} sx={{ borderRight: '1px solid #C0C0C0' }}>
-          <Body2 fontSize={16} fontWeight={500}>
-            All
-          </Body2>
-        </Grid>
-        <Grid item mr={1} pr={1} sx={{ borderRight: '1px solid #C0C0C0' }}>
-          <Body2 fontSize={16} fontWeight={500}>
-            Appointment
-          </Body2>
-        </Grid>
-        <Grid item mr={1} pr={1} sx={{ borderRight: '1px solid #C0C0C0' }}>
-          <Body2 fontSize={16} fontWeight={500}>
-            Sales
-          </Body2>
-        </Grid>
-        <Grid item>
-          <Body2 fontSize={16} fontWeight={500}>
-            Notes
-          </Body2>
-        </Grid>
-      </Grid>
       <Box
         sx={{
           mt: { lg: 5, xs: 2 },
@@ -49,11 +25,12 @@ export const TimeLineEntryBox = () => {
       >
         <Grid item>
           <Body2 fontWeight={500} fontSize={14} sx={{ color: '#808080' }}>
-            14 November, 2023 . Note
+            {timeLine?.date} . Note
           </Body2>
         </Grid>
         <Grid item>
           <TimeLineTable
+            timeLine={timeLine}
             openDrawer={() => setOpenNewNoteDrawer(true)}
           />
         </Grid>

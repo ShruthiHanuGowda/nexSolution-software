@@ -11,58 +11,17 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
-const rows = [
-  {
-    id: '0',
-    idNumber: '1',
-    CheckoutDate: '16-11-2023',
-    Status: 'Close',
-    Employee: 'Jenny Cooper',
-    Service: 'Manicure',
-    InvoiceNo: '10-25',
-    Price: '250.00 AED',
-    TotalAmount: '250.00 AED',
-  },
-  {
-    id: '1',
-    idNumber: '2',
-    CheckoutDate: '16-11-2023',
-    Status: 'Close',
-    Employee: 'Jenny Cooper',
-    Service: 'Manicure',
-    InvoiceNo: '10-25',
-    Price: '250.00 AED',
-    TotalAmount: '250.00 AED',
-  },
-  {
-    id: '2',
-    idNumber: '3',
-    CheckoutDate: '16-11-2023',
-    Status: 'Close',
-    Employee: 'Jenny Cooper',
-    Service: 'Manicure',
-    InvoiceNo: '10-25',
-    Price: '250.00 AED',
-    TotalAmount: '250.00 AED',
-  },
-  {
-    id: '3',
-    idNumber: '4',
-    CheckoutDate: '16-11-2023',
-    Status: 'Close',
-    Employee: 'Jenny Cooper',
-    Service: 'Manicure',
-    InvoiceNo: '10-25',
-    Price: '250.00 AED',
-    TotalAmount: '250.00 AED',
-  },
-];
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+
 export const AppointmentTab = () => {
   const { id } = useParams();
-  const { data: customerAppointments } = useGetFilteredHistoryAppointment(
-    BRANCH_ID,
-    id
-  );
+  const { data: customerAppointments, isLoading } =
+    useGetFilteredHistoryAppointment(BRANCH_ID, id);
+
+  if (isLoading) {
+    return <Loading />;
+  }
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>

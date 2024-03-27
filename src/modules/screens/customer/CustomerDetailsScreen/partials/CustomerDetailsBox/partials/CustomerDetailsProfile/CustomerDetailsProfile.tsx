@@ -7,6 +7,7 @@ import { stringifyPhoneNumber } from 'helpers/phone';
 import { Avatar, Body1, Body2, Box, H5 } from '@flyksoft/design';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { EditSvg, RefreshSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import AddBalanceModal from './AddBalanceModal';
@@ -16,12 +17,19 @@ export const CustomerDetailsProfile = () => {
     string | number
   >(300);
   const { id } = useParams();
-  const { data: customerSummary } = useGetCustomerSummary(id!, BRANCH_ID);
+  const { data: customerSummary, isLoading } = useGetCustomerSummary(
+    id!,
+    BRANCH_ID
+  );
   const customerSinceDate = new Date(customerSummary?.customerSince);
   const lastVisitDate = new Date(customerSummary?.lastVisit);
   const customerSince = customerSinceDate.toLocaleString();
   const lastVisit = lastVisitDate.toLocaleString();
   const [showBalance, setShowBalance] = useState(false);
+
+  if (isLoading) {
+    return <Loading />;
+  }
 
   return (
     <>

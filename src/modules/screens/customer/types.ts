@@ -75,7 +75,7 @@ export interface TimeLine {
 
 export const initialTimeLine: TimeLine = {
   date: null,
-  duration: null,
+  duration: 0,
   category: null,
   employee: null,
   note: null,

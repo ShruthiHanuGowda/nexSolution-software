@@ -1,8 +1,25 @@
 import { Avatar, Grid, Typography } from '@mui/material';
 
-import { Body1, Box, Subtitle2, Subtitle3 } from '@flyksoft/design';
-
-const DetailTab = ({ membershipDetails }) => {
+import {
+  Body1,
+  Box,
+  Subtitle2,
+  Subtitle3,
+  TableContainer,
+  TableHead,
+} from '@flyksoft/design';
+import {
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableRow,
+} from '@flyksoft/design/components';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+const DetailTab = ({ membershipDetails, loading }) => {
+  if (loading) {
+    return <Loading />;
+  }
   return (
     <Box sx={{ pt: 3 }}>
       <Box sx={{ display: 'flex', gap: 2, pb: 5 }}>
@@ -104,52 +121,72 @@ const DetailTab = ({ membershipDetails }) => {
           <Typography>{membershipDetails?.serviceDiscount}</Typography>
         </Grid>
       </Grid>
-      <Box
+      <TableContainer
+        component={Paper}
         sx={{
           border: (theme) => `1px solid ${theme.palette.grey[400]}`,
-          mt: 4,
+          mt: 3,
         }}
       >
-        <Box
-          sx={{
-            px: 4,
-            pt: 2,
-            pb: 1.5,
-            display: 'flex',
-            justifyContent: 'space-between',
-            backgroundColor: (theme) => theme.palette.grey[300],
-            borderBottom: (theme) => `1px solid ${theme.palette.grey[400]}`,
-            borderRadius: `0 0 10px 10px`,
-          }}
-        >
-          <Subtitle3
+        <Table>
+          <TableHead
             sx={{
-              fontWeight: 600,
-              color: (theme) => theme.palette.text.secondary,
+              backgroundColor: 'lightgray',
+              height: '40px',
+              borderRadius: 5,
+              '.MuiTableCell-head ': {
+                py: '8px',
+              },
             }}
           >
-            CATEGORY SERVICE
-          </Subtitle3>
-          <Subtitle3
-            sx={{
-              fontWeight: 600,
-              color: (theme) => theme.palette.text.secondary,
-            }}
-          >
-            # REMAINING
-          </Subtitle3>
-        </Box>
-        <Box sx={{ px: 4, py: 3, display: 'grid', gap: 3 }}>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-            <Body1 sx={{ fontWeight: 600 }}>Skin Care </Body1>
-            <Body1 sx={{ fontWeight: 600 }}>3</Body1>
-          </Box>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-            <Body1 sx={{ fontWeight: 600 }}>Nails </Body1>
-            <Body1 sx={{ fontWeight: 600 }}>6</Body1>
-          </Box>
-        </Box>
-      </Box>
+            <TableRow>
+              <TableCell
+                sx={{
+                  borderBottom: 'none',
+                  color: (theme) => theme.palette.text.secondary,
+                }}
+              >
+                SERVICE GROUP
+              </TableCell>
+              {/* <TableCell
+                      sx={{
+                        borderBottom: 'none',
+                        color: (theme) => theme.palette.text.secondary,
+                      }}
+                    >
+                      PRICE
+                    </TableCell> */}
+              <TableCell
+                sx={{
+                  borderBottom: 'none',
+                  color: (theme) => theme.palette.text.secondary,
+                }}
+              >
+                QUANTITY
+              </TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {membershipDetails?.items?.map((service, index) => (
+              <TableRow key={index}>
+                <TableCell style={{ borderBottom: 'none' }}>
+                  {service?.name?.map((name, i) => (
+                    <Body1 sx={{ pr: 1, fontWeight: 600 }} key={i}>
+                      {name}
+                    </Body1>
+                  ))}
+                </TableCell>
+                {/* <TableCell style={{ borderBottom: 'none' }}>
+                        {service?.price}
+                      </TableCell> */}
+                <TableCell style={{ borderBottom: 'none' }}>
+                  {service?.quantity}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
     </Box>
   );
 };

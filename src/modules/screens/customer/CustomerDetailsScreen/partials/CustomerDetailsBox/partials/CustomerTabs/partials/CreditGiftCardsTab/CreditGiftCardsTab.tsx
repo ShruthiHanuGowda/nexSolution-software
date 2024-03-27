@@ -4,6 +4,7 @@ import { useGetCustomerCards } from 'apis/Customer/customerApi';
 
 import { Box, H5 } from '@flyksoft/design/components';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 import { CreditCardModal } from './partials/CreditCardModal/CreditCardModal';
 import { GiftCardBox } from './partials/GiftCardBox';
@@ -11,8 +12,11 @@ import { GiftCardBox } from './partials/GiftCardBox';
 export const CreditGiftCardsTab = () => {
   const [openCreditModal, setOpenCreditModal] = useState<boolean>(false);
   const { id } = useParams();
-  const { data: cards } = useGetCustomerCards(id, BRANCH_ID);
+  const { data: cards, isLoading } = useGetCustomerCards(id, BRANCH_ID);
 
+  if (isLoading) {
+    return <Loading />;
+  }
   return (
     <>
       <Box sx={{ pt: { lg: 5, xs: 2 } }}>

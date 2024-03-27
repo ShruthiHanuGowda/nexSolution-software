@@ -12,19 +12,20 @@ import { useGetMembershipHistory } from 'apis/Customer/customerApi';
 
 import { Body1 } from '@flyksoft/design/components';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 const HistoryTab = ({ membershipId }) => {
   const { id } = useParams();
-  const { data: membershipHistory } = useGetMembershipHistory(
+  const { data: membershipHistory, isLoading } = useGetMembershipHistory(
     id,
     membershipId,
     BRANCH_ID
   );
-  const data = [
-    { date: 'December 23, 2023', service: 'Skin Care', quantity: 3 },
-    { date: 'December 24, 2023', service: 'Nails', quantity: 6 },
-    { date: 'December 25, 2023', service: 'Hair Care', quantity: 2 },
-  ];
+
+  if (isLoading) {
+    return <Loading />;
+  }
+
   if (membershipHistory?.results?.length === 0) {
     return (
       <Body1

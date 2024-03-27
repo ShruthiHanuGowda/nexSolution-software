@@ -1,25 +1,46 @@
-import { useState } from 'react';
-import { Drawer } from '@flyksoft/design/components/importer';
-import { CloseSvg } from '@flyksoft/icons/svg/common/CloseSvg';
-import { Grid } from '@flyksoft/design/components/importer';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { Avatar, ButtonBase, Divider, Hidden, Modal } from '@mui/material';
-import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg/common';
-import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { useParams } from 'react-router-dom';
+import { ButtonBase } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import { useDeleteTimeLine, useGetTimeLine } from 'apis/Customer/customerApi';
+import { useAtomValue, useSetAtom } from 'jotai';
+import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+
+import { Body1, Body2, Box, Subtitle2, Subtitle3 } from '@flyksoft/design';
+import { Drawer, Grid } from '@flyksoft/design/components/importer';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg/common';
+import { CloseSvg } from '@flyksoft/icons/svg/common/CloseSvg';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common/MoreDotsSvg';
-import {
-  Body1,
-  Body2,
-  Box,
-  Caption,
-  Subtitle1,
-  Subtitle2,
-  Subtitle3,
-} from '@flyksoft/design';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+
+import { timelineAtom } from '../../..';
+import { currentTimeLineNoteAtom } from '..';
 export const TimeLineDrawer = (props: any) => {
+  const { id } = useParams();
+  const currentTimeLineNote = useAtomValue(currentTimeLineNoteAtom);
+  const setCurrentTimeline = useSetAtom(timelineAtom);
+
+  const { data: timeLine, isLoading } = useGetTimeLine(
+    id,
+    BRANCH_ID,
+    currentTimeLineNote
+  );
+  const deleteTimelineMutation = useDeleteTimeLine(BRANCH_ID, id);
+
+  const handleEdit = () => {
+    setCurrentTimeline({
+      id: timeLine?.id,
+      note: timeLine?.note,
+      date: timeLine?.date,
+      duration: 0,
+      category: timeLine?.category,
+      employee: timeLine?.employee?.id,
+    });
+    props.onClose();
+  };
+
   const list = () => (
     <Box sx={{ width: { lg: '500px', xs: '100%' } }} role='presentation'>
       <Box
@@ -41,11 +62,13 @@ export const TimeLineDrawer = (props: any) => {
             gap: 3,
           }}
         >
-          <Box sx={{display : "flex"}}>
+          <Box sx={{ display: 'flex' }}>
             <ButtonBase onClick={props.onClose}>
               <CloseSvg />
             </ButtonBase>
-            <Subtitle2 ml={2} fontSize={20}>View Note</Subtitle2>
+            <Subtitle2 ml={2} fontSize={20}>
+              View Note
+            </Subtitle2>
           </Box>
           <Box>
             <ButtonBase onClick={(event) => event.stopPropagation()}>
@@ -77,7 +100,11 @@ export const TimeLineDrawer = (props: any) => {
                     >
                       <MenuItem
                         sx={{ gap: 1, py: 1 }}
-                        onClick={() => navigate(ROUTES.PRODUCT_EDIT.main.href)}
+                        onClick={
+                          () => handleEdit()
+
+                          // navigate(ROUTES.PRODUCT_EDIT.main.href)
+                        }
                       >
                         <EditSvg />
                         <Subtitle3>Edit</Subtitle3>
@@ -85,7 +112,8 @@ export const TimeLineDrawer = (props: any) => {
                       <MenuItem
                         sx={{ gap: 1, py: 1 }}
                         onClick={() => {
-                          setDeleteModal(true);
+                          // setDeleteModal(true);
+                          deleteTimelineMutation.mutate(timeLine?.id);
                         }}
                       >
                         <DeleteSvg />
@@ -113,6 +141,7 @@ export const TimeLineDrawer = (props: any) => {
               placeholder='This is a lorem ipsum text.'
               multiline
               rows={4}
+              value={timeLine?.note}
             />
           </Grid>
           <Grid item mb={2} mt={2}>
@@ -125,7 +154,7 @@ export const TimeLineDrawer = (props: any) => {
               Created Date
             </Body1>
             <Body2 fontSize={13} fontWeight={500}>
-              2/10/2024
+              {timeLine?.date}
             </Body2>
           </Grid>
           <Grid item mb={2}>
@@ -138,7 +167,7 @@ export const TimeLineDrawer = (props: any) => {
               Employee
             </Body1>
             <Body2 fontSize={13} fontWeight={500}>
-              Saniya-V
+              {timeLine?.employee?.firstName} {timeLine?.employee?.lastName}
             </Body2>
           </Grid>
           <Grid item mb={2}>
@@ -151,7 +180,7 @@ export const TimeLineDrawer = (props: any) => {
               Duration(minutes)
             </Body1>
             <Body2 fontSize={13} fontWeight={500}>
-              50 min
+              {timeLine?.duration} min
             </Body2>
           </Grid>
           <Grid item mb={2}>
@@ -164,13 +193,18 @@ export const TimeLineDrawer = (props: any) => {
               Category
             </Body1>
             <Body2 fontSize={13} fontWeight={500}>
-              Allergy
+              {timeLine?.category}
             </Body2>
           </Grid>
         </Grid>
       </Box>
     </Box>
   );
+
+  if (isLoading) {
+    return <Loading />;
+  }
+
   return (
     <>
       <div>

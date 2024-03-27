@@ -17,7 +17,6 @@ export const ResourceRequirements = (props: any) => {
   );
   const [newOption, setNewOption] = useAtom(optionServiceAtom);
   const { data: resourcesGroups } = useGetResourcesGroups(BRANCH_ID);
-  console.log('newOption', newOption);
   return (
     <>
       {resourceReq ? (

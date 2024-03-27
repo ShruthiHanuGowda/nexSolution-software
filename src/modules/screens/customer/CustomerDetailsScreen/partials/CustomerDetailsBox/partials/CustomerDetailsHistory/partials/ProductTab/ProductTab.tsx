@@ -11,58 +11,19 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
-const rows = [
-  {
-    id: '0',
-    PurchaseDate: '16-11-2023',
-    BranchName: 'Beautiful Minds Salon',
-    Barcode: '32876592',
-    Product: 'Shampoo',
-    InvoiceNo: '10-25',
-    Qty: '1',
-    Price: '250.00 AED',
-    TotalAmount: '250.00 AED',
-  },
-  {
-    id: '1',
-    PurchaseDate: '16-11-2023',
-    BranchName: 'Beautiful Minds Salon',
-    Barcode: '32876592',
-    Product: 'Shampoo',
-    InvoiceNo: '10-25',
-    Qty: '1',
-    Price: '250.00 AED',
-    TotalAmount: '250.00 AED',
-  },
-  {
-    id: '2',
-    PurchaseDate: '16-11-2023',
-    BranchName: 'Beautiful Minds Salon',
-    Barcode: '32876592',
-    Product: 'Shampoo',
-    InvoiceNo: '10-25',
-    Qty: '1',
-    Price: '250.00 AED',
-    TotalAmount: '250.00 AED',
-  },
-  {
-    id: '3',
-    PurchaseDate: '16-11-2023',
-    BranchName: 'Beautiful Minds Salon',
-    Barcode: '32876592',
-    Product: 'Shampoo',
-    InvoiceNo: '10-25',
-    Qty: '1',
-    Price: '250.00 AED',
-    TotalAmount: '250.00 AED',
-  },
-];
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+
 export const ProductTab = () => {
   const { id } = useParams();
-  const { data: customerProducts } = useGetFilteredHistoryProduct(
+  const { data: customerProducts, isLoading } = useGetFilteredHistoryProduct(
     BRANCH_ID,
     id
   );
+
+  if (isLoading) {
+    return <Loading />;
+  }
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>

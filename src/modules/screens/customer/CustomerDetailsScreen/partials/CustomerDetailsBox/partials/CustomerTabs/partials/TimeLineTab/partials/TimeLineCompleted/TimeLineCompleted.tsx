@@ -1,6 +1,6 @@
 import { Body1, Body2, Box, Divider } from '@flyksoft/design/components';
 
-export const TimeLineCompleted = () => {
+export const TimeLineCompleted = ({ timeLine }) => {
   return (
     <Box
       sx={{
@@ -21,7 +21,7 @@ export const TimeLineCompleted = () => {
           fontSize: { lg: 14, xs: 10 },
         }}
       >
-        14 November, 2023 . Sale#2 (Completed)
+        {timeLine?.date} . Sale#2 (Completed)
       </Body2>
 
       <Box>

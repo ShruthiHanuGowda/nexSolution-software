@@ -1,6 +1,7 @@
+import { atom, useSetAtom } from 'jotai';
+
 import {
   Body2,
-  ButtonBase,
   Paper,
   Table,
   TableBody,
@@ -9,9 +10,13 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { ShowSvg } from '@flyksoft/icons/svg/common/ShowSvg';
 import { Box } from '@flyksoft/design/components/importer';
+import { ShowSvg } from '@flyksoft/icons/svg/common/ShowSvg';
+
+export const currentTimeLineNoteAtom = atom<string>('');
+
 export const TimeLineTable = (props) => {
+  const setCurrentTimeLineNote = useSetAtom(currentTimeLineNoteAtom);
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -60,8 +65,8 @@ export const TimeLineTable = (props) => {
             }}
             key={'1'}
           >
-            <TableCell scope='row'>This is a Lorem Ipsum text...</TableCell>
-            <TableCell>02/10/2024</TableCell>
+            <TableCell scope='row'>{props?.timeLine?.note}</TableCell>
+            <TableCell>{props?.timeLine?.date}</TableCell>
             <TableCell>
               <Box
                 display='flex'
@@ -86,7 +91,10 @@ export const TimeLineTable = (props) => {
                     color: (theme: any) => theme.palette.primary.main,
                     cursor: 'pointer',
                   }}
-                  onClick={() => props.openDrawer()}
+                  onClick={() => {
+                    props.openDrawer();
+                    setCurrentTimeLineNote(props?.timeLine?.id);
+                  }}
                 >
                   view
                 </Body2>
