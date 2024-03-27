@@ -116,6 +116,7 @@ import { Cancellations } from '@flyksoft/modules/screens/setting/MainSettingScre
 import { QuickTools } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/QuickTools/QuickTools';
 import { SetupIntegration } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/SetupIntegration/SetupIntegration';
 import { Preferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/Preferences/Preferences';
+import { EmployeeSection } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/EmployeeSection/EmployeeSection';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1096,6 +1097,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_ONLINE_BOOKING_EMPLOYEE_SECTION: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/online_booking/employee_section',
+      href: accessRoutes('/setting/online_booking/employee_section'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1738,6 +1748,10 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.SETTING_ONLINE_BOOKING_PREFERENCES.main.path),
               element: <Preferences />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_ONLINE_BOOKING_EMPLOYEE_SECTION.main.path),
+              element: <EmployeeSection />,
             },
           ],
         },

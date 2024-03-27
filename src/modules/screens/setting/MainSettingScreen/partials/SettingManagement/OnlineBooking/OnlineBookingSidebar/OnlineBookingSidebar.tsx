@@ -13,7 +13,7 @@ export const OnlineBookingSidebar = () => {
       url: ROUTES.SETTING_ONLINE_BOOKING_SETUPINTEGRATION.main.href,
     },
     { title: 'Preferences', url: ROUTES.SETTING_ONLINE_BOOKING_PREFERENCES.main.href },
-    { title: 'Employee Selection', url: ROUTES.SETTING_CALENDAR_APPOINTMENT_CANCELLATIONS.main.href },
+    { title: 'Employee Selection', url: ROUTES.SETTING_ONLINE_BOOKING_EMPLOYEE_SECTION.main.href },
   ];
 
   const isActive = (path) => {
