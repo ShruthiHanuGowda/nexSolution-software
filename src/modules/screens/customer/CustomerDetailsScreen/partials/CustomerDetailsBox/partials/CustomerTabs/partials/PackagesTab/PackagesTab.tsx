@@ -2,10 +2,12 @@ import { useParams } from 'react-router-dom';
 import { useGetCustomerPackages } from 'apis/Customer/customerApi';
 
 import {
+  Badge,
   Body1,
   Body2,
   Box,
   Paper,
+  Subtitle3,
   Table,
   TableBody,
   TableCell,
@@ -68,12 +70,43 @@ export const PackagesTab = () => {
               (Expire: {item?.expireDate})
             </Body2>
           </Body1>
-
+          <Box
+            sx={{
+              display: 'flex',
+              // pb: 4,
+              gap: 1,
+              alignItems: 'center',
+            }}
+          >
+            <Badge
+              sx={{
+                pl: 1,
+                mr: 0.5,
+                '& .MuiBadge-badge': {
+                  width: '10px',
+                  height: '10px',
+                  borderRadius: '50%',
+                },
+              }}
+              color={item?.type === 'package' ? 'primary' : 'secondary'}
+              overlap='circular'
+              badgeContent=' '
+              variant='dot'
+            ></Badge>
+            <Subtitle3
+              sx={{
+                fontWeight: 500,
+                color: '#101010',
+                fontSize: { lg: 14, xs: 10 },
+              }}
+            >
+              {item?.type}
+            </Subtitle3>
+          </Box>
           <TableContainer
             component={Paper}
             sx={{
               border: (theme) => `1px solid ${theme.palette.grey[400]}`,
-              mt: 3,
             }}
           >
             <Table>
@@ -110,6 +143,14 @@ export const PackagesTab = () => {
                       color: (theme) => theme.palette.text.secondary,
                     }}
                   >
+                    GROUP PRICE
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      borderBottom: 'none',
+                      color: (theme) => theme.palette.text.secondary,
+                    }}
+                  >
                     QUANTITY
                   </TableCell>
                 </TableRow>
@@ -125,7 +166,10 @@ export const PackagesTab = () => {
                       ))}
                     </TableCell>
                     <TableCell style={{ borderBottom: 'none' }}>
-                      {service?.price}
+                      {item?.currencyType} {service?.price}
+                    </TableCell>
+                    <TableCell style={{ borderBottom: 'none' }}>
+                      {item?.currencyType} {service?.groupPrice}
                     </TableCell>
                     <TableCell style={{ borderBottom: 'none' }}>
                       {service?.quantity}
