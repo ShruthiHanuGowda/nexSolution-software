@@ -1,5 +1,4 @@
-import { Body1, Body2, Box, ButtonBase } from '@flyksoft/design/components';
-import { EditSvg } from '@flyksoft/icons/svg';
+import { Body1, Body2, Box } from '@flyksoft/design/components';
 
 interface Card {
   cardNumber: string;
@@ -35,11 +34,12 @@ export const GiftCardBox = ({ card }: Card) => {
               fontSize: { lg: 16, xs: 12 },
             }}
           >
-            Gift Card #123
+            Gift Card
           </Body1>
-          <ButtonBase>
+          {/* TODO:add edit giftcard */}
+          {/* <ButtonBase>
             <EditSvg />
-          </ButtonBase>
+          </ButtonBase> */}
         </Box>
 
         <Box sx={{ display: 'flex', gap: { lg: 9, xs: 6.5 } }}>
