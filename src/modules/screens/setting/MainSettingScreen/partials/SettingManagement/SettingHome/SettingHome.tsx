@@ -83,6 +83,9 @@ export const SettingHome = () => {
       icon: <WalletSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
       title: 'Cash Drawer',
       sub: 'Cash Drawer',
+      onClick: () => {
+        navigate(ROUTES.SETTING_CASH_DRAWER_HOME.main.href);
+      },
     },
     {
       icon: <MoneySvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,

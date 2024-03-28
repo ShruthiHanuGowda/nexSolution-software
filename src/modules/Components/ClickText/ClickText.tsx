@@ -10,7 +10,7 @@ interface ClickTextPropsType {
 
 export const ClickText: React.FC<ClickTextPropsType> = (props) => {
   return (
-    <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
+    <Box display='flex' sx={{ mt: 1, alignItems: 'center' }} flexDirection='row'>
       {props.ClickIcon}
       <Body2
         alignItems='center'

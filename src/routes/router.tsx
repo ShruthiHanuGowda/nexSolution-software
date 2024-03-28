@@ -117,6 +117,8 @@ import { QuickTools } from '@flyksoft/modules/screens/setting/MainSettingScreen/
 import { SetupIntegration } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/SetupIntegration/SetupIntegration';
 import { Preferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/Preferences/Preferences';
 import { EmployeeSection } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/EmployeeSection/EmployeeSection';
+import { CashDrawerHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerHome/CashDrawerHome';
+import { CashDrawerTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerTable/CashDrawerTable';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1106,6 +1108,24 @@ export const ROUTES = {
     },
   },
 
+  SETTING_CASH_DRAWER_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/cash_drawer/home',
+      href: accessRoutes('/setting/cash_drawer/home'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_CASH_DRAWER_TABLE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/cash_drawer/table',
+      href: accessRoutes('/setting/cash_drawer/table'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1752,6 +1772,14 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.SETTING_ONLINE_BOOKING_EMPLOYEE_SECTION.main.path),
               element: <EmployeeSection />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_CASH_DRAWER_HOME.main.path),
+              element: <CashDrawerHome />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_CASH_DRAWER_TABLE.main.path),
+              element: <CashDrawerTable />,
             },
           ],
         },
