@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Paper,
@@ -8,8 +9,11 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { CurrentCashDrawer } from '../CurrentCashDrawer/CurrentCashDrawer';
 
 export const TableSimple = (props) => {
+  const [openCashDrawer, setOpenCashDrawer] = useState<boolean>(false);
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -50,7 +54,7 @@ export const TableSimple = (props) => {
         >
           {props.rows.map((row, index) => (
             <TableRow
-              onClick={() => console.log('sdf')}
+              onClick={() => setOpenCashDrawer(true)}
               sx={{
                 cursor: 'pointer',
                 '& td': {
@@ -69,6 +73,7 @@ export const TableSimple = (props) => {
           ))}
         </TableBody>
       </Table>
+      <CurrentCashDrawer open={openCashDrawer} onClose={() => setOpenCashDrawer(false)} />
     </TableContainer>
   );
 };

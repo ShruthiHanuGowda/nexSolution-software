@@ -8,7 +8,7 @@ import { AddSvg } from '@flyksoft/icons/svg';
 import { NewCountDrawer } from './partials/NewCountDrawer/NewCountDrawer';
 import { NewPayIn } from './partials/NewPayIn/NewPayIn';
 import { NewPayOut } from './partials/NewPayOut/NewPayOut';
-import { CurrentCashDrawer } from './partials/CurrentCashDrawer/CurrentCashDrawer';
+
 const TABLE_HEADERS = [
   'Date',
   'Expected',
@@ -42,7 +42,7 @@ export const CashDrawerTable = () => {
     newCount: false,
     newPayIn: false,
     newPayOut: false,
-  })
+  });
   return (
     <>
       <Grid
@@ -138,7 +138,6 @@ export const CashDrawerTable = () => {
           <NewCountDrawer open={drawers.newCount} onClose={() => setDrawers(prevState => ({ ...prevState, newCount: !prevState.newCount }))} />
           <NewPayIn open={drawers.newPayIn} onClose={() => setDrawers(prevState => ({ ...prevState, newPayIn: !prevState.newPayIn }))} />
           <NewPayOut open={drawers.newPayOut} onClose={() => setDrawers(prevState => ({ ...prevState, newPayOut: !prevState.newPayOut }))} />
-          {/* <NewPayOut open={drawers.newPayOut} onClose={() => setDrawers(prevState => ({ ...prevState, newPayOut: !prevState.newPayOut }))} /> */}
           
         </Grid>
       </Grid>
