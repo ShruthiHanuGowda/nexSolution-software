@@ -10,7 +10,7 @@ import { Body1, Body2, Box, Subtitle2, Subtitle3 } from '@flyksoft/design';
 import { Drawer, Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
-import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg/common';
+import { DeleteSvg } from '@flyksoft/icons/svg/common';
 import { CloseSvg } from '@flyksoft/icons/svg/common/CloseSvg';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common/MoreDotsSvg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
@@ -98,7 +98,7 @@ export const TimeLineDrawer = (props: any) => {
                       }}
                       {...bindMenu(popupState)}
                     >
-                      <MenuItem
+                      {/* <MenuItem
                         sx={{ gap: 1, py: 1 }}
                         onClick={
                           () => handleEdit()
@@ -108,7 +108,7 @@ export const TimeLineDrawer = (props: any) => {
                       >
                         <EditSvg />
                         <Subtitle3>Edit</Subtitle3>
-                      </MenuItem>
+                      </MenuItem> */}
                       <MenuItem
                         sx={{ gap: 1, py: 1 }}
                         onClick={() => {
