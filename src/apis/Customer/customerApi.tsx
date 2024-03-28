@@ -861,7 +861,7 @@ export const useGetTimeLine = (
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['customerTimeLine', customerId],
+    ['customerTimeLine', customerId, timelineId],
 
     () => {
       if (!loginResponse?.accessToken) {

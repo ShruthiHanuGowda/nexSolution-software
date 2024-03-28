@@ -126,84 +126,84 @@ export const TimeLineDrawer = (props: any) => {
             </ButtonBase>
           </Box>
         </Box>
-        <Grid container direction='column' mt={4}>
-          <Grid item mb={2}>
-            <Body2
-              sx={{
-                color: '#808080',
-                fontWeight: 600,
-              }}
-              mb={1}
-            >
-              Note
-            </Body2>
-            <InputText
-              placeholder='This is a lorem ipsum text.'
-              multiline
-              rows={4}
-              value={timeLine?.note}
-            />
+        {isLoading ? (
+          <Loading />
+        ) : (
+          <Grid container direction='column' mt={4}>
+            <Grid item mb={2}>
+              <Body2
+                sx={{
+                  color: '#808080',
+                  fontWeight: 600,
+                }}
+                mb={1}
+              >
+                Note
+              </Body2>
+              <InputText
+                placeholder='This is a lorem ipsum text.'
+                multiline
+                rows={4}
+                value={timeLine?.note}
+              />
+            </Grid>
+            <Grid item mb={2} mt={2}>
+              <Body1
+                mb={1}
+                fontSize={13}
+                fontWeight={600}
+                sx={{ color: '#808080' }}
+              >
+                Created Date
+              </Body1>
+              <Body2 fontSize={13} fontWeight={500}>
+                {timeLine?.date}
+              </Body2>
+            </Grid>
+            <Grid item mb={2}>
+              <Body1
+                mb={1}
+                fontSize={13}
+                fontWeight={600}
+                sx={{ color: '#808080' }}
+              >
+                Employee
+              </Body1>
+              <Body2 fontSize={13} fontWeight={500}>
+                {timeLine?.employee?.firstName} {timeLine?.employee?.lastName}
+              </Body2>
+            </Grid>
+            <Grid item mb={2}>
+              <Body1
+                mb={1}
+                fontSize={13}
+                fontWeight={600}
+                sx={{ color: '#808080' }}
+              >
+                Duration(minutes)
+              </Body1>
+              <Body2 fontSize={13} fontWeight={500}>
+                {timeLine?.duration} min
+              </Body2>
+            </Grid>
+            <Grid item mb={2}>
+              <Body1
+                mb={1}
+                fontSize={13}
+                fontWeight={600}
+                sx={{ color: '#808080' }}
+              >
+                Category
+              </Body1>
+              <Body2 fontSize={13} fontWeight={500}>
+                {timeLine?.category}
+              </Body2>
+            </Grid>
           </Grid>
-          <Grid item mb={2} mt={2}>
-            <Body1
-              mb={1}
-              fontSize={13}
-              fontWeight={600}
-              sx={{ color: '#808080' }}
-            >
-              Created Date
-            </Body1>
-            <Body2 fontSize={13} fontWeight={500}>
-              {timeLine?.date}
-            </Body2>
-          </Grid>
-          <Grid item mb={2}>
-            <Body1
-              mb={1}
-              fontSize={13}
-              fontWeight={600}
-              sx={{ color: '#808080' }}
-            >
-              Employee
-            </Body1>
-            <Body2 fontSize={13} fontWeight={500}>
-              {timeLine?.employee?.firstName} {timeLine?.employee?.lastName}
-            </Body2>
-          </Grid>
-          <Grid item mb={2}>
-            <Body1
-              mb={1}
-              fontSize={13}
-              fontWeight={600}
-              sx={{ color: '#808080' }}
-            >
-              Duration(minutes)
-            </Body1>
-            <Body2 fontSize={13} fontWeight={500}>
-              {timeLine?.duration} min
-            </Body2>
-          </Grid>
-          <Grid item mb={2}>
-            <Body1
-              mb={1}
-              fontSize={13}
-              fontWeight={600}
-              sx={{ color: '#808080' }}
-            >
-              Category
-            </Body1>
-            <Body2 fontSize={13} fontWeight={500}>
-              {timeLine?.category}
-            </Body2>
-          </Grid>
-        </Grid>
+        )}
       </Box>
     </Box>
   );
-
-  if (isLoading) {
-    return <Loading />;
-  }
 
   return (
     <>
