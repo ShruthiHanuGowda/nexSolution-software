@@ -12,15 +12,40 @@ import { Subtitle2 } from '@flyksoft/design';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { AddSquare } from '@flyksoft/icons/svg';
 
-const InfoDrawer = [
-  { name: 'Expected', value: 'AED 00.00' },
-  { name: 'Actual', value: 'AED 00.00' },
-  { name: 'Difference', value: 'AED 00.00' },
-]
+interface ITier {
+  id: number;
+  billVal: string;
+  quanVal: string;
+}
 
 export const NewCountDrawer: FunctionComponent<any> = (
   props
 ) => {
+  const [tiers, setTiers] = useState<ITier[]>([{ id: 1, billVal: 'AED 1000', quanVal: 'AED 100' }]);
+  const handleBillChange = (id, value) => {
+    setTiers((prevState) => (
+      prevState.map((tier) => {
+        if (tier.id === id) {
+          return {
+            ...tier,
+            billVal: value
+          }
+        } else return tier
+      })
+    ))
+  }
+  const handlQuanChange = (id, value) => {
+    setTiers((prevState) => (
+      prevState.map((tier) => {
+        if (tier.id === id) {
+          return {
+            ...tier,
+            quanVal: value,
+          };
+        } else return tier;
+      })
+    ))
+  }
   return (
     <>
       <div>
@@ -55,46 +80,50 @@ export const NewCountDrawer: FunctionComponent<any> = (
               <Subtitle2>New Count</Subtitle2>
             </Box>
             <Grid>
-              <Grid container lg={12} direction={"row"}>
-                <Grid lg={7}>
-                  <Body2
-                    sx={{
-                      color: (theme: any) => theme.palette.text.primary,
-                      fontWeight: 500,
-                      fontSize: 13,
-                    }}
-                    mb={1}
-                  >
-                    Bill amount
-                  </Body2>
-                  <InputText
-                    value={'e.g.AED 1000.00'}
-                    onChange={(e) => console.log('hi')}
-                    size='small'
-                    placeholder='Enter gift card number'
-                  />
+              {tiers.map((tier: ITier) => (
+                <Grid container mt={2} lg={12} direction={"row"}>
+                  <Grid lg={7}>
+                    <Body2
+                      sx={{
+                        color: (theme: any) => theme.palette.text.primary,
+                        fontWeight: 500,
+                        fontSize: 13,
+                      }}
+                      mb={1}
+                    >
+                      Bill amount
+                    </Body2>
+                    <InputText
+                      value={tier.billVal}
+                      onChange={(e) => handleBillChange(tier.id, e.target.value)}
+                      size='small'
+                    />
+                  </Grid>
+                  <Grid lg={4} ml={1}>
+                    <Body2
+                      sx={{
+                        color: (theme: any) => theme.palette.text.primary,
+                        fontWeight: 500,
+                        fontSize: 13,
+                      }}
+                      mb={1}
+                    >
+                      Quantity
+                    </Body2>
+                    <InputText
+                      value={tier.quanVal}
+                      onChange={(e) => handlQuanChange(tier.id, e.target.value)}
+                      size='small'
+                    />
+                  </Grid>
                 </Grid>
-                <Grid lg={4} ml={1}>
-                  <Body2
-                    sx={{
-                      color: (theme: any) => theme.palette.text.primary,
-                      fontWeight: 500,
-                      fontSize: 13,
-                    }}
-                    mb={1}
-                  >
-                    Quantity
-                  </Body2>
-                  <InputText
-                    value={'e.g. 10'}
-                    onChange={(e) => console.log('by')}
-                    size='small'
-                    placeholder='AED 00.00'
-                  />
-                </Grid>
-              </Grid>
+              ))}
               <Grid item mt={2}>
-                <ClickText ClickIcon={<AddSquare style={{ width: 15, height: 15 }} />} onClick={() => console.log('hiby')} text="Add tier" />
+                <ClickText
+                  ClickIcon={<AddSquare style={{ width: 15, height: 15 }} />}
+                  onClick={() => setTiers((prevState) => [...prevState, { id: prevState.length + 1, billVal: '', quanVal: '' }])}
+                  text="Add tier"
+                />
               </Grid>
               <Grid item lg={12} mt={3} sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
                 <Body2 fontSize={16} fontWeight={500}>

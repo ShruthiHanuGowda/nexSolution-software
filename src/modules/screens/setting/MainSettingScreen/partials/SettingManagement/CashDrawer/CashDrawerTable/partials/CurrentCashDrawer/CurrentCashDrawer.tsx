@@ -10,7 +10,8 @@ import { Box, Grid } from '@flyksoft/design/components/importer';
 import { Subtitle2 } from '@flyksoft/design';
 import { DropMenue } from '@flyksoft/modules/Components';
 import { EditSvg, DeleteSvg } from '@flyksoft/icons/svg';
-import { TableSimple } from './partials/Table/Table';
+import { TableSimple } from './partials/Table/Table'; 
+
 const TABLE_HEADERS = [
   'Date',
   'Type',

@@ -137,8 +137,7 @@ export const CashDrawerTable = () => {
           <TableSimple headers={TABLE_HEADERS} rows={TABLE_ROWS} />
           <NewCountDrawer open={drawers.newCount} onClose={() => setDrawers(prevState => ({ ...prevState, newCount: !prevState.newCount }))} />
           <NewPayIn open={drawers.newPayIn} onClose={() => setDrawers(prevState => ({ ...prevState, newPayIn: !prevState.newPayIn }))} />
-          <NewPayOut open={drawers.newPayOut} onClose={() => setDrawers(prevState => ({ ...prevState, newPayOut: !prevState.newPayOut }))} />
-          
+          <NewPayOut open={drawers.newPayOut} onClose={() => setDrawers(prevState => ({ ...prevState, newPayOut: !prevState.newPayOut }))} />      
         </Grid>
       </Grid>
     </>

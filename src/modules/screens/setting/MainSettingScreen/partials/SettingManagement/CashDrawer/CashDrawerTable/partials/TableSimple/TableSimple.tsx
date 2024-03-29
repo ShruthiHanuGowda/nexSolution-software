@@ -10,6 +10,7 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { CurrentCashDrawer } from '../CurrentCashDrawer/CurrentCashDrawer';
+import { CountDetailDrawer } from '../CountDetailsDrawer/CountDetailsDrawer';
 
 export const TableSimple = (props) => {
   const [openCashDrawer, setOpenCashDrawer] = useState<boolean>(false);
@@ -73,7 +74,8 @@ export const TableSimple = (props) => {
           ))}
         </TableBody>
       </Table>
-      <CurrentCashDrawer open={openCashDrawer} onClose={() => setOpenCashDrawer(false)} />
+      {/* <CurrentCashDrawer open={openCashDrawer} onClose={() => setOpenCashDrawer(false)} /> */}
+      <CountDetailDrawer open={openCashDrawer} onClose={() => setOpenCashDrawer(false)} />
     </TableContainer>
   );
 };
