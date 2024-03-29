@@ -155,7 +155,7 @@ export const CountDetailDrawer: FunctionComponent<any> = (
                     Created by Admin
                   </Body2>
                   <Body2 fontSize={12} fontWeight={500}>
-                    on February 9, 2024, 10:30 AM
+                    on February 9, 2024, 10:30 AM
                   </Body2>
                 </Box>
               </Grid>

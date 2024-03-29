@@ -5,6 +5,8 @@ import { useNavigate } from 'react-router-dom';
 import { IconButton } from '@flyksoft/design/components/importer';
 import { FilterSvg } from '@flyksoft/icons/svg';
 import { Select, MenuItem, Box, Body2 } from '@flyksoft/design/components';
+import { TableSimple } from './partials/PayrollTable/PayrollTable';
+import { DownloadSvg } from '@flyksoft/icons/svg';
 
 export const PayrollHome = () => {
   const navigate = useNavigate();
@@ -13,7 +15,6 @@ export const PayrollHome = () => {
   return (
     <Grid
       container
-      p={3}
       sx={{
         backgroundColor: (theme: any) => theme.palette.grey[100],
         flexDirection: 'column',
@@ -25,7 +26,7 @@ export const PayrollHome = () => {
       pb={40}
       gap={4}
     >
-      <Grid container lg={12} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Grid p={3} container lg={12} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Grid container lg={8} direction="row">
           <Grid item lg={3.5}>
             <Body2
@@ -107,6 +108,12 @@ export const PayrollHome = () => {
           </Grid>
         </Grid>
         <Grid item lg={4} sx={{ textAlign: 'end' }}>
+          <IconButton sx={{
+            border: (theme: any) => `1px solid #5546A0`,
+            borderRadius: '15px',
+          }}>
+            <DownloadSvg />
+          </IconButton>
           <IconButton
             onClick={() => setOpenTableFilterDrawer(true)}
             sx={{
@@ -124,7 +131,7 @@ export const PayrollHome = () => {
           </IconButton>
         </Grid>
       </Grid>
-      <Grid item lg={2} >
+      <Grid px={3} item lg={2}>
         <Button
           sx={{
             borderRadius: (theme) => theme.spacing(1.5),
@@ -142,8 +149,8 @@ export const PayrollHome = () => {
           Generate report
         </Button>
       </Grid>
-      <Grid mt={10} item sx={{ display: 'flex', alignItems: 'center', justifyContent: "center", flexDirection: 'column' }}>
-        <Body2 fontSize={24} fontWeight={600}>
+      <Grid item sx={{ display: 'flex', alignItems: 'center', justifyContent: "center", flexDirection: 'column' }}>
+        {/* <Body2 fontSize={24} fontWeight={600}>
           Payroll
         </Body2>
         <Body2 mt={4} fontSize={16} fontWeight={600} sx={{
@@ -151,7 +158,8 @@ export const PayrollHome = () => {
         }}>
           Generate a report to see payroll totals, detailed breakdowns by
           day, and make pay adjustments.
-        </Body2>
+        </Body2> */}
+        <TableSimple />
       </Grid>
     </Grid>
   )
