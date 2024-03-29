@@ -34,7 +34,12 @@ const rows = [
 ];
 export const ProductListOverviewTable = () => {
   const navigate = useNavigate();
-  const { data: products } = useGetProducts(BRANCH_ID);
+  const { data: products, isLoading } = useGetProducts(BRANCH_ID);
+
+  if (isLoading) {
+    return <Loading />;
+  }
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
