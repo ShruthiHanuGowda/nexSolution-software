@@ -1,6 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { useMediaQuery, useTheme } from '@mui/material';
-import { Box, Hidden, IconButton, Pagination } from '@flyksoft/design';
+
+import { Box, Hidden } from '@flyksoft/design';
+
 import { ProductListOverviewTableMobile } from './partials/ProductListOverviewMobile/ProductListOverviewMobile';
 import { ProductListOverviewTable } from './partials/ProductListOverviewTable/ProductListOverviewTable';
 export const ProductListOverview = () => {
@@ -41,7 +43,7 @@ export const ProductListOverview = () => {
           ml={4}
           mb={4}
         >
-          <Pagination
+          {/* <Pagination
             sx={{
               '& .MuiPaginationItem-previousNext ': {
                 backgroundColor: '#FCFCFC !important',
@@ -51,7 +53,7 @@ export const ProductListOverview = () => {
             count={4}
             defaultPage={0}
             shape='rounded'
-          />
+          /> */}
         </Box>
       </Box>
     </>
