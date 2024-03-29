@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import { useGetProducts } from 'apis/Product/ProductApi';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import {
@@ -14,11 +15,13 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { MoreDotsSvg } from '@flyksoft/icons/svg';
-import { ROUTES } from '@flyksoft/routes/router';
-import { ImportSvg } from '@flyksoft/icons/svg/common/ImportSvg';
 import { ExportSvg } from '@flyksoft/icons/svg/common/ExportSvg';
+import { ImportSvg } from '@flyksoft/icons/svg/common/ImportSvg';
 import { RefreshSvg } from '@flyksoft/icons/svg/common/RefreshSvg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { ROUTES } from '@flyksoft/routes/router';
 
 const rows = [
   {
@@ -32,6 +35,11 @@ const rows = [
 ];
 export const ProductListOverviewTable = () => {
   const navigate = useNavigate();
+  const { data: products, isLoading } = useGetProducts(BRANCH_ID);
+
+  if (isLoading) {
+    return <Loading />;
+  }
 
   return (
     <TableContainer component={Paper}>
@@ -75,18 +83,18 @@ export const ProductListOverviewTable = () => {
             },
           }}
         >
-          {rows.map((row) => (
+          {products?.results?.map((row, i) => (
             <TableRow
               onClick={() => navigate(ROUTES.PRODUCT_DETAILS.main.href)}
               sx={{ cursor: 'pointer' }}
               key={row.id}
             >
-              <TableCell scope='row'>{row.ID}</TableCell>
-              <TableCell>{row.Category}&nbsp;</TableCell>
-              <TableCell>{row.Brand}&nbsp;</TableCell>
-              <TableCell>{row.Name}&nbsp;</TableCell>
-              <TableCell>{row.Price}&nbsp;</TableCell>
-              <TableCell>{row.QTY}&nbsp;</TableCell>
+              <TableCell scope='row'>{i + 1}</TableCell>
+              <TableCell>{row.category}&nbsp;</TableCell>
+              <TableCell>{row.brand}&nbsp;</TableCell>
+              <TableCell>{row.name}&nbsp;</TableCell>
+              <TableCell>{row.price}&nbsp;</TableCell>
+              <TableCell>{row.quantity}&nbsp;</TableCell>
               <TableCell onClick={(event) => event.stopPropagation()}>
                 <PopupState variant='popover' popupId='demo-popup-menu'>
                   {(popupState) => (

@@ -31,3 +31,31 @@ export const advancedSchema = yup.object().shape({
     .boolean()
     .oneOf([true], 'Please accept the terms of service'),
 });
+
+export const productSchema = yup.object().shape({
+  barcode: yup.string().required(),
+  name: yup.string().required(),
+  description: yup.string(),
+  brand: yup.string().required(),
+  category: yup.string().required(),
+  businessCost: yup.number().required(),
+  price: yup.number().required(),
+  quantity: yup.number().required(),
+  orderLevel: yup.number().required(),
+  branches: yup.array().of(yup.string()).required(),
+  // branches: yup.string().required(),
+  storage: yup.string().required(),
+  points: yup.number(),
+  vat: yup.string().required(),
+  vendor: yup.string().required(),
+  purchaseDate: yup.string().required(),
+  enableTrackInventory: yup.boolean().required(),
+  enableBackbar: yup.boolean().required(),
+  enableRetail: yup.boolean().required(),
+  enableSaleOnline: yup.boolean().required(),
+  enableCalculateCommission: yup.boolean().required(),
+  enableEmployeeToSale: yup.boolean().required(),
+  enableRevenueInReports: yup.boolean().required(),
+  enableAutomaticallyAdd: yup.boolean().required(),
+  images: yup.string(),
+});

@@ -1,19 +1,26 @@
-import { Grid } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
-import { Divider } from '@flyksoft/design/components/importer';
-import {
-  Body2,
-  Body1,
-  Select,
-  MenuItem,
-  Button,
-  Box,
-} from '@flyksoft/design/components';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTheme } from '@mui/system';
+import { useCreateBrand } from 'apis/Brand/BrandApi';
+
+import {
+  Body1,
+  Body2,
+  Box,
+  Button,
+  InputText,
+} from '@flyksoft/design/components';
+import { Divider, Grid } from '@flyksoft/design/components/importer';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 export const AddProductBrand = () => {
+  const [brand, setBrand] = useState('');
   const navigate = useNavigate();
   const theme = useTheme();
+  const createBrand = useCreateBrand(BRANCH_ID);
+  const handleCreate = () => {
+    createBrand.mutate(brand);
+  };
   return (
     <Grid
       container
@@ -46,17 +53,12 @@ export const AddProductBrand = () => {
         >
           Brand Name
         </Body2>
-        <Select
-          onChange={(value) => {
-            console.log('value');
-          }}
-          defaultValue='e.g Shampoo'
-          fullWidth
-        >
-          <MenuItem value={'val1'}>Shampoo</MenuItem>
-          <MenuItem value={'val2'}>Soap</MenuItem>
-          <MenuItem value={'val3'}>Cream</MenuItem>
-        </Select>
+        <InputText
+          size='small'
+          placeholder='e.g. Shampoo'
+          value={brand}
+          onChange={(e) => setBrand(e.target.value)}
+        />
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
         <Button variant='outlined' onClick={() => navigate(-1)}>
@@ -65,7 +67,7 @@ export const AddProductBrand = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
-          onClick={() => navigate(-1)}
+          onClick={handleCreate}
         >
           Create
         </Button>
