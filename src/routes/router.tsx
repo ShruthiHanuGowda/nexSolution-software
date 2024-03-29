@@ -119,6 +119,7 @@ import { Preferences } from '@flyksoft/modules/screens/setting/MainSettingScreen
 import { EmployeeSection } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/EmployeeSection/EmployeeSection';
 import { CashDrawerHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerHome/CashDrawerHome';
 import { CashDrawerTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerTable/CashDrawerTable';
+import { PayrollHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PayrollHome/PayrollHome';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1126,6 +1127,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_PAYROLL_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/payroll/home',
+      href: accessRoutes('/setting/payroll/home'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1780,6 +1790,10 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.SETTING_CASH_DRAWER_TABLE.main.path),
               element: <CashDrawerTable />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_PAYROLL_HOME.main.path),
+              element: <PayrollHome />,
             },
           ],
         },

@@ -91,6 +91,9 @@ export const SettingHome = () => {
       icon: <MoneySvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
       title: 'Payroll',
       sub: 'Payroll',
+      onClick: () => {
+        navigate(ROUTES.SETTING_PAYROLL_HOME.main.href);
+      },
     },
     {
       icon: (
