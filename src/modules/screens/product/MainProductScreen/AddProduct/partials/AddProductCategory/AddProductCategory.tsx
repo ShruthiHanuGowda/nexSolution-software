@@ -1,19 +1,34 @@
-import { Grid } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
-import { Divider } from '@flyksoft/design/components/importer';
-import {
-  Body2,
-  Body1,
-  Select,
-  MenuItem,
-  Button,
-  Box,
-} from '@flyksoft/design/components';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTheme } from '@mui/system';
+import { useCreateCategoryMutation } from 'apis/Category/categoryApi';
+
+import {
+  Body1,
+  Body2,
+  Box,
+  Button,
+  InputText,
+} from '@flyksoft/design/components';
+import { Divider, Grid } from '@flyksoft/design/components/importer';
 
 export const AddProductCategory = () => {
   const navigate = useNavigate();
   const theme = useTheme();
+  const [catName, setCatName] = useState('');
+  const createCategoryMutation = useCreateCategoryMutation();
+  const error = createCategoryMutation.error;
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await createCategoryMutation.mutateAsync({
+        name: catName,
+        type: 'product',
+      });
+      navigate('/en/product/add-product');
+    } catch (error) {}
+  };
   return (
     <Grid
       container
@@ -37,26 +52,23 @@ export const AddProductCategory = () => {
       </Body1>
       <Divider mb={2} />
       <Grid item mb={2} mt={2}>
-        <Body2
-          sx={{
-            color: (theme: any) => theme.palette.text.primary,
-            fontWeight: 400,
-          }}
-          mb={1}
-        >
-          Category Name
-        </Body2>
-        <Select
-          onChange={(value) => {
-            console.log('value');
-          }}
-          defaultValue='e.g Shampoo'
-          fullWidth
-        >
-          <MenuItem value={'val1'}>Shampoo</MenuItem>
-          <MenuItem value={'val2'}>Soap</MenuItem>
-          <MenuItem value={'val3'}>Cream</MenuItem>
-        </Select>
+        <Grid item mb={2} mt={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 400,
+            }}
+            mb={1}
+          >
+            Category Name
+          </Body2>
+          <InputText
+            size='small'
+            placeholder='e.g. Haricut'
+            value={catName}
+            onChange={(e) => setCatName(e.target.value)}
+          />
+        </Grid>
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
         <Button variant='outlined' onClick={() => navigate(-1)}>
@@ -65,7 +77,7 @@ export const AddProductCategory = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
-          onClick={() => navigate(-1)}
+          onClick={handleSubmit}
         >
           Create
         </Button>
