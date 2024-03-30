@@ -66,6 +66,12 @@ import { AddPackageSetup } from '@flyksoft/modules/screens/setting/MainSettingSc
 import { AdvancedSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AdvancedSetting/AdvancedSetting';
 import { Branches } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Branches/Branches';
 import { BusinessDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/BusinessDetails/BusinessDetails';
+import { Cancellations } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/Cancellations/Cancellations';
+import { DisplayPreferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/DisplayPreferences/DisplayPreferences';
+import { QuickTools } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/QuickTools/QuickTools';
+import { SchedulingOptions } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/SchedulingOptions/SchedulingOptions';
+import { CashDrawerHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerHome/CashDrawerHome';
+import { CashDrawerTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerTable/CashDrawerTable';
 import { Expenses } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/Expenses';
 import { AddExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/AddExpense/AddExpense';
 import { EditExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/EditExpense/EditExpense';
@@ -89,9 +95,14 @@ import { NewGiftPromotion } from '@flyksoft/modules/screens/setting/MainSettingS
 import { LogoAndBranding } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/LogoAndBranding/LogoAndBranding';
 import { Membership } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Membership/Membership';
 import { MembershipHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MembershipHome/MembershipHome';
+import { EmployeeSection } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/EmployeeSection/EmployeeSection';
+import { Preferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/Preferences/Preferences';
+import { SetupIntegration } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/SetupIntegration/SetupIntegration';
 import { PackagDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PacakgeDetails/PackageDetails';
 import { PackageSetup } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PackageSetup/PackageSetup';
 import { PackageList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PackagesList/PackageList';
+import { PaymentCheckoutReceiptSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutReceiptSetting/PaymentCheckoutReceiptSetting';
+import { PayrollHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PayrollHome/PayrollHome';
 import { PhoneNumbers } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PhoneNumbers/PhoneNumbers';
 import { AddEditResource } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddEditResource';
 import { AddGroupResource } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddGroupResource/AddGroupResource';
@@ -110,17 +121,6 @@ import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettin
 import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockPin';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
-import { DisplayPreferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/DisplayPreferences/DisplayPreferences';
-import { SchedulingOptions } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/SchedulingOptions/SchedulingOptions';
-import { Cancellations } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/Cancellations/Cancellations';
-import { QuickTools } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/QuickTools/QuickTools';
-import { SetupIntegration } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/SetupIntegration/SetupIntegration';
-import { Preferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/Preferences/Preferences';
-import { EmployeeSection } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/EmployeeSection/EmployeeSection';
-import { CashDrawerHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerHome/CashDrawerHome';
-import { CashDrawerTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerTable/CashDrawerTable';
-import { PayrollHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PayrollHome/PayrollHome';
-import { PaymentCheckoutReceiptSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutReceiptSetting/PaymentCheckoutReceiptSetting';
 import {
   AuthLayout,
   ForgotScreen,
@@ -226,7 +226,7 @@ export const ROUTES = {
   PRODUCT_DETAILS: {
     main: {
       icon: <MarketingSvg />,
-      path: '/product/product_detail',
+      path: '/product/product_detail/:id',
       href: accessRoutes('/product/product_detail'),
       title: 'Product',
     },
@@ -1624,15 +1624,11 @@ export const router = createBrowserRouter(
                   element: <ResourcesHome />,
                 },
                 {
-                  path: defineRoutes(
-                    ROUTES.SETTING_RESOURCES_ADD.main.path
-                  ),
+                  path: defineRoutes(ROUTES.SETTING_RESOURCES_ADD.main.path),
                   element: <AddEditResource edit={false} />,
                 },
                 {
-                  path: defineRoutes(
-                    ROUTES.SETTING_RESOURCES_EDIT.main.path
-                  ),
+                  path: defineRoutes(ROUTES.SETTING_RESOURCES_EDIT.main.path),
                   element: <AddEditResource edit={true} />,
                 },
                 {
@@ -1708,15 +1704,11 @@ export const router = createBrowserRouter(
               element: <TimeClockApproval />,
             },
             {
-              path: defineRoutes(
-                ROUTES.SETTING_TIME_CLOCK_CLOCKIN.main.path
-              ),
+              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_CLOCKIN.main.path),
               element: <TimeClockPin />,
             },
             {
-              path: defineRoutes(
-                ROUTES.SETTING_TIME_CLOCK_CHECK_IN.main.path
-              ),
+              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_CHECK_IN.main.path),
               element: <TimeClockCheckedIn />,
             },
             {
@@ -1766,31 +1758,46 @@ export const router = createBrowserRouter(
               ],
             },
             {
-              path: defineRoutes(ROUTES.SETTING_CALENDAR_APPOINTMENT_DISPLAY_PREFERENCES.main.path),
+              path: defineRoutes(
+                ROUTES.SETTING_CALENDAR_APPOINTMENT_DISPLAY_PREFERENCES.main
+                  .path
+              ),
               element: <DisplayPreferences />,
             },
             {
-              path: defineRoutes(ROUTES.SETTING_CALENDAR_APPOINTMENT_SCHEDULING_OPTIONS.main.path),
+              path: defineRoutes(
+                ROUTES.SETTING_CALENDAR_APPOINTMENT_SCHEDULING_OPTIONS.main.path
+              ),
               element: <SchedulingOptions />,
             },
             {
-              path: defineRoutes(ROUTES.SETTING_CALENDAR_APPOINTMENT_CANCELLATIONS.main.path),
+              path: defineRoutes(
+                ROUTES.SETTING_CALENDAR_APPOINTMENT_CANCELLATIONS.main.path
+              ),
               element: <Cancellations />,
             },
             {
-              path: defineRoutes(ROUTES.SETTING_CALENDAR_APPOINTMENT_QUICK_TOOLS.main.path),
+              path: defineRoutes(
+                ROUTES.SETTING_CALENDAR_APPOINTMENT_QUICK_TOOLS.main.path
+              ),
               element: <QuickTools />,
             },
             {
-              path: defineRoutes(ROUTES.SETTING_ONLINE_BOOKING_SETUPINTEGRATION.main.path),
+              path: defineRoutes(
+                ROUTES.SETTING_ONLINE_BOOKING_SETUPINTEGRATION.main.path
+              ),
               element: <SetupIntegration />,
             },
             {
-              path: defineRoutes(ROUTES.SETTING_ONLINE_BOOKING_PREFERENCES.main.path),
+              path: defineRoutes(
+                ROUTES.SETTING_ONLINE_BOOKING_PREFERENCES.main.path
+              ),
               element: <Preferences />,
             },
             {
-              path: defineRoutes(ROUTES.SETTING_ONLINE_BOOKING_EMPLOYEE_SECTION.main.path),
+              path: defineRoutes(
+                ROUTES.SETTING_ONLINE_BOOKING_EMPLOYEE_SECTION.main.path
+              ),
               element: <EmployeeSection />,
             },
             {
@@ -1806,7 +1813,9 @@ export const router = createBrowserRouter(
               element: <PayrollHome />,
             },
             {
-              path: defineRoutes(ROUTES.SETTING_PAYMENT_CHECKOUT_RECEIPT_SETTING.main.path),
+              path: defineRoutes(
+                ROUTES.SETTING_PAYMENT_CHECKOUT_RECEIPT_SETTING.main.path
+              ),
               element: <PaymentCheckoutReceiptSetting />,
             },
           ],

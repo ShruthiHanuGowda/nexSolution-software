@@ -73,3 +73,92 @@ export const useGetProducts = (branchId: string) => {
     }
   );
 };
+
+const fetchProductDetails = async (
+  productId: string,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/product/${productId}/details`, {
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetProductDetails = (productId: string, branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['productDetails', productId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchProductDetails(
+        productId,
+        branchId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!productId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const createInventoryChanges = async (
+  branchId: string,
+  productId: string,
+  newInventory: any,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/product/${productId}/inventoryChanges`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        branchId: branchId,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(newInventory),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useCreateInventoryChanges = (
+  branchId: string,
+  productId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  return useMutation(
+    (newInventory: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return createInventoryChanges(
+        branchId,
+        productId,
+        newInventory,
+        loginResponse.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('productDetails');
+        // navigate('/en/product/products');
+      },
+    }
+  );
+};
