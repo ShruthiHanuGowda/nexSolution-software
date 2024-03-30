@@ -63,6 +63,9 @@ export const SettingHome = () => {
       ),
       title: 'Payments & Checkouts',
       sub: 'Payments account, and checkout settings',
+      onClick: () => {
+        navigate(ROUTES.SETTING_PAYMENT_CHECKOUT_RECEIPT_SETTING.main.href);
+      },
     },
     {
       icon: (
