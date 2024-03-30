@@ -59,3 +59,13 @@ export const productSchema = yup.object().shape({
   enableAutomaticallyAdd: yup.boolean().required(),
   images: yup.string(),
 });
+
+export const vendorSchema = yup.object().shape({
+  firstName: yup.string().required(),
+  lastName: yup.string().required(),
+  email: yup.string().email().required(),
+  phone: yup.string().required(),
+  address: yup.string().required(),
+  website: yup.number(),
+  vatNumber: yup.number(),
+});
