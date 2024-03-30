@@ -1,13 +1,17 @@
-import { Dispatch, SetStateAction } from 'react';
-
-import { Body1, Box, ButtonBase, Subtitle1 } from '@flyksoft/design';
+import { useState } from 'react';
+import { Grid, ButtonBase, Subtitle1 } from '@flyksoft/design';
 import { CloseSvg } from '@flyksoft/icons/svg';
 import { Select, MenuItem, Box, Body2 } from '@flyksoft/design/components';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import {
+  Button,
+} from '@flyksoft/design';
 
 export const AddPayAdjustmentModal = (props: {
-  onRepeating: Dispatch<SetStateAction<any>>;
   onClose: () => void;
 }) => {
+  const [type, setType] = useState('');
+  const [amount, setAmount] = useState('');
   return (
     <>
       <Box
@@ -16,7 +20,7 @@ export const AddPayAdjustmentModal = (props: {
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          width: 870,
+          width: 600,
           backgroundColor: '#101010CC',
           bgcolor: 'background.paper',
           borderRadius: (theme) => theme.spacing(3.5),
@@ -45,32 +49,83 @@ export const AddPayAdjustmentModal = (props: {
             <CloseSvg />
           </ButtonBase>
           <Subtitle1 sx={{ pb: 4 }}>Add pay adjustment</Subtitle1>
-          <Grid lg={3.5} item ml={2}>
-            <Body2
-              sx={{
-                color: (theme: any) => theme.palette.text.primary,
-                fontWeight: 600,
-              }}
-              mb={2}
-            >
-              Employee
-            </Body2>
-            <Select
-              onChange={(value) => {
-                setBelling(value);
-              }}
-              defaultValue='Saniya, Tina, and 2 others '
-              fullWidth
-            >
-              {[
-                { value: 'Every month', lable: 'Every month' },
-                { value: 'Every quarterly', lable: 'Every quarterly' },
-                { value: 'Every yearly', lable: 'Every yearly' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
-              ))}
-            </Select>
+          <Grid container>
+            <Grid mb={4} lg={12} item ml={2}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={2}
+              >
+                Type
+              </Body2>
+              <Select
+                onChange={(value) => {
+                  setType(value);
+                }}
+                defaultValue='Saniya, Tina, and 2 others '
+                fullWidth
+              >
+                {[
+                  { value: 'Pay adjustment', lable: 'Pay adjustment' },
+                  { value: 'Bonus', lable: 'Bonus' },
+                  { value: 'Service commission', lable: 'Service commission' },
+                  { value: 'Product commission', lable: 'Product commission' },
+                  { value: 'Tips', lable: 'Tips' },
+                  { value: 'Reimbursement', lable: 'Reimbursement' },
+                ].map((i) => (
+                  <MenuItem value={i.value}>{i.lable}</MenuItem>
+                ))}
+              </Select>
+            </Grid>
+            <Grid mb={4} lg={12} item ml={2}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={2}
+              >
+                Amount
+              </Body2>
+              <Select
+                onChange={(value) => {
+                  setAmount(value);
+                }}
+                defaultValue='e.g. AED 40.00'
+                fullWidth
+              >
+                {[
+                  { value: 'amount one', lable: 'amount one' },
+                  { value: 'amount two', lable: 'amount two' },
+                ].map((i) => (
+                  <MenuItem value={i.value}>{i.lable}</MenuItem>
+                ))}
+              </Select>
+            </Grid>
+            <Grid lg={12} item ml={2}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={2}
+              >
+                Description
+              </Body2>
+              <InputText size='small' placeholder='Enter the description' />
+            </Grid>
           </Grid>
+          <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2 }}>
+            <Button variant='outlined' onClick={props.onClose}>Cancel</Button>
+            <Button
+              sx={{ borderRadius: '10px !important', px: 4 }}
+              variant='contained'
+            >
+              Submit
+            </Button>
+          </Box>
         </Box>
       </Box>
     </>

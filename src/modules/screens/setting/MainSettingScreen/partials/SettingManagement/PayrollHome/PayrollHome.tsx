@@ -7,11 +7,11 @@ import { FilterSvg } from '@flyksoft/icons/svg';
 import { Select, MenuItem, Box, Body2 } from '@flyksoft/design/components';
 import { TableSimple } from './partials/PayrollTable/PayrollTable';
 import { DownloadSvg } from '@flyksoft/icons/svg';
-
+import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 export const PayrollHome = () => {
   const navigate = useNavigate();
   const [belling, setBelling] = useState('today');
-
+  const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
   return (
     <Grid
       container
@@ -115,7 +115,7 @@ export const PayrollHome = () => {
             <DownloadSvg />
           </IconButton>
           <IconButton
-            onClick={() => setOpenTableFilterDrawer(true)}
+            onClick={() => setFilterDrawerOpen(true)}
             sx={{
               backgroundColor: (theme) => theme.palette.primary.main,
               boxShadow: (theme) => theme.shadows[13],
@@ -161,6 +161,7 @@ export const PayrollHome = () => {
         </Body2> */}
         <TableSimple />
       </Grid>
+      <FilterDrawer open={filterDrawerOpen} onClose={() => setFilterDrawerOpen(!filterDrawerOpen)} />
     </Grid>
   )
 }
