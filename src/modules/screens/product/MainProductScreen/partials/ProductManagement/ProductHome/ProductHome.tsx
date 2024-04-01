@@ -1,8 +1,8 @@
-import { Grid } from '@flyksoft/design/components/importer';
 import {
   Body1,
   Body2,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
 
 export const ProductHome = () => {
   return (

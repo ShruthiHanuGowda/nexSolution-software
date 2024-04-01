@@ -69,3 +69,9 @@ export const vendorSchema = yup.object().shape({
   website: yup.number(),
   vatNumber: yup.number(),
 });
+
+export const inventorySchema = yup.object().shape({
+  changes: yup.number().required(),
+  description: yup.string(),
+  type: yup.string().required(),
+});
