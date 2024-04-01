@@ -46,10 +46,10 @@ export const useCreateProduct = (branchId: string) => {
 };
 
 const fetchProducts = async (branchId: string, token: string) => {
-  const response = await fetch(`${BASE_URL}/products`, {
+  const response = await fetch(`${BASE_URL}/products?page=1&itemCount=100`, {
     headers: {
       token: token,
-      branchId: branchId,
+      //   branchId: branchId,
     },
   });
   if (!response.ok) {
@@ -141,7 +141,6 @@ export const useCreateInventoryChanges = (
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
   return useMutation(
     (newInventory: any) => {
       if (!loginResponse?.accessToken) {
@@ -157,7 +156,41 @@ export const useCreateInventoryChanges = (
     {
       onSuccess: () => {
         queryClient.refetchQueries('productDetails');
-        // navigate('/en/product/products');
+      },
+    }
+  );
+};
+
+const updateProduct = async (newProduct: any, token: string) => {
+  const response = await fetch(`${BASE_URL}/product`, {
+    method: 'PUT',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(newProduct),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetCustomerBalance = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (newProduct) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateProduct(newProduct, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        // queryClient.refetchQueries('customerSummary');
+        // queryClient.refetchQueries('balanceHistory');
       },
     }
   );

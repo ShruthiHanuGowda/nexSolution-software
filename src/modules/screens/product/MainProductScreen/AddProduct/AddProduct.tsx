@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Button, Select, styled, TextField } from '@mui/material';
+import { useNavigate, useParams } from 'react-router-dom';
+import { Button, ButtonBase, Select, styled, TextField } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useGetBranchesQuery } from 'apis/Branch/branchApis';
-import { useGetBrands } from 'apis/Brand/BrandApi';
+import { useDeleteBrand, useGetBrands } from 'apis/Brand/BrandApi';
 import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
-import { useCreateProduct } from 'apis/Product/ProductApi';
+import {
+  useCreateProduct,
+  useGetProductDetails,
+} from 'apis/Product/ProductApi';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useGetVendors } from 'apis/Vendor/VendorApi';
+import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { productSchema } from 'schemas';
 
@@ -19,17 +23,26 @@ import {
   Switch,
 } from '@flyksoft/design/components/importer';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import EditBrandModal from './partials/EditBrandModal';
 import { ImageFile } from './partials/ImageFile';
 
 export const AddProduct = () => {
   const [images, setImages] = useState<File[]>([]);
   const [imageURLs, setImageURLs] = useState<string[]>([]);
-
+  const [editBrandModal, setEditBrandModal] = useState(false);
+  const [selectedBrand, setSelectedBrand] = useState<{
+    id: string;
+    name: string;
+  }>();
   const hiddenFileInput = useRef(null);
+  const { id } = useParams();
+  const { data: productDetail } = useGetProductDetails(id, BRANCH_ID);
 
   const navigate = useNavigate();
 
@@ -41,6 +54,44 @@ export const AddProduct = () => {
   const { data: vats } = useGetVatsQuery(BRANCH_ID);
   const { data: branches } = useGetBranchesQuery(BRANCH_ID);
   const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'product');
+
+  const deleteBrand = useDeleteBrand(BRANCH_ID);
+
+  const handleDeleteBrand = () => {
+    deleteBrand.mutate(selectedBrand?.id);
+    setSelectedBrand(null);
+  };
+  useEffect(() => {
+    if (productDetail) {
+      // Set Formik values based on productDetail
+      setValues({
+        barcode: productDetail?.barcode,
+        name: productDetail?.name,
+        description: productDetail?.description,
+        brand: productDetail?.brand?.id,
+        category: productDetail?.category?.id,
+        businessCost: productDetail?.businessCost,
+        price: productDetail?.price,
+        quantity: productDetail?.quantity,
+        orderLevel: productDetail?.orderLevel,
+        branches: productDetail?.branches?.[0]?.id,
+        storage: productDetail?.storage,
+        points: productDetail?.points,
+        vat: productDetail?.vat?.id,
+        vendor: productDetail?.vendor?.id,
+        purchaseDate: productDetail?.purchaseDate,
+        enableTrackInventory: productDetail?.enableTrackInventory,
+        enableBackbar: productDetail?.enableBackbar,
+        enableRetail: productDetail?.enableRetail,
+        enableSaleOnline: productDetail?.enableSaleOnline,
+        enableCalculateCommission: productDetail?.enableCalculateCommission,
+        enableEmployeeToSale: productDetail?.enableEmployeeToSale,
+        enableRevenueInReports: productDetail?.enableRevenueInReports,
+        enableAutomaticallyAdd: productDetail?.enableAutomaticallyAdd,
+        images: productDetail?.images,
+      });
+    }
+  }, [productDetail]);
 
   const onSubmit = async (values, actions) => {
     createProduct.mutate(values);
@@ -103,8 +154,6 @@ export const AddProduct = () => {
     onSubmit,
   });
 
-  console.log('errors', errors);
-
   useEffect(() => {
     if (images.length < 1) return;
     const newImageUrls: any[] = [];
@@ -130,6 +179,21 @@ export const AddProduct = () => {
 
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
+      <EditBrandModal
+        open={editBrandModal}
+        onClose={() => setEditBrandModal(false)}
+        brand={selectedBrand}
+      />
+      <AlertModal
+        body='This action cannot be undone. Are you sure you want to proceed?'
+        title={`Delete brand ${selectedBrand?.name}`}
+        isOpen={selectedBrand?.id}
+        onClose={() => setSelectedBrand(null)}
+        onCancel={() => setSelectedBrand(null)}
+        onSubmit={handleDeleteBrand}
+        cancelText='Cancel'
+        submitText='Delete'
+      />
       <Grid
         container
         m={5}
@@ -234,9 +298,7 @@ export const AddProduct = () => {
           <Select
             defaultValue='select brand'
             fullWidth
-            // value={values.brand}
             id='brand'
-            // onChange={(e) => setFieldValue('brand', e.target.value)}
             onBlur={handleBlur}
             value={
               brands?.results.find((brand) => brand.id === values.brand)
@@ -252,15 +314,39 @@ export const AddProduct = () => {
           >
             {brands?.results?.map((brand: { name: string; id: string }) => (
               <MenuItem id={brand.id} value={brand.name}>
-                {brand.name}
+                <Box
+                  sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    width: '100%',
+                  }}
+                >
+                  {brand.name}
+                  <Box>
+                    <ButtonBase
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setSelectedBrand(brand);
+                        setEditBrandModal(true);
+                      }}
+                      sx={{ pr: 2 }}
+                    >
+                      <EditSvg fill={'#808080'} />
+                    </ButtonBase>{' '}
+                    <ButtonBase
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setSelectedBrand(brand);
+                      }}
+                    >
+                      <DeleteSvg fill={'#808080'} />
+                    </ButtonBase>
+                  </Box>
+                </Box>
               </MenuItem>
             ))}
-            {/* {[
-              { value: '65e1ba81b3ca33d55f9e8959', lable: 'GUCCI' },
-              { value: '65e1ba81b3ca33d55f9e8959', lable: 'RALF' },
-            ].map((i) => (
-              <MenuItem value={i.value}>{i.value}</MenuItem>
-            ))} */}
           </Select>
           {errors.brand && touched.brand && (
             <ErrorTitle>{errors.brand}</ErrorTitle>
@@ -635,14 +721,12 @@ export const AddProduct = () => {
             Purchase date
           </Body2>
           <StyledDatePicker
-            value={values.purchaseDate}
+            value={dayjs(values.purchaseDate)}
             id='purchaseDate'
             onChange={(date) => {
-              setFieldValue('purchaseDate', date);
-              // setFirstAppointmentDate({
-              //   ...firstAppointmentDate,
-              //   end: date,
-              // });
+              if (date && dayjs(date).isValid()) {
+                setFieldValue('purchaseDate', dayjs(date).format('YYYY-MM-DD'));
+              }
             }}
             onBlur={handleBlur}
             renderInput={(params) => <TextField {...params} />}

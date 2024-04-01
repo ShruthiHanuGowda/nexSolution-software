@@ -126,7 +126,11 @@ export const ProductDetails = () => {
                   >
                     <MenuItem
                       sx={{ gap: 1, py: 1 }}
-                      onClick={() => navigate(ROUTES.PRODUCT_EDIT.main.href)}
+                      onClick={() =>
+                        navigate(
+                          `${ROUTES.PRODUCT_EDIT.main.href}/${productDetail?.id}`
+                        )
+                      }
                     >
                       <EditSvg />
                       <Subtitle3>Edit</Subtitle3>
