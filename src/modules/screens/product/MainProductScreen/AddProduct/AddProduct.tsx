@@ -4,7 +4,10 @@ import { Button, ButtonBase, Select, styled, TextField } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useGetBranchesQuery } from 'apis/Branch/branchApis';
 import { useDeleteBrand, useGetBrands } from 'apis/Brand/BrandApi';
-import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
+import {
+  useDeleteCategoryMutation,
+  useFetchCategoriesQuery,
+} from 'apis/Category/categoryApi';
 import {
   useCreateProduct,
   useGetProductDetails,
@@ -30,12 +33,12 @@ import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import EditBrandModal from './partials/EditBrandModal';
+import EditCatModal from './partials/EditCatModal';
 import { ImageFile } from './partials/ImageFile';
 
 export const AddProduct = () => {
   const [images, setImages] = useState<File[]>([]);
   const [imageURLs, setImageURLs] = useState<string[]>([]);
-  const [open, setOpen] = useState(false);
   const [editBrandModal, setEditBrandModal] = useState(false);
   const [deleteBrandModal, setDeleteBrandModal] = useState(false);
 
@@ -43,6 +46,15 @@ export const AddProduct = () => {
     id: string;
     name: string;
   }>();
+  const [selectedCat, setSelectedCat] = useState<{
+    id: string;
+    name: string;
+    type: string;
+  }>();
+
+  const [editCatModal, setEditCatModal] = useState(false);
+  const [deleteCatModal, setDeleteCatModal] = useState(false);
+
   const hiddenFileInput = useRef(null);
   const { id } = useParams();
   const { data: productDetail } = useGetProductDetails(id, BRANCH_ID);
@@ -59,11 +71,18 @@ export const AddProduct = () => {
   const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'product');
 
   const deleteBrand = useDeleteBrand(BRANCH_ID);
+  const deleteCategoryMutation = useDeleteCategoryMutation(BRANCH_ID);
 
   const handleDeleteBrand = () => {
     deleteBrand.mutate(selectedBrand?.id);
     setDeleteBrandModal(false);
   };
+  const handleDeleteCat = () => {
+    deleteCategoryMutation.mutate(selectedCat?.id);
+
+    setDeleteCatModal(false);
+  };
+
   useEffect(() => {
     if (productDetail) {
       // Set Formik values based on productDetail
@@ -197,6 +216,21 @@ export const AddProduct = () => {
         cancelText='Cancel'
         submitText='Delete'
       />
+      <EditCatModal
+        open={editCatModal}
+        onClose={() => setEditCatModal(false)}
+        cat={selectedCat}
+      />
+      <AlertModal
+        body='This action cannot be undone. Are you sure you want to proceed?'
+        title={`Delete category ${selectedCat?.name}`}
+        isOpen={deleteCatModal}
+        onClose={() => setDeleteCatModal(false)}
+        onCancel={() => setDeleteCatModal(false)}
+        onSubmit={handleDeleteCat}
+        cancelText='Cancel'
+        submitText='Delete'
+      />
       <Grid
         container
         m={5}
@@ -299,9 +333,6 @@ export const AddProduct = () => {
             Brand Name
           </Body2>
           <Select
-            open={open}
-            onOpen={() => setOpen(true)}
-            onClose={() => setOpen(false)}
             defaultValue='select brand'
             fullWidth
             id='brand'
@@ -339,31 +370,29 @@ export const AddProduct = () => {
                   }}
                 >
                   {brand.name}
-                  {open && (
-                    <Box>
-                      <ButtonBase
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          setSelectedBrand(brand);
-                          setEditBrandModal(true);
-                        }}
-                        sx={{ pr: 2 }}
-                      >
-                        <EditSvg fill={'#808080'} />
-                      </ButtonBase>{' '}
-                      <ButtonBase
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          setSelectedBrand(brand);
-                          setDeleteBrandModal(true);
-                        }}
-                      >
-                        <DeleteSvg fill={'#808080'} />
-                      </ButtonBase>
-                    </Box>
-                  )}
+                  <Box>
+                    <ButtonBase
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setSelectedBrand(brand);
+                        setEditBrandModal(true);
+                      }}
+                      sx={{ pr: 2 }}
+                    >
+                      <EditSvg fill={'#808080'} />
+                    </ButtonBase>{' '}
+                    <ButtonBase
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setSelectedBrand(brand);
+                        setDeleteBrandModal(true);
+                      }}
+                    >
+                      <DeleteSvg fill={'#808080'} />
+                    </ButtonBase>
+                  </Box>
                 </Box>
               </MenuItem>
             ))}
@@ -417,10 +446,52 @@ export const AddProduct = () => {
               setFieldValue('category', selectedCategory?.id as string);
             }}
             onBlur={handleBlur}
+            renderValue={(selected) => (
+              <Box
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  width: '100%',
+                }}
+              >
+                {selected}
+              </Box>
+            )}
           >
             {categories?.results?.map((cat: { name: string; id: string }) => (
               <MenuItem id={cat.id} value={cat.name}>
-                {cat.name}
+                <Box
+                  sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    width: '100%',
+                  }}
+                >
+                  {cat.name}
+                  <Box>
+                    <ButtonBase
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setSelectedCat(cat);
+                        setEditCatModal(true);
+                      }}
+                      sx={{ pr: 2 }}
+                    >
+                      <EditSvg fill={'#808080'} />
+                    </ButtonBase>{' '}
+                    <ButtonBase
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setSelectedCat(cat);
+                        setDeleteCatModal(true);
+                      }}
+                    >
+                      <DeleteSvg fill={'#808080'} />
+                    </ButtonBase>
+                  </Box>
+                </Box>
               </MenuItem>
             ))}
           </Select>
