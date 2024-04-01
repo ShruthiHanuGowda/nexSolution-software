@@ -35,7 +35,10 @@ import { ImageFile } from './partials/ImageFile';
 export const AddProduct = () => {
   const [images, setImages] = useState<File[]>([]);
   const [imageURLs, setImageURLs] = useState<string[]>([]);
+  const [open, setOpen] = useState(false);
   const [editBrandModal, setEditBrandModal] = useState(false);
+  const [deleteBrandModal, setDeleteBrandModal] = useState(false);
+
   const [selectedBrand, setSelectedBrand] = useState<{
     id: string;
     name: string;
@@ -59,7 +62,7 @@ export const AddProduct = () => {
 
   const handleDeleteBrand = () => {
     deleteBrand.mutate(selectedBrand?.id);
-    setSelectedBrand(null);
+    setDeleteBrandModal(false);
   };
   useEffect(() => {
     if (productDetail) {
@@ -187,9 +190,9 @@ export const AddProduct = () => {
       <AlertModal
         body='This action cannot be undone. Are you sure you want to proceed?'
         title={`Delete brand ${selectedBrand?.name}`}
-        isOpen={selectedBrand?.id}
-        onClose={() => setSelectedBrand(null)}
-        onCancel={() => setSelectedBrand(null)}
+        isOpen={deleteBrandModal}
+        onClose={() => setDeleteBrandModal(false)}
+        onCancel={() => setDeleteBrandModal(false)}
         onSubmit={handleDeleteBrand}
         cancelText='Cancel'
         submitText='Delete'
@@ -296,6 +299,9 @@ export const AddProduct = () => {
             Brand Name
           </Body2>
           <Select
+            open={open}
+            onOpen={() => setOpen(true)}
+            onClose={() => setOpen(false)}
             defaultValue='select brand'
             fullWidth
             id='brand'
@@ -304,6 +310,17 @@ export const AddProduct = () => {
               brands?.results.find((brand) => brand.id === values.brand)
                 ?.name || ''
             }
+            renderValue={(selected) => (
+              <Box
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  width: '100%',
+                }}
+              >
+                {selected}
+              </Box>
+            )}
             onChange={(e) => {
               const selectedBrandName = e.target.value;
               const selectedBrand = brands?.results?.find(
@@ -322,28 +339,31 @@ export const AddProduct = () => {
                   }}
                 >
                   {brand.name}
-                  <Box>
-                    <ButtonBase
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setSelectedBrand(brand);
-                        setEditBrandModal(true);
-                      }}
-                      sx={{ pr: 2 }}
-                    >
-                      <EditSvg fill={'#808080'} />
-                    </ButtonBase>{' '}
-                    <ButtonBase
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setSelectedBrand(brand);
-                      }}
-                    >
-                      <DeleteSvg fill={'#808080'} />
-                    </ButtonBase>
-                  </Box>
+                  {open && (
+                    <Box>
+                      <ButtonBase
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setSelectedBrand(brand);
+                          setEditBrandModal(true);
+                        }}
+                        sx={{ pr: 2 }}
+                      >
+                        <EditSvg fill={'#808080'} />
+                      </ButtonBase>{' '}
+                      <ButtonBase
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setSelectedBrand(brand);
+                          setDeleteBrandModal(true);
+                        }}
+                      >
+                        <DeleteSvg fill={'#808080'} />
+                      </ButtonBase>
+                    </Box>
+                  )}
                 </Box>
               </MenuItem>
             ))}
