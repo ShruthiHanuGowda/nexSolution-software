@@ -42,7 +42,12 @@ export const productSchema = yup.object().shape({
   price: yup.number().required(),
   quantity: yup.number().required(),
   orderLevel: yup.number().required(),
-  branches: yup.array().of(yup.string()).required(),
+  // branches: yup.array().of(yup.string()).required(),
+  branches: yup
+    .array()
+    .of(yup.string())
+    .required()
+    .min(1, 'At least one branch is required'),
   // branches: yup.string().required(),
   storage: yup.string().required(),
   points: yup.number(),
