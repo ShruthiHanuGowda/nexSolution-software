@@ -121,6 +121,7 @@ import { CashDrawerHome } from '@flyksoft/modules/screens/setting/MainSettingScr
 import { CashDrawerTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerTable/CashDrawerTable';
 import { PayrollHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PayrollHome/PayrollHome';
 import { PaymentCheckoutReceiptSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutReceiptSetting/PaymentCheckoutReceiptSetting';
+import { PaymentCheckoutAdvancedSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutAdvancedSetting/PaymentCheckoutAdvancedSetting';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1146,6 +1147,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/payment_checkout/advanced-setting',
+      href: accessRoutes('/setting/payment_checkout/advanced-setting'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1808,6 +1818,10 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.SETTING_PAYMENT_CHECKOUT_RECEIPT_SETTING.main.path),
               element: <PaymentCheckoutReceiptSetting />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING.main.path),
+              element: <PaymentCheckoutAdvancedSetting />,
             },
           ],
         },

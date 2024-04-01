@@ -12,7 +12,7 @@ export const PaymentCheckoutSidebar = () => {
       title: 'Receipt Setting',
       url: ROUTES.SETTING_PAYMENT_CHECKOUT_RECEIPT_SETTING.main.href,
     },
-    { title: 'Advanced Settings', url: ROUTES.SETTING_CALENDAR_APPOINTMENT_SCHEDULING_OPTIONS.main.href },
+    { title: 'Advanced Settings', url: ROUTES.SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING.main.href },
   ];
 
   const isActive = (path) => {
