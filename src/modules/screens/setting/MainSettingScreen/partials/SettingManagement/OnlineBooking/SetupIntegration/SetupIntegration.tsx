@@ -5,7 +5,6 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { OnlineBookingSidebar } from '../OnlineBookingSidebar/OnlineBookingSidebar';
 import { useTheme } from '@mui/system';
 import { OnlineBooking } from './partials/OnlineBooking/OnlineBooking';
-
 export const SetupIntegration = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();

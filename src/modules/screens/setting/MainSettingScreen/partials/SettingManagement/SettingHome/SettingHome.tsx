@@ -73,6 +73,9 @@ export const SettingHome = () => {
       ),
       title: 'Marketing',
       sub: 'Email marketing, Photos, Integrations',
+      onClick: () => {
+        navigate(ROUTES.SETTING_MARKETING_HOME.main.href);
+      },
     },
     {
       icon: <GlobeSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,

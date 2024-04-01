@@ -122,7 +122,8 @@ import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScree
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
 import { PaymentCheckoutAdvancedSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutAdvancedSetting/PaymentCheckoutAdvancedSetting';
-
+import { EmailAndTextMarketingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/EmailAndTextMarketingHome/EmailAndTextMarketingHome';
+import { EmailAndTextMarketing } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/EmailAndTextMarketing/EmailAndTextMarketing';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1157,6 +1158,24 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MARKETING_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/home',
+      href: accessRoutes('/setting/marketing/home'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MARKETING_EMAIL_AND_TEXT_MARKETING_CAMPAIGN: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/campaign',
+      href: accessRoutes('/setting/marketing/campaign'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1832,6 +1851,14 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING.main.path),
               element: <PaymentCheckoutAdvancedSetting />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_MARKETING_HOME.main.path),
+              element: <EmailAndTextMarketingHome />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_MARKETING_EMAIL_AND_TEXT_MARKETING_CAMPAIGN.main.path),
+              element: <EmailAndTextMarketing />,
             },
           ],
         },

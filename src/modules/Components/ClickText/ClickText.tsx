@@ -5,7 +5,7 @@ import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 interface ClickTextPropsType {
   ClickIcon: ReactNode;
   onClick: () => void;
-  text: string
+  text: string;
 }
 
 export const ClickText: React.FC<ClickTextPropsType> = (props) => {
