@@ -62,7 +62,7 @@ export const productSchema = yup.object().shape({
   enableEmployeeToSale: yup.boolean().required(),
   enableRevenueInReports: yup.boolean().required(),
   enableAutomaticallyAdd: yup.boolean().required(),
-  images: yup.string(),
+  images: yup.array(),
 });
 
 export const vendorSchema = yup.object().shape({

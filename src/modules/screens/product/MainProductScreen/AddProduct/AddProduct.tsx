@@ -11,6 +11,7 @@ import {
 import {
   useCreateProduct,
   useGetProductDetails,
+  useGetUpdateProduct,
 } from 'apis/Product/ProductApi';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useDeleteVendor, useGetVendors } from 'apis/Vendor/VendorApi';
@@ -79,6 +80,10 @@ export const AddProduct = () => {
   const deleteCategoryMutation = useDeleteCategoryMutation(BRANCH_ID);
   const deleteVendor = useDeleteVendor(BRANCH_ID);
 
+  const updateProduct = useGetUpdateProduct(BRANCH_ID);
+
+  const isEditMode = location?.pathname.includes('edit-product');
+
   const handleDeleteBrand = () => {
     deleteBrand.mutate(selectedBrand?.id);
     setDeleteBrandModal(false);
@@ -105,8 +110,8 @@ export const AddProduct = () => {
         businessCost: productDetail?.businessCost,
         price: productDetail?.price,
         quantity: productDetail?.quantity,
-        orderLevel: productDetail?.orderLevel,
-        branches: productDetail?.branches?.[0]?.id,
+        orderLevel: productDetail?.reorderLevel,
+        branches: [productDetail?.branches?.[0]?.id],
         storage: productDetail?.storage,
         points: productDetail?.points,
         vat: productDetail?.vat?.id,
@@ -126,23 +131,15 @@ export const AddProduct = () => {
   }, [productDetail]);
 
   const onSubmit = async (values, actions) => {
-    createProduct.mutate(values);
-    actions.resetForm();
-    // if (isEditMode) {
-    //   updateCustomerMutation({
-    //     ...values,
-    //     id: customerDetail?.id,
-    //     birthday: values.day + values.month + values.year,
-    //     phone: parsePhoneNumber(values.phone),
-    //   });
-    // } else {
-    //   createCustomer.mutate({
-    //     ...values,
-    //     birthday: values.day + values.month + values.year,
-    //     phone: parsePhoneNumber(values.phone),
-    //   });
-    //   actions.resetForm();
-    // }
+    if (isEditMode) {
+      updateProduct.mutate({
+        ...values,
+        id: id,
+      });
+    } else {
+      createProduct.mutate(values);
+      actions.resetForm();
+    }
   };
 
   const {
@@ -185,6 +182,7 @@ export const AddProduct = () => {
     validationSchema: productSchema,
     onSubmit,
   });
+  console.log('values', values, errors);
 
   useEffect(() => {
     if (images.length < 1) return;
@@ -1050,8 +1048,7 @@ export const AddProduct = () => {
             disabled={isSubmitting}
             type='submit'
           >
-            {/* {isEditMode ? 'Save' : 'Create'} */}
-            Create
+            {isEditMode ? 'Save' : 'Create'}
           </Button>
         </Box>
       </Grid>
