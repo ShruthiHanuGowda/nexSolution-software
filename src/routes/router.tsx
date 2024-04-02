@@ -92,6 +92,8 @@ import { GiftCArdsOnlineSales } from '@flyksoft/modules/screens/setting/MainSett
 import { GiftCardsTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsTable/GiftCardsTable';
 import { NewGiftPromotion } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/NewGiftPromotion/NewGiftPromotion';
 import { LogoAndBranding } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/LogoAndBranding/LogoAndBranding';
+import { EmailAndTextMarketing } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/EmailAndTextMarketing/EmailAndTextMarketing';
+import { EmailAndTextMarketingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/EmailAndTextMarketingHome/EmailAndTextMarketingHome';
 import { Membership } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Membership/Membership';
 import { MembershipHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MembershipHome/MembershipHome';
 import { EmployeeSection } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/EmployeeSection/EmployeeSection';
@@ -100,6 +102,7 @@ import { SetupIntegration } from '@flyksoft/modules/screens/setting/MainSettingS
 import { PackagDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PacakgeDetails/PackageDetails';
 import { PackageSetup } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PackageSetup/PackageSetup';
 import { PackageList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PackagesList/PackageList';
+import { PaymentCheckoutAdvancedSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutAdvancedSetting/PaymentCheckoutAdvancedSetting';
 import { PaymentCheckoutReceiptSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutReceiptSetting/PaymentCheckoutReceiptSetting';
 import { PayrollHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PayrollHome/PayrollHome';
 import { PhoneNumbers } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PhoneNumbers/PhoneNumbers';
@@ -120,9 +123,6 @@ import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettin
 import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockPin';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
-import { PaymentCheckoutAdvancedSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutAdvancedSetting/PaymentCheckoutAdvancedSetting';
-import { EmailAndTextMarketingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/EmailAndTextMarketingHome/EmailAndTextMarketingHome';
-import { EmailAndTextMarketing } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/EmailAndTextMarketing/EmailAndTextMarketing';
 import {
   AuthLayout,
   ForgotScreen,
@@ -255,6 +255,14 @@ export const ROUTES = {
       path: '/product/add-product/add-vendor',
       href: accessRoutes('/product/add-product/add-vendor'),
       title: 'Add Products Vendors',
+    },
+  },
+  PRODUCT_Edit_VENDOR: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/add-product/edit-vendor/:id',
+      href: accessRoutes('/product/add-product/edit-vendor'),
+      title: 'Edit Products Vendors',
     },
   },
   PRODUCT_NEW_PURCHASE: {
@@ -1318,6 +1326,10 @@ export const router = createBrowserRouter(
                   element: <AddProductVendor />,
                 },
                 {
+                  path: defineRoutes(ROUTES.PRODUCT_Edit_VENDOR.main.path),
+                  element: <AddProductVendor />,
+                },
+                {
                   path: defineRoutes(ROUTES.PRODUCT_NEW_PURCHASE.main.path),
                   element: <NewPurchaseOrder />,
                 },
@@ -1849,7 +1861,9 @@ export const router = createBrowserRouter(
               element: <PaymentCheckoutReceiptSetting />,
             },
             {
-              path: defineRoutes(ROUTES.SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING.main.path),
+              path: defineRoutes(
+                ROUTES.SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING.main.path
+              ),
               element: <PaymentCheckoutAdvancedSetting />,
             },
             {
@@ -1857,7 +1871,10 @@ export const router = createBrowserRouter(
               element: <EmailAndTextMarketingHome />,
             },
             {
-              path: defineRoutes(ROUTES.SETTING_MARKETING_EMAIL_AND_TEXT_MARKETING_CAMPAIGN.main.path),
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_EMAIL_AND_TEXT_MARKETING_CAMPAIGN.main
+                  .path
+              ),
               element: <EmailAndTextMarketing />,
             },
           ],

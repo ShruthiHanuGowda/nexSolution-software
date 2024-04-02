@@ -1,6 +1,11 @@
-import { useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { styled } from '@mui/material';
-import { useCreateVendor } from 'apis/Vendor/VendorApi';
+import {
+  useCreateVendor,
+  useGetVendorDetails,
+  useUpdateVendor,
+} from 'apis/Vendor/VendorApi';
 import { useFormik } from 'formik';
 import { MuiTelInput } from 'mui-tel-input';
 import { vendorSchema } from 'schemas';
@@ -13,12 +18,43 @@ import { BRANCH_ID } from '@flyksoft/helpers/constants';
 export const AddProductVendor = () => {
   const navigate = useNavigate();
 
+  const { id } = useParams();
+
+  const { data: vendorDetails } = useGetVendorDetails(id, BRANCH_ID);
+
   const createVendor = useCreateVendor(BRANCH_ID);
 
+  const updateVendor = useUpdateVendor(BRANCH_ID);
+
+  const location = useLocation();
+  const isEditMode = location?.pathname.includes('edit-vendor');
+
   const onSubmit = async (values, actions) => {
-    createVendor.mutate(values);
-    actions.resetForm();
+    if (isEditMode) {
+      updateVendor.mutate({
+        ...values,
+        id: id,
+      });
+    } else {
+      createVendor.mutate(values);
+      actions.resetForm();
+    }
   };
+
+  useEffect(() => {
+    if (vendorDetails) {
+      // Set Formik values based on vendorDetails
+      setValues({
+        firstName: vendorDetails?.firstName,
+        lastName: vendorDetails?.lastName,
+        email: vendorDetails?.email,
+        phone: vendorDetails?.phone,
+        address: vendorDetails?.address,
+        website: vendorDetails?.website,
+        vatNumber: vendorDetails?.vatNumber,
+      });
+    }
+  }, [vendorDetails]);
 
   const {
     values,
@@ -227,7 +263,7 @@ export const AddProductVendor = () => {
             disabled={isSubmitting}
             type='submit'
           >
-            Create
+            {isEditMode ? 'Save' : 'Create'}
           </Button>
         </Box>
       </Grid>

@@ -13,7 +13,7 @@ import {
   useGetProductDetails,
 } from 'apis/Product/ProductApi';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
-import { useGetVendors } from 'apis/Vendor/VendorApi';
+import { useDeleteVendor, useGetVendors } from 'apis/Vendor/VendorApi';
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { productSchema } from 'schemas';
@@ -41,6 +41,7 @@ export const AddProduct = () => {
   const [imageURLs, setImageURLs] = useState<string[]>([]);
   const [editBrandModal, setEditBrandModal] = useState(false);
   const [deleteBrandModal, setDeleteBrandModal] = useState(false);
+  const [deleteVendorModal, setDeleteVendorModal] = useState(false);
 
   const [selectedBrand, setSelectedBrand] = useState<{
     id: string;
@@ -50,6 +51,10 @@ export const AddProduct = () => {
     id: string;
     name: string;
     type: string;
+  }>();
+  const [selectedVendor, setSelectedVendor] = useState<{
+    id: string;
+    name: string;
   }>();
 
   const [editCatModal, setEditCatModal] = useState(false);
@@ -72,6 +77,7 @@ export const AddProduct = () => {
 
   const deleteBrand = useDeleteBrand(BRANCH_ID);
   const deleteCategoryMutation = useDeleteCategoryMutation(BRANCH_ID);
+  const deleteVendor = useDeleteVendor(BRANCH_ID);
 
   const handleDeleteBrand = () => {
     deleteBrand.mutate(selectedBrand?.id);
@@ -81,6 +87,10 @@ export const AddProduct = () => {
     deleteCategoryMutation.mutate(selectedCat?.id);
 
     setDeleteCatModal(false);
+  };
+  const handleDeleteVendor = () => {
+    deleteVendor.mutate(selectedVendor?.id);
+    setDeleteVendorModal(false);
   };
 
   useEffect(() => {
@@ -228,6 +238,16 @@ export const AddProduct = () => {
         onClose={() => setDeleteCatModal(false)}
         onCancel={() => setDeleteCatModal(false)}
         onSubmit={handleDeleteCat}
+        cancelText='Cancel'
+        submitText='Delete'
+      />
+      <AlertModal
+        body='This action cannot be undone. Are you sure you want to proceed?'
+        title={`Delete category ${selectedVendor?.name}`}
+        isOpen={deleteVendorModal}
+        onClose={() => setDeleteVendorModal(false)}
+        onCancel={() => setDeleteVendorModal(false)}
+        onSubmit={handleDeleteVendor}
         cancelText='Cancel'
         submitText='Delete'
       />
@@ -774,7 +794,35 @@ export const AddProduct = () => {
           >
             {vendors?.results?.map((vendor: { name: string; id: string }) => (
               <MenuItem id={vendor.id} value={vendor.name}>
-                {vendor.name}
+                <Box
+                  sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    width: '100%',
+                  }}
+                >
+                  {vendor.name}
+                  <Box>
+                    <ButtonBase
+                      onClick={() =>
+                        `${navigate(`${ROUTES.PRODUCT_Edit_VENDOR.main.href}/${vendor?.id}`)}`
+                      }
+                      sx={{ pr: 2 }}
+                    >
+                      <EditSvg fill={'#808080'} />
+                    </ButtonBase>{' '}
+                    <ButtonBase
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setSelectedVendor(vendor);
+                        setDeleteVendorModal(true);
+                      }}
+                    >
+                      <DeleteSvg fill={'#808080'} />
+                    </ButtonBase>
+                  </Box>
+                </Box>
               </MenuItem>
             ))}
           </Select>

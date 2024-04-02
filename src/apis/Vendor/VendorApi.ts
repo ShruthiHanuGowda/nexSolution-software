@@ -76,3 +76,108 @@ export const useCreateVendor = (branchId: string) => {
     }
   );
 };
+
+const fetchVendorDetails = async (
+  vendorId: string,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/vendor/${vendorId}/details`, {
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetVendorDetails = (vendorId: string, branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['vendorDetails', vendorId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchVendorDetails(vendorId, branchId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!vendorId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const updateVendor = async (
+  newVendor: any,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/vendor`, {
+    method: 'PUT',
+    headers: {
+      token: token,
+      branchId: branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(newVendor),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useUpdateVendor = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (newVendor) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateVendor(newVendor, branchId, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('vendors');
+      },
+    }
+  );
+};
+
+const deleteVendor = async (branchId: string, id: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/vendor/${id}`, {
+    method: 'DELETE',
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useDeleteVendor = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (id: string) => {
+      if (!loginResponse?.accessToken || !id) {
+        throw new Error('Access token is not available');
+      }
+      return deleteVendor(branchId, id, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('vendors');
+      },
+    }
+  );
+};
