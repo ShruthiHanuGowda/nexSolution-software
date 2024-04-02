@@ -182,7 +182,6 @@ export const AddProduct = () => {
     validationSchema: productSchema,
     onSubmit,
   });
-  console.log('values', values, errors);
 
   useEffect(() => {
     if (images.length < 1) return;
@@ -241,7 +240,7 @@ export const AddProduct = () => {
       />
       <AlertModal
         body='This action cannot be undone. Are you sure you want to proceed?'
-        title={`Delete category ${selectedVendor?.name}`}
+        title={`Delete vendor ${selectedVendor?.name}`}
         isOpen={deleteVendorModal}
         onClose={() => setDeleteVendorModal(false)}
         onCancel={() => setDeleteVendorModal(false)}

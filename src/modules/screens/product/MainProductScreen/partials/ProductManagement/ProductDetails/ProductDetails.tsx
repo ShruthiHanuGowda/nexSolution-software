@@ -16,6 +16,7 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import {
   useCreateInventoryChanges,
+  useDeleteProduct,
   useGetProductDetails,
 } from 'apis/Product/ProductApi';
 import dayjs from 'dayjs';
@@ -39,12 +40,18 @@ export const ProductDetails = () => {
   const [addChange, setAddChange] = useState<boolean>(false);
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const navigate = useNavigate();
+
   const { data: productDetail } = useGetProductDetails(id, BRANCH_ID);
   const createInventory = useCreateInventoryChanges(BRANCH_ID, id);
+  const deleteProduct = useDeleteProduct(BRANCH_ID);
 
   const onSubmit = async (values, actions) => {
     createInventory.mutate(values);
     actions.resetForm();
+  };
+  const handleDelete = () => {
+    deleteProduct.mutate(id);
+    setDeleteModal(false);
   };
 
   const {
@@ -489,7 +496,12 @@ export const ProductDetails = () => {
                   <ErrorTitle>{errors.description}</ErrorTitle>
                 )}
                 <Box
-                  sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
+                  sx={{
+                    display: 'flex',
+                    justifyContent: 'end',
+                    gap: 2,
+                    py: 4,
+                  }}
                 >
                   <Button
                     variant='outlined'
@@ -567,7 +579,7 @@ export const ProductDetails = () => {
         </Grid>
         <GetPermissionModal
           open={deleteModal}
-          onPermission={() => setDeleteModal(false)}
+          onPermission={handleDelete}
           onCancelation={() => setDeleteModal(false)}
           onClose={() => setDeleteModal(false)}
           title='Delete product?'
