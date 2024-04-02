@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
+import React, { useState, useRef } from 'react';
+import { Grid, Box } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { useTheme } from '@mui/system';
 import RadioGroup from '@mui/material/RadioGroup';
@@ -9,11 +9,14 @@ import {
 } from '@flyksoft/design/components/importer';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { AddSquare } from '@flyksoft/icons/svg';
-
+import { SelectFilterCampaign } from './SelectFilterCampaign/SelectFilterCampaign';
+import { WithServiceSelect } from './WithServiceSelect/WithServiceSelect';
 export const SendCampaignTo = () => {
   const theme = useTheme();
   const [sendTo, setSendTo] = useState('allcustomer');
-
+  const [showFilter, setShowFilter] = useState(false);
+  const [filterValue, setFilterValue] = useState('');
+  const boxRef = useRef(null)
   function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
     setSendTo((event.target as HTMLInputElement).value);
   }
@@ -91,7 +94,11 @@ export const SendCampaignTo = () => {
               <Body2 mb={2}>
                 Filters:
               </Body2>
-              <ClickText onClick={() => console.log('hi')} ClickIcon={<AddSquare />} text='Add filter' />
+              <ClickText onClick={() => setShowFilter(!showFilter)} ClickIcon={<AddSquare />} text='Add filter' />
+              <Box ref={boxRef} sx={{ width: '500px' }} mt={3}>
+                {showFilter && <SelectFilterCampaign handleClose={() => setShowFilter(false)} value={filterValue} boxRef={boxRef} handleClick={(value) => setFilterValue(value)} />}
+                {filterValue === 'With service' && <WithServiceSelect handleClose={() => setFilterValue('')} boxRef={boxRef} />}
+              </Box>
             </Grid>
             : null
         }
