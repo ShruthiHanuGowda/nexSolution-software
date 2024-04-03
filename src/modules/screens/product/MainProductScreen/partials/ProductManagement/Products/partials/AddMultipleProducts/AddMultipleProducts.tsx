@@ -1,20 +1,20 @@
 import React from 'react';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
+
 import {
-  Box,
-  Modal,
-  Grid,
-  Select,
   Body2,
-  MenuItem,
-  FormControlLabel,
+  Box,
   Divider,
-  Radio,
+  Grid,
+  MenuItem,
+  Modal,
+  Select,
 } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { CloseSvg } from '@flyksoft/icons/svg';
+
 import { AddProductModalTable } from './AddProductModalTable/AddProductModalTable';
 
 interface MyComponentProps {
@@ -42,7 +42,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
       <Fade in={open}>
         <Box
           sx={{
-            position: 'absolute' as 'absolute',
+            position: 'absolute' as const,
             top: '50%',
             left: '50%',
             transform: 'translate(-50%, -50%)',
