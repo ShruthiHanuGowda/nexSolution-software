@@ -3,23 +3,8 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
-
-const options = [
-  'None',
-  'Atria',
-  'Callisto',
-  'Dione',
-  'Ganymede',
-  'Hangouts Call',
-  'Luna',
-  'Oberon',
-  'Phobos',
-  'Pyxis',
-  'Sedna',
-  'Titania',
-  'Triton',
-  'Umbriel',
-];
+import { Grid, Box } from '@flyksoft/design/components/importer';
+import { Body2 } from '@flyksoft/design/components';
 
 const ITEM_HEIGHT = 48;
 
@@ -33,16 +18,6 @@ interface IMenuMultipleChoiceProps {
 }
 
 export const MenuMultipleChoice: React.FC<IMenuMultipleChoiceProps> = (props) => {
-  const [branch, setBranch] = useState<string[]>([]);
-  const handleChange = (value: string) => {
-    setBranch((prevState) => {
-      if (prevState.indexOf(value) > -1) {
-        return prevState.filter((item) => item !== value);
-      } else {
-        return [...prevState, value];
-      }
-    })
-  };
   return (
     <div>
       <Menu
@@ -57,15 +32,32 @@ export const MenuMultipleChoice: React.FC<IMenuMultipleChoiceProps> = (props) =>
           style: {
             maxHeight: ITEM_HEIGHT * 4.5,
             width: '400px',
+
           },
         }}
+        sx={{ '& .MuiList-root': { paddingBottom: '0' } }}
       >
-        {options.map((option) => (
-          <MenuItem onClick={() => handleChange(option)} key={option} value={option} sx={{ py: 0 }}>
-            <Checkbox checked={branch.indexOf(option) > -1} />
+        {props.options.map((option) => (
+          <MenuItem onClick={() => props.handleChange(option)} key={option} value={option} sx={{ py: 0 }}>
+            <Checkbox checked={props.selected.indexOf(option) > -1} />
             <ListItemText primary={option} />
           </MenuItem>
         ))}
+        <Grid item p={1} sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between'
+        }}>
+          <Body2 sx={{ cursor: 'pointer', borderBottom: '1px solid ' }}>
+            Select all
+          </Body2>
+          <Body2 sx={{
+            cursor: 'pointer', color: '#5546A0'
+          }}>
+            Done
+          </Body2>
+        </Grid>
       </Menu>
     </div>
   );

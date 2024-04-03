@@ -9,16 +9,21 @@ import {
 } from '@flyksoft/design/components/importer';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { AddSquare } from '@flyksoft/icons/svg';
-import { WithServiceSelect } from './WithServiceSelect/WithServiceSelect';
 import { MenuGrouped } from '@flyksoft/modules/Components/MenuGrouped/MenuGrouped';
 import { MenuMultipleChoice } from '@flyksoft/modules/Components/MenuMultipleChoice/MenuMultipleChoice';
+import { FilterItem } from '@flyksoft/modules/Components/FilterItem/FilterItem';
+import { MenuMultipleChoiceGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceGrouped/MenuMultipleChoiceGrouped';
+import { MenuMultipleChoiceUnGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceUnGrouped/MenuMultipleChoiceUnGrouped';
 
 export const SendCampaignTo = () => {
   const theme = useTheme();
   const [sendTo, setSendTo] = useState('allcustomer');
   const [showFilter, setShowFilter] = useState(false);
   const [filterValue, setFilterValue] = useState('');
+  const [withServiceProviderSelected, setWithServiceProviderSelected] = useState<string[]>([]);
   const [withServiceSelected, setWithServiceSelected] = useState<string[]>([]);
+  const [withServiceInCategorySelected, setWithServiceInCategorySelected] = useState<string[]>([]);
+  const [atLocationSelected, setAtLocationSelected] = useState<string[]>([]);
   const [filterCampaignItems, setFilterCampaignItems] = useState([
     { value: 'Has or had appointment', disabled: true },
     { value: 'With service provider', disabled: false },
@@ -35,7 +40,7 @@ export const SendCampaignTo = () => {
     { value: 'Spent more than', disabled: false },
     { value: 'Has membership', disabled: false },
   ]);
-  const [withServiceOptions, setWithServiceOptions] = useState([
+  const [withServiceProviderOptions, setWithServiceProviderOptions] = useState([
     'None',
     'Atria',
     'Callisto',
@@ -51,8 +56,51 @@ export const SendCampaignTo = () => {
     'Triton',
     'Umbriel',
   ]);
+  const [withServiceOptions, setWithServiceOptions] = useState([
+    { value: 'Nails', disabled: true },
+    { value: 'Manicure', disabled: false },
+    { value: 'Pedicure', disabled: false },
+    { value: 'Skin Care', disabled: true },
+    { value: 'Facial treatment', disabled: false },
+    { value: 'Hair Treatment', disabled: true },
+    { value: 'Hair deep conditioning', disabled: false },
+    { value: 'Body Massage', disabled: true },
+    { value: 'Full Massage', disabled: false },
+  ])
+  const [withServiceInCategoryOptions, setWithServiceInCategoryOptions] = useState([
+    'Nails',
+    'Skin Care',
+    'Hair Treatment',
+    'Body Massage',
+    'Haircut'
+  ])
+
+  const [atLocationOptions, setAtLocationOptions] = useState([
+    'Beautiful Minds salon',
+    'Beautiful Minds salon Business Bay',
+  ])
+  const [filterOnDate, setFilterOnDate] = useState([
+    { value: 'Today(Mar 28)', disabled: false },
+    { value: 'Yesterday(Mar 27)', disabled: false },
+    { value: 'This Week(Mar 25- Mar 31)', disabled: false },
+    { value: 'Last Week(Mar 18- Mar 24)', disabled: false },
+    { value: 'Last two Weeks(Mar 11- Mar 23)', disabled: false },
+    { value: 'Custom Time Period', disabled: false },
+    { value: 'March 2024', disabled: false },
+    { value: 'February 2024', disabled: false },
+  ]);
   const boxRef = useRef(null);
   const handleChange = (value: string) => {
+    setWithServiceProviderSelected((prevState) => {
+      if (prevState.indexOf(value) > -1) {
+        return prevState.filter((item) => item !== value)
+      } else {
+        return [...prevState, value]
+      }
+    })
+  };
+
+  const handleServiceChange = (value: string) => {
     setWithServiceSelected((prevState) => {
       if (prevState.indexOf(value) > -1) {
         return prevState.filter((item) => item !== value)
@@ -61,6 +109,27 @@ export const SendCampaignTo = () => {
       }
     })
   };
+
+  const handleChangeInCategory = (value: string) => {
+    setWithServiceInCategorySelected((prevState) => {
+      if (prevState.indexOf(value) > -1) {
+        return prevState.filter((item) => item !== value)
+      } else {
+        return [...prevState, value]
+      }
+    })
+  };
+
+  const handleChangeAtLocation = (value: string) => {
+    setAtLocationSelected((prevState) => {
+      if (prevState.indexOf(value) > -1) {
+        return prevState.filter((item) => item !== value)
+      } else {
+        return [...prevState, value]
+      }
+    })
+  };
+
   function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
     setSendTo((event.target as HTMLInputElement).value);
   }
@@ -138,6 +207,7 @@ export const SendCampaignTo = () => {
               <Body2 mb={2}>
                 Filters:
               </Body2>
+              <FilterItem property='With service provider' value='Saniya, Tina, and 1 other' onDelete={() => console.log('')} />
               <ClickText onClick={() => setShowFilter(!showFilter)} ClickIcon={<AddSquare />} text='Add filter' />
               <Box ref={boxRef} sx={{ width: '500px' }} mt={3}>
                 {
@@ -150,12 +220,50 @@ export const SendCampaignTo = () => {
                     items={filterCampaignItems}
                   />
                 }
-                {filterValue === 'With service' &&
+                {filterValue === 'With service provider' &&
                   <MenuMultipleChoice
                     handleClose={() => setFilterValue('')}
                     boxRef={boxRef}
                     handleChange={handleChange}
+                    selected={withServiceProviderSelected}
+                    options={withServiceProviderOptions}
+                  />
+                }
+                {filterValue === 'With service' &&
+                  <MenuMultipleChoiceGrouped
+                    handleClose={() => setFilterValue('')}
+                    boxRef={boxRef}
+                    handleChange={handleServiceChange}
                     selected={withServiceSelected}
+                    options={withServiceOptions}
+                  />
+                }
+                {filterValue === 'With service in category' &&
+                  <MenuMultipleChoiceUnGrouped
+                    handleClose={() => setFilterValue('')}
+                    boxRef={boxRef}
+                    handleChange={handleChangeInCategory}
+                    selected={withServiceInCategorySelected}
+                    options={withServiceInCategoryOptions}
+                  />
+                }
+                {filterValue === 'At location' &&
+                  <MenuMultipleChoice
+                    handleClose={() => setFilterValue('')}
+                    boxRef={boxRef}
+                    handleChange={handleChangeAtLocation}
+                    selected={atLocationSelected}
+                    options={atLocationOptions}
+                  />
+                }
+                {
+                  filterValue === 'On date' &&
+                  <MenuGrouped
+                    handleClose={() => setShowFilter(false)}
+                    value={filterValue}
+                    boxRef={boxRef}
+                    handleClick={(value) => setFilterValue('')}
+                    items={filterOnDate}
                   />
                 }
               </Box>
