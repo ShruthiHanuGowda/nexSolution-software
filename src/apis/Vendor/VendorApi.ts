@@ -133,6 +133,7 @@ const updateVendor = async (
 export const useUpdateVendor = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   return useMutation(
     (newVendor) => {
@@ -144,6 +145,8 @@ export const useUpdateVendor = (branchId: string) => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('vendors');
+        queryClient.invalidateQueries('vendorDetails');
+        navigate('../add-product');
       },
     }
   );
