@@ -1,13 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
-import IconButton from '@mui/material/IconButton';
+import React, { useState } from 'react';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
-import { SelectChangeEvent } from '@mui/material/Select';
-import { Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components';
 
 const options = [
   'None',
@@ -28,22 +23,30 @@ const options = [
 
 const ITEM_HEIGHT = 48;
 
-export function WithServiceSelect(props: any) {
+interface IMenuMultipleChoiceProps {
+  id: string;
+  handleClose: () => void;
+  handleChange: () => void;
+  boxRef: any;
+  options: string[];
+  selected: string[];
+}
+
+export const MenuMultipleChoice: React.FC<IMenuMultipleChoiceProps> = (props) => {
   const [branch, setBranch] = useState<string[]>([]);
   const handleChange = (value: string) => {
     setBranch((prevState) => {
       if (prevState.indexOf(value) > -1) {
-        return prevState.filter((item) => item !== value)
+        return prevState.filter((item) => item !== value);
       } else {
-        return [...prevState, value]
+        return [...prevState, value];
       }
     })
   };
-  console.log('branch: ', branch)
   return (
     <div>
       <Menu
-        id="long-menu"
+        id={props.id}
         MenuListProps={{
           'aria-labelledby': 'long-button',
         }}
@@ -63,7 +66,6 @@ export function WithServiceSelect(props: any) {
             <ListItemText primary={option} />
           </MenuItem>
         ))}
-
       </Menu>
     </div>
   );

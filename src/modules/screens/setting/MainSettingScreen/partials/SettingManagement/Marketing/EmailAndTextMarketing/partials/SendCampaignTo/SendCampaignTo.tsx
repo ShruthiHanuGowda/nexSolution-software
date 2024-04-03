@@ -9,14 +9,58 @@ import {
 } from '@flyksoft/design/components/importer';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { AddSquare } from '@flyksoft/icons/svg';
-import { SelectFilterCampaign } from './SelectFilterCampaign/SelectFilterCampaign';
 import { WithServiceSelect } from './WithServiceSelect/WithServiceSelect';
+import { MenuGrouped } from '@flyksoft/modules/Components/MenuGrouped/MenuGrouped';
+import { MenuMultipleChoice } from '@flyksoft/modules/Components/MenuMultipleChoice/MenuMultipleChoice';
+
 export const SendCampaignTo = () => {
   const theme = useTheme();
   const [sendTo, setSendTo] = useState('allcustomer');
   const [showFilter, setShowFilter] = useState(false);
   const [filterValue, setFilterValue] = useState('');
-  const boxRef = useRef(null)
+  const [withServiceSelected, setWithServiceSelected] = useState<string[]>([]);
+  const [filterCampaignItems, setFilterCampaignItems] = useState([
+    { value: 'Has or had appointment', disabled: true },
+    { value: 'With service provider', disabled: false },
+    { value: 'With service', disabled: false },
+    { value: 'With service in category', disabled: false },
+    { value: 'At location', disabled: false },
+    { value: 'On date', disabled: false },
+    { value: 'More than(x) days ago', disabled: false },
+    { value: 'Customer', disabled: true },
+    { value: 'Has future appointment', disabled: false },
+    { value: 'Has no future appointment', disabled: false },
+    { value: 'Profile created on', disabled: false },
+    { value: 'Had first appointment on', disabled: false },
+    { value: 'Spent more than', disabled: false },
+    { value: 'Has membership', disabled: false },
+  ]);
+  const [withServiceOptions, setWithServiceOptions] = useState([
+    'None',
+    'Atria',
+    'Callisto',
+    'Dione',
+    'Ganymede',
+    'Hangouts Call',
+    'Luna',
+    'Oberon',
+    'Phobos',
+    'Pyxis',
+    'Sedna',
+    'Titania',
+    'Triton',
+    'Umbriel',
+  ]);
+  const boxRef = useRef(null);
+  const handleChange = (value: string) => {
+    setWithServiceSelected((prevState) => {
+      if (prevState.indexOf(value) > -1) {
+        return prevState.filter((item) => item !== value)
+      } else {
+        return [...prevState, value]
+      }
+    })
+  };
   function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
     setSendTo((event.target as HTMLInputElement).value);
   }
@@ -96,8 +140,24 @@ export const SendCampaignTo = () => {
               </Body2>
               <ClickText onClick={() => setShowFilter(!showFilter)} ClickIcon={<AddSquare />} text='Add filter' />
               <Box ref={boxRef} sx={{ width: '500px' }} mt={3}>
-                {showFilter && <SelectFilterCampaign handleClose={() => setShowFilter(false)} value={filterValue} boxRef={boxRef} handleClick={(value) => setFilterValue(value)} />}
-                {filterValue === 'With service' && <WithServiceSelect handleClose={() => setFilterValue('')} boxRef={boxRef} />}
+                {
+                  showFilter &&
+                  <MenuGrouped
+                    handleClose={() => setShowFilter(false)}
+                    value={filterValue}
+                    boxRef={boxRef}
+                    handleClick={(value) => setFilterValue(value)}
+                    items={filterCampaignItems}
+                  />
+                }
+                {filterValue === 'With service' &&
+                  <MenuMultipleChoice
+                    handleClose={() => setFilterValue('')}
+                    boxRef={boxRef}
+                    handleChange={handleChange}
+                    selected={withServiceSelected}
+                  />
+                }
               </Box>
             </Grid>
             : null
