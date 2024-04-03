@@ -276,7 +276,7 @@ export const ROUTES = {
   PRODUCT_ADD_NEW_PURCHASE_ORDER: {
     main: {
       icon: <ServicesSvg />,
-      path: '/product/new-purchase-order',
+      path: '/product/new-purchase-order/:id',
       href: accessRoutes('/product/new-purchase-order'),
       title: 'New Purchase',
     },

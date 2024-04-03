@@ -181,3 +181,49 @@ export const useDeleteVendor = (branchId: string) => {
     }
   );
 };
+
+const fetchVendorProducts = async (
+  vendorId: string,
+  brandId: string,
+  categoryId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/vendor/${vendorId}/products?brand=${brandId}&category=${categoryId}`,
+    {
+      headers: {
+        token: token,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetVendorProducts = (
+  vendorId: string,
+  brandId: string,
+  categoryId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['vendorProducts', vendorId, categoryId, brandId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchVendorProducts(
+        vendorId,
+        brandId,
+        categoryId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled:
+        !!vendorId && !!brandId && !!categoryId && !!loginResponse?.accessToken,
+    }
+  );
+};

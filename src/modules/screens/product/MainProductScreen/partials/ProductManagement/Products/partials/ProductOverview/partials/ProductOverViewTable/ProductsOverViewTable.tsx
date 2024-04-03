@@ -1,16 +1,20 @@
+import { useAtom } from 'jotai';
+
 import {
+  Box,
+  Paper,
   Table,
   TableBody,
-  TableHead,
   TableCell,
   TableContainer,
+  TableHead,
   TableRow,
-  Paper,
-  Box,
 } from '@flyksoft/design/components/importer';
-import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { useTheme } from '@flyksoft/design/hooks/importer';
+import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
+
+import { purchaseOrderAtom } from '../../../../../NewPurchaseOrder';
+
 function createData(
   productName: string,
   businessCost: string,
@@ -22,17 +26,13 @@ function createData(
 ) {
   return { productName, businessCost, stock, QTY, price, vat, total };
 }
-const rows = [
-  createData('Shampoo', 'AED 50.00', 1, 1, 'AED 50.00', '5%', 'AED 52.00'),
-  createData('Shampoo', 'AED 50.00', 1, 1, 'AED 50.00', '5%', 'AED 52.00'),
-  createData('Shampoo', 'AED 50.00', 1, 1, 'AED 50.00', '5%', 'AED 52.00'),
-  createData('Shampoo', 'AED 50.00', 1, 1, 'AED 50.00', '5%', 'AED 52.00'),
-];
 
 export const ProductOverviewTable = () => {
+  const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
+
   return (
     <TableContainer component={Paper}>
-      <Table size = "small" sx={{ minWidth: 650 }} aria-label='simple table'>
+      <Table size='small' sx={{ minWidth: 650 }} aria-label='simple table'>
         <TableHead>
           <TableRow>
             <TableCell sx={{ fontWeight: 600, padding: '5px 2px' }}>
@@ -40,7 +40,7 @@ export const ProductOverviewTable = () => {
             </TableCell>
             <TableCell
               sx={{ fontWeight: 600, padding: '5px 2px' }}
-              align='left'
+              align='center'
             >
               Business Cost&nbsp;
             </TableCell>
@@ -52,7 +52,7 @@ export const ProductOverviewTable = () => {
             </TableCell>
             <TableCell
               sx={{ fontWeight: 600, padding: '5px 2px' }}
-              align='left'
+              align='center'
             >
               &nbsp;QTY
             </TableCell>
@@ -70,20 +70,20 @@ export const ProductOverviewTable = () => {
             </TableCell>
             <TableCell
               sx={{ fontWeight: 600, padding: '5px 2px' }}
-              align='right'
+              align='center'
             >
               Total&nbsp;
             </TableCell>
             <TableCell
               sx={{ fontWeight: 600, padding: '5px 2px' }}
-              align='right'
+              align='center'
             ></TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row) => (
+          {purchaseOrder?.products?.map((row) => (
             <TableRow
-              key={row.productName}
+              key={row.id}
               sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
             >
               <TableCell
@@ -99,14 +99,14 @@ export const ProductOverviewTable = () => {
                     padding: '5px 2px',
                   }}
                 >
-                  {row.productName}&nbsp;
+                  {row.name}&nbsp;
                 </Box>
               </TableCell>
-              <TableCell sx={{ padding: '5px 2px' }} align='left'>
+              <TableCell sx={{ padding: '5px 2px' }} align='center'>
                 {row.businessCost}
               </TableCell>
               <TableCell sx={{ padding: '5px 2px' }} align='center'>
-                {row.stock}
+                {row.quantity}
               </TableCell>
               <TableCell sx={{ padding: '5px 2px' }} align='center'>
                 <InputText
@@ -116,8 +116,8 @@ export const ProductOverviewTable = () => {
                       height: '30px',
                     },
                   }}
-                  sx={{width : '30px'}}
-                  value={row.QTY}
+                  sx={{ width: '30px' }}
+                  value={0}
                 />
               </TableCell>
               <TableCell sx={{ padding: '5px 2px' }} align='center'>
@@ -134,13 +134,13 @@ export const ProductOverviewTable = () => {
                   value={row.price}
                 />
               </TableCell>
-              <TableCell sx={{ padding: '5px 2px' }} align='right'>
+              <TableCell sx={{ padding: '5px 2px' }} align='center'>
                 {row.vat}
               </TableCell>
-              <TableCell sx={{ padding: '5px 2px' }} align='right'>
-                {row.total}
+              <TableCell sx={{ padding: '5px 2px' }} align='center'>
+                {/* {row.total} */}#
               </TableCell>
-              <TableCell sx={{ padding: '5px 2px' }} align='right'>
+              <TableCell sx={{ padding: '5px 2px' }} align='center'>
                 {' '}
                 <TrashSvg />
               </TableCell>

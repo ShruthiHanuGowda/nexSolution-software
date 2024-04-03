@@ -134,7 +134,9 @@ export const NewPurchaseOrder = () => {
               ...purchaseOrder,
               vendor: { id: selectedVendor?.id },
             });
-            navigate(ROUTES.PRODUCT_ADD_NEW_PURCHASE_ORDER.main.href);
+            navigate(
+              `${ROUTES.PRODUCT_ADD_NEW_PURCHASE_ORDER.main.href}/${selectedVendor?.id}`
+            );
           }}
         >
           Create

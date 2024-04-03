@@ -112,7 +112,7 @@ export const AddProduct = () => {
         quantity: productDetail?.quantity,
         orderLevel: productDetail?.reorderLevel,
         branches: [productDetail?.branches?.[0]?.id],
-        storage: productDetail?.storage,
+        storage: productDetail?.storage?.id,
         points: productDetail?.points,
         vat: productDetail?.vat?.id,
         vendor: productDetail?.vendor?.id,
@@ -788,6 +788,17 @@ export const AddProduct = () => {
               );
               setFieldValue('vendor', selectedVendor?.id as string);
             }}
+            renderValue={(selected) => (
+              <Box
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  width: '100%',
+                }}
+              >
+                {selected}
+              </Box>
+            )}
           >
             {vendors?.results?.map((vendor: { name: string; id: string }) => (
               <MenuItem id={vendor.id} value={vendor.name}>

@@ -1,60 +1,20 @@
-import { useState } from 'react';
-import { Box } from '@flyksoft/design/components/importer';
 import {
+  Paper,
   Table,
   TableBody,
   TableCell,
   TableContainer,
-  TableRow,
-  Paper,
   TableHead,
+  TableRow,
 } from '@mui/material';
 
+import { Box } from '@flyksoft/design/components/importer';
 import { CheckBox } from '@flyksoft/design/components/inputs/CheckBox/CheckBox';
 
-export const AddProductModalTable = () => {
-  const [addProductList, setAddProductList] = useState([
-    {
-      id: 1,
-      checked: false,
-      productName: 'Shampoo',
-      BusinessCost: 'AED 50.00',
-      QTY: 100,
-      LowQTYAlert: 15,
-      Tax: '5%',
-    },
-    {
-      id: 2,
-      checked: false,
-      productName: 'Conditioner',
-      BusinessCost: 'AED 30.00',
-      QTY: 70,
-      LowQTYAlert: 5,
-      Tax: '5%',
-    },
-    {
-      id: 3,
-      checked: false,
-      productName: 'Treatment',
-      BusinessCost: 'AED 70.00',
-      QTY: 50,
-      LowQTYAlert: 10,
-      Tax: '5%',
-    },
-    {
-      id: 4,
-      checked: false,
-      productName: 'Hair Mask',
-      BusinessCost: 'AED 40.00',
-      QTY: 100,
-      LowQTYAlert: 15,
-      Tax: '5%',
-    },
-  ]);
+export const AddProductModalTable = ({ productList, setProductList }) => {
   const checkBoxHandler = (id: number) => {
-    console.log(addProductList);
-    setAddProductList((prevState) => {
-      return prevState.map((item) => {
+    setProductList((productList) => {
+      return productList.map((item) => {
         if (item.id === id) {
           return {
             ...item,
@@ -84,16 +44,14 @@ export const AddProductModalTable = () => {
               <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
                 QTY
               </TableCell>
+
               <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                Low QTY Alert
-              </TableCell>
-              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                Tax
+                Vat
               </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
-            {addProductList.map((info) => (
+            {productList?.map((info) => (
               <TableRow sx={{ border: 'none' }}>
                 <TableCell
                   sx={{
@@ -116,7 +74,7 @@ export const AddProductModalTable = () => {
                     p: 0,
                   }}
                 >
-                  {info.productName}
+                  {info.name}
                 </TableCell>
                 <TableCell
                   sx={{
@@ -126,7 +84,7 @@ export const AddProductModalTable = () => {
                     p: 0,
                   }}
                 >
-                  {info.BusinessCost}
+                  {info.businessCost}
                 </TableCell>
                 <TableCell
                   sx={{
@@ -136,8 +94,9 @@ export const AddProductModalTable = () => {
                     p: 0,
                   }}
                 >
-                  {info.QTY}
+                  {info.quantity}
                 </TableCell>
+
                 <TableCell
                   sx={{
                     fontSize: 13,
@@ -146,17 +105,7 @@ export const AddProductModalTable = () => {
                     p: 0,
                   }}
                 >
-                  {info.LowQTYAlert}
-                </TableCell>
-                <TableCell
-                  sx={{
-                    fontSize: 13,
-                    fontWeight: 500,
-                    border: 'none',
-                    p: 0,
-                  }}
-                >
-                  {info.Tax}
+                  {info.vat}
                 </TableCell>
               </TableRow>
             ))}
