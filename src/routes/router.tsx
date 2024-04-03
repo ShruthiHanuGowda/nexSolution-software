@@ -300,7 +300,7 @@ export const ROUTES = {
   PRODUCT_PURCHASE_CHECKOUT: {
     main: {
       icon: <ServicesSvg />,
-      path: '/product/purchase-checkout',
+      path: '/product/purchase-checkout/:id',
       href: accessRoutes('/product/purchase-checkout'),
       title: 'Purchase Order',
     },
