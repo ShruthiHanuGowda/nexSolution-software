@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
 
@@ -151,6 +151,7 @@ export const useUpdateCategoryMutation = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const location = useLocation();
 
   return useMutation(
     ({ id, name, type }: { id: string; name: string; type: string }) => {
@@ -166,8 +167,11 @@ export const useUpdateCategoryMutation = (branchId: string) => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('services');
+        queryClient.refetchQueries('categories');
         queryClient.refetchQueries('categoryDetails');
-        navigate(-1);
+        if (location.pathname.includes('services/category/')) {
+          navigate(-1);
+        }
       },
       onError: (error) => {
         console.error(error);
@@ -180,7 +184,7 @@ export const useDeleteCategoryMutation = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-
+  const location = useLocation();
   return useMutation(
     (serviceId: string) => {
       if (!loginResponse?.accessToken || !serviceId) {
@@ -191,7 +195,10 @@ export const useDeleteCategoryMutation = (branchId: string) => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('services');
-        navigate('/en/services');
+        queryClient.refetchQueries('categories');
+        if (location.pathname.includes('services/category/')) {
+          navigate('/en/services');
+        }
       },
     }
   );

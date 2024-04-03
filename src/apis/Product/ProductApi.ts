@@ -161,11 +161,16 @@ export const useCreateInventoryChanges = (
   );
 };
 
-const updateProduct = async (newProduct: any, token: string) => {
+const updateProduct = async (
+  newProduct: any,
+  branchId: string,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/product`, {
     method: 'PUT',
     headers: {
       token: token,
+      branchId: branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(newProduct),
@@ -176,21 +181,58 @@ const updateProduct = async (newProduct: any, token: string) => {
   return response.json();
 };
 
-export const useGetCustomerBalance = () => {
+export const useGetUpdateProduct = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   return useMutation(
     (newProduct) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return updateProduct(newProduct, loginResponse?.accessToken);
+      return updateProduct(newProduct, branchId, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {
-        // queryClient.refetchQueries('customerSummary');
-        // queryClient.refetchQueries('balanceHistory');
+        queryClient.refetchQueries('products');
+        queryClient.invalidateQueries('productDetails');
+        navigate('/en/product/products');
+      },
+    }
+  );
+};
+
+const deleteProduct = async (branchId: string, id: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/product/${id}`, {
+    method: 'DELETE',
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useDeleteProduct = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  return useMutation(
+    (id: string) => {
+      if (!loginResponse?.accessToken || !id) {
+        throw new Error('Access token is not available');
+      }
+      return deleteProduct(branchId, id, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('products');
+        navigate('/en/product/products');
       },
     }
   );

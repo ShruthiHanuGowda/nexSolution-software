@@ -4,13 +4,17 @@ import { Button, ButtonBase, Select, styled, TextField } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useGetBranchesQuery } from 'apis/Branch/branchApis';
 import { useDeleteBrand, useGetBrands } from 'apis/Brand/BrandApi';
-import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
+import {
+  useDeleteCategoryMutation,
+  useFetchCategoriesQuery,
+} from 'apis/Category/categoryApi';
 import {
   useCreateProduct,
   useGetProductDetails,
+  useGetUpdateProduct,
 } from 'apis/Product/ProductApi';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
-import { useGetVendors } from 'apis/Vendor/VendorApi';
+import { useDeleteVendor, useGetVendors } from 'apis/Vendor/VendorApi';
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { productSchema } from 'schemas';
@@ -30,16 +34,33 @@ import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import EditBrandModal from './partials/EditBrandModal';
+import EditCatModal from './partials/EditCatModal';
 import { ImageFile } from './partials/ImageFile';
 
 export const AddProduct = () => {
   const [images, setImages] = useState<File[]>([]);
   const [imageURLs, setImageURLs] = useState<string[]>([]);
   const [editBrandModal, setEditBrandModal] = useState(false);
+  const [deleteBrandModal, setDeleteBrandModal] = useState(false);
+  const [deleteVendorModal, setDeleteVendorModal] = useState(false);
+
   const [selectedBrand, setSelectedBrand] = useState<{
     id: string;
     name: string;
   }>();
+  const [selectedCat, setSelectedCat] = useState<{
+    id: string;
+    name: string;
+    type: string;
+  }>();
+  const [selectedVendor, setSelectedVendor] = useState<{
+    id: string;
+    name: string;
+  }>();
+
+  const [editCatModal, setEditCatModal] = useState(false);
+  const [deleteCatModal, setDeleteCatModal] = useState(false);
+
   const hiddenFileInput = useRef(null);
   const { id } = useParams();
   const { data: productDetail } = useGetProductDetails(id, BRANCH_ID);
@@ -56,11 +77,27 @@ export const AddProduct = () => {
   const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'product');
 
   const deleteBrand = useDeleteBrand(BRANCH_ID);
+  const deleteCategoryMutation = useDeleteCategoryMutation(BRANCH_ID);
+  const deleteVendor = useDeleteVendor(BRANCH_ID);
+
+  const updateProduct = useGetUpdateProduct(BRANCH_ID);
+
+  const isEditMode = location?.pathname.includes('edit-product');
 
   const handleDeleteBrand = () => {
     deleteBrand.mutate(selectedBrand?.id);
-    setSelectedBrand(null);
+    setDeleteBrandModal(false);
   };
+  const handleDeleteCat = () => {
+    deleteCategoryMutation.mutate(selectedCat?.id);
+
+    setDeleteCatModal(false);
+  };
+  const handleDeleteVendor = () => {
+    deleteVendor.mutate(selectedVendor?.id);
+    setDeleteVendorModal(false);
+  };
+
   useEffect(() => {
     if (productDetail) {
       // Set Formik values based on productDetail
@@ -73,8 +110,8 @@ export const AddProduct = () => {
         businessCost: productDetail?.businessCost,
         price: productDetail?.price,
         quantity: productDetail?.quantity,
-        orderLevel: productDetail?.orderLevel,
-        branches: productDetail?.branches?.[0]?.id,
+        orderLevel: productDetail?.reorderLevel,
+        branches: [productDetail?.branches?.[0]?.id],
         storage: productDetail?.storage,
         points: productDetail?.points,
         vat: productDetail?.vat?.id,
@@ -94,23 +131,15 @@ export const AddProduct = () => {
   }, [productDetail]);
 
   const onSubmit = async (values, actions) => {
-    createProduct.mutate(values);
-    actions.resetForm();
-    // if (isEditMode) {
-    //   updateCustomerMutation({
-    //     ...values,
-    //     id: customerDetail?.id,
-    //     birthday: values.day + values.month + values.year,
-    //     phone: parsePhoneNumber(values.phone),
-    //   });
-    // } else {
-    //   createCustomer.mutate({
-    //     ...values,
-    //     birthday: values.day + values.month + values.year,
-    //     phone: parsePhoneNumber(values.phone),
-    //   });
-    //   actions.resetForm();
-    // }
+    if (isEditMode) {
+      updateProduct.mutate({
+        ...values,
+        id: id,
+      });
+    } else {
+      createProduct.mutate(values);
+      actions.resetForm();
+    }
   };
 
   const {
@@ -187,10 +216,35 @@ export const AddProduct = () => {
       <AlertModal
         body='This action cannot be undone. Are you sure you want to proceed?'
         title={`Delete brand ${selectedBrand?.name}`}
-        isOpen={selectedBrand?.id}
-        onClose={() => setSelectedBrand(null)}
-        onCancel={() => setSelectedBrand(null)}
+        isOpen={deleteBrandModal}
+        onClose={() => setDeleteBrandModal(false)}
+        onCancel={() => setDeleteBrandModal(false)}
         onSubmit={handleDeleteBrand}
+        cancelText='Cancel'
+        submitText='Delete'
+      />
+      <EditCatModal
+        open={editCatModal}
+        onClose={() => setEditCatModal(false)}
+        cat={selectedCat}
+      />
+      <AlertModal
+        body='This action cannot be undone. Are you sure you want to proceed?'
+        title={`Delete category ${selectedCat?.name}`}
+        isOpen={deleteCatModal}
+        onClose={() => setDeleteCatModal(false)}
+        onCancel={() => setDeleteCatModal(false)}
+        onSubmit={handleDeleteCat}
+        cancelText='Cancel'
+        submitText='Delete'
+      />
+      <AlertModal
+        body='This action cannot be undone. Are you sure you want to proceed?'
+        title={`Delete vendor ${selectedVendor?.name}`}
+        isOpen={deleteVendorModal}
+        onClose={() => setDeleteVendorModal(false)}
+        onCancel={() => setDeleteVendorModal(false)}
+        onSubmit={handleDeleteVendor}
         cancelText='Cancel'
         submitText='Delete'
       />
@@ -304,6 +358,17 @@ export const AddProduct = () => {
               brands?.results.find((brand) => brand.id === values.brand)
                 ?.name || ''
             }
+            renderValue={(selected) => (
+              <Box
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  width: '100%',
+                }}
+              >
+                {selected}
+              </Box>
+            )}
             onChange={(e) => {
               const selectedBrandName = e.target.value;
               const selectedBrand = brands?.results?.find(
@@ -339,6 +404,7 @@ export const AddProduct = () => {
                         e.preventDefault();
                         e.stopPropagation();
                         setSelectedBrand(brand);
+                        setDeleteBrandModal(true);
                       }}
                     >
                       <DeleteSvg fill={'#808080'} />
@@ -397,10 +463,52 @@ export const AddProduct = () => {
               setFieldValue('category', selectedCategory?.id as string);
             }}
             onBlur={handleBlur}
+            renderValue={(selected) => (
+              <Box
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  width: '100%',
+                }}
+              >
+                {selected}
+              </Box>
+            )}
           >
             {categories?.results?.map((cat: { name: string; id: string }) => (
               <MenuItem id={cat.id} value={cat.name}>
-                {cat.name}
+                <Box
+                  sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    width: '100%',
+                  }}
+                >
+                  {cat.name}
+                  <Box>
+                    <ButtonBase
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setSelectedCat(cat);
+                        setEditCatModal(true);
+                      }}
+                      sx={{ pr: 2 }}
+                    >
+                      <EditSvg fill={'#808080'} />
+                    </ButtonBase>{' '}
+                    <ButtonBase
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setSelectedCat(cat);
+                        setDeleteCatModal(true);
+                      }}
+                    >
+                      <DeleteSvg fill={'#808080'} />
+                    </ButtonBase>
+                  </Box>
+                </Box>
               </MenuItem>
             ))}
           </Select>
@@ -683,7 +791,35 @@ export const AddProduct = () => {
           >
             {vendors?.results?.map((vendor: { name: string; id: string }) => (
               <MenuItem id={vendor.id} value={vendor.name}>
-                {vendor.name}
+                <Box
+                  sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    width: '100%',
+                  }}
+                >
+                  {vendor.name}
+                  <Box>
+                    <ButtonBase
+                      onClick={() =>
+                        `${navigate(`${ROUTES.PRODUCT_Edit_VENDOR.main.href}/${vendor?.id}`)}`
+                      }
+                      sx={{ pr: 2 }}
+                    >
+                      <EditSvg fill={'#808080'} />
+                    </ButtonBase>{' '}
+                    <ButtonBase
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setSelectedVendor(vendor);
+                        setDeleteVendorModal(true);
+                      }}
+                    >
+                      <DeleteSvg fill={'#808080'} />
+                    </ButtonBase>
+                  </Box>
+                </Box>
               </MenuItem>
             ))}
           </Select>
@@ -911,8 +1047,7 @@ export const AddProduct = () => {
             disabled={isSubmitting}
             type='submit'
           >
-            {/* {isEditMode ? 'Save' : 'Create'} */}
-            Create
+            {isEditMode ? 'Save' : 'Create'}
           </Button>
         </Box>
       </Grid>
