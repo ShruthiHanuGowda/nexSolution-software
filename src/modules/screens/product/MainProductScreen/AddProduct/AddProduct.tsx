@@ -44,8 +44,6 @@ export const AddProduct = () => {
   const [deleteBrandModal, setDeleteBrandModal] = useState(false);
   const [deleteVendorModal, setDeleteVendorModal] = useState(false);
 
-  console.log('images', images);
-
   const [selectedBrand, setSelectedBrand] = useState<{
     id: string;
     name: string;

@@ -167,6 +167,8 @@ export const ROUTES = {
       path: '/customer/create',
       href: accessRoutes('/customer/create'),
       title: 'Customer',
+      subTitle: 'Add customer',
+      titlePath: '/customer',
     },
   },
   EDIT_CUSTOMER: {
@@ -175,6 +177,8 @@ export const ROUTES = {
       path: '/customer/edit/:id',
       href: accessRoutes('/customer/edit'),
       title: 'Customer',
+      subTitle: 'Edit customer',
+      titlePath: '/customer',
     },
   },
   CUSTOMER_DETAILS: {
@@ -182,7 +186,9 @@ export const ROUTES = {
       icon: <CustomerSvg />,
       path: '/customer/details/:id',
       href: accessRoutes('/customer/details'),
-      title: 'Customer/details',
+      title: 'Customer',
+      subTitle: 'Customer details',
+      titlePath: '/customer',
     },
   },
   CUSTOMER_DETAILS_HISTORY: {
@@ -206,7 +212,7 @@ export const ROUTES = {
       icon: <MarketingSvg />,
       path: '/product',
       href: accessRoutes('/product'),
-      title: 'Products',
+      title: 'Product',
     },
   },
   PRODUCT_HOME: {
@@ -222,7 +228,9 @@ export const ROUTES = {
       icon: <ServicesSvg />,
       path: '/product/add-product',
       href: accessRoutes('/product/add-product'),
-      title: 'Add Products',
+      title: 'Product',
+      subTitle: 'Add product',
+      titlePath: '/product',
     },
   },
   PRODUCT_DETAILS: {
@@ -286,7 +294,7 @@ export const ROUTES = {
       icon: <ServicesSvg />,
       path: '/product/products',
       href: accessRoutes('/product/products'),
-      title: 'Product',
+      title: 'Products',
     },
   },
   PRODUCT_PURCHASE_SEND_READY: {
@@ -326,7 +334,9 @@ export const ROUTES = {
       icon: <ServicesSvg />,
       path: '/product/edit-product/:id',
       href: accessRoutes('/product/edit-product'),
-      title: 'Edit Product',
+      title: 'Product',
+      subTitle: 'Edit product',
+      titlePath: '/product',
     },
   },
   SERVICES: {
@@ -350,7 +360,9 @@ export const ROUTES = {
       icon: <ServicesSvg />,
       path: '/services/add-service',
       href: accessRoutes('/services/add-service'),
-      title: 'Add Services',
+      title: 'Services',
+      subTitle: 'Add service',
+      titlePath: '/services',
     },
   },
   SERVICE_CATEGORY_SCREEN: {

@@ -1,20 +1,8 @@
-import { useEffect } from 'react';
-import { useSetAtom } from 'jotai';
-
 import { Box } from '@flyksoft/design';
-import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
 import { AddCustomerFormBox } from './partials';
 
 const AddCustomerScreen = () => {
-  const setHeaderTitle = useSetAtom(headerTitleAtom);
-  useEffect(() => {
-    setHeaderTitle({
-      title: 'Customer',
-      subTitle: 'add customer',
-      describe: '',
-    });
-  }, []);
   return (
     <Box
       sx={{
