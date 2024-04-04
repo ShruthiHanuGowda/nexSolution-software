@@ -22,7 +22,6 @@ const createCategory = async (
     method: 'POST',
     headers: {
       token: token,
-      branchId: '1',
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
@@ -31,7 +30,8 @@ const createCategory = async (
     }),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorData = await response.json();
+    throw new Error(errorData.error);
   }
   return response.json();
 };
@@ -125,7 +125,7 @@ export const useCreateCategoryMutation = () => {
         navigate('../add-service');
       },
       onError: (error) => {
-        console.error('errrr2', error);
+        console.error('error', error);
       },
     }
   );

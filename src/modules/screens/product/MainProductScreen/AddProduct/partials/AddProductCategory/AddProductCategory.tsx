@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { styled } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useCreateCategoryMutation } from 'apis/Category/categoryApi';
 
@@ -18,7 +19,6 @@ export const AddProductCategory = () => {
   const [catName, setCatName] = useState('');
   const createCategoryMutation = useCreateCategoryMutation();
   const error = createCategoryMutation.error;
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -69,6 +69,8 @@ export const AddProductCategory = () => {
             onChange={(e) => setCatName(e.target.value)}
           />
         </Grid>
+
+        {error && <ErrorTitle>{error?.message}</ErrorTitle>}
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
         <Button variant='outlined' onClick={() => navigate(-1)}>
@@ -85,3 +87,7 @@ export const AddProductCategory = () => {
     </Grid>
   );
 };
+const ErrorTitle = styled('p')({
+  color: 'red',
+  marginTop: '6px',
+});

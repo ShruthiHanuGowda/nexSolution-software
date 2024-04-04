@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import { useGetProducts } from 'apis/Product/ProductApi';
+import { useDeleteProduct, useGetProducts } from 'apis/Product/ProductApi';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import {
@@ -20,143 +21,156 @@ import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { ExportSvg } from '@flyksoft/icons/svg/common/ExportSvg';
 import { ImportSvg } from '@flyksoft/icons/svg/common/ImportSvg';
 import { RefreshSvg } from '@flyksoft/icons/svg/common/RefreshSvg';
+import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
-const rows = [
-  {
-    ID: '1',
-    Category: 'Cleanser',
-    Brand: 'Ogx',
-    Name: 'Shampoo',
-    Price: 'AED 20.00',
-    QTY: '10',
-  },
-];
 export const ProductListOverviewTable = () => {
+  const [selectedProduct, setSelectedProduct] = useState('');
   const navigate = useNavigate();
   const { data: products, isLoading } = useGetProducts(BRANCH_ID);
+
+  const [deleteModal, setDeleteModal] = useState<boolean>(false);
+
+  const deleteProduct = useDeleteProduct(BRANCH_ID);
+
+  const handleDelete = () => {
+    deleteProduct.mutate(selectedProduct);
+    setDeleteModal(false);
+  };
 
   if (isLoading) {
     return <Loading />;
   }
 
   return (
-    <TableContainer component={Paper}>
-      <Table aria-label='simple table'>
-        <TableHead
-          sx={{
-            '& th': {
-              backgroundColor: (theme) => theme.palette.grey[100],
-              fontSize: '14px',
-              fontWeight: 600,
-              color: (theme) => theme.palette.text.primary,
-            },
-          }}
-        >
-          <TableRow>
-            <TableCell>ID</TableCell>
-            <TableCell>Category</TableCell>
-            <TableCell>Brand</TableCell>
-            <TableCell>Name</TableCell>
-            <TableCell>Price</TableCell>
-            <TableCell>QTY</TableCell>
-            <TableCell>&nbsp;</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody
-          sx={{
-            backgroundColor: (theme) => theme.palette.grey[100],
-            '& tr': {
-              '& td': {
-                fontSize: '13px',
+    <>
+      <TableContainer component={Paper}>
+        <Table aria-label='simple table'>
+          <TableHead
+            sx={{
+              '& th': {
+                backgroundColor: (theme) => theme.palette.grey[100],
+                fontSize: '14px',
+                fontWeight: 600,
+                color: (theme) => theme.palette.text.primary,
               },
-            },
-            '& th': {
-              fontSize: '16px',
-              fontWeight: '500',
-              color: (theme) => theme.palette.common.black,
-            },
-            borderRadius: '0',
-            '& tr:nth-of-type(odd)': {
-              backgroundColor: (theme) => theme.palette.common.white,
-            },
-          }}
-        >
-          {products?.results?.map((row, i) => (
-            <TableRow
-              onClick={() =>
-                navigate(`${ROUTES.PRODUCT_DETAILS.main.href}/${row?.id}`)
-              }
-              sx={{ cursor: 'pointer' }}
-              key={row.id}
-            >
-              <TableCell scope='row'>{i + 1}</TableCell>
-              <TableCell>{row.category}&nbsp;</TableCell>
-              <TableCell>{row.brand}&nbsp;</TableCell>
-              <TableCell>{row.name}&nbsp;</TableCell>
-              <TableCell>{row.price}&nbsp;</TableCell>
-              <TableCell>{row.quantity}&nbsp;</TableCell>
-              <TableCell onClick={(event) => event.stopPropagation()}>
-                <PopupState variant='popover' popupId='demo-popup-menu'>
-                  {(popupState) => (
-                    <>
-                      <ButtonBase
-                        {...bindTrigger(popupState)}
-                        sx={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 0.5,
-                          transform: 'rotate(90deg)',
-                        }}
-                      >
-                        <MoreDotsSvg color='primary' />
-                      </ButtonBase>
-                      <Menu
-                        slotProps={{
-                          paper: {
-                            sx: {
-                              border: (theme) =>
-                                `1px solid ${theme.palette.grey[400]}`,
-                              boxShadow: (theme) => theme.shadows[14],
-                              borderRadius: (theme) => theme.spacing(1.2),
-                            },
-                          },
-                        }}
-                        {...bindMenu(popupState)}
-                      >
-                        <MenuItem
-                          sx={{ gap: 1, py: 1 }}
-                          onClick={() => {
-                            popupState.close();
+            }}
+          >
+            <TableRow>
+              <TableCell>ID</TableCell>
+              <TableCell>Category</TableCell>
+              <TableCell>Brand</TableCell>
+              <TableCell>Name</TableCell>
+              <TableCell>Price</TableCell>
+              <TableCell>QTY</TableCell>
+              <TableCell>&nbsp;</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody
+            sx={{
+              backgroundColor: (theme) => theme.palette.grey[100],
+              '& tr': {
+                '& td': {
+                  fontSize: '13px',
+                },
+              },
+              '& th': {
+                fontSize: '16px',
+                fontWeight: '500',
+                color: (theme) => theme.palette.common.black,
+              },
+              borderRadius: '0',
+              '& tr:nth-of-type(odd)': {
+                backgroundColor: (theme) => theme.palette.common.white,
+              },
+            }}
+          >
+            {products?.results?.map((row, i) => (
+              <TableRow
+                onClick={() =>
+                  navigate(`${ROUTES.PRODUCT_DETAILS.main.href}/${row?.id}`)
+                }
+                sx={{ cursor: 'pointer' }}
+                key={row.id}
+              >
+                <TableCell scope='row'>{i + 1}</TableCell>
+                <TableCell>{row.category}&nbsp;</TableCell>
+                <TableCell>{row.brand}&nbsp;</TableCell>
+                <TableCell>{row.name}&nbsp;</TableCell>
+                <TableCell>{row.price}&nbsp;</TableCell>
+                <TableCell>{row.quantity}&nbsp;</TableCell>
+                <TableCell onClick={(event) => event.stopPropagation()}>
+                  <PopupState variant='popover' popupId='demo-popup-menu'>
+                    {(popupState) => (
+                      <>
+                        <ButtonBase
+                          {...bindTrigger(popupState)}
+                          sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 0.5,
+                            transform: 'rotate(90deg)',
                           }}
                         >
-                          <RefreshSvg style={{ width: 15, height: 15 }} />
-                          <Body2>Restore</Body2>
-                        </MenuItem>
-                        <MenuItem
-                          sx={{ gap: 1, py: 1 }}
-                          onClick={popupState.close}
+                          <MoreDotsSvg color='primary' />
+                        </ButtonBase>
+                        <Menu
+                          slotProps={{
+                            paper: {
+                              sx: {
+                                border: (theme) =>
+                                  `1px solid ${theme.palette.grey[400]}`,
+                                boxShadow: (theme) => theme.shadows[14],
+                                borderRadius: (theme) => theme.spacing(1.2),
+                              },
+                            },
+                          }}
+                          {...bindMenu(popupState)}
                         >
-                          <ImportSvg style={{ width: 15, height: 15 }} />
-                          <Body2>Import</Body2>
-                        </MenuItem>
-                        <MenuItem
-                          sx={{ gap: 1, py: 1 }}
-                          onClick={popupState.close}
-                        >
-                          <ExportSvg style={{ width: 15, height: 15 }} />
-                          <Body2>Export</Body2>
-                        </MenuItem>
-                      </Menu>
-                    </>
-                  )}
-                </PopupState>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
+                          <MenuItem
+                            sx={{ gap: 1, py: 1 }}
+                            onClick={() => {
+                              setSelectedProduct(row?.id);
+                              setDeleteModal(true);
+                            }}
+                          >
+                            <RefreshSvg style={{ width: 15, height: 15 }} />
+                            <Body2>Delete</Body2>
+                          </MenuItem>
+                          <MenuItem
+                            sx={{ gap: 1, py: 1 }}
+                            onClick={popupState.close}
+                          >
+                            <ImportSvg style={{ width: 15, height: 15 }} />
+                            <Body2>Import</Body2>
+                          </MenuItem>
+                          <MenuItem
+                            sx={{ gap: 1, py: 1 }}
+                            onClick={popupState.close}
+                          >
+                            <ExportSvg style={{ width: 15, height: 15 }} />
+                            <Body2>Export</Body2>
+                          </MenuItem>
+                        </Menu>
+                      </>
+                    )}
+                  </PopupState>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+      <GetPermissionModal
+        open={deleteModal}
+        onPermission={handleDelete}
+        onCancelation={() => setDeleteModal(false)}
+        onClose={() => setDeleteModal(false)}
+        title='Delete product?'
+        subtitle='Are you sure you want to delete your products?'
+        permButtonText='Delete'
+      />
+    </>
   );
 };

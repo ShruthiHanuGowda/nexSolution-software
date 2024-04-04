@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useRecoilState } from 'recoil';
+import { useSetAtom } from 'jotai';
 
 import { Box } from '@flyksoft/design';
 import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
@@ -7,7 +7,7 @@ import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle
 import { CustomerDetailsBox } from './partials';
 
 const CustomerDetailsScreen = () => {
-  const [, setHeaderTitle] = useRecoilState(headerTitleAtom);
+  const setHeaderTitle = useSetAtom(headerTitleAtom);
   useEffect(() => {
     setHeaderTitle({
       title: 'Customer',

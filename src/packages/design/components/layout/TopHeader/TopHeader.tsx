@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useRecoilState } from 'recoil';
+import { useAtom } from 'jotai';
 
 import { Body2, Box, Subtitle2 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes';
@@ -9,7 +9,7 @@ import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle
 import { HeaderLanguage, HeaderNotification, HeaderSearch } from './partials';
 
 export const TopHeader = () => {
-  const [headerTitle, setHeaderTitle] = useRecoilState(headerTitleAtom);
+  const [headerTitle, setHeaderTitle] = useAtom(headerTitleAtom);
   const location = useLocation();
   const HEADER_TITLE = Object.values(ROUTES).find(
     (route) => route.main.href === location.pathname

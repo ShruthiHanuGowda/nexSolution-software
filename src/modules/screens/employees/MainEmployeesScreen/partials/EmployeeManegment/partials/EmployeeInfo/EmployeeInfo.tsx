@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
-import { useRecoilState } from 'recoil';
+import { useParams } from 'react-router';
+import { useGetEmployeeDetailsQuery } from 'apis/Employee/EmployeeApi';
+import { useSetAtom } from 'jotai';
 import { NumberParam, useQueryParam } from 'use-query-params';
 
 import { Box, Grid, Hidden, Tab, Tabs } from '@flyksoft/design';
@@ -18,8 +20,6 @@ import {
   EmployeeServices,
   EmployeeWorkHours,
 } from './partials';
-import { useParams } from 'react-router';
-import { useGetEmployeeDetailsQuery } from 'apis/Employee/EmployeeApi';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -50,8 +50,8 @@ function a11yProps(index: number) {
 }
 
 export const EmployeeInfo = () => {
-  const [, setHeaderTitle] = useRecoilState(headerTitleAtom);
-  let { id } = useParams();
+  const setHeaderTitle = useSetAtom(headerTitleAtom);
+  const { id } = useParams();
 
   useEffect(() => {
     setHeaderTitle({
