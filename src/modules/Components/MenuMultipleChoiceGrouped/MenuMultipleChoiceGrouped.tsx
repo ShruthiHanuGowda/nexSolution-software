@@ -23,7 +23,6 @@ interface IMenuMultipleChoiceGroupedProps {
 }
 
 export const MenuMultipleChoiceGrouped: React.FC<IMenuMultipleChoiceGroupedProps> = (props) => {
-  console.log('options: ', props.options);
   return (
     <div>
       <Menu

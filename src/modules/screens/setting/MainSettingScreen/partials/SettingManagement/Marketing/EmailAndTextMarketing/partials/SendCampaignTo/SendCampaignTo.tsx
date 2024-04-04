@@ -14,7 +14,11 @@ import { MenuMultipleChoice } from '@flyksoft/modules/Components/MenuMultipleCho
 import { FilterItem } from '@flyksoft/modules/Components/FilterItem/FilterItem';
 import { MenuMultipleChoiceGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceGrouped/MenuMultipleChoiceGrouped';
 import { MenuMultipleChoiceUnGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceUnGrouped/MenuMultipleChoiceUnGrouped';
-
+import { CustomTimePeriodMenu } from './partials/CustomTimePeriod/CustomTimePeriod';
+import { MoreThanXDayMenu } from './partials/MoreThanXDay/MoreThanXDay';
+import { SpentMoreThanMenu } from './partials/SpentMoreThan/SpentMoreThan';
+import { ReferedByMenu } from './partials/ReferedBy/ReferedBy';
+import { TagMenu } from './partials/Tag/Tag';
 export const SendCampaignTo = () => {
   const theme = useTheme();
   const [sendTo, setSendTo] = useState('allcustomer');
@@ -24,6 +28,9 @@ export const SendCampaignTo = () => {
   const [withServiceSelected, setWithServiceSelected] = useState<string[]>([]);
   const [withServiceInCategorySelected, setWithServiceInCategorySelected] = useState<string[]>([]);
   const [atLocationSelected, setAtLocationSelected] = useState<string[]>([]);
+  const [hasMembershipSelected, setHasMembershipSelected] = useState<string[]>([]);
+  const [birthdaySelected, setBirthdaySelected] = useState<string[]>([]);
+  const [genderSelected, setGenderSelected] = useState<string[]>([]);
   const [filterCampaignItems, setFilterCampaignItems] = useState([
     { value: 'Has or had appointment', disabled: true },
     { value: 'With service provider', disabled: false },
@@ -39,6 +46,10 @@ export const SendCampaignTo = () => {
     { value: 'Had first appointment on', disabled: false },
     { value: 'Spent more than', disabled: false },
     { value: 'Has membership', disabled: false },
+    { value: 'Birthday', disabled: false },
+    { value: 'Gender', disabled: false },
+    { value: 'Referred by', disabled: false },
+    { value: 'Tag', disabled: false },
   ]);
   const [withServiceProviderOptions, setWithServiceProviderOptions] = useState([
     'None',
@@ -73,12 +84,11 @@ export const SendCampaignTo = () => {
     'Hair Treatment',
     'Body Massage',
     'Haircut'
-  ])
-
+  ]);
   const [atLocationOptions, setAtLocationOptions] = useState([
     'Beautiful Minds salon',
     'Beautiful Minds salon Business Bay',
-  ])
+  ]);
   const [filterOnDate, setFilterOnDate] = useState([
     { value: 'Today(Mar 28)', disabled: false },
     { value: 'Yesterday(Mar 27)', disabled: false },
@@ -89,6 +99,37 @@ export const SendCampaignTo = () => {
     { value: 'March 2024', disabled: false },
     { value: 'February 2024', disabled: false },
   ]);
+
+  const [hasMembershipOption, setHasMembershipOption] = useState([
+    'Monthly Nails',
+    'Lip Flipper',
+    'Massage Membership',
+    'Signature Facial Monthly',
+    'Forever Lip Blush',
+  ]);
+
+  const [birthdayOption, setBirthdayOption] = useState([
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ]);
+  const [genderOption, setGenderOption] = useState([
+    'Any Gender',
+    'Female',
+    'Male',
+    'Non-Binary',
+    'Not Specified',
+  ]);
+
   const boxRef = useRef(null);
   const handleChange = (value: string) => {
     setWithServiceProviderSelected((prevState) => {
@@ -130,9 +171,41 @@ export const SendCampaignTo = () => {
     })
   };
 
+  const handleChangeHasMembership = (value: string) => {
+    setHasMembershipSelected((prevState) => {
+      if (prevState.indexOf(value) > -1) {
+        return prevState.filter((item) => item !== value)
+      } else {
+        return [...prevState, value]
+      }
+    })
+  };
+
+  const handleChangeBirthday = (value: string) => {
+    setBirthdaySelected((prevState) => {
+      if (prevState.indexOf(value) > -1) {
+        return prevState.filter((item) => item !== value)
+      } else {
+        return [...prevState, value]
+      }
+    })
+  };
+
+  const handleChangeGender = (value: string) => {
+    setGenderSelected((prevState) => {
+      if (prevState.indexOf(value) > -1) {
+        return prevState.filter((item) => item !== value)
+      } else {
+        return [...prevState, value]
+      }
+    })
+  };
+
+
   function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
     setSendTo((event.target as HTMLInputElement).value);
   }
+
   return (
     <>
       <Grid
@@ -257,13 +330,92 @@ export const SendCampaignTo = () => {
                   />
                 }
                 {
-                  filterValue === 'On date' &&
+                  (
+                    filterValue === 'On date' ||
+                    filterValue === 'Profile created on' ||
+                    filterValue === 'Had first appointment on'
+                  ) &&
                   <MenuGrouped
                     handleClose={() => setShowFilter(false)}
                     value={filterValue}
                     boxRef={boxRef}
-                    handleClick={(value) => setFilterValue('')}
+                    handleClick={(value) => setFilterValue(value)}
                     items={filterOnDate}
+                  />
+                }
+                {
+                  filterValue === 'Custom Time Period' &&
+                  <CustomTimePeriodMenu
+                    handleClose={() => setShowFilter(false)}
+                    value={filterValue}
+                    boxRef={boxRef}
+                    handleClick={(value) => setFilterValue('')}
+                  />
+                }
+                {
+                  filterValue === 'More than(x) days ago' &&
+                  <MoreThanXDayMenu
+                    handleClose={() => setShowFilter(false)}
+                    value={filterValue}
+                    boxRef={boxRef}
+                    handleClick={(value) => setFilterValue('')}
+                  />
+                }
+                {
+                  filterValue === 'Spent more than' &&
+                  <SpentMoreThanMenu
+                    handleClose={() => setShowFilter(false)}
+                    value={filterValue}
+                    boxRef={boxRef}
+                    handleClick={(value) => setFilterValue('')}
+                  />
+                }
+                {filterValue === 'Has membership' &&
+                  <MenuMultipleChoice
+                    handleClose={() => setFilterValue('')}
+                    boxRef={boxRef}
+                    handleChange={handleChangeHasMembership}
+                    selected={hasMembershipSelected}
+                    options={hasMembershipOption}
+                  />
+                }
+                {filterValue === 'Birthday' &&
+                  <MenuMultipleChoice
+                    handleClose={() => setFilterValue('')}
+                    boxRef={boxRef}
+                    handleChange={handleChangeBirthday}
+                    selected={birthdaySelected}
+                    options={birthdayOption}
+                    ItemHeight={900}
+                  />
+                }
+                {filterValue === 'Gender' &&
+                  <MenuMultipleChoice
+                    handleClose={() => setFilterValue('')}
+                    boxRef={boxRef}
+                    handleChange={handleChangeGender}
+                    selected={genderSelected}
+                    options={genderOption}
+                    ItemHeight={450}
+                    footerOpt={true}
+                  />
+                }
+                {
+                  filterValue === 'Referred by' &&
+                  <ReferedByMenu
+                    handleClose={() => setShowFilter(false)}
+                    value={filterValue}
+                    boxRef={boxRef}
+                    handleClick={(value) => setFilterValue('')}
+                  />
+                }
+                {
+                  filterValue === 'Tag' &&
+                  <TagMenu
+                    handleClose={() => setShowFilter(false)}
+                    value={filterValue}
+                    boxRef={boxRef}
+                    handleClick={(value) => setFilterValue('')}
                   />
                 }
               </Box>

@@ -6,7 +6,7 @@ import ListItemText from '@mui/material/ListItemText';
 import { Grid, Box } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components';
 
-const ITEM_HEIGHT = 48;
+const ITEM_HEIGHT = 60;
 
 interface IMenuMultipleChoiceProps {
   id: string;
@@ -15,6 +15,8 @@ interface IMenuMultipleChoiceProps {
   boxRef: any;
   options: string[];
   selected: string[];
+  ItemHeight?: number;
+  footerOpt?: boolean
 }
 
 export const MenuMultipleChoice: React.FC<IMenuMultipleChoiceProps> = (props) => {
@@ -30,7 +32,7 @@ export const MenuMultipleChoice: React.FC<IMenuMultipleChoiceProps> = (props) =>
         onClose={() => props.handleClose()}
         PaperProps={{
           style: {
-            maxHeight: ITEM_HEIGHT * 4.5,
+            maxHeight: props?.ItemHeight ? props.ItemHeight : ITEM_HEIGHT * 4.5,
             width: '400px',
 
           },
@@ -43,7 +45,7 @@ export const MenuMultipleChoice: React.FC<IMenuMultipleChoiceProps> = (props) =>
             <ListItemText primary={option} />
           </MenuItem>
         ))}
-        <Grid item p={1} sx={{
+        {!props?.footerOpt ? <Grid item p={1} sx={{
           display: 'flex',
           flexDirection: 'row',
           alignItems: 'center',
@@ -57,8 +59,8 @@ export const MenuMultipleChoice: React.FC<IMenuMultipleChoiceProps> = (props) =>
           }}>
             Done
           </Body2>
-        </Grid>
+        </Grid> : null}
       </Menu>
-    </div>
+    </div >
   );
 }

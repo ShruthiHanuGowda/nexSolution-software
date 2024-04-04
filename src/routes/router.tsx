@@ -123,6 +123,7 @@ import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettin
 import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockPin';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
+import { ContentMarketing } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Content/Content';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1183,6 +1184,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MARKETING_CONTENT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/content',
+      href: accessRoutes('/setting/marketing/content'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1876,6 +1886,12 @@ export const router = createBrowserRouter(
                   .path
               ),
               element: <EmailAndTextMarketing />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_CONTENT.main.path
+              ),
+              element: <ContentMarketing />,
             },
           ],
         },
