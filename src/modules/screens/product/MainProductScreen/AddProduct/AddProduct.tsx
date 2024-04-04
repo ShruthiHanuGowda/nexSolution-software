@@ -38,7 +38,7 @@ import EditCatModal from './partials/EditCatModal';
 import { ImageFile } from './partials/ImageFile';
 
 export const AddProduct = () => {
-  const [images, setImages] = useState<File[]>([]);
+  const [images, setImages] = useState('');
   const [imageURLs, setImageURLs] = useState<string[]>([]);
   const [editBrandModal, setEditBrandModal] = useState(false);
   const [deleteBrandModal, setDeleteBrandModal] = useState(false);
@@ -112,7 +112,7 @@ export const AddProduct = () => {
         quantity: productDetail?.quantity,
         orderLevel: productDetail?.reorderLevel,
         branches: [productDetail?.branches?.[0]?.id],
-        storage: productDetail?.storage,
+        storage: productDetail?.storage?.id,
         points: productDetail?.points,
         vat: productDetail?.vat?.id,
         vendor: productDetail?.vendor?.id,
@@ -350,25 +350,15 @@ export const AddProduct = () => {
             Brand Name
           </Body2>
           <Select
-            defaultValue='select brand'
+            // defaultValue='Select an option'
             fullWidth
             id='brand'
             onBlur={handleBlur}
             value={
               brands?.results.find((brand) => brand.id === values.brand)
-                ?.name || ''
+                ?.name || 'Select an option'
             }
-            renderValue={(selected) => (
-              <Box
-                sx={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  width: '100%',
-                }}
-              >
-                {selected}
-              </Box>
-            )}
+            renderValue={(selected) => selected}
             onChange={(e) => {
               const selectedBrandName = e.target.value;
               const selectedBrand = brands?.results?.find(
@@ -448,11 +438,11 @@ export const AddProduct = () => {
             Category Name
           </Body2>
           <Select
-            defaultValue='select category'
+            // defaultValue='Select an option'
             fullWidth
             value={
               categories?.results.find((cat) => cat.id === values.category)
-                ?.name || ''
+                ?.name || 'Select an option'
             }
             id='category'
             onChange={(e) => {
@@ -463,17 +453,7 @@ export const AddProduct = () => {
               setFieldValue('category', selectedCategory?.id as string);
             }}
             onBlur={handleBlur}
-            renderValue={(selected) => (
-              <Box
-                sx={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  width: '100%',
-                }}
-              >
-                {selected}
-              </Box>
-            )}
+            renderValue={(selected) => selected}
           >
             {categories?.results?.map((cat: { name: string; id: string }) => (
               <MenuItem id={cat.id} value={cat.name}>
@@ -642,14 +622,14 @@ export const AddProduct = () => {
             Branch
           </Body2>
           <Select
-            defaultValue='Beautiful Minds Salon'
+            // defaultValue='Select an option'
             fullWidth
             id='branches'
             onBlur={handleBlur}
             value={
               branches?.results.find(
                 (branch) => branch.id === values.branches?.[0]
-              )?.name || ''
+              )?.name || 'Select an option'
             }
             onChange={(e) => {
               const selectedBranchName = e.target.value;
@@ -680,13 +660,13 @@ export const AddProduct = () => {
             Storage
           </Body2>
           <Select
-            defaultValue='Beautiful Minds Salon'
+            // defaultValue='Select an option'
             fullWidth
             id='storage'
             onBlur={handleBlur}
             value={
               branches?.results.find((branch) => branch.id === values.storage)
-                ?.name || ''
+                ?.name || 'Select an option'
             }
             onChange={(e) => {
               const selectedBranchName = e.target.value;
@@ -695,6 +675,7 @@ export const AddProduct = () => {
               );
               setFieldValue('storage', selectedBranch?.id as string);
             }}
+            renderValue={(selected) => selected}
           >
             {branches?.results?.map((cat: { name: string; id: string }) => (
               <MenuItem id={cat.id} value={cat.name}>
@@ -739,12 +720,13 @@ export const AddProduct = () => {
             Vat
           </Body2>
           <Select
-            defaultValue='5%'
+            // defaultValue='Select an option'
             fullWidth
             id='vat'
             onBlur={handleBlur}
             value={
-              vats?.results.find((vat) => vat.id === values.vat)?.amount || ''
+              vats?.results.find((vat) => vat.id === values.vat)?.amount ||
+              'Select an option'
             }
             onChange={(e) => {
               const selectedVatAmount = e.target.value;
@@ -773,13 +755,13 @@ export const AddProduct = () => {
             Vendor
           </Body2>
           <Select
-            defaultValue='None'
+            // defaultValue='Select an option'
             fullWidth
             id='vendor'
             onBlur={handleBlur}
             value={
               vendors?.results.find((vendor) => vendor.id === values.vendor)
-                ?.name || ''
+                ?.name || 'Select an option'
             }
             onChange={(e) => {
               const selectedVendorName = e.target.value;
@@ -788,6 +770,7 @@ export const AddProduct = () => {
               );
               setFieldValue('vendor', selectedVendor?.id as string);
             }}
+            renderValue={(selected) => selected}
           >
             {vendors?.results?.map((vendor: { name: string; id: string }) => (
               <MenuItem id={vendor.id} value={vendor.name}>

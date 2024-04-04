@@ -1,6 +1,12 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { Select } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
+import { useGetBrands } from 'apis/Brand/BrandApi';
+import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
+import { useGetVendorProducts } from 'apis/Vendor/VendorApi';
+import { useAtom } from 'jotai';
 
 import {
   Body2,
@@ -9,11 +15,13 @@ import {
   Grid,
   MenuItem,
   Modal,
-  Select,
 } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg';
+
+import { purchaseOrderAtom } from '../../../NewPurchaseOrder';
 
 import { AddProductModalTable } from './AddProductModalTable/AddProductModalTable';
 
@@ -25,12 +33,49 @@ interface MyComponentProps {
 export const AddMultipleProductModal: React.FunctionComponent<
   MyComponentProps
 > = ({ open, onClose }) => {
+  const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
+  const [selectedCategory, setSelectedCategory] = useState<{
+    name: string;
+    id: string;
+  }>();
+  const [selectedBrand, setSelectedBrand] = useState<{
+    name: string;
+    id: string;
+  }>();
+
+  const { id } = useParams();
+
+  const { data: brands } = useGetBrands(BRANCH_ID);
+  const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'product');
+
+  const { data: vendorProducts } = useGetVendorProducts(
+    id,
+    selectedBrand?.id,
+    selectedCategory?.id
+  );
+
+  const [productList, setProductList] = useState(vendorProducts?.results);
+
+  useEffect(() => {
+    if (vendorProducts) {
+      setProductList(vendorProducts?.results);
+    }
+  }, [vendorProducts]);
+
+  const handleCreate = () => {
+    const newProductList = productList?.filter((item) => item.checked);
+    setPurchaseOrder({ ...purchaseOrder, products: newProductList });
+    onClose();
+  };
   return (
     <Modal
       aria-labelledby='transition-modal-title'
       aria-describedby='transition-modal-description'
       open={open}
-      onClose={() => onClose()}
+      onClose={() => {
+        setProductList([]);
+        onClose();
+      }}
       closeAfterTransition
       slots={{ backdrop: Backdrop }}
       slotProps={{
@@ -97,19 +142,29 @@ export const AddMultipleProductModal: React.FunctionComponent<
                   Category
                 </Body2>
                 <Select
-                  onChange={(value) => {
-                    console.log(value);
-                  }}
-                  defaultValue='All categories'
+                  defaultValue='select category'
                   fullWidth
+                  value={
+                    categories?.results.find(
+                      (cat) => cat.id === selectedCategory?.id
+                    )?.name || ''
+                  }
+                  id='category'
+                  onChange={(e) => {
+                    const selectedCategoryName = e.target.value;
+                    const selectedCategory = categories?.results?.find(
+                      (cat) => cat.name === selectedCategoryName
+                    );
+                    setSelectedCategory(selectedCategory);
+                  }}
                 >
-                  {[
-                    { value: 15, lable: 'cat A' },
-                    { value: 30, lable: 'cat B' },
-                    { value: 45, lable: 'cat C' },
-                  ].map((i) => (
-                    <MenuItem value={i.value}>{i.lable}</MenuItem>
-                  ))}
+                  {categories?.results?.map(
+                    (cat: { name: string; id: string }) => (
+                      <MenuItem id={cat.id} value={cat.name}>
+                        {cat.name}
+                      </MenuItem>
+                    )
+                  )}
                 </Select>
               </Grid>
               <Grid item lg={8}>
@@ -123,24 +178,37 @@ export const AddMultipleProductModal: React.FunctionComponent<
                   Brand Names
                 </Body2>
                 <Select
-                  onChange={(value) => {
-                    console.log(value);
-                  }}
-                  defaultValue='All brands'
+                  defaultValue='select brand'
                   fullWidth
+                  id='brand'
+                  value={
+                    brands?.results.find(
+                      (brand) => brand.id === selectedBrand?.id
+                    )?.name || ''
+                  }
+                  onChange={(e) => {
+                    const selectedBrandName = e.target.value;
+                    const selectedBrand = brands?.results?.find(
+                      (brand) => brand.name === selectedBrandName
+                    );
+                    setSelectedBrand(selectedBrand);
+                  }}
                 >
-                  {[
-                    { value: 15, lable: 'Brand A' },
-                    { value: 30, lable: 'Brand B' },
-                    { value: 45, lable: 'Brand C' },
-                  ].map((i) => (
-                    <MenuItem value={i.value}>{i.lable}</MenuItem>
-                  ))}
+                  {brands?.results?.map(
+                    (brand: { name: string; id: string }) => (
+                      <MenuItem id={brand.id} value={brand.name}>
+                        {brand.name}
+                      </MenuItem>
+                    )
+                  )}
                 </Select>
               </Grid>
             </Grid>
             <Grid item lg={12} mt={4}>
-              <AddProductModalTable />
+              <AddProductModalTable
+                productList={productList}
+                setProductList={setProductList}
+              />
             </Grid>
             <Grid item lg={12} mb={2} mt={6}>
               <Divider />
@@ -165,9 +233,9 @@ export const AddMultipleProductModal: React.FunctionComponent<
                 ml={2}
                 sx={{ borderRadius: '10px !important' }}
                 variant='contained'
-                onClick={() => onClose()}
+                onClick={handleCreate}
               >
-                {'create'}
+                Create
               </Button>
             </Grid>
           </Grid>

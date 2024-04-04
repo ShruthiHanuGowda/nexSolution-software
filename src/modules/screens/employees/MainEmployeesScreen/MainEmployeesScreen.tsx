@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
-import { useRecoilState } from 'recoil';
+import { useSetAtom } from 'jotai';
 
 import { Box } from '@flyksoft/design';
 import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
@@ -8,7 +8,7 @@ import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle
 import { EmployeeManegment } from './partials';
 
 const MainEmployeesScreen = () => {
-  const [, setHeaderTitle] = useRecoilState(headerTitleAtom);
+  const setHeaderTitle = useSetAtom(headerTitleAtom);
   useEffect(() => {
     setHeaderTitle({
       title: 'Employees',

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Hidden, IconButton, useMediaQuery, useTheme } from '@mui/material';
 import { atom, useAtom, useSetAtom } from 'jotai';
-import { useRecoilState } from 'recoil';
 
 import { Box, InputText, Tab, Tabs } from '@flyksoft/design';
 import { FilterSvg, SearchSvg } from '@flyksoft/icons/svg';
@@ -52,7 +51,7 @@ function a11yProps(index: number) {
 }
 export const CustomerDetailsHistory = () => {
   const [value, setValue] = React.useState(0);
-  const [, setHeaderTitle] = useRecoilState(headerTitleAtom);
+  const setHeaderTitle = useSetAtom(headerTitleAtom);
   const [filteredAppointmentHistory, setFilteredAppointmentHistory] = useAtom(
     customerAppointmentHistoryFilter
   );

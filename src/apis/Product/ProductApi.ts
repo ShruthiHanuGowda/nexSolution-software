@@ -15,7 +15,7 @@ const createProduct = async (
     headers: {
       token: token,
       branchId: branchId,
-      'Content-Type': 'application/json',
+      'Content-Type': 'multipart/form-data',
     },
     body: JSON.stringify(newProduct),
   });
@@ -197,7 +197,7 @@ export const useGetUpdateProduct = (branchId: string) => {
       onSuccess: () => {
         queryClient.refetchQueries('products');
         queryClient.invalidateQueries('productDetails');
-        navigate('/en/product/products');
+        navigate(-1);
       },
     }
   );

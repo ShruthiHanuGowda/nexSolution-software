@@ -1,21 +1,8 @@
-import { useEffect } from 'react';
-import { useRecoilState } from 'recoil';
-
 import { Box, Grid } from '@flyksoft/design';
-import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
 import { CustomerDetailsProfile, CustomerTabs } from './partials';
 
 export const CustomerDetailsBox = () => {
-  const [, setHeaderTitle] = useRecoilState(headerTitleAtom);
-  useEffect(() => {
-    setHeaderTitle({
-      title: 'Customer',
-      subTitle: 'add customer',
-      describe: '',
-    });
-  }, []);
-
   return (
     <Box
       sx={{

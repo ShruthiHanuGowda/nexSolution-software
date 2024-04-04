@@ -10,7 +10,6 @@ import { useFormik } from 'formik';
 import { countries } from 'helpers/countries';
 import { parsePhoneNumber, stringifyPhoneNumber } from 'helpers/phone';
 import { MuiTelInput } from 'mui-tel-input';
-import { useRecoilState } from 'recoil';
 import { customerSchema } from 'schemas';
 
 import {
@@ -25,21 +24,13 @@ import {
 } from '@flyksoft/design';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 export const AddCustomerFormBox = () => {
-  const [, setHeaderTitle] = useRecoilState(headerTitleAtom);
   const location = useLocation();
   const navigate = useNavigate();
 
   const { id } = useParams();
   const isEditMode = location?.pathname.includes('edit');
-  useEffect(() => {
-    setHeaderTitle({
-      title: 'Customer',
-      subTitle: 'add customer',
-      describe: '',
-    });
-  }, []);
+
   const { data: customerDetail, isLoading } = useGetCustomerDetails(
     id!,
     BRANCH_ID

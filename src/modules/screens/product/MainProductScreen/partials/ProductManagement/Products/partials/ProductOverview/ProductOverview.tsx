@@ -1,4 +1,5 @@
 import { Box, Hidden, useTheme } from '@flyksoft/design';
+
 import { ProductOverviewTable } from './partials/ProductOverViewTable';
 import { ProductOverviewTableMobile } from './partials/ProductOverviewTableMobile';
 

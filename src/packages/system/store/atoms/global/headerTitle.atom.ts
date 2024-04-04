@@ -1,10 +1,8 @@
-import { atom } from 'recoil';
+import { atom } from 'jotai';
 
 export const headerTitleAtom = atom({
-  key: 'headerTitle',
-  default: {
-    title: '',
-    subTitle: '',
-    describe: '',
-  },
+  title: '',
+  titlePath: '',
+  subTitle: '',
+  describe: '',
 });
