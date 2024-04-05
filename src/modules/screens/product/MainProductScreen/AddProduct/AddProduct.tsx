@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { LoadingButton } from '@mui/lab';
 import { Button, ButtonBase, Select, styled, TextField } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useGetBranchesQuery } from 'apis/Branch/branchApis';
@@ -11,6 +12,7 @@ import {
 import { useUploadImages } from 'apis/File/fileApi';
 import {
   useCreateProduct,
+  useDeleteProductImage,
   useGetProductDetails,
   useGetUpdateProduct,
 } from 'apis/Product/ProductApi';
@@ -78,11 +80,11 @@ export const AddProduct = () => {
   const deleteBrand = useDeleteBrand(BRANCH_ID);
   const deleteCategoryMutation = useDeleteCategoryMutation(BRANCH_ID);
   const deleteVendor = useDeleteVendor(BRANCH_ID);
+  const deleteProductImage = useDeleteProductImage(id!);
 
   const updateProduct = useGetUpdateProduct(BRANCH_ID);
 
   const isEditMode = location?.pathname.includes('edit-product');
-
   const handleDeleteBrand = () => {
     deleteBrand.mutate(selectedBrand?.id);
     setDeleteBrandModal(false);
@@ -125,6 +127,7 @@ export const AddProduct = () => {
         enableAutomaticallyAdd: productDetail?.enableAutomaticallyAdd,
         images: productDetail?.images,
       });
+      setImages(productDetail?.images);
     }
   }, [productDetail]);
 
@@ -182,10 +185,17 @@ export const AddProduct = () => {
   });
 
   useEffect(() => {
-    setFieldValue(
-      'images',
-      uploadImages?.data?.results?.map((image) => image.file)
-    );
+    if (isEditMode) {
+      setFieldValue(
+        'images',
+        images?.map((image) => image.file)
+      );
+    } else {
+      setFieldValue(
+        'images',
+        uploadImages?.data?.results?.map((image) => image.file)
+      );
+    }
   }, [uploadImages?.data, setFieldValue]);
 
   function onImageChange(e: any) {
@@ -193,16 +203,11 @@ export const AddProduct = () => {
       file,
       url: URL.createObjectURL(file),
     }));
-    console.log('newImagesss', newImages);
     setImages([...images, ...newImages]);
     uploadImages.mutate([
       ...images.map((image) => image.file),
       ...newImages.map((image) => image.file),
     ]);
-    // setFieldValue(
-    //   'images',
-    //   uploadImages?.data?.results?.map((image) => image.file)
-    // );
   }
 
   const handleClick = (event) => {
@@ -210,9 +215,19 @@ export const AddProduct = () => {
   };
 
   const handlePictureDelete = (url: string) => {
+    // if (isEditMode) {
+    //   const selectedImage = images.find((image) => image.url === url);
+    //   deleteProductImage.mutate({
+    //     image: selectedImage?.file,
+    //   });
+    // } else {
     const newImages = images.filter((image) => image.url !== url);
     setImages(newImages);
-    uploadImages.mutate(newImages.map((image) => image.file));
+    uploadImages.mutate([
+      ...images.map((image) => image.file),
+      ...newImages.map((image) => image.file),
+    ]);
+    // }
   };
 
   return (
@@ -1033,14 +1048,30 @@ export const AddProduct = () => {
           <Button variant='outlined' onClick={() => navigate('/en/product')}>
             Cancel
           </Button>
-          <Button
-            sx={{ borderRadius: '10px !important', px: 3 }}
-            variant='contained'
-            disabled={isSubmitting || uploadImages?.isLoading}
-            type='submit'
-          >
-            {isEditMode ? 'Save' : 'Create'}
-          </Button>
+          {uploadImages?.isLoading ? (
+            <LoadingButton
+              sx={{
+                borderRadius: '10px !important',
+                px: 3,
+                width: '100px',
+                '.MuiLoadingButton-loadingIndicator': {
+                  color: '#fff',
+                },
+              }}
+              loading
+              variant='contained'
+              loadingIndicator='uploading...'
+            />
+          ) : (
+            <Button
+              sx={{ borderRadius: '10px !important', px: 3 }}
+              variant='contained'
+              disabled={isSubmitting}
+              type='submit'
+            >
+              {isEditMode ? 'Save' : 'Create'}
+            </Button>
+          )}
         </Box>
       </Grid>
     </form>

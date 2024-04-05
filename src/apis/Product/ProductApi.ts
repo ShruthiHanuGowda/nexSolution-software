@@ -237,3 +237,41 @@ export const useDeleteProduct = (branchId: string) => {
     }
   );
 };
+
+const deleteProductImage = async (
+  productId: string,
+  image: any,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/product/${productId}/image`, {
+    method: 'DELETE',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(image),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useDeleteProductImage = (productId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (image: any) => {
+      if (!loginResponse?.accessToken || !productId) {
+        throw new Error('Access token is not available');
+      }
+      return deleteProductImage(productId, image, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('productDetails');
+      },
+    }
+  );
+};
