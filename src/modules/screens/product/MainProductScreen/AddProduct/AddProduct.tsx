@@ -20,6 +20,7 @@ import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useDeleteVendor, useGetVendors } from 'apis/Vendor/VendorApi';
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
+import { atom, useAtom, useAtomValue } from 'jotai';
 import { productSchema } from 'schemas';
 
 import { Body2, Box, InputText, MenuItem } from '@flyksoft/design/components';
@@ -36,19 +37,28 @@ import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import AddBrandModal from './partials/AddBrandModal';
 import EditBrandModal from './partials/EditBrandModal';
 import EditCatModal from './partials/EditCatModal';
 import { ImageFile } from './partials/ImageFile';
+import ManageBrandModal, {
+  selectedBrandAtom,
+} from './partials/ManageBrandModal';
 
+export const editBrandModalAtom = atom(false);
+export const addBrandModalAtom = atom(false);
+export const manageBrandModalAtom = atom(false);
+export const deleteBrandModalAtom = atom(false);
 export const AddProduct = () => {
   const [images, setImages] = useState<{ file: File; url: string }[]>([]);
-  const [editBrandModal, setEditBrandModal] = useState(false);
-  const [deleteBrandModal, setDeleteBrandModal] = useState(false);
+  const [editBrandModal, setEditBrandModal] = useAtom(editBrandModalAtom);
+  const [addBrandModal, setAddBrandModal] = useAtom(addBrandModalAtom);
+  const [manageBrandModal, setManageBrandModal] = useAtom(manageBrandModalAtom);
+  const selectedBrand = useAtomValue(selectedBrandAtom);
+
+  const [deleteBrandModal, setDeleteBrandModal] = useAtom(deleteBrandModalAtom);
   const [deleteVendorModal, setDeleteVendorModal] = useState(false);
-  const [selectedBrand, setSelectedBrand] = useState<{
-    id: string;
-    name: string;
-  }>();
+
   const [selectedCat, setSelectedCat] = useState<{
     id: string;
     name: string;
@@ -185,18 +195,16 @@ export const AddProduct = () => {
   });
 
   useEffect(() => {
-    if (isEditMode) {
-      setFieldValue(
-        'images',
-        images?.map((image) => image.file)
-      );
-    } else {
-      setFieldValue(
-        'images',
-        uploadImages?.data?.results?.map((image) => image.file)
-      );
-    }
-  }, [uploadImages?.data, setFieldValue]);
+    const imagesToSet =
+      isEditMode &&
+      (!uploadImages?.data || uploadImages?.data?.results.length === 0)
+        ? images
+        : uploadImages?.data?.results;
+    setFieldValue(
+      'images',
+      imagesToSet?.map((image) => image.file)
+    );
+  }, [uploadImages?.data, setFieldValue, isEditMode, images]);
 
   function onImageChange(e: any) {
     const newImages = [...e.target.files].map((file) => ({
@@ -215,23 +223,28 @@ export const AddProduct = () => {
   };
 
   const handlePictureDelete = (url: string) => {
-    // if (isEditMode) {
-    //   const selectedImage = images.find((image) => image.url === url);
-    //   deleteProductImage.mutate({
-    //     image: selectedImage?.file,
-    //   });
-    // } else {
     const newImages = images.filter((image) => image.url !== url);
     setImages(newImages);
     uploadImages.mutate([
       ...images.map((image) => image.file),
       ...newImages.map((image) => image.file),
     ]);
-    // }
   };
 
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
+      <ManageBrandModal
+        open={manageBrandModal}
+        onClose={() => setManageBrandModal(false)}
+        onSubmit={() => {
+          setManageBrandModal(false);
+        }}
+        selectedBrand={selectedBrand}
+      />
+      <AddBrandModal
+        open={addBrandModal}
+        onClose={() => setAddBrandModal(false)}
+      />
       <EditBrandModal
         open={editBrandModal}
         onClose={() => setEditBrandModal(false)}
@@ -393,38 +406,7 @@ export const AddProduct = () => {
           >
             {brands?.results?.map((brand: { name: string; id: string }) => (
               <MenuItem id={brand.id} value={brand.name}>
-                <Box
-                  sx={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    width: '100%',
-                  }}
-                >
-                  {brand.name}
-                  <Box>
-                    <ButtonBase
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setSelectedBrand(brand);
-                        setEditBrandModal(true);
-                      }}
-                      sx={{ pr: 2 }}
-                    >
-                      <EditSvg fill={'#808080'} />
-                    </ButtonBase>{' '}
-                    <ButtonBase
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setSelectedBrand(brand);
-                        setDeleteBrandModal(true);
-                      }}
-                    >
-                      <DeleteSvg fill={'#808080'} />
-                    </ButtonBase>
-                  </Box>
-                </Box>
+                {brand.name}
               </MenuItem>
             ))}
           </Select>
@@ -432,10 +414,10 @@ export const AddProduct = () => {
             <ErrorTitle>{errors.brand}</ErrorTitle>
           )}
           <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
-            <AddSquare
+            {/* <AddSquare
               style={{ cursor: 'pointer' }}
               onClick={() => navigate(ROUTES.PRODUCT_ADD_ADD_BRAND.main.href)}
-            />{' '}
+            />{' '} */}
             <Body2
               alignItems='center'
               justifyContent='center'
@@ -445,9 +427,9 @@ export const AddProduct = () => {
                 color: (theme: any) => theme.palette.primary.main,
                 cursor: 'pointer',
               }}
-              onClick={() => navigate(ROUTES.PRODUCT_ADD_ADD_BRAND.main.href)}
+              onClick={() => setManageBrandModal(true)}
             >
-              Add Brand
+              Manage Brand
             </Body2>
           </Box>
         </Grid>

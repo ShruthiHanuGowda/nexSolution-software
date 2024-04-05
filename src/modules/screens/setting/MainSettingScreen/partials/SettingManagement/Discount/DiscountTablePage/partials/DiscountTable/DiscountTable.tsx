@@ -1,13 +1,15 @@
-import { useState } from 'react'
+import { useState } from 'react';
 import { useMediaQuery, useTheme } from '@mui/material';
-import { TableOverview } from './TableOverview';
-import { AddBottomButton } from '@flyksoft/modules/Components';
+
 import { Box, Pagination } from '@flyksoft/design';
+import { AddBottomButton } from '@flyksoft/modules/Components';
+
+import { TableOverview } from './TableOverView';
 
 export const DiscountTable = () => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
-  const [campaignInfoOpen, setCampaignInfoOpen] = useState<boolean>(false)
+  const [campaignInfoOpen, setCampaignInfoOpen] = useState<boolean>(false);
 
   return (
     <>
@@ -39,8 +41,7 @@ export const DiscountTable = () => {
             defaultPage={0}
             shape='rounded'
           />
-          <Box>
-          </Box>
+          <Box></Box>
           <AddBottomButton onclick={() => setCampaignInfoOpen(true)} />
         </Box>
       </Box>

@@ -1,18 +1,26 @@
 import { useEffect, useState } from 'react';
 import {
   Button,
+  ButtonBase,
   Dialog,
   DialogActions,
   DialogContent,
   DialogContentText,
+  DialogTitle,
   Grid,
   useMediaQuery,
 } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { useUpdateBrand } from 'apis/Brand/BrandApi';
+import { useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, InputText } from '@flyksoft/design/components';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { CloseSvg } from '@flyksoft/icons/svg';
+
+import { manageBrandModalAtom } from '..';
+
+import { selectedBrandAtom } from './ManageBrandModal';
 
 export interface Brand {
   id: string;
@@ -21,24 +29,25 @@ export interface Brand {
 interface EditBrandModalProps {
   open: boolean;
   onClose: () => void;
-  onSubmit?: () => void;
-  brand: Brand;
 }
 
-const EditBrandModal = ({ open, onClose, brand }: EditBrandModalProps) => {
-  const [value, setValue] = useState(brand?.name);
+const EditBrandModal = ({ open, onClose }: EditBrandModalProps) => {
+  const selectedBrand = useAtomValue(selectedBrandAtom);
+  const [value, setValue] = useState(selectedBrand?.name);
+  const setManageBrandModal = useSetAtom(manageBrandModalAtom);
+
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const updateBrand = useUpdateBrand(BRANCH_ID);
 
   useEffect(() => {
-    if (brand?.name) {
-      setValue(brand?.name);
+    if (selectedBrand?.name) {
+      setValue(selectedBrand?.name);
     }
-  }, [brand?.name]);
+  }, [selectedBrand]);
   const onSubmit = () => {
     updateBrand.mutate({
-      id: brand?.id,
+      id: selectedBrand?.id,
       name: value,
     });
     setValue(null);
@@ -58,14 +67,30 @@ const EditBrandModal = ({ open, onClose, brand }: EditBrandModalProps) => {
         },
         '& .MuiPaper-root': {
           width: '600px',
-          alignItems: 'center',
-        },
-        '& .MuiDialogContent-root': {
-          width: '342px',
+          padding: '0 50px 50px 50px',
         },
       }}
     >
-      {/* <DialogTitle id='responsive-dialog-title'>Balance</DialogTitle> */}
+      <ButtonBase
+        sx={{ position: 'absolute', top: '20px', right: '40px' }}
+        onClick={() => {
+          onClose();
+        }}
+      >
+        <CloseSvg />
+      </ButtonBase>
+      <DialogTitle
+        id='responsive-dialog-title'
+        sx={{
+          pt: 7,
+          fontWeight: '600 !important',
+          fontSize: '20px !important',
+          justifyContent: 'center',
+          display: 'flex',
+        }}
+      >
+        Edit Brands
+      </DialogTitle>
       <DialogContent>
         <DialogContentText
           sx={{
@@ -95,12 +120,20 @@ const EditBrandModal = ({ open, onClose, brand }: EditBrandModalProps) => {
           </Grid>
         </DialogContentText>
       </DialogContent>
-      <DialogActions>
+
+      <DialogActions
+        sx={{
+          justifyContent: 'center',
+          display: 'flex',
+        }}
+      >
         <Button
+          sx={{ width: '155px' }}
           autoFocus
           onClick={() => {
             onClose();
             setValue(null);
+            setManageBrandModal(true);
           }}
           variant='outlined'
           color='secondary'
@@ -108,13 +141,13 @@ const EditBrandModal = ({ open, onClose, brand }: EditBrandModalProps) => {
           Cancel
         </Button>
         <Button
+          sx={{ width: '155px' }}
           onClick={onSubmit}
           autoFocus
           variant='contained'
           color='primary'
-          // disabled={amount === null || amount <= 0}
         >
-          save
+          Create
         </Button>
       </DialogActions>
     </Dialog>
