@@ -15,7 +15,7 @@ const createProduct = async (
     headers: {
       token: token,
       branchId: branchId,
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
     },
     body: JSON.stringify(newProduct),
   });

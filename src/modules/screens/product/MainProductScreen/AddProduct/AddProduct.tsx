@@ -8,6 +8,7 @@ import {
   useDeleteCategoryMutation,
   useFetchCategoriesQuery,
 } from 'apis/Category/categoryApi';
+import { useUploadImages } from 'apis/File/fileApi';
 import {
   useCreateProduct,
   useGetProductDetails,
@@ -38,12 +39,10 @@ import EditCatModal from './partials/EditCatModal';
 import { ImageFile } from './partials/ImageFile';
 
 export const AddProduct = () => {
-  const [images, setImages] = useState('');
-  const [imageURLs, setImageURLs] = useState<string[]>([]);
+  const [images, setImages] = useState<{ file: File; url: string }[]>([]);
   const [editBrandModal, setEditBrandModal] = useState(false);
   const [deleteBrandModal, setDeleteBrandModal] = useState(false);
   const [deleteVendorModal, setDeleteVendorModal] = useState(false);
-
   const [selectedBrand, setSelectedBrand] = useState<{
     id: string;
     name: string;
@@ -68,7 +67,7 @@ export const AddProduct = () => {
   const navigate = useNavigate();
 
   const createProduct = useCreateProduct(BRANCH_ID);
-
+  const uploadImages = useUploadImages();
   const { data: brands } = useGetBrands(BRANCH_ID);
 
   const { data: vendors } = useGetVendors(BRANCH_ID);
@@ -97,7 +96,6 @@ export const AddProduct = () => {
     deleteVendor.mutate(selectedVendor?.id);
     setDeleteVendorModal(false);
   };
-
   useEffect(() => {
     if (productDetail) {
       // Set Formik values based on productDetail
@@ -177,33 +175,44 @@ export const AddProduct = () => {
       enableEmployeeToSale: false,
       enableRevenueInReports: false,
       enableAutomaticallyAdd: false,
-      images: '',
+      images: [],
     },
     validationSchema: productSchema,
     onSubmit,
   });
 
   useEffect(() => {
-    if (images.length < 1) return;
-    const newImageUrls: any[] = [];
-    images.forEach((image) => newImageUrls.push(URL.createObjectURL(image)));
-    setImageURLs(newImageUrls);
-  }, [images]);
+    setFieldValue(
+      'images',
+      uploadImages?.data?.results?.map((image) => image.file)
+    );
+  }, [uploadImages?.data, setFieldValue]);
 
   function onImageChange(e: any) {
-    setImages([...images, ...e.target.files]);
+    const newImages = [...e.target.files].map((file) => ({
+      file,
+      url: URL.createObjectURL(file),
+    }));
+    console.log('newImagesss', newImages);
+    setImages([...images, ...newImages]);
+    uploadImages.mutate([
+      ...images.map((image) => image.file),
+      ...newImages.map((image) => image.file),
+    ]);
+    // setFieldValue(
+    //   'images',
+    //   uploadImages?.data?.results?.map((image) => image.file)
+    // );
   }
 
   const handleClick = (event) => {
     hiddenFileInput.current.click();
   };
 
-  const handlePictureDelete = (link: string) => {
-    let newImagesUrls: any[] = [];
-    newImagesUrls = imageURLs.filter((image) => {
-      return image !== link;
-    });
-    setImageURLs(newImagesUrls);
+  const handlePictureDelete = (url: string) => {
+    const newImages = images.filter((image) => image.url !== url);
+    setImages(newImages);
+    uploadImages.mutate(newImages.map((image) => image.file));
   };
 
   return (
@@ -1015,8 +1024,8 @@ export const AddProduct = () => {
             />
           </Typography>
           <Grid container mt={2}>
-            {imageURLs.map((item) => (
-              <ImageFile item={item} handleDelete={handlePictureDelete} />
+            {images.map((image) => (
+              <ImageFile item={image.url} handleDelete={handlePictureDelete} />
             ))}
           </Grid>
         </Grid>
@@ -1027,7 +1036,7 @@ export const AddProduct = () => {
           <Button
             sx={{ borderRadius: '10px !important', px: 3 }}
             variant='contained'
-            disabled={isSubmitting}
+            disabled={isSubmitting || uploadImages?.isLoading}
             type='submit'
           >
             {isEditMode ? 'Save' : 'Create'}
