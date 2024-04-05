@@ -1,0 +1,82 @@
+import { useState } from 'react';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { DiscountSidebar } from '../DiscountSidebar';
+import { useTheme } from '@mui/system';
+import {
+  Button,
+  Box,
+  Grid,
+  Body2
+} from '@flyksoft/design/components';
+import { DiscountTable } from './partials/DiscountTable/DiscountTable';
+import { UploadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
+
+export const DiscountTablePage = () => {
+  const matches = useMediaQuery('(min-width:900px)');
+  return (
+    <>
+      <Grid
+        container
+        sx={{
+          border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
+          borderRadius: (theme: any) => theme.spacing(4.5),
+          boxShadow: (theme: any) => theme.shadows[11],
+          backgroundColor: (theme: any) => theme.palette.grey[100],
+          overflow: 'hidden',
+          mr: { lg: 3, xs: 2 },
+          ml: { lg: 3, xs: 2 },
+          width: 'auto',
+          justifyContent: {
+            xs: 'center',
+            lg: 'start',
+          },
+        }}
+      >
+        {matches && (
+          <Grid item xl={2.5} lg={3} md={3}>
+            <DiscountSidebar />
+          </Grid>
+        )}
+        <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
+          <Grid container direction={"row"} mt={2} ml={2} sx={{ justifyContent: "space-between" }}>
+            <Grid item>
+              <Body2 fontSize={20} fontWeight={600}>
+                Discount
+              </Body2>
+            </Grid>
+            <Grid item>
+              <Box mr={2} sx={{ display: 'flex', flexDirection: 'row' }}>
+                <Box
+                  p={1}
+                  sx={{
+                    borderRadius: (theme) => theme.spacing(1.9),
+                    backgroundColor: (theme) => theme.palette.background.paper,
+                    boxShadow: (theme) => theme.shadows[11],
+                    border: (theme: any) =>
+                      `2px solid ${theme.palette.grey[300]}`,
+                  }}
+                  mr={2}
+                >
+                  <FlashDiskSvg />
+                </Box>
+                <Box
+                  p={1}
+                  sx={{
+                    borderRadius: (theme) => theme.spacing(1.9),
+                    backgroundColor: (theme) => theme.palette.background.paper,
+                    boxShadow: (theme) => theme.shadows[11],
+                    border: (theme: any) =>
+                      `2px solid ${theme.palette.grey[300]}`,
+                  }}
+                >
+                  <UploadSvg />
+                </Box>
+              </Box>
+            </Grid>
+          </Grid>
+          <DiscountTable />
+        </Grid>
+      </Grid>
+    </>
+  );
+};

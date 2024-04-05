@@ -126,6 +126,7 @@ import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/par
 import { ContentMarketing } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Content/Content';
 import { CampaignMarketingSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/CampaignMarketingSetting/CampaignMarketingSetting';
 import { MarketingCampaignTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/CampaignTablePage/CampaignTablePage';
+import { DiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DiscountTablePage/DiscountTablePage';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1225,6 +1226,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_DISCOUNT_TABLE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/table',
+      href: accessRoutes('/setting/discount/table'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1936,6 +1946,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MARKETING_CAMPAIGN_TABLE.main.path
               ),
               element: <MarketingCampaignTablePage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_DISCOUNT_TABLE.main.path
+              ),
+              element: <DiscountTablePage />,
             },
           ],
         },

@@ -131,6 +131,7 @@ export const SettingHome = () => {
       icon: <TagSvg style={{ width: 40, height: 40, marginTop: '2rem' }} />,
       title: 'Discount',
       sub: 'Discount, Daily deals',
+      onClick: () => navigate(ROUTES.SETTING_DISCOUNT_TABLE.main.href),
     },
     {
       icon: (
