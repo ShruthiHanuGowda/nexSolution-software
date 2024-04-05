@@ -12,6 +12,7 @@ import { VectorIcon } from '@flyksoft/icons/svg';
 import BeautyClinicImage from '../../../../../../../../../public/BeautyClinic.jpg';
 import { Modal } from '@flyksoft/design';
 import { TemplateModal } from './partials/TemplateModal/TemplateModal';
+const CONTENTS = [1, 2, 3, 4, 5, 6, 7]
 
 export const ContentMarketing = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -71,7 +72,6 @@ export const ContentMarketing = () => {
                   justifyContent: 'center',
                   alignItems: 'center',
                   backgroundColor: '#F7F7F9',
-                  height: '20rem',
                   width: '15rem',
                   borderRadius: '5px',
                 }}>
@@ -83,51 +83,21 @@ export const ContentMarketing = () => {
                   Template
                 </Body2>
               </Grid>
-              <Grid onClick={() => setTemplateModalOpen(true)}>
-                <img
-                  src={BeautyClinicImage}
-                  style={{
-                    height: '20rem',
-                    width: '15rem',
-                  }}
-                />
-              </Grid>
-              <Grid>
-                <img
-                  src={BeautyClinicImage}
-                  style={{
-                    height: '20rem',
-                    width: '15rem',
-                  }}
-                />
-              </Grid>
-              <Grid>
-                <img
-                  src={BeautyClinicImage}
-                  style={{
-                    height: '20rem',
-                    width: '15rem',
-                  }}
-                />
-              </Grid>
-              <Grid>
-                <img
-                  src={BeautyClinicImage}
-                  style={{
-                    height: '20rem',
-                    width: '15rem',
-                  }}
-                />
-              </Grid>
-              <Grid>
-                <img
-                  src={BeautyClinicImage}
-                  style={{
-                    height: '20rem',
-                    width: '15rem',
-                  }}
-                />
-              </Grid>
+              {CONTENTS.map((content) => {
+                return (
+                  <Grid sx={{
+                    width: '15rem'
+                  }} onClick={() => setTemplateModalOpen(true)}>
+                    <img
+                      src={BeautyClinicImage}
+                      style={{
+                        width: '100%',
+                        objectFit: "containe"
+                      }}
+                    />
+                  </Grid>
+                )
+              })}
             </Grid>
             <Grid
               item

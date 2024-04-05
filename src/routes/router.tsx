@@ -124,6 +124,8 @@ import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScree
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
 import { ContentMarketing } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Content/Content';
+import { CampaignMarketingSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/CampaignMarketingSetting/CampaignMarketingSetting';
+import { MarketingCampaignTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/CampaignTablePage/CampaignTablePage';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1205,6 +1207,24 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MARKETING_CAMPAIGN_SETTING: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/setting',
+      href: accessRoutes('/setting/marketing/setting'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MARKETING_CAMPAIGN_TABLE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/table',
+      href: accessRoutes('/setting/marketing/table'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1904,6 +1924,18 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MARKETING_CONTENT.main.path
               ),
               element: <ContentMarketing />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_CAMPAIGN_SETTING.main.path
+              ),
+              element: <CampaignMarketingSetting />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_CAMPAIGN_TABLE.main.path
+              ),
+              element: <MarketingCampaignTablePage />,
             },
           ],
         },
