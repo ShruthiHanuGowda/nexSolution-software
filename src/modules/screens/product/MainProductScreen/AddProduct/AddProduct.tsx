@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { LoadingButton } from '@mui/lab';
 import { Button, ButtonBase, Select, styled, TextField } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useGetBranchesQuery } from 'apis/Branch/branchApis';
@@ -8,8 +9,10 @@ import {
   useDeleteCategoryMutation,
   useFetchCategoriesQuery,
 } from 'apis/Category/categoryApi';
+import { useUploadImages } from 'apis/File/fileApi';
 import {
   useCreateProduct,
+  useDeleteProductImage,
   useGetProductDetails,
   useGetUpdateProduct,
 } from 'apis/Product/ProductApi';
@@ -38,12 +41,10 @@ import EditCatModal from './partials/EditCatModal';
 import { ImageFile } from './partials/ImageFile';
 
 export const AddProduct = () => {
-  const [images, setImages] = useState('');
-  const [imageURLs, setImageURLs] = useState<string[]>([]);
+  const [images, setImages] = useState<{ file: File; url: string }[]>([]);
   const [editBrandModal, setEditBrandModal] = useState(false);
   const [deleteBrandModal, setDeleteBrandModal] = useState(false);
   const [deleteVendorModal, setDeleteVendorModal] = useState(false);
-
   const [selectedBrand, setSelectedBrand] = useState<{
     id: string;
     name: string;
@@ -68,7 +69,7 @@ export const AddProduct = () => {
   const navigate = useNavigate();
 
   const createProduct = useCreateProduct(BRANCH_ID);
-
+  const uploadImages = useUploadImages();
   const { data: brands } = useGetBrands(BRANCH_ID);
 
   const { data: vendors } = useGetVendors(BRANCH_ID);
@@ -79,11 +80,11 @@ export const AddProduct = () => {
   const deleteBrand = useDeleteBrand(BRANCH_ID);
   const deleteCategoryMutation = useDeleteCategoryMutation(BRANCH_ID);
   const deleteVendor = useDeleteVendor(BRANCH_ID);
+  const deleteProductImage = useDeleteProductImage(id!);
 
   const updateProduct = useGetUpdateProduct(BRANCH_ID);
 
   const isEditMode = location?.pathname.includes('edit-product');
-
   const handleDeleteBrand = () => {
     deleteBrand.mutate(selectedBrand?.id);
     setDeleteBrandModal(false);
@@ -97,7 +98,6 @@ export const AddProduct = () => {
     deleteVendor.mutate(selectedVendor?.id);
     setDeleteVendorModal(false);
   };
-
   useEffect(() => {
     if (productDetail) {
       // Set Formik values based on productDetail
@@ -127,6 +127,7 @@ export const AddProduct = () => {
         enableAutomaticallyAdd: productDetail?.enableAutomaticallyAdd,
         images: productDetail?.images,
       });
+      setImages(productDetail?.images);
     }
   }, [productDetail]);
 
@@ -177,33 +178,56 @@ export const AddProduct = () => {
       enableEmployeeToSale: false,
       enableRevenueInReports: false,
       enableAutomaticallyAdd: false,
-      images: '',
+      images: [],
     },
     validationSchema: productSchema,
     onSubmit,
   });
 
   useEffect(() => {
-    if (images.length < 1) return;
-    const newImageUrls: any[] = [];
-    images.forEach((image) => newImageUrls.push(URL.createObjectURL(image)));
-    setImageURLs(newImageUrls);
-  }, [images]);
+    if (isEditMode) {
+      setFieldValue(
+        'images',
+        images?.map((image) => image.file)
+      );
+    } else {
+      setFieldValue(
+        'images',
+        uploadImages?.data?.results?.map((image) => image.file)
+      );
+    }
+  }, [uploadImages?.data, setFieldValue]);
 
   function onImageChange(e: any) {
-    setImages([...images, ...e.target.files]);
+    const newImages = [...e.target.files].map((file) => ({
+      file,
+      url: URL.createObjectURL(file),
+    }));
+    setImages([...images, ...newImages]);
+    uploadImages.mutate([
+      ...images.map((image) => image.file),
+      ...newImages.map((image) => image.file),
+    ]);
   }
 
   const handleClick = (event) => {
     hiddenFileInput.current.click();
   };
 
-  const handlePictureDelete = (link: string) => {
-    let newImagesUrls: any[] = [];
-    newImagesUrls = imageURLs.filter((image) => {
-      return image !== link;
-    });
-    setImageURLs(newImagesUrls);
+  const handlePictureDelete = (url: string) => {
+    // if (isEditMode) {
+    //   const selectedImage = images.find((image) => image.url === url);
+    //   deleteProductImage.mutate({
+    //     image: selectedImage?.file,
+    //   });
+    // } else {
+    const newImages = images.filter((image) => image.url !== url);
+    setImages(newImages);
+    uploadImages.mutate([
+      ...images.map((image) => image.file),
+      ...newImages.map((image) => image.file),
+    ]);
+    // }
   };
 
   return (
@@ -1015,8 +1039,8 @@ export const AddProduct = () => {
             />
           </Typography>
           <Grid container mt={2}>
-            {imageURLs.map((item) => (
-              <ImageFile item={item} handleDelete={handlePictureDelete} />
+            {images.map((image) => (
+              <ImageFile item={image.url} handleDelete={handlePictureDelete} />
             ))}
           </Grid>
         </Grid>
@@ -1024,14 +1048,30 @@ export const AddProduct = () => {
           <Button variant='outlined' onClick={() => navigate('/en/product')}>
             Cancel
           </Button>
-          <Button
-            sx={{ borderRadius: '10px !important', px: 3 }}
-            variant='contained'
-            disabled={isSubmitting}
-            type='submit'
-          >
-            {isEditMode ? 'Save' : 'Create'}
-          </Button>
+          {uploadImages?.isLoading ? (
+            <LoadingButton
+              sx={{
+                borderRadius: '10px !important',
+                px: 3,
+                width: '100px',
+                '.MuiLoadingButton-loadingIndicator': {
+                  color: '#fff',
+                },
+              }}
+              loading
+              variant='contained'
+              loadingIndicator='uploading...'
+            />
+          ) : (
+            <Button
+              sx={{ borderRadius: '10px !important', px: 3 }}
+              variant='contained'
+              disabled={isSubmitting}
+              type='submit'
+            >
+              {isEditMode ? 'Save' : 'Create'}
+            </Button>
+          )}
         </Box>
       </Grid>
     </form>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   ButtonBase,
+  Divider,
   Paper,
   Select,
   styled,
@@ -87,13 +88,26 @@ export const ProductDetails = () => {
         }}
         direction='column'
       >
-        {/* <Grid sx={{ display: 'flex' }}>
-        <ProductImages />
-        <ProductImages />
-        <ProductImages />
-      </Grid>
+        <Grid sx={{ display: 'flex', gap: 3 }}>
+          {productDetail?.images?.map((item) => (
+            <img
+              style={{
+                border: '0.5px solid #E0E0E0',
+                boxShadow: '0px 0px 10px 0px #E0E0E0',
+                borderRadius: '10px',
+                width: '150px',
+                height: '100px',
+                objectFit: 'cover',
+              }}
+              srcSet={`${item}?w=164&h=164&fit=crop&auto=format&dpr=2 2x`}
+              src={item.url}
+              alt={item.file}
+              loading='lazy'
+            />
+          ))}
+        </Grid>
 
-      <Divider sx={{ height: 4, mt: 2, mb: 2 }} /> */}
+        <Divider sx={{ height: 4, mt: 2, mb: 2 }} />
 
         <Grid
           item
