@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   Box,
   ButtonBase,
@@ -10,8 +9,7 @@ import {
 } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { useGetBrands } from 'apis/Brand/BrandApi';
-import dayjs from 'dayjs';
-import { atom, useAtom, useSetAtom } from 'jotai';
+import { atom, useSetAtom } from 'jotai';
 
 import { Body2 } from '@flyksoft/design/components';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
@@ -36,29 +34,12 @@ const ManageBrandModal = ({ open, onClose }: ManageBrandModalProps) => {
   const theme = useTheme();
 
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const [value, setValue] = useState('Immediately');
-  const today = new Date();
-  const parseDate = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
-  const [date, setDate] = useState(parseDate);
-  const [editBrandModal, setEditBrandModal] = useAtom(editBrandModalAtom);
-  const [addBrandModal, setAddBrandModal] = useAtom(addBrandModalAtom);
+  const setEditBrandModal = useSetAtom(editBrandModalAtom);
+  const setAddBrandModal = useSetAtom(addBrandModalAtom);
   const setSelectedBrand = useSetAtom(selectedBrandAtom);
   const setDeleteBrandModal = useSetAtom(deleteBrandModalAtom);
 
   const { data: brands } = useGetBrands(BRANCH_ID);
-
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setValue((event.target as HTMLInputElement).value);
-
-    if (
-      (event.target as HTMLInputElement).value === 'Immediately' ||
-      (event.target as HTMLInputElement).value === 'End of current period'
-    ) {
-      setDate(parseDate);
-    } else {
-      setDate(dayjs(date).format('YYYY-MM-DD'));
-    }
-  };
 
   return (
     <Dialog
@@ -104,7 +85,6 @@ const ManageBrandModal = ({ open, onClose }: ManageBrandModalProps) => {
         >
           <AddSquare
             style={{ cursor: 'pointer', width: '13px', height: '13px' }}
-            // onClick={() => navigate(ROUTES.PRODUCT_ADD_ADD_BRAND.main.href)}
           />{' '}
           <Body2
             alignItems='center'

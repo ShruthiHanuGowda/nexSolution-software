@@ -38,39 +38,54 @@ import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import AddBrandModal from './partials/AddBrandModal';
+import AddCategoryModal from './partials/AddCategoryModal';
 import EditBrandModal from './partials/EditBrandModal';
 import EditCatModal from './partials/EditCatModal';
 import { ImageFile } from './partials/ImageFile';
 import ManageBrandModal, {
   selectedBrandAtom,
 } from './partials/ManageBrandModal';
+import ManageCategoryModal, {
+  selectedCategoryAtom,
+} from './partials/ManageCategoryModal';
 
 export const editBrandModalAtom = atom(false);
 export const addBrandModalAtom = atom(false);
 export const manageBrandModalAtom = atom(false);
 export const deleteBrandModalAtom = atom(false);
+
+export const manageCategoryModalAtom = atom(false);
+export const editCategoryModalAtom = atom(false);
+export const addCategoryModalAtom = atom(false);
+export const deleteCategoryModalAtom = atom(false);
+
 export const AddProduct = () => {
   const [images, setImages] = useState<{ file: File; url: string }[]>([]);
   const [editBrandModal, setEditBrandModal] = useAtom(editBrandModalAtom);
   const [addBrandModal, setAddBrandModal] = useAtom(addBrandModalAtom);
   const [manageBrandModal, setManageBrandModal] = useAtom(manageBrandModalAtom);
   const selectedBrand = useAtomValue(selectedBrandAtom);
-
   const [deleteBrandModal, setDeleteBrandModal] = useAtom(deleteBrandModalAtom);
+
+  const [manageCategoryModal, setManageCategoryModal] = useAtom(
+    manageCategoryModalAtom
+  );
+  const [editCategoryModal, setEditCategoryModal] = useAtom(
+    editCategoryModalAtom
+  );
+  const [addCategoryModal, setAddCategoryModal] = useAtom(addCategoryModalAtom);
+  const [deleteCategoryModal, setDeleteCategoryModal] = useAtom(
+    deleteCategoryModalAtom
+  );
+
+  const selectedCat = useAtomValue(selectedCategoryAtom);
+
   const [deleteVendorModal, setDeleteVendorModal] = useState(false);
 
-  const [selectedCat, setSelectedCat] = useState<{
-    id: string;
-    name: string;
-    type: string;
-  }>();
   const [selectedVendor, setSelectedVendor] = useState<{
     id: string;
     name: string;
   }>();
-
-  const [editCatModal, setEditCatModal] = useState(false);
-  const [deleteCatModal, setDeleteCatModal] = useState(false);
 
   const hiddenFileInput = useRef(null);
   const { id } = useParams();
@@ -102,7 +117,7 @@ export const AddProduct = () => {
   const handleDeleteCat = () => {
     deleteCategoryMutation.mutate(selectedCat?.id);
 
-    setDeleteCatModal(false);
+    setDeleteCategoryModal(false);
   };
   const handleDeleteVendor = () => {
     deleteVendor.mutate(selectedVendor?.id);
@@ -236,10 +251,6 @@ export const AddProduct = () => {
       <ManageBrandModal
         open={manageBrandModal}
         onClose={() => setManageBrandModal(false)}
-        onSubmit={() => {
-          setManageBrandModal(false);
-        }}
-        selectedBrand={selectedBrand}
       />
       <AddBrandModal
         open={addBrandModal}
@@ -248,7 +259,6 @@ export const AddProduct = () => {
       <EditBrandModal
         open={editBrandModal}
         onClose={() => setEditBrandModal(false)}
-        brand={selectedBrand}
       />
       <AlertModal
         body='This action cannot be undone. Are you sure you want to proceed?'
@@ -260,17 +270,24 @@ export const AddProduct = () => {
         cancelText='Cancel'
         submitText='Delete'
       />
+      <ManageCategoryModal
+        open={manageCategoryModal}
+        onClose={() => setManageCategoryModal(false)}
+      />
+      <AddCategoryModal
+        open={addCategoryModal}
+        onClose={() => setAddCategoryModal(false)}
+      />
       <EditCatModal
-        open={editCatModal}
-        onClose={() => setEditCatModal(false)}
-        cat={selectedCat}
+        open={editCategoryModal}
+        onClose={() => setEditCategoryModal(false)}
       />
       <AlertModal
         body='This action cannot be undone. Are you sure you want to proceed?'
         title={`Delete category ${selectedCat?.name}`}
-        isOpen={deleteCatModal}
-        onClose={() => setDeleteCatModal(false)}
-        onCancel={() => setDeleteCatModal(false)}
+        isOpen={deleteCategoryModal}
+        onClose={() => setDeleteCategoryModal(false)}
+        onCancel={() => setDeleteCategoryModal(false)}
         onSubmit={handleDeleteCat}
         cancelText='Cancel'
         submitText='Delete'
@@ -463,38 +480,7 @@ export const AddProduct = () => {
           >
             {categories?.results?.map((cat: { name: string; id: string }) => (
               <MenuItem id={cat.id} value={cat.name}>
-                <Box
-                  sx={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    width: '100%',
-                  }}
-                >
-                  {cat.name}
-                  <Box>
-                    <ButtonBase
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setSelectedCat(cat);
-                        setEditCatModal(true);
-                      }}
-                      sx={{ pr: 2 }}
-                    >
-                      <EditSvg fill={'#808080'} />
-                    </ButtonBase>{' '}
-                    <ButtonBase
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setSelectedCat(cat);
-                        setDeleteCatModal(true);
-                      }}
-                    >
-                      <DeleteSvg fill={'#808080'} />
-                    </ButtonBase>
-                  </Box>
-                </Box>
+                {cat.name}
               </MenuItem>
             ))}
           </Select>
@@ -502,12 +488,6 @@ export const AddProduct = () => {
             <ErrorTitle>{errors.category}</ErrorTitle>
           )}
           <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
-            <AddSquare
-              style={{ cursor: 'pointer' }}
-              onClick={() =>
-                navigate(ROUTES.PRODUCT_ADD_ADD_CATEGORY.main.href)
-              }
-            />{' '}
             <Body2
               alignItems='center'
               justifyContent='center'
@@ -517,11 +497,9 @@ export const AddProduct = () => {
                 color: (theme: any) => theme.palette.primary.main,
                 cursor: 'pointer',
               }}
-              onClick={() =>
-                navigate(ROUTES.PRODUCT_ADD_ADD_CATEGORY.main.href)
-              }
+              onClick={() => setManageCategoryModal(true)}
             >
-              Add Category
+              Manage Category
             </Body2>
           </Box>
         </Grid>

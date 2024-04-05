@@ -111,6 +111,7 @@ export const useCreateCategoryMutation = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const location = useLocation();
   return useMutation(
     ({ name, type }: Category) => {
       if (!loginResponse?.accessToken) {
@@ -122,7 +123,9 @@ export const useCreateCategoryMutation = () => {
       onSuccess: () => {
         queryClient.refetchQueries('services');
         queryClient.refetchQueries('categories');
-        navigate('../add-service');
+        if (location.pathname.includes('services/add_category/')) {
+          navigate('../add-service');
+        }
       },
       onError: (error) => {
         console.error('error', error);

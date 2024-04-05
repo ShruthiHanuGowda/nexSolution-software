@@ -106,7 +106,7 @@ const EditBrandModal = ({ open, onClose }: EditBrandModalProps) => {
               }}
               mb={1}
             >
-              brand name
+              Brand name
             </Body2>
 
             <InputText
