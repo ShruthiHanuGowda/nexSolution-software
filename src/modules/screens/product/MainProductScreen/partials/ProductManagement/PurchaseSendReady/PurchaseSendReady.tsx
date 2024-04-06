@@ -43,15 +43,16 @@ export const PurchaseSendReady = () => {
         address: values?.recipientAddress,
       },
     });
-    createPurchaseOrder.mutate({
-      ...purchaseOrder,
-      recipientAddress: {
-        name: values?.recipientName,
-        email: values?.recipientEmail,
-        phone: values?.recipientPhone,
-        address: values?.recipientAddress,
-      },
-    });
+  };
+
+  const handleNext = () => {
+    if (
+      (VendorError && Object.keys(VendorError).length > 0) ||
+      (errors && Object.keys(errors).length > 0)
+    ) {
+      return;
+    }
+    createPurchaseOrder.mutate(purchaseOrder);
   };
   const {
     values,
@@ -73,10 +74,15 @@ export const PurchaseSendReady = () => {
     validationSchema: purchaseRecipientSchema,
     onSubmit,
   });
-  console.log('errorrrrrrrrrrrrrrrre', errors);
+  console.log(
+    'ddddddddddddddddddd',
+    errors,
+    (VendorError && Object.keys(VendorError).length > 0) ||
+      (errors && Object.keys(errors).length > 0)
+  );
   console.log('purchaseOrdera', purchaseOrder);
 
-  const handleError = () => {
+  const handleVendorError = () => {
     if (
       !purchaseOrder?.vendor?.name ||
       !purchaseOrder?.vendor?.email ||
@@ -86,11 +92,22 @@ export const PurchaseSendReady = () => {
       return <ErrorTitle>Please Fill Vendor Form</ErrorTitle>;
     }
   };
+  const handleRecipientError = () => {
+    if (
+      (errors && Object.keys(errors).length > 0) ||
+      !purchaseOrder?.recipientAddress?.name ||
+      !purchaseOrder?.recipientAddress?.email ||
+      !purchaseOrder?.recipientAddress?.phone ||
+      !purchaseOrder?.recipientAddress.address
+    ) {
+      return <ErrorTitle>Please Fill Form</ErrorTitle>;
+    }
+  };
   return (
     <>
       <Grid sx={{ display: 'flex', flexDirection: 'column' }}>
         <VendorSection />
-        {handleError()}
+        {handleVendorError()}
         {/* {VendorError && Object.keys(VendorError).length > 0 && (
           <ErrorTitle>Please Fill Vendor Form</ErrorTitle>
         )} */}
@@ -241,6 +258,8 @@ export const PurchaseSendReady = () => {
           </Grid>
         </form>
       </Grid>
+      {handleRecipientError()}
+
       <Grid
         container
         lg={8}
@@ -261,6 +280,13 @@ export const PurchaseSendReady = () => {
           sx={{ borderRadius: '10px !important', px: 5 }}
           variant='contained'
           // type='submit'
+          onClick={() => {
+            handleNext();
+          }}
+          disabled={
+            (VendorError && Object.keys(VendorError).length > 0) ||
+            (errors && Object.keys(errors).length > 0)
+          }
         >
           Next
         </Button>
