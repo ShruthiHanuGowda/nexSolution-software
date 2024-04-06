@@ -80,3 +80,16 @@ export const inventorySchema = yup.object().shape({
   description: yup.string(),
   type: yup.string().required(),
 });
+
+export const purchaseVendorSchema = yup.object().shape({
+  vendorName: yup.string().required(),
+  vendorEmail: yup.string().email().required(),
+  vendorPhone: yup.string().required(),
+  vendorAddress: yup.string().required(),
+});
+export const purchaseRecipientSchema = yup.object().shape({
+  recipientName: yup.string().required(),
+  recipientEmail: yup.string().email().required(),
+  recipientPhone: yup.string().required(),
+  recipientAddress: yup.string().required(),
+});

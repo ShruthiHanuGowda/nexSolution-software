@@ -71,6 +71,7 @@ import { QuickTools } from '@flyksoft/modules/screens/setting/MainSettingScreen/
 import { SchedulingOptions } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/SchedulingOptions/SchedulingOptions';
 import { CashDrawerHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerHome/CashDrawerHome';
 import { CashDrawerTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerTable/CashDrawerTable';
+import { DiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DiscountTablePage/DiscountTablePage';
 import { Expenses } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/Expenses';
 import { AddExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/AddExpense/AddExpense';
 import { EditExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/EditExpense/EditExpense';
@@ -92,6 +93,9 @@ import { GiftCArdsOnlineSales } from '@flyksoft/modules/screens/setting/MainSett
 import { GiftCardsTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsTable/GiftCardsTable';
 import { NewGiftPromotion } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/NewGiftPromotion/NewGiftPromotion';
 import { LogoAndBranding } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/LogoAndBranding/LogoAndBranding';
+import { CampaignMarketingSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/CampaignMarketingSetting/CampaignMarketingSetting';
+import { MarketingCampaignTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/CampaignTablePage/CampaignTablePage';
+import { ContentMarketing } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Content/Content';
 import { EmailAndTextMarketing } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/EmailAndTextMarketing/EmailAndTextMarketing';
 import { EmailAndTextMarketingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/EmailAndTextMarketingHome/EmailAndTextMarketingHome';
 import { Membership } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Membership/Membership';
@@ -123,10 +127,6 @@ import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettin
 import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockPin';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
-import { ContentMarketing } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Content/Content';
-import { CampaignMarketingSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/CampaignMarketingSetting/CampaignMarketingSetting';
-import { MarketingCampaignTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/CampaignTablePage/CampaignTablePage';
-import { DiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DiscountTablePage/DiscountTablePage';
 import {
   AuthLayout,
   ForgotScreen,
@@ -313,6 +313,14 @@ export const ROUTES = {
     main: {
       icon: <ServicesSvg />,
       path: '/product/purchase-checkout/:id',
+      href: accessRoutes('/product/purchase-checkout'),
+      title: 'Purchase Order',
+    },
+  },
+  PRODUCT_PURCHASE_CHECKOUT_: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/purchase-checkout',
       href: accessRoutes('/product/purchase-checkout'),
       title: 'Purchase Order',
     },
@@ -1418,6 +1426,12 @@ export const router = createBrowserRouter(
                 },
                 {
                   path: defineRoutes(
+                    ROUTES.PRODUCT_PURCHASE_CHECKOUT_.main.path
+                  ),
+                  element: <ProductPurchaseCheckout />,
+                },
+                {
+                  path: defineRoutes(
                     ROUTES.PRODUCT_PURCHASE_RECEIVED.main.path
                   ),
                   element: <ProductPurchaseCheckout />,
@@ -1930,9 +1944,7 @@ export const router = createBrowserRouter(
               element: <EmailAndTextMarketing />,
             },
             {
-              path: defineRoutes(
-                ROUTES.SETTING_MARKETING_CONTENT.main.path
-              ),
+              path: defineRoutes(ROUTES.SETTING_MARKETING_CONTENT.main.path),
               element: <ContentMarketing />,
             },
             {
@@ -1948,9 +1960,7 @@ export const router = createBrowserRouter(
               element: <MarketingCampaignTablePage />,
             },
             {
-              path: defineRoutes(
-                ROUTES.SETTING_DISCOUNT_TABLE.main.path
-              ),
+              path: defineRoutes(ROUTES.SETTING_DISCOUNT_TABLE.main.path),
               element: <DiscountTablePage />,
             },
           ],

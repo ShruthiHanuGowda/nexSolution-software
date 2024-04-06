@@ -4,6 +4,7 @@ import { ButtonBase } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/system';
+import { useAtomValue } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import { Subtitle3 } from '@flyksoft/design';
@@ -19,6 +20,8 @@ import { ArchiveSvg } from '@flyksoft/icons/svg/common/ArchiveSvg';
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { purchaseOrderAtom } from '../NewPurchaseOrder';
+
 import { AddMultipleProductModal } from './partials/AddMultipleProducts/AddMultipleProducts';
 import { AddSingleProduct } from './partials/AddSingleProduct/AddSingleProduct';
 import { ProductOverview } from './partials/ProductOverview/ProductOverview';
@@ -28,6 +31,7 @@ export const Products = () => {
   const navigate = useNavigate();
   const [getPerm, setGetPerm] = useState<boolean>(false);
   const [addSingleProd, setAddSingleProd] = useState<boolean>(false);
+  const purchaseOrder = useAtomValue(purchaseOrderAtom);
 
   return (
     <>
@@ -135,7 +139,7 @@ export const Products = () => {
               Vendor
             </Body2>
             <Body1 fontSize={15} fontWeight={500}>
-              San Pick LLC
+              {purchaseOrder?.vendor?.name}
             </Body1>
           </Grid>
           <Grid>
@@ -148,7 +152,7 @@ export const Products = () => {
               Date Order
             </Body2>
             <Body1 fontSize={15} fontWeight={500}>
-              December 27, 2023
+              {purchaseOrder?.orderDate}
             </Body1>
           </Grid>
         </Grid>
@@ -199,12 +203,12 @@ export const Products = () => {
           }}
         >
           <Body1 mb={2} fontWeight={500}>
-            Sub Total: AED 50.00
+            Sub Total: AED {purchaseOrder?.totalReceivedPrice}
           </Body1>
           <Body1 mb={2} fontWeight={500}>
-            Vat: AED 2.50
+            Vat: AED {purchaseOrder?.totalVat}
           </Body1>
-          <Body1 fontWeight={600}>Total: AED 25.00</Body1>
+          <Body1 fontWeight={600}>Total: AED {purchaseOrder?.totalPrice}</Body1>
         </Grid>
         <Box
           sx={{
