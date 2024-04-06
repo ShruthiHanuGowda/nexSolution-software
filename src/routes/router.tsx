@@ -127,6 +127,8 @@ import { ContentMarketing } from '@flyksoft/modules/screens/setting/MainSettingS
 import { CampaignMarketingSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/CampaignMarketingSetting/CampaignMarketingSetting';
 import { MarketingCampaignTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/CampaignTablePage/CampaignTablePage';
 import { DiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DiscountTablePage/DiscountTablePage';
+import { AddDiscountPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddDiscountPage/AddDiscountPage';
+import { AddNewDiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddNewDiscountTablePage/AddNewDiscountTablePage';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1235,6 +1237,24 @@ export const ROUTES = {
     },
   },
 
+  SETTING_DISCOUNT_ADD: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/add',
+      href: accessRoutes('/setting/discount/add'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_DISCOUNT_ADD_TABLE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/add-table',
+      href: accessRoutes('/setting/discount/add-table'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1952,6 +1972,18 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_DISCOUNT_TABLE.main.path
               ),
               element: <DiscountTablePage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_DISCOUNT_ADD.main.path
+              ),
+              element: <AddDiscountPage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_DISCOUNT_ADD_TABLE.main.path
+              ),
+              element: <AddNewDiscountTablePage />,
             },
           ],
         },

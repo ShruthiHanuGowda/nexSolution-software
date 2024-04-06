@@ -6,7 +6,9 @@ import {
   Button,
   Box,
   Grid,
-  Body2
+  Body2,
+  Tab,
+  Tabs,
 } from '@flyksoft/design/components';
 import { DiscountTable } from './partials/DiscountTable/DiscountTable';
 import { UploadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
