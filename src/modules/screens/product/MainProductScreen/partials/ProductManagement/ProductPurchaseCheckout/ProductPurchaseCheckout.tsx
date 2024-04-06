@@ -37,18 +37,6 @@ function createData(
   return { Barcode, Brand, ProductName, OrderQTY, Received, Price, Vat, total };
 }
 
-const rows = [
-  createData(
-    '1258736019',
-    'Ogx',
-    'Shampoo',
-    150,
-    50,
-    'AED 50.00',
-    '5%',
-    'AED 1000.00'
-  ),
-];
 export const ProductPurchaseCheckout = () => {
   const [modal, setModal] = useState<boolean>(false);
   const navigate = useNavigate();

@@ -1,4 +1,5 @@
-import { useQuery } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
 
@@ -65,6 +66,42 @@ export const useGePurchaseOrderDetails = (purchaseOrderId: string) => {
     },
     {
       enabled: !!purchaseOrderId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const createPurchaseOrder = async (purchaseOrder: any, token: string) => {
+  const response = await fetch(`${BASE_URL}/purchaseOrder`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(purchaseOrder),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useCreatePurchaseOrder = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  return useMutation(
+    (purchaseOrder: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return createPurchaseOrder(purchaseOrder, loginResponse.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('purchaseOrders');
+        navigate('/en/product/purchase-order');
+      },
     }
   );
 };

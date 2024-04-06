@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Select } from '@mui/material';
+import { Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useGetVendors } from 'apis/Vendor/VendorApi';
 import { atom, useAtom } from 'jotai';
@@ -53,7 +53,7 @@ const initialPurchaseOrder = {
   recipientAddress: null,
   orderDate: null,
   products: null,
-  status: null,
+  status: 'close',
   totalPrice: null,
   totalVat: null,
   totalReceivedPrice: null,
@@ -65,6 +65,7 @@ export const NewPurchaseOrder = () => {
   const theme = useTheme();
 
   const [selectedVendor, setSelectedVendor] = useState('');
+  const [error, setError] = useState('');
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
 
   const { data: vendors } = useGetVendors(BRANCH_ID);
@@ -111,6 +112,7 @@ export const NewPurchaseOrder = () => {
               (vendor) => vendor.name === selectedVendorName
             );
             setSelectedVendor(selectedVendor);
+            setError(null);
           }}
           defaultValue='select category'
           fullWidth
@@ -121,6 +123,7 @@ export const NewPurchaseOrder = () => {
             </MenuItem>
           ))}
         </Select>
+        {error && <ErrorTitle>{error}</ErrorTitle>}
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
         <Button variant='outlined' onClick={() => navigate('/en/product')}>
@@ -132,11 +135,20 @@ export const NewPurchaseOrder = () => {
           onClick={() => {
             setPurchaseOrder({
               ...purchaseOrder,
-              vendor: { id: selectedVendor?.id },
+              vendor: { id: selectedVendor?.id, name: selectedVendor?.name },
+              orderDate: new Date().toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              }),
             });
-            navigate(
-              `${ROUTES.PRODUCT_ADD_NEW_PURCHASE_ORDER.main.href}/${selectedVendor?.id}`
-            );
+            if (selectedVendor) {
+              navigate(
+                `${ROUTES.PRODUCT_ADD_NEW_PURCHASE_ORDER.main.href}/${selectedVendor?.id}`
+              );
+            } else {
+              setError('Select vendor');
+            }
           }}
         >
           Create
@@ -145,3 +157,7 @@ export const NewPurchaseOrder = () => {
     </Grid>
   );
 };
+const ErrorTitle = styled('p')({
+  color: 'red',
+  marginTop: '5px',
+});
