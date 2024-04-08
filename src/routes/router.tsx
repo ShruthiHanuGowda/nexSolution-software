@@ -130,6 +130,8 @@ import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScree
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
 import { DailyDealsTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DailyDealsTablePage/DailyDealsTablePage';
+import { AddDailyDealsPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddDailyDealsPage/AddDailyDealsPage';
+import { AddNewDailyDealsTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddNewDailyDealsTablePage/AddNewDailyDealsTablePage';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1273,6 +1275,24 @@ export const ROUTES = {
     },
   },
 
+  SETTING_DAILY_DEALS_ADD: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/daily-deals/add',
+      href: accessRoutes('/setting/discount/daily-deals/add'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_DAILY_DEALS_ADD_TABLE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/daily-deals/add-table',
+      href: accessRoutes('/setting/discount/daily-deals/add-table'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -2006,6 +2026,18 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_DAILY_DEALS_TABLE.main.path
               ),
               element: <DailyDealsTablePage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_DAILY_DEALS_ADD.main.path
+              ),
+              element: <AddDailyDealsPage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_DAILY_DEALS_ADD_TABLE.main.path
+              ),
+              element: <AddNewDailyDealsTablePage />,
             },
           ],
         },

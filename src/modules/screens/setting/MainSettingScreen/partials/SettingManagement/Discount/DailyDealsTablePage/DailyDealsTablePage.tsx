@@ -1,19 +1,14 @@
-import { useState } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { DiscountSidebar } from '../DiscountSidebar';
-import { useTheme } from '@mui/system';
 import {
-  Button,
   Box,
   Grid,
   Body2,
-  Tab,
-  Tabs,
 } from '@flyksoft/design/components';
-import { DailyDealsTable } from './partials/DailyDealsTable';
 import { UploadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { SharedTable } from '../SharedTable/SharedTable';
-import { EditSvg, DeleteSvg } from '@flyksoft/icons/svg';
+import { useNavigate } from 'react-router';
+import { ROUTES } from '@flyksoft/routes/router';
 
 const rows = [
   {
@@ -28,18 +23,21 @@ const rows = [
 const DropMenueItems = [
   {
     lable: 'Edit',
-    icon: <EditSvg />,
     onClick: () => console.log('peaceful like wind'),
   },
   {
+    lable: 'Duplicate',
+    onClick: () => console.log('deletion'),
+  },
+  {
     lable: 'Delete',
-    icon: <DeleteSvg />,
     onClick: () => console.log('deletion'),
   },
 ];
 
 export const DailyDealsTablePage = () => {
   const matches = useMediaQuery('(min-width:900px)');
+  const navigate = useNavigate();
   return (
     <>
       <Grid
@@ -104,6 +102,7 @@ export const DailyDealsTablePage = () => {
           <SharedTable
             rows={rows}
             DropMenueItems={DropMenueItems}
+            addRoute={ROUTES.SETTING_DAILY_DEALS_ADD.main.href}
           />
         </Grid>
       </Grid>

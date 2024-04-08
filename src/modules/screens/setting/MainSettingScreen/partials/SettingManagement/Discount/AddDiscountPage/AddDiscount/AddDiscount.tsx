@@ -9,6 +9,8 @@ import {
   Button,
 } from '@flyksoft/design/components';
 import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
+import { useNavigate } from 'react-router';
+import { ROUTES } from '@flyksoft/routes/router';
 
 export const AddDiscount = () => {
   const theme = useTheme();
@@ -18,7 +20,9 @@ export const AddDiscount = () => {
     limitUse: false,
     minimumPurchase: false,
     accessLevel: false,
-  })
+  });
+  const navigate = useNavigate();
+
   return (
     <Grid
       container
@@ -330,6 +334,7 @@ export const AddDiscount = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
+          onClick={() => navigate(ROUTES.SETTING_DISCOUNT_ADD_TABLE.main.href)}
         >
           Next
         </Button>

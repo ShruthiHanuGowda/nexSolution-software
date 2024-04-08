@@ -10,10 +10,10 @@ import {
   Tab,
   Tabs,
 } from '@flyksoft/design/components';
-import { DiscountTable } from './partials/DiscountTable/DiscountTable';
 import { UploadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { SharedTable } from '../SharedTable/SharedTable';
 import { EditSvg, DeleteSvg } from '@flyksoft/icons/svg';
+import { ROUTES } from '@flyksoft/routes/router';
 
 const rows = [
   {
@@ -104,6 +104,7 @@ export const DiscountTablePage = () => {
           <SharedTable
             rows={rows}
             DropMenueItems={DropMenueItems}
+            addRoute={ROUTES.SETTING_DISCOUNT_ADD.main.href}
           />
         </Grid>
       </Grid>

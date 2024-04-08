@@ -64,7 +64,7 @@ export const DiscountTablePage = () => {
         borderRadius: (theme: any) => theme.spacing(2.5),
         border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
         backgroundColor: (theme: any) => theme.palette.background.paper,
-        width: 'auto',
+        width: '700px',
       }}
       direction='column'
       mt={4}

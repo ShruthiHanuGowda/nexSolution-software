@@ -9,6 +9,7 @@ import {
   Body2
 } from '@flyksoft/design/components';
 import { AddDiscount } from './AddDiscount/AddDiscount';
+
 export const AddDiscountPage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   return (

@@ -4,15 +4,18 @@ import { Box, Pagination } from '@flyksoft/design';
 import { AddBottomButton } from '@flyksoft/modules/Components';
 import { TableOverview } from './TableOverView';
 import { IDropMenueItem, ITableHeader, ITableOverviewProps } from './SharedTable.type';
+import { useNavigate } from 'react-router';
 
-interface ISharedTableProps extends ITableOverviewProps {}
+interface ISharedTableProps extends ITableOverviewProps {
+  addRoute: string;
+}
 
 
 export const SharedTable: React.FC<ISharedTableProps> = (props) => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const [campaignInfoOpen, setCampaignInfoOpen] = useState<boolean>(false);
-
+  const navigate = useNavigate();
   return (
     <>
       <Box>
@@ -46,7 +49,7 @@ export const SharedTable: React.FC<ISharedTableProps> = (props) => {
             shape='rounded'
           />
           <Box></Box>
-          <AddBottomButton onclick={() => setCampaignInfoOpen(true)} />
+          <AddBottomButton onclick={() => navigate(props.addRoute)} />
         </Box>
       </Box>
     </>
