@@ -12,13 +12,16 @@ import { VectorIcon } from '@flyksoft/icons/svg';
 import BeautyClinicImage from '../../../../../../../../../public/BeautyClinic.jpg';
 import { Modal } from '@flyksoft/design';
 import { TemplateModal } from './partials/TemplateModal/TemplateModal';
+import { useNavigate } from 'react-router';
+import { ROUTES } from '@flyksoft/routes/router';
+
 const CONTENTS = [1, 2, 3, 4, 5, 6, 7]
 
 export const ContentMarketing = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const [templateModalOpen, setTemplateModalOpen] = useState(false)
   const theme = useTheme();
-
+  const navigate = useNavigate()
   return (
     <>
       <Grid
@@ -114,7 +117,7 @@ export const ContentMarketing = () => {
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
-                  onClick={() => console.log('hi')}
+                  onClick={() => navigate(ROUTES.SETTING_MARKETING_CAMPAIGN_SETTING.main.href)}
                 >
                   Next
                 </Button>

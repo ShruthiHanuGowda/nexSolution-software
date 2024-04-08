@@ -10,10 +10,13 @@ import {
   Box,
   Grid
 } from '@flyksoft/design/components';
+import { useNavigate } from 'react-router';
+import { ROUTES } from '@flyksoft/routes/router';
 
 export const EmailAndTextMarketing = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
+  const navigate = useNavigate();
 
   return (
     <>
@@ -63,7 +66,7 @@ export const EmailAndTextMarketing = () => {
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
-                  onClick={() => console.log('hi')}
+                  onClick={() => navigate(ROUTES.SETTING_MARKETING_CONTENT.main.href)}
                 >
                   Save
                 </Button>

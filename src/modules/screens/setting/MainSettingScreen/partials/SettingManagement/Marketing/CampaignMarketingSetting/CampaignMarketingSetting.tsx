@@ -8,10 +8,12 @@ import {
 } from '@flyksoft/design/components';
 import { SendCampaignTime } from './partials/SendCampaignTime/SendCampaignTime';
 import { CampaignInfo } from './partials/CampaignInfo/CampaignInfo';
+import { useNavigate } from 'react-router';
+import { ROUTES } from '@flyksoft/routes/router';
 export const CampaignMarketingSetting = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-
+  const navigate = useNavigate()
   return (
     <>
       <Grid
@@ -52,13 +54,13 @@ export const CampaignMarketingSetting = () => {
               <SendCampaignTime />
               <CampaignInfo />
               <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-                <Button variant='outlined' onClick={() => console.log('')}>
+                <Button variant='outlined' onClick={() => navigate(-1)}>
                   Cancel
                 </Button>
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
-                  onClick={() => console.log('hi')}
+                  onClick={() => navigate(ROUTES.SETTING_MARKETING_CAMPAIGN_TABLE.main.href)}
                 >
                   Save
                 </Button>
