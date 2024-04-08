@@ -2,7 +2,11 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import { useGetPurchaseOrders } from 'apis/PurchaseOrder/PurchaseOrderApi';
+import {
+  useDeletePurchaseOrder,
+  useGetPurchaseOrders,
+} from 'apis/PurchaseOrder/PurchaseOrderApi';
+import { useAtomValue } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import {
@@ -16,17 +20,35 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { purchaseOrdersFilterAtom } from '../../../ProductTableAndFilter/partials';
+
 export const ProductOverviewTable = () => {
   const navigate = useNavigate();
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const [reorderModal, setReorderModal] = useState<boolean>(false);
-  const { data: purchaseOrders, isLoading } = useGetPurchaseOrders(BRANCH_ID);
+  const purchaseOrdersFilter = useAtomValue(purchaseOrdersFilterAtom);
+  const [selectedPurchase, setSelectedPurchase] = useState();
+  const { data: purchaseOrders, isLoading } = useGetPurchaseOrders(
+    purchaseOrdersFilter?.vendorId,
+    purchaseOrdersFilter?.poNumber,
+    purchaseOrdersFilter?.status,
+    purchaseOrdersFilter?.startDate,
+    purchaseOrdersFilter?.endDate
+  );
+
+  const deletePurchasePrder = useDeletePurchaseOrder();
+  // const { data: purchaseOrders, isLoading } = useGetPurchaseOrders(
+  //   '',
+  //   '',
+  //   'close',
+  //   '',
+  //   ''
+  // );
 
   if (isLoading) {
     return <Loading />;
@@ -165,6 +187,7 @@ export const ProductOverviewTable = () => {
                           onClick={() => {
                             popupState.close();
                             setDeleteModal(true);
+                            setSelectedPurchase(row?.id);
                           }}
                         >
                           <Body2>Delete</Body2>
@@ -180,7 +203,10 @@ export const ProductOverviewTable = () => {
       </Table>
       <GetPermissionModal
         open={deleteModal}
-        onPermission={() => setDeleteModal(false)}
+        onPermission={() => {
+          deletePurchasePrder.mutate(selectedPurchase);
+          setDeleteModal(false);
+        }}
         onCancelation={() => setDeleteModal(false)}
         onClose={() => setDeleteModal(false)}
         title='Delete Purchase Order'

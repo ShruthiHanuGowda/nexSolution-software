@@ -5,16 +5,25 @@ import { useAtomValue } from 'jotai';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
-const fetchPurchaseOrders = async (accessToken: string, branchId: string) => {
+const fetchPurchaseOrders = async (
+  vendorId: string,
+  poNumber: number,
+  status: string,
+  startDate: string,
+  endDate: string,
+  accessToken: string
+) => {
   const token = accessToken;
 
-  const response = await fetch(`${BASE_URL}/PurchaseOrders`, {
-    headers: {
-      token: token,
-      branchId: branchId,
-    },
-    method: 'GET',
-  });
+  const response = await fetch(
+    `${BASE_URL}/PurchaseOrders?vendor=${vendorId}&po=${poNumber}&status=${status}&startDate=${startDate}&endDate=${endDate}`,
+    {
+      headers: {
+        token: token,
+      },
+      method: 'GET',
+    }
+  );
 
   if (!response.ok) {
     throw new Error('Network response was not ok');
@@ -23,15 +32,28 @@ const fetchPurchaseOrders = async (accessToken: string, branchId: string) => {
   return response.json();
 };
 
-export const useGetPurchaseOrders = (branchId: string) => {
+export const useGetPurchaseOrders = (
+  vendorId: string,
+  poNumber: number,
+  status: string,
+  startDate: string,
+  endDate: string
+) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    'purchaseOrders',
+    ['purchaseOrders', vendorId, poNumber, status, startDate, endDate],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchPurchaseOrders(loginResponse?.accessToken, branchId);
+      return fetchPurchaseOrders(
+        vendorId,
+        poNumber,
+        status,
+        startDate,
+        endDate,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!loginResponse?.accessToken,
@@ -101,6 +123,38 @@ export const useCreatePurchaseOrder = () => {
       onSuccess: () => {
         queryClient.refetchQueries('purchaseOrders');
         navigate('/en/product/purchase-order');
+      },
+    }
+  );
+};
+
+const deletePurchaseOrder = async (id: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/purchaseOrder/${id}`, {
+    method: 'DELETE',
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useDeletePurchaseOrder = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (id: string) => {
+      if (!loginResponse?.accessToken || !id) {
+        throw new Error('Access token is not available');
+      }
+      return deletePurchaseOrder(id, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('purchaseOrders');
       },
     }
   );

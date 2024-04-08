@@ -2,6 +2,8 @@ import { FunctionComponent, useState } from 'react';
 import { Select, styled, TextField, Typography } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useGetVendors } from 'apis/Vendor/VendorApi';
+import dayjs from 'dayjs';
+import { atom, useAtom } from 'jotai';
 
 import {
   Box,
@@ -16,6 +18,19 @@ import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg';
 import { TableFilterDrawerProps } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 
+export const purchaseOrdersFilterAtom = atom<{
+  vendorId: string;
+  poNumber: number;
+  status: string;
+  startDate: string;
+  endDate: string;
+}>({
+  vendorId: '',
+  poNumber: '',
+  status: '',
+  startDate: '',
+  endDate: '',
+});
 export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
   props
 ) => {
@@ -29,21 +44,34 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
   const [selectedStatus, setSelectedStatus] = useState('');
 
   const [productDate, setProductDate] = useState({
-    start: null,
-    end: null,
+    start: '',
+    end: '',
   });
+
+  const [purchaseOrders, setPurchaseOrders] = useAtom(purchaseOrdersFilterAtom);
+
   console.log('productDate', productDate);
   const { data: vendors } = useGetVendors(BRANCH_ID);
   const handleApply = () => {
-    //     setCustomerFilter({
-    //   ...customerFilter,
-    //   hadFirstAppointment: parseDate(firstAppointmentDate),
-    //   hadAppointment: parseDate(appointmentDate),
-    //   futureAppointment: parseDate(futureAppointmentDate),
-    //   lastAppointmentMinDaysAgo: lastAppointmentMinDaysAgo,
-    //   hadAppointmentWith: hadAppointmentWith,
-    //   service: service,
-    // });
+    let formattedStartDate;
+    let formattedEndDate;
+
+    if (productDate?.start && dayjs(productDate?.start).isValid()) {
+      formattedStartDate = dayjs(productDate?.start).format('YYYY-MM-DD');
+    }
+    if (productDate?.end && dayjs(productDate?.end).isValid()) {
+      formattedEndDate = dayjs(productDate?.end).format('YYYY-MM-DD');
+    }
+    console.log('productDate', formattedStartDate, formattedEndDate);
+
+    setPurchaseOrders({
+      ...purchaseOrders,
+      vendorId: selectedVendor?.id,
+      poNumber: '',
+      status: selectedStatus,
+      startDate: formattedStartDate ?? '',
+      endDate: formattedEndDate ?? '',
+    });
     props.onClose();
   };
   const list = () => (
