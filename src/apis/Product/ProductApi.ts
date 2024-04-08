@@ -45,28 +45,47 @@ export const useCreateProduct = (branchId: string) => {
   );
 };
 
-const fetchProducts = async (branchId: string, token: string) => {
-  const response = await fetch(`${BASE_URL}/products?page=1&itemCount=100`, {
-    headers: {
-      token: token,
-      //   branchId: branchId,
-    },
-  });
+const fetchProducts = async (
+  vendorId: string,
+  categoryId: string,
+  sortBy: string,
+  query: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/products?query=${query}&vendor=${vendorId}&category=${categoryId}&sortBy=${sortBy}&page=1&itemCount=100`,
+    {
+      headers: {
+        token: token,
+      },
+    }
+  );
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
   return response.json();
 };
-export const useGetProducts = (branchId: string) => {
+export const useGetProducts = (
+  vendorId: string,
+  categoryId: string,
+  sortBy: string,
+  query: string
+) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    'products',
+    ['products', vendorId, categoryId, sortBy, query],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchProducts(branchId, loginResponse?.accessToken);
+      return fetchProducts(
+        vendorId,
+        categoryId,
+        sortBy,
+        query,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!loginResponse?.accessToken,

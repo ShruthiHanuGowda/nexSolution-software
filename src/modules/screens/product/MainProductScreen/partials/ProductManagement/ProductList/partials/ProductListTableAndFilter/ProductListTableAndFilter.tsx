@@ -1,12 +1,19 @@
 import { useState } from 'react';
-import { Box } from '@flyksoft/design/components/importer';
+import { useAtom } from 'jotai';
+
+import { Box, IconButton } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { IconButton } from '@flyksoft/design/components/importer';
-import { ProductListFilterDrawer } from './partials/ProductListFilterDrawer/ProductListFilterDrawer';
 import { FilterSvg, SearchSvg } from '@flyksoft/icons/svg';
+
+import {
+  ProductListFilterDrawer,
+  productQuerySearch,
+} from './partials/ProductListFilterDrawer/ProductListFilterDrawer';
 export const ProductListTableAndFilter = () => {
   const [openTableFilterDrawer, setOpenTableFilterDrawer] =
     useState<boolean>(false);
+  const [productFilter, setProductFilter] = useAtom(productQuerySearch);
+
   return (
     <>
       <Box
@@ -22,6 +29,10 @@ export const ProductListTableAndFilter = () => {
       >
         <Box>
           <InputText
+            value={productFilter?.query}
+            onChange={(e) =>
+              setProductFilter({ ...productFilter, query: e.target.value })
+            }
             size='tiny'
             sx={{
               width: '368px',
