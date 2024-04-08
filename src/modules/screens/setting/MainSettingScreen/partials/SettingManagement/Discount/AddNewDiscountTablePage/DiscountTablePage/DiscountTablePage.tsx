@@ -13,6 +13,7 @@ import {
 import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
 import { ServiceTable } from './partials/ServicesTable/ServicesTable';
 import { ProductsTable } from './partials/ProductsTable/ProductsTable';
+
 interface TabPanelProps {
   children?: React.ReactNode;
   index: number;

@@ -13,7 +13,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 export const CampaignMarketingSetting = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   return (
     <>
       <Grid
