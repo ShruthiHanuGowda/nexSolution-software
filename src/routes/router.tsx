@@ -132,6 +132,7 @@ import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/par
 import { DailyDealsTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DailyDealsTablePage/DailyDealsTablePage';
 import { AddDailyDealsPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddDailyDealsPage/AddDailyDealsPage';
 import { AddNewDailyDealsTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddNewDailyDealsTablePage/AddNewDailyDealsTablePage';
+import { PhotosHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/PhotosHome/PhotosHome';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1239,6 +1240,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MARKETING_PHOTOS_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/photos/home',
+      href: accessRoutes('/setting/marketing/photos/home'),
+      title: 'Setting',
+    },
+  },
+
   SETTING_DISCOUNT_TABLE: {
     main: {
       icon: <SettingHomeSvg />,
@@ -1292,6 +1302,8 @@ export const ROUTES = {
       title: 'Setting',
     },
   },
+
+
 
   AUTH: {
     main: {
@@ -2008,6 +2020,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MARKETING_CAMPAIGN_TABLE.main.path
               ),
               element: <MarketingCampaignTablePage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_PHOTOS_HOME.main.path
+              ),
+              element: <PhotosHome />,
             },
             {
               path: defineRoutes(ROUTES.SETTING_DISCOUNT_TABLE.main.path),

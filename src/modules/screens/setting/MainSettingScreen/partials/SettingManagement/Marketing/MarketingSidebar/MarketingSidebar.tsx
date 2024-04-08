@@ -12,7 +12,7 @@ export const MarketingSidebar = () => {
       title: 'Email & Text Marketing',
       url: ROUTES.SETTING_MARKETING_HOME.main.href,
     },
-    { title: 'Photos', url: ROUTES.SETTING_MARKETING_CONTENT.main.href },
+    { title: 'Photos', url: ROUTES.SETTING_MARKETING_PHOTOS_HOME.main.href },
   ];
 
   const isActive = (path) => {
