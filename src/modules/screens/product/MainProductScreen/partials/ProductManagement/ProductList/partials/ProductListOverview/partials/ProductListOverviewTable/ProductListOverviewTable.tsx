@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { useDeleteProduct, useGetProducts } from 'apis/Product/ProductApi';
+import { useAtomValue } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import {
@@ -25,10 +26,20 @@ import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { productQuerySearch } from '../../../ProductListTableAndFilter/partials';
+
 export const ProductListOverviewTable = () => {
   const [selectedProduct, setSelectedProduct] = useState('');
   const navigate = useNavigate();
-  const { data: products, isLoading } = useGetProducts(BRANCH_ID);
+
+  const productFilter = useAtomValue(productQuerySearch);
+
+  const { data: products, isLoading } = useGetProducts(
+    productFilter?.vendor,
+    productFilter?.category,
+    productFilter?.sortBy,
+    productFilter?.query
+  );
 
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
 
