@@ -59,9 +59,9 @@ export const ProductListOverviewTable = () => {
           >
             <TableRow>
               <TableCell>ID</TableCell>
-              <TableCell>Category</TableCell>
-              <TableCell>Brand</TableCell>
               <TableCell>Name</TableCell>
+              <TableCell>Brand</TableCell>
+              <TableCell>Category</TableCell>
               <TableCell>Price</TableCell>
               <TableCell>QTY</TableCell>
               <TableCell>&nbsp;</TableCell>
@@ -95,9 +95,9 @@ export const ProductListOverviewTable = () => {
                 key={row.id}
               >
                 <TableCell scope='row'>{i + 1}</TableCell>
-                <TableCell>{row.category}&nbsp;</TableCell>
-                <TableCell>{row.brand}&nbsp;</TableCell>
                 <TableCell>{row.name}&nbsp;</TableCell>
+                <TableCell>{row.brand}&nbsp;</TableCell>
+                <TableCell>{row.category}&nbsp;</TableCell>
                 <TableCell>{row.price}&nbsp;</TableCell>
                 <TableCell>{row.quantity}&nbsp;</TableCell>
                 <TableCell onClick={(event) => event.stopPropagation()}>

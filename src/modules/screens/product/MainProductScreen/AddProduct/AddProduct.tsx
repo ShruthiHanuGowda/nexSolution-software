@@ -512,7 +512,7 @@ export const AddProduct = () => {
               }}
               mb={1}
             >
-              purchase cost (Optional)
+              purchase cost
             </Body2>
             <InputText
               size='small'
