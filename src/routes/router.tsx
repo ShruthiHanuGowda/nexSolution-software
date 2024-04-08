@@ -127,12 +127,9 @@ import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettin
 import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockPin';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
-import { ContentMarketing } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Content/Content';
-import { CampaignMarketingSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/CampaignMarketingSetting/CampaignMarketingSetting';
-import { MarketingCampaignTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/CampaignTablePage/CampaignTablePage';
-import { DiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DiscountTablePage/DiscountTablePage';
 import { AddDiscountPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddDiscountPage/AddDiscountPage';
 import { AddNewDiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddNewDiscountTablePage/AddNewDiscountTablePage';
+import { DailyDealsTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DailyDealsTablePage/DailyDealsTablePage';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1267,6 +1264,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_DAILY_DEALS_TABLE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/daily-deals',
+      href: accessRoutes('/setting/discount/daily-deals'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1998,6 +2004,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_DISCOUNT_ADD_TABLE.main.path
               ),
               element: <AddNewDiscountTablePage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_DAILY_DEALS_TABLE.main.path
+              ),
+              element: <DailyDealsTablePage />,
             },
           ],
         },

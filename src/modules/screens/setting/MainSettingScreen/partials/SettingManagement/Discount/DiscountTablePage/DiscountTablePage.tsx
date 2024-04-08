@@ -12,6 +12,31 @@ import {
 } from '@flyksoft/design/components';
 import { DiscountTable } from './partials/DiscountTable/DiscountTable';
 import { UploadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
+import { SharedTable } from '../SharedTable/SharedTable';
+import { EditSvg, DeleteSvg } from '@flyksoft/icons/svg';
+
+const rows = [
+  {
+    Date: '2/13/2024',
+    Name: 'Test',
+    CreatedBy: 'Admin',
+    DateRange: '2/13/2024 to 3/13/2024',
+    Status: 'AED 50.00',
+    Revenue: '0',
+  },
+];
+const DropMenueItems = [
+  {
+    lable: 'Edit',
+    icon: <EditSvg />,
+    onClick: () => console.log('peaceful like wind'),
+  },
+  {
+    lable: 'Delete',
+    icon: <DeleteSvg />,
+    onClick: () => console.log('deletion'),
+  },
+];
 
 export const DiscountTablePage = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -76,7 +101,10 @@ export const DiscountTablePage = () => {
               </Box>
             </Grid>
           </Grid>
-          <DiscountTable />
+          <SharedTable
+            rows={rows}
+            DropMenueItems={DropMenueItems}
+          />
         </Grid>
       </Grid>
     </>
