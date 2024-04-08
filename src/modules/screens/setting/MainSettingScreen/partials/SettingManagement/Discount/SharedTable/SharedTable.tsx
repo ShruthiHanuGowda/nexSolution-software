@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useMediaQuery, useTheme } from '@mui/material';
+
 import { Box, Pagination } from '@flyksoft/design';
 import { AddBottomButton } from '@flyksoft/modules/Components';
 import { TableOverview } from './TableOverView';
@@ -9,7 +10,6 @@ import { useNavigate } from 'react-router';
 interface ISharedTableProps extends ITableOverviewProps {
   addRoute: string;
 }
-
 
 export const SharedTable: React.FC<ISharedTableProps> = (props) => {
   const theme = useTheme();
