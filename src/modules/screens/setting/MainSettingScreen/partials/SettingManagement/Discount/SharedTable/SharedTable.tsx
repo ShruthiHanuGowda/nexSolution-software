@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { useMediaQuery, useTheme } from '@mui/material';
+
 import { Box, Pagination } from '@flyksoft/design';
 import { AddBottomButton } from '@flyksoft/modules/Components';
-import { TableOverview } from './TableOverView';
-import { IDropMenueItem, ITableHeader, ITableOverviewProps } from './SharedTable.type';
+
+import { ITableOverviewProps } from './SharedTable.type';
+import { TableOverview } from './TableOverview';
 
 interface ISharedTableProps extends ITableOverviewProps {}
-
 
 export const SharedTable: React.FC<ISharedTableProps> = (props) => {
   const theme = useTheme();
