@@ -4,7 +4,7 @@ import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ROUTES } from '@flyksoft/routes/router';
 
-export const MarketingSidebar = () => {
+export const MarketingSidebar = () => { 
   const location = useLocation();
   const navigate = useNavigate();
   const SideBarItem = [
