@@ -136,7 +136,7 @@ import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScr
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
 import { PointSettingPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/PointSettingPage/PointSettingPage';
 import {
-  AuthLayout,
+  AuthLayout, 
   ForgotScreen,
   LoginScreen,
   MainCustomerScreen,
