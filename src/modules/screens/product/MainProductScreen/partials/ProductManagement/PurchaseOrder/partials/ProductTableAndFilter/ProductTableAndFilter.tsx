@@ -1,22 +1,22 @@
 import { useState } from 'react';
-import { Box } from '@flyksoft/design/components/importer';
+import { useAtom } from 'jotai';
+
+import { Box, IconButton } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { IconButton } from '@flyksoft/design/components/importer';
-import { ProductFilterDrawer } from './partials/ProductFilterDrawer/ProductFilterDrawer';
 import { FilterSvg, SearchSvg } from '@flyksoft/icons/svg';
-import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
-import { MoreDotsSvg } from '@flyksoft/icons/svg';
-import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
-import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
-import { ButtonBase } from '@flyksoft/design/components/importer';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { RotateLeftSvg } from '@flyksoft/icons/svg/common/RotateLeft';
+
+import {
+  ProductFilterDrawer,
+  purchaseOrdersFilterAtom,
+} from './partials/ProductFilterDrawer/ProductFilterDrawer';
 
 export const ProductTableAndFilter = () => {
   const [openTableFilterDrawer, setOpenTableFilterDrawer] =
     useState<boolean>(false);
+  const [purchaseOrdersFilter, setPurchaseOrdersFilter] = useAtom(
+    purchaseOrdersFilterAtom
+  );
+
   return (
     <>
       <Box
@@ -32,6 +32,13 @@ export const ProductTableAndFilter = () => {
       >
         <Box>
           <InputText
+            value={purchaseOrdersFilter?.poNumber}
+            onChange={(e) => {
+              setPurchaseOrdersFilter({
+                ...purchaseOrdersFilter,
+                poNumber: e.target.value,
+              });
+            }}
             size='tiny'
             sx={{
               width: '368px',
@@ -44,7 +51,7 @@ export const ProductTableAndFilter = () => {
                 },
               },
             }}
-            placeholder='Search by name or phone number'
+            placeholder='Search by PO'
             InputProps={{
               endAdornment: <SearchSvg />,
             }}

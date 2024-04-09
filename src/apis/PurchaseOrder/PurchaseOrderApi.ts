@@ -15,15 +15,20 @@ const fetchPurchaseOrders = async (
 ) => {
   const token = accessToken;
 
-  const response = await fetch(
-    `${BASE_URL}/PurchaseOrders?vendor=${vendorId}&po=${poNumber}&status=${status}&startDate=${startDate}&endDate=${endDate}`,
-    {
-      headers: {
-        token: token,
-      },
-      method: 'GET',
-    }
-  );
+  // Construct the base URL
+  let url = `${BASE_URL}/PurchaseOrders?vendor=${vendorId}&po=${poNumber}&startDate=${startDate}&endDate=${endDate}`;
+
+  // Conditionally append the status parameter to the URL
+  if (status !== '') {
+    url += `&status=${status}`;
+  }
+
+  const response = await fetch(url, {
+    headers: {
+      token: token,
+    },
+    method: 'GET',
+  });
 
   if (!response.ok) {
     throw new Error('Network response was not ok');
