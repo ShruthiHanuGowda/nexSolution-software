@@ -169,3 +169,83 @@ export const useDeletePurchaseOrder = () => {
     }
   );
 };
+
+const updatePurchaseOrderReceive = async (
+  id: string,
+  receive: any,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/purchaseOrder/${id}/receive`, {
+    method: 'PATCH',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      products: receive,
+    }),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const usePurchaseOrderReceive = (id: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  return useMutation(
+    (receive) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updatePurchaseOrderReceive(
+        id,
+        receive,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('purchaseOrders');
+        queryClient.invalidateQueries('purchaseOrderDetails');
+        navigate('/en/product/purchase-order');
+      },
+    }
+  );
+};
+
+const fetchPurchaseReorder = async (id: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/purchaseOrder/${id}/reorder`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const usePurchaseReorder = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (id: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchPurchaseReorder(id, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('purchaseOrders');
+      },
+    }
+  );
+};

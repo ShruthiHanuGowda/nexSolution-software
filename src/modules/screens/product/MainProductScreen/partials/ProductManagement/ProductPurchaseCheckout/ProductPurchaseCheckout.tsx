@@ -1,6 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { useGePurchaseOrderDetails } from 'apis/PurchaseOrder/PurchaseOrderApi';
+import {
+  useGePurchaseOrderDetails,
+  usePurchaseOrderReceive,
+} from 'apis/PurchaseOrder/PurchaseOrderApi';
 
 import {
   Body1,
@@ -24,26 +27,30 @@ import { ROUTES } from '@flyksoft/routes/router';
 
 import { ProductPurchaseCheckoutModal } from './partials/ProductPurchaseCheckoutModal';
 
-function createData(
-  Barcode: string,
-  Brand: string,
-  ProductName: string,
-  OrderQTY: number,
-  Received?: number,
-  Price: string,
-  Vat: string,
-  total: string
-) {
-  return { Barcode, Brand, ProductName, OrderQTY, Received, Price, Vat, total };
-}
-
 export const ProductPurchaseCheckout = () => {
   const [modal, setModal] = useState<boolean>(false);
-  const navigate = useNavigate();
-  const location = useLocation();
   const { id } = useParams();
 
   const { data: purchaseOrdersDetails } = useGePurchaseOrderDetails(id);
+
+  const [receivedQuantity, setReceivedQuantity] = useState([]);
+
+  const purchaseOrderReceive = usePurchaseOrderReceive(id);
+  useEffect(() => {
+    // Map purchaseOrdersDetails.products to an array of objects containing id and receivedQuantity
+    const initialReceivedQuantity =
+      purchaseOrdersDetails?.products?.map((product) => ({
+        id: product.id,
+        receivedQuantity: product.receivedQuantity,
+      })) || [];
+    console.log('initialReceivedQuantity', initialReceivedQuantity);
+    setReceivedQuantity(initialReceivedQuantity);
+  }, [purchaseOrdersDetails]);
+
+  console.log('receivedQuantity', receivedQuantity);
+
+  const navigate = useNavigate();
+  const location = useLocation();
 
   return (
     <>
@@ -158,7 +165,7 @@ export const ProductPurchaseCheckout = () => {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {purchaseOrdersDetails?.products?.map((row) => (
+                {purchaseOrdersDetails?.products?.map((row, index) => (
                   <TableRow
                     key={row.id}
                     sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
@@ -177,6 +184,7 @@ export const ProductPurchaseCheckout = () => {
                     {location.pathname.includes('purchase-received') && (
                       <TableCell align='center'>
                         <InputText
+                          type='number'
                           inputProps={{
                             style: {
                               padding: '.3rem',
@@ -184,7 +192,15 @@ export const ProductPurchaseCheckout = () => {
                             },
                           }}
                           sx={{ width: '40px' }}
-                          value={row.Received}
+                          value={receivedQuantity[index]?.receivedQuantity}
+                          onChange={(e) => {
+                            const newReceivedQuantity = [...receivedQuantity];
+                            newReceivedQuantity[index] = {
+                              id: newReceivedQuantity[index].id,
+                              receivedQuantity: Number(e.target.value),
+                            };
+                            setReceivedQuantity(newReceivedQuantity);
+                          }}
                         />
                       </TableCell>
                     )}
@@ -239,7 +255,10 @@ export const ProductPurchaseCheckout = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 5 }}
           variant='contained'
-          onClick={() => setModal(true)}
+          onClick={() => {
+            purchaseOrderReceive.mutate(receivedQuantity);
+            // setModal(true)
+          }}
         >
           Send PO
         </Button>
