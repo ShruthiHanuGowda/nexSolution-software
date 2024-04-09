@@ -1,9 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
-import { useAtomValue } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import {
+  initialPurchaseOrder,
+  purchaseOrderAtom,
+} from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder';
 
 const fetchPurchaseOrders = async (
   vendorId: string,
@@ -116,7 +120,7 @@ export const useCreatePurchaseOrder = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-
+  const setPurchaseOrder = useSetAtom(purchaseOrderAtom);
   return useMutation(
     (purchaseOrder: any) => {
       if (!loginResponse?.accessToken) {
@@ -128,6 +132,7 @@ export const useCreatePurchaseOrder = () => {
       onSuccess: () => {
         queryClient.refetchQueries('purchaseOrders');
         navigate('/en/product/purchase-order');
+        setPurchaseOrder(initialPurchaseOrder);
       },
     }
   );

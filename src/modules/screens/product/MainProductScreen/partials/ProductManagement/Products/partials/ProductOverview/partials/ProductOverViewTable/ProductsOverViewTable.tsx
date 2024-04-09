@@ -25,7 +25,7 @@ export const ProductOverviewTable = () => {
   const [quantity, setQuantity] = useState([]);
   const { id } = useParams();
   const { data: vendorDetails } = useGetVendorDetails(id, BRANCH_ID);
-
+  console.log('purchaseOrder11', purchaseOrder);
   useEffect(() => {
     let totalSum = purchaseOrder?.products?.reduce(
       (sum, product) => sum + (product?.total || 0),

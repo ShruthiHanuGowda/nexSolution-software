@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useGetVendors } from 'apis/Vendor/VendorApi';
 import { atom, useAtom } from 'jotai';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import {
   Body1,
@@ -48,7 +48,7 @@ interface PurchaseOrder {
   totalVat: number;
   totalReceivedPrice: number;
 }
-const initialPurchaseOrder = {
+export const initialPurchaseOrder = {
   vendor: null,
   recipientAddress: null,
   orderDate: null,

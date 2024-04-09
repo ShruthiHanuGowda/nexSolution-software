@@ -50,7 +50,6 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
 
   const [purchaseOrders, setPurchaseOrders] = useAtom(purchaseOrdersFilterAtom);
 
-  console.log('productDate', productDate);
   const { data: vendors } = useGetVendors(BRANCH_ID);
   const handleApply = () => {
     let formattedStartDate;
@@ -62,7 +61,6 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
     if (productDate?.end && dayjs(productDate?.end).isValid()) {
       formattedEndDate = dayjs(productDate?.end).format('YYYY-MM-DD');
     }
-    console.log('productDate', formattedStartDate, formattedEndDate);
 
     setPurchaseOrders({
       ...purchaseOrders,
