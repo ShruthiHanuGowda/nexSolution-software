@@ -19,39 +19,38 @@ import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 
 import { purchaseOrderAtom } from '../../../../../NewPurchaseOrder';
 
-function createData(
-  productName: string,
-  businessCost: string,
-  stock: number,
-  QTY: number,
-  price: string,
-  vat: string,
-  total: string
-) {
-  return { productName, businessCost, stock, QTY, price, vat, total };
-}
-
 export const ProductOverviewTable = () => {
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
   const [prices, setPrices] = useState([]);
   const [quantity, setQuantity] = useState([]);
   const { id } = useParams();
   const { data: vendorDetails } = useGetVendorDetails(id, BRANCH_ID);
-  console.log('purchaseOrder', purchaseOrder);
-
+  console.log('purchaseOrder11', purchaseOrder);
   useEffect(() => {
-    const totalSum = purchaseOrder?.products?.reduce(
+    let totalSum = purchaseOrder?.products?.reduce(
       (sum, product) => sum + (product?.total || 0),
       0
     );
-    const totalVat = purchaseOrder?.products?.reduce(
+    let totalVat = purchaseOrder?.products?.reduce(
       (sum, product) => sum + (product?.vatAmount || 0),
       0
     );
-    const totalSub = purchaseOrder?.products?.reduce(
+    let totalSub = purchaseOrder?.products?.reduce(
       (sum, product) => sum + (product?.subtotal || 0),
       0
     );
+
+    // Format totalSum, totalVat, and totalSub to two decimal places
+    totalSum = isNaN(Number(totalSum?.toFixed(2)))
+      ? 0
+      : Number(totalSum?.toFixed(2));
+    totalVat = isNaN(Number(totalVat?.toFixed(2)))
+      ? 0
+      : Number(totalSum?.toFixed(2));
+    totalSub = isNaN(Number(totalSub?.toFixed(2)))
+      ? 0
+      : Number(totalSum?.toFixed(2));
+
     setPurchaseOrder({
       ...purchaseOrder,
       totalReceivedPrice: totalSub,
@@ -59,6 +58,15 @@ export const ProductOverviewTable = () => {
       totalPrice: totalSum,
     });
   }, [purchaseOrder?.products]);
+
+  function formatDate(date) {
+    const year = date.getFullYear();
+    // getMonth() returns a zero-based month, so add 1 to get the correct month number
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
   useEffect(() => {
     if (!purchaseOrder?.vendor && vendorDetails) {
       setPurchaseOrder({
@@ -67,11 +75,7 @@ export const ProductOverviewTable = () => {
           id: vendorDetails?.id,
           name: `${vendorDetails?.firstName} ${vendorDetails?.lastName}`,
         },
-        orderDate: new Date().toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        }),
+        orderDate: formatDate(new Date()),
       });
     }
   }, [vendorDetails]);
@@ -132,8 +136,12 @@ export const ProductOverviewTable = () => {
                 prices[index] * quantity[index] * (row.vat / 100)
             )
               ? 0
-              : prices[index] * quantity[index] +
-                prices[index] * quantity[index] * (row.vat / 100);
+              : Number(
+                  (
+                    prices[index] * quantity[index] +
+                    prices[index] * quantity[index] * (row.vat / 100)
+                  ).toFixed(2)
+                );
             return (
               <TableRow
                 key={row.id}
@@ -177,9 +185,14 @@ export const ProductOverviewTable = () => {
                       newQuantities[index] = Number(e.target.value);
 
                       // Calculate the VAT and subtotal with the new quantity
-                      const vatAmount =
+                      let vatAmount =
                         prices[index] * newQuantities[index] * (row.vat / 100);
-                      const subtotal = prices[index] * newQuantities[index];
+                      let subtotal = prices[index] * newQuantities[index];
+
+                      // Format vatAmount and subtotal to two decimal places
+                      vatAmount = Number(vatAmount.toFixed(2));
+                      subtotal = Number(subtotal.toFixed(2));
+
                       setQuantity(newQuantities);
 
                       // Update the VAT, subtotal, and total in the purchaseOrder state
@@ -190,7 +203,9 @@ export const ProductOverviewTable = () => {
                                 ...product,
                                 vatAmount,
                                 subtotal,
-                                total: vatAmount + subtotal,
+                                total: Number(
+                                  (vatAmount + subtotal).toFixed(2)
+                                ),
                               }
                             : product
                       );
@@ -219,9 +234,13 @@ export const ProductOverviewTable = () => {
                       newPrices[index] = Number(e.target.value);
 
                       // Calculate the VAT and subtotal with the new price
-                      const vatAmount =
+                      let vatAmount =
                         newPrices[index] * quantity[index] * (row.vat / 100);
-                      const subtotal = newPrices[index] * quantity[index];
+                      let subtotal = newPrices[index] * quantity[index];
+
+                      // Format vatAmount and subtotal to two decimal places
+                      vatAmount = Number(vatAmount.toFixed(2));
+                      subtotal = Number(subtotal.toFixed(2));
 
                       setPrices(newPrices);
 
@@ -233,7 +252,9 @@ export const ProductOverviewTable = () => {
                                 ...product,
                                 vatAmount,
                                 subtotal,
-                                total: vatAmount + subtotal,
+                                total: Number(
+                                  (vatAmount + subtotal).toFixed(2)
+                                ),
                                 price: newPrices[index],
                               }
                             : product

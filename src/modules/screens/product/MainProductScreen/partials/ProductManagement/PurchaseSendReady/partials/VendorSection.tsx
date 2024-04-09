@@ -53,7 +53,6 @@ const VendorSection = () => {
     validationSchema: purchaseVendorSchema,
     onSubmit,
   });
-  console.log('errorrrrrrddddddddddddrrrrrrrrrre', errors);
 
   useEffect(() => {
     if (errors) {

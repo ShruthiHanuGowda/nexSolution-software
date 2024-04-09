@@ -24,9 +24,7 @@ import VendorSection, {
 export const PurchaseSendReady = () => {
   const [address, setAddress] = useState<string>('businessAddress');
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
-  const [error, setError] = useState('');
   const VendorError = useAtomValue(purchaseVendorErrorAtom);
-  console.log('VendorError', VendorError);
 
   function handleAddressChange(event: React.ChangeEvent<HTMLInputElement>) {
     setAddress((event.target as HTMLInputElement).value);
@@ -54,6 +52,7 @@ export const PurchaseSendReady = () => {
     }
     createPurchaseOrder.mutate(purchaseOrder);
   };
+
   const {
     values,
     errors,
@@ -74,13 +73,6 @@ export const PurchaseSendReady = () => {
     validationSchema: purchaseRecipientSchema,
     onSubmit,
   });
-  console.log(
-    'ddddddddddddddddddd',
-    errors,
-    (VendorError && Object.keys(VendorError).length > 0) ||
-      (errors && Object.keys(errors).length > 0)
-  );
-  console.log('purchaseOrdera', purchaseOrder);
 
   const handleVendorError = () => {
     if (

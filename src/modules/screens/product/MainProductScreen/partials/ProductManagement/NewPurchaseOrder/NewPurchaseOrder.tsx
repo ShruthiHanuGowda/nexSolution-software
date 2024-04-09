@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useGetVendors } from 'apis/Vendor/VendorApi';
 import { atom, useAtom } from 'jotai';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import {
   Body1,
@@ -48,7 +48,7 @@ interface PurchaseOrder {
   totalVat: number;
   totalReceivedPrice: number;
 }
-const initialPurchaseOrder = {
+export const initialPurchaseOrder = {
   vendor: null,
   recipientAddress: null,
   orderDate: null,
@@ -69,6 +69,14 @@ export const NewPurchaseOrder = () => {
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
 
   const { data: vendors } = useGetVendors(BRANCH_ID);
+
+  function formatDate(date) {
+    const year = date.getFullYear();
+    // getMonth() returns a zero-based month, so add 1 to get the correct month number
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
   return (
     <Grid
       container
@@ -136,11 +144,7 @@ export const NewPurchaseOrder = () => {
             setPurchaseOrder({
               ...purchaseOrder,
               vendor: { id: selectedVendor?.id, name: selectedVendor?.name },
-              orderDate: new Date().toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-              }),
+              orderDate: formatDate(new Date()),
             });
             if (selectedVendor) {
               navigate(

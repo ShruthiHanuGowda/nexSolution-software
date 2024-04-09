@@ -63,8 +63,23 @@ export const AddMultipleProductModal: React.FunctionComponent<
   }, [vendorProducts]);
 
   const handleCreate = () => {
-    const newProductList = productList?.filter((item) => item.checked);
-    setPurchaseOrder({ ...purchaseOrder, products: newProductList });
+    const newProductList = productList?.filter((item) => item.checked) || [];
+
+    // Combine the existing products and new products into one array
+    const combinedProducts = [
+      ...(purchaseOrder.products || []),
+      ...newProductList,
+    ];
+
+    // Create a new array that only includes unique products
+    const uniqueProducts = Array.from(
+      new Set(combinedProducts.map((product) => product.id))
+    ).map((id) => combinedProducts.find((product) => product.id === id));
+
+    setPurchaseOrder({
+      ...purchaseOrder,
+      products: uniqueProducts,
+    });
     onClose();
   };
   return (
@@ -119,7 +134,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
             fontSize={20}
             fontWeight={600}
           >
-            {'Add Product'}
+            Add Product
           </Typography>
           <Grid mt={2} container justifyContent='space-around'>
             <Grid
