@@ -5,6 +5,7 @@ import MenuItem from '@mui/material/MenuItem';
 import {
   useDeletePurchaseOrder,
   useGetPurchaseOrders,
+  usePurchaseReorder,
 } from 'apis/PurchaseOrder/PurchaseOrderApi';
 import { useAtomValue } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
@@ -31,6 +32,7 @@ export const ProductOverviewTable = () => {
   const navigate = useNavigate();
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const [reorderModal, setReorderModal] = useState<boolean>(false);
+  const [emailModal, setEmailModal] = useState<boolean>(false);
   const purchaseOrdersFilter = useAtomValue(purchaseOrdersFilterAtom);
   const [selectedPurchase, setSelectedPurchase] = useState();
   const { data: purchaseOrders, isLoading } = useGetPurchaseOrders(
@@ -40,15 +42,9 @@ export const ProductOverviewTable = () => {
     purchaseOrdersFilter?.startDate,
     purchaseOrdersFilter?.endDate
   );
+  const purchaseReorder = usePurchaseReorder(selectedPurchase);
 
   const deletePurchasePrder = useDeletePurchaseOrder();
-  // const { data: purchaseOrders, isLoading } = useGetPurchaseOrders(
-  //   '',
-  //   '',
-  //   'close',
-  //   '',
-  //   ''
-  // );
 
   if (isLoading) {
     return <Loading />;
@@ -155,7 +151,7 @@ export const ProductOverviewTable = () => {
                           onClick={() => {
                             popupState.close();
                             navigate(
-                              ROUTES.PRODUCT_PURCHASE_RECEIVED.main.href
+                              `${ROUTES.PRODUCT_PURCHASE_RECEIVED.main.href}/${row?.id}`
                             );
                           }}
                         >
@@ -169,14 +165,16 @@ export const ProductOverviewTable = () => {
                         </MenuItem>
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
-                          onClick={popupState.close}
+                          onClick={() => {
+                            setEmailModal(true);
+                          }}
                         >
                           <Body2>Email</Body2>
                         </MenuItem>
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
                           onClick={() => {
-                            popupState.close();
+                            setSelectedPurchase(row?.id);
                             setReorderModal(true);
                           }}
                         >
@@ -215,12 +213,24 @@ export const ProductOverviewTable = () => {
       />
       <GetPermissionModal
         open={reorderModal}
-        onPermission={() => setReorderModal(false)}
+        onPermission={() => {
+          purchaseReorder.mutate(selectedPurchase);
+          setReorderModal(false);
+        }}
         onCancelation={() => setReorderModal(false)}
         onClose={() => setReorderModal(false)}
         title='Reorder Purchase Order'
         subtitle='Are you sure you want to reorder this purchase order?'
         permButtonText='Reorder'
+      />
+      <GetPermissionModal
+        open={emailModal}
+        onPermission={() => setEmailModal(false)}
+        onCancelation={() => setEmailModal(false)}
+        onClose={() => setEmailModal(false)}
+        title='Send Email'
+        subtitle='Are you sure you want to this order to be sent to your email?'
+        permButtonText='Send'
       />
     </TableContainer>
   );
