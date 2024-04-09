@@ -13,7 +13,7 @@ export const DiscountSidebar = () => {
       url: ROUTES.SETTING_DISCOUNT_TABLE.main.href,
     },
     { title: 'Daily Deals', url: ROUTES.SETTING_DAILY_DEALS_TABLE.main.href },
-    { title: 'Point Setting', url: ROUTES.SETTING_MARKETING_CONTENT.main.href },
+    { title: 'Point Setting', url: ROUTES.SETTING_DISCOUNT_POINT_SETTING.main.href },
   ];
 
   const isActive = (path) => {

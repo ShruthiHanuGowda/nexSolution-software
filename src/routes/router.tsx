@@ -134,6 +134,7 @@ import { AddDailyDealsPage } from '@flyksoft/modules/screens/setting/MainSetting
 import { AddNewDailyDealsTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddNewDailyDealsTablePage/AddNewDailyDealsTablePage';
 import { PhotosHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/PhotosHome/PhotosHome';
 import { PhotoPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/PhotosPage/PhotosPage';
+import { PointSettingPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/PointSettingPage/PointSettingPage';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1277,6 +1278,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_DISCOUNT_POINT_SETTING: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/point-setting',
+      href: accessRoutes('/setting/discount/point-setting'),
+      title: 'Setting',
+    },
+  },
+
   SETTING_DISCOUNT_ADD_TABLE: {
     main: {
       icon: <SettingHomeSvg />,
@@ -2045,6 +2055,10 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.SETTING_DISCOUNT_TABLE.main.path),
               element: <DiscountTablePage />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_DISCOUNT_POINT_SETTING.main.path),
+              element: <PointSettingPage />,
             },
             {
               path: defineRoutes(ROUTES.SETTING_DISCOUNT_ADD.main.path),
