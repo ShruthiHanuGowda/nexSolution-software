@@ -1,8 +1,13 @@
+import React from 'react';
 import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
 import { Box } from '@flyksoft/design/components/importer';
 import { useNavigate } from 'react-router-dom';
 
-export const AddBottomButton = (props: any) => {
+interface AddBottomButtonProps {
+  onclick: () => {};
+}
+
+export const AddBottomButton: React.FC<AddBottomButtonProps> = (props) => {
   const navigate = useNavigate();
 
   return (

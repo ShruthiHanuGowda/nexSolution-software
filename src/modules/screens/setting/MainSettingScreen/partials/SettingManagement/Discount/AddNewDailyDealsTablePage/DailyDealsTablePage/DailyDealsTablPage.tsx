@@ -3,16 +3,14 @@ import { Grid, Box } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components';
 import { useTheme } from '@mui/system';
 import {
-  InputText,
-  Select,
-  MenuItem,
   Button,
   Tab,
   Tabs,
+  Modal,
 } from '@flyksoft/design/components';
-import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
 import { ServiceTable } from '../../AddNewDiscountTablePage/DiscountTablePage/partials/ServicesTable/ServicesTable';
 import { ProductsTable } from '../../AddNewDiscountTablePage/DiscountTablePage/partials/ProductsTable/ProductsTable';
+import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -23,7 +21,6 @@ interface TabPanelProps {
 
 function CustomTabPanel(props: TabPanelProps) {
   const { children, value, index, ...other } = props;
-
   return (
     <div
       role='tabpanel'
@@ -39,6 +36,8 @@ function CustomTabPanel(props: TabPanelProps) {
 
 export const DailyDealsTablePage = () => {
   const theme = useTheme();
+  const [openModal, setOpenModal] = useState(false);
+  const [openModalProduct, setOpenModalProduct] = useState(false);
   const [discountInfo, setDiscountInfo] = useState({
     hasExpiaryDate: false,
     createPromotionalCode: false,
@@ -55,6 +54,12 @@ export const DailyDealsTablePage = () => {
       id: `simple-tab-${index}`,
       'aria-controls': `simple-tabpanel-${index}`,
     };
+  }
+  const handleClose = () => {
+    setOpenModal(false)
+  }
+  const handleCloseProduct = () => {
+    setOpenModalProduct(false)
   }
   return (
     <Grid
@@ -103,6 +108,7 @@ export const DailyDealsTablePage = () => {
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
+              onClick={() => { value === 0 ? setOpenModal(true) : setOpenModalProduct(true) }}
             >
               Add
             </Button>
@@ -128,6 +134,18 @@ export const DailyDealsTablePage = () => {
           Next
         </Button>
       </Box>
+      <Modal open={openModal} onClose={handleClose}>
+        <AddItemModal
+          onClose={handleClose}
+          title='Add Service'
+        />
+      </Modal>
+      <Modal open={openModalProduct} onClose={handleCloseProduct}>
+        <AddItemModal
+          onClose={handleCloseProduct}
+          title='Add Product'
+        />
+      </Modal>
     </Grid>
   )
 }

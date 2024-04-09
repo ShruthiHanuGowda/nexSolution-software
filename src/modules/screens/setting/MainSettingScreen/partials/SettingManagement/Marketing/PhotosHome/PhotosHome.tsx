@@ -57,7 +57,7 @@ export const PhotosHome = () => {
             }}
             variant='contained'
             size='small'
-            onClick={() => navigate(ROUTES.SETTING_MARKETING_EMAIL_AND_TEXT_MARKETING_CAMPAIGN.main.href)}
+            onClick={() => navigate(ROUTES.SETTING_MARKETING_PHOTOS_PAGE.main.href)}
           >
             Upload Photos
           </Button>
