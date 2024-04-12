@@ -25,7 +25,7 @@ import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { ROUTES } from '@flyksoft/routes/router';
 
-import { ProductPurchaseCheckoutModal } from './partials/ProductPurchaseCheckoutModal';
+import { ProductPurchaseCheckoutModal } from '.';
 
 export const ProductPurchaseCheckout = () => {
   const [modal, setModal] = useState<boolean>(false);
@@ -43,7 +43,6 @@ export const ProductPurchaseCheckout = () => {
         id: product.id,
         receivedQuantity: product.receivedQuantity,
       })) || [];
-    console.log('initialReceivedQuantity', initialReceivedQuantity);
     setReceivedQuantity(initialReceivedQuantity);
   }, [purchaseOrdersDetails]);
 
@@ -256,8 +255,8 @@ export const ProductPurchaseCheckout = () => {
           sx={{ borderRadius: '10px !important', px: 5 }}
           variant='contained'
           onClick={() => {
-            purchaseOrderReceive.mutate(receivedQuantity);
-            // setModal(true)
+            // purchaseOrderReceive.mutate(receivedQuantity);
+            setModal(true);
           }}
         >
           Send PO
@@ -265,10 +264,14 @@ export const ProductPurchaseCheckout = () => {
       </Box>
       <ProductPurchaseCheckoutModal
         open={modal}
-        onPermission={() => console.log('')}
-        onCancelation={() => console.log('')}
+        onPermission={() => {
+          if (location.pathname.includes('purchase-received')) {
+            purchaseOrderReceive.mutate(receivedQuantity);
+          }
+        }}
+        onCancelation={() => setModal(false)}
         onClose={() => setModal(false)}
-        title={'Purchase order PO#1.'}
+        title={`Purchase order PO#${purchaseOrdersDetails?.number}.`}
         subtitle={
           'Would you like to print the purchase order for your records?'
         }
