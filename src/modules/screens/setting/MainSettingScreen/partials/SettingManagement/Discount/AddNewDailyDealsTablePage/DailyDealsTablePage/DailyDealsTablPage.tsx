@@ -11,6 +11,8 @@ import {
 import { ServiceTable } from '../../AddNewDiscountTablePage/DiscountTablePage/partials/ServicesTable/ServicesTable';
 import { ProductsTable } from '../../AddNewDiscountTablePage/DiscountTablePage/partials/ProductsTable/ProductsTable';
 import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
+import { useNavigate } from 'react-router';
+import { ROUTES } from '@flyksoft/routes/router';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -38,14 +40,8 @@ export const DailyDealsTablePage = () => {
   const theme = useTheme();
   const [openModal, setOpenModal] = useState(false);
   const [openModalProduct, setOpenModalProduct] = useState(false);
-  const [discountInfo, setDiscountInfo] = useState({
-    hasExpiaryDate: false,
-    createPromotionalCode: false,
-    limitUse: false,
-    minimumPurchase: false,
-    accessLevel: false,
-  })
   const [value, setValue] = useState(0);
+  const navigate = useNavigate();
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -124,14 +120,15 @@ export const DailyDealsTablePage = () => {
         </Grid>
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-        <Button variant='outlined' onClick={() => console.log(false)}>
-          Cancel
+        <Button variant='outlined' onClick={() => navigate(-1)}>
+          Back
         </Button>
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
+          onClick={() => navigate(ROUTES.SETTING_DAILY_DEALS_TABLE.main.href)}
         >
-          Next
+          Save
         </Button>
       </Box>
       <Modal open={openModal} onClose={handleClose}>

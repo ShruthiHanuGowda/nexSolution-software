@@ -3,16 +3,16 @@ import { Grid, Box } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components';
 import { useTheme } from '@mui/system';
 import {
-  InputText,
-  Select,
-  MenuItem,
   Button,
   Tab,
   Tabs,
+  Modal,
 } from '@flyksoft/design/components';
-import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
 import { ServiceTable } from './partials/ServicesTable/ServicesTable';
 import { ProductsTable } from './partials/ProductsTable/ProductsTable';
+import { useNavigate } from 'react-router';
+import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
+import { ROUTES } from '@flyksoft/routes/router';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -23,7 +23,6 @@ interface TabPanelProps {
 
 function CustomTabPanel(props: TabPanelProps) {
   const { children, value, index, ...other } = props;
-
   return (
     <div
       role='tabpanel'
@@ -39,14 +38,10 @@ function CustomTabPanel(props: TabPanelProps) {
 
 export const DiscountTablePage = () => {
   const theme = useTheme();
-  const [discountInfo, setDiscountInfo] = useState({
-    hasExpiaryDate: false,
-    createPromotionalCode: false,
-    limitUse: false,
-    minimumPurchase: false,
-    accessLevel: false,
-  })
+  const navigate = useNavigate();
   const [value, setValue] = useState(0);
+  const [openModalProduct, setOpenModalProduct] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -56,6 +51,14 @@ export const DiscountTablePage = () => {
       'aria-controls': `simple-tabpanel-${index}`,
     };
   }
+  const handleClose = () => {
+    setOpenModal(false);
+  };
+
+  const handleCloseProduct = () => {
+    setOpenModalProduct(false);
+  };
+
   return (
     <Grid
       container
@@ -103,6 +106,7 @@ export const DiscountTablePage = () => {
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
+              onClick={() => { value === 0 ? setOpenModal(true) : setOpenModalProduct(true) }}
             >
               Add
             </Button>
@@ -118,15 +122,28 @@ export const DiscountTablePage = () => {
         </Grid>
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-        <Button variant='outlined' onClick={() => console.log(false)}>
-          Cancel
+        <Button variant='outlined' onClick={() => navigate(-1)}>
+          Back
         </Button>
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
+          onClick={() => navigate(ROUTES.SETTING_DISCOUNT_TABLE.main.href)}
         >
-          Next
+          Save
         </Button>
+        <Modal open={openModal} onClose={handleClose}>
+          <AddItemModal
+            onClose={handleClose}
+            title='Add Service'
+          />
+        </Modal>
+        <Modal open={openModalProduct} onClose={handleCloseProduct}>
+          <AddItemModal
+            onClose={handleCloseProduct}
+            title='Add Product'
+          />
+        </Modal>
       </Box>
     </Grid>
   )

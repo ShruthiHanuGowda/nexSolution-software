@@ -328,7 +328,7 @@ export const AddDiscount = () => {
         }
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-        <Button variant='outlined' onClick={() => console.log(false)}>
+        <Button variant='outlined' onClick={() => navigate(-1)}>
           Cancel
         </Button>
         <Button
