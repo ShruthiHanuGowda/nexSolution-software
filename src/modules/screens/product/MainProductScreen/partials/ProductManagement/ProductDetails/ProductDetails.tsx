@@ -88,7 +88,7 @@ export const ProductDetails = () => {
         }}
         direction='column'
       >
-        <Grid sx={{ display: 'flex', gap: 3 }}>
+        <Grid sx={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
           {productDetail?.images?.map((item) => (
             <img
               style={{

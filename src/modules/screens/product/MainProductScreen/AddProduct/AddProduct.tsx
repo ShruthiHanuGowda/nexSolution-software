@@ -157,6 +157,7 @@ export const AddProduct = () => {
         images: productDetail?.images,
       });
       setImages(productDetail?.images);
+      setEditImages(productDetail?.images);
     }
   }, [productDetail]);
 
@@ -165,10 +166,7 @@ export const AddProduct = () => {
       updateProduct.mutate({
         ...values,
         id: id,
-        images:
-          isEditMode && editImages?.length > 0
-            ? editImages.map((image) => image.file)
-            : images.map((image) => image.file),
+        images: editImages.map((image) => image.file),
       });
     } else {
       createProduct.mutate(values);
@@ -216,12 +214,12 @@ export const AddProduct = () => {
     validationSchema: productSchema,
     onSubmit,
   });
-
+  console.log('editImages', editImages);
   useEffect(() => {
     if (isEditMode) {
       if (uploadImages?.data?.results.length > 0) {
         setEditImages([
-          ...images,
+          // ...images,
           ...editImages,
           ...(Array.isArray(uploadImages?.data?.results)
             ? uploadImages?.data?.results
@@ -1042,7 +1040,7 @@ export const AddProduct = () => {
               >
                 <Loading />
               </Box>
-            ) : editImages?.length > 0 ? (
+            ) : isEditMode ? (
               editImages.map((image) => (
                 <ImageFile
                   item={image.url}
