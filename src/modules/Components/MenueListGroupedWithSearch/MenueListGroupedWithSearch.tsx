@@ -68,7 +68,7 @@ export const MenueListGroupedWithSearch: React.FC<IMenuGroupedProps> = (props) =
             disabled={item.disabled}>
             <Body2>
               {item.value.title}
-            </Body2>
+            </Body2>  
             {!item.disabled && <Body2>
               {item.value.sub}
             </Body2>}

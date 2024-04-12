@@ -135,8 +135,9 @@ import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScree
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
 import { PointSettingPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/PointSettingPage/PointSettingPage';
+import { AppointmentBookedPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentBooked/AppointmentBooked';
 import {
-  AuthLayout, 
+  AuthLayout,
   ForgotScreen,
   LoginScreen,
   MainCustomerScreen,
@@ -1323,6 +1324,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MESSAGE_SETTING_APPOINTMENT_BOOKING: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/appointment-booking',
+      href: accessRoutes('/setting/message-setting/appointment-booking'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -2080,6 +2090,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_DAILY_DEALS_ADD_TABLE.main.path
               ),
               element: <AddNewDailyDealsTablePage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_BOOKING.main.path
+              ),
+              element: <AppointmentBookedPage />,
             },
           ],
         },

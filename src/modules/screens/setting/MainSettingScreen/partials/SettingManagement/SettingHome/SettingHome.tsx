@@ -77,7 +77,7 @@ export const SettingHome = () => {
       title: 'Messsage Setting',
       sub: 'appointment booked, Appointment canceled, and more',
       onClick: () => {
-        navigate(ROUTES.SETTING_ONLINE_BOOKING_SETUPINTEGRATION.main.href);
+        navigate(ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_BOOKING.main.href);
       },
     },
     {

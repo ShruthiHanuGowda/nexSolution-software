@@ -64,3 +64,5 @@ export * from './AddColoredSvg';
 export * from './AddFolder';
 export * from './FlashDiskSvg'
 export * from './VectorIcon';
+export * from './MessageCloudIcon';
+export * from './MessageIcon';
