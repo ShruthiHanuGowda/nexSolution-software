@@ -3,6 +3,7 @@ import { DiscountSidebar } from '../DiscountSidebar';
 import {
   Grid,
 } from '@flyksoft/design/components';
+import { PointSetting } from './partials/pointSetting/pointSetting';
 
 export const PointSettingPage = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -31,7 +32,7 @@ export const PointSettingPage = () => {
           </Grid>
         )}
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
-          point setting
+          <PointSetting />
         </Grid>
       </Grid>
     </>

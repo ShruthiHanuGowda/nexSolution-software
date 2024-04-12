@@ -12,7 +12,7 @@ import { useNavigate } from 'react-router';
 import { ROUTES } from '@flyksoft/routes/router';
 import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
 
-export const AddDailyDeals = () => {
+export const PointSetting = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   return (
