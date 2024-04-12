@@ -1,13 +1,18 @@
 import React, { useState } from 'react';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
-import { Box, Modal, Grid } from '@flyksoft/design/components/importer';
-import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { CloseSvg } from '@flyksoft/icons/svg';
 import RadioGroup from '@mui/material/RadioGroup';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
+
+import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import {
+  Box,
+  FormControlLabel,
+  Grid,
+  Modal,
+} from '@flyksoft/design/components/importer';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
+import { CloseSvg } from '@flyksoft/icons/svg';
 
 interface MyComponentProps {
   open: boolean;
@@ -33,6 +38,16 @@ export const ProductPurchaseCheckoutModal: React.FunctionComponent<
   function handleOptionChange(event: React.ChangeEvent<HTMLInputElement>) {
     setPurchaseOption((event.target as HTMLInputElement).value);
   }
+  const handleSubmit = () => {
+    if (purchaseOption === 'Print') {
+      onClose();
+      setTimeout(() => {
+        window.print();
+      }, 0);
+    }
+    onClose();
+    onPermission();
+  };
   return (
     <div>
       <Modal
@@ -51,7 +66,7 @@ export const ProductPurchaseCheckoutModal: React.FunctionComponent<
         <Fade in={open}>
           <Box
             sx={{
-              position: 'absolute' as 'absolute',
+              position: 'absolute' as const,
               top: '50%',
               left: '50%',
               transform: 'translate(-50%, -50%)',
@@ -150,7 +165,7 @@ export const ProductPurchaseCheckoutModal: React.FunctionComponent<
               <Button
                 sx={{ borderRadius: '10px !important', px: 6 }}
                 variant='contained'
-                onClick={() => onClose()}
+                onClick={() => handleSubmit()}
               >
                 {permButtonText}
               </Button>
