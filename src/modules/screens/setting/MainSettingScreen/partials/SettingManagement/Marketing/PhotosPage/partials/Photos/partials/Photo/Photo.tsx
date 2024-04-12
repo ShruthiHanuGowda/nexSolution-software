@@ -1,3 +1,4 @@
+import react from 'react';
 import {
   Button,
   Box,
@@ -6,7 +7,12 @@ import {
 } from '@flyksoft/design/components';
 import SurveyPhoto from '../../../../../../../../../../../../../public/SurveyPhoto.jpg';
 
-export const Photo = () => {
+interface IPhotoProps {
+  src: string;
+  handleDelete: (link: string) => void;
+}
+
+export const Photo: React.FC<IPhotoProps> = (props) => {
   return (
     <Grid
       item
@@ -18,13 +24,14 @@ export const Photo = () => {
         flexDirection: 'column',
       }}>
       <img
-        src={SurveyPhoto}
+        src={props.src}
         style={{
           width: '100%',
+          height: '100%',
           objectFit: "containe"
         }}
       />
-      <Body2 sx={{
+      <Body2 onClick={() => props.handleDelete(props.src)} sx={{
         color: 'background: #5546A0;',
         borderBottom: '1px solid #5546A0;',
         width: 'fit-content',
