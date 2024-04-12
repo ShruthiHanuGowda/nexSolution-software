@@ -35,6 +35,7 @@ import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import AddBrandModal from './partials/AddBrandModal';
@@ -61,6 +62,9 @@ export const deleteCategoryModalAtom = atom(false);
 
 export const AddProduct = () => {
   const [images, setImages] = useState<{ file: File; url: string }[]>([]);
+  const [editImages, setEditImages] = useState<{ file: File; url: string }[]>(
+    []
+  );
   const [editBrandModal, setEditBrandModal] = useAtom(editBrandModalAtom);
   const [addBrandModal, setAddBrandModal] = useAtom(addBrandModalAtom);
   const [manageBrandModal, setManageBrandModal] = useAtom(manageBrandModalAtom);
@@ -153,6 +157,7 @@ export const AddProduct = () => {
         images: productDetail?.images,
       });
       setImages(productDetail?.images);
+      setEditImages(productDetail?.images);
     }
   }, [productDetail]);
 
@@ -161,6 +166,7 @@ export const AddProduct = () => {
       updateProduct.mutate({
         ...values,
         id: id,
+        images: editImages.map((image) => image.file),
       });
     } else {
       createProduct.mutate(values);
@@ -208,29 +214,44 @@ export const AddProduct = () => {
     validationSchema: productSchema,
     onSubmit,
   });
-
+  console.log('editImages', editImages);
   useEffect(() => {
-    const imagesToSet =
-      isEditMode &&
-      (!uploadImages?.data || uploadImages?.data?.results.length === 0)
-        ? images
-        : uploadImages?.data?.results;
-    setFieldValue(
-      'images',
-      imagesToSet?.map((image) => image.file)
-    );
+    if (isEditMode) {
+      if (uploadImages?.data?.results.length > 0) {
+        setEditImages([
+          // ...images,
+          ...editImages,
+          ...(Array.isArray(uploadImages?.data?.results)
+            ? uploadImages?.data?.results
+            : []),
+        ]);
+      }
+    } else {
+      setFieldValue(
+        'images',
+        uploadImages?.data?.results?.map((image) => image.file)
+      );
+    }
   }, [uploadImages?.data, setFieldValue, isEditMode, images]);
 
   function onImageChange(e: any) {
-    const newImages = [...e.target.files].map((file) => ({
-      file,
-      url: URL.createObjectURL(file),
-    }));
-    setImages([...images, ...newImages]);
-    uploadImages.mutate([
-      ...images.map((image) => image.file),
-      ...newImages.map((image) => image.file),
-    ]);
+    if (isEditMode) {
+      const newImages = [...e.target.files].map((file) => ({
+        file,
+        url: URL.createObjectURL(file),
+      }));
+      uploadImages.mutate([...newImages.map((image) => image.file)]);
+    } else {
+      const newImages = [...e.target.files].map((file) => ({
+        file,
+        url: URL.createObjectURL(file),
+      }));
+      setImages([...images, ...newImages]);
+      uploadImages.mutate([
+        ...images.map((image) => image.file),
+        ...newImages.map((image) => image.file),
+      ]);
+    }
   }
 
   const handleClick = (event) => {
@@ -238,12 +259,21 @@ export const AddProduct = () => {
   };
 
   const handlePictureDelete = (url: string) => {
-    const newImages = images.filter((image) => image.url !== url);
-    setImages(newImages);
-    uploadImages.mutate([
-      ...images.map((image) => image.file),
-      ...newImages.map((image) => image.file),
-    ]);
+    if (isEditMode && editImages?.length > 0) {
+      const newEditImages = editImages.filter((image) => image.url !== url);
+      setEditImages(newEditImages);
+      setFieldValue(
+        'images',
+        editImages?.map((image) => image.file)
+      );
+    } else {
+      const newImages = images.filter((image) => image.url !== url);
+      setImages(newImages);
+      setFieldValue(
+        'images',
+        images?.map((image) => image.file)
+      );
+    }
   };
 
   return (
@@ -999,9 +1029,32 @@ export const AddProduct = () => {
             />
           </Typography>
           <Grid container mt={2}>
-            {images.map((image) => (
-              <ImageFile item={image.url} handleDelete={handlePictureDelete} />
-            ))}
+            {uploadImages?.isLoading ? (
+              <Box
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  width: '100%',
+                }}
+              >
+                <Loading />
+              </Box>
+            ) : isEditMode ? (
+              editImages.map((image) => (
+                <ImageFile
+                  item={image.url}
+                  handleDelete={handlePictureDelete}
+                />
+              ))
+            ) : (
+              images.map((image) => (
+                <ImageFile
+                  item={image.url}
+                  handleDelete={handlePictureDelete}
+                />
+              ))
+            )}
           </Grid>
         </Grid>
         <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
