@@ -65,6 +65,22 @@ export const productSchema = yup.object().shape({
   images: yup.array(),
 });
 
+export const ServiceSchema = yup.object().shape({
+  code: yup.string().required(),
+  name: yup.string().required(),
+  description: yup.string().required(),
+  category: yup.string().required(),
+  duration: yup.number().required().typeError('Duration must be a number'),
+  price: yup.number().required().typeError('Price must be a number'),
+  branches: yup
+    .array()
+    .of(yup.string())
+    .required()
+    .min(1, 'At least one branch is required'),
+  vat: yup.string().required(),
+  serviceAtHome: yup.boolean().required(),
+});
+
 export const vendorSchema = yup.object().shape({
   firstName: yup.string().required(),
   lastName: yup.string().required(),
