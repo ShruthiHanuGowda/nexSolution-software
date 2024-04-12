@@ -6,7 +6,6 @@ import { AddBottomButton } from '@flyksoft/modules/Components';
 import { CampaignDrawerAndFilter } from './CampaignDrawerAndFilter';
 import { CampaignInfoDrawer } from './CampaignInfoDrawer';
 export const CampaignTable = () => {
-  const [newTimeDrawerOpen, setNewTimeDrawerOpen] = useState(false);
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const [campaignInfoOpen, setCampaignInfoOpen] = useState<boolean>(false)
@@ -16,7 +15,7 @@ export const CampaignTable = () => {
       <Box>
         <CampaignDrawerAndFilter />
         <Box sx={{ flex: 1 }}>
-          <TableOverview />
+          <TableOverview onClickDetail={() => setCampaignInfoOpen(true)} />
         </Box>
         <Box
           sx={{
@@ -33,7 +32,7 @@ export const CampaignTable = () => {
           <Box>
 
           </Box>
-          <AddBottomButton onclick={() => setCampaignInfoOpen(true)} />
+          <AddBottomButton onclick={() => { }} />
         </Box>
       </Box>
       <CampaignInfoDrawer

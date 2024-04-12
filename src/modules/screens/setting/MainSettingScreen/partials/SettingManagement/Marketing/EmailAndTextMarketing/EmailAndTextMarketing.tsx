@@ -60,7 +60,7 @@ export const EmailAndTextMarketing = () => {
               direction='column'
             >
               <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-                <Button variant='outlined' onClick={() => console.log('')}>
+                <Button variant='outlined' onClick={() => navigate(-1)}>
                   Cancel
                 </Button>
                 <Button

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Grid } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { useTheme } from '@mui/system';
@@ -10,8 +10,9 @@ import {
 
 export const DeliveryMethod = () => {
   const theme = useTheme();
+  const [deliverMethod, setDeliverMethod] = useState('')
   function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
-
+    setDeliverMethod(event.target.value)
   }
   return (
     <>
@@ -40,7 +41,7 @@ export const DeliveryMethod = () => {
           <RadioGroup
             aria-labelledby='demo-controlled-radio-buttons-group'
             name='controlled-radio-buttons-group'
-            value={''}
+            value={deliverMethod}
             onChange={handleIncDecRadioChange}
             sx={{
               display: 'flex',
@@ -53,13 +54,13 @@ export const DeliveryMethod = () => {
             }}
           >
             <FormControlLabel
-              value={'increase'}
+              value={'email'}
               control={<Radio />}
               label='Email'
               onChange={handleIncDecRadioChange}
             />
             <FormControlLabel
-              value={'decrease'}
+              value={'text'}
               control={<Radio />}
               sx={{
                 '&.MuiTypography-root': {
@@ -74,7 +75,7 @@ export const DeliveryMethod = () => {
               onChange={handleIncDecRadioChange}
             />
             <FormControlLabel
-              value={'decrease'}
+              value={'whatsapp'}
               control={<Radio />}
               sx={{
                 '&.MuiTypography-root': {

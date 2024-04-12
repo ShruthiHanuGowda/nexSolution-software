@@ -20,7 +20,12 @@ const rows = [
     Clicked: '-',
   },
 ];
-export const TableOverview = () => {
+
+interface ITableOverviewProps {
+  onClickDetail: () => void;
+}
+
+export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -65,6 +70,7 @@ export const TableOverview = () => {
             <TableRow
               sx={{ cursor: 'pointer' }}
               key={row.Campaign}
+              onClick={() => props.onClickDetail()}
             >
               <TableCell scope='row'>{row.Campaign}</TableCell>
               <TableCell>{row.Status}</TableCell>
@@ -75,7 +81,7 @@ export const TableOverview = () => {
           ))}
         </TableBody>
       </Table>
-      
+
     </TableContainer>
   );
 };
