@@ -160,7 +160,9 @@ export const ProductOverviewTable = () => {
                         </MenuItem>
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
-                          onClick={popupState.close}
+                          onClick={() => {
+                            window.print();
+                          }}
                         >
                           <Body2>Print</Body2>
                         </MenuItem>
