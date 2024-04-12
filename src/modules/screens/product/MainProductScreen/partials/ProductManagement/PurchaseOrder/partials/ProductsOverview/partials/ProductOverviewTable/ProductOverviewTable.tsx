@@ -7,6 +7,7 @@ import {
   useGetPurchaseOrders,
   usePurchaseReorder,
 } from 'apis/PurchaseOrder/PurchaseOrderApi';
+import { formatDate } from 'helpers/date';
 import { useAtomValue } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
@@ -103,7 +104,7 @@ export const ProductOverviewTable = () => {
               key={row.id}
             >
               <TableCell scope='row'>{row?.number}</TableCell>
-              <TableCell>{row.orderDate}&nbsp;</TableCell>
+              <TableCell>{formatDate(row.orderDate)}&nbsp;</TableCell>
               <TableCell>{row?.vendor?.name}&nbsp;</TableCell>
               <TableCell>{row.status}&nbsp;</TableCell>
               <TableCell>{row.received}&nbsp;</TableCell>
