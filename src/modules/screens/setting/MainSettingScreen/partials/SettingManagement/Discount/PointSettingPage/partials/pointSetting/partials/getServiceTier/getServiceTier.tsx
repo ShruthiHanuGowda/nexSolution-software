@@ -10,6 +10,7 @@ import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { Body2 } from '@flyksoft/design/components';
 import { AddSquare } from '@flyksoft/icons/svg';
 import { MenuGrouped } from '@flyksoft/modules/Components/MenuGrouped/MenuGrouped';
+import { MenueListGroupedWithSearch } from '@flyksoft/modules/Components/MenueListGroupedWithSearch/MenueListGroupedWithSearch';
 export const GetServiceTier = () => {
   const [tiers, setTiers] = useState([{ id: 1 }]);
   const [service, setService] = useState('');
@@ -55,12 +56,12 @@ export const GetServiceTier = () => {
                 </Select>}
                 {service === 'Select service' &&
                   <Box mt={-8}>
-                    <MenuGrouped
+                    <MenueListGroupedWithSearch
                       handleClose={() => setService('')}
                       boxRef={boxRef}
                       value={''}
                       handleClick={(value: string) => { }}
-                      items={[{ value: 'Nails', disabled: true }, { value: 'Manucure', disabled: false }, { value: 'Pedicure', disabled: false }]}
+                      items={[{ value: { title: 'Nails', sub: '30AED' }, disabled: true }, { value: { title: 'Medicure', sub: '50AED' }, disabled: false }, { value: { title: 'Pedicure', sub: '300AED' }, disabled: false }]}
                       menuId="idiid"
                       searchBar={true}
                     />
