@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '@mui/material';
 import { useAtom } from 'jotai';
 
 import { Box, IconButton } from '@flyksoft/design/components/importer';
@@ -13,6 +14,8 @@ export const ProductListTableAndFilter = () => {
   const [openTableFilterDrawer, setOpenTableFilterDrawer] =
     useState<boolean>(false);
   const [productFilter, setProductFilter] = useAtom(productQuerySearch);
+  const hasFilterProduct =
+    productFilter.vendor || productFilter.category || productFilter.query;
 
   return (
     <>
@@ -55,6 +58,7 @@ export const ProductListTableAndFilter = () => {
             sx={{
               backgroundColor: (theme) => theme.palette.primary.main,
               boxShadow: (theme) => theme.shadows[13],
+              mr: 1,
               '&:hover': {
                 backgroundColor: (theme) => theme.palette.primary.main,
               },
@@ -65,6 +69,23 @@ export const ProductListTableAndFilter = () => {
           >
             <FilterSvg />
           </IconButton>
+          {hasFilterProduct && (
+            <Button
+              mr={1}
+              sx={{ px: 1 }}
+              variant='outlined'
+              onClick={() =>
+                setProductFilter({
+                  vendor: '',
+                  category: '',
+                  sortBy: 'category',
+                  query: '',
+                })
+              }
+            >
+              Clear Filters
+            </Button>
+          )}
         </Box>
       </Box>
       <ProductListFilterDrawer

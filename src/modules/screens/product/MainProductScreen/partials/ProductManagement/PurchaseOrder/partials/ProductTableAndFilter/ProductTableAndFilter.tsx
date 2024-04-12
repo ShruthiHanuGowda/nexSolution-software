@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '@mui/material';
 import { useAtom } from 'jotai';
 
 import { Box, IconButton } from '@flyksoft/design/components/importer';
@@ -16,7 +17,12 @@ export const ProductTableAndFilter = () => {
   const [purchaseOrdersFilter, setPurchaseOrdersFilter] = useAtom(
     purchaseOrdersFilterAtom
   );
-
+  const hasFilter =
+    purchaseOrdersFilter.vendorId ||
+    purchaseOrdersFilter.poNumber ||
+    purchaseOrdersFilter.status ||
+    purchaseOrdersFilter.startDate ||
+    purchaseOrdersFilter.endDate;
   return (
     <>
       <Box
@@ -64,6 +70,7 @@ export const ProductTableAndFilter = () => {
               '&:hover': {
                 backgroundColor: (theme) => theme.palette.primary.main,
               },
+              mr: 1,
               p: 1,
               ml: 3,
               borderRadius: '15px',
@@ -71,6 +78,24 @@ export const ProductTableAndFilter = () => {
           >
             <FilterSvg />
           </IconButton>
+          {hasFilter && (
+            <Button
+              mr={1}
+              sx={{ px: 1 }}
+              variant='outlined'
+              onClick={() =>
+                setPurchaseOrdersFilter({
+                  vendorId: '',
+                  poNumber: '',
+                  status: '',
+                  startDate: '',
+                  endDate: '',
+                })
+              }
+            >
+              Clear Filters
+            </Button>
+          )}
         </Box>
       </Box>
       <ProductFilterDrawer
