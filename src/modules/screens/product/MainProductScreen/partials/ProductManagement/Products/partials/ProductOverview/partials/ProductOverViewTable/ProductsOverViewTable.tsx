@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useGetVendorDetails } from 'apis/Vendor/VendorApi';
+import { getCurrentDate } from 'helpers/date';
 import { useAtom } from 'jotai';
 
 import {
@@ -25,7 +26,6 @@ export const ProductOverviewTable = () => {
   const [quantity, setQuantity] = useState([]);
   const { id } = useParams();
   const { data: vendorDetails } = useGetVendorDetails(id, BRANCH_ID);
-  console.log('purchaseOrder11', purchaseOrder);
   useEffect(() => {
     let totalSum = purchaseOrder?.products?.reduce(
       (sum, product) => sum + (product?.total || 0),
@@ -59,14 +59,6 @@ export const ProductOverviewTable = () => {
     });
   }, [purchaseOrder?.products]);
 
-  function formatDate(date) {
-    const year = date.getFullYear();
-    // getMonth() returns a zero-based month, so add 1 to get the correct month number
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
-  }
-
   useEffect(() => {
     if (!purchaseOrder?.vendor && vendorDetails) {
       setPurchaseOrder({
@@ -75,7 +67,7 @@ export const ProductOverviewTable = () => {
           id: vendorDetails?.id,
           name: `${vendorDetails?.firstName} ${vendorDetails?.lastName}`,
         },
-        orderDate: formatDate(new Date()),
+        orderDate: getCurrentDate(),
       });
     }
   }, [vendorDetails]);

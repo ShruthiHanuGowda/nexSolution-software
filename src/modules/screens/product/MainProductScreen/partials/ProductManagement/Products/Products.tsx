@@ -4,6 +4,7 @@ import { ButtonBase } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/system';
+import { formatDate } from 'helpers/date';
 import { useAtomValue } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
@@ -152,7 +153,7 @@ export const Products = () => {
               Date Order
             </Body2>
             <Body1 fontSize={15} fontWeight={500}>
-              {purchaseOrder?.orderDate}
+              {formatDate(purchaseOrder?.orderDate)}
             </Body1>
           </Grid>
         </Grid>
