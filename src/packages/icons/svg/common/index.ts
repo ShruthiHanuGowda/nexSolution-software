@@ -63,4 +63,4 @@ export * from './AwardSvg';
 export * from './AddColoredSvg';
 export * from './AddFolder';
 export * from './FlashDiskSvg'
-export * from './VectorIcon'
+export * from './VectorIcon';

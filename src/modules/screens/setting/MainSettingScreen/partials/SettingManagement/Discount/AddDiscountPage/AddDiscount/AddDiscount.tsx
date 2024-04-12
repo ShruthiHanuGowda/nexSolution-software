@@ -115,7 +115,7 @@ export const AddDiscount = () => {
               size='small'
               placeholder='08'
             />
-            <Body2 fontSize={18} sx={{ padding: '0rem', margin: '0rem .5erm' }}> : </Body2>
+            <Body2 fontSize={24} fontWeight={600} sx={{ padding: '0rem .5rem', margin: '0rem .5erm' }}> : </Body2>
             <InputText
               sx={{ width: '4rem' }}
               onChange={(e) => console.log(e.target.value)}
