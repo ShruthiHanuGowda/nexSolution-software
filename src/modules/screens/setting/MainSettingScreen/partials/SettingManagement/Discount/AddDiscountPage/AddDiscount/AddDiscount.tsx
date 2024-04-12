@@ -108,11 +108,21 @@ export const AddDiscount = () => {
           >
             StartTime
           </Body2>
-          <InputText
-            onChange={(e) => console.log(e.target.value)}
-            size='small'
-            placeholder='08:00'
-          />
+          <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+            <InputText
+              sx={{ width: '4rem' }}
+              onChange={(e) => console.log(e.target.value)}
+              size='small'
+              placeholder='08'
+            />
+            <Body2 fontSize={18} sx={{ padding: '0rem', margin: '0rem .5erm' }}> : </Body2>
+            <InputText
+              sx={{ width: '4rem' }}
+              onChange={(e) => console.log(e.target.value)}
+              size='small'
+              placeholder='00'
+            />
+          </Box>
         </Grid>
         <Grid item lg={3}>
           <Body2
