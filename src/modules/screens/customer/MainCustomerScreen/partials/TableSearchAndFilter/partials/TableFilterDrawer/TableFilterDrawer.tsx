@@ -54,7 +54,7 @@ const initialCustomerQuery: CustomerQuery = {
   hadAppointmentWith: null,
   service: null,
   page: 1,
-  itemCount: 100,
+  itemCount: 5,
 };
 
 export const customerQuerySearch = atom<CustomerQuery>(initialCustomerQuery);
