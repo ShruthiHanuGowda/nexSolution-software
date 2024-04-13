@@ -148,7 +148,7 @@ export const ServiceCategoryManagement = (props: any) => {
                               ? '#101010'
                               : '#808080',
                             fontWeight: isActive(tab.toLocaleLowerCase())
-                              ? 'bold'
+                              ? '500'
                               : 'normal',
                           }}
                         >

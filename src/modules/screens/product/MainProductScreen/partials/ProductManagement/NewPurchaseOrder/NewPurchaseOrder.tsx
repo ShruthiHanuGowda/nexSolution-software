@@ -89,7 +89,7 @@ export const NewPurchaseOrder = () => {
       }}
       direction='column'
     >
-      <Body1 fontWeight={900} fontSize={20} m={1} mb={3}>
+      <Body1 fontWeight={600} fontSize={18} m={1} mb={3}>
         New purchase order
       </Body1>
       <Divider mb={2} />

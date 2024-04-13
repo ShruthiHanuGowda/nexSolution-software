@@ -39,7 +39,7 @@ const ProductSideBar = () => {
       ))}
       <Body2
         ml={4.5}
-        fontWeight={600}
+        fontWeight={500}
         fontSize={16}
         mb={2}
         p={1.5}
@@ -55,7 +55,7 @@ const ProductSideBar = () => {
       </Body2>
       <Body2
         ml={4.5}
-        fontWeight={600}
+        fontWeight={500}
         fontSize={16}
         mb={2}
         p={1.5}

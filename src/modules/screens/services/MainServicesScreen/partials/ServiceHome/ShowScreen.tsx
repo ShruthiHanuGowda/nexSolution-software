@@ -11,7 +11,7 @@ export const ServiceHome = () => {
       <Grid item lg={12} mt={3}>
         <Body2
           fontSize={16}
-          fontWeight={600}
+          fontWeight={500}
           sx={{ color: '#808080', maxWidth: '500px', lineHeight: '30px' }}
         >
           You can create new service categories and services or change the

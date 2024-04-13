@@ -38,7 +38,7 @@ export const SideBarSectionSub = ({ category }) => {
             alignItems: 'center',
             '& .MuiTypography-root': {
               fontSize: '16px',
-              fontWeight: 600,
+              fontWeight: 500,
             },
           }}
           primary={category.name}

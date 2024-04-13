@@ -80,7 +80,7 @@ export const AddResourceRequirement = () => {
         </Body2>
       </Grid>
       <Grid>
-        <Body2 fontWeight={600} sx={{ color: '#808080' }} fontSize={15} mt={3}>
+        <Body2 fontWeight={500} sx={{ color: '#808080' }} fontSize={15} mt={3}>
           If this service requires resources, add them here. Start by selecting
           the group and limit it further to specific resources if needed.
         </Body2>

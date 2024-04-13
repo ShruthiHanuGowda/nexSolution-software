@@ -22,7 +22,7 @@ export const ServiceResources = () => {
       direction='column'
       spacing={2}
     >
-      <Body2 fontWeight={600} fontSize={15} sx={{ lineHeight: '25px' }} mb={2}>
+      <Body2 fontWeight={500} fontSize={15} sx={{ lineHeight: '25px' }} mb={2}>
         If this service requires resources. You can add resource requirements
         here.
       </Body2>

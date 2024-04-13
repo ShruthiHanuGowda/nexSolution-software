@@ -51,7 +51,8 @@ export const CustomerOverviewTable = ({ customers }) => {
             backgroundColor: (theme) => theme.palette.grey[100],
             '& tr': {
               '& td': {
-                fontSize: '15px',
+                fontSize: '14px',
+                fontWeight: '400',
               },
             },
             '& th': {

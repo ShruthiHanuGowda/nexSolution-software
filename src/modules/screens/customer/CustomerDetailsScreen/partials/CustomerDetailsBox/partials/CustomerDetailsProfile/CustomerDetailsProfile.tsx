@@ -103,7 +103,7 @@ export const CustomerDetailsProfile = () => {
         </Box>
 
         <H5
-          sx={{ fontWeight: '700', pt: { lg: 3, xs: 1 }, pb: { lg: 5, xs: 3 } }}
+          sx={{ fontWeight: '500', pt: { lg: 3, xs: 1 }, pb: { lg: 5, xs: 3 } }}
         >
           {customerSummary?.name}
         </H5>
@@ -120,7 +120,7 @@ export const CustomerDetailsProfile = () => {
             </Body2>
             {customerSummary?.phone && (
               <Body1
-                sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+                sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
               >
                 {stringifyPhoneNumber(customerSummary?.phone)}
               </Body1>
@@ -136,7 +136,7 @@ export const CustomerDetailsProfile = () => {
               Address
             </Body2>
             <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
               {customerSummary?.address}
             </Body1>
@@ -151,7 +151,7 @@ export const CustomerDetailsProfile = () => {
               Birthday
             </Body2>
             <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
               {customerSummary?.birthday}
             </Body1>
@@ -166,7 +166,7 @@ export const CustomerDetailsProfile = () => {
               Customer Since
             </Body2>
             <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
               {customerSince}
             </Body1>
@@ -181,7 +181,7 @@ export const CustomerDetailsProfile = () => {
               Last Visit
             </Body2>
             <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
               {lastVisit}
             </Body1>
@@ -196,7 +196,7 @@ export const CustomerDetailsProfile = () => {
               Sales
             </Body2>
             <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
               {customerSummary?.sales}
             </Body1>
@@ -219,7 +219,7 @@ export const CustomerDetailsProfile = () => {
                 Balance
               </Body2>
               <Body1
-                sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+                sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
               >
                 {customerSummary?.balance}
               </Body1>
@@ -238,7 +238,7 @@ export const CustomerDetailsProfile = () => {
               Cancelation
             </Body2>
             <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
               {customerSummary?.cancellations}
             </Body1>
@@ -253,7 +253,7 @@ export const CustomerDetailsProfile = () => {
               Point
             </Body2>
             <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
               {customerSummary?.points}
             </Body1>
