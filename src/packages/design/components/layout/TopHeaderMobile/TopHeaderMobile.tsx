@@ -17,6 +17,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
 import { HeaderLanguage, HeaderNotification, HeaderSearch } from './partials';
+import { HeaderAvatar } from './partials/HeaderAvatar';
 
 export const TopHeaderMobile = () => {
   const [openMenu, setOpenMenu] = useState<boolean>(false);
@@ -88,6 +89,7 @@ export const TopHeaderMobile = () => {
         <Box sx={{ display: 'flex', gap: 1 }}>
           <HeaderLanguage />
           <HeaderNotification />
+          <HeaderAvatar />
         </Box>
       </Box>
 

@@ -7,7 +7,7 @@ import { Body2, Box, Subtitle2 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes';
 import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
-import { HeaderLanguage, HeaderNotification, HeaderSearch } from './partials';
+import { HeaderLanguage, HeaderNotification, HeaderSearch, HeaderAvatar } from './partials';
 
 export const TopHeader = () => {
   const [headerTitle, setHeaderTitle] = useAtom(headerTitleAtom);
@@ -88,8 +88,8 @@ export const TopHeader = () => {
           <HeaderSearch />
 
           <HeaderLanguage />
-
           <HeaderNotification />
+          <HeaderAvatar />
         </Box>
       </Box>
     </>
