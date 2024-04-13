@@ -3,9 +3,11 @@ import { useParams } from 'react-router-dom';
 import { Select } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
-import { useGetBrands } from 'apis/Brand/BrandApi';
-import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
-import { useGetVendorProducts } from 'apis/Vendor/VendorApi';
+import {
+  useGetVendorBrands,
+  useGetVendorCategories,
+  useGetVendorProducts,
+} from 'apis/Vendor/VendorApi';
 import { useAtom } from 'jotai';
 
 import {
@@ -18,7 +20,6 @@ import {
 } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 import { purchaseOrderAtom } from '../../../NewPurchaseOrder';
@@ -45,8 +46,8 @@ export const AddMultipleProductModal: React.FunctionComponent<
 
   const { id } = useParams();
 
-  const { data: brands } = useGetBrands(BRANCH_ID);
-  const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'product');
+  const { data: categories } = useGetVendorCategories(id);
+  const { data: brands } = useGetVendorBrands(id);
 
   const { data: vendorProducts } = useGetVendorProducts(
     id,

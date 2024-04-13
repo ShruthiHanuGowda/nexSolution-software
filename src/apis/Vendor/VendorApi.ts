@@ -230,3 +230,59 @@ export const useGetVendorProducts = (
     }
   );
 };
+
+const fetchVendorCategories = async (vendorId: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/vendor/${vendorId}/categories`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetVendorCategories = (vendorId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['vendorCategories', vendorId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchVendorCategories(vendorId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!vendorId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const fetchVendorBrands = async (vendorId: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/vendor/${vendorId}/brands`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetVendorBrands = (vendorId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['vendorBrands', vendorId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchVendorBrands(vendorId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!vendorId && !!loginResponse?.accessToken,
+    }
+  );
+};
