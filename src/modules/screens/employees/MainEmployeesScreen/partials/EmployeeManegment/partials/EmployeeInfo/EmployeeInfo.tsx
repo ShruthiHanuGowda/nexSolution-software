@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router';
-import { useGetEmployeeDetailsQuery } from 'apis/Employee/EmployeeApi';
+import { useGetEmployeeDetails } from 'apis/Employee/EmployeeApis';
 import { useSetAtom } from 'jotai';
 import { NumberParam, useQueryParam } from 'use-query-params';
 
@@ -60,11 +60,13 @@ export const EmployeeInfo = () => {
       describe: '',
     });
   }, []);
-  const {
-    data: employeeDetails,
-    error,
-    isLoading,
-  } = useGetEmployeeDetailsQuery({ id });
+  // const {
+  //   data: employeeDetails,
+  //   error,
+  //   isLoading,
+  // } = useGetEmployeeDetailsQuery({ id });
+
+  const { data: employeeDetails, error, isLoading } = useGetEmployeeDetails(id);
   const [value, setValue] = React.useState(0);
   const [infoBox] = useQueryParam('info-box', NumberParam);
   const infoBoxes = [
@@ -92,10 +94,10 @@ export const EmployeeInfo = () => {
             <Grid item xs={12}>
               <EmployeeHeader
                 name={
-                  employeeDetails.firstName + ' ' + employeeDetails.lastName
+                  employeeDetails?.firstName + ' ' + employeeDetails?.lastName
                 }
-                time={`Employee since ${employeeDetails.employeeSince}`}
-                employeeId={employeeDetails.id}
+                time={`Employee since ${employeeDetails?.employeeSince}`}
+                employeeId={employeeDetails?.id}
                 image={employeeDetails?.image || ''}
               />
             </Grid>

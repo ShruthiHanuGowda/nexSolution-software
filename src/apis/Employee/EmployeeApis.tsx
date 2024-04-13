@@ -1,0 +1,100 @@
+import { useQuery } from 'react-query';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
+import { useAtomValue } from 'jotai';
+
+import { BASE_URL } from '@flyksoft/helpers/constants';
+
+const fetchEmployees = async (
+  //   query: string,
+  //   page: string,
+  //   itemCount: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/employees?showArchived=false&query=&page=1&itemCount=100`,
+    {
+      headers: {
+        token: token,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetEmployees = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    'employees',
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchEmployees(loginResponse?.accessToken);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const fetchEmployeeDetails = async (employeeId: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/employee/${employeeId}/details`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetEmployeeDetails = (employeeId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['employeeDetails', employeeId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchEmployeeDetails(employeeId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!employeeId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const fetchEmployeeServices = async (employeeId: string, token: string) => {
+  const response = await fetch(
+    `${BASE_URL}/employee/${employeeId}/servicesInformation`,
+    {
+      headers: {
+        token: token,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetEmployeeServices = (employeeId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['employeeServices', employeeId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchEmployeeServices(employeeId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!employeeId && !!loginResponse?.accessToken,
+    }
+  );
+};

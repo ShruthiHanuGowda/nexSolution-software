@@ -166,7 +166,7 @@ export const ServiceEmployee = () => {
                   toggleAdditionalOptionsVisibility(employee.employee.id);
                 }}
               >
-                Additional Option
+                1
               </Body2>
             </Grid>
           ) : null}
