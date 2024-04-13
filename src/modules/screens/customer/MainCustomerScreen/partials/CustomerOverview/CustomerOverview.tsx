@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { useMediaQuery, useTheme } from '@mui/material';
+import { Pagination, useMediaQuery, useTheme } from '@mui/material';
 import { useDeleteCustomerMutation } from 'apis/Customer/customerApi';
 import { useAtom } from 'jotai';
 
@@ -11,13 +11,15 @@ import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { customerQuerySearch } from '../TableSearchAndFilter/partials';
+
 import {
   CustomerOverviewTable,
   CustomerOverviewTableMobile,
   selectDeleteCustomerAtom,
 } from './partials';
 
-export const CustomerOverview = ({ customers }) => {
+export const CustomerOverview = ({ customers, totalCustomers }) => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const navigate = useNavigate();
@@ -27,6 +29,9 @@ export const CustomerOverview = ({ customers }) => {
   );
 
   const deleteCustomer = useDeleteCustomerMutation(BRANCH_ID);
+
+  const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
+
   const handleDelete = () => {
     deleteCustomer.mutate(selectedDeleteCustomer.id!);
     setSelectedDeleteCustomer(null);
@@ -104,6 +109,21 @@ export const CustomerOverview = ({ customers }) => {
             pb: { lg: 0, xs: 3 },
           }}
         >
+          <Pagination
+            sx={{
+              '& .MuiPaginationItem-previousNext ': {
+                backgroundColor: '#FCFCFC !important',
+              },
+            }}
+            size={!isMatch ? 'large' : 'medium'}
+            count={Math.ceil(totalCustomers / 5)}
+            defaultPage={customerFilter.page}
+            shape='rounded'
+            onChange={(event, value) =>
+              setCustomerFilter({ ...customerFilter, page: value })
+            }
+          />
+
           <IconButton
             onClick={() => navigate(ROUTES.ADD_CUSTOMER.main.href)}
             sx={{

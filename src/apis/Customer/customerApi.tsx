@@ -40,7 +40,6 @@ const fetchFilteredCustomers = async (
     method: 'POST',
     headers: {
       token: token,
-      branchId: branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(filter),
