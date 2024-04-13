@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { InputBase } from '@mui/material';
 import { useGetEmployeeServices } from 'apis/Employee/EmployeeApis';
 import { useUpdateEmployeesService } from 'apis/Service/serviceApis';
 
@@ -8,7 +9,6 @@ import {
   Box,
   ButtonBase,
   FormControlLabel,
-  InputText,
   Switch,
 } from '@flyksoft/design';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
@@ -72,11 +72,10 @@ export const EmployeeServices = () => {
                             {
                               isActive: true,
                               service: item?.service?.id,
-                              duration: 0,
-                              // processingTime: 0,
-                              // finishingTime: 0,
-                              price: 0,
-                              enableOnlineBooking: true,
+                              duration: item?.service?.duration,
+                              price: item?.service?.price,
+                              enableOnlineBooking:
+                                item?.service?.enableOnlineBooking,
                             },
                           ],
                         },
@@ -95,14 +94,19 @@ export const EmployeeServices = () => {
                   }}
                 >
                   <Body1>Duration </Body1>
-                  <InputText
+                  <InputBase
                     size='small'
                     placeholder='Enter Duration in min'
                     name='duration'
                     id='duration'
                     value={item.duration}
                     sx={{
-                      width: 120,
+                      width: 100,
+                      border: 'none',
+                      borderBottom: '1px solid',
+                      '& .MuiInputBase-input': {
+                        textAlign: 'center',
+                      },
                     }}
                   />
                 </Box>
@@ -114,14 +118,19 @@ export const EmployeeServices = () => {
                   }}
                 >
                   <Body1>Price</Body1>
-                  <InputText
+                  <InputBase
                     size='small'
                     placeholder='Enter Duration in min'
                     name='duration'
                     id='duration'
                     value={item.price}
                     sx={{
-                      width: 120,
+                      width: 100,
+                      border: 'none',
+                      borderBottom: '1px solid',
+                      '& .MuiInputBase-input': {
+                        textAlign: 'center',
+                      },
                     }}
                   />
                 </Box>
