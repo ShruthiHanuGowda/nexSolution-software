@@ -23,7 +23,7 @@ const DropMenueItems = [
     onClick: () => console.log('deletion'),
   },
 ];
-export const Send = () => {
+export const Send = (props: { TextMessageClick: () => void }) => {
   const theme = useTheme()
   return (
     <Grid mt={2} item sx={{
@@ -69,7 +69,7 @@ export const Send = () => {
           flex: 'auto'
         }} mb={2}>
           <MessageCloudIconSvg />
-          <Body2 ml={2}>
+          <Body2 ml={2} onClick={() => props.TextMessageClick()}>
             Text message to customer with appointment info
           </Body2>
         </Box>

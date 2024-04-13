@@ -47,7 +47,7 @@ export const AppointmentBookedPage = () => {
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
           <Grid container direction={"column"} mt={2} ml={2} sx={{ justifyContent: "space-between" }}>
             <Grid item>
-              <Body2 fontSize={20} fontWeight={600} onClick={() => setOpenDrawer(true)}>
+              <Body2 fontSize={20} fontWeight={600}>
                 Appointment Booked
               </Body2>
             </Grid>
@@ -83,7 +83,7 @@ export const AppointmentBookedPage = () => {
                 Immediately when booked
               </Body2>
             </Grid>
-            <Send />
+            <Send TextMessageClick={() => setOpenDrawer(true)} />
             <Body2 mt={3} ml={2} fontSize={13} fontWeight={500}>
               When
             </Body2>
