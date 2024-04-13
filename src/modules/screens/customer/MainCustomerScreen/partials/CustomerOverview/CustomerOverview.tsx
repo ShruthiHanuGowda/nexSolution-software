@@ -7,6 +7,7 @@ import { Box, H5, Hidden, IconButton } from '@flyksoft/design';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
 import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
+import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
@@ -36,15 +37,14 @@ export const CustomerOverview = ({ customers }) => {
 
   return (
     <>
-      <AlertModal
-        body='This action cannot be undone. Are you sure you want to proceed?'
-        title={`Delete Customer ${selectedDeleteCustomer?.name}`}
-        isOpen={selectedDeleteCustomer?.id}
+      <GetPermissionModal
+        open={selectedDeleteCustomer?.id}
         onClose={() => setSelectedDeleteCustomer(null)}
-        onCancel={() => setSelectedDeleteCustomer(null)}
-        onSubmit={handleDelete}
-        cancelText='Cancel'
-        submitText='Delete'
+        onCancelation={() => setSelectedDeleteCustomer(null)}
+        onPermission={handleDelete}
+        title={`Delete Customer ${selectedDeleteCustomer?.name}`}
+        subtitle='This action cannot be undone. Are you sure you want to proceed?'
+        permButtonText='Delete'
       />
       <Box
         sx={{
@@ -104,18 +104,6 @@ export const CustomerOverview = ({ customers }) => {
             pb: { lg: 0, xs: 3 },
           }}
         >
-          {/* <Pagination
-            sx={{
-              '& .MuiPaginationItem-previousNext ': {
-                backgroundColor: '#FCFCFC !important',
-              },
-            }}
-            size={!isMatch ? 'large' : 'medium'}
-            count={4}
-            defaultPage={0}
-            shape='rounded'
-          /> */}
-
           <IconButton
             onClick={() => navigate(ROUTES.ADD_CUSTOMER.main.href)}
             sx={{

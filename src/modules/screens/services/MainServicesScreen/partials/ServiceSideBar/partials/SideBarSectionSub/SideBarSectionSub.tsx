@@ -37,8 +37,8 @@ export const SideBarSectionSub = ({ category }) => {
           sx={{
             alignItems: 'center',
             '& .MuiTypography-root': {
-              fontSize: '13px',
-              fontWeight: 900,
+              fontSize: '16px',
+              fontWeight: 600,
             },
           }}
           primary={category.name}
@@ -54,7 +54,7 @@ export const SideBarSectionSub = ({ category }) => {
       <Collapse in={open} timeout='auto' unmountOnExit>
         {category?.services?.map((service: { name: string; id: string }) => (
           <Link to={`categories/${service.id}/details`} key={service.id}>
-            <Typography fontSize={14} sx={{ ml: 9, mt: 1, color: 'black' }}>
+            <Typography fontSize={15} sx={{ ml: 9, mt: 1, color: 'black' }}>
               {service.name}
             </Typography>
           </Link>

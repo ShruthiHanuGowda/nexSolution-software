@@ -32,7 +32,7 @@ export const CustomerOverviewTable = ({ customers }) => {
           sx={{
             '& th': {
               backgroundColor: (theme) => theme.palette.grey[100],
-              fontSize: '14px',
+              fontSize: '16px',
               fontWeight: 600,
               color: (theme) => theme.palette.text.primary,
             },
@@ -43,7 +43,6 @@ export const CustomerOverviewTable = ({ customers }) => {
             <TableCell>Name</TableCell>
             <TableCell>Phone Number</TableCell>
             <TableCell>Email</TableCell>
-            {/* <TableCell>membership</TableCell> */}
             <TableCell></TableCell>
           </TableRow>
         </TableHead>
@@ -52,7 +51,7 @@ export const CustomerOverviewTable = ({ customers }) => {
             backgroundColor: (theme) => theme.palette.grey[100],
             '& tr': {
               '& td': {
-                fontSize: '13px',
+                fontSize: '15px',
               },
             },
             '& th': {
