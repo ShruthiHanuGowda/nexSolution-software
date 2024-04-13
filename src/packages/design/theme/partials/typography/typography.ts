@@ -28,6 +28,7 @@ declare module '@mui/material/Typography' {
 
 const typographyOption: TypographyOptions = {
   fontFamily: [
+    '"Inter"',
     '"Quicksand"',
     'sans-serif',
     '-apple-system',
