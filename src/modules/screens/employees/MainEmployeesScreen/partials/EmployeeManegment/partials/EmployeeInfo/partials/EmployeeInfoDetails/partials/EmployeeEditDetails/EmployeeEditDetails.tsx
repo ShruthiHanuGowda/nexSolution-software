@@ -1,21 +1,20 @@
-import { useState, FunctionComponent } from 'react';
+import { FunctionComponent, useEffect, useState } from 'react';
+import { Select } from '@mui/material';
+import { useUpdateEmployeeMutation } from 'apis/Employee/EmployeeApi';
+import { MuiTelInput } from 'mui-tel-input';
 
 import {
   Body1,
+  Body2,
   Box,
   Button,
   ButtonBase,
   FormControlLabel,
   InputText,
   MenuItem,
-  Select,
   Subtitle1,
   Switch,
-  Body2,
 } from '@flyksoft/design/components';
-import { useEffect } from 'react';
-import { useUpdateEmployeeMutation } from 'apis/Employee/EmployeeApi';
-import { MuiTelInput } from 'mui-tel-input';
 
 type employeeDetailsType = {
   id: string;
@@ -54,7 +53,7 @@ export const EmployeeEditDetails: FunctionComponent<{
   const [enableInOnlineBooking, setEnableInOnlineBooking] = useState(false);
   const [requireCredit, setRequireCredit] = useState(false);
   const [gender, setGender] = useState('');
-
+  console.log('userType', userType);
   useEffect(() => {
     setFirstName(props?.employeeDetails?.firstName);
     setUserLastName(props?.employeeDetails?.lastName);
@@ -76,9 +75,9 @@ export const EmployeeEditDetails: FunctionComponent<{
     setPhoneNumber(newValue);
   };
   const updateEmployeeSubmit = async () => {
-    let phoneSplitedPrefix = phoneNumber.split(/\s(.+)/)[0];
-    let phoneSplitedNumber = phoneNumber.split(/\s(.+)/)[1];
-    let updateEmp = {
+    const phoneSplitedPrefix = phoneNumber.split(/\s(.+)/)[0];
+    const phoneSplitedNumber = phoneNumber.split(/\s(.+)/)[1];
+    const updateEmp = {
       id: props.employeeId,
       firstName: firstName,
       lastName: userLastName,
@@ -158,15 +157,15 @@ export const EmployeeEditDetails: FunctionComponent<{
             User Type
           </Body2>
           <Select
-            onChange={(value) => setUserType(value)}
+            onChange={(e) => setUserType(e.target.value)}
             value={userType}
             fullWidth
           >
             {[
-              { value: 'normal', lable: 'Normal' },
-              { value: 'admin', lable: 'Admin' },
+              { value: 'normal', label: 'normal' },
+              { value: 'admin', label: 'admin' },
             ].map((i) => (
-              <MenuItem value={i.value}>{i.lable}</MenuItem>
+              <MenuItem value={i.value}>{i.label}</MenuItem>
             ))}
           </Select>
           <InputText
@@ -252,7 +251,7 @@ export const EmployeeEditDetails: FunctionComponent<{
                 Gender
               </Body2>
               <Select
-                onChange={(value) => setGender(value)}
+                onChange={(e) => setGender(e.target.value)}
                 value={gender}
                 fullWidth
               >
