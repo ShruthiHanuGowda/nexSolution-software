@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTheme } from '@mui/system';
 import {
   Box,
@@ -8,17 +9,19 @@ import { MessageIconSvg, MessageCloudIconSvg } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { AddSquare } from '@flyksoft/icons/svg';
 import { DropMenue } from '@flyksoft/modules/Components';
-import { EditSvg } from '@flyksoft/icons/svg';
-import { DeleteSvg } from '@flyksoft/icons/svg';
+import { GetPermissionModal } from '@flyksoft/modules/Components';
 
-const DropMenueItems = [
-  {
-    lable: 'Delete',
-    onClick: () => console.log('deletion'),
-  },
-];
 export const Send = (props: { TextMessageClick: () => void }) => {
-  const theme = useTheme()
+  const theme = useTheme();
+  const [permModalOpen, setPermModalOpen] = useState(false);
+
+  const DropMenueItems = [
+    {
+      lable: 'Delete',
+      onClick: () => setPermModalOpen(true),
+    },
+  ];
+
   return (
     <Grid mt={2} item sx={{
       borderRadius: (theme: any) => theme.spacing(2.5),
@@ -87,6 +90,15 @@ export const Send = (props: { TextMessageClick: () => void }) => {
       <Box mt={2}>
         <ClickText ClickIcon={<AddSquare />} text='Add message' onClick={() => console.log('sdf')} />
       </Box>
+      <GetPermissionModal
+        onCancelation={() => setPermModalOpen(false)}
+        onClose={() => setPermModalOpen(false)}
+        permButtonText='Confirm'
+        title='Remove Message?'
+        onPermission={() => setPermModalOpen(false)}
+        open={permModalOpen}
+        subtitle='Are you sure you want to remove this message?'
+      />
     </Grid>
   )
 
