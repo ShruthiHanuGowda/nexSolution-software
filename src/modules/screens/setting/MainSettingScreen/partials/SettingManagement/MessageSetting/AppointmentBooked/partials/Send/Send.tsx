@@ -13,13 +13,7 @@ import { DeleteSvg } from '@flyksoft/icons/svg';
 
 const DropMenueItems = [
   {
-    lable: 'Edit',
-    icon: <EditSvg />,
-    onClick: () => console.log(''),
-  },
-  {
     lable: 'Delete',
-    icon: <DeleteSvg />,
     onClick: () => console.log('deletion'),
   },
 ];

@@ -2,14 +2,10 @@ import { useState } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import {
-  Button,
   Box,
   Grid,
   Body2,
-  Tab,
-  Tabs,
 } from '@flyksoft/design/components';
-import { ROUTES } from '@flyksoft/routes/router';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { Send } from './partials/Send/Send';
 import { When } from './partials/When/When';
