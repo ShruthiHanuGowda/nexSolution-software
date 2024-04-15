@@ -27,7 +27,7 @@ function CustomTabPanel(props: any) {
   );
 }
 export const Customization = () => {
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState(0);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -76,7 +76,7 @@ export const Customization = () => {
               Cancelation Setting
             </span>
           </Typography>
-          <Body2 mt={3} sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
+          <Body2 mt={3} mb={2} sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
             Additional Text
           </Body2>
           <WYSEditor />
@@ -85,8 +85,6 @@ export const Customization = () => {
       <CustomTabPanel value={value} index={1}>
         <div>sdf</div>
       </CustomTabPanel>
-
-
       <Box
         sx={{
           display: 'flex',

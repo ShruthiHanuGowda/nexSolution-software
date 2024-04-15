@@ -11,7 +11,8 @@ import { FormControlLabel } from '@flyksoft/design/components/importer';
 import { Switch } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg';
-import { Message } from '@flyksoft/modules/Components/Message/Message';
+import { Text } from './Text';
+import { Customization } from './Customization';
 
 export const TextInfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void }> = (
   props
@@ -140,14 +141,10 @@ export const TextInfoDrawer: FunctionComponent<{ open: boolean, onClose: () => v
           Send a test
         </Body2>
       </Box>
-      <Box mt={3} sx={{
-        border: '1px solid #C0C0C0',
-        borderRadius: '15px',
-        textAlign: 'end'
-      }} p={10} pt={3} pl={5}>
-        <Message />
-      </Box>
-    </Box >
+      {
+        !customize ? <Text /> : <Customization />
+      }
+    </Box>
   );
   return (
     <>
