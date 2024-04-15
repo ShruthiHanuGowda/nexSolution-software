@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { InputBase } from '@mui/material';
 import { useGetEmployeeServices } from 'apis/Employee/EmployeeApis';
@@ -18,7 +17,6 @@ export const EmployeeServices = () => {
   const { data: employeeServices } = useGetEmployeeServices(id);
   const updateEmployeeServiceMutation = useUpdateEmployeesService(BRANCH_ID);
 
-  const [selectedService, setSelectedService] = useState();
   return (
     <>
       {employeeServices?.results?.map((cat) => (

@@ -11,7 +11,7 @@ import {
 } from 'apis/Service/serviceApis';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useFormik } from 'formik';
-import { atom } from 'jotai';
+import { atom, useAtom } from 'jotai';
 import { ServiceSchema } from 'schemas';
 
 import {
@@ -28,6 +28,7 @@ import {
 } from '@flyksoft/design/components/importer';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { ROUTES } from '@flyksoft/routes/router';
 export interface Time {
   isActive: boolean;
@@ -95,11 +96,11 @@ export const AddService = () => {
   const createServiceMutation = useCreateServiceMutation(BRANCH_ID);
 
   const updateServiceMutation = useUpdateServiceMutation(BRANCH_ID);
+  const [alert, setAlert] = useAtom(alertAtom);
 
   useEffect(() => {
     if (serviceDetail) {
       // Set Formik values based on serviceDetail
-      console.log('serviceDetail', serviceDetail);
       setValues({
         code: serviceDetail?.code,
         name: serviceDetail?.name,
@@ -140,7 +141,16 @@ export const AddService = () => {
     if (isInEditMode) {
       updateServiceMutation({ ...values, id: id });
     } else {
-      createServiceMutation.mutate(values);
+      createServiceMutation.mutate(values, {
+        onSuccess: () => {
+          setAlert({
+            open: true,
+            message: 'Service added successfully',
+            severity: 'success',
+          });
+          actions.resetForm();
+        },
+      });
     }
   };
   const {

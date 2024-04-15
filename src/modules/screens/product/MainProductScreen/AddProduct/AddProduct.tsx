@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { LoadingButton } from '@mui/lab';
-import { Button, ButtonBase, Select, styled, TextField } from '@mui/material';
+import { Button, Select, styled, TextField } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useGetBranchesQuery } from 'apis/Branch/branchApis';
 import { useDeleteBrand, useGetBrands } from 'apis/Brand/BrandApi';
@@ -20,7 +20,7 @@ import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useDeleteVendor, useGetVendors } from 'apis/Vendor/VendorApi';
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
-import { atom, useAtom, useAtomValue } from 'jotai';
+import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { productSchema } from 'schemas';
 
 import { Body2, Box, InputText, MenuItem } from '@flyksoft/design/components';
@@ -31,12 +31,10 @@ import {
   Switch,
 } from '@flyksoft/design/components/importer';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
-import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
-import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { ROUTES } from '@flyksoft/routes/router';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import AddBrandModal from './partials/AddBrandModal';
 import AddCategoryModal from './partials/AddCategoryModal';
@@ -49,6 +47,9 @@ import ManageBrandModal, {
 import ManageCategoryModal, {
   selectedCategoryAtom,
 } from './partials/ManageCategoryModal';
+import ManageVendorModal, {
+  selectedVendorAtom,
+} from './partials/ManageVendorModal';
 
 export const editBrandModalAtom = atom(false);
 export const addBrandModalAtom = atom(false);
@@ -59,6 +60,11 @@ export const manageCategoryModalAtom = atom(false);
 export const editCategoryModalAtom = atom(false);
 export const addCategoryModalAtom = atom(false);
 export const deleteCategoryModalAtom = atom(false);
+
+export const manageVendorModalAtom = atom(false);
+export const editVendorModalAtom = atom(false);
+export const addVendorModalAtom = atom(false);
+export const deleteVendorModalAtom = atom(false);
 
 export const AddProduct = () => {
   const [images, setImages] = useState<{ file: File; url: string }[]>([]);
@@ -82,20 +88,24 @@ export const AddProduct = () => {
     deleteCategoryModalAtom
   );
 
+  const [manageVendorModal, setManageVendorModal] = useAtom(
+    manageVendorModalAtom
+  );
+  // const [editVendorModal, setEditVendorModal] = useAtom(editVendorModalAtom);
+  // const [addVendorModal, setAddVendorModal] = useAtom(addVendorModalAtom);
+  const [deleteVendorModal, setDeleteVendorModal] = useAtom(
+    deleteVendorModalAtom
+  );
   const selectedCat = useAtomValue(selectedCategoryAtom);
 
-  const [deleteVendorModal, setDeleteVendorModal] = useState(false);
-
-  const [selectedVendor, setSelectedVendor] = useState<{
-    id: string;
-    name: string;
-  }>();
+  const selectedVendor = useAtomValue(selectedVendorAtom);
 
   const hiddenFileInput = useRef(null);
   const { id } = useParams();
   const { data: productDetail } = useGetProductDetails(id, BRANCH_ID);
 
   const navigate = useNavigate();
+  const setAlert = useSetAtom(alertAtom);
 
   const createProduct = useCreateProduct(BRANCH_ID);
   const uploadImages = useUploadImages();
@@ -169,8 +179,16 @@ export const AddProduct = () => {
         images: editImages.map((image) => image.file),
       });
     } else {
-      createProduct.mutate(values);
-      actions.resetForm();
+      createProduct.mutate(values, {
+        onSuccess: () => {
+          setAlert({
+            open: true,
+            message: 'Product added successfully',
+            severity: 'success',
+          });
+          actions.resetForm();
+        },
+      });
     }
   };
 
@@ -332,6 +350,18 @@ export const AddProduct = () => {
         cancelText='Cancel'
         submitText='Delete'
       />
+      <ManageVendorModal
+        open={manageVendorModal}
+        onClose={() => setManageVendorModal(false)}
+      />
+      {/* <EditVendorModal
+        open={editVendorModal}
+        onClose={() => setEditVendorModal(false)}
+      />
+      <AddVendorModal
+        open={addVendorModal}
+        onClose={() => setAddVendorModal(false)}
+      /> */}
       <Grid
         container
         m={5}
@@ -788,35 +818,7 @@ export const AddProduct = () => {
           >
             {vendors?.results?.map((vendor: { name: string; id: string }) => (
               <MenuItem id={vendor.id} value={vendor.name}>
-                <Box
-                  sx={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    width: '100%',
-                  }}
-                >
-                  {vendor.name}
-                  <Box>
-                    <ButtonBase
-                      onClick={() =>
-                        `${navigate(`${ROUTES.PRODUCT_Edit_VENDOR.main.href}/${vendor?.id}`)}`
-                      }
-                      sx={{ pr: 2 }}
-                    >
-                      <EditSvg fill={'#808080'} />
-                    </ButtonBase>{' '}
-                    <ButtonBase
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setSelectedVendor(vendor);
-                        setDeleteVendorModal(true);
-                      }}
-                    >
-                      <DeleteSvg fill={'#808080'} />
-                    </ButtonBase>
-                  </Box>
-                </Box>
+                {vendor.name}
               </MenuItem>
             ))}
           </Select>
@@ -824,10 +826,6 @@ export const AddProduct = () => {
             <ErrorTitle>{errors.vendor}</ErrorTitle>
           )}
           <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
-            <AddSquare
-              style={{ cursor: 'pointer' }}
-              onClick={() => navigate(ROUTES.PRODUCT_ADD_ADD_VENDOR.main.href)}
-            />{' '}
             <Body2
               alignItems='center'
               justifyContent='center'
@@ -837,9 +835,11 @@ export const AddProduct = () => {
                 color: (theme: any) => theme.palette.primary.main,
                 cursor: 'pointer',
               }}
-              onClick={() => navigate(ROUTES.PRODUCT_ADD_ADD_VENDOR.main.href)}
+              onClick={() => {
+                setManageVendorModal(true);
+              }}
             >
-              Add Vendor
+              Manage Vendor
             </Body2>
           </Box>
         </Grid>

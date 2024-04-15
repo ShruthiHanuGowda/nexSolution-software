@@ -26,6 +26,7 @@ export const ProductOverviewTable = () => {
   const [quantity, setQuantity] = useState([]);
   const { id } = useParams();
   const { data: vendorDetails } = useGetVendorDetails(id, BRANCH_ID);
+  console.log('purchaseOrder', purchaseOrder);
   useEffect(() => {
     let totalSum = purchaseOrder?.products?.reduce(
       (sum, product) => sum + (product?.total || 0),
@@ -46,10 +47,10 @@ export const ProductOverviewTable = () => {
       : Number(totalSum?.toFixed(2));
     totalVat = isNaN(Number(totalVat?.toFixed(2)))
       ? 0
-      : Number(totalSum?.toFixed(2));
+      : Number(totalVat?.toFixed(2));
     totalSub = isNaN(Number(totalSub?.toFixed(2)))
       ? 0
-      : Number(totalSum?.toFixed(2));
+      : Number(totalSub?.toFixed(2));
 
     setPurchaseOrder({
       ...purchaseOrder,
