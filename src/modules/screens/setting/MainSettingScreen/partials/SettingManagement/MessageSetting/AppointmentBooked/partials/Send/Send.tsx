@@ -48,7 +48,8 @@ export const Send = (props: { TextMessageClick: () => void }) => {
           display: 'flex',
           flexDirection: 'row',
           padding: '1rem',
-          flex: 'auto'
+          flex: 'auto',
+          cursor: 'pointer'
         }} mb={2}>
           <MessageIconSvg />
           <Body2 ml={2} onClick={() => props.TextMessageClick()}>
@@ -66,7 +67,8 @@ export const Send = (props: { TextMessageClick: () => void }) => {
           display: 'flex',
           flexDirection: 'row',
           padding: '1rem',
-          flex: 'auto'
+          flex: 'auto',
+          cursor: 'pointer'
         }} mb={2}>
           <MessageCloudIconSvg />
           <Body2 ml={2} >
