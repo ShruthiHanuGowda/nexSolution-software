@@ -1,0 +1,1106 @@
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { LoadingButton } from '@mui/lab';
+import { Button, Select, styled, TextField } from '@mui/material';
+import { DatePicker } from '@mui/x-date-pickers';
+import { useGetBranchesQuery } from 'apis/Branch/branchApis';
+import { useDeleteBrand, useGetBrands } from 'apis/Brand/BrandApi';
+import {
+  useDeleteCategoryMutation,
+  useFetchCategoriesQuery,
+} from 'apis/Category/categoryApi';
+import { useUploadImages } from 'apis/File/fileApi';
+import {
+  useCreateProduct,
+  useDeleteProductImage,
+  useGetProductDetails,
+  useGetUpdateProduct,
+} from 'apis/Product/ProductApi';
+import { useGetVatsQuery } from 'apis/Vat/vatApis';
+import { useDeleteVendor, useGetVendors } from 'apis/Vendor/VendorApi';
+import dayjs from 'dayjs';
+import { useFormik } from 'formik';
+import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { productSchema } from 'schemas';
+
+import { Body2, Box, InputText, MenuItem } from '@flyksoft/design/components';
+import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import {
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design/components/importer';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+
+import AddBrandModal from './partials/AddBrandModal';
+import AddCategoryModal from './partials/AddCategoryModal';
+import EditBrandModal from './partials/EditBrandModal';
+import EditCatModal from './partials/EditCatModal';
+import { ImageFile } from './partials/ImageFile';
+import ManageBrandModal, {
+  selectedBrandAtom,
+} from './partials/ManageBrandModal';
+import ManageCategoryModal, {
+  selectedCategoryAtom,
+} from './partials/ManageCategoryModal';
+import ManageVendorModal, {
+  selectedVendorAtom,
+} from './partials/ManageVendorModal';
+
+export const editBrandModalAtom = atom(false);
+export const addBrandModalAtom = atom(false);
+export const manageBrandModalAtom = atom(false);
+export const deleteBrandModalAtom = atom(false);
+
+export const manageCategoryModalAtom = atom(false);
+export const editCategoryModalAtom = atom(false);
+export const addCategoryModalAtom = atom(false);
+export const deleteCategoryModalAtom = atom(false);
+
+export const manageVendorModalAtom = atom(false);
+export const editVendorModalAtom = atom(false);
+export const addVendorModalAtom = atom(false);
+export const deleteVendorModalAtom = atom(false);
+
+export const AddProduct = () => {
+  const [images, setImages] = useState<{ file: File; url: string }[]>([]);
+  const [editImages, setEditImages] = useState<{ file: File; url: string }[]>(
+    []
+  );
+  const [editBrandModal, setEditBrandModal] = useAtom(editBrandModalAtom);
+  const [addBrandModal, setAddBrandModal] = useAtom(addBrandModalAtom);
+  const [manageBrandModal, setManageBrandModal] = useAtom(manageBrandModalAtom);
+  const selectedBrand = useAtomValue(selectedBrandAtom);
+  const [deleteBrandModal, setDeleteBrandModal] = useAtom(deleteBrandModalAtom);
+
+  const [manageCategoryModal, setManageCategoryModal] = useAtom(
+    manageCategoryModalAtom
+  );
+  const [editCategoryModal, setEditCategoryModal] = useAtom(
+    editCategoryModalAtom
+  );
+  const [addCategoryModal, setAddCategoryModal] = useAtom(addCategoryModalAtom);
+  const [deleteCategoryModal, setDeleteCategoryModal] = useAtom(
+    deleteCategoryModalAtom
+  );
+
+  const [manageVendorModal, setManageVendorModal] = useAtom(
+    manageVendorModalAtom
+  );
+  // const [editVendorModal, setEditVendorModal] = useAtom(editVendorModalAtom);
+  // const [addVendorModal, setAddVendorModal] = useAtom(addVendorModalAtom);
+  const [deleteVendorModal, setDeleteVendorModal] = useAtom(
+    deleteVendorModalAtom
+  );
+  const selectedCat = useAtomValue(selectedCategoryAtom);
+
+  const selectedVendor = useAtomValue(selectedVendorAtom);
+
+  const hiddenFileInput = useRef(null);
+  const { id } = useParams();
+  const { data: productDetail } = useGetProductDetails(id, BRANCH_ID);
+
+  const navigate = useNavigate();
+  const setAlert = useSetAtom(alertAtom);
+
+  const createProduct = useCreateProduct(BRANCH_ID);
+  const uploadImages = useUploadImages();
+  const { data: brands } = useGetBrands(BRANCH_ID);
+
+  const { data: vendors } = useGetVendors(BRANCH_ID);
+  const { data: vats } = useGetVatsQuery(BRANCH_ID);
+  const { data: branches } = useGetBranchesQuery(BRANCH_ID);
+  const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'product');
+
+  const deleteBrand = useDeleteBrand(BRANCH_ID);
+  const deleteCategoryMutation = useDeleteCategoryMutation(BRANCH_ID);
+  const deleteVendor = useDeleteVendor(BRANCH_ID);
+  const deleteProductImage = useDeleteProductImage(id!);
+
+  const updateProduct = useGetUpdateProduct(BRANCH_ID);
+
+  const isEditMode = location?.pathname.includes('edit-product');
+  const handleDeleteBrand = () => {
+    deleteBrand.mutate(selectedBrand?.id);
+    setDeleteBrandModal(false);
+  };
+  const handleDeleteCat = () => {
+    deleteCategoryMutation.mutate(selectedCat?.id);
+
+    setDeleteCategoryModal(false);
+  };
+  const handleDeleteVendor = () => {
+    deleteVendor.mutate(selectedVendor?.id);
+    setDeleteVendorModal(false);
+  };
+  useEffect(() => {
+    if (productDetail) {
+      // Set Formik values based on productDetail
+      setValues({
+        barcode: productDetail?.barcode,
+        name: productDetail?.name,
+        description: productDetail?.description,
+        brand: productDetail?.brand?.id,
+        category: productDetail?.category?.id,
+        businessCost: productDetail?.businessCost,
+        price: productDetail?.price,
+        quantity: productDetail?.quantity,
+        orderLevel: productDetail?.reorderLevel,
+        branches: [productDetail?.branches?.[0]?.id],
+        storage: productDetail?.storage?.id,
+        points: productDetail?.points,
+        vat: productDetail?.vat?.id,
+        vendor: productDetail?.vendor?.id,
+        purchaseDate: productDetail?.purchaseDate,
+        enableTrackInventory: productDetail?.enableTrackInventory,
+        enableBackbar: productDetail?.enableBackbar,
+        enableRetail: productDetail?.enableRetail,
+        enableSaleOnline: productDetail?.enableSaleOnline,
+        enableCalculateCommission: productDetail?.enableCalculateCommission,
+        enableEmployeeToSale: productDetail?.enableEmployeeToSale,
+        enableRevenueInReports: productDetail?.enableRevenueInReports,
+        enableAutomaticallyAdd: productDetail?.enableAutomaticallyAdd,
+        images: productDetail?.images,
+      });
+      setImages(productDetail?.images);
+      setEditImages(productDetail?.images);
+    }
+  }, [productDetail]);
+
+  const onSubmit = async (values, actions) => {
+    if (isEditMode) {
+      updateProduct.mutate({
+        ...values,
+        id: id,
+        images: editImages.map((image) => image.file),
+      });
+    } else {
+      createProduct.mutate(values, {
+        onSuccess: () => {
+          setAlert({
+            open: true,
+            message: 'Product added successfully',
+            severity: 'success',
+          });
+          actions.resetForm();
+        },
+      });
+    }
+  };
+
+  const {
+    values,
+    errors,
+    touched,
+    isSubmitting,
+    handleBlur,
+    handleChange,
+    handleSubmit,
+    setFieldValue,
+    setValues,
+  } = useFormik({
+    initialValues: {
+      barcode: '',
+      name: '',
+      description: '',
+      brand: '',
+      category: '',
+      businessCost: 0,
+      price: 0,
+      quantity: 0,
+      orderLevel: 0,
+      branches: [],
+      storage: '',
+      points: 0,
+      vat: '',
+      vendor: '',
+      purchaseDate: '',
+      enableTrackInventory: false,
+      enableBackbar: false,
+      enableRetail: false,
+      enableSaleOnline: false,
+      enableCalculateCommission: false,
+      enableEmployeeToSale: false,
+      enableRevenueInReports: false,
+      enableAutomaticallyAdd: false,
+      images: [],
+    },
+    validationSchema: productSchema,
+    onSubmit,
+  });
+  console.log('editImages', editImages);
+  useEffect(() => {
+    if (isEditMode) {
+      if (uploadImages?.data?.results.length > 0) {
+        setEditImages([
+          // ...images,
+          ...editImages,
+          ...(Array.isArray(uploadImages?.data?.results)
+            ? uploadImages?.data?.results
+            : []),
+        ]);
+      }
+    } else {
+      setFieldValue(
+        'images',
+        uploadImages?.data?.results?.map((image) => image.file)
+      );
+    }
+  }, [uploadImages?.data, setFieldValue, isEditMode, images]);
+
+  function onImageChange(e: any) {
+    if (isEditMode) {
+      const newImages = [...e.target.files].map((file) => ({
+        file,
+        url: URL.createObjectURL(file),
+      }));
+      uploadImages.mutate([...newImages.map((image) => image.file)]);
+    } else {
+      const newImages = [...e.target.files].map((file) => ({
+        file,
+        url: URL.createObjectURL(file),
+      }));
+      setImages([...images, ...newImages]);
+      uploadImages.mutate([
+        ...images.map((image) => image.file),
+        ...newImages.map((image) => image.file),
+      ]);
+    }
+  }
+
+  const handleClick = (event) => {
+    hiddenFileInput.current.click();
+  };
+
+  const handlePictureDelete = (url: string) => {
+    if (isEditMode && editImages?.length > 0) {
+      const newEditImages = editImages.filter((image) => image.url !== url);
+      setEditImages(newEditImages);
+      setFieldValue(
+        'images',
+        editImages?.map((image) => image.file)
+      );
+    } else {
+      const newImages = images.filter((image) => image.url !== url);
+      setImages(newImages);
+      setFieldValue(
+        'images',
+        images?.map((image) => image.file)
+      );
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} autoComplete='off'>
+      <ManageBrandModal
+        open={manageBrandModal}
+        onClose={() => setManageBrandModal(false)}
+      />
+      <AddBrandModal
+        open={addBrandModal}
+        onClose={() => setAddBrandModal(false)}
+      />
+      <EditBrandModal
+        open={editBrandModal}
+        onClose={() => setEditBrandModal(false)}
+      />
+      <AlertModal
+        body='This action cannot be undone. Are you sure you want to proceed?'
+        title={`Delete brand ${selectedBrand?.name}`}
+        isOpen={deleteBrandModal}
+        onClose={() => setDeleteBrandModal(false)}
+        onCancel={() => setDeleteBrandModal(false)}
+        onSubmit={handleDeleteBrand}
+        cancelText='Cancel'
+        submitText='Delete'
+      />
+      <ManageCategoryModal
+        open={manageCategoryModal}
+        onClose={() => setManageCategoryModal(false)}
+      />
+      <AddCategoryModal
+        open={addCategoryModal}
+        onClose={() => setAddCategoryModal(false)}
+      />
+      <EditCatModal
+        open={editCategoryModal}
+        onClose={() => setEditCategoryModal(false)}
+      />
+      <AlertModal
+        body='This action cannot be undone. Are you sure you want to proceed?'
+        title={`Delete category ${selectedCat?.name}`}
+        isOpen={deleteCategoryModal}
+        onClose={() => setDeleteCategoryModal(false)}
+        onCancel={() => setDeleteCategoryModal(false)}
+        onSubmit={handleDeleteCat}
+        cancelText='Cancel'
+        submitText='Delete'
+      />
+      <AlertModal
+        body='This action cannot be undone. Are you sure you want to proceed?'
+        title={`Delete vendor ${selectedVendor?.name}`}
+        isOpen={deleteVendorModal}
+        onClose={() => setDeleteVendorModal(false)}
+        onCancel={() => setDeleteVendorModal(false)}
+        onSubmit={handleDeleteVendor}
+        cancelText='Cancel'
+        submitText='Delete'
+      />
+      <ManageVendorModal
+        open={manageVendorModal}
+        onClose={() => setManageVendorModal(false)}
+      />
+      {/* <EditVendorModal
+        open={editVendorModal}
+        onClose={() => setEditVendorModal(false)}
+      />
+      <AddVendorModal
+        open={addVendorModal}
+        onClose={() => setAddVendorModal(false)}
+      /> */}
+      <Grid
+        container
+        m={5}
+        mr={25}
+        p={2}
+        sx={{
+          borderRadius: (theme: any) => theme.spacing(2.5),
+          border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+          backgroundColor: (theme: any) => theme.palette.background.paper,
+          width: '600px',
+        }}
+        direction='column'
+      >
+        <Grid item>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+              fontSize: '20px',
+            }}
+            mb={2}
+          >
+            New Product
+          </Body2>
+          <Grid item mb={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={2}
+            >
+              Barcode
+            </Body2>
+            <InputText
+              size='small'
+              placeholder='Enter the barcode'
+              value={values.barcode}
+              id='barcode'
+              onChange={handleChange}
+              onBlur={handleBlur}
+            />
+            {errors.barcode && touched.barcode && (
+              <ErrorTitle>{errors.barcode}</ErrorTitle>
+            )}
+          </Grid>
+          <Grid item mb={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={2}
+            >
+              Product Name
+            </Body2>
+            <InputText
+              size='small'
+              placeholder='Enter product name'
+              value={values.name}
+              id='name'
+              onChange={handleChange}
+              onBlur={handleBlur}
+            />
+            {errors.name && touched.name && (
+              <ErrorTitle>{errors.name}</ErrorTitle>
+            )}
+          </Grid>{' '}
+        </Grid>
+        <Grid item mb={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={2}
+          >
+            Description
+          </Body2>
+          <InputText
+            size='small'
+            placeholder='Enter the description'
+            value={values.description}
+            id='description'
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {errors.description && touched.description && (
+            <ErrorTitle>{errors.description}</ErrorTitle>
+          )}
+        </Grid>
+        <Grid item mb={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Brand Name
+          </Body2>
+          <Select
+            // defaultValue='Select an option'
+            fullWidth
+            id='brand'
+            onBlur={handleBlur}
+            value={
+              brands?.results.find((brand) => brand.id === values.brand)
+                ?.name || 'Select an option'
+            }
+            renderValue={(selected) => selected}
+            onChange={(e) => {
+              const selectedBrandName = e.target.value;
+              const selectedBrand = brands?.results?.find(
+                (brand) => brand.name === selectedBrandName
+              );
+              setFieldValue('brand', selectedBrand?.id as string);
+            }}
+          >
+            {brands?.results?.map((brand: { name: string; id: string }) => (
+              <MenuItem id={brand.id} value={brand.name}>
+                {brand.name}
+              </MenuItem>
+            ))}
+          </Select>
+          {errors.brand && touched.brand && (
+            <ErrorTitle>{errors.brand}</ErrorTitle>
+          )}
+          <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
+            {/* <AddSquare
+              style={{ cursor: 'pointer' }}
+              onClick={() => navigate(ROUTES.PRODUCT_ADD_ADD_BRAND.main.href)}
+            />{' '} */}
+            <Body2
+              alignItems='center'
+              justifyContent='center'
+              display='flex'
+              sx={{
+                ml: 1,
+                color: (theme: any) => theme.palette.primary.main,
+                cursor: 'pointer',
+              }}
+              onClick={() => setManageBrandModal(true)}
+            >
+              Manage Brand
+            </Body2>
+          </Box>
+        </Grid>
+        <Grid item mb={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Category Name
+          </Body2>
+          <Select
+            // defaultValue='Select an option'
+            fullWidth
+            value={
+              categories?.results.find((cat) => cat.id === values.category)
+                ?.name || 'Select an option'
+            }
+            id='category'
+            onChange={(e) => {
+              const selectedCategoryName = e.target.value;
+              const selectedCategory = categories?.results?.find(
+                (cat) => cat.name === selectedCategoryName
+              );
+              setFieldValue('category', selectedCategory?.id as string);
+            }}
+            onBlur={handleBlur}
+            renderValue={(selected) => selected}
+          >
+            {categories?.results?.map((cat: { name: string; id: string }) => (
+              <MenuItem id={cat.id} value={cat.name}>
+                {cat.name}
+              </MenuItem>
+            ))}
+          </Select>
+          {errors.category && touched.category && (
+            <ErrorTitle>{errors.category}</ErrorTitle>
+          )}
+          <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
+            <Body2
+              alignItems='center'
+              justifyContent='center'
+              display='flex'
+              sx={{
+                ml: 1,
+                color: (theme: any) => theme.palette.primary.main,
+                cursor: 'pointer',
+              }}
+              onClick={() => setManageCategoryModal(true)}
+            >
+              Manage Category
+            </Body2>
+          </Box>
+        </Grid>
+        <Grid container justifyContent='space-between'>
+          <Grid item lg={5.8} mb={3} mr={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              purchase cost
+            </Body2>
+            <InputText
+              size='small'
+              placeholder='e.g. AED 30.00'
+              value={values.businessCost}
+              id='businessCost'
+              onChange={handleChange}
+              onBlur={handleBlur}
+            />
+            {errors.businessCost && touched.businessCost && (
+              <ErrorTitle>{errors.businessCost}</ErrorTitle>
+            )}
+          </Grid>
+          <Grid item lg={5.8} mb={3}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              Sell price
+            </Body2>
+            <InputText
+              size='small'
+              placeholder='e.g. AED 30.00'
+              value={values.price}
+              id='price'
+              onChange={handleChange}
+              onBlur={handleBlur}
+            />
+            {errors.price && touched.price && (
+              <ErrorTitle>{errors.price}</ErrorTitle>
+            )}
+          </Grid>
+        </Grid>
+        <Grid container justifyContent='space-between'>
+          <Grid item lg={5.8} mb={3} mr={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              Quantity
+            </Body2>
+            <InputText
+              size='small'
+              placeholder='Enter the desired quantity on hand'
+              value={values.quantity}
+              id='quantity'
+              onChange={handleChange}
+              onBlur={handleBlur}
+            />
+            {errors.quantity && touched.quantity && (
+              <ErrorTitle>{errors.quantity}</ErrorTitle>
+            )}
+          </Grid>
+          <Grid item lg={5.8} mb={3}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              Reorder Level
+            </Body2>
+            <InputText
+              size='small'
+              placeholder='Enter the number'
+              value={values.orderLevel}
+              id='orderLevel'
+              onChange={handleChange}
+              onBlur={handleBlur}
+            />
+            {errors.orderLevel && touched.orderLevel && (
+              <ErrorTitle>{errors.orderLevel}</ErrorTitle>
+            )}
+          </Grid>
+        </Grid>
+        <Grid item mb={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Branch
+          </Body2>
+          <Select
+            // defaultValue='Select an option'
+            fullWidth
+            id='branches'
+            onBlur={handleBlur}
+            value={
+              branches?.results.find(
+                (branch) => branch.id === values.branches?.[0]
+              )?.name || 'Select an option'
+            }
+            onChange={(e) => {
+              const selectedBranchName = e.target.value;
+              const selectedBranch = branches?.results?.find(
+                (branch) => branch.name === selectedBranchName
+              );
+              setFieldValue('branches', [selectedBranch?.id as string]);
+            }}
+          >
+            {branches?.results?.map((cat: { name: string; id: string }) => (
+              <MenuItem id={cat.id} value={cat.name}>
+                {cat.name}
+              </MenuItem>
+            ))}
+          </Select>
+          {errors.branches && touched.branches && (
+            <ErrorTitle>{errors.branches}</ErrorTitle>
+          )}
+        </Grid>
+        <Grid item mb={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Storage
+          </Body2>
+          <Select
+            // defaultValue='Select an option'
+            fullWidth
+            id='storage'
+            onBlur={handleBlur}
+            value={
+              branches?.results.find((branch) => branch.id === values.storage)
+                ?.name || 'Select an option'
+            }
+            onChange={(e) => {
+              const selectedBranchName = e.target.value;
+              const selectedBranch = branches?.results?.find(
+                (branch) => branch.name === selectedBranchName
+              );
+              setFieldValue('storage', selectedBranch?.id as string);
+            }}
+            renderValue={(selected) => selected}
+          >
+            {branches?.results?.map((cat: { name: string; id: string }) => (
+              <MenuItem id={cat.id} value={cat.name}>
+                {cat.name}
+              </MenuItem>
+            ))}
+          </Select>
+          {errors.storage && touched.storage && (
+            <ErrorTitle>{errors.storage}</ErrorTitle>
+          )}
+        </Grid>
+        <Grid item mb={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={2}
+          >
+            Points
+          </Body2>
+          <InputText
+            size='small'
+            placeholder='e.g. 10'
+            value={values.points}
+            id='points'
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {errors.points && touched.points && (
+            <ErrorTitle>{errors.points}</ErrorTitle>
+          )}
+        </Grid>
+        <Grid item mb={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Vat
+          </Body2>
+          <Select
+            // defaultValue='Select an option'
+            fullWidth
+            id='vat'
+            onBlur={handleBlur}
+            value={
+              vats?.results.find((vat) => vat.id === values.vat)?.amount ||
+              'Select an option'
+            }
+            onChange={(e) => {
+              const selectedVatAmount = e.target.value;
+              const selectedVat = vats?.results?.find(
+                (vat) => vat.amount === selectedVatAmount
+              );
+              setFieldValue('vat', selectedVat?.id as string);
+            }}
+          >
+            {vats?.results?.map((vat) => (
+              <MenuItem key={vat.id} value={vat.amount}>
+                {vat.amount}
+              </MenuItem>
+            ))}
+          </Select>
+          {errors.vat && touched.vat && <ErrorTitle>{errors.vat}</ErrorTitle>}
+        </Grid>
+        <Grid item mb={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Vendor
+          </Body2>
+          <Select
+            // defaultValue='Select an option'
+            fullWidth
+            id='vendor'
+            onBlur={handleBlur}
+            value={
+              vendors?.results.find((vendor) => vendor.id === values.vendor)
+                ?.name || 'Select an option'
+            }
+            onChange={(e) => {
+              const selectedVendorName = e.target.value;
+              const selectedVendor = vendors?.results?.find(
+                (vendor) => vendor.name === selectedVendorName
+              );
+              setFieldValue('vendor', selectedVendor?.id as string);
+            }}
+            renderValue={(selected) => selected}
+          >
+            {vendors?.results?.map((vendor: { name: string; id: string }) => (
+              <MenuItem id={vendor.id} value={vendor.name}>
+                {vendor.name}
+              </MenuItem>
+            ))}
+          </Select>
+          {errors.vendor && touched.vendor && (
+            <ErrorTitle>{errors.vendor}</ErrorTitle>
+          )}
+          <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
+            <Body2
+              alignItems='center'
+              justifyContent='center'
+              display='flex'
+              sx={{
+                ml: 1,
+                color: (theme: any) => theme.palette.primary.main,
+                cursor: 'pointer',
+              }}
+              onClick={() => {
+                setManageVendorModal(true);
+              }}
+            >
+              Manage Vendor
+            </Body2>
+          </Box>
+        </Grid>
+        <Grid item mb={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Purchase date
+          </Body2>
+          <StyledDatePicker
+            value={dayjs(values.purchaseDate)}
+            id='purchaseDate'
+            onChange={(date) => {
+              if (date && dayjs(date).isValid()) {
+                setFieldValue('purchaseDate', dayjs(date).format('YYYY-MM-DD'));
+              }
+            }}
+            onBlur={handleBlur}
+            renderInput={(params) => <TextField {...params} />}
+          />
+          {errors.purchaseDate && touched.purchaseDate && (
+            <ErrorTitle>{errors.purchaseDate}</ErrorTitle>
+          )}
+        </Grid>
+        <Grid item mb={2}>
+          <FormControlLabel
+            control={
+              <Switch
+                name='inventory'
+                checked={values.enableTrackInventory}
+                onChange={() =>
+                  setFieldValue(
+                    'enableTrackInventory',
+                    !values.enableTrackInventory
+                  )
+                }
+              />
+            }
+            label='Track Inventory'
+          />
+        </Grid>
+
+        <Grid item mb={2}>
+          <FormControlLabel
+            control={
+              <Switch
+                name='Backbar product'
+                checked={values.enableBackbar}
+                onChange={() =>
+                  setFieldValue('enableBackbar', !values.enableBackbar)
+                }
+              />
+            }
+            label='Backbar product'
+          />
+        </Grid>
+        <Grid item mb={2}>
+          <FormControlLabel
+            control={
+              <Switch
+                name='Retail product'
+                checked={values.enableRetail}
+                onChange={() =>
+                  setFieldValue('enableRetail', !values.enableRetail)
+                }
+              />
+            }
+            label='Retail product'
+          />
+        </Grid>
+        <Grid item mb={2}>
+          <FormControlLabel
+            control={
+              <Switch
+                name='Sell product online'
+                checked={values.enableSaleOnline}
+                onChange={() =>
+                  setFieldValue('enableSaleOnline', !values.enableSaleOnline)
+                }
+              />
+            }
+            label='Sell product online'
+          />
+        </Grid>
+        <Grid item mb={2}>
+          <FormControlLabel
+            control={
+              <Switch
+                name='Calculate Commission for Sales'
+                checked={values.enableCalculateCommission}
+                onChange={() =>
+                  setFieldValue(
+                    'enableCalculateCommission',
+                    !values.enableCalculateCommission
+                  )
+                }
+              />
+            }
+            label='Calculate Commission for Sales'
+          />
+        </Grid>
+        <Grid item mb={2}>
+          <FormControlLabel
+            control={
+              <Switch
+                name='Assign an employee to sale'
+                checked={values.enableEmployeeToSale}
+                onChange={() =>
+                  setFieldValue(
+                    'enableEmployeeToSale',
+                    !values.enableEmployeeToSale
+                  )
+                }
+              />
+            }
+            label='Assign an employee to sale'
+          />
+        </Grid>
+        <Grid item mb={2}>
+          <FormControlLabel
+            control={
+              <Switch
+                name='Consider as sales revenue in reports'
+                checked={values.enableRevenueInReports}
+                onChange={() =>
+                  setFieldValue(
+                    'enableRevenueInReports',
+                    !values.enableRevenueInReports
+                  )
+                }
+              />
+            }
+            label='Consider as sales revenue in reports'
+          />
+        </Grid>
+        <Grid item mb={2}>
+          <FormControlLabel
+            control={
+              <Switch
+                name='Automatically add to all new sales'
+                checked={values.enableAutomaticallyAdd}
+                onChange={() =>
+                  setFieldValue(
+                    'enableAutomaticallyAdd',
+                    !values.enableAutomaticallyAdd
+                  )
+                }
+              />
+            }
+            label='Automatically add to all new sales'
+          />
+        </Grid>
+        <Grid item mb={2}>
+          <Body2 mb={4}>Photos</Body2>
+          <Typography
+            sx={{
+              color: (theme) => theme.palette.primary.main,
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center', // Align items vertically in the center
+              position: 'relative',
+              zIndex: 1,
+            }}
+            onClick={handleClick}
+          >
+            <UploadFile
+              sx={{
+                p: 0,
+                m: 0,
+                mr: 1,
+                cursor: 'pointer',
+              }}
+            />
+            Upload image(s)
+            <input
+              id='fileInput'
+              style={{
+                display: 'none',
+              }}
+              ref={hiddenFileInput}
+              type='file'
+              onChange={onImageChange}
+            />
+          </Typography>
+          <Grid container mt={2}>
+            {uploadImages?.isLoading ? (
+              <Box
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  width: '100%',
+                }}
+              >
+                <Loading />
+              </Box>
+            ) : isEditMode ? (
+              editImages.map((image) => (
+                <ImageFile
+                  item={image.url}
+                  handleDelete={handlePictureDelete}
+                />
+              ))
+            ) : (
+              images.map((image) => (
+                <ImageFile
+                  item={image.url}
+                  handleDelete={handlePictureDelete}
+                />
+              ))
+            )}
+          </Grid>
+        </Grid>
+        <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
+          <Button variant='outlined' onClick={() => navigate('/en/product')}>
+            Cancel
+          </Button>
+          {uploadImages?.isLoading ? (
+            <LoadingButton
+              sx={{
+                borderRadius: '10px !important',
+                px: 3,
+                width: '100px',
+                '.MuiLoadingButton-loadingIndicator': {
+                  color: '#fff',
+                },
+              }}
+              loading
+              variant='contained'
+              loadingIndicator='uploading...'
+            />
+          ) : (
+            <Button
+              sx={{ borderRadius: '10px !important', px: 3 }}
+              variant='contained'
+              disabled={isSubmitting}
+              type='submit'
+            >
+              {isEditMode ? 'Save' : 'Create'}
+            </Button>
+          )}
+        </Box>
+      </Grid>
+    </form>
+  );
+};
+
+const StyledDatePicker = styled(DatePicker)({
+  '& .MuiInputBase-root input': {
+    padding: '8px',
+  },
+  '& .MuiButtonBase-root': {
+    padding: '4px',
+  },
+});
+
+const ErrorTitle = styled('p')({
+  color: 'red',
+  marginTop: '6px',
+});

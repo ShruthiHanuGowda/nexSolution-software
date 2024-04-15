@@ -1,21 +1,8 @@
-import { useEffect } from 'react';
-import { useRecoilState } from 'recoil';
-
 import { Box, Grid } from '@flyksoft/design';
-import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
 import { CustomerDetailsProfile, CustomerTabs } from './partials';
 
 export const CustomerDetailsBox = () => {
-  const [, setHeaderTitle] = useRecoilState(headerTitleAtom);
-  useEffect(() => {
-    setHeaderTitle({
-      title: 'Customer',
-      subTitle: 'add customer',
-      describe: '',
-    });
-  }, []);
-
   return (
     <Box
       sx={{
@@ -33,18 +20,7 @@ export const CustomerDetailsBox = () => {
         columnSpacing={{ xs: 1, sm: 2, md: 5 }}
       >
         <Grid item lg={3.5} xs={12}>
-          <CustomerDetailsProfile
-            phoneNumber={+97470799177}
-            address='Qatar, Sheikh Mohammed bin BlvdBlvd
-            Rashid Blvd'
-            birthday='08-01-1995'
-            customerSince='17-10-2022'
-            lastVisit='20-11-2023'
-            sales='AED 1145.80'
-            balance='AED 201.00'
-            cancelation={2}
-            point={70}
-          />
+          <CustomerDetailsProfile />
         </Grid>
         <Grid
           sx={{

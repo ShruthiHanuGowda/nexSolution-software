@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from 'react';
 import {
   Body1,
   Body2,
@@ -8,7 +9,22 @@ import {
   Switch,
 } from '@flyksoft/design';
 
-export const PermissionTimeClock = () => {
+type PermissionTimeClockProps = {
+  manageTimeCards: boolean;
+  viewTimeClockScrean: boolean;
+};
+
+export const PermissionTimeClock: React.FC<PermissionTimeClockProps> = ({
+  perms,
+}) => {
+  const [manageTimeCards, setManageTimeCards] = useState(false);
+  const [viewTimeClockScrean, setViewTimeClockScrean] = useState(false);
+
+  useEffect(() => {
+    setManageTimeCards(perms?.manageTimeCards);
+    setViewTimeClockScrean(perms?.viewTimeClockScrean);
+  }, [perms]);
+
   return (
     <Box
       sx={{
@@ -32,7 +48,9 @@ export const PermissionTimeClock = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch checked={manageTimeCards} sx={{ mr: 3 }} size='medium' />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -56,7 +74,13 @@ export const PermissionTimeClock = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={viewTimeClockScrean}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

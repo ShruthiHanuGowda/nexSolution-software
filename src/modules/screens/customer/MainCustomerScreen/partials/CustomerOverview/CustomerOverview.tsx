@@ -1,18 +1,56 @@
 import { useNavigate } from 'react-router-dom';
-import { useMediaQuery, useTheme } from '@mui/material';
+import { Pagination, useMediaQuery, useTheme } from '@mui/material';
+import { useDeleteCustomerMutation } from 'apis/Customer/customerApi';
+import { useAtom } from 'jotai';
 
-import { Box, H5, Hidden, IconButton, Pagination } from '@flyksoft/design';
+import { Box, H5, Hidden, IconButton } from '@flyksoft/design';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
+import { GetPermissionModal } from '@flyksoft/modules/Components';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
-import { CustomerOverviewTable, CustomerOverviewTableMobile } from './partials';
+import { customerQuerySearch } from '../TableSearchAndFilter/partials';
 
-export const CustomerOverview = () => {
+import {
+  CustomerOverviewTable,
+  CustomerOverviewTableMobile,
+  selectDeleteCustomerAtom,
+} from './partials';
+
+export const CustomerOverview = ({ customers, totalCustomers }) => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const navigate = useNavigate();
+
+  const [selectedDeleteCustomer, setSelectedDeleteCustomer] = useAtom(
+    selectDeleteCustomerAtom
+  );
+
+  const deleteCustomer = useDeleteCustomerMutation(BRANCH_ID);
+
+  const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
+
+  const handleDelete = () => {
+    deleteCustomer.mutate(selectedDeleteCustomer.id!);
+    setSelectedDeleteCustomer(null);
+  };
+  if (!customers) {
+    return <Loading />;
+  }
+
   return (
     <>
+      <GetPermissionModal
+        open={selectedDeleteCustomer?.id}
+        onClose={() => setSelectedDeleteCustomer(null)}
+        onCancelation={() => setSelectedDeleteCustomer(null)}
+        onPermission={handleDelete}
+        title={`Delete Customer ${selectedDeleteCustomer?.name}`}
+        subtitle='This action cannot be undone. Are you sure you want to proceed?'
+        permButtonText='Delete'
+      />
       <Box
         sx={{
           borderRadius: (theme) => theme.spacing(2.5),
@@ -51,11 +89,11 @@ export const CustomerOverview = () => {
         </Box>
         <Hidden lgDown>
           <Box sx={{ flex: 1 }}>
-            <CustomerOverviewTable />
+            <CustomerOverviewTable customers={customers} />
           </Box>
         </Hidden>
         <Hidden lgUp>
-          <CustomerOverviewTableMobile />
+          <CustomerOverviewTableMobile customers={customers} />
         </Hidden>
 
         <Box
@@ -78,9 +116,12 @@ export const CustomerOverview = () => {
               },
             }}
             size={!isMatch ? 'large' : 'medium'}
-            count={4}
-            defaultPage={0}
+            count={Math.ceil(totalCustomers / 5)}
+            defaultPage={customerFilter.page}
             shape='rounded'
+            onChange={(event, value) =>
+              setCustomerFilter({ ...customerFilter, page: value })
+            }
           />
 
           <IconButton

@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 import {
   Body1,
   Body2,
@@ -7,8 +8,19 @@ import {
   Subtitle2,
   Switch,
 } from '@flyksoft/design';
+import { useEffect } from 'react';
 
-export const PermissionGiftCards = () => {
+type PermissionGiftCardsType = {
+  manageGiftCards: boolean;
+};
+
+export const PermissionGiftCards: React.FC<PermissionGiftCardsType> = ({
+  perms,
+}) => {
+  const [manageGiftCards, setManageGiftCards] = useState(false);
+  useEffect(() => {
+    setManageGiftCards(perms?.manageGiftCards);
+  }, [perms]);
   return (
     <Box
       sx={{
@@ -32,7 +44,9 @@ export const PermissionGiftCards = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch checked={manageGiftCards} sx={{ mr: 3 }} size='medium' />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

@@ -23,8 +23,119 @@ import {
 } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials';
 import { EmployeeInfo } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials';
 import { AddEmployee } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/AddEmployee';
+import { EmployeeHome } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeHome/EmployeeHome';
+import { AddProduct } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/AddProduct';
+import { AddProductBrand } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddProductBrand/AddProductBrand';
+import { AddProductCategory } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddProductCategory/AddProductCategory';
+import { AddProductVendor } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddProductVendor/AddProductVendor';
+import { NewPurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder/NewPurchaseOrder';
+import { ProductDetails } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductDetails/ProductDetails';
+import { ProductHome } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductHome/ProductHome';
+import { ProductList } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductList/ProductList';
+import { ProductPurchaseCheckout } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductPurchaseCheckout/ProductPurchaseCheckout';
+import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products';
+import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder';
+import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseSendReady/PurchaseSendReady';
+import { AddCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/AddCategory/AddCategory';
+import { AddService } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService/AddService';
 import MainServicesScreen from '@flyksoft/modules/screens/services/MainServicesScreen/MainServicesScreen';
+import { AddOptionGroup } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddOptionGroup/AddOptionGroup';
+import { AddResourceRequirement } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddResourceRequirement/AddResourceRequirement';
+import { CategoryScreen } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/CategoryScreen';
+import { AdvanceCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/partials/CategoryManagement/partials/AdvanceCategory/AdvanceCategory';
+import { AdvanceCategoryEdit } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/partials/CategoryManagement/partials/AdvanceCategoryEdit/AdvanceCategoryEdit';
+import { Category } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/partials/CategoryManagement/partials/Category/Category';
+import { EditCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/EditCategory/EditCategory';
+import { ServiceCategoryScreen } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCategoryScreen/ServiceCategoryScreen';
+import { ServiceCustomization } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCustomization/ServiceCustomization';
+import { ServiceDetails } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceDetails/ServiceDetails';
+import { ServiceEditOnlineBooking } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceEditOnlineBooking/ServiceEditOnlineBooking';
+import { ServiceEmployee } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceEmployee/ServiceEmployee';
+import { ServiceHome } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceHome/ShowScreen';
+import { ServiceLocation } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceLocation/ServiceLocation';
+import { ServiceOnlineBooking } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceOnlineBooking/ServiceOnlineBooking';
+import { ServiceResources } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceResources/ServiceResources';
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
+import { ToDoList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials';
+import { AddBranch } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddBranch/AddBranch';
+import { AddFormTemplate } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddFormTemplate/AddFormTemplate';
+import { AddManualPackage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddManualPackage/AddManualPackage';
+import { AddMemberShip } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddMembership/AddMembership';
+import { AddPackageSetup } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddPackageSetup/AddPackageSetup';
+import { AdvancedSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AdvancedSetting/AdvancedSetting';
+import { Branches } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Branches/Branches';
+import { BusinessDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/BusinessDetails/BusinessDetails';
+import { Cancellations } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/Cancellations/Cancellations';
+import { DisplayPreferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/DisplayPreferences/DisplayPreferences';
+import { QuickTools } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/QuickTools/QuickTools';
+import { SchedulingOptions } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/SchedulingOptions/SchedulingOptions';
+import { CashDrawerHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerHome/CashDrawerHome';
+import { CashDrawerTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerTable/CashDrawerTable';
+import { AddDailyDealsPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddDailyDealsPage/AddDailyDealsPage';
+import { AddDiscountPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddDiscountPage/AddDiscountPage';
+import { AddNewDailyDealsTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddNewDailyDealsTablePage/AddNewDailyDealsTablePage';
+import { AddNewDiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddNewDiscountTablePage/AddNewDiscountTablePage';
+import { DailyDealsTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DailyDealsTablePage/DailyDealsTablePage';
+import { DiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DiscountTablePage/DiscountTablePage';
+import { Expenses } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/Expenses';
+import { AddExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/AddExpense/AddExpense';
+import { EditExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/EditExpense/EditExpense';
+import { FormTemplateHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateHome/FormTemplateHome';
+import { FormTemplateScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/FormTemplateScreen';
+import { FormTemplateAdvance } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateAdvance/FormTemplateAdvance';
+import { FormTemplateDetail } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateDetail/FormTemplateDetail';
+import { FormTemplateFormField } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/FormTemplateFormField';
+import { FormAnswerChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormAnswerChange/FormAnswerChange';
+import { FormEmailChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormEmailChange/FormEmailChange';
+import { FormNameChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormNameChange/FormNameChange';
+import { FormPhoneNumberChange } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplateFormField/partials/FormPhoneNumberChange/FormPhoneNumberChange';
+import { FormTemplatePreview } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/FormTemplateScreen/partials/FormTemplateManagement/partials/FormTemplatePreview/FormTemplatePreview';
+import { GiftCardScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/GiftCardScreen';
+import { GiftCardsPreferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardPreferences/GiftCardPreferences';
+import { GiftCardsPromotion } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardPromotion/GiftCardPromotion';
+import { GiftCardsArtwork } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsArtwork/GiftCardsArtwork';
+import { GiftCArdsOnlineSales } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsOnlineSales/GiftCardsOnlineSales';
+import { GiftCardsTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsTable/GiftCardsTable';
+import { NewGiftPromotion } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/NewGiftPromotion/NewGiftPromotion';
+import { LogoAndBranding } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/LogoAndBranding/LogoAndBranding';
+import { CampaignMarketingSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/CampaignMarketingSetting/CampaignMarketingSetting';
+import { MarketingCampaignTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/CampaignTablePage/CampaignTablePage';
+import { ContentMarketing } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Content/Content';
+import { EmailAndTextMarketing } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/EmailAndTextMarketing/EmailAndTextMarketing';
+import { EmailAndTextMarketingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/EmailAndTextMarketingHome/EmailAndTextMarketingHome';
+import { PhotosHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/PhotosHome/PhotosHome';
+import { PhotoPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/PhotosPage/PhotosPage';
+import { Membership } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Membership/Membership';
+import { MembershipHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MembershipHome/MembershipHome';
+import { EmployeeSection } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/EmployeeSection/EmployeeSection';
+import { Preferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/Preferences/Preferences';
+import { SetupIntegration } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/SetupIntegration/SetupIntegration';
+import { PackagDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PacakgeDetails/PackageDetails';
+import { PackageSetup } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PackageSetup/PackageSetup';
+import { PackageList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PackagesList/PackageList';
+import { PaymentCheckoutAdvancedSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutAdvancedSetting/PaymentCheckoutAdvancedSetting';
+import { PaymentCheckoutReceiptSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutReceiptSetting/PaymentCheckoutReceiptSetting';
+import { PayrollHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PayrollHome/PayrollHome';
+import { PhoneNumbers } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PhoneNumbers/PhoneNumbers';
+import { AddEditResource } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddEditResource';
+import { AddGroupResource } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddGroupResource/AddGroupResource';
+import { ResourceEditAdvancedPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/partials/ResourceGroupManagement/partials/ResourceEditAdvanced/ResourceEditAdvancedPage';
+import { ResourceGroupAdvanced } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/partials/ResourceGroupManagement/partials/ResourceGroupAdvanced/ResourceGroupAdvanced';
+import { ResourceGroupDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/partials/ResourceGroupManagement/partials/ResourceGroupDetails/ResourceGroupDetails';
+import { ResourceGroupScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceGroupScreen/ResourceGroupScreen';
+import { ResourceScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen';
+import { ResourceDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceDetails/ResourceDerails';
+import { ResourceSchedule } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceSchedule/ResourceSchedule';
+import { ResourceServices } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceServices/ResourceServices';
+import { ResourcesHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourcesHome/ResourcesHome';
+import { SettingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/SettingHome/SettingHome';
+import { TimeClockApproval } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockApproval';
+import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockCheckedIn';
+import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockPin';
+import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
+import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
+import { PointSettingPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/PointSettingPage/PointSettingPage';
+import { AppointmentBookedPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentBooked/AppointmentBooked';
 import {
   AuthLayout,
   ForgotScreen,
@@ -33,7 +144,7 @@ import {
   MainDashboardScreen,
   MainEmployeesScreen,
   MainLayout,
-  MainMarketingScreen,
+  MainProductScreen,
   MainReportsScreen,
 } from '@flyksoft/routes';
 import { Providers } from '@flyksoft/system';
@@ -69,6 +180,8 @@ export const ROUTES = {
       path: '/customer/create',
       href: accessRoutes('/customer/create'),
       title: 'Customer',
+      subTitle: 'Add customer',
+      titlePath: '/customer',
     },
   },
   EDIT_CUSTOMER: {
@@ -77,20 +190,24 @@ export const ROUTES = {
       path: '/customer/edit/:id',
       href: accessRoutes('/customer/edit'),
       title: 'Customer',
+      subTitle: 'Edit customer',
+      titlePath: '/customer',
     },
   },
   CUSTOMER_DETAILS: {
     main: {
       icon: <CustomerSvg />,
-      path: '/customer/details',
+      path: '/customer/details/:id',
       href: accessRoutes('/customer/details'),
-      title: 'Customer/details',
+      title: 'Customer',
+      subTitle: 'Customer details',
+      titlePath: '/customer',
     },
   },
   CUSTOMER_DETAILS_HISTORY: {
     main: {
       icon: <CustomerSvg />,
-      path: '/customer/details/history',
+      path: '/customer/details/history/:id',
       href: accessRoutes('/customer/details/history'),
       title: 'Customer',
     },
@@ -103,12 +220,144 @@ export const ROUTES = {
       title: 'Customer',
     },
   },
-  MARKETING: {
+  PRODUCT: {
     main: {
       icon: <MarketingSvg />,
-      path: '/marketing',
-      href: accessRoutes('/marketing'),
-      title: 'Marketing',
+      path: '/product',
+      href: accessRoutes('/product'),
+      title: 'Product',
+    },
+  },
+  PRODUCT_HOME: {
+    main: {
+      icon: <MarketingSvg />,
+      path: '/product/',
+      href: accessRoutes('/product/'),
+      title: 'Product',
+    },
+  },
+  PRODUCT_ADD: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/add-product',
+      href: accessRoutes('/product/add-product'),
+      title: 'Product',
+      subTitle: 'Add product',
+      titlePath: '/product',
+    },
+  },
+  PRODUCT_DETAILS: {
+    main: {
+      icon: <MarketingSvg />,
+      path: '/product/product_detail/:id',
+      href: accessRoutes('/product/product_detail'),
+      title: 'Product',
+    },
+  },
+  PRODUCT_ADD_ADD_BRAND: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/add-product/add-brand',
+      href: accessRoutes('/product/add-product/add-brand'),
+      title: 'Add Products Brands',
+    },
+  },
+  PRODUCT_ADD_ADD_CATEGORY: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/add-product/add-category',
+      href: accessRoutes('/product/add-product/add-category'),
+      title: 'Add Products Categories',
+    },
+  },
+  PRODUCT_ADD_ADD_VENDOR: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/add-product/add-vendor',
+      href: accessRoutes('/product/add-product/add-vendor'),
+      title: 'Add Products Vendors',
+    },
+  },
+  PRODUCT_Edit_VENDOR: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/add-product/edit-vendor/:id',
+      href: accessRoutes('/product/add-product/edit-vendor'),
+      title: 'Edit Products Vendors',
+    },
+  },
+  PRODUCT_NEW_PURCHASE: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/new-purchase',
+      href: accessRoutes('/product/new-purchase'),
+      title: 'New Purchase',
+    },
+  },
+  PRODUCT_ADD_NEW_PURCHASE_ORDER: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/new-purchase-order/:id',
+      href: accessRoutes('/product/new-purchase-order'),
+      title: 'New Purchase',
+    },
+  },
+  PRODUCT_PRODUCTS: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/products',
+      href: accessRoutes('/product/products'),
+      title: 'Products',
+    },
+  },
+  PRODUCT_PURCHASE_SEND_READY: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/purchase-send',
+      href: accessRoutes('/product/purchase-send'),
+      title: 'Purchase Order',
+    },
+  },
+  PRODUCT_PURCHASE_CHECKOUT: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/purchase-checkout/:id',
+      href: accessRoutes('/product/purchase-checkout'),
+      title: 'Purchase Order',
+    },
+  },
+  PRODUCT_PURCHASE_CHECKOUT_: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/purchase-checkout',
+      href: accessRoutes('/product/purchase-checkout'),
+      title: 'Purchase Order',
+    },
+  },
+  PRODUCT_PURCHASE_RECEIVED: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/purchase-received/:id',
+      href: accessRoutes('/product/purchase-received'),
+      title: 'Purchase Order',
+    },
+  },
+  PRODUCT_PURCHASE_ORDER: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/purchase-order',
+      href: accessRoutes('/product/purchase-order'),
+      title: 'Purchase Order',
+    },
+  },
+  PRODUCT_EDIT: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/edit-product/:id',
+      href: accessRoutes('/product/edit-product'),
+      title: 'Product',
+      subTitle: 'Edit product',
+      titlePath: '/product',
     },
   },
   SERVICES: {
@@ -119,12 +368,182 @@ export const ROUTES = {
       title: 'Services',
     },
   },
+  SERVICES_HOME: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/',
+      href: accessRoutes('/services/'),
+      title: 'Services',
+    },
+  },
+  SERVICES_ADD: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/add-service',
+      href: accessRoutes('/services/add-service'),
+      title: 'Services',
+      subTitle: 'Add service',
+      titlePath: '/services',
+    },
+  },
+  SERVICE_CATEGORY_SCREEN: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:id',
+      href: accessRoutes('/services/categories/:id'),
+      title: 'Services Category Screen',
+    },
+  },
+  SERVICE_MAIN_CATEGORY_SCREEN: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/category/:id',
+      href: accessRoutes('/services/category/:name'),
+      title: 'Services Category Screen',
+    },
+  },
+  SERVICE_CATEGORY_DETAIL: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/category/:id/details',
+      href: accessRoutes('/services/id/:name/details'),
+      title: 'Services Category',
+    },
+  },
+  SERVICE_CATEGORY_ADVANCED: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/category/:id/advanced',
+      href: accessRoutes('/services/category/:id/advanced'),
+      title: 'Services Category Advanced',
+    },
+  },
+  SERVICE_CATEGORY_ADVANCED_EDIT: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/category/:id/advanced/edit',
+      href: accessRoutes('/services/category/:id/advanced/edit'),
+      title: 'Services Category Advanced Edit',
+    },
+  },
+  SERVICE_CATEGORY_DETAIL_EDIT: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/category/:id/details/edit',
+      href: accessRoutes('/services/category/:id/details/edit'),
+      title: 'Services Category Edit',
+    },
+  },
+  SERVICE_CATEGORY_DETAIL_ADVANCE: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/category/:id/advanced',
+      href: accessRoutes('/services/category/:id/advanced'),
+      title: 'Services Category Advance',
+    },
+  },
+  SERVICE_DETAILS: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:id/details',
+      href: accessRoutes('/services/categories/:id/details'),
+      title: 'Add Services',
+    },
+  },
+  SERVICE_LOCATION: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:id/location',
+      href: accessRoutes('/services/categories/:id/location'),
+      title: 'Location',
+    },
+  },
+  SERVICE_DETAILS_EDIT: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:id/details/edit',
+      href: accessRoutes('/services/categories/:id/details/edit'),
+      title: 'Add Services',
+    },
+  },
+  SERVICE_CUSTOMIZATION: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:id/customization',
+      href: accessRoutes('/services/categories/:id/customization'),
+      title: 'Service Customization',
+    },
+  },
+  SERVICE_Employee: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:id/employee',
+      href: accessRoutes('/services/categories/:id/employee'),
+      title: 'Service Employee',
+    },
+  },
+  SERVICE_OnlineBooking: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:id/onlinebooking',
+      href: accessRoutes('/services/categories/:id/onlinebooking'),
+      title: 'Service Online Booking',
+    },
+  },
+  SERVICE_ONLINEBOOKING_EDIT: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:id/onlinebooking/edit',
+      href: accessRoutes('/services/categories/:id/onlinebooking/edit'),
+      title: 'Service Online Booking Edit',
+    },
+  },
+  SERVICE_RESOURCES: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:id/resources',
+      href: accessRoutes('/services/categories/:id/resources'),
+      title: 'Service Resources',
+    },
+  },
+  SERVICE_ADD_RESOURCES_REQUIREMENT: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:id/resources/req',
+      href: accessRoutes('/services/categories/:id/resources/req'),
+      title: 'Add Group Option',
+    },
+  },
+  SERVICE_ADD_OPTION_GROUP: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/categories/:id/customization/add',
+      href: accessRoutes('/services/categories/:id/customization/add'),
+      title: 'Service Resources',
+    },
+  },
+  CATEGORY_ADD: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/services/add_category',
+      href: accessRoutes('/services/add_category'),
+      title: 'Add Category',
+    },
+  },
   EMPLOYEES: {
     main: {
       icon: <EmployeesSvg />,
       path: '/employees',
       href: accessRoutes('/employees'),
       title: 'Employees',
+    },
+  },
+  EMPLOYEES_HOME: {
+    main: {
+      icon: <EmployeesSvg />,
+      path: '/employees/',
+      href: accessRoutes('/employees/'),
+      title: 'Employees Home',
     },
   },
   EMPLOYEES_ADD: {
@@ -156,6 +575,760 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting',
       href: accessRoutes('/setting'),
+      title: 'Settings',
+    },
+  },
+  SETTING_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/',
+      href: accessRoutes('/setting/'),
+      title: 'Settings',
+    },
+  },
+  SETTING_MEMBERSHIP_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/home-membership',
+      href: accessRoutes('/setting/home-membership'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_ADD_MEMBERSHIP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/add-membership',
+      href: accessRoutes('/setting/add-membership'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_MEMBERSHIP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/membership',
+      href: accessRoutes('/setting/membership'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_PACKAGE_SETUP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/package_setup',
+      href: accessRoutes('/setting/package_setup'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_ADD_PACKAGE_SETUP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/add_package_setup',
+      href: accessRoutes('/setting/add_package_setup'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_PACKAGE_LIST: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/package_list',
+      href: accessRoutes('/setting/package_list'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_ADD_MANUAL_PACKAGE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/add_manual_package',
+      href: accessRoutes('/setting/add_manual_package'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_PACKAGE_DETAILS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/package_details',
+      href: accessRoutes('/setting/package_details'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_BUSSINES_DETAILS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/business_details',
+      href: accessRoutes('/setting/business_details'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_BRANCHES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/branches',
+      href: accessRoutes('/setting/branches'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_ADD_BRANCHES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/branches/add_branch',
+      href: accessRoutes('/setting/branches/add_branch'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_EDIT_BRANCHES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/branches/edit',
+      href: accessRoutes('/setting/branches/edit'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_PHONE_NUMBERS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/phone_numbers',
+      href: accessRoutes('/setting/phone_numbers'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_LOGO_AND_BRANDING: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/logo_branding',
+      href: accessRoutes('/setting/logo_branding'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_ADVANCED_SETTING: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/advanced_setting',
+      href: accessRoutes('/setting/advanced_setting'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_TODO_LIST: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/todo_list',
+      href: accessRoutes('/setting/todo_list'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_ADD_TODO_LIST: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/todo_list/add',
+      href: accessRoutes('/setting/todo_list/add'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_EXPENSES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/expenses',
+      href: accessRoutes('/setting/expenses'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_ADD_EXPENSES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/expenses/add',
+      href: accessRoutes('/setting/expenses/add'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_EDIT_EXPENSES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/expenses/edit',
+      href: accessRoutes('/setting/expenses/edit'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-template',
+      href: accessRoutes('/setting/form-template'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_ADD_FORM_TEMPLATE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-template/add',
+      href: accessRoutes('/setting/form-template/add'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE_SCREEN: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/',
+      href: accessRoutes('/setting/form-templates/:name/'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE_DETAIL: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/detail',
+      href: accessRoutes('/setting/form-templates/:name/detail'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE_FORM_FIELD: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/form-fields',
+      href: accessRoutes('/setting/form-templates/:name/form-fields'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE_ADVANCE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/advance',
+      href: accessRoutes('/setting/form-templates/:name/advance'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE_Preview: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/preview',
+      href: accessRoutes('/setting/form-templates/:name/preview'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE_NAME_FORM_CHANGE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/name-form',
+      href: accessRoutes('/setting/form-templates/:name/name-form'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE_EMAIL_FORM_CHANGE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/email-form',
+      href: accessRoutes('/setting/form-templates/:name/email-form'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE_PHONE_NUMBER_FORM_CHANGE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/phonenumber-form',
+      href: accessRoutes('/setting/form-templates/:name/phonenumber-form'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_FORM_TEMPLATE_ANSWER_FORM_CHANGE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/form-templates/:name/answer-form',
+      href: accessRoutes('/setting/form-templates/:name/answer-form'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources',
+      href: accessRoutes('/setting/resources'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_ADD: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/add',
+      href: accessRoutes('/setting/resources/add'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_EDIT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/edit',
+      href: accessRoutes('/setting/resources/edit'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_ADD_GROUP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/group',
+      href: accessRoutes('/setting/resources/group'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_EDIT_GROUP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/group/edit',
+      href: accessRoutes('/setting/resources/group/edit'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_SCREEN_GROUP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen-group',
+      href: accessRoutes('/setting/resources/screen-group'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_SCREEN_GROUP_DETAIL: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen-group/:name/details',
+      href: accessRoutes('/setting/resources/screen-group/:name/details'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_SCREEN_GROUP_ADVANCED: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen-group/:name/advanced',
+      href: accessRoutes('/setting/resources/screen-group/:name/advanced'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_GROUP_EDIT_ADVANCED: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen-group/:name/advanced/edit',
+      href: accessRoutes('/setting/resources/screen-group/:name/advanced/edit'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_SCREEN: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen',
+      href: accessRoutes('/setting/resources/screen'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_SCREEN_DETAILS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen/:name/details',
+      href: accessRoutes('/setting/resources/screen/:name/details'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_SCREEN_SCHEDULE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen/:name/schedule',
+      href: accessRoutes('/setting/resources/screen/:name/schedule'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_SCREEN_SERVICES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/resources/screen/:name/services',
+      href: accessRoutes('/setting/resources/screen/:name/services'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_TIME_CLOCK_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/timeclock/home',
+      href: accessRoutes('/setting/timeclock/home'),
+      title: 'Time Clock',
+    },
+  },
+
+  SETTING_TIME_CLOCK_APPROVAL: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/timeclock/approval',
+      href: accessRoutes('/setting/timeclock/approval'),
+      title: 'Time Clock',
+    },
+  },
+
+  SETTING_TIME_CLOCK_CLOCKIN: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/timeclock/clockin',
+      href: accessRoutes('/setting/timeclock/clockin'),
+      title: 'Time Clock',
+    },
+  },
+
+  SETTING_TIME_CLOCK_CHECK_IN: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/timeclock/checkedin',
+      href: accessRoutes('/setting/timeclock/checkedin'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_TIME_CLOCK_TABLE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/timeclock/table',
+      href: accessRoutes('/setting/timeclock/table'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_GIFT_CARD_SCREEN: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/giftcard/screen',
+      href: accessRoutes('/setting/giftcard/screen'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_GIFT_CARD_SCREEN_GIFTCARDS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/giftcard/screen/giftcards',
+      href: accessRoutes('/setting/giftcard/screen/giftcards'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_GIFT_CARD_SCREEN_ONLINESALES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/giftcard/screen/onlinesales',
+      href: accessRoutes('/setting/giftcard/screen/onlinesales'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_GIFT_CARD_SCREEN_ARTWORK: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/giftcard/screen/artwork',
+      href: accessRoutes('/setting/giftcard/screen/artwork'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_GIFT_CARD_SCREEN_PREFERENCES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/giftcard/screen/preferences',
+      href: accessRoutes('/setting/giftcard/screen/preferences'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_GIFT_CARD_SCREEN_PROMOTION: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/giftcard/screen/promotion',
+      href: accessRoutes('/setting/giftcard/screen/promotion'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_GIFT_CARD_SCREEN_NEW_GIFT_PROMOTION: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/giftcard/screen/new_gift_promotion',
+      href: accessRoutes('/setting/giftcard/screen/new_gift_promotion'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_CALENDAR_APPOINTMENT_DISPLAY_PREFERENCES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/calendar_appointment/display_preferences',
+      href: accessRoutes('/setting/calendar_appointment/display_preferences'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_CALENDAR_APPOINTMENT_SCHEDULING_OPTIONS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/calendar_appointment/scheduling_options',
+      href: accessRoutes('/setting/calendar_appointment/scheduling_options'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_CALENDAR_APPOINTMENT_CANCELLATIONS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/calendar_appointment/cancellations',
+      href: accessRoutes('/setting/calendar_appointment/cancellations'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_CALENDAR_APPOINTMENT_QUICK_TOOLS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/calendar_appointment/quick_tools',
+      href: accessRoutes('/setting/calendar_appointment/quick_tools'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_ONLINE_BOOKING_SETUPINTEGRATION: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/online_booking/setup_integration',
+      href: accessRoutes('/setting/online_booking/setup_integration'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_ONLINE_BOOKING_PREFERENCES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/online_booking/preferences',
+      href: accessRoutes('/setting/online_booking/preferences'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_ONLINE_BOOKING_EMPLOYEE_SECTION: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/online_booking/employee_section',
+      href: accessRoutes('/setting/online_booking/employee_section'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_CASH_DRAWER_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/cash_drawer/home',
+      href: accessRoutes('/setting/cash_drawer/home'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_CASH_DRAWER_TABLE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/cash_drawer/table',
+      href: accessRoutes('/setting/cash_drawer/table'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_PAYROLL_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/payroll/home',
+      href: accessRoutes('/setting/payroll/home'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_PAYMENT_CHECKOUT_RECEIPT_SETTING: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/payment_checkout/receipt',
+      href: accessRoutes('/setting/payment_checkout/receipt'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/payment_checkout/advanced-setting',
+      href: accessRoutes('/setting/payment_checkout/advanced-setting'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MARKETING_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/home',
+      href: accessRoutes('/setting/marketing/home'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MARKETING_EMAIL_AND_TEXT_MARKETING_CAMPAIGN: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/campaign',
+      href: accessRoutes('/setting/marketing/campaign'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MARKETING_CONTENT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/content',
+      href: accessRoutes('/setting/marketing/content'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MARKETING_CAMPAIGN_SETTING: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/setting',
+      href: accessRoutes('/setting/marketing/setting'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MARKETING_CAMPAIGN_TABLE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/table',
+      href: accessRoutes('/setting/marketing/table'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MARKETING_PHOTOS_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/photos/home',
+      href: accessRoutes('/setting/marketing/photos/home'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MARKETING_PHOTOS_PAGE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/photos/page',
+      href: accessRoutes('/setting/marketing/photos/page'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_DISCOUNT_TABLE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/table',
+      href: accessRoutes('/setting/discount/table'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_DISCOUNT_ADD: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/add',
+      href: accessRoutes('/setting/discount/add'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_DISCOUNT_POINT_SETTING: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/point-setting',
+      href: accessRoutes('/setting/discount/point-setting'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_DISCOUNT_ADD_TABLE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/add-table',
+      href: accessRoutes('/setting/discount/add-table'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_DAILY_DEALS_TABLE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/daily-deals',
+      href: accessRoutes('/setting/discount/daily-deals'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_DAILY_DEALS_ADD: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/daily-deals/add',
+      href: accessRoutes('/setting/discount/daily-deals/add'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_DAILY_DEALS_ADD_TABLE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/daily-deals/add-table',
+      href: accessRoutes('/setting/discount/daily-deals/add-table'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MESSAGE_SETTING_APPOINTMENT_BOOKING: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/appointment-booking',
+      href: accessRoutes('/setting/message-setting/appointment-booking'),
       title: 'Setting',
     },
   },
@@ -265,6 +1438,10 @@ export const router = createBrowserRouter(
               element: <MainEmployeesScreen />,
               children: [
                 {
+                  path: defineRoutes(ROUTES.EMPLOYEES_HOME.main.path),
+                  element: <EmployeeHome />,
+                },
+                {
                   path: defineRoutes(ROUTES.EMPLOYEES_ADD.main.path),
                   element: <AddEmployee />,
                 },
@@ -275,21 +1452,650 @@ export const router = createBrowserRouter(
               ],
             },
             {
-              path: defineRoutes(ROUTES.MARKETING.main.path) + '/',
-              element: <MainMarketingScreen />,
+              path: defineRoutes(ROUTES.PRODUCT.main.path) + '/',
+              element: <MainProductScreen />,
+              children: [
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_HOME.main.path),
+                  element: <ProductHome />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_ADD.main.path),
+                  element: <AddProduct />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_ADD_ADD_BRAND.main.path),
+                  element: <AddProductBrand />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_ADD_ADD_CATEGORY.main.path),
+                  element: <AddProductCategory />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_ADD_ADD_VENDOR.main.path),
+                  element: <AddProductVendor />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_Edit_VENDOR.main.path),
+                  element: <AddProductVendor />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_NEW_PURCHASE.main.path),
+                  element: <NewPurchaseOrder />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.PRODUCT_ADD_NEW_PURCHASE_ORDER.main.path
+                  ),
+                  element: <Products />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_PRODUCTS.main.path),
+                  element: <ProductList />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_PURCHASE_ORDER.main.path),
+                  element: <PurchaseOrder />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_EDIT.main.path),
+                  // element: <EditProduct />,
+                  element: <AddProduct />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.PRODUCT_PURCHASE_SEND_READY.main.path
+                  ),
+                  element: <PurchaseSendReady />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.PRODUCT_PURCHASE_CHECKOUT.main.path
+                  ),
+                  element: <ProductPurchaseCheckout />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.PRODUCT_PURCHASE_CHECKOUT_.main.path
+                  ),
+                  element: <ProductPurchaseCheckout />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.PRODUCT_PURCHASE_RECEIVED.main.path
+                  ),
+                  element: <ProductPurchaseCheckout />,
+                },
+                {
+                  path: defineRoutes(ROUTES.PRODUCT_DETAILS.main.path),
+                  element: <ProductDetails />,
+                },
+              ],
             },
             {
               path: defineRoutes(ROUTES.REPORTS.main.path) + '/',
               element: <MainReportsScreen />,
             },
-
             {
               path: defineRoutes(ROUTES.SERVICES.main.path) + '/',
               element: <MainServicesScreen />,
+              children: [
+                {
+                  path: defineRoutes(ROUTES.SERVICES_HOME.main.path),
+                  element: <ServiceHome />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SERVICES_ADD.main.path),
+                  element: <AddService />,
+                },
+                {
+                  path: defineRoutes(ROUTES.CATEGORY_ADD.main.path),
+                  element: <AddCategory />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SERVICE_MAIN_CATEGORY_SCREEN.main.path
+                  ),
+                  element: <CategoryScreen />,
+                  children: [
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_CATEGORY_DETAIL.main.path
+                      ),
+                      element: <Category />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_CATEGORY_ADVANCED.main.path
+                      ),
+                      element: <AdvanceCategory />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_CATEGORY_ADVANCED_EDIT.main.path
+                      ),
+                      element: <AdvanceCategoryEdit />,
+                    },
+                  ],
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SERVICE_CATEGORY_DETAIL_ADVANCE.main.path
+                  ),
+                  element: <AdvanceCategory />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SERVICE_CATEGORY_DETAIL_EDIT.main.path
+                  ),
+                  element: <EditCategory />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SERVICE_CATEGORY_SCREEN.main.path),
+                  element: <ServiceCategoryScreen />,
+                  children: [
+                    {
+                      path: defineRoutes(ROUTES.SERVICE_DETAILS.main.path),
+                      element: <ServiceDetails />,
+                    },
+                    {
+                      path: defineRoutes(ROUTES.SERVICE_LOCATION.main.path),
+                      element: <ServiceLocation />,
+                    },
+                    {
+                      path: defineRoutes(ROUTES.SERVICE_DETAILS_EDIT.main.path),
+                      element: <AddService />,
+                    },
+                    {
+                      path: defineRoutes(ROUTES.SERVICE_Employee.main.path),
+                      element: <ServiceEmployee />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_OnlineBooking.main.path
+                      ),
+                      element: <ServiceOnlineBooking />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_CUSTOMIZATION.main.path
+                      ),
+                      element: <ServiceCustomization />,
+                    },
+                    {
+                      path: defineRoutes(ROUTES.SERVICE_RESOURCES.main.path),
+                      element: <ServiceResources />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_ONLINEBOOKING_EDIT.main.path
+                      ),
+                      element: <ServiceEditOnlineBooking />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_ADD_RESOURCES_REQUIREMENT.main.path
+                      ),
+                      element: <AddResourceRequirement />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SERVICE_ADD_OPTION_GROUP.main.path
+                      ),
+                      element: <AddOptionGroup />,
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_HOME.main.path) + '/',
+              element: <SettingHome />,
             },
             {
               path: defineRoutes(ROUTES.SETTING.main.path) + '/',
               element: <MainSettingScreen />,
+              children: [
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_MEMBERSHIP_HOME.main.path) +
+                    '/',
+                  element: <MembershipHome />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_ADD_MEMBERSHIP.main.path) + '/',
+                  element: <AddMemberShip />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_MEMBERSHIP.main.path) + '/',
+                  element: <Membership />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_PACKAGE_SETUP.main.path) + '/',
+                  element: <PackageSetup />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_ADD_PACKAGE_SETUP.main.path) +
+                    '/',
+                  element: <AddPackageSetup />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_PACKAGE_LIST.main.path) + '/',
+                  element: <PackageList />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_PACKAGE_DETAILS.main.path) +
+                    '/',
+                  element: <PackagDetails />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.path) +
+                    '/',
+                  element: <AddManualPackage />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_BUSSINES_DETAILS.main.path),
+                  element: <BusinessDetails />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_BRANCHES.main.path),
+                  element: <Branches />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_ADD_BRANCHES.main.path),
+                  element: <AddBranch />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_EDIT_BRANCHES.main.path),
+                  element: <AddBranch />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_PHONE_NUMBERS.main.path),
+                  element: <PhoneNumbers />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_LOGO_AND_BRANDING.main.path
+                  ),
+                  element: <LogoAndBranding />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_ADVANCED_SETTING.main.path),
+                  element: <AdvancedSetting />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_TODO_LIST.main.path),
+                  element: <ToDoList />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_ADD_TODO_LIST.main.path),
+                  element: <AddToDo />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_EXPENSES.main.path),
+                  element: <Expenses />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_ADD_EXPENSES.main.path),
+                  element: <AddExpense />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_EDIT_EXPENSES.main.path),
+                  element: <EditExpense />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_FORM_TEMPLATE.main.path),
+                  element: <FormTemplateHome />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_ADD_FORM_TEMPLATE.main.path
+                  ),
+                  element: <AddFormTemplate />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_FORM_TEMPLATE_SCREEN.main.path
+                  ),
+                  element: <FormTemplateScreen />,
+                  children: [
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_DETAIL.main.path
+                      ),
+                      element: <FormTemplateDetail />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_FORM_FIELD.main.path
+                      ),
+                      element: <FormTemplateFormField />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_ADVANCE.main.path
+                      ),
+                      element: <FormTemplateAdvance />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_Preview.main.path
+                      ),
+                      element: <FormTemplatePreview />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_NAME_FORM_CHANGE.main.path
+                      ),
+                      element: <FormNameChange />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_EMAIL_FORM_CHANGE.main.path
+                      ),
+                      element: <FormEmailChange />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_PHONE_NUMBER_FORM_CHANGE
+                          .main.path
+                      ),
+                      element: <FormPhoneNumberChange />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_FORM_TEMPLATE_ANSWER_FORM_CHANGE.main
+                          .path
+                      ),
+                      element: <FormAnswerChange />,
+                    },
+                  ],
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_RESOURCES_HOME.main.path),
+                  element: <ResourcesHome />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_RESOURCES_ADD.main.path),
+                  element: <AddEditResource edit={false} />,
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_RESOURCES_EDIT.main.path),
+                  element: <AddEditResource edit={true} />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_RESOURCES_ADD_GROUP.main.path
+                  ),
+                  element: <AddGroupResource edit={false} />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_RESOURCES_EDIT_GROUP.main.path
+                  ),
+                  element: <AddGroupResource edit={true} />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_RESOURCES_SCREEN_GROUP.main.path
+                  ),
+                  element: <ResourceGroupScreen />,
+                  children: [
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_RESOURCES_SCREEN_GROUP_DETAIL.main.path
+                      ),
+                      element: <ResourceGroupDetails />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_RESOURCES_SCREEN_GROUP_ADVANCED.main.path
+                      ),
+                      element: <ResourceGroupAdvanced />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_RESOURCES_GROUP_EDIT_ADVANCED.main.path
+                      ),
+                      element: <ResourceEditAdvancedPage />,
+                    },
+                  ],
+                },
+                {
+                  path: defineRoutes(ROUTES.SETTING_RESOURCES_SCREEN.main.path),
+                  element: <ResourceScreen />,
+                  children: [
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_RESOURCES_SCREEN_DETAILS.main.path
+                      ),
+                      element: <ResourceDetails />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_RESOURCES_SCREEN_SCHEDULE.main.path
+                      ),
+                      element: <ResourceSchedule />,
+                    },
+                    {
+                      path: defineRoutes(
+                        ROUTES.SETTING_RESOURCES_SCREEN_SERVICES.main.path
+                      ),
+                      element: <ResourceServices />,
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_HOME.main.path),
+              element: <TimeClockPin />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_APPROVAL.main.path),
+              element: <TimeClockApproval />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_CLOCKIN.main.path),
+              element: <TimeClockPin />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_CHECK_IN.main.path),
+              element: <TimeClockCheckedIn />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_TABLE.main.path),
+              element: <TimeClockTable />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_GIFT_CARD_SCREEN.main.path),
+              element: <GiftCardScreen />,
+              children: [
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_GIFT_CARD_SCREEN_GIFTCARDS.main.path
+                  ),
+                  element: <GiftCardsTable />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_GIFT_CARD_SCREEN_ONLINESALES.main.path
+                  ),
+                  element: <GiftCArdsOnlineSales />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_GIFT_CARD_SCREEN_ARTWORK.main.path
+                  ),
+                  element: <GiftCardsArtwork />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_GIFT_CARD_SCREEN_PREFERENCES.main.path
+                  ),
+                  element: <GiftCardsPreferences />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_GIFT_CARD_SCREEN_PROMOTION.main.path
+                  ),
+                  element: <GiftCardsPromotion />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.SETTING_GIFT_CARD_SCREEN_NEW_GIFT_PROMOTION.main.path
+                  ),
+                  element: <NewGiftPromotion />,
+                },
+              ],
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_CALENDAR_APPOINTMENT_DISPLAY_PREFERENCES.main
+                  .path
+              ),
+              element: <DisplayPreferences />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_CALENDAR_APPOINTMENT_SCHEDULING_OPTIONS.main.path
+              ),
+              element: <SchedulingOptions />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_CALENDAR_APPOINTMENT_CANCELLATIONS.main.path
+              ),
+              element: <Cancellations />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_CALENDAR_APPOINTMENT_QUICK_TOOLS.main.path
+              ),
+              element: <QuickTools />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_ONLINE_BOOKING_SETUPINTEGRATION.main.path
+              ),
+              element: <SetupIntegration />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_ONLINE_BOOKING_PREFERENCES.main.path
+              ),
+              element: <Preferences />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_ONLINE_BOOKING_EMPLOYEE_SECTION.main.path
+              ),
+              element: <EmployeeSection />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_CASH_DRAWER_HOME.main.path),
+              element: <CashDrawerHome />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_CASH_DRAWER_TABLE.main.path),
+              element: <CashDrawerTable />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_PAYROLL_HOME.main.path),
+              element: <PayrollHome />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_PAYMENT_CHECKOUT_RECEIPT_SETTING.main.path
+              ),
+              element: <PaymentCheckoutReceiptSetting />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING.main.path
+              ),
+              element: <PaymentCheckoutAdvancedSetting />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_MARKETING_HOME.main.path),
+              element: <EmailAndTextMarketingHome />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_EMAIL_AND_TEXT_MARKETING_CAMPAIGN.main
+                  .path
+              ),
+              element: <EmailAndTextMarketing />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_MARKETING_CONTENT.main.path),
+              element: <ContentMarketing />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_CAMPAIGN_SETTING.main.path
+              ),
+              element: <CampaignMarketingSetting />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_CAMPAIGN_TABLE.main.path
+              ),
+              element: <MarketingCampaignTablePage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_PHOTOS_HOME.main.path
+              ),
+              element: <PhotosHome />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_PHOTOS_PAGE.main.path
+              ),
+              element: <PhotoPage />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_DISCOUNT_TABLE.main.path),
+              element: <DiscountTablePage />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_DISCOUNT_POINT_SETTING.main.path),
+              element: <PointSettingPage />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_DISCOUNT_ADD.main.path),
+              element: <AddDiscountPage />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_DISCOUNT_ADD_TABLE.main.path),
+              element: <AddNewDiscountTablePage />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_DAILY_DEALS_TABLE.main.path),
+              element: <DailyDealsTablePage />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_DAILY_DEALS_ADD.main.path),
+              element: <AddDailyDealsPage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_DAILY_DEALS_ADD_TABLE.main.path
+              ),
+              element: <AddNewDailyDealsTablePage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_BOOKING.main.path
+              ),
+              element: <AppointmentBookedPage />,
             },
           ],
         },

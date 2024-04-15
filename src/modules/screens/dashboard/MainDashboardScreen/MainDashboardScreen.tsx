@@ -1,10 +1,8 @@
 import { Grid } from '@flyksoft/design';
-
 import { DashboardBestEmployees } from './DashboardBestEmployees';
 import { DashboardClientInfo } from './DashboardClientInfo';
 import { DashboardSalesGraph } from './DashboardSalesGraph';
 import { DashboardTodoList } from './DashboardTodoList';
-
 const MainDashboardScreen = () => {
   return (
     <>

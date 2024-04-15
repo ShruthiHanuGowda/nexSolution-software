@@ -1,21 +1,43 @@
-import { FunctionComponent, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { Button, ButtonBase, Hidden } from '@mui/material';
+import { useGetCustomerSummary } from 'apis/Customer/customerApi';
+import { stringifyPhoneNumber } from 'helpers/phone';
 
 import { Avatar, Body1, Body2, Box, H5 } from '@flyksoft/design';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { EditSvg, RefreshSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
-import { CustomerDetailsProfileProps } from './CustomerDetailsProfile.type';
+import AddBalanceModal from './AddBalanceModal';
 
-export const CustomerDetailsProfile: FunctionComponent<
-  CustomerDetailsProfileProps
-> = (props) => {
+export const CustomerDetailsProfile = () => {
   const [customerDetailsHeight, setCustomerDetailsHeight] = useState<
     string | number
   >(300);
+  const { id } = useParams();
+  const { data: customerSummary, isLoading } = useGetCustomerSummary(
+    id!,
+    BRANCH_ID
+  );
+  const customerSinceDate = new Date(customerSummary?.customerSince);
+  const lastVisitDate = new Date(customerSummary?.lastVisit);
+  const customerSince = customerSinceDate.toLocaleString();
+  const lastVisit = lastVisitDate.toLocaleString();
+  const [showBalance, setShowBalance] = useState(false);
+
+  if (isLoading) {
+    return <Loading />;
+  }
+
   return (
     <>
+      <AddBalanceModal
+        open={showBalance}
+        onClose={() => setShowBalance(false)}
+        customerId={id}
+      />
       <Box
         sx={{
           py: { lg: 3, xs: 2 },
@@ -44,9 +66,9 @@ export const CustomerDetailsProfile: FunctionComponent<
                 },
               }}
               alt='Remy Sharp'
-              src={props.src}
+              src={customerSummary?.image}
             />
-            <ButtonBase
+            {/* <ButtonBase
               sx={{
                 border: (theme) => `1px solid ${theme.palette.grey[300]}`,
                 backgroundColor: (theme) => theme.palette.grey[100],
@@ -59,10 +81,12 @@ export const CustomerDetailsProfile: FunctionComponent<
               }}
             >
               <EditSvg />
-            </ButtonBase>
+            </ButtonBase> */}
           </Box>
 
-          <Link to={ROUTES.CUSTOMER_DETAILS_HISTORY.main.href}>
+          <Link
+            to={`${ROUTES.CUSTOMER_DETAILS_HISTORY.main.href}/${customerSummary?.id}`}
+          >
             <Button
               sx={{
                 px: 1,
@@ -79,9 +103,9 @@ export const CustomerDetailsProfile: FunctionComponent<
         </Box>
 
         <H5
-          sx={{ fontWeight: '700', pt: { lg: 3, xs: 1 }, pb: { lg: 5, xs: 3 } }}
+          sx={{ fontWeight: '500', pt: { lg: 3, xs: 1 }, pb: { lg: 5, xs: 3 } }}
         >
-          Martin Peter
+          {customerSummary?.name}
         </H5>
 
         <Box sx={{ display: 'grid', gap: { lg: 4, xs: 2 } }}>
@@ -94,11 +118,13 @@ export const CustomerDetailsProfile: FunctionComponent<
             >
               Phone Number
             </Body2>
-            <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
-            >
-              {props.phoneNumber}
-            </Body1>
+            {customerSummary?.phone && (
+              <Body1
+                sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
+              >
+                {stringifyPhoneNumber(customerSummary?.phone)}
+              </Body1>
+            )}
           </Box>
           <Box sx={{ display: 'grid', gap: { lg: 1, xs: 0.5 } }}>
             <Body2
@@ -110,9 +136,9 @@ export const CustomerDetailsProfile: FunctionComponent<
               Address
             </Body2>
             <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
-              {props.address}
+              {customerSummary?.address}
             </Body1>
           </Box>
           <Box sx={{ display: 'grid', gap: { lg: 1, xs: 0.5 } }}>
@@ -125,9 +151,9 @@ export const CustomerDetailsProfile: FunctionComponent<
               Birthday
             </Body2>
             <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
-              {props.birthday}
+              {customerSummary?.birthday}
             </Body1>
           </Box>
           <Box sx={{ display: 'grid', gap: { lg: 1, xs: 0.5 } }}>
@@ -140,9 +166,9 @@ export const CustomerDetailsProfile: FunctionComponent<
               Customer Since
             </Body2>
             <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
-              {props.customerSince}
+              {customerSince}
             </Body1>
           </Box>
           <Box sx={{ display: 'grid', gap: { lg: 1, xs: 0.5 } }}>
@@ -155,9 +181,9 @@ export const CustomerDetailsProfile: FunctionComponent<
               Last Visit
             </Body2>
             <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
-              {props.lastVisit}
+              {lastVisit}
             </Body1>
           </Box>
           <Box sx={{ display: 'grid', gap: { lg: 1, xs: 0.5 } }}>
@@ -170,9 +196,9 @@ export const CustomerDetailsProfile: FunctionComponent<
               Sales
             </Body2>
             <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
-              {props.sales}
+              {customerSummary?.sales}
             </Body1>
           </Box>
 
@@ -193,12 +219,12 @@ export const CustomerDetailsProfile: FunctionComponent<
                 Balance
               </Body2>
               <Body1
-                sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+                sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
               >
-                {props.balance}
+                {customerSummary?.balance}
               </Body1>
             </Box>
-            <ButtonBase>
+            <ButtonBase onClick={() => setShowBalance(true)}>
               <EditSvg />
             </ButtonBase>
           </Box>
@@ -212,9 +238,9 @@ export const CustomerDetailsProfile: FunctionComponent<
               Cancelation
             </Body2>
             <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
-              {props.cancelation}
+              {customerSummary?.cancellations}
             </Body1>
           </Box>
           <Box sx={{ display: 'grid', gap: { lg: 1, xs: 0.5 } }}>
@@ -227,9 +253,9 @@ export const CustomerDetailsProfile: FunctionComponent<
               Point
             </Body2>
             <Body1
-              sx={{ fontSize: { lg: '16px', xs: '14px' }, fontWeight: 600 }}
+              sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
-              {props.point}
+              {customerSummary?.points}
             </Body1>
           </Box>
         </Box>

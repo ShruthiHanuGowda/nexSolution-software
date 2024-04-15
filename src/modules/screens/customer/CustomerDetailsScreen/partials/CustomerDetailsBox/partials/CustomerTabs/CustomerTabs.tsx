@@ -59,11 +59,11 @@ export const CustomerTabs = () => {
             onChange={handleChange}
             aria-label='basic tabs example'
           >
-            <Tab label='Timeline' {...a11yProps(0)} />
-            <Tab label='Credit/Gift Cards' {...a11yProps(1)} />
-            <Tab label='Packages' {...a11yProps(2)} />
-            <Tab label='Membership' {...a11yProps(3)} />
-            <Tab label='form' {...a11yProps(4)} />
+            <Tab sx={{ fontWeight: '500' }} label='Timeline' {...a11yProps(0)} />
+            <Tab sx={{ fontWeight: '500' }} label='Credit/Gift Cards' {...a11yProps(1)} />
+            <Tab sx={{ fontWeight: '500' }} label='Packages' {...a11yProps(2)} />
+            <Tab sx={{ fontWeight: '500' }} label='Membership' {...a11yProps(3)} />
+            <Tab sx={{ fontWeight: '500' }} label='form' {...a11yProps(4)} />
           </Tabs>
         </Box>
         <Box>

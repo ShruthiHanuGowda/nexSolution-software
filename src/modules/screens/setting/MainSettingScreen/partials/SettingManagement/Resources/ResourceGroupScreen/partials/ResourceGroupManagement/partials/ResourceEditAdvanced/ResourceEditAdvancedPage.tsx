@@ -1,0 +1,77 @@
+import { useState } from 'react';
+import { Grid, Box } from '@flyksoft/design/components/importer';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  InputText,
+  Button,
+} from '@flyksoft/design/components';
+import { useTheme } from '@mui/system';
+import { useNavigate } from 'react-router';
+import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
+
+export const ResourceEditAdvancedPage = (props: any) => {
+  const theme = useTheme();
+  const [advancedOpt, setAdvancedOpt] = useState(false);
+  const navigate = useNavigate();
+  return (
+    <Grid
+      container
+      p={2}
+      lg={8}
+      sx={{
+        borderRadius: (theme: any) => theme.spacing(2.5),
+        border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+        backgroundColor: (theme: any) => theme.palette.background.paper,
+        width: '550px',
+        [theme.breakpoints.down('sm')]: {
+          width: 'auto',
+        },
+      }}
+      direction='column'
+      mt={4}
+      ml={4}
+      mb={20}
+    >
+      <Grid container justifyContent='space-between' alignItems='center'>
+        <Body2 m={3} mb={1} ml={2} fontWeight={600} fontSize={20}>
+          Advanced
+        </Body2>
+      </Grid>
+      <Grid item m={2} ml={2}>
+        <FormControlLabel
+          sx={{
+            '& .MuiTypography-root': {
+              fontSize: '16px',
+              fontWeight: 600,
+            },
+          }}
+          control={
+            <Switch
+              checked={advancedOpt}
+              onChange={() => setAdvancedOpt(!advancedOpt)}
+              name='Show in calendar view'
+            />
+          }
+          label={'Show in calendar view'}
+        />
+        <Body2 mt={2} ml={6} fontSize={14} fontWeight={500} sx={{ color: '#808080' }}>
+          Turn off this option if you don’t want resources from this group to
+          be visible on the calendar. This can be useful in situations where you
+          don’t care about the specific resource that is assigned and only want
+          to enforce the capacity limits.
+        </Body2>
+      </Grid>
+      <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, pt: 2 }}>
+        <Button variant='outlined' onClick={() => navigate(-1)}>
+          Cancel
+        </Button>
+        <Button
+          sx={{ borderRadius: '10px !important', px: 4 }}
+          variant='contained'
+        >
+          Save
+        </Button>
+      </Box>
+    </Grid>
+  );
+};

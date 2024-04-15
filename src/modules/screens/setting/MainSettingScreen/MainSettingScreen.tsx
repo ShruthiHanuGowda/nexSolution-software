@@ -1,16 +1,11 @@
 import { Box } from '@flyksoft/design';
+import { SettingManagement } from './partials/SettingManagement/SettingManagement';
+import { Outlet } from 'react-router-dom';
 
 const MainSettingScreen = () => {
   return (
-    <Box
-      sx={{
-        display: 'flex',
-        p: 3,
-        pl: 5,
-        gap: 5,
-      }}
-    >
-      MainSettingScreen
+    <Box>
+      <SettingManagement outlet={<Outlet />} />
     </Box>
   );
 };

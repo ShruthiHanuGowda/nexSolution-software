@@ -1,25 +1,237 @@
+import { useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { useGetEmployeeServices } from 'apis/Employee/EmployeeApis';
+import { useUpdateEmployeesService } from 'apis/Service/serviceApis';
+
 import {
-  BodyMassageServices,
-  EyebrowsEyelashesServices,
-  FootCareTreatmentServices,
-  GelNailServices,
-  HairTreatmentServices,
-  NailsServices,
-  NailTreatmentServices,
-  WaxingThreadingServices,
-} from './partials';
+  Body1,
+  Body2,
+  Box,
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 export const EmployeeServices = () => {
+  const { id } = useParams();
+  const { data: employeeServices } = useGetEmployeeServices(id);
+  const updateEmployeeServiceMutation = useUpdateEmployeesService(BRANCH_ID);
+
+  const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
+  const toggleAdditionalOptionsVisibility = (serviceId) => {
+    setVisibleAdditionalOptions((prevState) => {
+      if (prevState.includes(serviceId)) {
+        // If the ID is already in the array, remove it
+        return prevState.filter((id) => id !== serviceId);
+      } else {
+        // If the ID is not in the array, add it
+        return [...prevState, serviceId];
+      }
+    });
+  };
+
   return (
     <>
-      <NailsServices />
-      <WaxingThreadingServices />
-      <HairTreatmentServices />
-      <BodyMassageServices />
-      <NailTreatmentServices />
-      <GelNailServices />
-      <FootCareTreatmentServices />
-      <EyebrowsEyelashesServices />
+      {employeeServices?.results?.map((cat) => (
+        <>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 2 }}>
+            <Body1 sx={{ fontWeight: 600 }}>{cat?.categoryName}</Body1>
+            {/* <ButtonBase>
+              <Body1
+                sx={{
+                  color: (theme) => theme.palette.primary.main,
+                  fontWeight: 600,
+                }}
+              >
+                Enable All
+              </Body1>
+            </ButtonBase> */}
+          </Box>
+          {cat?.services?.map((item, index) => (
+            <Grid
+              container
+              direction='column'
+              p={2}
+              sx={{
+                backgroundColor: (theme: any) => theme.palette.background.paper,
+                border: (theme) => `2px solid ${theme.palette.grey[300]}`,
+                borderRadius: (theme: any) => theme.spacing(2.5),
+              }}
+              mb={2}
+              key={item?.service?.id}
+            >
+              <Grid item mb={4}>
+                <FormControlLabel
+                  sx={{
+                    '& .MuiTypography-root': {
+                      fontSize: '16px',
+                      fontWeight: 600,
+                    },
+                  }}
+                  control={
+                    <Switch
+                      checked={item?.isActive}
+                      onChange={() => {
+                        updateEmployeeServiceMutation({
+                          employeeId: id,
+                          updatedService: {
+                            items: [
+                              {
+                                isActive: !item?.isActive,
+                                service: item?.service?.id,
+                                duration: item?.duration,
+                                price: item?.price,
+                                enableOnlineBooking: item?.enableOnlineBooking,
+                              },
+                            ],
+                          },
+                        });
+                      }}
+                      name='employeeStatus'
+                    />
+                  }
+                  label={item?.service?.name}
+                />
+              </Grid>
+              <Grid
+                container
+                justifyContent='space-between'
+                direction='row'
+                mb={4}
+              >
+                <Grid item ml={6}>
+                  <Body2 fontSize={16} fontWeight={500}>
+                    Duration
+                  </Body2>
+                </Grid>
+                <Grid item>
+                  <Body2
+                    pl={4}
+                    fontSize={16}
+                    fontWeight={500}
+                    sx={{
+                      borderBottom: (theme) =>
+                        `2px solid ${theme.palette.grey[300]}`,
+                    }}
+                  >
+                    {item?.duration}
+                  </Body2>
+                </Grid>
+              </Grid>
+              <Grid container justifyContent='space-between' mb={4}>
+                <Grid item ml={6}>
+                  <Body2 fontSize={16} fontWeight={500}>
+                    Price
+                  </Body2>
+                </Grid>
+                <Grid item>
+                  <Body2
+                    pl={4}
+                    fontWeight={500}
+                    fontSize={16}
+                    sx={{
+                      borderBottom: (theme) =>
+                        `2px solid ${theme.palette.grey[300]}`,
+                    }}
+                  >
+                    AED {item.price}
+                  </Body2>
+                </Grid>
+              </Grid>
+              {!visibleAdditionalOptions?.includes(item?.service?.id) ? (
+                <Grid item ml={6}>
+                  <Body2
+                    fontWeight={500}
+                    sx={{
+                      color: (theme) => theme.palette.primary.main,
+                      cursor: 'pointer',
+                    }}
+                    fontSize={16}
+                    onClick={() => {
+                      toggleAdditionalOptionsVisibility(item?.service.id);
+                    }}
+                  >
+                    Additional Option
+                  </Body2>
+                </Grid>
+              ) : null}
+              {visibleAdditionalOptions?.includes(item?.service?.id) ? (
+                <Grid id='additional' container direction='row'>
+                  <Grid
+                    item
+                    lg={12}
+                    sx={{
+                      display: 'flex',
+                      flexDirection: 'row',
+                      justifyContent: 'space-between',
+                    }}
+                    mt={2}
+                    ml={6}
+                  >
+                    <Body2 fontSize={15} fontWeight={500}>
+                      Enable in online booking
+                    </Body2>
+                    <FormControlLabel
+                      sx={{
+                        '& .MuiTypography-root': {
+                          fontSize: '16px',
+                          fontWeight: 600,
+                        },
+                      }}
+                      control={
+                        <Switch
+                          checked={item?.enableOnlineBooking}
+                          onChange={() => {
+                            updateEmployeeServiceMutation({
+                              employeeId: id,
+                              updatedService: {
+                                items: [
+                                  {
+                                    isActive: item?.isActive,
+                                    service: item?.service?.id,
+                                    duration: item?.duration,
+                                    price: item?.price,
+                                    enableOnlineBooking:
+                                      !item?.enableOnlineBooking,
+                                  },
+                                ],
+                              },
+                            });
+                          }}
+                          name='enableOnlineBooking'
+                        />
+                      }
+                    />
+                  </Grid>
+                  <Grid
+                    item
+                    lg={12}
+                    sx={{
+                      display: 'flex',
+                      flexDirection: 'row',
+                      justifyContent: 'space-between',
+                    }}
+                    mt={3}
+                    ml={6}
+                  >
+                    <Body2 fontSize={15} fontWeigh={500}>
+                      Online booking
+                    </Body2>
+                    <Body2
+                      fontWeigh={600}
+                      fontSize={14}
+                      sx={{ color: '#5546A0', cursor: 'pointer' }}
+                    >
+                      Direct link
+                    </Body2>
+                  </Grid>
+                </Grid>
+              ) : null}
+            </Grid>
+          ))}
+        </>
+      ))}
     </>
   );
 };

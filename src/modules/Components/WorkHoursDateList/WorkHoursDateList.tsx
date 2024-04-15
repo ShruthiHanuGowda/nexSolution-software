@@ -1,0 +1,72 @@
+import { FunctionComponent } from 'react';
+import { Body2, Box, ButtonBase, H6, Modal, Subtitle3 } from '@flyksoft/design';
+import { EditSvg } from '@flyksoft/icons/svg';
+import moment from 'moment';
+
+interface WorkHoursDateListPropsType {
+  date: string;
+  time: string;
+  clock: string;
+  data: any;
+  times: any;
+  handleOpen: () => void;
+  isOverridden: boolean;
+  handleOpenOverriddenModal: () => void;
+}
+
+export const WorkHoursDateList: FunctionComponent<WorkHoursDateListPropsType> = (
+  props
+) => {
+  const parsedDate = moment(props.date);
+
+  return (
+    <>
+      <Box sx={{ display: 'flex', gap: 3, pb: 2, alignItems: 'center' }}>
+        <Box sx={{ display: 'grid', gap: 0.5, width: '50px' }}>
+          <H6 sx={{ fontWeight: 700 }}>{parsedDate.format('ddd')}</H6>
+          <Subtitle3 fontWeight={500} fontSize={12}>
+            {parsedDate.format('MM/DD')}
+          </Subtitle3>
+        </Box>
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            flex: 1,
+            backgroundColor: (theme) => theme.palette.grey[100],
+            borderRadius: (theme) => theme.spacing(1.5),
+            p: 3,
+          }}
+        >
+          {props?.times?.map((time) => {
+            return (
+              <Body2 sx={{ fontWeight: 600 }}>
+                {' '}
+                {moment(time.startAt, 'HH:mm:ss').format('h:mm A')} -
+                {moment(time.endAt, 'HH:mm:ss').format('h:mm A')}
+              </Body2>
+            )
+          })}
+          {props?.times?.length === 0 && (
+            <Body2 sx={{
+              fontWeight: 600, fontSize: 14, color: props.isOverridden ? '#101010' : '#808080'
+            }} >Not Schedule</Body2>
+          )}
+          <Box sx={{ display: 'flex', flexDirection: 'row', alignitems: 'center' }}>
+            {props.isOverridden && <Body2 mr={1} onClick={() => props.handleOpenOverriddenModal()} sx={{
+              color: '#5546A0',
+              borderBottom: '1px solid #5546A0',
+              cursor: 'pointer'
+            }}>
+              Overridden
+            </Body2>}
+            <ButtonBase onClick={() => props.handleOpen()}>
+              <EditSvg />
+            </ButtonBase>
+          </Box>
+
+        </Box>
+      </Box >
+    </>
+  );
+};

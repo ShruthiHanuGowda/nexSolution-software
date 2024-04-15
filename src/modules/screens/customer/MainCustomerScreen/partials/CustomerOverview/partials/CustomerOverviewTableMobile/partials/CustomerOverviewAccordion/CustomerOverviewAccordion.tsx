@@ -87,7 +87,9 @@ export const CustomerOverviewAccordion: FunctionComponent<
                       <MenuItem
                         sx={{ gap: 1, py: 1 }}
                         onClick={() => {
-                          navigate(ROUTES.EDIT_CUSTOMER.main.href + '/ids');
+                          navigate(
+                            `${ROUTES.EDIT_CUSTOMER.main.href}/${props?.id}`
+                          );
                         }}
                       >
                         <EditFillSvg />
@@ -95,7 +97,12 @@ export const CustomerOverviewAccordion: FunctionComponent<
                       </MenuItem>
                       <MenuItem
                         sx={{ gap: 1, py: 1 }}
-                        onClick={popupState.close}
+                        onClick={() => {
+                          props?.setSelectDeleteCustomer({
+                            id: props?.id,
+                            name: props?.accordionSummary,
+                          });
+                        }}
                       >
                         <DeleteSvg />
                         <Subtitle3>Delete</Subtitle3>

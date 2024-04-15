@@ -1,0 +1,87 @@
+
+
+import { useNavigate } from 'react-router-dom';
+import {
+  ButtonBase,
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+} from '@flyksoft/design';
+import { DeleteSvg } from '@flyksoft/icons/svg';
+import { TextField } from '@mui/material';
+
+const SERVICES = [
+  {
+    service: "Haircut"
+  }
+]
+
+export const ServiceTable = (props) => {
+  const navigate = useNavigate();
+  return (
+    <TableContainer component={Paper}>
+      <Table aria-label='simple table'>
+        <TableHead
+          sx={{
+            '& th': {
+              fontSize: '14px',
+              fontWeight: 600,
+              color: (theme) => theme.palette.text.primary,
+            },
+          }}
+        >
+          <TableRow>
+            <TableCell>Services</TableCell>
+            <TableCell>Discounts</TableCell>
+            <TableCell>Visits</TableCell>
+            <TableCell>&nbsp;</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody
+          sx={{
+            backgroundColor: (theme) => theme.palette.grey[100],
+            '& tr': {
+              '& td': {
+                fontSize: '13px',
+              },
+            },
+            '& th': {
+              fontSize: '16px',
+              fontWeight: '500',
+              color: (theme) => theme.palette.common.black,
+            },
+            borderRadius: '0',
+            '& tr:nth-of-type(odd)': {
+              backgroundColor: (theme) => theme.palette.common.white,
+            },
+          }}
+        >
+          {SERVICES.map((row, index) => (
+            <TableRow
+              sx={{
+                cursor: 'pointer',
+                '& td': {
+                  fontWeight: '600',
+                },
+              }}
+              key={index}
+            >
+              <TableCell scope='row'>{row.service}</TableCell>
+              <TableCell> <TextField sx={{ '&.MuiTextField-root': { width: '6rem' }, '& input': { padding: '0rem !important', paddingTop: '.5rem !important' } }} /> </TableCell>
+              <TableCell> <TextField sx={{ '&.MuiTextField-root': { width: '6rem' }, '& input': { padding: '0rem !important', paddingTop: '.5rem !important' } }} /> </TableCell>
+              <TableCell onClick={(event) => event.stopPropagation()}>
+                <ButtonBase>
+                  <DeleteSvg />
+                </ButtonBase>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
+  );
+};

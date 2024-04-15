@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import { atom, useSetAtom } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import {
@@ -18,34 +19,11 @@ import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
 import { ROUTES } from '@flyksoft/routes/router';
-const rows = [
-  {
-    id: '0',
-    idNumber: '1',
-    name: 'Martin Peter ',
-    phoneNumber: '+97470799177',
-    Email: 'martin12345@gmail.com',
-    Membership: 'Golden',
-  },
-  {
-    id: '1',
-    idNumber: '2',
-    name: 'Martin Peter ',
-    phoneNumber: '+97470799177',
-    Email: 'martin12345@gmail.com',
-    Membership: 'Golden',
-  },
-  {
-    id: '1',
-    idNumber: '3',
-    name: 'Martin Peter ',
-    phoneNumber: '+97470799177',
-    Email: 'martin12345@gmail.com',
-    Membership: 'Golden',
-  },
-];
-export const CustomerOverviewTable = () => {
+
+export const selectDeleteCustomerAtom = atom<boolean>(false);
+export const CustomerOverviewTable = ({ customers }) => {
   const navigate = useNavigate();
+  const setDeleteCustomer = useSetAtom(selectDeleteCustomerAtom);
 
   return (
     <TableContainer component={Paper}>
@@ -54,7 +32,7 @@ export const CustomerOverviewTable = () => {
           sx={{
             '& th': {
               backgroundColor: (theme) => theme.palette.grey[100],
-              fontSize: '14px',
+              fontSize: '16px',
               fontWeight: 600,
               color: (theme) => theme.palette.text.primary,
             },
@@ -65,7 +43,6 @@ export const CustomerOverviewTable = () => {
             <TableCell>Name</TableCell>
             <TableCell>Phone Number</TableCell>
             <TableCell>Email</TableCell>
-            <TableCell>membership</TableCell>
             <TableCell></TableCell>
           </TableRow>
         </TableHead>
@@ -74,7 +51,8 @@ export const CustomerOverviewTable = () => {
             backgroundColor: (theme) => theme.palette.grey[100],
             '& tr': {
               '& td': {
-                fontSize: '13px',
+                fontSize: '14px',
+                fontWeight: '400',
               },
             },
             '& th': {
@@ -88,17 +66,19 @@ export const CustomerOverviewTable = () => {
             },
           }}
         >
-          {rows.map((row) => (
+          {customers?.map((row, i) => (
             <TableRow
-              onClick={() => navigate(ROUTES.CUSTOMER_DETAILS.main.href)}
+              onClick={() =>
+                navigate(`${ROUTES.CUSTOMER_DETAILS.main.href}/${row.id}`)
+              }
               sx={{ cursor: 'pointer' }}
               key={row.id}
             >
-              <TableCell scope='row'>{row.idNumber}</TableCell>
+              <TableCell scope='row'>{i}</TableCell>
               <TableCell>{row.name}</TableCell>
-              <TableCell>{row.phoneNumber}</TableCell>
-              <TableCell>{row.Email}</TableCell>
-              <TableCell>{row.Membership}</TableCell>
+              <TableCell>{row.phone}</TableCell>
+              <TableCell>{row.email}</TableCell>
+              {/* <TableCell>{row.Membership}</TableCell> */}
               <TableCell onClick={(event) => event.stopPropagation()}>
                 <PopupState variant='popover' popupId='demo-popup-menu'>
                   {(popupState) => (
@@ -130,7 +110,9 @@ export const CustomerOverviewTable = () => {
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
                           onClick={() => {
-                            navigate(ROUTES.EDIT_CUSTOMER.main.href + '/ids');
+                            navigate(
+                              `${ROUTES.EDIT_CUSTOMER.main.href}/${row.id}`
+                            );
                           }}
                         >
                           <EditFillSvg />
@@ -138,7 +120,10 @@ export const CustomerOverviewTable = () => {
                         </MenuItem>
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
-                          onClick={popupState.close}
+                          onClick={() => {
+                            popupState.close;
+                            setDeleteCustomer(row);
+                          }}
                         >
                           <DeleteSvg />
                           <Body2>Delete</Body2>

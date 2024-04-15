@@ -1,25 +1,34 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { useRecoilState } from 'recoil';
+import { Link, useLocation } from 'react-router-dom';
+import { styled } from '@mui/material';
+import { useAtom } from 'jotai';
 
 import { Body2, Box, Subtitle2 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes';
 import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
-import { HeaderLanguage, HeaderNotification, HeaderSearch } from './partials';
+import { HeaderLanguage, HeaderNotification, HeaderSearch, HeaderAvatar } from './partials';
 
 export const TopHeader = () => {
-  const [headerTitle, setHeaderTitle] = useRecoilState(headerTitleAtom);
+  const [headerTitle, setHeaderTitle] = useAtom(headerTitleAtom);
   const location = useLocation();
-  const HEADER_TITLE = Object.values(ROUTES).find(
-    (route) => route.main.href === location.pathname
-  )?.main.title;
+  const pathWithoutId = location.pathname.replace(
+    /\/[0-9a-fA-F]{24}(\/|$)/g,
+    '$1'
+  );
+
+  const CurrentItem = Object.values(ROUTES).find(
+    (route) => route.main.href.replace('/:id', '') === pathWithoutId
+  );
 
   useEffect(() => {
-    HEADER_TITLE &&
+    CurrentItem &&
       setHeaderTitle({
-        title: HEADER_TITLE!,
-        subTitle: '',
+        title: CurrentItem?.main.title!,
+        titlePath: CurrentItem?.main.titlePath
+          ? `/en/${CurrentItem?.main.titlePath}`
+          : CurrentItem?.main.href,
+        subTitle: CurrentItem?.main.subTitle,
         describe: '',
       });
   }, [location]);
@@ -53,9 +62,11 @@ export const TopHeader = () => {
               gap: 1,
             }}
           >
-            <Subtitle2 sx={{ fontWeight: '700', pl: 7 }}>
-              {headerTitle.title}
-            </Subtitle2>
+            <StyledLink to={headerTitle.titlePath}>
+              <Subtitle2 sx={{ fontWeight: '700', pl: 7 }}>
+                {headerTitle.title}
+              </Subtitle2>
+            </StyledLink>
             {headerTitle.subTitle && (
               <Body2 sx={{ fontWeight: '500' }}>{headerTitle.subTitle}</Body2>
             )}
@@ -77,10 +88,13 @@ export const TopHeader = () => {
           <HeaderSearch />
 
           <HeaderLanguage />
-
           <HeaderNotification />
+          <HeaderAvatar />
         </Box>
       </Box>
     </>
   );
 };
+const StyledLink = styled(Link)({
+  color: 'black',
+});

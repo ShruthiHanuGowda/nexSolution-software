@@ -13,7 +13,9 @@ export const EmployeeListItem: FunctionComponent<EmployeeListItemProps> = (
 
   return (
     <ButtonBase
-      onClick={() => navigate(ROUTES.EMPLOYEES_INFO.main.href + '/mhgjh')}
+      onClick={() =>
+        navigate(ROUTES.EMPLOYEES_INFO.main.href + '/' + props.employeeId)
+      }
       sx={{
         display: 'flex',
         gap: 2,
@@ -21,7 +23,7 @@ export const EmployeeListItem: FunctionComponent<EmployeeListItemProps> = (
         justifyContent: 'start',
       }}
     >
-      <Avatar sx={{ width: 50, height: 50 }} src={props?.src} />
+      <Avatar sx={{ width: 50, height: 50 }} src={props?.image} />
       <Body1 sx={{ fontWeight: '600', fontSize: { lg: 16, xs: 14 } }}>
         {props.name}
       </Body1>

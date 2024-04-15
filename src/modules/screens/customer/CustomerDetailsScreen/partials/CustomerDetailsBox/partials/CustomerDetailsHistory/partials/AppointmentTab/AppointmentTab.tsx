@@ -1,3 +1,6 @@
+import { useParams } from 'react-router-dom';
+import { useGetFilteredHistoryAppointment } from 'apis/Customer/customerApi';
+
 import {
   Paper,
   Table,
@@ -7,53 +10,18 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-const rows = [
-  {
-    id: '0',
-    idNumber: '1',
-    CheckoutDate: '16-11-2023',
-    Status: 'Close',
-    Employee: 'Jenny Cooper',
-    Service: 'Manicure',
-    InvoiceNo: '10-25',
-    Price: '250.00 AED',
-    TotalAmount: '250.00 AED',
-  },
-  {
-    id: '1',
-    idNumber: '2',
-    CheckoutDate: '16-11-2023',
-    Status: 'Close',
-    Employee: 'Jenny Cooper',
-    Service: 'Manicure',
-    InvoiceNo: '10-25',
-    Price: '250.00 AED',
-    TotalAmount: '250.00 AED',
-  },
-  {
-    id: '2',
-    idNumber: '3',
-    CheckoutDate: '16-11-2023',
-    Status: 'Close',
-    Employee: 'Jenny Cooper',
-    Service: 'Manicure',
-    InvoiceNo: '10-25',
-    Price: '250.00 AED',
-    TotalAmount: '250.00 AED',
-  },
-  {
-    id: '3',
-    idNumber: '4',
-    CheckoutDate: '16-11-2023',
-    Status: 'Close',
-    Employee: 'Jenny Cooper',
-    Service: 'Manicure',
-    InvoiceNo: '10-25',
-    Price: '250.00 AED',
-    TotalAmount: '250.00 AED',
-  },
-];
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+
 export const AppointmentTab = () => {
+  const { id } = useParams();
+  const { data: customerAppointments, isLoading } =
+    useGetFilteredHistoryAppointment(BRANCH_ID, id);
+
+  if (isLoading) {
+    return <Loading />;
+  }
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -97,7 +65,7 @@ export const AppointmentTab = () => {
             },
           }}
         >
-          {rows.map((row) => (
+          {customerAppointments?.results?.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.id}>
               <TableCell scope='row'>{row.idNumber}</TableCell>
               <TableCell>{row.CheckoutDate}</TableCell>

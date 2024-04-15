@@ -1,4 +1,4 @@
-import React, { FunctionComponent } from 'react';
+import React, { FunctionComponent, useRef } from 'react';
 import { Avatar, ButtonBase, Divider, Hidden, Modal } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
@@ -17,16 +17,39 @@ import { ArchiveSvg } from '@flyksoft/icons/svg/common/ArchiveSvg';
 
 import { EmployeeHeaderProps } from './EmployeeHeader.type';
 import { EmployeeArchiveModal, EmployeeChangePassModal } from './partials';
-
+import { useUpdateEmployeeProfileImageMutation } from 'apis/Employee/EmployeeApi';
+import { useParams } from 'react-router';
 export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   props
 ) => {
-  const [open, setOpen] = React.useState(false);
-  const handleOpenArchiveModal = () => setOpen(true);
-  const handleCloseArchiveModal = () => setOpen(false);
+  const [changePasswordOpen, setChangePasswordOpen] = React.useState(false);
+  const [archiveEmployeeOpen, setArchiveEmployeeOpen] = React.useState(false);
+  const handleOpenArchiveModal = () => setArchiveEmployeeOpen(true);
+  const handleCloseArchiveModal = () => setArchiveEmployeeOpen(false);
 
-  const handleOpenChangePassModal = () => setOpen(true);
-  const handleCloseChangePassModal = () => setOpen(false);
+  const handleOpenChangePassModal = () => setChangePasswordOpen(true);
+  const handleCloseChangePassModal = () => setChangePasswordOpen(false);
+  const [imageFile, setImageFile] = React.useState(null);
+  const inputRef = useRef(null);
+  const { id } = useParams();
+  const [updateEmployeeProfileImageMutation] =
+    useUpdateEmployeeProfileImageMutation();
+
+  const updateEmployeeProfileImage = async (file) => {
+    const formData = new FormData();
+    formData.append('image', file);
+    const imageUpdateResult = await updateEmployeeProfileImageMutation({
+      id: id,
+      image: file,
+    });
+  };
+  const imageFileOnChangeHandler = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setImageFile(file);
+    }
+    updateEmployeeProfileImage(file);
+  };
   return (
     <Box sx={{ width: '100%', pr: { lg: 7, xs: 2 }, pl: { lg: 9, xs: 2 } }}>
       <Box
@@ -48,7 +71,7 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
         >
           <Box sx={{ position: 'relative' }}>
             <Avatar
-              src={props.src}
+              src={props.image}
               sx={{ width: { lg: 128, xs: 50 }, height: { lg: 128, xs: 50 } }}
             />
             <ButtonBase
@@ -62,9 +85,17 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
                 bottom: 4,
                 right: -4,
               }}
+              onClick={() => inputRef.current.click()}
             >
               <EditSvg />
             </ButtonBase>
+            <input
+              type='file'
+              ref={inputRef}
+              style={{ display: 'none' }}
+              accept='image/*'
+              onChange={(e) => imageFileOnChangeHandler(e)}
+            />
           </Box>
 
           <Hidden lgDown>
@@ -126,11 +157,14 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
             )}
           </PopupState>
 
-          <Modal open={open} onClose={handleCloseArchiveModal}>
-            <EmployeeArchiveModal />
+          <Modal open={archiveEmployeeOpen} onClose={handleCloseArchiveModal}>
+            <EmployeeArchiveModal
+              employeeId={props.employeeId}
+              onclose={handleCloseArchiveModal}
+            />
           </Modal>
 
-          <Modal open={open} onClose={handleCloseChangePassModal}>
+          <Modal open={changePasswordOpen} onClose={handleCloseChangePassModal}>
             <EmployeeChangePassModal />
           </Modal>
         </ButtonBase>

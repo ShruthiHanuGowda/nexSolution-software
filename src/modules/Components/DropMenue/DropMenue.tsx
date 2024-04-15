@@ -1,0 +1,61 @@
+import { ButtonBase } from '@mui/material';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { Subtitle3 } from '@flyksoft/design';
+import { MoreDotsSvg } from '@flyksoft/icons/svg';
+import { ReactNode } from 'react';
+
+interface ItemOptionType {
+  lable: string;
+  onClick: () => void;
+  icon: ReactNode;
+}
+
+interface DropMenueType {
+  items: ItemOptionType[];
+}
+
+export const DropMenue: React.FC<DropMenueType> = (props) => {
+  return (
+    <ButtonBase onClick={(event) => event.stopPropagation()}>
+      <PopupState variant='popover' popupId='demo-popup-menu'>
+        {(popupState) => (
+          <>
+            <ButtonBase
+              {...bindTrigger(popupState)}
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 0.5,
+              }}
+            >
+              <MoreDotsSvg color='primary' />
+            </ButtonBase>
+            <Menu
+              slotProps={{
+                paper: {
+                  sx: {
+                    border: (theme) => `1px solid ${theme.palette.grey[400]}`,
+                    boxShadow: (theme) => theme.shadows[14],
+                    borderRadius: (theme) => theme.spacing(1.2),
+                  },
+                },
+              }}
+              {...bindMenu(popupState)}
+            >
+              {
+                props.items?.map((item) =>
+                  <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => item.onClick()}>
+                    {item.icon}
+                    <Subtitle3>{item.lable}</Subtitle3>
+                  </MenuItem>
+                )
+              }
+            </Menu>
+          </>
+        )}
+      </PopupState>
+    </ButtonBase>
+  );
+};

@@ -1,6 +1,16 @@
+import { useState, useEffect } from 'react';
 import { Body1, Body2, Box, FormControlLabel, Switch } from '@flyksoft/design';
 
-export const Salary = () => {
+export const Salary = (props: any) => {
+  const [dispatchCompleted, setDispatchCompleted] = useState(false);
+  useEffect(() => {
+    if (dispatchCompleted) {
+      props.submit();
+    }
+    return () => {
+      setDispatchCompleted(false);
+    };
+  }, [dispatchCompleted]);
   return (
     <Box
       sx={{
@@ -21,7 +31,20 @@ export const Salary = () => {
             fontWeight: 500,
           },
         }}
-        control={<Switch sx={{ mr: 3 }} size='medium' />}
+        control={
+          <Switch
+            checked={props.salaryState}
+            onChange={() => {
+              props.dispatch({
+                type: 'UPDATE_ENABLE_SALARY',
+                payload: !props.salaryState,
+              });
+              setDispatchCompleted(true);
+            }}
+            sx={{ mr: 3 }}
+            size='medium'
+          />
+        }
         label={
           <>
             <Body1 sx={{ mb: 1, fontWeight: 600 }}>Salary</Body1>

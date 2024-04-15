@@ -1,16 +1,108 @@
-import {
-  Body1,
-  Box,
-  Button,
-  ButtonBase,
-  MenuItem,
-  Select,
-  Subtitle1,
-} from '@flyksoft/design';
+import React, { useState } from 'react';
+import { Body1, Box, Button, ButtonBase, Subtitle1 } from '@flyksoft/design';
 import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
-import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import { Shift } from './partials/shift/shift';
+import { Switch, FormControlLabel } from '@flyksoft/design/components';
+import { useCreateWorkingHoursMutation } from 'apis/Employee/';
+import { useParams } from 'react-router';
+import { useGetWorkingHoursForDateQuery } from 'apis/Employee';
+import { useEffect } from 'react';
 
-export const RepeatingShiftsModal = () => {
+type ShiftItem = {
+  id: string;
+  startAt: string;
+  endAt: string;
+};
+type RepeatingShiftsModalProps = {
+  thisDayOnly: boolean;
+  date: string;
+  onClose: () => void;
+};
+
+type CreateWorkingHour = {
+  employee: string;
+  type: string;
+  times: ShiftItem[];
+  date: string;
+  isNotWorking?: boolean;
+};
+export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
+  props: any
+) => {
+  const [createWorkingHours] = useCreateWorkingHoursMutation();
+  const [shifts, setShifts] = useState<Array<ShiftItem>>([]);
+  const [notWorking, setNotWorking] = useState<boolean>(false);
+  const { id } = useParams();
+  const {
+    data: allShiftsForDate,
+    error,
+    isLoading,
+  } = useGetWorkingHoursForDateQuery({
+    employeeId: id,
+    date: props.date,
+  });
+  const generateRandomId = () => {
+    return Math.floor(Math.random() * 1000000); // Adjust the range as needed
+  };
+
+  useEffect(() => {
+    if (allShiftsForDate) {
+      setNotWorking(allShiftsForDate?.isNotWorking);
+      const shiftsWithId = allShiftsForDate?.times?.map((item) => ({
+        ...item,
+        id: generateRandomId(),
+      }));
+      setShifts(shiftsWithId);
+    }
+  }, [allShiftsForDate]);
+  const addShift = () => {
+    setShifts((prevState) => [
+      ...prevState,
+      { id: prevState[prevState?.length - 1]?.id + 1 || 1 },
+    ]);
+  };
+  const deleteShift = (id) => {
+    setShifts((prevState) => prevState.filter((item) => item.id !== id));
+  };
+  const submit = async () => {
+    let data: CreateWorkingHour = {
+      employee: id,
+      type: props.thisDayOnly ? 'dayOnly' : 'repeating',
+      times: shifts,
+      date: props.date,
+    };
+    if (props.thisDayOnly) {
+      data.isNotWorking = notWorking;
+    }
+    const result = await createWorkingHours({ createWoringHourBody: data });
+    if (result?.data?.status) {
+      props.onClose();
+    }
+  };
+  const handleStartTime = (value: string, id: string) => {
+    setShifts((prevState) =>
+      prevState?.map((shift) => {
+        if (shift.id === id) {
+          return {
+            ...shift,
+            startAt: value,
+          };
+        } else return shift;
+      })
+    );
+  };
+  const handleEndTime = (value: string, id: string) => {
+    setShifts((prevState) =>
+      prevState?.map((shift) => {
+        if (shift.id === id) {
+          return {
+            ...shift,
+            endAt: value,
+          };
+        } else return shift;
+      })
+    );
+  };
   return (
     <>
       <Box
@@ -46,82 +138,108 @@ export const RepeatingShiftsModal = () => {
               alignItems: 'center',
             }}
           >
-            <Subtitle1 sx={{ pb: 4 }}>Edit shifts for Fridays</Subtitle1>
+            <Subtitle1 sx={{ pb: 4 }}>
+              {!props.thisDayOnly
+                ? 'Edit shifts for Fridays'
+                : 'Edit shift for Wednesday, Nov 22, 2023'}
+            </Subtitle1>
             <Body1>
-              Changes apply to all Fridays starting on Nov 24, 2023. This will
-              not affect days with manual schedule overrides.
+              {!props.thisDayOnly
+                ? 'Changes apply to all Fridays starting on Nov 24, 2023. This will not affect days with manual schedule overrides.'
+                : 'Changes only affect shifts on this day.'}
             </Body1>
           </Box>
 
-          <Box sx={{ width: '100%' }}>
-            <Box
-              sx={{
-                display: 'flex',
-                alignItems: 'end',
-                gap: 3,
-                pb: 4,
-              }}
-            >
-              <Box sx={{ flex: 1 }}>
-                <Select label='Start Time'>
-                  {[
-                    { value: 'Start Time', lable: 'Start Time' },
-                    { value: 'Start Time', lable: 'Start Time' },
-                    { value: 'Start Time', lable: 'Start Time' },
-                    { value: 'Start Time', lable: 'Start Time' },
-                    { value: 'Start Time', lable: 'Start Time' },
-                  ].map((i) => (
-                    <MenuItem value={i.value}>{i.lable}</MenuItem>
-                  ))}
-                </Select>
-              </Box>
-              <Box sx={{ flex: 1 }}>
-                <Select label='End Time'>
-                  {[
-                    { value: 'End Time', lable: 'End Time' },
-                    { value: 'End Time', lable: 'End Time' },
-                    { value: 'End Time', lable: 'End Time' },
-                    { value: 'End Time', lable: 'End Time' },
-                    { value: 'End Time', lable: 'End Time' },
-                  ].map((i) => (
-                    <MenuItem value={i.value}>{i.lable}</MenuItem>
-                  ))}
-                </Select>
-              </Box>
-              <ButtonBase sx={{ mb: 1 }}>
-                <DeleteSvg />
-              </ButtonBase>
+          {props.thisDayOnly ? (
+            <Box mb={-6} mt={-6} sx={{ width: '100%' }}>
+              <FormControlLabel
+                sx={{
+                  '& .MuiTypography-root': {
+                    fontSize: '14px',
+                    fontWeight: 600,
+                  },
+                }}
+                control={
+                  <Switch
+                    size='medium'
+                    checked={notWorking}
+                    onChange={() => setNotWorking(!notWorking)}
+                  />
+                }
+                label='Not Working'
+              />
             </Box>
+          ) : null}
 
+          <Box sx={{ width: '100%' }}>
+            {shifts?.map((item) => (
+              <Shift
+                handleStartTimeChange={(value: string) =>
+                  handleStartTime(value, item.id)
+                }
+                handleEndTimeChange={(value: string) =>
+                  handleEndTime(value, item.id)
+                }
+                handleDelete={deleteShift}
+                id={item.id}
+                startAt={item?.startAt}
+                endAt={item?.endAt}
+              />
+            ))}
+            {!shifts?.length && (
+              <Body1
+                mb={3}
+                fontWeight={600}
+                fontSize={16}
+                sx={{ textAlign: 'center' }}
+              >
+                There are no shifts on this day
+              </Body1>
+            )}
             <ButtonBase sx={{ width: '100%' }}>
               <OutlineAddSvg />
-              <Body1 sx={{ color: (theme) => theme.palette.primary.main }}>
+              <Body1
+                onClick={() => addShift()}
+                sx={{ color: (theme) => theme.palette.primary.main }}
+              >
                 Add a shift
               </Body1>
             </ButtonBase>
-            <Box
-              sx={{ display: 'flex', gap: 1, pt: 3, justifyContent: 'center' }}
-            >
-              <OutlineWarningSvg />
-              <Body1 sx={{ color: (theme) => theme.palette.error.main }}>
-                Overlapping shifts are not allowed.
-              </Body1>
-            </Box>
+            {!props.thisDayOnly && (
+              <Box
+                sx={{
+                  display: 'flex',
+                  gap: 1,
+                  pt: 3,
+                  justifyContent: 'center',
+                }}
+              >
+                <OutlineWarningSvg />
+                <Body1 sx={{ color: (theme) => theme.palette.error.main }}>
+                  Overlapping shifts are not allowed.
+                </Body1>
+              </Box>
+            )}
           </Box>
 
           <Box
             sx={{
               display: 'flex',
               gap: 2,
-              pt: 2.5,
+              pt: 0,
             }}
           >
-            <Button sx={{ px: 5 }} variant='outlined'>
+            <Button
+              sx={{ px: 5 }}
+              variant='outlined'
+              onClick={() => props.onClose()}
+            >
               Cancel
             </Button>
             <Button
               sx={{ borderRadius: '10px !important', px: 6 }}
               variant='contained'
+              onClick={() => submit()}
             >
               Save
             </Button>

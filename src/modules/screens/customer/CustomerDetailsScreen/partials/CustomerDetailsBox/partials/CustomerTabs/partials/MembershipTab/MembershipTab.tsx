@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { useGetMemberships } from 'apis/Customer/customerApi';
+import { atom } from 'jotai';
 
 import {
   Badge,
@@ -7,161 +9,220 @@ import {
   Body2,
   Box,
   ButtonBase,
+  Paper,
   Subtitle3,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
 } from '@flyksoft/design/components';
-import { OutlineAddSvg } from '@flyksoft/icons/svg';
-import { ROUTES } from '@flyksoft/routes/router';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import CancelModal from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerTabs/partials/MembershipTab/CancelModal';
 
 import { AddMembershipDrawer } from './partials';
 
+export const cancelModalAtom = atom<boolean>(false);
 export const MembershipTab = () => {
   const [openAddmembershipDrawer, setOpenAddmembershipDrawer] =
     useState<boolean>(false);
+  const [currentMembership, setCurrentMemberships] = useState('');
+  const [cancelModal, setCancelModal] = useState(false);
+  const { id } = useParams();
+  const { data: memberships, isLoading } = useGetMemberships(id, BRANCH_ID);
+
+  if (isLoading) {
+    return <Loading />;
+  }
   return (
     <>
-      <Box
-        sx={{
-          mt: { lg: 3, xs: 2 },
-          backgroundColor: (theme) => theme.palette.background.paper,
-          py: 2,
-          px: { lg: 4, xs: 2 },
-          display: 'grid',
-          borderRadius: (theme) => theme.spacing(1.3),
-          boxShadow: (theme) => theme.shadows[15],
-        }}
-      >
+      {memberships?.results?.length === 0 ? (
         <Body1
           sx={{
             color: (theme) => theme.palette.text.primary,
-            fontWeight: 600,
-            pb: 1,
+            fontSize: '20px',
+            fontWeight: 500,
+            py: 3,
           }}
         >
-          Bronze Membership
+          This customer doesn’t have any active memberships.
         </Body1>
-        <Box
-          sx={{
-            display: 'flex',
-            pb: 4,
-            gap: 1,
-            alignItems: 'center',
-          }}
-        >
-          <Badge
-            sx={{
-              pl: 1,
-              mr: 0.5,
-              '& .MuiBadge-badge': {
-                width: '10px',
-                height: '10px',
-                borderRadius: '50%',
-              },
-            }}
-            color='success'
-            overlap='circular'
-            badgeContent=' '
-            variant='dot'
-          ></Badge>
-          <Subtitle3
-            sx={{
-              fontWeight: 500,
-              color: (theme) => theme.palette.text.secondary,
-              fontSize: { lg: 12, xs: 10 },
-            }}
-          >
-            Active
-          </Subtitle3>
-          <Subtitle3
-            sx={{
-              fontWeight: 500,
-              color: (theme) => theme.palette.text.secondary,
-            }}
-          >
-            |
-          </Subtitle3>
-          <Subtitle3
-            sx={{
-              fontWeight: 500,
-              color: (theme) => theme.palette.text.secondary,
-            }}
-          >
-            Next Billing on: May 10
-          </Subtitle3>
-        </Box>
-        <Body2 sx={{ fontWeight: 600, pb: 2 }}>Services remaining</Body2>
-        <Box
-          sx={{
-            border: (theme) => `1px solid ${theme.palette.grey[400]}`,
-          }}
-        >
+      ) : (
+        memberships?.results?.map((item) => (
           <Box
             sx={{
-              px: 4,
-              pt: 2,
-              pb: 1.5,
-              display: 'flex',
-              justifyContent: 'space-between',
-              backgroundColor: (theme) => theme.palette.grey[300],
-              borderBottom: (theme) => `1px solid ${theme.palette.grey[400]}`,
-              borderRadius: `0 0 10px 10px`,
+              mt: { lg: 3, xs: 2 },
+              backgroundColor: (theme) => theme.palette.background.paper,
+              py: 2,
+              px: { lg: 4, xs: 2 },
+              display: 'grid',
+              borderRadius: (theme) => theme.spacing(1.3),
+              boxShadow: (theme) => theme.shadows[15],
             }}
           >
-            <Subtitle3
+            <Body1
               sx={{
+                color: (theme) => theme.palette.text.primary,
                 fontWeight: 600,
-                color: (theme) => theme.palette.text.secondary,
+                pb: 1,
               }}
             >
-              CATEGORY SERVICE
-            </Subtitle3>
-            <Subtitle3
+              {item?.membership}
+            </Body1>
+            <Box
               sx={{
-                fontWeight: 600,
-                color: (theme) => theme.palette.text.secondary,
+                display: 'flex',
+                pb: 4,
+                gap: 1,
+                alignItems: 'center',
               }}
             >
-              # REMAINING
-            </Subtitle3>
-          </Box>
-          <Box sx={{ px: 4, py: 3, display: 'grid', gap: 3 }}>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Body1 sx={{ fontWeight: 600 }}>Skin Care </Body1>
-              <Body1 sx={{ fontWeight: 600 }}>3</Body1>
+              <Badge
+                sx={{
+                  pl: 1,
+                  mr: 0.5,
+                  '& .MuiBadge-badge': {
+                    width: '10px',
+                    height: '10px',
+                    borderRadius: '50%',
+                  },
+                }}
+                color={item?.status === 'active' ? 'success' : 'error'}
+                overlap='circular'
+                badgeContent=' '
+                variant='dot'
+              ></Badge>
+              <Subtitle3
+                sx={{
+                  fontWeight: 500,
+                  color: (theme) => theme.palette.text.secondary,
+                  fontSize: { lg: 12, xs: 10 },
+                }}
+              >
+                {item?.status}
+              </Subtitle3>
+              <Subtitle3
+                sx={{
+                  fontWeight: 500,
+                  color: (theme) => theme.palette.text.secondary,
+                }}
+              >
+                |
+              </Subtitle3>
+              <Subtitle3
+                sx={{
+                  fontWeight: 500,
+                  color: (theme) => theme.palette.text.secondary,
+                }}
+              >
+                Next Billing on: {item?.expiresOn}
+              </Subtitle3>
             </Box>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Body1 sx={{ fontWeight: 600 }}>Nails </Body1>
-              <Body1 sx={{ fontWeight: 600 }}>6</Body1>
-            </Box>
-          </Box>
-        </Box>
-        <Link to={ROUTES.CUSTOMER_DETAILS_ALL_MEMBERSHIP.main.href}>
-          <ButtonBase sx={{ justifyContent: 'start', pt: 3, pb: 2.5 }}>
-            <Body2
+            <Body2 sx={{ fontWeight: 600, pb: 2 }}>Services remaining</Body2>
+            <TableContainer
+              component={Paper}
               sx={{
-                color: (theme) => theme.palette.primary.main,
-                borderBottom: (theme) =>
-                  `1px solid ${theme.palette.primary.main}`,
-                fontWeight: 600,
+                border: (theme) => `1px solid ${theme.palette.grey[400]}`,
+                mt: 3,
               }}
             >
-              See All Membership Details
-            </Body2>
-          </ButtonBase>
-        </Link>
-      </Box>
+              <Table>
+                <TableHead
+                  sx={{
+                    backgroundColor: 'lightgray',
+                    height: '40px',
+                    borderRadius: 5,
+                    '.MuiTableCell-head ': {
+                      py: '8px',
+                    },
+                  }}
+                >
+                  <TableRow>
+                    <TableCell
+                      sx={{
+                        borderBottom: 'none',
+                        color: (theme) => theme.palette.text.secondary,
+                      }}
+                    >
+                      SERVICE GROUP
+                    </TableCell>
+                    {/* <TableCell
+                      sx={{
+                        borderBottom: 'none',
+                        color: (theme) => theme.palette.text.secondary,
+                      }}
+                    >
+                      PRICE
+                    </TableCell> */}
+                    <TableCell
+                      sx={{
+                        borderBottom: 'none',
+                        color: (theme) => theme.palette.text.secondary,
+                      }}
+                    >
+                      QUANTITY
+                    </TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {item?.items?.map((service, index) => (
+                    <TableRow key={index}>
+                      <TableCell style={{ borderBottom: 'none' }}>
+                        {service?.name?.map((name, i) => (
+                          <Body1 sx={{ pr: 1, fontWeight: 600 }} key={i}>
+                            {name}
+                          </Body1>
+                        ))}
+                      </TableCell>
+                      {/* <TableCell style={{ borderBottom: 'none' }}>
+                        {service?.price}
+                      </TableCell> */}
+                      <TableCell style={{ borderBottom: 'none' }}>
+                        {service?.quantity}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+            <ButtonBase
+              sx={{ justifyContent: 'start', pt: 3, pb: 2.5 }}
+              onClick={() => {
+                setCurrentMemberships(item?.id);
+                setOpenAddmembershipDrawer(true);
+              }}
+            >
+              <Body2
+                sx={{
+                  color: (theme) => theme.palette.primary.main,
+                  borderBottom: (theme) =>
+                    `1px solid ${theme.palette.primary.main}`,
+                  fontWeight: 600,
+                }}
+              >
+                See Membership Details
+              </Body2>
+            </ButtonBase>
+          </Box>
+        ))
+      )}
 
-      <ButtonBase
-        onClick={() => setOpenAddmembershipDrawer(true)}
-        sx={{ py: 4 }}
-      >
-        <OutlineAddSvg />
-        <Body1 sx={{ color: (theme) => theme.palette.primary.main }}>
-          Add Membership
-        </Body1>
-      </ButtonBase>
       <AddMembershipDrawer
         open={openAddmembershipDrawer}
         onClose={() => setOpenAddmembershipDrawer(false)}
+        membershipId={currentMembership}
+        onCancelClick={() => setCancelModal(true)}
+      />
+      <CancelModal
+        open={cancelModal}
+        onClose={() => setCancelModal(false)}
+        onSubmit={() => {
+          setCancelModal(false);
+        }}
+        currentMembership={currentMembership}
+        customerId={id}
       />
     </>
   );

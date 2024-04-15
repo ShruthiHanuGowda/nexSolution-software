@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useRecoilState } from 'recoil';
+import { useAtom } from 'jotai';
 
 import {
   Body1,
@@ -17,10 +17,11 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
 import { HeaderLanguage, HeaderNotification, HeaderSearch } from './partials';
+import { HeaderAvatar } from './partials/HeaderAvatar';
 
 export const TopHeaderMobile = () => {
   const [openMenu, setOpenMenu] = useState<boolean>(false);
-  const [headerTitle, setHeaderTitle] = useRecoilState(headerTitleAtom);
+  const [headerTitle, setHeaderTitle] = useAtom(headerTitleAtom);
   const location = useLocation();
   const HEADER_TITLE = Object.values(ROUTES).find(
     (route) => route.main.href === location.pathname
@@ -88,6 +89,7 @@ export const TopHeaderMobile = () => {
         <Box sx={{ display: 'flex', gap: 1 }}>
           <HeaderLanguage />
           <HeaderNotification />
+          <HeaderAvatar />
         </Box>
       </Box>
 

@@ -1,25 +1,72 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useDropzone } from 'react-dropzone';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import { useMediaQuery, useTheme } from '@mui/material';
+import { useParams } from 'react-router-dom';
+import {
+  Autocomplete,
+  styled,
+  TextField,
+  useMediaQuery,
+  useTheme,
+} from '@mui/material';
+import RadioGroup from '@mui/material/RadioGroup';
+import { DatePicker } from '@mui/x-date-pickers';
+import { useAddTimeLine } from 'apis/Customer/customerApi';
+import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
+import dayjs from 'dayjs';
+import { atom } from 'jotai';
 
 import {
+  Body2,
   Box,
   Button,
-  ButtonBase,
-  H6,
+  Grid,
   InputText,
-  MenuItem,
-  Select,
 } from '@flyksoft/design/components';
-import { AddSvg, DocumentUpload } from '@flyksoft/icons/svg';
-import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import { FormControlLabel } from '@flyksoft/design/components/importer';
+import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { AddSvg } from '@flyksoft/icons/svg';
+import {
+  initialTimeLine,
+  TimeLine,
+} from '@flyksoft/modules/screens/customer/types';
 
+export const timelineAtom = atom();
 export const TimeLineEntryForm = () => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const [files, setFiles] = useState([]);
+  const [timeLine, setTimeLine] = useState<TimeLine>(initialTimeLine);
+  const [employeeQuery, setEmployeeQuery] = useState('');
+  // const currentTimeline = useAtomValue(timelineAtom);
+  const { data: searchEmployee } = useGetEmployeesSearch(
+    employeeQuery,
+    BRANCH_ID
+  );
+  const { id } = useParams();
+  const addTimeLine = useAddTimeLine(BRANCH_ID, id);
+
+  // useEffect(() => {
+  //   if (currentTimeline?.id) {
+  //     setTimeLine({
+  //       ...timeLine,
+  //       note: currentTimeline?.note,
+  //       // date: currentTimeline?.date,
+  //       duration: 0,
+  //       category: currentTimeline?.category,
+  //       employee: currentTimeline?.employee,
+  //     });
+  //   }
+  // }, [currentTimeline]);
+
+  function handleAddressChange(event: React.ChangeEvent<HTMLInputElement>) {
+    // setType((event.target as HTMLInputElement).value);
+    setTimeLine({
+      ...timeLine,
+      category: (event.target as HTMLInputElement).value,
+    });
+  }
   const { getRootProps, getInputProps } = useDropzone({
     accept: {
       'image/*': [],
@@ -37,62 +84,71 @@ export const TimeLineEntryForm = () => {
     },
   });
 
-  const thumbs = files.map((file) => (
-    <Box
-      sx={{
-        display: 'inline-flex',
-        borderRadius: 2,
-        border: (theme) => `2px solid ${theme.palette.grey[400]}`,
-        marginBottom: 3,
-        marginRight: 2,
-        width: 160,
-        height: 94,
-        padding: 1,
-        boxSizing: 'border-box',
-        justifyContent: 'space-between',
-      }}
-      // @ts-ignore
-      key={file.name}
-    >
-      <Box
-        sx={{
-          display: 'flex',
-          minWidth: 0,
-          overflow: 'hidden',
-        }}
-      >
-        <Box
-          component='img'
-          // @ts-ignore
-          src={file.preview}
-          sx={{
-            display: 'block',
-            width: '104px',
-            height: '78px',
-            objectFit: 'cover',
-            borderRadius: (theme) => theme.spacing(0.5),
-          }}
-          // Revoke data uri after image is loaded
-          onLoad={() => {
-            // @ts-ignore
-            URL.revokeObjectURL(file.preview);
-          }}
-        />
-      </Box>
-      <ButtonBase
-        onClick={() => setFiles((prev) => prev.filter((f) => f !== file))}
-      >
-        <DeleteSvg />
-      </ButtonBase>
-    </Box>
-  ));
+  const employeesList =
+    searchEmployee?.results?.map((employee) => ({
+      label: employee.name,
+      id: employee.id,
+    })) || [];
 
-  useEffect(() => {
-    // Make sure to revoke the data uris to avoid memory leaks, will run on unmount
-    // @ts-ignore
-    return () => files.forEach((file) => URL.revokeObjectURL(file.preview));
-  }, []);
+  // const thumbs = files.map((file) => (
+  //   <Box
+  //     sx={{
+  //       display: 'inline-flex',
+  //       borderRadius: 2,
+  //       border: (theme) => `2px solid ${theme.palette.grey[400]}`,
+  //       marginBottom: 3,
+  //       marginRight: 2,
+  //       width: 160,
+  //       height: 94,
+  //       padding: 1,
+  //       boxSizing: 'border-box',
+  //       justifyContent: 'space-between',
+  //     }}
+  //     // @ts-ignore
+  //     key={file.name}
+  //   >
+  //     <Box
+  //       sx={{
+  //         display: 'flex',
+  //         minWidth: 0,
+  //         overflow: 'hidden',
+  //       }}
+  //     >
+  //       <Box
+  //         component='img'
+  //         // @ts-ignore
+  //         src={file.preview}
+  //         sx={{
+  //           display: 'block',
+  //           width: '104px',
+  //           height: '78px',
+  //           objectFit: 'cover',
+  //           borderRadius: (theme) => theme.spacing(0.5),
+  //         }}
+  //         // Revoke data uri after image is loaded
+  //         onLoad={() => {
+  //           // @ts-ignore
+  //           URL.revokeObjectURL(file.preview);
+  //         }}
+  //       />
+  //     </Box>
+  //     <ButtonBase
+  //       onClick={() => setFiles((prev) => prev.filter((f) => f !== file))}
+  //     >
+  //       <DeleteSvg />
+  //     </ButtonBase>
+  //   </Box>
+  // ));
 
+  // useEffect(() => {
+  //   // Make sure to revoke the data uris to avoid memory leaks, will run on unmount
+  //   // @ts-ignore
+  //   return () => files.forEach((file) => URL.revokeObjectURL(file.preview));
+  // }, []);
+
+  const handleAdd = () => {
+    addTimeLine(timeLine);
+  };
   return (
     <>
       <Box
@@ -107,43 +163,167 @@ export const TimeLineEntryForm = () => {
           boxShadow: (theme) => theme.shadows[15],
         }}
       >
-        <Select
-          IconComponent={ArrowDropDownIcon}
-          defaultValue={'November 14'}
-          sx={{
-            fontWeight: '600 !important',
-            border: '2px solid transparent',
-            '&:hover': {
-              border: '2px solid transparent',
-            },
-            height: '32px',
-            width: '140px !important',
-            '& .MuiInputBase-input': {
-              color: 'black !important',
-              pl: '0 !important',
-            },
-          }}
-        >
-          {[
-            {
-              value: 'November 14',
-              label: 'November 14',
-            },
-            {
-              value: 'November 14',
-              label: 'November 14',
-            },
-          ].map((option) => (
-            <MenuItem key={option.value} value={option.value}>
-              {option.label}
-            </MenuItem>
-          ))}
-        </Select>
+        <Body2 fontSize={16} fontWeight={600}>
+          Note
+        </Body2>
+        <Grid container>
+          <Grid item lg={3.5} mr={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              Date
+            </Body2>
+            <StyledDatePicker
+              value={timeLine?.date}
+              onChange={(date) => {
+                setTimeLine({
+                  ...timeLine,
+                  date: dayjs(date).format('YYYY-MM-DD'),
+                });
+              }}
+              renderInput={(params) => <TextField {...params} />}
+            />
+          </Grid>
+          {/* <Grid item lg={3.5} mr={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              Duration(minutes)
+            </Body2>
+            <InputText
+              size='small'
+              type='number'
+              placeholder='e.g. 30 min'
+              value={timeLine?.duration}
+              onChange={(e) => {
+                setTimeLine({
+                  ...timeLine,
+                  duration: Number(e.target.value),
+                });
+              }}
+            />
+          </Grid> */}
+          <Grid item lg={3.5} mr={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              Note by
+            </Body2>
+            <Autocomplete
+              disablePortal
+              value={employeeQuery}
+              value={
+                employeesList.find(
+                  (employee) => employee.id === timeLine?.employee
+                )?.label
+              }
+              id='combo-box-demo'
+              options={employeesList}
+              sx={{
+                pl: { lg: 5, xs: 4 },
+                alignContent: 'center',
+                '&.MuiAutocomplete-root': {
+                  paddingLeft: 0,
+                },
+                '& .MuiTypography-root': {
+                  fontSize: '14px',
+                  fontWeight: 600,
+                },
+              }}
+              onChange={(event, newValue) => {
+                if (newValue) {
+                  // Set the id of the selected employee to hadAppointmentWith state
+                  setTimeLine({
+                    ...timeLine,
+                    employee: newValue.id,
+                  });
+                }
+              }}
+              renderInput={(params) => (
+                <InputText
+                  {...params}
+                  value={employeeQuery}
+                  onChange={(e) => {
+                    setEmployeeQuery(e.target.value);
+                    // setHadAppointmentWith(e.target.value);
+                  }}
+                  placeholder='Note by ...'
+                  sx={{
+                    '& .MuiAutocomplete-endAdornment': {
+                      display: 'none',
+                    },
+                  }}
+                />
+              )}
+            />
+          </Grid>
+        </Grid>
+        <Grid container>
+          <RadioGroup
+            aria-labelledby='demo-controlled-radio-buttons-group'
+            name='controlled-radio-buttons-group'
+            value={timeLine?.category}
+            onChange={handleAddressChange}
+            sx={{
+              display: 'flex',
+              flexDirection: 'row',
+              width: '100%',
+              '.MuiFormControlLabel-root': {
+                marginRight: 2,
+                marginLeft: -0.5,
+              },
+            }}
+          >
+            <FormControlLabel
+              value={'allergy'}
+              control={<Radio />}
+              label='Allergy'
+              onChange={handleAddressChange}
+            />
 
+            <FormControlLabel
+              value={'formula'}
+              control={<Radio />}
+              label='Formula'
+              onChange={handleAddressChange}
+            />
+            <FormControlLabel
+              value={'general'}
+              control={<Radio />}
+              label='General'
+              onChange={handleAddressChange}
+            />
+            <FormControlLabel
+              value={'popup'}
+              control={<Radio />}
+              label='Pop-Up Notes'
+              onChange={handleAddressChange}
+            />
+          </RadioGroup>
+        </Grid>
         <InputText
-          placeholder='Write on entry or drag in a file....'
+          placeholder='Write on entry....'
           multiline
           rows={!isMatch ? 4 : 2}
+          value={timeLine?.note}
+          onChange={(e) =>
+            setTimeLine({
+              ...timeLine,
+              note: e.target.value,
+            })
+          }
         />
         <div>
           <Box
@@ -154,24 +334,20 @@ export const TimeLineEntryForm = () => {
               marginTop: 2,
             }}
           >
-            {thumbs}
+            {/* {thumbs} */}
           </Box>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-            <div {...getRootProps({ className: 'dropzone' })}>
-              <input multiple {...getInputProps()} />
-              <ButtonBase>
-                <DocumentUpload />
-                <H6
-                  sx={{
-                    fontSize: { lg: '16px', xs: '10px' },
-                    px: { lg: 1.2, xs: 0.5 },
-                  }}
-                >
-                  Upload File
-                </H6>
-              </ButtonBase>
-            </div>
-            <Button variant='contained' startIcon={<AddSvg />}>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'end',
+              alignItems: 'start',
+            }}
+          >
+            <Button
+              variant='contained'
+              startIcon={<AddSvg />}
+              onClick={handleAdd}
+            >
               Add
             </Button>
           </Box>
@@ -180,3 +356,12 @@ export const TimeLineEntryForm = () => {
     </>
   );
 };
+
+const StyledDatePicker = styled(DatePicker)({
+  '& .MuiInputBase-root input': {
+    padding: '8px',
+  },
+  '& .MuiButtonBase-root': {
+    padding: '4px',
+  },
+});

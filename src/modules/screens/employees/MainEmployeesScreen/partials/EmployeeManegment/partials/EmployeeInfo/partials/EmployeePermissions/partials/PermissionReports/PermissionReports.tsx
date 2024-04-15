@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from 'react';
 import {
   Body1,
   Body2,
@@ -8,7 +9,15 @@ import {
   Switch,
 } from '@flyksoft/design';
 
-export const PermissionReports = () => {
+type PermissionReportsType = {
+  accessCompanyReports: boolean;
+};
+
+export const PermissionReports = ({ perms }) => {
+  const [accessCompanyReports, setAccessCompanyReports] = useState(false);
+  useEffect(() => {
+    setAccessCompanyReports(perms?.accessCompanyReports);
+  }, []);
   return (
     <Box
       sx={{
@@ -31,7 +40,13 @@ export const PermissionReports = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={accessCompanyReports}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

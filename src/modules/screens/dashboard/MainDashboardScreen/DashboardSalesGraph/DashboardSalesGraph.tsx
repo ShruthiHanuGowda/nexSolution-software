@@ -125,7 +125,7 @@ export const DashboardSalesGraph = () => {
         <defs>
           <linearGradient id='myGradient' gradientTransform='rotate(90)'>
             <stop stop-color='#E85F8B' />
-            <stop offset='1' stop-color='#FB90B0' stop-opacity='0' />
+            <stop offset='1' stop-color='#FB90B0' stopOpacity='0' />
           </linearGradient>
         </defs>
       </LineChart>

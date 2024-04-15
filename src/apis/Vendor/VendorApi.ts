@@ -1,0 +1,288 @@
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useNavigate } from 'react-router-dom';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
+import { useAtomValue } from 'jotai';
+
+import { BASE_URL } from '@flyksoft/helpers/constants';
+
+const fetchVendors = async (accessToken: string, branchId: string) => {
+  const token = accessToken;
+
+  const response = await fetch(`${BASE_URL}/vendors`, {
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+    method: 'GET',
+  });
+
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+
+  return response.json();
+};
+
+export const useGetVendors = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    'vendors',
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchVendors(loginResponse?.accessToken, branchId);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const createVendor = async (branchId: string, vendor: any, token: string) => {
+  const response = await fetch(`${BASE_URL}/vendor`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      branchId: branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(vendor),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useCreateVendor = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  return useMutation(
+    (vendor: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return createVendor(branchId, vendor, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('vendors');
+        navigate('../add-product');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+      },
+    }
+  );
+};
+
+const fetchVendorDetails = async (
+  vendorId: string,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/vendor/${vendorId}/details`, {
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetVendorDetails = (vendorId: string, branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['vendorDetails', vendorId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchVendorDetails(vendorId, branchId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!vendorId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const updateVendor = async (
+  newVendor: any,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/vendor`, {
+    method: 'PUT',
+    headers: {
+      token: token,
+      branchId: branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(newVendor),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useUpdateVendor = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  return useMutation(
+    (newVendor) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateVendor(newVendor, branchId, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('vendors');
+        queryClient.invalidateQueries('vendorDetails');
+        navigate('../add-product');
+      },
+    }
+  );
+};
+
+const deleteVendor = async (branchId: string, id: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/vendor/${id}`, {
+    method: 'DELETE',
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useDeleteVendor = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (id: string) => {
+      if (!loginResponse?.accessToken || !id) {
+        throw new Error('Access token is not available');
+      }
+      return deleteVendor(branchId, id, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('vendors');
+      },
+    }
+  );
+};
+
+const fetchVendorProducts = async (
+  vendorId: string,
+  brandId: string,
+  categoryId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/vendor/${vendorId}/products?brand=${brandId}&category=${categoryId}`,
+    {
+      headers: {
+        token: token,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetVendorProducts = (
+  vendorId: string,
+  brandId: string,
+  categoryId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['vendorProducts', vendorId, categoryId, brandId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchVendorProducts(
+        vendorId,
+        brandId,
+        categoryId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled:
+        !!vendorId && !!brandId && !!categoryId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const fetchVendorCategories = async (vendorId: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/vendor/${vendorId}/categories`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetVendorCategories = (vendorId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['vendorCategories', vendorId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchVendorCategories(vendorId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!vendorId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const fetchVendorBrands = async (vendorId: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/vendor/${vendorId}/brands`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetVendorBrands = (vendorId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['vendorBrands', vendorId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchVendorBrands(vendorId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!vendorId && !!loginResponse?.accessToken,
+    }
+  );
+};

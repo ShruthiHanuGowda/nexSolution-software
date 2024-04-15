@@ -1,18 +1,9 @@
-import { Box } from '@flyksoft/design';
+import { Outlet } from 'react-router-dom';
+
+import { ServiceManagement } from './partials/ServiceManagement/ServiceManagement';
 
 const MainServicesScreen = () => {
-  return (
-    <Box
-      sx={{
-        display: 'flex',
-        p: 3,
-        pl: 5,
-        gap: 5,
-      }}
-    >
-      MainServicesScreen
-    </Box>
-  );
+  return <ServiceManagement outlet={<Outlet />} />;
 };
 
 export default MainServicesScreen;

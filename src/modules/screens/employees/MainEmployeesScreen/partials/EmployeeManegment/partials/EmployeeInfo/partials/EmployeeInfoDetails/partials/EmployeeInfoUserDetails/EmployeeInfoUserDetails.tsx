@@ -8,17 +8,17 @@ export const EmployeeInfoUserDetails: FunctionComponent<
   EmployeeInfoUserDetailsProps
 > = (props) => {
   return (
-    <ListItem sx={{ pl: 0 }}>
+    <ListItem>
       <ButtonBase
         sx={{
           display: 'felx',
           flexDirection: 'column',
           alignItems: 'start',
           textAlign: 'start',
-          gap: 1,
+          gap: 0,
         }}
       >
-        <Body1 sx={{ fontWeight: 600, fontSize: { xs: 13 } }}>
+        <Body1 sx={{ fontWeight: 600, fontSize: { xs: 16 } }}>
           {props.title}
         </Body1>
         <Body1

@@ -1,0 +1,111 @@
+import * as yup from 'yup';
+
+const passwordRules = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{5,}$/;
+// min 5 characters, 1 upper case letter, 1 lower case letter, 1 numeric digit.
+
+export const customerSchema = yup.object().shape({
+  firstName: yup.string().required(),
+  lastName: yup.string().required(),
+  birthday: yup.string(),
+  email: yup.string().email(),
+  phone: yup.string().required(),
+  gender: yup.string().required(),
+  country: yup.string().required(),
+  address: yup.string(),
+  reminderByEmail: yup.boolean().required(),
+  reminderBySms: yup.boolean().required(),
+  reminderByWhatsapp: yup.boolean().required(),
+  allowOnlineBooking: yup.boolean().required(),
+});
+
+export const advancedSchema = yup.object().shape({
+  username: yup
+    .string()
+    .min(3, 'Username must be at least 3 characters long')
+    .required('Required'),
+  jobType: yup
+    .string()
+    .oneOf(['designer', 'developer', 'manager', 'other'], 'Invalid Job Type')
+    .required('Required'),
+  acceptedTos: yup
+    .boolean()
+    .oneOf([true], 'Please accept the terms of service'),
+});
+
+export const productSchema = yup.object().shape({
+  barcode: yup.string().required(),
+  name: yup.string().required(),
+  description: yup.string(),
+  brand: yup.string().required(),
+  category: yup.string().required(),
+  businessCost: yup.number().required(),
+  price: yup.number().required(),
+  quantity: yup.number().required(),
+  orderLevel: yup.number().required(),
+  // branches: yup.array().of(yup.string()).required(),
+  branches: yup
+    .array()
+    .of(yup.string())
+    .required()
+    .min(1, 'At least one branch is required'),
+  // branches: yup.string().required(),
+  storage: yup.string().required(),
+  points: yup.number(),
+  vat: yup.string().required(),
+  vendor: yup.string().required(),
+  purchaseDate: yup.string().required(),
+  enableTrackInventory: yup.boolean().required(),
+  enableBackbar: yup.boolean().required(),
+  enableRetail: yup.boolean().required(),
+  enableSaleOnline: yup.boolean().required(),
+  enableCalculateCommission: yup.boolean().required(),
+  enableEmployeeToSale: yup.boolean().required(),
+  enableRevenueInReports: yup.boolean().required(),
+  enableAutomaticallyAdd: yup.boolean().required(),
+  images: yup.array(),
+});
+
+export const ServiceSchema = yup.object().shape({
+  code: yup.string().required(),
+  name: yup.string().required(),
+  description: yup.string().required(),
+  category: yup.string().required(),
+  duration: yup.number().required().typeError('Duration must be a number'),
+  price: yup.number().required().typeError('Price must be a number'),
+  branches: yup
+    .array()
+    .of(yup.string())
+    .required()
+    .min(1, 'At least one branch is required'),
+  vat: yup.string().required(),
+  serviceAtHome: yup.boolean().required(),
+});
+
+export const vendorSchema = yup.object().shape({
+  firstName: yup.string().required(),
+  lastName: yup.string().required(),
+  email: yup.string().email().required(),
+  phone: yup.string().required(),
+  address: yup.string().required(),
+  website: yup.number(),
+  vatNumber: yup.number(),
+});
+
+export const inventorySchema = yup.object().shape({
+  changes: yup.number().required(),
+  description: yup.string(),
+  type: yup.string().required(),
+});
+
+export const purchaseVendorSchema = yup.object().shape({
+  vendorName: yup.string().required(),
+  vendorEmail: yup.string().email().required(),
+  vendorPhone: yup.string().required(),
+  vendorAddress: yup.string().required(),
+});
+export const purchaseRecipientSchema = yup.object().shape({
+  recipientName: yup.string().required(),
+  recipientEmail: yup.string().email().required(),
+  recipientPhone: yup.string().required(),
+  recipientAddress: yup.string().required(),
+});

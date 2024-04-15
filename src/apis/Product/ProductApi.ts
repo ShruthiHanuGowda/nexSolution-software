@@ -1,0 +1,307 @@
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useNavigate } from 'react-router-dom';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
+import { useAtomValue, useSetAtom } from 'jotai';
+
+import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+
+const createProduct = async (
+  branchId: string,
+  newProduct: any,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/product`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      branchId: branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(newProduct),
+  });
+  if (!response.ok) {
+    const errorMessage = await response.text();
+    throw new Error(errorMessage);
+  }
+  return response.json();
+};
+
+export const useCreateProduct = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const setAlert = useSetAtom(alertAtom);
+
+  return useMutation(
+    (newProduct: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return createProduct(branchId, newProduct, loginResponse.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('products');
+        navigate('/en/product/products');
+      },
+      onError: (error) => {
+        setAlert({
+          open: true,
+          message: error.message,
+          severity: 'error',
+        });
+      },
+    }
+  );
+};
+
+const fetchProducts = async (
+  vendorId: string,
+  categoryId: string,
+  sortBy: string,
+  query: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/products?query=${query}&vendor=${vendorId}&category=${categoryId}&sortBy=${sortBy}&page=1&itemCount=100`,
+    {
+      headers: {
+        token: token,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetProducts = (
+  vendorId: string,
+  categoryId: string,
+  sortBy: string,
+  query: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['products', vendorId, categoryId, sortBy, query],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchProducts(
+        vendorId,
+        categoryId,
+        sortBy,
+        query,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const fetchProductDetails = async (
+  productId: string,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/product/${productId}/details`, {
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetProductDetails = (productId: string, branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['productDetails', productId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchProductDetails(
+        productId,
+        branchId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!productId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const createInventoryChanges = async (
+  branchId: string,
+  productId: string,
+  newInventory: any,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/product/${productId}/inventoryChanges`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        branchId: branchId,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(newInventory),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useCreateInventoryChanges = (
+  branchId: string,
+  productId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  return useMutation(
+    (newInventory: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return createInventoryChanges(
+        branchId,
+        productId,
+        newInventory,
+        loginResponse.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('productDetails');
+      },
+    }
+  );
+};
+
+const updateProduct = async (
+  newProduct: any,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/product`, {
+    method: 'PUT',
+    headers: {
+      token: token,
+      branchId: branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(newProduct),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetUpdateProduct = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  return useMutation(
+    (newProduct) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateProduct(newProduct, branchId, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('products');
+        queryClient.invalidateQueries('productDetails');
+        navigate(-1);
+      },
+    }
+  );
+};
+
+const deleteProduct = async (branchId: string, id: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/product/${id}`, {
+    method: 'DELETE',
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useDeleteProduct = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  return useMutation(
+    (id: string) => {
+      if (!loginResponse?.accessToken || !id) {
+        throw new Error('Access token is not available');
+      }
+      return deleteProduct(branchId, id, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('products');
+        navigate('/en/product/products');
+      },
+    }
+  );
+};
+
+const deleteProductImage = async (
+  productId: string,
+  image: any,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/product/${productId}/image`, {
+    method: 'DELETE',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(image),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useDeleteProductImage = (productId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (image: any) => {
+      if (!loginResponse?.accessToken || !productId) {
+        throw new Error('Access token is not available');
+      }
+      return deleteProductImage(productId, image, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('productDetails');
+      },
+    }
+  );
+};

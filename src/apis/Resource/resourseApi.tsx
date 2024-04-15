@@ -1,0 +1,122 @@
+import { useMutation, useQuery } from 'react-query';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
+import { useAtomValue } from 'jotai';
+
+import { BASE_URL } from '@flyksoft/helpers/constants';
+
+const fetchResourceGroups = async (branchId: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/resourceGroups`, {
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+const fetchResourceGroupItems = async (
+  resourceGroupId: string,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/resourceGroup/${resourceGroupId}/resources`,
+    {
+      headers: {
+        token: token,
+        branchId: branchId,
+        id: resourceGroupId,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+const updateServiceResource = async (
+  { serviceId, newResource }: { serviceId: string; newResource: any },
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/service/${serviceId}/resource`, {
+    method: 'PUT',
+    headers: {
+      token: token,
+      branchId: branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(newResource),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetResourcesGroups = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    'resourceGroups',
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchResourceGroups(branchId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+export const useGetResourceGroupItems = (
+  resourceGroupId: string,
+  branchId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['resourceGroupItems', resourceGroupId],
+    () => {
+      if (!loginResponse?.accessToken || !resourceGroupId) {
+        throw new Error('Access token is not available');
+      }
+      return fetchResourceGroupItems(
+        resourceGroupId,
+        branchId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!resourceGroupId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+export const useUpdateServiceResource = (branchId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const mutation = useMutation(
+    ({ serviceId, newResource }) => {
+      if (!loginResponse?.accessToken || !serviceId) {
+        throw new Error('Access token is not available');
+      }
+      return updateServiceResource(
+        { serviceId, newResource },
+        branchId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        // queryClient.refetchQueries('serviceDetails');
+        // queryClient.refetchQueries('services');
+        // navigate(-1);
+      },
+    }
+  );
+
+  return mutation.mutate;
+};

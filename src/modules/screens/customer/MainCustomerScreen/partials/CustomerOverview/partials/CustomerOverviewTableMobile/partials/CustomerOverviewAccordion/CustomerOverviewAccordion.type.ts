@@ -3,5 +3,7 @@ export type CustomerOverviewAccordionProps = {
   accordionSummary: string;
   email: string;
   phoneNumber: string;
-  membership: string;
+  membership?: string;
+  id?: string;
+  setSelectDeleteCustomer?: () => void;
 };

@@ -1,128 +1,190 @@
-import { Body1, Body2, Box, H5, Subtitle3 } from '@flyksoft/design/components';
+import { useParams } from 'react-router-dom';
+import { useGetCustomerPackages } from 'apis/Customer/customerApi';
+
+import {
+  Badge,
+  Body1,
+  Body2,
+  Box,
+  Paper,
+  Subtitle3,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+} from '@flyksoft/design/components';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 export const PackagesTab = () => {
+  const { id } = useParams();
+  const { data: customerPackages, isLoading } = useGetCustomerPackages(
+    id,
+    BRANCH_ID
+  );
+  if (isLoading) {
+    return <Loading />;
+  }
+  if (customerPackages?.maxItemsCount === 0) {
+    return (
+      <Body1
+        sx={{
+          color: (theme) => theme.palette.text.primary,
+          fontSize: '20px',
+          fontWeight: 500,
+          py: 3,
+        }}
+      >
+        There is no active package for customers.
+      </Body1>
+    );
+  }
   return (
     <>
-      <H5
-        sx={{
-          pt: { lg: 4, xs: 2 },
-          fontSize: { lg: 20, xs: 14 },
-          fontWeight: 600,
-        }}
-      >
-        This customer doesn’t have any active packages.{' '}
-      </H5>
-
-      <Box
-        sx={{
-          mt: { lg: 3, xs: 2 },
-          backgroundColor: (theme) => theme.palette.background.paper,
-          py: 2,
-          px: { lg: 4, xs: 2 },
-          display: 'grid',
-          gap: 2,
-          borderRadius: (theme) => theme.spacing(1.3),
-          boxShadow: (theme) => theme.shadows[15],
-        }}
-      >
-        <Body1
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            color: (theme) => theme.palette.text.primary,
-            fontWeight: 600,
-          }}
-        >
-          Christmas Special
-          <Body2 sx={{ fontWeight: 500 }}> (Expire: 07-01-2024)</Body2>
-        </Body1>
-
+      {customerPackages?.results?.map((item) => (
         <Box
           sx={{
-            border: (theme) => `1px solid ${theme.palette.grey[400]}`,
+            mt: { lg: 3, xs: 2 },
+            backgroundColor: (theme) => theme.palette.background.paper,
+            py: 2,
+            px: { lg: 4, xs: 2 },
+            display: 'grid',
+            gap: 2,
+            borderRadius: (theme) => theme.spacing(1.3),
+            boxShadow: (theme) => theme.shadows[15],
           }}
         >
-          <Box
+          <Body1
             sx={{
-              px: 4,
-              pt: 2,
-              pb: 1.5,
               display: 'flex',
-              justifyContent: 'space-between',
-              backgroundColor: (theme) => theme.palette.grey[300],
-              borderBottom: (theme) => `1px solid ${theme.palette.grey[400]}`,
-              borderRadius: `0 0 10px 10px`,
+              alignItems: 'center',
+              color: (theme) => theme.palette.text.primary,
+              fontWeight: 600,
             }}
           >
+            {item?.package}
+            <Body2 sx={{ fontWeight: 500, pl: 1 }}>
+              {' '}
+              (Expire: {item?.expireDate})
+            </Body2>
+          </Body1>
+          <Box
+            sx={{
+              display: 'flex',
+              // pb: 4,
+              gap: 1,
+              alignItems: 'center',
+            }}
+          >
+            <Badge
+              sx={{
+                pl: 1,
+                mr: 0.5,
+                '& .MuiBadge-badge': {
+                  width: '10px',
+                  height: '10px',
+                  borderRadius: '50%',
+                },
+              }}
+              color={item?.type === 'package' ? 'primary' : 'secondary'}
+              overlap='circular'
+              badgeContent=' '
+              variant='dot'
+            ></Badge>
             <Subtitle3
               sx={{
-                fontWeight: 600,
-                color: (theme) => theme.palette.text.secondary,
+                fontWeight: 500,
+                color: '#101010',
+                fontSize: { lg: 14, xs: 10 },
               }}
             >
-              SERVICE GROUP
+              {item?.type}
             </Subtitle3>
-            <Box sx={{ display: 'flex', gap: 4 }}>
-              <Subtitle3
-                sx={{
-                  fontWeight: 600,
-                  color: (theme) => theme.palette.text.secondary,
-                }}
-              >
-                DISCOUNT PRICE
-              </Subtitle3>
-              <Subtitle3
-                sx={{
-                  fontWeight: 600,
-                  color: (theme) => theme.palette.text.secondary,
-                }}
-              >
-                QUANTITY
-              </Subtitle3>
-              <Subtitle3
-                sx={{
-                  fontWeight: 600,
-                  color: (theme) => theme.palette.text.secondary,
-                }}
-              >
-                GROUP PRICE
-              </Subtitle3>
-            </Box>
           </Box>
-          <Box sx={{ px: 4, pt: 3, pb: 1.2, display: 'grid', gap: 1 }}>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Body1 sx={{ fontWeight: 600 }}>
-                Short Haircut or Long Haircut
-              </Body1>
-              <Box sx={{ display: 'flex', gap: 32 }}>
-                <Box sx={{ display: 'grid', gap: 0.5 }}>
-                  <Body1 sx={{ fontWeight: 500 }}>AED 50.00</Body1>
-                  <Subtitle3>Per Service</Subtitle3>
-                </Box>
-              </Box>
-              <Body1 sx={{ fontWeight: 600 }}>1</Body1>
-              <Body1 sx={{ fontWeight: 600 }}>AED 50.00</Body1>
-            </Box>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Body1 sx={{ fontWeight: 600 }}>
-                Short Haircut or Long Haircut
-              </Body1>
-              <Box sx={{ display: 'flex', gap: 32 }}>
-                <Box sx={{ display: 'grid', gap: 0.5 }}>
-                  <Body1 sx={{ fontWeight: 500 }}>AED 50.00</Body1>
-                  <Subtitle3>Per Service</Subtitle3>
-                </Box>
-              </Box>
-              <Body1 sx={{ fontWeight: 600 }}>1</Body1>
-              <Body1 sx={{ fontWeight: 600 }}>AED 50.00</Body1>
-            </Box>
-          </Box>
-        </Box>
+          <TableContainer
+            component={Paper}
+            sx={{
+              border: (theme) => `1px solid ${theme.palette.grey[400]}`,
+            }}
+          >
+            <Table>
+              <TableHead
+                sx={{
+                  backgroundColor: 'lightgray',
+                  height: '40px',
+                  borderRadius: 5,
+                  '.MuiTableCell-head ': {
+                    py: '8px',
+                  },
+                }}
+              >
+                <TableRow>
+                  <TableCell
+                    sx={{
+                      borderBottom: 'none',
+                      color: (theme) => theme.palette.text.secondary,
+                    }}
+                  >
+                    SERVICE GROUP
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      borderBottom: 'none',
+                      color: (theme) => theme.palette.text.secondary,
+                    }}
+                  >
+                    PRICE
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      borderBottom: 'none',
+                      color: (theme) => theme.palette.text.secondary,
+                    }}
+                  >
+                    GROUP PRICE
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      borderBottom: 'none',
+                      color: (theme) => theme.palette.text.secondary,
+                    }}
+                  >
+                    QUANTITY
+                  </TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {item?.items?.map((service, index) => (
+                  <TableRow key={index}>
+                    <TableCell style={{ borderBottom: 'none' }}>
+                      {service?.name?.map((name, i) => (
+                        <Body1 sx={{ pr: 1, fontWeight: 600 }} key={i}>
+                          {name}
+                        </Body1>
+                      ))}
+                    </TableCell>
+                    <TableCell style={{ borderBottom: 'none' }}>
+                      {item?.currencyType} {service?.price}
+                    </TableCell>
+                    <TableCell style={{ borderBottom: 'none' }}>
+                      {item?.currencyType} {service?.groupPrice}
+                    </TableCell>
+                    <TableCell style={{ borderBottom: 'none' }}>
+                      {service?.quantity}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
 
-        <Body1 sx={{ fontWeight: 600, textAlign: 'end' }}>
-          Total Price: AED 70.00
-        </Body1>
-      </Box>
+          <Body1 sx={{ fontWeight: 600, textAlign: 'end' }}>
+            Total Price: {item?.currencyType} {item?.total}
+          </Body1>
+        </Box>
+      ))}
     </>
   );
 };

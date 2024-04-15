@@ -33,7 +33,7 @@ export const WorkHourEditModal = (props: {
           }}
         >
           <Subtitle1 sx={{ pb: 4 }}>What would you like to edit?</Subtitle1>
-          <ButtonBase onClick={props.onRepeating}>
+          <ButtonBase onClick={() => props.onRepeating(false)}>
             <Box
               sx={{
                 border: (theme) => `2px solid ${theme.palette.text.secondary}`,
@@ -51,7 +51,7 @@ export const WorkHourEditModal = (props: {
               </Body1>
             </Box>
           </ButtonBase>
-          <ButtonBase>
+          <ButtonBase onClick={() => props.onRepeating(true)}>
             <Box
               sx={{
                 border: (theme) => `2px solid ${theme.palette.text.secondary}`,

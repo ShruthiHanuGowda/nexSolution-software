@@ -1,0 +1,163 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useTheme } from '@mui/system';
+import { useGetOnlineBooking } from 'apis/OnlineBooking/onlineBookingApi';
+
+import {
+  Body1,
+  Body2,
+} from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { BASE_URL, BRANCH_ID } from '@flyksoft/helpers/constants';
+import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+
+export interface OnlineBooking {
+  enableOnlineBooking: boolean;
+  description: string;
+  requireHomeAddress: boolean;
+  requireACreditCard: boolean;
+  requirePaymentAtBooking: boolean;
+  directLink: string;
+}
+
+export const ServiceOnlineBooking = () => {
+  const theme = useTheme();
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const { data: onlineBooking } = useGetOnlineBooking(id!, BRANCH_ID);
+  const [newOnlineBooking, setNewOnlineBooking] =
+    useState<OnlineBooking | null>(null);
+
+  useEffect(() => {
+    if (onlineBooking) {
+      setNewOnlineBooking({
+        enableOnlineBooking: onlineBooking.enableOnlineBooking,
+        description: onlineBooking.description,
+        requireHomeAddress: onlineBooking.requireHomeAddress,
+        requireACreditCard: onlineBooking.requireACreditCard,
+        requirePaymentAtBooking: onlineBooking.requirePaymentAtBooking,
+        directLink: onlineBooking.directLink,
+      });
+    }
+  }, [onlineBooking]);
+
+  return (
+    <Grid
+      container
+      p={2}
+      lg={8}
+      sx={{
+        borderRadius: (theme: any) => theme.spacing(2.5),
+        border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+        backgroundColor: (theme: any) => theme.palette.background.paper,
+        width: '600px', // Default width for larger screens
+        [theme.breakpoints.down('sm')]: {
+          width: 'auto', // Set width to auto for screens under 800px
+        },
+      }}
+      direction='column'
+    >
+      <Grid container justifyContent='space-between' alignItems='center'>
+        <Body2 fontWeight={600} fontSize={20}>
+          Online Booking
+        </Body2>
+        <Button
+          sx={{
+            borderRadius: (theme) => theme.spacing(1.5),
+            backgroundColor: (theme: any) => theme.palette.background.paper,
+            border: (theme: any) =>
+              `1px solid ${theme.palette.grey[500]} !important`,
+            color: 'black !important',
+            p: 1,
+            py: 1,
+            pl: 2,
+            pr: 2,
+            fontSize: '16px !important',
+          }}
+          variant='outlined'
+          size='small'
+          startIcon={<EditSvg />}
+          onClick={() => navigate('edit')}
+        >
+          Edit
+        </Button>
+      </Grid>
+      <Grid item mt={2.5}>
+        <Body1
+          sx={{
+            color: '#808080',
+          }}
+          fontSize={16}
+          mb={0.5}
+          fontWeight={600}
+        >
+          Available in online booking
+        </Body1>
+        <Body2 fontSize={15} fontWeight={500}>
+          {newOnlineBooking?.enableOnlineBooking ? 'Yes' : 'No'}
+        </Body2>
+      </Grid>
+      <Grid item mt={3}>
+        <Body1
+          sx={{
+            color: '#808080',
+          }}
+          fontSize={16}
+          mb={0.5}
+          fontWeight={600}
+        >
+          Direct Link
+        </Body1>
+        <Body2 fontSize={15} fontWeight={500}>
+          {`${BASE_URL}/${newOnlineBooking?.directLink}`}
+        </Body2>
+      </Grid>
+      <Grid item mt={3}>
+        <Body1
+          sx={{
+            color: '#808080',
+          }}
+          fontSize={16}
+          mb={0.5}
+          fontWeight={600}
+        >
+          Require home address
+        </Body1>
+        <Body2 fontSize={15} fontWeight={500}>
+          {newOnlineBooking?.requireHomeAddress ? 'Yes' : 'No'}
+        </Body2>
+      </Grid>
+      <Grid item mt={3}>
+        <Body1
+          sx={{
+            color: '#808080',
+          }}
+          fontSize={16}
+          mb={0.5}
+          fontWeight={600}
+        >
+          Require a credit card
+        </Body1>
+        <Body2 fontSize={15} fontWeight={500}>
+          {newOnlineBooking?.requireACreditCard ? 'Yes' : 'No'}
+        </Body2>
+      </Grid>
+      <Grid item mt={3}>
+        <Body1
+          sx={{
+            color: '#808080',
+          }}
+          fontSize={16}
+          mb={0.5}
+          fontWeight={600}
+        >
+          Require payment at the time of booking
+        </Body1>
+        <Body2 fontSize={15} fontWeight={500}>
+          {newOnlineBooking?.requirePaymentAtBooking ? 'Yes' : 'No'}
+        </Body2>
+      </Grid>
+    </Grid>
+  );
+};

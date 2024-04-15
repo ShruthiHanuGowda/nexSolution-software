@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from 'react';
 import {
   Body1,
   Body2,
@@ -8,7 +9,20 @@ import {
   Switch,
 } from '@flyksoft/design';
 
-export const PermissionResources = () => {
+type PermissionResourcesType = {
+  manageResources: boolean;
+  viewResourcesOnCalendar: boolean;
+};
+
+export const PermissionResources: React.FC<PermissionResourcesType> = ({
+  perms,
+}) => {
+  const [manageResources, setManageResources] = useState(false);
+  const [viewResourcesOnCalendar, setViewResourcesOnCalendar] = useState(false);
+  useEffect(() => {
+    setManageResources(perms?.manageResources);
+    setViewResourcesOnCalendar(perms?.viewResourcesOnCalendar);
+  }, [perms]);
   return (
     <Box
       sx={{
@@ -32,7 +46,9 @@ export const PermissionResources = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch checked={manageResources} sx={{ mr: 3 }} size='medium' />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -53,7 +69,13 @@ export const PermissionResources = () => {
               fontWeight: 500,
             },
           }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
+          control={
+            <Switch
+              checked={viewResourcesOnCalendar}
+              sx={{ mr: 3 }}
+              size='medium'
+            />
+          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

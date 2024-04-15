@@ -1,6 +1,16 @@
+import { useState, useEffect } from 'react';
 import { Body1, Body2, Box, FormControlLabel, Switch } from '@flyksoft/design';
 
-export const ProductCommission = () => {
+export const ProductCommission = (props: any) => {
+  const [dispatchCompleted, setDispatchCompleted] = useState(false);
+  useEffect(() => {
+    if (dispatchCompleted) {
+      props.submit();
+    }
+    return () => {
+      setDispatchCompleted(false);
+    };
+  }, [dispatchCompleted]);
   return (
     <Box
       sx={{
@@ -21,7 +31,20 @@ export const ProductCommission = () => {
             fontWeight: 500,
           },
         }}
-        control={<Switch sx={{ mr: 3 }} size='medium' />}
+        control={
+          <Switch
+            checked={props.product}
+            onChange={() => {
+              props.dispatch({
+                type: 'UPDATE_ENABLE_PRODUCT_COMMISSION',
+                payload: !props.product,
+              });
+              setDispatchCompleted(true);
+            }}
+            sx={{ mr: 3 }}
+            size='medium'
+          />
+        }
         label={
           <>
             <Body1 sx={{ mb: 1, fontWeight: 600 }}>Product Commission</Body1>

@@ -1,25 +1,117 @@
-import { H6 } from '@flyksoft/design/components';
+import { useParams } from 'react-router-dom';
+import { useGetTimeLines } from 'apis/Customer/customerApi';
+import { atom, useAtom } from 'jotai';
+
+import { Body1, Body2 } from '@flyksoft/design/components';
+import { Grid } from '@flyksoft/design/components/importer';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 import {
   TimeLineAppointment,
-  TimeLineBook,
   TimeLineCompleted,
   TimeLineEntryBox,
   TimeLineEntryForm,
 } from './partials';
 
+export const timeLineFilterAtom = atom<string>('all');
+
 export const TimeLineTab = () => {
+  const [timeLineFilter, setTimeLineFilter] = useAtom(timeLineFilterAtom);
+  const { id } = useParams();
+  const { data: timeLines, isLoading } = useGetTimeLines(id, BRANCH_ID);
+
+  if (isLoading) {
+    return <Loading />;
+  }
+
   return (
     <>
       <TimeLineEntryForm />
-      <TimeLineEntryBox />
+      <Grid item mt={5}>
+        <Body2 fontSize={16} fontWeight={500} sx={{ textAlign: 'center' }}>
+          Filter by:
+        </Body2>
+      </Grid>
+      <Grid container justifyContent='center' mt={3}>
+        <Grid
+          item
+          mr={1}
+          pr={1}
+          sx={{ borderRight: '1px solid #C0C0C0', cursor: 'pointer' }}
+        >
+          <Body2
+            fontSize={16}
+            onClick={() => setTimeLineFilter('all')}
+            fontWeight={timeLineFilter === 'all' ? 700 : 500}
+          >
+            All
+          </Body2>
+        </Grid>
+        <Grid
+          item
+          mr={1}
+          pr={1}
+          sx={{ borderRight: '1px solid #C0C0C0', cursor: 'pointer' }}
+        >
+          <Body2
+            fontSize={16}
+            onClick={() => setTimeLineFilter('appointment')}
+            fontWeight={timeLineFilter === 'appointment' ? 700 : 500}
+          >
+            Appointment
+          </Body2>
+        </Grid>
+        <Grid
+          item
+          mr={1}
+          pr={1}
+          sx={{ borderRight: '1px solid #C0C0C0', cursor: 'pointer' }}
+        >
+          <Body2
+            fontSize={16}
+            onClick={() => setTimeLineFilter('invoice')}
+            fontWeight={timeLineFilter === 'invoice' ? 700 : 500}
+          >
+            Sales
+          </Body2>
+        </Grid>
+        <Grid item sx={{ cursor: 'pointer' }}>
+          <Body2
+            fontSize={16}
+            onClick={() => setTimeLineFilter('note')}
+            fontWeight={timeLineFilter === 'note' ? 700 : 500}
+          >
+            Notes
+          </Body2>
+        </Grid>
+      </Grid>
+      {timeLines?.maxItemsCount === 0 ? (
+        <Body1
+          sx={{
+            color: (theme) => theme.palette.text.primary,
+            fontSize: '20px',
+            fontWeight: 500,
+            py: 3,
+          }}
+        >
+          They aren’t any entries to this timeline yet.
+        </Body1>
+      ) : (
+        timeLines?.results?.map((timeLine) => {
+          return timeLine?.type === 'note' ? (
+            <TimeLineEntryBox timeLine={timeLine} />
+          ) : timeLine?.type === 'invoice' ? (
+            <TimeLineCompleted timeLine={timeLine} />
+          ) : (
+            <TimeLineAppointment />
+          );
+        })
+      )}
+      {/* <TimeLineEntryBox />
       <TimeLineCompleted />
       <TimeLineBook />
-      <TimeLineAppointment />
-
-      <H6 sx={{ pt: { lg: 6, xs: 3 } }}>
-        They aren’t any entries to this timeline yet.
-      </H6>
+      <TimeLineAppointment /> */}
     </>
   );
 };

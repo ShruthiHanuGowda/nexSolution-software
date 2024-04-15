@@ -1,6 +1,6 @@
 import { Body1, Body2, Box, Divider } from '@flyksoft/design/components';
 
-export const TimeLineCompleted = () => {
+export const TimeLineCompleted = ({ timeLine }) => {
   return (
     <Box
       sx={{
@@ -21,36 +21,39 @@ export const TimeLineCompleted = () => {
           fontSize: { lg: 14, xs: 10 },
         }}
       >
-        14 November, 2023 . Sale#2 (Completed)
+        {timeLine?.date} . Sale ({timeLine?.status})
       </Body2>
 
       <Box>
-        <Box
-          sx={{
-            pb: { lg: 2, xs: 0 },
-            display: 'flex',
-            justifyContent: 'space-between',
-          }}
-        >
-          <Body1
+        {timeLine?.items?.map((item) => (
+          <Box
+            key={item?.name}
             sx={{
-              fontSize: { lg: '16px', xs: '10px' },
-              color: (theme) => theme.palette.text.primary,
-              fontWeight: 600,
+              pb: { lg: 2, xs: 0 },
+              display: 'flex',
+              justifyContent: 'space-between',
             }}
           >
-            Bronze Membership
-          </Body1>
-          <Body1
-            sx={{
-              fontSize: { lg: '16px', xs: '8px' },
-              color: (theme) => theme.palette.text.primary,
-              fontWeight: 500,
-            }}
-          >
-            AED 30
-          </Body1>
-        </Box>
+            <Body1
+              sx={{
+                fontSize: { lg: '16px', xs: '10px' },
+                color: (theme) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+            >
+              {item?.name}
+            </Body1>
+            <Body1
+              sx={{
+                fontSize: { lg: '16px', xs: '8px' },
+                color: (theme) => theme.palette.text.primary,
+                fontWeight: 500,
+              }}
+            >
+              {timeLine?.currencyType} {item?.price}
+            </Body1>
+          </Box>
+        ))}
         <Body1
           sx={{
             fontSize: { lg: '16px', xs: '8px' },
@@ -58,7 +61,7 @@ export const TimeLineCompleted = () => {
             color: (theme) => theme.palette.text.primary,
           }}
         >
-          Membership: November 14 . December 14
+          Membership: {timeLine?.date}
         </Body1>
       </Box>
       <Divider />
@@ -85,7 +88,7 @@ export const TimeLineCompleted = () => {
             fontWeight: 500,
           }}
         >
-          AED 30
+          {timeLine?.currencyType} {timeLine?.totalPrice}
         </Body1>
       </Box>
 
@@ -105,15 +108,17 @@ export const TimeLineCompleted = () => {
         >
           Credit Card
         </Body1>
-        <Body1
-          sx={{
-            fontSize: { lg: '16px', xs: '8px' },
-            color: (theme) => theme.palette.text.primary,
-            fontWeight: 500,
-          }}
-        >
-          AED 30
-        </Body1>
+        {timeLine?.creditCard && (
+          <Body1
+            sx={{
+              fontSize: { lg: '16px', xs: '8px' },
+              color: (theme) => theme.palette.text.primary,
+              fontWeight: 500,
+            }}
+          >
+            {timeLine?.currencyType} {timeLine?.creditCard}
+          </Body1>
+        )}
       </Box>
     </Box>
   );

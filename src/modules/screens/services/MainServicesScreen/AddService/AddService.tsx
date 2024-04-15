@@ -1,0 +1,656 @@
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Select, styled } from '@mui/material';
+import { useTheme } from '@mui/system';
+import { useGetBranchesQuery } from 'apis/Branch/branchApis';
+import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
+import {
+  useCreateServiceMutation,
+  useGetServiceDetailsQuery,
+  useUpdateServiceMutation,
+} from 'apis/Service/serviceApis';
+import { useGetVatsQuery } from 'apis/Vat/vatApis';
+import { useFormik } from 'formik';
+import { atom, useAtom } from 'jotai';
+import { ServiceSchema } from 'schemas';
+
+import {
+  Body2,
+  Box,
+  Button,
+  InputText,
+  MenuItem,
+} from '@flyksoft/design/components';
+import {
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design/components/importer';
+import { BRANCH_ID } from '@flyksoft/helpers/constants';
+import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { ROUTES } from '@flyksoft/routes/router';
+export interface Time {
+  isActive: boolean;
+  start: number;
+  end: number;
+}
+
+export interface Service {
+  code: string;
+  name: string;
+  description: string;
+  category: string;
+  duration: number;
+  price: number;
+  branches: string[];
+  vat: string;
+  loyaltyPoint: number;
+  processingTime: Time;
+  bufferTime: Time;
+  image: null;
+}
+const initialState = {
+  code: '',
+  name: '',
+  description: '',
+  category: '',
+  duration: 0,
+  price: 0,
+  branches: [],
+  vat: '',
+  loyaltyPoint: 0,
+  processingTime: {
+    isActive: false,
+    start: 0,
+    end: 0,
+  },
+  bufferTime: {
+    isActive: false,
+    start: 0,
+    end: 0,
+  },
+  image: null,
+};
+export const serviceStateAtom = atom<Service>(initialState);
+
+export const AddService = () => {
+  const theme = useTheme();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const [proccesingTime, setProccesingTime] = useState<boolean>(false);
+
+  const [bufferTime, setBufferingTime] = useState<boolean>(false);
+
+  const { id } = useParams();
+
+  const { data: serviceDetail } = useGetServiceDetailsQuery(id);
+
+  const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'service');
+
+  const { data: vats } = useGetVatsQuery(BRANCH_ID);
+
+  const { data: branches } = useGetBranchesQuery(BRANCH_ID);
+
+  const createServiceMutation = useCreateServiceMutation(BRANCH_ID);
+
+  const updateServiceMutation = useUpdateServiceMutation(BRANCH_ID);
+  const [alert, setAlert] = useAtom(alertAtom);
+
+  useEffect(() => {
+    if (serviceDetail) {
+      // Set Formik values based on serviceDetail
+      setValues({
+        code: serviceDetail?.code,
+        name: serviceDetail?.name,
+        description: serviceDetail?.description,
+        category: serviceDetail?.category?.id,
+        duration: serviceDetail?.duration,
+        price: serviceDetail?.price,
+        branches: [serviceDetail?.branches?.[0]?.id],
+        vat: serviceDetail?.vat?.id,
+        loyaltyPoint: serviceDetail?.loyaltyPoint,
+        processingTime: serviceDetail?.processingTime,
+        bufferTime: serviceDetail?.bufferTime,
+        serviceAtHome: serviceDetail?.serviceAtHome,
+      });
+    }
+  }, [serviceDetail]);
+  const isInEditMode = location.pathname.includes('/edit');
+
+  const containerStyles = {
+    m: isInEditMode ? 0 : { sm: 2, md: 2, lg: 5 },
+    mr: isInEditMode ? 0 : { sm: 0, md: 0, lg: 15 },
+    ml: isInEditMode ? 0 : { xl: 5, lg: 0 },
+    p: 2,
+    lg: isInEditMode ? 8 : null,
+    sx: {
+      borderRadius: (theme: any) => theme.spacing(2.5),
+      border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+      backgroundColor: (theme: any) => theme.palette.background.paper,
+      width: isInEditMode ? 'auto' : '600px',
+      [theme.breakpoints.down('sm')]: {
+        width: isInEditMode ? 'auto' : '600px', // Adjust as needed for screens under 800px
+      },
+    },
+    direction: 'column',
+  };
+
+  const onSubmit = async (values, actions) => {
+    if (isInEditMode) {
+      updateServiceMutation({ ...values, id: id });
+    } else {
+      createServiceMutation.mutate(values, {
+        onSuccess: () => {
+          setAlert({
+            open: true,
+            message: 'Service added successfully',
+            severity: 'success',
+          });
+          actions.resetForm();
+        },
+      });
+    }
+  };
+  const {
+    values,
+    errors,
+    touched,
+    isSubmitting,
+    handleBlur,
+    handleChange,
+    handleSubmit,
+    setFieldValue,
+    setValues,
+  } = useFormik({
+    initialValues: {
+      code: '',
+      name: '',
+      description: '',
+      category: '',
+      duration: 15,
+      price: '',
+      branches: '',
+      vat: '',
+      loyaltyPoint: 0,
+      processingTime: {
+        isActive: false,
+        start: 0,
+        end: 0,
+      },
+      bufferTime: {
+        isActive: false,
+        start: 0,
+        end: 0,
+      },
+      serviceAtHome: false,
+    },
+    validationSchema: ServiceSchema,
+    onSubmit,
+  });
+  return (
+    <>
+      <Grid {...containerStyles} direction='column'>
+        <form onSubmit={handleSubmit} autoComplete='off'>
+          <Grid item mb={3}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+                fontSize: '20px',
+              }}
+              mb={2}
+            >
+              New Service
+            </Body2>
+            <Grid item mb={2}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={1}
+              >
+                Service Code
+              </Body2>
+              <InputText
+                size='small'
+                placeholder='Enter your service id'
+                id='code'
+                value={values.code}
+                onChange={handleChange}
+                onBlur={handleBlur}
+              />
+              {errors.code && touched.code && (
+                <ErrorTitle>{errors.code}</ErrorTitle>
+              )}
+            </Grid>
+            <Grid item mb={2}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={1}
+              >
+                Service Name
+              </Body2>
+              <InputText
+                size='small'
+                placeholder='e.g. Long Cut'
+                name='name'
+                id='name'
+                value={values.name}
+                onChange={handleChange}
+                onBlur={handleBlur}
+              />
+              {errors.name && touched.name && (
+                <ErrorTitle>{errors.name}</ErrorTitle>
+              )}
+            </Grid>
+            <Grid item mb={2}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={1}
+              >
+                Description
+              </Body2>
+              <InputText
+                size='small'
+                placeholder='Enter your description'
+                name='description'
+                id='description'
+                value={values.description}
+                onChange={handleChange}
+                onBlur={handleBlur}
+              />
+              {errors.description && touched.description && (
+                <ErrorTitle>{errors.description}</ErrorTitle>
+              )}
+            </Grid>
+            <Grid item mb={2}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={1}
+              >
+                Category Name
+              </Body2>
+              <Select
+                // defaultValue='Select an option'
+                fullWidth
+                value={
+                  categories?.results.find((cat) => cat.id === values.category)
+                    ?.name || 'Select an option'
+                }
+                id='category'
+                onChange={(e) => {
+                  const selectedCategoryName = e.target.value;
+                  const selectedCategory = categories?.results?.find(
+                    (cat) => cat.name === selectedCategoryName
+                  );
+                  setFieldValue('category', selectedCategory?.id as string);
+                }}
+                onBlur={handleBlur}
+                renderValue={(selected) => selected}
+              >
+                {categories?.results?.map(
+                  (cat: { name: string; id: string }) => (
+                    <MenuItem id={cat.id} value={cat.name}>
+                      {cat.name}
+                    </MenuItem>
+                  )
+                )}
+              </Select>
+              <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
+                <AddSquare
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => navigate(ROUTES.CATEGORY_ADD.main.href)}
+                />{' '}
+                <Body2
+                  alignItems='center'
+                  justifyContent='center'
+                  display='flex'
+                  sx={{
+                    ml: 1,
+                    color: (theme: any) => theme.palette.primary.main,
+                    cursor: 'pointer',
+                  }}
+                  onClick={() => navigate(ROUTES.CATEGORY_ADD.main.href)}
+                >
+                  Add Category
+                </Body2>
+              </Box>
+              {errors.category && touched.category && (
+                <ErrorTitle>{errors.category}</ErrorTitle>
+              )}
+            </Grid>
+            <Grid item mb={2}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={1}
+              >
+                Duration
+              </Body2>
+              <InputText
+                size='small'
+                placeholder='Enter Duration in min'
+                name='duration'
+                id='duration'
+                value={values.duration}
+                onChange={handleChange}
+                onBlur={handleBlur}
+              />
+              {errors.duration && touched.duration && (
+                <ErrorTitle>{errors.duration}</ErrorTitle>
+              )}
+            </Grid>
+            <Grid item mb={2}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={1}
+              >
+                Price
+              </Body2>
+              <InputText
+                size='small'
+                placeholder='AED 35.00'
+                name='price'
+                value={values.price}
+                id='price'
+                onChange={handleChange}
+                onBlur={handleBlur}
+              />
+              {errors.price && touched.price && (
+                <ErrorTitle>{errors.price}</ErrorTitle>
+              )}
+            </Grid>
+            <Grid item mb={2}>
+              <FormControlLabel
+                control={
+                  <Switch
+                    name='processingTime'
+                    checked={values.processingTime.isActive}
+                    onChange={() => {
+                      setFieldValue(
+                        'processingTime.isActive',
+                        !values.processingTime.isActive
+                      );
+                      setProccesingTime(!proccesingTime);
+                    }}
+                  />
+                }
+                label='Has processing time'
+              />
+            </Grid>
+            {proccesingTime ? (
+              <>
+                <Grid item mb={2}>
+                  <Body2
+                    sx={{
+                      color: (theme: any) => theme.palette.text.primary,
+                      fontWeight: 600,
+                    }}
+                    mb={1}
+                  >
+                    Processing time
+                  </Body2>
+                  <InputText
+                    size='small'
+                    placeholder='Enter Processing Time in min'
+                    name='processingTime'
+                    id='processingTime'
+                    value={values.processingTime.start}
+                    onChange={(e) =>
+                      setFieldValue('processingTime.start', e.target.value)
+                    }
+                    onBlur={handleBlur}
+                  />
+                </Grid>
+                <Grid item mb={2}>
+                  {' '}
+                  <Body2
+                    sx={{
+                      color: (theme: any) => theme.palette.text.primary,
+                      fontWeight: 600,
+                    }}
+                    mb={1}
+                  >
+                    Finish time
+                  </Body2>
+                  <InputText
+                    size='small'
+                    placeholder='Enter Processing Time in min'
+                    name='processingTime'
+                    id='processingTime'
+                    value={values.processingTime.end}
+                    onChange={(e) =>
+                      setFieldValue('processingTime.end', e.target.value)
+                    }
+                    onBlur={handleBlur}
+                  />
+                </Grid>
+              </>
+            ) : null}
+            <Grid item mb={2}>
+              <FormControlLabel
+                control={
+                  <Switch
+                    name='buffer time'
+                    checked={values.bufferTime.isActive}
+                    onChange={() => {
+                      setFieldValue(
+                        'bufferTime.isActive',
+                        !values.bufferTime.isActive
+                      );
+                      setBufferingTime(!bufferTime);
+                    }}
+                  />
+                }
+                label='Has buffer time'
+              />
+            </Grid>
+            {bufferTime ? (
+              <>
+                <Grid item mb={2}>
+                  <Body2
+                    sx={{
+                      color: (theme: any) => theme.palette.text.primary,
+                      fontWeight: 600,
+                    }}
+                    mb={1}
+                  >
+                    Before buffer time
+                  </Body2>
+                  <InputText
+                    size='small'
+                    placeholder='Enter Buffer Time in min'
+                    name='bufferTime'
+                    id='bufferTime'
+                    value={values.bufferTime.start}
+                    onChange={(e) =>
+                      setFieldValue('bufferTime.start', e.target.value)
+                    }
+                    onBlur={handleBlur}
+                  />
+                </Grid>
+                <Grid item mb={2}>
+                  {' '}
+                  <Body2
+                    sx={{
+                      color: (theme: any) => theme.palette.text.primary,
+                      fontWeight: 600,
+                    }}
+                    mb={1}
+                  >
+                    After buffer time
+                  </Body2>
+                  <InputText
+                    size='small'
+                    placeholder='Enter Buffer Time in min'
+                    name='bufferTime'
+                    id='bufferTime'
+                    value={values.bufferTime.end}
+                    onChange={(e) =>
+                      setFieldValue('bufferTime.end', e.target.value)
+                    }
+                    onBlur={handleBlur}
+                  />
+                </Grid>
+              </>
+            ) : null}
+            <Grid item mb={2}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={1}
+              >
+                Vat
+              </Body2>
+              <Select
+                // defaultValue='Select an option'
+                fullWidth
+                id='vat'
+                onBlur={handleBlur}
+                value={
+                  vats?.results.find((vat) => vat.id === values.vat)?.amount ||
+                  'Select an option'
+                }
+                onChange={(e) => {
+                  const selectedVatAmount = e.target.value;
+                  const selectedVat = vats?.results?.find(
+                    (vat) => vat.amount === selectedVatAmount
+                  );
+                  setFieldValue('vat', selectedVat?.id as string);
+                }}
+                renderValue={(selected) => selected}
+              >
+                {vats?.results?.map((vat) => (
+                  <MenuItem key={vat.id} value={vat.amount}>
+                    {vat.amount}
+                  </MenuItem>
+                ))}
+              </Select>
+              {errors.vat && touched.vat && (
+                <ErrorTitle>{errors.vat}</ErrorTitle>
+              )}
+            </Grid>
+            <Grid item mb={2}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={1}
+              >
+                loyalty points
+              </Body2>
+              <InputText
+                size='small'
+                placeholder='e.g. 10'
+                name='loyaltyPoint'
+                id='loyaltyPoint'
+                value={values.loyaltyPoint}
+                onChange={handleChange}
+                onBlur={handleBlur}
+              />
+            </Grid>
+            <Grid item mb={2}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={1}
+              >
+                Branch
+              </Body2>
+              <Select
+                id='branches'
+                onBlur={handleBlur}
+                value={
+                  branches?.results.find(
+                    (branch) => branch.id === values.branches?.[0]
+                  )?.name || 'Select an option'
+                }
+                onChange={(e) => {
+                  const selectedBranchName = e.target.value;
+                  const selectedBranch = branches?.results?.find(
+                    (branch) => branch.name === selectedBranchName
+                  );
+                  setFieldValue('branches', [selectedBranch?.id as string]);
+                }}
+                defaultValue='beautiful minds salon'
+                fullWidth
+              >
+                {branches?.results?.map((cat: { name: string; id: string }) => (
+                  <MenuItem id={cat.id} value={cat.name}>
+                    {cat.name}
+                  </MenuItem>
+                ))}
+              </Select>
+              {errors.branches && touched.branches && (
+                <ErrorTitle>{errors.branches}</ErrorTitle>
+              )}
+            </Grid>
+            <Grid item mb={2}>
+              <FormControlLabel
+                control={
+                  <Switch
+                    name='serviceAtHome'
+                    checked={values.serviceAtHome}
+                    onChange={() => {
+                      setFieldValue('serviceAtHome', !values.serviceAtHome);
+                    }}
+                  />
+                }
+                label='Service at home'
+              />
+            </Grid>
+            <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+              <Button
+                variant='outlined'
+                onClick={() => {
+                  if (isInEditMode) {
+                    navigate(-1);
+                  } else {
+                    navigate('/en/services');
+                  }
+                }}
+              >
+                Cancel
+              </Button>
+              <Button
+                sx={{ borderRadius: '10px !important', px: 4 }}
+                variant='contained'
+                disabled={isSubmitting}
+                type='submit'
+              >
+                {isInEditMode ? 'Save' : 'Create'}
+              </Button>
+            </Box>
+          </Grid>
+        </form>
+      </Grid>
+    </>
+  );
+};
+
+const ErrorTitle = styled('p')({
+  color: 'red',
+  marginTop: '6px',
+});

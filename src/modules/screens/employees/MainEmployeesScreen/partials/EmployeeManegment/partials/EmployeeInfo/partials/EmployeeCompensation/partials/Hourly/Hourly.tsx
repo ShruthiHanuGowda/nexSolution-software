@@ -1,6 +1,16 @@
+import { useState, useEffect } from 'react';
 import { Body1, Body2, Box, FormControlLabel, Switch } from '@flyksoft/design';
 
-export const Hourly = () => {
+export const Hourly = (props: any) => {
+  const [dispatchCompleted, setDispatchCompleted] = useState(false);
+  useEffect(() => {
+    if (dispatchCompleted) {
+      props.submit();
+    }
+    return () => {
+      setDispatchCompleted(false);
+    };
+  }, [dispatchCompleted]);
   return (
     <Box
       sx={{
@@ -21,7 +31,20 @@ export const Hourly = () => {
             fontWeight: 500,
           },
         }}
-        control={<Switch sx={{ mr: 3 }} size='medium' />}
+        control={
+          <Switch
+            checked={props.hourly}
+            onChange={() => {
+              props.dispatch({
+                type: 'UPDATE_ENABLE_HOURLY_COMMISSION',
+                payload: !props.hourly,
+              });
+              setDispatchCompleted(true);
+            }}
+            sx={{ mr: 3 }}
+            size='medium'
+          />
+        }
         label={
           <>
             <Body1 sx={{ mb: 1, fontWeight: 600 }}>Hourly</Body1>
