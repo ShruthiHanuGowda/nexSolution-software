@@ -1,3 +1,8 @@
+import { useState } from 'react';
+import { useCreateEmployeeMutation } from 'apis/Employee/EmployeeApi';
+import { useSetAtom } from 'jotai';
+import { MuiTelInput } from 'mui-tel-input';
+
 import {
   Body1,
   Body2,
@@ -11,9 +16,7 @@ import {
   Subtitle2,
   Switch,
 } from '@flyksoft/design';
-import { useCreateEmployeeMutation } from 'apis/Employee/EmployeeApi';
-import { useState } from 'react';
-import { MuiTelInput } from 'mui-tel-input';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 export const AddEmployee = () => {
   const [createEmployee] = useCreateEmployeeMutation();
@@ -27,6 +30,9 @@ export const AddEmployee = () => {
   const [requireCredit, setRequireCredit] = useState(false);
   const [gender, setGender] = useState('');
   const [prefix, setPrefix] = useState('');
+
+  const setAlert = useSetAtom(alertAtom);
+
   const handleChange = (newValue: React.SetStateAction<string>) => {
     setPrefix(newValue);
   };
@@ -41,10 +47,15 @@ export const AddEmployee = () => {
     setRequireCredit(false);
     setGender('');
     setPrefix('');
+    setAlert({
+      open: true,
+      message: 'Employee added successfully',
+      severity: 'success',
+    });
   }
   const createEmployeeSubmit = async () => {
-    let phoneSplitedPrefix = prefix.split(/\s(.+)/)[0];
-    let phoneSplitedNumber = prefix.split(/\s(.+)/)[1];
+    const phoneSplitedPrefix = prefix.split(/\s(.+)/)[0];
+    const phoneSplitedNumber = prefix.split(/\s(.+)/)[1];
     const createResult = await createEmployee({
       firstName: firstName,
       lastName: lastName,
