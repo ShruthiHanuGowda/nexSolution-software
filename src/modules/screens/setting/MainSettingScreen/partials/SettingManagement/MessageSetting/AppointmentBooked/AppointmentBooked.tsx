@@ -12,12 +12,14 @@ import { When } from './partials/When/When';
 import { SendMessage } from './partials/SendMessage/SendMessage';
 import { InfoDrawer } from './partials/InfoDrawer/InfoDrawer';
 import { TextInfoDrawer } from './partials/TextInfoDrawer/TextInfoDrawer';
+import { InternalNotificationDrawer } from './partials/InternalNotificationDrawer/InternalNotificationDrawer';
 
 export const AppointmentBookedPage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [openDrawer, setOpenDrawer] = useState(false);
   const [textDrawer, setTextDrawer] = useState(false);
+  const [internalDrawer, setInternalDrawer] = useState(false);
   return (
     <>
       <Grid
@@ -84,6 +86,7 @@ export const AppointmentBookedPage = () => {
             <Send
               TextMessageClick={() => setTextDrawer(true)}
               EmailMessageClick={() => setOpenDrawer(true)}
+              InternalClick={() => setInternalDrawer(true)}
             />
             <Body2 mt={3} ml={2} fontSize={13} fontWeight={500}>
               When
@@ -127,6 +130,10 @@ export const AppointmentBookedPage = () => {
           <TextInfoDrawer
             open={textDrawer}
             onClose={() => setTextDrawer(false)}
+          />
+          <InternalNotificationDrawer
+            open={internalDrawer}
+            onClose={() => setInternalDrawer(false)}
           />
         </Grid>
       </Grid>

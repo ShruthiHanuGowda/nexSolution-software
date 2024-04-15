@@ -13,11 +13,17 @@ import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { TextField } from '@mui/material';
 import { TextButtonWithDropMenu } from './partials/TextButtonWithDropMenu/TextButtonWithDropMenu';
 
-export const Send = (props: { TextMessageClick: () => void, EmailMessageClick: () => void }) => {
+
+interface ISendProps {
+  TextMessageClick: () => void;
+  EmailMessageClick: () => void;
+  InternalClick: () => void;
+}
+
+export const Send: React.FC<ISendProps> = (props) => {
   const theme = useTheme();
   const [permModalOpen, setPermModalOpen] = useState(false);
   const [sendForOnlineBooking, setSendForOnlineBooking] = useState(false);
-  const [sendForEmployee, setSendForEmployee] = useState(false)
   const DropMenueItems = [
     {
       lable: 'Delete',
@@ -86,7 +92,7 @@ export const Send = (props: { TextMessageClick: () => void, EmailMessageClick: (
         {sendForOnlineBooking ?
           <TextButtonWithDropMenu
             items={DropMenueItems}
-            onClick={() => { }}
+            onClick={() => props.InternalClick()}
             Icon={<MessageIconSvg />}
             text={'Internal notification to specific email address'}
           /> :

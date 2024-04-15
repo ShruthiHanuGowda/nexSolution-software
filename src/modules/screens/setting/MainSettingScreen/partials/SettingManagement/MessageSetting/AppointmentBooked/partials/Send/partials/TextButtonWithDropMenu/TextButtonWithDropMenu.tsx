@@ -21,7 +21,7 @@ interface ITextButtonWithDropMenu {
 export const TextButtonWithDropMenu: React.FC<ITextButtonWithDropMenu> = (props) => {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-      <Box sx={{
+      <Box onClick={() => props.onClick()} sx={{
         borderRadius: (theme: any) => theme.spacing(2.5),
         border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
         display: 'flex',
