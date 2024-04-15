@@ -12,7 +12,8 @@ import { DropMenue } from '@flyksoft/modules/Components';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { TextField } from '@mui/material';
 import { TextButtonWithDropMenu } from './partials/TextButtonWithDropMenu/TextButtonWithDropMenu';
-export const Send = (props: { TextMessageClick: () => void }) => {
+
+export const Send = (props: { TextMessageClick: () => void, EmailMessageClick: () => void }) => {
   const theme = useTheme();
   const [permModalOpen, setPermModalOpen] = useState(false);
   const [sendForOnlineBooking, setSendForOnlineBooking] = useState(false);
@@ -51,7 +52,7 @@ export const Send = (props: { TextMessageClick: () => void }) => {
           cursor: 'pointer'
         }} mb={2}>
           <MessageIconSvg />
-          <Body2 ml={2} onClick={() => props.TextMessageClick()}>
+          <Body2 ml={2} onClick={() => props.EmailMessageClick()}>
             Email to customer with appointment info
           </Body2>
         </Box>
@@ -70,7 +71,7 @@ export const Send = (props: { TextMessageClick: () => void }) => {
           cursor: 'pointer'
         }} mb={2}>
           <MessageCloudIconSvg />
-          <Body2 ml={2} >
+          <Body2 ml={2} onClick={() => props.TextMessageClick()}>
             Text message to customer with appointment info
           </Body2>
         </Box>
