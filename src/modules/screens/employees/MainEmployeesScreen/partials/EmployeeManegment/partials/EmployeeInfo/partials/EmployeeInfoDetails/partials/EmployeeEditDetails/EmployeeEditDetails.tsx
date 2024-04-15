@@ -53,7 +53,6 @@ export const EmployeeEditDetails: FunctionComponent<{
   const [enableInOnlineBooking, setEnableInOnlineBooking] = useState(false);
   const [requireCredit, setRequireCredit] = useState(false);
   const [gender, setGender] = useState('');
-  console.log('userType', userType);
   useEffect(() => {
     setFirstName(props?.employeeDetails?.firstName);
     setUserLastName(props?.employeeDetails?.lastName);

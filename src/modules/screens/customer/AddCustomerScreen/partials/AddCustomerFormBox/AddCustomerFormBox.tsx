@@ -174,7 +174,6 @@ export const AddCustomerFormBox = () => {
           <Box sx={{ display: 'flex', gap: { lg: 2, xs: 1.3 } }}>
             <Box sx={{ flex: 1 }}>
               <InputText
-                lableStart
                 label='Day'
                 size='small'
                 value={values.day}
@@ -188,7 +187,6 @@ export const AddCustomerFormBox = () => {
             </Box>
             <Box sx={{ flex: 1 }}>
               <InputText
-                lableStart
                 label='Month'
                 size='small'
                 value={values.month}
@@ -202,7 +200,6 @@ export const AddCustomerFormBox = () => {
             </Box>
             <Box sx={{ flex: 1 }}>
               <InputText
-                lableStart
                 label='Year'
                 size='small'
                 value={values.year}
