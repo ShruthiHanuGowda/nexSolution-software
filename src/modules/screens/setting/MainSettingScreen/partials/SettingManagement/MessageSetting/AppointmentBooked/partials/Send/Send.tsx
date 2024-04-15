@@ -51,7 +51,7 @@ export const Send = (props: { TextMessageClick: () => void }) => {
           flex: 'auto'
         }} mb={2}>
           <MessageIconSvg />
-          <Body2 ml={2}>
+          <Body2 ml={2} onClick={() => props.TextMessageClick()}>
             Email to customer with appointment info
           </Body2>
         </Box>
@@ -69,7 +69,7 @@ export const Send = (props: { TextMessageClick: () => void }) => {
           flex: 'auto'
         }} mb={2}>
           <MessageCloudIconSvg />
-          <Body2 ml={2} onClick={() => props.TextMessageClick()}>
+          <Body2 ml={2} >
             Text message to customer with appointment info
           </Body2>
         </Box>
