@@ -1,13 +1,14 @@
+import { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { InputBase } from '@mui/material';
 import { useGetEmployeeServices } from 'apis/Employee/EmployeeApis';
 import { useUpdateEmployeesService } from 'apis/Service/serviceApis';
 
 import {
   Body1,
+  Body2,
   Box,
-  ButtonBase,
   FormControlLabel,
+  Grid,
   Switch,
 } from '@flyksoft/design';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
@@ -17,13 +18,26 @@ export const EmployeeServices = () => {
   const { data: employeeServices } = useGetEmployeeServices(id);
   const updateEmployeeServiceMutation = useUpdateEmployeesService(BRANCH_ID);
 
+  const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
+  const toggleAdditionalOptionsVisibility = (serviceId) => {
+    setVisibleAdditionalOptions((prevState) => {
+      if (prevState.includes(serviceId)) {
+        // If the ID is already in the array, remove it
+        return prevState.filter((id) => id !== serviceId);
+      } else {
+        // If the ID is not in the array, add it
+        return [...prevState, serviceId];
+      }
+    });
+  };
+
   return (
     <>
       {employeeServices?.results?.map((cat) => (
         <>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 2 }}>
             <Body1 sx={{ fontWeight: 600 }}>{cat?.categoryName}</Body1>
-            <ButtonBase>
+            {/* <ButtonBase>
               <Body1
                 sx={{
                   color: (theme) => theme.palette.primary.main,
@@ -32,109 +46,189 @@ export const EmployeeServices = () => {
               >
                 Enable All
               </Body1>
-            </ButtonBase>
+            </ButtonBase> */}
           </Box>
-          {cat?.services?.map((item) => (
-            <Box
+          {cat?.services?.map((item, index) => (
+            <Grid
+              container
+              direction='column'
+              p={2}
               sx={{
-                backgroundColor: (theme) => theme.palette.background.paper,
-                borderRadius: (theme) => theme.spacing(3),
-                border: (theme) => `1px solid ${theme.palette.grey[300]}`,
-                boxShadow: (theme) => theme.shadows[17],
-                mt: 2.5,
-                mb: 2,
-                px: 4,
-                pt: 2,
-                pb: 3,
+                backgroundColor: (theme: any) => theme.palette.background.paper,
+                border: (theme) => `2px solid ${theme.palette.grey[300]}`,
+                borderRadius: (theme: any) => theme.spacing(2.5),
               }}
+              mb={2}
+              key={item?.service?.id}
             >
-              <FormControlLabel
-                sx={{
-                  alignItems: 'center',
-                  '& .MuiTypography-root': {
-                    fontSize: '16px',
-                    fontWeight: 500,
-                  },
-                }}
-                control={
-                  <Switch
-                    sx={{ mr: 3 }}
-                    size='medium'
-                    checked={item.isActive}
-                    onChange={() => {
-                      // setSelectedService(item)
-                      updateEmployeeServiceMutation({
-                        employeeId: id,
-                        updatedService: {
-                          items: [
-                            {
-                              isActive: true,
-                              service: item?.service?.id,
-                              duration: item?.service?.duration,
-                              price: item?.service?.price,
-                              enableOnlineBooking:
-                                item?.service?.enableOnlineBooking,
-                            },
-                          ],
+              <Grid item mb={4}>
+                <FormControlLabel
+                  sx={{
+                    '& .MuiTypography-root': {
+                      fontSize: '16px',
+                      fontWeight: 600,
+                    },
+                  }}
+                  control={
+                    <Switch
+                      checked={item?.isActive}
+                      onChange={() => {
+                        updateEmployeeServiceMutation({
+                          employeeId: id,
+                          updatedService: {
+                            items: [
+                              {
+                                isActive: !item?.isActive,
+                                service: item?.service?.id,
+                                duration: item?.duration,
+                                price: item?.price,
+                                enableOnlineBooking: item?.enableOnlineBooking,
+                              },
+                            ],
+                          },
+                        });
+                      }}
+                      name='employeeStatus'
+                    />
+                  }
+                  label={item?.service?.name}
+                />
+              </Grid>
+              <Grid
+                container
+                justifyContent='space-between'
+                direction='row'
+                mb={4}
+              >
+                <Grid item ml={6}>
+                  <Body2 fontSize={16} fontWeight={500}>
+                    Duration
+                  </Body2>
+                </Grid>
+                <Grid item>
+                  <Body2
+                    pl={4}
+                    fontSize={16}
+                    fontWeight={500}
+                    sx={{
+                      borderBottom: (theme) =>
+                        `2px solid ${theme.palette.grey[300]}`,
+                    }}
+                  >
+                    {item?.duration}
+                  </Body2>
+                </Grid>
+              </Grid>
+              <Grid container justifyContent='space-between' mb={4}>
+                <Grid item ml={6}>
+                  <Body2 fontSize={16} fontWeight={500}>
+                    Price
+                  </Body2>
+                </Grid>
+                <Grid item>
+                  <Body2
+                    pl={4}
+                    fontWeight={500}
+                    fontSize={16}
+                    sx={{
+                      borderBottom: (theme) =>
+                        `2px solid ${theme.palette.grey[300]}`,
+                    }}
+                  >
+                    AED {item.price}
+                  </Body2>
+                </Grid>
+              </Grid>
+              {!visibleAdditionalOptions?.includes(item?.service?.id) ? (
+                <Grid item ml={6}>
+                  <Body2
+                    fontWeight={500}
+                    sx={{
+                      color: (theme) => theme.palette.primary.main,
+                      cursor: 'pointer',
+                    }}
+                    fontSize={16}
+                    onClick={() => {
+                      toggleAdditionalOptionsVisibility(item?.service.id);
+                    }}
+                  >
+                    Additional Option
+                  </Body2>
+                </Grid>
+              ) : null}
+              {visibleAdditionalOptions?.includes(item?.service?.id) ? (
+                <Grid id='additional' container direction='row'>
+                  <Grid
+                    item
+                    lg={12}
+                    sx={{
+                      display: 'flex',
+                      flexDirection: 'row',
+                      justifyContent: 'space-between',
+                    }}
+                    mt={2}
+                    ml={6}
+                  >
+                    <Body2 fontSize={15} fontWeight={500}>
+                      Enable in online booking
+                    </Body2>
+                    <FormControlLabel
+                      sx={{
+                        '& .MuiTypography-root': {
+                          fontSize: '16px',
+                          fontWeight: 600,
                         },
-                      });
-                    }}
-                  />
-                }
-                label={item?.service?.name}
-              />
-              <Box sx={{ display: 'grid', gap: 4, mt: 4, pl: 9.5 }}>
-                <Box
-                  sx={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                  }}
-                >
-                  <Body1>Duration </Body1>
-                  <InputBase
-                    size='small'
-                    placeholder='Enter Duration in min'
-                    name='duration'
-                    id='duration'
-                    value={item.duration}
+                      }}
+                      control={
+                        <Switch
+                          checked={item?.enableOnlineBooking}
+                          onChange={() => {
+                            updateEmployeeServiceMutation({
+                              employeeId: id,
+                              updatedService: {
+                                items: [
+                                  {
+                                    isActive: item?.isActive,
+                                    service: item?.service?.id,
+                                    duration: item?.duration,
+                                    price: item?.price,
+                                    enableOnlineBooking:
+                                      !item?.enableOnlineBooking,
+                                  },
+                                ],
+                              },
+                            });
+                          }}
+                          name='enableOnlineBooking'
+                        />
+                      }
+                    />
+                  </Grid>
+                  <Grid
+                    item
+                    lg={12}
                     sx={{
-                      width: 100,
-                      border: 'none',
-                      borderBottom: '1px solid',
-                      '& .MuiInputBase-input': {
-                        textAlign: 'center',
-                      },
+                      display: 'flex',
+                      flexDirection: 'row',
+                      justifyContent: 'space-between',
                     }}
-                  />
-                </Box>
-                <Box
-                  sx={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                  }}
-                >
-                  <Body1>Price</Body1>
-                  <InputBase
-                    size='small'
-                    placeholder='Enter Duration in min'
-                    name='duration'
-                    id='duration'
-                    value={item.price}
-                    sx={{
-                      width: 100,
-                      border: 'none',
-                      borderBottom: '1px solid',
-                      '& .MuiInputBase-input': {
-                        textAlign: 'center',
-                      },
-                    }}
-                  />
-                </Box>
-                <Body1>Additional Option</Body1>
-              </Box>
-            </Box>
+                    mt={3}
+                    ml={6}
+                  >
+                    <Body2 fontSize={15} fontWeigh={500}>
+                      Online booking
+                    </Body2>
+                    <Body2
+                      fontWeigh={600}
+                      fontSize={14}
+                      sx={{ color: '#5546A0', cursor: 'pointer' }}
+                    >
+                      Direct link
+                    </Body2>
+                  </Grid>
+                </Grid>
+              ) : null}
+            </Grid>
           ))}
         </>
       ))}
