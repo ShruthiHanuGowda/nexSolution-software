@@ -10,11 +10,13 @@ import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { AddSquare } from '@flyksoft/icons/svg';
 import { DropMenue } from '@flyksoft/modules/Components';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
-
+import { TextField } from '@mui/material';
+import { TextButtonWithDropMenu } from './partials/TextButtonWithDropMenu/TextButtonWithDropMenu';
 export const Send = (props: { TextMessageClick: () => void }) => {
   const theme = useTheme();
   const [permModalOpen, setPermModalOpen] = useState(false);
-
+  const [sendForOnlineBooking, setSendForOnlineBooking] = useState(false);
+  const [sendForEmployee, setSendForEmployee] = useState(false)
   const DropMenueItems = [
     {
       lable: 'Delete',
@@ -76,13 +78,19 @@ export const Send = (props: { TextMessageClick: () => void }) => {
           <DropMenue items={DropMenueItems} />
         </Box>
       </Box>
-
-
       <Body2 fontWeight={500}>
         Send for online bookings only:
       </Body2>
       <Box mt={2}>
-        <ClickText ClickIcon={<AddSquare />} text='Add message' onClick={() => console.log('sdf')} />
+        {sendForOnlineBooking ?
+          <TextButtonWithDropMenu
+            items={DropMenueItems}
+            onClick={() => { }}
+            Icon={<MessageIconSvg />}
+            text={'Internal notification to specific email address'}
+          /> :
+          <ClickText ClickIcon={<AddSquare />} text='Add message' onClick={() => setSendForOnlineBooking(true)} />
+        }
       </Box>
       <Body2 mt={3}>
         Send for employee-made bookings only:
