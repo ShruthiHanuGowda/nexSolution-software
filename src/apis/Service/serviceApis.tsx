@@ -386,6 +386,7 @@ export const useUpdateEmployeesService = (branchId: string) => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('serviceEmployees');
+        queryClient.refetchQueries('employeeServices');
       },
     }
   );

@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
-import { useAtomValue } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 const createProduct = async (
   branchId: string,
@@ -20,7 +21,8 @@ const createProduct = async (
     body: JSON.stringify(newProduct),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorMessage = await response.text();
+    throw new Error(errorMessage);
   }
   return response.json();
 };
@@ -29,6 +31,8 @@ export const useCreateProduct = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const setAlert = useSetAtom(alertAtom);
+
   return useMutation(
     (newProduct: any) => {
       if (!loginResponse?.accessToken) {
@@ -40,6 +44,13 @@ export const useCreateProduct = (branchId: string) => {
       onSuccess: () => {
         queryClient.refetchQueries('products');
         navigate('/en/product/products');
+      },
+      onError: (error) => {
+        setAlert({
+          open: true,
+          message: error.message,
+          severity: 'error',
+        });
       },
     }
   );

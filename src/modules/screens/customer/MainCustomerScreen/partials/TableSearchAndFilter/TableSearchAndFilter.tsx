@@ -1,11 +1,16 @@
 import { useState } from 'react';
+import { useAtom } from 'jotai';
+
 import { Box, IconButton, InputText } from '@flyksoft/design';
 import { FilterSvg, SearchSvg } from '@flyksoft/icons/svg';
-import { TableFilterDrawer } from './partials';
+
+import { customerQuerySearch, TableFilterDrawer } from './partials';
 
 export const TableSearchAndFilter = () => {
   const [openTableFilterDrawer, setOpenTableFilterDrawer] =
     useState<boolean>(false);
+  const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
+
   return (
     <>
       <Box
@@ -16,6 +21,13 @@ export const TableSearchAndFilter = () => {
         }}
       >
         <InputText
+          value={customerFilter?.query}
+          onChange={(e) =>
+            setCustomerFilter({
+              ...customerFilter,
+              query: e.target.value,
+            })
+          }
           size='tiny'
           sx={{
             width: '368px',

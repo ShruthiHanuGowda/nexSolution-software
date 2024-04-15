@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+
 import { RootState } from '../../store/store';
 
 type Employee = {
@@ -105,7 +106,7 @@ export const employeesApi = createApi({
     }),
     updateEmployeeProfileImage: builder.mutation<void, void>({
       query: ({ id, image }) => {
-        var bodyFormData = new FormData();
+        const bodyFormData = new FormData();
         bodyFormData.append('image', image);
         return {
           url: `/employee/${id}/image`,

@@ -1,17 +1,20 @@
 import { useNavigate } from 'react-router-dom';
+import { useGetEmployees } from 'apis/Employee/EmployeeApis';
+
 import { Box, Button, Hidden } from '@flyksoft/design';
 import { AddSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
+
 import { EmployeeListItem } from './partials';
-import { useGetEmployeesQuery } from 'apis/Employee/EmployeeApi';
 
 export const EmployeeList = () => {
-  const result = useGetEmployeesQuery({
-    showArchived: false,
-    query: '',
-    page: 1,
-    itemCount: 10,
-  });
+  // const result = useGetEmployeesQuery({
+  //   showArchived: false,
+  //   query: '',
+  //   page: 1,
+  //   itemCount: 10,
+  // });
+  const { data: employees } = useGetEmployees();
   const navigate = useNavigate();
   return (
     <Box
@@ -35,7 +38,7 @@ export const EmployeeList = () => {
         </Button>
       </Hidden>
       <Box sx={{ display: 'grid', gap: 3, mt: { lg: 4, xs: 0 } }}>
-        {result?.data?.results?.map((emp) => (
+        {employees?.results?.map((emp) => (
           <EmployeeListItem
             image={emp?.image || ''}
             name={emp.name}

@@ -1,4 +1,6 @@
 import { Outlet } from 'react-router-dom';
+import { Alert, Snackbar } from '@mui/material';
+import { atom, useAtom } from 'jotai';
 
 import {
   Box,
@@ -8,7 +10,17 @@ import {
   TopHeaderMobile,
 } from '@flyksoft/design';
 
+export const alertAtom = atom<{
+  open: boolean;
+  message: string;
+  severity: 'success' | 'error' | 'warning' | 'info';
+}>({
+  open: false,
+  message: '',
+  severity: 'success',
+});
 const MainLayout = () => {
+  const [alert, setAlert] = useAtom(alertAtom);
   return (
     <Box
       sx={{
@@ -31,6 +43,56 @@ const MainLayout = () => {
         },
       }}
     >
+      <Snackbar
+        open={alert.open}
+        autoHideDuration={6000}
+        onClose={() =>
+          setAlert({
+            ...alert,
+            open: false,
+          })
+        }
+        // sx={{
+        //   height: '70px',
+        //   borderRadius: '10px',
+        //   backgroundColor: 'white',
+        //   boxShadow: '0px 2px 10px 0px #E0E0E066',
+        //   border: '1px solid #E0E0E0',
+        //   position: 'relative',
+        //   '&:before': {
+        //     content: '""',
+        //     position: 'absolute',
+        //     top: 0,
+        //     bottom: 0,
+        //     left: '-1px',
+        //     width: '4px',
+        //     backgroundColor: 'red',
+        //     borderTopLeftRadius: '10px',
+        //     borderBottomLeftRadius: '10px',
+        //   },
+        //   '&.MuiSnackbar-root': {
+        //     bottom: '100px',
+        //   },
+        //   '& .MuiAlert-filledError': {
+        //     color: 'red',
+        //     backgroundColor: 'white',
+        //   },
+        // }}
+      >
+        <Alert
+          onClose={() =>
+            setAlert({
+              ...alert,
+              open: false,
+            })
+          }
+          severity={alert.severity}
+          variant='filled'
+          sx={{ width: '100%' }}
+        >
+          {alert.message}
+        </Alert>
+      </Snackbar>
       <Hidden lgDown>
         <aside>
           <LeftSidebar />
