@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { useGetVendors } from 'apis/Vendor/VendorApi';
+import { useGetVendorDetails, useGetVendors } from 'apis/Vendor/VendorApi';
 import { getCurrentDate } from 'helpers/date';
 import { atom, useAtom } from 'jotai';
 
@@ -70,7 +70,10 @@ export const NewPurchaseOrder = () => {
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
 
   const { data: vendors } = useGetVendors(BRANCH_ID);
-
+  const { data: vendorDetail, isLoading } = useGetVendorDetails(
+    selectedVendor?.id,
+    BRANCH_ID
+  );
   return (
     <Grid
       container
@@ -132,12 +135,18 @@ export const NewPurchaseOrder = () => {
           Cancel
         </Button>
         <Button
-          sx={{ borderRadius: '10px !important', px: 4 }}
+          sx={{ borderRadius: '10px !important', px: 4, width: '115.36px' }}
           variant='contained'
           onClick={() => {
             setPurchaseOrder({
               ...purchaseOrder,
-              vendor: { id: selectedVendor?.id, name: selectedVendor?.name },
+              vendor: {
+                id: selectedVendor?.id,
+                name: selectedVendor?.name,
+                email: vendorDetail?.email,
+                address: vendorDetail?.address,
+                phone: vendorDetail?.phone,
+              },
               orderDate: getCurrentDate(),
             });
             if (selectedVendor) {
@@ -148,8 +157,9 @@ export const NewPurchaseOrder = () => {
               setError('Select vendor');
             }
           }}
+          loading={isLoading}
         >
-          Create
+          {isLoading ? '' : 'Create'}
         </Button>
       </Box>
     </Grid>

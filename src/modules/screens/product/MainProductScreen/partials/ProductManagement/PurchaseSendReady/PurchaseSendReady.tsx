@@ -30,7 +30,7 @@ export const PurchaseSendReady = () => {
     setAddress((event.target as HTMLInputElement).value);
   }
   const createPurchaseOrder = useCreatePurchaseOrder();
-
+  console.log('purchaseOrder', purchaseOrder);
   const onSubmit = async (values, actions) => {
     setPurchaseOrder({
       ...purchaseOrder,
