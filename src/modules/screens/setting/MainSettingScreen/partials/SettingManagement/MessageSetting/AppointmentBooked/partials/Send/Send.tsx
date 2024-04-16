@@ -10,8 +10,7 @@ import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { AddSquare } from '@flyksoft/icons/svg';
 import { DropMenue } from '@flyksoft/modules/Components';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
-import { TextField } from '@mui/material';
-import { TextButtonWithDropMenu } from './partials/TextButtonWithDropMenu/TextButtonWithDropMenu';
+import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
 
 
 interface ISendProps {

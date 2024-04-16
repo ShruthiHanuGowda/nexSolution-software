@@ -36,7 +36,7 @@ export const TextButtonWithDropMenu: React.FC<ITextButtonWithDropMenu> = (props)
         </Body2>
       </Box>
       <Box mt={-1} ml={1}>
-        <DropMenue items={props.items} />
+        <DropMenue info={props} items={props.items} />
       </Box>
     </Box>
   )
