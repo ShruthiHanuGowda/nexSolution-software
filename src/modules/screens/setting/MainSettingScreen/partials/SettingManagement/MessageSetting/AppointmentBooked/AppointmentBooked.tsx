@@ -5,6 +5,7 @@ import {
   Box,
   Grid,
   Body2,
+  Modal
 } from '@flyksoft/design/components';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { Send } from './partials/Send/Send';
@@ -13,6 +14,7 @@ import { SendMessage } from './partials/SendMessage/SendMessage';
 import { InfoDrawer } from './partials/InfoDrawer/InfoDrawer';
 import { TextInfoDrawer } from './partials/TextInfoDrawer/TextInfoDrawer';
 import { InternalNotificationDrawer } from './partials/InternalNotificationDrawer/InternalNotificationDrawer';
+import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
 
 export const AppointmentBookedPage = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -20,6 +22,12 @@ export const AppointmentBookedPage = () => {
   const [openDrawer, setOpenDrawer] = useState(false);
   const [textDrawer, setTextDrawer] = useState(false);
   const [internalDrawer, setInternalDrawer] = useState(false);
+  const [open, setOpen] = useState(true);
+
+  const handleClose = () => {
+    setOpen(false);
+  }
+
   return (
     <>
       <Grid
@@ -136,6 +144,15 @@ export const AppointmentBookedPage = () => {
             onClose={() => setInternalDrawer(false)}
           />
         </Grid>
+        <Modal open={open} onClose={handleClose}>
+          <WarningModal
+            title='Message cannot be added'
+            subTitle='Only one text message can be sent per day.'
+            buttonText='ok'
+            onClose={handleClose}
+            onClickHandler={handleClose}
+          />
+        </Modal>
       </Grid>
     </>
   );
