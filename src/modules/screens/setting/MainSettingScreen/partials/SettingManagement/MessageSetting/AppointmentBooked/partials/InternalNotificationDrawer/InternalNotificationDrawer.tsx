@@ -5,19 +5,16 @@ import {
   ButtonBase,
   Drawer,
   Subtitle2,
+  Button
 } from '@flyksoft/design';
 import { CloseSvg } from '@flyksoft/icons/svg';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { EditSvg } from '@flyksoft/icons/svg';
 import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
+import { InputText } from '@flyksoft/design';
+
 export const InternalNotificationDrawer: FunctionComponent<{ open: boolean, onClose: () => void }> = (
   props
 ) => {
-  const [sendForAppointment, setSendForAppointment] = useState(false);
-  const [sendForBooked, setSendForBooked] = useState(false);
-  const [customize, setCustomize] = useState(false);
+  const [editEmail, setEditEmail] = useState(false);
   const list = () => (
     <Box
       sx={{
@@ -48,15 +45,39 @@ export const InternalNotificationDrawer: FunctionComponent<{ open: boolean, onCl
         flexDirection: 'row',
         justifyContent: 'space-between'
       }}>
-        <Box>
-          <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-            Email recipients
-          </Body2>
-          <Body2 mt={2}>
-            None
-          </Body2>
+        <Box sx={{ width: '100%' }}>
+          {!editEmail ?
+            <>
+              <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
+                Email recipients
+              </Body2>
+              <Body2 mt={2}>
+                None
+              </Body2>
+            </> :
+            <>
+              <Body2 mb={2} fontWeight={500} fontSize={13}>
+                recipients
+              </Body2>
+              <InputText size="small" placeholder='text@example.com' />
+              <Body2 mt={1} fontWeight={500} fontSize={12}>
+                Enter email addresses, separated by commas
+              </Body2>
+              <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+                <Button variant='outlined' onClick={() => setEditEmail(false)}>
+                  Cancel
+                </Button>
+                <Button
+                  sx={{ borderRadius: '10px !important', px: 4 }}
+                  variant='contained'
+                >
+                  Save
+                </Button>
+              </Box>
+            </>
+          }
         </Box>
-        <EditButton />
+        {!editEmail && <EditButton onClick={() => setEditEmail(true)} />}
       </Box>
       <Box
         sx={{
