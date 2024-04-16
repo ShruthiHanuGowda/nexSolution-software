@@ -9,6 +9,7 @@ import {
   Box,
   FormControlLabel,
   Grid,
+  Input,
   Switch,
 } from '@flyksoft/design';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
@@ -19,6 +20,8 @@ export const EmployeeServices = () => {
   const updateEmployeeServiceMutation = useUpdateEmployeesService(BRANCH_ID);
 
   const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
+  const [durations, setDurations] = useState({});
+  const [prices, setPrices] = useState({});
   const toggleAdditionalOptionsVisibility = (serviceId) => {
     setVisibleAdditionalOptions((prevState) => {
       if (prevState.includes(serviceId)) {
@@ -31,6 +34,52 @@ export const EmployeeServices = () => {
     });
   };
 
+  const handleDurationChange = (e, item) => {
+    const newDuration = Number(e.target.value);
+
+    setDurations((prevDurations) => ({
+      ...prevDurations,
+      [item?.service?.id]: newDuration,
+    }));
+
+    const newService = {
+      items: [
+        {
+          ...item,
+          service: item?.service?.id,
+          duration: newDuration,
+        },
+      ],
+    };
+
+    updateEmployeeServiceMutation({
+      employeeId: id,
+      updatedService: newService,
+    });
+  };
+  const handlePriceChange = (e, item) => {
+    const newPrice = Number(e.target.value);
+
+    setPrices((prevPrices) => ({
+      ...prevPrices,
+      [item?.service?.id]: newPrice,
+    }));
+
+    const newService = {
+      items: [
+        {
+          ...item,
+          service: item?.service?.id,
+          price: newPrice,
+        },
+      ],
+    };
+
+    updateEmployeeServiceMutation({
+      employeeId: id,
+      updatedService: newService,
+    });
+  };
   return (
     <>
       {employeeServices?.results?.map((cat) => (
@@ -106,7 +155,7 @@ export const EmployeeServices = () => {
                   </Body2>
                 </Grid>
                 <Grid item>
-                  <Body2
+                  {/* <Body2
                     pl={4}
                     fontSize={16}
                     fontWeight={500}
@@ -116,7 +165,19 @@ export const EmployeeServices = () => {
                     }}
                   >
                     {item?.duration}
-                  </Body2>
+                  </Body2> */}
+                  <Input
+                    type='number'
+                    value={durations[item?.duration] || item?.duration}
+                    onChange={(e) => handleDurationChange(e, item)}
+                    style={{
+                      '& .MuiInputBase-root': { border: 'none' },
+                      paddingLeft: '16px',
+                      fontSize: '16px',
+                      width: '80px',
+                      fontWeight: 500,
+                    }}
+                  />
                 </Grid>
               </Grid>
               <Grid container justifyContent='space-between' mb={4}>
@@ -126,7 +187,7 @@ export const EmployeeServices = () => {
                   </Body2>
                 </Grid>
                 <Grid item>
-                  <Body2
+                  {/* <Body2
                     pl={4}
                     fontWeight={500}
                     fontSize={16}
@@ -136,7 +197,19 @@ export const EmployeeServices = () => {
                     }}
                   >
                     AED {item.price}
-                  </Body2>
+                  </Body2> */}
+                  <Input
+                    type='number'
+                    value={prices[item?.price] || item?.price}
+                    onChange={(e) => handlePriceChange(e, item)}
+                    style={{
+                      '& .MuiInputBase-root': { border: 'none' },
+                      paddingLeft: '16px',
+                      fontSize: '16px',
+                      width: '80px',
+                      fontWeight: 500,
+                    }}
+                  />
                 </Grid>
               </Grid>
               {!visibleAdditionalOptions?.includes(item?.service?.id) ? (

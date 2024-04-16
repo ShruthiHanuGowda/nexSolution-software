@@ -220,7 +220,11 @@ export const Products = () => {
           }}
           mt={20}
         >
-          <Button variant='outlined' sx={{ px: 4 }}>
+          <Button
+            variant='outlined'
+            sx={{ px: 4 }}
+            onClick={() => navigate(-1)}
+          >
             Cancel
           </Button>
           <Button
