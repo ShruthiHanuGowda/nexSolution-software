@@ -2,7 +2,12 @@ import { useState } from 'react';
 
 import { Box } from '@flyksoft/design';
 
-import { ShowTimeBlockDrawer, TimeBlockDrawer } from './partials';
+import {
+  CalenderAppointmentOneDay,
+  HeaderAppointment,
+  ShowTimeBlockDrawer,
+  TimeBlockDrawer,
+} from './partials';
 
 export type TimeBoxType = {
   x: number;
@@ -29,8 +34,8 @@ const MainAppointmentScreen = () => {
           height: 'calc(100vh - 120px)',
         }}
       >
-        {/* <HeaderAppointment /> */}
-        {/* <CalenderAppointmentOneDay timeBox={timeBox} setTimeBox={setTimeBox} /> */}
+        <HeaderAppointment />
+        <CalenderAppointmentOneDay timeBox={timeBox} setTimeBox={setTimeBox} />
       </Box>
       {timeBox && (
         <TimeBlockDrawer
