@@ -65,15 +65,16 @@ export const NewPurchaseOrder = () => {
   const navigate = useNavigate();
   const theme = useTheme();
 
-  const [selectedVendor, setSelectedVendor] = useState('');
-  const [error, setError] = useState('');
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
+  const [selectedVendor, setSelectedVendor] = useState(purchaseOrder?.vendor);
+  const [error, setError] = useState('');
 
   const { data: vendors } = useGetVendors(BRANCH_ID);
   const { data: vendorDetail, isLoading } = useGetVendorDetails(
     selectedVendor?.id,
     BRANCH_ID
   );
+
   return (
     <Grid
       container
@@ -109,7 +110,7 @@ export const NewPurchaseOrder = () => {
         <Select
           value={
             vendors?.results.find((vendor) => vendor.id === selectedVendor?.id)
-              ?.name || ''
+              ?.name || purchaseOrder?.vendor?.name
           }
           onChange={(e) => {
             const selectedVendorName = e.target.value;

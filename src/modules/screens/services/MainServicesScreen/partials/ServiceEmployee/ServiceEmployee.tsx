@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useTheme } from '@mui/material';
+import { Input, useTheme } from '@mui/material';
 import {
   useGetServicesEmployeeQuery,
   useUpdateEmployeesService,
@@ -34,6 +34,9 @@ export const ServiceEmployee = () => {
   const theme = useTheme();
   const updateEmployeeServiceMutation = useUpdateEmployeesService(BRANCH_ID);
 
+  const [durations, setDurations] = useState({});
+  const [prices, setPrices] = useState({});
+
   const toggleActiveService = (employeeId: string, newOption) => {
     const newService = {
       items: [
@@ -60,6 +63,52 @@ export const ServiceEmployee = () => {
         // If the ID is not in the array, add it
         return [...prevState, employeeId];
       }
+    });
+  };
+  const handleDurationChange = (e, employee) => {
+    const newDuration = Number(e.target.value);
+
+    setDurations((prevDurations) => ({
+      ...prevDurations,
+      [employee.employee.id]: newDuration,
+    }));
+
+    const newService = {
+      items: [
+        {
+          ...employee,
+          service: id,
+          duration: newDuration,
+        },
+      ],
+    };
+
+    updateEmployeeServiceMutation({
+      employeeId: employee.employee.id,
+      updatedService: newService,
+    });
+  };
+  const handlePriceChange = (e, employee) => {
+    const newPrice = Number(e.target.value);
+
+    setPrices((prevPrices) => ({
+      ...prevPrices,
+      [employee.employee.id]: newPrice,
+    }));
+
+    const newService = {
+      items: [
+        {
+          ...employee,
+          service: id,
+          price: newPrice,
+        },
+      ],
+    };
+
+    updateEmployeeServiceMutation({
+      employeeId: employee.employee.id,
+      updatedService: newService,
     });
   };
   return (
@@ -120,7 +169,7 @@ export const ServiceEmployee = () => {
             </Grid>
             <Grid item>
               {/* <InputText label='45min' value="45min" variant='standard' placeholder="hello" /> */}
-              <Body2
+              {/* <Body2
                 pl={4}
                 fontSize={16}
                 fontWeight={500}
@@ -130,7 +179,20 @@ export const ServiceEmployee = () => {
                 }}
               >
                 {employee.duration}
-              </Body2>
+              </Body2> */}
+              <Input
+                type='number'
+                value={durations[employee.employee.id] || employee.duration}
+                onChange={(e) => handleDurationChange(e, employee)}
+                style={{
+                  '& .MuiInputBase-root': { border: 'none' },
+                  paddingLeft: '16px',
+                  fontSize: '16px',
+                  width: '80px',
+                  fontWeight: 500,
+                  // borderBottom: `2px solid ${theme.palette.grey[300]}`,
+                }}
+              />
             </Grid>
           </Grid>
           <Grid container justifyContent='space-between' mb={4}>
@@ -140,7 +202,7 @@ export const ServiceEmployee = () => {
               </Body2>
             </Grid>
             <Grid item>
-              <Body2
+              {/* <Body2
                 pl={4}
                 fontWeight={500}
                 fontSize={16}
@@ -150,7 +212,20 @@ export const ServiceEmployee = () => {
                 }}
               >
                 AED {employee.price}
-              </Body2>
+              </Body2> */}
+              <Input
+                type='number'
+                value={prices[employee.employee.id] || employee.price}
+                onChange={(e) => handlePriceChange(e, employee)}
+                style={{
+                  '& .MuiInputBase-root': { border: 'none' },
+                  paddingLeft: '16px',
+                  fontSize: '16px',
+                  width: '80px',
+                  fontWeight: 500,
+                  // borderBottom: `2px solid ${theme.palette.grey[300]}`,
+                }}
+              />
             </Grid>
           </Grid>
           {!visibleAdditionalOptions?.includes(employee.employee.id) ? (
