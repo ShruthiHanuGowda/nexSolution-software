@@ -23,6 +23,7 @@ export const Send: React.FC<ISendProps> = (props) => {
   const theme = useTheme();
   const [permModalOpen, setPermModalOpen] = useState(false);
   const [sendForOnlineBooking, setSendForOnlineBooking] = useState(false);
+  const [sendForEmployee, setSendForEmployee] = useState(false);
   const DropMenueItems = [
     {
       lable: 'Delete',
@@ -88,21 +89,31 @@ export const Send: React.FC<ISendProps> = (props) => {
         Send for online bookings only:
       </Body2>
       <Box mt={2}>
-        {sendForOnlineBooking ?
-          <TextButtonWithDropMenu
-            items={DropMenueItems}
-            onClick={() => props.InternalClick()}
-            Icon={<MessageIconSvg />}
-            text={'Internal notification to specific email address'}
-          /> :
-          <ClickText ClickIcon={<AddSquare />} text='Add message' onClick={() => setSendForOnlineBooking(true)} />
+        {
+          sendForOnlineBooking ?
+            <TextButtonWithDropMenu
+              items={DropMenueItems}
+              onClick={() => props.InternalClick()}
+              Icon={<MessageIconSvg />}
+              text={'Internal notification to specific email address'}
+            /> :
+            <ClickText ClickIcon={<AddSquare />} text='Add message' onClick={() => setSendForOnlineBooking(true)} />
         }
       </Box>
       <Body2 mt={3}>
         Send for employee-made bookings only:
       </Body2>
       <Box mt={2}>
-        <ClickText ClickIcon={<AddSquare />} text='Add message' onClick={() => console.log('sdf')} />
+        {
+          sendForEmployee ?
+            <TextButtonWithDropMenu
+              items={DropMenueItems}
+              onClick={() => props.InternalClick()}
+              Icon={<MessageIconSvg />}
+              text={'Internal notification to specific email address'}
+            /> :
+            <ClickText ClickIcon={<AddSquare />} text='Add message' onClick={() => setSendForEmployee(true)} />
+        }
       </Box>
       <GetPermissionModal
         onCancelation={() => setPermModalOpen(false)}
