@@ -139,6 +139,7 @@ import { AppointmentBookedPage } from '@flyksoft/modules/screens/setting/MainSet
 import { TextContent } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/TextContent/TextContent';
 import { TextPreviewContent } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/TextPreviewContent/TextPreviewContent';
 import { AppointmentCancelled } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentCancelled/AppointmentCancelled';
+import { UserProfile } from '@flyksoft/modules/screens/dashboard/MainDashboardScreen/UserProfile/UserProfile';
 import {
   AuthLayout,
   ForgotScreen,
@@ -161,6 +162,16 @@ export const ROUTES = {
       title: 'Dashboard',
     },
   },
+
+  USER_PROFILE_DASHBOARD: {
+    main: {
+      icon: <DashboardHomeSvg />,
+      path: '/user-profile',
+      href: accessRoutes('/'),
+      title: 'User Profile',
+    },
+  },
+
   APPOINTMENT: {
     main: {
       icon: <AppointmentSvg />,
@@ -1431,6 +1442,10 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.DASHBOARD.main.path) + '/',
               element: <MainDashboardScreen />,
+            }, 
+            {
+              path: defineRoutes(ROUTES.USER_PROFILE_DASHBOARD.main.path) + '/',
+              element: <UserProfile />,
             },
             {
               path: defineRoutes(ROUTES.APPOINTMENT.main.path) + '/',
