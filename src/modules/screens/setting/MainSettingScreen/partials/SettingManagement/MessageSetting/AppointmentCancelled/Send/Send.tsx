@@ -14,6 +14,7 @@ import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonW
 
 interface ISendProps {
   EmailCancelClick: () => void;
+  TextCancelClick: () => void;
 }
 
 export const Send: React.FC<ISendProps> = (props) => {
@@ -73,7 +74,7 @@ export const Send: React.FC<ISendProps> = (props) => {
           cursor: 'pointer'
         }} mb={2}>
           <MessageCloudIconSvg />
-          <Body2 ml={2} onClick={() => console.log('')}>
+          <Body2 ml={2} onClick={() => props.TextCancelClick()}>
             Cancellation text message to customer
           </Body2>
         </Box>

@@ -9,11 +9,13 @@ import {
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { Send } from './Send/Send';
 import { CancellationEmailDrawer } from './Send/partials/CancellationEmailDrawer';
+import { CancellationTextDrawer } from './Send/partials/CancellationTextDrawer';
 
 export const AppointmentCancelled = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [cancelEmailDrawer, setCancelEmailDrawer] = useState<boolean>(false);
+  const [cancelTextDrawer, setCancelTextDrawer] = useState<boolean>(false);
   return (
     <>
       <Grid
@@ -80,6 +82,7 @@ export const AppointmentCancelled = () => {
             <Grid mb={4}>
               <Send
                 EmailCancelClick={() => setCancelEmailDrawer(true)}
+                TextCancelClick={() => setCancelTextDrawer(true)}
               />
             </Grid>
           </Grid>
@@ -88,6 +91,10 @@ export const AppointmentCancelled = () => {
       <CancellationEmailDrawer
         open={cancelEmailDrawer}
         onClose={() => setCancelEmailDrawer(false)}
+      />
+      <CancellationTextDrawer
+        open={cancelTextDrawer}
+        onClose={() => setCancelTextDrawer(false)}
       />
     </>
   );
