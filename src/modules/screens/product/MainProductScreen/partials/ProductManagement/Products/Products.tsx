@@ -19,6 +19,7 @@ import { MoreDotsSvg, PasswordSvg } from '@flyksoft/icons/svg';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { ArchiveSvg } from '@flyksoft/icons/svg/common/ArchiveSvg';
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
+import AlertModalCustom from '@flyksoft/modules/Components/Share/AlertModalCustom';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import { purchaseOrderAtom } from '../NewPurchaseOrder';
@@ -32,8 +33,22 @@ export const Products = () => {
   const navigate = useNavigate();
   const [getPerm, setGetPerm] = useState<boolean>(false);
   const [addSingleProd, setAddSingleProd] = useState<boolean>(false);
+  const [priceModal, setPriceModal] = useState(false);
   const purchaseOrder = useAtomValue(purchaseOrderAtom);
 
+  const handleNextClick = () => {
+    const invalidProductExists =
+      purchaseOrder?.products?.some(
+        (product) =>
+          product.price === undefined || product.quantity === undefined
+      ) || !purchaseOrder?.products;
+
+    if (invalidProductExists) {
+      setPriceModal(true);
+    } else {
+      navigate('/en/product/purchase-send');
+    }
+  };
   return (
     <>
       <Grid
@@ -230,7 +245,7 @@ export const Products = () => {
           <Button
             sx={{ borderRadius: '10px !important', px: 5 }}
             variant='contained'
-            onClick={() => navigate('/en/product/purchase-send')}
+            onClick={handleNextClick}
           >
             Next
           </Button>
@@ -252,6 +267,14 @@ export const Products = () => {
 updated automatically and the purchase order will be
 marked as closed.'
           permButtonText='confirm'
+        />
+        <AlertModalCustom
+          body='Please ensure all products have a price and quantity before proceeding.'
+          title=''
+          isOpen={priceModal}
+          onClose={() => setPriceModal(false)}
+          onCancel={() => setPriceModal(false)}
+          cancelText='ok'
         />
       </Grid>
     </>
