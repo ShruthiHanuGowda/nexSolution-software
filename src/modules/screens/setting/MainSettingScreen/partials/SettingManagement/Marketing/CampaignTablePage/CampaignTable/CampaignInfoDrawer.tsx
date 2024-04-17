@@ -107,7 +107,7 @@ export const CampaignInfoDrawer: FunctionComponent<any> = (
         </Box>
         <Grid item>
           <CustomTabPanel value={value} index={0}>
-            <ContentDrawer />
+            <ContentDrawer type={props.type} />
           </CustomTabPanel>
           <CustomTabPanel value={value} index={1}>
             <Recipients />

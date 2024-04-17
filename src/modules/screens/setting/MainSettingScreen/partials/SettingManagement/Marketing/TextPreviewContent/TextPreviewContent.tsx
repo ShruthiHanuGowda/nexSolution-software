@@ -75,7 +75,7 @@ export const TextPreviewContent = () => {
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
-                  onClick={() => console.log('asdf')}
+                  onClick={() => navigate(ROUTES.SETTING_MARKETING_CAMPAIGN_TABLE.main.href)}
                 >
                   Next
                 </Button>

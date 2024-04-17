@@ -9,13 +9,13 @@ export const CampaignTable = () => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const [campaignInfoOpen, setCampaignInfoOpen] = useState<boolean>(false)
-
+  const [type, setType] = useState<string>('email')
   return (
     <>
       <Box>
         <CampaignDrawerAndFilter />
         <Box sx={{ flex: 1 }}>
-          <TableOverview onClickDetail={() => setCampaignInfoOpen(true)} />
+          <TableOverview onClickDetail={(type) => { setCampaignInfoOpen(true); setType(type) }} />
         </Box>
         <Box
           sx={{
@@ -30,7 +30,6 @@ export const CampaignTable = () => {
           mb={4}
         >
           <Box>
-
           </Box>
           <AddBottomButton onclick={() => { }} />
         </Box>
@@ -38,6 +37,7 @@ export const CampaignTable = () => {
       <CampaignInfoDrawer
         open={campaignInfoOpen}
         onClose={() => setCampaignInfoOpen(false)}
+        type={type}
       />
     </>
   );

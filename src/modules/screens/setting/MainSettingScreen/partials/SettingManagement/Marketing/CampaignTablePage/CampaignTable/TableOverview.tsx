@@ -18,11 +18,20 @@ const rows = [
     Delivered: '-',
     Opened: '-',
     Clicked: '-',
+    type: 'email',
+  },
+  {
+    Campaign: 'Test2',
+    Status: 'Draft2',
+    Delivered: '-2',
+    Opened: '-2',
+    Clicked: '-2',
+    type: 'text',
   },
 ];
 
 interface ITableOverviewProps {
-  onClickDetail: () => void;
+  onClickDetail: (type) => void;
 }
 
 export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
@@ -70,7 +79,7 @@ export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
             <TableRow
               sx={{ cursor: 'pointer' }}
               key={row.Campaign}
-              onClick={() => props.onClickDetail()}
+              onClick={() => props.onClickDetail(row.type)}
             >
               <TableCell scope='row'>{row.Campaign}</TableCell>
               <TableCell>{row.Status}</TableCell>
