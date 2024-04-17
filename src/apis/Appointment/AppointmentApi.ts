@@ -58,11 +58,11 @@ const fetchAppointments = async (appointments: any, token: string) => {
   return response.json();
 };
 
-export const useGetAppointments = () => {
+export const useGetAppointments = (appointments: any) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     'appointments',
-    (appointments: any) => {
+    () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }

@@ -15,6 +15,8 @@ import {
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 
+import { appointmentAtom } from '../MainAppointmentScreen';
+
 type TimeBlockDrawerProps = {
   onClose: () => void;
   timeInfo: any;
@@ -25,6 +27,8 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const [service, setService] = useState();
   const [customer, setCustomer] = useState();
   const [note, setNote] = useState('');
+
+  const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
 
   console.log('customer', customer);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
@@ -51,15 +55,15 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
     createAppointment.mutate({
       customer: customer,
       note: note,
+      date: props?.timeInfo?.startStr,
       services: [
         {
           service: service,
           employee: '65cca4ffeb2348638dd596d0',
-          resource: 'string',
-          date: props?.timeInfo?.startStr,
+          // resource: 'string',
           duration: 30,
           price: 0,
-          startAt: props?.timeInfo?.startStr,
+          startAt: '12:00:00',
         },
       ],
     });
@@ -108,6 +112,10 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
             onChange={(event, newValue) => {
               if (newValue) {
                 setCustomer(newValue.id);
+                setAppointmentInfo({
+                  ...appointmentInfo,
+                  customer: newValue,
+                });
               }
             }}
             renderInput={(params) => (
@@ -150,6 +158,10 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
             onChange={(event, newValue) => {
               if (newValue) {
                 setService(newValue.id);
+                setAppointmentInfo({
+                  ...appointmentInfo,
+                  service: newValue,
+                });
               }
             }}
             renderInput={(params) => (
