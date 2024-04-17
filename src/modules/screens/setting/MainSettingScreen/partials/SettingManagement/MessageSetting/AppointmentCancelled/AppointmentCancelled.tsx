@@ -77,42 +77,11 @@ export const AppointmentCancelled = () => {
                 Immediately when canceled
               </Body2>
             </Grid>
-            <Send
-              EmailCancelClick={() => setCancelEmailDrawer(true)}
-            />
-            <Body2 mt={3} ml={2} fontSize={13} fontWeight={500}>
-              When
-            </Body2>
-
-            <Body2
-              mt={3}
-              ml={1}
-              sx={{
-                display: 'flex',
-                flexDirection: "row",
-                alignItems: 'center',
-                fontSize: '16px',
-                fontWeight: '500'
-              }}>
-              To manage messages related to check-in go to
-              <Box ml={.5} sx={{
-                color: '#5546A0 !important'
-              }} fontSize={16} fontWeight={500} sx={{ borderBottom: '1px solid #5546A0' }}>
-                Check-In Process
-              </Box>
-            </Body2>
-            <Box my={3} ml={1} sx={{ display: 'flex', flexDirection: 'row' }}>
-              <Box sx={{
-                backgroundColor: '#5546A0',
-                borderRadius: '5rem',
-                width: '1rem',
-                height: '1rem'
-              }} mr={2}>
-              </Box>
-              <Body2 fontWeight={500} fontSize={16}>
-                Appointment time
-              </Body2>
-            </Box>
+            <Grid mb={4}>
+              <Send
+                EmailCancelClick={() => setCancelEmailDrawer(true)}
+              />
+            </Grid>
           </Grid>
         </Grid>
       </Grid>
