@@ -54,6 +54,7 @@ export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
             <TableCell>Delivered</TableCell>
             <TableCell>Opened</TableCell>
             <TableCell>Clicked</TableCell>
+            <TableCell>type</TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -86,6 +87,7 @@ export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
               <TableCell>{row.Delivered}</TableCell>
               <TableCell>{row.Opened}</TableCell>
               <TableCell>{row.Clicked}</TableCell>
+              <TableCell>{row.type}</TableCell>
             </TableRow>
           ))}
         </TableBody>
