@@ -10,6 +10,7 @@ import { SendCampaignTime } from './partials/SendCampaignTime/SendCampaignTime';
 import { CampaignInfo } from './partials/CampaignInfo/CampaignInfo';
 import { useNavigate } from 'react-router';
 import { ROUTES } from '@flyksoft/routes/router';
+
 export const CampaignMarketingSetting = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();

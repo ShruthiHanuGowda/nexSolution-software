@@ -136,6 +136,7 @@ import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScr
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
 import { PointSettingPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/PointSettingPage/PointSettingPage';
 import { AppointmentBookedPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentBooked/AppointmentBooked';
+import { TextContent } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/TextContent/TextContent';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1225,6 +1226,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MARKETING_TEXT_CONTENT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/text-content',
+      href: accessRoutes('/setting/marketing/text-content'),
+      title: 'Setting',
+    },
+  },
+
   SETTING_MARKETING_CAMPAIGN_SETTING: {
     main: {
       icon: <SettingHomeSvg />,
@@ -2036,6 +2046,10 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.SETTING_MARKETING_CONTENT.main.path),
               element: <ContentMarketing />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.path),
+              element: <TextContent />,
             },
             {
               path: defineRoutes(

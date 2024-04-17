@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
 import { useTheme } from '@mui/system';
@@ -17,7 +18,12 @@ export const EmailAndTextMarketing = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const navigate = useNavigate();
-
+  const [deliverMethod, setDeliverMethod] = useState('');
+  const handleSaveNavigation = () => {
+    if (deliverMethod === 'text') {
+      navigate(ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.href);
+    } else navigate(ROUTES.SETTING_MARKETING_CONTENT.main.href);
+  };
   return (
     <>
       <Grid
@@ -46,7 +52,10 @@ export const EmailAndTextMarketing = () => {
           <Grid item>
             <NewCampaign />
             <SendCampaignTo />
-            <DeliveryMethod />
+            <DeliveryMethod
+              setDeliverMethod={setDeliverMethod}
+              deliverMethod={deliverMethod}
+            />
             <MatchCustomer />
             <Grid
               item
@@ -66,7 +75,7 @@ export const EmailAndTextMarketing = () => {
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
-                  onClick={() => navigate(ROUTES.SETTING_MARKETING_CONTENT.main.href)}
+                  onClick={() => handleSaveNavigation()}
                 >
                   Save
                 </Button>

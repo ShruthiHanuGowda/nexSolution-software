@@ -8,11 +8,10 @@ import {
   FormControlLabel,
 } from '@flyksoft/design/components/importer';
 
-export const DeliveryMethod = () => {
+export const DeliveryMethod = (props: any) => {
   const theme = useTheme();
-  const [deliverMethod, setDeliverMethod] = useState('')
   function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
-    setDeliverMethod(event.target.value)
+    props.setDeliverMethod(event.target.value)
   }
   return (
     <>
@@ -41,7 +40,7 @@ export const DeliveryMethod = () => {
           <RadioGroup
             aria-labelledby='demo-controlled-radio-buttons-group'
             name='controlled-radio-buttons-group'
-            value={deliverMethod}
+            value={props.deliverMethod}
             onChange={handleIncDecRadioChange}
             sx={{
               display: 'flex',

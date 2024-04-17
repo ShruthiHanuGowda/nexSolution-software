@@ -15,14 +15,15 @@ import { InfoDrawer } from './partials/InfoDrawer/InfoDrawer';
 import { TextInfoDrawer } from './partials/TextInfoDrawer/TextInfoDrawer';
 import { InternalNotificationDrawer } from './partials/InternalNotificationDrawer/InternalNotificationDrawer';
 import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
-
+import { SendExampleEmailModal } from './partials/SendExampleEmailModal/SendExampleEmailModal';
 export const AppointmentBookedPage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [openDrawer, setOpenDrawer] = useState(false);
   const [textDrawer, setTextDrawer] = useState(false);
   const [internalDrawer, setInternalDrawer] = useState(false);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
+  const [openSendExample, setOpenSendExample] = useState(false);
 
   const handleClose = () => {
     setOpen(false);
@@ -153,6 +154,13 @@ export const AppointmentBookedPage = () => {
             onClickHandler={handleClose}
           />
         </Modal>
+        <SendExampleEmailModal
+          open={openSendExample}
+          onClose={() => setOpenSendExample(false)}
+          onCancel={() => setOpenSendExample(false)}
+          onClick={() => setOpenSendExample(false)}
+
+        />
       </Grid>
     </>
   );
