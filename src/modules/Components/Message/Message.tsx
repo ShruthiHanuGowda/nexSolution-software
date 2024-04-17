@@ -3,7 +3,7 @@ import {
   Box,
 } from '@flyksoft/design';
 
-export const Message = () => {
+export const Message = (props: { text: string }) => {
   return (
     <Box sx={{
       backgroundColor: '#EAE8F4',
@@ -13,9 +13,7 @@ export const Message = () => {
       position: 'relative',
     }} p={2}>
       <Body2>
-        You're all set! You have an appointment at test today, March 16 at 10:45 AM.
-
-        Click here to reschedule or cancel: https://flyksoft.com/vr549
+        {props.text}
       </Body2>
       <Box
         sx={{

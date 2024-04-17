@@ -9,6 +9,7 @@ import {
 } from '@flyksoft/design/components';
 import { useNavigate } from 'react-router';
 import { WYSEditor } from '@flyksoft/modules/Components';
+import { ROUTES } from '@flyksoft/routes/router';
 
 export const TextContent = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -74,7 +75,7 @@ export const TextContent = () => {
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
-                  onClick={() => console.log('asdf')}
+                  onClick={() => navigate(ROUTES.SETTING_MARKETING_TEXT_CONTENT_PREVIEW.main.href)}
                 >
                   Save
                 </Button>
