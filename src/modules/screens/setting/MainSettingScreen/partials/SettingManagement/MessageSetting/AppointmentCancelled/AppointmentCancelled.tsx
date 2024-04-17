@@ -10,12 +10,14 @@ import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSi
 import { Send } from './Send/Send';
 import { CancellationEmailDrawer } from './Send/partials/CancellationEmailDrawer';
 import { CancellationTextDrawer } from './Send/partials/CancellationTextDrawer';
+import { InternalNotificationDrawer } from './Send/partials/InternalNotificationDrawer';
 
 export const AppointmentCancelled = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [cancelEmailDrawer, setCancelEmailDrawer] = useState<boolean>(false);
   const [cancelTextDrawer, setCancelTextDrawer] = useState<boolean>(false);
+  const [internalNotif, setInternalNotif] = useState<boolean>(false);
   return (
     <>
       <Grid
@@ -83,6 +85,7 @@ export const AppointmentCancelled = () => {
               <Send
                 EmailCancelClick={() => setCancelEmailDrawer(true)}
                 TextCancelClick={() => setCancelTextDrawer(true)}
+                InternalNotifClick={() => setInternalNotif(true)}
               />
             </Grid>
           </Grid>
@@ -95,6 +98,10 @@ export const AppointmentCancelled = () => {
       <CancellationTextDrawer
         open={cancelTextDrawer}
         onClose={() => setCancelTextDrawer(false)}
+      />
+      <InternalNotificationDrawer
+        open={internalNotif}
+        onClose={() => setInternalNotif(false)}
       />
     </>
   );

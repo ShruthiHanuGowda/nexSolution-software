@@ -15,6 +15,7 @@ import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonW
 interface ISendProps {
   EmailCancelClick: () => void;
   TextCancelClick: () => void;
+  InternalNotifClick: () => void;
 }
 
 export const Send: React.FC<ISendProps> = (props) => {
@@ -89,7 +90,7 @@ export const Send: React.FC<ISendProps> = (props) => {
         {sendForOnlineBooking ?
           <TextButtonWithDropMenu
             items={DropMenueItems}
-            onClick={() => console.log('')}
+            onClick={() => props.InternalNotifClick()}
             Icon={<MessageIconSvg />}
             text={'Internal notification to specific email address'}
           /> :
