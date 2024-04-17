@@ -4,14 +4,13 @@ import {
   Box,
 } from '@flyksoft/design';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { EditSvg } from '@flyksoft/icons/svg';
-import { WYSEditor } from '@flyksoft/modules/Components';
 import { Typography } from '@flyksoft/design';
 import {
   InputText,
   Tab,
   Tabs,
 } from '@flyksoft/design/components';
+import { Message } from '@flyksoft/modules/Components/Message/Message';
 
 function CustomTabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -84,7 +83,11 @@ export const Customization = () => {
         </Box>
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
-        <div>sdf</div>
+        <Box m={2}>
+          <Message
+            text='You re all set! You have an appointment at test today, March 16 at 10:45 AM Click here to reschedule or cancel: https://flyksoft.com/vr549'
+          />
+        </Box>
       </CustomTabPanel>
 
 

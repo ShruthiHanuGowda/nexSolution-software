@@ -11,8 +11,9 @@ export const Message = (props: { text: string }) => {
       textAlign: 'start',
       maxWidth: '300px',
       position: 'relative',
-    }} p={2}>
-      <Body2>
+      zIndex: 3
+    }} p={2} px={4}>
+      <Body2 >
         {props.text}
       </Body2>
       <Box
@@ -22,9 +23,9 @@ export const Message = (props: { text: string }) => {
           height: '1.5rem ',
           position: 'absolute',
           rotate: '25deg',
-          left: '-.3rem',
+          left: '-.5rem',
           bottom: '1rem',
-          zIndex: '-1'
+          zIndex: 2
         }}>
       </Box>
     </Box>
