@@ -138,6 +138,7 @@ import { PointSettingPage } from '@flyksoft/modules/screens/setting/MainSettingS
 import { AppointmentBookedPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentBooked/AppointmentBooked';
 import { TextContent } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/TextContent/TextContent';
 import { TextPreviewContent } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/TextPreviewContent/TextPreviewContent';
+import { AppointmentCancelled } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentCancelled/AppointmentCancelled';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1353,6 +1354,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MESSAGE_SETTING_APPOINTMENT_CANCELLED: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/appointment-cancelled',
+      href: accessRoutes('/setting/message-setting/appointment-cancelled'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -2124,6 +2134,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_BOOKING.main.path
               ),
               element: <AppointmentBookedPage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_CANCELLED.main.path
+              ),
+              element: <AppointmentCancelled />,
             },
           ],
         },

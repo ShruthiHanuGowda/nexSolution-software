@@ -12,7 +12,7 @@ export const MessageSettingSidebar = () => {
       title: 'Appointment Booked',
       url: ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_BOOKING.main.href,
     },
-    { title: 'Appointment Canceled', url: ROUTES.SETTING_DISCOUNT_POINT_SETTING.main.href },
+    { title: 'Appointment Canceled', url: ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_CANCELLED.main.href },
     { title: 'Form Submitted', url: ROUTES.SETTING_DISCOUNT_POINT_SETTING.main.href },
     { title: 'Waitlist Entries', url: ROUTES.SETTING_DISCOUNT_POINT_SETTING.main.href },
     { title: 'Check-In Process', url: ROUTES.SETTING_DISCOUNT_POINT_SETTING.main.href },

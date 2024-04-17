@@ -12,11 +12,8 @@ import { DropMenue } from '@flyksoft/modules/Components';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
 
-
 interface ISendProps {
-  TextMessageClick: () => void;
-  EmailMessageClick: () => void;
-  InternalClick: () => void;
+  EmailCancelClick: () => void;
 }
 
 export const Send: React.FC<ISendProps> = (props) => {
@@ -57,7 +54,7 @@ export const Send: React.FC<ISendProps> = (props) => {
           cursor: 'pointer'
         }} mb={2}>
           <MessageIconSvg />
-          <Body2 ml={2} onClick={() => props.EmailMessageClick()}>
+          <Body2 ml={2} onClick={() => props.EmailCancelClick()}>
             Cancellation email to customer
           </Body2>
         </Box>
@@ -76,7 +73,7 @@ export const Send: React.FC<ISendProps> = (props) => {
           cursor: 'pointer'
         }} mb={2}>
           <MessageCloudIconSvg />
-          <Body2 ml={2} onClick={() => props.TextMessageClick()}>
+          <Body2 ml={2} onClick={() => console.log('')}>
             Cancellation text message to customer
           </Body2>
         </Box>
@@ -91,18 +88,12 @@ export const Send: React.FC<ISendProps> = (props) => {
         {sendForOnlineBooking ?
           <TextButtonWithDropMenu
             items={DropMenueItems}
-            onClick={() => props.InternalClick()}
+            onClick={() => console.log('')}
             Icon={<MessageIconSvg />}
             text={'Internal notification to specific email address'}
           /> :
           <ClickText ClickIcon={<AddSquare />} text='Add message' onClick={() => setSendForOnlineBooking(true)} />
         }
-      </Box>
-      <Body2 mt={3}>
-        Send for employee-made bookings only:
-      </Body2>
-      <Box mt={2}>
-        <ClickText ClickIcon={<AddSquare />} text='Add message' onClick={() => console.log('sdf')} />
       </Box>
       <GetPermissionModal
         onCancelation={() => setPermModalOpen(false)}

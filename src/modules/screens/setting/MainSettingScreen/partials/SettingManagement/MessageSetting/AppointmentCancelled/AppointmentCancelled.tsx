@@ -5,23 +5,15 @@ import {
   Box,
   Grid,
   Body2,
-  Modal
 } from '@flyksoft/design/components';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
-import { Send } from './partials/Send/Send';
-import { When } from './partials/When/When';
-import { SendMessage } from './partials/SendMessage/SendMessage';
-import { InfoDrawer } from './partials/InfoDrawer/InfoDrawer';
-import { TextInfoDrawer } from './partials/TextInfoDrawer/TextInfoDrawer';
-import { InternalNotificationDrawer } from './partials/InternalNotificationDrawer/InternalNotificationDrawer';
+import { Send } from './Send/Send';
+import { CancellationEmailDrawer } from './Send/partials/CancellationEmailDrawer';
 
-export const AppointmentBookedPage = () => {
+export const AppointmentCancelled = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-  const [openDrawer, setOpenDrawer] = useState(false);
-  const [textDrawer, setTextDrawer] = useState(false);
-  const [internalDrawer, setInternalDrawer] = useState(false);
-
+  const [cancelEmailDrawer, setCancelEmailDrawer] = useState<boolean>(false);
   return (
     <>
       <Grid
@@ -86,15 +78,12 @@ export const AppointmentBookedPage = () => {
               </Body2>
             </Grid>
             <Send
-              TextMessageClick={() => setTextDrawer(true)}
-              EmailMessageClick={() => setOpenDrawer(true)}
-              InternalClick={() => setInternalDrawer(true)}
+              EmailCancelClick={() => setCancelEmailDrawer(true)}
             />
             <Body2 mt={3} ml={2} fontSize={13} fontWeight={500}>
               When
             </Body2>
-            <When />
-            <SendMessage />
+
             <Body2
               mt={3}
               ml={1}
@@ -125,20 +114,12 @@ export const AppointmentBookedPage = () => {
               </Body2>
             </Box>
           </Grid>
-          <InfoDrawer
-            open={openDrawer}
-            onClose={() => setOpenDrawer(false)}
-          />
-          <TextInfoDrawer
-            open={textDrawer}
-            onClose={() => setTextDrawer(false)}
-          />
-          <InternalNotificationDrawer
-            open={internalDrawer}
-            onClose={() => setInternalDrawer(false)}
-          />
         </Grid>
       </Grid>
+      <CancellationEmailDrawer
+        open={cancelEmailDrawer}
+        onClose={() => setCancelEmailDrawer(false)}
+      />
     </>
   );
 };
