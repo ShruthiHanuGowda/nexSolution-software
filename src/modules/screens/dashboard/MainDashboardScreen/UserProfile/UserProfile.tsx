@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Box, H5 } from '@flyksoft/design';
 import { Avatar, Grid, Typography } from '@mui/material';
 import { Button, ButtonBase, Hidden } from '@mui/material';
@@ -9,12 +10,37 @@ import { useLocation } from 'react-router';
 import { Password } from './partials/Password/Password';
 import { Preferences } from './partials/Preferences/Preferences';
 import { Notificaitons } from './partials/Notifications/Notifications';
-const SideTabs = ['Password', 'Preferences', 'Notifications', 'Work Schedule', 'Services'];
+import { Services } from './partials/Services/Services';
+const SideTabs = ['Password', 'Preferences', 'Notifications', 'Services'];
+
 export const UserProfile = () => {
+  const [page, setPage] = useState('');
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
   const location = useLocation();
+  const handlePageClick = (page: string) => {
+    setPage(page);
+
+  }
+  const handlePageChange = () => {
+    switch (page.toLocaleLowerCase()) {
+      case 'password':
+        return <Password />;
+        break;
+      case 'preferences':
+        return <Preferences />;
+        break;
+      case 'notifications':
+        return <Notificaitons />;
+        break;
+      case 'services':
+        return <Services />;
+        break;
+      default:
+        break;
+    }
+  }
   return (
     <Box
       sx={{
@@ -91,25 +117,25 @@ export const UserProfile = () => {
         <Grid ml={4} lg={4} container direction='column'>
           {SideTabs.map((tab) => (
             <Grid item mb={5}>
-              <Link to={tab.toLocaleLowerCase()}>
-                <Typography
-                  style={{
-                    color: isActive(tab.toLocaleLowerCase())
-                      ? '#101010'
-                      : '#808080',
-                    fontWeight: isActive(tab.toLocaleLowerCase())
-                      ? 'bold'
-                      : 'normal',
-                  }}
-                >
-                  {tab}
-                </Typography>
-              </Link>
+              <Typography
+                onClick={() => handlePageClick(tab)}
+                style={{
+                  color: page === tab
+                    ? '#101010'
+                    : '#808080',
+                  fontWeight: page === tab
+                    ? 'bold'
+                    : 'normal',
+                  cursor: 'pointer'
+                }}
+              >
+                {tab}
+              </Typography>
             </Grid>
           ))}
         </Grid>
         <Grid lg={7}>
-          <Notificaitons />
+          {handlePageChange()}
         </Grid>
       </Grid>
     </Box>

@@ -1,11 +1,8 @@
-import { useState } from 'react';
 import { Grid } from '@flyksoft/design/components/importer';
 import { useTheme } from '@mui/material';
 import {
   Body2,
   FormControlLabel,
-  MenuItem,
-  Select,
   Switch,
 } from '@flyksoft/design';
 
