@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@mui/system';
 import { formatDate } from 'helpers/date';
-import { useAtomValue } from 'jotai';
+import { useAtom } from 'jotai';
 
 import {
   Body1,
@@ -15,7 +15,7 @@ import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionMo
 import AlertModalCustom from '@flyksoft/modules/Components/Share/AlertModalCustom';
 import { ROUTES } from '@flyksoft/routes/router';
 
-import { purchaseOrderAtom } from '../NewPurchaseOrder';
+import { initialPurchaseOrder, purchaseOrderAtom } from '../NewPurchaseOrder';
 
 import { AddMultipleProductModal } from './partials/AddMultipleProducts/AddMultipleProducts';
 import { AddSingleProduct } from './partials/AddSingleProduct/AddSingleProduct';
@@ -27,7 +27,7 @@ export const Products = () => {
   const [getPerm, setGetPerm] = useState<boolean>(false);
   const [addSingleProd, setAddSingleProd] = useState<boolean>(false);
   const [priceModal, setPriceModal] = useState(false);
-  const purchaseOrder = useAtomValue(purchaseOrderAtom);
+  const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
   const handleNextClick = () => {
     const invalidProductExists =
       purchaseOrder?.products?.some(
@@ -184,7 +184,10 @@ export const Products = () => {
           <Button
             variant='outlined'
             sx={{ px: 4 }}
-            onClick={() => navigate(-1)}
+            onClick={() => {
+              setPurchaseOrder(initialPurchaseOrder);
+              navigate(-1);
+            }}
           >
             Cancel
           </Button>

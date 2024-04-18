@@ -1,26 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Select } from '@mui/material';
+import { useTheme } from '@emotion/react';
+import { useMediaQuery } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
-import {
-  useGetVendorBrands,
-  useGetVendorCategories,
-  useGetVendorProducts,
-} from 'apis/Vendor/VendorApi';
+import { useGetVendorProducts } from 'apis/Vendor/VendorApi';
 import { useAtom } from 'jotai';
 
 import {
-  Body2,
   Box,
   Divider,
   Grid,
-  MenuItem,
+  InputText,
   Modal,
+  Pagination,
 } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { CloseSvg } from '@flyksoft/icons/svg';
+import { CloseSvg, SearchSvg } from '@flyksoft/icons/svg';
 
 import { purchaseOrderAtom } from '../../../NewPurchaseOrder';
 
@@ -35,27 +32,15 @@ export const AddMultipleProductModal: React.FunctionComponent<
   MyComponentProps
 > = ({ open, onClose }) => {
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
-  const [selectedCategory, setSelectedCategory] = useState<{
-    name: string;
-    id: string;
-  }>();
-  const [selectedBrand, setSelectedBrand] = useState<{
-    name: string;
-    id: string;
-  }>();
-
   const { id } = useParams();
-
-  const { data: categories } = useGetVendorCategories(id);
-  const { data: brands } = useGetVendorBrands(id);
-
-  const { data: vendorProducts } = useGetVendorProducts(
-    id,
-    selectedBrand?.id,
-    selectedCategory?.id
-  );
+  const theme = useTheme();
+  const [page, setPage] = useState(1);
+  const [query, setQuery] = useState('');
+  const { data: vendorProducts } = useGetVendorProducts(id, page, query);
 
   const [productList, setProductList] = useState(vendorProducts?.results);
+
+  const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
 
   useEffect(() => {
     if (vendorProducts) {
@@ -81,6 +66,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
       ...purchaseOrder,
       products: uniqueProducts,
     });
+    setProductList(vendorProducts?.results);
     onClose();
   };
   return (
@@ -147,86 +133,49 @@ export const AddMultipleProductModal: React.FunctionComponent<
                 alignItems: 'center',
               }}
             >
-              <Grid item mr={1} lg={8}>
-                <Body2
-                  sx={{
-                    color: (theme: any) => theme.palette.text.primary,
-                    fontWeight: 600,
-                  }}
-                  mb={1}
-                >
-                  Category
-                </Body2>
-                <Select
-                  defaultValue='select category'
-                  fullWidth
-                  value={
-                    categories?.results.find(
-                      (cat) => cat.id === selectedCategory?.id
-                    )?.name || ''
-                  }
-                  id='category'
-                  onChange={(e) => {
-                    const selectedCategoryName = e.target.value;
-                    const selectedCategory = categories?.results?.find(
-                      (cat) => cat.name === selectedCategoryName
-                    );
-                    setSelectedCategory(selectedCategory);
-                  }}
-                >
-                  {categories?.results?.map(
-                    (cat: { name: string; id: string }) => (
-                      <MenuItem id={cat.id} value={cat.name}>
-                        {cat.name}
-                      </MenuItem>
-                    )
-                  )}
-                </Select>
-              </Grid>
-              <Grid item lg={8}>
-                <Body2
-                  sx={{
-                    color: (theme: any) => theme.palette.text.primary,
-                    fontWeight: 600,
-                  }}
-                  mb={1}
-                >
-                  Brand Names
-                </Body2>
-                <Select
-                  defaultValue='select brand'
-                  fullWidth
-                  id='brand'
-                  value={
-                    brands?.results.find(
-                      (brand) => brand.id === selectedBrand?.id
-                    )?.name || ''
-                  }
-                  onChange={(e) => {
-                    const selectedBrandName = e.target.value;
-                    const selectedBrand = brands?.results?.find(
-                      (brand) => brand.name === selectedBrandName
-                    );
-                    setSelectedBrand(selectedBrand);
-                  }}
-                >
-                  {brands?.results?.map(
-                    (brand: { name: string; id: string }) => (
-                      <MenuItem id={brand.id} value={brand.name}>
-                        {brand.name}
-                      </MenuItem>
-                    )
-                  )}
-                </Select>
-              </Grid>
+              <InputText
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                size='tiny'
+                sx={{
+                  width: '368px',
+                  '& .MuiInputBase-root': {
+                    borderRadius: (theme) => theme.spacing(1.9),
+                    backgroundColor: (theme) => theme.palette.background.paper,
+                    boxShadow: (theme) => theme.shadows[11],
+                    '& input ': {
+                      padding: '8px 16px',
+                    },
+                  },
+                }}
+                placeholder='Search by name, category or brand '
+                InputProps={{
+                  endAdornment: <SearchSvg />,
+                }}
+              />
             </Grid>
-            <Grid item lg={12} mt={4}>
+            <Grid item lg={12} mt={2}>
               <AddProductModalTable
                 productList={productList}
                 setProductList={setProductList}
               />
             </Grid>
-            <Grid item lg={12} mb={2} mt={6}>
+            {Math.ceil(vendorProducts?.maxItemsCount / 10) > 1 && (
+              <Pagination
+                sx={{
+                  '& .MuiPaginationItem-previousNext ': {
+                    backgroundColor: '#FCFCFC !important',
+                  },
+                  mt: 2,
+                }}
+                size={!isMatch ? 'large' : 'medium'}
+                count={Math.ceil(vendorProducts?.maxItemsCount / 10)}
+                defaultPage={1}
+                shape='rounded'
+                onChange={(event, value) => setPage(value)}
+              />
+            )}
+            <Grid item lg={12} mb={2} mt={2}>
               <Divider />
             </Grid>
             <Grid

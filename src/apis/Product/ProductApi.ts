@@ -43,6 +43,7 @@ export const useCreateProduct = (branchId: string) => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('products');
+        queryClient.invalidateQueries('vendorProducts');
         navigate('/en/product/products');
       },
       onError: (error) => {

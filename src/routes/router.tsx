@@ -21,6 +21,7 @@ import {
   CustomerDetailsAllMembeship,
   CustomerDetailsHistory,
 } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials';
+import { UserProfile } from '@flyksoft/modules/screens/dashboard/MainDashboardScreen/UserProfile/UserProfile';
 import { EmployeeInfo } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials';
 import { AddEmployee } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/AddEmployee';
 import { EmployeeHome } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeHome/EmployeeHome';
@@ -34,6 +35,7 @@ import { ProductHome } from '@flyksoft/modules/screens/product/MainProductScreen
 import { ProductList } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductList/ProductList';
 import { ProductPurchaseCheckout } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductPurchaseCheckout/ProductPurchaseCheckout';
 import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products';
+import { ReorderProducts } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products/ReorderProducts';
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder';
 import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseSendReady/PurchaseSendReady';
 import { AddCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/AddCategory/AddCategory';
@@ -77,6 +79,7 @@ import { AddNewDailyDealsTablePage } from '@flyksoft/modules/screens/setting/Mai
 import { AddNewDiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddNewDiscountTablePage/AddNewDiscountTablePage';
 import { DailyDealsTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DailyDealsTablePage/DailyDealsTablePage';
 import { DiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DiscountTablePage/DiscountTablePage';
+import { PointSettingPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/PointSettingPage/PointSettingPage';
 import { Expenses } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/Expenses';
 import { AddExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/AddExpense/AddExpense';
 import { EditExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/EditExpense/EditExpense';
@@ -105,8 +108,12 @@ import { EmailAndTextMarketing } from '@flyksoft/modules/screens/setting/MainSet
 import { EmailAndTextMarketingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/EmailAndTextMarketingHome/EmailAndTextMarketingHome';
 import { PhotosHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/PhotosHome/PhotosHome';
 import { PhotoPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/PhotosPage/PhotosPage';
+import { TextContent } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/TextContent/TextContent';
+import { TextPreviewContent } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/TextPreviewContent/TextPreviewContent';
 import { Membership } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Membership/Membership';
 import { MembershipHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MembershipHome/MembershipHome';
+import { AppointmentBookedPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentBooked/AppointmentBooked';
+import { AppointmentCancelled } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentCancelled/AppointmentCancelled';
 import { EmployeeSection } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/EmployeeSection/EmployeeSection';
 import { Preferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/Preferences/Preferences';
 import { SetupIntegration } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/SetupIntegration/SetupIntegration';
@@ -134,12 +141,6 @@ import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettin
 import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockPin';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
-import { PointSettingPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/PointSettingPage/PointSettingPage';
-import { AppointmentBookedPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentBooked/AppointmentBooked';
-import { TextContent } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/TextContent/TextContent';
-import { TextPreviewContent } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/TextPreviewContent/TextPreviewContent';
-import { AppointmentCancelled } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentCancelled/AppointmentCancelled';
-import { UserProfile } from '@flyksoft/modules/screens/dashboard/MainDashboardScreen/UserProfile/UserProfile';
 import {
   AuthLayout,
   ForgotScreen,
@@ -314,6 +315,14 @@ export const ROUTES = {
       path: '/product/new-purchase-order/:id',
       href: accessRoutes('/product/new-purchase-order'),
       title: 'New Purchase',
+    },
+  },
+  PRODUCT_REORDER_PURCHASE_ORDER: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/reorder/:id',
+      href: accessRoutes('/product/reorder'),
+      title: 'Reorder Purchase',
     },
   },
   PRODUCT_PRODUCTS: {
@@ -1442,7 +1451,7 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.DASHBOARD.main.path) + '/',
               element: <MainDashboardScreen />,
-            }, 
+            },
             {
               path: defineRoutes(ROUTES.USER_PROFILE_DASHBOARD.main.path) + '/',
               element: <UserProfile />,
@@ -1533,6 +1542,12 @@ export const router = createBrowserRouter(
                     ROUTES.PRODUCT_ADD_NEW_PURCHASE_ORDER.main.path
                   ),
                   element: <Products />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.PRODUCT_REORDER_PURCHASE_ORDER.main.path
+                  ),
+                  element: <ReorderProducts />,
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_PRODUCTS.main.path),
@@ -2083,11 +2098,15 @@ export const router = createBrowserRouter(
               element: <ContentMarketing />,
             },
             {
-              path: defineRoutes(ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.path),
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.path
+              ),
               element: <TextContent />,
             },
             {
-              path: defineRoutes(ROUTES.SETTING_MARKETING_TEXT_CONTENT_PREVIEW.main.path),
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_TEXT_CONTENT_PREVIEW.main.path
+              ),
               element: <TextPreviewContent />,
             },
             {
@@ -2119,7 +2138,9 @@ export const router = createBrowserRouter(
               element: <DiscountTablePage />,
             },
             {
-              path: defineRoutes(ROUTES.SETTING_DISCOUNT_POINT_SETTING.main.path),
+              path: defineRoutes(
+                ROUTES.SETTING_DISCOUNT_POINT_SETTING.main.path
+              ),
               element: <PointSettingPage />,
             },
             {
