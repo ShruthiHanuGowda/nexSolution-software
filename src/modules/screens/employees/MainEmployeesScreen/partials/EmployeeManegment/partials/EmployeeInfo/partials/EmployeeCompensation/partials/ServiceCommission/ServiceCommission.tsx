@@ -6,9 +6,13 @@ import {
   Radio,
   Switch,
 } from '@flyksoft/design/components';
+import RadioGroup from '@mui/material/RadioGroup';
+import { CommissionTable } from './partials/CommissionTable/CommissionTable';
 
 export const ServiceCommission = (props: any) => {
   const [dispatchCompleted, setDispatchCompleted] = useState(false);
+  const [commisionKind, setCommisionKind] = useState('');
+  const [typeKind, setTypeKind] = useState('');
   useEffect(() => {
     if (dispatchCompleted) {
       props.submit();
@@ -17,6 +21,15 @@ export const ServiceCommission = (props: any) => {
       setDispatchCompleted(false);
     };
   }, [dispatchCompleted]);
+
+  function handleCommisiontTypeChange(event: React.ChangeEvent<HTMLInputElement>) {
+    setCommisionKind((event.target as HTMLInputElement).value);
+  }
+
+  function handleTypeKindChange(event: React.ChangeEvent<HTMLInputElement>) {
+    setTypeKind((event.target as HTMLInputElement).value);
+  }
+
   return (
     <Box
       sx={{
@@ -56,27 +69,86 @@ export const ServiceCommission = (props: any) => {
           Compensation is calculated as a percentage of service sales
         </Body2>
 
-        <Box sx={{ pl: 7, pt: 2.5 }}>
+        <RadioGroup
+          aria-labelledby='demo-controlled-radio-buttons-group'
+          name='controlled-radio-buttons-group'
+          value={commisionKind}
+          onChange={handleCommisiontTypeChange}
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            width: '100%',
+            '.MuiFormControlLabel-root': {
+              marginRight: 1,
+              marginLeft: -0.5,
+            },
+            marginTop: '2rem',
+            marginLeft: '3.5rem'
+
+          }}
+        >
           <FormControlLabel
-            value='Basic service commission'
+            value='Basic'
             control={<Radio />}
             label='Basic service commission'
           />
-          <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
+          <Body2 ml={5.5} mt={1} mb={4} sx={{ color: (theme) => theme.palette.text.secondary }}>
             A flat percentage of total sales
           </Body2>
-        </Box>
-        <Box sx={{ pl: 7, pt: 2.5 }}>
+
           <FormControlLabel
-            value='Sliding scale service commission'
+            value='Sliding'
             control={<Radio />}
             label='Sliding scale service commission'
           />
-          <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
+          <Body2 ml={5.5} mt={1} mb={4} sx={{ color: (theme) => theme.palette.text.secondary }}>
             Percentage depends on amount sold
           </Body2>
-        </Box>
+        </RadioGroup>
+        {commisionKind === 'Sliding' && <Box sx={{ marginLeft: '4rem' }}>
+          <CommissionTable />
+        </Box>}
+        {commisionKind === 'Sliding' &&
+          <Box ml={8} mt={4}>
+            <Body2 fontSize={14} fontWeight={500} sx={{ color: '#808080' }}>
+              Type
+            </Body2>
+            <RadioGroup
+              aria-labelledby='demo-controlled-radio-buttons-group'
+              name='controlled-radio-buttons-group'
+              value={typeKind}
+              onChange={handleTypeKindChange}
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                width: '100%',
+                '.MuiFormControlLabel-root': {
+                  marginRight: 1,
+                  marginLeft: -0.5,
+                },
+                marginTop: '2rem',
+              }}
+            >
+              <FormControlLabel
+                value='Basic'
+                control={<Radio />}
+                label='Zero-based'
+              />
+              <Body2 ml={5.5} mt={1} mb={4} sx={{ color: (theme) => theme.palette.text.secondary }}>
+                Rate of highest tier reached applies to total sales
+              </Body2>
+
+              <FormControlLabel
+                value='Sliding'
+                control={<Radio />}
+                label='Progressive'
+              />
+              <Body2 ml={5.5} mt={1} mb={4} sx={{ color: (theme) => theme.palette.text.secondary }}>
+                Percentages only apply to their respective tier
+              </Body2>
+            </RadioGroup>
+          </Box>}
       </Box>
-    </Box>
+    </Box >
   );
 };
