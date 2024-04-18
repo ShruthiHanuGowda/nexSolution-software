@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Body1, Body2, Box, FormControlLabel, Switch } from '@flyksoft/design';
-
+import { InputText } from '@flyksoft/design';
 export const Hourly = (props: any) => {
   const [dispatchCompleted, setDispatchCompleted] = useState(false);
+  const [hourlyVal, setHourlyVal] = useState('')
   useEffect(() => {
     if (dispatchCompleted) {
       props.submit();
@@ -54,6 +55,32 @@ export const Hourly = (props: any) => {
           </>
         }
       />
+      {
+        props.hourly && <Box ml={9} sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}>
+          <Body2 mt={2}>Amount per hour</Body2>
+          <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'end' }}>
+            <InputText sx={{
+              ackgroundColor: '#F0F0F0',
+              width: '160px',
+              padding: '0',
+              '& .MuiInputBase-root': { border: 'none', padding: '0rem' },
+              '& .MuiInputBase-root:focus-within': { border: 'none' },
+              '& .MuiInputBase-root:hover': { border: 'none' },
+            }} placeholder='e.g. AED 10.00'
+              value={hourlyVal}
+              onChange={(e) => setHourlyVal(e.target.value)}
+              size='0'
+            />
+            <Box mt={-2} sx={{ height: '1px', width: 150, backgroundColor: '#808080' }}>
+            </Box>
+          </Box>
+        </Box>
+      }
     </Box>
   );
 };
