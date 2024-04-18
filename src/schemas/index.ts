@@ -109,3 +109,10 @@ export const purchaseRecipientSchema = yup.object().shape({
   recipientPhone: yup.string().required(),
   recipientAddress: yup.string().required(),
 });
+
+export const timeLineSchema = yup.object().shape({
+  note: yup.string().required(),
+  employee: yup.string().required(),
+  date: yup.string().required(),
+  category: yup.string().required(),
+});

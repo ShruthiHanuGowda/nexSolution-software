@@ -540,7 +540,7 @@ export const useAddTimeLine = (branchId: string, customerId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
 
-  const mutation = useMutation(
+  return useMutation(
     (timeLine) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
@@ -558,8 +558,6 @@ export const useAddTimeLine = (branchId: string, customerId: string) => {
       },
     }
   );
-
-  return mutation.mutate;
 };
 
 const fetchMemberShips = async (
