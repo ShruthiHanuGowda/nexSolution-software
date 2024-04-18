@@ -5,8 +5,10 @@ import {
   Body2,
 } from '@flyksoft/design';
 import { Service } from './partials/Service/Service';
+import { GetPermissionModal } from '@flyksoft/modules/Components';
 
 export const Services = () => {
+  const [showService, setShowService] = useState(false)
   const theme = useTheme();
   const [services, setSerivices] = useState([
     { id: 1, active: false, name: 'Manicure' },
@@ -54,6 +56,16 @@ export const Services = () => {
           )
         })
       }
+      <GetPermissionModal
+        title='Disable Service Category'
+        subtitle='Please confirm that you want to disable all services for
+the category “Haircuts”.'
+        permButtonText='Confirm'
+        onCancelation={() => setShowService(false)}
+        onClose={() => setShowService(false)}
+        onPermission={() => setShowService(false)}
+        open={showService}
+      />
     </Grid>
   )
 }
