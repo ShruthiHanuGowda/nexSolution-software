@@ -17,6 +17,7 @@ import {
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 
 import { purchaseOrderAtom } from '../../../../../NewPurchaseOrder';
 
@@ -25,8 +26,9 @@ export const ProductOverviewTable = () => {
   const [prices, setPrices] = useState([]);
   const [quantity, setQuantity] = useState([]);
   const { id } = useParams();
+  const [modal, setModal] = useState(false);
+  const [selectedItem, setSelectedItem] = useState('');
   const { data: vendorDetails } = useGetVendorDetails(id, BRANCH_ID);
-
   useEffect(() => {
     let totalSum = purchaseOrder?.products?.reduce(
       (sum, product) => sum + (product?.total || 0),
@@ -72,219 +74,239 @@ export const ProductOverviewTable = () => {
       });
     }
   }, [vendorDetails]);
+  const handleDeleteItem = () => {
+    const updatedProducts = purchaseOrder.products.filter(
+      (product) => product.id !== selectedItem
+    );
+
+    setPurchaseOrder({
+      ...purchaseOrder,
+      products: updatedProducts,
+    });
+    setModal(false);
+  };
   return (
-    <TableContainer component={Paper}>
-      <Table size='small' sx={{ minWidth: 650 }} aria-label='simple table'>
-        <TableHead>
-          <TableRow>
-            <TableCell sx={{ fontWeight: 600, padding: '5px 2px' }}>
-              Product Name
-            </TableCell>
-            <TableCell
-              sx={{ fontWeight: 600, padding: '5px 2px' }}
-              align='center'
-            >
-              Business Cost&nbsp;
-            </TableCell>
-            <TableCell
-              sx={{ fontWeight: 600, padding: '5px 2px' }}
-              align='center'
-            >
-              Stock&nbsp;
-            </TableCell>
-            <TableCell
-              sx={{ fontWeight: 600, padding: '5px 2px' }}
-              align='center'
-            >
-              &nbsp;QTY
-            </TableCell>
-            <TableCell
-              sx={{ fontWeight: 600, padding: '5px 2px' }}
-              align='center'
-            >
-              Price&nbsp;
-            </TableCell>
-            <TableCell
-              sx={{ fontWeight: 600, padding: '5px 2px' }}
-              align='center'
-            >
-              Vat&nbsp;
-            </TableCell>
-            <TableCell
-              sx={{ fontWeight: 600, padding: '5px 2px' }}
-              align='center'
-            >
-              Total&nbsp;
-            </TableCell>
-            <TableCell
-              sx={{ fontWeight: 600, padding: '5px 2px' }}
-              align='center'
-            ></TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {purchaseOrder?.products?.map((row, index) => {
-            const totalPrice = isNaN(
-              prices[index] * quantity[index] +
-                prices[index] * quantity[index] * (row.vat / 100)
-            )
-              ? 0
-              : Number(
-                  (
-                    prices[index] * quantity[index] +
-                    prices[index] * quantity[index] * (row.vat / 100)
-                  ).toFixed(2)
-                );
-            return (
-              <TableRow
-                key={row.id}
-                sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+    <>
+      <TableContainer component={Paper}>
+        <Table size='small' sx={{ minWidth: 650 }} aria-label='simple table'>
+          <TableHead>
+            <TableRow>
+              <TableCell sx={{ fontWeight: 600, padding: '5px 2px' }}>
+                ‌Barcode
+              </TableCell>
+              <TableCell
+                sx={{ fontWeight: 600, padding: '5px 2px' }}
+                align='center'
               >
-                <TableCell
-                  component='th'
-                  sx={{ fontWeight: 600, fontSize: 14, padding: '5px 2px' }}
-                  scope='row'
+                Brand
+              </TableCell>
+              <TableCell
+                sx={{ fontWeight: 600, padding: '5px 2px' }}
+                align='center'
+              >
+                Product Name&nbsp;
+              </TableCell>
+              <TableCell
+                sx={{ fontWeight: 600, padding: '5px 2px' }}
+                align='center'
+              >
+                &nbsp;QTY
+              </TableCell>
+              <TableCell
+                sx={{ fontWeight: 600, padding: '5px 2px' }}
+                align='center'
+              >
+                Price&nbsp;
+              </TableCell>
+              <TableCell
+                sx={{ fontWeight: 600, padding: '5px 2px' }}
+                align='center'
+              >
+                Vat&nbsp;
+              </TableCell>
+              <TableCell
+                sx={{ fontWeight: 600, padding: '5px 2px' }}
+                align='center'
+              >
+                Total&nbsp;
+              </TableCell>
+              <TableCell
+                sx={{ fontWeight: 600, padding: '5px 2px' }}
+                align='center'
+              ></TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {purchaseOrder?.products?.map((row, index) => {
+              const totalPrice = isNaN(
+                prices[index] * quantity[index] +
+                  prices[index] * quantity[index] * (row.vat / 100)
+              )
+                ? 0
+                : Number(
+                    (
+                      prices[index] * quantity[index] +
+                      prices[index] * quantity[index] * (row.vat / 100)
+                    ).toFixed(2)
+                  );
+              return (
+                <TableRow
+                  key={row.id}
+                  sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
                 >
-                  <Box
-                    sx={{
-                      display: 'flex',
-                      justifyContent: 'start',
-                      alignItems: 'center',
-                      padding: '5px 2px',
-                    }}
+                  <TableCell
+                    component='th'
+                    sx={{ fontWeight: 600, fontSize: 14, padding: '5px 2px' }}
+                    scope='row'
                   >
-                    {row.name}&nbsp;
-                  </Box>
-                </TableCell>
-                <TableCell sx={{ padding: '5px 2px' }} align='center'>
-                  {row.businessCost}
-                </TableCell>
-                <TableCell sx={{ padding: '5px 2px' }} align='center'>
-                  {row.quantity}
-                </TableCell>
-                <TableCell sx={{ padding: '5px 2px' }} align='center'>
-                  <InputText
-                    type='number'
-                    inputProps={{
-                      style: {
-                        padding: '.3rem',
-                        height: '30px',
-                      },
-                    }}
-                    sx={{ width: '60px' }}
-                    value={quantity[index]}
-                    onChange={(e) => {
-                      const newQuantities = [...quantity];
-                      newQuantities[index] = Number(e.target.value);
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        justifyContent: 'start',
+                        alignItems: 'center',
+                        padding: '5px 2px',
+                      }}
+                    >
+                      {row.barcode}&nbsp;
+                    </Box>
+                  </TableCell>
+                  <TableCell sx={{ padding: '5px 2px' }} align='center'>
+                    {row.brand}
+                  </TableCell>
+                  <TableCell sx={{ padding: '5px 2px' }} align='center'>
+                    {row.name}
+                  </TableCell>
+                  <TableCell sx={{ padding: '5px 2px' }} align='center'>
+                    <InputText
+                      type='number'
+                      inputProps={{
+                        style: {
+                          padding: '.3rem',
+                          height: '30px',
+                        },
+                      }}
+                      sx={{ width: '60px' }}
+                      value={quantity[index]}
+                      onChange={(e) => {
+                        const newQuantities = [...quantity];
+                        newQuantities[index] = Number(e.target.value);
 
-                      // Calculate the VAT and subtotal with the new quantity
-                      let vatAmount =
-                        prices[index] * newQuantities[index] * (row.vat / 100);
-                      let subtotal = prices[index] * newQuantities[index];
+                        // Calculate the VAT and subtotal with the new quantity
+                        let vatAmount =
+                          prices[index] *
+                          newQuantities[index] *
+                          (row.vat / 100);
+                        let subtotal = prices[index] * newQuantities[index];
 
-                      // Format vatAmount and subtotal to two decimal places
-                      vatAmount = Number(vatAmount.toFixed(2));
-                      subtotal = Number(subtotal.toFixed(2));
+                        // Format vatAmount and subtotal to two decimal places
+                        vatAmount = Number(vatAmount.toFixed(2));
+                        subtotal = Number(subtotal.toFixed(2));
 
-                      setQuantity(newQuantities);
+                        setQuantity(newQuantities);
 
-                      // Update the VAT, subtotal, and total in the purchaseOrder state
-                      const updatedProducts = purchaseOrder.products.map(
-                        (product) =>
-                          product.id === row.id
-                            ? {
-                                ...product,
-                                vatAmount,
-                                subtotal,
-                                total: Number(
-                                  (vatAmount + subtotal).toFixed(2)
-                                ),
-                              }
-                            : product
-                      );
-                      setPurchaseOrder({
-                        ...purchaseOrder,
-                        products: updatedProducts,
-                      });
-                    }}
-                  />
-                </TableCell>
-                <TableCell sx={{ padding: '5px 2px' }} align='center'>
-                  <InputText
-                    type='number'
-                    inputProps={{
-                      style: {
-                        padding: '.3rem',
-                        height: '30px',
-                      },
-                    }}
-                    sx={{
-                      width: '100px',
-                    }}
-                    value={prices[index]}
-                    onChange={(e) => {
-                      const newPrices = [...prices];
-                      newPrices[index] = Number(e.target.value);
+                        // Update the VAT, subtotal, and total in the purchaseOrder state
+                        const updatedProducts = purchaseOrder.products.map(
+                          (product) =>
+                            product.id === row.id
+                              ? {
+                                  ...product,
+                                  vatAmount,
+                                  subtotal,
+                                  total: Number(
+                                    (vatAmount + subtotal).toFixed(2)
+                                  ),
+                                  quantity: newQuantities[index],
+                                }
+                              : product
+                        );
+                        setPurchaseOrder({
+                          ...purchaseOrder,
+                          products: updatedProducts,
+                        });
+                      }}
+                    />
+                  </TableCell>
+                  <TableCell sx={{ padding: '5px 2px' }} align='center'>
+                    <InputText
+                      type='number'
+                      inputProps={{
+                        style: {
+                          padding: '.3rem',
+                          height: '30px',
+                        },
+                      }}
+                      sx={{
+                        width: '100px',
+                      }}
+                      value={prices[index]}
+                      onChange={(e) => {
+                        const newPrices = [...prices];
+                        newPrices[index] = Number(e.target.value);
 
-                      // Calculate the VAT and subtotal with the new price
-                      let vatAmount =
-                        newPrices[index] * quantity[index] * (row.vat / 100);
-                      let subtotal = newPrices[index] * quantity[index];
+                        // Calculate the VAT and subtotal with the new price
+                        let vatAmount =
+                          newPrices[index] * quantity[index] * (row.vat / 100);
+                        let subtotal = newPrices[index] * quantity[index];
 
-                      // Format vatAmount and subtotal to two decimal places
-                      vatAmount = Number(vatAmount.toFixed(2));
-                      subtotal = Number(subtotal.toFixed(2));
+                        // Format vatAmount and subtotal to two decimal places
+                        vatAmount = Number(vatAmount.toFixed(2));
+                        subtotal = Number(subtotal.toFixed(2));
 
-                      setPrices(newPrices);
+                        setPrices(newPrices);
 
-                      // Update the VAT, subtotal, and total in the purchaseOrder state
-                      const updatedProducts = purchaseOrder.products.map(
-                        (product) =>
-                          product.id === row.id
-                            ? {
-                                ...product,
-                                vatAmount,
-                                subtotal,
-                                total: Number(
-                                  (vatAmount + subtotal).toFixed(2)
-                                ),
-                                price: newPrices[index],
-                              }
-                            : product
-                      );
-                      setPurchaseOrder({
-                        ...purchaseOrder,
-                        products: updatedProducts,
-                      });
-                    }}
-                  />
-                </TableCell>
-                <TableCell sx={{ padding: '5px 2px' }} align='center'>
-                  {row.vat}
-                </TableCell>
-                <TableCell sx={{ padding: '5px 2px' }} align='center'>
-                  {totalPrice}
-                </TableCell>
-                <TableCell sx={{ padding: '5px 2px' }} align='center'>
-                  {' '}
-                  <TrashSvg
-                    onClick={() => {
-                      const updatedProducts = purchaseOrder.products.filter(
-                        (product) => product.id !== row.id
-                      );
-
-                      setPurchaseOrder({
-                        ...purchaseOrder,
-                        products: updatedProducts,
-                      });
-                    }}
-                  />
-                </TableCell>
-              </TableRow>
-            );
-          })}
-        </TableBody>
-      </Table>
-    </TableContainer>
+                        // Update the VAT, subtotal, and total in the purchaseOrder state
+                        const updatedProducts = purchaseOrder.products.map(
+                          (product) =>
+                            product.id === row.id
+                              ? {
+                                  ...product,
+                                  vatAmount,
+                                  subtotal,
+                                  total: Number(
+                                    (vatAmount + subtotal).toFixed(2)
+                                  ),
+                                  price: newPrices[index],
+                                }
+                              : product
+                        );
+                        setPurchaseOrder({
+                          ...purchaseOrder,
+                          products: updatedProducts,
+                        });
+                      }}
+                    />
+                  </TableCell>
+                  <TableCell sx={{ padding: '5px 2px' }} align='center'>
+                    {row.vat}
+                  </TableCell>
+                  <TableCell sx={{ padding: '5px 2px' }} align='center'>
+                    {totalPrice}
+                  </TableCell>
+                  <TableCell sx={{ padding: '5px 2px' }} align='center'>
+                    {' '}
+                    <TrashSvg
+                      onClick={() => {
+                        setSelectedItem(row.id);
+                        setModal(true);
+                      }}
+                    />
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+      </TableContainer>
+      <AlertModal
+        body='Are you sure you want to proceed?'
+        title={`Delete Item`}
+        isOpen={modal}
+        onClose={() => setModal(false)}
+        onCancel={() => setModal(false)}
+        onSubmit={handleDeleteItem}
+        cancelText='Cancel'
+        submitText='Delete'
+      />
+    </>
   );
 };

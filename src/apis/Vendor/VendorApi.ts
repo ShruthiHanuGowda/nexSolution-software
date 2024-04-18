@@ -187,12 +187,12 @@ export const useDeleteVendor = (branchId: string) => {
 
 const fetchVendorProducts = async (
   vendorId: string,
-  brandId: string,
-  categoryId: string,
+  query: string,
+  page: string,
   token: string
 ) => {
   const response = await fetch(
-    `${BASE_URL}/vendor/${vendorId}/products?brand=${brandId}&category=${categoryId}`,
+    `${BASE_URL}/vendor/${vendorId}/products?query=${query}&page=${page}`,
     {
       headers: {
         token: token,
@@ -206,12 +206,12 @@ const fetchVendorProducts = async (
 };
 export const useGetVendorProducts = (
   vendorId: string,
-  brandId: string,
-  categoryId: string
+  page: string,
+  query: string
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['vendorProducts', vendorId, categoryId, brandId],
+    ['vendorProducts', vendorId, page, query],
 
     () => {
       if (!loginResponse?.accessToken) {
@@ -219,14 +219,13 @@ export const useGetVendorProducts = (
       }
       return fetchVendorProducts(
         vendorId,
-        brandId,
-        categoryId,
+        query,
+        page,
         loginResponse?.accessToken
       );
     },
     {
-      enabled:
-        !!vendorId && !!brandId && !!categoryId && !!loginResponse?.accessToken,
+      enabled: !!vendorId && !!loginResponse?.accessToken,
     }
   );
 };

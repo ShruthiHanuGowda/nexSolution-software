@@ -27,11 +27,10 @@ export interface ServiceResponse {
   currencyType: string;
 }
 
-const fetchServices = async (branchId: string, token: string) => {
-  const response = await fetch(`${BASE_URL}/services`, {
+const fetchServices = async (query: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/search/service/${query}`, {
     headers: {
       token: token,
-      branchId: branchId,
     },
   });
   if (!response.ok) {
@@ -243,15 +242,15 @@ const fetchServiceOnlineBooking = async (serviceId, token) => {
   return response.json();
 };
 
-export const useGetServicesQuery = (branchId: string) => {
+export const useGetServicesQuery = (query: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    'services',
+    ['services', query],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchServices(branchId, loginResponse.accessToken);
+      return fetchServices(query, loginResponse.accessToken);
     },
     {
       enabled: !!loginResponse?.accessToken,

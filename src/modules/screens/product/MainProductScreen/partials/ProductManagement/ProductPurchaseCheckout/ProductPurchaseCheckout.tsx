@@ -8,8 +8,6 @@ import {
   usePurchaseChangeStatus,
   usePurchaseOrderReceive,
 } from 'apis/PurchaseOrder/PurchaseOrderApi';
-import html2canvas from 'html2canvas';
-import jsPDF from 'jspdf';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import { Subtitle3 } from '@flyksoft/design';
@@ -60,15 +58,15 @@ export const ProductPurchaseCheckout = () => {
 
   const navigate = useNavigate();
   const location = useLocation();
-  const downloadPageAsPdf = () => {
-    const input = document.body;
-    html2canvas(input).then((canvas) => {
-      const imgData = canvas.toDataURL('image/png');
-      const pdf = new jsPDF();
-      pdf.addImage(imgData, 'PNG', 0, 0);
-      pdf.save('download.pdf');
-    });
-  };
+  // const downloadPageAsPdf = () => {
+  //   const input = document.body;
+  //   html2canvas(input).then((canvas) => {
+  //     const imgData = canvas.toDataURL('image/png');
+  //     const pdf = new jsPDF();
+  //     pdf.addImage(imgData, 'PNG', 0, 0);
+  //     pdf.save('download.pdf');
+  //   });
+  // };
 
   return (
     <>
@@ -244,11 +242,9 @@ export const ProductPurchaseCheckout = () => {
                   <TableCell sx={{ fontWeight: 600 }} align='center'>
                     Order QTY
                   </TableCell>
-                  {location.pathname.includes('purchase-received') && (
-                    <TableCell sx={{ fontWeight: 600 }} align='center'>
-                      Received
-                    </TableCell>
-                  )}
+                  <TableCell sx={{ fontWeight: 600 }} align='center'>
+                    Received
+                  </TableCell>
                   <TableCell sx={{ fontWeight: 600 }} align='center'>
                     Price
                   </TableCell>
@@ -277,7 +273,7 @@ export const ProductPurchaseCheckout = () => {
                     <TableCell align='center'>{row.brand}</TableCell>
                     <TableCell align='center'>{row.name}</TableCell>
                     <TableCell align='center'>{row.quantity}</TableCell>
-                    {location.pathname.includes('purchase-received') && (
+                    {location.pathname.includes('purchase-received') ? (
                       <TableCell align='center'>
                         <InputText
                           type='number'
@@ -299,6 +295,10 @@ export const ProductPurchaseCheckout = () => {
                           }}
                         />
                       </TableCell>
+                    ) : (
+                      <TableCell align='center'>
+                        {row.receivedQuantity}
+                      </TableCell>
                     )}
                     <TableCell align='center'>{row.price}</TableCell>
                     <TableCell align='center'>{row.vat}</TableCell>
@@ -314,12 +314,10 @@ export const ProductPurchaseCheckout = () => {
           mt={2}
           sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end' }}
         >
-          {location.pathname.includes('purchase-received') && (
-            <Body2>
-              Total Received: {purchaseOrdersDetails?.currencyType}{' '}
-              {purchaseOrdersDetails?.totalReceivedPrice}
-            </Body2>
-          )}
+          <Body2>
+            Total Received: {purchaseOrdersDetails?.currencyType}{' '}
+            {purchaseOrdersDetails?.totalReceivedPrice}
+          </Body2>
           <Body2 mt={2}>
             Vat: {purchaseOrdersDetails?.currencyType}{' '}
             {purchaseOrdersDetails?.totalVat}
@@ -353,10 +351,16 @@ export const ProductPurchaseCheckout = () => {
           variant='contained'
           onClick={() => {
             // purchaseOrderReceive.mutate(receivedQuantity);
-            setModal(true);
+            if (location.pathname.includes('purchase-received')) {
+              setModal(true);
+            } else {
+              navigate(`${ROUTES.PRODUCT_PURCHASE_RECEIVED.main.href}/${id}`);
+            }
           }}
         >
-          Send PO
+          {location.pathname.includes('purchase-received')
+            ? 'Send PO'
+            : 'Received PO'}
         </Button>
       </Box>
       <ProductPurchaseCheckoutModal
