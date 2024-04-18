@@ -4,7 +4,12 @@ import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import FullCalendar from '@fullcalendar/react';
 import timeGridPlugin from '@fullcalendar/timegrid';
-import { useCreateAppointment } from 'apis/Appointment/AppointmentApi';
+import { Avatar, styled } from '@mui/material';
+import {
+  useCreateAppointment,
+  useGetAppointments,
+} from 'apis/Appointment/AppointmentApi';
+import { atom, useAtomValue } from 'jotai';
 
 import { Box } from '@flyksoft/design';
 
@@ -18,6 +23,30 @@ export type TimeBoxType = {
   minutes: number;
 } | null;
 
+interface Customer {
+  label: string;
+  id: string;
+}
+interface Service {
+  label: string;
+  id: string;
+}
+export interface Appointment {
+  customer: Customer;
+  service: Service;
+}
+const initialAppointment = {
+  customer: {
+    label: '',
+    id: '',
+  },
+  service: {
+    label: '',
+    id: '',
+  },
+};
+
+export const appointmentAtom = atom<Appointment>(initialAppointment);
 const MainAppointmentScreen = () => {
   // const [timeBox, setTimeBox] = useState<TimeBoxType>(null);
   const [timeBlockBox, setTimeBlockBox] = useState<boolean>(false);
@@ -27,13 +56,32 @@ const MainAppointmentScreen = () => {
   const [weekendsVisible, setWeekendsVisible] = useState(true);
   const [currentEvents, setCurrentEvents] = useState([]);
   const [timeInfo, setTimeInfo] = useState();
+  const appointmentInfo = useAtomValue(appointmentAtom);
+  const [initialEvent, setInitialEvent] = useState();
 
+  const { data: appointments } = useGetAppointments({
+    employeeIds: ['65cca4ffeb2348638dd596d0'],
+    startDate: '2024-04-01',
+    endDate: '2024-04-20',
+  });
   const createAppointment = useCreateAppointment();
 
   const handleWeekendsToggle = () => {
     setWeekendsVisible(!weekendsVisible);
   };
-  console.log('appointmentModal', appointmentModal);
+  console.log('currentEvents', appointmentModal, currentEvents);
+  console.log('appointmentInfo', appointmentInfo);
+  console.log('INITIAL_EVENTS', INITIAL_EVENTS);
+
+  // const init = {
+  //   appointments?.results?.services?.map((service)=> {
+  //  id: service?.id,
+  //                   title: 'Event 1',
+  //                   start: '2024-04-18',
+  //                   customer: 'Customer 1',
+  //                   service: 'Service 1',
+  //   })
+  // }
 
   const handleDateSelect = (selectInfo) => {
     setTimeInfo(selectInfo);
@@ -49,6 +97,8 @@ const MainAppointmentScreen = () => {
       calendarApi.addEvent({
         id: createEventId(),
         title,
+        customer: appointmentInfo.customer.label,
+        service: appointmentInfo.service.label,
         start: selectInfo.startStr,
         end: selectInfo.endStr,
         allDay: selectInfo.allDay,
@@ -100,11 +150,45 @@ const MainAppointmentScreen = () => {
   }
 
   function renderEventContent(eventInfo) {
+    console.log('eventInfo', eventInfo);
+
+    // Format the start and end times
+    const startTime = eventInfo.event.start
+      ? eventInfo.event.start.toLocaleTimeString()
+      : '';
+    const endTime = eventInfo.event.end
+      ? eventInfo.event.end.toLocaleTimeString()
+      : '';
+
     return (
-      <>
-        <b>{eventInfo.timeText}</b>
-        <i>{eventInfo.event.title}</i>
-      </>
+      <Box
+        sx={{
+          display: 'flex',
+          p: 1,
+        }}
+      >
+        <Avatar
+          sx={{
+            width: 25,
+            height: 25,
+            mr: 1,
+          }}
+          alt='customer'
+        />
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+          }}
+        >
+          <p>{eventInfo.event.title}</p>
+          <p>{eventInfo.event.extendedProps.customer}</p>
+          <p>{eventInfo.event.extendedProps.service}</p>
+          <p>
+            {startTime} - {endTime}
+          </p>
+        </Box>
+      </Box>
     );
   }
 
@@ -152,30 +236,60 @@ const MainAppointmentScreen = () => {
               padding: '3em',
             }}
           >
-            <FullCalendar
-              plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
-              headerToolbar={{
-                left: 'prev,next today',
-                center: 'title',
-                right: 'dayGridMonth,timeGridWeek,timeGridDay',
-              }}
-              initialView='dayGridMonth'
-              editable={true}
-              selectable={true}
-              selectMirror={true}
-              dayMaxEvents={true}
-              weekends={weekendsVisible}
-              initialEvents={INITIAL_EVENTS} // alternatively, use the `events` setting to fetch from a feed
-              select={handleDateSelect}
-              eventContent={renderEventContent} // custom render function
-              eventClick={handleEventClick}
-              eventsSet={handleEvents} // called after events are initialized/added/changed/removed
-              /* you can update a remote database when these fire:
+            <StyleWrapper>
+              <FullCalendar
+                plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+                headerToolbar={{
+                  left: 'prev,next today',
+                  center: 'title',
+                  right: 'dayGridMonth,timeGridWeek,timeGridDay',
+                }}
+                initialView='dayGridMonth'
+                editable={true}
+                selectable={true}
+                selectMirror={true}
+                dayMaxEvents={true}
+                weekends={weekendsVisible}
+                // initialEvents={INITIAL_EVENTS} // alternatively, use the `events` setting to fetch from a feed
+                initialEvents={[
+                  {
+                    id: '1',
+                    title: 'Event 1',
+                    start: '2024-04-17',
+                    customer: 'Customer 1',
+                    service: 'Service 1',
+                  },
+                  {
+                    id: '2',
+                    title: 'Event 2',
+                    start: '2024-04-18T01:00:00',
+                    end: '2024-04-18T02:00:00',
+                    customer: 'Customer 2',
+                    service: 'Service 2',
+                  },
+                  {
+                    id: '3',
+                    title: 'Event 3',
+                    start: '2024-04-19T01:00:00',
+                    end: '2024-04-19T02:00:00',
+                    customer: 'Customer 3',
+                    service: 'Service 3',
+                  },
+                  // more events...
+                ]}
+                select={handleDateSelect}
+                eventContent={renderEventContent} // custom render function
+                eventClick={handleEventClick}
+                eventsSet={handleEvents} // called after events are initialized/added/changed/removed
+                /* you can update a remote database when these fire:
           eventAdd={function(){}}
           eventChange={function(){}}
           eventRemove={function(){}}
           */
-            />
+                slotDuration='01:00:00'
+                slotLabelInterval='01:00:00'
+              />
+            </StyleWrapper>
           </Box>
         </Box>
         {/* <HeaderAppointment /> */}
@@ -196,3 +310,9 @@ const MainAppointmentScreen = () => {
 };
 
 export default MainAppointmentScreen;
+
+const StyleWrapper = styled(Box)`
+  .fc-timegrid-slot {
+    height: 95px;
+  }
+`;
