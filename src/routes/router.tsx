@@ -167,7 +167,7 @@ export const ROUTES = {
     main: {
       icon: <DashboardHomeSvg />,
       path: '/user-profile',
-      href: accessRoutes('/'),
+      href: accessRoutes('/user-profile'),
       title: 'User Profile',
     },
   },

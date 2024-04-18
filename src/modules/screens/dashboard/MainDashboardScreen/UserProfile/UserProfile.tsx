@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Box, H5 } from '@flyksoft/design';
 import { Avatar, Grid, Typography } from '@mui/material';
 import { Button, ButtonBase, Hidden } from '@mui/material';
@@ -14,15 +14,12 @@ import { Services } from './partials/Services/Services';
 const SideTabs = ['Password', 'Preferences', 'Notifications', 'Services'];
 
 export const UserProfile = () => {
-  const [page, setPage] = useState('');
-  const isActive = (path) => {
-    return location.pathname.includes(path);
-  };
-  const location = useLocation();
+  const [page, setPage] = useState('Password');
+
   const handlePageClick = (page: string) => {
     setPage(page);
-
   }
+
   const handlePageChange = () => {
     switch (page.toLocaleLowerCase()) {
       case 'password':
@@ -40,7 +37,10 @@ export const UserProfile = () => {
       default:
         break;
     }
-  }
+  };
+  useEffect(() => {
+
+  }, [page])
   return (
     <Box
       sx={{
