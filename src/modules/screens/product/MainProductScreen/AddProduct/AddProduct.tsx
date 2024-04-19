@@ -572,7 +572,7 @@ export const AddProduct = () => {
               }}
               mb={1}
             >
-              purchase cost
+              Purchase cost
             </Body2>
             <InputText
               size='small'
@@ -594,7 +594,7 @@ export const AddProduct = () => {
               }}
               mb={1}
             >
-              Sell price
+              Retail price
             </Body2>
             <InputText
               size='small'

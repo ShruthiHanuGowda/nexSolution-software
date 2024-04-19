@@ -23,7 +23,13 @@ const StyledToggleButtonGroup = styled(ToggleButtonGroup)(({ theme }) => ({
     },
   },
 }));
-export const HeaderAppointment = () => {
+export const HeaderAppointment = ({
+  handleViewChange,
+  handleTodayClick,
+  handlePrevClick,
+  handleNextClick,
+  currentDate,
+}) => {
   const [alignment, setAlignment] = React.useState('left');
 
   const handleAlignment = (
@@ -39,19 +45,22 @@ export const HeaderAppointment = () => {
         alignItems: 'center',
         justifyContent: 'space-between',
         p: 3,
+        py: 6,
         pl: 5,
         gap: 5,
       }}
     >
       <Box sx={{ display: 'flex', gap: 1 }}>
-        <Body1>today</Body1>
-        <ButtonBase>
+        <Body1 onClick={handleTodayClick} sx={{ cursor: 'pointer' }}>
+          Today
+        </Body1>
+        <ButtonBase onClick={handlePrevClick}>
           <ArrowLeft />
         </ButtonBase>
-        <ButtonBase>
+        <ButtonBase onClick={handleNextClick}>
           <ArrowRight />
         </ButtonBase>
-        <Body1>28 November</Body1>
+        <Body1>{currentDate}</Body1>
       </Box>
 
       <div>
@@ -77,13 +86,25 @@ export const HeaderAppointment = () => {
             onChange={handleAlignment}
             aria-label='text alignment'
           >
-            <ToggleButton value='left' aria-label='left aligned'>
-              <Body2 sx={{ px: 3 }}>Date</Body2>
+            <ToggleButton
+              value='left'
+              aria-label='left aligned'
+              onClick={() => handleViewChange('timeGridDay')}
+            >
+              <Body2 sx={{ px: 3 }}>Day</Body2>
             </ToggleButton>
-            <ToggleButton value='center' aria-label='centered'>
+            <ToggleButton
+              value='center'
+              aria-label='centered'
+              onClick={() => handleViewChange('timeGridWeek')}
+            >
               <Body2 sx={{ px: 3 }}>Week</Body2>
             </ToggleButton>
-            <ToggleButton value='right' aria-label='right aligned'>
+            <ToggleButton
+              value='right'
+              aria-label='right aligned'
+              onClick={() => handleViewChange('dayGridMonth')}
+            >
               <Body2 sx={{ px: 3 }}>Month</Body2>
             </ToggleButton>
           </StyledToggleButtonGroup>
