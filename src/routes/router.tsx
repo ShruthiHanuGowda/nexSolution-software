@@ -141,6 +141,7 @@ import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettin
 import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockPin';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
+import { FormSubmitted } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/FormSubmitted/FormSubmitted';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1383,6 +1384,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MESSAGE_SETTING_FORM_SUBMITTED: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/form-submitted',
+      href: accessRoutes('/setting/message-setting/form-submitted'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -2176,6 +2186,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_CANCELLED.main.path
               ),
               element: <AppointmentCancelled />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_FORM_SUBMITTED.main.path
+              ),
+              element: <FormSubmitted />,
             },
           ],
         },
