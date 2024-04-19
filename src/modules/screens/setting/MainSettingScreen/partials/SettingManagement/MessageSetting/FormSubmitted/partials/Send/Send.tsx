@@ -9,6 +9,7 @@ import { MessageIconSvg } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { AddSquare } from '@flyksoft/icons/svg';
 import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
+import { GetPermissionModal } from '@flyksoft/modules/Components';
 
 interface ISendProps {
   InternalNotifClick: () => void;
@@ -16,11 +17,12 @@ interface ISendProps {
 
 export const Send: React.FC<ISendProps> = (props) => {
   const theme = useTheme();
+  const [permModalOpen, setPermModalOpen] = useState(false);
   const [internalActivated, setIntervalActivated] = useState(false);
   const DropMenueItems = [
     {
       lable: 'Delete',
-      onClick: () => console.log(''),
+      onClick: () => setPermModalOpen(true),
     },
   ];
   return (
@@ -50,6 +52,15 @@ export const Send: React.FC<ISendProps> = (props) => {
           <ClickText ClickIcon={<AddSquare />} text='Add message' onClick={() => setIntervalActivated(true)} />
         }
       </Box>
+      <GetPermissionModal
+        onCancelation={() => setPermModalOpen(false)}
+        onClose={() => setPermModalOpen(false)}
+        permButtonText='Confirm'
+        title='Remove Internal Notification?'
+        onPermission={() => setPermModalOpen(false)}
+        open={permModalOpen}
+        subtitle='Are you sure you want to remove this?'
+      />
     </Grid>
   )
 
