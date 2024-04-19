@@ -9,6 +9,8 @@ import {
 } from '@flyksoft/design/components';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
+import { Send } from './Send/Send';
+import { SendWithOptions } from './SendWithOptions/SendWithOptions';
 
 export const WaitlistEntries = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -85,7 +87,7 @@ export const WaitlistEntries = () => {
                 Customer was added to the waitlist
               </Body2>
             </Grid>
-
+            <Send />
             <Grid mt={4} item
               sx={{
                 borderRadius: (theme: any) => theme.spacing(2.5),
@@ -111,9 +113,7 @@ export const WaitlistEntries = () => {
                 New opening for waitlist entry
               </Body2>
             </Grid>
-            <Body2 mt={3} ml={2} fontSize={13} fontWeight={500}>
-              When
-            </Body2>
+            <SendWithOptions />
             <Body2
               mt={3}
               ml={1}
@@ -139,8 +139,8 @@ export const WaitlistEntries = () => {
                 height: '1rem'
               }} mr={2}>
               </Box>
-              <Body2 fontWeight={500} fontSize={16}>
-                Appointment time
+              <Body2 fontWeight={500} fontSize={16} sx={{ color: '#808080' }}>
+                Waitlist entry can be booked
               </Body2>
             </Box>
           </Grid>
