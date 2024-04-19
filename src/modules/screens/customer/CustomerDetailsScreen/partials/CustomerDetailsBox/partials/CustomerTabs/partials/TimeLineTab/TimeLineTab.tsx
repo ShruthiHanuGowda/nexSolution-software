@@ -1,6 +1,6 @@
-import { useParams } from 'react-router-dom';
 import { useGetTimeLines } from 'apis/Customer/customerApi';
 import { atom, useAtom } from 'jotai';
+import { useParams } from 'react-router-dom';
 
 import { Body1, Body2 } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
@@ -98,13 +98,13 @@ export const TimeLineTab = () => {
           They aren’t any entries to this timeline yet.
         </Body1>
       ) : (
-        timeLines?.results?.map((timeLine) => {
+        timeLines?.results?.reverse().map((timeLine) => {
           return timeLine?.type === 'note' ? (
             <TimeLineEntryBox timeLine={timeLine} />
           ) : timeLine?.type === 'invoice' ? (
             <TimeLineCompleted timeLine={timeLine} />
           ) : (
-            <TimeLineAppointment />
+            <TimeLineAppointment timeLine={timeLine}/>
           );
         })
       )}
