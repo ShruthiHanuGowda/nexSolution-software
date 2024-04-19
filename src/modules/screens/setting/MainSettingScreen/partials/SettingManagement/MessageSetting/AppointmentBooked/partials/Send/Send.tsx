@@ -24,6 +24,7 @@ export const Send: React.FC<ISendProps> = (props) => {
   const [permModalOpen, setPermModalOpen] = useState(false);
   const [sendForOnlineBooking, setSendForOnlineBooking] = useState(false);
   const [sendForEmployee, setSendForEmployee] = useState(false);
+  const [sendForEmployeeText, setSendForEmployeeText] = useState(false)
   const DropMenueItems = [
     {
       lable: 'Delete',
@@ -112,8 +113,24 @@ export const Send: React.FC<ISendProps> = (props) => {
               Icon={<MessageIconSvg />}
               text={'Internal notification to specific email address'}
             /> :
-            <ClickText ClickIcon={<AddSquare />} text='Add message' onClick={() => setSendForEmployee(true)} />
+            <ClickText ClickIcon={<AddSquare />} text='Add Email' onClick={() => setSendForEmployee(true)} />
         }
+
+        {
+          sendForEmployeeText ?
+            <Box mt={2}>
+              <TextButtonWithDropMenu
+                items={DropMenueItems}
+                onClick={() => console.log('')}
+                Icon={<MessageIconSvg />}
+                text={'Internal notification to specific text message'}
+              />
+            </Box> :
+            <Box mt={2}>
+              <ClickText ClickIcon={<AddSquare />} text='Add Text' onClick={() => setSendForEmployeeText(true)} />
+            </Box>
+        }
+
       </Box>
       <GetPermissionModal
         onCancelation={() => setPermModalOpen(false)}
