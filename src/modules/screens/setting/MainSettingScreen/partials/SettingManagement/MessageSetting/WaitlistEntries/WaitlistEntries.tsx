@@ -9,17 +9,15 @@ import {
 } from '@flyksoft/design/components';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
-import { Send } from './Send/Send';
-import { SendWithOptions } from './SendWithOptions/SendWithOptions';
+import { Send } from './partials/Send/Send';
+import { SendWithOptions } from './partials/SendWithOptions/SendWithOptions';
+import { EmailToCustomerDrawer } from './partials/EmailToCustomerDrawer/EmailToCustomerDrawer';
 
 export const WaitlistEntries = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-  const [openDrawer, setOpenDrawer] = useState(false);
-  const [textDrawer, setTextDrawer] = useState(false);
-  const [internalDrawer, setInternalDrawer] = useState(false);
   const [open, setOpen] = useState(false);
-
+  const [emailDrawer, setEmailDrawer] = useState(false)
   const handleClose = () => {
     setOpen(false);
   }
@@ -87,7 +85,7 @@ export const WaitlistEntries = () => {
                 Customer was added to the waitlist
               </Body2>
             </Grid>
-            <Send />
+            <Send EmailClick={() => setEmailDrawer(true)} />
             <Grid mt={4} item
               sx={{
                 borderRadius: (theme: any) => theme.spacing(2.5),
@@ -155,6 +153,11 @@ export const WaitlistEntries = () => {
           />
         </Modal>
       </Grid>
+      <EmailToCustomerDrawer
+        open={emailDrawer}
+        onClose={() => setEmailDrawer(false)}
+      />
+
     </>
   );
 };
