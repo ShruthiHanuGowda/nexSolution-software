@@ -13,6 +13,7 @@ import { GetPermissionModal } from '@flyksoft/modules/Components';
 
 interface ISendProps {
   EmailClick: () => void;
+  TextMessage: () => void;
 }
 
 export const Send: React.FC<ISendProps> = (props) => {
@@ -49,7 +50,7 @@ export const Send: React.FC<ISendProps> = (props) => {
         />
         <TextButtonWithDropMenu
           items={DropMenueItems}
-          onClick={() => console.log('')}
+          onClick={() => props.TextMessage()}
           Icon={<MessageIconSvg />}
           text={'Text message to customer'}
         />
