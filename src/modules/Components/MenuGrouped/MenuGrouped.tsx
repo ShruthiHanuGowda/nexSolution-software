@@ -11,6 +11,7 @@ const ITEM_HEIGHT = 48;
 interface IItem {
   value: 'string';
   disabled: boolean;
+  onClick?: () => void;
 }
 
 interface IMenuGroupedProps {

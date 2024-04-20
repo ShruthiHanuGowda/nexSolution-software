@@ -14,6 +14,8 @@ import { SendCustomer } from './partials/SendCustomer/SendCustomer';
 import { SendTextMessage } from './partials/SendTextMessage/SendTextMessage';
 import { TextInfoDrawer } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
 import { Switch, FormControlLabel } from '@flyksoft/design/components';
+import { EmailToCustomerDrawer } from './partials/EmailToCustomerDrawer/EmailToCustomerDrawer';
+
 
 export const CheckInProcess = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -239,6 +241,10 @@ https://flyksoft.com/vnj902'
         }
 
         onClose={() => setTextMessageDrawer(false)}
+      />
+      <EmailToCustomerDrawer
+        open={emailDrawer}
+        onClose={() => setEmailDrawer(false)}
       />
     </>
   );

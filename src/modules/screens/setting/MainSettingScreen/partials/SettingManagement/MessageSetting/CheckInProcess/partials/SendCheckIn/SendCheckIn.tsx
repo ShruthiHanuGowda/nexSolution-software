@@ -12,27 +12,47 @@ import { MenuGrouped } from '@flyksoft/modules/Components/MenuGrouped/MenuGroupe
 import { MessageIconSvg } from '@flyksoft/icons/svg';
 
 interface ISendCheckInProps {
+  EmailClick: () => void;
   TextMessageClick: () => void;
 }
 
-export const SendCheckIn: Rect.FC<ISendCheckInProps> = (props) => {
-  const theme = useTheme()
+interface ISendKind {
+  value: string;
+  disabled: boolean;
+  onClick: () => void;
+}
+
+export const SendCheckIn: React.FC<ISendCheckInProps> = (props) => {
+  const theme = useTheme();
   const [sendKind, setSendKind] = useState([
-    { value: 'Text message to customer to check-in as waiting', disabled: false },
-    { value: 'Email to customer to check-in as waiting', disabled: false },
+    {
+      value: 'Text message to customer to check-in as waiting',
+      disabled: false,
+      onClick: () => props.TextMessageClick(),
+    },
+    {
+      value: 'Email to customer to check-in as waiting',
+      disabled: false,
+      onClick: () => props.EmailClick(),
+    },
   ]);
-  const [chosenkinds, setChosenKind] = useState<string[]>([])
+  const [chosenkinds, setChosenKind] = useState<ISendKind[]>([])
   const [showFilter, setShowFilter] = useState(false);
   const boxRef = useRef(null);
+
   const sendKindClickHandler = (value) => {
     setShowFilter(false);
+    const sendKindItem = sendKind.find((item) => item.value === value);
     setSendKind((prevState) => prevState.filter((val) => val.value !== value));
-    setChosenKind((prevState) => ([...prevState, value]))
+    setChosenKind((prevState) => ([...prevState, sendKindItem]))
   };
+
   const sendKindDeleteHandler = (value) => {
-    setChosenKind((prevState) => prevState.filter((val) => val !== value));
-    setSendKind((prevState) => [...prevState, { value: value, disabled: false }]);
-  }
+    const sendKindItem = chosenkinds.find((item) => item.value === value)
+    setChosenKind((prevState) => prevState.filter((val) => val.value !== value));
+    setSendKind((prevState) => [...prevState, sendKindItem]);
+  };
+
   const DropMenueItems = [
     {
       lable: 'Delete',
@@ -59,8 +79,8 @@ export const SendCheckIn: Rect.FC<ISendCheckInProps> = (props) => {
         {chosenkinds.map((chosen) => (
           <TextButtonWithDropMenu
             items={DropMenueItems}
-            text={chosen}
-            onClick={() => props.TextMessageClick()}
+            text={chosen.value}
+            onClick={() => chosen.onClick()}
             Icon={<MessageIconSvg />}
           />
         ))}
