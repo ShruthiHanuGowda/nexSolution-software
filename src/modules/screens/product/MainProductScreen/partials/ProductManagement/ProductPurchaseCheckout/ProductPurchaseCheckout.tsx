@@ -315,7 +315,7 @@ export const ProductPurchaseCheckout = () => {
           sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end' }}
         >
           <Body2>
-            Total Received: {purchaseOrdersDetails?.currencyType}{' '}
+            Sub Total: {purchaseOrdersDetails?.currencyType}{' '}
             {purchaseOrdersDetails?.totalReceivedPrice}
           </Body2>
           <Body2 mt={2}>
