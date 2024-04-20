@@ -4,8 +4,9 @@ import { styled } from '@mui/material/styles';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 
-import { Body1, Body2, Box, ButtonBase } from '@flyksoft/design';
+import { Body1, Body2, Box, ButtonBase, IconButton } from '@flyksoft/design';
 import { ArrowLeft, ArrowRight, FilterSvg } from '@flyksoft/icons/svg';
+import { DocumentSvg } from '@flyksoft/icons/svg/common/DocumentSvg';
 const StyledToggleButtonGroup = styled(ToggleButtonGroup)(({ theme }) => ({
   '& .MuiToggleButtonGroup-grouped': {
     margin: theme.spacing(0.5),
@@ -29,6 +30,7 @@ export const HeaderAppointment = ({
   handlePrevClick,
   handleNextClick,
   currentDate,
+  onWaitListClick,
 }) => {
   const [alignment, setAlignment] = React.useState('left');
 
@@ -45,7 +47,8 @@ export const HeaderAppointment = ({
         alignItems: 'center',
         justifyContent: 'space-between',
         p: 3,
-        py: 6,
+        pt: 4,
+        pb: 6,
         pl: 5,
         gap: 5,
       }}
@@ -110,19 +113,46 @@ export const HeaderAppointment = ({
           </StyledToggleButtonGroup>
         </Paper>
       </div>
-
-      <ButtonBase sx={{ gap: 2 }}>
-        <FilterSvg
+      <Box sx={{ display: 'flex', gap: 1 }}>
+        <IconButton
+          onClick={() => onWaitListClick()}
           sx={{
-            '& path': {
-              fill: (theme) => theme.palette.primary.darker,
+            width: '117px',
+            backgroundColor: (theme) => theme.palette.primary.main,
+            boxShadow: (theme) => theme.shadows[13],
+            '&:hover': {
+              backgroundColor: (theme) => theme.palette.primary.main,
             },
+            '& .MuiSvgIcon-root': {
+              width: '15px',
+              height: '15px',
+            },
+            p: 1,
+            color: '#FFF',
+            borderRadius: '15px',
+            fontSize: '14px',
+            fontWeight: 500,
+            gap: 1,
           }}
-        />
-        <Body1 sx={{ color: (theme) => theme.palette.primary.darker }}>
-          Filter
-        </Body1>
-      </ButtonBase>
+        >
+          <DocumentSvg />
+          Waitist
+        </IconButton>
+        <IconButton
+          // onClick={() => setOpenTableFilterDrawer(true)}
+          sx={{
+            backgroundColor: (theme) => theme.palette.primary.main,
+            boxShadow: (theme) => theme.shadows[13],
+            '&:hover': {
+              backgroundColor: (theme) => theme.palette.primary.main,
+            },
+            p: 1,
+            borderRadius: '15px',
+          }}
+        >
+          <FilterSvg />
+        </IconButton>
+      </Box>
     </Box>
   );
 };

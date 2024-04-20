@@ -14,6 +14,7 @@ import { Box } from '@flyksoft/design';
 
 import { createEventId } from './partials/event-utils';
 import { NewAppointmentDrawer } from './partials/NewAppointmentDrawer';
+import { WaitListDrawer } from './partials/WaitListDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
 
 const employees = [
@@ -113,10 +114,9 @@ const initialAppointment = {
 
 export const appointmentAtom = atom<Appointment>(initialAppointment);
 const MainAppointmentScreen = () => {
-  // const [timeBox, setTimeBox] = useState<TimeBoxType>(null);
-  // const calendarRefs = employees.map(() => createRef());
   const [calendarRefs, setCalendarRefs] = useState([]);
   const [timeBlockBox, setTimeBlockBox] = useState<boolean>(false);
+  const [waitListModal, setWaitListModal] = useState<boolean>(false);
 
   const [appointmentModal, setAppointmentModal] = useState(false);
   const [currentDate, setCurrentDate] = useState(
@@ -125,7 +125,6 @@ const MainAppointmentScreen = () => {
   const [currentEvents, setCurrentEvents] = useState([]);
   const [timeInfo, setTimeInfo] = useState();
   const appointmentInfo = useAtomValue(appointmentAtom);
-  const [initialEvent, setInitialEvent] = useState();
 
   const { data: appointments } = useGetAppointments({
     employeeIds: ['65cca4ffeb2348638dd596d0'],
@@ -281,6 +280,7 @@ const MainAppointmentScreen = () => {
           handlePrevClick={handlePrevClick}
           handleNextClick={handleNextClick}
           currentDate={currentDate}
+          onWaitListClick={() => setWaitListModal(true)}
         />
 
         <StyleWrapper
@@ -306,7 +306,7 @@ const MainAppointmentScreen = () => {
                 eventContent={renderEventContent} // custom render function
                 eventClick={handleEventClick}
                 eventsSet={handleEvents} // called after events are initialized/added/changed/removed
-                slotDuration='01:00:00'
+                slotDuration='00:15:00'
                 slotLabelInterval='01:00:00'
                 allDaySlot={false}
               />
@@ -324,6 +324,9 @@ const MainAppointmentScreen = () => {
       {timeBlockBox && (
         <ShowTimeBlockDrawer onClose={() => setTimeBlockBox(false)} />
       )}
+      {waitListModal && (
+        <WaitListDrawer onClose={() => setWaitListModal(false)} />
+      )}
     </>
   );
 };
@@ -331,11 +334,13 @@ const MainAppointmentScreen = () => {
 export default MainAppointmentScreen;
 
 const StyleWrapper = styled(Box)`
-  .fc-timegrid-slot {
+  .fc-event {
     height: 95px;
   }
-  /* .hide-axis .fc-timegrid-axis, */
   .hide-axis .fc-timegrid-slot-label {
     display: none;
+  }
+  .fc .fc-today {
+    background-color: red;
   }
 `;
