@@ -6,8 +6,6 @@ import {
   Body2,
 } from '@flyksoft/design/components';
 import { MessageIconSvg } from '@flyksoft/icons/svg';
-import { ClickText } from '@flyksoft/modules/Components/ClickText';
-import { AddSquare } from '@flyksoft/icons/svg';
 import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
 

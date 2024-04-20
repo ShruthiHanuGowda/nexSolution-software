@@ -13,6 +13,7 @@ import { Send } from './partials/Send/Send';
 import { SendWithOptions } from './partials/SendWithOptions/SendWithOptions';
 import { EmailToCustomerDrawer } from './partials/EmailToCustomerDrawer/EmailToCustomerDrawer';
 import { TextMessageDrawer } from './partials/TextMessageDrawer/TextMessageDrawer';
+import { InternalNotificationDrawer } from './partials/InternalNotificationDrawer/InternalNotificationDrawer';
 
 export const WaitlistEntries = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -20,6 +21,7 @@ export const WaitlistEntries = () => {
   const [open, setOpen] = useState(false);
   const [emailDrawer, setEmailDrawer] = useState(false);
   const [textMessageDrawer, setTextMessageDrawer] = useState(false);
+  const [internalNotification, setInternalNotification] = useState(false);
   const handleClose = () => {
     setOpen(false);
   }
@@ -90,6 +92,7 @@ export const WaitlistEntries = () => {
             <Send
               EmailClick={() => setEmailDrawer(true)}
               TextMessage={() => setTextMessageDrawer(true)}
+              InternalNotification={() => setInternalNotification(true)}
             />
             <Grid mt={4} item
               sx={{
@@ -116,7 +119,7 @@ export const WaitlistEntries = () => {
                 New opening for waitlist entry
               </Body2>
             </Grid>
-            <SendWithOptions />
+            <SendWithOptions InternalNotifClick={() => setInternalNotification(true)} />
             <Body2
               mt={3}
               ml={1}
@@ -165,6 +168,10 @@ export const WaitlistEntries = () => {
       <TextMessageDrawer
         open={textMessageDrawer}
         onClose={() => setTextMessageDrawer(false)}
+      />
+      <InternalNotificationDrawer
+        open={internalNotification}
+        onClose={() => setInternalNotification(false)}
       />
     </>
   );

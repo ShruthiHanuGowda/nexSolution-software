@@ -127,11 +127,11 @@ export const InternalNotificationDrawer: FunctionComponent<{ open: boolean, onCl
           Test
         </Box>
         <Box mx={4}>
-          <Body2 mt={2} fontWeight={600}>
-            Booking has been canceled!
+          <Body2 mt={2} fontWeight={500}>
+            New openings are available for the waitlist.
           </Body2>
-          <Body2 mt={2}>
-            The below booking with test has been canceled by the customer:
+          <Body2 mt={2} fontWeight={600}>
+            Wednesday, March 20
           </Body2>
           <Box mt={2} sx={{
             backgroundColor: '#E0DDEE',
@@ -150,15 +150,15 @@ export const InternalNotificationDrawer: FunctionComponent<{ open: boolean, onCl
               }}>Marchella Miller</span>
             </Typography>
             <Body2 mt={1} fontWeight={500} fontSize={16}>
-              On Saturday, March 16
-            </Body2>
-            <Body2 mt={1} fontWeight={500} fontSize={16}>
-              Manicure
-            </Body2>
-            <Body2 mt={1} fontWeight={500} fontSize={16}>
-              at 12:50 AM
+              Service(s): Manicure
             </Body2>
           </Box>
+          <Body2 mt={2}>
+            We'll get in touch when an opening becomes available.
+          </Body2>
+          <Body2 mt={2}>
+            Thanks, Test.
+          </Body2>
           <Box mt={2} sx={{
             height: '.1rem', backgroundColor: '#C0C0C0'
           }}></Box>
