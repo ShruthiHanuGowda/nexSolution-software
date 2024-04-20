@@ -143,6 +143,7 @@ import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScr
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
 import { FormSubmitted } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/FormSubmitted/FormSubmitted';
 import { WaitlistEntries } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/WaitlistEntries/WaitlistEntries';
+import { CheckInProcess } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/CheckInProcess/CheckInProcess';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1403,6 +1404,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MESSAGE_SETTING_CHECK_IN_PROCESS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/checkin_process',
+      href: accessRoutes('/setting/message-setting/checkin_process'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -2208,6 +2218,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MESSAGE_SETTING_WAIT_LIST_ENTRIES.main.path
               ),
               element: <WaitlistEntries />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_CHECK_IN_PROCESS.main.path
+              ),
+              element: <CheckInProcess />,
             },
           ],
         },
