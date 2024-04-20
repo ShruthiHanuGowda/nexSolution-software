@@ -13,6 +13,7 @@ import { SendCheckIn } from './partials/SendCheckIn/SendCheckIn';
 import { SendCustomer } from './partials/SendCustomer/SendCustomer';
 import { SendTextMessage } from './partials/SendTextMessage/SendTextMessage';
 import { TextInfoDrawer } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
+import { Switch, FormControlLabel } from '@flyksoft/design/components';
 
 export const CheckInProcess = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -21,6 +22,7 @@ export const CheckInProcess = () => {
   const [emailDrawer, setEmailDrawer] = useState(false);
   const [textMessageDrawer, setTextMessageDrawer] = useState(false);
   const [internalNotification, setInternalNotification] = useState(false);
+  const [addCustomer, setAddCustomer] = useState(false);
   const handleClose = () => {
     setOpen(false);
   }
@@ -90,7 +92,7 @@ export const CheckInProcess = () => {
             </Grid>
             <SendCheckIn
               EmailClick={() => setEmailDrawer(true)}
-              TextMessage={() => setTextMessageDrawer(true)}
+              TextMessageClick={() => setTextMessageDrawer(true)}
               InternalNotification={() => setInternalNotification(true)}
             />
             <Grid mt={4} item
@@ -208,13 +210,35 @@ export const CheckInProcess = () => {
         onClose={() => setInternalNotification(false)}
       /> */}
       <TextInfoDrawer
-        open={true}
+        open={textMessageDrawer}
         message='Your appointment starts soon. When you arrive, please check in here: 
 https://flyksoft.com/vnj902'
         title="Text message to customer to check-in as waiting"
-        configElements={<div>hi elem</div>}
+        configElements={
+          <>
+            <FormControlLabel
+              sx={{
+                '& .MuiTypography-root': {
+                  fontSize: '14px',
+                  fontWeight: 600,
+                },
+              }}
+              control={
+                <Switch
+                  size='medium'
+                  checked={addCustomer}
+                  onChange={() => setAddCustomer(!addCustomer)}
+                />
+              }
+              label='Ask customers to wait outside'
+            />
+            <Body2 mt={1}>
+              This also applies to check-in emails
+            </Body2>
+          </>
+        }
 
-        onClose={() => { }}
+        onClose={() => setTextMessageDrawer(false)}
       />
     </>
   );

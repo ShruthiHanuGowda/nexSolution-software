@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import {
   Body2,
   Box,
@@ -9,6 +9,7 @@ import {
   Tab,
   Tabs,
 } from '@flyksoft/design/components';
+import { Message } from '../Message/Message';
 
 function CustomTabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -24,7 +25,12 @@ function CustomTabPanel(props: any) {
     </div>
   );
 }
-export const Customization = () => {
+
+interface ICustomizationProps {
+  message: string;
+}
+
+export const Customization: React.FC<ICustomizationProps> = (props) => {
   const [value, setValue] = useState(0);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
@@ -70,7 +76,11 @@ export const Customization = () => {
         </Box>
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
-        <div>sdf</div>
+        <Box m={2}>
+          <Message
+            text={props.message}
+          />
+        </Box>
       </CustomTabPanel>
       <Box
         sx={{

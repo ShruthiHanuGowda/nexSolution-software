@@ -11,7 +11,11 @@ import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonW
 import { MenuGrouped } from '@flyksoft/modules/Components/MenuGrouped/MenuGrouped';
 import { MessageIconSvg } from '@flyksoft/icons/svg';
 
-export const SendCheckIn = () => {
+interface ISendCheckInProps {
+  TextMessageClick: () => void;
+}
+
+export const SendCheckIn: Rect.FC<ISendCheckInProps> = (props) => {
   const theme = useTheme()
   const [sendKind, setSendKind] = useState([
     { value: 'Text message to customer to check-in as waiting', disabled: false },
@@ -56,7 +60,7 @@ export const SendCheckIn = () => {
           <TextButtonWithDropMenu
             items={DropMenueItems}
             text={chosen}
-            onClick={() => { }}
+            onClick={() => props.TextMessageClick()}
             Icon={<MessageIconSvg />}
           />
         ))}

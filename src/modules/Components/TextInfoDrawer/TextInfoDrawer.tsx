@@ -49,6 +49,7 @@ export const TextInfoDrawer: FunctionComponent<ITextInfoDrawerProps> = (
           <Subtitle2>{props.title}</Subtitle2>
         </Box>
       </Box>
+      {props.configElements}
       <Box
         sx={{
           display: 'flex',
@@ -85,7 +86,7 @@ export const TextInfoDrawer: FunctionComponent<ITextInfoDrawerProps> = (
           Send a test
         </Body2>
       </Box>
-      {customize ? <Customization /> : <Info message={props.message}/>}
+      {customize ? <Customization message={props.message} /> : <Info message={props.message} />}
     </Box>
   );
   return (
