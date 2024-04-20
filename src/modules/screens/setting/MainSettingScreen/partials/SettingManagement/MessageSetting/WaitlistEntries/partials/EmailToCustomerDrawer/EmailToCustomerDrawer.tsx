@@ -1,22 +1,16 @@
-import { useState, FunctionComponent } from 'react';
-import {
-  Body2,
-  Box,
-  ButtonBase,
-  Drawer,
-  Subtitle2,
-} from '@flyksoft/design';
-import { CloseSvg } from '@flyksoft/icons/svg';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
+import { FunctionComponent, useState } from 'react';
+
+import { Body2, Box, ButtonBase, Drawer, Subtitle2 } from '@flyksoft/design';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { EditSvg } from '@flyksoft/icons/svg';
-import { Customization } from './Customization';
+import { CloseSvg, EditSvg } from '@flyksoft/icons/svg';
+
+import { Customization } from './customization';
 import { Info } from './info';
 
-export const EmailToCustomerDrawer: FunctionComponent<{ open: boolean, onClose: () => void }> = (
-  props
-) => {
+export const EmailToCustomerDrawer: FunctionComponent<{
+  open: boolean;
+  onClose: () => void;
+}> = (props) => {
   const [sendForAppointment, setSendForAppointment] = useState(false);
   const [sendForBooked, setSendForBooked] = useState(false);
   const [customize, setCustomize] = useState(false);
@@ -54,37 +48,43 @@ export const EmailToCustomerDrawer: FunctionComponent<{ open: boolean, onClose: 
         }}
         mt={4}
       >
-        {!customize ? <Button
+        {!customize ? (
+          <Button
+            sx={{
+              borderRadius: (theme) => theme.spacing(1.5),
+              backgroundColor: (theme: any) => theme.palette.background.paper,
+              border: (theme: any) =>
+                `1px solid ${theme.palette.grey[400]} !important`,
+              color: 'black !important',
+              p: 0.3,
+              py: 0.5,
+              pl: 2,
+              pr: 2,
+              fontSize: '16px !important',
+            }}
+            variant='outlined'
+            size='small'
+            startIcon={<EditSvg />}
+            onClick={() => setCustomize(true)}
+          >
+            Customize
+          </Button>
+        ) : (
+          <Box>&nbsp;</Box>
+        )}
+        <Body2
+          fontSize={16}
+          fontWeight={600}
           sx={{
-            borderRadius: (theme) => theme.spacing(1.5),
-            backgroundColor: (theme: any) => theme.palette.background.paper,
-            border: (theme: any) =>
-              `1px solid ${theme.palette.grey[400]} !important`,
-            color: 'black !important',
-            p: 0.3,
-            py: .5,
-            pl: 2,
-            pr: 2,
-            fontSize: '16px !important',
+            color: '#5546A0',
+            borderBottom: '1px solid #5546A0',
           }}
-          variant='outlined'
-          size='small'
-          startIcon={<EditSvg />}
-          onClick={() => setCustomize(true)}
         >
-          Customize
-        </Button> : <Box>&nbsp;</Box>}
-        <Body2 fontSize={16} fontWeight={600} sx={{
-          color: '#5546A0',
-          borderBottom: '1px solid #5546A0'
-        }}>
           Send a test
         </Body2>
       </Box>
-      {
-        customize ? <Customization /> : <Info />
-      }
-    </Box >
+      {customize ? <Customization /> : <Info />}
+    </Box>
   );
   return (
     <>

@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { formatDate } from '@fullcalendar/core';
+import { createRef, useEffect, useState } from 'react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import FullCalendar from '@fullcalendar/react';
@@ -13,10 +12,76 @@ import { atom, useAtomValue } from 'jotai';
 
 import { Box } from '@flyksoft/design';
 
-import { createEventId, INITIAL_EVENTS } from './partials/event-utils';
+import { createEventId } from './partials/event-utils';
 import { NewAppointmentDrawer } from './partials/NewAppointmentDrawer';
-import { ShowTimeBlockDrawer } from './partials';
+import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
 
+const employees = [
+  {
+    id: 1,
+    name: 'Employee 1',
+    appointments: [
+      {
+        title: 'Appointment 1',
+        start: '2024-04-19T09:00:00',
+        end: '2024-04-19T10:00:00',
+      },
+      {
+        title: 'Appointment 2',
+        start: '2024-04-19T11:00:00',
+        end: '2024-04-19T12:00:00',
+      },
+    ],
+  },
+  {
+    id: 2,
+    name: 'Employee 2',
+    appointments: [
+      {
+        title: 'Appointment 1',
+        start: '2024-04-19T09:30:00',
+        end: '2024-04-19T10:30:00',
+      },
+      {
+        title: 'Appointment 2',
+        start: '2024-04-19T13:00:00',
+        end: '2024-04-19T14:00:00',
+      },
+    ],
+  },
+  {
+    id: 3,
+    name: 'Employee 3',
+    appointments: [
+      {
+        title: 'Appointment 1',
+        start: '2024-04-19T10:00:00',
+        end: '2024-04-19T11:00:00',
+      },
+      {
+        title: 'Appointment 2',
+        start: '2024-04-19T14:00:00',
+        end: '2024-04-19T15:00:00',
+      },
+    ],
+  },
+  {
+    id: 4,
+    name: 'Employee 4',
+    appointments: [
+      {
+        title: 'Appointment 1',
+        start: '2024-04-19T10:30:00',
+        end: '2024-04-19T11:30:00',
+      },
+      {
+        title: 'Appointment 2',
+        start: '2024-04-19T15:00:00',
+        end: '2024-04-19T16:00:00',
+      },
+    ],
+  },
+];
 export type TimeBoxType = {
   x: number;
   y: number;
@@ -49,11 +114,14 @@ const initialAppointment = {
 export const appointmentAtom = atom<Appointment>(initialAppointment);
 const MainAppointmentScreen = () => {
   // const [timeBox, setTimeBox] = useState<TimeBoxType>(null);
+  // const calendarRefs = employees.map(() => createRef());
+  const [calendarRefs, setCalendarRefs] = useState([]);
   const [timeBlockBox, setTimeBlockBox] = useState<boolean>(false);
 
   const [appointmentModal, setAppointmentModal] = useState(false);
-
-  const [weekendsVisible, setWeekendsVisible] = useState(true);
+  const [currentDate, setCurrentDate] = useState(
+    new Date().toLocaleDateString()
+  );
   const [currentEvents, setCurrentEvents] = useState([]);
   const [timeInfo, setTimeInfo] = useState();
   const appointmentInfo = useAtomValue(appointmentAtom);
@@ -66,22 +134,51 @@ const MainAppointmentScreen = () => {
   });
   const createAppointment = useCreateAppointment();
 
-  const handleWeekendsToggle = () => {
-    setWeekendsVisible(!weekendsVisible);
+  useEffect(() => {
+    setCalendarRefs((refs) =>
+      Array(employees.length)
+        .fill()
+        .map((_, i) => refs[i] || createRef())
+    );
+  }, []);
+  const handleViewChange = (viewName) => {
+    calendarRefs.forEach((ref) => {
+      if (ref.current) {
+        const calendarApi = ref.current.getApi();
+        calendarApi.changeView(viewName);
+      }
+    });
   };
-  console.log('currentEvents', appointmentModal, currentEvents);
-  console.log('appointmentInfo', appointmentInfo);
-  console.log('INITIAL_EVENTS', INITIAL_EVENTS);
 
-  // const init = {
-  //   appointments?.results?.services?.map((service)=> {
-  //  id: service?.id,
-  //                   title: 'Event 1',
-  //                   start: '2024-04-18',
-  //                   customer: 'Customer 1',
-  //                   service: 'Service 1',
-  //   })
-  // }
+  const handleTodayClick = () => {
+    calendarRefs.forEach((ref) => {
+      if (ref.current) {
+        const calendarApi = ref.current.getApi();
+        calendarApi.today();
+        setCurrentDate(calendarApi.getDate().toLocaleDateString());
+      }
+    });
+  };
+
+  const handlePrevClick = () => {
+    calendarRefs.forEach((ref) => {
+      if (ref.current) {
+        const calendarApi = ref.current.getApi();
+        calendarApi.prev();
+        setCurrentDate(calendarApi.getDate().toLocaleDateString());
+      }
+    });
+  };
+
+  const handleNextClick = () => {
+    calendarRefs.forEach((ref) => {
+      if (ref.current) {
+        const calendarApi = ref.current.getApi();
+        calendarApi.next();
+        setCurrentDate(calendarApi.getDate().toLocaleDateString());
+      }
+    });
+  };
 
   const handleDateSelect = (selectInfo) => {
     setTimeInfo(selectInfo);
@@ -119,35 +216,6 @@ const MainAppointmentScreen = () => {
   const handleEvents = (events) => {
     setCurrentEvents(events);
   };
-
-  function renderSidebar() {
-    return (
-      <div className='demo-app-sidebar'>
-        <div className='demo-app-sidebar-section'>
-          <h2>Instructions</h2>
-          <ul>
-            <li>Select dates and you will be prompted to create a new event</li>
-            <li>Drag, drop, and resize events</li>
-            <li>Click an event to delete it</li>
-          </ul>
-        </div>
-        <div className='demo-app-sidebar-section'>
-          <label>
-            <input
-              type='checkbox'
-              checked={weekendsVisible}
-              onChange={handleWeekendsToggle}
-            ></input>
-            toggle weekends
-          </label>
-        </div>
-        <div className='demo-app-sidebar-section'>
-          <h2>All Events ({currentEvents.length})</h2>
-          <ul>{currentEvents.map(renderSidebarEvent)}</ul>
-        </div>
-      </div>
-    );
-  }
 
   function renderEventContent(eventInfo) {
     console.log('eventInfo', eventInfo);
@@ -192,21 +260,6 @@ const MainAppointmentScreen = () => {
     );
   }
 
-  function renderSidebarEvent(event) {
-    return (
-      <li key={event.id}>
-        <b>
-          {formatDate(event.start, {
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric',
-          })}
-        </b>
-        <i>{event.title}</i>
-      </li>
-    );
-  }
-
   return (
     <>
       <Box
@@ -222,78 +275,44 @@ const MainAppointmentScreen = () => {
           height: 'calc(100vh - 120px)',
         }}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            minHeight: '100%',
-            fontSize: '14px',
-          }}
+        <HeaderAppointment
+          handleViewChange={handleViewChange}
+          handleTodayClick={handleTodayClick}
+          handlePrevClick={handlePrevClick}
+          handleNextClick={handleNextClick}
+          currentDate={currentDate}
+        />
+
+        <StyleWrapper
+          style={{ display: 'flex', overflowX: 'scroll', height: '2375px' }}
         >
-          {/* {renderSidebar()} */}
-          <Box
-            sx={{
-              flexGrow: '1',
-              padding: '3em',
-            }}
-          >
-            <StyleWrapper>
+          {employees.map((employee, index) => (
+            <div
+              style={{ width: '100vw' }}
+              className={index !== 0 ? 'hide-axis' : ''}
+            >
               <FullCalendar
+                ref={calendarRefs[index]}
                 plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
-                headerToolbar={{
-                  left: 'prev,next today',
-                  center: 'title',
-                  right: 'dayGridMonth,timeGridWeek,timeGridDay',
-                }}
-                initialView='dayGridMonth'
                 editable={true}
                 selectable={true}
                 selectMirror={true}
                 dayMaxEvents={true}
-                weekends={weekendsVisible}
-                // initialEvents={INITIAL_EVENTS} // alternatively, use the `events` setting to fetch from a feed
-                initialEvents={[
-                  {
-                    id: '1',
-                    title: 'Event 1',
-                    start: '2024-04-17',
-                    customer: 'Customer 1',
-                    service: 'Service 1',
-                  },
-                  {
-                    id: '2',
-                    title: 'Event 2',
-                    start: '2024-04-18T01:00:00',
-                    end: '2024-04-18T02:00:00',
-                    customer: 'Customer 2',
-                    service: 'Service 2',
-                  },
-                  {
-                    id: '3',
-                    title: 'Event 3',
-                    start: '2024-04-19T01:00:00',
-                    end: '2024-04-19T02:00:00',
-                    customer: 'Customer 3',
-                    service: 'Service 3',
-                  },
-                  // more events...
-                ]}
+                initialView='timeGridDay'
+                events={employee.appointments}
+                headerToolbar={false}
+                height='100%'
                 select={handleDateSelect}
                 eventContent={renderEventContent} // custom render function
                 eventClick={handleEventClick}
                 eventsSet={handleEvents} // called after events are initialized/added/changed/removed
-                /* you can update a remote database when these fire:
-          eventAdd={function(){}}
-          eventChange={function(){}}
-          eventRemove={function(){}}
-          */
                 slotDuration='01:00:00'
                 slotLabelInterval='01:00:00'
+                allDaySlot={false}
               />
-            </StyleWrapper>
-          </Box>
-        </Box>
-        {/* <HeaderAppointment /> */}
-        {/* <CalenderAppointmentOneDay timeBox={timeBox} setTimeBox={setTimeBox} /> */}
+            </div>
+          ))}
+        </StyleWrapper>
       </Box>
       {appointmentModal && (
         <NewAppointmentDrawer
@@ -314,5 +333,9 @@ export default MainAppointmentScreen;
 const StyleWrapper = styled(Box)`
   .fc-timegrid-slot {
     height: 95px;
+  }
+  /* .hide-axis .fc-timegrid-axis, */
+  .hide-axis .fc-timegrid-slot-label {
+    display: none;
   }
 `;
