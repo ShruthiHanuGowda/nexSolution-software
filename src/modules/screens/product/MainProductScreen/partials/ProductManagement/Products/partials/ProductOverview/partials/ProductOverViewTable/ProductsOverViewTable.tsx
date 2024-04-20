@@ -27,8 +27,12 @@ export const ProductOverviewTable = () => {
   const [quantity, setQuantity] = useState([]);
   const { id } = useParams();
   const [modal, setModal] = useState(false);
-  const [selectedItem, setSelectedItem] = useState('');
+  const [selectedItem, setSelectedItem] = useState({
+    id: '',
+    index: 0,
+  });
   const { data: vendorDetails } = useGetVendorDetails(id, BRANCH_ID);
+  console.log('prices', prices);
   useEffect(() => {
     let totalSum = purchaseOrder?.products?.reduce(
       (sum, product) => sum + (product?.total || 0),
@@ -76,13 +80,24 @@ export const ProductOverviewTable = () => {
   }, [vendorDetails]);
   const handleDeleteItem = () => {
     const updatedProducts = purchaseOrder.products.filter(
-      (product) => product.id !== selectedItem
+      (product) => product.id !== selectedItem.id
     );
 
     setPurchaseOrder({
       ...purchaseOrder,
       products: updatedProducts,
     });
+    setModal(false);
+
+    // Reset the prices and quantity states
+    const newPrices = [...prices];
+    newPrices.splice(selectedItem.index, 1);
+    setPrices(newPrices);
+
+    const newQuantities = [...quantity];
+    newQuantities.splice(selectedItem.index, 1);
+    setQuantity(newQuantities);
+
     setModal(false);
   };
   return (
@@ -286,7 +301,7 @@ export const ProductOverviewTable = () => {
                     {' '}
                     <TrashSvg
                       onClick={() => {
-                        setSelectedItem(row.id);
+                        setSelectedItem({ id: row.id, index: index });
                         setModal(true);
                       }}
                     />
