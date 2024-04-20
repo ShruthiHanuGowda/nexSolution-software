@@ -12,10 +12,7 @@ import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningM
 import { SendCheckIn } from './partials/SendCheckIn/SendCheckIn';
 import { SendCustomer } from './partials/SendCustomer/SendCustomer';
 import { SendTextMessage } from './partials/SendTextMessage/SendTextMessage';
-// import { SendWithOptions } from './partials/SendWithOptions/SendWithOptions';
-import { EmailToCustomerDrawer } from './partials/EmailToCustomerDrawer/EmailToCustomerDrawer';
-import { TextMessageDrawer } from './partials/TextMessageDrawer/TextMessageDrawer';
-import { InternalNotificationDrawer } from './partials/InternalNotificationDrawer/InternalNotificationDrawer';
+import { TextInfoDrawer } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
 
 export const CheckInProcess = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -148,7 +145,7 @@ export const CheckInProcess = () => {
               </Body2>
             </Grid>
             <SendCustomer />
-            
+
             <Grid mt={4} item
               sx={{
                 borderRadius: (theme: any) => theme.spacing(2.5),
@@ -210,6 +207,15 @@ export const CheckInProcess = () => {
         open={internalNotification}
         onClose={() => setInternalNotification(false)}
       /> */}
+      <TextInfoDrawer
+        open={true}
+        message='Your appointment starts soon. When you arrive, please check in here: 
+https://flyksoft.com/vnj902'
+        title="Text message to customer to check-in as waiting"
+        configElements={<div>hi elem</div>}
+
+        onClose={() => { }}
+      />
     </>
   );
 };
