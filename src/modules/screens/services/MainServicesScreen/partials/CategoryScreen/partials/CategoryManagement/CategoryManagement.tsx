@@ -32,37 +32,37 @@ const MenuItems = [
     svg: (
       <ImportSvg
         style={{
-          width: '15px',
-          height: '15px',
-          marginRight: '15px',
+          width: '20px',
+          height: '20px',
+          marginRight: '10px',
         }}
       />
     ),
-    subtitle: 'import',
+    subtitle: 'Import',
   },
   {
     svg: (
       <ExportSvg
         style={{
-          width: '15px',
-          height: '15px',
-          marginRight: '15px',
+          width: '20px',
+          height: '20px',
+          marginRight: '10px',
         }}
       />
     ),
-    subtitle: 'export',
+    subtitle: 'Export',
   },
   {
     svg: (
       <DeleteSvg
         style={{
-          width: '15px',
-          height: '15px',
-          marginRight: '15px',
+          width: '20px',
+          height: '20px',
+          marginRight: '10px',
         }}
       />
     ),
-    subtitle: 'delete',
+    subtitle: 'Delete',
   },
 ];
 export const CategoryManagement = (props: any) => {

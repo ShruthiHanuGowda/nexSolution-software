@@ -65,7 +65,7 @@ export const Salary = (props: any) => {
         }}>
           <Body2 mt={2}>Amount per month</Body2>
           <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'end' }}>
-            <InputText sx={{
+            <InputText type='number' sx={{
               ackgroundColor: '#F0F0F0',
               width: '160px',
               padding: '0',

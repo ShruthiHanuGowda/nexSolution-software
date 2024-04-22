@@ -176,7 +176,7 @@ export const AddMemberShip = () => {
             >
               Reward Points
             </Body2>
-            <InputText size='small' placeholder='e.g. 20' />
+            <InputText size='small' placeholder='e.g. 20' type='number' />
           </Grid>
           <Grid item mb={2}>
             <TableMembership />

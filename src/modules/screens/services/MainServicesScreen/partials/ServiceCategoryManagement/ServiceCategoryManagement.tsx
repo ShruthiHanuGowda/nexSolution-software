@@ -113,12 +113,12 @@ export const ServiceCategoryManagement = (props: any) => {
                     >
                       <DeleteSvg
                         style={{
-                          width: '15px',
-                          height: '15px',
-                          marginRight: '15px',
+                          width: '20px',
+                          height: '20px',
+                          marginRight: '5px',
                         }}
                       />
-                      <Subtitle3 fontSize={14}>delete</Subtitle3>
+                      <Subtitle3 fontSize={14}>Delete</Subtitle3>
                     </MenuItem>
                   </Menu>
                 </>

@@ -11,7 +11,7 @@ const sideBarArray = [
   {
     Icon: <ArrowUp />,
     name: 'Product',
-    link: 'add-membership',
+    link: ROUTES.SETTING_ADD_MEMBERSHIP.main.href,
     buttonText: 'Add Membership',
   },
 ];

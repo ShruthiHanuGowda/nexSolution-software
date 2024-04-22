@@ -97,7 +97,7 @@ export const CommissionTable = () => {
                   padding: 0,
                 }}
               >
-                <InputText sx={{
+                <InputText type='number' sx={{
                   ackgroundColor: '#F0F0F0',
                   '& .MuiInputBase-root': { border: 'none' },
                   '& .MuiInputBase-root:focus-within': { border: 'none' },
@@ -127,7 +127,7 @@ export const CommissionTable = () => {
                 }}
               >
                 <Box>
-                  <InputText sx={{
+                  <InputText type='number' sx={{
                     ackgroundColor: '#F0F0F0',
                     '& .MuiInputBase-root': { border: 'none', padding: '0rem  ' },
                     '& .MuiInputBase-root:focus-within': { border: 'none' },

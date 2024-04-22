@@ -126,7 +126,7 @@ export const AddToDo = () => {
               sx={{
                 fontWeight: 500,
               }}
-              mt={2}
+              my={2}
             >
               Description
             </Body2>

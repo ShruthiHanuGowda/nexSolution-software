@@ -232,7 +232,7 @@ export const AddProduct = () => {
     validationSchema: productSchema,
     onSubmit,
   });
-  console.log('editImages', editImages);
+
   useEffect(() => {
     if (isEditMode) {
       if (uploadImages?.data?.results.length > 0) {
@@ -354,14 +354,6 @@ export const AddProduct = () => {
         open={manageVendorModal}
         onClose={() => setManageVendorModal(false)}
       />
-      {/* <EditVendorModal
-        open={editVendorModal}
-        onClose={() => setEditVendorModal(false)}
-      />
-      <AddVendorModal
-        open={addVendorModal}
-        onClose={() => setAddVendorModal(false)}
-      /> */}
       <Grid
         container
         m={5}
@@ -581,6 +573,7 @@ export const AddProduct = () => {
               id='businessCost'
               onChange={handleChange}
               onBlur={handleBlur}
+              type='number'
             />
             {errors.businessCost && touched.businessCost && (
               <ErrorTitle>{errors.businessCost}</ErrorTitle>
@@ -603,6 +596,7 @@ export const AddProduct = () => {
               id='price'
               onChange={handleChange}
               onBlur={handleBlur}
+              type='number'
             />
             {errors.price && touched.price && (
               <ErrorTitle>{errors.price}</ErrorTitle>
@@ -627,6 +621,7 @@ export const AddProduct = () => {
               id='quantity'
               onChange={handleChange}
               onBlur={handleBlur}
+              type='number'
             />
             {errors.quantity && touched.quantity && (
               <ErrorTitle>{errors.quantity}</ErrorTitle>
@@ -649,6 +644,7 @@ export const AddProduct = () => {
               id='orderLevel'
               onChange={handleChange}
               onBlur={handleBlur}
+              type='number'
             />
             {errors.orderLevel && touched.orderLevel && (
               <ErrorTitle>{errors.orderLevel}</ErrorTitle>
@@ -748,6 +744,7 @@ export const AddProduct = () => {
             id='points'
             onChange={handleChange}
             onBlur={handleBlur}
+            type='number'
           />
           {errors.points && touched.points && (
             <ErrorTitle>{errors.points}</ErrorTitle>

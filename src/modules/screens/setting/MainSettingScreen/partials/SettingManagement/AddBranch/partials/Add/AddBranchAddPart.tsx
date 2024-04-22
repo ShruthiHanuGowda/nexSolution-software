@@ -325,6 +325,7 @@ export const AddBranchAddPart = (props: any) => {
               onChange={(e) => setServiceTaxRate(e.target.value)}
               size='small'
               placeholder='5%'
+              type='number'
             />
           </Grid>
           <Grid item mb={2}>
@@ -343,6 +344,7 @@ export const AddBranchAddPart = (props: any) => {
               onChange={(e) => setProductTaxRate(e.target.value)}
               size='small'
               placeholder='5%'
+              type='number'
             />
           </Grid>
 
