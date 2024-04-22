@@ -100,7 +100,7 @@ export const AddProductModalTable = ({ productList, setProductList }) => {
                     p: 0,
                   }}
                 >
-                  {info.brandName}
+                  {info.brand}
                 </TableCell>
                 <TableCell
                   sx={{
