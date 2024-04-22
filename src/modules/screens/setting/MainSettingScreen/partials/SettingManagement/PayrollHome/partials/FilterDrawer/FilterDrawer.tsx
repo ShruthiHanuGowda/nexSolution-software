@@ -1,21 +1,16 @@
-import { FunctionComponent, useState } from 'react';
-import { Body2 } from '@flyksoft/design';
-import { InputText } from '@flyksoft/design';
 import {
+  Body2,
   Button,
   ButtonBase,
   Drawer,
+  FormControlLabel,
+  Subtitle2,
+  Switch,
 } from '@flyksoft/design';
-import { CloseSvg } from '@flyksoft/icons/svg';
 import { Box, Grid } from '@flyksoft/design/components/importer';
-import { Subtitle2 } from '@flyksoft/design';
-import { FormControlLabel, Switch } from '@flyksoft/design';
+import { CloseSvg } from '@flyksoft/icons/svg';
 
-
-export const FilterDrawer = (
-  props
-) => {
-
+export const FilterDrawer = (props) => {
   return (
     <>
       <div>
@@ -49,9 +44,7 @@ export const FilterDrawer = (
               </ButtonBase>
               <Subtitle2>Filter</Subtitle2>
             </Box>
-            <Grid item>
-              Report settings
-            </Grid>
+            <Grid item>Report settings</Grid>
             <Grid item>
               <FormControlLabel
                 sx={{
@@ -66,13 +59,16 @@ export const FilterDrawer = (
                 }
                 label='Include all employee'
               />
-              <Body2 fontSize={14} fontWeight={500} sx={{
-                color: '#808080',
-                marginLeft: '4.5rem'
-              }}>
-                Show all employee for the selected time period,
-                regardless of whether they have any
-                compensation data.
+              <Body2
+                fontSize={14}
+                fontWeight={500}
+                sx={{
+                  color: '#808080',
+                  marginLeft: '4.5rem',
+                }}
+              >
+                Show all employee for the selected time period, regardless of
+                whether they have any compensation data.
               </Body2>
             </Grid>
             <Grid item>
@@ -89,13 +85,16 @@ export const FilterDrawer = (
                 }
                 label='Include days with no compensation'
               />
-              <Body2 fontSize={14} fontWeight={500} sx={{
-                color: '#808080',
-                marginLeft: '4.5rem'
-              }}>
-                Show all days for the selected time period,
-                regardless of whether there is any compensation
-                for that particular day.
+              <Body2
+                fontSize={14}
+                fontWeight={500}
+                sx={{
+                  color: '#808080',
+                  marginLeft: '4.5rem',
+                }}
+              >
+                Show all days for the selected time period, regardless of
+                whether there is any compensation for that particular day.
               </Body2>
             </Grid>
             <Grid item>
@@ -112,16 +111,23 @@ export const FilterDrawer = (
                 }
                 label='Expand all sections'
               />
-              <Body2 fontSize={14} fontWeight={500} sx={{
-                color: '#808080',
-                marginLeft: '4.5rem'
-              }}>
-                Always show the expanded view of the report
-                including all staff and day details.
+              <Body2
+                fontSize={14}
+                fontWeight={500}
+                sx={{
+                  color: '#808080',
+                  marginLeft: '4.5rem',
+                }}
+              >
+                Always show the expanded view of the report including all staff
+                and day details.
               </Body2>
             </Grid>
             <Grid>
-              <Box mt={20} sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+              <Box
+                mt={20}
+                sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
+              >
                 <Button variant='outlined'>Cancel</Button>
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}

@@ -10,9 +10,13 @@ import {
 } from 'apis/Appointment/AppointmentApi';
 import { atom, useAtomValue } from 'jotai';
 
-import { Box } from '@flyksoft/design';
+import { Body2, Box } from '@flyksoft/design';
 
 import { createEventId } from './partials/event-utils';
+import {
+  FilterDrawer,
+  selectedEmployeeAppointmentsAtom,
+} from './partials/FilterDrawer';
 import { NewAppointmentDrawer } from './partials/NewAppointmentDrawer';
 import { WaitListDrawer } from './partials/WaitListDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
@@ -119,12 +123,14 @@ const MainAppointmentScreen = () => {
   const [waitListModal, setWaitListModal] = useState<boolean>(false);
 
   const [appointmentModal, setAppointmentModal] = useState(false);
+  const [filterModal, setFilterModal] = useState(false);
   const [currentDate, setCurrentDate] = useState(
     new Date().toLocaleDateString()
   );
   const [currentEvents, setCurrentEvents] = useState([]);
   const [timeInfo, setTimeInfo] = useState();
   const appointmentInfo = useAtomValue(appointmentAtom);
+  const selectedEmployees = useAtomValue(selectedEmployeeAppointmentsAtom);
 
   const { data: appointments } = useGetAppointments({
     employeeIds: ['65cca4ffeb2348638dd596d0'],
@@ -258,7 +264,7 @@ const MainAppointmentScreen = () => {
       </Box>
     );
   }
-
+  console.log('filterModal', filterModal);
   return (
     <>
       <Box
@@ -281,25 +287,26 @@ const MainAppointmentScreen = () => {
           handleNextClick={handleNextClick}
           currentDate={currentDate}
           onWaitListClick={() => setWaitListModal(true)}
+          onFilterClick={() => setFilterModal(true)}
         />
 
         <StyleWrapper
           style={{ display: 'flex', overflowX: 'scroll', height: '2375px' }}
         >
-          {employees.map((employee, index) => (
+          {selectedEmployees?.length === 0 ? (
             <div
               style={{ width: '100vw' }}
-              className={index !== 0 ? 'hide-axis' : ''}
+              // className={index !== 0 ? 'hide-axis' : ''}
             >
               <FullCalendar
-                ref={calendarRefs[index]}
+                // ref={calendarRefs[index]}
                 plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
                 editable={true}
                 selectable={true}
                 selectMirror={true}
                 dayMaxEvents={true}
                 initialView='timeGridDay'
-                events={employee.appointments}
+                // events={employee.appointments}
                 headerToolbar={false}
                 height='100%'
                 select={handleDateSelect}
@@ -311,7 +318,57 @@ const MainAppointmentScreen = () => {
                 allDaySlot={false}
               />
             </div>
-          ))}
+          ) : (
+            selectedEmployees.map((employee, index) => (
+              // <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+
+              <div
+                style={{ width: '100vw' }}
+                className={index !== 0 ? 'hide-axis' : ''}
+              >
+                <Box
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    mb: 2,
+                  }}
+                >
+                  <Avatar
+                    sx={{
+                      width: 36,
+                      height: 36,
+                      mr: 1,
+                    }}
+                    alt='customer'
+                  />
+                  <Body2 sx={{ fontSize: '16px', fontWeight: 600 }}>
+                    {employee?.label}
+                  </Body2>
+                </Box>
+                <FullCalendar
+                  ref={calendarRefs[index]}
+                  plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+                  editable={true}
+                  selectable={true}
+                  selectMirror={true}
+                  dayMaxEvents={true}
+                  initialView='timeGridDay'
+                  // events={employee.appointments}
+                  headerToolbar={false}
+                  height='100%'
+                  select={handleDateSelect}
+                  eventContent={renderEventContent} // custom render function
+                  eventClick={handleEventClick}
+                  eventsSet={handleEvents} // called after events are initialized/added/changed/removed
+                  slotDuration='00:15:00'
+                  slotLabelInterval='01:00:00'
+                  allDaySlot={false}
+                />
+              </div>
+              // </Box>
+            ))
+          )}
         </StyleWrapper>
       </Box>
       {appointmentModal && (
@@ -327,6 +384,7 @@ const MainAppointmentScreen = () => {
       {waitListModal && (
         <WaitListDrawer onClose={() => setWaitListModal(false)} />
       )}
+      {filterModal && <FilterDrawer onClose={() => setFilterModal(false)} />}
     </>
   );
 };

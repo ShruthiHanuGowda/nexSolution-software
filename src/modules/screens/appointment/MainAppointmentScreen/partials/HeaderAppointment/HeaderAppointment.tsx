@@ -31,6 +31,7 @@ export const HeaderAppointment = ({
   handleNextClick,
   currentDate,
   onWaitListClick,
+  onFilterClick,
 }) => {
   const [alignment, setAlignment] = React.useState('left');
 
@@ -139,7 +140,7 @@ export const HeaderAppointment = ({
           Waitist
         </IconButton>
         <IconButton
-          // onClick={() => setOpenTableFilterDrawer(true)}
+          onClick={() => onFilterClick()}
           sx={{
             backgroundColor: (theme) => theme.palette.primary.main,
             boxShadow: (theme) => theme.shadows[13],
