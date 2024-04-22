@@ -26,12 +26,12 @@ export const SendCheckIn: React.FC<ISendCheckInProps> = (props) => {
   const theme = useTheme();
   const [sendKind, setSendKind] = useState([
     {
-      value: 'Text message to customer to check-in as waiting',
+      value: 'Text message to service provider',
       disabled: false,
       onClick: () => props.TextMessageClick(),
     },
     {
-      value: 'Email to customer to check-in as waiting',
+      value: 'Text message to specific phone numbers',
       disabled: false,
       onClick: () => props.EmailClick(),
     },

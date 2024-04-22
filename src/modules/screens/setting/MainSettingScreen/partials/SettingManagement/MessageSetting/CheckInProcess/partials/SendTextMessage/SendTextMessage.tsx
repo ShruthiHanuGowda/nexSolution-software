@@ -11,11 +11,24 @@ import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonW
 import { MenuGrouped } from '@flyksoft/modules/Components/MenuGrouped/MenuGrouped';
 import { MessageIconSvg } from '@flyksoft/icons/svg';
 
-export const SendTextMessage = () => {
+interface ISendTextMessageProps {
+  TextProviderClick: () => void;
+
+}
+
+export const SendTextMessage: React.FC<ISendTextMessageProps> = (props) => {
   const theme = useTheme()
   const [sendKind, setSendKind] = useState([
-    { value: 'Text message to customer to check-in as waiting', disabled: false },
-    { value: 'Email to customer to check-in as waiting', disabled: false },
+    {
+      value: 'Text message to service provider',
+      disabled: false,
+      onClick: () => props.TextProviderClick(),
+    },
+    {
+      value: 'Email to customer to check-in as waiting',
+      disabled: false,
+      onClick: () => props.TextMessageClick(),
+    },
   ]);
   const [chosenkinds, setChosenKind] = useState<string[]>([])
   const [showFilter, setShowFilter] = useState(false);
