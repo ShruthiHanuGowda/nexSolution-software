@@ -13,8 +13,8 @@ import { MessageIconSvg } from '@flyksoft/icons/svg';
 
 interface ISendOption {
   value: string;
-  disable: boolean;
-  onClikc: () => void;
+  disabled: boolean;
+  onClick: () => void;
 }
 
 interface ISendKind {
@@ -22,7 +22,7 @@ interface ISendKind {
   disabled: boolean;
   onClick: () => void;
   sendOption: ISendOption[];
-  sendOptionClickHandler: () => void;
+  sendOptionClickHandler: (value: string) => void;
   sendOptionDeleteHandler: (value: string) => void;
   chosenOptions: ISendOption[];
 }

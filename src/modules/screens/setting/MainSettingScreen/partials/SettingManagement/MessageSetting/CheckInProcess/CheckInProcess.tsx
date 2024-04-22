@@ -9,9 +9,7 @@ import {
 } from '@flyksoft/design/components';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
-import { SendCheckIn } from './partials/SendCheckIn/SendCheckIn';
 import { SendCustomer } from './partials/SendCustomer/SendCustomer';
-import { SendTextMessage } from './partials/SendTextMessage/SendTextMessage';
 import { TextInfoDrawer } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
 import { Switch, FormControlLabel } from '@flyksoft/design/components';
 import { EmailToCustomerDrawer } from './partials/EmailToCustomerDrawer/EmailToCustomerDrawer';
@@ -20,8 +18,8 @@ import { Send } from './partials/Send/Send';
 
 interface ISendOption {
   value: string;
-  disable: boolean;
-  onClikc: () => void;
+  disabled: boolean;
+  onClick: () => void;
 }
 
 export const CheckInProcess = () => {
@@ -31,15 +29,19 @@ export const CheckInProcess = () => {
   const [emailDrawer, setEmailDrawer] = useState(false);
   const [textMessageDrawer, setTextMessageDrawer] = useState(false);
   const [textProviderDrawer, setTextProviderDrawer] = useState(false);
+  const [textMessageProviderDrawer, setTextMessageProviderDrawer] = useState(false);
+  const [textMessagePhoneNumberDrawer, setTextMessagePhoneNumberDrawer] = useState(false);
+  const [textNotifyDrawer, setTextNotifyDrawer] = useState(false);
+  const [emailNotifyDrawer, setEmailNotifyDrawer] = useState(false);
   const [addCustomer, setAddCustomer] = useState(false);
   const [chosenOptions, setChosenOptions] = useState<ISendOption>([]);
   const [showFilter, setShowFilter] = useState(false);
 
   const handleClose = () => {
     setOpen(false);
-  }
+  };
 
-  const [sendOption, setSendOption] = useState([
+  const [sendOption, setSendOption] = useState<ISendOption[]>([
     {
       value: 'Text message to customer to check-in as waiting',
       disabled: false,
@@ -63,6 +65,64 @@ export const CheckInProcess = () => {
     const sendOptionItem = chosenOptions.find((item) => item.value === value)
     setChosenOptions((prevState) => prevState.filter((val) => val.value !== value));
     setSendOption((prevState) => [...prevState, sendOptionItem]);
+  };
+
+  const [chosenWaitingOptions, setChosenWaitingOptions] = useState<ISendOption[]>([
+
+  ]);
+  const [sendOptionWaiting, setSendOptionWaiting] = useState<ISendOption[]>([
+    {
+      value: 'Text message to service provider',
+      disabled: false,
+      onClick: () => setTextMessageProviderDrawer(true),
+    },
+    {
+      value: 'Text message to specific phone numbers',
+      disabled: false,
+      onClick: () => setTextMessagePhoneNumberDrawer(true),
+    },
+  ]);
+
+  const sendOptionWaitingClickHandler = (value: string) => {
+    setShowFilter(false);
+    const sendOptionItem = sendOptionWaiting.find((item) => item.value === value);
+    setSendOptionWaiting((prevState) => prevState.filter((val) => val.value !== value));
+    setChosenWaitingOptions((prevState) => ([...prevState, sendOptionItem]));
+  };
+
+  const sendOptionWaitingDeleteHandler = (value: string) => {
+    const sendOptionItem = chosenWaitingOptions.find((item) => item.value === value);
+    setChosenWaitingOptions((prevState) => prevState.filter((val) => val !== sendOptionItem.value));
+    setSendOptionWaiting((prevState) => [...prevState, sendOptionItem]);
+  };
+
+  const [chosenNotifyOptions, setChosenNotifyOptions] = useState<ISendOption[]>([
+
+  ]);
+  const [sendOptionNotify, setSendOptionNotify] = useState<ISendOption[]>([
+    {
+      value: 'Text message to customer',
+      disabled: false,
+      onClick: () => setTextNotifyDrawer(true),
+    },
+    {
+      value: 'Email to customer',
+      disabled: false,
+      onClick: () => setEmailNotifyDrawer(true),
+    },
+  ]);
+
+  const sendOptionNotifyClickHandler = (value: string) => {
+    setShowFilter(false);
+    const sendOptionItem = sendOptionNotify.find((item) => item.value === value);
+    setSendOptionNotify((prevState) => prevState.filter((val) => val.value !== value));
+    setChosenNotifyOptions((prevState) => ([...prevState, sendOptionItem]));
+  };
+
+  const sendOptionNotifyDeleteHandler = (value: string) => {
+    const sendOptionItem = chosenNotifyOptions.find((item) => item.value === value)
+    setChosenNotifyOptions((prevState) => prevState.filter((val) => val !== sendOptionItem.value));
+    setSendOptionNotify((prevState) => [...prevState, sendOptionItem]);
   };
 
   return (
@@ -135,7 +195,6 @@ export const CheckInProcess = () => {
               chosenOptions={chosenOptions}
               value='filterValue'
               disabled={false}
-
             />
             <Grid mt={4} item
               sx={{
@@ -162,8 +221,13 @@ export const CheckInProcess = () => {
                 When customer checks themself in as "waiting"
               </Body2>
             </Grid>
-            <SendTextMessage
-              TextProviderClick={() => setTextProviderDrawer(true)}
+            <Send
+              sendOption={sendOptionWaiting}
+              sendOptionClickHandler={sendOptionWaitingClickHandler}
+              sendOptionDeleteHandler={(value) => sendOptionWaitingDeleteHandler(value)}
+              chosenOptions={chosenWaitingOptions}
+              value='filterValue'
+              disabled={false}
             />
             <Grid mt={4} item
               sx={{
@@ -190,8 +254,14 @@ export const CheckInProcess = () => {
                 When employee member presses “Notify” button
               </Body2>
             </Grid>
-            <SendCustomer />
-
+            <Send
+              sendOption={sendOptionNotify}
+              sendOptionClickHandler={sendOptionNotifyClickHandler}
+              sendOptionDeleteHandler={(value) => sendOptionNotifyDeleteHandler(value)}
+              chosenOptions={chosenNotifyOptions}
+              value='filterValue'
+              disabled={false}
+            />
             <Grid mt={4} item
               sx={{
                 borderRadius: (theme: any) => theme.spacing(2.5),
