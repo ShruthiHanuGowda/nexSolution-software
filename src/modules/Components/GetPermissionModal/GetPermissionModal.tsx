@@ -1,8 +1,9 @@
 import React from 'react';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
-import { Box, Modal, Grid } from '@flyksoft/design/components/importer';
+
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import { Box, Grid, Modal } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
@@ -23,7 +24,7 @@ export const GetPermissionModal: React.FunctionComponent<MyComponentProps> = ({
   onClose,
   title,
   subtitle,
-  permButtonText = "save",
+  permButtonText = 'save',
 }) => {
   return (
     <div>
@@ -43,7 +44,7 @@ export const GetPermissionModal: React.FunctionComponent<MyComponentProps> = ({
         <Fade in={open}>
           <Box
             sx={{
-              position: 'absolute' as 'absolute',
+              position: 'absolute' as const,
               top: '50%',
               left: '50%',
               transform: 'translate(-50%, -50%)',

@@ -93,7 +93,7 @@ export const ProductOverviewTable = () => {
             },
           }}
         >
-          {purchaseOrders?.results?.reverse()?.map((row, i) => (
+          {purchaseOrders?.results?.map((row, i) => (
             <TableRow
               onClick={() =>
                 navigate(

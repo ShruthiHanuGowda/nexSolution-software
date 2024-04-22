@@ -31,6 +31,7 @@ import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { DeleteSvg, DownloadSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import { ProductPurchaseCheckoutModal } from '.';
@@ -39,6 +40,7 @@ export const ProductPurchaseCheckout = () => {
   const [modal, setModal] = useState<boolean>(false);
   const { id } = useParams();
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
+  const [receiveModal, setReceiveModal] = useState<boolean>(false);
 
   const { data: purchaseOrdersDetails } = useGePurchaseOrderDetails(id);
 
@@ -283,7 +285,7 @@ export const ProductPurchaseCheckout = () => {
                               height: '30px',
                             },
                           }}
-                          sx={{ width: '40px' }}
+                          sx={{ width: '55px' }}
                           value={receivedQuantity[index]?.receivedQuantity}
                           onChange={(e) => {
                             const newReceivedQuantity = [...receivedQuantity];
@@ -352,15 +354,16 @@ export const ProductPurchaseCheckout = () => {
           onClick={() => {
             // purchaseOrderReceive.mutate(receivedQuantity);
             if (location.pathname.includes('purchase-received')) {
-              setModal(true);
+              setReceiveModal(true);
             } else {
-              navigate(`${ROUTES.PRODUCT_PURCHASE_RECEIVED.main.href}/${id}`);
+              setModal(true);
+              // navigate(`${ROUTES.PRODUCT_PURCHASE_RECEIVED.main.href}/${id}`);
             }
           }}
         >
           {location.pathname.includes('purchase-received')
-            ? 'Send PO'
-            : 'Received PO'}
+            ? 'Received PO'
+            : 'Send PO'}
         </Button>
       </Box>
       <ProductPurchaseCheckoutModal
@@ -376,7 +379,7 @@ export const ProductPurchaseCheckout = () => {
         subtitle={
           'Would you like to print the purchase order for your records?'
         }
-        permButtonText={'save'}
+        permButtonText={'Submit'}
       />
       <GetPermissionModal
         open={deleteModal}
@@ -390,6 +393,19 @@ export const ProductPurchaseCheckout = () => {
         title={`Delete Purchase Order PO#${purchaseOrdersDetails?.number}`}
         subtitle='Are you sure you want to delete this purchase order?'
         permButtonText='confirm'
+      />
+
+      <AlertModal
+        body='Confirm to update received quantities? This action is irreversible.'
+        title={`Receive Item`}
+        isOpen={receiveModal}
+        onClose={() => setReceiveModal(false)}
+        onCancel={() => setReceiveModal(false)}
+        onSubmit={() => {
+          purchaseOrderReceive.mutate(receivedQuantity);
+        }}
+        cancelText='Cancel'
+        submitText='Submit'
       />
     </>
   );

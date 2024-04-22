@@ -32,7 +32,6 @@ export const ProductOverviewTable = () => {
     index: 0,
   });
   const { data: vendorDetails } = useGetVendorDetails(id, BRANCH_ID);
-  console.log('prices', prices);
   useEffect(() => {
     let totalSum = purchaseOrder?.products?.reduce(
       (sum, product) => sum + (product?.total || 0),

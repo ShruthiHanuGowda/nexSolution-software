@@ -84,7 +84,7 @@ export const ProductPurchaseCheckoutModal: React.FunctionComponent<
           >
             <Grid
               sx={{ position: 'absolute', top: '1rem', right: '1rem' }}
-              onClick={() => console.log()}
+              onClick={() => onClose()}
             >
               <CloseSvg
                 style={{ width: '30px', height: '30px', cursor: 'pointer' }}
