@@ -6,6 +6,7 @@ import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { CloseSvg, EditSvg } from '@flyksoft/icons/svg';
 
 import { Customization } from './Customization';
+import { Info } from './Info';
 
 export const EmailToCustomerDrawer: FunctionComponent<{
   open: boolean;
