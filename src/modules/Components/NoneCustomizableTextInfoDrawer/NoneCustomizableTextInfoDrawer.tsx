@@ -45,7 +45,9 @@ export const NoneCustomizableTextInfoDrawer: FunctionComponent<ITextInfoDrawerPr
           <Subtitle2>{props.title}</Subtitle2>
         </Box>
       </Box>
-      {props.configElements}
+      <Box sx={{width : '100%'}}>
+        {props.configElements}
+      </Box>
       <Box
         sx={{
           display: 'flex',

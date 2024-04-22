@@ -5,17 +5,19 @@ import {
   Box,
   Grid,
   Body2,
-  Modal
+  Modal,
+  Button
 } from '@flyksoft/design/components';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
-import { SendCustomer } from './partials/SendCustomer/SendCustomer';
 import { TextInfoDrawer } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
 import { Switch, FormControlLabel } from '@flyksoft/design/components';
 import { EmailToCustomerDrawer } from './partials/EmailToCustomerDrawer/EmailToCustomerDrawer';
 import { NoneCustomizableTextInfoDrawer } from '@flyksoft/modules/Components/NoneCustomizableTextInfoDrawer/NoneCustomizableTextInfoDrawer';
 import { Send } from './partials/Send/Send';
-
+import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
+import { InputText } from '@flyksoft/design';
+import { EmailToCustomerNotifyDrawer } from './partials/EmailToCustomerNotifyDrawer/EmailToCustomerNotifyDrawer';
 interface ISendOption {
   value: string;
   disabled: boolean;
@@ -36,7 +38,7 @@ export const CheckInProcess = () => {
   const [addCustomer, setAddCustomer] = useState(false);
   const [chosenOptions, setChosenOptions] = useState<ISendOption>([]);
   const [showFilter, setShowFilter] = useState(false);
-
+  const [editEmail, setEditEmail] = useState(false);
   const handleClose = () => {
     setOpen(false);
   };
@@ -45,12 +47,12 @@ export const CheckInProcess = () => {
     {
       value: 'Text message to customer to check-in as waiting',
       disabled: false,
-      onClick: () => setEmailDrawer(true),
+      onClick: () => setTextMessageDrawer(true),
     },
     {
       value: 'Email to customer to check-in as waiting',
       disabled: false,
-      onClick: () => setTextMessageDrawer(true),
+      onClick: () => setEmailDrawer(true),
     },
   ]);
 
@@ -348,11 +350,61 @@ https://flyksoft.com/vnj902'
         onClose={() => setEmailDrawer(false)}
       />
       <NoneCustomizableTextInfoDrawer
-        open={textProviderDrawer}
-        onClose={() => setTextProviderDrawer(false)}
+        open={textMessageProviderDrawer}
+        onClose={() => setTextMessageProviderDrawer(false)}
         message='Your 5:10 PM appointment is waiting. customer name: John Smith'
         title='Text message to service provider'
 
+      />
+
+      <NoneCustomizableTextInfoDrawer
+        open={textMessagePhoneNumberDrawer}
+        onClose={() => setTextMessagePhoneNumberDrawer(false)}
+        message='Marchella Miller is waiting for their appointment with Saniya-V at 5:25 PM.'
+        title='Text message to specific phone numbers'
+        configElements={<Box sx={{ display: 'flex', flexDirection: 'row' }}>
+          <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            {!editEmail ?
+              <Box sx={{ display: 'block' }}>
+                <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
+                  Email recipients
+                </Body2>
+                <Body2 mt={2}>
+                  None
+                </Body2>
+              </Box> :
+              <>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', flexDirection: 'row' }}>
+                  <Box>
+                    <Body2 mb={2} fontWeight={500} fontSize={13}>
+                      Recipients
+                    </Body2>
+                    <InputText size="small" placeholder='Enter phone number' />
+                  </Box>
+                  <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+                    <Button variant='outlined' onClick={() => setEditEmail(false)}>
+                      Cancel
+                    </Button>
+                    <Button
+                      sx={{ borderRadius: '10px !important', px: 4 }}
+                      variant='contained'
+                    >
+                      Save
+                    </Button>
+                  </Box>
+                </Box>
+                <Body2 fontSize={12} fontWeight={500} mt={-2}>
+                  Enter phone number, separated by commas
+                </Body2>
+              </>
+            }
+          </Box>
+          {!editEmail && <EditButton onClick={() => setEditEmail(true)} />}
+        </Box>}
+      />
+      <EmailToCustomerNotifyDrawer
+        open={emailNotifyDrawer}
+        onClose={() => setEmailNotifyDrawer(false)}
       />
     </>
   );
