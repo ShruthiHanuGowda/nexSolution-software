@@ -30,11 +30,11 @@ export const CheckInProcess = () => {
   const [open, setOpen] = useState(false);
   const [emailDrawer, setEmailDrawer] = useState(false);
   const [textMessageDrawer, setTextMessageDrawer] = useState(false);
-  const [textProviderDrawer, setTextProviderDrawer] = useState(false);
   const [textMessageProviderDrawer, setTextMessageProviderDrawer] = useState(false);
   const [textMessagePhoneNumberDrawer, setTextMessagePhoneNumberDrawer] = useState(false);
   const [textNotifyDrawer, setTextNotifyDrawer] = useState(false);
   const [emailNotifyDrawer, setEmailNotifyDrawer] = useState(false);
+  const [textMessageCheckedIn, setTextMessageCheckedIn] = useState(false);
   const [addCustomer, setAddCustomer] = useState(false);
   const [chosenOptions, setChosenOptions] = useState<ISendOption>([]);
   const [showFilter, setShowFilter] = useState(false);
@@ -126,6 +126,32 @@ export const CheckInProcess = () => {
     setChosenNotifyOptions((prevState) => prevState.filter((val) => val !== sendOptionItem.value));
     setSendOptionNotify((prevState) => [...prevState, sendOptionItem]);
   };
+
+
+  const [chosenCheckedInOptions, setChosenCheckedInOptions] = useState<ISendOption[]>([
+
+  ]);
+  const [sendOptionCheckedIn, setSendOptionCheckedIn] = useState<ISendOption[]>([
+    {
+      value: 'Text message to service provider',
+      disabled: false,
+      onClick: () => setTextMessageCheckedIn(true),
+    },
+  ]);
+
+  const sendOptionCheckedInClickHandler = (value: string) => {
+    setShowFilter(false);
+    const sendOptionItem = sendOptionCheckedIn.find((item) => item.value === value);
+    setSendOptionCheckedIn((prevState) => prevState.filter((val) => val.value !== value));
+    setChosenCheckedInOptions((prevState) => ([...prevState, sendOptionItem]));
+  };
+
+  const sendOptionCheckedInDeleteHandler = (value: string) => {
+    const sendOptionItem = chosenNotifyOptions.find((item) => item.value === value)
+    setChosenCheckedInOptions((prevState) => prevState.filter((val) => val !== sendOptionItem.value));
+    setSendOptionCheckedIn((prevState) => [...prevState, sendOptionItem]);
+  };
+
 
   return (
     <>
@@ -289,6 +315,14 @@ export const CheckInProcess = () => {
                 When customer is checked-in for service
               </Body2>
             </Grid>
+            <Send
+              sendOption={sendOptionCheckedIn}
+              sendOptionClickHandler={sendOptionCheckedInClickHandler}
+              sendOptionDeleteHandler={(value) => sendOptionCheckedInDeleteHandler(value)}
+              chosenOptions={chosenCheckedInOptions}
+              value='filterValue'
+              disabled={false}
+            />
             <Box my={3} ml={1} sx={{ display: 'flex', flexDirection: 'row' }}>
               <Box sx={{
                 backgroundColor: '#5546A0',
@@ -402,9 +436,17 @@ https://flyksoft.com/vnj902'
           {!editEmail && <EditButton onClick={() => setEditEmail(true)} />}
         </Box>}
       />
+
       <EmailToCustomerNotifyDrawer
         open={emailNotifyDrawer}
         onClose={() => setEmailNotifyDrawer(false)}
+      />
+
+      <NoneCustomizableTextInfoDrawer
+        open={textMessageCheckedIn}
+        onClose={() => setTextMessageCheckedIn(false)}
+        message='Your 5:10 PM appointment is here. customer name: John Smith'
+        title='Text message to service provider'
       />
     </>
   );

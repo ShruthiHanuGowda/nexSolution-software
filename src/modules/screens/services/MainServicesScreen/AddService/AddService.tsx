@@ -349,6 +349,7 @@ export const AddService = () => {
                 value={values.duration}
                 onChange={handleChange}
                 onBlur={handleBlur}
+                type='number'
               />
               {errors.duration && touched.duration && (
                 <ErrorTitle>{errors.duration}</ErrorTitle>
@@ -372,6 +373,7 @@ export const AddService = () => {
                 id='price'
                 onChange={handleChange}
                 onBlur={handleBlur}
+                type='number'
               />
               {errors.price && touched.price && (
                 <ErrorTitle>{errors.price}</ErrorTitle>
@@ -567,6 +569,7 @@ export const AddService = () => {
                 value={values.loyaltyPoint}
                 onChange={handleChange}
                 onBlur={handleBlur}
+                type='number'
               />
             </Grid>
             <Grid item mb={2}>
