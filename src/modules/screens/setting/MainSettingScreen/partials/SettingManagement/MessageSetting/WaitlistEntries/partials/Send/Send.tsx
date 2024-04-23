@@ -8,7 +8,7 @@ import {
 import { MessageIconSvg } from '@flyksoft/icons/svg';
 import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
-
+import { MessageCloudIconSvg } from '@flyksoft/icons/svg';
 interface ISendProps {
   EmailClick: () => void;
   TextMessage: () => void;
@@ -49,7 +49,7 @@ export const Send: React.FC<ISendProps> = (props) => {
         <TextButtonWithDropMenu
           items={DropMenueItems}
           onClick={() => props.TextMessage()}
-          Icon={<MessageIconSvg />}
+          Icon={<MessageCloudIconSvg />}
           text={'Text message to customer'}
         />
       </Box>

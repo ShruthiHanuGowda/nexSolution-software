@@ -122,7 +122,7 @@ export const Send: React.FC<ISendProps> = (props) => {
               <TextButtonWithDropMenu
                 items={DropMenueItems}
                 onClick={() => console.log('')}
-                Icon={<MessageIconSvg />}
+                Icon={<MessageCloudIconSvg />}
                 text={'Internal notification to specific text message'}
               />
             </Box> :

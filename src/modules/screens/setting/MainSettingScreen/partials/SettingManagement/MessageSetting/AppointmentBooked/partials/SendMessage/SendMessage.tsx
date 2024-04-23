@@ -6,19 +6,18 @@ import {
   Body2,
 } from '@flyksoft/design/components';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
-import { AddSquare } from '@flyksoft/icons/svg';
+import { AddSquare, MessageCloudIconSvg } from '@flyksoft/icons/svg';
 import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
 import { MenuGrouped } from '@flyksoft/modules/Components/MenuGrouped/MenuGrouped';
 import { MessageIconSvg } from '@flyksoft/icons/svg';
 
-
 export const SendMessage = () => {
   const theme = useTheme()
   const [sendKind, setSendKind] = useState([
-    { value: 'Email to customer to request confirmation', disabled: false },
-    { value: 'Text message to customer to request confirmation', disabled: false },
-    { value: 'Email reminder to customer', disabled: false },
-    { value: 'Text message reminder to customer', disabled: false },
+    { value: 'Email to customer to request confirmation', disabled: false, Icon: <MessageIconSvg /> },
+    { value: 'Text message to customer to request confirmation', disabled: false, Icon: <MessageCloudIconSvg /> },
+    { value: 'Email reminder to customer', disabled: false, Icon: <MessageIconSvg /> },
+    { value: 'Text message reminder to customer', disabled: false, Icon: <MessageCloudIconSvg /> },
   ]);
   const [chosenkinds, setChosenKind] = useState<string[]>([])
   const [showFilter, setShowFilter] = useState(false);

@@ -16,6 +16,10 @@ import { TextInfoDrawer } from './partials/TextInfoDrawer/TextInfoDrawer';
 import { InternalNotificationDrawer } from './partials/InternalNotificationDrawer/InternalNotificationDrawer';
 import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
 import { SendExampleEmailModal } from './partials/SendExampleEmailModal/SendExampleEmailModal';
+import { SendInfoToClientBox } from '@flyksoft/modules/Components/SendInfoToClientBox/SendInfoToClientBox';
+import { MessageIconSvg } from '@flyksoft/icons/svg';
+import { MessageCloudIconSvg } from '@flyksoft/icons/svg';
+
 export const AppointmentBookedPage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
@@ -29,6 +33,51 @@ export const AppointmentBookedPage = () => {
     setOpen(false);
   }
 
+  const [chosenReminderOptions, setChosenReminderOptions] = useState<ISendOption[]>([
+
+  ]);
+  const [sendOptionReminder, setSendOptionReminder] = useState<ISendOption[]>([
+    {
+      value: 'Email reminder to customer',
+      disabled: false,
+      onClick: () => console.log(""),
+      Icon: <MessageIconSvg />,
+    },
+    {
+      value: 'Text message reminder to customer',
+      disabled: false,
+      onClick: () => console.log(""),
+      Icon: <MessageCloudIconSvg />,
+    },
+    {
+      value: 'Email to customer to request confirmation',
+      disabled: false,
+      onClick: () => console.log(""),
+      Icon: <MessageIconSvg />,
+    },
+    {
+      value: 'Text message to customer to request confirmation',
+      disabled: false,
+      onClick: () => console.log(""),
+      Icon: <MessageCloudIconSvg />,
+    },
+  ]);
+
+  const sendOptionReminderClickHandler = (value: string) => {
+    if (chosenReminderOptions.length >= 2) {
+      setOpen(true);
+      return;
+    }
+    const sendOptionItem = sendOptionReminder.find((item) => item.value === value);
+    setSendOptionReminder((prevState) => prevState.filter((val) => val.value !== value));
+    setChosenReminderOptions((prevState) => ([...prevState, sendOptionItem]));
+  };
+
+  const sendOptionReminderDeleteHandler = (value: string) => {
+    const sendOptionItem = chosenReminderOptions.find((item) => item.value === value)
+    setChosenReminderOptions((prevState) => prevState.filter((val) => val !== sendOptionItem.value));
+    setSendOptionReminder((prevState) => [...prevState, sendOptionItem]);
+  };
   return (
     <>
       <Grid
@@ -101,7 +150,14 @@ export const AppointmentBookedPage = () => {
               When
             </Body2>
             <When />
-            <SendMessage />
+            <SendInfoToClientBox
+              sendOption={sendOptionReminder}
+              sendOptionClickHandler={sendOptionReminderClickHandler}
+              sendOptionDeleteHandler={(value) => sendOptionReminderDeleteHandler(value)}
+              chosenOptions={chosenReminderOptions}
+              value='filterValue'
+              disabled={false}
+            />
             <Body2
               mt={3}
               ml={1}
