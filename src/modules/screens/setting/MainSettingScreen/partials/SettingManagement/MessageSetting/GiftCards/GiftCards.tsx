@@ -81,7 +81,6 @@ export const GiftCards = () => {
           </Grid>
         </Grid>
       </Grid>
-      
     </>
   );
 };

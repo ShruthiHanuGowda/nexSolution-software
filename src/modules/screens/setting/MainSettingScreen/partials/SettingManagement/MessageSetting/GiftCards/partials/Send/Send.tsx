@@ -10,6 +10,7 @@ import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { AddSquare } from '@flyksoft/icons/svg';
 import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
 import { EmailGiftCardDrawer } from '../EmailGiftCardDrawer/EmailGiftCardDrawer';
+import { EmailReceiptDrawer } from '../EmailReceiptDrawer/EmailReceiptDrawer';
 interface ISendProps {
   TextMessageClick: () => void;
   EmailMessageClick: () => void;
@@ -63,7 +64,7 @@ export const Send: React.FC<ISendProps> = (props) => {
           cursor: 'pointer'
         }} mb={2}>
           <MessageIconSvg />
-          <Body2 ml={2} onClick={() => props.EmailMessageClick()}>
+          <Body2 ml={2} onClick={() => setEmailWithReceipt(true)}>
             Email with receipt to buyer
           </Body2>
         </Box>
@@ -118,6 +119,10 @@ export const Send: React.FC<ISendProps> = (props) => {
       <EmailGiftCardDrawer
         open={emailWithGiftCard}
         onClose={() => setEmailWithGiftCard(false)}
+      />
+      <EmailReceiptDrawer
+        open={emailWithReceipt}
+        onClose={() => setEmailWithReceipt(false)}
       />
     </Grid>
   )
