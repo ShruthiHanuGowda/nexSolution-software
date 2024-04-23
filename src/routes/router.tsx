@@ -145,6 +145,7 @@ import { FormSubmitted } from '@flyksoft/modules/screens/setting/MainSettingScre
 import { WaitlistEntries } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/WaitlistEntries/WaitlistEntries';
 import { CheckInProcess } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/CheckInProcess/CheckInProcess';
 import { SaleClosed } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/SaleClosed/SaleClosed';
+import { GiftCards } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/GiftCards/GiftCards';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1423,6 +1424,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MESSAGE_SETTING_GIFT_CARDS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/gift-cards',
+      href: accessRoutes('/setting/message-setting/gift-cards'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -2240,6 +2250,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MESSAGE_SETTING_SALE_CLOSED.main.path
               ),
               element: <SaleClosed />,
+            }, 
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_GIFT_CARDS.main.path
+              ),
+              element: <GiftCards />,
             },
           ],
         },
