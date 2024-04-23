@@ -30,7 +30,7 @@ export const Send: React.FC<ISendProps> = (props) => {
   const [permModalOpen, setPermModalOpen] = useState(false);
   const [emailWithReceipt, setEmailWithReceipt] = useState(false);
   const [emailWithGiftCard, setEmailWithGiftCard] = useState(false);
-  const [emailWithGiftCardDetail, setEmaailWithGiftCardDetail] = useState(false);
+  const [internalNotif, setInternalNotif] = useState(false);
   const [showEmailTo, setShowEmailTo] = useState(false);
   const DropMenueItems = [
     {
@@ -91,7 +91,7 @@ export const Send: React.FC<ISendProps> = (props) => {
           showEmailTo ?
             <TextButtonWithDropMenu
               items={DropMenueItems}
-              onClick={() => props.InternalClick()}
+              onClick={() => setInternalNotif(true)}
               Icon={<MessageIconSvg />}
               text={'Internal notification to specific email address'}
             /> :
@@ -126,8 +126,8 @@ export const Send: React.FC<ISendProps> = (props) => {
         onClose={() => setEmailWithReceipt(false)}
       />
       <InternalNotificationDrawer
-        open={true}
-        onClose={() => console.log("false")}
+        open={internalNotif}
+        onClose={() => setInternalNotif(false)}
       />
     </Grid>
   )

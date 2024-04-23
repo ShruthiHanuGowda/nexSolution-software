@@ -34,7 +34,7 @@ export const EmailGiftCardDrawer: FunctionComponent<{
           <ButtonBase onClick={props.onClose}>
             <CloseSvg />
           </ButtonBase>
-          <Subtitle2>Email with gift card details to recipientr</Subtitle2>
+          <Subtitle2>Email with gift card details to recipient</Subtitle2>
         </Box>
       </Box>
       <Box sx={{ backgroundColor: '#E0E0E0', height: '2px', width: '100%' }}>
