@@ -15,6 +15,7 @@ interface ISendOption {
   value: string;
   disabled: boolean;
   onClick: () => void;
+  Icon?: React.ReactNode;
 }
 
 interface ISendKind {
@@ -61,7 +62,7 @@ export const Send: React.FC<ISendKind> = (props) => {
             items={DropMenueItems}
             text={chosen.value}
             onClick={() => chosen.onClick()}
-            Icon={<MessageIconSvg />}
+            Icon={chosen.Icon}
           />
         ))}
         <ClickText
@@ -70,7 +71,7 @@ export const Send: React.FC<ISendKind> = (props) => {
           text='Add message'
         />
       </Box>
-      {showFilter &&
+      {(showFilter && props.sendOption.length) ?
         <MenuGrouped
           handleClose={() => setShowFilter(false)}
           value={"filterValue"}
@@ -81,7 +82,7 @@ export const Send: React.FC<ISendKind> = (props) => {
           }
           items={props.sendOption}
         />
-      }
+        : null}
     </Grid>
   )
 }

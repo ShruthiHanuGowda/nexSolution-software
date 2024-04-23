@@ -24,7 +24,7 @@ export const WaitlistEntries = () => {
   const [internalNotification, setInternalNotification] = useState(false);
   const handleClose = () => {
     setOpen(false);
-  }
+  };
 
   return (
     <>

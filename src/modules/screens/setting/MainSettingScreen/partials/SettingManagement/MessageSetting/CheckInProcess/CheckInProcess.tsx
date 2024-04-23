@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import {
@@ -18,10 +18,14 @@ import { Send } from './partials/Send/Send';
 import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
 import { InputText } from '@flyksoft/design';
 import { EmailToCustomerNotifyDrawer } from './partials/EmailToCustomerNotifyDrawer/EmailToCustomerNotifyDrawer';
+import { MessageIconSvg, MessageSvg } from '@flyksoft/icons/svg';
+import { MessageCloudIconSvg } from '@flyksoft/icons/svg';
+
 interface ISendOption {
   value: string;
   disabled: boolean;
   onClick: () => void;
+  Icon: React.ReactNode;
 }
 
 export const CheckInProcess = () => {
@@ -48,11 +52,13 @@ export const CheckInProcess = () => {
       value: 'Text message to customer to check-in as waiting',
       disabled: false,
       onClick: () => setTextMessageDrawer(true),
+      Icon: <MessageCloudIconSvg />
     },
     {
       value: 'Email to customer to check-in as waiting',
       disabled: false,
       onClick: () => setEmailDrawer(true),
+      Icon: <MessageIconSvg />
     },
   ]);
 
@@ -77,11 +83,13 @@ export const CheckInProcess = () => {
       value: 'Text message to service provider',
       disabled: false,
       onClick: () => setTextMessageProviderDrawer(true),
+      Icon: <MessageCloudIconSvg />,
     },
     {
       value: 'Text message to specific phone numbers',
       disabled: false,
       onClick: () => setTextMessagePhoneNumberDrawer(true),
+      Icon: <MessageCloudIconSvg />
     },
   ]);
 
@@ -106,11 +114,13 @@ export const CheckInProcess = () => {
       value: 'Text message to customer',
       disabled: false,
       onClick: () => setTextNotifyDrawer(true),
+      Icon: <MessageCloudIconSvg />
     },
     {
       value: 'Email to customer',
       disabled: false,
       onClick: () => setEmailNotifyDrawer(true),
+      Icon: <MessageIconSvg />
     },
   ]);
 
@@ -136,6 +146,7 @@ export const CheckInProcess = () => {
       value: 'Text message to service provider',
       disabled: false,
       onClick: () => setTextMessageCheckedIn(true),
+      Icon: <MessageCloudIconSvg />
     },
   ]);
 
