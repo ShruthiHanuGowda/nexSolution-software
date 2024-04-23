@@ -5,14 +5,39 @@ import {
   Box,
   Grid,
   Body2,
-  Modal,
-  Button
 } from '@flyksoft/design/components';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
+import { SendInfoToClientBox } from '@flyksoft/modules/Components/SendInfoToClientBox/SendInfoToClientBox';
+import { ISendOption } from 'types/ISendOption';
+import { MessageIconSvg } from '@flyksoft/icons/svg';
 
 export const SaleClosed = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
+  const [chosenOptions, setChosenOptions] = useState<ISendOption[]>([
+
+  ]);
+  const [sendOption, setSendOption] = useState<ISendOption[]>([
+    {
+      value: 'Thank you email to customer',
+      disabled: false,
+      onClick: () => console.log('true'),
+      Icon: <MessageIconSvg />,
+    },
+
+  ]);
+
+  const sendOptionClickHandler = (value: string) => {
+    const sendOptionItem = sendOption.find((item) => item.value === value);
+    setSendOption((prevState) => prevState.filter((val) => val.value !== value));
+    setChosenOptions((prevState) => ([...prevState, sendOptionItem]));
+  };
+
+  const sendOptionDeleteHandler = (value: string) => {
+    const sendOptionItem = chosenOptions.find((item) => item.value === value)
+    setChosenOptions((prevState) => prevState.filter((val) => val !== sendOptionItem.value));
+    setSendOption((prevState) => [...prevState, sendOptionItem]);
+  };
 
   return (
     <>
@@ -76,6 +101,16 @@ export const SaleClosed = () => {
               <Body2 fontWeight={600} fontSize={16}>
                 Immediately when sale is closed
               </Body2>
+            </Grid>
+            <Grid item>
+              <SendInfoToClientBox
+                sendOption={sendOption}
+                sendOptionClickHandler={sendOptionClickHandler}
+                sendOptionDeleteHandler={(value) => sendOptionDeleteHandler(value)}
+                chosenOptions={chosenOptions}
+                value='filterValue'
+                disabled={false}
+              />
             </Grid>
           </Grid>
         </Grid>

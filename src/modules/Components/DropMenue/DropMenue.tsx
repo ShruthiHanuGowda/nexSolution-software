@@ -47,7 +47,7 @@ export const DropMenue: React.FC<DropMenueType> = (props) => {
             >
               {
                 props.items?.map((item) =>
-                  <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => item.onClick(props.info)}>
+                  <MenuItem sx={{ gap: 1, py: 0 }} onClick={() => item.onClick(props.info)}>
                     {item.icon}
                     <Subtitle3>{item.lable}</Subtitle3>
                   </MenuItem>
