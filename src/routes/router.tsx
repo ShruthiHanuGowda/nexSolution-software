@@ -146,6 +146,7 @@ import { WaitlistEntries } from '@flyksoft/modules/screens/setting/MainSettingSc
 import { CheckInProcess } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/CheckInProcess/CheckInProcess';
 import { SaleClosed } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/SaleClosed/SaleClosed';
 import { GiftCards } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/GiftCards/GiftCards';
+import { Memberships } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/Membership/Memberships';
 import {
   AuthLayout,
   ForgotScreen,
@@ -1433,6 +1434,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MESSAGE_SETTING_MEMBERSHIPS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/membership',
+      href: accessRoutes('/setting/message-setting/membership'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -2250,12 +2260,18 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MESSAGE_SETTING_SALE_CLOSED.main.path
               ),
               element: <SaleClosed />,
-            }, 
+            },
             {
               path: defineRoutes(
                 ROUTES.SETTING_MESSAGE_SETTING_GIFT_CARDS.main.path
               ),
               element: <GiftCards />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_MEMBERSHIPS.main.path
+              ),
+              element: <Memberships />,
             },
           ],
         },
