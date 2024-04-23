@@ -6,7 +6,7 @@ import {
   Body2,
 } from '@flyksoft/design/components';
 import { MessageIconSvg } from '@flyksoft/icons/svg';
-
+import { EmailCancellationDrawer } from '../EmailCancellationDrawer/EmailMembershipDrawer';
 interface ISendProps {
   TextMessageClick: () => void;
   EmailMessageClick: () => void;
@@ -16,7 +16,7 @@ interface ISendProps {
 export const CancleledSend: React.FC<ISendProps> = (props) => {
   const theme = useTheme();
   const [emailWithReceipt, setEmailWithReceipt] = useState(false);
-
+  const [emailCancel, setEmailCancel] = useState(false)
   return (
     <Grid mt={2} item sx={{
       borderRadius: (theme: any) => theme.spacing(2.5),
@@ -44,15 +44,15 @@ export const CancleledSend: React.FC<ISendProps> = (props) => {
           cursor: 'pointer'
         }} mb={2}>
           <MessageIconSvg />
-          <Body2 ml={2} onClick={() => setEmailWithReceipt(true)}>
+          <Body2 ml={2} onClick={() => setEmailCancel(true)}>
             Cancellation email to customer
           </Body2>
         </Box>
       </Box>
-      {/* <EmailGiftCardDrawer
-        open={emailMembershipDetails}
-        onClose={() => setEmailMembershipDetails(false)}
-      /> */}
+      <EmailCancellationDrawer
+        open={emailCancel}
+        onClose={() => setEmailCancel(false)}
+      />
     </Grid>
   )
 }
