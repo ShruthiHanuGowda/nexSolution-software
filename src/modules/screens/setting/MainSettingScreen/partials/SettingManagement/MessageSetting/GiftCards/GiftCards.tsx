@@ -8,6 +8,8 @@ import {
 } from '@flyksoft/design/components';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { Send } from './partials/Send/Send';
+import { EmailGiftCardDrawer } from './partials/EmailGiftCardDrawer/EmailGiftCardDrawer';
+
 export const GiftCards = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
@@ -79,6 +81,7 @@ export const GiftCards = () => {
           </Grid>
         </Grid>
       </Grid>
+      
     </>
   );
 };

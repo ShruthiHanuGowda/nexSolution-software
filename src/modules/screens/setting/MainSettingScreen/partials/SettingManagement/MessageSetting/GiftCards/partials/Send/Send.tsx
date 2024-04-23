@@ -8,11 +8,8 @@ import {
 import { MessageIconSvg, MessageCloudIconSvg } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { AddSquare } from '@flyksoft/icons/svg';
-import { DropMenue } from '@flyksoft/modules/Components';
-import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
-import { MenuGrouped } from '@flyksoft/modules/Components/MenuGrouped/MenuGrouped';
-
+import { EmailGiftCardDrawer } from '../EmailGiftCardDrawer/EmailGiftCardDrawer';
 interface ISendProps {
   TextMessageClick: () => void;
   EmailMessageClick: () => void;
@@ -82,7 +79,7 @@ export const Send: React.FC<ISendProps> = (props) => {
           cursor: 'pointer'
         }} mb={2}>
           <MessageIconSvg />
-          <Body2 ml={2} onClick={() => props.TextMessageClick()}>
+          <Body2 ml={2} onClick={() => setEmailWithGiftCard(true)}>
             Email with gift card details to recipient
           </Body2>
         </Box>
@@ -113,12 +110,15 @@ export const Send: React.FC<ISendProps> = (props) => {
           cursor: 'pointer'
         }} mb={2}>
           <MessageIconSvg />
-          <Body2 ml={2} onClick={() => setEmaailWithGiftCardDetail(true)}>
+          <Body2 ml={2} onClick={() => setEmailWithGiftCard(true)}>
             Email with gift card details to recipient
           </Body2>
         </Box>
       </Box>
+      <EmailGiftCardDrawer
+        open={emailWithGiftCard}
+        onClose={() => setEmailWithGiftCard(false)}
+      />
     </Grid>
   )
-
 }
