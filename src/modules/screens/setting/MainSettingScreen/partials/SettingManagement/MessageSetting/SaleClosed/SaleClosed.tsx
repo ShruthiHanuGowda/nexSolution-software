@@ -10,10 +10,11 @@ import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSi
 import { SendInfoToClientBox } from '@flyksoft/modules/Components/SendInfoToClientBox/SendInfoToClientBox';
 import { ISendOption } from 'types/ISendOption';
 import { MessageIconSvg } from '@flyksoft/icons/svg';
-
+import { EmailToCustomerDrawer } from './partial/EmailToCustomerDrawer/EmailToCustomerDrawer';
 export const SaleClosed = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
+  const [emailDrawer , setEmailDrawer]  = useState(false);
   const [chosenOptions, setChosenOptions] = useState<ISendOption[]>([
 
   ]);
@@ -21,7 +22,7 @@ export const SaleClosed = () => {
     {
       value: 'Thank you email to customer',
       disabled: false,
-      onClick: () => console.log('true'),
+      onClick: () => setEmailDrawer(true),
       Icon: <MessageIconSvg />,
     },
 
@@ -115,6 +116,10 @@ export const SaleClosed = () => {
           </Grid>
         </Grid>
       </Grid>
+      <EmailToCustomerDrawer
+        open={emailDrawer}
+        onClose={() => setEmailDrawer(false)}
+      />
     </>
   );
 };
