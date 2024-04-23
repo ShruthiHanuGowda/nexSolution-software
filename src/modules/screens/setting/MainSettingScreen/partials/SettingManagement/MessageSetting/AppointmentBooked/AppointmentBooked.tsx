@@ -10,7 +10,6 @@ import {
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { Send } from './partials/Send/Send';
 import { When } from './partials/When/When';
-import { SendMessage } from './partials/SendMessage/SendMessage';
 import { InfoDrawer } from './partials/InfoDrawer/InfoDrawer';
 import { TextInfoDrawer } from './partials/TextInfoDrawer/TextInfoDrawer';
 import { InternalNotificationDrawer } from './partials/InternalNotificationDrawer/InternalNotificationDrawer';

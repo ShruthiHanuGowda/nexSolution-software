@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useTheme } from '@mui/system';
 import {
   Box,
@@ -11,12 +11,19 @@ import { AddSquare } from '@flyksoft/icons/svg';
 import { DropMenue } from '@flyksoft/modules/Components';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
-
+import { MenuGrouped } from '@flyksoft/modules/Components/MenuGrouped/MenuGrouped';
 
 interface ISendProps {
   TextMessageClick: () => void;
   EmailMessageClick: () => void;
   InternalClick: () => void;
+}
+
+interface ISendOption {
+  value: string;
+  disabled: boolean;
+  onClick: () => void;
+  Icon?: React.ReactNode;
 }
 
 export const Send: React.FC<ISendProps> = (props) => {
@@ -32,6 +39,46 @@ export const Send: React.FC<ISendProps> = (props) => {
     },
   ];
 
+
+  const [showFilter, setShowFilter] = useState(false);
+  const boxRef = useRef(null);
+
+  const [chosenOptions, setChosenOptions] = useState<ISendOption[]>([
+
+  ]);
+  const [sendOption, setSendOption] = useState<ISendOption[]>([
+    {
+      value: 'Internal notification to specific email address',
+      disabled: false,
+      onClick: () => setSendForEmployee(true),
+      Icon: <MessageIconSvg />,
+    },
+    {
+      value: 'Internal notification to specific text message',
+      disabled: false,
+      onClick: () => setSendForEmployeeText(true),
+      Icon: <MessageCloudIconSvg />,
+    },
+  ]);
+
+  const sendOptionClickHandler = (value: string) => {
+    const sendOptionItem = sendOption.find((item) => item.value === value);
+    setSendOption((prevState) => prevState.filter((val) => val.value !== value));
+    setChosenOptions((prevState) => ([...prevState, sendOptionItem]));
+  };
+
+  const sendOptionDeleteHandler = (value: string) => {
+    const sendOptionItem = chosenOptions.find((item) => item.value === value)
+    setChosenOptions((prevState) => prevState.filter((val) => val !== sendOptionItem.value));
+    setSendOption((prevState) => [...prevState, sendOptionItem]);
+  };
+
+  const DropMenueItemsOption = [
+    {
+      lable: 'Delete',
+      onClick: (value) => sendOptionDeleteHandler(value.text),
+    },
+  ];
   return (
     <Grid mt={2} item sx={{
       borderRadius: (theme: any) => theme.spacing(2.5),
@@ -104,33 +151,34 @@ export const Send: React.FC<ISendProps> = (props) => {
       <Body2 mt={3}>
         Send for employee-made bookings only:
       </Body2>
-      <Box mt={2}>
-        {
-          sendForEmployee ?
+      <Box mt={2} ref={boxRef}>
+        <Box mt={2}>
+          {chosenOptions.map((chosen) => (
             <TextButtonWithDropMenu
-              items={DropMenueItems}
-              onClick={() => props.InternalClick()}
-              Icon={<MessageIconSvg />}
-              text={'Internal notification to specific email address'}
-            /> :
-            <ClickText ClickIcon={<AddSquare />} text='Add Email' onClick={() => setSendForEmployee(true)} />
-        }
-
-        {
-          sendForEmployeeText ?
-            <Box mt={2}>
-              <TextButtonWithDropMenu
-                items={DropMenueItems}
-                onClick={() => console.log('')}
-                Icon={<MessageCloudIconSvg />}
-                text={'Internal notification to specific text message'}
-              />
-            </Box> :
-            <Box mt={2}>
-              <ClickText ClickIcon={<AddSquare />} text='Add Text' onClick={() => setSendForEmployeeText(true)} />
-            </Box>
-        }
-
+              items={DropMenueItemsOption}
+              text={chosen.value}
+              onClick={() => chosen.onClick()}
+              Icon={chosen.Icon}
+            />
+          ))}
+          <ClickText
+            ClickIcon={<AddSquare />}
+            onClick={() => setShowFilter(true)}
+            text='Add message'
+          />
+        </Box>
+        {(showFilter && sendOption.length) ?
+          <MenuGrouped
+            handleClose={() => setShowFilter(false)}
+            value={"filterValue"}
+            boxRef={boxRef}
+            handleClick={(value) => {
+              sendOptionClickHandler(value)
+            }
+            }
+            items={sendOption}
+          />
+          : null}
       </Box>
       <GetPermissionModal
         onCancelation={() => setPermModalOpen(false)}
