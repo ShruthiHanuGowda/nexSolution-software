@@ -8,6 +8,8 @@ import {
 import { MessageIconSvg } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { AddSquare } from '@flyksoft/icons/svg';
+import { EmailUpcomingRenewal } from '../EmailUpcomingRenwal/EmailUpcomingRenewal';
+
 interface ISendProps {
   TextMessageClick: () => void;
   EmailMessageClick: () => void;
@@ -56,10 +58,10 @@ export const RenewalSend: React.FC<ISendProps> = (props) => {
             <ClickText ClickIcon={<AddSquare />} text='Add message' onClick={() => setShowMessage(true)} />
         }
       </Box>
-      {/* <EmailGiftCardDrawer
-        open={emailMembershipDetails}
-        onClose={() => setEmailMembershipDetails(false)}
-      /> */}
+      <EmailUpcomingRenewal
+        open={emailRenewalDetails}
+        onClose={() => setEmailRenewalDetails(false)}
+      />
     </Grid>
   )
 }
