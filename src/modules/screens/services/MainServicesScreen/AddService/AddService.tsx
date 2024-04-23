@@ -637,7 +637,28 @@ export const AddService = () => {
                 label='Service at home'
               />
             </Grid>
-            <Grid>
+            <Grid item mb={2} lg={4}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={1}
+              >
+                Price
+              </Body2>
+              <InputText
+                size='small'
+                placeholder='e.g. AED 100.00'
+                name='price2'
+                id='price2'
+                value={''}
+                onChange={() => { }}
+                onBlur={() => { }}
+                type='number'
+              />
+            </Grid>
+            <Grid mt={3}>
               <TextImageUploader
                 setImage={(url: string) => setImageURLs(url)}
               />
