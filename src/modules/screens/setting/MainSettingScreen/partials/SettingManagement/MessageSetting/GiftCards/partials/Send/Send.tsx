@@ -11,6 +11,7 @@ import { AddSquare } from '@flyksoft/icons/svg';
 import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
 import { EmailGiftCardDrawer } from '../EmailGiftCardDrawer/EmailGiftCardDrawer';
 import { EmailReceiptDrawer } from '../EmailReceiptDrawer/EmailReceiptDrawer';
+import { InternalNotificationDrawer } from '../InternalNotificationDrawer/InternalNotificationDrawer';
 interface ISendProps {
   TextMessageClick: () => void;
   EmailMessageClick: () => void;
@@ -123,6 +124,10 @@ export const Send: React.FC<ISendProps> = (props) => {
       <EmailReceiptDrawer
         open={emailWithReceipt}
         onClose={() => setEmailWithReceipt(false)}
+      />
+      <InternalNotificationDrawer
+        open={true}
+        onClose={() => console.log("false")}
       />
     </Grid>
   )

@@ -11,10 +11,11 @@ export const EditButton = (props: { onClick: () => void }) => {
           `1px solid ${theme.palette.grey[400]} !important`,
         color: 'black !important',
         p: 1,
-        py: 1,
+        py: 0,
         pl: 2,
         pr: 2,
         fontSize: '16px !important',
+        maxHeight: '40px'
       }}
       variant='outlined'
       size='small'
