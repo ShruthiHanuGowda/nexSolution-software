@@ -1,17 +1,19 @@
-import { ArrowUp } from '@flyksoft/icons';
-import { Grid } from '@flyksoft/design/components/importer';
-import useMediaQuery from '@mui/material/useMediaQuery';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { SettingSideBarSection } from './partials/SettingSideBarSection';
+import useMediaQuery from '@mui/material/useMediaQuery';
+
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { ROUTES } from '@flyksoft/routes/router';
+import { Grid } from '@flyksoft/design/components/importer';
+import { ArrowUp } from '@flyksoft/icons';
 import { AwardSvg } from '@flyksoft/icons/svg/common/AwardSvg';
+import { ROUTES } from '@flyksoft/routes/router';
+
+import { SettingSideBarSection } from './partials/SettingSideBarSection';
 
 const sideBarArray = [
   {
     Icon: <ArrowUp />,
     name: 'Product',
-    link: ROUTES.SETTING_ADD_MEMBERSHIP.main.href,
+    // link: ROUTES.SETTING_ADD_MEMBERSHIP.main.href,
     buttonText: 'Add Membership',
   },
 ];
