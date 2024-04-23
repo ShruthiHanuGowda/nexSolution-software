@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
@@ -30,6 +30,10 @@ import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { ROUTES } from '@flyksoft/routes/router';
+import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
+import { ImageFile } from '@flyksoft/modules/Components/ImageFile';
+import { TextImageUploader } from '@flyksoft/modules/Components/UploadImage/UploadImage';
 export interface Time {
   isActive: boolean;
   start: number;
@@ -78,6 +82,7 @@ export const AddService = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
+  const [imageURLs, setImageURLs] = useState<string[]>([]);
 
   const [proccesingTime, setProccesingTime] = useState<boolean>(false);
 
@@ -152,6 +157,14 @@ export const AddService = () => {
         },
       });
     }
+  };
+
+  const handlePictureDelete = (link: string) => {
+    let newImagesUrls: any[] = [];
+    newImagesUrls = imageURLs.filter((image) => {
+      return image !== link;
+    });
+    setImageURLs(newImagesUrls);
   };
   const {
     values,
@@ -623,6 +636,16 @@ export const AddService = () => {
                 }
                 label='Service at home'
               />
+            </Grid>
+            <Grid>
+              <TextImageUploader
+                setImage={(url: string) => setImageURLs(url)}
+              />
+            </Grid>
+            <Grid container mt={2}>
+              {imageURLs.map((item) => (
+                <ImageFile item={item} handleDelete={handlePictureDelete} />
+              ))}
             </Grid>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
               <Button
