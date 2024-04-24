@@ -5,7 +5,9 @@ import {
   Box,
   Grid,
   Body2,
-  Modal
+  Modal,
+  Switch,
+  FormControlLabel
 } from '@flyksoft/design/components';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { Send } from './partials/Send/Send';
@@ -33,6 +35,8 @@ export const AppointmentBookedPage = () => {
   const [emailConfirmDrawer, setEmailConfirmDrawer] = useState(false);
   const [textConfirmDrawer, setTextConfirmDrawer] = useState(false);
   const [emailReminder, setEmailReminder] = useState(false);
+  const [textReminder, setTextReminder] = useState(false);
+
   const handleClose = () => {
     setOpen(false);
   };
@@ -50,7 +54,7 @@ export const AppointmentBookedPage = () => {
     {
       value: 'Text message reminder to customer',
       disabled: false,
-      onClick: () => console.log(""),
+      onClick: () => setTextReminder(true),
       Icon: <MessageCloudIconSvg />,
     },
     {
@@ -232,6 +236,32 @@ Click to Confirm:
 https://mangomint.co/POPvts'
         title="Text message to customer to request confirmation"
         onClose={() => setTextConfirmDrawer(false)}
+      />
+
+      <TextInfodrawerGeneral
+        open={textReminder}
+        message='Reminder: Your appointment at test is tomorrow, March 19 at 10:24 AM.Address: Qatar, Sheikh Mohammed bin Rashid Blvd, Dubai.Click here to reschedule or cancel: https://flyksoft.com/hki361'
+        title="Text message reminder to customer"
+        configElements={
+          <>
+            <FormControlLabel
+              sx={{
+                '& .MuiTypography-root': {
+                  fontSize: '16px',
+                  fontWeight: 400,
+                },
+              }}
+              control={
+                <Switch
+                  size='medium'
+                  onChange={() => setTextReminder(true)}
+                />
+              }
+              label='Include form requests'
+            />
+          </>
+        }
+        onClose={() => setTextReminder(false)}
       />
     </>
   );
