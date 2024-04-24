@@ -4,10 +4,19 @@ import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import Autocomplete from '@mui/material/Autocomplete';
 import Checkbox from '@mui/material/Checkbox';
 import TextField from '@mui/material/TextField';
+import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
+import { useGetResourcesGroups } from 'apis/Resource/resourseApi';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
 import { atom, useAtom } from 'jotai';
 
-import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
+import {
+  Box,
+  Button,
+  Divider,
+  FormControlLabel,
+  H5,
+  Switch,
+} from '@flyksoft/design/components';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
 type FilterDrawerProps = {
   onClose: () => void;
@@ -20,16 +29,35 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
   const [employeeQuery, setEmployeeQuery] = useState(' ');
   const [employees, setEmployees] = useAtom(selectedEmployeeAppointmentsAtom);
   const [selectedItems, setSelectedItems] = useState(employees);
+  const [selectedCatItems, setSelectedCatItems] = useState([]);
+  const [selectedSourceItems, setSelectedSourseItems] = useState([]);
+  const [agenda, setAgenda] = useState(false);
 
   const { data: searchEmployee } = useGetEmployeesSearch(
     employeeQuery,
     BRANCH_ID
   );
+  const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'service');
+  const { data: resourcesGroups } = useGetResourcesGroups(BRANCH_ID);
+
   console.log('selectedItems', selectedItems);
+  console.log('selectedCatItems', selectedCatItems);
   const employeesList =
     searchEmployee?.results?.map((employee) => ({
       label: employee.name,
       id: employee.id,
+    })) || [];
+
+  const categoriesList =
+    categories?.results?.map((cat) => ({
+      label: cat.name,
+      id: cat.id,
+    })) || [];
+
+  const resourcesList =
+    resourcesGroups?.results?.map((resource) => ({
+      label: resource.name,
+      id: resource.id,
     })) || [];
   return (
     <Box
@@ -111,6 +139,141 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
           />
         )}
         renderTags={() => null}
+      />
+      <Autocomplete
+        value={selectedCatItems}
+        sx={{
+          p: 3,
+          pt: 1,
+          '&.MuiAutocomplete-root': {
+            height: 'unset',
+          },
+        }}
+        multiple
+        id='checkboxes-tags-demo'
+        options={categoriesList}
+        disableCloseOnSelect
+        getOptionLabel={(option) => option.label}
+        onChange={(event, value) => {
+          const lastSelectedItem = value[value.length - 1];
+          const isAlreadySelected = selectedCatItems.some(
+            (item) => item.id === lastSelectedItem.id
+          );
+
+          if (isAlreadySelected) {
+            // If the item is already selected, deselect it
+            setSelectedCatItems((prevSelectedItems) =>
+              prevSelectedItems.filter(
+                (item) => item.id !== lastSelectedItem.id
+              )
+            );
+          } else {
+            // If the item is not selected, select it
+            setSelectedCatItems((prevSelectedItems) => [
+              ...prevSelectedItems,
+              lastSelectedItem,
+            ]);
+          }
+        }}
+        renderOption={(props, option, { selected }) => (
+          <li {...props} style={{ backgroundColor: '#F7F7F9' }}>
+            <Checkbox
+              icon={icon}
+              checkedIcon={checkedIcon}
+              style={{ marginRight: 8 }}
+              checked={selectedCatItems.some((item) => item.id === option.id)}
+            />
+            {option.label}
+          </li>
+        )}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            placeholder='Category'
+            sx={{
+              backgroundColor: '#F7F7F9',
+            }}
+          />
+        )}
+        renderTags={() => null}
+      />
+      <Autocomplete
+        value={selectedSourceItems}
+        sx={{
+          p: 3,
+          pt: 1,
+          '&.MuiAutocomplete-root': {
+            height: 'unset',
+          },
+        }}
+        multiple
+        id='checkboxes-tags-demo'
+        options={resourcesList}
+        disableCloseOnSelect
+        getOptionLabel={(option) => option.label}
+        onChange={(event, value) => {
+          const lastSelectedItem = value[value.length - 1];
+          const isAlreadySelected = selectedSourceItems.some(
+            (item) => item.id === lastSelectedItem.id
+          );
+
+          if (isAlreadySelected) {
+            // If the item is already selected, deselect it
+            setSelectedSourseItems((prevSelectedItems) =>
+              prevSelectedItems.filter(
+                (item) => item.id !== lastSelectedItem.id
+              )
+            );
+          } else {
+            // If the item is not selected, select it
+            setSelectedSourseItems((prevSelectedItems) => [
+              ...prevSelectedItems,
+              lastSelectedItem,
+            ]);
+          }
+        }}
+        renderOption={(props, option, { selected }) => (
+          <li {...props} style={{ backgroundColor: '#F7F7F9' }}>
+            <Checkbox
+              icon={icon}
+              checkedIcon={checkedIcon}
+              style={{ marginRight: 8 }}
+              checked={selectedSourceItems.some(
+                (item) => item.id === option.id
+              )}
+            />
+            {option.label}
+          </li>
+        )}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            placeholder='Resources'
+            sx={{
+              backgroundColor: '#F7F7F9',
+            }}
+          />
+        )}
+        renderTags={() => null}
+      />
+
+      <FormControlLabel
+        sx={{
+          p: 3,
+          alignContent: 'center',
+          '& .MuiTypography-root': {
+            fontSize: '14px',
+            fontWeight: 600,
+          },
+        }}
+        control={
+          <Switch
+            size='medium'
+            checked={agenda}
+            onChange={() => setAgenda(!agenda)}
+          />
+        }
+        label='Agenda'
       />
       <Box
         sx={{
