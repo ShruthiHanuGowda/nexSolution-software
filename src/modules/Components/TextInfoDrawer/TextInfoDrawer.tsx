@@ -46,7 +46,7 @@ export const TextInfoDrawer: FunctionComponent<ITextInfoDrawerProps> = (
           <ButtonBase onClick={props.onClose}>
             <CloseSvg />
           </ButtonBase>
-          <Subtitle2>{props.title}</Subtitle2>
+          <Subtitle2 ml={2}>{props.title}</Subtitle2>
         </Box>
       </Box>
       {props.configElements}
@@ -81,7 +81,8 @@ export const TextInfoDrawer: FunctionComponent<ITextInfoDrawerProps> = (
         </Button> : <Box>&nbsp;</Box>}
         <Body2 fontSize={16} fontWeight={600} sx={{
           color: '#5546A0',
-          borderBottom: '1px solid #5546A0'
+          borderBottom: '1px solid #5546A0',
+          cursor: 'pointer'
         }}>
           Send a test
         </Body2>

@@ -20,6 +20,8 @@ import { MessageIconSvg } from '@flyksoft/icons/svg';
 import { MessageCloudIconSvg } from '@flyksoft/icons/svg';
 import { Typography } from '@mui/material';
 import { EmailConfirmationDrawer } from './partials/EmailConfirmationDrawer/EmailConfirmationDrawer';
+import { TextInfoDrawer as TextInfodrawerGeneral } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
+
 export const AppointmentBookedPage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
@@ -29,9 +31,11 @@ export const AppointmentBookedPage = () => {
   const [open, setOpen] = useState(false);
   const [openSendExample, setOpenSendExample] = useState(false);
   const [emailConfirmDrawer, setEmailConfirmDrawer] = useState(false);
+  const [textConfirmDrawer, setTextConfirmDrawer] = useState(false);
+
   const handleClose = () => {
     setOpen(false);
-  }
+  };
 
   const [chosenReminderOptions, setChosenReminderOptions] = useState<ISendOption[]>([
 
@@ -58,7 +62,7 @@ export const AppointmentBookedPage = () => {
     {
       value: 'Text message to customer to request confirmation',
       disabled: false,
-      onClick: () => console.log(""),
+      onClick: () => setTextConfirmDrawer(true),
       Icon: <MessageCloudIconSvg />,
     },
   ]);
@@ -216,6 +220,15 @@ export const AppointmentBookedPage = () => {
 
         />
       </Grid>
+
+      <TextInfodrawerGeneral
+        open={textConfirmDrawer}
+        message='Please confirm your appointment at test: Monday, March 18 at 11:34 PM.
+Click to Confirm:
+https://mangomint.co/POPvts'
+        title="Text message to customer to request confirmation"
+        onClose={() => setTextConfirmDrawer(false)}
+      />
     </>
   );
 };
