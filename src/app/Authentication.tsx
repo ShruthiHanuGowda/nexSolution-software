@@ -1,5 +1,8 @@
 import React, { ReactNode, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
+import axios from 'axios';
+import { useAtomValue } from 'jotai';
 import { setUser } from 'reducers';
 
 interface WrapperProps {
@@ -7,7 +10,13 @@ interface WrapperProps {
 }
 
 const Authentication: React.FC<WrapperProps> = ({ children }) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    axios.defaults.headers.common['token'] = loginResponse?.accessToken;
+    axios.defaults.headers.common['Content-Type'] = 'application/json';
+  }, [loginResponse]);
 
   useEffect(() => {
     const storedLoginData = localStorage.getItem('loginData');
