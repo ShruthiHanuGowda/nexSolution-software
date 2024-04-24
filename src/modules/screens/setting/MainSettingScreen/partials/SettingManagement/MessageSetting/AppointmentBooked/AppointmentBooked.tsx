@@ -19,7 +19,7 @@ import { SendInfoToClientBox } from '@flyksoft/modules/Components/SendInfoToClie
 import { MessageIconSvg } from '@flyksoft/icons/svg';
 import { MessageCloudIconSvg } from '@flyksoft/icons/svg';
 import { Typography } from '@mui/material';
-
+import { EmailConfirmationDrawer } from './partials/EmailConfirmationDrawer/EmailConfirmationDrawer';
 export const AppointmentBookedPage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
@@ -28,7 +28,7 @@ export const AppointmentBookedPage = () => {
   const [internalDrawer, setInternalDrawer] = useState(false);
   const [open, setOpen] = useState(false);
   const [openSendExample, setOpenSendExample] = useState(false);
-
+  const [emailConfirmDrawer, setEmailConfirmDrawer] = useState(false);
   const handleClose = () => {
     setOpen(false);
   }
@@ -52,7 +52,7 @@ export const AppointmentBookedPage = () => {
     {
       value: 'Email to customer to request confirmation',
       disabled: false,
-      onClick: () => console.log(""),
+      onClick: () => setEmailConfirmDrawer(true),
       Icon: <MessageIconSvg />,
     },
     {
@@ -193,6 +193,10 @@ export const AppointmentBookedPage = () => {
           <InternalNotificationDrawer
             open={internalDrawer}
             onClose={() => setInternalDrawer(false)}
+          />
+          <EmailConfirmationDrawer
+            open={emailConfirmDrawer}
+            onClose={() => setEmailConfirmDrawer(false)}
           />
         </Grid>
         <Modal open={open} onClose={handleClose}>
