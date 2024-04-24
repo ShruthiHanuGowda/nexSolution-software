@@ -117,7 +117,8 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void 
         </Button> : <Box>&nbsp;</Box>}
         <Body2 fontSize={16} fontWeight={600} sx={{
           color: '#5546A0',
-          borderBottom: '1px solid #5546A0'
+          borderBottom: '1px solid #5546A0',
+          cursor: 'pointer'
         }}>
           Send a test
         </Body2>
@@ -133,7 +134,7 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void 
         <Drawer
           sx={{
             '.MuiPaper-root': {
-              width: { lg: '560px', xs: '100%' },
+              width: { lg: '660px', xs: '100%' },
               overflow: 'scroll',
             },
           }}
