@@ -3,6 +3,7 @@ import { useTheme } from '@mui/system';
 import useBusinessDetails from 'apis/Business/useBusinessDetails';
 import { useFormik } from 'formik';
 import { countries } from 'helpers/countries';
+import { businessDetailsSchema } from 'schemas';
 import { TBusinessDetails } from 'types/business';
 
 import {
@@ -41,6 +42,7 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
       await changeBusinessDetails(values);
       setEditMode(false);
     },
+    validationSchema: businessDetailsSchema,
   });
 
   useEffect(() => {
@@ -89,6 +91,10 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           onChange={formik.handleChange}
           size='small'
           placeholder='Flyksoft'
+          error={!!formik.errors.name && !!formik.touched.name}
+          helperText={
+            formik.errors.name && formik.touched.name ? formik.errors.name : ''
+          }
         />
       </Grid>
       <Grid item mt={3}>
@@ -109,6 +115,12 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           onChange={formik.handleChange}
           size='small'
           placeholder='Email'
+          error={!!formik.errors.email && !!formik.touched.email}
+          helperText={
+            formik.errors.email && formik.touched.email
+              ? formik.errors.email
+              : ''
+          }
         />
       </Grid>
       <Grid item mt={3}>
@@ -128,6 +140,12 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           onChange={formik.handleChange}
           size='small'
           placeholder='www.test.com'
+          error={!!formik.errors.website && !!formik.touched.website}
+          helperText={
+            formik.errors.website && formik.touched.website
+              ? formik.errors.website
+              : ''
+          }
         />
       </Grid>
       <Grid item mt={3}>
@@ -189,7 +207,7 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           Cancel
         </Button>
         <Button
-          disabled={changeBusinessDetailsLoading}
+          disabled={changeBusinessDetailsLoading || !formik.dirty}
           type='submit'
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
