@@ -10,6 +10,7 @@ import {
 import { CloseSvg } from '@flyksoft/icons/svg';
 import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
 import { InputText } from '@flyksoft/design';
+import { Typography } from '@mui/material';
 
 export const InternalNotificationDrawer: FunctionComponent<{ open: boolean, onClose: () => void }> = (
   props
@@ -37,7 +38,7 @@ export const InternalNotificationDrawer: FunctionComponent<{ open: boolean, onCl
           <ButtonBase onClick={props.onClose}>
             <CloseSvg />
           </ButtonBase>
-          <Subtitle2>Internal notification to specific email address</Subtitle2>
+          <Subtitle2 ml={1} fontSize={20} fontWeight={400}>Internal notification to specific email address</Subtitle2>
         </Box>
       </Box>
       <Box sx={{
@@ -124,10 +125,10 @@ export const InternalNotificationDrawer: FunctionComponent<{ open: boolean, onCl
           Test
         </Box>
         <Box mx={4}>
-          <Body2 mt={2}>
-            New Online Booking
+          <Body2 mt={2} fontWeight={500} fontSize={16}>
+            New Appointment
           </Body2>
-          <Body2 mt={2}>
+          <Body2 mt={2} fontSize={15}>
             You're all set! Here is your booking information for test:
           </Body2>
           <Box mt={2} sx={{
@@ -139,33 +140,17 @@ export const InternalNotificationDrawer: FunctionComponent<{ open: boolean, onCl
             flexDirection: 'column',
             justifyContent: 'flex-end'
           }} p={2}>
-            <Body2 mt={1} fontWeight={500} fontSize={16}>
-              Customer: Marchella Miller
-            </Body2>
-            <Body2 mt={1} fontWeight={500} fontSize={16}>
+            <Typography mt={1} fontWeight={400} fontSize={16}>
+              Customer: <span style={{ color: '#5546A0', borderBottom: '1px solid #5546A0', width: 'fit-content' }}>Marchella Miller</span>
+            </Typography>
+            <Body2 mt={1} fontWeight={400} fontSize={16}>
               On Saturday, March 16
             </Body2>
-            <Body2 mt={1} fontWeight={500} fontSize={16}>
+            <Body2 mt={1} fontWeight={400} fontSize={16}>
               Manicure
             </Body2>
-            <Body2 mt={1} fontWeight={500} fontSize={16}>
+            <Body2 mt={1} fontWeight={400} fontSize={16}>
               with Saniya-V at 11:50 AM
-            </Body2>
-          </Box>
-          <Body2 mt={3} fontWeight={600} fontSize={15}>
-            Comment:
-          </Body2>
-          <Box mt={2} sx={{
-            backgroundColor: '#E0DDEE',
-            textAlign: 'start',
-            fontSize: '20px',
-            fontWeight: '600',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'flex-end'
-          }} p={2}>
-            <Body2 mt={1} fontWeight={500} fontSize={16}>
-              This is a test appointment note left by the customer.
             </Body2>
           </Box>
           <Box mt={2} sx={{
