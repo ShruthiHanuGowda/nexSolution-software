@@ -96,6 +96,28 @@ export const Info = () => {
             Dubai
           </Body2>
         </Box>
+        <Body2 mt={3} fontWeight={600} fontSize={15}>
+          Our address is:
+        </Body2>
+        <Box mt={2} sx={{
+          backgroundColor: '#E0DDEE',
+          textAlign: 'start',
+          fontSize: '20px',
+          fontWeight: '600',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'flex-end'
+        }} p={2}>
+          <Body2 mt={1} fontWeight={400} fontSize={16}>
+            Qatar
+          </Body2>
+          <Body2 mt={1} fontWeight={400} fontSize={16}>
+            Sheikh Mohammed bin Rashid Blvd
+          </Body2>
+          <Body2 mt={1} fontWeight={400} fontSize={16}>
+            Dubai
+          </Body2>
+        </Box>
         <Box mt={2} sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
           <Body2 sx={{
             color: '#5546A0',
