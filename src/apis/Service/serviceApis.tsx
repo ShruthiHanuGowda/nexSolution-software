@@ -247,10 +247,7 @@ export const useGetServicesQuery = (query: string) => {
   return useQuery(
     ['services', query],
     () => {
-      if (!loginResponse?.accessToken) {
-        throw new Error('Access token is not available');
-      }
-      return fetchServices(query, loginResponse.accessToken);
+      return fetchServices(query, loginResponse!.accessToken);
     },
     {
       enabled: !!loginResponse?.accessToken,

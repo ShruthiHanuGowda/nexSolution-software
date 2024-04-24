@@ -1,9 +1,10 @@
 import { createRef, useEffect, useState } from 'react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
+import listPlugin from '@fullcalendar/list';
 import FullCalendar from '@fullcalendar/react';
 import timeGridPlugin from '@fullcalendar/timegrid';
-import { Avatar, styled } from '@mui/material';
+import { Avatar, Badge, styled } from '@mui/material';
 import {
   useCreateAppointment,
   useGetAppointments,
@@ -14,13 +15,33 @@ import { Body2, Box } from '@flyksoft/design';
 
 import { createEventId } from './partials/event-utils';
 import {
+  agendaFilterAtom,
   FilterDrawer,
   selectedEmployeeAppointmentsAtom,
 } from './partials/FilterDrawer';
 import { NewAppointmentDrawer } from './partials/NewAppointmentDrawer';
 import { WaitListDrawer } from './partials/WaitListDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
-
+const fakeEvents = [
+  {
+    title: 'Meeting',
+    start: '2024-04-10T10:30:00',
+    end: '2024-04-10T11:30:00',
+  },
+  {
+    title: 'Lunch',
+    start: '2024-04-10T12:00:00',
+  },
+  {
+    title: 'Conference',
+    start: '2024-04-11',
+    end: '2024-04-13',
+  },
+  {
+    title: 'Party',
+    start: '2024-04-12T20:00:00',
+  },
+];
 const employees = [
   {
     id: 1,
@@ -121,6 +142,7 @@ const MainAppointmentScreen = () => {
   const [calendarRefs, setCalendarRefs] = useState([]);
   const [timeBlockBox, setTimeBlockBox] = useState<boolean>(false);
   const [waitListModal, setWaitListModal] = useState<boolean>(false);
+  const agenda = useAtomValue(agendaFilterAtom);
 
   const [appointmentModal, setAppointmentModal] = useState(false);
   const [filterModal, setFilterModal] = useState(false);
@@ -133,12 +155,19 @@ const MainAppointmentScreen = () => {
   const selectedEmployees = useAtomValue(selectedEmployeeAppointmentsAtom);
 
   const { data: appointments } = useGetAppointments({
-    employeeIds: ['65cca4ffeb2348638dd596d0'],
+    employeeIds: ['65cca4ffeb2348638dd596d0', '65cc6aefa1d0abff5161b076'],
     startDate: '2024-04-01',
     endDate: '2024-04-20',
   });
   const createAppointment = useCreateAppointment();
 
+  useEffect(() => {
+    if (agenda) {
+      handleListView();
+    } else {
+      handleViewChange('timeGridDay');
+    }
+  }, [agenda]);
   useEffect(() => {
     setCalendarRefs((refs) =>
       Array(employees.length)
@@ -218,13 +247,20 @@ const MainAppointmentScreen = () => {
     }
   };
 
+  const handleListView = () => {
+    calendarRefs.forEach((ref) => {
+      if (ref.current) {
+        const calendarApi = ref.current.getApi();
+        calendarApi.changeView('listWeek');
+      }
+    });
+  };
+
   const handleEvents = (events) => {
     setCurrentEvents(events);
   };
 
-  function renderEventContent(eventInfo) {
-    console.log('eventInfo', eventInfo);
-
+  function renderEventContentOnAgenda(eventInfo) {
     // Format the start and end times
     const startTime = eventInfo.event.start
       ? eventInfo.event.start.toLocaleTimeString()
@@ -238,33 +274,179 @@ const MainAppointmentScreen = () => {
         sx={{
           display: 'flex',
           p: 1,
+          borderRadius: '10px',
+          border: '1px solid #E0E0E0',
+          boxShadow: '0px 2px 10px 0px #E0E0E066',
+          justifyContent: 'space-between',
+          alignItems: 'center',
         }}
       >
-        <Avatar
-          sx={{
-            width: 25,
-            height: 25,
-            mr: 1,
-          }}
-          alt='customer'
-        />
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-          }}
-        >
-          <p>{eventInfo.event.title}</p>
-          <p>{eventInfo.event.extendedProps.customer}</p>
-          <p>{eventInfo.event.extendedProps.service}</p>
-          <p>
-            {startTime} - {endTime}
-          </p>
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+          <Avatar
+            sx={{
+              width: 38,
+              height: 38,
+              mr: 1,
+            }}
+            alt='customer'
+          />
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+            }}
+          >
+            <Body2 sx={{ fontWeight: 500, fontSize: '12px', color: '#101010' }}>
+              {eventInfo.event.title}
+            </Body2>
+            <Body2 sx={{ fontWeight: 400, fontSize: '10px', color: '#494454' }}>
+              {startTime} - {endTime}
+            </Body2>
+          </Box>
+        </Box>
+        <Body2 sx={{ fontWeight: 500, fontSize: '12px', color: '#494454' }}>
+          {/* {eventInfo.event.extendedProps.service} */}
+          Manicure
+        </Body2>
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+          <Badge
+            sx={{
+              pl: 1,
+              mr: 1,
+              '& .MuiBadge-badge': {
+                width: '10px',
+                height: '10px',
+                borderRadius: '50%',
+              },
+            }}
+            color='primary'
+            overlap='circular'
+            badgeContent=' '
+            variant='dot'
+          />
+          <Body2 sx={{ fontWeight: 500, fontSize: '12px', color: '#494454' }}>
+            Confirmed
+          </Body2>
         </Box>
       </Box>
     );
   }
+  function renderEventContent(eventInfo) {
+    console.log('eventInfo', eventInfo);
+
+    // Format the start and end times
+    const startTime = eventInfo.event.start
+      ? eventInfo.event.start.toLocaleTimeString()
+      : '';
+    const endTime = eventInfo.event.end
+      ? eventInfo.event.end.toLocaleTimeString()
+      : '';
+    if (agenda) {
+      return (
+        <Box
+          sx={{
+            display: 'flex',
+            p: 1,
+            borderRadius: '10px',
+            border: '1px solid #E0E0E0',
+            boxShadow: '0px 2px 10px 0px #E0E0E066',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}
+        >
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <Avatar
+              sx={{
+                width: 38,
+                height: 38,
+                mr: 1,
+              }}
+              alt='customer'
+            />
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+              }}
+            >
+              <Body2
+                sx={{ fontWeight: 500, fontSize: '12px', color: '#101010' }}
+              >
+                {eventInfo.event.title}
+              </Body2>
+              <Body2
+                sx={{ fontWeight: 400, fontSize: '10px', color: '#494454' }}
+              >
+                {startTime} - {endTime}
+              </Body2>
+            </Box>
+          </Box>
+          <Body2 sx={{ fontWeight: 500, fontSize: '12px', color: '#494454' }}>
+            {/* {eventInfo.event.extendedProps.service} */}
+            Manicure
+          </Body2>
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <Badge
+              sx={{
+                pl: 1,
+                mr: 1,
+                '& .MuiBadge-badge': {
+                  width: '10px',
+                  height: '10px',
+                  borderRadius: '50%',
+                },
+              }}
+              color='primary'
+              overlap='circular'
+              badgeContent=' '
+              variant='dot'
+            />
+            <Body2 sx={{ fontWeight: 500, fontSize: '12px', color: '#494454' }}>
+              Confirmed
+            </Body2>
+          </Box>
+        </Box>
+      );
+    } else
+      return (
+        <Box
+          sx={{
+            display: 'flex',
+            p: 1,
+          }}
+        >
+          <Avatar
+            sx={{
+              width: 25,
+              height: 25,
+              mr: 1,
+            }}
+            alt='customer'
+          />
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+            }}
+          >
+            <p>{eventInfo.event.title}</p>
+            <p>{eventInfo.event.extendedProps.customer}</p>
+            <p>{eventInfo.event.extendedProps.service}</p>
+            <p>
+              {startTime} - {endTime}
+            </p>
+          </Box>
+        </Box>
+      );
+  }
   console.log('filterModal', filterModal);
+  // Calculate the width of each calendar
+  const calendarWidth =
+    selectedEmployees.length <= 4
+      ? `${100 / selectedEmployees.length}vw`
+      : '25vw';
+  const containerWidth =
+    selectedEmployees.length <= 4 ? `calc(-318px + 100vw)` : '100vw';
   return (
     <>
       <Box
@@ -291,7 +473,14 @@ const MainAppointmentScreen = () => {
         />
 
         <StyleWrapper
-          style={{ display: 'flex', overflowX: 'scroll', height: '2375px' }}
+          style={{
+            display: 'flex',
+            overflowX: 'auto',
+            height: '2375px',
+            // width: '100vw',
+            // width: 'calc(100vw - 318px)',
+            // width: containerWidth,
+          }}
         >
           {selectedEmployees?.length === 0 ? (
             <div
@@ -324,6 +513,7 @@ const MainAppointmentScreen = () => {
 
               <div
                 style={{ width: '100vw' }}
+                // style={{ width: calendarWidth }}
                 className={index !== 0 ? 'hide-axis' : ''}
               >
                 <Box
@@ -348,12 +538,16 @@ const MainAppointmentScreen = () => {
                 </Box>
                 <FullCalendar
                   ref={calendarRefs[index]}
-                  plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+                  plugins={[
+                    dayGridPlugin,
+                    timeGridPlugin,
+                    interactionPlugin,
+                    listPlugin,
+                  ]}
                   editable={true}
                   selectable={true}
                   selectMirror={true}
                   dayMaxEvents={true}
-                  initialView='timeGridDay'
                   // events={employee.appointments}
                   headerToolbar={false}
                   height='100%'
@@ -364,6 +558,8 @@ const MainAppointmentScreen = () => {
                   slotDuration='00:15:00'
                   slotLabelInterval='01:00:00'
                   allDaySlot={false}
+                  events={fakeEvents}
+                  initialView={'timeGridDay'}
                 />
               </div>
               // </Box>
@@ -400,5 +596,21 @@ const StyleWrapper = styled(Box)`
   }
   .fc .fc-today {
     background-color: red;
+  }
+  .fc-list-event-time,
+  .fc-list-event-graphic {
+    display: none;
+  }
+  .fc-list-day-side-text {
+    font-size: 12px;
+    font-family: 'Quicksand';
+    font-weight: 500;
+  }
+  .fc-theme-standard td,
+  .fc-theme-standard th {
+    /* border: unset; */
+  }
+  .fc-list-event {
+    height: unset;
   }
 `;

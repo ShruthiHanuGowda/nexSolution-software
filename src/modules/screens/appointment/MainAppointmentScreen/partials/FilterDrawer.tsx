@@ -25,13 +25,14 @@ type FilterDrawerProps = {
 const icon = <CheckBoxOutlineBlankIcon fontSize='small' />;
 const checkedIcon = <CheckBoxIcon fontSize='small' />;
 export const selectedEmployeeAppointmentsAtom = atom([]);
+export const agendaFilterAtom = atom(false);
 export const FilterDrawer = (props: FilterDrawerProps) => {
   const [employeeQuery, setEmployeeQuery] = useState(' ');
   const [employees, setEmployees] = useAtom(selectedEmployeeAppointmentsAtom);
   const [selectedItems, setSelectedItems] = useState(employees);
   const [selectedCatItems, setSelectedCatItems] = useState([]);
   const [selectedSourceItems, setSelectedSourseItems] = useState([]);
-  const [agenda, setAgenda] = useState(false);
+  const [agenda, setAgenda] = useAtom(agendaFilterAtom);
 
   const { data: searchEmployee } = useGetEmployeesSearch(
     employeeQuery,
