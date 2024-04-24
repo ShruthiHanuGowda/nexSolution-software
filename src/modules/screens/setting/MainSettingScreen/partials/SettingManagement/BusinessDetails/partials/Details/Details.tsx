@@ -1,9 +1,10 @@
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components';
 import { useTheme } from '@mui/system';
+
+import { Body2 } from '@flyksoft/design/components';
+import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
-import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 
 const categoryData = [
   { title: 'Business Name', description: 'flyksoft' },
