@@ -32,7 +32,7 @@ export const AppointmentBookedPage = () => {
   const [openSendExample, setOpenSendExample] = useState(false);
   const [emailConfirmDrawer, setEmailConfirmDrawer] = useState(false);
   const [textConfirmDrawer, setTextConfirmDrawer] = useState(false);
-
+  const [emailReminder, setEmailReminder] = useState(false);
   const handleClose = () => {
     setOpen(false);
   };
@@ -44,7 +44,7 @@ export const AppointmentBookedPage = () => {
     {
       value: 'Email reminder to customer',
       disabled: false,
-      onClick: () => console.log(""),
+      onClick: () => setEmailReminder(true),
       Icon: <MessageIconSvg />,
     },
     {
@@ -203,8 +203,8 @@ export const AppointmentBookedPage = () => {
             onClose={() => setEmailConfirmDrawer(false)}
           />
           <EmailReminderDrawer
-            open={true}
-            onClose={() => console.log(false)}
+            open={emailReminder}
+            onClose={() => setEmailReminder(false)}
           />
         </Grid>
         <Modal open={open} onClose={handleClose}>
