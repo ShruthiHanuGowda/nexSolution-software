@@ -1,10 +1,13 @@
 import { ReactNode } from 'react';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 import { Box, Grid } from '@flyksoft/design';
 
 import { EmployeeList } from './partials';
 
 export const EmployeeManegment = (props: { outlet: ReactNode }) => {
+  const matches = useMediaQuery('(max-width:450px)');
+
   return (
     <Box
       sx={{
@@ -23,7 +26,10 @@ export const EmployeeManegment = (props: { outlet: ReactNode }) => {
         sx={{ flexDirection: { lg: 'row', xs: 'column-reverse' } }}
       >
         <Grid
-          sx={{ background: (theme) => theme.palette.background.paper }}
+          sx={{
+            background: (theme) => theme.palette.background.paper,
+            display: matches ? 'none' : '',
+          }}
           item
           lg={3.5}
           xs={12}

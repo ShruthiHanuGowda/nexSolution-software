@@ -24,6 +24,7 @@ import { Typography } from '@mui/material';
 import { EmailConfirmationDrawer } from './partials/EmailConfirmationDrawer/EmailConfirmationDrawer';
 import { TextInfoDrawer as TextInfodrawerGeneral } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
 import { EmailReminderDrawer } from './partials/EmailReminderDrawer/EmailReminderDrawer';
+
 export const AppointmentBookedPage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
