@@ -18,6 +18,7 @@ import { SendExampleEmailModal } from './partials/SendExampleEmailModal/SendExam
 import { SendInfoToClientBox } from '@flyksoft/modules/Components/SendInfoToClientBox/SendInfoToClientBox';
 import { MessageIconSvg } from '@flyksoft/icons/svg';
 import { MessageCloudIconSvg } from '@flyksoft/icons/svg';
+import { Typography } from '@mui/material';
 
 export const AppointmentBookedPage = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -102,7 +103,7 @@ export const AppointmentBookedPage = () => {
           </Grid>
         )}
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
-          <Grid container direction={"column"} mt={2} ml={2} sx={{ justifyContent: "space-between" }}>
+          <Grid container direction={"column"} mt={4} ml={4} sx={{ justifyContent: "space-between" }}>
             <Grid item>
               <Body2 fontSize={20} fontWeight={600}>
                 Appointment Booked
@@ -157,24 +158,18 @@ export const AppointmentBookedPage = () => {
               value='filterValue'
               disabled={false}
             />
-            <Body2
-              mt={3}
-              ml={1}
-              sx={{
-                display: 'flex',
-                flexDirection: "row",
-                alignItems: 'center',
-                fontSize: '16px',
-                fontWeight: '500'
-              }}>
+            <Typography mt={3}>
               To manage messages related to check-in go to
-              <Box ml={.5} sx={{
-                color: '#5546A0 !important'
-              }} fontSize={16} fontWeight={500} sx={{ borderBottom: '1px solid #5546A0' }}>
+              <span style={{
+                color: '#5546A0',
+                width: 'fit-content',
+                borderBottom: '1px solid #5546A0',
+                marginLeft: '5px'
+              }} fontSize={16} fontWeight={500}>
                 Check-In Process
-              </Box>
-            </Body2>
-            <Box my={3} ml={1} sx={{ display: 'flex', flexDirection: 'row' }}>
+              </span>
+            </Typography>
+            <Box my={4} ml={1} sx={{ display: 'flex', flexDirection: 'row' }}>
               <Box sx={{
                 backgroundColor: '#5546A0',
                 borderRadius: '5rem',
@@ -182,7 +177,7 @@ export const AppointmentBookedPage = () => {
                 height: '1rem'
               }} mr={2}>
               </Box>
-              <Body2 fontWeight={500} fontSize={16}>
+              <Body2 fontWeight={500} fontSize={16} sx={{ color: '#808080' }}>
                 Appointment time
               </Body2>
             </Box>
