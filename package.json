@@ -35,6 +35,7 @@
     "@types/moment": "^2.13.0",
     "async-mutex": "^0.4.1",
     "axios": "^1.6.7",
+    "click-to-react-component": "^1.1.0",
     "dayjs": "^1.11.10",
     "formik": "^2.4.5",
     "html2canvas": "^1.4.1",

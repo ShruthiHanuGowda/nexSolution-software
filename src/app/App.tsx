@@ -3,6 +3,7 @@ import { Provider } from 'react-redux';
 import { RouterProvider } from 'react-router-dom';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { ClickToComponent } from 'click-to-react-component';
 import { Provider as JotaiProvider } from 'jotai';
 import { RecoilRoot } from 'recoil';
 
@@ -39,6 +40,7 @@ export const App = () => {
             <Authentication>
               <ThemeProvider>
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
+                  <ClickToComponent />
                   <RouterProvider router={router} />
                 </LocalizationProvider>
               </ThemeProvider>
