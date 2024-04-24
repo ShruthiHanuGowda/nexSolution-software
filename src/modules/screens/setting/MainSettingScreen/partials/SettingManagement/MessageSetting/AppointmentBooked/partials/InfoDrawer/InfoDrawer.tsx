@@ -42,7 +42,7 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void 
           <ButtonBase onClick={props.onClose}>
             <CloseSvg />
           </ButtonBase>
-          <Subtitle2>Email to customer with appointment info</Subtitle2>
+          <Subtitle2 ml={1} fontSize={20} fontWeight={500}>Email to customer with appointment info</Subtitle2>
         </Box>
       </Box>
       <Box>
@@ -56,6 +56,7 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void 
           }}
           control={
             <Switch
+              disabled
               defaultChecked={true}
               sx={{ mr: 2 }}
               size='medium'
