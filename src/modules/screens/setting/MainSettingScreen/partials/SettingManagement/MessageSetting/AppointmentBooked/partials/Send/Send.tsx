@@ -4,6 +4,8 @@ import {
   Box,
   Grid,
   Body2,
+  FormControlLabel,
+  Radio,
 } from '@flyksoft/design/components';
 import { MessageIconSvg, MessageCloudIconSvg } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
@@ -12,6 +14,7 @@ import { DropMenue } from '@flyksoft/modules/Components';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
 import { MenuGrouped } from '@flyksoft/modules/Components/MenuGrouped/MenuGrouped';
+import RadioGroup from '@mui/material/RadioGroup';
 
 interface ISendProps {
   TextMessageClick: () => void;
@@ -31,7 +34,8 @@ export const Send: React.FC<ISendProps> = (props) => {
   const [permModalOpen, setPermModalOpen] = useState(false);
   const [sendForOnlineBooking, setSendForOnlineBooking] = useState(false);
   const [sendForEmployee, setSendForEmployee] = useState(false);
-  const [sendForEmployeeText, setSendForEmployeeText] = useState(false)
+  const [sendForEmployeeText, setSendForEmployeeText] = useState(false);
+  const [appointmentStat, setAppointmentStat] = useState('');
   const DropMenueItems = [
     {
       lable: 'Delete',
@@ -79,6 +83,11 @@ export const Send: React.FC<ISendProps> = (props) => {
       onClick: (value) => sendOptionDeleteHandler(value.text),
     },
   ];
+
+  function handleStatChange(event: React.ChangeEvent<HTMLInputElement>) {
+    setAppointmentStat((event.target as HTMLInputElement).value);
+  }
+
   return (
     <Grid mt={2} item sx={{
       borderRadius: (theme: any) => theme.spacing(2.5),
@@ -92,6 +101,46 @@ export const Send: React.FC<ISendProps> = (props) => {
       flexDirection: 'column'
     }}
       p={3}>
+      <Grid item>
+        <Body2 fontWeight={500} fontSize={16}>
+          Set appointment status to:
+        </Body2>
+        <RadioGroup
+          aria-labelledby='demo-controlled-radio-buttons-group'
+          name='controlled-radio-buttons-group'
+          value={appointmentStat}
+          onChange={handleStatChange}
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            width: '100%',
+            '.MuiFormControlLabel-root': {
+              marginLeft: -0.5,
+            },
+            marginTop: '2rem',
+          }}
+        >
+          <FormControlLabel
+            value='Unconfirmed'
+            control={<Radio />}
+            label='Unconfirmed'
+          />
+          <Body2 ml={5.5} mb={4} sx={{ color: (theme) => theme.palette.text.secondary }}>
+            Messages to request confirmation can be sent to customers if booking occurs
+            before confirmation requests are scheduled
+          </Body2>
+
+          <FormControlLabel
+            value='Confirmed'
+            control={<Radio />}
+            label='Confirmed'
+          />
+          <Body2 ml={5.5} mb={4} sx={{ color: (theme) => theme.palette.text.secondary }}>
+            Customers cannot be asked to confirm appointments
+          </Body2>
+        </RadioGroup>
+
+      </Grid>
       <Body2 fontWeight={500} fontSize={16}>
         Send for all bookings:
       </Body2>
