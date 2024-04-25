@@ -47,7 +47,7 @@ export const EmployeeMobileDetails = () => {
       <List
         sx={{
           '& li': {
-            pb: 4,
+            pb: { lg: 4, xs: 2 },
             pt: 0,
           },
           '& p': {

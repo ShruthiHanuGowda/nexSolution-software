@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTheme } from '@mui/system';
 import { useCreateEmployeeMutation } from 'apis/Employee/EmployeeApi';
 import { useSetAtom } from 'jotai';
 import { MuiTelInput } from 'mui-tel-input';
@@ -10,6 +11,7 @@ import {
   Button,
   ButtonBase,
   FormControlLabel,
+  Grid,
   InputText,
   MenuItem,
   Select,
@@ -17,8 +19,8 @@ import {
   Switch,
 } from '@flyksoft/design';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-
 export const AddEmployee = () => {
+  const theme = useTheme();
   const [createEmployee] = useCreateEmployeeMutation();
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -97,24 +99,143 @@ export const AddEmployee = () => {
           gap: 3,
         }}
       >
-        <InputText
-          size='small'
-          label='First name'
-          value={firstName}
-          onChange={(e) => setFirstName(e.target.value)}
-        />
-        <InputText
-          size='small'
-          label='Last name'
-          value={lastName}
-          onChange={(e) => setLastName(e.target.value)}
-        />
-        <InputText
-          size='small'
-          label='Email'
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+        <Grid item>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            First name
+          </Body2>
+          <InputText
+            size='small'
+            placeholder={'Enter first name'}
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+          />
+        </Grid>
+        <Grid item>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Last name
+          </Body2>
+          <InputText
+            id='Last name'
+            size='small'
+            placeholder='Enter last name'
+            value={lastName}
+            onChange={(e) => setLastName(e.target.value)}
+          />
+        </Grid>
+        <Grid item>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Date of birth
+          </Body2>
+          <Grid
+            container
+            sx={{
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              direction: 'row',
+              [theme.breakpoints.down('sm')]: {
+                flexDirection: 'row',
+                alignItems: 'flex-start',
+                direction: 'column',
+              },
+            }}
+          >
+            <Grid item lg={3} xs={12} sm={10}>
+              <Select
+                placeholder='Day'
+                defaultValue='Day'
+                fullWidth
+                onChange={(value) => console.log(value)}
+                sx={{
+                  width: '100%',
+                  [theme.breakpoints.down('sm')]: {
+                    marginBottom: '1rem',
+                  },
+                }}
+              >
+                {[
+                  { value: 'Cat1', lable: 'Cat2' },
+                  { value: 'Cat4', lable: 'Cat3' },
+                ].map((i) => (
+                  <MenuItem value={i.value}>{i.lable}</MenuItem>
+                ))}
+              </Select>
+            </Grid>
+            <Grid item lg={3} xs={12} sm={12}>
+              <Select
+                defaultValue='Month'
+                fullWidth
+                onChange={(value) => console.log(value)}
+                sx={{
+                  [theme.breakpoints.down('sm')]: {
+                    marginBottom: '1rem',
+                  },
+                }}
+              >
+                {[
+                  { value: 'Cat1', lable: 'Cat2' },
+                  { value: 'Cat4', lable: 'Cat3' },
+                ].map((i) => (
+                  <MenuItem value={i.value}>{i.lable}</MenuItem>
+                ))}
+              </Select>
+            </Grid>
+            <Grid item lg={3} xs={12} sm={12}>
+              <Select
+                defaultValue='Year'
+                fullWidth
+                onChange={(value) => console.log(value)}
+                sx={{
+                  [theme.breakpoints.down('sm')]: {
+                    marginBottom: '0rem',
+                  },
+                }}
+              >
+                {[
+                  { value: 'Cat1', lable: 'Cat2' },
+                  { value: 'Cat4', lable: 'Cat3' },
+                ].map((i) => (
+                  <MenuItem value={i.value}>{i.lable}</MenuItem>
+                ))}
+              </Select>
+            </Grid>
+          </Grid>
+        </Grid>
+        <Grid item>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Email
+          </Body2>
+          <InputText
+            size='small'
+            placeholder='me@example.com'
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </Grid>
+
         <MuiTelInput
           defaultCountry='AE'
           sx={{
@@ -132,21 +253,42 @@ export const AddEmployee = () => {
           value={prefix}
           onChange={handleChange}
         />
-        <Body2 mb={-2} fontSize={14} sx={{ color: '#101010' }}>
-          User Type
-        </Body2>
-        <Select
-          defaultValue='None'
-          fullWidth
-          onChange={(value) => setUserType(value)}
-        >
-          {[
-            { value: 'Normal', lable: 'Normal' },
-            { value: 'Admin', lable: 'Admin' },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
-          ))}
-        </Select>
+        <Grid item>
+          <Body2 mb={1} fontSize={14} sx={{ color: '#101010' }}>
+            Category
+          </Body2>
+          <Select
+            defaultValue='Select Category'
+            fullWidth
+            onChange={(value) => setUserType(value)}
+          >
+            {[
+              { value: 'Cat1', lable: 'Cat2' },
+              { value: 'Cat4', lable: 'Cat3' },
+            ].map((i) => (
+              <MenuItem value={i.value}>{i.lable}</MenuItem>
+            ))}
+          </Select>
+        </Grid>
+
+        <Grid item>
+          <Body2 mb={1} fontSize={14} sx={{ color: '#101010' }}>
+            User Type
+          </Body2>
+          <Select
+            defaultValue='None'
+            fullWidth
+            onChange={(value) => setUserType(value)}
+          >
+            {[
+              { value: 'Normal', lable: 'Normal' },
+              { value: 'Admin', lable: 'Admin' },
+            ].map((i) => (
+              <MenuItem value={i.value}>{i.lable}</MenuItem>
+            ))}
+          </Select>
+        </Grid>
+
         <InputText
           size='small'
           label='Time clock pin'
