@@ -1,13 +1,18 @@
 import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { Select, MenuItem, Box } from '@flyksoft/design/components';
-import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
-import { TableMembership } from './partials/TableMembership/TableMembership';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import SettingSideBar from './partials/SettingSideBar/SettingSideBar';
 import useMediaQuery from '@mui/material/useMediaQuery';
+
+import { Box, MenuItem, Select } from '@flyksoft/design/components';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design/components/importer';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+
+import SettingSideBar from './partials/SettingSideBar/SettingSideBar';
+import { TableMembership } from './partials/TableMembership/TableMembership';
 
 export const AddMemberShip = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -176,7 +181,14 @@ export const AddMemberShip = () => {
             >
               Reward Points
             </Body2>
-            <InputText size='small' placeholder='e.g. 20' type='number' />
+            <InputText
+              size='small'
+              placeholder='e.g. 20'
+              type='number'
+              inputProps={{
+                min: 0,
+              }}
+            />
           </Grid>
           <Grid item mb={2}>
             <TableMembership />

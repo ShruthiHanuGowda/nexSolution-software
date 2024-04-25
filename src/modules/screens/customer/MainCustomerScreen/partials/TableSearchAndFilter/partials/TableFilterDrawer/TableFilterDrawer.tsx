@@ -285,6 +285,9 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
                 value={lastAppointmentMinDaysAgo}
                 onChange={(e) => setLastAppointmentMinDaysAgo(e.target.value)}
                 type='number'
+                inputProps={{
+                  min: 0,
+                }}
               />
               <Body2>days ago</Body2>
             </Box>

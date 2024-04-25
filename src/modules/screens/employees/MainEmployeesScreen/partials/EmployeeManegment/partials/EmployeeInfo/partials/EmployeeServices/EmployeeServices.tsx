@@ -168,6 +168,9 @@ export const EmployeeServices = () => {
                   </Body2> */}
                   <Input
                     type='number'
+                    inputProps={{
+                      min: 0,
+                    }}
                     value={durations[item?.duration] || item?.duration}
                     onChange={(e) => handleDurationChange(e, item)}
                     style={{
@@ -200,6 +203,9 @@ export const EmployeeServices = () => {
                   </Body2> */}
                   <Input
                     type='number'
+                    inputProps={{
+                      min: 0,
+                    }}
                     value={prices[item?.price] || item?.price}
                     onChange={(e) => handlePriceChange(e, item)}
                     style={{

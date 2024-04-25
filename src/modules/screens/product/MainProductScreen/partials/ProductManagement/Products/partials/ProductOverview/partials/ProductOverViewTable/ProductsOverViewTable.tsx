@@ -194,6 +194,7 @@ export const ProductOverviewTable = () => {
                     <InputText
                       type='number'
                       inputProps={{
+                        min: 0,
                         style: {
                           padding: '.3rem',
                           height: '30px',
@@ -244,6 +245,7 @@ export const ProductOverviewTable = () => {
                     <InputText
                       type='number'
                       inputProps={{
+                        min: 0,
                         style: {
                           padding: '.3rem',
                           height: '30px',

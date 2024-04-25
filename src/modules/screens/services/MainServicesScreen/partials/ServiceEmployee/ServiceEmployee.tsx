@@ -182,6 +182,9 @@ export const ServiceEmployee = () => {
               </Body2> */}
               <Input
                 type='number'
+                inputProps={{
+                  min: 0,
+                }}
                 value={durations[employee.employee.id] || employee.duration}
                 onChange={(e) => handleDurationChange(e, employee)}
                 style={{

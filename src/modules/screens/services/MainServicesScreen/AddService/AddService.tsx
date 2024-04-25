@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
@@ -28,12 +28,10 @@ import {
 } from '@flyksoft/design/components/importer';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
-import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import { ROUTES } from '@flyksoft/routes/router';
-import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
-import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import { ImageFile } from '@flyksoft/modules/Components/ImageFile';
 import { TextImageUploader } from '@flyksoft/modules/Components/UploadImage/UploadImage';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { ROUTES } from '@flyksoft/routes/router';
 export interface Time {
   isActive: boolean;
   start: number;
@@ -363,6 +361,9 @@ export const AddService = () => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 type='number'
+                inputProps={{
+                  min: 0,
+                }}
               />
               {errors.duration && touched.duration && (
                 <ErrorTitle>{errors.duration}</ErrorTitle>
@@ -387,6 +388,9 @@ export const AddService = () => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 type='number'
+                inputProps={{
+                  min: 0,
+                }}
               />
               {errors.price && touched.price && (
                 <ErrorTitle>{errors.price}</ErrorTitle>
@@ -583,6 +587,9 @@ export const AddService = () => {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 type='number'
+                inputProps={{
+                  min: 0,
+                }}
               />
             </Grid>
             <Grid item mb={2}>
@@ -653,9 +660,12 @@ export const AddService = () => {
                 name='price2'
                 id='price2'
                 value={''}
-                onChange={() => { }}
-                onBlur={() => { }}
+                onChange={() => {}}
+                onBlur={() => {}}
                 type='number'
+                inputProps={{
+                  min: 0,
+                }}
               />
             </Grid>
             <Grid mt={3}>
