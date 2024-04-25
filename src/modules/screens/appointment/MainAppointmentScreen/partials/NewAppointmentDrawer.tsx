@@ -228,7 +228,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
           size='small'
           variant='outlined'
           value={note}
-          placeholder='Add an appointment'
+          placeholder='Add an appointment note'
           onChange={(e) => setNote(e.target.value)}
         />
       </Box>

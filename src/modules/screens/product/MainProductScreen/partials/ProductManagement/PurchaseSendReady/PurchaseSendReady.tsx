@@ -13,6 +13,7 @@ import {
 import { FormControlLabel, Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 
 import { purchaseOrderAtom } from '../NewPurchaseOrder';
 
@@ -25,6 +26,8 @@ export const PurchaseSendReady = () => {
   const [address, setAddress] = useState<string>('businessAddress');
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
   const VendorError = useAtomValue(purchaseVendorErrorAtom);
+
+  const [sendModal, setSendModal] = useState(false);
 
   function handleAddressChange(event: React.ChangeEvent<HTMLInputElement>) {
     setAddress((event.target as HTMLInputElement).value);
@@ -273,7 +276,7 @@ export const PurchaseSendReady = () => {
           variant='contained'
           // type='submit'
           onClick={() => {
-            handleNext();
+            setSendModal(true);
           }}
           disabled={
             (VendorError && Object.keys(VendorError).length > 0) ||
@@ -283,6 +286,16 @@ export const PurchaseSendReady = () => {
           Next
         </Button>
       </Grid>
+      <AlertModal
+        body='You are about to create a new Purchase Order. Please review all the details carefully. Do you wish to proceed?'
+        title={` Confirm Purchase Order Creation`}
+        isOpen={sendModal}
+        onClose={() => setSendModal(false)}
+        onCancel={() => setSendModal(false)}
+        onSubmit={() => handleNext()}
+        cancelText='Cancel'
+        submitText='Confirm'
+      />
     </>
   );
 };

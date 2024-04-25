@@ -789,10 +789,11 @@ const fetchTimeLines = async (
   customerId: string,
   branchId: string,
   timeLineFilter: string,
+  page: string,
   token: string
 ) => {
   const response = await fetch(
-    `${BASE_URL}/customer/${customerId}/timeLines?filter=${timeLineFilter}`,
+    `${BASE_URL}/customer/${customerId}/timeLines?filter=all&page=${page}&itemCount=100`,
     {
       headers: {
         token: token,
@@ -806,11 +807,15 @@ const fetchTimeLines = async (
   }
   return response.json();
 };
-export const useGetTimeLines = (customerId: string, branchId: string) => {
+export const useGetTimeLines = (
+  customerId: string,
+  branchId: string,
+  page: string
+) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const timeLineFilter = useAtomValue(timeLineFilterAtom);
   return useQuery(
-    ['customerTimeLines', customerId, timeLineFilter],
+    ['customerTimeLines', customerId, page],
 
     () => {
       if (!loginResponse?.accessToken) {
@@ -820,6 +825,7 @@ export const useGetTimeLines = (customerId: string, branchId: string) => {
         customerId,
         branchId,
         timeLineFilter,
+        page,
         loginResponse?.accessToken
       );
     },

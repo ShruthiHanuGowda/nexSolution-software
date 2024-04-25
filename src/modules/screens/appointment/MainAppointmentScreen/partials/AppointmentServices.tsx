@@ -1,4 +1,8 @@
 import { useState } from 'react';
+import FormControl from '@mui/material/FormControl';
+import MenuItem from '@mui/material/MenuItem';
+import Select, { SelectChangeEvent } from '@mui/material/Select';
+import { TimePicker } from '@mui/x-date-pickers';
 import { useGetSearchServiceQuery } from 'apis/Service/serviceApis';
 import { useAtom } from 'jotai';
 
@@ -19,6 +23,13 @@ const AppointmentServices = ({ service, setService }) => {
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [services, setServices] = useState([]);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
+
+  const [time, setTime] = useState();
+  const [age, setAge] = useState('');
+
+  const handleChange = (event: SelectChangeEvent) => {
+    setAge(event.target.value);
+  };
 
   console.log('services', services);
 
@@ -67,18 +78,76 @@ const AppointmentServices = ({ service, setService }) => {
               </Body2>
               <TrashSvg fill='#808080' onClick={() => deleteService(index)} />
             </Box>
-            <Box sx={{ display: 'flex', gap: 1, mb: 2 }}>
+            <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
               <Body2 sx={{ fontSize: '12px', color: '#808080' }}>with</Body2>
-              <Body2 sx={{ fontSize: '14px', fontWeight: '500' }}>
+              <FormControl
+                variant='standard'
+                sx={{
+                  m: 1,
+                  minWidth: 120,
+                  '& .MuiInputBase-root': {
+                    border: 'unset',
+                  },
+                  '& .MuiSelect-root:hover': {
+                    border: 'unset',
+                  },
+                  '& .MuiInput-input:focus': {
+                    backgroundColor: 'unset',
+                  },
+                }}
+              >
+                <Select
+                  labelId='demo-simple-select-standard-label'
+                  id='demo-simple-select-standard'
+                  value={age}
+                  onChange={handleChange}
+                  label='Age'
+                >
+                  <MenuItem value=''>
+                    <em>None</em>
+                  </MenuItem>
+                  <MenuItem value={10}>Ten</MenuItem>
+                  <MenuItem value={20}>Twenty</MenuItem>
+                  <MenuItem value={30}>Thirty</MenuItem>
+                </Select>
+              </FormControl>
+
+              {/* <Body2 sx={{ fontSize: '14px', fontWeight: '500' }}>
                 Saniya-V
-              </Body2>
+              </Body2> */}
             </Box>
             <Box sx={{ display: 'flex', gap: 4 }}>
               <Box sx={{ display: 'flex', gap: 1 }}>
                 <Body2 sx={{ fontSize: '12px', color: '#808080' }}>at</Body2>
-                <Body2 sx={{ fontSize: '14px', fontWeight: '500' }}>
+                <TimePicker
+                  sx={{
+                    '& .MuiInputBase-root': {
+                      border: 'unset',
+                    },
+                    '& .MuiInputBase-root:focus-visible': {
+                      border: 'unset',
+                      outline: 'unset',
+                    },
+                    '& .MuiOutlinedInput': {
+                      outline: 0,
+                    },
+                    '& .MuiInputBase-root:hover': {
+                      border: 'unset',
+                    },
+                    input: {
+                      padding: '0px !important',
+                    },
+                    button: {
+                      // display: 'none',
+                    },
+                  }}
+                  label='Controlled picker'
+                  value={time}
+                  onChange={(newValue) => setTime(newValue)}
+                />
+                {/* <Body2 sx={{ fontSize: '14px', fontWeight: '500' }}>
                   2:00 PM
-                </Body2>
+                </Body2> */}
               </Box>
               <Box sx={{ display: 'flex', gap: 1 }}>
                 <Body2 sx={{ fontSize: '12px', color: '#808080' }}>for</Body2>

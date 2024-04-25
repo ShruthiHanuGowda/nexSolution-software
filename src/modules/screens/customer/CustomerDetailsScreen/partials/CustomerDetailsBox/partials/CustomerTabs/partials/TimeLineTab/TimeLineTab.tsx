@@ -1,6 +1,7 @@
+import { useEffect, useRef, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { useGetTimeLines } from 'apis/Customer/customerApi';
 import { atom, useAtom } from 'jotai';
-import { useParams } from 'react-router-dom';
 
 import { Body1, Body2 } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
@@ -19,7 +20,46 @@ export const timeLineFilterAtom = atom<string>('all');
 export const TimeLineTab = () => {
   const [timeLineFilter, setTimeLineFilter] = useAtom(timeLineFilterAtom);
   const { id } = useParams();
-  const { data: timeLines, isLoading } = useGetTimeLines(id, BRANCH_ID);
+  const [page, setPage] = useState(1);
+  const [timeLines, setTimeLines] = useState([]);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
+  const [filteredTimeLines, setFilteredTimeLines] = useState([]);
+  const { data, isLoading } = useGetTimeLines(id, BRANCH_ID, page);
+
+  console.log('timeLines', timeLines);
+  useEffect(() => {
+    if (data) {
+      setTimeLines((oldTimeLines) => [...oldTimeLines, ...data.results]);
+    }
+  }, [data]);
+  useEffect(() => {
+    if (timeLineFilter === 'all') {
+      setFilteredTimeLines(timeLines);
+    } else {
+      setFilteredTimeLines(
+        timeLines.filter((timeline) => timeline.type === timeLineFilter)
+      );
+    }
+  }, [timeLineFilter, timeLines]);
+
+  const hasMore = Math.ceil(data?.maxItemsCount / 100) > page;
+  console.log('page', page);
+  useEffect(() => {
+    if (isLoading || !hasMore) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setPage((prevPage) => prevPage + 1);
+      }
+    });
+    if (loadMoreRef.current) {
+      observer.observe(loadMoreRef.current);
+    }
+    return () => {
+      if (loadMoreRef.current) {
+        observer.unobserve(loadMoreRef.current);
+      }
+    };
+  }, [isLoading, hasMore]);
 
   if (isLoading) {
     return <Loading />;
@@ -86,7 +126,7 @@ export const TimeLineTab = () => {
           </Body2>
         </Grid>
       </Grid>
-      {timeLines?.maxItemsCount === 0 ? (
+      {data?.maxItemsCount === 0 ? (
         <Body1
           sx={{
             color: (theme) => theme.palette.text.primary,
@@ -98,16 +138,18 @@ export const TimeLineTab = () => {
           They aren’t any entries to this timeline yet.
         </Body1>
       ) : (
-        timeLines?.results?.reverse().map((timeLine) => {
+        filteredTimeLines?.reverse().map((timeLine) => {
           return timeLine?.type === 'note' ? (
             <TimeLineEntryBox timeLine={timeLine} />
           ) : timeLine?.type === 'invoice' ? (
             <TimeLineCompleted timeLine={timeLine} />
           ) : (
-            <TimeLineAppointment timeLine={timeLine}/>
+            <TimeLineAppointment timeLine={timeLine} />
           );
         })
       )}
+      {hasMore && <div ref={loadMoreRef}>Load more...</div>}
+
       {/* <TimeLineEntryBox />
       <TimeLineCompleted />
       <TimeLineBook />

@@ -21,7 +21,7 @@ export const NewAddressForm = ({ values, setFieldValue, touched, errors }) => {
           value={values.recipientName}
           onChange={(e) => setFieldValue('recipientName', e.target.value)}
           size='small'
-          placeholder='Enter the Email'
+          placeholder='Enter name'
         />
         {errors.recipientName && touched.recipientName && (
           <ErrorTitle>{errors.recipientName}</ErrorTitle>
@@ -61,7 +61,7 @@ export const NewAddressForm = ({ values, setFieldValue, touched, errors }) => {
           value={values.recipientEmail}
           onChange={(e) => setFieldValue('recipientEmail', e.target.value)}
           size='small'
-          placeholder='Enter the Email'
+          placeholder='Enter the email'
         />
         {errors.recipientEmail && touched.recipientEmail && (
           <ErrorTitle>{errors.recipientEmail}</ErrorTitle>
@@ -81,7 +81,7 @@ export const NewAddressForm = ({ values, setFieldValue, touched, errors }) => {
           value={values.recipientPhone}
           onChange={(e) => setFieldValue('recipientPhone', e.target.value)}
           size='small'
-          placeholder='Enter the Phone Number'
+          placeholder='Enter the phone number'
         />
         {errors.recipientPhone && touched.recipientPhone && (
           <ErrorTitle>{errors.recipientPhone}</ErrorTitle>
