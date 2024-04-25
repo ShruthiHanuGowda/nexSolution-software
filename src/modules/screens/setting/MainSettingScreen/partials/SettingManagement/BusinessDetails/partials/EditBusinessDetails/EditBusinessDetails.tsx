@@ -1,33 +1,65 @@
-import { useState } from 'react';
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
-import {
-  InputText,
-  Select,
-  MenuItem,
-  Button,
-} from '@flyksoft/design/components';
-import { ROUTES } from '@flyksoft/routes/router';
+import { FunctionComponent, useEffect } from 'react';
 import { useTheme } from '@mui/system';
+import useBusinessDetails from 'apis/Business/useBusinessDetails';
+import { useFormik } from 'formik';
+import { countries } from 'helpers/countries';
+import { businessDetailsSchema } from 'schemas';
+import { TBusinessDetails } from 'types/business';
 
-export const EditBusinessDetails = (props: any) => {
+import {
+  Button,
+  InputText,
+  MenuItem,
+  Select,
+} from '@flyksoft/design/components';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+
+interface Props {
+  setEditMode: (value: boolean) => void;
+}
+
+export const EditBusinessDetails: FunctionComponent<Props> = ({
+  setEditMode,
+}) => {
   const theme = useTheme();
+  const {
+    businessDetails,
+    changeBusinessDetails,
+    changeBusinessDetailsLoading,
+  } = useBusinessDetails();
 
-  const [businessName, setBusinessName] = useState('');
-  const [businessEmail, setBusinessEmail] = useState('');
-  const [website, setWebsite] = useState('');
-  const [country, setCountry] = useState('');
-  const [currency, setCurrecy] = useState('');
+  const formik = useFormik<TBusinessDetails>({
+    initialValues: businessDetails || {
+      id: '',
+      name: '',
+      email: '',
+      website: '',
+      country: countries[1].label,
+      currencyType: countries[1].currency,
+    },
+    onSubmit: async (values) => {
+      await changeBusinessDetails(values);
+      setEditMode(false);
+    },
+    validationSchema: businessDetailsSchema,
+  });
+
+  useEffect(() => {
+    formik.resetForm({ values: businessDetails });
+  }, [businessDetails]);
+
   return (
     <Grid
+      component='form'
+      onSubmit={formik.handleSubmit}
       container
       p={2}
       lg={8}
       sx={{
-        borderRadius: (theme: any) => theme.spacing(2.5),
-        border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
-        backgroundColor: (theme: any) => theme.palette.background.paper,
+        borderRadius: (theme) => theme.spacing(2.5),
+        border: (theme) => `2px solid ${theme.palette.grey[200]}`,
+        backgroundColor: (theme) => theme.palette.background.paper,
         width: '550px',
         [theme.breakpoints.down('sm')]: {
           width: 'auto',
@@ -45,7 +77,7 @@ export const EditBusinessDetails = (props: any) => {
       <Grid item mt={3}>
         <Body2
           sx={{
-            color: (theme: any) => theme.palette.text.primary,
+            color: (theme) => theme.palette.text.primary,
             fontWeight: 600,
           }}
           mb={1}
@@ -53,16 +85,22 @@ export const EditBusinessDetails = (props: any) => {
           Service Name
         </Body2>
         <InputText
-          value={businessName}
-          onChange={(e) => setBusinessName(e.target.value)}
+          disabled={changeBusinessDetailsLoading}
+          name='name'
+          value={formik.values.name}
+          onChange={formik.handleChange}
           size='small'
-          placeholder='flyksoft'
+          placeholder='Flyksoft'
+          error={!!formik.errors.name && !!formik.touched.name}
+          helperText={
+            formik.errors.name && formik.touched.name ? formik.errors.name : ''
+          }
         />
       </Grid>
       <Grid item mt={3}>
         <Body2
           sx={{
-            color: (theme: any) => theme.palette.text.primary,
+            color: (theme) => theme.palette.text.primary,
             fontWeight: 600,
           }}
           mb={1}
@@ -70,16 +108,25 @@ export const EditBusinessDetails = (props: any) => {
           Business Email
         </Body2>
         <InputText
-          value={businessEmail}
-          onChange={(e) => setBusinessEmail(e.target.value)}
+          disabled={changeBusinessDetailsLoading}
+          name='email'
+          type='email'
+          value={formik.values.email}
+          onChange={formik.handleChange}
           size='small'
-          placeholder='mohammadib2024@gmail.com'
+          placeholder='Email'
+          error={!!formik.errors.email && !!formik.touched.email}
+          helperText={
+            formik.errors.email && formik.touched.email
+              ? formik.errors.email
+              : ''
+          }
         />
       </Grid>
       <Grid item mt={3}>
         <Body2
           sx={{
-            color: (theme: any) => theme.palette.text.primary,
+            color: (theme) => theme.palette.text.primary,
             fontWeight: 600,
           }}
           mb={1}
@@ -87,16 +134,24 @@ export const EditBusinessDetails = (props: any) => {
           Website
         </Body2>
         <InputText
-          value={website}
-          onChange={(e) => setWebsite(e.target.value)}
+          disabled={changeBusinessDetailsLoading}
+          name='website'
+          value={formik.values.website}
+          onChange={formik.handleChange}
           size='small'
           placeholder='www.test.com'
+          error={!!formik.errors.website && !!formik.touched.website}
+          helperText={
+            formik.errors.website && formik.touched.website
+              ? formik.errors.website
+              : ''
+          }
         />
       </Grid>
       <Grid item mt={3}>
         <Body2
           sx={{
-            color: (theme: any) => theme.palette.text.primary,
+            color: (theme) => theme.palette.text.primary,
             fontWeight: 600,
           }}
           mb={1}
@@ -104,25 +159,23 @@ export const EditBusinessDetails = (props: any) => {
           Country
         </Body2>
         <Select
-          onChange={(value) => {
-            setCountry(value);
+          name='country'
+          value={formik.values.country}
+          disabled={changeBusinessDetailsLoading}
+          inputProps={{
+            onChange: formik.handleChange,
           }}
-          defaultValue='United Arab Emirates'
           fullWidth
         >
-          {[
-            { value: 'United Arab Emirates', lable: 'United Arab Emirates' },
-            { value: 'United States', lable: 'United States' },
-            { value: 'United Kingdom', lable: 'United Kingdom' },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
+          {countries.map((i) => (
+            <MenuItem value={i.label}>{i.label}</MenuItem>
           ))}
         </Select>
       </Grid>
       <Grid item mt={3}>
         <Body2
           sx={{
-            color: (theme: any) => theme.palette.text.primary,
+            color: (theme) => theme.palette.text.primary,
             fontWeight: 600,
           }}
           mb={1}
@@ -130,30 +183,36 @@ export const EditBusinessDetails = (props: any) => {
           Currency
         </Body2>
         <Select
-          onChange={(value) => {
-            setCurrecy(value);
+          name='currencyType'
+          id='currencyType'
+          component='select'
+          disabled={changeBusinessDetailsLoading}
+          value={formik.values.currencyType}
+          inputProps={{
+            onChange: formik.handleChange,
           }}
-          defaultValue='AED'
           fullWidth
         >
-          {[
-            { value: 'AED', lable: 'AED' },
-            { value: 'USD', lable: 'USD' },
-            { value: 'POND', lable: 'POND' },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
+          {countries.map((i) => (
+            <MenuItem value={i.currency}>{i.currency}</MenuItem>
           ))}
         </Select>
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-        <Button variant='outlined' onClick={() => props.setEditMode(false)}>
+        <Button
+          disabled={changeBusinessDetailsLoading}
+          variant='outlined'
+          onClick={() => setEditMode(false)}
+        >
           Cancel
         </Button>
         <Button
+          disabled={changeBusinessDetailsLoading || !formik.dirty}
+          type='submit'
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
         >
-          Create
+          Save
         </Button>
       </Box>
     </Grid>

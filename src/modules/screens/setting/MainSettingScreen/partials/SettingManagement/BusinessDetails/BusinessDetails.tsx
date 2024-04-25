@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { Details } from './partials/Details/Details';
-import { EditBusinessDetails } from './partials/EditBusinessDetails/EditBusinessDetails';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+
 import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
 
+import { Details } from './partials/Details/Details';
+import { EditBusinessDetails } from './partials/EditBusinessDetails/EditBusinessDetails';
 
 export const BusinessDetails = () => {
   const [editMode, setEditMode] = useState(false);

@@ -116,3 +116,18 @@ export const timeLineSchema = yup.object().shape({
   date: yup.string().required(),
   category: yup.string().required(),
 });
+
+export const businessDetailsSchema = yup.object({
+  name: yup.string().required('Name is required'),
+  country: yup.string().required('Country is required'),
+  email: yup
+    .string()
+    .email('Invalid email format')
+    .required('Email is required'),
+  currencyType: yup.string().required('Currency type is required'),
+  website: yup
+    .string()
+    .url('Invalid website URL, e.g. https://example.com')
+    .optional(),
+  id: yup.string().required('ID is required'),
+});
