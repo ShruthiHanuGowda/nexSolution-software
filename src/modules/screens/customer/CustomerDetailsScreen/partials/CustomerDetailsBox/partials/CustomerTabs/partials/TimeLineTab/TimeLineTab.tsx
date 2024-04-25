@@ -26,7 +26,6 @@ export const TimeLineTab = () => {
   const [filteredTimeLines, setFilteredTimeLines] = useState([]);
   const { data, isLoading } = useGetTimeLines(id, BRANCH_ID, page);
 
-  console.log('timeLines', timeLines);
   useEffect(() => {
     if (data) {
       setTimeLines((oldTimeLines) => [...oldTimeLines, ...data.results]);
@@ -43,7 +42,6 @@ export const TimeLineTab = () => {
   }, [timeLineFilter, timeLines]);
 
   const hasMore = Math.ceil(data?.maxItemsCount / 100) > page;
-  console.log('page', page);
   useEffect(() => {
     if (isLoading || !hasMore) return;
     const observer = new IntersectionObserver(([entry]) => {

@@ -88,6 +88,9 @@ const AppointmentServices = ({ service, setService }) => {
                   '& .MuiInputBase-root': {
                     border: 'unset',
                   },
+                  '& .MuiInputBase-root:hover': {
+                    border: 'unset',
+                  },
                   '& .MuiSelect-root:hover': {
                     border: 'unset',
                   },
@@ -128,6 +131,9 @@ const AppointmentServices = ({ service, setService }) => {
                       border: 'unset',
                       outline: 'unset',
                     },
+                    '& .MuiInputBase-root:focus-within': {
+                      border: 'unset',
+                    },
                     '& .MuiOutlinedInput': {
                       outline: 0,
                     },
@@ -136,18 +142,15 @@ const AppointmentServices = ({ service, setService }) => {
                     },
                     input: {
                       padding: '0px !important',
+                      width: '90px',
                     },
                     button: {
-                      // display: 'none',
+                      padding: '4px',
                     },
                   }}
-                  label='Controlled picker'
                   value={time}
                   onChange={(newValue) => setTime(newValue)}
                 />
-                {/* <Body2 sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  2:00 PM
-                </Body2> */}
               </Box>
               <Box sx={{ display: 'flex', gap: 1 }}>
                 <Body2 sx={{ fontSize: '12px', color: '#808080' }}>for</Body2>
