@@ -574,6 +574,9 @@ export const AddProduct = () => {
               onChange={handleChange}
               onBlur={handleBlur}
               type='number'
+              inputProps={{
+                min: 0,
+              }}
             />
             {errors.businessCost && touched.businessCost && (
               <ErrorTitle>{errors.businessCost}</ErrorTitle>
@@ -597,6 +600,9 @@ export const AddProduct = () => {
               onChange={handleChange}
               onBlur={handleBlur}
               type='number'
+              inputProps={{
+                min: 0,
+              }}
             />
             {errors.price && touched.price && (
               <ErrorTitle>{errors.price}</ErrorTitle>
@@ -622,6 +628,9 @@ export const AddProduct = () => {
               onChange={handleChange}
               onBlur={handleBlur}
               type='number'
+              inputProps={{
+                min: 0,
+              }}
             />
             {errors.quantity && touched.quantity && (
               <ErrorTitle>{errors.quantity}</ErrorTitle>
@@ -645,6 +654,9 @@ export const AddProduct = () => {
               onChange={handleChange}
               onBlur={handleBlur}
               type='number'
+              inputProps={{
+                min: 0,
+              }}
             />
             {errors.orderLevel && touched.orderLevel && (
               <ErrorTitle>{errors.orderLevel}</ErrorTitle>
@@ -745,6 +757,9 @@ export const AddProduct = () => {
             onChange={handleChange}
             onBlur={handleBlur}
             type='number'
+            inputProps={{
+              min: 0,
+            }}
           />
           {errors.points && touched.points && (
             <ErrorTitle>{errors.points}</ErrorTitle>

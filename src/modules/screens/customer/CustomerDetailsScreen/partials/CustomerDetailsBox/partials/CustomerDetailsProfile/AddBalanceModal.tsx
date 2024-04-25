@@ -95,6 +95,9 @@ const AddBalanceModal = ({
 
             <InputText
               type='number'
+              inputProps={{
+                min: 0,
+              }}
               value={customerBalance?.amount}
               onChange={(e) => {
                 setCustomerBalance({

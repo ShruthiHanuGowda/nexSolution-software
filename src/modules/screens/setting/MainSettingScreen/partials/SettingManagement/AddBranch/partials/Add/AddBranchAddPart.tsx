@@ -1,3 +1,7 @@
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useTheme } from '@mui/system';
+
 import {
   Body2,
   Box,
@@ -9,9 +13,6 @@ import {
 import { Grid } from '@flyksoft/design/components/importer';
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import { ImageFile } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/ImageFile';
-import { useTheme } from '@mui/system';
-import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
 
 export const AddBranchAddPart = (props: any) => {
   const hiddenFileInput = useRef(null);
@@ -345,6 +346,9 @@ export const AddBranchAddPart = (props: any) => {
               size='small'
               placeholder='5%'
               type='number'
+              inputProps={{
+                min: 0,
+              }}
             />
           </Grid>
 
