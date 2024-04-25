@@ -19,6 +19,19 @@ const Authentication: React.FC<WrapperProps> = ({ children }) => {
   }, [loginResponse]);
 
   useEffect(() => {
+    axios.interceptors.response.use(
+      (response) => response,
+      (error) => {
+        if (error.response.status === 401) {
+          localStorage.removeItem('loginData');
+          window.location.href = 'en/auth/login';
+        }
+        return Promise.reject(error);
+      }
+    );
+  }, []);
+
+  useEffect(() => {
     const storedLoginData = localStorage.getItem('loginData');
     if (
       !storedLoginData &&
