@@ -6,3 +6,13 @@ export type TBusinessDetails = {
   website?: string;
   id: string;
 };
+
+export type TBranch = {
+  id: string;
+  isActive: boolean;
+  address: string;
+  email: string;
+  phone: string;
+  serviceTax: number;
+  productTax: number;
+};
