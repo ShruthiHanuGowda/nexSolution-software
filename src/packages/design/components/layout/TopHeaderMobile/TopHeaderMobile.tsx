@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { useAtom } from 'jotai';
 
 import {
@@ -12,14 +13,16 @@ import {
   LeftSidebarMenuItems,
   Subtitle2,
 } from '@flyksoft/design';
-import { MenuMobileIcon } from '@flyksoft/icons/svg';
+import { LeftTailedArrow, MenuMobileIcon } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
-import { HeaderLanguage, HeaderNotification, HeaderSearch } from './partials';
 import { HeaderAvatar } from './partials/HeaderAvatar';
+import { HeaderLanguage, HeaderNotification, HeaderSearch } from './partials';
 
 export const TopHeaderMobile = () => {
+  const matches = useMediaQuery('(max-width:450px)');
+  const navigate = useNavigate();
   const [openMenu, setOpenMenu] = useState<boolean>(false);
   const [headerTitle, setHeaderTitle] = useAtom(headerTitleAtom);
   const location = useLocation();
@@ -113,7 +116,15 @@ export const TopHeaderMobile = () => {
               alignItems: 'flex-end',
             }}
           >
-            <Body1 sx={{ fontWeight: '700' }}>{headerTitle.title}</Body1>
+            <Body1
+              sx={{ fontWeight: '700', alignItems: 'center', display: 'flex' }}
+              onClick={() => {
+                matches && navigate(-1);
+              }}
+            >
+              {matches && <LeftTailedArrow />}
+              {headerTitle.title}
+            </Body1>
             {headerTitle.subTitle && (
               <Caption sx={{ fontWeight: 400, mb: 0.25 }}>
                 {headerTitle.subTitle}
