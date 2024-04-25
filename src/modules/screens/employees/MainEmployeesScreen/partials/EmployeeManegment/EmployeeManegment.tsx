@@ -31,7 +31,7 @@ export const EmployeeManegment = (props: { outlet: ReactNode }) => {
         <Grid
           sx={{
             background: (theme) => theme.palette.background.paper,
-            display: isEmployeeInfo ? 'none' : '',
+            display: isEmployeeInfo && matches ? 'none' : '',
           }}
           item
           lg={3.5}
