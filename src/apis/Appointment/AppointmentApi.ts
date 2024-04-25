@@ -43,14 +43,27 @@ export const useCreateAppointment = () => {
   );
 };
 
-const fetchAppointments = async (appointments: any, token: string) => {
+const fetchAppointments = async (
+  employeeIds,
+  resourceIds,
+  serviceCategoryIds,
+  startDate,
+  endDate,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/get/appointments`, {
     method: 'POST',
     headers: {
       token: token,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(appointments),
+    body: JSON.stringify({
+      employeeIds,
+      resourceIds,
+      serviceCategoryIds,
+      startDate,
+      endDate,
+    }),
   });
   if (!response.ok) {
     throw new Error('Network response was not ok');
@@ -58,15 +71,35 @@ const fetchAppointments = async (appointments: any, token: string) => {
   return response.json();
 };
 
-export const useGetAppointments = (appointments: any) => {
+export const useGetAppointments = (
+  employeeIds,
+  resourceIds,
+  serviceCategoryIds,
+  startDate,
+  endDate
+) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    'appointments',
+    [
+      'appointments',
+      employeeIds,
+      resourceIds,
+      serviceCategoryIds,
+      startDate,
+      endDate,
+    ],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchAppointments(appointments, loginResponse?.accessToken);
+      return fetchAppointments(
+        employeeIds,
+        resourceIds,
+        serviceCategoryIds,
+        startDate,
+        endDate,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!loginResponse?.accessToken,

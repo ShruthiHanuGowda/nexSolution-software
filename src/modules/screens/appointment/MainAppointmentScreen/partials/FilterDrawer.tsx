@@ -21,11 +21,26 @@ import { BRANCH_ID } from '@flyksoft/helpers/constants';
 type FilterDrawerProps = {
   onClose: () => void;
 };
+interface AppointmentFilter {
+  employeeIds: string[];
+  resourceIds: string[];
+  serviceCategoryIds: string[];
+  startDate: string;
+  endDate: string;
+}
 
 const icon = <CheckBoxOutlineBlankIcon fontSize='small' />;
 const checkedIcon = <CheckBoxIcon fontSize='small' />;
 export const selectedEmployeeAppointmentsAtom = atom([]);
 export const agendaFilterAtom = atom(false);
+
+export const appointmentsFilter = atom<AppointmentFilter>({
+  employeeIds: [],
+  resourceIds: [],
+  serviceCategoryIds: [],
+  startDate: '2024-04-01',
+  endDate: '2024-04-20',
+});
 export const FilterDrawer = (props: FilterDrawerProps) => {
   const [employeeQuery, setEmployeeQuery] = useState(' ');
   const [employees, setEmployees] = useAtom(selectedEmployeeAppointmentsAtom);
@@ -33,6 +48,8 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
   const [selectedCatItems, setSelectedCatItems] = useState([]);
   const [selectedSourceItems, setSelectedSourseItems] = useState([]);
   const [agenda, setAgenda] = useAtom(agendaFilterAtom);
+
+  const [appointmentFilter, setAppointmentFilter] = useAtom(appointmentsFilter);
 
   const { data: searchEmployee } = useGetEmployeesSearch(
     employeeQuery,
@@ -293,6 +310,12 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
           variant='contained'
           onClick={() => {
             setEmployees(selectedItems);
+            setAppointmentFilter({
+              ...appointmentFilter,
+              employeeIds: selectedItems.map((item) => item.id),
+              serviceCategoryIds: selectedCatItems.map((item) => item.id),
+              resourceIds: selectedSourceItems.map((item) => item.id),
+            });
             props.onClose();
           }}
         >

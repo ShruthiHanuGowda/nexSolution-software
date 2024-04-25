@@ -9,13 +9,14 @@ import {
   useCreateAppointment,
   useGetAppointments,
 } from 'apis/Appointment/AppointmentApi';
-import { atom, useAtomValue } from 'jotai';
+import { atom, useAtom, useAtomValue } from 'jotai';
 
 import { Body2, Box } from '@flyksoft/design';
 
 import { createEventId } from './partials/event-utils';
 import {
   agendaFilterAtom,
+  appointmentsFilter,
   FilterDrawer,
   selectedEmployeeAppointmentsAtom,
 } from './partials/FilterDrawer';
@@ -23,6 +24,25 @@ import { NewAppointmentDrawer } from './partials/NewAppointmentDrawer';
 import { WaitListDrawer } from './partials/WaitListDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
 const fakeEvents = [
+  {
+    id: '661f5f08795b5d972bcaa1a4',
+    status: 'confirmed',
+    customer: {
+      name: 'Salar Arabpour',
+    },
+    hasNote: false,
+    hasRepeating: false,
+    service: 'Fire Hair cut2',
+    date: '2024-04-17',
+    start: '2024-04-17T10:00:00',
+    end: '2024-04-17T10:10:00',
+    processingTime: 10,
+    finishingTime: 20,
+    bufferTime: {
+      start: 10,
+      end: 20,
+    },
+  },
   {
     title: 'Meeting',
     start: '2024-04-10T10:30:00',
@@ -153,12 +173,15 @@ const MainAppointmentScreen = () => {
   const [timeInfo, setTimeInfo] = useState();
   const appointmentInfo = useAtomValue(appointmentAtom);
   const selectedEmployees = useAtomValue(selectedEmployeeAppointmentsAtom);
+  const [appointmentFilter, setAppointmentFilter] = useAtom(appointmentsFilter);
 
-  const { data: appointments } = useGetAppointments({
-    employeeIds: ['65cca4ffeb2348638dd596d0', '65cc6aefa1d0abff5161b076'],
-    startDate: '2024-04-01',
-    endDate: '2024-04-20',
-  });
+  const { data: appointments } = useGetAppointments(
+    appointmentFilter.employeeIds,
+    appointmentFilter.resourceIds,
+    appointmentFilter.serviceCategoryIds,
+    appointmentFilter.startDate,
+    appointmentFilter.endDate
+  );
   const createAppointment = useCreateAppointment();
 
   useEffect(() => {
@@ -168,6 +191,7 @@ const MainAppointmentScreen = () => {
       handleViewChange('timeGridDay');
     }
   }, [agenda]);
+
   useEffect(() => {
     setCalendarRefs((refs) =>
       Array(employees.length)
@@ -335,11 +359,11 @@ const MainAppointmentScreen = () => {
     console.log('eventInfo', eventInfo);
 
     // Format the start and end times
-    const startTime = eventInfo.event.start
-      ? eventInfo.event.start.toLocaleTimeString()
+    const startTime = eventInfo?.event?.start
+      ? eventInfo?.event?.start?.toLocaleTimeString()
       : '';
-    const endTime = eventInfo.event.end
-      ? eventInfo.event.end.toLocaleTimeString()
+    const endTime = eventInfo?.event?.end
+      ? eventInfo?.event?.end?.toLocaleTimeString()
       : '';
     if (agenda) {
       return (
@@ -417,11 +441,12 @@ const MainAppointmentScreen = () => {
         >
           <Avatar
             sx={{
-              width: 25,
-              height: 25,
+              width: 17,
+              height: 17,
               mr: 1,
             }}
             alt='customer'
+            src={eventInfo.event.extendedProps.employeeImage}
           />
           <Box
             sx={{
@@ -429,12 +454,15 @@ const MainAppointmentScreen = () => {
               flexDirection: 'column',
             }}
           >
-            <p>{eventInfo.event.title}</p>
-            <p>{eventInfo.event.extendedProps.customer}</p>
-            <p>{eventInfo.event.extendedProps.service}</p>
-            <p>
+            <Body2 sx={{ fontWeight: 400, fontSize: '11px' }}>
+              {eventInfo?.event?.extendedProps?.customer}
+            </Body2>
+            <Body2 sx={{ fontWeight: 600, fontSize: '11px' }}>
+              {eventInfo?.event?.extendedProps?.service}
+            </Body2>
+            <Body2 sx={{ fontWeight: 400, fontSize: '8px' }}>
               {startTime} - {endTime}
-            </p>
+            </Body2>
           </Box>
         </Box>
       );
@@ -482,7 +510,7 @@ const MainAppointmentScreen = () => {
             // width: containerWidth,
           }}
         >
-          {selectedEmployees?.length === 0 ? (
+          {appointmentFilter?.employeeIds?.length === 0 ? (
             <div
               style={{ width: '100vw' }}
               // className={index !== 0 ? 'hide-axis' : ''}
@@ -501,69 +529,79 @@ const MainAppointmentScreen = () => {
                 select={handleDateSelect}
                 eventContent={renderEventContent} // custom render function
                 eventClick={handleEventClick}
-                eventsSet={handleEvents} // called after events are initialized/added/changed/removed
+                // eventsSet={handleEvents} // called after events are initialized/added/changed/removed
                 slotDuration='00:15:00'
                 slotLabelInterval='01:00:00'
                 allDaySlot={false}
               />
             </div>
           ) : (
-            selectedEmployees.map((employee, index) => (
-              // <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-
-              <div
-                style={{ width: '100vw' }}
-                // style={{ width: calendarWidth }}
-                className={index !== 0 ? 'hide-axis' : ''}
-              >
-                <Box
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    mb: 2,
-                  }}
+            appointments?.results?.map((item, index) => {
+              const events = item?.services?.map((service) => ({
+                id: service.id,
+                start: service.date + 'T' + service.startAt,
+                end: service.date + 'T' + service.endAt,
+                extendedProps: {
+                  customer: service.customer.name,
+                  employeeImage: item?.employee?.image,
+                  service: service.service,
+                },
+              }));
+              console.log('events', events);
+              return (
+                <div
+                  style={{ width: '100vw' }}
+                  // style={{ width: calendarWidth }}
+                  className={index !== 0 ? 'hide-axis' : ''}
                 >
-                  <Avatar
+                  <Box
                     sx={{
-                      width: 36,
-                      height: 36,
-                      mr: 1,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      mb: 2,
                     }}
-                    alt='customer'
+                  >
+                    <Avatar
+                      sx={{
+                        width: 36,
+                        height: 36,
+                        mr: 1,
+                      }}
+                      alt='customer'
+                      src={item?.employee?.image}
+                    />
+                    <Body2 sx={{ fontSize: '16px', fontWeight: 500 }}>
+                      {item?.employee?.name}
+                    </Body2>
+                  </Box>
+                  <FullCalendar
+                    ref={calendarRefs[index]}
+                    plugins={[
+                      dayGridPlugin,
+                      timeGridPlugin,
+                      interactionPlugin,
+                      listPlugin,
+                    ]}
+                    editable={true}
+                    selectable={true}
+                    selectMirror={true}
+                    dayMaxEvents={true}
+                    headerToolbar={false}
+                    height='100%'
+                    select={handleDateSelect}
+                    eventContent={renderEventContent} // custom render function
+                    eventClick={handleEventClick}
+                    // eventsSet={handleEvents} // called after events are initialized/added/changed/removed
+                    slotDuration='00:15:00'
+                    slotLabelInterval='01:00:00'
+                    allDaySlot={false}
+                    events={events}
+                    initialView={'timeGridDay'}
                   />
-                  <Body2 sx={{ fontSize: '16px', fontWeight: 600 }}>
-                    {employee?.label}
-                  </Body2>
-                </Box>
-                <FullCalendar
-                  ref={calendarRefs[index]}
-                  plugins={[
-                    dayGridPlugin,
-                    timeGridPlugin,
-                    interactionPlugin,
-                    listPlugin,
-                  ]}
-                  editable={true}
-                  selectable={true}
-                  selectMirror={true}
-                  dayMaxEvents={true}
-                  // events={employee.appointments}
-                  headerToolbar={false}
-                  height='100%'
-                  select={handleDateSelect}
-                  eventContent={renderEventContent} // custom render function
-                  eventClick={handleEventClick}
-                  eventsSet={handleEvents} // called after events are initialized/added/changed/removed
-                  slotDuration='00:15:00'
-                  slotLabelInterval='01:00:00'
-                  allDaySlot={false}
-                  events={fakeEvents}
-                  initialView={'timeGridDay'}
-                />
-              </div>
-              // </Box>
-            ))
+                </div>
+              );
+            })
           )}
         </StyleWrapper>
       </Box>
