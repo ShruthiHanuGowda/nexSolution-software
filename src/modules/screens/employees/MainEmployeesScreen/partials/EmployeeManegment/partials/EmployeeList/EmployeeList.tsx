@@ -82,7 +82,11 @@ export const EmployeeList = () => {
         >
           Show Archived Employees
         </Button>
-        {matches ? <AddBottomButton onclick={() => console.log('hi')} /> : null}
+        {matches ? (
+          <AddBottomButton
+            onclick={() => navigate(ROUTES.EMPLOYEES_ADD.main.href)}
+          />
+        ) : null}
       </Box>
     </Box>
   );

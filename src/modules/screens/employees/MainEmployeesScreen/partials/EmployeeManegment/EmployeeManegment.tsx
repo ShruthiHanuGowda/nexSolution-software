@@ -10,7 +10,8 @@ export const EmployeeManegment = (props: { outlet: ReactNode }) => {
   const matches = useMediaQuery('(max-width:450px)');
   const location = useLocation();
   const { pathname } = location;
-  const isEmployeeInfo = pathname.includes('/info');
+  const isEmployeeInfo =
+    pathname.includes('/info') || pathname.includes('/employees/add');
   return (
     <Box
       sx={{
