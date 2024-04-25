@@ -60,7 +60,7 @@ export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
             sx={{
               color: (theme) => theme.palette.text.secondary,
               fontWeight: 400,
-              fontSize: { xs: 13 },
+              fontSize: { lg: 16, xs: 13 },
               [theme.breakpoints.down('sm')]: {
                 textAlign: 'center',
                 mb: 1,
@@ -75,7 +75,7 @@ export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
               fontWeight: 400,
               textAlign: 'center',
               px: 2,
-              fontSize: { xs: 13 },
+              fontSize: { lg: 16, xs: 13 },
               [theme.breakpoints.down('sm')]: {
                 textAlign: 'center',
                 mb: 1,
