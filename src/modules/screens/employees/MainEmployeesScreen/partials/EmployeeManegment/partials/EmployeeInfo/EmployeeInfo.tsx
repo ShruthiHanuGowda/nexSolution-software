@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams } from 'react-router';
 import { useGetEmployeeDetailsQuery } from 'apis/Employee';
 import { useSetAtom } from 'jotai';
+import moment from 'moment';
 import { NumberParam, useQueryParam } from 'use-query-params';
 
 import { Box, Grid, Hidden, Tab, Tabs } from '@flyksoft/design';
@@ -96,7 +97,7 @@ export const EmployeeInfo = () => {
                 name={
                   employeeDetails?.firstName + ' ' + employeeDetails?.lastName
                 }
-                time={`Employee since ${employeeDetails?.employeeSince}`}
+                time={`Employee since ${moment(employeeDetails?.employeeSince).format(' Do MMMM YYYY')}`}
                 employeeId={employeeDetails?.id}
                 image={employeeDetails?.image || ''}
               />
