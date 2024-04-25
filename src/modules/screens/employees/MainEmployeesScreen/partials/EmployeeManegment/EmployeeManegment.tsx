@@ -36,7 +36,7 @@ export const EmployeeManegment = (props: { outlet: ReactNode }) => {
         >
           <EmployeeList />
         </Grid>
-        <Grid item lg={8.5}>
+        <Grid item lg={8.5} sm={12} xs={12}>
           {props.outlet}
         </Grid>
       </Grid>

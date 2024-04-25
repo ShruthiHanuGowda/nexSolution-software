@@ -1,18 +1,21 @@
 import { Body2, Box, Button, List } from '@flyksoft/design';
+import { useTheme } from '@flyksoft/design';
 import { EditSvg } from '@flyksoft/icons/svg';
 
 import { EmployeeInfoUserDetails } from '../EmployeeInfoDetails/partials';
 
 export const EmployeeMobileDetails = () => {
+  const theme = useTheme();
   return (
     <Box
       sx={{
         backgroundColor: (theme) => theme.palette.background.paper,
         borderRadius: (theme) => theme.spacing(3),
-        m: 2,
+        m: { lg: 2, xs: 1 },
         p: 2,
         pb: 0,
         flex: 1,
+        width: '95%',
       }}
     >
       <Box

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Button } from '@mui/material';
+import { useTheme } from '@mui/material';
 
 import { Box, List, Subtitle1 } from '@flyksoft/design/components';
 import { EditSvg } from '@flyksoft/icons/svg';
@@ -33,6 +34,7 @@ export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
   employeeDetails,
   employeeId,
 }) => {
+  const theme = useTheme();
   const [editMode, setEditMode] = useState(false);
   return (
     <>
