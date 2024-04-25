@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 import { Box, Grid } from '@flyksoft/design';
@@ -7,7 +8,9 @@ import { EmployeeList } from './partials';
 
 export const EmployeeManegment = (props: { outlet: ReactNode }) => {
   const matches = useMediaQuery('(max-width:450px)');
-
+  const location = useLocation();
+  const { pathname } = location;
+  const isEmployeeInfo = pathname.includes('/info');
   return (
     <Box
       sx={{
@@ -28,7 +31,7 @@ export const EmployeeManegment = (props: { outlet: ReactNode }) => {
         <Grid
           sx={{
             background: (theme) => theme.palette.background.paper,
-            display: matches ? 'none' : '',
+            display: isEmployeeInfo ? 'none' : '',
           }}
           item
           lg={3.5}

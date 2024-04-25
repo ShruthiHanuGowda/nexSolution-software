@@ -51,8 +51,11 @@ export const EmployeeList = () => {
           width: '100%',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
+          justifyContent: 'center',
           flexDirection: 'row',
+          [theme.breakpoints.down('sm')]: {
+            justifyContent: 'space-between',
+          },
         }}
         mt={5}
       >
@@ -63,7 +66,8 @@ export const EmployeeList = () => {
             backgroundColor: (theme) => theme.palette.grey.A100,
             color: (theme) => theme.palette.text.secondary + ' !important',
             boxShadow: (theme) => theme.shadows[16],
-
+            width: '100%',
+            marginRight: '1rem',
             '&:hover': {
               backgroundColor: (theme) =>
                 theme.palette.grey.A100 + ' !important',
