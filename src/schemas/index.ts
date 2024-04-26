@@ -131,3 +131,35 @@ export const businessDetailsSchema = yup.object({
     .optional(),
   id: yup.string().required('ID is required'),
 });
+
+export const branchUploadSchema = yup.object().shape({
+  id: yup.string().trim().notRequired(), // Allow optional ID
+  name: yup.string().trim().required('Branch name is required'),
+  address: yup.string().trim().required('Branch address is required'),
+  city: yup.string().trim().required('Branch city is required'),
+  state: yup.string().trim().required('Branch state is required'),
+  zipcode: yup.string().trim().required('Branch zip code is required'),
+  gender: yup.string().trim().optional(),
+  description: yup.string().trim().required(),
+  vatType: yup.string().trim().required(),
+  email: yup
+    .string()
+    .trim()
+    .email('Invalid email format')
+    .required('Branch email is required'),
+  phone: yup.object().shape({
+    number: yup.string().trim().required('Phone number is required'),
+    prefix: yup
+      .string()
+      .trim()
+      .matches(/^\+971$/, 'Phone prefix must be +971'),
+  }),
+  serviceTax: yup.number().min(0).required('Service tax is required'),
+  productTax: yup.number().min(0).required('Product tax is required'),
+  profile: yup.string().trim().optional(),
+  images: yup.array(yup.string().trim()).optional(),
+  emailCode: yup.string().trim().required(),
+  mobileCode: yup.string().trim().required(),
+  location: yup.object().optional(),
+  tags: yup.array(yup.string().trim()).min(1, 'At least one tag is required'),
+});

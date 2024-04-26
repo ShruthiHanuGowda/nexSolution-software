@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import { TPhone } from 'types/common';
 
 export function parsePhoneNumber(phoneNumberString: string) {
   // Remove the '+' sign if it exists
@@ -49,3 +50,6 @@ export const parseDate = (date) => {
     end: formattedEndDate,
   };
 };
+
+export const joinPhonePrefixAndNumber = (phone?: TPhone) =>
+  phone ? phone.prefix + phone.number : '';

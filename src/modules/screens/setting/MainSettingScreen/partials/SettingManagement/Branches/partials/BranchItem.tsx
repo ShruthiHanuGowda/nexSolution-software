@@ -2,6 +2,7 @@ import { Fragment, FunctionComponent } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '@mui/material';
 import { useToggleBranchActivation } from 'apis/Business/branch';
+import { joinPhonePrefixAndNumber } from 'helpers/phone';
 import { TBranch } from 'types/business';
 
 import {
@@ -64,7 +65,7 @@ const BranchItem: FunctionComponent<Props> = ({ branch }) => {
                 onClick={handleToggleActivation}
               />
             }
-            label='Beautiful Minds Salon'
+            label={branch.name}
           />
           {branch.isActive && (
             <Link
@@ -96,9 +97,18 @@ const BranchItem: FunctionComponent<Props> = ({ branch }) => {
           <Fragment>
             <BranchDataRow title='Address' value={branch.address} />
             <BranchDataRow title='Email' value={branch.email} />
-            <BranchDataRow title='Phone Number' value={branch.phone} />
-            <BranchDataRow title='Service tax rate' value={branch.serviceTax} />
-            <BranchDataRow title='Product tax rate' value={branch.productTax} />
+            <BranchDataRow
+              title='Phone Number'
+              value={joinPhonePrefixAndNumber(branch.phone)}
+            />
+            <BranchDataRow
+              title='Service tax rate'
+              value={branch.serviceTax || 0}
+            />
+            <BranchDataRow
+              title='Product tax rate'
+              value={branch.productTax || 0}
+            />
           </Fragment>
         )}
       </Grid>
