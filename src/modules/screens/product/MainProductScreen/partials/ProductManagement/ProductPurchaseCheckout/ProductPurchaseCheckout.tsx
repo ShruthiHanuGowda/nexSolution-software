@@ -362,7 +362,8 @@ export const ProductPurchaseCheckout = () => {
             }
           }}
         >
-          {location.pathname.includes('purchase-received')
+          {location.pathname.includes('purchase-received') ||
+          location.pathname.includes('purchase-checkout')
             ? 'Received PO'
             : 'Send PO'}
         </Button>
