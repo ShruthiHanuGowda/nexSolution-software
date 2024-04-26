@@ -10,10 +10,10 @@ import {
   TextField,
 } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
-import { useCreateAppointment } from 'apis/Appointment/AppointmentApi';
 import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
-import { useGetEmployees } from 'apis/Employee/EmployeeApis';
-import { useAtom } from 'jotai';
+import { useCreateWaitlist, useGetWaitlists } from 'apis/Waitlist/waitlistApi';
+import dayjs from 'dayjs';
+import { atom, useAtom } from 'jotai';
 
 import {
   Autocomplete,
@@ -25,12 +25,15 @@ import {
   InputText,
 } from '@flyksoft/design/components';
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
-import { MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
+import {
+  AddSquare,
+  ArrowRight,
+  MessageSvg,
+  TrashSvg,
+} from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { TimeSvg } from '@flyksoft/icons/svg/common/TimeSvg';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
-
-import { appointmentAtom } from '../MainAppointmentScreen';
 
 import AddServiceMenu from './WaitListDrawer/AddServiceMenu';
 
@@ -38,18 +41,42 @@ type WaitListDrawerProps = {
   onClose: () => void;
   timeInfo: any;
 };
+export const waitlistFilterAtom = atom({
+  customer: '',
+  note: '',
+  soonAsPossible: false,
+  services: [
+    {
+      service: '',
+      employee: '',
+      duration: 0,
+      price: 0,
+    },
+  ],
+  requestDates: [
+    {
+      date: '',
+      times: [],
+    },
+  ],
+});
 export const WaitListDrawer = (props: WaitListDrawerProps) => {
-  const createAppointment = useCreateAppointment();
+  const [showFilters, setShowFilters] = useState(false);
   const [service, setService] = useState();
   const [customer, setCustomer] = useState();
   const [note, setNote] = useState('');
-  const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
+  // const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
+  const [waitlistFilter, setWaitlistFilter] = useAtom(waitlistFilterAtom);
 
-  console.log('customer', customer, appointmentInfo);
+  const [requestedDate, setRequestedDate] = useState();
+  const [times, setTimes] = useState();
+  console.log('waitlistFilter', waitlistFilter);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
 
   const { data: customers } = useGetFilteredCustomer(BRANCH_ID);
-  const { data: employees } = useGetEmployees();
+  const { data: waitlists } = useGetWaitlists();
+
+  const createWaitlist = useCreateWaitlist();
 
   const customersList =
     customers?.results?.map((customer) => ({
@@ -60,21 +87,7 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
     })) || [];
 
   const handleBook = () => {
-    createAppointment.mutate({
-      customer: customer,
-      note: note,
-      date: props?.timeInfo?.startStr,
-      services: [
-        {
-          service: service,
-          employee: '65cca4ffeb2348638dd596d0',
-          // resource: 'string',
-          duration: 30,
-          price: 0,
-          startAt: '12:00:00',
-        },
-      ],
-    });
+    createWaitlist.mutate(waitlistFilter);
   };
   return (
     <Box
@@ -98,87 +111,162 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
       <Box sx={{ flex: 1 }}>
         <H5 sx={{ p: 3 }}>Wait list</H5>
         <Divider />
-
-        <Box sx={{ pt: 1 }}>
-          {!appointmentInfo?.customer?.label ? (
-            <Autocomplete
-              disablePortal
-              value={customersList.find((item) => item.id === customer)?.label}
-              id='combo-box-demo'
-              options={customersList}
+        {!showFilters && (
+          <Box
+            display='flex'
+            sx={{ mt: 1, pl: 3, pt: 1 }}
+            flexDirection='row'
+            onClick={() => setShowFilters(true)}
+          >
+            <AddSquare style={{ cursor: 'pointer', width: '14px' }} />{' '}
+            <Body2
+              alignItems='center'
+              justifyContent='center'
+              display='flex'
               sx={{
-                mt: 2,
-                px: { lg: 3, xs: 4 },
-                alignContent: 'center',
-                '& .MuiInputBase-input': {
-                  fontWeight: '600 !important',
-                },
-                '& .MuiTypography-root': {
-                  fontSize: '14px',
-                  fontWeight: 600,
-                },
+                ml: 1,
+                color: (theme: any) => theme.palette.primary.main,
+                cursor: 'pointer',
               }}
-              onChange={(event, newValue) => {
-                if (newValue) {
-                  setCustomer(newValue.id);
-                  setAppointmentInfo({
-                    ...appointmentInfo,
-                    customer: newValue,
-                  });
-                }
-              }}
-              renderInput={(params) => (
-                <InputText
-                  {...params}
-                  onChange={(e) => {
-                    setCustomerFilter({
-                      ...customerFilter,
-                      query: e.target.value,
-                    });
-                  }}
-                  placeholder='Search customer...'
-                  sx={{
-                    '& .MuiAutocomplete-endAdornment': {
-                      display: 'none',
-                    },
-                  }}
-                />
-              )}
-            />
-          ) : (
-            <>
-              <Box
-                sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}
-              >
+            >
+              Add Service
+            </Body2>
+          </Box>
+        )}
+        {!showFilters && (
+          <Box sx={{ p: 3 }}>
+            {waitlists?.results?.map((waitlist) => {
+              const date = new Date(waitlist?.createdAt);
+              const formattedDate = date.toLocaleDateString('en-US', {
+                weekday: 'long',
+                month: 'short',
+                day: 'numeric',
+              });
+              return (
                 <Box
                   sx={{
                     display: 'flex',
+                    border: '1px #C0C0C0 solid',
+                    borderRadius: '10px',
+                    justifyContent: 'space-between',
                     alignItems: 'center',
-                    width: '100%',
+                    p: 3,
                   }}
                 >
-                  <Avatar
-                    sx={{
-                      width: 66,
-                      height: 66,
-                      mr: 2,
-                    }}
-                    alt='customer'
-                  />
+                  <Box>
+                    <Body2 sx={{ fontSize: '14px', fontWeight: 600, mb: 1 }}>
+                      {waitlist?.employees[0]?.name}
+                    </Body2>
+                    <Body2 sx={{ fontSize: '13px', fontWeight: 500, mb: 1 }}>
+                      {formattedDate}
+                    </Body2>
+                    <Body2 sx={{ fontSize: '13px', fontWeight: 500 }}>
+                      1 service with {waitlist?.employees[0]?.name}
+                    </Body2>
+                  </Box>
+                  <ArrowRight />
+                </Box>
+              );
+            })}
+          </Box>
+        )}
+        {showFilters && (
+          <>
+            <Box sx={{ pt: 1 }}>
+              {!customer?.label ? (
+                <Autocomplete
+                  disablePortal
+                  value={
+                    customersList.find((item) => item.id === customer)?.label
+                  }
+                  id='combo-box-demo'
+                  options={customersList}
+                  sx={{
+                    mt: 2,
+                    px: { lg: 3, xs: 4 },
+                    alignContent: 'center',
+                    '& .MuiInputBase-input': {
+                      fontWeight: '600 !important',
+                    },
+                    '& .MuiTypography-root': {
+                      fontSize: '14px',
+                      fontWeight: 600,
+                    },
+                  }}
+                  onChange={(event, newValue) => {
+                    if (newValue) {
+                      setCustomer(newValue);
+                      // setAppointmentInfo({
+                      //   ...appointmentInfo,
+                      //   customer: newValue,
+                      // });
+                      setWaitlistFilter({
+                        ...waitlistFilter,
+                        customer: newValue.id,
+                      });
+                    }
+                  }}
+                  renderInput={(params) => (
+                    <InputText
+                      {...params}
+                      onChange={(e) => {
+                        setCustomerFilter({
+                          ...customerFilter,
+                          query: e.target.value,
+                        });
+                      }}
+                      placeholder='Search customer...'
+                      sx={{
+                        '& .MuiAutocomplete-endAdornment': {
+                          display: 'none',
+                        },
+                      }}
+                    />
+                  )}
+                />
+              ) : (
+                <>
                   <Box
                     sx={{
                       display: 'flex',
-                      justifyContent: 'space-between',
-                      width: '100%',
+                      flexDirection: 'column',
+                      gap: 3,
+                      p: 3,
                     }}
                   >
                     <Box
-                      sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        width: '100%',
+                      }}
                     >
-                      <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
-                        {appointmentInfo?.customer?.label}
-                      </Body2>
-                      {/* <Body2
+                      <Avatar
+                        sx={{
+                          width: 66,
+                          height: 66,
+                          mr: 2,
+                        }}
+                        alt='customer'
+                      />
+                      <Box
+                        sx={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          width: '100%',
+                        }}
+                      >
+                        <Box
+                          sx={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 1,
+                          }}
+                        >
+                          <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
+                            {customer?.label}
+                          </Body2>
+                          {/* <Body2
                         sx={{
                           fontSize: '12px',
                           fontWeight: '500',
@@ -187,162 +275,200 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
                       >
                         New Customer
                       </Body2> */}
+                        </Box>
+                        <TrashSvg
+                          fill='#808080'
+                          onClick={
+                            () => {
+                              setCustomer(null);
+                              setWaitlistFilter({
+                                ...waitlistFilter,
+                                customer: '',
+                              });
+                            }
+                            // setAppointmentInfo({
+                            //   ...appointmentInfo,
+                            //   customer: {
+                            //     label: '',
+                            //     id: '',
+                            //   },
+                            // })
+                          }
+                        />
+                      </Box>
                     </Box>
-                    <TrashSvg
-                      fill='#808080'
-                      onClick={() =>
-                        setAppointmentInfo({
-                          ...appointmentInfo,
-                          customer: {
-                            label: '',
-                            id: '',
-                          },
-                        })
-                      }
-                    />
+                    <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                      <MessageSvg />
+                      <Body2
+                        sx={{
+                          fontSize: '14px',
+                          fontWeight: '500',
+                        }}
+                      >
+                        {customer?.email}
+                      </Body2>
+                    </Box>
+                    <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                      <CallSvg />
+                      <Body2
+                        sx={{
+                          fontSize: '14px',
+                          fontWeight: '500',
+                        }}
+                      >
+                        {customer?.phone}
+                      </Body2>
+                    </Box>
                   </Box>
-                </Box>
-                <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                  <MessageSvg />
-                  <Body2
-                    sx={{
-                      fontSize: '14px',
-                      fontWeight: '500',
-                    }}
-                  >
-                    {appointmentInfo?.customer?.email}
-                  </Body2>
-                </Box>
-                <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                  <CallSvg />
-                  <Body2
-                    sx={{
-                      fontSize: '14px',
-                      fontWeight: '500',
-                    }}
-                  >
-                    {appointmentInfo?.customer?.phone}
-                  </Body2>
-                </Box>
-              </Box>
-              <Divider />
-            </>
-          )}
-        </Box>
+                  <Divider />
+                </>
+              )}
+            </Box>
 
-        <AddServiceMenu service={service} setService={setService} />
-        <Divider sx={{ pt: 3 }} />
+            <AddServiceMenu service={service} setService={setService} />
+            <Divider sx={{ pt: 3 }} />
 
-        <Box
-          sx={{
-            p: 3,
-          }}
-        >
-          <Body2
-            sx={{
-              fontSize: '14px',
-              fontWeight: '500',
-              color: '#808080',
-              pb: 2,
-            }}
-          >
-            Request date
-          </Body2>
-          <StyledDatePicker
-            // value={futureAppointmentDate?.end}
-            // onChange={(date) => {
-            //   setFutureAppointmentDate({
-            //     ...futureAppointmentDate,
-            //     end: date,
-            //   });
-            // }}
-            renderInput={(params) => <TextField {...params} />}
-          />
-          <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            <TimeSvg sx={{ mr: 3 }} />
-            <FormControl
-              variant='standard'
+            <Box
               sx={{
-                m: 1,
-                minWidth: 120,
-                mb: 3,
-                '& .MuiInputBase-root': {
-                  border: 'unset',
-                },
-                '& .MuiInputBase-root:hover': {
-                  border: 'unset',
-                },
-                '& .MuiSelect-root:hover': {
-                  border: 'unset',
-                },
-                '& .MuiInput-input:focus': {
-                  backgroundColor: 'unset',
-                },
+                p: 3,
               }}
             >
-              <Select
-                labelId='demo-simple-select-standard-label'
-                id='demo-simple-select-standard'
-                // value={age}
-                // onChange={handleChange}
-                label='Age'
+              <Body2
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: '500',
+                  color: '#808080',
+                  pb: 2,
+                }}
               >
-                <MenuItem value=''>{/* <em>None</em> */}</MenuItem>
-                <MenuItem value={10}>morning</MenuItem>
-                <MenuItem value={20}>afternoon</MenuItem>
-                <MenuItem value={30}>evening</MenuItem>
-              </Select>
-            </FormControl>
-          </Box>
-          <FormControlLabel
-            sx={{
-              alignContent: 'center',
-              '&.MuiFormControlLabel-root': {
-                color: '#5546A0',
-              },
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 600,
-              },
-            }}
-            control={
-              <Switch
-                size='medium'
-                // checked={activeLastAppointment}
-                // onChange={() => setActiveLastAppointment(!activeLastAppointment)}
+                Request date
+              </Body2>
+              <StyledDatePicker
+                value={requestedDate}
+                onChange={(date) => {
+                  setRequestedDate(date);
+                  setWaitlistFilter((prevFilter) => ({
+                    ...prevFilter,
+                    requestDates: [
+                      {
+                        date: dayjs(date).format('YYYY-MM-DD'),
+                        times: prevFilter.requestDates[0]?.times || [],
+                      },
+                    ],
+                  }));
+                }}
+                renderInput={(params) => <TextField {...params} />}
               />
-            }
-            label='as soon as possible'
-          />
+              <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                <TimeSvg sx={{ mr: 3 }} />
+                <FormControl
+                  variant='standard'
+                  sx={{
+                    m: 1,
+                    minWidth: 120,
+                    mb: 3,
+                    '& .MuiInputBase-root': {
+                      border: 'unset',
+                    },
+                    '& .MuiInputBase-root:hover': {
+                      border: 'unset',
+                    },
+                    '& .MuiSelect-root:hover': {
+                      border: 'unset',
+                    },
+                    '& .MuiInput-input:focus': {
+                      backgroundColor: 'unset',
+                    },
+                  }}
+                >
+                  <Select
+                    labelId='demo-simple-select-standard-label'
+                    id='demo-simple-select-standard'
+                    value={times}
+                    onChange={(e) => {
+                      setTimes(e.target.value);
+                      setWaitlistFilter((prevFilter) => ({
+                        ...prevFilter,
+                        requestDates: [
+                          {
+                            date: prevFilter.requestDates[0]?.date || '',
+                            times: [e.target.value],
+                          },
+                        ],
+                      }));
+                    }}
+                  >
+                    <MenuItem value=''>{/* <em>None</em> */}</MenuItem>
+                    <MenuItem value='morning'>morning</MenuItem>
+                    <MenuItem value='afternoon'>afternoon</MenuItem>
+                    <MenuItem value='evening'>evening</MenuItem>
+                  </Select>
+                </FormControl>
+              </Box>
+              <FormControlLabel
+                sx={{
+                  alignContent: 'center',
+                  '&.MuiFormControlLabel-root': {
+                    color: '#5546A0',
+                  },
+                  '& .MuiTypography-root': {
+                    fontSize: '14px',
+                    fontWeight: 600,
+                  },
+                }}
+                control={
+                  <Switch
+                    size='medium'
+                    checked={waitlistFilter.soonAsPossible}
+                    onChange={() =>
+                      setWaitlistFilter((prevFilter) => ({
+                        ...prevFilter,
+                        soonAsPossible: !prevFilter.soonAsPossible,
+                      }))
+                    }
+                  />
+                }
+                label='as soon as possible'
+              />
+            </Box>
+            <Divider />
+
+            <InputText
+              sx={{
+                pt: 2,
+                mt: 2,
+                px: { lg: 3, xs: 4 },
+              }}
+              size='small'
+              variant='outlined'
+              value={note}
+              placeholder='Add an appointment note'
+              onChange={(e) => {
+                setNote(e.target.value);
+                setWaitlistFilter((prevFilter) => ({
+                  ...prevFilter,
+                  note: e.target.value,
+                }));
+              }}
+            />
+          </>
+        )}
+      </Box>
+
+      {showFilters && (
+        <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>
+          <Button onClick={() => props.onClose()} variant='outlined'>
+            Cancel
+          </Button>
+          <Button
+            sx={{ borderRadius: '10px !important', px: 4 }}
+            variant='contained'
+            onClick={handleBook}
+          >
+            Book
+          </Button>
         </Box>
-        <Divider />
-
-        <InputText
-          sx={{
-            pt: 2,
-            mt: 2,
-            px: { lg: 3, xs: 4 },
-          }}
-          size='small'
-          variant='outlined'
-          value={note}
-          placeholder='Add an appointment note'
-          onChange={(e) => setNote(e.target.value)}
-        />
-      </Box>
-
-      <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>
-        <Button onClick={() => props.onClose()} variant='outlined'>
-          Cancel
-        </Button>
-        <Button
-          sx={{ borderRadius: '10px !important', px: 4 }}
-          variant='contained'
-          onClick={handleBook}
-        >
-          Book
-        </Button>
-      </Box>
+      )}
     </Box>
   );
 };

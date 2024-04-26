@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { SelectChangeEvent } from '@mui/material/Select';
+import { useEffect, useState } from 'react';
 import {
   useGetEmployeesSearch,
   useGetSearchServiceQuery,
@@ -17,6 +16,7 @@ import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare, TrashSvg } from '@flyksoft/icons/svg';
 
 import { appointmentAtom } from '../../MainAppointmentScreen';
+import { waitlistFilterAtom } from '../WaitListDrawer';
 
 const AddServiceMenu = ({ service, setService }) => {
   const [serviceQuery, setServiceQuery] = useState(' ');
@@ -25,14 +25,10 @@ const AddServiceMenu = ({ service, setService }) => {
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const [employeeQuery, setEmployeeQuery] = useState(' ');
   const [selectedEmployee, setSelectedEmployee] = useState('');
-  const [time, setTime] = useState();
-  const [age, setAge] = useState('');
 
-  const handleChange = (event: SelectChangeEvent) => {
-    setAge(event.target.value);
-  };
+  const [waitlistFilter, setWaitlistFilter] = useAtom(waitlistFilterAtom);
 
-  console.log('services', services);
+  console.log('services', services, waitlistFilter);
 
   const { data: searchService } = useGetSearchServiceQuery(
     serviceQuery,
@@ -41,7 +37,7 @@ const AddServiceMenu = ({ service, setService }) => {
   const serviceList =
     searchService?.results
       ?.flatMap((item) => item.services)
-      .map((service) => ({ label: service.name, id: service.id })) || [];
+      .map((service) => ({ label: service.name, service: service.id })) || [];
 
   const addService = (service) => {
     setServices([...services, service]);
@@ -74,6 +70,16 @@ const AddServiceMenu = ({ service, setService }) => {
       label: employee.name,
       id: employee.id,
     })) || [];
+
+  useEffect(() => {
+    if (services.length > 0) {
+      setWaitlistFilter({
+        ...waitlistFilter,
+        services: services,
+      });
+    }
+  }, [services]);
+
   return (
     <Box>
       {services.map((service, index) => (
@@ -139,6 +145,10 @@ const AddServiceMenu = ({ service, setService }) => {
                 onChange={(event, newValue) => {
                   if (newValue) {
                     setSelectedEmployee(newValue);
+                    const selectedService = services.find(
+                      (item) => item.id === service.id
+                    );
+                    selectedService.employee = newValue.id;
                   }
                 }}
                 renderInput={(params) => (
@@ -163,7 +173,14 @@ const AddServiceMenu = ({ service, setService }) => {
                   type='number'
                   inputProps={{ min: 0 }}
                   value={serviceQuery}
-                  onChange={(e) => setServiceQuery(e.target.value)}
+                  onChange={(e) => {
+                    setServiceQuery(e.target.value);
+                    const selectedService = services.find(
+                      (item) => item.id === service.service
+                    );
+                    selectedService.duration = e.target.value;
+                    selectedService.price = 0;
+                  }}
                   placeholder='Duration'
                   sx={{
                     '& .MuiInputBase-root': {
