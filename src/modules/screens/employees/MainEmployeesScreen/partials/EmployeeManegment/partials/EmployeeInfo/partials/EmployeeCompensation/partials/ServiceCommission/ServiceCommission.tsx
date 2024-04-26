@@ -1,18 +1,23 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import RadioGroup from '@mui/material/RadioGroup';
+
 import {
   Body2,
   Box,
   FormControlLabel,
+  InputText,
   Radio,
   Switch,
 } from '@flyksoft/design/components';
-import RadioGroup from '@mui/material/RadioGroup';
+
 import { CommissionTable } from './partials/CommissionTable/CommissionTable';
 
 export const ServiceCommission = (props: any) => {
   const [dispatchCompleted, setDispatchCompleted] = useState(false);
   const [commisionKind, setCommisionKind] = useState('');
   const [typeKind, setTypeKind] = useState('');
+  const [basicServiceDefaultPercentage, setBasicServiceDefaultPercentage] =
+    useState<number>(0);
   useEffect(() => {
     if (dispatchCompleted) {
       props.submit();
@@ -22,7 +27,9 @@ export const ServiceCommission = (props: any) => {
     };
   }, [dispatchCompleted]);
 
-  function handleCommisiontTypeChange(event: React.ChangeEvent<HTMLInputElement>) {
+  function handleCommisiontTypeChange(
+    event: React.ChangeEvent<HTMLInputElement>
+  ) {
     setCommisionKind((event.target as HTMLInputElement).value);
   }
 
@@ -83,8 +90,7 @@ export const ServiceCommission = (props: any) => {
               marginLeft: -0.5,
             },
             marginTop: '2rem',
-            marginLeft: '3.5rem'
-
+            paddingLeft: '3.5rem',
           }}
         >
           <FormControlLabel
@@ -92,23 +98,70 @@ export const ServiceCommission = (props: any) => {
             control={<Radio />}
             label='Basic service commission'
           />
-          <Body2 ml={5.5} mt={1} mb={4} sx={{ color: (theme) => theme.palette.text.secondary }}>
+          <Body2
+            ml={5.5}
+            mt={1}
+            mb={4}
+            sx={{ color: (theme) => theme.palette.text.secondary }}
+          >
             A flat percentage of total sales
           </Body2>
-
+          {commisionKind === "Basic" ? (
+            <Box
+              ml={5.5}
+              mb={4}
+              sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}
+            >
+              <Body2>Default Percentage</Body2>
+              <InputText
+                sx={{
+                  width: '100px',
+                  borderBottom: '1px solid black',
+                  ackgroundColor: '#F0F0F0',
+                  '& input': {
+                    padding: '0px !important',
+                  },
+                  padding: '0',
+                  '& .MuiInputBase-root': {
+                    border: 'none',
+                    padding: '0',
+                  },
+                  '& .MuiInputBase-root:focus-within': { border: 'none' },
+                  '& .MuiInputBase-root:hover': { border: 'none' },
+                }}
+                type='number'
+                value={basicServiceDefaultPercentage}
+                onChange={(e) =>
+                  setBasicServiceDefaultPercentage(e.target.value)
+                }
+              />
+            </Box>
+          ) : null}
           <FormControlLabel
             value='Sliding'
             control={<Radio />}
             label='Sliding scale service commission'
           />
-          <Body2 ml={5.5} mt={1} mb={4} sx={{ color: (theme) => theme.palette.text.secondary }}>
+          <Body2
+            ml={5.5}
+            mt={1}
+            mb={4}
+            sx={{ color: (theme) => theme.palette.text.secondary }}
+          >
             Percentage depends on amount sold
           </Body2>
         </RadioGroup>
-        {commisionKind === 'Sliding' && <Box sx={{ marginLeft: '4rem' }}>
-          <CommissionTable />
-        </Box>}
-        {commisionKind === 'Sliding' &&
+        {commisionKind === 'Sliding' && (
+          <Box sx={{ marginLeft: '4rem' }}>
+            <CommissionTable />
+          </Box>
+        )}
+        {commisionKind === 'Sliding' && (
           <Box ml={8} mt={4}>
             <Body2 fontSize={14} fontWeight={500} sx={{ color: '#808080' }}>
               Type
@@ -134,7 +187,12 @@ export const ServiceCommission = (props: any) => {
                 control={<Radio />}
                 label='Zero-based'
               />
-              <Body2 ml={5.5} mt={1} mb={4} sx={{ color: (theme) => theme.palette.text.secondary }}>
+              <Body2
+                ml={5.5}
+                mt={1}
+                mb={4}
+                sx={{ color: (theme) => theme.palette.text.secondary }}
+              >
                 Rate of highest tier reached applies to total sales
               </Body2>
 
@@ -143,12 +201,18 @@ export const ServiceCommission = (props: any) => {
                 control={<Radio />}
                 label='Progressive'
               />
-              <Body2 ml={5.5} mt={1} mb={4} sx={{ color: (theme) => theme.palette.text.secondary }}>
+              <Body2
+                ml={5.5}
+                mt={1}
+                mb={4}
+                sx={{ color: (theme) => theme.palette.text.secondary }}
+              >
                 Percentages only apply to their respective tier
               </Body2>
             </RadioGroup>
-          </Box>}
+          </Box>
+        )}
       </Box>
-    </Box >
+    </Box>
   );
 };

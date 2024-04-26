@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import { useTheme } from '@mui/system';
 import { useCreateEmployeeMutation } from 'apis/Employee/EmployeeApi';
 import { useSetAtom } from 'jotai';
@@ -19,8 +20,10 @@ import {
   Switch,
 } from '@flyksoft/design';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { ROUTES } from '@flyksoft/routes/router';
 export const AddEmployee = () => {
   const theme = useTheme();
+  const navigate = useNavigate();
   const [createEmployee] = useCreateEmployeeMutation();
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -379,7 +382,12 @@ export const AddEmployee = () => {
         <Box
           sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2, pt: 2.5 }}
         >
-          <Button variant='outlined'>Cancel</Button>
+          <Button
+            variant='outlined'
+            onClick={() => navigate(ROUTES.EMPLOYEES.main.href)}
+          >
+            Cancel
+          </Button>
           <Button
             sx={{ borderRadius: '10px !important', px: 3 }}
             variant='contained'
