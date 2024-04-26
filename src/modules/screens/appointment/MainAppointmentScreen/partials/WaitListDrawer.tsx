@@ -145,7 +145,7 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
                 cursor: 'pointer',
               }}
             >
-              Add Service
+              Add Filter
             </Body2>
           </Box>
         )}
