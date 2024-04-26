@@ -153,6 +153,24 @@ export const EmployeeInfo = () => {
                 <CustomTabPanel value={value} index={0}>
                   <EmployeeMobileDetails employeeDetails={employeeDetails} />
                 </CustomTabPanel>
+                <CustomTabPanel value={value} index={1}>
+                  <EmployeeLocation />
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={2}>
+                  <EmployeeNotification />
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={3}>
+                  <EmployeePermissions />
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={4}>
+                  <EmployeeServices />
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={5}>
+                  <EmployeeWorkHours />
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={6}>
+                  <EmployeeCompensation />
+                </CustomTabPanel>
               </Hidden>
             </Grid>
           </Grid>
