@@ -1,16 +1,25 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router';
 import { useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/system';
+import { useEmployeeLocationStatus } from 'apis/Employee/EmployeeApis';
 
 import { Box, FormControlLabel, Switch } from '@flyksoft/design';
-
 interface ISelectionBoxProps {
   label: string;
+  id: string;
+  isActive: boolean;
 }
 
 export const SelectionBox: React.FC<ISelectionBoxProps> = (props) => {
   const matches = useMediaQuery('(max-width:450px)');
   const theme = useTheme();
+  const [active, setActive] = useState(false);
+  const { id } = useParams();
+  const changeLocationStatusMutation = useEmployeeLocationStatus(id);
+  useEffect(() => {
+    setActive(props.isActive);
+  }, []);
   return (
     <Box
       sx={{
@@ -44,6 +53,14 @@ export const SelectionBox: React.FC<ISelectionBoxProps> = (props) => {
         control={
           <Switch
             defaultChecked={true}
+            checked={active}
+            onChange={() => {
+              setActive(!active);
+              changeLocationStatusMutation.mutate({
+                branchId: props.id,
+                isActive: !active,
+              });
+            }}
             sx={{ mr: { lg: 3, xs: 0 }, ml: { xs: 2 } }}
             size='medium'
           />

@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
 
@@ -131,4 +131,49 @@ export const useGetEmployeeLocation = (employeeId: string | undefined) => {
   );
 };
 
+const updateEmployeeLocationStatus = async (
+  employeeId: string,
+  branchId: string,
+  isActive: boolean,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/employee/${employeeId}/location`, {
+    method: 'PATCH',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      isActive: isActive,
+      branch: branchId,
+    }),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
 
+export const useEmployeeLocationStatus = (employeeId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    ({ branchId, isActive }) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateEmployeeLocationStatus(
+        employeeId,
+        branchId,
+        isActive,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('employeeLocations');
+      },
+    }
+  );
+};
