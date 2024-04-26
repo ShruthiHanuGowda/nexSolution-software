@@ -67,7 +67,6 @@ export const EmployeeInfo = () => {
     isLoading,
   } = useGetEmployeeDetailsQuery({ id });
 
-  // const { data: employeeDetails, error, isLoading } = useGetEmployeeDetails(id);
   const [value, setValue] = React.useState(0);
   const [infoBox] = useQueryParam('info-box', NumberParam);
   const infoBoxes = [
@@ -152,7 +151,7 @@ export const EmployeeInfo = () => {
                   <Tab label='Compensation' {...a11yProps(6)} />
                 </Tabs>
                 <CustomTabPanel value={value} index={0}>
-                  <EmployeeMobileDetails />
+                  <EmployeeMobileDetails employeeDetails={employeeDetails} />
                 </CustomTabPanel>
               </Hidden>
             </Grid>
