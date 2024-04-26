@@ -13,7 +13,7 @@ import { DatePicker } from '@mui/x-date-pickers';
 import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
 import { useCreateWaitlist, useGetWaitlists } from 'apis/Waitlist/waitlistApi';
 import dayjs from 'dayjs';
-import { atom, useAtom } from 'jotai';
+import { atom, useAtom, useSetAtom } from 'jotai';
 
 import {
   Autocomplete,
@@ -33,6 +33,7 @@ import {
 } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { TimeSvg } from '@flyksoft/icons/svg/common/TimeSvg';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 
 import AddServiceMenu from './WaitListDrawer/AddServiceMenu';
@@ -62,11 +63,10 @@ export const waitlistFilterAtom = atom({
 });
 export const WaitListDrawer = (props: WaitListDrawerProps) => {
   const [showFilters, setShowFilters] = useState(false);
-  const [service, setService] = useState();
   const [customer, setCustomer] = useState();
   const [note, setNote] = useState('');
-  // const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [waitlistFilter, setWaitlistFilter] = useAtom(waitlistFilterAtom);
+  const setAlert = useSetAtom(alertAtom);
 
   const [requestedDate, setRequestedDate] = useState();
   const [times, setTimes] = useState();
@@ -87,7 +87,23 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
     })) || [];
 
   const handleBook = () => {
-    createWaitlist.mutate(waitlistFilter);
+    createWaitlist.mutate(waitlistFilter, {
+      onSuccess: () => {
+        setShowFilters(false);
+        setAlert({
+          open: true,
+          message: 'Waitlist successfully added',
+          severity: 'success',
+        });
+      },
+      onError: () => {
+        setAlert({
+          open: true,
+          message: error.message,
+          severity: 'error',
+        });
+      },
+    });
   };
   return (
     <Box
@@ -134,7 +150,7 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
           </Box>
         )}
         {!showFilters && (
-          <Box sx={{ p: 3 }}>
+          <Box sx={{ p: 3, gap: 1, display: 'flex', flexDirection: 'column' }}>
             {waitlists?.results?.map((waitlist) => {
               const date = new Date(waitlist?.createdAt);
               const formattedDate = date.toLocaleDateString('en-US', {
@@ -325,7 +341,7 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
               )}
             </Box>
 
-            <AddServiceMenu service={service} setService={setService} />
+            <AddServiceMenu />
             <Divider sx={{ pt: 3 }} />
 
             <Box

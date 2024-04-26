@@ -18,7 +18,7 @@ import { AddSquare, TrashSvg } from '@flyksoft/icons/svg';
 import { appointmentAtom } from '../../MainAppointmentScreen';
 import { waitlistFilterAtom } from '../WaitListDrawer';
 
-const AddServiceMenu = ({ service, setService }) => {
+const AddServiceMenu = () => {
   const [serviceQuery, setServiceQuery] = useState(' ');
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [services, setServices] = useState([]);
@@ -176,7 +176,7 @@ const AddServiceMenu = ({ service, setService }) => {
                   onChange={(e) => {
                     setServiceQuery(e.target.value);
                     const selectedService = services.find(
-                      (item) => item.id === service.service
+                      (item) => item.id === service.id
                     );
                     selectedService.duration = e.target.value;
                     selectedService.price = 0;
@@ -214,7 +214,7 @@ const AddServiceMenu = ({ service, setService }) => {
       {showAutocomplete ? (
         <Autocomplete
           disablePortal
-          value={serviceList.find((item) => item.id === service)?.label}
+          // value={serviceList.find((item) => item.id === service)?.label}
           id='combo-box-demo'
           options={serviceList}
           sx={{
