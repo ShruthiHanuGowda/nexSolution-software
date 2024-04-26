@@ -92,7 +92,6 @@ export const TimeLineEntryForm = () => {
     validationSchema: timeLineSchema,
     onSubmit,
   });
-  console.log('errrrrrrrr', errors);
 
   const employeesList =
     searchEmployee?.results?.map((employee) => ({

@@ -1,5 +1,15 @@
 import { useState } from 'react';
-import { Avatar } from '@mui/material';
+import {
+  Avatar,
+  FormControl,
+  FormControlLabel,
+  MenuItem,
+  Select,
+  styled,
+  Switch,
+  TextField,
+} from '@mui/material';
+import { DatePicker } from '@mui/x-date-pickers';
 import { useCreateAppointment } from 'apis/Appointment/AppointmentApi';
 import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
 import { useGetEmployees } from 'apis/Employee/EmployeeApis';
@@ -17,11 +27,12 @@ import {
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
+import { TimeSvg } from '@flyksoft/icons/svg/common/TimeSvg';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 
 import { appointmentAtom } from '../MainAppointmentScreen';
 
-import AppointmentServices from './AppointmentServices';
+import AddServiceMenu from './WaitListDrawer/AddServiceMenu';
 
 type WaitListDrawerProps = {
   onClose: () => void;
@@ -167,7 +178,7 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
                       <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
                         {appointmentInfo?.customer?.label}
                       </Body2>
-                      <Body2
+                      {/* <Body2
                         sx={{
                           fontSize: '12px',
                           fontWeight: '500',
@@ -175,7 +186,7 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
                         }}
                       >
                         New Customer
-                      </Body2>
+                      </Body2> */}
                     </Box>
                     <TrashSvg
                       fill='#808080'
@@ -219,7 +230,92 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
           )}
         </Box>
 
-        <AppointmentServices service={service} setService={setService} />
+        <AddServiceMenu service={service} setService={setService} />
+        <Divider sx={{ pt: 3 }} />
+
+        <Box
+          sx={{
+            p: 3,
+          }}
+        >
+          <Body2
+            sx={{
+              fontSize: '14px',
+              fontWeight: '500',
+              color: '#808080',
+              pb: 2,
+            }}
+          >
+            Request date
+          </Body2>
+          <StyledDatePicker
+            // value={futureAppointmentDate?.end}
+            // onChange={(date) => {
+            //   setFutureAppointmentDate({
+            //     ...futureAppointmentDate,
+            //     end: date,
+            //   });
+            // }}
+            renderInput={(params) => <TextField {...params} />}
+          />
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <TimeSvg sx={{ mr: 3 }} />
+            <FormControl
+              variant='standard'
+              sx={{
+                m: 1,
+                minWidth: 120,
+                mb: 3,
+                '& .MuiInputBase-root': {
+                  border: 'unset',
+                },
+                '& .MuiInputBase-root:hover': {
+                  border: 'unset',
+                },
+                '& .MuiSelect-root:hover': {
+                  border: 'unset',
+                },
+                '& .MuiInput-input:focus': {
+                  backgroundColor: 'unset',
+                },
+              }}
+            >
+              <Select
+                labelId='demo-simple-select-standard-label'
+                id='demo-simple-select-standard'
+                // value={age}
+                // onChange={handleChange}
+                label='Age'
+              >
+                <MenuItem value=''>{/* <em>None</em> */}</MenuItem>
+                <MenuItem value={10}>morning</MenuItem>
+                <MenuItem value={20}>afternoon</MenuItem>
+                <MenuItem value={30}>evening</MenuItem>
+              </Select>
+            </FormControl>
+          </Box>
+          <FormControlLabel
+            sx={{
+              alignContent: 'center',
+              '&.MuiFormControlLabel-root': {
+                color: '#5546A0',
+              },
+              '& .MuiTypography-root': {
+                fontSize: '14px',
+                fontWeight: 600,
+              },
+            }}
+            control={
+              <Switch
+                size='medium'
+                // checked={activeLastAppointment}
+                // onChange={() => setActiveLastAppointment(!activeLastAppointment)}
+              />
+            }
+            label='as soon as possible'
+          />
+        </Box>
+        <Divider />
 
         <InputText
           sx={{
@@ -250,3 +346,10 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
     </Box>
   );
 };
+
+const StyledDatePicker = styled(DatePicker)({
+  marginBottom: '8px',
+  '& .MuiInputBase-root input': {
+    padding: '11px 14px',
+  },
+});
