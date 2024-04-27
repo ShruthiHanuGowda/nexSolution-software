@@ -1,8 +1,11 @@
-import { useQuery } from 'react-query';
+import { useMutation, useQuery } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
-import { useAtomValue } from 'jotai';
+import axios, { isAxiosError } from 'axios';
+import { useAtomValue, useSetAtom } from 'jotai';
+import { TPhone } from 'types/common';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 const fetchBranches = async (accessToken: string, branchId: string) => {
   const token = accessToken;
@@ -36,4 +39,48 @@ export const useGetBranchesQuery = (branchId: string) => {
       enabled: !!loginResponse?.accessToken,
     }
   );
+};
+
+export const useVerifyMobile = () => {
+  const setAlert = useSetAtom(alertAtom);
+  const { mutateAsync: requestMobileVerifyCode, isLoading } = useMutation({
+    mutationFn: (phone: TPhone) =>
+      axios.post(`${BASE_URL}/sendMobileCode`, { phone }),
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+
+  return {
+    requestMobileVerifyCode,
+    isLoading,
+  };
+};
+
+export const useVerifyEmail = () => {
+  const setAlert = useSetAtom(alertAtom);
+  const { mutateAsync: requestEmailVerifyCode, isLoading } = useMutation({
+    mutationFn: (email: string) =>
+      axios.post(`${BASE_URL}/sendEmailCode`, { email }),
+    onError: (e: unknown) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+
+  return {
+    requestEmailVerifyCode,
+    isLoading,
+  };
 };

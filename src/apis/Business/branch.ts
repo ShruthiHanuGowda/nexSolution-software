@@ -1,10 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
-import axios from 'axios';
-import { TBranch } from 'types/business';
+import axios, { isAxiosError } from 'axios';
+import { useSetAtom } from 'jotai';
+import { TBranch, TBranchUpload } from 'types/business';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
-export const useGetBranchs = () => {
+export const useGetBranches = () => {
   const { data: branches, isLoading } = useQuery<TBranch[]>({
     queryKey: ['branches'],
     queryFn: () =>
@@ -16,10 +18,21 @@ export const useGetBranchs = () => {
 
 export const useEditBranch = () => {
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
   const { mutateAsync: editBranch, isLoading } = useMutation({
-    mutationFn: (branch: TBranch) => axios.put(`${BASE_URL}/branch`, branch),
+    mutationFn: (branch: TBranchUpload) =>
+      axios.put(`${BASE_URL}/branch`, branch),
     onSuccess: () => {
       queryClient.refetchQueries(['branches']);
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
     },
   });
 
@@ -29,8 +42,59 @@ export const useEditBranch = () => {
   };
 };
 
+export const useAddBranch = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const { mutateAsync: addBranch, isLoading } = useMutation({
+    mutationFn: (branch: Omit<TBranchUpload, 'id'>) =>
+      axios.post(`${BASE_URL}/branch`, branch),
+    onSuccess: () => {
+      queryClient.refetchQueries(['branches']);
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+
+  return {
+    addBranch,
+    isLoading,
+  };
+};
+
+export const useGetBranch = (branchID?: string) => {
+  const setAlert = useSetAtom(alertAtom);
+  const { data: branch, isLoading } = useQuery({
+    queryKey: ['branch', branchID],
+    queryFn: () =>
+      axios.get(`${BASE_URL}/branch/${branchID}/details`).then((x) => x.data),
+    enabled: !!branchID,
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+
+  return {
+    branch,
+    isLoading,
+  };
+};
+
 export const useToggleBranchActivation = () => {
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
   const { mutateAsync: toggleBranchActivation, isLoading } = useMutation({
     mutationFn: (data: { branchID: TBranch['id']; isActive: boolean }) =>
       axios.patch(`${BASE_URL}/branch/${data.branchID}/active`, {
@@ -38,6 +102,15 @@ export const useToggleBranchActivation = () => {
       }),
     onSuccess: () => {
       queryClient.refetchQueries(['branches']);
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
     },
   });
 

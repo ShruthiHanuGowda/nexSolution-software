@@ -1,0 +1,99 @@
+import { FunctionComponent, useMemo } from 'react';
+import {
+  FormHelperText,
+  MenuItem,
+  Select,
+  SelectChangeEvent,
+  SelectProps,
+} from '@mui/material';
+import { useFormikContext } from 'formik';
+
+type Props = SelectProps & {
+  name: string;
+  placeholder?: string;
+};
+
+const FormikSelect: FunctionComponent<Props> = ({
+  placeholder,
+  name,
+  multiple,
+  children,
+  ...selectProps
+}) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const formik = useFormikContext<any>();
+  const isSomethingSelected = useMemo(() => {
+    if (!formik.values?.[name]) {
+      return false;
+    }
+    if (typeof formik.values[name] === 'string' && formik.values[name]) {
+      return true;
+    } else if (
+      Array.isArray(formik.values[name]) &&
+      formik.values[name].length
+    ) {
+      return true;
+    }
+
+    return false;
+  }, [formik.values?.[name], multiple]);
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleChange = (e: SelectChangeEvent<any>) => {
+    if (typeof e.target.value === 'string') {
+      formik.setFieldValue(name, e.target.value);
+    } else if (
+      e.target.value.find((x: string) => x === 'placeholder') &&
+      e.target.value.length > 1
+    ) {
+      formik.setFieldValue(
+        name,
+        e.target.value.filter((item: string) => item !== 'placeholder')
+      );
+    } else {
+      formik.setFieldValue(name, e.target.value);
+    }
+  };
+
+  return (
+    <>
+      <Select
+        name={name}
+        onChange={handleChange}
+        value={
+          isSomethingSelected
+            ? formik.values?.[name]
+            : multiple
+              ? ['placeholder']
+              : 'placeholder'
+        }
+        fullWidth
+        multiple={multiple}
+        renderValue={
+          multiple
+            ? (selected) => {
+                if (!formik.values?.[name].length) {
+                  return placeholder;
+                }
+                return selected.join(', ');
+              }
+            : undefined
+        }
+        {...selectProps}
+      >
+        {placeholder && (
+          <MenuItem disabled value='placeholder'>
+            <em>{placeholder}</em>
+          </MenuItem>
+        )}
+        {children}
+      </Select>
+
+      {!!formik.errors[name] && (
+        <FormHelperText error>{formik.errors[name] as string}</FormHelperText>
+      )}
+    </>
+  );
+};
+
+export default FormikSelect;

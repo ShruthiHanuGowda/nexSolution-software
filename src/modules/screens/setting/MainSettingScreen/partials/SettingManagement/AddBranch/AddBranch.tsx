@@ -1,10 +1,11 @@
-import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useNavigate } from 'react-router-dom';
+
+import { Grid } from '@flyksoft/design/components/importer';
+
 import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
-import { AddBranchAddPart } from './partials/Add/AddBranchAddPart';
-import { ROUTES } from '@flyksoft/routes/router';
+
+import { AddEditBranch } from './partials/Add/AddEditBranch';
 
 export const AddBranch = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -34,7 +35,7 @@ export const AddBranch = () => {
         </Grid>
       )}
       <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}>
-        <AddBranchAddPart />
+        <AddEditBranch />
       </Grid>
     </Grid>
   );

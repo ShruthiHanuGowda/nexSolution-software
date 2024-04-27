@@ -1,7 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
+import axios from 'axios';
 import { useAtomValue } from 'jotai';
+import { TCategory } from 'types/category';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
@@ -36,28 +38,6 @@ const createCategory = async (
   return response.json();
 };
 
-const fetchCategories = async (
-  accessToken: string,
-  branchId: string,
-  type: string
-) => {
-  const token = accessToken;
-
-  const response = await fetch(`${BASE_URL}/categories?type=${type}`, {
-    headers: {
-      token: token,
-      branchId: branchId,
-      type: type,
-    },
-    method: 'GET',
-  });
-
-  if (!response.ok) {
-    throw new Error('Network response was not ok');
-  }
-
-  return response.json();
-};
 const updateCategory = async (
   branchId: string,
   { id, name, type }: Category,
@@ -134,16 +114,20 @@ export const useCreateCategoryMutation = () => {
   );
 };
 
-export const useFetchCategoriesQuery = (branchId: string, type: string) => {
+export const useFetchCategoriesQuery = (
+  branchId: string,
+  type: 'service' | 'product'
+) => {
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery(
+  return useQuery<{ results: TCategory[] }>(
     'categories',
-    () => {
-      if (!loginResponse?.accessToken) {
-        throw new Error('Access token is not available');
-      }
-      return fetchCategories(loginResponse?.accessToken, branchId, type);
-    },
+    () =>
+      axios.get(`${BASE_URL}/categories?type=${type}`, {
+        headers: {
+          branchId,
+          type,
+        },
+      }),
     {
       enabled: !!loginResponse?.accessToken,
     }

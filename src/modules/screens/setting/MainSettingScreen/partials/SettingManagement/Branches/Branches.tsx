@@ -1,6 +1,6 @@
-import { useNavigate } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useGetBranchs } from 'apis/Business/branch';
+import { useGetBranches } from 'apis/Business/branch';
+import { useNavigate } from 'react-router-dom';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid } from '@flyksoft/design/components/importer';
@@ -14,7 +14,7 @@ import BranchItemSkeleton from './partials/BranchItemSkeleton';
 
 export const Branches = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const { branches, isLoading } = useGetBranchs();
+  const { branches, isLoading } = useGetBranches();
   const navigate = useNavigate();
 
   return (
