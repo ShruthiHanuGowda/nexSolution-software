@@ -1,13 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import {
-  Body1,
-  Body2,
-  Box,
-  Divider,
-  FormControlLabel,
-  Subtitle2,
-  Switch,
-} from '@flyksoft/design';
+import React, { useEffect, useState } from 'react';
+
+import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
+
+import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 
 type PermissionClientType = {
   accessContactDetails: boolean;
@@ -31,38 +26,27 @@ export const PermissionClient: React.FC<PermissionClientType> = ({ perms }) => {
         border: (theme) => `1px solid ${theme.palette.grey[300]}`,
         boxShadow: (theme) => theme.shadows[17],
         my: 2,
+        mx: { xs: 2 },
         p: 4,
       }}
     >
       <Subtitle2 sx={{ pb: 4 }}>Cilent</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
-        <FormControlLabel
-          sx={{
-            alignItems: 'start',
-            '& .MuiTypography-root': {
-              fontSize: '16px',
-              fontWeight: 500,
-            },
-          }}
-          control={
-            <Switch
-              checked={accessContactDetails}
-              sx={{ mr: 3 }}
-              size='medium'
-            />
-          }
+        <SwitchChangerLongType
+          checked={true}
+          onChange={() => console.log('')}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
                 Can access client’s contact details{' '}
               </Body1>
-              <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
-                Disable this permission to hide any client contact details (i.e.
-                phone number, email address) from this epmloyee.
-              </Body2>
             </>
           }
+          subTitle='
+           Disable this permission to hide any client contact details (i.e.
+                phone number, email address) from this epmloyee.
+          '
         />
       </Box>
     </Box>

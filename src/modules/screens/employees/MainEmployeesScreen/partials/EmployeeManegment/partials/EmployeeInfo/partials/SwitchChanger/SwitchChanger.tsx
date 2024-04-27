@@ -6,7 +6,7 @@ import { FormControlLabel, Switch } from '@flyksoft/design';
 
 interface ISwitchChangerProps {
   onChange: () => void;
-  label: string;
+  label: string | React.ReactNode;
   checked: boolean;
 }
 

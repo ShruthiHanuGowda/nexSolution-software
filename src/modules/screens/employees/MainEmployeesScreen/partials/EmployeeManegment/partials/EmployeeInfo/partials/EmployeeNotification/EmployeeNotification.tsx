@@ -8,7 +8,7 @@ import { INotificationOptions } from 'types';
 
 import { Box, Subtitle2 } from '@flyksoft/design';
 
-import { SwitchChanger } from './partials/SwitchChanger/SwitchChanger';
+import { SwitchChanger } from '../SwitchChanger/SwitchChanger';
 
 export const EmployeeNotification = () => {
   const { id } = useParams();
