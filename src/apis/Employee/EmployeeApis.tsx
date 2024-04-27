@@ -1,9 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
+import { INotificationOptions } from 'types';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
-
 const fetchEmployees = async (
   //   query: string,
   //   page: string,
@@ -131,6 +131,41 @@ export const useGetEmployeeLocation = (employeeId: string | undefined) => {
   );
 };
 
+const fetchEmployeeNotification = async (
+  employeeId: string | undefined,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/employee/${employeeId}/notificationOptions`,
+    {
+      headers: {
+        token: token,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetEmployeeNotification = (employeeId: string | undefined) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['employeeNotification', employeeId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchEmployeeNotification(employeeId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!employeeId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
 const updateEmployeeLocationStatus = async (
   employeeId: string,
   branchId: string,
@@ -173,6 +208,53 @@ export const useEmployeeLocationStatus = (employeeId: string) => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('employeeLocations');
+      },
+    }
+  );
+};
+
+const updateEmployeeNotificationOptions = async (
+  employeeId: string,
+  notifications: INotificationOptions,
+  token: string
+) => {
+  console.log('notifications: ', notifications);
+  const response = await fetch(
+    `${BASE_URL}/employee/${employeeId}/notificationOptions`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(notifications),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useEmployeeNotificationOptions = (employeeId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    ({ notification }) => {
+      console.log('notification: ', notification);
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateEmployeeNotificationOptions(
+        employeeId,
+        notification,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('employeeNotification');
       },
     }
   );
