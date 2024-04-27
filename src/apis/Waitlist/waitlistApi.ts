@@ -72,3 +72,31 @@ export const useGetWaitlists = () => {
     }
   );
 };
+
+const fetchWaitlistDetails = async (waitlistId: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/waitlist/${waitlistId}/details`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetWaitlistDetails = (waitlistId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['waitlistDetails', waitlistId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchWaitlistDetails(waitlistId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!waitlistId && !!loginResponse?.accessToken,
+    }
+  );
+};
