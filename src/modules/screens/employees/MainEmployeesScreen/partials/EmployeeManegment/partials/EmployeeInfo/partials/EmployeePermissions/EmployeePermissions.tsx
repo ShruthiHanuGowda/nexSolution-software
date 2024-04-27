@@ -35,22 +35,20 @@ export const EmployeePermissions = () => {
   return (
     <>
       <Box>
-        <PermissionsCalender perms={permissions?.data?.calendar} />
-        <PermissionClient perms={permissions?.data?.clints} />
-        <PermissionSales perms={permissions?.data?.sales} />
-        <PermissionMessage perms={permissions?.data?.messages} />
-        <PermissionReports perms={permissions?.data?.reports} />
-        <PermissionProducts perms={permissions?.data?.products} />
-        <PermissionGiftCards perms={permissions?.data?.giftCards} />
-        <PermissionMembership perms={permissions?.data?.memberships} />
-        <PermissionCashDrawer perms={permissions?.data?.cashDrawer} />
-        <PermissionTimeClock perms={permissions?.data?.timeClock} />
-        <PermissionForm perms={permissions?.data?.forms} />
-        <PermissionResources perms={permissions?.data?.resources} />
-        <PermissionSetting perms={permissions?.data?.settings} />
-        <PermissionUserProfile
-          perms={permissions?.data?.userProfiles}
-        />
+        <PermissionsCalender perms={permissions?.calendar} />
+        <PermissionClient perms={permissions?.clints} />
+        <PermissionSales perms={permissions?.sales} />
+        <PermissionMessage perms={permissions?.messages} />
+        <PermissionReports perms={permissions?.reports} />
+        <PermissionProducts perms={permissions?.products} />
+        <PermissionGiftCards perms={permissions?.giftCards} />
+        <PermissionMembership perms={permissions?.memberships} />
+        <PermissionCashDrawer perms={permissions?.cashDrawer} />
+        <PermissionTimeClock perms={permissions?.timeClock} />
+        <PermissionForm perms={permissions?.forms} />
+        <PermissionResources perms={permissions?.resources} />
+        <PermissionSetting perms={permissions?.settings} />
+        <PermissionUserProfile perms={permissions?.data?.userProfiles} />
       </Box>
     </>
   );

@@ -54,10 +54,10 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = ({
         boxShadow: (theme) => theme.shadows[17],
         my: 2,
         mx: { xs: 2 },
-        p: 4,
+        p: { lg: 4, xs: 2 },
       }}
     >
-      <Subtitle2 sx={{ pb: 4 }}>Calendar</Subtitle2>
+      <Subtitle2 sx={{ pb: {lg: 4 ,xs: 2} }}>Calendar</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType

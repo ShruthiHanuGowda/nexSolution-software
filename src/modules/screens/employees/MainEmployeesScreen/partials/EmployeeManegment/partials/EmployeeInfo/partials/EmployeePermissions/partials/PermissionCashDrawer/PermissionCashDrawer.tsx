@@ -21,13 +21,13 @@ export const PermissionCashDrawer: React.FC<PermissionCashDrawerProps> = ({
         borderRadius: (theme) => theme.spacing(3),
         border: (theme) => `1px solid ${theme.palette.grey[300]}`,
         boxShadow: (theme) => theme.shadows[17],
-        my: 2,
+        my: { lg: 2, xs: 1 },
         mx: { xs: 2 },
-        p: 4,
+        p: { lg: 4, xs: 2 },
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: 4 }}>Cash Drawer</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Cash Drawer</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType

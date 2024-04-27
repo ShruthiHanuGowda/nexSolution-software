@@ -28,6 +28,12 @@ export const SwitchChangerLongType: React.FC<ISwitchChangerLongTypeProps> = (
               marginLeft: 2,
             },
           },
+          '& .MuiFormControlLabel-label': {
+            ml: 0,
+            '& .MuiTypography-root': {
+              ml: { lg: 1, xs: 1 },
+            },
+          },
           [theme.breakpoints.down('sm')]: {
             display: 'flex',
             flexDirection: 'row',
