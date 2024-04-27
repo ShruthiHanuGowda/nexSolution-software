@@ -1,3 +1,6 @@
+import { useParams } from 'react-router';
+import { useGetEmployeePermissions } from 'apis/Employee/EmployeeApis';
+
 import { Box } from '@flyksoft/design';
 
 import { PermissionMembership } from './partials/PermissionMembership';
@@ -16,32 +19,37 @@ import {
   PermissionSetting,
   PermissionTimeClock,
 } from './partials';
-
-import { useParams } from 'react-router';
-import { useGetEmployeePermissionsQuery } from 'apis/Employee/EmployeeApi';
-
 export const EmployeePermissions = () => {
   const { id } = useParams();
-  const employeePermissions = useGetEmployeePermissionsQuery({ id });
-  console.log('employeePermissions: ', employeePermissions);
+
+  const {
+    data: permissions,
+    isError,
+    isLoading,
+  } = useGetEmployeePermissions(id) as {
+    data: any;
+    isError: boolean;
+    isLoading: boolean;
+  };
+  console.log('permissions: ', permissions);
   return (
     <>
       <Box>
-        <PermissionsCalender perms={employeePermissions?.data?.calendar} />
-        <PermissionClient perms={employeePermissions?.data?.clints} />
-        <PermissionSales perms={employeePermissions?.data?.sales} />
-        <PermissionMessage perms={employeePermissions?.data?.messages} />
-        <PermissionReports perms={employeePermissions?.data?.reports} />
-        <PermissionProducts perms={employeePermissions?.data?.products} />
-        <PermissionGiftCards perms={employeePermissions?.data?.giftCards} />
-        <PermissionMembership perms={employeePermissions?.data?.memberships} />
-        <PermissionCashDrawer perms={employeePermissions?.data?.cashDrawer} />
-        <PermissionTimeClock perms={employeePermissions?.data?.timeClock} />
-        <PermissionForm perms={employeePermissions?.data?.forms} />
-        <PermissionResources perms={employeePermissions?.data?.resources} />
-        <PermissionSetting perms={employeePermissions?.data?.settings} />
+        <PermissionsCalender perms={permissions?.data?.calendar} />
+        <PermissionClient perms={permissions?.data?.clints} />
+        <PermissionSales perms={permissions?.data?.sales} />
+        <PermissionMessage perms={permissions?.data?.messages} />
+        <PermissionReports perms={permissions?.data?.reports} />
+        <PermissionProducts perms={permissions?.data?.products} />
+        <PermissionGiftCards perms={permissions?.data?.giftCards} />
+        <PermissionMembership perms={permissions?.data?.memberships} />
+        <PermissionCashDrawer perms={permissions?.data?.cashDrawer} />
+        <PermissionTimeClock perms={permissions?.data?.timeClock} />
+        <PermissionForm perms={permissions?.data?.forms} />
+        <PermissionResources perms={permissions?.data?.resources} />
+        <PermissionSetting perms={permissions?.data?.settings} />
         <PermissionUserProfile
-          perms={employeePermissions?.data?.userProfiles}
+          perms={permissions?.data?.userProfiles}
         />
       </Box>
     </>

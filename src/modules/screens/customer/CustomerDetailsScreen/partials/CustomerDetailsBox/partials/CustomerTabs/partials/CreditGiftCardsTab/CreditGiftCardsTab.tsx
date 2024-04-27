@@ -57,7 +57,7 @@ export const CreditGiftCardsTab = () => {
             <H5
               sx={{
                 fontWeight: { lg: 500, xs: 400 },
-                fontSize: { lg: '20px', xs: '14px' },
+                fontSize: { lg: '18px', xs: '14px' },
               }}
             >
               This customer doesn’t have any gift cards.{' '}

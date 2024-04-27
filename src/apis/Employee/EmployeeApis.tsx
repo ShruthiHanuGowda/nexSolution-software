@@ -131,6 +131,41 @@ export const useGetEmployeeLocation = (employeeId: string | undefined) => {
   );
 };
 
+const fetchEmployeePermissions = async (
+  employeeId: string | undefined,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/employee/${employeeId}/permissions`,
+    {
+      headers: {
+        token: token,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetEmployeePermissions = (employeeId: string | undefined) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['employeePermissions', employeeId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchEmployeePermissions(employeeId, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!employeeId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
 const fetchEmployeeNotification = async (
   employeeId: string | undefined,
   token: string

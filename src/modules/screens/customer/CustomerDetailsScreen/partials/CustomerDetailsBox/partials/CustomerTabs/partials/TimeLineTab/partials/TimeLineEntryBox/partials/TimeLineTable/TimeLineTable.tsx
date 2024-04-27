@@ -67,10 +67,13 @@ export const TimeLineTable = (props) => {
           >
             <TableCell scope='row'>{props?.timeLine?.note}</TableCell>
             <TableCell>{props?.timeLine?.date}</TableCell>
-            <TableCell>
+            <TableCell align='center'>
               <Box
                 display='flex'
-                sx={{ mt: 1, aligntItems: 'center', justifyContent: 'center' }}
+                sx={{
+                  mt: 1,
+                  justifyContent: 'start',
+                }}
                 flexDirection='row'
               >
                 <ShowSvg

@@ -103,7 +103,12 @@ export const CustomerDetailsProfile = () => {
         </Box>
 
         <H5
-          sx={{ fontWeight: '500', pt: { lg: 3, xs: 1 }, pb: { lg: 5, xs: 3 } }}
+          sx={{
+            fontSize: { lg: '1.15rem', xs: '1' },
+            fontWeight: '500',
+            pt: { lg: 3, xs: 1 },
+            pb: { lg: 5, xs: 3 },
+          }}
         >
           {customerSummary?.name}
         </H5>

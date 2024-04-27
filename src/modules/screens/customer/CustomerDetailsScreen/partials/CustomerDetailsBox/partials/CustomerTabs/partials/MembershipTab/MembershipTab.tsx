@@ -42,7 +42,7 @@ export const MembershipTab = () => {
         <Body1
           sx={{
             color: (theme) => theme.palette.text.primary,
-            fontSize: '20px',
+            fontSize: '18px',
             fontWeight: 500,
             py: 3,
           }}
