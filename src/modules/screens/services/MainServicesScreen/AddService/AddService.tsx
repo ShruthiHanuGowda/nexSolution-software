@@ -200,6 +200,7 @@ export const AddService = () => {
     validationSchema: ServiceSchema,
     onSubmit,
   });
+
   return (
     <>
       <Grid {...containerStyles} direction='column'>
@@ -297,13 +298,14 @@ export const AddService = () => {
                 // defaultValue='Select an option'
                 fullWidth
                 value={
-                  categories?.results.find((cat) => cat.id === values.category)
-                    ?.name || 'Select an option'
+                  categories?.data?.results?.find(
+                    (cat) => cat.id === values.category
+                  )?.name || 'Select an option'
                 }
                 id='category'
                 onChange={(e) => {
                   const selectedCategoryName = e.target.value;
-                  const selectedCategory = categories?.results?.find(
+                  const selectedCategory = categories?.data?.results?.find(
                     (cat) => cat.name === selectedCategoryName
                   );
                   setFieldValue('category', selectedCategory?.id as string);
@@ -311,7 +313,7 @@ export const AddService = () => {
                 onBlur={handleBlur}
                 renderValue={(selected) => selected}
               >
-                {categories?.results?.map(
+                {categories?.data?.results?.map(
                   (cat: { name: string; id: string }) => (
                     <MenuItem id={cat.id} value={cat.name}>
                       {cat.name}
@@ -546,7 +548,7 @@ export const AddService = () => {
                 id='vat'
                 onBlur={handleBlur}
                 value={
-                  vats?.results.find((vat) => vat.id === values.vat)?.amount ||
+                  vats?.results?.find((vat) => vat.id === values.vat)?.amount ||
                   'Select an option'
                 }
                 onChange={(e) => {
@@ -606,7 +608,7 @@ export const AddService = () => {
                 id='branches'
                 onBlur={handleBlur}
                 value={
-                  branches?.results.find(
+                  branches?.results?.find(
                     (branch) => branch.id === values.branches?.[0]
                   )?.name || 'Select an option'
                 }

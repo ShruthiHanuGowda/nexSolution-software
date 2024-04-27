@@ -516,13 +516,14 @@ export const AddProduct = () => {
             // defaultValue='Select an option'
             fullWidth
             value={
-              categories?.results.find((cat) => cat.id === values.category)
-                ?.name || 'Select an option'
+              categories?.data?.results.find(
+                (cat) => cat.id === values.category
+              )?.name || 'Select an option'
             }
             id='category'
             onChange={(e) => {
               const selectedCategoryName = e.target.value;
-              const selectedCategory = categories?.results?.find(
+              const selectedCategory = categories?.data?.results?.find(
                 (cat) => cat.name === selectedCategoryName
               );
               setFieldValue('category', selectedCategory?.id as string);
@@ -530,11 +531,13 @@ export const AddProduct = () => {
             onBlur={handleBlur}
             renderValue={(selected) => selected}
           >
-            {categories?.results?.map((cat: { name: string; id: string }) => (
-              <MenuItem id={cat.id} value={cat.name}>
-                {cat.name}
-              </MenuItem>
-            ))}
+            {categories?.data?.results?.map(
+              (cat: { name: string; id: string }) => (
+                <MenuItem id={cat.id} value={cat.name}>
+                  {cat.name}
+                </MenuItem>
+              )
+            )}
           </Select>
           {errors.category && touched.category && (
             <ErrorTitle>{errors.category}</ErrorTitle>
