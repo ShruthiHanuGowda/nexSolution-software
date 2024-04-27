@@ -66,15 +66,15 @@ export const CustomerOverviewTable = ({ customers }) => {
             },
           }}
         >
-          {customers?.map((row, i) => (
+          {customers?.map((row) => (
             <TableRow
               onClick={() =>
                 navigate(`${ROUTES.CUSTOMER_DETAILS.main.href}/${row.id}`)
               }
               sx={{ cursor: 'pointer' }}
-              key={row.id}
+              key={row.number}
             >
-              <TableCell scope='row'>{i}</TableCell>
+              <TableCell scope='row'>{row.number}</TableCell>
               <TableCell>{row.name}</TableCell>
               <TableCell>{row.phone}</TableCell>
               <TableCell>{row.email}</TableCell>
