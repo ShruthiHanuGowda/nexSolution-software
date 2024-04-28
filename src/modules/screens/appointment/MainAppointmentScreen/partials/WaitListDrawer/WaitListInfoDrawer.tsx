@@ -1,9 +1,10 @@
 import { Avatar, Divider } from '@mui/material';
+import { CalendarIcon, ClockIcon } from '@mui/x-date-pickers';
 import { useGetWaitlistDetails } from 'apis/Waitlist/waitlistApi';
 import { useAtomValue } from 'jotai';
 
-import { Body2, Box, Button } from '@flyksoft/design/components';
-import { MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
+import { Body2, Box, Button, H5 } from '@flyksoft/design/components';
+import { MessageSvg } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 
 import { selectedWaitlistAtom } from '../WaitListDrawer';
@@ -35,94 +36,121 @@ export const WaitListInfoDrawer = (props: WaitListInfoProps) => {
         borderRadius: '0 25px 25px 0',
       }}
     >
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 3,
-          p: 3,
-        }}
-      >
+      <Box sx={{ flex: 1 }}>
+        <H5 sx={{ p: 3 }}>Waitlist Entry</H5>
+        <Divider />
         <Box
           sx={{
             display: 'flex',
-            alignItems: 'center',
-            width: '100%',
+            flexDirection: 'column',
+            gap: 3,
+            p: 3,
           }}
         >
-          <Avatar
-            sx={{
-              width: 66,
-              height: 66,
-              mr: 2,
-            }}
-            alt='customer'
-          />
           <Box
             sx={{
               display: 'flex',
-              justifyContent: 'space-between',
+              alignItems: 'center',
               width: '100%',
             }}
           >
+            <Avatar
+              sx={{
+                width: 66,
+                height: 66,
+                mr: 2,
+              }}
+              alt='customer'
+            />
             <Box
               sx={{
                 display: 'flex',
-                flexDirection: 'column',
-                gap: 1,
+                justifyContent: 'space-between',
+                width: '100%',
               }}
             >
-              <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
-                {/* {waitlistDetails?.customer?.name} */}
-              </Body2>
-              {/* <Body2
-                        sx={{
-                          fontSize: '12px',
-                          fontWeight: '500',
-                          color: '#808080',
-                        }}
-                      >
-                        New Customer
-                      </Body2> */}
-            </Box>
-            <TrashSvg
+              <Box
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 1,
+                }}
+              >
+                <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
+                  {waitlistDetails?.customer?.name}
+                </Body2>
+              </Box>
+              {/* <TrashSvg
               fill='#808080'
-              // onClick={
-              //   () => {
-              //     setCustomer(null);
-              //     setWaitlistFilter({
-              //       ...waitlistFilter,
-              //       customer: '',
-              //     });
-              //   }
-              // }
-            />
+              onClick={
+                () => {
+                  setCustomer(null);
+                  setWaitlistFilter({
+                    ...waitlistFilter,
+                    customer: '',
+                  });
+                }
+              }
+            /> */}
+            </Box>
+          </Box>
+          <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+            <MessageSvg />
+            <Body2
+              sx={{
+                fontSize: '14px',
+                fontWeight: '500',
+              }}
+            >
+              {waitlistDetails?.customer?.email}
+            </Body2>
+          </Box>
+          <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+            <CallSvg />
+            <Body2
+              sx={{
+                fontSize: '14px',
+                fontWeight: '500',
+              }}
+            >
+              {waitlistDetails?.customer?.phone?.prefix}-
+              {waitlistDetails?.customer?.phone?.number}
+            </Body2>
           </Box>
         </Box>
-        <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-          <MessageSvg />
-          <Body2
-            sx={{
-              fontSize: '14px',
-              fontWeight: '500',
-            }}
-          >
-            {/* {waitlistDetails?.customer?.email} */}
-          </Body2>
+        <Divider />
+        <Box sx={{ display: 'flex', flexDirection: 'column', p: 3, gap: 2 }}>
+          <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
+            <CalendarIcon sx={{ color: '#808080' }} />
+            <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
+              {waitlistDetails?.availableDates[0]?.date}
+            </Body2>
+          </Box>
+          <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
+            <ClockIcon sx={{ color: '#808080' }} />
+            <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
+              {waitlistDetails?.availableDates[0]?.times[0]}
+            </Body2>
+          </Box>
         </Box>
-        <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-          <CallSvg />
-          <Body2
-            sx={{
-              fontSize: '14px',
-              fontWeight: '500',
-            }}
-          >
-            {/* {waitlistDetails?.customer?.phone} */}
+
+        <Divider />
+
+        <Box sx={{ display: 'flex', flexDirection: 'column', p: 3, gap: 2 }}>
+          <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
+            {waitlistDetails?.services[0]?.service?.name}
           </Body2>
+          <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
+            <Body2 sx={{ fontSize: '12px', color: '#808080' }}>with</Body2>
+            <Body2
+              sx={{ fontSize: '14px', fontWeight: '500', color: '#101010' }}
+            >
+              {waitlistDetails?.services[0]?.employee?.name}
+            </Body2>
+          </Box>
         </Box>
+        <Divider />
       </Box>
-      <Divider />
       <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>
         <Button onClick={() => props.onClose()} variant='outlined'>
           Cancel

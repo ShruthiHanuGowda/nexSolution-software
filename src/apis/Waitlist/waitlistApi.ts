@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
 
@@ -22,7 +21,6 @@ const createWaitlist = async (waitlist: any, token: string) => {
 export const useCreateWaitlist = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
   return useMutation(
     (waitlist: any) => {
       if (!loginResponse?.accessToken) {
@@ -32,9 +30,7 @@ export const useCreateWaitlist = () => {
     },
     {
       onSuccess: () => {
-        queryClient.refetchQueries('brands');
-        // queryClient.refetchQueries('categories');
-        // navigate('../add-product');
+        queryClient.refetchQueries('waitlists');
       },
       onError: (error) => {
         console.error('errrr2', error);
