@@ -84,7 +84,15 @@ export const EmployeeServices = () => {
     <>
       {employeeServices?.results?.map((cat) => (
         <>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 2 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              mb: 2,
+              ml: 2,
+              mt: 2,
+            }}
+          >
             <Body1 sx={{ fontWeight: 600 }}>{cat?.categoryName}</Body1>
             {/* <ButtonBase>
               <Body1
@@ -105,9 +113,11 @@ export const EmployeeServices = () => {
               sx={{
                 backgroundColor: (theme: any) => theme.palette.background.paper,
                 border: (theme) => `2px solid ${theme.palette.grey[300]}`,
-                borderRadius: (theme: any) => theme.spacing(2.5),
+                borderRadius: (theme: any) => theme.spacing(1.5),
+                width: 'auto',
               }}
               mb={2}
+              mx={2}
               key={item?.service?.id}
             >
               <Grid item mb={4}>
@@ -149,23 +159,20 @@ export const EmployeeServices = () => {
                 direction='row'
                 mb={4}
               >
-                <Grid item ml={6}>
+                <Grid
+                  item
+                  ml={6}
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
                   <Body2 fontSize={16} fontWeight={500}>
                     Duration
                   </Body2>
                 </Grid>
                 <Grid item>
-                  {/* <Body2
-                    pl={4}
-                    fontSize={16}
-                    fontWeight={500}
-                    sx={{
-                      borderBottom: (theme) =>
-                        `2px solid ${theme.palette.grey[300]}`,
-                    }}
-                  >
-                    {item?.duration}
-                  </Body2> */}
                   <Input
                     type='number'
                     inputProps={{
@@ -184,23 +191,20 @@ export const EmployeeServices = () => {
                 </Grid>
               </Grid>
               <Grid container justifyContent='space-between' mb={4}>
-                <Grid item ml={6}>
+                <Grid
+                  item
+                  ml={6}
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
                   <Body2 fontSize={16} fontWeight={500}>
                     Price
                   </Body2>
                 </Grid>
                 <Grid item>
-                  {/* <Body2
-                    pl={4}
-                    fontWeight={500}
-                    fontSize={16}
-                    sx={{
-                      borderBottom: (theme) =>
-                        `2px solid ${theme.palette.grey[300]}`,
-                    }}
-                  >
-                    AED {item.price}
-                  </Body2> */}
                   <Input
                     type='number'
                     inputProps={{
