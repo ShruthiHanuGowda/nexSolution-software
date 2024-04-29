@@ -36,7 +36,7 @@ export const EmployeeList = () => {
           Add Employee
         </Button>
       </Hidden>
-      <Box sx={{ display: 'grid', gap: 3, mt: { lg: 4, xs: 0 } }}>
+      <Box sx={{ display: 'grid', gap: 2.5, mt: { lg: 4, xs: 0 } }}>
         {employees?.results?.map((emp) => (
           <EmployeeListItem
             image={emp?.image || ''}

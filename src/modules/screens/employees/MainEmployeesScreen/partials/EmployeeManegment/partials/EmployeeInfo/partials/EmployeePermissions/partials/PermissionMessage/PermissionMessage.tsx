@@ -1,29 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 
 type PermisssionMessageType = {
-  sendMessages: boolean;
-  viewAllConversations: boolean;
-  viewIndividualConversations: boolean;
+  perms: {
+    sendMessages: boolean;
+    viewAllConversations: boolean;
+    viewIndividualConversations: boolean;
+  };
+  setEmployeePermission: any;
 };
 
-export const PermissionMessage: React.FC<PermisssionMessageType> = ({
-  perms,
-}) => {
-  const [sendMessages, setSendMessages] = useState(false);
-  const [viewAllConversations, setViewAllConversations] = useState(false);
-  const [viewIndividualConversations, setViewIndividualConversations] =
-    useState(false);
-
-  useEffect(() => {
-    setSendMessages(perms?.sendMessages);
-    setViewAllConversations(perms?.viewAllConversations);
-    setViewIndividualConversations(perms?.viewAllConversations);
-  }, [perms]);
-
+export const PermissionMessage: React.FC<PermisssionMessageType> = (props) => {
   return (
     <Box
       sx={{
@@ -40,8 +30,14 @@ export const PermissionMessage: React.FC<PermisssionMessageType> = ({
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          checked={true}
-          onChange={() => console.log()}
+          checked={props.perms.viewIndividualConversations}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              viewIndividualConversations:
+                !prevState.viewIndividualConversations,
+            }));
+          }}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -53,8 +49,13 @@ export const PermissionMessage: React.FC<PermisssionMessageType> = ({
                 for services booked with this employee online.'
         />
         <SwitchChangerLongType
-          checked={true}
-          onChange={() => console.log()}
+          checked={props.perms.viewAllConversations}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              viewAllConversations: !prevState.viewAllConversations,
+            }));
+          }}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -66,8 +67,13 @@ export const PermissionMessage: React.FC<PermisssionMessageType> = ({
                 allow sending messages.'
         />
         <SwitchChangerLongType
-          checked={true}
-          onChange={() => console.log('')}
+          checked={props.perms.sendMessages}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              sendMessages: !prevState.sendMessages,
+            }));
+          }}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can send messages</Body1>

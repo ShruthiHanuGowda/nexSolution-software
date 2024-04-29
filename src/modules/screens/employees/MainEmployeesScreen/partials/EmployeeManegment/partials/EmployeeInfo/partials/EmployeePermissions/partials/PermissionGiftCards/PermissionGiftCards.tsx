@@ -1,20 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
-import { Body1, Body2, Box, Divider, Subtitle2 } from '@flyksoft/design';
+import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 
 type PermissionGiftCardsType = {
-  manageGiftCards: boolean;
+  perms: { manageGiftCards: boolean };
+  setEmployeePermission: any;
 };
 
-export const PermissionGiftCards: React.FC<PermissionGiftCardsType> = ({
-  perms,
-}) => {
-  const [manageGiftCards, setManageGiftCards] = useState(false);
-  useEffect(() => {
-    setManageGiftCards(perms?.manageGiftCards);
-  }, [perms]);
+export const PermissionGiftCards: React.FC<PermissionGiftCardsType> = (
+  props
+) => {
   return (
     <Box
       sx={{
@@ -28,21 +25,22 @@ export const PermissionGiftCards: React.FC<PermissionGiftCardsType> = ({
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: {lg: 4 , xs: 2} }}>Gift Cards</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Gift Cards</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          checked={true}
-          onChange={() => console.log()}
+          checked={props.perms.manageGiftCards}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              manageGiftCards: !prevState.manageGiftCards,
+            }));
+          }}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
                 Can manage gift cards
               </Body1>
-              <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
-                manually create, adjust and delete gift cards. Not required to
-                sell or redeem gift cards during checkout.
-              </Body2>
             </>
           }
           subTitle=' manually create, adjust and delete gift cards. Not required to

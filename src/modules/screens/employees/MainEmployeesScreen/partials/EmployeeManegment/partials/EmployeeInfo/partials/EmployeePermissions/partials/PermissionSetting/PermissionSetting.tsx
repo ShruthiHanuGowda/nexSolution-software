@@ -1,26 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 
 type PermissionSettingType = {
-  manageEmployees: boolean;
-  managePaymentsAccounts: boolean;
-  manageServiceSettings: boolean;
+  perms: {
+    manageEmployees: boolean;
+    managePaymentsAccounts: boolean;
+    manageServiceSettings: boolean;
+  };
+  setEmployeePermission: any;
 };
 
-export const PermissionSetting: React.FC<PermissionSettingType> = ({
-  perms,
-}) => {
-  const [manageEmployees, setManageEmployees] = useState(false);
-  const [managePaymentsAccounts, setManagePaymentsAccounts] = useState(false);
-  const [manageServiceSettings, setManageServiceSettings] = useState(false);
-  useEffect(() => {
-    setManageEmployees(perms?.manageEmployees);
-    setManagePaymentsAccounts(perms?.managePaymentsAccounts);
-    setManageServiceSettings(perms?.manageServiceSettings);
-  }, [perms]);
+export const PermissionSetting: React.FC<PermissionSettingType> = (props) => {
   return (
     <Box
       sx={{
@@ -30,16 +23,21 @@ export const PermissionSetting: React.FC<PermissionSettingType> = ({
         boxShadow: (theme) => theme.shadows[17],
         my: 2,
         mx: { xs: 2 },
-        p: {lg: 4 , xs: 2},
+        p: { lg: 4, xs: 2 },
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: {lg: 4 , xs: 2} }}>Setting</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Setting</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              manageEmployees: !prevState.manageEmployees,
+            }));
+          }}
+          checked={props.perms.manageEmployees}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -51,8 +49,13 @@ export const PermissionSetting: React.FC<PermissionSettingType> = ({
                 Does not grant access to the permissions, and compensation tabs.'
         />
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              manageServiceSettings: !prevState.manageServiceSettings,
+            }));
+          }}
+          checked={props.perms.manageServiceSettings}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -63,8 +66,13 @@ export const PermissionSetting: React.FC<PermissionSettingType> = ({
           subTitle='Create, and change services online booking service setting, etc.'
         />
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              managePaymentsAccountss: !prevState.managePaymentsAccountss,
+            }));
+          }}
+          checked={props.perms.managePaymentsAccountss}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

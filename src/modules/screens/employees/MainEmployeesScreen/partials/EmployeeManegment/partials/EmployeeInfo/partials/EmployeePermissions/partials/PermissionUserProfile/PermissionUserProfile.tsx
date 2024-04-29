@@ -1,28 +1,20 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 type PermissionUserProfileType = {
-  changeOwnServiceAssignments: boolean;
-  changeOwnWorkSchedule: boolean;
-  viewOwnDailyOrWeeklyTotals: boolean;
+  perms: {
+    changeOwnServiceAssignments: boolean;
+    changeOwnWorkSchedule: boolean;
+    viewOwnDailyOrWeeklyTotals: boolean;
+  };
+  setEmployeePermission: any;
 };
 
-export const PermissionUserProfile: React.FC<PermissionUserProfileType> = ({
-  perms,
-}) => {
-  const [changeOwnServiceAssignments, setChangeOwnServiceAssignments] =
-    useState(false);
-  const [changeOwnWorkSchedule, setChangeOwnWorkSchedule] = useState(false);
-  const [viewOwnDailyOrWeeklyTotals, setViewOwnDailyOrWeeklyTotals] =
-    useState(false);
-
-  useEffect(() => {
-    setChangeOwnServiceAssignments(perms?.changeOwnServiceAssignments);
-    setChangeOwnWorkSchedule(perms?.changeOwnWorkSchedule);
-    setViewOwnDailyOrWeeklyTotals(perms?.viewOwnDailyOrWeeklyTotals);
-  }, [perms]);
+export const PermissionUserProfile: React.FC<PermissionUserProfileType> = (
+  props
+) => {
   return (
     <Box
       sx={{
@@ -40,8 +32,13 @@ export const PermissionUserProfile: React.FC<PermissionUserProfileType> = ({
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              changeOwnWorkSchedule: !prevState.changeOwnWorkSchedule,
+            }));
+          }}
+          checked={props.perms.changeOwnWorkSchedule}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -53,8 +50,14 @@ export const PermissionUserProfile: React.FC<PermissionUserProfileType> = ({
                 menu.'
         />
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              changeOwnServiceAssignments:
+                !prevState.changeOwnServiceAssignments,
+            }));
+          }}
+          checked={props.perms.changeOwnServiceAssignments}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -67,8 +70,13 @@ export const PermissionUserProfile: React.FC<PermissionUserProfileType> = ({
         />
 
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              viewOwnDailyOrWeeklyTotals: !prevState.viewOwnDailyOrWeeklyTotals,
+            }));
+          }}
+          checked={props.perms.viewOwnDailyOrWeeklyTotals}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

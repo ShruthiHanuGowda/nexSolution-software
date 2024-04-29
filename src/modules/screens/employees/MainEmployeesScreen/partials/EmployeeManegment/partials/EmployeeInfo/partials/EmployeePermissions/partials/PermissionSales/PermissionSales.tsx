@@ -1,34 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 type PermissionSalseType = {
-  refundPayments: boolean;
-  sellNonRetailProducts: boolean;
-  startCheckoutAndModifySales: boolean;
-  viewAllSales: boolean;
-  viewIndividualSales: boolean;
-  viewListOfOwnSales: boolean;
+  perms: {
+    refundPayments: boolean;
+    sellNonRetailProducts: boolean;
+    startCheckoutAndModifySales: boolean;
+    viewAllSales: boolean;
+    viewIndividualSales: boolean;
+    viewListOfOwnSales: boolean;
+  };
+  setEmployeePermission: any;
 };
 
-export const PermissionSales: React.FC<PermissionSalseType> = ({ perms }) => {
-  const [refundPayments, setRefundPayments] = useState(false);
-  const [sellNonRetailProducts, setSellNonRetailProducts] = useState(false);
-  const [startCheckoutAndModifySales, setStartCheckoutAndModifySales] =
-    useState(false);
-  const [viewAllSales, setViewAllSales] = useState(false);
-  const [viewIndividualSales, setViewIndividualSales] = useState(false);
-  const [viewListOfOwnSales, setViewListOfOwnSales] = useState(false);
-
-  useEffect(() => {
-    setRefundPayments(perms?.refundPayments);
-    setSellNonRetailProducts(perms?.sellNonRetailProducts);
-    setStartCheckoutAndModifySales(perms?.startCheckoutAndModifySales);
-    setViewAllSales(perms?.viewAllSales);
-    setViewIndividualSales(perms?.viewIndividualSales);
-    setViewListOfOwnSales(perms?.viewListOfOwnSales);
-  }, [perms]);
+export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
   return (
     <Box
       sx={{
@@ -42,12 +29,17 @@ export const PermissionSales: React.FC<PermissionSalseType> = ({ perms }) => {
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: {lg: 4 ,xs: 2} }}>Sales</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Sales</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              viewIndividualSales: !prevState.viewIndividualSales,
+            }));
+          }}
+          checked={props.perms.viewIndividualSales}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -59,8 +51,13 @@ export const PermissionSales: React.FC<PermissionSalseType> = ({ perms }) => {
                 for services booked with this employee online.'
         />
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              viewAllSales: !prevState.viewAllSales,
+            }));
+          }}
+          checked={props.perms.viewAllSales}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can view all sales </Body1>
@@ -70,8 +67,14 @@ export const PermissionSales: React.FC<PermissionSalseType> = ({ perms }) => {
                 modifying of sales'
         />
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              startCheckoutAndModifySales:
+                !prevState.startCheckoutAndModifySales,
+            }));
+          }}
+          checked={props.perms.startCheckoutAndModifySales}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -83,8 +86,13 @@ export const PermissionSales: React.FC<PermissionSalseType> = ({ perms }) => {
                 products in a sale, etc.'
         />
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              sellNonRetailProducts: !prevState.sellNonRetailProducts,
+            }));
+          }}
+          checked={props.perms.sellNonRetailProducts}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -97,8 +105,13 @@ export const PermissionSales: React.FC<PermissionSalseType> = ({ perms }) => {
                 items).'
         />
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              viewListOfOwnSales: !prevState.viewListOfOwnSales,
+            }));
+          }}
+          checked={props.perms.viewListOfOwnSales}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -109,8 +122,13 @@ export const PermissionSales: React.FC<PermissionSalseType> = ({ perms }) => {
           subTitle='Add, change, and remove time blocks on other people’s calendar.'
         />
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              refundPayments: !prevState.refundPayments,
+            }));
+          }}
+          checked={props.perms.refundPayments}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can refund payments</Body1>

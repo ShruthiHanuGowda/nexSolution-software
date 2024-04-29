@@ -1,23 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 
 type PermissionClientType = {
-  accessContactDetails: boolean;
-  viewClientLastNames: boolean;
+  perms: { accessContactDetails: boolean; viewClientLastNames: boolean };
+  setEmployeePermission: any;
 };
 
-export const PermissionClient: React.FC<PermissionClientType> = ({ perms }) => {
-  const [accessContactDetails, setAccessContactDetails] = useState(false);
-  const [viewClientLastNames, setViewClientLastNames] = useState(false);
-
-  useEffect(() => {
-    setAccessContactDetails(perms?.accessContactDetails);
-    setViewClientLastNames(perms?.viewClientLastNames);
-  }, [perms]);
-
+export const PermissionClient: React.FC<PermissionClientType> = (props) => {
   return (
     <Box
       sx={{
@@ -30,12 +22,17 @@ export const PermissionClient: React.FC<PermissionClientType> = ({ perms }) => {
         p: { lg: 4, xs: 2 },
       }}
     >
-      <Subtitle2 sx={{ pb: {lg:  4, xs: 2} }}>Cilent</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Cilent</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          checked={true}
-          onChange={() => console.log('')}
+          checked={props.perms.accessContactDetails}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              accessContactDetails: !prevState.accessContactDetails,
+            }));
+          }}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

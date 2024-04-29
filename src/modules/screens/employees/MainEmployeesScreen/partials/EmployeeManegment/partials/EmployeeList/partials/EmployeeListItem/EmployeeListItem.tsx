@@ -24,7 +24,7 @@ export const EmployeeListItem: FunctionComponent<EmployeeListItemProps> = (
       }}
     >
       <Avatar sx={{ width: 50, height: 50 }} src={props?.image} />
-      <Body1 sx={{ fontWeight: '600', fontSize: { lg: 16, xs: 14 } }}>
+      <Body1 sx={{ fontWeight: '500', fontSize: { lg: 16, xs: 14 } }}>
         {props.name}
       </Body1>
     </ButtonBase>

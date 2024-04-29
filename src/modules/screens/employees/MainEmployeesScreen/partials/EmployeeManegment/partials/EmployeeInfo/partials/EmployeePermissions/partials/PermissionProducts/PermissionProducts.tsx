@@ -1,24 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 
 type PermissionProductType = {
-  manageProducts: boolean;
-  managePurchaseOrders: boolean;
+  perms: { manageProducts: boolean; managePurchaseOrders: boolean };
+  setEmployeePermission: any;
 };
 
-export const PermissionProducts: React.FC<PermissionProductType> = ({
-  perms,
-}) => {
-  const [manageProducts, setManageProducts] = useState(false);
-  const [managePurchaseOrders, setManagePurchaseOrders] = useState(false);
-  useEffect(() => {
-    setManageProducts(perms?.manageProducts);
-    setManagePurchaseOrders(perms?.managePurchaseOrders);
-  }, [perms]);
-
+export const PermissionProducts: React.FC<PermissionProductType> = (props) => {
   return (
     <Box
       sx={{
@@ -35,8 +26,13 @@ export const PermissionProducts: React.FC<PermissionProductType> = ({
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          checked={true}
-          onChange={() => console.log('')}
+          checked={props.perms.manageProducts}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              manageProducts: !prevState.manageProducts,
+            }));
+          }}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can manage products</Body1>
@@ -46,8 +42,13 @@ export const PermissionProducts: React.FC<PermissionProductType> = ({
                 changes. Not required to add products during checkout.'
         />
         <SwitchChangerLongType
-          checked={true}
-          onChange={() => console.log('')}
+          checked={props.perms.managePurchaseOrders}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              managePurchaseOrders: !prevState.managePurchaseOrders,
+            }));
+          }}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

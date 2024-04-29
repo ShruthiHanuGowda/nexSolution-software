@@ -1,23 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 
 type PermissionMembershipProps = {
-  manageMembershipSetups: boolean;
-  manageMemberships: boolean;
+  perms: { manageMembershipSetups: boolean; manageMemberships: boolean };
+  setEmployeePermission: any;
 };
 
-export const PermissionMembership: React.FC<PermissionMembershipProps> = ({
-  perms,
-}) => {
-  const [manageMembershipSetups, setManageMembershipSetups] = useState(false);
-  const [manageMemberships, setManageMemberships] = useState(false);
-  useEffect(() => {
-    setManageMembershipSetups(perms?.manageMembershipSetups);
-    setManageMemberships(perms?.manageMemberships);
-  }, [perms]);
+export const PermissionMembership: React.FC<PermissionMembershipProps> = (
+  props
+) => {
   return (
     <Box
       sx={{
@@ -35,8 +29,13 @@ export const PermissionMembership: React.FC<PermissionMembershipProps> = ({
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          checked={true}
-          onChange={() => console.log('')}
+          checked={props.perms.manageMembershipSetups}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              manageMembershipSetups: !prevState.manageMembershipSetups,
+            }));
+          }}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -44,12 +43,16 @@ export const PermissionMembership: React.FC<PermissionMembershipProps> = ({
               </Body1>
             </>
           }
-          subTitle='Start, change, and cancel client memberships.
-'
+          subTitle='Start, change, and cancel client memberships.'
         />
         <SwitchChangerLongType
-          checked={true}
-          onChange={() => console.log('')}
+          checked={props.perms.manageMemberships}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              manageMemberships: !prevState.manageMemberships,
+            }));
+          }}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

@@ -1,19 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 type PermissionCashDrawerProps = {
-  manageCashDrawer: boolean;
+  perms: { manageCashDrawer: boolean };
+  setEmployeePermission: any;
 };
 
-export const PermissionCashDrawer: React.FC<PermissionCashDrawerProps> = ({
-  perms,
-}) => {
-  const [manageCashDrawer, setManageCashDrawer] = useState(false);
-  useEffect(() => {
-    setManageCashDrawer(perms?.manageCashDrawer);
-  }, [perms]);
+export const PermissionCashDrawer: React.FC<PermissionCashDrawerProps> = (
+  props
+) => {
   return (
     <Box
       sx={{
@@ -31,8 +28,13 @@ export const PermissionCashDrawer: React.FC<PermissionCashDrawerProps> = ({
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          checked={true}
-          onChange={() => console.log('')}
+          checked={props.perms.manageCashDrawer}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              manageCashDrawer: !prevState.manageCashDrawer,
+            }));
+          }}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

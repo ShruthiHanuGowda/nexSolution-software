@@ -1,18 +1,13 @@
-import { useEffect, useState } from 'react';
-
-import { Body1, Body2, Box, Divider, Subtitle2 } from '@flyksoft/design';
+import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 
 type PermissionReportsType = {
-  accessCompanyReports: boolean;
+  perms: { accessCompanyReports: boolean };
+  setEmployeePermission: any;
 };
 
-export const PermissionReports = ({ perms }) => {
-  const [accessCompanyReports, setAccessCompanyReports] = useState(false);
-  useEffect(() => {
-    setAccessCompanyReports(perms?.accessCompanyReports);
-  }, []);
+export const PermissionReports: React.FC<PermissionReportsType> = (props) => {
   return (
     <Box
       sx={{
@@ -22,14 +17,19 @@ export const PermissionReports = ({ perms }) => {
         boxShadow: (theme) => theme.shadows[17],
         my: 2,
         mx: { xs: 2 },
-        p: {lg: 4 , xs: 2},
+        p: { lg: 4, xs: 2 },
       }}
     >
-      <Subtitle2 sx={{ pb: {lg: 4 , xs :2 } }}>Reports</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Reports</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          onChange={() => console.log('')}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              accessCompanyReports: !prevState.accessCompanyReports,
+            }));
+          }}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -38,7 +38,7 @@ export const PermissionReports = ({ perms }) => {
             </>
           }
           subTitle='Grants access to all available reports'
-          checked={true}
+          checked={props.perms.accessCompanyReports}
         />
       </Box>
     </Box>

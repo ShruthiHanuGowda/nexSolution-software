@@ -1,22 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 type PermissionResourcesType = {
-  manageResources: boolean;
-  viewResourcesOnCalendar: boolean;
+  perms: { manageResources: boolean; viewResourcesOnCalendar: boolean };
+  setEmployeePermission: any;
 };
 
-export const PermissionResources: React.FC<PermissionResourcesType> = ({
-  perms,
-}) => {
-  const [manageResources, setManageResources] = useState(false);
-  const [viewResourcesOnCalendar, setViewResourcesOnCalendar] = useState(false);
-  useEffect(() => {
-    setManageResources(perms?.manageResources);
-    setViewResourcesOnCalendar(perms?.viewResourcesOnCalendar);
-  }, [perms]);
+export const PermissionResources: React.FC<PermissionResourcesType> = (
+  props
+) => {
   return (
     <Box
       sx={{
@@ -34,8 +28,13 @@ export const PermissionResources: React.FC<PermissionResourcesType> = ({
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              manageResources: !prevState.manageResources,
+            }));
+          }}
+          checked={props.perms.manageResources}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -47,8 +46,13 @@ export const PermissionResources: React.FC<PermissionResourcesType> = ({
                 screen.'
         />
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              viewResourcesOnCalendar: !prevState.viewResourcesOnCalendar,
+            }));
+          }}
+          checked={props.perms.viewResourcesOnCalendar}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

@@ -1,25 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 
 type PermissionTimeClockProps = {
-  manageTimeCards: boolean;
-  viewTimeClockScrean: boolean;
+  perms: { manageTimeCards: boolean; viewTimeClockScrean: boolean };
+  setEmployeePermission: any;
 };
 
-export const PermissionTimeClock: React.FC<PermissionTimeClockProps> = ({
-  perms,
-}) => {
-  const [manageTimeCards, setManageTimeCards] = useState(false);
-  const [viewTimeClockScrean, setViewTimeClockScrean] = useState(false);
-
-  useEffect(() => {
-    setManageTimeCards(perms?.manageTimeCards);
-    setViewTimeClockScrean(perms?.viewTimeClockScrean);
-  }, [perms]);
-
+export const PermissionTimeClock: React.FC<PermissionTimeClockProps> = (
+  props
+) => {
   return (
     <Box
       sx={{
@@ -37,8 +29,13 @@ export const PermissionTimeClock: React.FC<PermissionTimeClockProps> = ({
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              manageTimeCards: !prevState.manageTimeCards,
+            }));
+          }}
+          checked={props.perms.manageTimeCards}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -54,8 +51,13 @@ export const PermissionTimeClock: React.FC<PermissionTimeClockProps> = ({
         />
 
         <SwitchChangerLongType
-          onChange={() => console.log('sdf')}
-          checked={true}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              viewTimeClockScrean: !prevState.viewTimeClockScrean,
+            }));
+          }}
+          checked={props.perms.viewTimeClockScrean}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

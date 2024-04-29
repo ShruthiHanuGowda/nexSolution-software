@@ -294,3 +294,48 @@ export const useEmployeeNotificationOptions = (employeeId: string) => {
     }
   );
 };
+
+const updateEmployeePermissions = async (
+  permissions: any,
+  employeeId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/employee/${employeeId}/permissions`,
+    {
+      method: 'PUT',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(permissions),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetUpdateEmployeePermissions = (employeeId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (permissions) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateEmployeePermissions(
+        permissions,
+        employeeId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('employeePermissions');
+      },
+    }
+  );
+};
