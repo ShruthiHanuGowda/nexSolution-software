@@ -1,4 +1,4 @@
-import { ChangeEvent, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Checkbox,
@@ -11,7 +11,6 @@ import {
   Typography,
 } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { useUploadImages } from 'apis/File/fileApi';
 import { useVerifyEmail, useVerifyMobile } from 'apis/settings/branchApis';
 import {
   useAddBranch,
@@ -23,21 +22,18 @@ import { joinPhonePrefixAndNumber } from 'helpers/phone';
 import { MuiTelInput } from 'mui-tel-input';
 import { branchUploadSchema } from 'schemas';
 import { DEFAULT_BRANCH, TBranch } from 'types/business';
-import { TFile } from 'types/common';
 
 import { Body2, Box, Button, MenuItem } from '@flyksoft/design/components';
 import FormikInputText from '@flyksoft/design/components/formik/FormikInputText';
 import FormikSelect from '@flyksoft/design/components/formik/FormikSelect';
+import UploadImages from '@flyksoft/design/components/formik/UploadImages';
 import { Grid } from '@flyksoft/design/components/importer';
-import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
-import { ImageFile } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/ImageFile';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import MapComponent from '../../../../../../../../Components/Share/MapComponent';
 
 export const AddEditBranch = () => {
   const navigate = useNavigate();
-  const hiddenFileInput = useRef<HTMLInputElement>(null);
   const theme = useTheme();
   const [mobileVerificationSent, setMobileVerificationSent] = useState(false);
   const [emailVerificationSent, setEmailVerificationSent] = useState(false);
@@ -50,8 +46,6 @@ export const AddEditBranch = () => {
   const { editBranch, isLoading: editBranchLoading } = useEditBranch();
   const isInEditMode = !!searchParams.get('id');
   const { branch } = useGetBranch(searchParams.get('id') as string);
-  const { mutateAsync: uploadFile, isLoading: uploadingFiles } =
-    useUploadImages();
 
   const handleSendMobileCode = async (formik: FormikProps<TBranch>) => {
     try {
@@ -61,7 +55,7 @@ export const AddEditBranch = () => {
       console.log(e);
     }
   };
-
+  console.log('1111111', editBranchLoading, addBranchLoading);
   const handleSendEmailCode = async (formik: FormikProps<TBranch>) => {
     try {
       await requestEmailVerifyCode(formik.values.email);
@@ -92,34 +86,6 @@ export const AddEditBranch = () => {
       }) as GridProps<'form'>,
     [isInEditMode]
   );
-
-  async function onImageChange(
-    e: ChangeEvent<HTMLInputElement>,
-    formik: FormikProps<TBranch>
-  ) {
-    if (e.target.files) {
-      const res = (await uploadFile([...e.target.files])) as {
-        results: TFile[];
-      };
-      if (res) {
-        formik.setFieldValue('images', [
-          ...(formik.values.images || []),
-          ...res.results,
-        ]);
-      }
-    }
-  }
-
-  const handleSelectImage = () => {
-    hiddenFileInput.current?.click();
-  };
-
-  const handlePictureDelete = (link: TFile, formik: FormikProps<TBranch>) => {
-    formik.setFieldValue(
-      'images',
-      formik.values.images?.filter((i) => i.url !== link.url) || []
-    );
-  };
   return (
     <Formik<TBranch>
       initialValues={branch || DEFAULT_BRANCH}
@@ -142,6 +108,7 @@ export const AddEditBranch = () => {
             ...newValues,
           });
         }
+
         navigate(ROUTES.SETTING_BRANCHES.main.href);
         actions.resetForm();
       }}
@@ -383,50 +350,6 @@ export const AddEditBranch = () => {
                 }}
               />
             </Grid>
-            <Grid item mt={2} mb={4}>
-              <Body2 mb={2} fontSize={16} fontWeight={600}>
-                Taxes
-              </Body2>
-              <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-                Tax rates will be automatically applied at checkout. You can
-                turn them off for specific services and products if needed.
-              </Body2>
-            </Grid>
-            <Grid item mt={2} mb={2}>
-              <Body2
-                sx={{
-                  color: (theme) => theme.palette.text.primary,
-                  fontWeight: 600,
-                  fontSize: 13,
-                }}
-                mb={1}
-              >
-                Service Tax Rate
-              </Body2>
-              <FormikInputText
-                name='serviceTax'
-                placeholder='5%'
-                type='number'
-              />
-            </Grid>
-            <Grid item mb={2}>
-              <Body2
-                sx={{
-                  color: (theme) => theme.palette.text.primary,
-                  fontWeight: 600,
-                  fontSize: 13,
-                }}
-                mb={1}
-              >
-                Product Tax Rate
-              </Body2>
-              <FormikInputText
-                name='productTax'
-                placeholder='5%'
-                type='number'
-              />
-            </Grid>
-
             <Grid item mb={4} mt={4}>
               <Body2 fontSize={16} fontWeight={600}>
                 Tax
@@ -541,42 +464,15 @@ export const AddEditBranch = () => {
                 Photos
               </Body2>
             </Grid>
-            <Grid item mt={4} sx={{ display: 'flex', justifyContent: 'row' }}>
-              <UploadFile
-                sx={{
-                  p: 0,
-                  m: 0,
-                  mr: 1,
-                  cursor: 'pointer',
-                }}
-                onClick={handleSelectImage}
-              />
-              <Body2
-                onClick={handleSelectImage}
-                sx={{ color: '#5546A0', cursor: 'pointer' }}
-              >
-                Upload image(s)
+            <UploadImages name='images' multiple />
+
+            <Grid item>
+              <Body2 fontSize={16} fontWeight={600}>
+                Profile
               </Body2>
-              <input
-                disabled={uploadingFiles}
-                id='fileInput'
-                style={{
-                  display: 'none',
-                }}
-                ref={hiddenFileInput}
-                type='file'
-                onChange={(e) => onImageChange(e, props)}
-              />
             </Grid>
-            <Grid container mt={2}>
-              {props.values.images?.map((item) => (
-                <ImageFile
-                  key={item.file}
-                  item={item}
-                  handleDelete={(link) => handlePictureDelete(link, props)}
-                />
-              ))}
-            </Grid>
+            <UploadImages name='profile' />
+
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
               <Link to={ROUTES.SETTING_BRANCHES.main.href} replace>
                 <Button variant='outlined'>Cancel</Button>
@@ -587,7 +483,7 @@ export const AddEditBranch = () => {
                 variant='contained'
                 type='submit'
               >
-                {isInEditMode ? 'Edit' : 'Create'}
+                {isInEditMode ? 'Save' : 'Create'}
               </Button>
             </Box>
           </Grid>

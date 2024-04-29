@@ -20,8 +20,6 @@ export type TBranch = {
   description?: string;
   email: string;
   phone?: TPhone;
-  serviceTax: number;
-  productTax: number;
   emailCode?: string;
   mobileCode?: string;
   vatType: 'including' | 'excluding';
@@ -48,8 +46,6 @@ export const DEFAULT_BRANCH: TBranch = {
   description: '',
   email: '',
   phone: { number: '', prefix: '+971' },
-  serviceTax: 0,
-  productTax: 0,
   profile: undefined,
   images: [],
   emailCode: '',

@@ -24,6 +24,7 @@ export const useEditBranch = () => {
       axios.put(`${BASE_URL}/branch`, branch),
     onSuccess: () => {
       queryClient.refetchQueries(['branches']);
+      queryClient.refetchQueries(['branch']);
     },
     onError: (e) => {
       if (isAxiosError(e)) {

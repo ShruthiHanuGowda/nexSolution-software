@@ -101,14 +101,6 @@ const BranchItem: FunctionComponent<Props> = ({ branch }) => {
               title='Phone Number'
               value={joinPhonePrefixAndNumber(branch.phone)}
             />
-            <BranchDataRow
-              title='Service tax rate'
-              value={branch.serviceTax || 0}
-            />
-            <BranchDataRow
-              title='Product tax rate'
-              value={branch.productTax || 0}
-            />
           </Fragment>
         )}
       </Grid>
