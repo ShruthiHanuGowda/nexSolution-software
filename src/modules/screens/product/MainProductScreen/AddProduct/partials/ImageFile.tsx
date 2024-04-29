@@ -30,7 +30,6 @@ export const ImageFile: FunctionComponent<Props> = (props) => {
         px: 1,
         py: 2,
       }}
-      lg={4}
       m={1}
     >
       <img
