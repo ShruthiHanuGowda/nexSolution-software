@@ -1,7 +1,7 @@
 import { Fragment, FunctionComponent } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '@mui/material';
-import { useToggleBranchActivation } from 'apis/Business/branch';
+import { useToggleBranchActivation } from 'apis/settings/Business/branch';
 import { joinPhonePrefixAndNumber } from 'helpers/phone';
 import { TBranch } from 'types/business';
 

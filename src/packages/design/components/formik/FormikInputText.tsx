@@ -18,6 +18,7 @@ const FormikInputText: FunctionComponent<Props> = ({
     <InputText
       {...formik.getFieldProps(name)}
       size={size}
+      disabled={formik.isSubmitting}
       error={!!formik.errors[name]}
       helperText={formik.errors[name] ? (formik.errors[name] as string) : ''}
       {...inputProps}

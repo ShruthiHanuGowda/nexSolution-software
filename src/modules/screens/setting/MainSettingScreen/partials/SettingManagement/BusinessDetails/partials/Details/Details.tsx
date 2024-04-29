@@ -1,6 +1,6 @@
 import { FunctionComponent } from 'react';
 import { useTheme } from '@mui/system';
-import useBusinessDetails from 'apis/Business/useBusinessDetails';
+import useBusinessDetails from 'apis/settings/Business/useBusinessDetails';
 
 import { Body2 } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';

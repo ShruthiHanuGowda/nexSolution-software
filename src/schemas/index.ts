@@ -163,3 +163,12 @@ export const branchUploadSchema = yup.object().shape({
   location: yup.object().optional(),
   tags: yup.array(yup.string().trim()).min(1, 'At least one tag is required'),
 });
+
+export const todoSchema = yup.object({
+  date: yup.string().required('Date is required'),
+  name: yup.string().required('Name is required'),
+  status: yup
+    .string()
+    .oneOf(['done', 'tomorrow', 'upcoming'], 'Invalid status'),
+  description: yup.string().optional(),
+});

@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { useGetBranchesQuery } from 'apis/Branch/branchApis';
 import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
 import {
   useCreateServiceMutation,
   useGetServiceDetailsQuery,
   useUpdateServiceMutation,
 } from 'apis/Service/serviceApis';
+import { useGetBranchesQuery } from 'apis/settings/branchApis';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';

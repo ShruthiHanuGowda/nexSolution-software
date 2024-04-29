@@ -3,7 +3,6 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { LoadingButton } from '@mui/lab';
 import { Button, Select, styled, TextField } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
-import { useGetBranchesQuery } from 'apis/Branch/branchApis';
 import { useDeleteBrand, useGetBrands } from 'apis/Brand/BrandApi';
 import {
   useDeleteCategoryMutation,
@@ -16,6 +15,7 @@ import {
   useGetProductDetails,
   useGetUpdateProduct,
 } from 'apis/Product/ProductApi';
+import { useGetBranchesQuery } from 'apis/settings/branchApis';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useDeleteVendor, useGetVendors } from 'apis/Vendor/VendorApi';
 import dayjs from 'dayjs';

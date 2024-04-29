@@ -1,6 +1,6 @@
 import { FunctionComponent, useEffect } from 'react';
 import { useTheme } from '@mui/system';
-import useBusinessDetails from 'apis/Business/useBusinessDetails';
+import useBusinessDetails from 'apis/settings/Business/useBusinessDetails';
 import { useFormik } from 'formik';
 import { countries } from 'helpers/countries';
 import { businessDetailsSchema } from 'schemas';

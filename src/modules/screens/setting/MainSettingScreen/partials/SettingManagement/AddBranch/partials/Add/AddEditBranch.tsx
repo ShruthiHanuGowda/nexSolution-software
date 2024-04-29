@@ -11,13 +11,13 @@ import {
   Typography,
 } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { useVerifyEmail, useVerifyMobile } from 'apis/Branch/branchApis';
+import { useUploadImages } from 'apis/File/fileApi';
+import { useVerifyEmail, useVerifyMobile } from 'apis/settings/branchApis';
 import {
   useAddBranch,
   useEditBranch,
   useGetBranch,
-} from 'apis/Business/branch';
-import { useUploadImages } from 'apis/File/fileApi';
+} from 'apis/settings/Business/branch';
 import { Formik, FormikProps } from 'formik';
 import { joinPhonePrefixAndNumber } from 'helpers/phone';
 import { MuiTelInput } from 'mui-tel-input';
@@ -124,7 +124,7 @@ export const AddEditBranch = () => {
     <Formik<TBranch>
       initialValues={branch || DEFAULT_BRANCH}
       validationSchema={branchUploadSchema}
-      onSubmit={async (values) => {
+      onSubmit={async (values, actions) => {
         const { profile, images, id, ...newValues } = values;
         const newImages = images?.map((x) => x.file);
         const newProfile = profile?.file;
@@ -143,6 +143,7 @@ export const AddEditBranch = () => {
           });
         }
         navigate(ROUTES.SETTING_BRANCHES.main.href);
+        actions.resetForm();
       }}
       enableReinitialize
     >
