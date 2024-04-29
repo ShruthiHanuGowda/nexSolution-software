@@ -471,7 +471,7 @@ export const AddEditBranch = () => {
                 Profile
               </Body2>
             </Grid>
-            <UploadImages name='profile' />
+            <UploadImages name='profile' title='Upload image' />
 
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
               <Link to={ROUTES.SETTING_BRANCHES.main.href} replace>
