@@ -62,3 +62,8 @@ export interface TLocation {
   latItude: number;
   longItude: number;
 }
+
+export type TBusinessImages = {
+  profile?: TFile;
+  cover?: TFile;
+};

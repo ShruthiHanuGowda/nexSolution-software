@@ -41,7 +41,6 @@ const UploadImages: FunctionComponent<Props> = ({
     [formik.values]
   );
 
-  console.log('=====', formik);
   async function onImageChange(e: ChangeEvent<HTMLInputElement>) {
     if (e.target.files) {
       const res = (await uploadFile([...e.target.files])) as {
