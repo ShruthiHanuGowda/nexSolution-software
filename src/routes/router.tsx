@@ -112,6 +112,7 @@ import { TextContent } from '@flyksoft/modules/screens/setting/MainSettingScreen
 import { TextPreviewContent } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/TextPreviewContent/TextPreviewContent';
 import { Membership } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Membership/Membership';
 import { MembershipHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MembershipHome/MembershipHome';
+import { AdvancedSettings } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AdvancedSettings/AdvancedSettings';
 import { AppointmentBookedPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentBooked/AppointmentBooked';
 import { AppointmentCancelled } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentCancelled/AppointmentCancelled';
 import { CheckInProcess } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/CheckInProcess/CheckInProcess';
@@ -1443,6 +1444,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MESSAGE_ADVANCED_SETTINGS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/advanced_settings',
+      href: accessRoutes('/setting/message-setting/advanced_settings'),
+      title: 'Setting',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -2272,6 +2282,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MESSAGE_SETTING_MEMBERSHIPS.main.path
               ),
               element: <Memberships />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_ADVANCED_SETTINGS.main.path
+              ),
+              element: <AdvancedSettings />,
             },
           ],
         },
