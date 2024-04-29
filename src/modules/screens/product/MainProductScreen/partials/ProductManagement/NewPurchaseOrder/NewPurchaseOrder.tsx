@@ -47,7 +47,7 @@ interface PurchaseOrder {
   status: string;
   totalPrice: number;
   totalVat: number;
-  totalReceivedPrice: number;
+  subTotal: number;
 }
 export const initialPurchaseOrder = {
   vendor: null,
@@ -57,7 +57,7 @@ export const initialPurchaseOrder = {
   status: 'close',
   totalPrice: null,
   totalVat: null,
-  totalReceivedPrice: null,
+  subTotal: null,
 };
 
 export const purchaseOrderAtom = atom<PurchaseOrder>(initialPurchaseOrder);

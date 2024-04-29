@@ -281,6 +281,7 @@ export const ProductPurchaseCheckout = () => {
                           type='number'
                           inputProps={{
                             min: 0,
+                            max: row.quantity,
                             style: {
                               padding: '.3rem',
                               height: '30px',
@@ -319,7 +320,7 @@ export const ProductPurchaseCheckout = () => {
         >
           <Body2>
             Sub Total: {purchaseOrdersDetails?.currencyType}{' '}
-            {purchaseOrdersDetails?.totalReceivedPrice}
+            {purchaseOrdersDetails?.subTotal}
           </Body2>
           <Body2 mt={2}>
             Vat: {purchaseOrdersDetails?.currencyType}{' '}

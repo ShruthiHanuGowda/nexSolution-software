@@ -147,7 +147,7 @@ import { TimeClockApproval } from '@flyksoft/modules/screens/setting/MainSetting
 import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockCheckedIn';
 import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockPin';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
-import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
+import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo/AddToDo';
 import {
   AuthLayout,
   ForgotScreen,

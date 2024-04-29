@@ -59,7 +59,7 @@ export const ProductOverviewTable = () => {
 
     setPurchaseOrder({
       ...purchaseOrder,
-      totalReceivedPrice: totalSub,
+      subTotal: totalSub,
       totalVat: totalVat,
       totalPrice: totalSum,
     });

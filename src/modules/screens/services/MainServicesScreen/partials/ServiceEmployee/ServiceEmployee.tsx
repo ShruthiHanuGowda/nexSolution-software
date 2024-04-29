@@ -27,10 +27,7 @@ interface settingOpt {
 export const ServiceEmployee = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { data: servicesEmployee } = useGetServicesEmployeeQuery(
-    BRANCH_ID,
-    id!
-  );
+  const { data: servicesEmployee } = useGetServicesEmployeeQuery(id!);
   const theme = useTheme();
   const updateEmployeeServiceMutation = useUpdateEmployeesService(BRANCH_ID);
 

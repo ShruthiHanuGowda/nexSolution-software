@@ -58,6 +58,7 @@ const FormikSelect: FunctionComponent<Props> = ({
   return (
     <>
       <Select
+        disabled={formik.isSubmitting}
         name={name}
         onChange={handleChange}
         value={

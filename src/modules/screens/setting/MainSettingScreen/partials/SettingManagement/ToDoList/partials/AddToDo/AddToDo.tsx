@@ -1,152 +1,182 @@
-import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { useMemo } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { BusinessSetupSideBar } from '../../../BusinessSetupSideBar/BusinessSetupSideBar';
 import { useTheme } from '@mui/system';
-import { useNavigate } from 'react-router-dom';
+import { useAddToDO, useEditToDO, useGetToDo } from 'apis/settings/todoApis';
+import { Formik } from 'formik';
+import { todoSchema } from 'schemas';
+import { DEFAULT_TODO, TTodo } from 'types/todo';
+
+import { MenuItem } from '@flyksoft/design/components';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import FormikInputText from '@flyksoft/design/components/formik/FormikInputText';
+import FormikSelect from '@flyksoft/design/components/formik/FormikSelect';
+import { Box, Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { Box } from '@flyksoft/design/components/importer';
-import { InputText, Select, MenuItem } from '@flyksoft/design/components';
+import { ROUTES } from '@flyksoft/routes/router';
+
+import { BusinessSetupSideBar } from '../../../BusinessSetupSideBar/BusinessSetupSideBar';
 
 export const AddToDo = () => {
-  const matches = useMediaQuery('(min-width:900px)');
+  const [searchParams] = useSearchParams();
+  const id = searchParams.get('id');
+  const isEditMode = useMemo(() => !!id, [searchParams]);
   const theme = useTheme();
   const navigate = useNavigate();
-  const [listName, setListName] = useState('');
-  const [date, setDate] = useState('');
-  const [status, setStatus] = useState('');
+  const { todo } = useGetToDo(id!);
+  const { editToDo } = useEditToDO();
+  const { addToDo } = useAddToDO();
+  const matches = useMediaQuery('(min-width:900px)');
   return (
-    <Grid
-      container
-      sx={{
-        border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
-        borderRadius: (theme: any) => theme.spacing(4.5),
-        boxShadow: (theme: any) => theme.shadows[11],
-        backgroundColor: (theme: any) => theme.palette.grey[100],
-        overflow: 'hidden',
-        mr: { lg: 3, xs: 2 },
-        ml: { lg: 3, xs: 2 },
-        width: 'auto',
-        justifyContent: {
-          xs: 'center',
-          lg: 'start',
-        },
+    <Formik<TTodo>
+      initialValues={todo || DEFAULT_TODO}
+      enableReinitialize
+      validationSchema={todoSchema}
+      onSubmit={async (values, actions) => {
+        if (isEditMode) {
+          await editToDo(values);
+        } else {
+          await addToDo(values);
+        }
+        navigate(ROUTES.SETTING_TODO_LIST.main.href);
+        actions.resetForm();
       }}
     >
-      {matches && (
-        <Grid item xl={2.5} lg={3} md={3}>
-          <BusinessSetupSideBar />
-        </Grid>
-      )}
-      <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}>
+      {(props) => (
         <Grid
+          component='form'
+          onSubmit={props.handleSubmit}
           container
-          p={2}
-          lg={8}
-          mt={4}
           sx={{
-            borderRadius: (theme: any) => theme.spacing(2.5),
-            border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
-            backgroundColor: (theme: any) => theme.palette.background.paper,
-            width: '550px',
-            [theme.breakpoints.down('sm')]: {
-              width: 'auto',
+            border: (theme) => `2px solid ${theme.palette.grey[300]}`,
+            borderRadius: (theme) => theme.spacing(4.5),
+            boxShadow: (theme) => theme.shadows[11],
+            backgroundColor: (theme) => theme.palette.grey[100],
+            overflow: 'hidden',
+            mr: { lg: 3, xs: 2 },
+            ml: { lg: 3, xs: 2 },
+            width: 'auto',
+            justifyContent: {
+              xs: 'center',
+              lg: 'start',
             },
           }}
-          direction='column'
         >
-          <Grid item>
-            <Body2 fontSize={20} fontWeight={500}>
-              New List
-            </Body2>
-          </Grid>
-          <Grid item mt={4}>
-            <Body2
+          {matches && (
+            <Grid item xl={2.5} lg={3} md={3}>
+              <BusinessSetupSideBar />
+            </Grid>
+          )}
+          <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}>
+            <Grid
+              container
+              p={2}
+              lg={8}
+              mt={4}
               sx={{
-                color: (theme: any) => theme.palette.text.primary,
-                fontWeight: 600,
+                borderRadius: (theme) => theme.spacing(2.5),
+                border: (theme) => `2px solid ${theme.palette.grey[200]}`,
+                backgroundColor: (theme) => theme.palette.background.paper,
+                width: '550px',
+                [theme.breakpoints.down('sm')]: {
+                  width: 'auto',
+                },
               }}
-              mb={1}
+              direction='column'
             >
-              List Name
-            </Body2>
-            <InputText
-              value={listName}
-              onChange={(e) => setListName(e.target.value)}
-              size='small'
-              placeholder='Cleaning the massage room'
-            />
+              <Grid item>
+                <Body2 fontSize={20} fontWeight={500}>
+                  New List
+                </Body2>
+              </Grid>
+              <Grid item mt={4}>
+                <Body2
+                  sx={{
+                    color: (theme) => theme.palette.text.primary,
+                    fontWeight: 600,
+                  }}
+                  mb={1}
+                >
+                  List Name
+                </Body2>
+                <FormikInputText
+                  name='name'
+                  size='small'
+                  placeholder='Cleaning the massage room'
+                />
+              </Grid>
+              <Grid item mt={2}>
+                <Body2
+                  sx={{
+                    color: (theme) => theme.palette.text.primary,
+                    fontWeight: 600,
+                  }}
+                  mb={1}
+                >
+                  Date
+                </Body2>
+                <FormikInputText
+                  type='date'
+                  name='date'
+                  size='small'
+                  placeholder='2/16/2024'
+                />
+              </Grid>
+              <Grid item mt={2}>
+                <Body2
+                  sx={{
+                    color: (theme) => theme.palette.text.primary,
+                    fontWeight: 600,
+                  }}
+                  mb={1}
+                >
+                  Status
+                </Body2>
+                <FormikSelect name='status' defaultValue='Done' fullWidth>
+                  {[
+                    { value: 'upcoming', lable: 'Upcoming' },
+                    { value: 'tomorrow', lable: 'Tomorrow' },
+                    { value: 'done', lable: 'Done' },
+                  ].map((i) => (
+                    <MenuItem value={i.value}>{i.lable}</MenuItem>
+                  ))}
+                </FormikSelect>
+              </Grid>
+              <Grid item>
+                <Body2
+                  sx={{
+                    fontWeight: 500,
+                  }}
+                  my={2}
+                >
+                  Description
+                </Body2>
+                <FormikInputText
+                  placeholder='Enter your description.'
+                  multiline
+                  rows={3}
+                  name='description'
+                />
+              </Grid>
+              <Box
+                sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
+              >
+                <Link to={ROUTES.SETTING_TODO_LIST.main.href}>
+                  <Button variant='outlined'>Cancel</Button>
+                </Link>
+                <Button
+                  type='submit'
+                  disabled={props.isSubmitting}
+                  sx={{ borderRadius: '10px !important', px: 4 }}
+                  variant='contained'
+                >
+                  Save
+                </Button>
+              </Box>
+            </Grid>
           </Grid>
-          <Grid item mt={2}>
-            <Body2
-              sx={{
-                color: (theme: any) => theme.palette.text.primary,
-                fontWeight: 600,
-              }}
-              mb={1}
-            >
-              Date
-            </Body2>
-            <InputText
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-              size='small'
-              placeholder='2/16/2024'
-            />
-          </Grid>
-          <Grid item mt={2}>
-            <Body2
-              sx={{
-                color: (theme: any) => theme.palette.text.primary,
-                fontWeight: 600,
-              }}
-              mb={1}
-            >
-              Status
-            </Body2>
-            <Select
-              onChange={(value) => {
-                setStatus(value);
-              }}
-              defaultValue='Done'
-              fullWidth
-            >
-              {[
-                { value: 'Done1', lable: 'Done1' },
-                { value: 'Done2', lable: 'Done2' },
-                { value: 'Done3', lable: 'Done3' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
-              ))}
-            </Select>
-          </Grid>
-          <Grid item>
-            <Body2
-              sx={{
-                fontWeight: 500,
-              }}
-              my={2}
-            >
-              Description
-            </Body2>
-            <InputText
-              placeholder='Enter your description.'
-              multiline
-              rows={3}
-            />
-          </Grid>
-          <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-            <Button variant='outlined'>Cancel</Button>
-            <Button
-              sx={{ borderRadius: '10px !important', px: 4 }}
-              variant='contained'
-            >
-              Save
-            </Button>
-          </Box>
         </Grid>
-      </Grid>
-    </Grid>
+      )}
+    </Formik>
   );
 };

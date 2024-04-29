@@ -86,24 +86,27 @@ export const ProductListFilterDrawer: FunctionComponent<
           <Select
             fullWidth
             value={
-              categories?.results.find((cat) => cat.id === selectedCat?.id)
-                ?.name || 'Select an option'
+              categories?.data?.results.find(
+                (cat) => cat.id === selectedCat?.id
+              )?.name || 'Select an option'
             }
             id='category'
             onChange={(e) => {
               const selectedCategoryName = e.target.value;
-              const selectedCategory = categories?.results?.find(
+              const selectedCategory = categories?.data?.results?.find(
                 (cat) => cat.name === selectedCategoryName
               );
               setSelectedCat(selectedCategory);
             }}
             renderValue={(selected) => selected}
           >
-            {categories?.results?.map((cat: { name: string; id: string }) => (
-              <MenuItem id={cat.id} value={cat.name}>
-                {cat.name}
-              </MenuItem>
-            ))}
+            {categories?.data?.results?.map(
+              (cat: { name: string; id: string }) => (
+                <MenuItem id={cat.id} value={cat.name}>
+                  {cat.name}
+                </MenuItem>
+              )
+            )}
           </Select>
         </Grid>
         <Grid item mb={1}>

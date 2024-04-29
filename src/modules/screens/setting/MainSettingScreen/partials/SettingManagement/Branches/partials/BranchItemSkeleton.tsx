@@ -35,8 +35,6 @@ const BranchItemSkeleton: FunctionComponent = () => {
           <BranchDataRow title='Address' isLoading />
           <BranchDataRow title='Email' isLoading />
           <BranchDataRow title='Phone Number' isLoading />
-          <BranchDataRow title='Service tax rate' isLoading />
-          <BranchDataRow title='Product tax rate' isLoading />
         </Fragment>
       </Grid>
     </Grid>

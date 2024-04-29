@@ -21,7 +21,11 @@ import {
   selectedEmployeeAppointmentsAtom,
 } from './partials/FilterDrawer';
 import { NewAppointmentDrawer } from './partials/NewAppointmentDrawer';
-import { WaitListDrawer } from './partials/WaitListDrawer';
+import {
+  selectedWaitlistAtom,
+  WaitListDrawer,
+} from './partials/WaitListDrawer';
+import { WaitListInfoDrawer } from './partials/WaitListDrawer/WaitListInfoDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
 const fakeEvents = [
   {
@@ -163,6 +167,8 @@ const MainAppointmentScreen = () => {
   const [timeBlockBox, setTimeBlockBox] = useState<boolean>(false);
   const [waitListModal, setWaitListModal] = useState<boolean>(false);
   const agenda = useAtomValue(agendaFilterAtom);
+
+  const [selectedWaitlist, setSelectedWaitlist] = useAtom(selectedWaitlistAtom);
 
   const [appointmentModal, setAppointmentModal] = useState(false);
   const [filterModal, setFilterModal] = useState(false);
@@ -617,6 +623,9 @@ const MainAppointmentScreen = () => {
       )}
       {waitListModal && (
         <WaitListDrawer onClose={() => setWaitListModal(false)} />
+      )}
+      {selectedWaitlist && (
+        <WaitListInfoDrawer onClose={() => setSelectedWaitlist(false)} />
       )}
       {filterModal && <FilterDrawer onClose={() => setFilterModal(false)} />}
     </>

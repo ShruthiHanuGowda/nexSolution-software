@@ -1,7 +1,7 @@
 import { Fragment, FunctionComponent } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '@mui/material';
-import { useToggleBranchActivation } from 'apis/Business/branch';
+import { useToggleBranchActivation } from 'apis/settings/Business/branch';
 import { joinPhonePrefixAndNumber } from 'helpers/phone';
 import { TBranch } from 'types/business';
 
@@ -100,14 +100,6 @@ const BranchItem: FunctionComponent<Props> = ({ branch }) => {
             <BranchDataRow
               title='Phone Number'
               value={joinPhonePrefixAndNumber(branch.phone)}
-            />
-            <BranchDataRow
-              title='Service tax rate'
-              value={branch.serviceTax || 0}
-            />
-            <BranchDataRow
-              title='Product tax rate'
-              value={branch.productTax || 0}
             />
           </Fragment>
         )}

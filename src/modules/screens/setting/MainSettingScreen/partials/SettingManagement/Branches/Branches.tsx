@@ -1,6 +1,6 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useGetBranches } from 'apis/Business/branch';
 import { useNavigate } from 'react-router-dom';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useGetBranches } from 'apis/settings/Business/branch';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid } from '@flyksoft/design/components/importer';

@@ -154,12 +154,19 @@ export const branchUploadSchema = yup.object().shape({
       .trim()
       .matches(/^\+971$/, 'Phone prefix must be +971'),
   }),
-  serviceTax: yup.number().min(0).required('Service tax is required'),
-  productTax: yup.number().min(0).required('Product tax is required'),
-  profile: yup.string().trim().optional(),
-  images: yup.array(yup.string().trim()).optional(),
+  profile: yup.object().optional(),
+  images: yup.array().optional(),
   emailCode: yup.string().trim().required(),
   mobileCode: yup.string().trim().required(),
   location: yup.object().optional(),
   tags: yup.array(yup.string().trim()).min(1, 'At least one tag is required'),
+});
+
+export const todoSchema = yup.object({
+  date: yup.string().required('Date is required'),
+  name: yup.string().required('Name is required'),
+  status: yup
+    .string()
+    .oneOf(['done', 'tomorrow', 'upcoming'], 'Invalid status'),
+  description: yup.string().optional(),
 });

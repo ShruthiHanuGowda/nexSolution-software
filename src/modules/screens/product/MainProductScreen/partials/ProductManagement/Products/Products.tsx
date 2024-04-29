@@ -165,7 +165,7 @@ export const Products = () => {
           }}
         >
           <Body1 mb={2} fontWeight={500}>
-            Sub Total: AED {purchaseOrder?.totalReceivedPrice}
+            Sub Total: AED {purchaseOrder?.subTotal}
           </Body1>
           <Body1 mb={2} fontWeight={500}>
             Vat: AED {purchaseOrder?.totalVat}

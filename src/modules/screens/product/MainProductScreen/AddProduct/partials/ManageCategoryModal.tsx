@@ -104,7 +104,7 @@ const ManageCategoryModal = ({ open, onClose }: ManageCategoryModalProps) => {
           </Body2>
         </Box>
         <Divider sx={{ height: 4, mt: 2, mb: 2 }} />
-        {categories?.results?.map((item) => (
+        {categories?.data?.results?.map((item) => (
           <Box sx={{ mt: 3, mb: 3, fontWeight: '500' }}>
             <Box
               sx={{

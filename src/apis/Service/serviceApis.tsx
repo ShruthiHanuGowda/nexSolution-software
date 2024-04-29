@@ -109,15 +109,10 @@ const fetchServiceDetails = async (
   return response.json() as Promise<ServiceResponse>;
 };
 
-const fetchServiceEmployees = async (
-  branchId: string,
-  id: string,
-  token: string
-) => {
+export const fetchServiceEmployees = async (id: string, token: string) => {
   const response = await fetch(`${BASE_URL}/service/${id}/employees`, {
     headers: {
       token: token,
-      branchId: branchId,
     },
   });
   if (!response.ok) {
@@ -341,10 +336,7 @@ export const useGetServiceDetailsQuery = (serviceId: string) => {
   );
 };
 
-export const useGetServicesEmployeeQuery = (
-  branchId: string,
-  serviceId: string
-) => {
+export const useGetServicesEmployeeQuery = (serviceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     ['serviceEmployees', serviceId],
@@ -352,11 +344,7 @@ export const useGetServicesEmployeeQuery = (
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchServiceEmployees(
-        branchId,
-        serviceId,
-        loginResponse?.accessToken
-      );
+      return fetchServiceEmployees(serviceId, loginResponse?.accessToken);
     },
     {
       enabled: !!serviceId && !!loginResponse?.accessToken,

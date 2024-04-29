@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
 
@@ -54,6 +54,8 @@ export const useCreateCustomer = (branchId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const location = useLocation();
+
   return useMutation(
     (newService: any) => {
       if (!loginResponse?.accessToken) {
@@ -64,7 +66,9 @@ export const useCreateCustomer = (branchId: string) => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('filteredCustomers');
-        navigate('/en/customer');
+        if (location.pathname.includes('/create')) {
+          navigate('/en/customer');
+        }
       },
     }
   );
