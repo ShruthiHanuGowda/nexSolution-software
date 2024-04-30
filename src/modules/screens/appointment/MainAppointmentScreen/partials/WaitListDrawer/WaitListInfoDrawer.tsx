@@ -24,7 +24,7 @@ export const WaitListInfoDrawer = (props: WaitListInfoProps) => {
         borderBottom: (theme) => `1px solid ${theme.palette.grey[400]}`,
         boxShadow: (theme) => theme.shadows[9],
         backgroundColor: (theme) => theme.palette.background.paper,
-        height: 650,
+        // height: 650,
         overflow: 'auto',
         position: 'absolute',
         top: 110,
@@ -119,24 +119,56 @@ export const WaitListInfoDrawer = (props: WaitListInfoProps) => {
           </Box>
         </Box>
         <Divider />
-        <Box sx={{ display: 'flex', flexDirection: 'column', p: 3, gap: 2 }}>
-          <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
-            <CalendarIcon sx={{ color: '#808080' }} />
-            <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
-              {waitlistDetails?.availableDates[0]?.date}
-            </Body2>
-          </Box>
-          <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
-            <ClockIcon sx={{ color: '#808080' }} />
-            <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
-              {waitlistDetails?.availableDates[0]?.times[0]}
-            </Body2>
-          </Box>
-        </Box>
+        {waitlistDetails?.requestDates?.map((item) => (
+          <>
+            <Box
+              sx={{ display: 'flex', flexDirection: 'column', p: 3, gap: 2 }}
+            >
+              <Box
+                sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}
+              >
+                <CalendarIcon sx={{ color: '#808080' }} />
+                <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
+                  {item?.date}
+                </Body2>
+              </Box>
+              <Box
+                sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}
+              >
+                <ClockIcon sx={{ color: '#808080' }} />
+                <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
+                  {item?.times[0]}
+                </Body2>
+              </Box>
+            </Box>
+            <Divider />
+          </>
+        ))}
 
         <Divider />
-
-        <Box sx={{ display: 'flex', flexDirection: 'column', p: 3, gap: 2 }}>
+        {waitlistDetails?.services?.map((item) => (
+          <>
+            <Box
+              sx={{ display: 'flex', flexDirection: 'column', p: 3, gap: 2 }}
+            >
+              <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
+                {item?.service?.name}
+              </Body2>
+              <Box
+                sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}
+              >
+                <Body2 sx={{ fontSize: '12px', color: '#808080' }}>with</Body2>
+                <Body2
+                  sx={{ fontSize: '14px', fontWeight: '500', color: '#101010' }}
+                >
+                  {item.employee?.name}
+                </Body2>
+              </Box>
+            </Box>
+            <Divider />
+          </>
+        ))}
+        {/* <Box sx={{ display: 'flex', flexDirection: 'column', p: 3, gap: 2 }}>
           <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
             {waitlistDetails?.services[0]?.service?.name}
           </Body2>
@@ -148,7 +180,7 @@ export const WaitListInfoDrawer = (props: WaitListInfoProps) => {
               {waitlistDetails?.services[0]?.employee?.name}
             </Body2>
           </Box>
-        </Box>
+        </Box> */}
         <Divider />
       </Box>
       <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>

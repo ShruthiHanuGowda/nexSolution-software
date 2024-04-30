@@ -106,7 +106,7 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
               if (newValue) {
                 setSelectedEmployee(newValue);
                 const selectedService = services.find(
-                  (item) => item.id === service.id
+                  (item) => item.service === service.service
                 );
                 selectedService.employee = newValue.id;
                 selectedService.price = newValue.price;
