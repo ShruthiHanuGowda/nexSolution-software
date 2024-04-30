@@ -1,10 +1,11 @@
+import { ReactNode } from 'react';
 import { ButtonBase } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+
 import { Subtitle3 } from '@flyksoft/design';
 import { MoreDotsSvg } from '@flyksoft/icons/svg';
-import { ReactNode } from 'react';
 
 interface ItemOptionType {
   lable: string;
@@ -14,7 +15,7 @@ interface ItemOptionType {
 
 interface DropMenueType {
   items: ItemOptionType[];
-  info?: any
+  info?: any;
 }
 
 export const DropMenue: React.FC<DropMenueType> = (props) => {
@@ -45,14 +46,15 @@ export const DropMenue: React.FC<DropMenueType> = (props) => {
               }}
               {...bindMenu(popupState)}
             >
-              {
-                props.items?.map((item) =>
-                  <MenuItem sx={{ gap: 1, py: 0 }} onClick={() => item.onClick(props.info)}>
-                    {item.icon}
-                    <Subtitle3>{item.lable}</Subtitle3>
-                  </MenuItem>
-                )
-              }
+              {props.items?.map((item) => (
+                <MenuItem
+                  sx={{ gap: 1, py: 0 }}
+                  onClick={() => item.onClick(props.info)}
+                >
+                  {item.icon}
+                  <Subtitle3>{item.lable}</Subtitle3>
+                </MenuItem>
+              ))}
             </Menu>
           </>
         )}

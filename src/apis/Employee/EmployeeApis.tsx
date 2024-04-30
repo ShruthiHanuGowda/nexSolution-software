@@ -1,7 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
+import axios from 'axios';
 import { useAtomValue } from 'jotai';
 import { INotificationOptions } from 'types';
+import { TPaginatedAPIResult } from 'types/common';
+import { TEmployee } from 'types/Employee/common';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 const fetchEmployees = async (
@@ -24,20 +27,15 @@ const fetchEmployees = async (
   return response.json();
 };
 export const useGetEmployees = () => {
-  const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery(
-    'employees',
-
-    () => {
-      if (!loginResponse?.accessToken) {
-        throw new Error('Access token is not available');
-      }
-      return fetchEmployees(loginResponse?.accessToken);
-    },
-    {
-      enabled: !!loginResponse?.accessToken,
-    }
-  );
+  return useQuery<TPaginatedAPIResult<TEmployee>>({
+    queryKey: ['employees'],
+    queryFn: () =>
+      axios
+        .get(
+          `${BASE_URL}/employees?showArchived=false&query=&page=1&itemCount=100`
+        )
+        .then((x) => x.data),
+  });
 };
 
 const fetchEmployeeDetails = async (employeeId: string, token: string) => {

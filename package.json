@@ -66,6 +66,7 @@
     "react-query": "^3.39.3",
     "react-redux": "^9.1.0",
     "react-router-dom": "^6.15.0",
+    "react-to-print": "^2.15.1",
     "recoil": "^0.7.7",
     "sort-by": "^1.2.0",
     "use-query-params": "^2.2.1",

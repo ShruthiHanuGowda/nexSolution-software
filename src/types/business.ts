@@ -22,13 +22,15 @@ export type TBranch = {
   phone?: TPhone;
   emailCode?: string;
   mobileCode?: string;
-  vatType: 'including' | 'excluding';
+  vatType: TVatType;
   profile?: TFile;
   images?: TFile[];
   location: TLocation;
   tags?: string[];
   isActive?: boolean;
 };
+
+export type TVatType = 'including' | 'excluding';
 
 export type TBranchUpload = Omit<TBranch, 'profile' | 'images'> & {
   profile?: string;
