@@ -158,7 +158,6 @@ export const EmployeePermissions = () => {
   const [employeePermission, setEmployeePermission] = useAtom(
     employeePermissionsAtom
   );
-  console.log('employeePPPERMISSION: ', employeePermission.sendCampaigns);
   const {
     data: permissions,
     isError,

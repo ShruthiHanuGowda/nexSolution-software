@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import {
+  Box,
+  ButtonBase,
+  Grid,
   Paper,
   Table,
   TableBody,
@@ -7,42 +10,56 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Grid,
-  Box,
-  ButtonBase
 } from '@mui/material';
-import { DeleteSvg } from '@flyksoft/icons/svg';
-import { ClickText } from '@flyksoft/modules/Components/ClickText';
-import { AddSquare } from '@flyksoft/icons/svg';
+import useMediaQuery from '@mui/material/useMediaQuery';
+
 import { Body2, InputText } from '@flyksoft/design/components';
+import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
+import { ClickText } from '@flyksoft/modules/Components/ClickText';
 
 export const CommissionTable = () => {
-  const [tier, setTier] = useState([{ id: 1, from: 'AED 00.00', to: 'AED 49.99', commission: '10%' }])
+  const matches = useMediaQuery('(max-width:450px)');
+  const [tier, setTier] = useState([
+    { id: 1, from: 'AED 00.00', to: 'AED 49.99', commission: '10%' },
+  ]);
   const [fromPrice, setFromPrice] = useState('');
   const [percentage, setPercentage] = useState('');
   const handleDeleteTier = (id: number) => {
     setTier((prevState) => prevState.filter((prev) => prev.id !== id));
-  }
+  };
   return (
     <Grid>
       <TableContainer component={Paper} sx={{}}>
-        <Table sx={{ border: 'none' }}>
-          <TableHead >
+        <Table size={matches ? 'small' : 'medium'} sx={{ border: 'none' }}>
+          <TableHead>
             <TableRow sx={{ borderBottom: '1px solid  #808080' }}>
               <TableCell
                 sx={{
-                  fontWeight: 600, fontSize: 15, border: 'none', color: '#808080'
+                  fontWeight: 600,
+                  fontSize: { lg: 15, xs: 12 },
+                  border: 'none',
+                  color: '#808080',
                 }}
               >
                 From
               </TableCell>
               <TableCell
-                sx={{ fontWeight: 600, fontSize: 15, border: 'none', color: '#808080' }}
+                sx={{
+                  fontWeight: 600,
+                  fontSize: { lg: 15, xs: 12 },
+                  border: 'none',
+                  color: '#808080',
+                }}
               >
                 To
               </TableCell>
               <TableCell
-                sx={{ fontWeight: 600, fontSize: 15, border: 'none', color: '#808080' }}
+                sx={{
+                  fontWeight: 600,
+                  fontSize: { lg: 15, xs: 12 },
+                  border: 'none',
+                  color: '#808080',
+                }}
               >
                 Commission%
               </TableCell>
@@ -53,24 +70,26 @@ export const CommissionTable = () => {
               <TableRow sx={{ border: 'none' }}>
                 <TableCell
                   sx={{
-                    fontSize: 14,
+                    fontSize: { lg: 14, xs: 10 },
                     color: '#808080',
                     border: 'none',
                     padding: 0,
                   }}
                 >
-                  <Body2>
-                    AED 50.00
-                  </Body2>
+                  <Body2 fontSize={{ lg: 15, xs: 12 }}>AED 50.00</Body2>
                 </TableCell>
                 <TableCell
-                  sx={{ fontSize: 14, color: '#808080', border: 'none' }}
+                  sx={{
+                    fontSize: { lg: 14, xs: 10 },
+                    color: '#808080',
+                    border: 'none',
+                  }}
                 >
                   AED 49.99
                 </TableCell>
                 <TableCell
                   sx={{
-                    fontSize: 14,
+                    fontSize: { lg: 14, xs: 10 },
                     color: '#808080',
                     border: 'none',
                     padding: 0,
@@ -79,7 +98,12 @@ export const CommissionTable = () => {
                     marginLeft: '2rem',
                   }}
                 >
-                  <Body2 sx={{ borderBottom: '1px solid #808080', width: 'fit-content' }}>
+                  <Body2
+                    sx={{
+                      borderBottom: '1px solid #808080',
+                      width: 'fit-content',
+                    }}
+                  >
                     10%
                   </Body2>
                   <ButtonBase onClick={() => handleDeleteTier(info.id)}>
@@ -91,33 +115,58 @@ export const CommissionTable = () => {
             <TableRow sx={{ border: 'none' }}>
               <TableCell
                 sx={{
-                  fontSize: 14,
+                  fontSize: { lg: 14, xs: 10 },
                   color: '#808080',
                   border: 'none',
                   padding: 0,
                 }}
               >
-                <InputText type='number' sx={{
-                  ackgroundColor: '#F0F0F0',
-                  '& .MuiInputBase-root': { border: 'none' },
-                  '& .MuiInputBase-root:focus-within': { border: 'none' },
-                  '& .MuiInputBase-root:hover': { border: 'none' },
-                }} placeholder='e.g.  AED 100.00' value={fromPrice} onChange={(e) => setFromPrice(e.target.value)} />
-                <Box ml={1} mt={-2} sx={{
-                  backgroundColor: ' #808080',
-                  width: 110,
-                  height: '1px',
-                }}>
-                </Box>
+                <InputText
+                  type='number'
+                  inputProps={{
+                    style: {
+                      padding: '20px 0',
+                      fontSize: '10px',
+                    },
+                  }}
+                  sx={{
+                    width: '40px',
+                    ackgroundColor: '#F0F0F0',
+                    '& .MuiInputBase-root': { border: 'none' },
+                    '& .MuiInputBase-root:focus-within': { border: 'none' },
+                    '& .MuiInputBase-root:hover': { border: 'none' },
+                    '& .MuiInputBase-input': {
+                      '& .MuiInputBase-root input ': {
+                        padding: 0,
+                      },
+                    },
+                  }}
+                  placeholder='e.g. AED 100.00'
+                  value={fromPrice}
+                  onChange={(e) => setFromPrice(e.target.value)}
+                />
+                <Box
+                  ml={1}
+                  mt={-2}
+                  sx={{
+                    backgroundColor: ' #808080',
+                    width: 40,
+                    height: '1px',
+                  }}
+                ></Box>
               </TableCell>
               <TableCell
-                sx={{ fontSize: 14, color: '#808080', border: 'none' }}
+                sx={{
+                  fontSize: { lg: 14, xs: 10 },
+                  color: '#808080',
+                  border: 'none',
+                }}
               >
                 AED 49.99
               </TableCell>
               <TableCell
                 sx={{
-                  fontSize: 14,
+                  fontSize: { lg: 14, xs: 10 },
                   color: '#808080',
                   border: 'none',
                   padding: 0,
@@ -127,22 +176,30 @@ export const CommissionTable = () => {
                 }}
               >
                 <Box>
-                  <InputText type='number' sx={{
-                    ackgroundColor: '#F0F0F0',
-                    '& .MuiInputBase-root': { border: 'none', padding: '0rem  ' },
-                    '& .MuiInputBase-root:focus-within': { border: 'none' },
-                    '& .MuiInputBase-root:hover': { border: 'none' },
-                  }}
+                  <InputText
+                    type='number'
+                    sx={{
+                      ackgroundColor: '#F0F0F0',
+                      '& .MuiInputBase-root': {
+                        border: 'none',
+                        padding: '0rem  ',
+                      },
+                      '& .MuiInputBase-root:focus-within': { border: 'none' },
+                      '& .MuiInputBase-root:hover': { border: 'none' },
+                    }}
                     placeholder='e.g10%'
                     value={percentage}
                     onChange={(e) => setPercentage(e.target.value)}
                   />
-                  <Box ml={2} mt={-2} sx={{
-                    borderBottom: '1px solid #808080',
-                    width: 60,
-                    height: '1px',
-                  }}>
-                  </Box>
+                  <Box
+                    ml={2}
+                    mt={-2}
+                    sx={{
+                      borderBottom: '1px solid #808080',
+                      width: 60,
+                      height: '1px',
+                    }}
+                  ></Box>
                 </Box>
               </TableCell>
             </TableRow>
@@ -151,9 +208,19 @@ export const CommissionTable = () => {
       </TableContainer>
       <ClickText
         ClickIcon={<AddSquare />}
-        onClick={() => setTier([...tier, { id: tier.length + 1, from: 'AED 100.00', to: 'AED 99.99', commission: '15%' }])}
-        text={"Add tier"}
+        onClick={() =>
+          setTier([
+            ...tier,
+            {
+              id: tier.length + 1,
+              from: 'AED 100.00',
+              to: 'AED 99.99',
+              commission: '15%',
+            },
+          ])
+        }
+        text={'Add tier'}
       />
     </Grid>
-  )
-}
+  );
+};

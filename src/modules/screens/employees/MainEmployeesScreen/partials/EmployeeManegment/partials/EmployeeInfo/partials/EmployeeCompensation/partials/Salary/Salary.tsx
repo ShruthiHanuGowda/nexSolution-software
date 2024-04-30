@@ -1,10 +1,19 @@
-import { useState, useEffect } from 'react';
-import { Body1, Body2, Box, FormControlLabel, Switch } from '@flyksoft/design';
-import { InputText } from '@flyksoft/design';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useEffect, useState } from 'react';
+
+import {
+  Body1,
+  Body2,
+  Box,
+  FormControlLabel,
+  InputText,
+  Switch,
+} from '@flyksoft/design';
 
 export const Salary = (props: any) => {
+  const matches = useMediaQuery('(max-width:450px)');
   const [dispatchCompleted, setDispatchCompleted] = useState(false);
-  const [amount, setAmount] = useState('')
+  const [amount, setAmount] = useState('');
   useEffect(() => {
     if (dispatchCompleted) {
       props.submit();
@@ -20,16 +29,17 @@ export const Salary = (props: any) => {
         borderRadius: (theme) => theme.spacing(3),
         border: (theme) => `1px solid ${theme.palette.grey[300]}`,
         boxShadow: (theme) => theme.shadows[17],
-        mb: 3,
+        mb: { lg: 3, xs: 1 },
         p: 2,
-        pl: 4,
+        pl: { lg: 4, xs: 2 },
+        mx: { lg: 0, xs: 2 },
       }}
     >
       <FormControlLabel
         sx={{
           alignItems: 'start',
           '& .MuiTypography-root': {
-            fontSize: '16px',
+            fontSize: !matches ? '16px' : '12px',
             fontWeight: 500,
           },
         }}
@@ -56,33 +66,47 @@ export const Salary = (props: any) => {
           </>
         }
       />
-      {
-        props.salaryState && <Box ml={9} sx={{
-          display: 'flex',
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}>
+      {props.salaryState && (
+        <Box
+          ml={9}
+          sx={{
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
           <Body2 mt={2}>Amount per month</Body2>
-          <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'end' }}>
-            <InputText type='number' sx={{
-              ackgroundColor: '#F0F0F0',
-              width: '160px',
-              padding: '0',
-              '& .MuiInputBase-root': { border: 'none', padding: '0rem' },
-              '& .MuiInputBase-root:focus-within': { border: 'none' },
-              '& .MuiInputBase-root:hover': { border: 'none' },
-            }} placeholder='e.g. AED 10.00'
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'flex-start',
+              alignItems: 'end',
+            }}
+          >
+            <InputText
+              type='number'
+              sx={{
+                ackgroundColor: '#F0F0F0',
+                width: '160px',
+                padding: '0',
+                '& .MuiInputBase-root': { border: 'none', padding: '0rem' },
+                '& .MuiInputBase-root:focus-within': { border: 'none' },
+                '& .MuiInputBase-root:hover': { border: 'none' },
+              }}
+              placeholder='e.g. AED 10.00'
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               size='e.g. AED 100.00'
             />
-            <Box mt={-2} sx={{ height: '1px', width: 150, backgroundColor: '#808080' }}>
-            </Box>
+            <Box
+              mt={-2}
+              sx={{ height: '1px', width: 150, backgroundColor: '#808080' }}
+            ></Box>
           </Box>
         </Box>
-      }
+      )}
     </Box>
-
   );
 };

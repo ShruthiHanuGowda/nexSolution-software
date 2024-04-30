@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import RadioGroup from '@mui/material/RadioGroup';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 import {
   Body2,
@@ -13,6 +14,7 @@ import {
 import { CommissionTable } from './partials/CommissionTable/CommissionTable';
 
 export const ServiceCommission = (props: any) => {
+  const matches = useMediaQuery('(max-width:450px)');
   const [dispatchCompleted, setDispatchCompleted] = useState(false);
   const [commisionKind, setCommisionKind] = useState('');
   const [typeKind, setTypeKind] = useState('');
@@ -44,15 +46,24 @@ export const ServiceCommission = (props: any) => {
         borderRadius: (theme) => theme.spacing(3),
         border: (theme) => `1px solid ${theme.palette.grey[300]}`,
         boxShadow: (theme) => theme.shadows[17],
-        mb: 3,
-        p: 4,
+        mb: { lg: 3, xs: 1 },
+        p: { lg: 4, xs: 1 },
+        mx: { lg: 0, xs: 2 },
+        mt: { lg: 0, xs: 2 },
       }}
     >
-      <Box sx={{ pt: 3, display: 'grid', gap: 1, mb: 5 }}>
+      <Box
+        sx={{
+          pt: { lg: 3, xs: 1 },
+          display: 'grid',
+          gap: 1,
+          mb: { lg: 5, xs: 2 },
+        }}
+      >
         <FormControlLabel
           sx={{
             '& .MuiTypography-root': {
-              fontSize: '16px',
+              fontSize: matches ? '12px' : '16px',
               fontWeight: 600,
             },
           }}
@@ -72,7 +83,13 @@ export const ServiceCommission = (props: any) => {
           }
           label='Service Commission'
         />
-        <Body2 sx={{ color: (theme) => theme.palette.text.secondary, pl: 7 }}>
+        <Body2
+          sx={{
+            color: (theme) => theme.palette.text.secondary,
+            pl: 7,
+          }}
+          fontSize={matches ? '10px' : '16px'}
+        >
           Compensation is calculated as a percentage of service sales
         </Body2>
 
@@ -89,7 +106,7 @@ export const ServiceCommission = (props: any) => {
               marginRight: 1,
               marginLeft: -0.5,
             },
-            marginTop: '2rem',
+            marginTop: matches ? '1rem' : '2rem',
             paddingLeft: '3.5rem',
           }}
         >
@@ -97,16 +114,24 @@ export const ServiceCommission = (props: any) => {
             value='Basic'
             control={<Radio />}
             label='Basic service commission'
+            sx={{
+              '& .MuiTypography-root': {
+                fontSize: matches ? '13px' : '16px',
+              },
+            }}
           />
           <Body2
             ml={5.5}
             mt={1}
-            mb={4}
-            sx={{ color: (theme) => theme.palette.text.secondary }}
+            mb={{ lg: 4, xs: 2 }}
+            sx={{
+              color: (theme) => theme.palette.text.secondary,
+              fontSize: matches ? '12px' : '14px',
+            }}
           >
             A flat percentage of total sales
           </Body2>
-          {commisionKind === "Basic" ? (
+          {commisionKind === 'Basic' ? (
             <Box
               ml={5.5}
               mb={4}
@@ -117,10 +142,12 @@ export const ServiceCommission = (props: any) => {
                 justifyContent: 'space-between',
               }}
             >
-              <Body2>Default Percentage</Body2>
+              <Body2 fontSize={{ lg: '15px', xs: '10px' }}>
+                Default Percentage
+              </Body2>
               <InputText
                 sx={{
-                  width: '100px',
+                  width: matches ? '40px' : '100px',
                   borderBottom: '1px solid black',
                   ackgroundColor: '#F0F0F0',
                   '& input': {
@@ -146,23 +173,31 @@ export const ServiceCommission = (props: any) => {
             value='Sliding'
             control={<Radio />}
             label='Sliding scale service commission'
+            sx={{
+              '& .MuiTypography-root': {
+                fontSize: matches ? '13px' : '16px',
+              },
+            }}
           />
           <Body2
             ml={5.5}
             mt={1}
-            mb={4}
-            sx={{ color: (theme) => theme.palette.text.secondary }}
+            mb={{ lg: 4, xs: 2 }}
+            sx={{
+              color: (theme) => theme.palette.text.secondary,
+              fontSize: matches ? '12px' : '14px',
+            }}
           >
             Percentage depends on amount sold
           </Body2>
         </RadioGroup>
         {commisionKind === 'Sliding' && (
-          <Box sx={{ marginLeft: '4rem' }}>
+          <Box sx={{ marginLeft: !matches ? '4rem' : '0' }}>
             <CommissionTable />
           </Box>
         )}
         {commisionKind === 'Sliding' && (
-          <Box ml={8} mt={4}>
+          <Box ml={{ lg: 8, xs: 0 }} mt={4}>
             <Body2 fontSize={14} fontWeight={500} sx={{ color: '#808080' }}>
               Type
             </Body2>
