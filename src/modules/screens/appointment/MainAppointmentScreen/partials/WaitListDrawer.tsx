@@ -150,7 +150,7 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
                 >
                   <Box>
                     <Body2 sx={{ fontSize: '14px', fontWeight: 600, mb: 1 }}>
-                      {waitlist?.employees[0]?.name}
+                      {waitlist?.customer}
                     </Body2>
                     <Body2 sx={{ fontSize: '13px', fontWeight: 500, mb: 1 }}>
                       {formattedDate}
