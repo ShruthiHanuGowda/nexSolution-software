@@ -50,7 +50,7 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
           }}
         >
           {props?.times?.map((time) => (
-            <Body2 sx={{ fontWeight: 600 }} fontSize={{ lg: 16, xs: 12 }}>
+            <Body2 sx={{ fontWeight: 600 }} fontSize={{ lg: 16, xs: 9 }}>
               {' '}
               {moment(time.startAt, 'HH:mm:ss').format('h:mm A')} -
               {moment(time.endAt, 'HH:mm:ss').format('h:mm A')}
