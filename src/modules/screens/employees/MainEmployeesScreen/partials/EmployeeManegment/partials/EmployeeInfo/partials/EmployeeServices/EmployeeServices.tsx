@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { useGetEmployeeServices } from 'apis/Employee/EmployeeApis';
 import { useUpdateEmployeesService } from 'apis/Service/serviceApis';
 
@@ -15,6 +16,7 @@ import {
 import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 export const EmployeeServices = () => {
+  const matches = useMediaQuery('(max-width:450px)');
   const { id } = useParams();
   const { data: employeeServices } = useGetEmployeeServices(id);
   const updateEmployeeServiceMutation = useUpdateEmployeesService(BRANCH_ID);
@@ -124,7 +126,7 @@ export const EmployeeServices = () => {
                 <FormControlLabel
                   sx={{
                     '& .MuiTypography-root': {
-                      fontSize: '16px',
+                      fontSize: matches ? '14px' : '16px',
                       fontWeight: 600,
                     },
                   }}
@@ -168,7 +170,7 @@ export const EmployeeServices = () => {
                     justifyContent: 'center',
                   }}
                 >
-                  <Body2 fontSize={16} fontWeight={500}>
+                  <Body2 fontSize={{ lg: 16, xs: 12 }} fontWeight={500}>
                     Duration
                   </Body2>
                 </Grid>
@@ -200,7 +202,7 @@ export const EmployeeServices = () => {
                     justifyContent: 'center',
                   }}
                 >
-                  <Body2 fontSize={16} fontWeight={500}>
+                  <Body2 fontSize={{ lg: 16, xs: 12 }} fontWeight={500}>
                     Price
                   </Body2>
                 </Grid>
@@ -230,7 +232,7 @@ export const EmployeeServices = () => {
                       color: (theme) => theme.palette.primary.main,
                       cursor: 'pointer',
                     }}
-                    fontSize={16}
+                    fontSize={{ lg: 16, xs: 14 }}
                     onClick={() => {
                       toggleAdditionalOptionsVisibility(item?.service.id);
                     }}
@@ -252,13 +254,13 @@ export const EmployeeServices = () => {
                     mt={2}
                     ml={6}
                   >
-                    <Body2 fontSize={15} fontWeight={500}>
+                    <Body2 fontSize={{ lg: 15, xs: 12 }} fontWeight={500}>
                       Enable in online booking
                     </Body2>
                     <FormControlLabel
                       sx={{
                         '& .MuiTypography-root': {
-                          fontSize: '16px',
+                          fontSize: matches ? '12px' : '16px',
                           fontWeight: 600,
                         },
                       }}
@@ -298,13 +300,17 @@ export const EmployeeServices = () => {
                     mt={3}
                     ml={6}
                   >
-                    <Body2 fontSize={15} fontWeigh={500}>
+                    <Body2 fontSize={{ lg: 15, xs: 12 }} fontWeigh={500}>
                       Online booking
                     </Body2>
                     <Body2
                       fontWeigh={600}
-                      fontSize={14}
-                      sx={{ color: '#5546A0', cursor: 'pointer' }}
+                      fontSize={{ lg: 14, xs: 12 }}
+                      sx={{
+                        color: '#5546A0',
+                        cursor: 'pointer',
+                        marginLeft: '.3rem',
+                      }}
                     >
                       Direct link
                     </Body2>
