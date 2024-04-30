@@ -70,7 +70,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
         borderBottom: (theme) => `1px solid ${theme.palette.grey[400]}`,
         boxShadow: (theme) => theme.shadows[9],
         backgroundColor: (theme) => theme.palette.background.paper,
-        height: 650,
+        // height: 650,
         overflow: 'auto',
         position: 'absolute',
         top: 110,

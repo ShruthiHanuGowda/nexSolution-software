@@ -21,7 +21,6 @@ const AddServiceMenu = () => {
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [services, setServices] = useState([]);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
-  const [employeeQuery, setEmployeeQuery] = useState(' ');
 
   const [waitlistFilter, setWaitlistFilter] = useAtom(waitlistFilterAtom);
 
@@ -29,7 +28,6 @@ const AddServiceMenu = () => {
     serviceQuery,
     BRANCH_ID
   );
-  // const { data: servicesEmployee } = useGetServicesEmployeeQuery(serviceID);
 
   const serviceList =
     searchService?.results
@@ -55,6 +53,7 @@ const AddServiceMenu = () => {
     }
   }, [services]);
 
+  console.log('services', services);
   return (
     <Box>
       {services.map((service, index) => {
@@ -106,10 +105,11 @@ const AddServiceMenu = () => {
             />
           )}
         />
-      ) : //TODO: just add one service later handle service array
-      services?.length > 0 ? (
-        <></>
       ) : (
+        //   //TODO: just add one service later handle service array
+        // services?.length > 0 ? (
+        //   <></>
+        // )
         <Box
           display='flex'
           sx={{ mt: 1, pl: 3, pt: 1 }}
