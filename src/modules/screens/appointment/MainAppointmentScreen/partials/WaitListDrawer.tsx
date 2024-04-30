@@ -4,7 +4,7 @@ import { useCreateWaitlist, useGetWaitlists } from 'apis/Waitlist/waitlistApi';
 import { atom, useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, Box, Button, Divider, H5 } from '@flyksoft/design/components';
-import { ArrowRight } from '@flyksoft/icons/svg';
+import { ArrowRight, CloseSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import NewEntryWaitlist from './WaitListDrawer/NewEntryWaitlist';
@@ -84,7 +84,13 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
         }}
       >
         <Box sx={{ flex: 1 }}>
-          <H5 sx={{ p: 3 }}>Waitlist</H5>
+          <Box sx={{ display: 'flex', p: 3, alignItems: 'center' }}>
+            <CloseSvg
+              sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
+              onClick={() => props.onClose()}
+            />
+            <H5>Waitlist</H5>
+          </Box>
           <Divider />
           {/* {!showFilters && (
             <Box
