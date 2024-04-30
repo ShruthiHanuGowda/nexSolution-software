@@ -1,15 +1,17 @@
 import React, { FunctionComponent } from 'react';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import moment from 'moment';
 
 import { Body2, Box, ButtonBase, H6, Modal, Subtitle3 } from '@flyksoft/design';
 import { EditSvg } from '@flyksoft/icons/svg';
 
 import { RepeatingShiftsModal, WorkHourEditModal } from './partials';
 import { WorkHoursDateListProps } from '.';
-import moment from 'moment';
 
 export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
   props
 ) => {
+  const matches = useMediaQuery('(max-width:450px)');
   const [open, setOpen] = React.useState(false);
   const [openRepeatingShiftsModal, setOpenRepeatingShiftsModal] =
     React.useState(false);
@@ -19,10 +21,21 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
   const parsedDate = moment(props.date);
   return (
     <>
-      <Box sx={{ display: 'flex', gap: 3, pb: 2, alignItems: 'center' }}>
-        <Box sx={{ display: 'grid', gap: 0.5, width: '50px' }}>
-          <H6 sx={{ fontWeight: 700 }}>{parsedDate.format('ddd')}</H6>
-          <Subtitle3 fontWeight={500} fontSize={12}>
+      <Box
+        sx={{
+          display: 'flex',
+          gap: { lg: 3, xs: 1 },
+          pb: { lg: 2, xs: 1 },
+          alignItems: 'center',
+        }}
+      >
+        <Box
+          sx={{ display: 'grid', gap: 0.5, width: matches ? '40px' : '50px' }}
+        >
+          <H6 sx={{ fontWeight: 600 }} fontSize={{ lg: 16, xs: 13 }}>
+            {parsedDate.format('ddd')}
+          </H6>
+          <Subtitle3 fontWeight={500} fontSize={{ lg: 12, xs: 10 }}>
             {parsedDate.format('MM/DD')}
           </Subtitle3>
         </Box>
@@ -33,11 +46,11 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
             flex: 1,
             backgroundColor: (theme) => theme.palette.grey[100],
             borderRadius: (theme) => theme.spacing(1.5),
-            p: 3,
+            p: { lg: 3, xs: 1 },
           }}
         >
           {props?.times?.map((time) => (
-            <Body2 sx={{ fontWeight: 600 }}>
+            <Body2 sx={{ fontWeight: 600 }} fontSize={{ lg: 16, xs: 12 }}>
               {' '}
               {moment(time.startAt, 'HH:mm:ss').format('h:mm A')} -
               {moment(time.endAt, 'HH:mm:ss').format('h:mm A')}
@@ -47,7 +60,12 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
             <Body2 sx={{ fontWeight: 600 }}> </Body2>
           )}
           <ButtonBase onClick={handleOpen}>
-            <EditSvg />
+            <EditSvg
+              style={{
+                width: matches ? '15px' : 'auto',
+                height: matches ? '15px' : 'auto',
+              }}
+            />
           </ButtonBase>
         </Box>
       </Box>
