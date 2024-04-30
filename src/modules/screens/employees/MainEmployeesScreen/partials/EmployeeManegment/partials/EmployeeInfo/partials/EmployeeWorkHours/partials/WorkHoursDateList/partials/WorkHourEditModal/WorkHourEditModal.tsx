@@ -14,13 +14,13 @@ export const WorkHourEditModal = (props: {
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          width: 870,
+          width: { lg: 870, xs: 300 },
           backgroundColor: '#101010CC',
           bgcolor: 'background.paper',
           borderRadius: (theme) => theme.spacing(3.5),
           boxShadow: 24,
           p: 4,
-          pb: 10,
+          pb: { lg: 10, xs: 4 },
         }}
       >
         <Box
@@ -29,10 +29,14 @@ export const WorkHourEditModal = (props: {
             flexDirection: 'column',
             justifyContent: 'center',
             alignItems: 'center',
-            gap: 6,
+            gap: { lg: 6, xs: 2 },
           }}
         >
-          <Subtitle1 sx={{ pb: 4 }}>What would you like to edit?</Subtitle1>
+          <Subtitle1
+            sx={{ pb: { lg: 4, xs: 1 }, fontSize: { lg: 20, xs: 12 } }}
+          >
+            What would you like to edit?
+          </Subtitle1>
           <ButtonBase onClick={() => props.onRepeating(false)}>
             <Box
               sx={{
@@ -40,13 +44,18 @@ export const WorkHourEditModal = (props: {
                 borderRadius: (theme) => theme.spacing(2),
                 display: 'grid',
                 alignContent: 'center',
-                gap: 3,
-                p: 4,
-                width: 520,
+                gap: { lg: 3, xs: 1 },
+                p: { lg: 4, xs: 1 },
+                width: { lg: 520, xs: 280 },
               }}
             >
-              <Subtitle1>Repeating shifts</Subtitle1>
-              <Body1 sx={{ color: (theme) => theme.palette.text.secondary }}>
+              <Subtitle1 fontWeight={600} fontSize={{ lg: 20, xs: 12 }}>
+                Repeating shifts
+              </Subtitle1>
+              <Body1
+                fontSize={{ lg: 18, xs: 10 }}
+                sx={{ color: (theme) => theme.palette.text.secondary }}
+              >
                 All Fridays beginning with Nov 24,2023
               </Body1>
             </Box>
@@ -58,13 +67,20 @@ export const WorkHourEditModal = (props: {
                 borderRadius: (theme) => theme.spacing(2),
                 display: 'grid',
                 alignContent: 'center',
-                gap: 3,
-                p: 4,
-                width: 520,
+                gap: { lg: 3, xs: 1 },
+                p: { lg: 4, xs: 1 },
+                width: { lg: 520, xs: 280 },
               }}
             >
-              <Subtitle1>This day only</Subtitle1>
-              <Body1 sx={{ color: (theme) => theme.palette.text.secondary }}>
+              <Subtitle1
+                sx={{ pb: { lg: 2, xs: 0 }, fontSize: { lg: 20, xs: 12 } }}
+              >
+                This day only
+              </Subtitle1>
+              <Body1
+                fontSize={{ lg: 18, xs: 10 }}
+                sx={{ color: (theme) => theme.palette.text.secondary }}
+              >
                 Only Nov 24, 2023
               </Body1>
             </Box>
