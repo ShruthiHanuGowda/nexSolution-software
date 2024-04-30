@@ -84,7 +84,7 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
         borderBottom: (theme) => `1px solid ${theme.palette.grey[400]}`,
         boxShadow: (theme) => theme.shadows[9],
         backgroundColor: (theme) => theme.palette.background.paper,
-        // height: 650,
+        height: 'calc(100vh - 120px)',
         overflow: 'auto',
         position: 'absolute',
         top: 110,
