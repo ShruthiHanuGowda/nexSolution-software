@@ -155,8 +155,19 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
                     <Body2 sx={{ fontSize: '13px', fontWeight: 500, mb: 1 }}>
                       {formattedDate}
                     </Body2>
-                    <Body2 sx={{ fontSize: '13px', fontWeight: 500 }}>
-                      1 service with {waitlist?.employees[0]?.name}
+                    <Body2
+                      sx={{
+                        fontSize: '13px',
+                        fontWeight: 500,
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        display: '-webkit-box',
+                        WebkitLineClamp: '2',
+                        WebkitBoxOrient: 'vertical',
+                      }}
+                    >
+                      {waitlist?.serviceCount} service with{' '}
+                      {waitlist?.employees.join(', ')}
                     </Body2>
                   </Box>
                   <ArrowRight />
