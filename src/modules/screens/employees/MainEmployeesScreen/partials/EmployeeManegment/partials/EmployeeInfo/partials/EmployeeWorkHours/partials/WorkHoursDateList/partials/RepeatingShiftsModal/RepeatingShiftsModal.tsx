@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
-import { Body1, Box, Button, ButtonBase, Subtitle1 } from '@flyksoft/design';
-import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
-import { Shift } from './partials/shift/shift';
-import { Switch, FormControlLabel } from '@flyksoft/design/components';
-import { useCreateWorkingHoursMutation } from 'apis/Employee/';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { useGetWorkingHoursForDateQuery } from 'apis/Employee';
-import { useEffect } from 'react';
+import { useCreateWorkingHoursMutation } from 'apis/Employee/';
+
+import { Body1, Box, Button, ButtonBase, Subtitle1 } from '@flyksoft/design';
+import { FormControlLabel, Switch } from '@flyksoft/design/components';
+import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
+
+import { Shift } from './partials/shift/shift';
 
 type ShiftItem = {
   id: string;
@@ -29,6 +31,7 @@ type CreateWorkingHour = {
 export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   props: any
 ) => {
+  const matches = useMediaQuery('(max-width:450px)');
   const [createWorkingHours] = useCreateWorkingHoursMutation();
   const [shifts, setShifts] = useState<Array<ShiftItem>>([]);
   const [notWorking, setNotWorking] = useState<boolean>(false);
@@ -65,7 +68,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
     setShifts((prevState) => prevState.filter((item) => item.id !== id));
   };
   const submit = async () => {
-    let data: CreateWorkingHour = {
+    const data: CreateWorkingHour = {
       employee: id,
       type: props.thisDayOnly ? 'dayOnly' : 'repeating',
       times: shifts,
@@ -111,7 +114,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          width: 700,
+          width: { lg: 700, xs: 300 },
           backgroundColor: '#101010CC',
           bgcolor: 'background.paper',
           borderRadius: (theme) => theme.spacing(3.5),
@@ -125,9 +128,9 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             flexDirection: 'column',
             justifyContent: 'center',
             alignItems: 'center',
-            gap: 9,
-            px: 12,
-            pb: 8,
+            gap: { lg: 9, xs: 3 },
+            px: { lg: 12, xs: 2 },
+            pb: { lg: 8, xs: 2 },
           }}
         >
           <Box
@@ -138,12 +141,18 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               alignItems: 'center',
             }}
           >
-            <Subtitle1 sx={{ pb: 4 }}>
+            <Subtitle1
+              fontSize={{ lg: 20, xs: 12 }}
+              sx={{ pb: { lg: 4, xs: 2 } }}
+            >
               {!props.thisDayOnly
                 ? 'Edit shifts for Fridays'
                 : 'Edit shift for Wednesday, Nov 22, 2023'}
             </Subtitle1>
-            <Body1>
+            <Body1
+              sx={{ textAlign: matches ? 'center' : '' }}
+              fontSize={{ lg: 18, xs: 12 }}
+            >
               {!props.thisDayOnly
                 ? 'Changes apply to all Fridays starting on Nov 24, 2023. This will not affect days with manual schedule overrides.'
                 : 'Changes only affect shifts on this day.'}
@@ -151,11 +160,15 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
           </Box>
 
           {props.thisDayOnly ? (
-            <Box mb={-6} mt={-6} sx={{ width: '100%' }}>
+            <Box
+              mb={{ lg: -6, xs: 0 }}
+              mt={{ lg: -6, xs: 0 }}
+              sx={{ width: '100%' }}
+            >
               <FormControlLabel
                 sx={{
                   '& .MuiTypography-root': {
-                    fontSize: '14px',
+                    fontSize: matches ? '10px' : '14px',
                     fontWeight: 600,
                   },
                 }}
@@ -188,19 +201,25 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             ))}
             {!shifts?.length && (
               <Body1
-                mb={3}
+                mb={{ lg: 3, xs: 1 }}
                 fontWeight={600}
-                fontSize={16}
+                fontSize={{ lg: 16, xs: 10 }}
                 sx={{ textAlign: 'center' }}
               >
                 There are no shifts on this day
               </Body1>
             )}
             <ButtonBase sx={{ width: '100%' }}>
-              <OutlineAddSvg />
+              <OutlineAddSvg
+                style={{
+                  width: matches ? '15px' : 'auto',
+                  height: matches ? '15px' : 'auto',
+                }}
+              />
               <Body1
                 onClick={() => addShift()}
                 sx={{ color: (theme) => theme.palette.primary.main }}
+                fontSize={{ lg: 16, xs: 10 }}
               >
                 Add a shift
               </Body1>
@@ -212,10 +231,19 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
                   gap: 1,
                   pt: 3,
                   justifyContent: 'center',
+                  alignItems: 'center',
                 }}
               >
-                <OutlineWarningSvg />
-                <Body1 sx={{ color: (theme) => theme.palette.error.main }}>
+                <OutlineWarningSvg
+                  style={{
+                    width: matches ? '15px' : 'auto',
+                    height: matches ? '15px' : 'auto',
+                  }}
+                />
+                <Body1
+                  fontSize={{ lg: 14, xs: 10 }}
+                  sx={{ color: (theme) => theme.palette.error.main }}
+                >
                   Overlapping shifts are not allowed.
                 </Body1>
               </Box>

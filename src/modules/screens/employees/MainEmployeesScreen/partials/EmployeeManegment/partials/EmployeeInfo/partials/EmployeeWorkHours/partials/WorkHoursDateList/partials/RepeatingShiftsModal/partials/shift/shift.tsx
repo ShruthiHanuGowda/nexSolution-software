@@ -1,10 +1,14 @@
 import React from 'react';
-import { Box } from '@flyksoft/design/components/importer';
-import { Select } from '@flyksoft/design/components/inputs/Select/Select';
-import { MenuItem } from '@flyksoft/design/components/importer';
-import { ButtonBase } from '@flyksoft/design/components/importer';
-import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import useMediaQuery from '@mui/material/useMediaQuery';
+
 import { Body2 } from '@flyksoft/design';
+import {
+  Box,
+  ButtonBase,
+  MenuItem,
+} from '@flyksoft/design/components/importer';
+import { Select } from '@flyksoft/design/components/inputs/Select/Select';
+import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 
 type ShiftProps = {
   handleDelete: () => void;
@@ -23,20 +27,28 @@ export const Shift: React.FC<ShiftProps> = ({
   startAt,
   endAt,
 }) => {
+  const matches = useMediaQuery('(max-width:450px)');
   return (
     <Box
       sx={{
         display: 'flex',
         alignItems: 'end',
-        gap: 3,
-        pb: 4,
+        gap: { lg: 3, xs: 2 },
+        pb: { lg: 4, xs: 1 },
       }}
     >
       <Box sx={{ flex: 1 }}>
-        <Body2 fontSize={14} sx={{ color: '#101010' }}>
+        <Body2 fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010' }}>
           Start Time
         </Body2>
         <Select
+          sx={{
+            width: '100px',
+            fontSize: { lg: 14, xs: 10 },
+            '& .MuiBox-root': {
+              fontSize: '10px',
+            },
+          }}
           value={startAt}
           onChange={(value) => handleStartTimeChange(value)}
         >
@@ -47,15 +59,30 @@ export const Shift: React.FC<ShiftProps> = ({
             { value: '11:00:00', lable: '11:00:00' },
             { value: '12:00:00', lable: '12:00:00' },
           ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
+            <MenuItem
+              sx={{ fontSize: matches ? '10px' : '16px' }}
+              value={i.value}
+            >
+              {i.lable}
+            </MenuItem>
           ))}
         </Select>
       </Box>
       <Box sx={{ flex: 1 }}>
-        <Body2 fontSize={14} sx={{ color: '#101010' }}>
+        <Body2 fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010' }}>
           End Time
         </Body2>
-        <Select value={endAt} onChange={(value) => handleEndTimeChange(value)}>
+        <Select
+          sx={{
+            width: '100px',
+            fontSize: { lg: 14, xs: 10 },
+            '& .MuiBox-root': {
+              fontSize: '10px',
+            },
+          }}
+          value={endAt}
+          onChange={(value) => handleEndTimeChange(value)}
+        >
           {[
             { value: '13:00:00', lable: '13:00:00' },
             { value: '14:00:00', lable: '14:00:00' },
@@ -63,12 +90,22 @@ export const Shift: React.FC<ShiftProps> = ({
             { value: '16:00:00', lable: '16:00:00' },
             { value: '17:00:00', lable: '17:00:00' },
           ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
+            <MenuItem
+              sx={{ fontSize: matches ? '10px' : '16px' }}
+              value={i.value}
+            >
+              {i.lable}
+            </MenuItem>
           ))}
         </Select>
       </Box>
       <ButtonBase onClick={() => handleDelete(id)} sx={{ mb: 1 }}>
-        <DeleteSvg />
+        <DeleteSvg
+          style={{
+            width: matches ? '15px' : 'auto',
+            height: matches ? '15px' : 'auto',
+          }}
+        />
       </ButtonBase>
     </Box>
   );
