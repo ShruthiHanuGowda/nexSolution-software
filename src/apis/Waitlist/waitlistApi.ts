@@ -96,3 +96,35 @@ export const useGetWaitlistDetails = (waitlistId: string) => {
     }
   );
 };
+
+const deleteWaitlist = async (id: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/waitlist/${id}`, {
+    method: 'DELETE',
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useDeleteWaitlist = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (id: string) => {
+      if (!loginResponse?.accessToken || !id) {
+        throw new Error('Access token is not available');
+      }
+      return deleteWaitlist(id, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('waitlists');
+      },
+    }
+  );
+};

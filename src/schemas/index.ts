@@ -170,3 +170,19 @@ export const todoSchema = yup.object({
     .oneOf(['done', 'tomorrow', 'upcoming'], 'Invalid status'),
   description: yup.string().optional(),
 });
+
+export const expenseSchema = yup.object().shape({
+  employee: yup.string().required('Employee is required'),
+  vat: yup.string().required('VAT is required'),
+  name: yup.string().min(2).required('Name is required'),
+  type: yup.string().required('Type is required'),
+  paymentMethod: yup.string().required('Payment method is required'),
+  amount: yup
+    .number()
+    .positive('Amount must be a positive number')
+    .required('Amount is required'),
+  date: yup.string().required('Date is required'),
+  vatPrice: yup.number().optional(),
+  total: yup.number().optional(),
+  currencyType: yup.string().optional(),
+});

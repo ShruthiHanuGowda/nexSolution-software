@@ -12,3 +12,12 @@ export type TPhone = {
 export type TAPIListResult<T, D = {}> = {
   results: T[];
 } & D;
+
+export type TPaginatedAPIResult<T> = TAPIListResult<
+  T,
+  {
+    maxItemsCount: number;
+    currentPage: number;
+    lastPage: number;
+  }
+>;

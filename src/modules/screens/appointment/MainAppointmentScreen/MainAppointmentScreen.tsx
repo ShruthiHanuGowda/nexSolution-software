@@ -22,10 +22,12 @@ import {
 } from './partials/FilterDrawer';
 import { NewAppointmentDrawer } from './partials/NewAppointmentDrawer';
 import {
+  newEntryModalAtom,
   selectedWaitlistAtom,
   WaitListDrawer,
 } from './partials/WaitListDrawer';
 import { WaitListInfoDrawer } from './partials/WaitListDrawer/WaitListInfoDrawer';
+import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
 const fakeEvents = [
   {
@@ -162,10 +164,15 @@ const initialAppointment = {
 };
 
 export const appointmentAtom = atom<Appointment>(initialAppointment);
+export const waitlistDrawerModalAtom = atom(false);
 const MainAppointmentScreen = () => {
   const [calendarRefs, setCalendarRefs] = useState([]);
   const [timeBlockBox, setTimeBlockBox] = useState<boolean>(false);
-  const [waitListModal, setWaitListModal] = useState<boolean>(false);
+  const [waitListModal, setWaitListModal] = useAtom<boolean>(
+    waitlistDrawerModalAtom
+  );
+  const showEntry = useAtomValue(newEntryModalAtom);
+
   const agenda = useAtomValue(agendaFilterAtom);
 
   const [selectedWaitlist, setSelectedWaitlist] = useAtom(selectedWaitlistAtom);
@@ -628,6 +635,7 @@ const MainAppointmentScreen = () => {
         <WaitListInfoDrawer onClose={() => setSelectedWaitlist(false)} />
       )}
       {filterModal && <FilterDrawer onClose={() => setFilterModal(false)} />}
+      {showEntry && <NewWaitListEntryDrawer />}
     </>
   );
 };

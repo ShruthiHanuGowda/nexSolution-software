@@ -1,7 +1,10 @@
 import { useQuery } from 'react-query';
-import { loginResponseAtom } from 'apis/Login/AuthApi';
+import axios from 'axios';
 import { useAtomValue } from 'jotai';
+import { TAPIListResult } from 'types/common';
+import { TVat } from 'types/vat';
 
+import { selectedBranchAtom } from '@flyksoft/design/components/layout/TopHeader/partials';
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
 const fetchVats = async (accessToken: string, branchId: string) => {
@@ -22,18 +25,15 @@ const fetchVats = async (accessToken: string, branchId: string) => {
   return response.json();
 };
 
-export const useGetVatsQuery = (branchId: string) => {
-  const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery(
-    'vats',
-    () => {
-      if (!loginResponse?.accessToken) {
-        throw new Error('Access token is not available');
-      }
-      return fetchVats(loginResponse?.accessToken, branchId);
-    },
-    {
-      enabled: !!loginResponse?.accessToken,
-    }
-  );
+export const useGetVatsQuery = (branchId?: string) => {
+  const selectedBranch = useAtomValue(selectedBranchAtom);
+  return useQuery<TAPIListResult<TVat>>({
+    queryKey: ['vats'],
+    queryFn: () =>
+      axios
+        .get(`${BASE_URL}/vats`, {
+          params: { branchId: selectedBranch?.id || branchId },
+        })
+        .then((x) => x.data),
+  });
 };

@@ -1,12 +1,19 @@
-import { Avatar, Divider } from '@mui/material';
+import { useState } from 'react';
+import { Avatar, Divider, IconButton, Menu, MenuItem } from '@mui/material';
 import { CalendarIcon, ClockIcon } from '@mui/x-date-pickers';
-import { useGetWaitlistDetails } from 'apis/Waitlist/waitlistApi';
-import { useAtomValue } from 'jotai';
+import {
+  useDeleteWaitlist,
+  useGetWaitlistDetails,
+} from 'apis/Waitlist/waitlistApi';
+import { useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, Box, Button, H5 } from '@flyksoft/design/components';
-import { MessageSvg } from '@flyksoft/icons/svg';
+import { ArrowLeft, EditSvg, MessageSvg } from '@flyksoft/icons/svg';
+import { MoreDotsSvg } from '@flyksoft/icons/svg/common copy/MoreDotsSvg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
+import { waitlistDrawerModalAtom } from '../../MainAppointmentScreen';
 import { selectedWaitlistAtom } from '../WaitListDrawer';
 
 type WaitListInfoProps = {
@@ -15,8 +22,34 @@ type WaitListInfoProps = {
 
 export const WaitListInfoDrawer = (props: WaitListInfoProps) => {
   const selectedWaitlist = useAtomValue(selectedWaitlistAtom);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const setAlert = useSetAtom(alertAtom);
+  const setWaitListModal = useSetAtom(waitlistDrawerModalAtom);
+
+  const deleteWaitlist = useDeleteWaitlist();
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const handleRemove = () => {
+    deleteWaitlist.mutate(selectedWaitlist, {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Waitlist successfully deleted!',
+          severity: 'success',
+        });
+        setWaitListModal(true);
+        props.onClose();
+      },
+    });
+    setAnchorEl(null);
+  };
   const { data: waitlistDetails } = useGetWaitlistDetails(selectedWaitlist);
-  console.log('waitlistDetails', waitlistDetails);
   return (
     <Box
       sx={{
@@ -37,7 +70,47 @@ export const WaitListInfoDrawer = (props: WaitListInfoProps) => {
       }}
     >
       <Box sx={{ flex: 1 }}>
-        <H5 sx={{ p: 3 }}>Waitlist Entry</H5>
+        <Box
+          sx={{
+            display: 'flex',
+            p: 3,
+            justifyContent: 'space-between',
+          }}
+        >
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <ArrowLeft
+              sx={{ mr: 2, width: '24px', cursor: 'pointer' }}
+              onClick={() => {
+                setWaitListModal(true);
+                props.onClose();
+              }}
+            />
+            <H5>Waitlist Entry</H5>
+          </Box>
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <IconButton
+              sx={{
+                mr: 2,
+                '&.MuiButtonBase-root': {
+                  border: 'unset',
+                  boxShadow: 'unset',
+                },
+              }}
+              onClick={handleClick}
+            >
+              <MoreDotsSvg />
+            </IconButton>
+            <Menu
+              anchorEl={anchorEl}
+              keepMounted
+              open={Boolean(anchorEl)}
+              onClose={handleClose}
+            >
+              <MenuItem onClick={handleRemove}>Remove</MenuItem>
+            </Menu>
+            <EditSvg />
+          </Box>
+        </Box>
         <Divider />
         <Box
           sx={{
