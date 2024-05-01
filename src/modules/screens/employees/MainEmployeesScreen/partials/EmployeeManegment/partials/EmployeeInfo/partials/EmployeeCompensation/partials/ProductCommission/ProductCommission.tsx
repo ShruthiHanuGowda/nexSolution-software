@@ -81,7 +81,9 @@ export const ProductCommission = (props: any) => {
             justifyContent: 'space-between',
           }}
         >
-          <Body2 mt={2}>Default Percentage</Body2>
+          <Body2 mt={2} fontSize={{ lg: 16, xs: 10 }}>
+            Default Percentage
+          </Body2>
           <Box
             sx={{
               display: 'flex',
@@ -91,6 +93,12 @@ export const ProductCommission = (props: any) => {
             }}
           >
             <InputText
+              inputProps={{
+                style: {
+                  padding: matches ? '20px 20px' : '20px 20px',
+                  fontSize: matches ? '10px' : '15px',
+                },
+              }}
               sx={{
                 ackgroundColor: '#F0F0F0',
                 width: '100px',
@@ -98,15 +106,19 @@ export const ProductCommission = (props: any) => {
                 '& .MuiInputBase-root': { border: 'none', padding: '0rem' },
                 '& .MuiInputBase-root:focus-within': { border: 'none' },
                 '& .MuiInputBase-root:hover': { border: 'none' },
+                fontSize: '10px',
               }}
               placeholder='0%'
               value={commission}
               onChange={(e) => setCommission(e.target.value)}
-              size='0'
             />
             <Box
               mt={-2}
-              sx={{ height: '1px', width: 100, backgroundColor: '#808080' }}
+              sx={{
+                height: '1px',
+                width: matches ? 100 : 100,
+                backgroundColor: '#808080',
+              }}
             ></Box>
           </Box>
         </Box>

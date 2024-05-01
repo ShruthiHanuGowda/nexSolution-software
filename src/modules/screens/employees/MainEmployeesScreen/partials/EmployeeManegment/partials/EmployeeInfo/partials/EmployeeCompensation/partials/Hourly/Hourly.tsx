@@ -84,7 +84,9 @@ export const Hourly = (props: any) => {
             justifyContent: 'space-between',
           }}
         >
-          <Body2 mt={2}>Amount per hour</Body2>
+          <Body2 mt={2} fontSize={{ lg: 16, xs: 10 }}>
+            Amount per hour
+          </Body2>
           <Box
             sx={{
               display: 'flex',
@@ -97,7 +99,7 @@ export const Hourly = (props: any) => {
               type='number'
               sx={{
                 ackgroundColor: '#F0F0F0',
-                width: '160px',
+                width: matches ? '100px' : '160px',
                 padding: '0',
                 '& .MuiInputBase-root': { border: 'none', padding: '0rem' },
                 '& .MuiInputBase-root:focus-within': { border: 'none' },
@@ -106,11 +108,14 @@ export const Hourly = (props: any) => {
               placeholder='e.g. AED 10.00'
               value={hourlyVal}
               onChange={(e) => setHourlyVal(e.target.value)}
-              size='0'
             />
             <Box
               mt={-2}
-              sx={{ height: '1px', width: 150, backgroundColor: '#808080' }}
+              sx={{
+                height: '1px',
+                width: matches ? 100 : 150,
+                backgroundColor: '#808080',
+              }}
             ></Box>
           </Box>
         </Box>

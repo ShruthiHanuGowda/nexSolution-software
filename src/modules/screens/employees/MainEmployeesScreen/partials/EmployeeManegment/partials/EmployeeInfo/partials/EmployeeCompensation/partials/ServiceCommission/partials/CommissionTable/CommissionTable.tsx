@@ -29,7 +29,10 @@ export const CommissionTable = () => {
   };
   return (
     <Grid>
-      <TableContainer component={Paper} sx={{}}>
+      <TableContainer
+        component={Paper}
+        sx={{ marginBottom: matches ? '1rem' : '' }}
+      >
         <Table size={matches ? 'small' : 'medium'} sx={{ border: 'none' }}>
           <TableHead>
             <TableRow sx={{ borderBottom: '1px solid  #808080' }}>
@@ -107,7 +110,13 @@ export const CommissionTable = () => {
                     10%
                   </Body2>
                   <ButtonBase onClick={() => handleDeleteTier(info.id)}>
-                    <DeleteSvg />
+                    <DeleteSvg
+                      style={{
+                        width: !matches ? '25px' : '15px',
+                        height: !matches ? '25px' : '15px',
+                        marginLeft: '10px',
+                      }}
+                    />
                   </ButtonBase>
                 </TableCell>
               </TableRow>
@@ -126,11 +135,11 @@ export const CommissionTable = () => {
                   inputProps={{
                     style: {
                       padding: '20px 0',
-                      fontSize: '10px',
+                      fontSize: matches ? '10px' : '15px',
                     },
                   }}
                   sx={{
-                    width: '40px',
+                    width: matches ? '40px' : '130px',
                     ackgroundColor: '#F0F0F0',
                     '& .MuiInputBase-root': { border: 'none' },
                     '& .MuiInputBase-root:focus-within': { border: 'none' },
@@ -150,7 +159,7 @@ export const CommissionTable = () => {
                   mt={-2}
                   sx={{
                     backgroundColor: ' #808080',
-                    width: 40,
+                    width: matches ? 40 : 120,
                     height: '1px',
                   }}
                 ></Box>
@@ -178,8 +187,15 @@ export const CommissionTable = () => {
                 <Box>
                   <InputText
                     type='number'
+                    inputProps={{
+                      style: {
+                        padding: '20px 20px',
+                        fontSize: matches ? '10px' : '15px',
+                      },
+                    }}
                     sx={{
                       ackgroundColor: '#F0F0F0',
+                      fontSize: '10px',
                       '& .MuiInputBase-root': {
                         border: 'none',
                         padding: '0rem  ',
@@ -187,7 +203,7 @@ export const CommissionTable = () => {
                       '& .MuiInputBase-root:focus-within': { border: 'none' },
                       '& .MuiInputBase-root:hover': { border: 'none' },
                     }}
-                    placeholder='e.g10%'
+                    placeholder='e.g 10%'
                     value={percentage}
                     onChange={(e) => setPercentage(e.target.value)}
                   />
@@ -207,7 +223,14 @@ export const CommissionTable = () => {
         </Table>
       </TableContainer>
       <ClickText
-        ClickIcon={<AddSquare />}
+        ClickIcon={
+          <AddSquare
+            style={{
+              width: !matches ? '25px' : '15px',
+              height: !matches ? '25px' : '15px',
+            }}
+          />
+        }
         onClick={() =>
           setTier([
             ...tier,

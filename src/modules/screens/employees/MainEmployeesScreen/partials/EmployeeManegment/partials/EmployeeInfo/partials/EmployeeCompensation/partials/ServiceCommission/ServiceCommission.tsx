@@ -197,7 +197,7 @@ export const ServiceCommission = (props: any) => {
           </Box>
         )}
         {commisionKind === 'Sliding' && (
-          <Box ml={{ lg: 8, xs: 0 }} mt={4}>
+          <Box ml={{ lg: 8, xs: 0 }} mt={{ lg: 4, xs: 2 }}>
             <Body2 fontSize={14} fontWeight={500} sx={{ color: '#808080' }}>
               Type
             </Body2>
@@ -214,19 +214,26 @@ export const ServiceCommission = (props: any) => {
                   marginRight: 1,
                   marginLeft: -0.5,
                 },
-                marginTop: '2rem',
+                marginTop: !matches ? '2rem' : '1rem',
               }}
             >
               <FormControlLabel
                 value='Basic'
                 control={<Radio />}
                 label='Zero-based'
+                sx={{
+                  fontSize: matches ? '12px' : '16px',
+                  '& .MuiTypography-root': {
+                    fontSize: matches ? '12px' : '16px',
+                  },
+                }}
               />
               <Body2
                 ml={5.5}
-                mt={1}
-                mb={4}
+                mt={{ lg: 1, xs: 0 }}
+                mb={{ lg: 4, xs: 2 }}
                 sx={{ color: (theme) => theme.palette.text.secondary }}
+                fontSize={{ lg: 14, xs: 10 }}
               >
                 Rate of highest tier reached applies to total sales
               </Body2>
@@ -235,12 +242,19 @@ export const ServiceCommission = (props: any) => {
                 value='Sliding'
                 control={<Radio />}
                 label='Progressive'
+                sx={{
+                  fontSize: matches ? '12px' : '16px',
+                  '& .MuiTypography-root': {
+                    fontSize: matches ? '12px' : '16px',
+                  },
+                }}
               />
               <Body2
                 ml={5.5}
-                mt={1}
-                mb={4}
+                mt={{ lg: 1, xs: 0 }}
+                mb={{ lg: 4, xs: 2 }}
                 sx={{ color: (theme) => theme.palette.text.secondary }}
+                fontSize={{ lg: 14, xs: 10 }}
               >
                 Percentages only apply to their respective tier
               </Body2>

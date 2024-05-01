@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
-import { Box } from '@flyksoft/design/components/importer';
+
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Box } from '@flyksoft/design/components/importer';
 
 interface ClickTextPropsType {
   ClickIcon: ReactNode;
@@ -10,7 +11,11 @@ interface ClickTextPropsType {
 
 export const ClickText: React.FC<ClickTextPropsType> = (props) => {
   return (
-    <Box display='flex' sx={{ mt: 1, alignItems: 'center' }} flexDirection='row'>
+    <Box
+      display='flex'
+      sx={{ mt: 1, alignItems: 'center' }}
+      flexDirection='row'
+    >
       {props.ClickIcon}
       <Body2
         alignItems='center'
@@ -22,6 +27,7 @@ export const ClickText: React.FC<ClickTextPropsType> = (props) => {
           cursor: 'pointer',
         }}
         onClick={() => props.onClick()}
+        fontSize={{ lg: 16, xs: 12 }}
       >
         {props.text}
       </Body2>
