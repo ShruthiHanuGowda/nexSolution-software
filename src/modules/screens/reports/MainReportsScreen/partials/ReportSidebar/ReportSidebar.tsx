@@ -1,0 +1,135 @@
+import { useLocation, useNavigate } from 'react-router-dom';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
+import { ROUTES } from '@flyksoft/routes/router';
+
+export const ReportSideBar = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const SideBarItem = [
+    {
+      title: 'Sale',
+      url: 'ROUTES.SETTING_BUSSINES_DETAILS.main.href',
+      disabled: true,
+    },
+    {
+      title: 'Sales report',
+      url: ROUTES.REPORTS_SALES_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Service Sales',
+      url: ROUTES.SETTING_BRANCHES.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Product Sales',
+      url: ROUTES.SETTING_BRANCHES.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Sales Forecast Report',
+      url: ROUTES.SETTING_BRANCHES.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Employee',
+      url: 'ROUTES.SETTING_BRANCHES.main.href',
+      disabled: true,
+    },
+    {
+      title: 'Employee Sales Report',
+      url: ROUTES.SETTING_LOGO_AND_BRANDING.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Booking & Rebooking Report',
+      url: ROUTES.SETTING_LOGO_AND_BRANDING.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Days Off',
+      url: ROUTES.SETTING_LOGO_AND_BRANDING.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Gift card',
+      url: ROUTES.SETTING_TODO_LIST.main.href,
+      disabled: true,
+    },
+    {
+      title: 'Gift Cards Sales',
+      url: ROUTES.SETTING_EXPENSES.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Gift Cards Usage',
+      url: ROUTES.SETTING_EXPENSES.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Membership',
+      url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
+      disabled: true,
+    },
+    {
+      title: 'Memberships Sales',
+      url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Memberships Cancelation',
+      url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Package',
+      url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
+      disabled: true,
+    },
+    {
+      title: 'Packages Summery',
+      url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
+      disabled: false,
+    },
+
+    {
+      title: 'Packages Sales',
+      url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Manual Packages Sales',
+      url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
+      disabled: false,
+    },
+  ];
+
+  const isActive = (path) => {
+    return location.pathname.includes(path);
+  };
+  return (
+    <SideBar>
+      <Grid container p={2} direction='column'>
+        {SideBarItem.map((item) => {
+          return (
+            <Body2
+              fontWeight={isActive(item.url) ? 600 : 500}
+              fontSize={14}
+              sx={{
+                color: isActive ? '#101010' : '#808080',
+                cursor: 'pointer',
+              }}
+              mt={3}
+              onClick={() => navigate(item.url)}
+            >
+              {item.title}
+            </Body2>
+          );
+        })}
+      </Grid>
+    </SideBar>
+  );
+};

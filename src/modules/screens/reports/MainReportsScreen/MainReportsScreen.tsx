@@ -1,16 +1,12 @@
+import { Outlet } from 'react-router-dom';
+
 import { Box } from '@flyksoft/design';
 
+import { ReportManegement } from './partials/ReportManagement/ReportManagement';
 const MainReportsScreen = () => {
   return (
-    <Box
-      sx={{
-        display: 'flex',
-        p: 3,
-        pl: 5,
-        gap: 5,
-      }}
-    >
-      MainReportsScreen
+    <Box mx={2} my={2}>
+      <ReportManegement outlet={<Outlet />} />
     </Box>
   );
 };

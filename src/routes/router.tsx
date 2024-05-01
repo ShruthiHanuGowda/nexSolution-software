@@ -38,6 +38,7 @@ import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/pa
 import { ReorderProducts } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products/ReorderProducts';
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder';
 import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseSendReady/PurchaseSendReady';
+import { SalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesReport/SalesReport';
 import { AddCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/AddCategory/AddCategory';
 import { AddService } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService/AddService';
 import MainServicesScreen from '@flyksoft/modules/screens/services/MainServicesScreen/MainServicesScreen';
@@ -592,14 +593,7 @@ export const ROUTES = {
       title: 'Employee INFO',
     },
   },
-  REPORTS: {
-    main: {
-      icon: <ReportsSvg />,
-      path: '/reports',
-      href: accessRoutes('/reports'),
-      title: 'Reports',
-    },
-  },
+
   SETTING: {
     main: {
       icon: <SettingHomeSvg />,
@@ -1453,6 +1447,24 @@ export const ROUTES = {
     },
   },
 
+  REPORTS: {
+    main: {
+      icon: <ReportsSvg />,
+      path: '/reports',
+      href: accessRoutes('/reports'),
+      title: 'Reports',
+    },
+  },
+
+  REPORTS_SALES_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/sales-report',
+      href: accessRoutes('/reports/sales-report'),
+      title: 'Report',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1665,6 +1677,12 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.REPORTS.main.path) + '/',
               element: <MainReportsScreen />,
+              children: [
+                {
+                  path: defineRoutes(ROUTES.REPORTS_SALES_REPORT.main.path),
+                  element: <SalesReport />,
+                },
+              ],
             },
             {
               path: defineRoutes(ROUTES.SERVICES.main.path) + '/',
