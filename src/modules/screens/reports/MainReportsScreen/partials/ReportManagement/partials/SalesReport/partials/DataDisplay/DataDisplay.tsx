@@ -2,6 +2,7 @@ import { FunctionComponent } from 'react';
 import { useTheme } from '@mui/system';
 
 import { Body2, Box, Grid } from '@flyksoft/design';
+import CustomePieChart from '@flyksoft/modules/Components/PieChart/PieChart';
 interface Props {}
 
 export const DataDisplay: FunctionComponent<Props> = (props) => {
@@ -20,11 +21,11 @@ export const DataDisplay: FunctionComponent<Props> = (props) => {
       gap={2}
       direction={'row'}
     >
-      <Grid item xs={1}>
-        big box here
+      <Grid item xs={3}>
+        <CustomePieChart />
       </Grid>
-      <Grid xs={10} item container direction={'row'}>
-        <Grid my={1} item lg={4}>
+      <Grid xs={8} item container direction={'row'}>
+        <Grid my={1} item lg={4} sx={{ alignContent: 'center' }}>
           <Body2 sx={{ color: '#808080' }} fontSize={16} fontWeight={600}>
             Total
           </Body2>
@@ -71,8 +72,10 @@ export const DataDisplay: FunctionComponent<Props> = (props) => {
             AED 0.00
           </Body2>
         </Grid>
-        <Grid item fontSize={24} fontWeight={600} lg={4}>
-          AED 0.00
+        <Grid item sx={{ alignContent: 'center' }} lg={4}>
+          <Body2 fontSize={24} fontWeight={600}>
+            AED 0.00
+          </Body2>
         </Grid>
         <Grid
           item

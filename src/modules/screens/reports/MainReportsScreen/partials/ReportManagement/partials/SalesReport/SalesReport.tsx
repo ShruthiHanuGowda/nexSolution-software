@@ -8,6 +8,7 @@ import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { DataDisplay } from './partials/DataDisplay/DataDisplay';
 import { Filter } from './partials/Filter/Filter';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
+
 export const SalesReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
