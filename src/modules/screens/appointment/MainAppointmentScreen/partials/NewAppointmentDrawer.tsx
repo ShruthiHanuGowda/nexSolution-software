@@ -13,7 +13,7 @@ import {
   H5,
   InputText,
 } from '@flyksoft/design/components';
-import { MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
+import { CloseSvg, MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 
@@ -82,7 +82,15 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
       }}
     >
       <Box sx={{ flex: 1 }}>
-        <H5 sx={{ p: 3 }}>New Appointment</H5>
+        <Box sx={{ display: 'flex', p: 3, alignItems: 'center' }}>
+          <CloseSvg
+            sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
+            onClick={() => {
+              props.onClose();
+            }}
+          />
+          <H5>New Appointment</H5>
+        </Box>
         <Divider />
 
         <Box sx={{ pt: 1 }}>
@@ -97,11 +105,12 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
                 px: { lg: 3, xs: 4 },
                 alignContent: 'center',
                 '& .MuiInputBase-input': {
-                  fontWeight: '600 !important',
-                },
-                '& .MuiTypography-root': {
+                  fontWeight: '500 !important',
                   fontSize: '14px',
-                  fontWeight: 600,
+                },
+                '& .MuiOutlinedInput-root': {
+                  padding: 0,
+                  paddingLeft: '8px',
                 },
               }}
               onChange={(event, newValue) => {
