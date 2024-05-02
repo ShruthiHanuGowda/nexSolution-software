@@ -10,15 +10,11 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 export const BalanceTab = () => {
   const { id } = useParams();
-  const { data: balanceHistory, isLoading } = useGetBalanceHistory(
-    id,
-    BRANCH_ID
-  );
+  const { data: balanceHistory, isLoading } = useGetBalanceHistory(id);
 
   if (isLoading) {
     return <Loading />;

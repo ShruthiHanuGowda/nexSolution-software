@@ -10,7 +10,6 @@ import {
   Divider,
   InputText,
 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare, MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
@@ -21,7 +20,7 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
   const [waitlistFilter, setWaitlistFilter] = useAtom(waitlistFilterAtom);
 
-  const { data: customers } = useGetFilteredCustomer(BRANCH_ID);
+  const { data: customers } = useGetFilteredCustomer();
 
   const customersList =
     customers?.results?.map((customer) => ({

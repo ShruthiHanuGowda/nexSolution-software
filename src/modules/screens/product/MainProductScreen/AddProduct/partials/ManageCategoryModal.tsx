@@ -12,7 +12,6 @@ import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
 import { atom, useSetAtom } from 'jotai';
 
 import { Body2 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare, CloseSvg, DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
 
 import {
@@ -39,7 +38,7 @@ const ManageCategoryModal = ({ open, onClose }: ManageCategoryModalProps) => {
   const setSelectedCategory = useSetAtom(selectedCategoryAtom);
   const setDeleteCategoryModal = useSetAtom(deleteCategoryModalAtom);
 
-  const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'product');
+  const { data: categories } = useFetchCategoriesQuery('product');
 
   return (
     <Dialog

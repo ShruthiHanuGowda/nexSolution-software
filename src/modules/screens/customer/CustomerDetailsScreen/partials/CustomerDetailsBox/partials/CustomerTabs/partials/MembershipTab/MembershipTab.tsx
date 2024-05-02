@@ -18,7 +18,6 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import CancelModal from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerTabs/partials/MembershipTab/CancelModal';
 
@@ -31,7 +30,7 @@ export const MembershipTab = () => {
   const [currentMembership, setCurrentMemberships] = useState('');
   const [cancelModal, setCancelModal] = useState(false);
   const { id } = useParams();
-  const { data: memberships, isLoading } = useGetMemberships(id, BRANCH_ID);
+  const { data: memberships, isLoading } = useGetMemberships(id);
 
   if (isLoading) {
     return <Loading />;

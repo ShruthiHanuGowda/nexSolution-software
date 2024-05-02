@@ -13,18 +13,17 @@ import { vendorSchema } from 'schemas';
 import { Body2, Box, Button } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 export const AddProductVendor = () => {
   const navigate = useNavigate();
 
   const { id } = useParams();
 
-  const { data: vendorDetails } = useGetVendorDetails(id, BRANCH_ID);
+  const { data: vendorDetails } = useGetVendorDetails(id);
 
-  const createVendor = useCreateVendor(BRANCH_ID);
+  const createVendor = useCreateVendor();
 
-  const updateVendor = useUpdateVendor(BRANCH_ID);
+  const updateVendor = useUpdateVendor();
 
   const location = useLocation();
   const isEditMode = location?.pathname.includes('edit-vendor');

@@ -22,7 +22,6 @@ import {
   Switch,
   Typography,
 } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 export const AddCustomerFormBox = () => {
   const location = useLocation();
@@ -31,12 +30,9 @@ export const AddCustomerFormBox = () => {
   const { id } = useParams();
   const isEditMode = location?.pathname.includes('edit');
 
-  const { data: customerDetail, isLoading } = useGetCustomerDetails(
-    id!,
-    BRANCH_ID
-  );
-  const createCustomer = useCreateCustomer(BRANCH_ID);
-  const updateCustomerMutation = useUpdateCustomerMutation(BRANCH_ID);
+  const { data: customerDetail, isLoading } = useGetCustomerDetails(id!);
+  const createCustomer = useCreateCustomer();
+  const updateCustomerMutation = useUpdateCustomerMutation();
 
   const onSubmit = async (values, actions) => {
     if (isEditMode) {

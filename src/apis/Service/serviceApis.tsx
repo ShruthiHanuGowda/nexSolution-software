@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import {
@@ -250,7 +251,8 @@ export const useGetServicesQuery = (query: string) => {
   );
 };
 
-export const useCreateServiceMutation = (branchId: string) => {
+export const useCreateServiceMutation = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -259,7 +261,7 @@ export const useCreateServiceMutation = (branchId: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return createService(branchId, newService, loginResponse.accessToken);
+      return createService(branchId!, newService, loginResponse.accessToken);
     },
     {
       onSuccess: () => {
@@ -270,7 +272,8 @@ export const useCreateServiceMutation = (branchId: string) => {
   );
 };
 
-export const useUpdateServiceMutation = (branchId: string) => {
+export const useUpdateServiceMutation = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -281,7 +284,7 @@ export const useUpdateServiceMutation = (branchId: string) => {
         throw new Error('Access token is not available');
       }
       return updateService(
-        branchId,
+        branchId!,
         updatedService,
         loginResponse?.accessToken
       );
@@ -298,7 +301,8 @@ export const useUpdateServiceMutation = (branchId: string) => {
   return mutation.mutate;
 };
 
-export const useDeleteServiceMutation = (branchId: string) => {
+export const useDeleteServiceMutation = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -308,7 +312,7 @@ export const useDeleteServiceMutation = (branchId: string) => {
       if (!loginResponse?.accessToken || !id) {
         throw new Error('Access token is not available');
       }
-      return deleteService(branchId, id, loginResponse?.accessToken);
+      return deleteService(branchId!, id, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {
@@ -352,7 +356,8 @@ export const useGetServicesEmployeeQuery = (serviceId: string) => {
   );
 };
 
-export const useUpdateEmployeesService = (branchId: string) => {
+export const useUpdateEmployeesService = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
 
@@ -363,7 +368,7 @@ export const useUpdateEmployeesService = (branchId: string) => {
       }
       return updateEmployeesService(
         { employeeId, updatedService },
-        branchId,
+        branchId!,
         loginResponse?.accessToken
       );
     },
@@ -385,10 +390,8 @@ export const useGetServicesOnlineBookingQuery = (branchId: string) => {
   );
 };
 
-export const useGetServicesCustomization = (
-  branchId: string,
-  serviceId: string
-) => {
+export const useGetServicesCustomization = (serviceId: string) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const setNewOptionService = useSetAtom(optionServiceAtom);
   return useQuery(
@@ -398,18 +401,19 @@ export const useGetServicesCustomization = (
         throw new Error('Access token is not available');
       }
       return fetchServiceCustomization(
-        branchId,
+        branchId!,
         serviceId,
         loginResponse?.accessToken
       );
     },
     {
-      enabled: !!serviceId && !!loginResponse?.accessToken,
+      enabled: !!serviceId && !!loginResponse?.accessToken && !!branchId,
     }
   );
 };
 
-export const useUpdateCustomizationOption = (branchId: string) => {
+export const useUpdateCustomizationOption = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -421,7 +425,7 @@ export const useUpdateCustomizationOption = (branchId: string) => {
       }
       return updateCustomizationOption(
         { serviceId, updatedOption },
-        branchId,
+        branchId!,
         loginResponse?.accessToken
       );
     },
@@ -437,7 +441,8 @@ export const useUpdateCustomizationOption = (branchId: string) => {
   return mutation.mutate;
 };
 
-export const useGetEmployeesSearch = (query: string, branchId: string) => {
+export const useGetEmployeesSearch = (query: string) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     ['searchEmployees', query],
@@ -445,7 +450,7 @@ export const useGetEmployeesSearch = (query: string, branchId: string) => {
       if (!loginResponse?.accessToken || !query) {
         throw new Error('Access token is not available');
       }
-      return fetchEmployeesQuery(query, branchId, loginResponse?.accessToken);
+      return fetchEmployeesQuery(query, branchId!, loginResponse?.accessToken);
     },
     {
       enabled: !!query && !!loginResponse?.accessToken,
@@ -453,7 +458,8 @@ export const useGetEmployeesSearch = (query: string, branchId: string) => {
   );
 };
 
-export const useGetSearchServiceQuery = (query: string, branchId: string) => {
+export const useGetSearchServiceQuery = (query: string) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     ['searchService', query],
@@ -463,7 +469,7 @@ export const useGetSearchServiceQuery = (query: string, branchId: string) => {
       }
       return fetchSearchServiceQuery(
         query,
-        branchId,
+        branchId!,
         loginResponse?.accessToken
       );
     },

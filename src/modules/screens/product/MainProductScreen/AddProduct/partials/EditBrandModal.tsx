@@ -15,7 +15,6 @@ import { useUpdateBrand } from 'apis/Brand/BrandApi';
 import { useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, InputText } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 import { manageBrandModalAtom } from '..';
@@ -38,7 +37,7 @@ const EditBrandModal = ({ open, onClose }: EditBrandModalProps) => {
 
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const updateBrand = useUpdateBrand(BRANCH_ID);
+  const updateBrand = useUpdateBrand();
 
   useEffect(() => {
     if (selectedBrand?.name) {

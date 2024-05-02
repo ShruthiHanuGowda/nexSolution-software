@@ -8,7 +8,6 @@ import {
   Box,
   InputText,
 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare } from '@flyksoft/icons/svg';
 
 import { appointmentAtom } from '../../MainAppointmentScreen';
@@ -24,10 +23,7 @@ const AddServiceMenu = () => {
 
   const [waitlistFilter, setWaitlistFilter] = useAtom(waitlistFilterAtom);
 
-  const { data: searchService } = useGetSearchServiceQuery(
-    serviceQuery,
-    BRANCH_ID
-  );
+  const { data: searchService } = useGetSearchServiceQuery(serviceQuery);
 
   const serviceList =
     searchService?.results

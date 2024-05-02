@@ -1,5 +1,4 @@
 import { Dispatch, SetStateAction, useState } from 'react';
-import { useCreateAppointment } from 'apis/Appointment/AppointmentApi';
 import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
 import { useGetSearchServiceQuery } from 'apis/Service/serviceApis';
 import { useAtom } from 'jotai';
@@ -12,7 +11,6 @@ import {
   H5,
   InputText,
 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 
 import { TimeBoxType } from '../../MainAppointmentScreen';
@@ -23,7 +21,6 @@ type TimeBlockDrawerProps = {
   onCreate: () => void;
 };
 export const TimeBlockDrawer = (props: TimeBlockDrawerProps) => {
-  const createAppointment = useCreateAppointment();
   const [serviceQuery, setServiceQuery] = useState(' ');
   const [service, setService] = useState();
   const [customer, setCustomer] = useState();
@@ -32,12 +29,9 @@ export const TimeBlockDrawer = (props: TimeBlockDrawerProps) => {
   console.log('customer', customer);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
 
-  const { data: customers } = useGetFilteredCustomer(BRANCH_ID);
+  const { data: customers } = useGetFilteredCustomer();
 
-  const { data: searchService } = useGetSearchServiceQuery(
-    serviceQuery,
-    BRANCH_ID
-  );
+  const { data: searchService } = useGetSearchServiceQuery(serviceQuery);
 
   const customersList =
     customers?.results?.map((customer) => ({

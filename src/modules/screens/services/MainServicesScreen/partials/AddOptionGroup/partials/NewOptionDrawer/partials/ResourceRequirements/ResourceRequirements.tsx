@@ -5,7 +5,6 @@ import { useAtom } from 'jotai';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid, MenuItem } from '@flyksoft/design/components/importer';
 import { Select } from '@flyksoft/design/components/inputs/Select/Select';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 import { optionServiceAtom } from '../../../..';
 
@@ -16,7 +15,7 @@ export const ResourceRequirements = (props: any) => {
     'Select group to get started'
   );
   const [newOption, setNewOption] = useAtom(optionServiceAtom);
-  const { data: resourcesGroups } = useGetResourcesGroups(BRANCH_ID);
+  const { data: resourcesGroups } = useGetResourcesGroups();
   return (
     <>
       {resourceReq ? (

@@ -3,20 +3,13 @@ import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { Select } from '@mui/material';
 import { useGetBranches } from 'apis/settings/Business/branch';
 import { useAtom } from 'jotai';
-import { atomWithStorage } from 'jotai/utils';
-import { TBranch } from 'types/business';
+import { selectedBranchAtom } from 'store/jotai/branch';
 
 import { MenuItem } from '@flyksoft/design';
-import { selectedBrandAtom } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/ManageBrandModal';
-
-export const selectedBranchAtom = atomWithStorage<TBranch | undefined>(
-  '@selectedBranch',
-  undefined
-);
 
 export const HeaderSearch = () => {
   const { branches } = useGetBranches();
-  const [selectedBranch, setSelectedBranch] = useAtom(selectedBrandAtom);
+  const [selectedBranch, setSelectedBranch] = useAtom(selectedBranchAtom);
 
   useEffect(() => {
     if (!selectedBranch && branches && branches.length > 0) {

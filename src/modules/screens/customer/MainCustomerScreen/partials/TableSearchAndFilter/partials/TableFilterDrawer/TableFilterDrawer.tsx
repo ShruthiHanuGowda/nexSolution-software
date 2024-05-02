@@ -19,7 +19,6 @@ import {
   Subtitle2,
   Switch,
 } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 import { TableFilterDrawerProps } from './TableFilterDrawer.types';
@@ -74,14 +73,8 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
   const [employeeQuery, setEmployeeQuery] = useState('');
   const [serviceQuery, setServiceQuery] = useState('');
   const [service, setService] = useState();
-  const { data: searchEmployee } = useGetEmployeesSearch(
-    employeeQuery,
-    BRANCH_ID
-  );
-  const { data: searchService } = useGetSearchServiceQuery(
-    serviceQuery,
-    BRANCH_ID
-  );
+  const { data: searchEmployee } = useGetEmployeesSearch(employeeQuery);
+  const { data: searchService } = useGetSearchServiceQuery(serviceQuery);
 
   const employeesList =
     searchEmployee?.results?.map((employee) => ({

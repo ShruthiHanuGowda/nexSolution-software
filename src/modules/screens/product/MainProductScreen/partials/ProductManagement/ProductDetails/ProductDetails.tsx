@@ -29,7 +29,6 @@ import { Body1, Body2, Box, Subtitle3 } from '@flyksoft/design';
 import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg/common';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common/MoreDotsSvg';
@@ -42,9 +41,9 @@ export const ProductDetails = () => {
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const navigate = useNavigate();
 
-  const { data: productDetail } = useGetProductDetails(id, BRANCH_ID);
-  const createInventory = useCreateInventoryChanges(BRANCH_ID, id);
-  const deleteProduct = useDeleteProduct(BRANCH_ID);
+  const { data: productDetail } = useGetProductDetails(id);
+  const createInventory = useCreateInventoryChanges(id);
+  const deleteProduct = useDeleteProduct();
 
   const onSubmit = async (values, actions) => {
     createInventory.mutate(values);

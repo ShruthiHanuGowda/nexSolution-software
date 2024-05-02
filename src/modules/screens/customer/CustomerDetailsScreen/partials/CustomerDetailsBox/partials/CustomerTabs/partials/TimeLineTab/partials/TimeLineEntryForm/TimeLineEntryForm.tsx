@@ -26,7 +26,6 @@ import {
 } from '@flyksoft/design/components';
 import { FormControlLabel } from '@flyksoft/design/components/importer';
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import {
@@ -40,12 +39,9 @@ export const TimeLineEntryForm = () => {
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const [timeLine, setTimeLine] = useState<TimeLine>(initialTimeLine);
   const [employeeQuery, setEmployeeQuery] = useState('');
-  const { data: searchEmployee } = useGetEmployeesSearch(
-    employeeQuery,
-    BRANCH_ID
-  );
+  const { data: searchEmployee } = useGetEmployeesSearch(employeeQuery);
   const { id } = useParams();
-  const addTimeLine = useAddTimeLine(BRANCH_ID, id);
+  const addTimeLine = useAddTimeLine(id);
   const setAlert = useSetAtom(alertAtom);
 
   const handleAdd = () => {

@@ -1,11 +1,10 @@
-import { useQuery } from 'react-query';
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import axios from 'axios';
 import { useAtomValue } from 'jotai';
+import { useQuery } from 'react-query';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { TAPIListResult } from 'types/common';
 import { TVat } from 'types/vat';
-
-import { selectedBranchAtom } from '@flyksoft/design/components/layout/TopHeader/partials';
-import { BASE_URL } from '@flyksoft/helpers/constants';
 
 const fetchVats = async (accessToken: string, branchId: string) => {
   const token = accessToken;
@@ -25,15 +24,16 @@ const fetchVats = async (accessToken: string, branchId: string) => {
   return response.json();
 };
 
-export const useGetVatsQuery = (branchId?: string) => {
-  const selectedBranch = useAtomValue(selectedBranchAtom);
+export const useGetVatsQuery = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   return useQuery<TAPIListResult<TVat>>({
     queryKey: ['vats'],
     queryFn: () =>
       axios
         .get(`${BASE_URL}/vats`, {
-          params: { branchId: selectedBranch?.id || branchId },
+          params: { branchId },
         })
         .then((x) => x.data),
+    enabled: !!branchId,
   });
 };

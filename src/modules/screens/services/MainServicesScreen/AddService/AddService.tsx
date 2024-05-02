@@ -8,7 +8,7 @@ import {
   useGetServiceDetailsQuery,
   useUpdateServiceMutation,
 } from 'apis/Service/serviceApis';
-import { useGetBranchesQuery } from 'apis/settings/branchApis';
+import { useGetBranches } from 'apis/settings/Business/branch';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
@@ -26,7 +26,6 @@ import {
   Grid,
   Switch,
 } from '@flyksoft/design/components/importer';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { ImageFile } from '@flyksoft/modules/Components/ImageFile';
 import { TextImageUploader } from '@flyksoft/modules/Components/UploadImage/UploadImage';
@@ -90,15 +89,15 @@ export const AddService = () => {
 
   const { data: serviceDetail } = useGetServiceDetailsQuery(id);
 
-  const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'service');
+  const { data: categories } = useFetchCategoriesQuery('service');
 
-  const { data: vats } = useGetVatsQuery(BRANCH_ID);
+  const { data: vats } = useGetVatsQuery();
 
-  const { data: branches } = useGetBranchesQuery(BRANCH_ID);
+  const { branches } = useGetBranches();
 
-  const createServiceMutation = useCreateServiceMutation(BRANCH_ID);
+  const createServiceMutation = useCreateServiceMutation();
 
-  const updateServiceMutation = useUpdateServiceMutation(BRANCH_ID);
+  const updateServiceMutation = useUpdateServiceMutation();
   const [alert, setAlert] = useAtom(alertAtom);
 
   useEffect(() => {
@@ -608,13 +607,12 @@ export const AddService = () => {
                 id='branches'
                 onBlur={handleBlur}
                 value={
-                  branches?.results?.find(
-                    (branch) => branch.id === values.branches?.[0]
-                  )?.name || 'Select an option'
+                  branches?.find((branch) => branch.id === values.branches?.[0])
+                    ?.name || 'Select an option'
                 }
                 onChange={(e) => {
                   const selectedBranchName = e.target.value;
-                  const selectedBranch = branches?.results?.find(
+                  const selectedBranch = branches?.find(
                     (branch) => branch.name === selectedBranchName
                   );
                   setFieldValue('branches', [selectedBranch?.id as string]);
@@ -622,7 +620,7 @@ export const AddService = () => {
                 defaultValue='beautiful minds salon'
                 fullWidth
               >
-                {branches?.results?.map((cat: { name: string; id: string }) => (
+                {branches?.map((cat: { name: string; id: string }) => (
                   <MenuItem id={cat.id} value={cat.name}>
                     {cat.name}
                   </MenuItem>

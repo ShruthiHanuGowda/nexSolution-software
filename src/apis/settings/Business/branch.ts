@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import axios, { isAxiosError } from 'axios';
-import { useSetAtom } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { TBranch, TBranchUpload } from 'types/business';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -69,13 +70,14 @@ export const useAddBranch = () => {
   };
 };
 
-export const useGetBranch = (branchID?: string) => {
+export const useGetBranch = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const setAlert = useSetAtom(alertAtom);
   const { data: branch, isLoading } = useQuery({
-    queryKey: ['branch', branchID],
+    queryKey: ['branch', branchId],
     queryFn: () =>
-      axios.get(`${BASE_URL}/branch/${branchID}/details`).then((x) => x.data),
-    enabled: !!branchID,
+      axios.get(`${BASE_URL}/branch/${branchId}/details`).then((x) => x.data),
+    enabled: !!branchId,
     onError: (e) => {
       if (isAxiosError(e)) {
         setAlert({

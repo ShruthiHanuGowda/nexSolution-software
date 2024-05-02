@@ -1,23 +1,23 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@mui/system';
 import { useCreateBrand } from 'apis/Brand/BrandApi';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import {
-  Body1,
-  Body2,
-  Box,
-  Button,
-  InputText,
+    Body1,
+    Body2,
+    Box,
+    Button,
+    InputText,
 } from '@flyksoft/design/components';
 import { Divider, Grid } from '@flyksoft/design/components/importer';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
+
 
 export const AddProductBrand = () => {
   const [brand, setBrand] = useState('');
   const navigate = useNavigate();
   const theme = useTheme();
-  const createBrand = useCreateBrand(BRANCH_ID);
+  const createBrand = useCreateBrand();
   const handleCreate = () => {
     createBrand.mutate(brand);
   };

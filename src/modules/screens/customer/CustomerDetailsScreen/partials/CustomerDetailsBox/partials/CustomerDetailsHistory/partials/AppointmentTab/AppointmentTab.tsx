@@ -10,13 +10,12 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 export const AppointmentTab = () => {
   const { id } = useParams();
   const { data: customerAppointments, isLoading } =
-    useGetFilteredHistoryAppointment(BRANCH_ID, id);
+    useGetFilteredHistoryAppointment(id);
 
   if (isLoading) {
     return <Loading />;

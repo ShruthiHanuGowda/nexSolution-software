@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { TCategory } from 'types/category';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -114,28 +115,28 @@ export const useCreateCategoryMutation = () => {
   );
 };
 
-export const useFetchCategoriesQuery = (
-  branchId: string,
-  type: 'service' | 'product'
-) => {
+export const useFetchCategoriesQuery = (type: 'service' | 'product') => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery<{ results: TCategory[] }>(
     'categories',
     () =>
       axios.get(`${BASE_URL}/categories?type=${type}`, {
         headers: {
-          branchId,
+          branchId: branchId,
           type,
         },
       }),
     {
-      enabled: !!loginResponse?.accessToken,
+      enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
 };
 
-export const useUpdateCategoryMutation = (branchId: string) => {
+export const useUpdateCategoryMutation = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const location = useLocation();
@@ -146,7 +147,7 @@ export const useUpdateCategoryMutation = (branchId: string) => {
         throw new Error('Access token is not available');
       }
       return updateCategory(
-        branchId,
+        branchId!,
         { id, name, type },
         loginResponse?.accessToken
       );
@@ -167,7 +168,9 @@ export const useUpdateCategoryMutation = (branchId: string) => {
   );
 };
 
-export const useDeleteCategoryMutation = (branchId: string) => {
+export const useDeleteCategoryMutation = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -177,7 +180,7 @@ export const useDeleteCategoryMutation = (branchId: string) => {
       if (!loginResponse?.accessToken || !serviceId) {
         throw new Error('Access token or serviceId is not available');
       }
-      return deleteCategory(branchId, serviceId, loginResponse?.accessToken);
+      return deleteCategory(branchId!, serviceId, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {

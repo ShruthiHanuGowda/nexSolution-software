@@ -18,7 +18,6 @@ import {
 } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg/common/CloseSvg';
 
 import { defaultOptionService, optionServiceAtom } from '../..';
@@ -38,10 +37,7 @@ export const NewOptionDrawer = (props: any) => {
   const { control, errors, clearErrors, handleSubmit, onSubmit, reset } = props;
 
   const { id } = useParams();
-  const { data: serviceCustomization } = useGetServicesCustomization(
-    BRANCH_ID,
-    id!
-  );
+  const { data: serviceCustomization } = useGetServicesCustomization(id!);
   useEffect(() => {
     if (serviceCustomization) {
       if (

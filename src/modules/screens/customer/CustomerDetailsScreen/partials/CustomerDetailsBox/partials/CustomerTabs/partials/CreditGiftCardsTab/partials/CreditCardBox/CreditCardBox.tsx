@@ -5,7 +5,6 @@ import { useDeleteCustomerCardMutation } from 'apis/Customer/customerApi';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import { Body1, Body2, Box, ButtonBase } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
@@ -21,7 +20,7 @@ export const CreditCardBox = ({ card }: Card) => {
   const [deletePermissionModal, setDeletePermissionModal] =
     useState<boolean>(false);
 
-  const deleteCustomerCard = useDeleteCustomerCardMutation(BRANCH_ID);
+  const deleteCustomerCard = useDeleteCustomerCardMutation();
 
   const handleDelete = () => {
     deleteCustomerCard.mutate(card.id!);
