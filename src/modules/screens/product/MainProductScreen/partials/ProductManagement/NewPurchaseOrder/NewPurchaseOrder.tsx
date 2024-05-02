@@ -14,7 +14,6 @@ import {
   MenuItem,
 } from '@flyksoft/design/components';
 import { Divider, Grid } from '@flyksoft/design/components/importer';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { ROUTES } from '@flyksoft/routes/router';
 
 interface Product {
@@ -69,10 +68,9 @@ export const NewPurchaseOrder = () => {
   const [selectedVendor, setSelectedVendor] = useState(purchaseOrder?.vendor);
   const [error, setError] = useState('');
 
-  const { data: vendors } = useGetVendors(BRANCH_ID);
+  const { data: vendors } = useGetVendors();
   const { data: vendorDetail, isLoading } = useGetVendorDetails(
-    selectedVendor?.id,
-    BRANCH_ID
+    selectedVendor?.id
   );
 
   return (

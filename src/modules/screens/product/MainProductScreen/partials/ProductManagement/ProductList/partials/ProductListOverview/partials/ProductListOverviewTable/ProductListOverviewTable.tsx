@@ -17,7 +17,6 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { ExportSvg } from '@flyksoft/icons/svg/common/ExportSvg';
 import { ImportSvg } from '@flyksoft/icons/svg/common/ImportSvg';
@@ -43,7 +42,7 @@ export const ProductListOverviewTable = () => {
 
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
 
-  const deleteProduct = useDeleteProduct(BRANCH_ID);
+  const deleteProduct = useDeleteProduct();
 
   const handleDelete = () => {
     deleteProduct.mutate(selectedProduct);

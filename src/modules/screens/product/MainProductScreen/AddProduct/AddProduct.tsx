@@ -15,7 +15,7 @@ import {
   useGetProductDetails,
   useGetUpdateProduct,
 } from 'apis/Product/ProductApi';
-import { useGetBranchesQuery } from 'apis/settings/branchApis';
+import { useGetBranches } from 'apis/settings/Business/branch';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useDeleteVendor, useGetVendors } from 'apis/Vendor/VendorApi';
 import dayjs from 'dayjs';
@@ -30,7 +30,6 @@ import {
   Grid,
   Switch,
 } from '@flyksoft/design/components/importer';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
@@ -102,26 +101,26 @@ export const AddProduct = () => {
 
   const hiddenFileInput = useRef(null);
   const { id } = useParams();
-  const { data: productDetail } = useGetProductDetails(id, BRANCH_ID);
+  const { data: productDetail } = useGetProductDetails(id);
 
   const navigate = useNavigate();
   const setAlert = useSetAtom(alertAtom);
 
-  const createProduct = useCreateProduct(BRANCH_ID);
+  const createProduct = useCreateProduct();
   const uploadImages = useUploadImages();
-  const { data: brands } = useGetBrands(BRANCH_ID);
+  const { data: brands } = useGetBrands();
 
-  const { data: vendors } = useGetVendors(BRANCH_ID);
-  const { data: vats } = useGetVatsQuery(BRANCH_ID);
-  const { data: branches } = useGetBranchesQuery(BRANCH_ID);
-  const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'product');
+  const { data: vendors } = useGetVendors();
+  const { data: vats } = useGetVatsQuery();
+  const { branches } = useGetBranches();
+  const { data: categories } = useFetchCategoriesQuery('product');
 
-  const deleteBrand = useDeleteBrand(BRANCH_ID);
-  const deleteCategoryMutation = useDeleteCategoryMutation(BRANCH_ID);
-  const deleteVendor = useDeleteVendor(BRANCH_ID);
+  const deleteBrand = useDeleteBrand();
+  const deleteCategoryMutation = useDeleteCategoryMutation();
+  const deleteVendor = useDeleteVendor();
   const deleteProductImage = useDeleteProductImage(id!);
 
-  const updateProduct = useGetUpdateProduct(BRANCH_ID);
+  const updateProduct = useGetUpdateProduct();
 
   const isEditMode = location?.pathname.includes('edit-product');
   const handleDeleteBrand = () => {
@@ -682,19 +681,18 @@ export const AddProduct = () => {
             id='branches'
             onBlur={handleBlur}
             value={
-              branches?.results.find(
-                (branch) => branch.id === values.branches?.[0]
-              )?.name || 'Select an option'
+              branches?.find((branch) => branch.id === values.branches?.[0])
+                ?.name || 'Select an option'
             }
             onChange={(e) => {
               const selectedBranchName = e.target.value;
-              const selectedBranch = branches?.results?.find(
+              const selectedBranch = branches?.find(
                 (branch) => branch.name === selectedBranchName
               );
               setFieldValue('branches', [selectedBranch?.id as string]);
             }}
           >
-            {branches?.results?.map((cat: { name: string; id: string }) => (
+            {branches?.map((cat: { name: string; id: string }) => (
               <MenuItem id={cat.id} value={cat.name}>
                 {cat.name}
               </MenuItem>
@@ -720,19 +718,19 @@ export const AddProduct = () => {
             id='storage'
             onBlur={handleBlur}
             value={
-              branches?.results.find((branch) => branch.id === values.storage)
-                ?.name || 'Select an option'
+              branches?.find((branch) => branch.id === values.storage)?.name ||
+              'Select an option'
             }
             onChange={(e) => {
               const selectedBranchName = e.target.value;
-              const selectedBranch = branches?.results?.find(
+              const selectedBranch = branches?.find(
                 (branch) => branch.name === selectedBranchName
               );
               setFieldValue('storage', selectedBranch?.id as string);
             }}
             renderValue={(selected) => selected}
           >
-            {branches?.results?.map((cat: { name: string; id: string }) => (
+            {branches?.map((cat: { name: string; id: string }) => (
               <MenuItem id={cat.id} value={cat.name}>
                 {cat.name}
               </MenuItem>

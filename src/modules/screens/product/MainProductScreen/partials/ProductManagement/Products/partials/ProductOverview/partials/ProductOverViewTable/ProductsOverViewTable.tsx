@@ -15,7 +15,6 @@ import {
   TableRow,
 } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 
@@ -31,7 +30,7 @@ export const ProductOverviewTable = () => {
     id: '',
     index: 0,
   });
-  const { data: vendorDetails } = useGetVendorDetails(id, BRANCH_ID);
+  const { data: vendorDetails } = useGetVendorDetails(id);
   useEffect(() => {
     let totalSum = purchaseOrder?.products?.reduce(
       (sum, product) => sum + (product?.total || 0),

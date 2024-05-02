@@ -12,7 +12,6 @@ import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 export const EditCategory = () => {
   const [catName, setCatName] = useState('');
@@ -21,7 +20,7 @@ export const EditCategory = () => {
 
   const { id } = useParams();
 
-  const updateCategoryMutation = useUpdateCategoryMutation(BRANCH_ID);
+  const updateCategoryMutation = useUpdateCategoryMutation();
 
   const { data: categoryDetail } = useGetCategoryDetailsQuery(id!);
 

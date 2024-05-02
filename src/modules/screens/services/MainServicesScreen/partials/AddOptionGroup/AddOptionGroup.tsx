@@ -21,7 +21,6 @@ import {
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 
 import { NewOptionDrawer } from './partials/NewOptionDrawer/NewOptionDrawer';
@@ -142,11 +141,8 @@ export const optionServiceAtom = atom<OptionService>(defaultOptionService);
 export const AddOptionGroup = () => {
   const theme = useTheme();
   const { id } = useParams();
-  const { data: serviceCustomization } = useGetServicesCustomization(
-    BRANCH_ID,
-    id!
-  );
-  const updateCustomizationMutation = useUpdateCustomizationOption(BRANCH_ID);
+  const { data: serviceCustomization } = useGetServicesCustomization(id!);
+  const updateCustomizationMutation = useUpdateCustomizationOption();
 
   const navigate = useNavigate();
   const [newOption, setNewOption] = useAtom(optionServiceAtom);

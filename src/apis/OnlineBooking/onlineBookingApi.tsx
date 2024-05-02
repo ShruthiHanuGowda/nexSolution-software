@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
@@ -48,7 +49,8 @@ const updateServiceResource = async (
   return response.json();
 };
 
-export const useGetOnlineBooking = (serviceId: string, branchId: string) => {
+export const useGetOnlineBooking = (serviceId: string) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     'onlineBooking',
@@ -58,7 +60,7 @@ export const useGetOnlineBooking = (serviceId: string, branchId: string) => {
       }
       return fetchOnlineBooking(
         serviceId,
-        branchId,
+        branchId!,
         loginResponse?.accessToken
       );
     },
@@ -68,7 +70,8 @@ export const useGetOnlineBooking = (serviceId: string, branchId: string) => {
   );
 };
 
-export const useUpdateOnlineBooking = (branchId: string) => {
+export const useUpdateOnlineBooking = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -79,7 +82,7 @@ export const useUpdateOnlineBooking = (branchId: string) => {
       }
       return updateServiceResource(
         { serviceId, newService },
-        branchId,
+        branchId!,
         loginResponse?.accessToken
       );
     },

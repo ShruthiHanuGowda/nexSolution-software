@@ -21,7 +21,6 @@ import { useCancelMembership } from 'apis/Customer/customerApi';
 import dayjs from 'dayjs';
 
 import { Body2, Subtitle3 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 interface CancelModalProps {
@@ -59,7 +58,7 @@ const CancelModal = ({
     }
   };
 
-  const cancelMembership = useCancelMembership(BRANCH_ID, customerId);
+  const cancelMembership = useCancelMembership(customerId);
   return (
     <Dialog
       fullScreen={fullScreen}

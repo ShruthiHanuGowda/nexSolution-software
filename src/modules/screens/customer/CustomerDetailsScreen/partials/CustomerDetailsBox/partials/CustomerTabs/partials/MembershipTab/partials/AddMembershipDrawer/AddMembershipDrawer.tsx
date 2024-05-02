@@ -15,7 +15,6 @@ import {
   Tab,
   Tabs,
 } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 
 import DetailTab from './DetailTab';
@@ -34,8 +33,7 @@ export const AddMembershipDrawer: FunctionComponent<
 
   const { data: membershipDetails, isLoading } = useGetMembershipDetails(
     id,
-    props?.membershipId,
-    BRANCH_ID
+    props?.membershipId
   );
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);

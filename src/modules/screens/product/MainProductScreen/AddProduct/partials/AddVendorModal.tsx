@@ -16,7 +16,6 @@ import { useCreateVendor } from 'apis/Vendor/VendorApi';
 import { useSetAtom } from 'jotai';
 
 import { Body2, InputText } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 import { manageVendorModalAtom } from '..';
@@ -34,7 +33,7 @@ const AddVendorModal = ({ open, onClose }: AddVendorModalProps) => {
   const [value, setValue] = useState('');
   const setManageVendorModal = useSetAtom(manageVendorModalAtom);
 
-  const createVendor = useCreateVendor(BRANCH_ID);
+  const createVendor = useCreateVendor();
   const error = createVendor.error;
   const handleCreate = async (e) => {
     e.preventDefault();

@@ -5,7 +5,6 @@ import { atom, useAtom } from 'jotai';
 
 import { Body1, Body2 } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 import {
@@ -24,7 +23,7 @@ export const TimeLineTab = () => {
   const [timeLines, setTimeLines] = useState([]);
   const loadMoreRef = useRef<HTMLDivElement>(null);
   const [filteredTimeLines, setFilteredTimeLines] = useState([]);
-  const { data, isLoading } = useGetTimeLines(id, BRANCH_ID, page);
+  const { data, isLoading } = useGetTimeLines(id, page);
 
   useEffect(() => {
     if (data) {

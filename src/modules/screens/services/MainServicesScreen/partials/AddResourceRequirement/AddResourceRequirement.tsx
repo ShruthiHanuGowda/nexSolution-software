@@ -19,7 +19,6 @@ import {
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
 import { Select } from '@flyksoft/design/components/inputs/Select/Select';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 export const AddResourceRequirement = () => {
   const [group, setGroup] = useState<string | null>(
@@ -37,12 +36,9 @@ export const AddResourceRequirement = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const { id } = useParams();
-  const { data: resourcesGroups } = useGetResourcesGroups(BRANCH_ID);
-  const { data: resourcesGroupsItems } = useGetResourceGroupItems(
-    groupId,
-    BRANCH_ID
-  );
-  const updateServiceResources = useUpdateServiceResource(BRANCH_ID);
+  const { data: resourcesGroups } = useGetResourcesGroups();
+  const { data: resourcesGroupsItems } = useGetResourceGroupItems(groupId);
+  const updateServiceResources = useUpdateServiceResource();
 
   const handleSubmit = () => {
     updateServiceResources({

@@ -24,7 +24,6 @@ import {
   InputText,
   Subtitle2,
 } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg';
 import {
   customerAppointmentHistoryFilter,
@@ -60,10 +59,7 @@ const HistoryFilterDrawer = (props) => {
   const handleChange = (event: Event, newValue: number | number[]) => {
     setPrice(newValue as number[]);
   };
-  const { data: searchEmployee } = useGetEmployeesSearch(
-    employeeQuery,
-    BRANCH_ID
-  );
+  const { data: searchEmployee } = useGetEmployeesSearch(employeeQuery);
   const isAppointment = selectedHistoryTab === 'appointment';
   const employeesList =
     searchEmployee?.results?.map((employee) => ({

@@ -1,21 +1,21 @@
-import { useEffect, useState } from 'react';
 import {
-  Button,
-  ButtonBase,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-  Grid,
-  useMediaQuery,
+    Button,
+    ButtonBase,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogContentText,
+    DialogTitle,
+    Grid,
+    useMediaQuery,
 } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { useUpdateCategoryMutation } from 'apis/Category/categoryApi';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useEffect, useState } from 'react';
 
 import { Body2, InputText } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
+
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 import { manageCategoryModalAtom } from '..';
@@ -37,7 +37,7 @@ const EditCatModal = ({ open, onClose }: EditCatModalProps) => {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const setManageCategoryModal = useSetAtom(manageCategoryModalAtom);
-  const updateCategoryMutation = useUpdateCategoryMutation(BRANCH_ID);
+  const updateCategoryMutation = useUpdateCategoryMutation();
 
   useEffect(() => {
     if (selectedCategory?.name) {

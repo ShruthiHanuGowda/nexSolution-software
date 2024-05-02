@@ -13,7 +13,6 @@ import {
   H5,
   InputText,
 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
@@ -36,7 +35,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   console.log('customer', customer, appointmentInfo);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
 
-  const { data: customers } = useGetFilteredCustomer(BRANCH_ID);
+  const { data: customers } = useGetFilteredCustomer();
 
   const customersList =
     customers?.results?.map((customer) => ({

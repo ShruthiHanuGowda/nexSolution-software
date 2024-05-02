@@ -14,9 +14,8 @@ import { MuiTelInput } from 'mui-tel-input';
 import { customerSchema } from 'schemas';
 
 import { Body2, InputText } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 const AddNewCustomer = ({ onClose }) => {
-  const createCustomer = useCreateCustomer(BRANCH_ID);
+  const createCustomer = useCreateCustomer();
 
   const formik = useFormik({
     initialValues: {

@@ -13,7 +13,6 @@ import { useGetVendors } from 'apis/Vendor/VendorApi';
 import { atom, useSetAtom } from 'jotai';
 
 import { Body2 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare, CloseSvg, DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 
@@ -41,7 +40,7 @@ const ManageVendorModal = ({ open, onClose }: ManageVendorModalProps) => {
   const setSelectedVendor = useSetAtom(selectedVendorAtom);
   const setDeleteVendorModal = useSetAtom(deleteVendorModalAtom);
 
-  const { data: vendors } = useGetVendors(BRANCH_ID);
+  const { data: vendors } = useGetVendors();
   return (
     <Dialog
       fullScreen={fullScreen}

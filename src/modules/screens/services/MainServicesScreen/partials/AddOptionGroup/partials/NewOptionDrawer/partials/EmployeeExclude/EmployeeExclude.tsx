@@ -9,7 +9,6 @@ import { useAtom } from 'jotai';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Autocomplete, Box, Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 
 import { optionServiceAtom } from '../../../..';
@@ -22,12 +21,9 @@ export const EmployeeExclude = (props: any) => {
   const [newOption, setNewOption] = useAtom(optionServiceAtom);
   const { id } = useParams();
 
-  const { data: searchEmployee } = useGetEmployeesSearch(query, BRANCH_ID);
+  const { data: searchEmployee } = useGetEmployeesSearch(query);
 
-  const { data: serviceCustomization } = useGetServicesCustomization(
-    BRANCH_ID,
-    id!
-  );
+  const { data: serviceCustomization } = useGetServicesCustomization(id!);
   const [excludedEmployees, setExcludedEmployees] = useState([]);
   useEffect(() => {
     if (serviceCustomization) {

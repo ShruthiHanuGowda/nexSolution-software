@@ -1,25 +1,25 @@
-import { useState } from 'react';
-import { useParams } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useGetEmployeeServices } from 'apis/Employee/EmployeeApis';
 import { useUpdateEmployeesService } from 'apis/Service/serviceApis';
+import { useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 import {
-  Body1,
-  Body2,
-  Box,
-  FormControlLabel,
-  Grid,
-  Input,
-  Switch,
+    Body1,
+    Body2,
+    Box,
+    FormControlLabel,
+    Grid,
+    Input,
+    Switch,
 } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
+
 
 export const EmployeeServices = () => {
   const matches = useMediaQuery('(max-width:450px)');
   const { id } = useParams();
   const { data: employeeServices } = useGetEmployeeServices(id);
-  const updateEmployeeServiceMutation = useUpdateEmployeesService(BRANCH_ID);
+  const updateEmployeeServiceMutation = useUpdateEmployeesService();
 
   const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
   const [durations, setDurations] = useState({});

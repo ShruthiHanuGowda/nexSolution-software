@@ -15,15 +15,11 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 export const PackagesTab = () => {
   const { id } = useParams();
-  const { data: customerPackages, isLoading } = useGetCustomerPackages(
-    id,
-    BRANCH_ID
-  );
+  const { data: customerPackages, isLoading } = useGetCustomerPackages(id);
   if (isLoading) {
     return <Loading />;
   }

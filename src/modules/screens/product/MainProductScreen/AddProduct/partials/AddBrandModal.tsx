@@ -1,20 +1,20 @@
-import { useState } from 'react';
 import {
-  Button,
-  ButtonBase,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Grid,
-  useMediaQuery,
+    Button,
+    ButtonBase,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogTitle,
+    Grid,
+    useMediaQuery,
 } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { useCreateBrand } from 'apis/Brand/BrandApi';
 import { useSetAtom } from 'jotai';
+import { useState } from 'react';
 
 import { Body2, InputText } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
+
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 import { manageBrandModalAtom } from '..';
@@ -31,7 +31,7 @@ const AddBrandModal = ({ open, onClose }: AddBrandModalProps) => {
   const [value, setValue] = useState('');
   const setManageBrandModal = useSetAtom(manageBrandModalAtom);
 
-  const createBrand = useCreateBrand(BRANCH_ID);
+  const createBrand = useCreateBrand();
   const handleCreate = () => {
     createBrand.mutate(value);
     onClose();

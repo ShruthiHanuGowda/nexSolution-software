@@ -9,7 +9,6 @@ import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import { Body1, Body2, Box, Subtitle2, Subtitle3 } from '@flyksoft/design';
 import { Drawer, Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { DeleteSvg } from '@flyksoft/icons/svg/common';
 import { CloseSvg } from '@flyksoft/icons/svg/common/CloseSvg';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common/MoreDotsSvg';
@@ -24,12 +23,8 @@ export const TimeLineDrawer = (props: any) => {
   const setCurrentTimeline = useSetAtom(timelineAtom);
   const setAlert = useSetAtom(alertAtom);
 
-  const { data: timeLine, isLoading } = useGetTimeLine(
-    id,
-    BRANCH_ID,
-    currentTimeLineNote
-  );
-  const deleteTimelineMutation = useDeleteTimeLine(BRANCH_ID, id);
+  const { data: timeLine, isLoading } = useGetTimeLine(id, currentTimeLineNote);
+  const deleteTimelineMutation = useDeleteTimeLine(id);
 
   const handleEdit = () => {
     setCurrentTimeline({

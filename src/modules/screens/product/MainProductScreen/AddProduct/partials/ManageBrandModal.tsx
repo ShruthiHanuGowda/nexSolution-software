@@ -12,7 +12,6 @@ import { useGetBrands } from 'apis/Brand/BrandApi';
 import { atom, useSetAtom } from 'jotai';
 
 import { Body2 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare, CloseSvg, DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
 
 import {
@@ -39,7 +38,7 @@ const ManageBrandModal = ({ open, onClose }: ManageBrandModalProps) => {
   const setSelectedBrand = useSetAtom(selectedBrandAtom);
   const setDeleteBrandModal = useSetAtom(deleteBrandModalAtom);
 
-  const { data: brands } = useGetBrands(BRANCH_ID);
+  const { data: brands } = useGetBrands();
 
   return (
     <Dialog

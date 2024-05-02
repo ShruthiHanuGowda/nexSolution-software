@@ -4,7 +4,6 @@ import { useDeleteCustomerMutation } from 'apis/Customer/customerApi';
 import { useAtom } from 'jotai';
 
 import { Box, H5, Hidden, IconButton } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
@@ -27,7 +26,7 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
     selectDeleteCustomerAtom
   );
 
-  const deleteCustomer = useDeleteCustomerMutation(BRANCH_ID);
+  const deleteCustomer = useDeleteCustomerMutation();
 
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
 

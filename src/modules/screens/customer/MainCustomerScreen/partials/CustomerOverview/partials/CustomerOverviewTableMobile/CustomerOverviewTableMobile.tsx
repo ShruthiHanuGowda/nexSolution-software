@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useDeleteCustomerMutation } from 'apis/Customer/customerApi';
 
 import { Box } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 
 import { CustomerOverviewAccordion } from './partials';
@@ -13,7 +12,7 @@ export const CustomerOverviewTableMobile = ({ customers }) => {
     name: string;
   }>();
 
-  const deleteCustomer = useDeleteCustomerMutation(BRANCH_ID);
+  const deleteCustomer = useDeleteCustomerMutation();
 
   const handleDelete = () => {
     deleteCustomer.mutate(selectDeleteCustomer.id!);

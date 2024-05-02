@@ -13,7 +13,6 @@ import {
   Grid,
   Switch,
 } from '@flyksoft/design/components/importer';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 
 interface settingOpt {
@@ -29,7 +28,7 @@ export const ServiceEmployee = () => {
   const navigate = useNavigate();
   const { data: servicesEmployee } = useGetServicesEmployeeQuery(id!);
   const theme = useTheme();
-  const updateEmployeeServiceMutation = useUpdateEmployeesService(BRANCH_ID);
+  const updateEmployeeServiceMutation = useUpdateEmployeesService();
 
   const [durations, setDurations] = useState({});
   const [prices, setPrices] = useState({});

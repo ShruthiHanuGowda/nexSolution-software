@@ -9,7 +9,7 @@ import {
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { BASE_URL, BRANCH_ID } from '@flyksoft/helpers/constants';
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 
 export interface OnlineBooking {
@@ -25,7 +25,7 @@ export const ServiceOnlineBooking = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const { id } = useParams();
-  const { data: onlineBooking } = useGetOnlineBooking(id!, BRANCH_ID);
+  const { data: onlineBooking } = useGetOnlineBooking(id!);
   const [newOnlineBooking, setNewOnlineBooking] =
     useState<OnlineBooking | null>(null);
 

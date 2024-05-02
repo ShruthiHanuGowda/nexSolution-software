@@ -10,7 +10,6 @@ import {
   Divider,
   InputText,
 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare, MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
@@ -21,7 +20,7 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
   const [waitlistFilter, setWaitlistFilter] = useAtom(waitlistFilterAtom);
 
-  const { data: customers } = useGetFilteredCustomer(BRANCH_ID);
+  const { data: customers } = useGetFilteredCustomer();
 
   const customersList =
     customers?.results?.map((customer) => ({
@@ -46,7 +45,6 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
               '& .MuiInputBase-input': {
                 fontWeight: '500 !important',
                 fontSize: '14px',
-                pl: 1,
               },
               '& .MuiTypography-root': {
                 fontSize: '14px',
@@ -54,6 +52,7 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
               },
               '& .MuiOutlinedInput-root': {
                 padding: 0,
+                paddingLeft: '8px',
               },
             }}
             onChange={(event, newValue) => {
@@ -123,6 +122,7 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
               fontSize='14px'
               sx={{
                 ml: 1,
+                mb: 1,
                 color: (theme: any) => theme.palette.primary.main,
                 cursor: 'pointer',
               }}

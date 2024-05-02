@@ -7,6 +7,7 @@ import { TPaginatedAPIResult } from 'types/common';
 import { TEmployee } from 'types/Employee/common';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+
 const fetchEmployees = async (
   //   query: string,
   //   page: string,

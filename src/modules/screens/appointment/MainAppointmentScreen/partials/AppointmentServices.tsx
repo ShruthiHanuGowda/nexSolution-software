@@ -13,7 +13,6 @@ import {
   Divider,
   InputText,
 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare, TrashSvg } from '@flyksoft/icons/svg';
 
 import { appointmentAtom } from '../MainAppointmentScreen';
@@ -33,10 +32,7 @@ const AppointmentServices = ({ service, setService }) => {
 
   console.log('services', services);
 
-  const { data: searchService } = useGetSearchServiceQuery(
-    serviceQuery,
-    BRANCH_ID
-  );
+  const { data: searchService } = useGetSearchServiceQuery(serviceQuery);
   const serviceList =
     searchService?.results
       ?.flatMap((item) => item.services)

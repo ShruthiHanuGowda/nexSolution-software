@@ -17,7 +17,6 @@ import {
   H5,
   Switch,
 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 type FilterDrawerProps = {
   onClose: () => void;
 };
@@ -51,12 +50,9 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
 
   const [appointmentFilter, setAppointmentFilter] = useAtom(appointmentsFilter);
 
-  const { data: searchEmployee } = useGetEmployeesSearch(
-    employeeQuery,
-    BRANCH_ID
-  );
-  const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'service');
-  const { data: resourcesGroups } = useGetResourcesGroups(BRANCH_ID);
+  const { data: searchEmployee } = useGetEmployeesSearch(employeeQuery);
+  const { data: categories } = useFetchCategoriesQuery('service');
+  const { data: resourcesGroups } = useGetResourcesGroups();
 
   console.log('selectedItems', selectedItems);
   console.log('selectedCatItems', selectedCatItems);
