@@ -1,10 +1,15 @@
 import { useState } from 'react';
 import { PieChart } from '@mui/x-charts/PieChart';
-import './PieChart.css'
+
+import './PieChart.css';
 
 const data2 = [
   { label: 'A1', value: 100 },
   { label: 'A2', value: 300 },
+  { label: 'A3', value: 230 },
+  { label: 'A4', value: 110 },
+  { label: 'A5', value: 90 },
+  { label: 'A6', value: 30 },
 ];
 const series = [
   {

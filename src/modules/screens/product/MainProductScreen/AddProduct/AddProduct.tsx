@@ -461,7 +461,7 @@ export const AddProduct = () => {
             id='brand'
             onBlur={handleBlur}
             value={
-              brands?.results.find((brand) => brand.id === values.brand)
+              brands?.results?.find((brand) => brand.id === values.brand)
                 ?.name || 'Select an option'
             }
             renderValue={(selected) => selected}

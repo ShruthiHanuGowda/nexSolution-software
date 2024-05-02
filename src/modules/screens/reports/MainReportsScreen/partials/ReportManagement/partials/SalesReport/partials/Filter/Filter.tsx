@@ -20,7 +20,7 @@ const EMPLOYEES = [
 export const Filter: FunctionComponent<Props> = (props) => {
   const theme = useTheme();
   const [info, setInfo] = useState([]);
-  console.log('info: ', info);
+  const [date, setDate] = useState('');
   const handleChangeEmployee = (event: SelectChangeEvent<string>) => {
     const value = event;
     setInfo((prevState) =>
@@ -56,7 +56,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
         </Body2>
         <Select
           onChange={(value) => {
-            console.log('value');
+            setDate(value);
           }}
           defaultValue='Today(Apr 3, 2024)'
           fullWidth
