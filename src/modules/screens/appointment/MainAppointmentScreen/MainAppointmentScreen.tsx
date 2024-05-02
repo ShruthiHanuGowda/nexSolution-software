@@ -668,4 +668,7 @@ const StyleWrapper = styled(Box)`
   .fc-list-event {
     height: unset;
   }
+  .fc-timegrid-slot {
+    background-color: #f7f7f9;
+  }
 `;
