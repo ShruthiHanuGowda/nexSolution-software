@@ -157,14 +157,14 @@ export interface Appointment {
   service: Service;
 }
 const initialAppointment = {
-  customer: {
-    label: '',
-    id: '',
-  },
-  service: {
-    label: '',
-    id: '',
-  },
+  // customer: {
+  //   label: '',
+  //   id: '',
+  // },
+  // service: {
+  //   label: '',
+  //   id: '',
+  // },
 };
 
 export const appointmentAtom = atom<Appointment>(initialAppointment);
