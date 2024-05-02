@@ -94,7 +94,6 @@ export const ReportSideBar = () => {
       url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
       disabled: false,
     },
-
     {
       title: 'Packages Sales',
       url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
@@ -110,6 +109,7 @@ export const ReportSideBar = () => {
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
+
   return (
     <SideBar>
       <Grid container p={2} direction='column'>
@@ -119,11 +119,13 @@ export const ReportSideBar = () => {
               fontWeight={isActive(item.url) ? 600 : 500}
               fontSize={14}
               sx={{
-                color: isActive ? '#101010' : '#808080',
+                color: isActive(item.url) || !item.disabled ? '#101010' : '#808080',
                 cursor: 'pointer',
               }}
               mt={3}
-              onClick={() => navigate(item.url)}
+              onClick={() => {
+                !item.disabled && navigate(item.url);
+              }}
             >
               {item.title}
             </Body2>
