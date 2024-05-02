@@ -44,11 +44,16 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
               px: { lg: 3, xs: 4 },
               alignContent: 'center',
               '& .MuiInputBase-input': {
-                fontWeight: '600 !important',
+                fontWeight: '500 !important',
+                fontSize: '14px',
+                pl: 1,
               },
               '& .MuiTypography-root': {
                 fontSize: '14px',
                 fontWeight: 600,
+              },
+              '& .MuiOutlinedInput-root': {
+                padding: 0,
               },
             }}
             onChange={(event, newValue) => {

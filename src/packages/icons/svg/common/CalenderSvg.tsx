@@ -4,10 +4,11 @@ import { SvgIconProps } from '@mui/material';
 import { SvgTemplete } from '@flyksoft/icons';
 
 export const CalenderSvg: FunctionComponent<SvgIconProps> = (props) => {
+  const { width = '20' } = props;
   return (
     <SvgTemplete {...props}>
       <svg
-        width='20'
+        width={width}
         height='22'
         viewBox='0 0 20 22'
         fill='none'

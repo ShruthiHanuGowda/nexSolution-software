@@ -8,12 +8,12 @@ import {
   Switch,
   TextField,
 } from '@mui/material';
-import { DatePicker } from '@mui/x-date-pickers';
+import { ArrowDropDownIcon, DatePicker } from '@mui/x-date-pickers';
 import dayjs from 'dayjs';
 import { useAtom } from 'jotai';
 
 import { Body2, Box } from '@flyksoft/design/components';
-import { AddSquare, TrashSvg } from '@flyksoft/icons/svg';
+import { AddSquare, CalenderSvg, TrashSvg } from '@flyksoft/icons/svg';
 import { TimeSvg } from '@flyksoft/icons/svg/common/TimeSvg';
 
 import { waitlistFilterAtom } from '../../WaitListDrawer';
@@ -22,8 +22,6 @@ export const RequestedTimes = () => {
   const [waitlistFilter, setWaitlistFilter] = useAtom(waitlistFilterAtom);
 
   const [requestedDates, setRequestedDates] = useState([]);
-
-  console.log('requestedDates', requestedDates, waitlistFilter);
 
   const addRequestedDate = () => {
     // Add a new date object to the requestedDates array
@@ -68,10 +66,11 @@ export const RequestedTimes = () => {
           >
             <Box sx={{ display: 'flex', flexDirection: 'column' }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <Body2 fontSize='14' sx={{ color: '#808080' }}>
-                  Date:
-                </Body2>
+                <CalenderSvg sx={{ width: '18px' }} />
                 <StyledDatePicker
+                  components={{
+                    OpenPickerIcon: () => <ArrowDropDownIcon />,
+                  }}
                   onChange={(date) =>
                     updateRequestedDate(
                       index,
@@ -83,11 +82,8 @@ export const RequestedTimes = () => {
                 />
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <Body2 fontSize='14' sx={{ color: '#808080' }}>
-                  Time:
-                </Body2>
                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                  <TimeSvg sx={{ mr: 3 }} />
+                  <TimeSvg sx={{ mr: 2, width: '18px' }} />
                   <FormControl
                     variant='standard'
                     sx={{
@@ -179,10 +175,22 @@ export const RequestedTimes = () => {
 };
 
 const StyledDatePicker = styled(DatePicker)({
+  '& .MuiInputBase-root': {
+    border: 0,
+  },
+  '& .MuiInputBase-root:hover': {
+    border: 0,
+  },
   '& .MuiInputBase-root input': {
     padding: '8px 14px',
+    width: '106px',
   },
   '& .MuiButtonBase-root': {
     padding: '3px',
+    border: 0,
+    boxShadow: 'unset',
+  },
+  '& .MuiInputBase-root:focus-within': {
+    border: 0,
   },
 });
