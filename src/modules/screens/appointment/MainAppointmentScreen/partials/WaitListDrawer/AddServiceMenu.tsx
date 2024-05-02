@@ -63,7 +63,7 @@ const AddServiceMenu = () => {
           />
         );
       })}
-      {showAutocomplete ? (
+      {showAutocomplete || services.length === 0 ? (
         <Autocomplete
           disablePortal
           // value={serviceList.find((item) => item.id === service)?.label}
@@ -74,7 +74,13 @@ const AddServiceMenu = () => {
             px: { lg: 3, xs: 4 },
             alignContent: 'center',
             '& .MuiInputBase-input': {
-              fontWeight: '600 !important',
+              fontWeight: '500 !important',
+              fontSize: '14px',
+            },
+
+            '& .MuiOutlinedInput-root': {
+              padding: 0,
+              paddingLeft: '8px',
             },
             '& .MuiTypography-root': {
               fontSize: '14px',
@@ -102,30 +108,28 @@ const AddServiceMenu = () => {
           )}
         />
       ) : (
-        //   //TODO: just add one service later handle service array
-        // services?.length > 0 ? (
-        //   <></>
-        // )
-        <Box
-          display='flex'
-          sx={{ mt: 1, pl: 3, pt: 1 }}
-          flexDirection='row'
-          onClick={() => setShowAutocomplete(true)}
-        >
-          <AddSquare style={{ cursor: 'pointer', width: '14px' }} />{' '}
-          <Body2
-            alignItems='center'
-            justifyContent='center'
+        services.length > 0 && (
+          <Box
             display='flex'
-            sx={{
-              ml: 1,
-              color: (theme: any) => theme.palette.primary.main,
-              cursor: 'pointer',
-            }}
+            sx={{ mt: 1, pl: 3, pt: 1 }}
+            flexDirection='row'
+            onClick={() => setShowAutocomplete(true)}
           >
-            Add Service
-          </Body2>
-        </Box>
+            <AddSquare style={{ cursor: 'pointer', width: '14px' }} />{' '}
+            <Body2
+              alignItems='center'
+              justifyContent='center'
+              display='flex'
+              sx={{
+                ml: 1,
+                color: (theme: any) => theme.palette.primary.main,
+                cursor: 'pointer',
+              }}
+            >
+              Add Service
+            </Body2>
+          </Box>
+        )
       )}
     </Box>
   );

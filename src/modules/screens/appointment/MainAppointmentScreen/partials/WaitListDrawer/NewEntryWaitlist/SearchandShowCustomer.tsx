@@ -45,7 +45,6 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
               '& .MuiInputBase-input': {
                 fontWeight: '500 !important',
                 fontSize: '14px',
-                pl: 1,
               },
               '& .MuiTypography-root': {
                 fontSize: '14px',
@@ -53,6 +52,7 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
               },
               '& .MuiOutlinedInput-root': {
                 padding: 0,
+                paddingLeft: '8px',
               },
             }}
             onChange={(event, newValue) => {
@@ -122,6 +122,7 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
               fontSize='14px'
               sx={{
                 ml: 1,
+                mb: 1,
                 color: (theme: any) => theme.palette.primary.main,
                 cursor: 'pointer',
               }}

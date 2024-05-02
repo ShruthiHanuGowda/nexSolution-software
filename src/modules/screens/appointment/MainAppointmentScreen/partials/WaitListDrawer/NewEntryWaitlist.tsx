@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { TextField } from '@mui/material';
 
-import { Divider, InputText } from '@flyksoft/design/components';
+import { Divider } from '@flyksoft/design/components';
 
 import AddNewCustomer from './NewEntryWaitlist/AddNewCustomer';
 import { RequestedTimes } from './NewEntryWaitlist/RequestedTimes';
@@ -23,17 +24,21 @@ const NewEntryWaitlist = () => {
       <Divider />
       <RequestedTimes />
 
-      <Divider sx={{ pt: 3 }} />
+      <Divider />
 
       <AddServiceMenu />
 
       <Divider sx={{ pt: 3 }} />
 
-      <InputText
+      <TextField
         sx={{
           pt: 2,
           mt: 2,
           px: { lg: 3, xs: 4 },
+          '& .MuiInputBase-input::placeholder': {
+            fontSize: '14px',
+            fontWeight: '500 !important',
+          },
         }}
         size='small'
         variant='outlined'

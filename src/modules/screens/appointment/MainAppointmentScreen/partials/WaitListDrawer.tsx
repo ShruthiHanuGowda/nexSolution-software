@@ -1,3 +1,4 @@
+import { Button, Typography } from '@mui/material';
 import { useGetWaitlists } from 'apis/Waitlist/waitlistApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
 
@@ -96,65 +97,103 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
               cursor: 'pointer',
             }}
           >
-            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Body2 sx={{ fontSize: '14px', fontWeight: 500, mb: 1 }}>
-                Entries ({waitlists?.results?.length})
-              </Body2>
-              <Body2
-                sx={{ fontSize: '14px', fontWeight: 500, mb: 1 }}
-                onClick={() => {
-                  props.onClose();
-                  setShowEntry(true);
+            {waitlists?.results?.length === 0 ? (
+              <Box
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  height: 'calc(100vh - 255px)',
                 }}
               >
-                New Entry
-              </Body2>
-            </Box>
-            {waitlists?.results?.map((waitlist) => {
-              const date = new Date(waitlist?.createdAt);
-              const formattedDate = date.toLocaleDateString('en-US', {
-                weekday: 'long',
-                month: 'short',
-                day: 'numeric',
-              });
-              return (
-                <Box
+                <Typography fontSize={20} fontWeight={600} sx={{ mb: 4 }}>
+                  No entries found
+                </Typography>
+                <Typography fontSize={16} fontWeight={500} sx={{ mb: 6 }}>
+                  Add a new entry or change selected filters
+                </Typography>
+                <Button
+                  variant='outlined'
                   sx={{
-                    display: 'flex',
-                    border: '1px #C0C0C0 solid',
-                    borderRadius: '10px',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    p: 3,
+                    borderColor: 'black !important',
+                    color: 'black !important',
                   }}
-                  onClick={() => setSelectedWaitlist(waitlist.id)}
+                  onClick={() => {
+                    props.onClose();
+                    setShowEntry(true);
+                  }}
                 >
-                  <Box>
-                    <Body2 sx={{ fontSize: '14px', fontWeight: 600, mb: 1 }}>
-                      {waitlist?.customer}
-                    </Body2>
-                    <Body2 sx={{ fontSize: '13px', fontWeight: 500, mb: 1 }}>
-                      {formattedDate}
-                    </Body2>
-                    <Body2
-                      sx={{
-                        fontSize: '13px',
-                        fontWeight: 500,
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        display: '-webkit-box',
-                        WebkitLineClamp: '2',
-                        WebkitBoxOrient: 'vertical',
-                      }}
-                    >
-                      {waitlist?.serviceCount} service with{' '}
-                      {waitlist?.employees.join(', ')}
-                    </Body2>
-                  </Box>
-                  <ArrowRight />
+                  New Entry
+                </Button>
+              </Box>
+            ) : (
+              <>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <Body2 sx={{ fontSize: '14px', fontWeight: 500, mb: 1 }}>
+                    Entries ({waitlists?.results?.length})
+                  </Body2>
+                  <Body2
+                    sx={{ fontSize: '14px', fontWeight: 500, mb: 1 }}
+                    onClick={() => {
+                      props.onClose();
+                      setShowEntry(true);
+                    }}
+                  >
+                    New Entry
+                  </Body2>
                 </Box>
-              );
-            })}
+                {waitlists?.results?.map((waitlist) => {
+                  const date = new Date(waitlist?.createdAt);
+                  const formattedDate = date.toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    month: 'short',
+                    day: 'numeric',
+                  });
+                  return (
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        border: '1px #C0C0C0 solid',
+                        borderRadius: '10px',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        p: 3,
+                      }}
+                      onClick={() => setSelectedWaitlist(waitlist.id)}
+                    >
+                      <Box>
+                        <Body2
+                          sx={{ fontSize: '14px', fontWeight: 600, mb: 1 }}
+                        >
+                          {waitlist?.customer}
+                        </Body2>
+                        <Body2
+                          sx={{ fontSize: '13px', fontWeight: 500, mb: 1 }}
+                        >
+                          {formattedDate}
+                        </Body2>
+                        <Body2
+                          sx={{
+                            fontSize: '13px',
+                            fontWeight: 500,
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            display: '-webkit-box',
+                            WebkitLineClamp: '2',
+                            WebkitBoxOrient: 'vertical',
+                          }}
+                        >
+                          {waitlist?.serviceCount} service with{' '}
+                          {waitlist?.employees.join(', ')}
+                        </Body2>
+                      </Box>
+                      <ArrowRight />
+                    </Box>
+                  );
+                })}
+              </>
+            )}
           </Box>
         )}
       </Box>

@@ -28,6 +28,8 @@ export const NewWaitListEntryDrawer = () => {
           message: 'Waitlist successfully added',
           severity: 'success',
         });
+        setShowNewEntryModal(false);
+        setWaitListModal(true);
       },
       onError: () => {
         setAlert({
