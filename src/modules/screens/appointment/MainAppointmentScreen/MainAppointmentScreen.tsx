@@ -157,14 +157,14 @@ export interface Appointment {
   service: Service;
 }
 const initialAppointment = {
-  // customer: {
-  //   label: '',
-  //   id: '',
-  // },
-  // service: {
-  //   label: '',
-  //   id: '',
-  // },
+  customer: {
+    label: '',
+    id: '',
+  },
+  service: {
+    label: '',
+    id: '',
+  },
 };
 
 export const appointmentAtom = atom<Appointment>(initialAppointment);
@@ -193,7 +193,7 @@ const MainAppointmentScreen = () => {
   const appointmentInfo = useAtomValue(appointmentAtom);
   const selectedEmployees = useAtomValue(selectedEmployeeAppointmentsAtom);
   const [appointmentFilter, setAppointmentFilter] = useAtom(appointmentsFilter);
-
+  console.log('appointmentInfo in main', appointmentInfo);
   const { data: appointments } = useGetAppointments(
     appointmentFilter.employeeIds,
     appointmentFilter.resourceIds,

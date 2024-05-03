@@ -27,6 +27,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
       ...appointmentInfo,
       customer: appointmentInfo.customer.id,
       date: props?.timeInfo?.startStr,
+
       // customer: customer,
       // note: note,
       // date: props?.timeInfo?.startStr,
@@ -40,6 +41,20 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
       //     startAt: '12:00:00',
       //   },
       // ],
+
+      // services: [
+      //   {
+      //     label: 'Fire Hair cut2',
+      //     service: '65e9790cfb461df82e273793',
+      //     employee: '65cc9f3beb2348638dd594d6',
+      //     price: 130,
+      //     duration: 45,
+      //     startAt: '07:00',
+      //   },
+      // ],
+      // customer: '65f28bda6d6111e8fe7d3d63',
+      // note: 'fffff',
+      // date: '2024-05-03T00:30:00+03:30',
     });
   };
   return (
@@ -82,8 +97,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
 
         <TextField
           sx={{
-            pt: 2,
-            mt: 2,
+            mt: '40px',
             px: { lg: 3, xs: 4 },
             '& .MuiInputBase-input::placeholder': {
               fontSize: '14px',
