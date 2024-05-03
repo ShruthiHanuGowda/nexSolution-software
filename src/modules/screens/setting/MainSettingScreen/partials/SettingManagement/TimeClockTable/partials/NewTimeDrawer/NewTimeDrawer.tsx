@@ -43,11 +43,23 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
         note: '',
       }}
       onSubmit={async (values, actions) => {
+        const clockIn = values.clockIn!.split(':');
+        const clockOut = values.clockOut!.split(':');
         await addTimeClock({
           date: values.date!,
           employee: values.employee!.id,
-          clockIn: values.clockIn!,
-          clockOut: values.clockOut!,
+          clockIn: moment(values.date)
+            .set({
+              hour: +clockIn![0]!,
+              minute: +clockIn![1]!,
+            })
+            .toISOString(),
+          clockOut: moment(values.date)
+            .set({
+              hour: +clockOut![0]!,
+              minute: +clockOut![1]!,
+            })
+            .toISOString(),
           note: values.note,
         });
         actions.resetForm();
