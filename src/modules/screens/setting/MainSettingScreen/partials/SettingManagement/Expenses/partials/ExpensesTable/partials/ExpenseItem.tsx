@@ -22,9 +22,7 @@ const ExpenseItem: FunctionComponent<Props> = ({ expense, openDrawer }) => {
         lable: 'Edit',
         icon: <EditSvg />,
         onClick: () =>
-          navigate(
-            `${ROUTES.SETTING_EDIT_EXPENSES.main.href}?id=${expense.id}`
-          ),
+          navigate(`${ROUTES.SETTING_ADD_EXPENSES.main.href}?id=${expense.id}`),
       },
       {
         lable: 'Delete',
