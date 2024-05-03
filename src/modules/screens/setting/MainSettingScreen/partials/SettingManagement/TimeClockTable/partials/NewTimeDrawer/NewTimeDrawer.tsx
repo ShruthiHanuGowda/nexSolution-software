@@ -1,7 +1,12 @@
-import { FunctionComponent, useState } from 'react';
+import { FunctionComponent, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { TextField, Typography } from '@mui/material';
 import { useGetEmployees } from 'apis/Employee/EmployeeApis';
-import { useAddTimeClock } from 'apis/settings/timeClockApis';
+import {
+  useAddTimeClock,
+  useEditTimeClock,
+  useGetTimeClock,
+} from 'apis/settings/timeClockApis';
 import { ErrorMessage, Formik } from 'formik';
 import { useAtomValue } from 'jotai';
 import moment from 'moment';
@@ -30,22 +35,39 @@ interface Props {
 
 export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
   const [employeeQuery, setEmployeeQuery] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { editTimeClock, editTimeClockLoading } = useEditTimeClock();
+  const id = searchParams.get('id');
+  const isEditMode = useMemo(() => !!id, []);
+
+  const { timeClock } = useGetTimeClock(id);
+
   const { addTimeClock, addTimeClockLoading } = useAddTimeClock();
   const selectedBranch = useAtomValue(selectedBranchAtom);
   const { data: employees, isLoading: employeesLoading } = useGetEmployees();
+
+  const handleClose = () => {
+    console.log('11111111111', props.open);
+    searchParams.delete('id');
+    setSearchParams(searchParams);
+    props.onClose();
+  };
   const list = () => (
     <Formik<Partial<TTimeClock>>
-      initialValues={{
-        branch: selectedBranch!,
-        clockIn: moment().format('hh:mm'),
-        clockOut: moment().format('hh:mm'),
-        date: moment().format('YYYY-MM-DD'),
-        note: '',
-      }}
+      initialValues={
+        timeClock || {
+          branch: selectedBranch!,
+          clockIn: moment().format('hh:mm'),
+          clockOut: moment().format('hh:mm'),
+          date: moment().format('YYYY-MM-DD'),
+          note: '',
+        }
+      }
+      enableReinitialize
       onSubmit={async (values, actions) => {
         const clockIn = values.clockIn!.split(':');
         const clockOut = values.clockOut!.split(':');
-        await addTimeClock({
+        const data = {
           date: values.date!,
           employee: values.employee!.id,
           clockIn: moment(values.date)
@@ -61,9 +83,14 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
             })
             .toISOString(),
           note: values.note,
-        });
+        };
+        if (isEditMode) {
+          await editTimeClock({ ...data, id: values.id! });
+        } else {
+          await addTimeClock(data);
+        }
         actions.resetForm();
-        props.onClose();
+        handleClose();
       }}
       validationSchema={timeClockSchema}
     >
@@ -85,7 +112,7 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
               pb: { lg: 5, xs: 4 },
             }}
           >
-            <ButtonBase onClick={props.onClose}>
+            <ButtonBase onClick={handleClose}>
               <CloseSvg />
             </ButtonBase>
             <Subtitle2>New Time Card</Subtitle2>
@@ -208,11 +235,11 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
             <Box
               sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}
             >
-              <Button variant='outlined' onClick={props.onClose}>
+              <Button variant='outlined' onClick={handleClose}>
                 Cancel
               </Button>
               <Button
-                disabled={addTimeClockLoading}
+                disabled={addTimeClockLoading || editTimeClockLoading}
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
                 type='submit'
@@ -236,7 +263,7 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
           }}
           anchor='right'
           open={props.open}
-          onClose={props.onClose}
+          onClose={handleClose}
         >
           {list()}
         </Drawer>

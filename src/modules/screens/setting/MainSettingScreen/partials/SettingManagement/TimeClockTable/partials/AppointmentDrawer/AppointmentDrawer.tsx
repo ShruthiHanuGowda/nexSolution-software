@@ -17,6 +17,7 @@ import { DropMenue, GetPermissionModal } from '@flyksoft/modules/Components';
 interface Props {
   selectedTimeClock?: TTimeClock;
   onClose?: () => void;
+  onEdit: (id: string) => void;
 }
 
 export const AppointmentDrawer: FunctionComponent<Props> = (props) => {
@@ -57,7 +58,10 @@ export const AppointmentDrawer: FunctionComponent<Props> = (props) => {
         </Box>
         <Box sx={{ display: 'flex', flexDirection: 'row' }}>
           <DropMenue items={DropMenueItems} />
-          <ButtonBase sx={{ marginLeft: '1rem' }} onClick={() => console.log()}>
+          <ButtonBase
+            sx={{ marginLeft: '1rem' }}
+            onClick={() => props.onEdit(props.selectedTimeClock!.id)}
+          >
             <EditSvg />
           </ButtonBase>
         </Box>
