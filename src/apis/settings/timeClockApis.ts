@@ -42,6 +42,8 @@ export const useGetTimeClockCheckPin = () => {
 };
 
 export const useSubmitClock = () => {
+  const setAlert = useSetAtom(alertAtom);
+  const queryClient = useQueryClient();
   const {
     mutateAsync: submitClock,
     isLoading,
@@ -50,6 +52,21 @@ export const useSubmitClock = () => {
     mutationKey: ['clockIn'],
     mutationFn: (data: { employee: string; pin: string; time: string }) =>
       axios.post(`${BASE_URL}/timeClock/saveClock`, data),
+    onSuccess: () => {
+      setAlert({
+        open: true,
+        severity: 'success',
+        message: 'Time Clock added successfully!',
+      });
+      queryClient.invalidateQueries(['timeClocks']);
+    },
+    onError: (e) => {
+      setAlert({
+        open: true,
+        severity: 'error',
+        message: getErrorText(e),
+      });
+    },
   });
   return { submitClock, isLoading, error: getErrorText(error) };
 };
