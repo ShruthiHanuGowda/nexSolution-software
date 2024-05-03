@@ -24,7 +24,7 @@ export const HeaderSearch = () => {
         value={selectedBranch?.id ?? ''}
         onChange={(e) =>
           setSelectedBranch(
-            branches?.results?.find((branch) => branch.id === e.target.value)
+            branches?.find((branch) => branch.id === e.target.value)
           )
         }
         sx={{
@@ -37,7 +37,7 @@ export const HeaderSearch = () => {
           borderColor: (theme) => theme.palette.grey[300],
         }}
       >
-        {branches?.results?.map((branch) => (
+        {branches?.map((branch) => (
           <MenuItem key={branch.id} value={branch.id}>
             {branch.name}
           </MenuItem>
