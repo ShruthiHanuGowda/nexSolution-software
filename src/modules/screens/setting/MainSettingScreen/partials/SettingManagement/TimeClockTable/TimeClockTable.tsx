@@ -1,11 +1,12 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import { useMediaQuery, useTheme } from '@mui/material';
+
 import { Box, Pagination } from '@flyksoft/design';
+import { AddBottomButton } from '@flyksoft/modules/Components';
+
+import { NewTimeDrawer } from './partials/NewTimeDrawer/NewTimeDrawer';
 import { TableOverview } from './partials/TableOverview/TableOverview';
 import { TimeDrawerAndFilter } from './partials/TimeDrawerAndFilter/TimeDrawerAndFilter';
-import { AddBottomButton } from '@flyksoft/modules/Components';
-import { NewTimeDrawer } from './partials/NewTimeDrawer/NewTimeDrawer';
 
 export const TimeClockTable = () => {
   const [newTimeDrawerOpen, setNewTimeDrawerOpen] = useState(false);
@@ -56,7 +57,10 @@ export const TimeClockTable = () => {
           />
           <AddBottomButton onclick={() => setNewTimeDrawerOpen(true)} />
         </Box>
-        <NewTimeDrawer open={newTimeDrawerOpen} onClose={() => setNewTimeDrawerOpen(false)} />
+        <NewTimeDrawer
+          open={newTimeDrawerOpen}
+          onClose={() => setNewTimeDrawerOpen(false)}
+        />
       </Box>
     </>
   );

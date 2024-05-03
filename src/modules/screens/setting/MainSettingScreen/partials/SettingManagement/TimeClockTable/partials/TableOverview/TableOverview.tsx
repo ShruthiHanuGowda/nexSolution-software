@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useGetPaginatedTimeClocks } from 'apis/settings/timeClockApis';
+
 import {
   Paper,
   Table,
@@ -10,39 +12,32 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
+
 import { AppointmentDrawer } from '../AppointmentDrawer/AppointmentDrawer';
 
-const rows = [
-  {
-    Date: 'Sat, feb 3, 2024',
-    Employee: 'Saniya-V',
-    Location: 'Beautiful Minds Salon',
-    Clock_In: '8:30 AM',
-    Clock_Out: '11:00 PM',
-    PaidHours: '14 hr 30 min',
-  },
-  {
-    Date: 'Sat, feb 3, 2024',
-    Employee: 'Maria-Ela',
-    Location: 'Beautiful Minds Salon Business Bay',
-    Clock_In: '8:30 AM',
-    Clock_Out: '11:00 PM',
-    PaidHours: '14 hr 30 min',
-  },
-  {
-    Date: 'Sat, feb 3, 2024',
-    Employee: 'Saniya-V',
-    Location: 'Beautiful Minds Salon',
-    Clock_In: '8:30 AM',
-    Clock_Out: '11:00 PM',
-    PaidHours: '14 hr 30 min',
-  },
-];
+import TimeClockRow from './partials/TimeClockRow';
+
 export const TableOverview = () => {
   const navigate = useNavigate();
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const [reorderModal, setReorderModal] = useState<boolean>(false);
   const [appointmentDrawerOpen, setAppointmentDrawer] = useState(false);
+  const [filters, setFilters] = useState<{
+    employee?: string;
+    startDate?: string;
+    endDate?: string;
+    query?: string;
+    itemCount?: string;
+  }>({
+    employee: undefined,
+    startDate: undefined,
+    endDate: undefined,
+    query: undefined,
+    itemCount: undefined,
+  });
+
+  const { timeClocks } = useGetPaginatedTimeClocks(filters);
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -84,21 +79,12 @@ export const TableOverview = () => {
             },
           }}
         >
-          {rows.map((row) => (
-            <TableRow
-              onClick={() =>
-                setAppointmentDrawer(true)
-              }
-              sx={{ cursor: 'pointer' }}
+          {timeClocks?.results?.map((row) => (
+            <TimeClockRow
               key={row.id}
-            >
-              <TableCell scope='row'>{row.Date}</TableCell>
-              <TableCell>{row.Employee}&nbsp;</TableCell>
-              <TableCell>{row.Location}&nbsp;</TableCell>
-              <TableCell>{row.Clock_In}&nbsp;</TableCell>
-              <TableCell>{row.Clock_Out}&nbsp;</TableCell>
-              <TableCell>{row.PaidHours}&nbsp;</TableCell>
-            </TableRow>
+              item={row}
+              onClick={() => setAppointmentDrawer(true)}
+            />
           ))}
         </TableBody>
       </Table>
@@ -120,7 +106,10 @@ export const TableOverview = () => {
         subtitle='Are you sure you want to reorder this purchase order?'
         permButtonText='Reorder'
       />
-      <AppointmentDrawer open={appointmentDrawerOpen} onClose={() => setAppointmentDrawer(false)} />
+      <AppointmentDrawer
+        open={appointmentDrawerOpen}
+        onClose={() => setAppointmentDrawer(false)}
+      />
     </TableContainer>
   );
 };
