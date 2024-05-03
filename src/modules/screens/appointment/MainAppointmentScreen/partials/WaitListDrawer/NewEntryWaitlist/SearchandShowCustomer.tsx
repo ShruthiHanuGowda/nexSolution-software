@@ -46,10 +46,6 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
                 fontWeight: '500 !important',
                 fontSize: '14px',
               },
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 600,
-              },
               '& .MuiOutlinedInput-root': {
                 padding: 0,
                 paddingLeft: '8px',

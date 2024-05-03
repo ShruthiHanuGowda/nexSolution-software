@@ -10,14 +10,12 @@ import {
 } from '@flyksoft/design/components';
 import { AddSquare } from '@flyksoft/icons/svg';
 
-import { appointmentAtom } from '../../MainAppointmentScreen';
 import { waitlistFilterAtom } from '../WaitListDrawer';
 
 import ServiceComponent from './AddServiceMenu/ServiceComponent';
 
 const AddServiceMenu = () => {
   const [serviceQuery, setServiceQuery] = useState(' ');
-  const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [services, setServices] = useState([]);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
 
@@ -32,10 +30,6 @@ const AddServiceMenu = () => {
 
   const addService = (service) => {
     setServices([...services, service]);
-    setAppointmentInfo({
-      ...appointmentInfo,
-      services: [...appointmentInfo.services, service],
-    });
     setServiceQuery(' ');
     setShowAutocomplete(false);
   };
@@ -49,7 +43,6 @@ const AddServiceMenu = () => {
     }
   }, [services]);
 
-  console.log('services', services);
   return (
     <Box>
       {services.map((service, index) => {

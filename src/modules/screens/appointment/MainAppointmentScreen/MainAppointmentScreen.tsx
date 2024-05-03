@@ -26,6 +26,10 @@ import {
   selectedWaitlistAtom,
   WaitListDrawer,
 } from './partials/WaitListDrawer';
+import {
+  CheckoutDrawer,
+  checkoutDrawerAtom,
+} from './partials/WaitListDrawer/CheckoutDrawer';
 import { WaitListInfoDrawer } from './partials/WaitListDrawer/WaitListInfoDrawer';
 import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
@@ -153,19 +157,21 @@ export interface Appointment {
   service: Service;
 }
 const initialAppointment = {
-  customer: {
-    label: '',
-    id: '',
-  },
-  service: {
-    label: '',
-    id: '',
-  },
+  // customer: {
+  //   label: '',
+  //   id: '',
+  // },
+  // service: {
+  //   label: '',
+  //   id: '',
+  // },
 };
 
 export const appointmentAtom = atom<Appointment>(initialAppointment);
 export const waitlistDrawerModalAtom = atom(false);
 const MainAppointmentScreen = () => {
+  const checkoutDrawer = useAtomValue(checkoutDrawerAtom);
+
   const [calendarRefs, setCalendarRefs] = useState([]);
   const [timeBlockBox, setTimeBlockBox] = useState<boolean>(false);
   const [waitListModal, setWaitListModal] = useAtom<boolean>(
@@ -636,6 +642,7 @@ const MainAppointmentScreen = () => {
       )}
       {filterModal && <FilterDrawer onClose={() => setFilterModal(false)} />}
       {showEntry && <NewWaitListEntryDrawer />}
+      {checkoutDrawer && <CheckoutDrawer />}
     </>
   );
 };
@@ -667,5 +674,8 @@ const StyleWrapper = styled(Box)`
   }
   .fc-list-event {
     height: unset;
+  }
+  .fc-timegrid-slot {
+    background-color: #f7f7f9;
   }
 `;

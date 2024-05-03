@@ -144,9 +144,7 @@ import { ResourceSchedule } from '@flyksoft/modules/screens/setting/MainSettingS
 import { ResourceServices } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceServices/ResourceServices';
 import { ResourcesHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourcesHome/ResourcesHome';
 import { SettingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/SettingHome/SettingHome';
-import { TimeClockApproval } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockApproval';
-import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockCheckedIn';
-import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockPin';
+import { TimeClock } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo/AddToDo';
 import {
@@ -1015,32 +1013,32 @@ export const ROUTES = {
     },
   },
 
-  SETTING_TIME_CLOCK_APPROVAL: {
-    main: {
-      icon: <SettingHomeSvg />,
-      path: '/setting/timeclock/approval',
-      href: accessRoutes('/setting/timeclock/approval'),
-      title: 'Time Clock',
-    },
-  },
+  // SETTING_TIME_CLOCK_APPROVAL: {
+  //   main: {
+  //     icon: <SettingHomeSvg />,
+  //     path: '/setting/timeclock/approval',
+  //     href: accessRoutes('/setting/timeclock/approval'),
+  //     title: 'Time Clock',
+  //   },
+  // },
 
-  SETTING_TIME_CLOCK_CLOCKIN: {
-    main: {
-      icon: <SettingHomeSvg />,
-      path: '/setting/timeclock/clockin',
-      href: accessRoutes('/setting/timeclock/clockin'),
-      title: 'Time Clock',
-    },
-  },
+  // SETTING_TIME_CLOCK_CLOCKIN: {
+  //   main: {
+  //     icon: <SettingHomeSvg />,
+  //     path: '/setting/timeclock/clockin',
+  //     href: accessRoutes('/setting/timeclock/clockin'),
+  //     title: 'Time Clock',
+  //   },
+  // },
 
-  SETTING_TIME_CLOCK_CHECK_IN: {
-    main: {
-      icon: <SettingHomeSvg />,
-      path: '/setting/timeclock/checkedin',
-      href: accessRoutes('/setting/timeclock/checkedin'),
-      title: 'Setting',
-    },
-  },
+  // SETTING_TIME_CLOCK_CHECK_IN: {
+  //   main: {
+  //     icon: <SettingHomeSvg />,
+  //     path: '/setting/timeclock/checkedin',
+  //     href: accessRoutes('/setting/timeclock/checkedin'),
+  //     title: 'Setting',
+  //   },
+  // },
 
   SETTING_TIME_CLOCK_TABLE: {
     main: {
@@ -2043,20 +2041,20 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_HOME.main.path),
-              element: <TimeClockPin />,
+              element: <TimeClock />,
             },
-            {
-              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_APPROVAL.main.path),
-              element: <TimeClockApproval />,
-            },
-            {
-              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_CLOCKIN.main.path),
-              element: <TimeClockPin />,
-            },
-            {
-              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_CHECK_IN.main.path),
-              element: <TimeClockCheckedIn />,
-            },
+            // {
+            //   path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_APPROVAL.main.path),
+            //   element: <TimeClockApproval />,
+            // },
+            // {
+            //   path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_CLOCKIN.main.path),
+            //   element: <TimeClockPin />,
+            // },
+            // {
+            //   path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_CHECK_IN.main.path),
+            //   element: <TimeClockCheckedIn />,
+            // },
             {
               path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_TABLE.main.path),
               element: <TimeClockTable />,

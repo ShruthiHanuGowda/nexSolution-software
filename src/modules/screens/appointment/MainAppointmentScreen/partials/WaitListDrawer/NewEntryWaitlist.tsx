@@ -28,8 +28,6 @@ const NewEntryWaitlist = () => {
 
       <AddServiceMenu />
 
-      <Divider sx={{ pt: 3 }} />
-
       <TextField
         sx={{
           pt: 2,

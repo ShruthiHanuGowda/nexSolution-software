@@ -1,0 +1,77 @@
+import { Typography } from '@mui/material';
+import { atom, useSetAtom } from 'jotai';
+
+import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
+import { CloseSvg } from '@flyksoft/icons/svg';
+
+export const checkoutDrawerAtom = atom(false);
+export const CheckoutDrawer = () => {
+  const setCheckoutDrawer = useSetAtom(checkoutDrawerAtom);
+  return (
+    <Box
+      sx={{
+        borderLeft: (theme) => `1px solid ${theme.palette.grey[400]}`,
+        borderBottom: (theme) => `1px solid ${theme.palette.grey[400]}`,
+        boxShadow: (theme) => theme.shadows[9],
+        backgroundColor: (theme) => theme.palette.background.paper,
+        height: 'calc(100vh - 120px)',
+        overflow: 'auto',
+        position: 'absolute',
+        top: 110,
+        right: 22,
+        zIndex: 100,
+        width: 390,
+        display: 'flex',
+        flexDirection: 'column',
+        borderRadius: '0 25px 25px 0',
+      }}
+    >
+      <Box sx={{ flex: 1 }}>
+        <Box sx={{ display: 'flex', p: 3, alignItems: 'center' }}>
+          <CloseSvg
+            sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
+            onClick={() => {
+              setCheckoutDrawer(false);
+            }}
+          />
+          <H5>Checkout</H5>
+        </Box>
+        <Divider />
+      </Box>
+      <Divider />
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+          <Typography fontSize={14} fontWeight={600}>
+            Subtotal
+          </Typography>
+          <Typography fontSize={14} fontWeight={600}>
+            AED 00.00
+          </Typography>
+        </Box>
+
+        <Box
+          sx={{
+            display: 'flex',
+            gap: 2,
+            width: '100%',
+            backgroundColor: 'white',
+            position: 'sticky',
+            bottom: 0,
+          }}
+        >
+          <Button
+            sx={{
+              borderRadius: '10px !important',
+              px: 4,
+              width: '100%',
+              height: '51px',
+            }}
+            variant='contained'
+          >
+            Payment
+          </Button>
+        </Box>
+      </Box>
+    </Box>
+  );
+};

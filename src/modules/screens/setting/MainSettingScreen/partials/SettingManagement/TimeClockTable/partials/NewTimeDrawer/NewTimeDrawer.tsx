@@ -1,164 +1,229 @@
-import { useState, FunctionComponent } from 'react';
+import { FunctionComponent, useState } from 'react';
+import { TextField, Typography } from '@mui/material';
+import { useGetEmployees } from 'apis/Employee/EmployeeApis';
+import { useAddTimeClock } from 'apis/settings/timeClockApis';
+import { ErrorMessage, Formik } from 'formik';
+import { useAtomValue } from 'jotai';
+import moment from 'moment';
+import { timeClockSchema } from 'schemas';
+import { selectedBranchAtom } from 'store/jotai/branch';
+import { TTimeClock } from 'types/TTimeClock';
 
 import {
+  Autocomplete,
   Body2,
   Box,
   Button,
   ButtonBase,
   Drawer,
-  InputText,
-  MenuItem,
-  Select,
   Subtitle2,
 } from '@flyksoft/design';
+import FormikInputText from '@flyksoft/design/components/formik/FormikInputText';
 import { CloseSvg } from '@flyksoft/icons/svg';
-import { SimpleTextField } from './partials/SimpleTextField/SimpleTextField';
 
-import './NewTimeDrawer.css'
-export const NewTimeDrawer: FunctionComponent<any> = (
-  props
-) => {
-  const [note, setNote] = useState<string>('')
+import './NewTimeDrawer.css';
+
+interface Props {
+  open: boolean;
+  onClose: () => void;
+}
+
+export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
+  const [employeeQuery, setEmployeeQuery] = useState('');
+  const { addTimeClock, addTimeClockLoading } = useAddTimeClock();
+  const selectedBranch = useAtomValue(selectedBranchAtom);
+  const { data: employees, isLoading: employeesLoading } = useGetEmployees();
   const list = () => (
-    <Box
-      sx={{
-        pl: { lg: 3, xs: 2 },
-        pt: { lg: 5, xs: 2 },
-        pr: { lg: 3, xs: 2 },
+    <Formik<Partial<TTimeClock>>
+      initialValues={{
+        branch: selectedBranch!,
+        clockIn: moment().format('hh:mm'),
+        clockOut: moment().format('hh:mm'),
+        date: moment().format('YYYY-MM-DD'),
+        note: '',
       }}
-      role='presentation'
+      onSubmit={async (values, actions) => {
+        const clockIn = values.clockIn!.split(':');
+        const clockOut = values.clockOut!.split(':');
+        await addTimeClock({
+          date: values.date!,
+          employee: values.employee!.id,
+          clockIn: moment(values.date)
+            .set({
+              hour: +clockIn![0]!,
+              minute: +clockIn![1]!,
+            })
+            .toISOString(),
+          clockOut: moment(values.date)
+            .set({
+              hour: +clockOut![0]!,
+              minute: +clockOut![1]!,
+            })
+            .toISOString(),
+          note: values.note,
+        });
+        actions.resetForm();
+        props.onClose();
+      }}
+      validationSchema={timeClockSchema}
     >
-      <Box
-        sx={{
-          display: 'flex',
-          gap: 3,
-          pb: { lg: 5, xs: 4 },
-        }}
-      >
-        <ButtonBase onClick={props.onClose}>
-          <CloseSvg />
-        </ButtonBase>
-        <Subtitle2>New Time Card</Subtitle2>
-      </Box>
-      <Box sx={{ display: 'grid', gap: 4 }}>
-        <Select label='Location' value='Beautiful minds salon' fullWidth>
-          {[
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
-          ))}
-        </Select>
-        <Select label='Employee' value='Select employee' fullWidth>
-          {[
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
-          ))}
-        </Select>
-        <Select label='Time Period' value='Sat, feb 3, 2024' fullWidth>
-          {[
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-            { value: 'Any Time', lable: 'Any Time' },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
-          ))}
-        </Select>
-        <Box>
-          <Body2
+      {(formik) => (
+        <Box
+          component='form'
+          onSubmit={formik.handleSubmit}
+          sx={{
+            pl: { lg: 3, xs: 2 },
+            pt: { lg: 5, xs: 2 },
+            pr: { lg: 3, xs: 2 },
+          }}
+          role='presentation'
+        >
+          <Box
             sx={{
-              color: (theme: any) => theme.palette.text.primary,
-              fontWeight: 500,
-              fontSize: 13,
+              display: 'flex',
+              gap: 3,
+              pb: { lg: 5, xs: 4 },
             }}
           >
-            Clock-In
-          </Body2>
-          <Box sx={{ display: 'flex', alignItems: 'center', flexDirection: 'row' }}>
-            <SimpleTextField value='08' onChange={(value) => console.log(value)} />
-            <Box>
-              <Body2 sx={{ display: 'flex', alignItems: 'center', justifyContent: " center", width: '20px', marginTop: '1rem', fontWeight: 500 }}>:</Body2>
-            </Box>
-            <SimpleTextField value='00' onChange={(value) => console.log(value)} />
-            <Box ml={2} sx={{ minWidth: '150px' }}>
-              <Select value='AM' fullWidth>
-                {[
-                  { value: 'AM', lable: 'AM' },
-                  { value: 'PM', lable: 'PM' },
-                ].map((i) => (
-                  <MenuItem value={i.value}>{i.lable}</MenuItem>
-                ))}
-              </Select>
-            </Box>
+            <ButtonBase onClick={props.onClose}>
+              <CloseSvg />
+            </ButtonBase>
+            <Subtitle2>New Time Card</Subtitle2>
           </Box>
-          <Body2
-            sx={{
-              color: (theme: any) => theme.palette.text.primary,
-              fontWeight: 500,
-              fontSize: 13,
-            }}
-            mt={2}
-          >
-            Clock-Out
-          </Body2>
-          <Box sx={{ display: 'flex', alignItems: 'center', flexDirection: 'row' }}>
-            <SimpleTextField value='08' onChange={(value) => console.log(value)} />
+          <Box sx={{ display: 'grid', gap: 4 }}>
             <Box>
-              <Body2 sx={{ display: 'flex', alignItems: 'center', justifyContent: " center", width: '20px', marginTop: '1rem', fontWeight: 500 }}>:</Body2>
+              <Body2
+                sx={{
+                  color: '#808080',
+                  mb: 1,
+                }}
+                fontSize={14}
+                fontWeight={600}
+              >
+                Employee
+              </Body2>
+              <Autocomplete
+                disablePortal
+                id='combo-box-demo'
+                loading={employeesLoading}
+                options={
+                  employees?.results?.map((x) => ({
+                    id: x.id,
+                    label: x.name,
+                  })) ?? []
+                }
+                getOptionLabel={(option) => option.label || employeeQuery}
+                onChange={(event, newValue) => {
+                  formik.setFieldValue(
+                    'employee',
+                    newValue
+                      ? { id: newValue.id!, name: newValue.label! }
+                      : undefined
+                  );
+                }}
+                value={{
+                  id: formik.values.employee?.id,
+                  label: formik.values.employee?.name,
+                }}
+                sx={{
+                  mt: -2,
+                  mb: 2,
+                }}
+                inputValue={employeeQuery}
+                onInputChange={(e, value) => setEmployeeQuery(value)}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    placeholder='Search service...'
+                    label='employee'
+                  />
+                )}
+              />
+              <Typography
+                sx={(theme) => ({
+                  color: theme.palette.error.main,
+                  fontSize: '14px',
+                })}
+              >
+                <ErrorMessage name='employee' />
+              </Typography>
             </Box>
-            <SimpleTextField value='00' onChange={(value) => console.log(value)} />
-            <Box ml={2} sx={{ minWidth: '150px' }}>
-              <Select value='AM' fullWidth>
-                {[
-                  { value: 'AM', lable: 'AM' },
-                  { value: 'PM', lable: 'PM' },
-                ].map((i) => (
-                  <MenuItem value={i.value}>{i.lable}</MenuItem>
-                ))}
-              </Select>
+            <Box>
+              <Body2
+                sx={{
+                  color: (theme) => theme.palette.text.primary,
+                  fontWeight: 500,
+                  fontSize: 13,
+                }}
+              >
+                Date
+              </Body2>
+              <FormikInputText name='date' type='date' />
             </Box>
-          </Box>
-        </Box>
-        <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: "center" }}>
-          <Body2
-            sx={{
-              color: (theme: any) => theme.palette.text.primary,
-              fontWeight: 600,
-              fontSize: 13,
-            }}
-            mb={1}
-          >
-            Note
-          </Body2>
-          <InputText
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            size='small'
-            placeholder='Add a note'
-          />
-        </Box>
 
-        <Box mt={20} sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>
-          <Button variant='outlined'>Cancel</Button>
-          <Button
-            sx={{ borderRadius: '10px !important', px: 4 }}
-            variant='contained'
-          >
-            Add
-          </Button>
+            <Box>
+              <Body2
+                sx={{
+                  color: (theme) => theme.palette.text.primary,
+                  fontWeight: 500,
+                  fontSize: 13,
+                }}
+              >
+                Clock-In
+              </Body2>
+              <FormikInputText name='clockIn' type='time' />
+
+              <Body2
+                sx={{
+                  color: (theme) => theme.palette.text.primary,
+                  fontWeight: 500,
+                  fontSize: 13,
+                }}
+                mt={2}
+              >
+                Clock-Out
+              </Body2>
+              <FormikInputText name='clockOut' type='time' />
+            </Box>
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+              }}
+            >
+              <Body2
+                sx={{
+                  color: (theme) => theme.palette.text.primary,
+                  fontWeight: 600,
+                  fontSize: 13,
+                }}
+                mb={1}
+              >
+                Note
+              </Body2>
+              <FormikInputText name='note' />
+            </Box>
+
+            <Box
+              sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}
+            >
+              <Button variant='outlined' onClick={props.onClose}>
+                Cancel
+              </Button>
+              <Button
+                disabled={addTimeClockLoading}
+                sx={{ borderRadius: '10px !important', px: 4 }}
+                variant='contained'
+                type='submit'
+              >
+                Add
+              </Button>
+            </Box>
+          </Box>
         </Box>
-      </Box>
-    </Box>
+      )}
+    </Formik>
   );
   return (
     <>
