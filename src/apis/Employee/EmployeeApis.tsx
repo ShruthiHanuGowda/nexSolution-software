@@ -1,12 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
-import axios from 'axios';
-import { useAtomValue } from 'jotai';
+import axios, { isAxiosError } from 'axios';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { INotificationOptions } from 'types';
 import { TPaginatedAPIResult } from 'types/common';
 import { TEmployee } from 'types/Employee/common';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 const fetchEmployees = async (
   //   query: string,
@@ -337,4 +338,36 @@ export const useGetUpdateEmployeePermissions = (employeeId: string) => {
       },
     }
   );
+};
+
+export const useAddEmployee = () => {
+  const setAlert = useSetAtom(alertAtom);
+  const queryClient = useQueryClient();
+  const {
+    mutateAsync: addEmployee,
+    isLoading,
+    isError,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['add-employee'],
+    mutationFn: (employee: any) => axios.post(`${BASE_URL}/employee`, employee),
+    onSuccess: () => {
+      setAlert({
+        open: true,
+        message: 'employee successfully added!',
+        severity: 'success',
+      });
+      queryClient.invalidateQueries(['employees']);
+    },
+    onError: (e: unknown) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { addEmployee, isLoading, isError, isSuccess };
 };

@@ -18,6 +18,20 @@ export const customerSchema = yup.object().shape({
   allowOnlineBooking: yup.boolean().required(),
 });
 
+export const employeeSchema = yup.object().shape({
+  firstName: yup.string().required(),
+  lastName: yup.string().required(),
+  birthday: yup.string(),
+  email: yup.string().email().required(),
+  gender: yup.string(),
+  prefixnumber: yup.string().required(),
+  userType: yup.string(),
+  timeClockPin: yup.number(),
+  isServiceProvider: yup.boolean().required(),
+  enableOnlineBooking: yup.boolean().required(),
+  requireCreditCard: yup.boolean().required(),
+});
+
 export const advancedSchema = yup.object().shape({
   username: yup
     .string()
