@@ -1,4 +1,5 @@
 import { TEmployee } from './Employee/common';
+import { TBranch } from './business';
 
 export type TTimeClockInDetails = {
   id: string;
@@ -9,19 +10,13 @@ export type TTimeClockInDetails = {
 
 export type TTimeClock = {
   id: string;
-  branch: {
-    id: string;
-    name: string;
-  };
-  employee: {
-    id: string;
-    name: string;
-  };
+  branch: Pick<TBranch, 'id' | 'name'>;
+  employee: Omit<TEmployee, 'image'>;
   date: string;
   clockIn: string;
   clockOut: string;
-  note: string;
-  paidHours: string;
+  note?: string;
+  paidHours?: string;
 };
 
 export type TTimeClockTableFilters = {

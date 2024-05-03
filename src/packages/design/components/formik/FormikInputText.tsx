@@ -14,6 +14,7 @@ const FormikInputText: FunctionComponent<Props> = ({
 }) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const formik = useFormikContext<any>();
+
   return (
     <InputText
       {...formik.getFieldProps(name)}

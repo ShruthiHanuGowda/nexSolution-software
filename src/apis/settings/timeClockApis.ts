@@ -13,6 +13,7 @@ import { TPaginatedAPIResult } from 'types/common';
 import { TTimeClock, TTimeClockInDetails } from 'types/TTimeClock';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 export const useGetTimeClockCheckPin = () => {
   const setCheckInDetails = useSetAtom(timeClockCheckInDetailsAtom);
@@ -128,5 +129,38 @@ export const useGetPaginatedTimeClocks = () => {
     setPage,
     isLoading,
     lastPage: timeClocks?.lastPage,
+  };
+};
+
+export const useAddTimeClock = () => {
+  const setAlert = useSetAtom(alertAtom);
+  const { mutateAsync: addTimeClock, isLoading: addTimeClockLoading } =
+    useMutation({
+      mutationKey: ['add-time-clock'],
+      mutationFn: (data: {
+        employee: string;
+        date: string;
+        clockIn: string;
+        clockOut: string;
+        note?: string;
+      }) => axios.post(`${BASE_URL}/timeClock`, data),
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          severity: 'success',
+          message: 'Time Clock added successfully!',
+        });
+      },
+      onError: () => {
+        setAlert({
+          open: true,
+          severity: 'error',
+          message: 'Error adding time clock',
+        });
+      },
+    });
+  return {
+    addTimeClock,
+    addTimeClockLoading,
   };
 };

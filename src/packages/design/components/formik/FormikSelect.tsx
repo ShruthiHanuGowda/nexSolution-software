@@ -54,7 +54,6 @@ const FormikSelect: FunctionComponent<Props> = ({
       formik.setFieldValue(name, e.target.value);
     }
   };
-
   return (
     <>
       <Select
