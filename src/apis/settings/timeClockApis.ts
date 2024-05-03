@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useMutation, useQuery } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import axios from 'axios';
 import { getErrorText } from 'helpers/timeclock';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
@@ -134,6 +134,7 @@ export const useGetPaginatedTimeClocks = () => {
 
 export const useAddTimeClock = () => {
   const setAlert = useSetAtom(alertAtom);
+  const queryClient = useQueryClient();
   const { mutateAsync: addTimeClock, isLoading: addTimeClockLoading } =
     useMutation({
       mutationKey: ['add-time-clock'],
@@ -150,12 +151,13 @@ export const useAddTimeClock = () => {
           severity: 'success',
           message: 'Time Clock added successfully!',
         });
+        queryClient.invalidateQueries(['timeClocks']);
       },
-      onError: () => {
+      onError: (e) => {
         setAlert({
           open: true,
           severity: 'error',
-          message: 'Error adding time clock',
+          message: getErrorText(e),
         });
       },
     });

@@ -30,7 +30,7 @@ interface Props {
 
 export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
   const [employeeQuery, setEmployeeQuery] = useState('');
-  const { addTimeClock } = useAddTimeClock();
+  const { addTimeClock, addTimeClockLoading } = useAddTimeClock();
   const selectedBranch = useAtomValue(selectedBranchAtom);
   const { data: employees, isLoading: employeesLoading } = useGetEmployees();
   const list = () => (
@@ -42,7 +42,7 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
         date: moment().format('YYYY-MM-DD'),
         note: '',
       }}
-      onSubmit={async (values) => {
+      onSubmit={async (values, actions) => {
         await addTimeClock({
           date: values.date!,
           employee: values.employee!.id,
@@ -50,6 +50,7 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
           clockOut: values.clockOut!,
           note: values.note,
         });
+        actions.resetForm();
         props.onClose();
       }}
       validationSchema={timeClockSchema}
@@ -199,7 +200,7 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
                 Cancel
               </Button>
               <Button
-                disabled={employeesLoading}
+                disabled={addTimeClockLoading}
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
                 type='submit'
