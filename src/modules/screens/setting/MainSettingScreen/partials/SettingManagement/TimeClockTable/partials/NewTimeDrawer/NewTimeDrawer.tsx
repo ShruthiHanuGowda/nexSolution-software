@@ -38,7 +38,7 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { editTimeClock, editTimeClockLoading } = useEditTimeClock();
   const id = searchParams.get('id');
-  const isEditMode = useMemo(() => !!id, []);
+  const isEditMode = useMemo(() => !!id, [searchParams]);
 
   const { timeClock } = useGetTimeClock(id);
 
@@ -55,7 +55,11 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
   const list = () => (
     <Formik<Partial<TTimeClock>>
       initialValues={
-        timeClock || {
+        {
+          ...timeClock,
+          clockIn: moment(timeClock?.clockIn).format('hh:mm'),
+          clockOut: moment(timeClock?.clockOut).format('hh:mm'),
+        } || {
           branch: selectedBranch!,
           clockIn: moment().format('hh:mm'),
           clockOut: moment().format('hh:mm'),
@@ -244,7 +248,7 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
                 variant='contained'
                 type='submit'
               >
-                Add
+                {isEditMode ? 'Save' : 'Add'}
               </Button>
             </Box>
           </Box>

@@ -1,4 +1,5 @@
 import { FunctionComponent, useState } from 'react';
+import { useDeleteTimeClock } from 'apis/settings/timeClockApis';
 import moment from 'moment';
 import { TTimeClock } from 'types/TTimeClock';
 
@@ -16,14 +17,21 @@ import { DropMenue, GetPermissionModal } from '@flyksoft/modules/Components';
 
 interface Props {
   selectedTimeClock?: TTimeClock;
-  onClose?: () => void;
+  onClose: () => void;
   onEdit: (id: string) => void;
 }
 
 export const AppointmentDrawer: FunctionComponent<Props> = (props) => {
+  const { removeTimeClock, removeTimeClockLoading } = useDeleteTimeClock();
   const [deleteAppointment, setDeleteAppointment] = useState<boolean>(false);
-  const closeDeleteModalHandler = () => {
+  const closeDeleteModalHandler = async () => {
     setDeleteAppointment(false);
+  };
+
+  const handleDeleteTimeClock = async () => {
+    await removeTimeClock({ id: props.selectedTimeClock!.id! });
+    setDeleteAppointment(false);
+    props.onClose();
   };
   const DropMenueItems = [
     {
@@ -130,9 +138,10 @@ export const AppointmentDrawer: FunctionComponent<Props> = (props) => {
         </Box>
       </Box>
       <GetPermissionModal
+        disabled={removeTimeClockLoading}
         open={deleteAppointment}
         onCancelation={closeDeleteModalHandler}
-        onPermission={closeDeleteModalHandler}
+        onPermission={handleDeleteTimeClock}
         onClose={closeDeleteModalHandler}
         title='Delete time card'
         subtitle='Are you sure you want to delete this time card?'

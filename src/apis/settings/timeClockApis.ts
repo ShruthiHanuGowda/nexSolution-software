@@ -204,7 +204,7 @@ export const useEditTimeClock = () => {
   const queryClient = useQueryClient();
   const { mutateAsync: editTimeClock, isLoading: editTimeClockLoading } =
     useMutation({
-      mutationKey: ['removeTimeClock'],
+      mutationKey: ['editTimeClock'],
       mutationFn: (data: {
         id: string;
         employee: string;
@@ -231,4 +231,32 @@ export const useEditTimeClock = () => {
       },
     });
   return { editTimeClock, editTimeClockLoading };
+};
+
+export const useDeleteTimeClock = () => {
+  const setAlert = useSetAtom(alertAtom);
+  const queryClient = useQueryClient();
+  const { mutateAsync: removeTimeClock, isLoading: removeTimeClockLoading } =
+    useMutation({
+      mutationKey: ['deleteTimeClock'],
+      mutationFn: (data: { id: string }) =>
+        axios.delete(`${BASE_URL}/timeClock/${data.id}`).then((x) => x.data),
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          severity: 'success',
+          message: 'Time Clock deleted successfully!',
+        });
+        queryClient.invalidateQueries(['timeClocks']);
+        queryClient.invalidateQueries(['timeClock']);
+      },
+      onError: (e) => {
+        setAlert({
+          open: true,
+          severity: 'error',
+          message: getErrorText(e),
+        });
+      },
+    });
+  return { removeTimeClock, removeTimeClockLoading };
 };
