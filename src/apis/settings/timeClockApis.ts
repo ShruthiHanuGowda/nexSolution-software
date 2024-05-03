@@ -2,9 +2,14 @@ import { useEffect, useState } from 'react';
 import { useMutation, useQuery } from 'react-query';
 import axios from 'axios';
 import { getErrorText } from 'helpers/timeclock';
-import { useSetAtom } from 'jotai';
-import { timeClockCheckInDetailsAtom } from 'store/jotai/timeClock';
-import { TAPIListResult } from 'types/common';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import moment from 'moment';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
+import {
+  timeClockCheckInDetailsAtom,
+  timeClockTableFiltersAtom,
+} from 'store/jotai/timeClock';
+import { TPaginatedAPIResult } from 'types/common';
 import { TTimeClock, TTimeClockInDetails } from 'types/TTimeClock';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -48,28 +53,80 @@ export const useSubmitClock = () => {
   return { submitClock, isLoading, error: getErrorText(error) };
 };
 
-export const useGetPaginatedTimeClocks = (filters: {
-  employee?: string;
-  startDate?: string;
-  endDate?: string;
-  query?: string;
-  itemCount?: string;
-}) => {
+export const useGetPaginatedTimeClocks = () => {
+  const [filters, setFilters] = useAtom(timeClockTableFiltersAtom);
+  const selectedBranchId = useAtomValue(selectedBranchIdAtom);
   const [page, setPage] = useState(1);
 
   useEffect(() => {
     setPage(1);
   }, [filters]);
 
-  const { data: timeClocks, isLoading } = useQuery<TAPIListResult<TTimeClock>>({
-    queryKey: ['timeClocks'],
+  useEffect(() => {
+    switch (filters.timePeriod) {
+      case 'All time':
+        setFilters({ ...filters, startDate: '', endDate: '' });
+        break;
+      case 'Today':
+        setFilters({
+          ...filters,
+          startDate: moment().format('YYYY-MM-DD'),
+          endDate: moment().format('YYYY-MM-DD'),
+        });
+        break;
+      case 'Yesterday':
+        setFilters({
+          ...filters,
+          startDate: moment().subtract(1, 'days').format('YYYY-MM-DD'),
+          endDate: moment().subtract(1, 'days').format('YYYY-MM-DD'),
+        });
+        break;
+      case 'This week':
+        setFilters({
+          ...filters,
+          startDate: moment().startOf('week').format('YYYY-MM-DD'),
+          endDate: moment().endOf('week').format('YYYY-MM-DD'),
+        });
+        break;
+      case 'Last week':
+        setFilters({
+          ...filters,
+          startDate: moment()
+            .subtract(1, 'week')
+            .startOf('week')
+            .format('YYYY-MM-DD'),
+          endDate: moment()
+            .subtract(1, 'week')
+            .endOf('week')
+            .format('YYYY-MM-DD'),
+        });
+        break;
+    }
+  }, [filters.timePeriod]);
+
+  const { data: timeClocks, isLoading } = useQuery<
+    TPaginatedAPIResult<TTimeClock>
+  >({
+    queryKey: ['timeClocks', page, filters, selectedBranchId],
     queryFn: () =>
       axios
         .get(`${BASE_URL}/timeClocks`, {
-          params: { ...filters, itemCount: 12, page },
+          params: {
+            itemCount: 12,
+            page,
+            startDate: filters.startDate || undefined,
+            endDate: filters.endDate || undefined,
+            employee: filters.employee?.id || undefined,
+          },
         })
         .then((x) => x.data),
   });
 
-  return { timeClocks, page, setPage, isLoading };
+  return {
+    timeClocks,
+    page,
+    setPage,
+    isLoading,
+    lastPage: timeClocks?.lastPage,
+  };
 };

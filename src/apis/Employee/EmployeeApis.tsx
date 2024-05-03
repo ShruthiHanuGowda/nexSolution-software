@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { INotificationOptions } from 'types';
 import { TPaginatedAPIResult } from 'types/common';
 import { TEmployee } from 'types/Employee/common';
@@ -27,14 +28,15 @@ const fetchEmployees = async (
   }
   return response.json();
 };
-export const useGetEmployees = () => {
+export const useGetEmployees = (query?: string) => {
+  const selectebranchId = useAtomValue(selectedBranchIdAtom);
   return useQuery<TPaginatedAPIResult<TEmployee>>({
-    queryKey: ['employees'],
+    queryKey: ['employees', query, selectebranchId],
     queryFn: () =>
       axios
-        .get(
-          `${BASE_URL}/employees?showArchived=false&query=&page=1&itemCount=100`
-        )
+        .get(`${BASE_URL}/employees?showArchived=false&page=1&itemCount=100`, {
+          params: { query: query || undefined },
+        })
         .then((x) => x.data),
   });
 };

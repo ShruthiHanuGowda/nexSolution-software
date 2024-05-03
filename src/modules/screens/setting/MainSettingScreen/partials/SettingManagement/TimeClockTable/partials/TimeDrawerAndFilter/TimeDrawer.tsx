@@ -1,52 +1,82 @@
-import { useState, FunctionComponent } from 'react';
+import { FunctionComponent, useEffect, useState } from 'react';
+import { InputLabel, Stack, TextField } from '@mui/material';
+import { useGetEmployees } from 'apis/Employee/EmployeeApis';
+import { useAtom } from 'jotai';
+import { timeClockTableFiltersAtom } from 'store/jotai/timeClock';
+import { TEmployee } from 'types/Employee/common';
+
 import {
   Body2,
   Box,
   Button,
   ButtonBase,
   Drawer,
+  InputText,
   MenuItem,
   Select,
   Subtitle2,
 } from '@flyksoft/design';
-import { CloseSvg } from '@flyksoft/icons/svg';
-import {
-  ListItemText,
-  ListItem,
-  List,
-} from '@flyksoft/design/components/importer';
 import { Autocomplete } from '@flyksoft/design/components/importer';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { TextField } from '@mui/material';
+import { CloseSvg } from '@flyksoft/icons/svg';
 
-const employeeList = [
-  'All employee',
-  'Saniya-V',
-  'Tini-Mose',
-  'Tina-Sam',
-  'Maria-Ela'
-]
+interface Props {
+  open: boolean;
+  onClose: () => void;
+}
 
-export const TimeDrawer: FunctionComponent<any> = (
-  props
-) => {
-  const [employeeVal, setEmployeeVal] = useState('');
-  const [timePeriod, setTimePeriod] = useState('');
-  console.log('employeeVal:', employeeVal)
+export const TimeDrawer: FunctionComponent<Props> = (props) => {
+  const [employeeQuery, setEmployeeQuery] = useState('');
+  const [employee, setEmployee] = useState<TEmployee | undefined>();
+  const [timePeriod, setTimePeriod] = useState<
+    | 'All time'
+    | 'Today'
+    | 'Yesterday'
+    | 'This week'
+    | 'Last week'
+    | 'Custom time period'
+  >('All time');
+  const [date, setDate] = useState({
+    startDate: '',
+    endDate: '',
+  });
+  const [filters, setFilters] = useAtom(timeClockTableFiltersAtom);
+
+  useEffect(() => {
+    setEmployee(filters.employee);
+    setTimePeriod(filters.timePeriod);
+  }, [filters]);
+
+  const handleApply = () => {
+    setFilters((prev) => ({
+      ...prev,
+      ...date,
+      timePeriod,
+      employee: employee,
+    }));
+    props.onClose();
+  };
+
+  const { data: employees, isLoading: employeesLoading } =
+    useGetEmployees(employeeQuery);
+
   const list = () => (
-    <Box
+    <Stack
+      direction='column'
+      alignItems='start'
       sx={{
+        height: '100%',
+        width: '100%',
         pl: { lg: 3, xs: 2 },
         pt: { lg: 5, xs: 2 },
         pr: { lg: 3, xs: 2 },
-        overflow: 'hidden',
+        overflowY: 'auto',
+        overflowX: 'hidden',
       }}
       role='presentation'
     >
       <Box
         sx={{
           display: 'flex',
-          gap: 3,
           pb: { lg: 5, xs: 4 },
         }}
       >
@@ -55,116 +85,146 @@ export const TimeDrawer: FunctionComponent<any> = (
         </ButtonBase>
         <Subtitle2>Filter</Subtitle2>
       </Box>
-      <Box sx={{ display: 'grid', gap: 4 }}>
-        <Select label='Location' value='All Location' fullWidth>
-          {[
-            { value: 'All location', lable: 'All location' },
-            { value: 'Beautiful Minds Salon', lable: 'Beautiful Minds Salon' },
-            { value: 'Beautiful Minds Salon Business Bay', lable: 'Beautiful Minds Salon Business Bay' },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
-          ))}
-        </Select>
-        <Body2 sx={{
-          color: '#808080',
-          marginBottom: '-5rem',
-          padding: 0,
-        }}
-          fontSize={14}
-          fontWeight={600}
-        >
-          Employee
-        </Body2>
-        <Autocomplete
-          disablePortal
-          id='combo-box-demo'
-          options={employeeList}
-          sx={{ width: 320, marginTop: '-1rem' }}
-          onChange={(event, newValue) => {
-            console.log('newValue')
-          }}
-          renderInput={(params) => (
-            <TextField
-              {...params}
-              value={employeeVal}
-              onChange={(e) => setEmployeeVal(e)
-              }
-              placeholder='Search service...'
-              label='employee'
-            />
-          )}
-        />
+      <Stack direction='column' sx={{ gap: 1, height: '100%', width: '100%' }}>
+        <Box>
+          <Body2
+            sx={{
+              color: '#808080',
+              mb: 1,
+            }}
+            fontSize={14}
+            fontWeight={600}
+          >
+            Employee
+          </Body2>
+          <Autocomplete
+            disablePortal
+            id='combo-box-demo'
+            loading={employeesLoading}
+            options={
+              employees?.results?.map((x) => ({ id: x.id, label: x.name })) ??
+              []
+            }
+            getOptionLabel={(option) => option.label || employeeQuery}
+            onChange={(event, newValue) => {
+              setEmployee(
+                newValue
+                  ? { id: newValue.id!, name: newValue.label! }
+                  : undefined
+              );
+            }}
+            value={{ id: employee?.id, label: employee?.name }}
+            sx={{
+              mt: -2,
+              mb: 2,
+            }}
+            inputValue={employeeQuery}
+            onInputChange={(e, value) => setEmployeeQuery(value)}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                placeholder='Search service...'
+                label='employee'
+              />
+            )}
+          />
+        </Box>
         <Select
           label='Time Period'
           value={timePeriod}
-          defaultValue={"All time"}
           onChange={(e) => {
-            setTimePeriod(e)
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            setTimePeriod(e as any);
           }}
           fullWidth
         >
           {[
-            { value: 'All time', lable: 'All time' },
-            { value: 'Today', lable: 'Today' },
-            { value: 'Yesterday', lable: 'Yesterday' },
-            { value: 'This week', lable: 'This week' },
-            { value: 'Last week', lable: 'Last week' },
-            { value: 'Custom time period', lable: 'Custom time period' },
+            'All time',
+            'Today',
+            'Yesterday',
+            'This week',
+            'Last week',
+            'Custom time period',
           ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
+            <MenuItem key={i} value={i}>
+              {i}
+            </MenuItem>
           ))}
         </Select>
 
-        {
-          timePeriod === 'Custom time period' &&
+        {timePeriod === 'Custom time period' && (
           <>
-            <Select label='Start date' value='Mon, Jan 29, 2024' onChange={(e) => console.log()} fullWidth>
-              {[
-                { value: 'Sat, feb 5, 2024', lable: 'Sat, feb 5, 2024' },
-                { value: 'Mon, feb 5, 2024', lable: 'Mon, feb 5, 2024' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
-              ))}
-            </Select>
-            <Select label='End date' value='Mon, feb 5, 2024' onChange={(e) => console.log()} fullWidth>
-              {[
-                { value: 'Mon, feb 5, 2024', lable: 'Mon, feb 5, 2024' },
-                { value: 'Sat, feb 5, 2024', lable: 'Sat, feb 5, 2024' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
-              ))}
-            </Select>
+            <Box>
+              <InputLabel
+                sx={{
+                  color: (theme) => theme.palette.text.secondary,
+                  fontSize: '14px',
+                  mb: 1,
+                }}
+              >
+                Start date
+              </InputLabel>
+              <InputText
+                placeholder='Start date'
+                type='date'
+                size='small'
+                value={date.startDate}
+                onChange={(e) =>
+                  setDate({ ...date, startDate: e.target.value })
+                }
+              />
+            </Box>
+            <Box>
+              <InputLabel
+                sx={{
+                  color: (theme) => theme.palette.text.secondary,
+                  fontSize: '14px',
+                  mb: 1,
+                }}
+              >
+                End date
+              </InputLabel>
+              <InputText
+                placeholder='End date'
+                type='date'
+                size='small'
+                value={date.endDate}
+                onChange={(e) => setDate({ ...date, endDate: e.target.value })}
+              />
+            </Box>
           </>
-        }
-
-        <Select label='Sort By' value='Date' fullWidth>
-          {[
-            { value: 'Date', lable: 'Date' },
-            { value: 'Employee', lable: 'Employee' },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
-          ))}
-        </Select>
-        <Box mt={20} sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>
-          <Button variant='outlined'>Cancel</Button>
+        )}
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'center',
+            gap: 2,
+            py: 4,
+            mt: 'auto',
+          }}
+        >
+          <Button variant='outlined' onClick={props.onClose}>
+            Cancel
+          </Button>
           <Button
+            onClick={handleApply}
             sx={{ borderRadius: '10px !important', px: 4 }}
             variant='contained'
           >
             Apply
           </Button>
         </Box>
-      </Box >
-    </Box >
+      </Stack>
+    </Stack>
   );
   return (
     <>
-      <div >
+      <div>
         <Drawer
           sx={{
             '.MuiPaper-root': {
               width: { lg: '360px', xs: '100%' },
-              overflow: 'hidden'
+              overflow: 'hidden',
             },
           }}
           anchor='right'

@@ -12,13 +12,13 @@ const TimeClockRow: FunctionComponent<Props> = ({ item, onClick }) => {
   return (
     <TableRow onClick={onClick} sx={{ cursor: 'pointer' }}>
       <TableCell scope='row'>
-        {moment(item.date).format('yyyy-MM-dd')}
+        {moment(item.date).format('yyyy MMM DD')}
       </TableCell>
-      <TableCell>{item.employee.name}&nbsp;</TableCell>
-      <TableCell>{item.branch.name}&nbsp;</TableCell>
-      <TableCell>{item.clockIn}&nbsp;</TableCell>
-      <TableCell>{item.clockOut}&nbsp;</TableCell>
-      <TableCell>{item.paidHours}&nbsp;</TableCell>
+      <TableCell>{item.employee.name}</TableCell>
+      <TableCell>{item.branch.name}</TableCell>
+      <TableCell>{moment(item.clockIn).format('hh:mm A')}</TableCell>
+      <TableCell>{moment(item.clockOut).format('hh:mm A')}</TableCell>
+      <TableCell>{item.paidHours}</TableCell>
     </TableRow>
   );
 };

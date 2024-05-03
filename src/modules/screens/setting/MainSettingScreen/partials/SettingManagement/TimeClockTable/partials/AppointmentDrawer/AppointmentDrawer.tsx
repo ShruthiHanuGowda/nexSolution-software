@@ -1,4 +1,6 @@
-import { useState, FunctionComponent } from 'react';
+import { FunctionComponent, useState } from 'react';
+import moment from 'moment';
+import { TTimeClock } from 'types/TTimeClock';
 
 import {
   Body2,
@@ -6,43 +8,21 @@ import {
   Button,
   ButtonBase,
   Drawer,
-  Subtitle2,
   Grid,
+  Subtitle2,
 } from '@flyksoft/design';
-import { CloseSvg } from '@flyksoft/icons/svg';
-import { DropMenue } from '@flyksoft/modules/Components';
-import { DeleteSvg } from '@flyksoft/icons/svg';
-import { EditSvg } from '@flyksoft/icons/svg';
-import { GetPermissionModal } from '@flyksoft/modules/Components';
+import { CloseSvg, DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
+import { DropMenue, GetPermissionModal } from '@flyksoft/modules/Components';
 
-const AppointmentList = [
-  {
-    title: 'Employee',
-    desc: 'Saniya-V',
-  },
-  {
-    title: 'Date',
-    desc: 'Sat, feb 3, 2024',
-  },
-  {
-    title: 'Clock-In',
-    desc: '8:30 AM',
-  },
-  {
-    title: 'Clock-Out',
-    desc: '11:00 PM',
-  },
-  {
-    title: 'Hours',
-    desc: '14 hr 30 min (paid)',
-  },
-]
-export const AppointmentDrawer: FunctionComponent<any> = (
-  props
-) => {
+interface Props {
+  selectedTimeClock?: TTimeClock;
+  onClose?: () => void;
+}
+
+export const AppointmentDrawer: FunctionComponent<Props> = (props) => {
   const [deleteAppointment, setDeleteAppointment] = useState<boolean>(false);
   const closeDeleteModalHandler = () => {
-    setDeleteAppointment(false)
+    setDeleteAppointment(false);
   };
   const DropMenueItems = [
     {
@@ -83,22 +63,59 @@ export const AppointmentDrawer: FunctionComponent<any> = (
         </Box>
       </Box>
       <Box sx={{ display: 'grid', gap: 4 }}>
-        <Grid container direction={"column"}>
-          {AppointmentList.map((info) => {
-            return (
-              <Grid item mt={2}>
-                <Body2 sx={{ color: '#808080' }} fontSize={16} fontWeight={600}>
-                  {info.title}
-                </Body2>
-                <Body2 fontSize={16} fontWeight={600} mt={1}>
-                  {info.desc}
-                </Body2>
-              </Grid>
-            )
-          })}
+        <Grid container direction={'column'}>
+          <Grid item mt={2}>
+            <Body2 sx={{ color: '#808080' }} fontSize={16} fontWeight={600}>
+              Employee
+            </Body2>
+            <Body2 fontSize={16} fontWeight={600} mt={1}>
+              {props.selectedTimeClock?.employee.name}
+            </Body2>
+          </Grid>
+          <Grid item mt={2}>
+            <Body2 sx={{ color: '#808080' }} fontSize={16} fontWeight={600}>
+              Date
+            </Body2>
+            <Body2 fontSize={16} fontWeight={600} mt={1}>
+              {props.selectedTimeClock?.date}
+            </Body2>
+          </Grid>
+          <Grid item mt={2}>
+            <Body2 sx={{ color: '#808080' }} fontSize={16} fontWeight={600}>
+              Clock-In
+            </Body2>
+            <Body2 fontSize={16} fontWeight={600} mt={1}>
+              {props.selectedTimeClock?.clockIn &&
+                moment(props.selectedTimeClock?.clockIn).format('hh:mm A')}
+            </Body2>
+          </Grid>
+          <Grid item mt={2}>
+            <Body2 sx={{ color: '#808080' }} fontSize={16} fontWeight={600}>
+              Clock-Out
+            </Body2>
+            <Body2 fontSize={16} fontWeight={600} mt={1}>
+              {props.selectedTimeClock?.clockOut &&
+                moment(props.selectedTimeClock?.clockOut).format(
+                  'hh:mm A'
+                )}{' '}
+            </Body2>
+          </Grid>
+          <Grid item mt={2}>
+            <Body2 sx={{ color: '#808080' }} fontSize={16} fontWeight={600}>
+              Hours
+            </Body2>
+            <Body2 fontSize={16} fontWeight={600} mt={1}>
+              {props.selectedTimeClock?.paidHours}
+            </Body2>
+          </Grid>
         </Grid>
-        <Box mt={20} sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>
-          <Button variant='outlined' onClick={props.onClose}>Cancel</Button>
+        <Box
+          mt={20}
+          sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}
+        >
+          <Button variant='outlined' onClick={props.onClose}>
+            Cancel
+          </Button>
           <Button
             sx={{ borderRadius: '10px !important', px: 4 }}
             variant='contained'
@@ -113,8 +130,8 @@ export const AppointmentDrawer: FunctionComponent<any> = (
         onCancelation={closeDeleteModalHandler}
         onPermission={closeDeleteModalHandler}
         onClose={closeDeleteModalHandler}
-        title="Delete time card"
-        subtitle="Are you sure you want to delete this time card?"
+        title='Delete time card'
+        subtitle='Are you sure you want to delete this time card?'
         permButtonText='Delete'
       />
     </Box>
@@ -129,7 +146,7 @@ export const AppointmentDrawer: FunctionComponent<any> = (
             },
           }}
           anchor='right'
-          open={props.open}
+          open={!!props.selectedTimeClock}
           onClose={props.onClose}
         >
           {list()}

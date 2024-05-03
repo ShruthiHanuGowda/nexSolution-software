@@ -3293,6 +3293,11 @@ jodit@^4.0.18:
   dependencies:
     autobind-decorator "^2.4.0"
 
+jotai-effect@^1.0.0:
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/jotai-effect/-/jotai-effect-1.0.0.tgz#caf5342fa7ddef1db84c99be4b04a631980f4120"
+  integrity sha512-eCgKKG4BACDzuJGYTu0xZRk1C1MEOvbAhC3L8w7YufQ2lSLORwNX/WFnCuZxLFX0sDLkTUeoUzOYaw8wnXY+UQ==
+
 jotai@^2.7.0:
   version "2.7.0"
   resolved "https://registry.npmjs.org/jotai/-/jotai-2.7.0.tgz"
