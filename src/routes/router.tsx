@@ -39,6 +39,7 @@ import { ReorderProducts } from '@flyksoft/modules/screens/product/MainProductSc
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder';
 import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseSendReady/PurchaseSendReady';
 import { SalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesReport/SalesReport';
+import { ServiceSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ServiceSales/ServiceSales';
 import { AddCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/AddCategory/AddCategory';
 import { AddService } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService/AddService';
 import MainServicesScreen from '@flyksoft/modules/screens/services/MainServicesScreen/MainServicesScreen';
@@ -1463,6 +1464,15 @@ export const ROUTES = {
     },
   },
 
+  REPORTS_SERVICE_SALES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/service-sales',
+      href: accessRoutes('/reports/service-sales'),
+      title: 'Report',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1679,6 +1689,10 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.REPORTS_SALES_REPORT.main.path),
                   element: <SalesReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_SERVICE_SALES.main.path),
+                  element: <ServiceSales />,
                 },
               ],
             },

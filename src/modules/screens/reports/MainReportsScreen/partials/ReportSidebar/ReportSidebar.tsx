@@ -21,7 +21,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Service Sales',
-      url: ROUTES.SETTING_BRANCHES.main.href,
+      url: ROUTES.REPORTS_SERVICE_SALES.main.href,
       disabled: false,
     },
     {
@@ -119,7 +119,8 @@ export const ReportSideBar = () => {
               fontWeight={isActive(item.url) ? 600 : 500}
               fontSize={14}
               sx={{
-                color: isActive(item.url) || !item.disabled ? '#101010' : '#808080',
+                color:
+                  isActive(item.url) || !item.disabled ? '#101010' : '#808080',
                 cursor: 'pointer',
               }}
               mt={3}
