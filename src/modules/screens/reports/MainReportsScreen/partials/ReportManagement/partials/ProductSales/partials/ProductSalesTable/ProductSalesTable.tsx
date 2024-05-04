@@ -65,21 +65,25 @@ export const ProductSalesTable = () => {
         >
           {ROWS.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.Barcode}>
+              <TableCell scope='row'>{row.Barcode}</TableCell>
               <TableCell scope='row'>{row.Date}</TableCell>
               <TableCell scope='row'>{row.Customer}</TableCell>
               <TableCell scope='row'>{row.Product_Name}</TableCell>
               <TableCell>{row.Brand}</TableCell>
               <TableCell>{row.Qty}</TableCell>
-              <TableCell>{row.Amount}</TableCell>
+              <TableCell scope='row'>{row.Amount}</TableCell>
             </TableRow>
           ))}
-          <TableRow sx={{ cursor: 'pointer' }} key={'row.Employee'}>
+          <TableRow
+            sx={{ cursor: 'pointer', borderRadius: '0px' }}
+            key={'row.Employee'}
+          >
             <TableCell
               sx={{
                 fontSize: '14px !important',
                 fontWeight: 600,
               }}
-              colSpan={8}
+              colSpan={7}
               scope='row'
             >
               Total : AED 00.00
