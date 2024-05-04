@@ -26,7 +26,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Product Sales',
-      url: ROUTES.SETTING_BRANCHES.main.href,
+      url: ROUTES.REPORTS_PRODUCT_SALES.main.href,
       disabled: false,
     },
     {
