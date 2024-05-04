@@ -19,7 +19,6 @@ export const SalesReport = () => {
         container
         sx={{
           borderRadius: (theme: any) => theme.spacing(4.5),
-          boxShadow: (theme: any) => theme.shadows[11],
           backgroundColor: (theme: any) => theme.palette.grey[100],
           overflow: 'hidden',
           mr: { lg: 3, xs: 2 },
