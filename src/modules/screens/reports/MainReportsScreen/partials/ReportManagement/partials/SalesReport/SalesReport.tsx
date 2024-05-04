@@ -5,10 +5,10 @@ import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 
+import { AllServiceCards } from './partials/AllServiceCards/AllServiceCards';
 import { DataDisplay } from './partials/DataDisplay/DataDisplay';
 import { Filter } from './partials/Filter/Filter';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
-
 export const SalesReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
@@ -76,6 +76,9 @@ export const SalesReport = () => {
         </Grid>
         <Grid lg={12} item>
           <SalesReportTable />
+        </Grid>
+        <Grid lg={12} item>
+          <AllServiceCards />
         </Grid>
       </Grid>
     </>

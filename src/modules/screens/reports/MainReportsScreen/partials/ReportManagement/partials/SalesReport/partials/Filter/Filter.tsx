@@ -1,4 +1,4 @@
-import { FunctionComponent, useState } from 'react';
+import { FunctionComponent, useRef, useState } from 'react';
 import { SelectChangeEvent } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
@@ -8,6 +8,10 @@ import { useTheme } from '@mui/system';
 import { Body2, Button, Grid, IconButton } from '@flyksoft/design';
 import { Select } from '@flyksoft/design/components';
 import { FilterSvg } from '@flyksoft/icons/svg';
+
+import { FilterDrawer } from '../FilterDrawer/FilterDrawer';
+
+import { DateMenu } from './DateMenu';
 interface Props {}
 const EMPLOYEES = [
   'Saniya-V',
@@ -21,6 +25,9 @@ export const Filter: FunctionComponent<Props> = (props) => {
   const theme = useTheme();
   const [info, setInfo] = useState([]);
   const [date, setDate] = useState('');
+  const [showFilter, setShowFilter] = useState(false);
+  const [showDrawer, setShowDrawer] = useState(false);
+  const boxRef = useRef();
   const handleChangeEmployee = (event: SelectChangeEvent<string>) => {
     const value = event;
     setInfo((prevState) =>
@@ -75,6 +82,9 @@ export const Filter: FunctionComponent<Props> = (props) => {
             <MenuItem value={i.value}>{i.lable}</MenuItem>
           ))}
         </Select>
+        {date === 'Custom Time Period' && (
+          <DateMenu handleClose={() => setShowFilter(false)} boxRef={boxRef} />
+        )}
       </Grid>
       <Grid lg={4}>
         <Body2
@@ -124,7 +134,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
           &nbsp;
         </Body2>
         <IconButton
-          onClick={() => setOpenTableFilterDrawer(true)}
+          onClick={() => setShowDrawer(true)}
           sx={{
             backgroundColor: (theme) => theme.palette.primary.main,
             boxShadow: (theme) => theme.shadows[13],
@@ -138,6 +148,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
           <FilterSvg />
         </IconButton>
       </Grid>
+      <FilterDrawer open={showDrawer} onClose={() => setShowDrawer(false)} />
     </Grid>
   );
 };

@@ -3,10 +3,8 @@ import { useNavigate } from 'react-router';
 import { Button, Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { DatePicker } from '@mui/x-date-pickers';
-import {
-  useDeleteCategoryMutation,
-  useFetchCategoriesQuery,
-} from 'apis/Category/categoryApi';
+import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
+import { useDeleteCategoryMutation } from 'apis/Category/categoryApi';
 import { useAddEmployee } from 'apis/Employee/EmployeeApis';
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
@@ -55,7 +53,6 @@ export const AddEmployee = () => {
     deleteCategoryModalAtom
   );
   const deleteCategoryMutation = useDeleteCategoryMutation();
-  const selectedCat = useAtomValue(selectedCategoryAtom);
 
   const handleDeleteCat = () => {
     deleteCategoryMutation.mutate(selectedCat?.id);
