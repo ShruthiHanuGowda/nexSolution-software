@@ -1,0 +1,78 @@
+import {
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+} from '@flyksoft/design';
+
+const ROWS = [
+  {
+    Day_of_Week: 'Saturday',
+    Number_of_Items: '100',
+    With_tax: '500.00',
+    No_tax: '0.00',
+    Maximum_tax: '150.00',
+    Minimum_tax: '60.00',
+  },
+];
+
+export const SalesForcastReportTable = () => {
+  return (
+    <TableContainer component={Paper}>
+      <Table aria-label='simple table'>
+        <TableHead
+          sx={{
+            '& th': {
+              backgroundColor: (theme) => theme.palette.grey[100],
+              fontSize: '14px',
+              fontWeight: 600,
+              color: (theme) => theme.palette.text.primary,
+            },
+          }}
+        >
+          <TableRow>
+            <TableCell>Day of Week</TableCell>
+            <TableCell>Number of Items</TableCell>
+            <TableCell>With tax</TableCell>
+            <TableCell>No tax</TableCell>
+            <TableCell>Maximum tax</TableCell>
+            <TableCell>Minimum tax</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody
+          sx={{
+            backgroundColor: (theme) => theme.palette.common.white,
+            '& tr': {
+              '& td': {
+                fontSize: '13px',
+              },
+            },
+            '& th': {
+              fontSize: '16px',
+              fontWeight: '500',
+              color: (theme) => theme.palette.common.black,
+            },
+            borderRadius: '0',
+            '& tr:nth-of-type(odd)': {
+              backgroundColor: (theme) => theme.palette.common.white,
+            },
+          }}
+        >
+          {ROWS.map((row) => (
+            <TableRow sx={{ cursor: 'pointer' }} key={row.Day_of_Week}>
+              <TableCell scope='row'>{row.Day_of_Week}</TableCell>
+              <TableCell scope='row'>{row.Number_of_Items}</TableCell>
+              <TableCell scope='row'>{row.With_tax}</TableCell>
+              <TableCell scope='row'>{row.No_tax}</TableCell>
+              <TableCell>{row.Maximum_tax}</TableCell>
+              <TableCell>{row.Minimum_tax}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
+  );
+};

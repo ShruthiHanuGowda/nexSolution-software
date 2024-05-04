@@ -31,7 +31,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Sales Forecast Report',
-      url: ROUTES.SETTING_BRANCHES.main.href,
+      url: ROUTES.REPORTS_SALES_FORCAST_REPORT.main.href,
       disabled: false,
     },
     {
