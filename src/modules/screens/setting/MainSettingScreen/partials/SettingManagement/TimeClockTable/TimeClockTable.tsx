@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Box,
   Pagination,
@@ -28,8 +29,9 @@ import TimeClockSkeletonRow from './partials/TableOverview/partials/TimeClockSke
 import { TimeDrawerAndFilter } from './partials/TimeDrawerAndFilter/TimeDrawerAndFilter';
 
 export const TimeClockTable = () => {
-  const [newTimeDrawerOpen, setNewTimeDrawerOpen] = useState(false);
   const theme = useTheme();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [newTimeDrawerOpen, setNewTimeDrawerOpen] = useState(false);
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const [reorderModal, setReorderModal] = useState<boolean>(false);
@@ -162,6 +164,12 @@ export const TimeClockTable = () => {
               permButtonText='Reorder'
             />
             <AppointmentDrawer
+              onEdit={(id) => {
+                setNewTimeDrawerOpen(true);
+                setSelectedTimeClock(undefined);
+                searchParams.set('id', id);
+                setSearchParams(searchParams);
+              }}
               selectedTimeClock={selectedTimeClock}
               onClose={() => setSelectedTimeClock(undefined)}
             />

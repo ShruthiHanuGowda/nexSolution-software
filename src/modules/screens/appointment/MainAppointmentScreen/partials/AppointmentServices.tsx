@@ -46,7 +46,6 @@ const AppointmentServices = () => {
     }
   }, [services]);
 
-  console.log('servicesssssss', services, appointmentInfo);
   return (
     <Box>
       {services.map((service, index) => {

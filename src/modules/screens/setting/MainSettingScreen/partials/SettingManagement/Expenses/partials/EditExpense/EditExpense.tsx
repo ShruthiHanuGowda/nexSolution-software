@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { BusinessSetupSideBar } from '../../../BusinessSetupSideBar/BusinessSetupSideBar';
-import { useTheme } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/system';
+
+import { InputText, MenuItem, Select } from '@flyksoft/design/components';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Box, Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { Box } from '@flyksoft/design/components/importer';
-import { InputText, Select, MenuItem } from '@flyksoft/design/components';
+
+import { BusinessSetupSideBar } from '../../../BusinessSetupSideBar/BusinessSetupSideBar';
 
 export const EditExpense = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -20,10 +21,10 @@ export const EditExpense = () => {
     <Grid
       container
       sx={{
-        border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
-        borderRadius: (theme: any) => theme.spacing(4.5),
-        boxShadow: (theme: any) => theme.shadows[11],
-        backgroundColor: (theme: any) => theme.palette.grey[100],
+        border: (theme) => `2px solid ${theme.palette.grey[300]}`,
+        borderRadius: (theme) => theme.spacing(4.5),
+        boxShadow: (theme) => theme.shadows[11],
+        backgroundColor: (theme) => theme.palette.grey[100],
         overflow: 'hidden',
         mr: { lg: 3, xs: 2 },
         ml: { lg: 3, xs: 2 },
@@ -46,9 +47,9 @@ export const EditExpense = () => {
           lg={8}
           mt={4}
           sx={{
-            borderRadius: (theme: any) => theme.spacing(2.5),
-            border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
-            backgroundColor: (theme: any) => theme.palette.background.paper,
+            borderRadius: (theme) => theme.spacing(2.5),
+            border: (theme) => `2px solid ${theme.palette.grey[200]}`,
+            backgroundColor: (theme) => theme.palette.background.paper,
             width: '550px',
             [theme.breakpoints.down('sm')]: {
               width: 'auto',
@@ -64,7 +65,7 @@ export const EditExpense = () => {
           <Grid item mt={4}>
             <Body2
               sx={{
-                color: (theme: any) => theme.palette.text.primary,
+                color: (theme) => theme.palette.text.primary,
                 fontWeight: 600,
               }}
               mb={1}
@@ -81,7 +82,7 @@ export const EditExpense = () => {
           <Grid item mt={2}>
             <Body2
               sx={{
-                color: (theme: any) => theme.palette.text.primary,
+                color: (theme) => theme.palette.text.primary,
                 fontWeight: 600,
               }}
               mb={1}
@@ -98,7 +99,7 @@ export const EditExpense = () => {
           <Grid item mt={2}>
             <Body2
               sx={{
-                color: (theme: any) => theme.palette.text.primary,
+                color: (theme) => theme.palette.text.primary,
                 fontWeight: 600,
               }}
               mb={1}
@@ -115,7 +116,7 @@ export const EditExpense = () => {
           <Grid item mt={2}>
             <Body2
               sx={{
-                color: (theme: any) => theme.palette.text.primary,
+                color: (theme) => theme.palette.text.primary,
                 fontWeight: 600,
               }}
               mb={1}
@@ -141,7 +142,7 @@ export const EditExpense = () => {
           <Grid item mt={2}>
             <Body2
               sx={{
-                color: (theme: any) => theme.palette.text.primary,
+                color: (theme) => theme.palette.text.primary,
                 fontWeight: 600,
               }}
               mb={1}
@@ -167,7 +168,7 @@ export const EditExpense = () => {
           <Grid item mt={2}>
             <Body2
               sx={{
-                color: (theme: any) => theme.palette.text.primary,
+                color: (theme) => theme.palette.text.primary,
                 fontWeight: 600,
               }}
               mb={1}

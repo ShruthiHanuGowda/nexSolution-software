@@ -29,7 +29,7 @@ const SearchShowCustomerAppointment = ({ customer, setCustomer }) => {
       email: customer.email,
     })) || [];
   return (
-    <Box sx={{ pt: 1 }}>
+    <Box sx={{ pt: 1, mb: '40px' }}>
       {!appointmentInfo?.customer?.label ? (
         <Autocomplete
           disablePortal

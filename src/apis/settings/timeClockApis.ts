@@ -132,6 +132,7 @@ export const useGetPaginatedTimeClocks = () => {
           params: {
             itemCount: 12,
             page,
+            query: filters.query || undefined,
             startDate: filters.startDate || undefined,
             endDate: filters.endDate || undefined,
             employee: filters.employee?.id || undefined,
@@ -169,6 +170,7 @@ export const useAddTimeClock = () => {
           message: 'Time Clock added successfully!',
         });
         queryClient.invalidateQueries(['timeClocks']);
+        queryClient.invalidateQueries(['timeClock']);
       },
       onError: (e) => {
         setAlert({
@@ -182,4 +184,79 @@ export const useAddTimeClock = () => {
     addTimeClock,
     addTimeClockLoading,
   };
+};
+
+export const useGetTimeClock = (id?: string | null) => {
+  const selectedBranchId = useAtomValue(selectedBranchIdAtom);
+  const { data: timeClock, isLoading: timeClockLoading } = useQuery<TTimeClock>(
+    {
+      queryKey: ['timeClock', id, selectedBranchId],
+      queryFn: () =>
+        axios.get(`${BASE_URL}/timeClock/${id}/details`).then((x) => x.data),
+      enabled: !!id,
+    }
+  );
+  return { timeClock, timeClockLoading };
+};
+
+export const useEditTimeClock = () => {
+  const setAlert = useSetAtom(alertAtom);
+  const queryClient = useQueryClient();
+  const { mutateAsync: editTimeClock, isLoading: editTimeClockLoading } =
+    useMutation({
+      mutationKey: ['editTimeClock'],
+      mutationFn: (data: {
+        id: string;
+        employee: string;
+        date: string;
+        clockIn: string;
+        clockOut: string;
+        note?: string;
+      }) => axios.put(`${BASE_URL}/timeClock`, data).then((x) => x.data),
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          severity: 'success',
+          message: 'Time Clock edited successfully!',
+        });
+        queryClient.invalidateQueries(['timeClocks']);
+        queryClient.invalidateQueries(['timeClock']);
+      },
+      onError: (e) => {
+        setAlert({
+          open: true,
+          severity: 'error',
+          message: getErrorText(e),
+        });
+      },
+    });
+  return { editTimeClock, editTimeClockLoading };
+};
+
+export const useDeleteTimeClock = () => {
+  const setAlert = useSetAtom(alertAtom);
+  const queryClient = useQueryClient();
+  const { mutateAsync: removeTimeClock, isLoading: removeTimeClockLoading } =
+    useMutation({
+      mutationKey: ['deleteTimeClock'],
+      mutationFn: (data: { id: string }) =>
+        axios.delete(`${BASE_URL}/timeClock/${data.id}`).then((x) => x.data),
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          severity: 'success',
+          message: 'Time Clock deleted successfully!',
+        });
+        queryClient.invalidateQueries(['timeClocks']);
+        queryClient.invalidateQueries(['timeClock']);
+      },
+      onError: (e) => {
+        setAlert({
+          open: true,
+          severity: 'error',
+          message: getErrorText(e),
+        });
+      },
+    });
+  return { removeTimeClock, removeTimeClockLoading };
 };
