@@ -3,9 +3,14 @@ import { useNavigate } from 'react-router';
 import { Button, Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { DatePicker } from '@mui/x-date-pickers';
+import {
+  useDeleteCategoryMutation,
+  useFetchCategoriesQuery,
+} from 'apis/Category/categoryApi';
 import { useAddEmployee } from 'apis/Employee/EmployeeApis';
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
+import { useAtom, useAtomValue } from 'jotai';
 import { MuiTelInput } from 'mui-tel-input';
 import { employeeSchema } from 'schemas';
 
@@ -21,10 +26,44 @@ import {
   Subtitle2,
   Switch,
 } from '@flyksoft/design';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
+import {
+  addCategoryModalAtom,
+  deleteCategoryModalAtom,
+  editCategoryModalAtom,
+  manageCategoryModalAtom,
+} from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct';
+import AddCategoryModal from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddCategoryModal';
+import EditCatModal from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/EditCatModal';
+import ManageCategoryModal, {
+  selectedCategoryAtom,
+} from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/ManageCategoryModal';
 import { ROUTES } from '@flyksoft/routes/router';
+
 export const AddEmployee = () => {
   const theme = useTheme();
   const navigate = useNavigate();
+
+  const [manageCategoryModal, setManageCategoryModal] = useAtom(
+    manageCategoryModalAtom
+  );
+  const [addCategoryModal, setAddCategoryModal] = useAtom(addCategoryModalAtom);
+  const [editCategoryModal, setEditCategoryModal] = useAtom(
+    editCategoryModalAtom
+  );
+  const [deleteCategoryModal, setDeleteCategoryModal] = useAtom(
+    deleteCategoryModalAtom
+  );
+  const deleteCategoryMutation = useDeleteCategoryMutation();
+  const selectedCat = useAtomValue(selectedCategoryAtom);
+
+  const handleDeleteCat = () => {
+    deleteCategoryMutation.mutate(selectedCat?.id);
+
+    setDeleteCategoryModal(false);
+  };
+
+  const { data: categories } = useFetchCategoriesQuery('product');
   const { addEmployee, isLoading, isError, isSuccess } = useAddEmployee();
   const onSubmit = async (values, actions) => {
     const phoneSplitedPrefix = values.prefixnumber.split(/\s(.+)/)[0];
@@ -72,7 +111,6 @@ export const AddEmployee = () => {
     onSubmit,
   });
 
-  console.log('errors: ', errors);
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Box
@@ -218,13 +256,18 @@ export const AddEmployee = () => {
               fullWidth
               onChange={(value) => console.log('sdf')}
             >
-              {[
-                { value: 'Cat1', lable: 'Cat1' },
-                { value: 'Cat4', lable: 'Cat4' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
+              {categories?.data?.results?.map((i) => (
+                <MenuItem value={i.name}>{i.name}</MenuItem>
               ))}
             </Select>
+
+            <Body2
+              onClick={() => setManageCategoryModal(true)}
+              mt={1}
+              sx={{ color: '#5546A0', cursor: 'pointer' }}
+            >
+              Manage Category
+            </Body2>
           </Grid>
 
           <Grid item>
@@ -374,6 +417,31 @@ export const AddEmployee = () => {
           </Box>
         </Box>
       </Box>
+      <ManageCategoryModal
+        open={manageCategoryModal}
+        onClose={() => setManageCategoryModal(false)}
+        type='employee'
+      />
+      <AddCategoryModal
+        open={addCategoryModal}
+        onClose={() => setAddCategoryModal(false)}
+        type='employee'
+      />
+      <EditCatModal
+        open={editCategoryModal}
+        onClose={() => setEditCategoryModal(false)}
+        type='employee'
+      />
+      <AlertModal
+        body='This action cannot be undone. Are you sure you want to proceed?'
+        title={`Delete category ${selectedCat?.name}`}
+        isOpen={deleteCategoryModal}
+        onClose={() => setDeleteCategoryModal(false)}
+        onCancel={() => setDeleteCategoryModal(false)}
+        onSubmit={handleDeleteCat}
+        cancelText='Cancel'
+        submitText='Delete'
+      />
     </form>
   );
 };

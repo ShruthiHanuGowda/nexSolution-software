@@ -1,21 +1,20 @@
+import { useEffect, useState } from 'react';
 import {
-    Button,
-    ButtonBase,
-    Dialog,
-    DialogActions,
-    DialogContent,
-    DialogContentText,
-    DialogTitle,
-    Grid,
-    useMediaQuery,
+  Button,
+  ButtonBase,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+  Grid,
+  useMediaQuery,
 } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { useUpdateCategoryMutation } from 'apis/Category/categoryApi';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { useEffect, useState } from 'react';
 
 import { Body2, InputText } from '@flyksoft/design/components';
-
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 import { manageCategoryModalAtom } from '..';
@@ -29,9 +28,14 @@ export interface Cat {
 interface EditCatModalProps {
   open: boolean;
   onClose: () => void;
+  type: 'service' | 'product' | 'employee';
 }
 
-const EditCatModal = ({ open, onClose }: EditCatModalProps) => {
+const EditCatModal = ({
+  open,
+  onClose,
+  type = 'product',
+}: EditCatModalProps) => {
   const selectedCategory = useAtomValue(selectedCategoryAtom);
   const [value, setValue] = useState(selectedCategory?.name);
   const theme = useTheme();
@@ -49,7 +53,7 @@ const EditCatModal = ({ open, onClose }: EditCatModalProps) => {
     updateCategoryMutation.mutate({
       id: selectedCategory?.id,
       name: value!,
-      type: 'product',
+      type: type,
     });
     setValue(null);
     onClose();

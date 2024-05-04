@@ -320,14 +320,17 @@ export const AddProduct = () => {
       <ManageCategoryModal
         open={manageCategoryModal}
         onClose={() => setManageCategoryModal(false)}
+        type='product'
       />
       <AddCategoryModal
         open={addCategoryModal}
         onClose={() => setAddCategoryModal(false)}
+        type='product'
       />
       <EditCatModal
         open={editCategoryModal}
         onClose={() => setEditCategoryModal(false)}
+        type='product'
       />
       <AlertModal
         body='This action cannot be undone. Are you sure you want to proceed?'

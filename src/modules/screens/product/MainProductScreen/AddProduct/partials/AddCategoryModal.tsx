@@ -22,9 +22,10 @@ import { manageCategoryModalAtom } from '..';
 interface AddCategoryModalProps {
   open: boolean;
   onClose: () => void;
+  type: 'service' | 'product' | 'employee';
 }
 
-const AddCategoryModal = ({ open, onClose }: AddCategoryModalProps) => {
+const AddCategoryModal = ({ open, onClose, type }: AddCategoryModalProps) => {
   const theme = useTheme();
 
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -38,7 +39,7 @@ const AddCategoryModal = ({ open, onClose }: AddCategoryModalProps) => {
     try {
       await createCategoryMutation.mutateAsync({
         name: value,
-        type: 'product',
+        type: type,
       });
       onClose();
       setValue(null);
@@ -99,7 +100,7 @@ const AddCategoryModal = ({ open, onClose }: AddCategoryModalProps) => {
               setValue(e.target.value);
             }}
             size='small'
-            placeholder='Enter brand name'
+            placeholder='Enter category name'
           />
           {error && <ErrorTitle>{error?.message}</ErrorTitle>}
         </Grid>

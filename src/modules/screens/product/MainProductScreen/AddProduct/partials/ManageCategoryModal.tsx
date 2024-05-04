@@ -23,13 +23,18 @@ import {
 interface ManageCategoryModalProps {
   open: boolean;
   onClose: () => void;
+  type: 'employee' | 'service' | 'category';
 }
 export const selectedCategoryAtom = atom<{
   id: string;
   name: string;
 }>();
 
-const ManageCategoryModal = ({ open, onClose }: ManageCategoryModalProps) => {
+const ManageCategoryModal = ({
+  open,
+  onClose,
+  type = 'product',
+}: ManageCategoryModalProps) => {
   const theme = useTheme();
 
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -38,7 +43,7 @@ const ManageCategoryModal = ({ open, onClose }: ManageCategoryModalProps) => {
   const setSelectedCategory = useSetAtom(selectedCategoryAtom);
   const setDeleteCategoryModal = useSetAtom(deleteCategoryModalAtom);
 
-  const { data: categories } = useFetchCategoriesQuery('product');
+  const { data: categories } = useFetchCategoriesQuery(type);
 
   return (
     <Dialog
