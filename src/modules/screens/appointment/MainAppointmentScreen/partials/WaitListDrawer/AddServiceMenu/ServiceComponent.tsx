@@ -20,12 +20,13 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
   console.log('start day', startTime, dayjs(startTime));
 
   const { data: servicesEmployee } = useGetServicesEmployeeQuery(
-    service.service
+    service.service,
+    ''
   );
   const employeesList =
     servicesEmployee?.results?.map((item) => ({
-      label: item?.employee.name,
-      id: item?.employee.id,
+      label: item?.name,
+      id: item?.id,
       duration: item?.duration,
       price: item?.price,
     })) || [];

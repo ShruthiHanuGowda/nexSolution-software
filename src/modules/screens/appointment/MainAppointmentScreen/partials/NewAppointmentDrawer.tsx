@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { TextField } from '@mui/material';
 import { useCreateAppointment } from 'apis/Appointment/AppointmentApi';
-import { useAtom } from 'jotai';
+import { getSimpleDate } from 'helpers/date';
+import { useAtom, useAtomValue } from 'jotai';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
-import { appointmentAtom } from '../MainAppointmentScreen';
+import { appintmentTimeAtom, appointmentAtom } from '../MainAppointmentScreen';
 
 import SearchShowCustomerAppointment from './NewAppointmentDrawer/SearchShowCustomerAppointment';
 import AppointmentServices from './AppointmentServices';
@@ -21,40 +22,32 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
 
   const [customer, setCustomer] = useState();
   const [note, setNote] = useState('');
-  console.log('appointmentInfo', appointmentInfo);
+  const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
+
+  console.log(
+    'appointmentInfoooooooooo',
+    appointmentInfo,
+    selectedAppintmentTime.startStr,
+    getSimpleDate(selectedAppintmentTime?.startStr)
+  );
   const handleBook = () => {
     createAppointment.mutate({
       ...appointmentInfo,
       customer: appointmentInfo.customer.id,
-      date: props?.timeInfo?.startStr,
+      date: getSimpleDate(selectedAppintmentTime?.startStr),
 
-      // customer: customer,
-      // note: note,
-      // date: props?.timeInfo?.startStr,
-      // services: [
-      //   {
-      //     service: service,
-      //     employee: '65cca4ffeb2348638dd596d0',
-      //     // resource: 'string',
-      //     duration: 30,
-      //     price: 0,
-      //     startAt: '12:00:00',
-      //   },
-      // ],
-
-      // services: [
-      //   {
-      //     label: 'Fire Hair cut2',
-      //     service: '65e9790cfb461df82e273793',
-      //     employee: '65cc9f3beb2348638dd594d6',
-      //     price: 130,
-      //     duration: 45,
-      //     startAt: '07:00',
-      //   },
-      // ],
       // customer: '65f28bda6d6111e8fe7d3d63',
-      // note: 'fffff',
-      // date: '2024-05-03T00:30:00+03:30',
+      // services: [
+      //   {
+      //     label: 'tetttt',
+      //     service: '661c3720c2b0f8cf71e85c8f',
+      //     employee: '65ccb3daeb2348638dd5985b',
+      //     price: 10,
+      //     duration: 15,
+      //     startAt: '05:00',
+      //   },
+      // ],
+      // date: '2024-05-04',
     });
   };
   return (

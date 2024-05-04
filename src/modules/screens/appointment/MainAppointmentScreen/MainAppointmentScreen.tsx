@@ -5,20 +5,15 @@ import listPlugin from '@fullcalendar/list';
 import FullCalendar from '@fullcalendar/react';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import { Avatar, Badge, styled } from '@mui/material';
-import {
-  useCreateAppointment,
-  useGetAppointments,
-} from 'apis/Appointment/AppointmentApi';
+import { useGetAppointments } from 'apis/Appointment/AppointmentApi';
 import { atom, useAtom, useAtomValue } from 'jotai';
 
 import { Body2, Box } from '@flyksoft/design';
 
-import { createEventId } from './partials/event-utils';
 import {
   agendaFilterAtom,
   appointmentsFilter,
   FilterDrawer,
-  selectedEmployeeAppointmentsAtom,
 } from './partials/FilterDrawer';
 import { NewAppointmentDrawer } from './partials/NewAppointmentDrawer';
 import {
@@ -33,111 +28,7 @@ import {
 import { WaitListInfoDrawer } from './partials/WaitListDrawer/WaitListInfoDrawer';
 import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
-const fakeEvents = [
-  {
-    id: '661f5f08795b5d972bcaa1a4',
-    status: 'confirmed',
-    customer: {
-      name: 'Salar Arabpour',
-    },
-    hasNote: false,
-    hasRepeating: false,
-    service: 'Fire Hair cut2',
-    date: '2024-04-17',
-    start: '2024-04-17T10:00:00',
-    end: '2024-04-17T10:10:00',
-    processingTime: 10,
-    finishingTime: 20,
-    bufferTime: {
-      start: 10,
-      end: 20,
-    },
-  },
-  {
-    title: 'Meeting',
-    start: '2024-04-10T10:30:00',
-    end: '2024-04-10T11:30:00',
-  },
-  {
-    title: 'Lunch',
-    start: '2024-04-10T12:00:00',
-  },
-  {
-    title: 'Conference',
-    start: '2024-04-11',
-    end: '2024-04-13',
-  },
-  {
-    title: 'Party',
-    start: '2024-04-12T20:00:00',
-  },
-];
-const employees = [
-  {
-    id: 1,
-    name: 'Employee 1',
-    appointments: [
-      {
-        title: 'Appointment 1',
-        start: '2024-04-19T09:00:00',
-        end: '2024-04-19T10:00:00',
-      },
-      {
-        title: 'Appointment 2',
-        start: '2024-04-19T11:00:00',
-        end: '2024-04-19T12:00:00',
-      },
-    ],
-  },
-  {
-    id: 2,
-    name: 'Employee 2',
-    appointments: [
-      {
-        title: 'Appointment 1',
-        start: '2024-04-19T09:30:00',
-        end: '2024-04-19T10:30:00',
-      },
-      {
-        title: 'Appointment 2',
-        start: '2024-04-19T13:00:00',
-        end: '2024-04-19T14:00:00',
-      },
-    ],
-  },
-  {
-    id: 3,
-    name: 'Employee 3',
-    appointments: [
-      {
-        title: 'Appointment 1',
-        start: '2024-04-19T10:00:00',
-        end: '2024-04-19T11:00:00',
-      },
-      {
-        title: 'Appointment 2',
-        start: '2024-04-19T14:00:00',
-        end: '2024-04-19T15:00:00',
-      },
-    ],
-  },
-  {
-    id: 4,
-    name: 'Employee 4',
-    appointments: [
-      {
-        title: 'Appointment 1',
-        start: '2024-04-19T10:30:00',
-        end: '2024-04-19T11:30:00',
-      },
-      {
-        title: 'Appointment 2',
-        start: '2024-04-19T15:00:00',
-        end: '2024-04-19T16:00:00',
-      },
-    ],
-  },
-];
+
 export type TimeBoxType = {
   x: number;
   y: number;
@@ -169,6 +60,7 @@ const initialAppointment = {
 
 export const appointmentAtom = atom<Appointment>(initialAppointment);
 export const waitlistDrawerModalAtom = atom(false);
+export const appintmentTimeAtom = atom(false);
 const MainAppointmentScreen = () => {
   const checkoutDrawer = useAtomValue(checkoutDrawerAtom);
 
@@ -188,12 +80,10 @@ const MainAppointmentScreen = () => {
   const [currentDate, setCurrentDate] = useState(
     new Date().toLocaleDateString()
   );
-  const [currentEvents, setCurrentEvents] = useState([]);
-  const [timeInfo, setTimeInfo] = useState();
+  const [timeInfo, setTimeInfo] = useAtom(appintmentTimeAtom);
   const appointmentInfo = useAtomValue(appointmentAtom);
-  const selectedEmployees = useAtomValue(selectedEmployeeAppointmentsAtom);
-  const [appointmentFilter, setAppointmentFilter] = useAtom(appointmentsFilter);
-  console.log('appointmentInfo in main', appointmentInfo);
+  const appointmentFilter = useAtomValue(appointmentsFilter);
+
   const { data: appointments } = useGetAppointments(
     appointmentFilter.employeeIds,
     appointmentFilter.resourceIds,
@@ -201,7 +91,6 @@ const MainAppointmentScreen = () => {
     appointmentFilter.startDate,
     appointmentFilter.endDate
   );
-  const createAppointment = useCreateAppointment();
 
   useEffect(() => {
     if (agenda) {
@@ -213,11 +102,11 @@ const MainAppointmentScreen = () => {
 
   useEffect(() => {
     setCalendarRefs((refs) =>
-      Array(employees.length)
+      Array(appointmentFilter?.employeeIds.length)
         .fill()
         .map((_, i) => refs[i] || createRef())
     );
-  }, []);
+  }, [appointmentFilter?.employeeIds]);
   const handleViewChange = (viewName) => {
     calendarRefs.forEach((ref) => {
       if (ref.current) {
@@ -258,29 +147,15 @@ const MainAppointmentScreen = () => {
   };
 
   const handleDateSelect = (selectInfo) => {
+    selectInfo.jsEvent.stopPropagation();
     setTimeInfo(selectInfo);
     setAppointmentModal(true);
-    // const title = prompt('Please enter a new title for your event');
-    console.log('sssss', selectInfo, appointmentModal);
-    const title = 'test';
-    const calendarApi = selectInfo.view.calendar;
-
-    calendarApi.unselect(); // clear date selection
-
-    if (title) {
-      calendarApi.addEvent({
-        id: createEventId(),
-        title,
-        customer: appointmentInfo.customer.label,
-        service: appointmentInfo.service.label,
-        start: selectInfo.startStr,
-        end: selectInfo.endStr,
-        allDay: selectInfo.allDay,
-      });
-    }
   };
 
   const handleEventClick = (clickInfo) => {
+    console.log(clickInfo.event);
+    setDrawerOpen(false);
+
     if (
       confirm(
         `Are you sure you want to delete the event '${clickInfo.event.title}'`
@@ -299,84 +174,7 @@ const MainAppointmentScreen = () => {
     });
   };
 
-  const handleEvents = (events) => {
-    setCurrentEvents(events);
-  };
-
-  function renderEventContentOnAgenda(eventInfo) {
-    // Format the start and end times
-    const startTime = eventInfo.event.start
-      ? eventInfo.event.start.toLocaleTimeString()
-      : '';
-    const endTime = eventInfo.event.end
-      ? eventInfo.event.end.toLocaleTimeString()
-      : '';
-
-    return (
-      <Box
-        sx={{
-          display: 'flex',
-          p: 1,
-          borderRadius: '10px',
-          border: '1px solid #E0E0E0',
-          boxShadow: '0px 2px 10px 0px #E0E0E066',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <Box sx={{ display: 'flex', alignItems: 'center' }}>
-          <Avatar
-            sx={{
-              width: 38,
-              height: 38,
-              mr: 1,
-            }}
-            alt='customer'
-          />
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-            }}
-          >
-            <Body2 sx={{ fontWeight: 500, fontSize: '12px', color: '#101010' }}>
-              {eventInfo.event.title}
-            </Body2>
-            <Body2 sx={{ fontWeight: 400, fontSize: '10px', color: '#494454' }}>
-              {startTime} - {endTime}
-            </Body2>
-          </Box>
-        </Box>
-        <Body2 sx={{ fontWeight: 500, fontSize: '12px', color: '#494454' }}>
-          {/* {eventInfo.event.extendedProps.service} */}
-          Manicure
-        </Body2>
-        <Box sx={{ display: 'flex', alignItems: 'center' }}>
-          <Badge
-            sx={{
-              pl: 1,
-              mr: 1,
-              '& .MuiBadge-badge': {
-                width: '10px',
-                height: '10px',
-                borderRadius: '50%',
-              },
-            }}
-            color='primary'
-            overlap='circular'
-            badgeContent=' '
-            variant='dot'
-          />
-          <Body2 sx={{ fontWeight: 500, fontSize: '12px', color: '#494454' }}>
-            Confirmed
-          </Body2>
-        </Box>
-      </Box>
-    );
-  }
   function renderEventContent(eventInfo) {
-    console.log('eventInfo', eventInfo);
-
     // Format the start and end times
     const startTime = eventInfo?.event?.start
       ? eventInfo?.event?.start?.toLocaleTimeString()
@@ -486,14 +284,7 @@ const MainAppointmentScreen = () => {
         </Box>
       );
   }
-  console.log('filterModal', filterModal);
-  // Calculate the width of each calendar
-  const calendarWidth =
-    selectedEmployees.length <= 4
-      ? `${100 / selectedEmployees.length}vw`
-      : '25vw';
-  const containerWidth =
-    selectedEmployees.length <= 4 ? `calc(-318px + 100vw)` : '100vw';
+
   return (
     <>
       <Box
@@ -524,30 +315,22 @@ const MainAppointmentScreen = () => {
             display: 'flex',
             overflowX: 'auto',
             height: '2375px',
-            // width: '100vw',
-            // width: 'calc(100vw - 318px)',
-            // width: containerWidth,
           }}
         >
           {appointmentFilter?.employeeIds?.length === 0 ? (
-            <div
-              style={{ width: '100vw' }}
-              // className={index !== 0 ? 'hide-axis' : ''}
-            >
+            <div style={{ width: '100vw' }}>
               <FullCalendar
-                // ref={calendarRefs[index]}
                 plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
                 editable={true}
                 selectable={true}
                 selectMirror={true}
                 dayMaxEvents={true}
                 initialView='timeGridDay'
-                // events={employee.appointments}
                 headerToolbar={false}
                 height='100%'
                 select={handleDateSelect}
                 eventContent={renderEventContent} // custom render function
-                eventClick={handleEventClick}
+                // eventClick={handleEventClick}
                 // eventsSet={handleEvents} // called after events are initialized/added/changed/removed
                 slotDuration='00:15:00'
                 slotLabelInterval='01:00:00'
@@ -570,7 +353,6 @@ const MainAppointmentScreen = () => {
               return (
                 <div
                   style={{ width: '100vw' }}
-                  // style={{ width: calendarWidth }}
                   className={index !== 0 ? 'hide-axis' : ''}
                 >
                   <Box

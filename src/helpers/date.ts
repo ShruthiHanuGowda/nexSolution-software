@@ -12,4 +12,6 @@ export function getCurrentDate() {
   return date.toISOString();
 }
 
-console.log(getCurrentDate()); // Outputs current date and time in the format: 2024-04-09T12:03:26.109Z
+export function getSimpleDate(date: string) {
+  return date.split('T')[0];
+}
