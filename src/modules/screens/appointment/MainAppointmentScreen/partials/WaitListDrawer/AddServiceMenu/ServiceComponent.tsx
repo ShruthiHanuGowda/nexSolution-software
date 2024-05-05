@@ -48,8 +48,18 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
       const selected = employeesList.find(
         (employee) => employee.id === selectedAppintmentTime?.employee
       );
+      console.log('selected', selected);
       setSelectedEmployee(selected?.label);
       setSelectedDuration(selected?.duration);
+
+      const selectedService = services.find(
+        (item) => item.service === service.service
+      );
+
+      selectedService.startAt = startTime;
+      selectedService.price = selected?.price;
+      selectedService.duration = selected?.duration;
+      selectedService.employee = selected.id;
     }
   }, [selectedAppintmentTime, employeesList, selectedEmployee]);
 
@@ -102,8 +112,8 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
                   (item) => item.service === service.service
                 );
                 selectedService.employee = newValue.id;
-                selectedService.price = newValue.price;
-                selectedService.duration = newValue.duration;
+                // selectedService.price = newValue.price;
+                // selectedService.duration = newValue.duration;
               }
             }}
             renderInput={(params) => (
