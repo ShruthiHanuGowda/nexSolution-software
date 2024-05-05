@@ -53,9 +53,7 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
   const { data: searchEmployee } = useGetEmployeesSearch(employeeQuery);
   const { data: categories } = useFetchCategoriesQuery('service');
   const { data: resourcesGroups } = useGetResourcesGroups();
-
-  console.log('selectedItems', selectedItems);
-  console.log('selectedCatItems', selectedCatItems);
+  console.log('appointmentFilter1', appointmentFilter);
   const employeesList =
     searchEmployee?.results?.map((employee) => ({
       label: employee.name,
@@ -73,6 +71,7 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
       label: resource.name,
       id: resource.id,
     })) || [];
+
   return (
     <Box
       sx={{

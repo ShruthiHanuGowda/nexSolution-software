@@ -7,9 +7,14 @@ import { useAtom, useAtomValue } from 'jotai';
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
-import { appintmentTimeAtom, appointmentAtom } from '../MainAppointmentScreen';
+import {
+  appintmentTimeAtom,
+  appointmentAtom,
+  newAppintmentTimeAtom,
+} from '../MainAppointmentScreen';
 
 import SearchShowCustomerAppointment from './NewAppointmentDrawer/SearchShowCustomerAppointment';
+import { appointmentInfoDrawerAtom } from './AppointmentInfoDrawer';
 import AppointmentServices from './AppointmentServices';
 
 type TimeBlockDrawerProps = {
@@ -23,32 +28,31 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const [customer, setCustomer] = useState();
   const [note, setNote] = useState('');
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
-
-  console.log(
-    'appointmentInfoooooooooo',
-    appointmentInfo,
-    selectedAppintmentTime.startStr,
-    getSimpleDate(selectedAppintmentTime?.startStr)
+  const [appointmentInfoDrawer, setAppointmentInfoDrawer] = useAtom(
+    appointmentInfoDrawerAtom
+  );
+  const [appointmentModal, setAppointmentModal] = useAtom(
+    newAppintmentTimeAtom
   );
   const handleBook = () => {
-    createAppointment.mutate({
-      ...appointmentInfo,
-      customer: appointmentInfo.customer.id,
-      date: getSimpleDate(selectedAppintmentTime?.startStr),
-
-      // customer: '65f28bda6d6111e8fe7d3d63',
-      // services: [
-      //   {
-      //     label: 'tetttt',
-      //     service: '661c3720c2b0f8cf71e85c8f',
-      //     employee: '65ccb3daeb2348638dd5985b',
-      //     price: 10,
-      //     duration: 15,
-      //     startAt: '05:00',
-      //   },
-      // ],
-      // date: '2024-05-04',
-    });
+    console.log('appointmentInfopppppppppp');
+    createAppointment.mutate(
+      {
+        ...appointmentInfo,
+        customer: appointmentInfo.customer.id,
+        date: getSimpleDate(selectedAppintmentTime?.time?.startStr),
+      },
+      {
+        onSuccess: (data) => {
+          // Open the drawer
+          setAppointmentModal(false);
+          setAppointmentInfoDrawer(data.id);
+          console.log(data);
+          // Store the appointment ID
+          // setSelectedAppointmentId(data.id); // replace with your actual state update function
+        },
+      }
+    );
   };
   return (
     <Box
