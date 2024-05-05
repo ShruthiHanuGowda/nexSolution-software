@@ -6,10 +6,15 @@ import FullCalendar from '@fullcalendar/react';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import { Avatar, Badge, styled } from '@mui/material';
 import { useGetAppointments } from 'apis/Appointment/AppointmentApi';
+import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
 import { atom, useAtom, useAtomValue } from 'jotai';
 
 import { Body2, Box } from '@flyksoft/design';
 
+import {
+  AppointmentInfoDrawer,
+  appointmentInfoDrawerAtom,
+} from './partials/AppointmentInfoDrawer';
 import {
   agendaFilterAtom,
   appointmentsFilter,
@@ -61,6 +66,7 @@ const initialAppointment = {
 export const appointmentAtom = atom<Appointment>(initialAppointment);
 export const waitlistDrawerModalAtom = atom(false);
 export const appintmentTimeAtom = atom(false);
+export const newAppintmentTimeAtom = atom(false);
 const MainAppointmentScreen = () => {
   const checkoutDrawer = useAtomValue(checkoutDrawerAtom);
 
@@ -72,17 +78,22 @@ const MainAppointmentScreen = () => {
   const showEntry = useAtomValue(newEntryModalAtom);
 
   const agenda = useAtomValue(agendaFilterAtom);
-
+  const [appointmentInfoDrawer, setAppointmentInfoDrawer] = useAtom(
+    appointmentInfoDrawerAtom
+  );
   const [selectedWaitlist, setSelectedWaitlist] = useAtom(selectedWaitlistAtom);
+  const [appointmentFilter, setAppointmentFilter] = useAtom(appointmentsFilter);
 
-  const [appointmentModal, setAppointmentModal] = useState(false);
+  const [appointmentModal, setAppointmentModal] = useAtom(
+    newAppintmentTimeAtom
+  );
   const [filterModal, setFilterModal] = useState(false);
   const [currentDate, setCurrentDate] = useState(
     new Date().toLocaleDateString()
   );
   const [timeInfo, setTimeInfo] = useAtom(appintmentTimeAtom);
   const appointmentInfo = useAtomValue(appointmentAtom);
-  const appointmentFilter = useAtomValue(appointmentsFilter);
+  const { data: searchEmployee } = useGetEmployeesSearch(' ');
 
   const { data: appointments } = useGetAppointments(
     appointmentFilter.employeeIds,
@@ -99,7 +110,17 @@ const MainAppointmentScreen = () => {
       handleViewChange('timeGridDay');
     }
   }, [agenda]);
-
+  useEffect(() => {
+    if (searchEmployee) {
+      setAppointmentFilter({
+        ...appointmentFilter,
+        employeeIds: [
+          searchEmployee?.results?.[0]?.id,
+          searchEmployee?.results?.[1]?.id,
+        ],
+      });
+    }
+  }, [searchEmployee]);
   useEffect(() => {
     setCalendarRefs((refs) =>
       Array(appointmentFilter?.employeeIds.length)
@@ -146,23 +167,19 @@ const MainAppointmentScreen = () => {
     });
   };
 
-  const handleDateSelect = (selectInfo) => {
-    selectInfo.jsEvent.stopPropagation();
-    setTimeInfo(selectInfo);
+  const handleDateSelect = (selectInfo, employeeId) => {
+    console.log('selectInfo', selectInfo, employeeId);
+
+    setTimeInfo({
+      time: selectInfo,
+      employee: employeeId,
+    });
     setAppointmentModal(true);
   };
 
   const handleEventClick = (clickInfo) => {
-    console.log(clickInfo.event);
-    setDrawerOpen(false);
-
-    if (
-      confirm(
-        `Are you sure you want to delete the event '${clickInfo.event.title}'`
-      )
-    ) {
-      clickInfo.event.remove();
-    }
+    setAppointmentModal(false);
+    setAppointmentInfoDrawer(clickInfo.event.id);
   };
 
   const handleListView = () => {
@@ -390,7 +407,9 @@ const MainAppointmentScreen = () => {
                     dayMaxEvents={true}
                     headerToolbar={false}
                     height='100%'
-                    select={handleDateSelect}
+                    select={(selectInfo) =>
+                      handleDateSelect(selectInfo, item.employee.id)
+                    }
                     eventContent={renderEventContent} // custom render function
                     eventClick={handleEventClick}
                     // eventsSet={handleEvents} // called after events are initialized/added/changed/removed
@@ -425,6 +444,7 @@ const MainAppointmentScreen = () => {
       {filterModal && <FilterDrawer onClose={() => setFilterModal(false)} />}
       {showEntry && <NewWaitListEntryDrawer />}
       {checkoutDrawer && <CheckoutDrawer />}
+      {appointmentInfoDrawer && <AppointmentInfoDrawer />}
     </>
   );
 };
