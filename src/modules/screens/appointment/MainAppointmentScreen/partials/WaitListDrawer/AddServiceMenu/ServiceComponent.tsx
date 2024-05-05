@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Autocomplete,
   MenuItem,
@@ -7,22 +7,29 @@ import {
   TextField,
 } from '@mui/material';
 import { useGetServicesEmployeeQuery } from 'apis/Service/serviceApis';
-import dayjs, { Dayjs } from 'dayjs';
+import { get24HourTimeFromISOString } from 'helpers/date';
+import { useAtomValue } from 'jotai';
 
 import { Body2, Box, Divider, FormControl } from '@flyksoft/design/components';
+import { valueOptions } from '@flyksoft/helpers/constants';
 import { TrashSvg } from '@flyksoft/icons/svg';
 
+import { appintmentTimeAtom } from '../../../MainAppointmentScreen';
+
 const ServiceComponent = ({ service, index, services, setServices }) => {
+  const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
+
   const [selectedEmployee, setSelectedEmployee] = useState('');
-  const [startTime, setStartTime] = useState<Dayjs | null>(
-    dayjs('2022-04-17T15:30')
+  const [selectedDuration, setSelectedDuration] = useState('');
+  const [startTime, setStartTime] = useState(
+    get24HourTimeFromISOString(selectedAppintmentTime?.time?.startStr)
   );
-  console.log('start day', startTime, dayjs(startTime));
 
   const { data: servicesEmployee } = useGetServicesEmployeeQuery(
     service.service,
     ''
   );
+
   const employeesList =
     servicesEmployee?.results?.map((item) => ({
       label: item?.name,
@@ -30,6 +37,32 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
       duration: item?.duration,
       price: item?.price,
     })) || [];
+  console.log('hhhhhhhiiii', selectedDuration);
+
+  useEffect(() => {
+    if (
+      !selectedEmployee &&
+      selectedAppintmentTime?.employee &&
+      employeesList.length > 0
+    ) {
+      const selected = employeesList.find(
+        (employee) => employee.id === selectedAppintmentTime?.employee
+      );
+      setSelectedEmployee(selected?.label);
+      setSelectedDuration(selected?.duration);
+    }
+  }, [selectedAppintmentTime, employeesList, selectedEmployee]);
+
+  console.log(
+    'start day',
+    selectedAppintmentTime,
+    startTime,
+    selectedAppintmentTime?.employee,
+    employeesList,
+    employeesList.find(
+      (employee) => employee.id === selectedAppintmentTime?.employee
+    )?.label
+  );
 
   const deleteService = (index) => {
     // Delete the service from the services state
@@ -43,32 +76,7 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
     // };
     // setAppointmentInfo(updatedAppointmentInfo);
   };
-  const valueOptions = [
-    '00:00',
-    '01:00',
-    '02:00',
-    '03:00',
-    '04:00',
-    '05:00',
-    '06:00',
-    '07:00',
-    '08:00',
-    '09:00',
-    '10:00',
-    '11:00',
-    '12:00',
-    '13:00',
-    '14:00',
-    '15:00',
-    '16:00',
-    '17:00',
-    '18:00',
-    '19:00',
-    '20:00',
-    '21:00',
-    '22:00',
-    '23:00',
-  ];
+
   return (
     <Box key={index}>
       <Box sx={{ p: 3, display: 'flex', flexDirection: 'column' }}>
@@ -83,16 +91,13 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
           <StyledAutocomplete
             disablePortal
             id='employee'
-            value={
-              employeesList.find(
-                (employee) => employee.id === selectedEmployee?.id
-              )?.label
-            }
+            value={selectedEmployee}
             options={employeesList}
             sx={{}}
             onChange={(event, newValue) => {
               if (newValue) {
-                setSelectedEmployee(newValue);
+                console.log('newValue', newValue, newValue.label);
+                setSelectedEmployee(newValue.label);
                 const selectedService = services.find(
                   (item) => item.service === service.service
                 );
@@ -115,6 +120,13 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
             <Body2 sx={{ fontSize: '12px', color: '#808080', mr: 1 }}>at</Body2>
             <StyledFormControl variant='standard'>
               <Select
+                MenuProps={{
+                  PaperProps: {
+                    style: {
+                      maxHeight: '400px',
+                    },
+                  },
+                }}
                 value={startTime}
                 placeholder='Select time'
                 onChange={(e) => {
@@ -133,54 +145,10 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
                 ))}
               </Select>
             </StyledFormControl>
-            {/* <TimePicker
-              value={startTime}
-              onChange={(newValue) => {
-                setStartTime(newValue);
-                const selectedService = services.find(
-                  (item) => item.service === service.service
-                );
-
-                selectedService.startAt = newValue?.format('YYYY-MM-DD HH:mm');
-              }}
-              sx={{
-                '& .MuiInputBase-root': {
-                  border: 0,
-                  borderBottom: '1px #949494 solid',
-                  borderRadius: 0,
-                },
-                '& .MuiInputBase-root:hover': {
-                  border: 0,
-                  borderBottom: '1px black solid',
-                },
-                '& .MuiInputBase-input': {
-                  textAlign: 'center',
-                  padding: '0px !important',
-                  border: 'unset',
-                  fontSize: '14px',
-                  fontWeight: 500,
-                },
-                '& .MuiInputBase-root:focus-within': {
-                  border: 0,
-                  borderBottom: '1px black solid',
-                },
-                '& .MuiButtonBase-root': {
-                  border: 'unset',
-                  boxShadow: 'unset',
-                  mb: '2px',
-                },
-                '& .MuiSvgIcon-root': {
-                  width: '20px',
-                },
-                '& .MuiButtonBase-root:hover': {
-                  backgroundColor: 'unset',
-                },
-              }}
-            /> */}
           </Box>
           <Box sx={{ display: 'flex', gap: 1 }}>
             <Body2 sx={{ fontSize: '12px', color: '#808080' }}>for</Body2>
-            <Body2>{service?.duration}</Body2>
+            <Body2>{selectedDuration}</Body2>
 
             {/* <InputText
               type='number'
@@ -230,9 +198,6 @@ export default ServiceComponent;
 const StyledFormControl = styled(FormControl)({
   mr: 4,
   minWidth: 120,
-  // '& .MuiTextField-root': {
-  //   backgroundColor: 'unset',
-  // },
   '& .MuiInputBase-root': {
     border: 'unset',
   },
