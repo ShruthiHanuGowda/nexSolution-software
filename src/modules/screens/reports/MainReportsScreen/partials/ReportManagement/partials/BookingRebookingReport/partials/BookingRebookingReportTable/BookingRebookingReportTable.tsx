@@ -37,8 +37,8 @@ export const BookingRebookingReportTable = () => {
         >
           <TableRow>
             <TableCell>Employee</TableCell>
-            <TableCell>Booked</TableCell>
-            <TableCell>Rebooked</TableCell>
+            <TableCell align='center'>Booked</TableCell>
+            <TableCell align='center'>Rebooked</TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -62,9 +62,15 @@ export const BookingRebookingReportTable = () => {
         >
           {ROWS.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.Employee}>
-              <TableCell scope='row'>{row.Employee}</TableCell>
-              <TableCell scope='row'>{row.Booked}</TableCell>
-              <TableCell scope='row'>{row.Rebooked}</TableCell>
+              <TableCell align='left' scope='row'>
+                {row.Employee}
+              </TableCell>
+              <TableCell align='center' scope='row'>
+                {row.Booked}
+              </TableCell>
+              <TableCell align='center' scope='row'>
+                {row.Rebooked}
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>
