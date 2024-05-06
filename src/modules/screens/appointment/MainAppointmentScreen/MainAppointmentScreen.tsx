@@ -67,10 +67,13 @@ export const appointmentAtom = atom<Appointment>(initialAppointment);
 export const waitlistDrawerModalAtom = atom(false);
 export const appintmentTimeAtom = atom(false);
 export const newAppintmentTimeAtom = atom(false);
+
+// export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
   const checkoutDrawer = useAtomValue(checkoutDrawerAtom);
 
   const [calendarRefs, setCalendarRefs] = useState([]);
+
   const [timeBlockBox, setTimeBlockBox] = useState<boolean>(false);
   const [waitListModal, setWaitListModal] = useAtom<boolean>(
     waitlistDrawerModalAtom
@@ -92,7 +95,6 @@ const MainAppointmentScreen = () => {
     new Date().toLocaleDateString()
   );
   const [timeInfo, setTimeInfo] = useAtom(appintmentTimeAtom);
-  const appointmentInfo = useAtomValue(appointmentAtom);
   const { data: searchEmployee } = useGetEmployeesSearch(' ');
 
   const { data: appointments } = useGetAppointments(
@@ -193,6 +195,7 @@ const MainAppointmentScreen = () => {
 
   function renderEventContent(eventInfo) {
     // Format the start and end times
+    console.log('eventInfo', eventInfo.event);
     const startTime = eventInfo?.event?.start
       ? eventInfo?.event?.start?.toLocaleTimeString()
       : '';
@@ -371,6 +374,7 @@ const MainAppointmentScreen = () => {
                 <div
                   style={{ width: '100vw' }}
                   className={index !== 0 ? 'hide-axis' : ''}
+                  key={item.employee.id}
                 >
                   <Box
                     sx={{
@@ -401,9 +405,10 @@ const MainAppointmentScreen = () => {
                       interactionPlugin,
                       listPlugin,
                     ]}
-                    editable={true}
+                    // editable={true}
                     selectable={true}
                     selectMirror={true}
+                    // unselectAuto={false}
                     dayMaxEvents={true}
                     headerToolbar={false}
                     height='100%'

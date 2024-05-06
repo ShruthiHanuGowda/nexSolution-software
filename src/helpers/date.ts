@@ -32,3 +32,22 @@ export function get24HourTimeFromISOString(isoString) {
   // Return the time in 24-hour format
   return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
 }
+
+export function calculateDuration(startAt, endAt) {
+  // Convert both times to minutes
+  const [startHours, startMinutes] = startAt.split(':').map(Number);
+  const [endHours, endMinutes] = endAt.split(':').map(Number);
+
+  const startTotalMinutes = startHours * 60 + startMinutes;
+  const endTotalMinutes = endHours * 60 + endMinutes;
+
+  // Calculate the duration
+  let duration = endTotalMinutes - startTotalMinutes;
+
+  // If the duration is negative, add 24 hours (in minutes)
+  if (duration < 0) {
+    duration += 24 * 60;
+  }
+
+  return duration;
+}

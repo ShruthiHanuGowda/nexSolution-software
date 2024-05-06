@@ -136,3 +136,85 @@ export const useGetAppointmentDetails = (appointmentId: string) => {
     }
   );
 };
+
+const deleteAppointment = async (id: string, token: string) => {
+  const response = await fetch(
+    `${BASE_URL}/appointment/${id}?cancelType=delete&isRepeating=false`,
+    {
+      method: 'DELETE',
+      headers: {
+        token: token,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useDeleteAppointment = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (id: string) => {
+      if (!loginResponse?.accessToken || !id) {
+        throw new Error('Access token is not available');
+      }
+      return deleteAppointment(id, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('appointments');
+      },
+    }
+  );
+};
+
+const updateAppointmentStatus = async (
+  status: string,
+  appointmentId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/appointment/${appointmentId}/status`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        appointmentStatus: status,
+      }),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useAppointmentStatusUpdate = (appointmentId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (status: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateAppointmentStatus(
+        status,
+        appointmentId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('appointmentDetails');
+      },
+    }
+  );
+};

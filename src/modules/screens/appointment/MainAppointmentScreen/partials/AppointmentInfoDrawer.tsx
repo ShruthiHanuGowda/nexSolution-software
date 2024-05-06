@@ -1,16 +1,24 @@
 import { useState } from 'react';
-import { Avatar, IconButton, Menu, MenuItem } from '@mui/material';
-import { useGetAppointmentDetails } from 'apis/Appointment/AppointmentApi';
-import { atom, useAtom } from 'jotai';
+import { Avatar, IconButton, Menu, MenuItem, Typography } from '@mui/material';
+import {
+  useAppointmentStatusUpdate,
+  useDeleteAppointment,
+  useGetAppointmentDetails,
+} from 'apis/Appointment/AppointmentApi';
+import { calculateDuration } from 'helpers/date';
+import { atom, useAtom, useSetAtom } from 'jotai';
 
 import { Body2, Box, Divider, H5 } from '@flyksoft/design/components';
 import {
   ArrowLeft,
+  ClockSvg,
   EditSvg,
   MessageSvg,
   MoreDotsSvg,
 } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
+import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 export const appointmentInfoDrawerAtom = atom('');
 export const AppointmentInfoDrawer = () => {
@@ -21,13 +29,27 @@ export const AppointmentInfoDrawer = () => {
   const { data: appointmentDetails } = useGetAppointmentDetails(
     appointmentInfoDrawer
   );
+  const updateAppointmentStatus = useAppointmentStatusUpdate(
+    appointmentInfoDrawer
+  );
 
+  const handleStatus = (status: string) => {
+    updateAppointmentStatus.mutate(status, {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Appointment status Updated!',
+          severity: 'success',
+        });
+      },
+    });
+  };
   //   const selectedWaitlist = useAtomValue(selectedWaitlistAtom);
   const [anchorEl, setAnchorEl] = useState(null);
-  //   const setAlert = useSetAtom(alertAtom);
+  const setAlert = useSetAtom(alertAtom);
   //   const setWaitListModal = useSetAtom(waitlistDrawerModalAtom);
 
-  //   const deleteWaitlist = useDeleteWaitlist();
+  const deleteAppointment = useDeleteAppointment();
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -37,17 +59,16 @@ export const AppointmentInfoDrawer = () => {
   };
 
   const handleRemove = () => {
-    // deleteWaitlist.mutate(selectedWaitlist, {
-    //   onSuccess: () => {
-    //     setAlert({
-    //       open: true,
-    //       message: 'Waitlist successfully deleted!',
-    //       severity: 'success',
-    //     });
-    //     setWaitListModal(true);
-    //     props.onClose();
-    //   },
-    // });
+    deleteAppointment.mutate(appointmentInfoDrawer, {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Appointment successfully deleted!',
+          severity: 'success',
+        });
+        setAppointmentInfoDrawer('');
+      },
+    });
 
     setAnchorEl(null);
   };
@@ -71,15 +92,6 @@ export const AppointmentInfoDrawer = () => {
       }}
     >
       <Box sx={{ flex: 1 }}>
-        {/* <Box sx={{ display: 'flex', p: 3, alignItems: 'center' }}>
-          <CloseSvg
-            sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
-            onClick={() => {
-              setAppointmentInfoDrawer(false);
-            }}
-          />
-          <H5>Appointment</H5>
-              </Box> */}
         <Box sx={{ flex: 1 }}>
           <Box
             sx={{
@@ -96,7 +108,7 @@ export const AppointmentInfoDrawer = () => {
                   setAppointmentInfoDrawer('');
                 }}
               />
-              <H5>Waitlist Entry</H5>
+              <H5>Appointment</H5>
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
               <IconButton
@@ -117,12 +129,45 @@ export const AppointmentInfoDrawer = () => {
                 open={Boolean(anchorEl)}
                 onClose={handleClose}
               >
-                <MenuItem onClick={handleRemove}>Remove</MenuItem>
+                <MenuItem onClick={() => handleRemove()}>Remove</MenuItem>
+                <MenuItem onClick={() => handleStatus('cancel')}>
+                  Cancel
+                </MenuItem>
+                <MenuItem onClick={() => handleStatus('active')}>
+                  Active
+                </MenuItem>
+                <MenuItem onClick={() => handleStatus('completed')}>
+                  Completed
+                </MenuItem>
+                <MenuItem onClick={() => handleStatus('inprogress')}>
+                  Inprocess
+                </MenuItem>
               </Menu>
               <EditSvg />
             </Box>
           </Box>
           <Divider />
+          {appointmentDetails?.status && (
+            <Box sx={{ p: 3 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Box
+                  sx={{
+                    width: '16px',
+                    height: '16px',
+                    borderRadius: '50%',
+                    backgroundColor: '#E0DDEE',
+                    border: '1px solid #5546A0',
+                  }}
+                />
+                <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                  {appointmentDetails?.status?.charAt(0)?.toUpperCase() +
+                    appointmentDetails?.status?.slice(1)}
+                </Typography>
+              </Box>
+            </Box>
+          )}
+          <Divider />
+
           <Box
             sx={{
               display: 'flex',
@@ -165,18 +210,6 @@ export const AppointmentInfoDrawer = () => {
                     {appointmentDetails?.customer?.lastName}
                   </Body2>
                 </Box>
-                {/* <TrashSvg
-              fill='#808080'
-              onClick={
-                () => {
-                  setCustomer(null);
-                  setWaitlistFilter({
-                    ...waitlistFilter,
-                    customer: '',
-                  });
-                }
-              }
-            /> */}
               </Box>
             </Box>
             <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
@@ -210,45 +243,83 @@ export const AppointmentInfoDrawer = () => {
               <Box
                 sx={{ display: 'flex', flexDirection: 'column', p: 3, gap: 2 }}
               >
-                <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
-                  {item?.service?.name}
-                </Body2>
                 <Box
-                  sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    mb: 2,
+                  }}
                 >
-                  <Body2 sx={{ fontSize: '12px', color: '#808080' }}>
+                  <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
+                    {item?.service?.name}
+                  </Typography>
+                  <Typography sx={{ fontSize: '12px', fontWeight: '600' }}>
+                    AED {item?.price}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+                  <Typography sx={{ fontSize: '12px', color: '#808080' }}>
                     with
-                  </Body2>
-                  <Body2
+                  </Typography>
+                  <Typography
                     sx={{
                       fontSize: '14px',
                       fontWeight: '500',
                       color: '#101010',
                     }}
                   >
-                    {item.employee?.name}
-                  </Body2>
+                    {item.employee?.firstName} {item.employee?.lastName}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+                  <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+                    <Typography sx={{ fontSize: '12px', color: '#808080' }}>
+                      at
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontSize: '14px',
+                        fontWeight: '500',
+                        color: '#101010',
+                      }}
+                    >
+                      {item.startAt}
+                    </Typography>
+                  </Box>
+                  <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+                    <Typography sx={{ fontSize: '12px', color: '#808080' }}>
+                      for
+                    </Typography>
+                    <Typography>
+                      {calculateDuration(item?.startAt, item?.endAt)}
+                    </Typography>
+                  </Box>
                 </Box>
               </Box>
               <Divider />
             </>
           ))}
-          {/* <Box sx={{ display: 'flex', flexDirection: 'column', p: 3, gap: 2 }}>
-          <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
-            {waitlistDetails?.services[0]?.service?.name}
-          </Body2>
-          <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
-            <Body2 sx={{ fontSize: '12px', color: '#808080' }}>with</Body2>
-            <Body2
-              sx={{ fontSize: '14px', fontWeight: '500', color: '#101010' }}
-            >
-              {waitlistDetails?.services[0]?.employee?.name}
-            </Body2>
-          </Box>
-        </Box> */}
-          <Divider />
         </Box>
-        <Divider />
+        <Box sx={{ display: 'flex', gap: 2, flexDirection: 'column', p: 3 }}>
+          <Typography
+            sx={{ fontSize: '14px', fontWeight: '500', color: '#808080' }}
+          >
+            Booking Details
+          </Typography>
+          <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
+            <ClockSvg sx={{ width: '16px', height: '16px' }} />
+            <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
+              Booked on {appointmentDetails?.createdAt}
+            </Typography>
+          </Box>
+          <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
+            <PersonSvg sx={{ width: '16px', height: '16px' }} />
+            <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
+              Booked by -
+            </Typography>
+          </Box>
+        </Box>
       </Box>
       <Divider />
     </Box>
