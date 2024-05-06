@@ -41,7 +41,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Employee Sales Report',
-      url: ROUTES.SETTING_LOGO_AND_BRANDING.main.href,
+      url: ROUTES.REPORTS_EMPLOYEE_SALES_REPORT.main.href,
       disabled: false,
     },
     {
