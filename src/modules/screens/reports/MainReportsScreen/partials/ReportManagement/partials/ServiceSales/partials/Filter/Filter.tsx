@@ -1,8 +1,8 @@
-import { FunctionComponent, useRef, useState } from 'react';
+import { FunctionComponent, useEffect, useRef, useState } from 'react';
 import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/system';
 
-import { Body2, Button, Grid } from '@flyksoft/design';
+import { Body2, Box, Button, Grid } from '@flyksoft/design';
 import { Select } from '@flyksoft/design/components';
 
 import { DateMenu } from '../../../SalesReport/partials/Filter/DateMenu';
@@ -13,6 +13,11 @@ export const Filter: FunctionComponent<Props> = (props) => {
   const [date, setDate] = useState('');
   const [showFilter, setShowFilter] = useState(false);
   const boxRef = useRef();
+  useEffect(() => {
+    if (date === 'Custom Time Period') {
+      setShowFilter(true);
+    }
+  }, [date]);
 
   return (
     <Grid
@@ -31,40 +36,46 @@ export const Filter: FunctionComponent<Props> = (props) => {
       gap={2}
     >
       <Grid lg={4} sx={{ minWidth: '250px' }}>
-        <Body2
-          sx={{
-            color: (theme: any) => theme.palette.text.primary,
-            fontWeight: 600,
-            fontSize: 13,
-          }}
-          mb={1}
-        >
-          Date
-        </Body2>
-        <Select
-          onChange={(value) => {
-            setDate(value);
-          }}
-          defaultValue='Today(Apr 3, 2024)'
-          fullWidth
-        >
-          {[
-            { value: 'Today(Apr 3, 2024)', lable: 'Today(Apr 3, 2024)' },
-            {
-              value: 'Yesterday(Apr 2, 2024)',
-              lable: 'Yesterday(Apr 2, 2024)',
-            },
-            {
-              value: 'Custom Time Period',
-              lable: 'Custom Time Period',
-            },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
-          ))}
-        </Select>
-        {date === 'Custom Time Period' && (
-          <DateMenu handleClose={() => setShowFilter(false)} boxRef={boxRef} />
-        )}
+        <Box ref={boxRef}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+              fontSize: 13,
+            }}
+            mb={1}
+          >
+            Date
+          </Body2>
+          <Select
+            onChange={(value) => {
+              setDate(value);
+            }}
+            value={date}
+            fullWidth
+          >
+            {[
+              { value: 'Today(Apr 3, 2024)', lable: 'Today(Apr 3, 2024)' },
+              {
+                value: 'Yesterday(Apr 2, 2024)',
+                lable: 'Yesterday(Apr 2, 2024)',
+              },
+              {
+                value: 'Custom Time Period',
+                lable: 'Custom Time Period',
+              },
+            ].map((i) => (
+              <MenuItem value={i.value}>{i.lable}</MenuItem>
+            ))}
+          </Select>
+          {date === 'Custom Time Period' && showFilter && (
+            <DateMenu
+              handleClose={() => setShowFilter(false)}
+              boxRef={boxRef}
+              menueId='service sales menue'
+            />
+          )}
+        </Box>
       </Grid>
       <Grid lg={2.5}>
         <Body2

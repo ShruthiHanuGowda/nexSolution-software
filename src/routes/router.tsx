@@ -38,6 +38,7 @@ import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/pa
 import { ReorderProducts } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products/ReorderProducts';
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder';
 import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseSendReady/PurchaseSendReady';
+import { BookingRebookingReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BookingRebookingReport/BookingRebookingReport';
 import { EmployeeSalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/EmployeeSalesReport/EmployeeSalesReport';
 import { ProductSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductSales/ProductSales';
 import { SalesForcastReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesForcastReport/SalesForcastReport';
@@ -1503,6 +1504,15 @@ export const ROUTES = {
     },
   },
 
+  REPORTS_BOOKING_REBOOKING_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/booking_rebooking_report',
+      href: accessRoutes('/reports/booking_rebooking_report'),
+      title: 'Report',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1739,6 +1749,12 @@ export const router = createBrowserRouter(
                     ROUTES.REPORTS_EMPLOYEE_SALES_REPORT.main.path
                   ),
                   element: <EmployeeSalesReport />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_BOOKING_REBOOKING_REPORT.main.path
+                  ),
+                  element: <BookingRebookingReport />,
                 },
               ],
             },

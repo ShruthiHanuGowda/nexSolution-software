@@ -46,7 +46,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Booking & Rebooking Report',
-      url: ROUTES.SETTING_LOGO_AND_BRANDING.main.href,
+      url: ROUTES.REPORTS_BOOKING_REBOOKING_REPORT.main.href,
       disabled: false,
     },
     {
