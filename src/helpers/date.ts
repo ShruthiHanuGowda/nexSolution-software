@@ -12,4 +12,23 @@ export function getCurrentDate() {
   return date.toISOString();
 }
 
-console.log(getCurrentDate()); // Outputs current date and time in the format: 2024-04-09T12:03:26.109Z
+export function getSimpleDate(date: string) {
+  return date.split('T')[0];
+}
+
+export function getTimeFromISOString(isoString: string) {
+  const date = new Date(isoString);
+  return date.toLocaleTimeString();
+}
+
+export function get24HourTimeFromISOString(isoString) {
+  // Create a new Date object from the ISO string
+  const date = new Date(isoString);
+
+  // Get the hours and minutes
+  const hours = date.getHours();
+  const minutes = date.getMinutes();
+
+  // Return the time in 24-hour format
+  return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+}

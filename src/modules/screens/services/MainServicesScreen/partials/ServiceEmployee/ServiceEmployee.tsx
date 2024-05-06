@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Input, useTheme } from '@mui/material';
 import {
-  useGetServicesEmployeeQuery,
+  useGetServiceEmployees,
   useUpdateEmployeesService,
 } from 'apis/Service/serviceApis';
 
@@ -15,18 +15,10 @@ import {
 } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 
-interface settingOpt {
-  id: number;
-  duration: string;
-  price: string;
-  lable: string;
-  additionalOptionActive: boolean;
-}
-
 export const ServiceEmployee = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { data: servicesEmployee } = useGetServicesEmployeeQuery(id!);
+  const { data: servicesEmployee } = useGetServiceEmployees(id!);
   const theme = useTheme();
   const updateEmployeeServiceMutation = useUpdateEmployeesService();
 

@@ -21,11 +21,13 @@ const AppointmentServices = () => {
   const [showAutocomplete, setShowAutocomplete] = useState(false);
 
   const { data: searchService } = useGetSearchServiceQuery(serviceQuery);
-
   const serviceList =
     searchService?.results
       ?.flatMap((item) => item.services)
-      .map((service) => ({ label: service.name, service: service.id })) || [];
+      .map((service) => ({
+        label: service.name,
+        service: service.id,
+      })) || [];
 
   const addService = (service) => {
     setServices([...services, service]);

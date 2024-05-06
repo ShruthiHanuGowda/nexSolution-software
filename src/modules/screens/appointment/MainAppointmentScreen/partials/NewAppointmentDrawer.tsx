@@ -1,14 +1,20 @@
 import { useState } from 'react';
 import { TextField } from '@mui/material';
 import { useCreateAppointment } from 'apis/Appointment/AppointmentApi';
-import { useAtom } from 'jotai';
+import { getSimpleDate } from 'helpers/date';
+import { useAtom, useAtomValue } from 'jotai';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
-import { appointmentAtom } from '../MainAppointmentScreen';
+import {
+  appintmentTimeAtom,
+  appointmentAtom,
+  newAppintmentTimeAtom,
+} from '../MainAppointmentScreen';
 
 import SearchShowCustomerAppointment from './NewAppointmentDrawer/SearchShowCustomerAppointment';
+import { appointmentInfoDrawerAtom } from './AppointmentInfoDrawer';
 import AppointmentServices from './AppointmentServices';
 
 type TimeBlockDrawerProps = {
@@ -21,41 +27,32 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
 
   const [customer, setCustomer] = useState();
   const [note, setNote] = useState('');
-  console.log('appointmentInfo', appointmentInfo);
+  const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
+  const [appointmentInfoDrawer, setAppointmentInfoDrawer] = useAtom(
+    appointmentInfoDrawerAtom
+  );
+  const [appointmentModal, setAppointmentModal] = useAtom(
+    newAppintmentTimeAtom
+  );
   const handleBook = () => {
-    createAppointment.mutate({
-      ...appointmentInfo,
-      customer: appointmentInfo.customer.id,
-      date: props?.timeInfo?.startStr,
-
-      // customer: customer,
-      // note: note,
-      // date: props?.timeInfo?.startStr,
-      // services: [
-      //   {
-      //     service: service,
-      //     employee: '65cca4ffeb2348638dd596d0',
-      //     // resource: 'string',
-      //     duration: 30,
-      //     price: 0,
-      //     startAt: '12:00:00',
-      //   },
-      // ],
-
-      // services: [
-      //   {
-      //     label: 'Fire Hair cut2',
-      //     service: '65e9790cfb461df82e273793',
-      //     employee: '65cc9f3beb2348638dd594d6',
-      //     price: 130,
-      //     duration: 45,
-      //     startAt: '07:00',
-      //   },
-      // ],
-      // customer: '65f28bda6d6111e8fe7d3d63',
-      // note: 'fffff',
-      // date: '2024-05-03T00:30:00+03:30',
-    });
+    console.log('appointmentInfopppppppppp');
+    createAppointment.mutate(
+      {
+        ...appointmentInfo,
+        customer: appointmentInfo.customer.id,
+        date: getSimpleDate(selectedAppintmentTime?.time?.startStr),
+      },
+      {
+        onSuccess: (data) => {
+          // Open the drawer
+          setAppointmentModal(false);
+          setAppointmentInfoDrawer(data.id);
+          console.log(data);
+          // Store the appointment ID
+          // setSelectedAppointmentId(data.id); // replace with your actual state update function
+        },
+      }
+    );
   };
   return (
     <Box

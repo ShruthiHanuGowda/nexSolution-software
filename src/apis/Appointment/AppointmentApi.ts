@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
 
@@ -22,7 +21,6 @@ const createAppointment = async (appointment: any, token: string) => {
 export const useCreateAppointment = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
   return useMutation(
     (appointment: any) => {
       if (!loginResponse?.accessToken) {
@@ -32,9 +30,7 @@ export const useCreateAppointment = () => {
     },
     {
       onSuccess: () => {
-        queryClient.refetchQueries('brands');
-        // queryClient.refetchQueries('categories');
-        // navigate('../add-product');
+        queryClient.refetchQueries('appointments');
       },
       onError: (error) => {
         console.error('errrr2', error);
