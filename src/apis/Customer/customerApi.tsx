@@ -803,7 +803,6 @@ export const useGetCustomerPackages = (customerId: string) => {
 
 const fetchTimeLines = async (
   customerId: string,
-  branchId: string,
   timeLineFilter: string,
   page: string,
   token: string
@@ -813,7 +812,6 @@ const fetchTimeLines = async (
     {
       headers: {
         token: token,
-        branchId: branchId,
         id: customerId,
       },
     }
@@ -823,11 +821,7 @@ const fetchTimeLines = async (
   }
   return response.json();
 };
-export const useGetTimeLines = (
-  customerId: string,
-  branchId: string,
-  page: string
-) => {
+export const useGetTimeLines = (customerId: string, page: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const timeLineFilter = useAtomValue(timeLineFilterAtom);
   return useQuery(
@@ -839,7 +833,6 @@ export const useGetTimeLines = (
       }
       return fetchTimeLines(
         customerId,
-        branchId,
         timeLineFilter,
         page,
         loginResponse?.accessToken
