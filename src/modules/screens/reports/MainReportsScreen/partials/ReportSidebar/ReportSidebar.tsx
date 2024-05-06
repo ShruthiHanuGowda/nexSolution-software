@@ -51,7 +51,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Days Off',
-      url: ROUTES.SETTING_LOGO_AND_BRANDING.main.href,
+      url: ROUTES.REPORTS_DAYS_OFF.main.href,
       disabled: false,
     },
     {

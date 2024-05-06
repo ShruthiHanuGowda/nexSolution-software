@@ -21,7 +21,7 @@ const ROWS = [
   },
 ];
 
-export const BookingRebookingReportTable = () => {
+export const DayOffTable = () => {
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -37,8 +37,8 @@ export const BookingRebookingReportTable = () => {
         >
           <TableRow>
             <TableCell>Employee</TableCell>
-            <TableCell>Booked</TableCell>
-            <TableCell>Rebooked</TableCell>
+            <TableCell align='center'>Day</TableCell>
+            <TableCell align='center'>Reason</TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -63,8 +63,12 @@ export const BookingRebookingReportTable = () => {
           {ROWS.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.Employee}>
               <TableCell scope='row'>{row.Employee}</TableCell>
-              <TableCell scope='row'>{row.Booked}</TableCell>
-              <TableCell scope='row'>{row.Rebooked}</TableCell>
+              <TableCell align='center' scope='row'>
+                {row.Day}
+              </TableCell>
+              <TableCell align='center' scope='row'>
+                {row.Reason}
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>

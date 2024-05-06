@@ -8,9 +8,8 @@ import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
-import { BookingRebookingReportTable } from './partials/BookingRebookingReportTable/BookingRebookingReportTable';
-
-export const BookingRebookingReport = () => {
+import { DayOffTable } from './partials/DaysOffTable/DaysOffTable';
+export const DaysOff = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
 
@@ -75,7 +74,7 @@ export const BookingRebookingReport = () => {
           <DataDisplay />
         </Grid>
         <Grid lg={12} item>
-          <BookingRebookingReportTable />
+          <DayOffTable />
         </Grid>
       </Grid>
     </>
