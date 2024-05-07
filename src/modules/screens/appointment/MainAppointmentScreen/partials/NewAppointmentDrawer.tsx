@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { TextField } from '@mui/material';
 import { useCreateAppointment } from 'apis/Appointment/AppointmentApi';
 import { getSimpleDate } from 'helpers/date';
-import { useAtom, useAtomValue } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
@@ -28,12 +28,11 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const [customer, setCustomer] = useState();
   const [note, setNote] = useState('');
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
-  const [appointmentInfoDrawer, setAppointmentInfoDrawer] = useAtom(
-    appointmentInfoDrawerAtom
-  );
-  const [appointmentModal, setAppointmentModal] = useAtom(
-    newAppintmentTimeAtom
-  );
+  const setAppointmentInfoDrawer = useSetAtom(appointmentInfoDrawerAtom);
+  const setAppointmentModal = useSetAtom(newAppintmentTimeAtom);
+  // const [selectedCalenderApi, setSelectedCalenderApi] = useAtom(
+  //   selectedCalenderApiAtom
+  // );
   const handleBook = () => {
     console.log('appointmentInfopppppppppp');
     createAppointment.mutate(
@@ -48,6 +47,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
           setAppointmentModal(false);
           setAppointmentInfoDrawer(data.id);
           console.log(data);
+          // selectedCalenderApi.rerenderEvents();
           // Store the appointment ID
           // setSelectedAppointmentId(data.id); // replace with your actual state update function
         },
