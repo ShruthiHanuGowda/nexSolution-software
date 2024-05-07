@@ -10,7 +10,7 @@ interface Props {}
 
 export const Filter: FunctionComponent<Props> = (props) => {
   const theme = useTheme();
-  const [date, setDate] = useState('');
+  const [date, setDate] = useState('Today(Apr 3, 2024)');
   const [showFilter, setShowFilter] = useState(false);
   const boxRef = useRef();
   useEffect(() => {
@@ -53,6 +53,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
             }}
             value={date}
             fullWidth
+            defaultValue={'Today(Apr 3, 2024)'}
           >
             {[
               { value: 'Today(Apr 3, 2024)', lable: 'Today(Apr 3, 2024)' },

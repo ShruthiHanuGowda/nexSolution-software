@@ -61,12 +61,12 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Gift Cards Sales',
-      url: ROUTES.SETTING_EXPENSES.main.href,
+      url: 'ROUTES.REPORTS_GIFT_CARD.main.href',
       disabled: false,
     },
     {
       title: 'Gift Cards Usage',
-      url: ROUTES.SETTING_EXPENSES.main.href,
+      url: ROUTES.REPORTS_GIFT_CARD_USAGE.main.href,
       disabled: false,
     },
     {

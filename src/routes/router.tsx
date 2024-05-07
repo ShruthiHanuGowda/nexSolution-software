@@ -41,6 +41,7 @@ import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProduct
 import { BookingRebookingReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BookingRebookingReport/BookingRebookingReport';
 import { DaysOff } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/DaysOff/DaysOff';
 import { EmployeeSalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/EmployeeSalesReport/EmployeeSalesReport';
+import { GiftCardUsage } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/GiftCardUsage/GiftCardUsage';
 import { ProductSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductSales/ProductSales';
 import { SalesForcastReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesForcastReport/SalesForcastReport';
 import { SalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesReport/SalesReport';
@@ -1522,6 +1523,15 @@ export const ROUTES = {
       title: 'Report',
     },
   },
+  
+  REPORTS_GIFT_CARD_USAGE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/gift-card',
+      href: accessRoutes('/reports/gift-card'),
+      title: 'Report',
+    },
+  },
 
   AUTH: {
     main: {
@@ -1769,6 +1779,10 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.REPORTS_DAYS_OFF.main.path),
                   element: <DaysOff />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_GIFT_CARD_USAGE.main.path),
+                  element: <GiftCardUsage />,
                 },
               ],
             },
