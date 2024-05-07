@@ -45,6 +45,7 @@ import { GiftCardSales } from '@flyksoft/modules/screens/reports/MainReportsScre
 import { GiftCardUsage } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/GiftCardUsage/GiftCardUsage';
 import { MembershipCancellation } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/MembershipCancellation/MemberhsipCancellation';
 import { MembershipSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/MembershipSales/MembershipSales';
+import { PackageSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PackageSales/PackageSales';
 import { PackageSummary } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PackageSummary/PackageSummary';
 import { ProductSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductSales/ProductSales';
 import { SalesForcastReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesForcastReport/SalesForcastReport';
@@ -1573,6 +1574,15 @@ export const ROUTES = {
     },
   },
 
+  REPORTS_PACKAGE_SALES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/package_sales',
+      href: accessRoutes('/reports/package_sales'),
+      title: 'Report',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1841,6 +1851,10 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.REPORTS_PACKAGE_SUMMARY.main.path),
                   element: <PackageSummary />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_PACKAGE_SALES.main.path),
+                  element: <PackageSales />,
                 },
               ],
             },

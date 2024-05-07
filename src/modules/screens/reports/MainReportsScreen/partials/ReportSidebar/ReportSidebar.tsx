@@ -96,7 +96,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Packages Sales',
-      url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
+      url: ROUTES.REPORTS_PACKAGE_SALES.main.href,
       disabled: false,
     },
     {

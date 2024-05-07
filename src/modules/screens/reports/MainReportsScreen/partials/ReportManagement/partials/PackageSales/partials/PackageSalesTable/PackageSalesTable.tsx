@@ -10,24 +10,16 @@ import {
 
 const ROWS = [
   {
-    Date: '4/12/2024',
+    Purchase_Date: '4/12/2024',
     Package_Name: 'Lip Flips',
+    Customer: 'Penny Gomez',
+    Visits: '1',
     Status: 'Active',
-    Used: '10',
-    Value: '200.00',
-    Sale_Price: '100.00',
-  },
-  {
-    Date: '4/12/2024',
-    Package_Name: 'Hydra Facial Package',
-    Status: 'Expired',
-    Used: '50',
-    Value: '120.00',
-    Sale_Price: '60.00',
+    Expires_On: '8/12/2024',
   },
 ];
 
-export const PackageSummaryTable = () => {
+export const PackageSalesTable = () => {
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -42,11 +34,12 @@ export const PackageSummaryTable = () => {
           }}
         >
           <TableRow>
-            <TableCell>Date</TableCell>
+            <TableCell>Purchase Date</TableCell>
             <TableCell align='center'>Package Name</TableCell>
+            <TableCell align='center'>Customer</TableCell>
+            <TableCell align='center'>Visits</TableCell>
             <TableCell align='center'>Status</TableCell>
-            <TableCell align='center'>Used#</TableCell>
-            <TableCell align='center'>Sale Price</TableCell>
+            <TableCell align='center'>Expires On</TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -69,22 +62,22 @@ export const PackageSummaryTable = () => {
           }}
         >
           {ROWS.map((row) => (
-            <TableRow sx={{ cursor: 'pointer' }} key={row.Date}>
-              <TableCell scope='row'>{row.Date}</TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={row.Purchase_Date}>
+              <TableCell scope='row'>{row.Purchase_Date}</TableCell>
               <TableCell align='center' scope='row'>
                 {row.Package_Name}
+              </TableCell>
+              <TableCell align='center' scope='row'>
+                {row.Customer}
+              </TableCell>
+              <TableCell align='center' scope='row'>
+                {row.Visits}
               </TableCell>
               <TableCell align='center' scope='row'>
                 {row.Status}
               </TableCell>
               <TableCell align='center' scope='row'>
-                {row.Used}
-              </TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Value}
-              </TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Sale_Price}
+                {row.Expires_On}
               </TableCell>
             </TableRow>
           ))}

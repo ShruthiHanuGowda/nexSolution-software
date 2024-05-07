@@ -7,9 +7,9 @@ import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
-import { PackageSummaryTable } from './partials/PackageSummaryTable/PacakgeSummaryTable';
+import { PackageSalesTable } from './partials/PackageSalesTable/PackageSalesTable';
 
-export const PackageSummary = () => {
+export const PackageSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
 
@@ -71,7 +71,7 @@ export const PackageSummary = () => {
           <Filter />
         </Grid>
         <Grid lg={12} item>
-          <PackageSummaryTable />
+          <PackageSalesTable />
         </Grid>
       </Grid>
     </>
