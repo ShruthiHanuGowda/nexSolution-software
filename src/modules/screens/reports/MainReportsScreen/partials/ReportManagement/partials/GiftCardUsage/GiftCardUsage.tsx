@@ -71,9 +71,6 @@ export const GiftCardUsage = () => {
           <Filter />
         </Grid>
         <Grid lg={12} item>
-          <DataDisplay />
-        </Grid>
-        <Grid lg={12} item>
           <GiftCardUsageTable />
         </Grid>
       </Grid>

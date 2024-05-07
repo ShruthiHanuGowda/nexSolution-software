@@ -43,6 +43,7 @@ import { DaysOff } from '@flyksoft/modules/screens/reports/MainReportsScreen/par
 import { EmployeeSalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/EmployeeSalesReport/EmployeeSalesReport';
 import { GiftCardSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/GiftCardSales/GiftCardSales';
 import { GiftCardUsage } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/GiftCardUsage/GiftCardUsage';
+import { MembershipSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/MembershipSales/MembershipSales';
 import { ProductSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductSales/ProductSales';
 import { SalesForcastReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesForcastReport/SalesForcastReport';
 import { SalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesReport/SalesReport';
@@ -1524,7 +1525,7 @@ export const ROUTES = {
       title: 'Report',
     },
   },
-  
+
   REPORTS_GIFT_CARD_USAGE: {
     main: {
       icon: <SettingHomeSvg />,
@@ -1533,12 +1534,21 @@ export const ROUTES = {
       title: 'Report',
     },
   },
-  
+
   REPORTS_GIFT_CARD_SALES: {
     main: {
       icon: <SettingHomeSvg />,
       path: '/reports/gift-card-sales',
       href: accessRoutes('/reports/gift-card-sales'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_MEMBERSHIP_SALES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/membership-sales',
+      href: accessRoutes('/reports/membership-sales'),
       title: 'Report',
     },
   },
@@ -1797,6 +1807,10 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.REPORTS_GIFT_CARD_SALES.main.path),
                   element: <GiftCardSales />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_MEMBERSHIP_SALES.main.path),
+                  element: <MembershipSales />,
                 },
               ],
             },

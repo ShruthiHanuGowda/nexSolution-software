@@ -76,7 +76,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Memberships Sales',
-      url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
+      url: ROUTES.REPORTS_MEMBERSHIP_SALES.main.href,
       disabled: false,
     },
     {
