@@ -46,6 +46,7 @@ export const PackageSummaryTable = () => {
             <TableCell align='center'>Package Name</TableCell>
             <TableCell align='center'>Status</TableCell>
             <TableCell align='center'>Used#</TableCell>
+            <TableCell align='center'>Value</TableCell>
             <TableCell align='center'>Sale Price</TableCell>
           </TableRow>
         </TableHead>
