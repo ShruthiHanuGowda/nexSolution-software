@@ -72,9 +72,6 @@ export const MembershipSales = () => {
           <Filter />
         </Grid>
         <Grid lg={12} item>
-          <DataDisplay />
-        </Grid>
-        <Grid lg={12} item>
           <MembershipSalesTable />
         </Grid>
       </Grid>

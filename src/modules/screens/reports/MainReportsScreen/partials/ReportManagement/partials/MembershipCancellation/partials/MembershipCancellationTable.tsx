@@ -1,0 +1,86 @@
+import {
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+} from '@flyksoft/design';
+
+const ROWS = [
+  {
+    Started: 'Apr 12, 2024',
+    Customer: 'Martin Peter',
+    Phone_Number: '09715481201',
+    Email: 'martin123@gmail.com',
+    Membership_Name: 'Monthly Nails',
+    Canceled_On: 'Dec 12, 2024',
+  },
+];
+
+export const MembershipCancellationTable = () => {
+  return (
+    <TableContainer component={Paper}>
+      <Table aria-label='simple table'>
+        <TableHead
+          sx={{
+            '& th': {
+              backgroundColor: (theme) => theme.palette.grey[100],
+              fontSize: '14px',
+              fontWeight: 600,
+              color: (theme) => theme.palette.text.primary,
+            },
+          }}
+        >
+          <TableRow>
+            <TableCell>Started</TableCell>
+            <TableCell align='center'>Customer</TableCell>
+            <TableCell align='center'>Phone Number</TableCell>
+            <TableCell align='left'>Email</TableCell>
+            <TableCell align='center'>Membership Name</TableCell>
+            <TableCell align='center'>Canceled On</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody
+          sx={{
+            backgroundColor: (theme) => theme.palette.common.white,
+            '& tr': {
+              '& td': {
+                fontSize: '13px',
+              },
+            },
+            '& th': {
+              fontSize: '16px',
+              fontWeight: '500',
+              color: (theme) => theme.palette.common.black,
+            },
+            borderRadius: '0',
+            '& tr:nth-of-type(odd)': {
+              backgroundColor: (theme) => theme.palette.common.white,
+            },
+          }}
+        >
+          {ROWS.map((row) => (
+            <TableRow sx={{ cursor: 'pointer' }} key={row.Started}>
+              <TableCell scope='row'>{row.Started}</TableCell>
+              <TableCell scope='row'>{row.Customer}</TableCell>
+              <TableCell align='center' scope='row'>
+                {row.Phone_Number}
+              </TableCell>
+              <TableCell align='center' scope='row'>
+                {row.Email}
+              </TableCell>
+              <TableCell align='center' scope='row'>
+                {row.Membership_Name}
+              </TableCell>
+              <TableCell align='center' scope='row'>
+                {row.Canceled_On}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
+  );
+};

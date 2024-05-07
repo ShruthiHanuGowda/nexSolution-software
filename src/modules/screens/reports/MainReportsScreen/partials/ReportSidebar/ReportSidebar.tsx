@@ -81,7 +81,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Memberships Cancelation',
-      url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
+      url: ROUTES.REPORTS_MEMBERSHIP_CANCELLATION.main.href,
       disabled: false,
     },
     {
