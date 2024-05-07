@@ -10,8 +10,8 @@ import { atom, useAtom, useSetAtom } from 'jotai';
 
 import { Body2, Box, Divider, H5 } from '@flyksoft/design/components';
 import {
-  ArrowLeft,
   ClockSvg,
+  CloseSvg,
   EditSvg,
   MessageSvg,
   MoreDotsSvg,
@@ -20,12 +20,14 @@ import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
+import { appointmentEditDrawerAtom } from './AppointmentEditDrawer';
+
 export const appointmentInfoDrawerAtom = atom('');
 export const AppointmentInfoDrawer = () => {
   const [appointmentInfoDrawer, setAppointmentInfoDrawer] = useAtom(
     appointmentInfoDrawerAtom
   );
-
+  const setAppointmentEditDrawer = useSetAtom(appointmentEditDrawerAtom);
   const { data: appointmentDetails } = useGetAppointmentDetails(
     appointmentInfoDrawer
   );
@@ -101,7 +103,7 @@ export const AppointmentInfoDrawer = () => {
             }}
           >
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
-              <ArrowLeft
+              <CloseSvg
                 sx={{ mr: 2, width: '24px', cursor: 'pointer' }}
                 onClick={() => {
                   //   setWaitListModal(true);
@@ -139,11 +141,16 @@ export const AppointmentInfoDrawer = () => {
                 <MenuItem onClick={() => handleStatus('completed')}>
                   Completed
                 </MenuItem>
-                <MenuItem onClick={() => handleStatus('inprogress')}>
+                <MenuItem onClick={() => handleStatus('inService')}>
                   Inprocess
                 </MenuItem>
               </Menu>
-              <EditSvg />
+              <EditSvg
+                onClick={() => {
+                  setAppointmentEditDrawer(appointmentDetails?.id);
+                  setAppointmentInfoDrawer('');
+                }}
+              />
             </Box>
           </Box>
           <Divider />

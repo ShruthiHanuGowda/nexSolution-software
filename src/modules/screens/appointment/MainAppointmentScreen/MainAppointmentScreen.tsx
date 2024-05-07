@@ -12,6 +12,10 @@ import { atom, useAtom, useAtomValue } from 'jotai';
 import { Body2, Box } from '@flyksoft/design';
 
 import {
+  AppointmentEditDrawer,
+  appointmentEditDrawerAtom,
+} from './partials/AppointmentEditDrawer';
+import {
   AppointmentInfoDrawer,
   appointmentInfoDrawerAtom,
 } from './partials/AppointmentInfoDrawer';
@@ -52,16 +56,7 @@ export interface Appointment {
   customer: Customer;
   service: Service;
 }
-const initialAppointment = {
-  customer: {
-    label: '',
-    id: '',
-  },
-  service: {
-    label: '',
-    id: '',
-  },
-};
+const initialAppointment = {};
 
 export const appointmentAtom = atom<Appointment>(initialAppointment);
 export const waitlistDrawerModalAtom = atom(false);
@@ -86,7 +81,9 @@ const MainAppointmentScreen = () => {
   );
   const [selectedWaitlist, setSelectedWaitlist] = useAtom(selectedWaitlistAtom);
   const [appointmentFilter, setAppointmentFilter] = useAtom(appointmentsFilter);
-
+  const [appointmentEditDrawer, setAppointmentEditDrawer] = useAtom(
+    appointmentEditDrawerAtom
+  );
   const [appointmentModal, setAppointmentModal] = useAtom(
     newAppintmentTimeAtom
   );
@@ -176,11 +173,13 @@ const MainAppointmentScreen = () => {
       time: selectInfo,
       employee: employeeId,
     });
+    setAppointmentEditDrawer('');
     setAppointmentModal(true);
   };
 
   const handleEventClick = (clickInfo) => {
     setAppointmentModal(false);
+    setAppointmentEditDrawer('');
     setAppointmentInfoDrawer(clickInfo.event.id);
   };
 
@@ -450,6 +449,7 @@ const MainAppointmentScreen = () => {
       {showEntry && <NewWaitListEntryDrawer />}
       {checkoutDrawer && <CheckoutDrawer />}
       {appointmentInfoDrawer && <AppointmentInfoDrawer />}
+      {appointmentEditDrawer && <AppointmentEditDrawer />}
     </>
   );
 };

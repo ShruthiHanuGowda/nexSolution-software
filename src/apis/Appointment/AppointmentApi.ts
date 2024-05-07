@@ -218,3 +218,38 @@ export const useAppointmentStatusUpdate = (appointmentId: string) => {
     }
   );
 };
+
+const updateAppointment = async (appointment: any, token: string) => {
+  const response = await fetch(`${BASE_URL}/appointment`, {
+    method: 'PUT',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(appointment),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useUpdateAppointment = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (appointment: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateAppointment(appointment, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('appointmentDetails');
+        queryClient.refetchQueries('appointments');
+      },
+    }
+  );
+};

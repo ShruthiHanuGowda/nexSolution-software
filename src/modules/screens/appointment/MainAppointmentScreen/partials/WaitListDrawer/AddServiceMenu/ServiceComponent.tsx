@@ -37,7 +37,6 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
       duration: item?.duration,
       price: item?.price,
     })) || [];
-  console.log('hhhhhhhiiii', selectedDuration);
 
   useEffect(() => {
     if (
@@ -48,7 +47,6 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
       const selected = employeesList.find(
         (employee) => employee.id === selectedAppintmentTime?.employee
       );
-      console.log('selected', selected);
       setSelectedEmployee(selected?.label);
       setSelectedDuration(selected?.duration);
 
@@ -62,17 +60,6 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
       selectedService.employee = selected.id;
     }
   }, [selectedAppintmentTime, employeesList, selectedEmployee]);
-
-  console.log(
-    'start day',
-    selectedAppintmentTime,
-    startTime,
-    selectedAppintmentTime?.employee,
-    employeesList,
-    employeesList.find(
-      (employee) => employee.id === selectedAppintmentTime?.employee
-    )?.label
-  );
 
   const deleteService = (index) => {
     // Delete the service from the services state
