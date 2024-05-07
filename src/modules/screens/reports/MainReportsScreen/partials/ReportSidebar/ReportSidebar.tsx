@@ -91,7 +91,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Packages Summery',
-      url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
+      url: ROUTES.REPORTS_PACKAGE_SUMMARY.main.href,
       disabled: false,
     },
     {
