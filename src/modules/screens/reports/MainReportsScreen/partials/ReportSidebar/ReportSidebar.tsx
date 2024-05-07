@@ -61,7 +61,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Gift Cards Sales',
-      url: 'ROUTES.REPORTS_GIFT_CARD.main.href',
+      url: ROUTES.REPORTS_GIFT_CARD_SALES.main.href,
       disabled: false,
     },
     {
