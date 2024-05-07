@@ -101,7 +101,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Manual Packages Sales',
-      url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
+      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
       disabled: false,
     },
   ];

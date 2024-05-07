@@ -43,6 +43,7 @@ import { DaysOff } from '@flyksoft/modules/screens/reports/MainReportsScreen/par
 import { EmployeeSalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/EmployeeSalesReport/EmployeeSalesReport';
 import { GiftCardSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/GiftCardSales/GiftCardSales';
 import { GiftCardUsage } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/GiftCardUsage/GiftCardUsage';
+import { ManualPackageSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ManualPackageSales/ManualPackageSales';
 import { MembershipCancellation } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/MembershipCancellation/MemberhsipCancellation';
 import { MembershipSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/MembershipSales/MembershipSales';
 import { PackageSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PackageSales/PackageSales';
@@ -1583,6 +1584,15 @@ export const ROUTES = {
     },
   },
 
+  REPORTS_MANUAL_PACKAGE_SALES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/manual_package_sales',
+      href: accessRoutes('/reports/manual_package_sales'),
+      title: 'Report',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1855,6 +1865,12 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.REPORTS_PACKAGE_SALES.main.path),
                   element: <PackageSales />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.path
+                  ),
+                  element: <ManualPackageSales />,
                 },
               ],
             },
