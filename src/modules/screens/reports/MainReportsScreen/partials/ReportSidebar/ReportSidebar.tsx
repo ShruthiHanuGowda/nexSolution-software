@@ -106,7 +106,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Payment Summery',
-      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      url: ROUTES.REPORTS_PAYMENT_SUMMARY.main.href,
       disabled: false,
     },
     {
