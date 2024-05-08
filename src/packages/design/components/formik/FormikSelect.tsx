@@ -21,7 +21,6 @@ const FormikSelect: FunctionComponent<Props> = ({
   ...selectProps
 }) => {
   const formik = useFormikContext<FormikValues>();
-  console.log('11111111122222', formik.values);
   const isSomethingSelected = useMemo(() => {
     if (!formik.values?.[name] && formik.values[name] !== 0) {
       return false;

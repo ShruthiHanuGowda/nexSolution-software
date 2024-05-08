@@ -21,7 +21,6 @@ import SelectedServices from './SelectedServices';
 export const TableMembership = () => {
   // const [AddGroupActivated, setAddGroupActivated] = useState(false);
   const formik = useFormikContext<TMembership>();
-  console.log(111111111, formik.values);
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
