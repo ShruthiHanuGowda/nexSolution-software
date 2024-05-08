@@ -51,6 +51,7 @@ import { PackageSummary } from '@flyksoft/modules/screens/reports/MainReportsScr
 import { PaymentDetails } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PaymentDetails/PaymentDetails';
 import { PaymentSummary } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PaymentSummary/PaymentSummary';
 import { ProductSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductSales/ProductSales';
+import { Refund } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/Refund/Refund';
 import { SalesForcastReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesForcastReport/SalesForcastReport';
 import { SalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesReport/SalesReport';
 import { ServiceSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ServiceSales/ServiceSales';
@@ -1613,6 +1614,15 @@ export const ROUTES = {
     },
   },
 
+  REPORTS_REFUND: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/refund',
+      href: accessRoutes('/reports/refund'),
+      title: 'Report',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1899,6 +1909,10 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.REPORTS_PAYMENT_DETAILS.main.path),
                   element: <PaymentDetails />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_REFUND.main.path),
+                  element: <Refund />,
                 },
               ],
             },

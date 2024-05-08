@@ -116,7 +116,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Refund',
-      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      url: ROUTES.REPORTS_REFUND.main.href,
       disabled: false,
     },
     {
