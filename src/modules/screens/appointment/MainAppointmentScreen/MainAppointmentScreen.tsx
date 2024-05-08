@@ -368,7 +368,6 @@ const MainAppointmentScreen = () => {
                   service: service.service,
                 },
               }));
-              console.log('events', events);
               return (
                 <div
                   style={{ width: '100vw' }}
