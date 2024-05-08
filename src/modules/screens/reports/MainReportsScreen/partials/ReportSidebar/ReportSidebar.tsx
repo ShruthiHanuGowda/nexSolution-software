@@ -126,7 +126,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Product Inventory',
-      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      url: ROUTES.REPORTS_PRODUCT_INVENTORY.main.href,
       disabled: false,
     },
     {

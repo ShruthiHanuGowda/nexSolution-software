@@ -50,6 +50,7 @@ import { PackageSales } from '@flyksoft/modules/screens/reports/MainReportsScree
 import { PackageSummary } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PackageSummary/PackageSummary';
 import { PaymentDetails } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PaymentDetails/PaymentDetails';
 import { PaymentSummary } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PaymentSummary/PaymentSummary';
+import { ProductInventory } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductInventory/ProductInventroy';
 import { ProductSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductSales/ProductSales';
 import { Refund } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/Refund/Refund';
 import { SalesForcastReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesForcastReport/SalesForcastReport';
@@ -1623,6 +1624,15 @@ export const ROUTES = {
     },
   },
 
+  REPORTS_PRODUCT_INVENTORY: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/inventory',
+      href: accessRoutes('/reports/inventory'),
+      title: 'Report',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1913,6 +1923,10 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.REPORTS_REFUND.main.path),
                   element: <Refund />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_PRODUCT_INVENTORY.main.path),
+                  element: <ProductInventory />,
                 },
               ],
             },

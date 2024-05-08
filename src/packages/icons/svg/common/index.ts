@@ -31,6 +31,7 @@ export * from './FilterSvg';
 export * from './FlashDiskSvg';
 export * from './GiftSvg';
 export * from './Globe';
+export * from './HideSvg';
 export * from './IdentificationSvg';
 export * from './ImportSvg';
 export * from './LeftTailedArrow';
