@@ -1,11 +1,17 @@
-import { Link } from 'react-router-dom';
+import { useMemo } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useAddMembership } from 'apis/settings/membershipApis';
+import {
+  useAddMembership,
+  useGetMembershipSettingsDetails,
+} from 'apis/settings/membershipApis';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { Formik } from 'formik';
 import { useAtomValue } from 'jotai';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
+import { TBranch } from 'types/business';
 import { MEMBERSHIP_DEFAULT, TMembership } from 'types/membership';
+import { TVat } from 'types/vat';
 
 import { Box, MenuItem } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -23,16 +29,39 @@ import SettingSideBar from './partials/SettingSideBar/SettingSideBar';
 import { TableMembership } from './partials/TableMembership/TableMembership';
 
 export const AddMemberShip = () => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const id = searchParams.get('id');
+  const { membership } = useGetMembershipSettingsDetails(id!);
   const selectedBranchID = useAtomValue(selectedBranchIdAtom);
   const matches = useMediaQuery('(min-width:900px)');
   const { data: vats } = useGetVatsQuery();
   const { addMembership } = useAddMembership();
+  const initialEditValue = useMemo(() => {
+    if (!membership) {
+      return membership;
+    }
+    let { ...editMembership } = membership;
+    if (typeof membership?.vat === 'object') {
+      editMembership = { ...editMembership, vat: (membership.vat as TVat).id };
+    }
+    if (typeof membership?.branch === 'object') {
+      editMembership = {
+        ...editMembership,
+        branch: (membership.branch as TBranch).id,
+      };
+    }
+    return editMembership;
+  }, [membership]);
 
   return (
     <Formik<TMembership>
-      initialValues={{ ...MEMBERSHIP_DEFAULT, branch: selectedBranchID! }}
+      initialValues={
+        initialEditValue || { ...MEMBERSHIP_DEFAULT, branch: selectedBranchID! }
+      }
+      enableReinitialize
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      onSubmit={async ({ id, ...values }, actions) => {
+      onSubmit={async ({ ...values }, actions) => {
         await addMembership({
           ...values,
           items: values.items.map((x) => ({
@@ -41,6 +70,7 @@ export const AddMemberShip = () => {
           })),
         });
         actions.resetForm();
+        navigate(ROUTES.SETTING_MEMBERSHIP_HOME.main.href);
       }}
     >
       {(props) => (
@@ -204,8 +234,11 @@ export const AddMemberShip = () => {
               </Grid>
               <Grid item mb={2}>
                 <FormControlLabel
-                  {...props.getFieldProps('productDiscount.isActive')}
-                  control={<Switch />}
+                  control={
+                    <Switch
+                      {...props.getFieldProps('productDiscount.isActive')}
+                    />
+                  }
                   label='Product purchase get a discount'
                 />
                 {!!props.values.productDiscount.isActive && (
@@ -229,9 +262,12 @@ export const AddMemberShip = () => {
               </Grid>
               <Grid item mb={2}>
                 <FormControlLabel
-                  {...props.getFieldProps('serviceDiscount.isActive')}
-                  control={<Switch />}
-                  label='Product purchase get a discount'
+                  control={
+                    <Switch
+                      {...props.getFieldProps('serviceDiscount.isActive')}
+                    />
+                  }
+                  label='Service purchase get a discount'
                 />
                 {!!props.values.serviceDiscount.isActive && (
                   <Box mt={1} mr={70}>
@@ -295,7 +331,7 @@ export const AddMemberShip = () => {
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
                 >
-                  Create
+                  {id ? 'Edit' : 'Create'}
                 </Button>
               </Box>
             </Grid>

@@ -21,6 +21,7 @@ export type TMembership = {
 
 export type TAddMembership = Omit<TMembership, 'items' | 'id'> & {
   items: TAddMembershipItem[];
+  id?: string;
 };
 
 export type TMembershipItem = {
