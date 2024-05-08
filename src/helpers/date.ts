@@ -34,9 +34,12 @@ export function get24HourTimeFromISOString(isoString) {
 }
 
 export function calculateDuration(startAt, endAt) {
+  if (!startAt || !endAt) {
+    return 0;
+  }
   // Convert both times to minutes
-  const [startHours, startMinutes] = startAt.split(':').map(Number);
-  const [endHours, endMinutes] = endAt.split(':').map(Number);
+  const [startHours, startMinutes] = startAt?.split(':')?.map(Number);
+  const [endHours, endMinutes] = endAt?.split(':')?.map(Number);
 
   const startTotalMinutes = startHours * 60 + startMinutes;
   const endTotalMinutes = endHours * 60 + endMinutes;
