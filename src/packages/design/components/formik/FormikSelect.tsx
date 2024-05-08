@@ -6,7 +6,7 @@ import {
   SelectChangeEvent,
   SelectProps,
 } from '@mui/material';
-import { useFormikContext } from 'formik';
+import { FormikValues, useFormikContext } from 'formik';
 
 type Props = SelectProps & {
   name: string;
@@ -20,13 +20,15 @@ const FormikSelect: FunctionComponent<Props> = ({
   children,
   ...selectProps
 }) => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const formik = useFormikContext<any>();
+  const formik = useFormikContext<FormikValues>();
   const isSomethingSelected = useMemo(() => {
-    if (!formik.values?.[name]) {
+    if (!formik.values?.[name] && formik.values[name] !== 0) {
       return false;
     }
-    if (typeof formik.values[name] === 'string' && formik.values[name]) {
+    if (
+      typeof formik.values[name] !== 'object' &&
+      (formik.values[name] || formik.values[name] === 0)
+    ) {
       return true;
     } else if (
       Array.isArray(formik.values[name]) &&
@@ -40,7 +42,7 @@ const FormikSelect: FunctionComponent<Props> = ({
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleChange = (e: SelectChangeEvent<any>) => {
-    if (typeof e.target.value === 'string') {
+    if (typeof e.target.value !== 'object') {
       formik.setFieldValue(name, e.target.value);
     } else if (
       e.target.value.find((x: string) => x === 'placeholder') &&

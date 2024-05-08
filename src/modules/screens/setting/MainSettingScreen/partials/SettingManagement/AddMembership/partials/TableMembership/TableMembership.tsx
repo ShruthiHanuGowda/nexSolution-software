@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Box, Stack } from '@mui/material';
+import { useFormikContext } from 'formik';
+import { TMembership, TMembershipItem } from 'types/membership';
+
 import {
   Body2,
-  ButtonBase,
   Paper,
   Table,
   TableBody,
@@ -10,123 +11,17 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Box,
 } from '@flyksoft/design';
-import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { AutoComplete } from '@flyksoft/design/components/inputs/AutoComplete/AutoComplete';
-import { ListSubheader } from '@mui/material';
-import {
-  ListItemText,
-  ListItem,
-  List,
-} from '@flyksoft/design/components/importer';
-import { MuiTextField } from '@flyksoft/design/theme/partials/components/inputs/MuiTextField/MuiTextField';
-import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
+import FormikInputText from '@flyksoft/design/components/formik/FormikInputText';
+import { AddSquare } from '@flyksoft/icons/svg';
 
-const options = [
-  {
-    category: 'Nails',
-    subcategories: ['Manicure', 'Pedicure'],
-  },
-  {
-    category: 'Skin Care',
-    subcategories: ['Facial Treatment', 'Acne Treatment'],
-  },
-  {
-    category: 'Hair Treatment',
-    subcategories: ['Haircut', 'Coloring', 'Styling'],
-  },
-];
+import AddNewItem from './AddNewItem';
+import SelectedServices from './SelectedServices';
 
-type ServiceType = {
-  id: number;
-  serviceOptions: string[];
-  addActivated: boolean;
-};
 export const TableMembership = () => {
-  const [AddGroupActivated, setAddGroupActivated] = useState(false);
-  const [services, setServices] = useState<ServiceType[]>([]);
-
-  const handleOptionSelect = (id) => {
-    setServices((prevState) => {
-      return prevState.map((service) => {
-        if (service.id === id) {
-          return {
-            ...service,
-            serviceOptions: [...service.serviceOptions, 'Pedicure'],
-          };
-        } else {
-          return service;
-        }
-      });
-    });
-  };
-
-  const DeleteServiceOption = (id) => {
-    setServices((prevState) => {
-      return prevState.map((serv) => {
-        if (serv.id === id) {
-          let updatedArr: string[] = [];
-          if (serv.serviceOptions.length > 1) {
-            updatedArr = serv?.serviceOptions?.slice(0, -1);
-          } else {
-            updatedArr = [];
-          }
-          return {
-            ...serv,
-            serviceOptions: updatedArr,
-          };
-        } else {
-          return serv;
-        }
-      });
-    });
-  };
-
-  const ShowServiceOption = (service) => {
-    if (service?.serviceOptions?.length > 1) {
-      return (
-        <>
-          <Box sx={{ display: 'flex', flexDirection: 'row' }}>
-            <Box mb={2}>
-              Pedicure
-              <TrashSvg
-                style={{ width: 14, height: 14 }}
-                onClick={() => DeleteServiceOption(service.id)}
-              />
-            </Box>
-          </Box>
-          {service?.serviceOptions?.slice(1)?.map(() => {
-            return (
-              <Box ml={2} sx={{ display: 'flex', flexDirection: 'row' }}>
-                <Body2 sx={{ color: '#808080' }} mr={1}>
-                  Or
-                </Body2>
-                <Box mb={2}>
-                  Pedicure
-                  <TrashSvg
-                    style={{ width: 14, height: 14 }}
-                    onClick={() => DeleteServiceOption(service.id)}
-                  />
-                </Box>
-              </Box>
-            );
-          })}
-        </>
-      );
-    } else if (service?.serviceOptions?.length === 1) {
-      return (
-        <Box mb={2}>
-          Pedicure
-          <TrashSvg
-            style={{ width: 14, height: 14 }}
-            onClick={() => DeleteServiceOption(service.id)}
-          />
-        </Box>
-      );
-    }
-  };
+  // const [AddGroupActivated, setAddGroupActivated] = useState(false);
+  const formik = useFormikContext<TMembership>();
+  console.log(111111111, formik.values);
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -167,144 +62,106 @@ export const TableMembership = () => {
             },
           }}
         >
-          {services?.map((service) => {
-            return (
-              <TableRow sx={{ cursor: 'pointer' }} key={'idmy2'}>
-                <TableCell scope='row'>
-                  {ShowServiceOption(service)}
-                  {!service?.addActivated ? (
+          {formik.values.items
+            .sort((a, b) => a.id.localeCompare(b.id))
+            ?.map((item) => {
+              const itemIndex = formik.values.items.findIndex(
+                (x) => x.id === item.id
+              );
+              return (
+                <TableRow
+                  key={item.id}
+                  sx={{
+                    '&>td': {
+                      padding: '8px',
+                    },
+                  }}
+                >
+                  <TableCell scope='row'>
+                    <Stack direction='column' gap='6px'>
+                      <SelectedServices item={item} />
+                      <AddNewItem item={item} />
+                    </Stack>
+                  </TableCell>
+                  <TableCell></TableCell>
+                  <TableCell>
                     <Box display='flex' sx={{ mt: 1 }} flexDirection='column'>
-                      <Body2
-                        sx={{
-                          color: (theme: any) => theme.palette.primary.main,
-                          cursor: 'pointer',
-                        }}
-                        onClick={() =>
-                          setServices((prevState) => {
-                            return prevState.map((ser) => {
-                              if (ser.id === service.id) {
-                                return {
-                                  ...ser,
-                                  addActivated: !ser.addActivated,
-                                };
-                              } else {
-                                return ser;
-                              }
-                            });
-                          })
-                        }
-                      >
-                        Add service to group
+                      <Body2 fontSize={14} fontWeight={500}>
+                        AED 00.00
                       </Body2>
+                      <Body2 sx={{ color: '#808080' }}>Per service</Body2>
                     </Box>
-                  ) : (
-                    <AutoComplete
-                      id='search-input'
-                      onChange={(value) => handleOptionSelect(service.id)}
-                      options={options}
-                      getOptionLabel={(option) => option.category}
-                      ListboxComponent={(props) => (
-                        <List
-                          {...props}
-                          style={{ maxHeight: 300, overflow: 'auto' }}
-                        />
-                      )}
-                      renderOption={(props, option) => (
-                        <ListItem {...props}>
-                          <ListItemText primary={option.category} />
-                        </ListItem>
-                      )}
-                      renderInput={(params) => (
-                        <MuiTextField {...params} label='Search' />
-                      )}
-                      renderGroup={(params) => [
-                        <ListSubheader key={params.key} component='div'>
-                          {params.group.category}
-                        </ListSubheader>,
-                        params.children,
-                      ]}
-                    />
-                  )}
-                </TableCell>
-                <TableCell></TableCell>
-                <TableCell>
-                  <Box display='flex' sx={{ mt: 1 }} flexDirection='column'>
-                    <Body2 fontSize={14} fontWeight={500}>
-                      AED 00.00
-                    </Body2>
-                    <Body2 sx={{ color: '#808080' }}>Per service</Body2>
-                  </Box>
-                </TableCell>
-                <TableCell>
-                  <InputText
-                    inputProps={{
-                      style: {
-                        padding: '.3rem',
-                        height: '30px',
-                      },
-                    }}
-                    sx={{ width: '50px' }}
-                    value={1}
-                  />
-                </TableCell>
-                <TableCell>
-                  <InputText
-                    inputProps={{
-                      style: {
-                        padding: '.3rem',
-                        height: '30px',
-                      },
-                    }}
-                    sx={{ width: '100px' }}
-                    value={'AED 00.00'}
-                  />
-                </TableCell>
-              </TableRow>
-            );
-          })}
-          {!AddGroupActivated && (
-            <TableRow sx={{ cursor: 'pointer' }} key={'idmy2'}>
-              <TableCell scope='row'>
-                <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
-                  <AddSquare
-                    style={{ cursor: 'pointer' }}
-                    onClick={() =>
-                      setServices((prevState) => [
-                        ...prevState,
-                        { id: services.length + 1, addActivated: false },
-                      ])
-                    }
-                  />{' '}
-                  <Body2
-                    alignItems='center'
-                    justifyContent='center'
-                    display='flex'
-                    sx={{
-                      ml: 1,
-                      color: (theme: any) => theme.palette.primary.main,
-                      cursor: 'pointer',
-                    }}
-                    onClick={() =>
-                      setServices((prevState) => [
-                        ...prevState,
-                        {
-                          id: services.length + 1,
-                          addActivated: false,
-                          serviceOptions: [],
+                  </TableCell>
+                  <TableCell>
+                    <FormikInputText
+                      name={`items[${itemIndex}].quantity`}
+                      inputProps={{
+                        style: {
+                          padding: '.3rem',
+                          height: '30px',
                         },
-                      ])
-                    }
-                  >
-                    Add Group
-                  </Body2>
-                </Box>
-              </TableCell>
-              <TableCell>&nbsp;</TableCell>
-              <TableCell>&nbsp;</TableCell>
-              <TableCell>&nbsp;</TableCell>
-              <TableCell>&nbsp;</TableCell>
-            </TableRow>
-          )}
+                      }}
+                      type='number'
+                      sx={{ width: '60px' }}
+                    />
+                  </TableCell>
+                  <TableCell>
+                    <FormikInputText
+                      inputProps={{
+                        style: {
+                          padding: '.3rem',
+                          height: '30px',
+                        },
+                      }}
+                      type='number'
+                      name={`items[${itemIndex}].price`}
+                      sx={{ width: '100px' }}
+                    />
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          {/* {!AddGroupActivated && ( */}
+          <TableRow key={'idmy2'}>
+            <TableCell scope='row'>
+              <Box
+                display='flex'
+                sx={{ mt: 1 }}
+                flexDirection='row'
+                onClick={() =>
+                  formik.setFieldValue('items', [
+                    ...formik.values.items,
+                    {
+                      id: (formik.values.items.length + 1).toString(),
+                      price: 0,
+                      products: [],
+                      services: [],
+                      quantity: 0,
+                    } as TMembershipItem,
+                  ])
+                }
+              >
+                <AddSquare style={{ cursor: 'pointer' }} />
+                <Body2
+                  alignItems='center'
+                  justifyContent='center'
+                  display='flex'
+                  sx={{
+                    ml: 1,
+                    color: (theme) => theme.palette.primary.main,
+                    cursor: 'pointer',
+                  }}
+                >
+                  Add Group
+                </Body2>
+              </Box>
+            </TableCell>
+            <TableCell>&nbsp;</TableCell>
+            <TableCell>&nbsp;</TableCell>
+            <TableCell>&nbsp;</TableCell>
+            <TableCell>&nbsp;</TableCell>
+          </TableRow>
+          {/* )}  */}
         </TableBody>
       </Table>
     </TableContainer>
