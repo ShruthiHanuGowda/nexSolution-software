@@ -100,7 +100,57 @@ export const ReportSideBar = () => {
       disabled: false,
     },
     {
-      title: 'Manual Packages Sales',
+      title: 'Payment',
+      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      disabled: true,
+    },
+    {
+      title: 'Payment Summery',
+      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Payment Details',
+      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Refund',
+      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Inventory',
+      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      disabled: true,
+    },
+    {
+      title: 'Product Inventory',
+      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Backbar Report',
+      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Business',
+      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Cashflow',
+      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Business Intelligence: Appointments',
+      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Business Intelligence: Forecast',
       url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
       disabled: false,
     },
