@@ -19,13 +19,21 @@ export type TMembership = {
   rewardPoints?: number;
 };
 
-export interface TMembershipItem {
+export type TAddMembership = Omit<TMembership, 'items' | 'id'> & {
+  items: TAddMembershipItem[];
+};
+
+export type TMembershipItem = {
   id: string;
   quantity: number;
   price: number;
   services: Omit<TService, 'services'>[];
   products: string[];
-}
+};
+
+export type TAddMembershipItem = Omit<TMembershipItem, 'services'> & {
+  services: string[];
+};
 
 interface Discount {
   isActive: boolean;
@@ -39,7 +47,7 @@ export const MEMBERSHIP_DEFAULT: TMembership = {
   period: 'monthly',
   expireMonths: 0,
   name: '',
-  description: '',
+  description: '-',
   productDiscount: {
     isActive: false,
     discount: 0,

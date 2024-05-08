@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { useAddMembership } from 'apis/settings/membershipApis';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { Formik } from 'formik';
 import { useAtomValue } from 'jotai';
@@ -15,7 +17,7 @@ import {
   Switch,
 } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { ROUTES } from '@flyksoft/routes/router';
 
 import SettingSideBar from './partials/SettingSideBar/SettingSideBar';
 import { TableMembership } from './partials/TableMembership/TableMembership';
@@ -24,11 +26,22 @@ export const AddMemberShip = () => {
   const selectedBranchID = useAtomValue(selectedBranchIdAtom);
   const matches = useMediaQuery('(min-width:900px)');
   const { data: vats } = useGetVatsQuery();
+  const { addMembership } = useAddMembership();
 
   return (
     <Formik<TMembership>
       initialValues={{ ...MEMBERSHIP_DEFAULT, branch: selectedBranchID! }}
-      onSubmit={(values) => console.log(values)}
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      onSubmit={async ({ id, ...values }, actions) => {
+        await addMembership({
+          ...values,
+          items: values.items.map((x) => ({
+            ...x,
+            services: x.services.map((service) => service.id),
+          })),
+        });
+        actions.resetForm();
+      }}
     >
       {(props) => (
         <Grid
@@ -91,7 +104,8 @@ export const AddMemberShip = () => {
                 >
                   Membership Name
                 </Body2>
-                <InputText
+                <FormikInputText
+                  name='name'
                   size='small'
                   placeholder='Enter the membership name'
                 />
@@ -143,7 +157,7 @@ export const AddMemberShip = () => {
                   Reward Points
                 </Body2>
                 <FormikInputText
-                  name='points'
+                  name='rewardPoints'
                   placeholder='e.g. 20'
                   type='number'
                   inputProps={{
@@ -162,7 +176,12 @@ export const AddMemberShip = () => {
                     textAlign: 'end',
                   }}
                 >
-                  Total Price: AED 00.00 / month
+                  Total Price: AED{' '}
+                  {props.values.items.reduce(
+                    (acc, cur) => acc + cur.price || 0,
+                    0
+                  )}{' '}
+                  {props.values.period}
                 </Body2>
               </Grid>
               <Grid item mb={2} mr={30}>
@@ -202,7 +221,7 @@ export const AddMemberShip = () => {
                       Product discount
                     </Body2>
                     <FormikInputText
-                      name='productDiscount.isActive'
+                      name='productDiscount.discount'
                       type='number'
                     />
                   </Box>
@@ -227,7 +246,7 @@ export const AddMemberShip = () => {
                       Service discount
                     </Body2>
                     <FormikInputText
-                      name='serviceDiscount.isActive'
+                      name='serviceDiscount.discount'
                       type='number'
                     />
                   </Box>
@@ -268,7 +287,9 @@ export const AddMemberShip = () => {
               <Box
                 sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
               >
-                <Button variant='outlined'>Cancel</Button>
+                <Link to={ROUTES.SETTING_MEMBERSHIP_HOME.main.href}>
+                  <Button variant='outlined'>Cancel</Button>
+                </Link>
                 <Button
                   type='submit'
                   sx={{ borderRadius: '10px !important', px: 4 }}
