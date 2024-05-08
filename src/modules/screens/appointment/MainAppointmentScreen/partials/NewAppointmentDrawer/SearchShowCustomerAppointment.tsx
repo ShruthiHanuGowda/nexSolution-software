@@ -9,13 +9,17 @@ import {
   Divider,
   InputText,
 } from '@flyksoft/design/components';
-import { MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
+import { AddSquare, MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 
 import { appointmentAtom } from '../../MainAppointmentScreen';
 
-const SearchShowCustomerAppointment = ({ customer, setCustomer }) => {
+const SearchShowCustomerAppointment = ({
+  customer,
+  setCustomer,
+  setShowAddCustomer,
+}) => {
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
 
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
@@ -101,6 +105,28 @@ const SearchShowCustomerAppointment = ({ customer, setCustomer }) => {
               }}
             />
           )}
+          noOptionsText={
+            <Box
+              display='flex'
+              // sx={{ mt: 1, pl: 3, pt: 1 }}
+              flexDirection='row'
+              onClick={() => setShowAddCustomer(true)}
+            >
+              <AddSquare style={{ cursor: 'pointer', width: '14px' }} />{' '}
+              <Body2
+                alignItems='center'
+                justifyContent='center'
+                display='flex'
+                sx={{
+                  ml: 1,
+                  color: (theme: any) => theme.palette.primary.main,
+                  cursor: 'pointer',
+                }}
+              >
+                Add Customer
+              </Body2>
+            </Box>
+          }
         />
       ) : (
         <>
