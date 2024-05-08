@@ -111,7 +111,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Payment Details',
-      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      url: ROUTES.REPORTS_PAYMENT_DETAILS.main.href,
       disabled: false,
     },
     {
