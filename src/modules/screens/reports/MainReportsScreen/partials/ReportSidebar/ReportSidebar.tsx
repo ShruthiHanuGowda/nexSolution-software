@@ -131,7 +131,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Backbar Report',
-      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      url: ROUTES.REPORTS_BACKBAR_REPORT.main.href,
       disabled: false,
     },
     {

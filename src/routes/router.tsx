@@ -38,6 +38,7 @@ import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/pa
 import { ReorderProducts } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products/ReorderProducts';
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder';
 import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseSendReady/PurchaseSendReady';
+import { BackbarReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BackbarReport/BackbarReport';
 import { BookingRebookingReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BookingRebookingReport/BookingRebookingReport';
 import { DaysOff } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/DaysOff/DaysOff';
 import { EmployeeSalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/EmployeeSalesReport/EmployeeSalesReport';
@@ -1633,6 +1634,15 @@ export const ROUTES = {
     },
   },
 
+  REPORTS_BACKBAR_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/backbar_report',
+      href: accessRoutes('/reports/backbar_report'),
+      title: 'Report',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1925,8 +1935,14 @@ export const router = createBrowserRouter(
                   element: <Refund />,
                 },
                 {
-                  path: defineRoutes(ROUTES.REPORTS_PRODUCT_INVENTORY.main.path),
+                  path: defineRoutes(
+                    ROUTES.REPORTS_PRODUCT_INVENTORY.main.path
+                  ),
                   element: <ProductInventory />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_BACKBAR_REPORT.main.path),
+                  element: <BackbarReport />,
                 },
               ],
             },
