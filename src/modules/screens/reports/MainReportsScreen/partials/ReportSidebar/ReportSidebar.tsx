@@ -151,7 +151,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Business Intelligence: Forecast',
-      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      url: ROUTES.REPORTS_BUSINESS_INTELIGENCE_FORCAST.main.href,
       disabled: false,
     },
   ];
