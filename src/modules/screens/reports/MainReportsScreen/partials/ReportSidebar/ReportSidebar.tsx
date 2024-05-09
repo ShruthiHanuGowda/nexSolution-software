@@ -137,11 +137,11 @@ export const ReportSideBar = () => {
     {
       title: 'Business',
       url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
-      disabled: false,
+      disabled: true,
     },
     {
       title: 'Cashflow',
-      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      url: ROUTES.REPORTS_CASH_FLOW.main.href,
       disabled: false,
     },
     {

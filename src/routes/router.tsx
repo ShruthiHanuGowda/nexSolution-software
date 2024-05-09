@@ -40,6 +40,7 @@ import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScre
 import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseSendReady/PurchaseSendReady';
 import { BackbarReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BackbarReport/BackbarReport';
 import { BookingRebookingReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BookingRebookingReport/BookingRebookingReport';
+import { Cashflow } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/Cashflow/Cashflow';
 import { DaysOff } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/DaysOff/DaysOff';
 import { EmployeeSalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/EmployeeSalesReport/EmployeeSalesReport';
 import { GiftCardSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/GiftCardSales/GiftCardSales';
@@ -1643,6 +1644,15 @@ export const ROUTES = {
     },
   },
 
+  REPORTS_CASH_FLOW: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/cash_flow',
+      href: accessRoutes('/reports/cash_flow'),
+      title: 'Report',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1943,6 +1953,10 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.REPORTS_BACKBAR_REPORT.main.path),
                   element: <BackbarReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_CASH_FLOW.main.path),
+                  element: <Cashflow />,
                 },
               ],
             },
