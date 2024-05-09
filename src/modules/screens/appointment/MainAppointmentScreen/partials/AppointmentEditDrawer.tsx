@@ -62,6 +62,7 @@ export const AppointmentEditDrawer = () => {
   const [appointmentEditInfo, setAppointmentEditInfo] = useAtom(
     appointmentEditInfoAtom
   );
+  console.log('appointmentEditInfo', appointmentDetails);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
   const { data: customers } = useGetFilteredCustomer();
 
@@ -133,7 +134,7 @@ export const AppointmentEditDrawer = () => {
     updateAppointment.mutate(
       {
         ...appointmentEditInfo,
-        date: '2024-05-07',
+        date: appointmentDetails.date,
         customer: appointmentEditInfo.customer.id,
       },
       {
