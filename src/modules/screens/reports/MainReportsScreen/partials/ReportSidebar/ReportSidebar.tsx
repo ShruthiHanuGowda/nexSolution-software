@@ -146,7 +146,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Business Intelligence: Appointments',
-      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+      url: ROUTES.REPORTS_BUSINESS_INTELIGENCE.main.href,
       disabled: false,
     },
     {

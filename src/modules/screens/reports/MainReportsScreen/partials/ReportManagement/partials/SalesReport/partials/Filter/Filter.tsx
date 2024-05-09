@@ -23,15 +23,16 @@ const EMPLOYEES = [
 
 export const Filter: FunctionComponent<Props> = (props) => {
   const theme = useTheme();
-  const [info, setInfo] = useState([]);
-  const [date, setDate] = useState('');
+  const [info, setInfo] = useState(['All Employees']);
+  const [date, setDate] = useState('Today(Apr 3, 2024)');
   const [showFilter, setShowFilter] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
   const boxRef = useRef();
   const handleChangeEmployee = (event: SelectChangeEvent<string>) => {
     const value = event;
+    const myVal = value.filter((val) => val !== 'All Employees');
     setInfo((prevState) =>
-      typeof value === 'string' ? value.split(',') : value
+      typeof value === 'string' ? myVal.split(',') : myVal
     );
   };
   useEffect(() => {

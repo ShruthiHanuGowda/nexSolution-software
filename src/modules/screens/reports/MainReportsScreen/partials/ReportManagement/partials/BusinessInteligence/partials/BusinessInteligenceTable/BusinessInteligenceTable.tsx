@@ -1,0 +1,167 @@
+import { useState } from 'react';
+
+import {
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+} from '@flyksoft/design';
+
+export const BusinessInteligenceTable = () => {
+  const [rows, setRows] = useState([
+    {
+      Employee: 'Saniya-V',
+      colOne: '259.25',
+      colTwo: '25.25',
+      colThree: '9.74',
+      colFour: '21',
+      colFive: '2',
+      colSix: '9.52',
+      colSeven: '1',
+      colEight: '4.76',
+      colNine: '3',
+      colTen: '14.29',
+    },
+  ]);
+
+  return (
+    <TableContainer component={Paper}>
+      <Table aria-label='simple table'>
+        <TableHead
+          sx={{
+            '& th': {
+              backgroundColor: (theme) => theme.palette.grey[100],
+              fontSize: '14px',
+              fontWeight: 600,
+              color: (theme) => theme.palette.text.primary,
+            },
+          }}
+        >
+          <TableRow
+            sx={{
+              '& tr': {
+                '& td': {
+                  border: '1px solid grey',
+                },
+              },
+              '& th': {
+                textAlign: 'center',
+                border: '1px solid grey',
+              },
+            }}
+          >
+            <TableCell colSpan={2}></TableCell>
+            <TableCell colSpan={3}>Hours</TableCell>
+            <TableCell colSpan={7}>Appointments (All Clients)</TableCell>
+          </TableRow>
+          <TableRow
+            sx={{
+              '& tr': {
+                '& td': {
+                  border: '1px solid grey',
+                },
+              },
+              '& th': {
+                textAlign: 'center',
+
+                border: '1px solid grey',
+              },
+            }}
+          >
+            <TableCell colSpan={2}></TableCell>
+            <TableCell colSpan={1}>Avail.</TableCell>
+            <TableCell colSpan={2}>Booked</TableCell>
+            <TableCell colSpan={1}>Total</TableCell>
+            <TableCell colSpan={2}>Requested</TableCell>
+            <TableCell colSpan={2}>Walk-ins</TableCell>
+            <TableCell colSpan={2}>Prebookings</TableCell>
+          </TableRow>
+          <TableRow
+            sx={{
+              '& tr': {
+                '& td': {
+                  border: '1px solid grey',
+                },
+              },
+              '& th': {
+                border: '1px solid grey',
+              },
+            }}
+          >
+            <TableCell colSpan={2}>Employee</TableCell>
+            <TableCell colSpan={1}>#</TableCell>
+            <TableCell colSpan={1}>#</TableCell>
+            <TableCell colSpan={1}>%</TableCell>
+            <TableCell colSpan={1}>#</TableCell>
+            <TableCell colSpan={1}>#</TableCell>
+            <TableCell colSpan={1}>%</TableCell>
+            <TableCell colSpan={1}>#</TableCell>
+            <TableCell colSpan={1}>%</TableCell>
+            <TableCell colSpan={1}>#</TableCell>
+            <TableCell colSpan={1}>%</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody
+          sx={{
+            backgroundColor: (theme) => theme.palette.grey[100],
+            '& tr': {
+              borderRadius: '0',
+              '& td': {
+                fontSize: '13px',
+                borderRadius: '0',
+                border: '1px solid grey !important',
+              },
+            },
+            '& th': {
+              fontSize: '16px',
+              borderRadius: '0',
+              fontWeight: '500',
+              color: (theme) => theme.palette.common.black,
+            },
+            borderRadius: '0',
+            '& tr:nth-of-type(odd)': {
+              borderRadius: '0',
+              backgroundColor: (theme) => theme.palette.common.white,
+            },
+          }}
+        >
+          {rows.map((row) => (
+            <>
+              <TableRow
+                sx={{
+                  '& tr': {
+                    '& td': {
+                      borderRadius: '0',
+                      border: '1px solid grey !important',
+                    },
+                  },
+                  '& th': {
+                    border: '1px solid grey',
+                  },
+                }}
+                key={row.Employee}
+              >
+                <TableCell colSpan={2} scope='row'>
+                  {row.Employee}
+                </TableCell>
+                <TableCell scope='row'>{row.colOne}</TableCell>
+                <TableCell scope='row'>{row.colTwo}</TableCell>
+                <TableCell scope='row'>{row.colThree}</TableCell>
+                <TableCell scope='row'>{row.colFour}</TableCell>
+                <TableCell scope='row'>{row.colFive}</TableCell>
+                <TableCell scope='row'>{row.colSix}</TableCell>
+                <TableCell scope='row'>{row.colSeven}</TableCell>
+                <TableCell scope='row'>{row.colEight}</TableCell>
+                <TableCell scope='row'>{row.colNine}</TableCell>
+                <TableCell scope='row'>{row.colTen}</TableCell>
+              </TableRow>
+            </>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
+  );
+};
