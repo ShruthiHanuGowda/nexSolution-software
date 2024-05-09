@@ -150,7 +150,22 @@ export const ReportSideBar = () => {
       disabled: false,
     },
     {
+      title: 'Business Intelligence: Sales',
+      url: ROUTES.REPORTS_BUSINESS_INTELIGENCE_SALES.main.href,
+      disabled: false,
+    },
+    {
       title: 'Business Intelligence: Forecast',
+      url: ROUTES.REPORTS_BUSINESS_INTELIGENCE_FORCAST.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Customer Retention',
+      url: ROUTES.REPORTS_BUSINESS_INTELIGENCE_FORCAST.main.href,
+      disabled: false,
+    },
+    {
+      title: 'Appointment Cancellations',
       url: ROUTES.REPORTS_BUSINESS_INTELIGENCE_FORCAST.main.href,
       disabled: false,
     },
