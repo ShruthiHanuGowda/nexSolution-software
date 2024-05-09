@@ -42,12 +42,9 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
       },
       {
         onSuccess: (data) => {
-          // Open the drawer
           setAppointmentModal(false);
           setAppointmentInfoDrawer(data.id);
-          // selectedCalenderApi.rerenderEvents();
-          // Store the appointment ID
-          // setSelectedAppointmentId(data.id); // replace with your actual state update function
+          setAppointmentInfo({});
         },
       }
     );

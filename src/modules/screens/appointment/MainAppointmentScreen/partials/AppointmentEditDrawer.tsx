@@ -6,6 +6,7 @@ import {
   IconButton,
   Menu,
   MenuItem,
+  Paper,
   Typography,
 } from '@mui/material';
 import {
@@ -15,8 +16,8 @@ import {
   useUpdateAppointment,
 } from 'apis/Appointment/AppointmentApi';
 import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
-import { useGetSearchServiceQuery } from 'apis/Service/serviceApis';
-import { atom, useAtom, useSetAtom } from 'jotai';
+import { useGetEmployeesServiceSearch } from 'apis/Employee/EmployeeApis';
+import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import {
   Body2,
@@ -39,6 +40,8 @@ import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 
+import { appintmentTimeAtom } from '../MainAppointmentScreen';
+
 import ServiceEditComponent from './AppointmentEditDrawer/ServiceEditComponent';
 import { appointmentInfoDrawerAtom } from './AppointmentInfoDrawer';
 
@@ -50,9 +53,7 @@ export const AppointmentEditDrawer = () => {
   const [appointmentEditDrawer, setAppointmentEditDrawer] = useAtom(
     appointmentEditDrawerAtom
   );
-  const [appointmentInfoDrawer, setAppointmentInfoDrawer] = useAtom(
-    appointmentInfoDrawerAtom
-  );
+  const setAppointmentInfoDrawer = useSetAtom(appointmentInfoDrawerAtom);
   const { data: appointmentDetails } = useGetAppointmentDetails(
     appointmentEditDrawer
   );
@@ -62,22 +63,30 @@ export const AppointmentEditDrawer = () => {
   const [appointmentEditInfo, setAppointmentEditInfo] = useAtom(
     appointmentEditInfoAtom
   );
-  console.log('appointmentEditInfo', appointmentDetails);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
   const { data: customers } = useGetFilteredCustomer();
 
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const [serviceQuery, setServiceQuery] = useState(' ');
 
-  const { data: searchService } = useGetSearchServiceQuery(serviceQuery);
+  const timeInfo = useAtomValue(appintmentTimeAtom);
+
+  const { data: searchService } = useGetEmployeesServiceSearch(
+    serviceQuery,
+    timeInfo?.employee
+  );
+
   const updateAppointment = useUpdateAppointment();
+
   const serviceList =
-    searchService?.results
-      ?.flatMap((item) => item.services)
-      .map((service) => ({
+    searchService?.results?.flatMap((item) =>
+      item.services.map((service) => ({
+        category: item.name,
         label: service.name,
         service: service.id,
-      })) || [];
+        price: service.price,
+      }))
+    ) || [];
 
   const addService = (service) => {
     setServices([...services, service]);
@@ -451,10 +460,42 @@ export const AppointmentEditDrawer = () => {
             })}
             {showAutocomplete ? (
               <Autocomplete
+                PaperComponent={({ children }) => (
+                  <Paper
+                    sx={{
+                      backgroundColor: '#F7F7F9',
+                      border: '1px solid #E0E0E0',
+                    }}
+                  >
+                    {children}
+                  </Paper>
+                )}
                 disablePortal
                 // value={serviceList.find((item) => item.id === service)?.label}
                 id='combo-box-demo'
-                options={serviceList}
+                options={serviceList.sort(
+                  (a, b) => -b.category.localeCompare(a.category)
+                )}
+                groupBy={(option) => option.category}
+                getOptionLabel={(option) => option.label}
+                renderOption={(props, option) => (
+                  <li {...props}>
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        width: '100%',
+                      }}
+                    >
+                      <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
+                        {option.label}
+                      </Typography>
+                      <Typography sx={{ fontSize: '12px', fontWeight: '600' }}>
+                        AED {option.price}
+                      </Typography>
+                    </Box>
+                  </li>
+                )}
                 sx={{
                   mt: 2,
                   px: { lg: 3, xs: 4 },

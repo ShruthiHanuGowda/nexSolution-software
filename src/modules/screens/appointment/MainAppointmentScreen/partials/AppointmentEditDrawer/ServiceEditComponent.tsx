@@ -1,22 +1,28 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Autocomplete,
+  CircularProgress,
   MenuItem,
   Select,
   styled,
   TextField,
 } from '@mui/material';
 import { useGetServicesEmployeeQuery } from 'apis/Service/serviceApis';
+import { useAtomValue } from 'jotai';
 
 import { Body2, Box, Divider, FormControl } from '@flyksoft/design/components';
 import { valueOptions } from '@flyksoft/helpers/constants';
 import { TrashSvg } from '@flyksoft/icons/svg';
 
+import { appintmentTimeAtom } from '../../MainAppointmentScreen';
+
 const ServiceEditComponent = ({ service, index, services, setServices }) => {
-  const [selectedEmployee, setSelectedEmployee] = useState(service.employee);
+  const timeInfo = useAtomValue(appintmentTimeAtom);
+
+  const [selectedEmployee, setSelectedEmployee] = useState(timeInfo?.employee);
   const [startTime, setStartTime] = useState(service.startAt);
 
-  const { data: servicesEmployee } = useGetServicesEmployeeQuery(
+  const { data: servicesEmployee, isLoading } = useGetServicesEmployeeQuery(
     service.service,
     ''
   );
@@ -33,15 +39,7 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
     const updatedServices = services.filter((service, i) => i !== index);
     setServices(updatedServices);
   };
-  useEffect(() => {
-    // Check if employeesList is populated and selectedEmployee is not set
-    if (employeesList.length > 0 && !selectedEmployee) {
-      const selected = employeesList.find(
-        (employee) => employee.id === service.employee
-      );
-      setSelectedEmployee(selected?.id);
-    }
-  }, [employeesList, selectedEmployee, service]);
+
   return (
     <Box key={index}>
       <Box sx={{ p: 3, display: 'flex', flexDirection: 'column' }}>
@@ -53,36 +51,45 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
         </Box>
         <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
           <Body2 sx={{ fontSize: '12px', color: '#808080' }}>with</Body2>
-          <StyledAutocomplete
-            disablePortal
-            id='employee'
-            value={
-              employeesList.find((employee) => employee.id === selectedEmployee)
-                ?.label
-            }
-            options={employeesList}
-            sx={{}}
-            onChange={(event, newValue) => {
-              if (newValue) {
-                console.log('newValueee', newValue, newValue.label);
-                setSelectedEmployee(newValue.id);
-                const selectedService = services.find(
-                  (item) => item.service === service.service
-                );
-
-                selectedService.employee = newValue.id;
-                selectedService.price = newValue.price;
-                selectedService.duration = newValue.duration;
+          {isLoading ? (
+            <CircularProgress
+              sx={{
+                width: '40px !important',
+                height: '40px !important',
+              }}
+            />
+          ) : (
+            <StyledAutocomplete
+              disablePortal
+              id='employee'
+              value={
+                employeesList.find(
+                  (employee) => employee.id === selectedEmployee
+                )?.label
               }
-            }}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                placeholder='Employee'
-                variant='standard'
-              />
-            )}
-          />
+              options={employeesList}
+              sx={{}}
+              onChange={(event, newValue) => {
+                if (newValue) {
+                  setSelectedEmployee(newValue.id);
+                  const selectedService = services.find(
+                    (item) => item.service === service.service
+                  );
+
+                  selectedService.employee = newValue.id;
+                  selectedService.price = newValue.price;
+                  selectedService.duration = newValue.duration;
+                }
+              }}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  placeholder='Employee'
+                  variant='standard'
+                />
+              )}
+            />
+          )}
         </Box>
         <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
           <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>

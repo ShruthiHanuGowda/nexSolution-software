@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Autocomplete, styled, TextField, Typography } from '@mui/material';
+import {
+  Autocomplete,
+  CircularProgress,
+  styled,
+  TextField,
+  Typography,
+} from '@mui/material';
 import { useGetServicesEmployeeQuery } from 'apis/Service/serviceApis';
 
 import { Body2, Box, Divider, InputText } from '@flyksoft/design/components';
@@ -15,7 +21,7 @@ const ServiceCheckoutComponent = ({
   const [price, setPrice] = useState(service.price);
   const [showPrice, setShowPrice] = useState(false);
 
-  const { data: servicesEmployee } = useGetServicesEmployeeQuery(
+  const { data: servicesEmployee, isLoading } = useGetServicesEmployeeQuery(
     service.service,
     ''
   );
@@ -105,35 +111,45 @@ const ServiceCheckoutComponent = ({
 
         <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
           <Body2 sx={{ fontSize: '12px', color: '#808080' }}>with</Body2>
-          <StyledAutocomplete
-            disablePortal
-            id='employee'
-            value={
-              employeesList.find((employee) => employee.id === selectedEmployee)
-                ?.label
-            }
-            options={employeesList}
-            sx={{}}
-            onChange={(event, newValue) => {
-              if (newValue) {
-                setSelectedEmployee(newValue.id);
-                const selectedService = services.find(
-                  (item) => item.service === service.service
-                );
-
-                selectedService.employee = newValue.id;
-                selectedService.price = newValue.price;
-                selectedService.duration = newValue.duration;
+          {isLoading ? (
+            <CircularProgress
+              sx={{
+                width: '40px !important',
+                height: '40px !important',
+              }}
+            />
+          ) : (
+            <StyledAutocomplete
+              disablePortal
+              id='employee'
+              value={
+                employeesList.find(
+                  (employee) => employee.id === selectedEmployee
+                )?.label
               }
-            }}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                placeholder='Employee'
-                variant='standard'
-              />
-            )}
-          />
+              options={employeesList}
+              sx={{}}
+              onChange={(event, newValue) => {
+                if (newValue) {
+                  setSelectedEmployee(newValue.id);
+                  const selectedService = services.find(
+                    (item) => item.service === service.service
+                  );
+
+                  selectedService.employee = newValue.id;
+                  selectedService.price = newValue.price;
+                  selectedService.duration = newValue.duration;
+                }
+              }}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  placeholder='Employee'
+                  variant='standard'
+                />
+              )}
+            />
+          )}
         </Box>
       </Box>
       <Divider />

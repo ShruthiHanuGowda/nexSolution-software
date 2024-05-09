@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
-import { useGetSearchServiceQuery } from 'apis/Service/serviceApis';
-import { useAtom } from 'jotai';
+import { ListSubheader, Typography } from '@mui/material';
+import { useGetEmployeesServiceSearch } from 'apis/Employee/EmployeeApis';
+import { useAtom, useAtomValue } from 'jotai';
 
 import {
   Autocomplete,
   Body2,
   Box,
   InputText,
+  Paper,
 } from '@flyksoft/design/components';
 import { AddSquare } from '@flyksoft/icons/svg';
 
-import { appointmentAtom } from '../MainAppointmentScreen';
+import { appintmentTimeAtom, appointmentAtom } from '../MainAppointmentScreen';
 
 import ServiceComponent from './WaitListDrawer/AddServiceMenu/ServiceComponent';
 
@@ -19,15 +21,22 @@ const AppointmentServices = () => {
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [services, setServices] = useState([]);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
+  const timeInfo = useAtomValue(appintmentTimeAtom);
 
-  const { data: searchService } = useGetSearchServiceQuery(serviceQuery);
+  const { data: searchService } = useGetEmployeesServiceSearch(
+    serviceQuery,
+    timeInfo?.employee
+  );
+
   const serviceList =
-    searchService?.results
-      ?.flatMap((item) => item.services)
-      .map((service) => ({
+    searchService?.results?.flatMap((item) =>
+      item.services.map((service) => ({
+        category: item.name,
         label: service.name,
         service: service.id,
-      })) || [];
+        price: service.price,
+      }))
+    ) || [];
 
   const addService = (service) => {
     setServices([...services, service]);
@@ -63,10 +72,64 @@ const AppointmentServices = () => {
       })}
       {showAutocomplete || services.length === 0 ? (
         <Autocomplete
+          PaperComponent={({ children }) => (
+            <Paper
+              sx={{ backgroundColor: '#F7F7F9', border: '1px solid #E0E0E0' }}
+            >
+              {children}
+            </Paper>
+          )}
           disablePortal
           // value={serviceList.find((item) => item.id === service)?.label}
           id='combo-box-demo'
-          options={serviceList}
+          options={serviceList.sort(
+            (a, b) => -b.category.localeCompare(a.category)
+          )}
+          groupBy={(option) => option.category}
+          getOptionLabel={(option) => option.label}
+          renderOption={(props, option) => (
+            <li {...props}>
+              <Box
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  width: '100%',
+                }}
+              >
+                <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
+                  {option.label}
+                </Typography>
+                <Typography sx={{ fontSize: '12px', fontWeight: '600' }}>
+                  AED {option.price}
+                </Typography>
+              </Box>
+            </li>
+          )}
+          renderGroup={(params) => (
+            <li
+              key={params.key}
+              style={{
+                backgroundColor: '#F7F7F9',
+              }}
+            >
+              <ul
+                style={{
+                  padding: 0,
+                  paddingLeft: '16px',
+                  backgroundColor: '#F7F7F9',
+                }}
+              >
+                <Box>
+                  <ListSubheader
+                    sx={{ padding: 0, backgroundColor: '#F7F7F9' }}
+                  >
+                    {params.group}
+                  </ListSubheader>
+                </Box>
+                {params.children}
+              </ul>
+            </li>
+          )}
           sx={{
             mt: 2,
             px: { lg: 3, xs: 4 },
