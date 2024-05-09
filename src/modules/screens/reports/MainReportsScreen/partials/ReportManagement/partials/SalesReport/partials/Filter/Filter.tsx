@@ -9,10 +9,10 @@ import { Body2, Box, Button, Grid, IconButton } from '@flyksoft/design';
 import { Select } from '@flyksoft/design/components';
 import { FilterSvg } from '@flyksoft/icons/svg';
 
-import { FilterDrawer } from '../FilterDrawer/FilterDrawer';
-
 import { DateMenu } from './DateMenu';
-interface Props {}
+interface Props {
+  showDrawer: () => void;
+}
 const EMPLOYEES = [
   'Saniya-V',
   'Maria-Ela',
@@ -147,7 +147,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
           &nbsp;
         </Body2>
         <IconButton
-          onClick={() => setShowDrawer(true)}
+          onClick={() => props.showDrawer()}
           sx={{
             backgroundColor: (theme) => theme.palette.primary.main,
             boxShadow: (theme) => theme.shadows[13],
@@ -161,7 +161,6 @@ export const Filter: FunctionComponent<Props> = (props) => {
           <FilterSvg />
         </IconButton>
       </Grid>
-      <FilterDrawer open={showDrawer} onClose={() => setShowDrawer(false)} />
     </Grid>
   );
 };

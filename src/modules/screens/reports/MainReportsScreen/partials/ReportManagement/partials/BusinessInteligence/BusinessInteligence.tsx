@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 
@@ -8,11 +9,11 @@ import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { Filter } from '../SalesReport/partials/Filter/Filter';
 
 import { BusinessInteligenceTable } from './partials/BusinessInteligenceTable/BusinessInteligenceTable';
-
+import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 export const BusinessInteligence = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-
+  const [showDrawer, setShowDrawer] = useState(false);
   return (
     <>
       <Grid
@@ -70,12 +71,13 @@ export const BusinessInteligence = () => {
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter />
+          <Filter showDrawer={() => setShowDrawer(true)} />
         </Grid>
         <Grid lg={12} item>
           <BusinessInteligenceTable />
         </Grid>
       </Grid>
+      <FilterDrawer open={showDrawer} onClose={() => setShowDrawer(false)} />
     </>
   );
 };

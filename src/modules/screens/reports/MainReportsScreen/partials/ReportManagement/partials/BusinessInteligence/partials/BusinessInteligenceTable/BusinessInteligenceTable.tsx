@@ -44,12 +44,12 @@ export const BusinessInteligenceTable = () => {
             sx={{
               '& tr': {
                 '& td': {
-                  border: '1px solid grey',
+                  border: '1px solid #C0C0C0',
                 },
               },
               '& th': {
                 textAlign: 'center',
-                border: '1px solid grey',
+                border: '1px solid #C0C0C0',
               },
             }}
           >
@@ -61,13 +61,13 @@ export const BusinessInteligenceTable = () => {
             sx={{
               '& tr': {
                 '& td': {
-                  border: '1px solid grey',
+                  border: '1px solid #C0C0C0',
                 },
               },
               '& th': {
                 textAlign: 'center',
 
-                border: '1px solid grey',
+                border: '1px solid #C0C0C0',
               },
             }}
           >
@@ -83,11 +83,11 @@ export const BusinessInteligenceTable = () => {
             sx={{
               '& tr': {
                 '& td': {
-                  border: '1px solid grey',
+                  border: '1px solid #C0C0C0',
                 },
               },
               '& th': {
-                border: '1px solid grey',
+                border: '1px solid #C0C0C0',
               },
             }}
           >
@@ -112,7 +112,7 @@ export const BusinessInteligenceTable = () => {
               '& td': {
                 fontSize: '13px',
                 borderRadius: '0',
-                border: '1px solid grey !important',
+                border: '1px solid #C0C0C0 !important',
               },
             },
             '& th': {
