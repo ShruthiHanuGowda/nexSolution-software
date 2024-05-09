@@ -198,13 +198,17 @@ const MainAppointmentScreen = () => {
 
   function renderEventContent(eventInfo) {
     // Format the start and end times
-    console.log('eventInfo', eventInfo.event);
     const startTime = eventInfo?.event?.start
-      ? eventInfo?.event?.start?.toLocaleTimeString()
-      : '';
+      ? new Date(`1970/01/01 ${eventInfo?.event?.start?.toLocaleTimeString()}`)
+      : new Date();
     const endTime = eventInfo?.event?.end
-      ? eventInfo?.event?.end?.toLocaleTimeString()
-      : '';
+      ? new Date(`1970/01/01 ${eventInfo?.event?.end?.toLocaleTimeString()}`)
+      : new Date();
+
+    // Calculate the duration in minutes
+    const duration = (endTime.getTime() - startTime.getTime()) / (1000 * 60);
+    console.log('eventInfo', startTime, endTime, duration);
+
     if (agenda) {
       return (
         <Box
@@ -297,12 +301,17 @@ const MainAppointmentScreen = () => {
             <Body2 sx={{ fontWeight: 400, fontSize: '11px' }}>
               {eventInfo?.event?.extendedProps?.customer}
             </Body2>
-            <Body2 sx={{ fontWeight: 600, fontSize: '11px' }}>
-              {eventInfo?.event?.extendedProps?.service}
-            </Body2>
-            <Body2 sx={{ fontWeight: 400, fontSize: '8px' }}>
-              {startTime} - {endTime}
-            </Body2>
+            {duration >= 30 && (
+              <Body2 sx={{ fontWeight: 600, fontSize: '11px' }}>
+                {eventInfo?.event?.extendedProps?.service}
+              </Body2>
+            )}
+            {duration >= 45 && (
+              <Body2 sx={{ fontWeight: 400, fontSize: '8px' }}>
+                {startTime.toLocaleTimeString()} -{' '}
+                {endTime.toLocaleTimeString()}
+              </Body2>
+            )}
           </Box>
         </Box>
       );
