@@ -20,10 +20,13 @@ import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
+import { checkoutDrawerAtom } from './WaitListDrawer/CheckoutDrawer';
 import { appointmentEditDrawerAtom } from './AppointmentEditDrawer';
 
 export const appointmentInfoDrawerAtom = atom('');
 export const AppointmentInfoDrawer = () => {
+  const setCheckoutDrawer = useSetAtom(checkoutDrawerAtom);
+
   const [appointmentInfoDrawer, setAppointmentInfoDrawer] = useAtom(
     appointmentInfoDrawerAtom
   );
@@ -76,7 +79,12 @@ export const AppointmentInfoDrawer = () => {
     setAnchorEl(null);
   };
   const handleCheckInClick = (event) => {
-    setCheckInAnchorEl(event.currentTarget);
+    if (appointmentDetails?.status === 'inService') {
+      setCheckoutDrawer(appointmentInfoDrawer);
+      setAppointmentInfoDrawer('');
+    } else {
+      setCheckInAnchorEl(event.currentTarget);
+    }
   };
 
   const handleCheckInClose = () => {
@@ -149,9 +157,9 @@ export const AppointmentInfoDrawer = () => {
                 {/* <MenuItem onClick={() => handleStatus('completed')}>
                   Completed
                 </MenuItem> */}
-                {/* <MenuItem onClick={() => handleStatus('inService')}>
-                  Inprocess
-                </MenuItem> */}
+                <MenuItem onClick={() => handleStatus('inService')}>
+                  In Service
+                </MenuItem>
               </Menu>
               <EditSvg
                 onClick={() => {
@@ -194,7 +202,9 @@ export const AppointmentInfoDrawer = () => {
                   }}
                   onClick={handleCheckInClick}
                 >
-                  Check-In
+                  {appointmentDetails?.status === 'inService'
+                    ? 'CheckOut'
+                    : 'Check-In'}
                 </Box>
                 <Menu
                   anchorEl={checkInAnchorEl}

@@ -60,7 +60,7 @@ const initialAppointment = {};
 
 export const appointmentAtom = atom<Appointment>(initialAppointment);
 export const waitlistDrawerModalAtom = atom(false);
-export const appintmentTimeAtom = atom(false);
+export const appintmentTimeAtom = atom({});
 export const newAppintmentTimeAtom = atom(false);
 
 // export const selectedCalenderApiAtom = atom();
@@ -178,6 +178,10 @@ const MainAppointmentScreen = () => {
   };
 
   const handleEventClick = (clickInfo) => {
+    setTimeInfo({
+      time: '',
+      employee: clickInfo.event.extendedProps.employeeId,
+    });
     setAppointmentModal(false);
     setAppointmentEditDrawer('');
     setAppointmentInfoDrawer(clickInfo.event.id);
@@ -365,10 +369,10 @@ const MainAppointmentScreen = () => {
                 extendedProps: {
                   customer: service.customer.name,
                   employeeImage: item?.employee?.image,
+                  employeeId: item?.employee?.id,
                   service: service.service,
                 },
               }));
-              console.log('events', events);
               return (
                 <div
                   style={{ width: '100vw' }}
@@ -457,9 +461,9 @@ const MainAppointmentScreen = () => {
 export default MainAppointmentScreen;
 
 const StyleWrapper = styled(Box)`
-  .fc-event {
+  /* .fc-event {
     height: 95px;
-  }
+  } */
   .hide-axis .fc-timegrid-slot-label {
     display: none;
   }

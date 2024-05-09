@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   Autocomplete,
+  CircularProgress,
   MenuItem,
   Select,
   styled,
@@ -17,15 +18,17 @@ import { TrashSvg } from '@flyksoft/icons/svg';
 import { appintmentTimeAtom } from '../../../MainAppointmentScreen';
 
 const ServiceComponent = ({ service, index, services, setServices }) => {
+  const timeInfo = useAtomValue(appintmentTimeAtom);
+
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
 
-  const [selectedEmployee, setSelectedEmployee] = useState('');
+  const [selectedEmployee, setSelectedEmployee] = useState(timeInfo?.employee);
   const [selectedDuration, setSelectedDuration] = useState('');
   const [startTime, setStartTime] = useState(
     get24HourTimeFromISOString(selectedAppintmentTime?.time?.startStr)
   );
 
-  const { data: servicesEmployee } = useGetServicesEmployeeQuery(
+  const { data: servicesEmployee, isLoading } = useGetServicesEmployeeQuery(
     service.service,
     ''
   );
@@ -65,13 +68,6 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
     // Delete the service from the services state
     const updatedServices = services.filter((service, i) => i !== index);
     setServices(updatedServices);
-
-    // Delete the service from the appointmentInfo atom
-    // const updatedAppointmentInfo = {
-    //   ...appointmentInfo,
-    //   services: appointmentInfo.services.filter((service, i) => i !== index),
-    // };
-    // setAppointmentInfo(updatedAppointmentInfo);
   };
 
   return (
@@ -85,32 +81,44 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
         </Box>
         <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
           <Body2 sx={{ fontSize: '12px', color: '#808080' }}>with</Body2>
-          <StyledAutocomplete
-            disablePortal
-            id='employee'
-            value={selectedEmployee}
-            options={employeesList}
-            sx={{}}
-            onChange={(event, newValue) => {
-              if (newValue) {
-                console.log('newValue', newValue, newValue.label);
-                setSelectedEmployee(newValue.label);
-                const selectedService = services.find(
-                  (item) => item.service === service.service
-                );
-                selectedService.employee = newValue.id;
-                // selectedService.price = newValue.price;
-                // selectedService.duration = newValue.duration;
+          {isLoading ? (
+            <CircularProgress
+              sx={{
+                width: '40px !important',
+                height: '40px !important',
+              }}
+            />
+          ) : (
+            <StyledAutocomplete
+              disablePortal
+              id='employee'
+              value={
+                employeesList.find(
+                  (employee) => employee.id === selectedEmployee
+                )?.label
               }
-            }}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                placeholder='Employee'
-                variant='standard'
-              />
-            )}
-          />
+              options={employeesList}
+              sx={{}}
+              onChange={(event, newValue) => {
+                if (newValue) {
+                  setSelectedEmployee(newValue.label);
+                  const selectedService = services.find(
+                    (item) => item.service === service.service
+                  );
+                  selectedService.employee = newValue.id;
+                  // selectedService.price = newValue.price;
+                  // selectedService.duration = newValue.duration;
+                }
+              }}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  placeholder='Employee'
+                  variant='standard'
+                />
+              )}
+            />
+          )}
         </Box>
         <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
           <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>

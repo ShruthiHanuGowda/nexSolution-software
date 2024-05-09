@@ -1,28 +1,11 @@
-import { BASE_URL } from '@flyksoft/helpers/constants';
+import { useQuery } from 'react-query';
 import axios from 'axios';
 import { useAtomValue } from 'jotai';
-import { useQuery } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { TAPIListResult } from 'types/common';
 import { TVat } from 'types/vat';
 
-const fetchVats = async (accessToken: string, branchId: string) => {
-  const token = accessToken;
-
-  const response = await fetch(`${BASE_URL}/vats`, {
-    headers: {
-      token: token,
-      branchId: branchId,
-    },
-    method: 'GET',
-  });
-
-  if (!response.ok) {
-    throw new Error('Network response was not ok');
-  }
-
-  return response.json();
-};
+import { BASE_URL } from '@flyksoft/helpers/constants';
 
 export const useGetVatsQuery = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);

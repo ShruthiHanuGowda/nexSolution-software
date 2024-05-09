@@ -1,5 +1,3 @@
-import { useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Checkbox,
   FormControlLabel,
@@ -11,15 +9,17 @@ import {
   Typography,
 } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { useVerifyEmail, useVerifyMobile } from 'apis/settings/branchApis';
 import {
   useAddBranch,
   useEditBranch,
   useGetBranch,
 } from 'apis/settings/Business/branch';
+import { useVerifyEmail, useVerifyMobile } from 'apis/settings/branchApis';
 import { Formik, FormikProps } from 'formik';
 import { joinPhonePrefixAndNumber } from 'helpers/phone';
 import { MuiTelInput } from 'mui-tel-input';
+import { useMemo, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { branchUploadSchema } from 'schemas';
 import { DEFAULT_BRANCH, TBranch } from 'types/business';
 
@@ -55,7 +55,6 @@ export const AddEditBranch = () => {
       console.log(e);
     }
   };
-  console.log('1111111', editBranchLoading, addBranchLoading);
   const handleSendEmailCode = async (formik: FormikProps<TBranch>) => {
     try {
       await requestEmailVerifyCode(formik.values.email);

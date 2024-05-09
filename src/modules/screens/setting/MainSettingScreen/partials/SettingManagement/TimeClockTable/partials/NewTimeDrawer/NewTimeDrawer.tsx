@@ -47,7 +47,6 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
   const { data: employees, isLoading: employeesLoading } = useGetEmployees();
 
   const handleClose = () => {
-    console.log('11111111111', props.open);
     searchParams.delete('id');
     setSearchParams(searchParams);
     props.onClose();

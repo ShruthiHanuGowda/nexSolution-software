@@ -373,3 +373,46 @@ export const useAddEmployee = () => {
   });
   return { addEmployee, isLoading, isError, isSuccess };
 };
+
+const fetchEmployeesServiceQuery = async (
+  employeeId: string,
+  query: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/search/employee/${employeeId}/services/${query}`,
+    {
+      headers: {
+        token: token,
+        query: query,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetEmployeesServiceSearch = (
+  query: string,
+  employeeId: string
+) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['searchEmployeesService', query, employeeId],
+    () => {
+      if (!loginResponse?.accessToken || !query) {
+        throw new Error('Access token is not available');
+      }
+      return fetchEmployeesServiceQuery(
+        employeeId,
+        query,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!query && !!employeeId && !!loginResponse?.accessToken,
+    }
+  );
+};

@@ -126,7 +126,7 @@ export const HeaderAppointment = ({
       )}
       <Box sx={{ display: 'flex', gap: 1 }}>
         <IconButton
-          onClick={() => setCheckoutDrawer(true)}
+          onClick={() => setCheckoutDrawer('true')}
           sx={{
             backgroundColor: (theme) => theme.palette.primary.main,
             boxShadow: (theme) => theme.shadows[13],

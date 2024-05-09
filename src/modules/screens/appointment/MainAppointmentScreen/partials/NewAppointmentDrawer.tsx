@@ -14,6 +14,7 @@ import {
 } from '../MainAppointmentScreen';
 
 import SearchShowCustomerAppointment from './NewAppointmentDrawer/SearchShowCustomerAppointment';
+import AddNewCustomer from './WaitListDrawer/NewEntryWaitlist/AddNewCustomer';
 import { appointmentInfoDrawerAtom } from './AppointmentInfoDrawer';
 import AppointmentServices from './AppointmentServices';
 
@@ -24,17 +25,15 @@ type TimeBlockDrawerProps = {
 export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const createAppointment = useCreateAppointment();
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
+  const [showAddCustomer, setShowAddCustomer] = useState(false);
 
   const [customer, setCustomer] = useState();
   const [note, setNote] = useState('');
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
   const setAppointmentInfoDrawer = useSetAtom(appointmentInfoDrawerAtom);
   const setAppointmentModal = useSetAtom(newAppintmentTimeAtom);
-  // const [selectedCalenderApi, setSelectedCalenderApi] = useAtom(
-  //   selectedCalenderApiAtom
-  // );
+
   const handleBook = () => {
-    console.log('appointmentInfopppppppppp');
     createAppointment.mutate(
       {
         ...appointmentInfo,
@@ -43,13 +42,9 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
       },
       {
         onSuccess: (data) => {
-          // Open the drawer
           setAppointmentModal(false);
           setAppointmentInfoDrawer(data.id);
-          console.log(data);
-          // selectedCalenderApi.rerenderEvents();
-          // Store the appointment ID
-          // setSelectedAppointmentId(data.id); // replace with your actual state update function
+          setAppointmentInfo({});
         },
       }
     );
@@ -85,10 +80,15 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
         </Box>
         <Divider />
 
-        <SearchShowCustomerAppointment
-          customer={customer}
-          setCustomer={setCustomer}
-        />
+        {showAddCustomer ? (
+          <AddNewCustomer onClose={() => setShowAddCustomer(false)} />
+        ) : (
+          <SearchShowCustomerAppointment
+            customer={customer}
+            setCustomer={setCustomer}
+            setShowAddCustomer={setShowAddCustomer}
+          />
+        )}
 
         <AppointmentServices />
 

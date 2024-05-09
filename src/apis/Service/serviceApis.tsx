@@ -1,8 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
+import axios from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
+import { TService } from 'types/TService';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import {
@@ -27,18 +29,6 @@ export interface ServiceResponse {
   directLinkSlug: string;
   currencyType: string;
 }
-
-const fetchServices = async (query: string, token: string) => {
-  const response = await fetch(`${BASE_URL}/search/service/${query}`, {
-    headers: {
-      token: token,
-    },
-  });
-  if (!response.ok) {
-    throw new Error('Network response was not ok');
-  }
-  return response.json();
-};
 
 const createService = async (
   branchId: string,
@@ -198,24 +188,6 @@ const fetchEmployeesQuery = async (
   return response.json();
 };
 
-const fetchSearchServiceQuery = async (
-  query: string,
-  branchId: string,
-  token: string
-) => {
-  const response = await fetch(`${BASE_URL}/search/service/${query}`, {
-    headers: {
-      token: token,
-      branchId: branchId,
-      query: query,
-    },
-  });
-  if (!response.ok) {
-    throw new Error('Network response was not ok');
-  }
-  return response.json();
-};
-
 const updateCustomizationOption = async (
   { serviceId, updatedOption }: { serviceId: string; updatedOption: any },
   branchId: string,
@@ -260,13 +232,21 @@ export const useGetServicesQuery = (query: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     ['services', query],
-    () => {
-      return fetchServices(query, loginResponse!.accessToken);
-    },
+    () => axios.get(`${BASE_URL}/search/service/${query}`).then((x) => x.data),
     {
       enabled: !!loginResponse?.accessToken,
     }
   );
+};
+
+export const useGetServices = () => {
+  const { data } = useQuery<{
+    enableProcessingAndFinishingTime: boolean;
+    enableBufferTime: boolean;
+    results: TService[];
+  }>(['services'], () => axios.get(`${BASE_URL}/services`).then((x) => x.data));
+
+  return { data };
 };
 
 export const useCreateServiceMutation = () => {
@@ -504,16 +484,16 @@ export const useGetSearchServiceQuery = (query: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     ['searchService', query],
-    () => {
-      if (!loginResponse?.accessToken || !query) {
-        throw new Error('Access token is not available');
-      }
-      return fetchSearchServiceQuery(
-        query,
-        branchId!,
-        loginResponse?.accessToken
-      );
-    },
+    () =>
+      axios
+        .get(`${BASE_URL}/search/service/${query}`, {
+          headers: {
+            token: loginResponse!.accessToken,
+            branchId: branchId,
+            query: query,
+          },
+        })
+        .then((x) => x.data),
     {
       enabled: !!query && !!loginResponse?.accessToken,
     }

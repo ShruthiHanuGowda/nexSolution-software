@@ -1,5 +1,5 @@
 import { FunctionComponent } from 'react';
-import { useFormikContext } from 'formik';
+import { FormikValues, useFormikContext } from 'formik';
 
 import { InputText, InputTextProps } from '../inputs';
 
@@ -12,8 +12,7 @@ const FormikInputText: FunctionComponent<Props> = ({
   size = 'small',
   ...inputProps
 }) => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const formik = useFormikContext<any>();
+  const formik = useFormikContext<FormikValues>();
 
   return (
     <InputText
