@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import {
+  Box,
   Paper,
   Table,
   TableBody,
@@ -10,7 +11,9 @@ import {
   TableRow,
 } from '@flyksoft/design';
 
+import { TypeMenu } from '../TypeMenue/TypeMenue';
 export const BusinessInteligenceTable = () => {
+  const boxRef = useRef();
   const [rows, setRows] = useState([
     {
       Employee: 'Saniya-V',
@@ -26,7 +29,7 @@ export const BusinessInteligenceTable = () => {
       colTen: '14.29',
     },
   ]);
-
+  const [showTypeMenue, setShowTypeMenue] = useState(false);
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -55,7 +58,18 @@ export const BusinessInteligenceTable = () => {
           >
             <TableCell colSpan={2}></TableCell>
             <TableCell colSpan={3}>Hours</TableCell>
-            <TableCell colSpan={7}>Appointments (All Clients)</TableCell>
+            <TableCell onClick={() => setShowTypeMenue(true)} colSpan={7}>
+              Appointments (All Clients){' '}
+            </TableCell>
+            <Box ref={boxRef}>
+              {showTypeMenue && (
+                <TypeMenu
+                  handleClose={() => setShowTypeMenue(false)}
+                  boxRef={boxRef}
+                  menueId='my type menue type1'
+                />
+              )}
+            </Box>
           </TableRow>
           <TableRow
             sx={{
