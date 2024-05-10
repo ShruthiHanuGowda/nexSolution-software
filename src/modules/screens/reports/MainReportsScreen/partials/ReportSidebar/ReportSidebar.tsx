@@ -166,7 +166,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Appointment Cancellations',
-      url: ROUTES.REPORTS_BUSINESS_INTELIGENCE_FORCAST.main.href,
+      url: ROUTES.REPORTS_APPOINTMENT_CANCELLATION.main.href,
       disabled: false,
     },
   ];

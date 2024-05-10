@@ -38,6 +38,7 @@ import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/pa
 import { ReorderProducts } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products/ReorderProducts';
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder';
 import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseSendReady/PurchaseSendReady';
+import { AppointmentCancellation } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/AppointmentCancellation/AppointmentCancellation';
 import { BackbarReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BackbarReport/BackbarReport';
 import { BookingRebookingReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BookingRebookingReport/BookingRebookingReport';
 import { BusinessInteligence } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BusinessInteligence/BusinessInteligence';
@@ -1693,6 +1694,15 @@ export const ROUTES = {
     },
   },
 
+  REPORTS_APPOINTMENT_CANCELLATION: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/appointment_cancellation',
+      href: accessRoutes('/reports/appointment_cancellation'),
+      title: 'Report',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -2021,6 +2031,12 @@ export const router = createBrowserRouter(
                     ROUTES.REPORTS_CUSTOMER_RETENTION.main.path
                   ),
                   element: <CustomerRetention />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_APPOINTMENT_CANCELLATION.main.path
+                  ),
+                  element: <AppointmentCancellation />,
                 },
               ],
             },

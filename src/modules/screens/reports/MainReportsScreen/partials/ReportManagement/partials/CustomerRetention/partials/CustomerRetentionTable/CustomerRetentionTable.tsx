@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import {  useState } from 'react';
 
 import {
   Paper,
@@ -11,7 +11,6 @@ import {
 } from '@flyksoft/design';
 
 export const CustomerRetentionTable = () => {
-  const boxRef = useRef();
   const [rows, setRows] = useState([
     {
       Employee: 'Saniya-V',
