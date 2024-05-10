@@ -12,6 +12,7 @@ import { Filter } from './partials/Filter/Filter';
 import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
 import { SalesReportTableMobile } from './partials/SalesReportTableMobile/SalesReportTableMobile';
+
 export const SalesReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
@@ -34,7 +35,7 @@ export const SalesReport = () => {
           },
         }}
       >
-        <Grid item mt={4} lg={12}>
+        <Grid item mt={4} xs={12} lg={12}>
           <Box
             sx={{
               display: 'flex',
@@ -71,23 +72,23 @@ export const SalesReport = () => {
             Shows the service and product totals by day, week or month.
           </Body2>
         </Grid>
-        <Grid lg={12} item>
+        <Grid lg={12} xs={12} item>
           <Filter showDrawer={() => setShowDrawer(true)} />
         </Grid>
-        <Grid lg={12} item>
+        <Grid lg={12} xs={12} item>
           <DataDisplay />
         </Grid>
-        <Grid lg={12} sx={{ width: '100%' }} item>
+        <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
           <Hidden lgDown>
             <Box sx={{ flex: 1 }}>
               <SalesReportTable />
             </Box>
           </Hidden>
-          <Hidden sx={{ width: '100%' }} lgUp>
+          <Hidden lgUp>
             <SalesReportTableMobile />
           </Hidden>
         </Grid>
-        <Grid lg={12} item>
+        <Grid lg={12} xs={12} item>
           <AllServiceCards />
         </Grid>
       </Grid>
