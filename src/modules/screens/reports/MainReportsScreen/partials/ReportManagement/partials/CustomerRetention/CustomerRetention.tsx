@@ -3,7 +3,11 @@ import { useTheme } from '@mui/system';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
+import {
+  DownloadSvg,
+  FlashDiskSvg,
+  OutlineWarningSvg,
+} from '@flyksoft/icons/svg';
 
 import { Filter } from '../BusinessInteligenceForcast/partilas/Filter/Filter';
 
@@ -70,6 +74,22 @@ export const CustomerRetention = () => {
         </Grid>
         <Grid lg={12} item>
           <Filter />
+        </Grid>
+        <Grid lg={12} item mb={2}>
+          <Box
+            sx={{
+              display: 'center',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <OutlineWarningSvg />
+            <Body2 sx={{ color: '#D50000', fontWeight: '500' }}>
+              Note: The 90-day client retention window for the selected time
+              period extends into the future, so the retention statistics may
+              change.
+            </Body2>
+          </Box>
         </Grid>
         <Grid lg={12} item>
           <CustomerRetentionTable />

@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 
 import {
-  Box,
   Paper,
   Table,
   TableBody,
@@ -62,15 +61,6 @@ export const CustomerRetentionTable = () => {
             <TableCell onClick={() => setShowTypeMenue(true)} colSpan={5}>
               New Clients
             </TableCell>
-            <Box ref={boxRef}>
-              {showTypeMenue && (
-                <TypeMenu
-                  handleClose={() => setShowTypeMenue(false)}
-                  boxRef={boxRef}
-                  menueId='my type menue type1'
-                />
-              )}
-            </Box>
           </TableRow>
           <TableRow
             sx={{
