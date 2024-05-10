@@ -1,12 +1,16 @@
 import { FunctionComponent } from 'react';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 
 import { Body2, Box, Grid, Hidden } from '@flyksoft/design';
 import CustomePieChart from '@flyksoft/modules/Components/PieChart/PieChart';
+
 interface Props {}
 
 export const DataDisplay: FunctionComponent<Props> = (props) => {
   const theme = useTheme();
+  const matches = useMediaQuery('(min-width:670px)');
+
   return (
     <Grid
       container
@@ -25,7 +29,16 @@ export const DataDisplay: FunctionComponent<Props> = (props) => {
         <CustomePieChart />
       </Grid>
       <Grid xs={8} item container direction={'row'}>
-        <Grid my={1} item lg={4} xs={12} sx={{ alignContent: 'center' }}>
+        <Grid
+          my={1}
+          item
+          lg={4}
+          xs={12}
+          sx={{
+            alignContent: 'center',
+            justifyContent: matches ? '' : 'center',
+          }}
+        >
           <Body2
             sx={{ color: '#808080', display: 'flex' }}
             fontSize={{ lg: 16, xs: 12 }}
@@ -33,23 +46,20 @@ export const DataDisplay: FunctionComponent<Props> = (props) => {
           >
             Total
             <Hidden lgUp>
-              <Grid
-                ml={{ xs: 1 }}
-                item
-                sx={{ alignContent: 'center' }}
-                lg={4}
-                xs={12}
-              >
-                <Body2 fontSize={{ lg: 24, xs: 16 }} fontWeight={600}>
-                  AED 0.00
-                </Body2>
-              </Grid>
+              <Body2 fontSize={{ lg: 24, xs: 16 }} fontWeight={600}>
+                AED 0.00
+              </Body2>
             </Hidden>
           </Body2>
         </Grid>
         <Grid
           item
-          sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
+          sx={{
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: matches ? '' : 'center',
+          }}
           lg={4}
           my={1}
           xs={12}
@@ -75,7 +85,12 @@ export const DataDisplay: FunctionComponent<Props> = (props) => {
         </Grid>
         <Grid
           item
-          sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
+          sx={{
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: matches ? '' : 'center',
+          }}
           lg={4}
           my={1}
           xs={12}
@@ -100,7 +115,15 @@ export const DataDisplay: FunctionComponent<Props> = (props) => {
           </Body2>
         </Grid>
         <Hidden lgDown>
-          <Grid item sx={{ alignContent: 'center' }} lg={4} xs={12}>
+          <Grid
+            item
+            sx={{
+              alignContent: 'center',
+              justifyContent: matches ? '' : 'center',
+            }}
+            lg={4}
+            xs={12}
+          >
             <Body2 fontSize={{ lg: 24, xs: 16 }} fontWeight={600}>
               AED 0.00
             </Body2>
@@ -108,7 +131,12 @@ export const DataDisplay: FunctionComponent<Props> = (props) => {
         </Hidden>
         <Grid
           item
-          sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
+          sx={{
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: matches ? '' : 'center',
+          }}
           my={1}
           xs={12}
           lg={4}
