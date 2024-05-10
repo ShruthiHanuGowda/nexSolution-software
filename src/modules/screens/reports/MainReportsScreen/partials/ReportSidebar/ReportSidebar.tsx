@@ -161,7 +161,7 @@ export const ReportSideBar = () => {
     },
     {
       title: 'Customer Retention',
-      url: ROUTES.REPORTS_BUSINESS_INTELIGENCE_FORCAST.main.href,
+      url: ROUTES.REPORTS_CUSTOMER_RETENTION.main.href,
       disabled: false,
     },
     {

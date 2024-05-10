@@ -44,6 +44,7 @@ import { BusinessInteligence } from '@flyksoft/modules/screens/reports/MainRepor
 import { BusinessInteligenceForcast } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BusinessInteligenceForcast/BusinessInteligenceForcast';
 import { BusinessInteligenceSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BusinessInteligenceSales/BusinessInteligenceSales';
 import { Cashflow } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/Cashflow/Cashflow';
+import { CustomerRetention } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/CustomerRetention/CustomerRetention';
 import { DaysOff } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/DaysOff/DaysOff';
 import { EmployeeSalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/EmployeeSalesReport/EmployeeSalesReport';
 import { GiftCardSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/GiftCardSales/GiftCardSales';
@@ -1683,6 +1684,15 @@ export const ROUTES = {
     },
   },
 
+  REPORTS_CUSTOMER_RETENTION: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/customer_retention',
+      href: accessRoutes('/reports/customer_retention'),
+      title: 'Report',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -2005,6 +2015,12 @@ export const router = createBrowserRouter(
                     ROUTES.REPORTS_BUSINESS_INTELIGENCE_SALES.main.path
                   ),
                   element: <BusinessInteligenceSales />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_CUSTOMER_RETENTION.main.path
+                  ),
+                  element: <CustomerRetention />,
                 },
               ],
             },
