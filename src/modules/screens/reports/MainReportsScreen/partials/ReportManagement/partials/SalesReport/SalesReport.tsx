@@ -2,7 +2,7 @@ import { useState } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 
-import { Box, Grid, IconButton } from '@flyksoft/design';
+import { Box, Grid, Hidden, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 
@@ -11,7 +11,7 @@ import { DataDisplay } from './partials/DataDisplay/DataDisplay';
 import { Filter } from './partials/Filter/Filter';
 import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
-
+import { SalesReportTableMobile } from './partials/SalesReportTableMobile/SalesReportTableMobile';
 export const SalesReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
@@ -77,8 +77,15 @@ export const SalesReport = () => {
         <Grid lg={12} item>
           <DataDisplay />
         </Grid>
-        <Grid lg={12} item>
-          <SalesReportTable />
+        <Grid lg={12} sx={{ width: '100%' }} item>
+          <Hidden lgDown>
+            <Box sx={{ flex: 1 }}>
+              <SalesReportTable />
+            </Box>
+          </Hidden>
+          <Hidden sx={{ width: '100%' }} lgUp>
+            <SalesReportTableMobile />
+          </Hidden>
         </Grid>
         <Grid lg={12} item>
           <AllServiceCards />
