@@ -1,6 +1,6 @@
-import { FunctionComponent } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
+import { FunctionComponent } from 'react';
 
 import { Body2, Box, Grid, Hidden } from '@flyksoft/design';
 import CustomePieChart from '@flyksoft/modules/Components/PieChart/PieChart';
@@ -23,7 +23,7 @@ export const DataDisplay: FunctionComponent<Props> = (props) => {
       }}
       mb={2}
       gap={2}
-      direction={'row'}
+      direction={matches? 'row': 'column'}
     >
       <Grid item xs={3}>
         <CustomePieChart />
