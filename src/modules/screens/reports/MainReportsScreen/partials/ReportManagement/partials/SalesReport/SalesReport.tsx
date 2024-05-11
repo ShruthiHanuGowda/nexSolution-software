@@ -60,7 +60,6 @@ export const SalesReport = () => {
               </IconButton>
             </Box>
           </Box>
-
           <Body2
             mt={2}
             fontSize={16}

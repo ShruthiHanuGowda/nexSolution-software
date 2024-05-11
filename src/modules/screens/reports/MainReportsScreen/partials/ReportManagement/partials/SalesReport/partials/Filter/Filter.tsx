@@ -4,6 +4,7 @@ import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
 import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/system';
+import { useGetEmployees } from 'apis/Employee/EmployeeApis';
 
 import { Body2, Box, Button, Grid, IconButton } from '@flyksoft/design';
 import { Select } from '@flyksoft/design/components';
@@ -25,8 +26,12 @@ export const Filter: FunctionComponent<Props> = (props) => {
   const theme = useTheme();
   const [info, setInfo] = useState(['All Employees']);
   const [date, setDate] = useState('Today(Apr 3, 2024)');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
   const [showFilter, setShowFilter] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
+  const { data: employees, isLoading, isError } = useGetEmployees();
+  console.log('employee: ', employees);
   const boxRef = useRef();
   const handleChangeEmployee = (event: SelectChangeEvent<string>) => {
     const value = event;
@@ -95,6 +100,10 @@ export const Filter: FunctionComponent<Props> = (props) => {
               handleClose={() => setShowFilter(false)}
               boxRef={boxRef}
               menueId='my secondary id'
+              startDate={startDate}
+              handleStartDate={(val) => setStartDate(val)}
+              endData={endDate}
+              handleEndData={(val) => setEndDate(val)}
             />
           )}
         </Box>
@@ -118,10 +127,10 @@ export const Filter: FunctionComponent<Props> = (props) => {
           name='branch'
           multiple
         >
-          {EMPLOYEES.map((employee) => (
-            <MenuItem key={employee} value={employee} sx={{ py: 0 }}>
-              <Checkbox checked={info.indexOf(employee) > -1} />
-              <ListItemText primary={employee} />
+          {employees?.results?.map((employee) => (
+            <MenuItem key={employee.id} value={employee.name} sx={{ py: 0 }}>
+              <Checkbox checked={info.indexOf(employee.name) > -1} />
+              <ListItemText primary={employee.name} />
             </MenuItem>
           ))}
         </Select>

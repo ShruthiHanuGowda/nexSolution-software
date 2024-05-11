@@ -2,6 +2,7 @@ import React from 'react';
 import { styled } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import { DatePicker } from '@mui/x-date-pickers';
+import dayjs from 'dayjs';
 
 import { Body2, FormControl, Grid } from '@flyksoft/design';
 
@@ -9,6 +10,10 @@ interface IMenuGroupedProps {
   boxRef: any;
   handleClose: () => void | undefined;
   menueId: string;
+  startDate: string;
+  endData: string;
+  handleStartDate: (val: string) => void;
+  handleEndData: (val: string) => void;
 }
 
 export const DateMenu: React.FC<IMenuGroupedProps> = (props) => {
@@ -28,9 +33,12 @@ export const DateMenu: React.FC<IMenuGroupedProps> = (props) => {
             <Grid item>
               <Body2 mb={2}>Start date</Body2>
               <StyledDatePicker
-                id='start date menue'
+                value={dayjs(props.startDate)}
+                id='start date picker'
                 onChange={(date) => {
-                  console.log('');
+                  if (date && dayjs(date).isValid()) {
+                    props.handleStartDate(dayjs(date).format('YYYY-MM-DD'));
+                  }
                 }}
               />
             </Grid>
@@ -39,9 +47,12 @@ export const DateMenu: React.FC<IMenuGroupedProps> = (props) => {
                 End date
               </Body2>
               <StyledDatePicker
-                id='end date menue'
+                value={dayjs(props.endData)}
+                id='end date picker'
                 onChange={(date) => {
-                  console.log('');
+                  if (date && dayjs(date).isValid()) {
+                    props.handleEndData(dayjs(date).format('YYYY-MM-DD'));
+                  }
                 }}
               />
             </Grid>
