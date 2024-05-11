@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Autocomplete,
   CircularProgress,
@@ -18,11 +18,13 @@ import { TrashSvg } from '@flyksoft/icons/svg';
 import { appintmentTimeAtom } from '../../../MainAppointmentScreen';
 
 const ServiceComponent = ({ service, index, services, setServices }) => {
-  const timeInfo = useAtomValue(appintmentTimeAtom);
+  console.log('service', service);
 
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
 
-  const [selectedEmployee, setSelectedEmployee] = useState(timeInfo?.employee);
+  const [selectedEmployee, setSelectedEmployee] = useState(
+    selectedAppintmentTime?.employee
+  );
   const [selectedDuration, setSelectedDuration] = useState('');
   const [startTime, setStartTime] = useState(
     get24HourTimeFromISOString(selectedAppintmentTime?.time?.startStr)
@@ -41,28 +43,27 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
       price: item?.price,
     })) || [];
 
-  useEffect(() => {
-    if (
-      !selectedEmployee &&
-      selectedAppintmentTime?.employee &&
-      employeesList.length > 0
-    ) {
-      const selected = employeesList.find(
-        (employee) => employee.id === selectedAppintmentTime?.employee
-      );
-      setSelectedEmployee(selected?.label);
-      setSelectedDuration(selected?.duration);
+  // useEffect(() => {
+  //   if (
+  //     !selectedEmployee &&
+  //     selectedAppintmentTime?.employee &&
+  //     employeesList.length > 0
+  //   ) {
+  //     const selected = employeesList.find(
+  //       (employee) => employee.id === selectedAppintmentTime?.employee
+  //     );
+  //     setSelectedEmployee(selected?.label);
+  //     setSelectedDuration(selected?.duration);
 
-      const selectedService = services.find(
-        (item) => item.service === service.service
-      );
-
-      selectedService.startAt = startTime;
-      selectedService.price = selected?.price;
-      selectedService.duration = selected?.duration;
-      selectedService.employee = selected.id;
-    }
-  }, [selectedAppintmentTime, employeesList, selectedEmployee]);
+  //     const selectedService = services.find(
+  //       (item) => item.service === service.service
+  //     );
+  //     selectedService.startAt = startTime;
+  //     selectedService.price = selected?.price;
+  //     selectedService.duration = selected?.duration;
+  //     selectedService.employee = selected.id;
+  //   }
+  // }, [selectedAppintmentTime, employeesList, selectedEmployee]);
 
   const deleteService = (index) => {
     // Delete the service from the services state
@@ -106,6 +107,7 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
                     (item) => item.service === service.service
                   );
                   selectedService.employee = newValue.id;
+                  console.log('selectedService', selectedService);
                   // selectedService.price = newValue.price;
                   // selectedService.duration = newValue.duration;
                 }
@@ -153,7 +155,7 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
           </Box>
           <Box sx={{ display: 'flex', gap: 1 }}>
             <Body2 sx={{ fontSize: '12px', color: '#808080' }}>for</Body2>
-            <Body2>{selectedDuration}</Body2>
+            <Body2>{service?.duration}</Body2>
 
             {/* <InputText
               type='number'
