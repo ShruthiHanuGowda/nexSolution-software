@@ -22,6 +22,8 @@ export const EmployeeList = () => {
         flexDirection: 'column',
         py: 3,
         px: { lg: 3, xs: 2 },
+        overflow: 'scroll',
+        maxHeight: '40rem',
       }}
     >
       <Hidden lgDown>
