@@ -176,7 +176,7 @@ export const ReportSideBar = () => {
   };
 
   return (
-    <SideBar>
+    <SideBar noBorder={true}>
       <Grid container p={2} direction='column'>
         {SideBarItem.map((item) => {
           return (
