@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ListSubheader, Typography } from '@mui/material';
 import { useGetEmployeesServiceSearch } from 'apis/Employee/EmployeeApis';
+import { get24HourTimeFromISOString } from 'helpers/date';
 import { useAtom, useAtomValue } from 'jotai';
 
 import {
@@ -21,11 +22,11 @@ const AppointmentServices = () => {
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [services, setServices] = useState([]);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
-  const timeInfo = useAtomValue(appintmentTimeAtom);
+  const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
 
   const { data: searchService } = useGetEmployeesServiceSearch(
     serviceQuery,
-    timeInfo?.employee
+    selectedAppintmentTime?.employee
   );
 
   const serviceList =
@@ -35,6 +36,11 @@ const AppointmentServices = () => {
         label: service.name,
         service: service.id,
         price: service.price,
+        duration: service.duration,
+        employee: selectedAppintmentTime?.employee,
+        startAt: get24HourTimeFromISOString(
+          selectedAppintmentTime?.time?.startStr
+        ),
       }))
     ) || [];
 
