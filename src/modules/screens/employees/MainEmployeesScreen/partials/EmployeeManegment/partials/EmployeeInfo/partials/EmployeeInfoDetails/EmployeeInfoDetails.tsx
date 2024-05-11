@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Button } from '@mui/material';
-import { useTheme } from '@mui/material';
+import { Button, useTheme } from '@mui/material';
 
 import { Box, List, Subtitle1 } from '@flyksoft/design/components';
 import { EditSvg } from '@flyksoft/icons/svg';
 
-import { EmployeeEditDetails, EmployeeInfoUserDetails } from './partials';
+import { AddEmployee } from '../../../AddEmployee';
+
+import { EmployeeInfoUserDetails } from './partials';
 
 export type EmployeeInfoDetailsType = {
   employeeDetails: {
@@ -100,7 +101,8 @@ export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
           </List>
         </Box>
       ) : (
-        <EmployeeEditDetails
+        <AddEmployee
+          edit={true}
           employeeDetails={employeeDetails}
           employeeId={employeeId}
           onCancel={() => setEditMode(false)}

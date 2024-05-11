@@ -32,7 +32,7 @@ const fetchEmployees = async (
 export const useGetEmployees = (query?: string) => {
   const selectebranchId = useAtomValue(selectedBranchIdAtom);
   return useQuery<TPaginatedAPIResult<TEmployee>>({
-    queryKey: ['employees', query, selectebranchId],
+    queryKey: ['employees'],
     queryFn: () =>
       axios
         .get(`${BASE_URL}/employees?showArchived=false&page=1&itemCount=100`, {
@@ -255,7 +255,6 @@ const updateEmployeeNotificationOptions = async (
   notifications: INotificationOptions,
   token: string
 ) => {
-  console.log('notifications: ', notifications);
   const response = await fetch(
     `${BASE_URL}/employee/${employeeId}/notificationOptions`,
     {
@@ -372,6 +371,59 @@ export const useAddEmployee = () => {
     },
   });
   return { addEmployee, isLoading, isError, isSuccess };
+};
+
+export const useEditEmployee = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const { mutateAsync: editEmployee, isLoading } = useMutation({
+    mutationKey: ['update-employee'],
+    mutationFn: (body: any) => axios.put(`${BASE_URL}/employee`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['employees']);
+      queryClient.refetchQueries(['employee']);
+      setAlert({
+        open: true,
+        message: 'Employee edited successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { editEmployee, isLoading };
+};
+
+export const useGetEmployee = (employeeId: string) => {
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    data: employeeDetails,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ['employee', employeeId],
+    queryFn: () =>
+      axios
+        .get(`${BASE_URL}/employee/${employeeId}/details`)
+        .then((x) => x.data),
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { employeeDetails, isLoading, isError };
 };
 
 const fetchEmployeesServiceQuery = async (

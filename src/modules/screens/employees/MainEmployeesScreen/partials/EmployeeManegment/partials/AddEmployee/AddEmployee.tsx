@@ -7,7 +7,7 @@ import {
   useDeleteCategoryMutation,
   useFetchCategoriesQuery,
 } from 'apis/Category/categoryApi';
-import { useAddEmployee } from 'apis/Employee/EmployeeApis';
+import { useAddEmployee, useEditEmployee } from 'apis/Employee/EmployeeApis';
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { useAtom, useAtomValue } from 'jotai';
@@ -39,11 +39,15 @@ import ManageCategoryModal, {
   selectedCategoryAtom,
 } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/ManageCategoryModal';
 import { ROUTES } from '@flyksoft/routes/router';
+interface IAddEmployeeProps {
+  employeeDetails: any;
+  edit: boolean;
+}
 
-export const AddEmployee = () => {
+export const AddEmployee = (props) => {
   const theme = useTheme();
   const navigate = useNavigate();
-
+  const { editEmployee } = useEditEmployee();
   const [manageCategoryModal, setManageCategoryModal] = useAtom(
     manageCategoryModalAtom
   );
@@ -62,19 +66,30 @@ export const AddEmployee = () => {
     setDeleteCategoryModal(false);
   };
 
-  const { data: categories } = useFetchCategoriesQuery('product');
+  const { data: categories } = useFetchCategoriesQuery('employee');
   const { addEmployee, isLoading, isError, isSuccess } = useAddEmployee();
   const onSubmit = async (values, actions) => {
     const phoneSplitedPrefix = values.prefixnumber.split(/\s(.+)/)[0];
     const phoneSplitedNumber = values.prefixnumber.split(/\s(.+)/)[1];
-    await addEmployee({
-      ...values,
-      phone: {
-        prefix: phoneSplitedPrefix,
-        number: phoneSplitedNumber.replace(/ /g, ''),
-      },
-      userType: values.userType.toLowerCase(),
-    });
+    if (props.edit) {
+      editEmployee({
+        ...values,
+        phone: {
+          prefix: phoneSplitedPrefix,
+          number: phoneSplitedNumber.replace(/ /g, ''),
+        },
+        userType: values.userType.toLowerCase(),
+      });
+    } else {
+      await addEmployee({
+        ...values,
+        phone: {
+          prefix: phoneSplitedPrefix,
+          number: phoneSplitedNumber.replace(/ /g, ''),
+        },
+        userType: values.userType.toLowerCase(),
+      });
+    }
   };
   useEffect(() => {
     if (isSuccess) {
@@ -98,17 +113,30 @@ export const AddEmployee = () => {
       lastName: '',
       email: '',
       prefixnumber: '',
-      userType: '',
+      userType: 'Normal',
       timeClockPin: '',
       isServiceProvider: false,
       enableOnlineBooking: false,
       requireCreditCard: false,
-      gender: '',
+      gender: 'male',
       birthday: '',
+      category: '',
     },
     validationSchema: employeeSchema,
     onSubmit,
   });
+
+  useEffect(() => {
+    if (props.employeeDetails) {
+      const phone = props.employeeDetails.phone;
+      const phonePrefix = phone.prefix + ' ' + phone.number;
+      setValues({
+        ...props.employeeDetails,
+        prefixnumber: phonePrefix,
+        category: props.employeeDetails.category.id,
+      });
+    }
+  }, [props?.employeeDetails]);
 
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
@@ -118,14 +146,14 @@ export const AddEmployee = () => {
           borderRadius: (theme) => theme.spacing(3),
           border: (theme) => `1px solid ${theme.palette.grey[300]}`,
           boxShadow: (theme) => theme.shadows[17],
-
-          mx: { lg: 10, xs: 2 },
-          my: { lg: 4.5, xs: 2 },
+          width: 'auto',
+          mx: { lg: props?.edit ? 1 : 10, xs: 2 },
+          my: { lg: props?.edit ? 1 : 4.5, xs: 2 },
           py: { lg: 4, xs: 2 },
           px: { lg: 7, xs: 3 },
         }}
       >
-        <Subtitle2>New Employee</Subtitle2>
+        <Subtitle2>{props.edit ? 'Details' : ' New Employee'}</Subtitle2>
         <Box
           sx={{
             pt: 3,
@@ -251,12 +279,12 @@ export const AddEmployee = () => {
               Category
             </Body2>
             <Select
-              defaultValue=''
               fullWidth
-              onChange={(value) => console.log('sdf')}
+              value={values.category}
+              onChange={(e) => setFieldValue('category', e.target.value)}
             >
               {categories?.data?.results?.map((i) => (
-                <MenuItem value={i.name}>{i.name}</MenuItem>
+                <MenuItem value={i.id}>{i.name}</MenuItem>
               ))}
             </Select>
 
@@ -276,13 +304,14 @@ export const AddEmployee = () => {
             <Select
               defaultValue='Normal'
               fullWidth
+              value={values.userType}
               onChange={(e) => {
                 setFieldValue('userType', e.target.value);
               }}
             >
               {[
-                { value: 'Normal', lable: 'Normal' },
-                { value: 'Admin', lable: 'Admin' },
+                { value: 'normal', lable: 'Normal' },
+                { value: 'admin', lable: 'Admin' },
               ].map((i) => (
                 <MenuItem value={i.value}>{i.lable}</MenuItem>
               ))}
@@ -373,6 +402,7 @@ export const AddEmployee = () => {
           <Select
             fullWidth
             defaultValue='male'
+            value={values.gender}
             onChange={(e) => setFieldValue('gender', e.target.value)}
           >
             {[

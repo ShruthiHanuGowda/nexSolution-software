@@ -115,7 +115,9 @@ export const useCreateCategoryMutation = () => {
   );
 };
 
-export const useFetchCategoriesQuery = (type: 'service' | 'product') => {
+export const useFetchCategoriesQuery = (
+  type: 'service' | 'product' | 'employee'
+) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
 
   const loginResponse = useAtomValue(loginResponseAtom);

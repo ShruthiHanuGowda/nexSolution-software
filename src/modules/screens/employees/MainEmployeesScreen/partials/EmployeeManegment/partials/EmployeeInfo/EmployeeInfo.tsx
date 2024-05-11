@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router';
 import { useGetEmployeeDetailsQuery } from 'apis/Employee';
+import { useGetEmployee } from 'apis/Employee/EmployeeApis';
 import { useSetAtom } from 'jotai';
 import moment from 'moment';
 import { NumberParam, useQueryParam } from 'use-query-params';
@@ -61,12 +62,7 @@ export const EmployeeInfo = () => {
       describe: '',
     });
   }, []);
-  const {
-    data: employeeDetails,
-    error,
-    isLoading,
-  } = useGetEmployeeDetailsQuery({ id });
-
+  const { employeeDetails, isLoading, isError } = useGetEmployee(id);
   const [value, setValue] = React.useState(0);
   const [infoBox] = useQueryParam('info-box', NumberParam);
   const infoBoxes = [
@@ -84,7 +80,7 @@ export const EmployeeInfo = () => {
 
   return (
     <>
-      {!isLoading && !error ? (
+      {!isLoading && !isError ? (
         <Box
           sx={{
             borderLeft: (theme) => `2px solid ${theme.palette.grey[300]}`,
