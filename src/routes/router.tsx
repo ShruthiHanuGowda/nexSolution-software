@@ -1817,7 +1817,7 @@ export const router = createBrowserRouter(
                 },
                 {
                   path: defineRoutes(ROUTES.EMPLOYEES_ADD.main.path),
-                  element: <AddEmployee />,
+                  element: <AddEmployee edit={false} />,
                 },
                 {
                   path: defineRoutes(ROUTES.EMPLOYEES_INFO.main.path),

@@ -133,7 +133,7 @@ export const AddEmployee = (props) => {
       setValues({
         ...props.employeeDetails,
         prefixnumber: phonePrefix,
-        category: props.employeeDetails.category.id,
+        category: props?.employeeDetails?.category?.id,
       });
     }
   }, [props?.employeeDetails]);
@@ -441,7 +441,7 @@ export const AddEmployee = (props) => {
               type='submit'
               disabled={isSubmitting}
             >
-              Create
+              {props?.edit ? 'Save' : 'Create'}
             </Button>
           </Box>
         </Box>
