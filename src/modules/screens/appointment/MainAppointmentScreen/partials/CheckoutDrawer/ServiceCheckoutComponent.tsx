@@ -1,16 +1,21 @@
 import { useEffect, useState } from 'react';
+import ExpandLess from '@mui/icons-material/ExpandLess';
 import {
   Autocomplete,
+  Box,
   CircularProgress,
+  Collapse,
+  Divider,
+  List,
+  ListItemButton,
   styled,
   TextField,
   Typography,
 } from '@mui/material';
 import { useGetServicesEmployeeQuery } from 'apis/Service/serviceApis';
 
-import { Body2, Box, Divider, InputText } from '@flyksoft/design/components';
-import { TrashSvg } from '@flyksoft/icons/svg';
-
+import { Body2, InputText } from '@flyksoft/design/components';
+import { ArrowRight, TrashSvg } from '@flyksoft/icons/svg';
 const ServiceCheckoutComponent = ({
   service,
   index,
@@ -20,6 +25,7 @@ const ServiceCheckoutComponent = ({
   const [selectedEmployee, setSelectedEmployee] = useState(service.employee);
   const [price, setPrice] = useState(service.price);
   const [showPrice, setShowPrice] = useState(false);
+  const [open, setOpen] = useState(false);
 
   const { data: servicesEmployee, isLoading } = useGetServicesEmployeeQuery(
     service.service,
@@ -62,95 +68,166 @@ const ServiceCheckoutComponent = ({
       setSelectedEmployee(selected?.id);
     }
   }, [employeesList, selectedEmployee, service]);
+
+  const handleClick = () => {
+    setOpen(!open);
+  };
   return (
-    <Box key={index}>
-      <Box sx={{ p: 3, display: 'flex', flexDirection: 'column' }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 4 }}>
-          <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
-            {service.label}
-          </Body2>
-          <TrashSvg fill='#808080' onClick={() => deleteService(index)} />
-        </Box>
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            mb: 2,
-          }}
-        >
-          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-            <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-              <Body2 sx={{ fontSize: '12px', color: '#808080', mr: 1 }}>
-                Price
+    <Box sx={{ display: 'flex', flexDirection: 'column', mt: 1 }}>
+      <List
+        sx={{
+          pl: 3,
+          width: '100%',
+          maxWidth: 360,
+          bgcolor: 'background.paper',
+          '& .MuiButtonBase-root': {
+            paddingLeft: 0,
+            paddingBottom: 0,
+          },
+          '&. MuiList-root': {
+            paddingBottom: 0,
+          },
+        }}
+        component='nav'
+        aria-labelledby='nested-list-subheader'
+      >
+        <ListItemButton onClick={handleClick}>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              width: '100%',
+              alignItems: 'center',
+            }}
+          >
+            <Box sx={{ display: 'flex' }}>
+              {open ? <ExpandLess /> : <ArrowRight />}
+              <Body2
+                sx={{ fontSize: '14px', fontWeight: '600', ml: 2, mt: '2px' }}
+              >
+                {service.label}
               </Body2>
-              {!showPrice ? (
-                <Typography fontSize={14} fontWeight={500} color='#101010'>
-                  AED {service.price}
+            </Box>
+            {open ? (
+              <TrashSvg fill='#808080' onClick={() => deleteService(index)} />
+            ) : (
+              <Typography fontSize={14} fontWeight={500} color='#101010'>
+                AED {service.price}
+              </Typography>
+            )}
+            {/* {!showPrice ? (
+            <Typography fontSize={14} fontWeight={500} color='#101010'>
+              AED {service.price}
+            </Typography>
+          ) : (
+            <InputText
+              sx={{
+                '& .MuiInputBase-input': {
+                  width: '100px',
+                  padding: '6px !important',
+                },
+              }}
+              value={price}
+              onChange={handlePriceChange}
+            />
+          )} */}
+            {/* <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                mb: 2,
+              }}
+            >
+              <Box onClick={() => setShowPrice(!showPrice)}>
+                <Typography fontSize={12} fontWeight={500} color='#5546A0'>
+                  Change price
                 </Typography>
-              ) : (
-                <InputText
-                  sx={{
-                    '& .MuiInputBase-input': {
-                      width: '100px',
-                      padding: '6px !important',
-                    },
-                  }}
-                  value={price}
-                  onChange={handlePriceChange}
-                />
-              )}
+              </Box>
+            </Box> */}
+          </Box>
+        </ListItemButton>
+        <Collapse in={open} timeout='auto' unmountOnExit>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              mt: 2,
+              pl: 5,
+            }}
+          >
+            <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+              <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+                <Body2 sx={{ fontSize: '12px', color: '#808080', mr: 1 }}>
+                  Price
+                </Body2>
+                {!showPrice ? (
+                  <Typography fontSize={14} fontWeight={500} color='#101010'>
+                    AED {service.price}
+                  </Typography>
+                ) : (
+                  <InputText
+                    sx={{
+                      '& .MuiInputBase-input': {
+                        width: '100px',
+                        padding: '6px !important',
+                      },
+                    }}
+                    value={price}
+                    onChange={handlePriceChange}
+                  />
+                )}
+              </Box>
+            </Box>
+            <Box onClick={() => setShowPrice(!showPrice)}>
+              <Typography fontSize={12} fontWeight={500} color='#5546A0'>
+                Change price
+              </Typography>
             </Box>
           </Box>
-          <Box onClick={() => setShowPrice(!showPrice)}>
-            <Typography fontSize={12} fontWeight={500} color='#5546A0'>
-              Change price
-            </Typography>
-          </Box>
-        </Box>
+        </Collapse>
+      </List>
+      <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center', pl: 8 }}>
+        <Body2 sx={{ fontSize: '12px', color: '#808080' }}>with</Body2>
+        {isLoading ? (
+          <CircularProgress
+            sx={{
+              width: '40px !important',
+              height: '40px !important',
+            }}
+          />
+        ) : (
+          <StyledAutocomplete
+            disablePortal
+            id='employee'
+            value={
+              employeesList.find((employee) => employee.id === selectedEmployee)
+                ?.label
+            }
+            options={employeesList}
+            sx={{}}
+            onChange={(event, newValue) => {
+              if (newValue) {
+                setSelectedEmployee(newValue.id);
+                const selectedService = services.find(
+                  (item) => item.service === service.service
+                );
 
-        <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
-          <Body2 sx={{ fontSize: '12px', color: '#808080' }}>with</Body2>
-          {isLoading ? (
-            <CircularProgress
-              sx={{
-                width: '40px !important',
-                height: '40px !important',
-              }}
-            />
-          ) : (
-            <StyledAutocomplete
-              disablePortal
-              id='employee'
-              value={
-                employeesList.find(
-                  (employee) => employee.id === selectedEmployee
-                )?.label
+                selectedService.employee = newValue.id;
+                selectedService.price = newValue.price;
+                selectedService.duration = newValue.duration;
               }
-              options={employeesList}
-              sx={{}}
-              onChange={(event, newValue) => {
-                if (newValue) {
-                  setSelectedEmployee(newValue.id);
-                  const selectedService = services.find(
-                    (item) => item.service === service.service
-                  );
-
-                  selectedService.employee = newValue.id;
-                  selectedService.price = newValue.price;
-                  selectedService.duration = newValue.duration;
-                }
-              }}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  placeholder='Employee'
-                  variant='standard'
-                />
-              )}
-            />
-          )}
-        </Box>
+            }}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                placeholder='Employee'
+                variant='standard'
+              />
+            )}
+          />
+        )}
       </Box>
       <Divider />
     </Box>

@@ -116,8 +116,8 @@ export const AppointmentEditDrawer = () => {
         service: item.service.id,
         employee: item.employee.id,
         price: item.price,
-        duration: item?.duration ?? 15,
-        startAt: item?.startAt ?? '10:00',
+        duration: item?.duration,
+        startAt: item?.startAt,
       }));
 
       setServices(newServices);
