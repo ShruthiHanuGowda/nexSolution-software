@@ -7,21 +7,19 @@ import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 import CustomerCheckout from '../CheckoutDrawer/CustomerCheckout';
+import ProductsCheckout from '../CheckoutDrawer/ProductsCheckout';
 import ServicesCheckout from '../CheckoutDrawer/ServicesCheckout';
 
 export const checkoutDrawerAtom = atom('');
 export const appointmentEditCheckoutAtom = atom();
 
 export const CheckoutDrawer = () => {
-  const [products, setProducts] = useState([]);
   const [services, setServices] = useState([]);
 
   const [appointmentEditCheckout, setAppointmentEditCheckout] = useAtom(
     appointmentEditCheckoutAtom
   );
-  const [showAutoCompleteProducts, setShowAutoCompleteProducts] =
-    useState(false);
-
+  console.log('appointmentEditCheckout', appointmentEditCheckout);
   const [checkoutDrawer, setCheckoutDrawer] = useAtom(checkoutDrawerAtom);
 
   const { data: appointmentDetails } = useGetAppointmentDetails(checkoutDrawer);
@@ -85,87 +83,7 @@ export const CheckoutDrawer = () => {
         <Divider />
         <CustomerCheckout />
         <ServicesCheckout services={services} setServices={setServices} />
-
-        {/* ///////////////////////////////////////////////////////////////// */}
-        {/* <Box>
-          {products.map((service, index) => {
-            return (
-              <ProductCheckoutComponent
-                key={index}
-                service={service}
-                index={index}
-                services={services}
-                setServices={setServices}
-              />
-            );
-          })}
-          {showAutoCompleteProducts ? (
-            <Autocomplete
-              disablePortal
-              // value={serviceList.find((item) => item.id === service)?.label}
-              id='combo-box-demo'
-              options={serviceList}
-              sx={{
-                mt: 2,
-                px: { lg: 3, xs: 4 },
-                alignContent: 'center',
-                '& .MuiInputBase-input': {
-                  fontWeight: '500 !important',
-                  fontSize: '14px',
-                },
-
-                '& .MuiOutlinedInput-root': {
-                  padding: 0,
-                  paddingLeft: '8px',
-                },
-                '& .MuiTypography-root': {
-                  fontSize: '14px',
-                  fontWeight: 600,
-                },
-              }}
-              onChange={(event, newValue) => {
-                if (newValue) {
-                  // setShowAutocomplete(false);
-                  addService(newValue);
-                }
-              }}
-              renderInput={(params) => (
-                <InputText
-                  {...params}
-                  value={serviceQuery}
-                  onChange={(e) => setServiceQuery(e.target.value)}
-                  placeholder='Search service...'
-                  sx={{
-                    '& .MuiAutocomplete-endAdornment': {
-                      display: 'none',
-                    },
-                  }}
-                />
-              )}
-            />
-          ) : (
-            <Box
-              display='flex'
-              sx={{ mt: 1, pl: 3, pt: 1 }}
-              flexDirection='row'
-              onClick={() => setShowAutoCompleteProducts(true)}
-            >
-              <AddSquare style={{ cursor: 'pointer', width: '14px' }} />{' '}
-              <Body2
-                alignItems='center'
-                justifyContent='center'
-                display='flex'
-                sx={{
-                  ml: 1,
-                  color: (theme: any) => theme.palette.primary.main,
-                  cursor: 'pointer',
-                }}
-              >
-                Add Product
-              </Body2>
-            </Box>
-          )}
-        </Box> */}
+        <ProductsCheckout />
       </Box>
 
       <Divider sx={{ mt: 3 }} />
