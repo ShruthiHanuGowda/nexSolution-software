@@ -165,6 +165,7 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
             <EmployeeArchiveModal
               employeeId={props.employeeId}
               onclose={handleCloseArchiveModal}
+              archive={true}
             />
           </Modal>
 

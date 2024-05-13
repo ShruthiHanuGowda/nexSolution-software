@@ -1,13 +1,15 @@
 import React from 'react';
-import { useTheme } from '@mui/material';
-import { ButtonBase } from '@mui/material';
+import { ButtonBase, useTheme } from '@mui/material';
 import { useArchiveEmployeeMutation } from 'apis/Employee/EmployeeApi';
+import { useHandleArchiveEmployee } from 'apis/Employee/EmployeeApis';
 
 import { Body1, Box, Button, H4 } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
+
 type EmployeeArchiveModalProps = {
   employeeId: number;
   onclose: () => void;
+  archive: boolean;
 };
 
 export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
@@ -17,11 +19,12 @@ export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
   const [archiveEmployee] = useArchiveEmployeeMutation();
 
   const employeeArchiveHandler = async (employeeId: number) => {
-    const archiveRes = await archiveEmployee({ id: employeeId });
-    if (archiveRes?.data?.status) {
-      props.onclose();
-    }
+    handleArchiveEmployee(employeeId);
   };
+
+  const { handleArchiveEmployee, isLoading } = useHandleArchiveEmployee(
+    props.archive
+  );
 
   return (
     <>
@@ -54,7 +57,7 @@ export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
             <CloseSvg />
           </ButtonBase>
           <H4 sx={{ fontSize: { lg: 28, xs: 15 }, fontWeight: 600 }}>
-            Archive Employee
+            {props.archive ? 'Archive Employee' : 'UnArchive Emplooye'}
           </H4>
           <Body1
             sx={{
@@ -67,7 +70,9 @@ export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
               },
             }}
           >
-            Are you sure you want to archive Guy webb?
+            {props.archive
+              ? 'Are you sure you want to archive employee ?'
+              : 'Are you sure you want to unarchive employee ?'}
           </Body1>
           <Body1
             sx={{
@@ -82,8 +87,9 @@ export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
               },
             }}
           >
-            Guy will no longer be able to login and will be removed from
-            Flyksoft. You can un-archive the employee later if needed.
+            {props.archive
+              ? 'employee will no longer be able to login and will be removed from Flyksoft. You can un-archive the employee later if needed.'
+              : 'you are unarchiving the employee'}
           </Body1>
 
           <Box
@@ -103,9 +109,10 @@ export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
+              disabled={isLoading}
               onClick={() => employeeArchiveHandler(props.employeeId)}
             >
-              Archive
+              {props.archive ? 'Archive' : 'UnArchive'}
             </Button>
           </Box>
         </Box>

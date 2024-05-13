@@ -34,7 +34,7 @@ export const AddExpense = () => {
 
   const { data: vatTypes } = useGetVatsQuery();
   const { expensesPaymentMethods } = useGetExpensesPaymentMethods();
-  const { data: employees } = useGetEmployees();
+  const { data: employees } = useGetEmployees('' , false);
 
   const { editExpense } = useEditExpense();
   const { addExpense } = useAddExpense();

@@ -9,7 +9,7 @@ import { TCategory } from 'types/category';
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
 export interface Category {
-  id: string;
+  id?: string;
   name: string;
   type: string;
 }

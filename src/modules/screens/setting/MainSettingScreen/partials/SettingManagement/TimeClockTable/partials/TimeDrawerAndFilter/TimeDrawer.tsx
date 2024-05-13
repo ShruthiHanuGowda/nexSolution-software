@@ -56,8 +56,10 @@ export const TimeDrawer: FunctionComponent<Props> = (props) => {
     props.onClose();
   };
 
-  const { data: employees, isLoading: employeesLoading } =
-    useGetEmployees(employeeQuery);
+  const { data: employees, isLoading: employeesLoading } = useGetEmployees(
+    employeeQuery,
+    false
+  );
 
   const list = () => (
     <Stack

@@ -30,8 +30,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
   const [endDate, setEndDate] = useState('');
   const [showFilter, setShowFilter] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
-  const { data: employees, isLoading, isError } = useGetEmployees();
-  console.log('employee: ', employees);
+  const { data: employees, isLoading, isError } = useGetEmployees('', false);
   const boxRef = useRef();
   const handleChangeEmployee = (event: SelectChangeEvent<string>) => {
     const value = event;

@@ -44,7 +44,7 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
 
   const { addTimeClock, addTimeClockLoading } = useAddTimeClock();
   const selectedBranch = useAtomValue(selectedBranchAtom);
-  const { data: employees, isLoading: employeesLoading } = useGetEmployees();
+  const { data: employees, isLoading: employeesLoading } = useGetEmployees('' , false);
 
   const handleClose = () => {
     searchParams.delete('id');

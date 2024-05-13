@@ -29,15 +29,18 @@ const fetchEmployees = async (
   }
   return response.json();
 };
-export const useGetEmployees = (query?: string) => {
+export const useGetEmployees = (query?: string, archived?: boolean) => {
   const selectebranchId = useAtomValue(selectedBranchIdAtom);
   return useQuery<TPaginatedAPIResult<TEmployee>>({
-    queryKey: ['employees'],
+    queryKey: ['employees', archived],
     queryFn: () =>
       axios
-        .get(`${BASE_URL}/employees?showArchived=false&page=1&itemCount=100`, {
-          params: { query: query || undefined },
-        })
+        .get(
+          `${BASE_URL}/employees?showArchived=${archived}&page=1&itemCount=100`,
+          {
+            params: { query: query || undefined },
+          }
+        )
         .then((x) => x.data),
   });
 };
@@ -467,4 +470,35 @@ export const useGetEmployeesServiceSearch = (
       enabled: !!query && !!employeeId && !!loginResponse?.accessToken,
     }
   );
+};
+
+export const useHandleArchiveEmployee = (archive: boolean) => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const { mutateAsync: handleArchiveEmployee, isLoading } = useMutation({
+    mutationKey: ['archie-employee'],
+    mutationFn: (id: string) =>
+      axios.patch(`${BASE_URL}/employee/${id}/archive`, {
+        isArchived: archive,
+      }),
+    onSuccess: () => {
+      queryClient.refetchQueries(['employees']);
+      queryClient.refetchQueries(['employee']);
+      setAlert({
+        open: true,
+        message: `Employee ${archive ? 'archived' : 'unarchived'} successfully!`,
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { handleArchiveEmployee, isLoading };
 };

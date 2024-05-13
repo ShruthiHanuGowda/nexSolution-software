@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
@@ -8,12 +9,14 @@ import { AddSvg } from '@flyksoft/icons/svg';
 import { AddBottomButton } from '@flyksoft/modules/Components';
 import { ROUTES } from '@flyksoft/routes/router';
 
-import { EmployeeListItem } from './partials';
+import { ListEmployeeArchiveModal } from '../ListEmployeeArchiveModal/ListEmployeeArchiveModal';
 
+import { EmployeeListItem } from './partials';
 export const EmployeeList = () => {
   const theme = useTheme();
   const matches = useMediaQuery('(max-width:450px)');
-  const { data: employees } = useGetEmployees();
+  const [showArchiveModal, setShowArchiveModal] = useState(false);
+  const { data: employees } = useGetEmployees('', false);
   const navigate = useNavigate();
   return (
     <Box
@@ -81,6 +84,7 @@ export const EmployeeList = () => {
           }}
           variant='contained'
           size='medium'
+          onClick={() => setShowArchiveModal(true)}
         >
           Show Archived Employees
         </Button>
@@ -90,6 +94,10 @@ export const EmployeeList = () => {
           />
         ) : null}
       </Box>
+      <ListEmployeeArchiveModal
+        open={showArchiveModal}
+        onClose={() => setShowArchiveModal(false)}
+      />
     </Box>
   );
 };
