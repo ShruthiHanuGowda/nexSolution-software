@@ -32,7 +32,7 @@ const fetchEmployees = async (
 export const useGetEmployees = (query?: string, archived?: boolean) => {
   const selectebranchId = useAtomValue(selectedBranchIdAtom);
   return useQuery<TPaginatedAPIResult<TEmployee>>({
-    queryKey: ['employees', archived],
+    queryKey: ['employees', archived, query],
     queryFn: () =>
       axios
         .get(

@@ -7,6 +7,7 @@ import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 import CustomerCheckout from '../CheckoutDrawer/CustomerCheckout';
+import MoreCheckout from '../CheckoutDrawer/MoreCheckout';
 import ProductsCheckout from '../CheckoutDrawer/ProductsCheckout';
 import ServicesCheckout from '../CheckoutDrawer/ServicesCheckout';
 
@@ -84,6 +85,7 @@ export const CheckoutDrawer = () => {
         <CustomerCheckout />
         <ServicesCheckout services={services} setServices={setServices} />
         <ProductsCheckout />
+        <MoreCheckout />
       </Box>
 
       <Divider sx={{ mt: 3 }} />

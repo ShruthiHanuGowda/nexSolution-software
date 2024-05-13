@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Autocomplete } from '@mui/material';
+import { Autocomplete, ListSubheader, Paper, Typography } from '@mui/material';
 import { useGetEmployeesServiceSearch } from 'apis/Employee/EmployeeApis';
+import { get24HourTimeFromISOString } from 'helpers/date';
 import { useAtomValue } from 'jotai';
 
 import { Body2, Box, InputText } from '@flyksoft/design/components';
@@ -20,13 +21,28 @@ const ServicesCheckout = ({ services, setServices }) => {
     selectedAppintmentTime?.employee
   );
 
+  // const serviceList =
+  //   searchService?.results
+  //     ?.flatMap((item) => item.services)
+  //     .map((service) => ({
+  //       label: service.name,
+  //       service: service.id,
+  //     })) || [];
+
   const serviceList =
-    searchService?.results
-      ?.flatMap((item) => item.services)
-      .map((service) => ({
+    searchService?.results?.flatMap((item) =>
+      item.services.map((service) => ({
+        category: item.name,
         label: service.name,
         service: service.id,
-      })) || [];
+        price: service.price,
+        duration: service.duration,
+        employee: selectedAppintmentTime?.employee,
+        startAt: get24HourTimeFromISOString(
+          selectedAppintmentTime?.time?.startStr
+        ),
+      }))
+    ) || [];
 
   const addService = (service) => {
     setServices([...services, service]);
@@ -47,10 +63,15 @@ const ServicesCheckout = ({ services, setServices }) => {
       })}
       {showAutocomplete ? (
         <Autocomplete
+          PaperComponent={({ children }) => (
+            <Paper
+              sx={{ backgroundColor: '#F7F7F9', border: '1px solid #E0E0E0' }}
+            >
+              {children}
+            </Paper>
+          )}
           disablePortal
-          // value={serviceList.find((item) => item.id === service)?.label}
           id='combo-box-demo'
-          options={serviceList}
           sx={{
             mt: 2,
             px: { lg: 3, xs: 4 },
@@ -69,6 +90,54 @@ const ServicesCheckout = ({ services, setServices }) => {
               fontWeight: 600,
             },
           }}
+          options={serviceList.sort(
+            (a, b) => -b.category.localeCompare(a.category)
+          )}
+          groupBy={(option) => option.category}
+          getOptionLabel={(option) => option.label}
+          renderOption={(props, option) => (
+            <li {...props}>
+              <Box
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  width: '100%',
+                }}
+              >
+                <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
+                  {option.label}
+                </Typography>
+                <Typography sx={{ fontSize: '12px', fontWeight: '600' }}>
+                  AED {option.price}
+                </Typography>
+              </Box>
+            </li>
+          )}
+          renderGroup={(params) => (
+            <li
+              key={params.key}
+              style={{
+                backgroundColor: '#F7F7F9',
+              }}
+            >
+              <ul
+                style={{
+                  padding: 0,
+                  paddingLeft: '16px',
+                  backgroundColor: '#F7F7F9',
+                }}
+              >
+                <Box>
+                  <ListSubheader
+                    sx={{ padding: 0, backgroundColor: '#F7F7F9' }}
+                  >
+                    {params.group}
+                  </ListSubheader>
+                </Box>
+                {params.children}
+              </ul>
+            </li>
+          )}
           onChange={(event, newValue) => {
             if (newValue) {
               setShowAutocomplete(false);

@@ -12,28 +12,43 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import { useGetEmployees } from 'apis/Employee/EmployeeApis';
 import { useGetServicesEmployeeQuery } from 'apis/Service/serviceApis';
+import { useAtomValue } from 'jotai';
 
 import { Body2, InputText } from '@flyksoft/design/components';
 import { ArrowRight, TrashSvg } from '@flyksoft/icons/svg';
+
+import { appintmentTimeAtom } from '../../MainAppointmentScreen';
 const ProductCheckoutComponent = ({
   product,
   index,
   products,
   setProducts,
 }) => {
-  const [selectedEmployee, setSelectedEmployee] = useState(product.employee);
+  const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
+
+  const [selectedEmployee, setSelectedEmployee] = useState(
+    selectedAppintmentTime.employee
+  );
   const [quantity, setQuantity] = useState(1);
   const [price, setPrice] = useState(product.price);
   const [showPrice, setShowPrice] = useState(false);
   const [open, setOpen] = useState(false);
+  const [employeeQuery, setEmployeeQuery] = useState('');
+  console.log('productttt', selectedAppintmentTime);
 
   const { data: servicesEmployee, isLoading } = useGetServicesEmployeeQuery(
     product.service,
     ''
   );
+
+  const { data: employees, isLoading: employeesLoading } = useGetEmployees(
+    employeeQuery,
+    false
+  );
   const employeesList =
-    servicesEmployee?.results?.map((item) => ({
+    employees?.results?.map((item) => ({
       label: item?.name,
       id: item?.id,
       duration: item?.duration,
@@ -202,6 +217,8 @@ const ProductCheckoutComponent = ({
           />
         ) : (
           <StyledAutocomplete
+            // value={employeeQuery}
+            // onChange={(e) => setEmployeeQuery(e.target.value)}
             disablePortal
             id='employee'
             value={

@@ -71,7 +71,6 @@ const ProductsCheckout = () => {
             </Paper>
           )}
           disablePortal
-          // value={serviceList.find((item) => item.id === service)?.label}
           id='combo-box-demo'
           options={productList.sort(
             (a, b) => -b.category.localeCompare(a.category)
