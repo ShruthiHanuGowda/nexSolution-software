@@ -14,7 +14,7 @@ import { ListEmployeeArchiveModal } from '../ListEmployeeArchiveModal/ListEmploy
 import { EmployeeListItem } from './partials';
 export const EmployeeList = () => {
   const theme = useTheme();
-  const matches = useMediaQuery('(max-width:450px)');
+  const matches = useMediaQuery('(max-width:1200px)');
   const [showArchiveModal, setShowArchiveModal] = useState(false);
   const { data: employees } = useGetEmployees('', false);
   const navigate = useNavigate();
