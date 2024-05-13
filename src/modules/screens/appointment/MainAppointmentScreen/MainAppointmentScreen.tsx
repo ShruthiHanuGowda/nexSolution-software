@@ -167,8 +167,6 @@ const MainAppointmentScreen = () => {
   };
 
   const handleDateSelect = (selectInfo, employeeId) => {
-    console.log('selectInfo', selectInfo, employeeId);
-
     setTimeInfo({
       time: selectInfo,
       employee: employeeId,
@@ -184,7 +182,7 @@ const MainAppointmentScreen = () => {
     });
     setAppointmentModal(false);
     setAppointmentEditDrawer('');
-    setAppointmentInfoDrawer(clickInfo.event.id);
+    setAppointmentInfoDrawer(clickInfo.event.extendedProps.eventId);
   };
 
   const handleListView = () => {
@@ -207,7 +205,6 @@ const MainAppointmentScreen = () => {
 
     // Calculate the duration in minutes
     const duration = (endTime.getTime() - startTime.getTime()) / (1000 * 60);
-    console.log('eventInfo', startTime, endTime, duration);
 
     if (agenda) {
       return (
@@ -280,7 +277,7 @@ const MainAppointmentScreen = () => {
         <Box
           sx={{
             display: 'flex',
-            p: 1,
+            p: '2px',
           }}
         >
           <Avatar
@@ -372,7 +369,7 @@ const MainAppointmentScreen = () => {
           ) : (
             appointments?.results?.map((item, index) => {
               const events = item?.services?.map((service) => ({
-                id: service.id,
+                id: service.id + service.service + service.startAt,
                 start: service.date + 'T' + service.startAt,
                 end: service.date + 'T' + service.endAt,
                 extendedProps: {
@@ -380,6 +377,7 @@ const MainAppointmentScreen = () => {
                   employeeImage: item?.employee?.image,
                   employeeId: item?.employee?.id,
                   service: service.service,
+                  eventId: service.id,
                 },
               }));
               return (
@@ -473,6 +471,7 @@ const StyleWrapper = styled(Box)`
   /* .fc-event {
     height: 95px;
   } */
+
   .hide-axis .fc-timegrid-slot-label {
     display: none;
   }
