@@ -58,6 +58,12 @@ export const Shift: React.FC<ShiftProps> = ({
             { value: '10:00:00', lable: '10:00:00' },
             { value: '11:00:00', lable: '11:00:00' },
             { value: '12:00:00', lable: '12:00:00' },
+            { value: '13:00:00', lable: '13:00:00' },
+            { value: '14:00:00', lable: '14:00:00' },
+            { value: '15:00:00', lable: '15:00:00' },
+            { value: '16:00:00', lable: '16:00:00' },
+            { value: '17:00:00', lable: '17:00:00' },
+            { value: '18:00:00', lable: '18:00:00' },
           ].map((i) => (
             <MenuItem
               sx={{ fontSize: matches ? '10px' : '16px' }}
@@ -84,6 +90,11 @@ export const Shift: React.FC<ShiftProps> = ({
           onChange={(value) => handleEndTimeChange(value)}
         >
           {[
+            { value: '8:00:00', lable: '8:00:00' },
+            { value: '9:00:00', lable: '9:00:00' },
+            { value: '10:00:00', lable: '10:00:00' },
+            { value: '11:00:00', lable: '11:00:00' },
+            { value: '12:00:00', lable: '12:00:00' },
             { value: '13:00:00', lable: '13:00:00' },
             { value: '14:00:00', lable: '14:00:00' },
             { value: '15:00:00', lable: '15:00:00' },

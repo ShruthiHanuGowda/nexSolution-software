@@ -1,8 +1,10 @@
+import useMediaQuery from '@mui/material/useMediaQuery';
+import {
+  useCreateWorkingHours,
+  useGetWorkingHoursForDate,
+} from 'apis/Employee/EmployeeApis';
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useGetWorkingHoursForDateQuery } from 'apis/Employee';
-import { useCreateWorkingHoursMutation } from 'apis/Employee/';
 
 import { Body1, Box, Button, ButtonBase, Subtitle1 } from '@flyksoft/design';
 import { FormControlLabel, Switch } from '@flyksoft/design/components';
@@ -32,18 +34,18 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   props: any
 ) => {
   const matches = useMediaQuery('(max-width:450px)');
-  const [createWorkingHours] = useCreateWorkingHoursMutation();
+  const {
+    handleCreateWorkingHours,
+    isLoading: isCreateLoading,
+    isSuccess,
+  } = useCreateWorkingHours();
   const [shifts, setShifts] = useState<Array<ShiftItem>>([]);
   const [notWorking, setNotWorking] = useState<boolean>(false);
   const { id } = useParams();
-  const {
-    data: allShiftsForDate,
-    error,
-    isLoading,
-  } = useGetWorkingHoursForDateQuery({
-    employeeId: id,
-    date: props.date,
-  });
+  const { allShiftsForDate, isLoading, isError } = useGetWorkingHoursForDate(
+    id,
+    props.date
+  );
   const generateRandomId = () => {
     return Math.floor(Math.random() * 1000000); // Adjust the range as needed
   };
@@ -77,11 +79,15 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
     if (props.thisDayOnly) {
       data.isNotWorking = notWorking;
     }
-    const result = await createWorkingHours({ createWoringHourBody: data });
-    if (result?.data?.status) {
+    await handleCreateWorkingHours(data);
+  };
+
+  useEffect(() => {
+    if (isSuccess) {
       props.onClose();
     }
-  };
+  }, [isSuccess]);
+
   const handleStartTime = (value: string, id: string) => {
     setShifts((prevState) =>
       prevState?.map((shift) => {
@@ -185,30 +191,39 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
           ) : null}
 
           <Box sx={{ width: '100%' }}>
-            {shifts?.map((item) => (
-              <Shift
-                handleStartTimeChange={(value: string) =>
-                  handleStartTime(value, item.id)
-                }
-                handleEndTimeChange={(value: string) =>
-                  handleEndTime(value, item.id)
-                }
-                handleDelete={deleteShift}
-                id={item.id}
-                startAt={item?.startAt}
-                endAt={item?.endAt}
-              />
-            ))}
-            {!shifts?.length && (
-              <Body1
-                mb={{ lg: 3, xs: 1 }}
-                fontWeight={600}
-                fontSize={{ lg: 16, xs: 10 }}
-                sx={{ textAlign: 'center' }}
-              >
-                There are no shifts on this day
-              </Body1>
+            {isLoading ? (
+              <div>loading</div>
+            ) : (
+              <>
+                {shifts?.length
+                  ? shifts?.map((item) => (
+                      <Shift
+                        handleStartTimeChange={(value: string) =>
+                          handleStartTime(value, item.id)
+                        }
+                        handleEndTimeChange={(value: string) =>
+                          handleEndTime(value, item.id)
+                        }
+                        handleDelete={deleteShift}
+                        id={item.id}
+                        startAt={item?.startAt}
+                        endAt={item?.endAt}
+                      />
+                    ))
+                  : null}
+                {!shifts?.length && (
+                  <Body1
+                    mb={{ lg: 3, xs: 1 }}
+                    fontWeight={600}
+                    fontSize={{ lg: 16, xs: 10 }}
+                    sx={{ textAlign: 'center' }}
+                  >
+                    There are no shifts on this day
+                  </Body1>
+                )}
+              </>
             )}
+
             <ButtonBase sx={{ width: '100%' }}>
               <OutlineAddSvg
                 style={{
@@ -267,6 +282,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             <Button
               sx={{ borderRadius: '10px !important', px: 6 }}
               variant='contained'
+              disabled={isLoading || isCreateLoading}
               onClick={() => submit()}
             >
               Save

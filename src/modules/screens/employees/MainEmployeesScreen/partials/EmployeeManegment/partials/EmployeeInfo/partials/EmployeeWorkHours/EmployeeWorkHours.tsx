@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useParams } from 'react-router';
-import { useGetWorkingHoursQuery } from 'apis/Employee/EmployeeApi';
+import { useGetWorkingHours } from 'apis/Employee/EmployeeApis';
 import moment from 'moment';
 
 import { Body1, Box, ButtonBase } from '@flyksoft/design';
@@ -10,15 +10,11 @@ import { WorkHoursDateList } from './partials';
 export const EmployeeWorkHours = () => {
   const { id } = useParams();
   const [filterDays, setFilterDays] = useState(new Date());
-  const {
-    data: employeeHours,
-    error,
-    isLoading,
-  } = useGetWorkingHoursQuery({
+  const { employeeHours, isLoading, isError } = useGetWorkingHours(
     id,
-    startDate: moment(filterDays).toDate().toISOString(),
-    endDate: moment(filterDays).add(7, 'days').toDate().toISOString(),
-  });
+    moment(filterDays).toDate().toISOString(),
+    moment(filterDays).add(7, 'days').toDate().toISOString()
+  );
   const getAfterSevenDays = () => {
     const newFilterDays = moment(filterDays).add(7, 'days').toDate();
     setFilterDays(newFilterDays);

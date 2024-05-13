@@ -502,3 +502,90 @@ export const useHandleArchiveEmployee = (archive: boolean) => {
   });
   return { handleArchiveEmployee, isLoading };
 };
+
+export const useGetWorkingHours = (
+  employeeId: string,
+  startDate: string,
+  endDate: string
+) => {
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    data: employeeHours,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ['workingHours', startDate, endDate],
+    queryFn: () =>
+      axios
+        .get(
+          `${BASE_URL}/employee/${employeeId}/workingHours?startDate=${startDate}&endDate=${endDate}`
+        )
+        .then((x) => x.data),
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { employeeHours, isLoading, isError };
+};
+
+export const useGetWorkingHoursForDate = (employeeId: string, date: string) => {
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    data: allShiftsForDate,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ['workingHoursForDate', date, employeeId],
+    queryFn: () =>
+      axios
+        .get(`${BASE_URL}/employee/${employeeId}/workingHour/${date}`)
+        .then((x) => x.data),
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { allShiftsForDate, isLoading, isError };
+};
+
+export const useCreateWorkingHours = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleCreateWorkingHours,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['create-workinghours'],
+    mutationFn: (body) => axios.post(`${BASE_URL}/employee/workingHours`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['workingHours']);
+      setAlert({
+        open: true,
+        message: `working hours created successfully!`,
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { handleCreateWorkingHours, isLoading, isSuccess };
+};
