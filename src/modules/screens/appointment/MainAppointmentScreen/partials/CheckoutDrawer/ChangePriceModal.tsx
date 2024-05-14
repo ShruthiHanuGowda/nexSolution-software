@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Button } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
+import { useUpdateInvoicePriceItem } from 'apis/Invoice/invoiceApi';
+import { useSetAtom } from 'jotai';
 
 import {
   Box,
@@ -12,29 +14,43 @@ import {
 } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { CloseSvg } from '@flyksoft/icons/svg';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 export const ChangePriceModal = ({
-  price,
-  setPrice,
+  service,
   open,
   onClose,
-  services,
-  setServices,
-  index,
+  invoiceId,
+  serviceId,
 }) => {
-  const [discount, setDiscount] = useState(0);
-  const updateServicePrice = (index, newPrice) => {
-    const updatedServices = [...services];
+  const [price, setPrice] = useState(service?.price);
 
-    updatedServices[index].price = newPrice;
+  const [discount, setDiscount] = useState(Number(service?.discount));
+  const setAlert = useSetAtom(alertAtom);
 
-    setServices(updatedServices);
-  };
+  const updateService = useUpdateInvoicePriceItem(
+    invoiceId,
+    'service',
+    serviceId
+  );
 
   const handleApply = () => {
-    const finalPrice = price - price * (discount / 100);
-    updateServicePrice(index, finalPrice);
-    onClose();
+    updateService.mutate(
+      {
+        discount: discount.toString(),
+        price: price,
+      },
+      {
+        onSuccess: () => {
+          setAlert({
+            open: true,
+            message: 'Price Updated!',
+            severity: 'success',
+          });
+          onClose();
+        },
+      }
+    );
   };
 
   return (

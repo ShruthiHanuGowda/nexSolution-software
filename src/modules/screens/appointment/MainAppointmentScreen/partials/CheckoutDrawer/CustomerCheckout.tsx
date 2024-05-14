@@ -1,37 +1,62 @@
+import { useState } from 'react';
 import { Autocomplete, Avatar } from '@mui/material';
 import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
-import { useAtom } from 'jotai';
+import {
+  useGetInvoiceDetail,
+  useUpdateInvoiceCustomer,
+} from 'apis/Invoice/invoiceApi';
+import { useAtom, useSetAtom } from 'jotai';
 
 import { Body2, Box, Divider, InputText } from '@flyksoft/design/components';
 import { MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 
-import { appointmentEditCheckoutAtom } from '../WaitListDrawer/CheckoutDrawer';
-
-const CustomerCheckout = () => {
+const CustomerCheckout = ({ invoiceId }) => {
+  const [showCustomerAutocomplete, setShowCustomerAutocomplete] =
+    useState(false);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
-  const [appointmentEditCheckout, setAppointmentEditCheckout] = useAtom(
-    appointmentEditCheckoutAtom
-  );
+
+  const setAlert = useSetAtom(alertAtom);
+
   const { data: customers } = useGetFilteredCustomer();
+  const { data: invoiceDetails } = useGetInvoiceDetail(invoiceId);
+
+  const updateInvoiceCustomer = useUpdateInvoiceCustomer(invoiceId);
 
   const customersList =
     customers?.results?.map((customer) => ({
       label: customer.name,
       id: customer.id,
-      phone: customer.phone,
       email: customer.email,
     })) || [];
 
+  const handleUpdateCustomer = (customerID) => {
+    updateInvoiceCustomer.mutate(
+      {
+        customer: customerID,
+      },
+      {
+        onSuccess: () => {
+          setAlert({
+            open: true,
+            message: 'Customer Updated!',
+            severity: 'success',
+          });
+          setShowCustomerAutocomplete(false);
+        },
+      }
+    );
+  };
   return (
     <Box sx={{ pt: 1 }}>
-      {!appointmentEditCheckout?.customer?.id ? (
+      {showCustomerAutocomplete ? (
         <Autocomplete
           disablePortal
           value={
             customersList.find(
-              (item) => item.id === appointmentEditCheckout?.customer?.id
+              (item) => item.id === invoiceDetails?.customer?.id
             )?.label
           }
           id='combo-box-demo'
@@ -50,13 +75,7 @@ const CustomerCheckout = () => {
             },
           }}
           onChange={(event, newValue) => {
-            if (newValue) {
-              // setCustomer(newValue.id);
-              setAppointmentEditCheckout({
-                ...appointmentEditCheckout,
-                customer: newValue,
-              });
-            }
+            handleUpdateCustomer(newValue.id);
           }}
           renderOption={(props, option) => (
             <Box
@@ -142,22 +161,13 @@ const CustomerCheckout = () => {
                   }}
                 >
                   <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
-                    {appointmentEditCheckout?.customer?.firstName
-                      ? `${appointmentEditCheckout?.customer?.firstName} ${appointmentEditCheckout?.customer?.lastName}`
-                      : appointmentEditCheckout?.customer?.label}
+                    {invoiceDetails?.customer?.firstName}{' '}
+                    {invoiceDetails?.customer?.lastName}
                   </Body2>
                 </Box>
                 <TrashSvg
                   fill='#808080'
-                  onClick={() =>
-                    setAppointmentEditCheckout({
-                      ...appointmentEditCheckout,
-                      customer: {
-                        label: '',
-                        id: '',
-                      },
-                    })
-                  }
+                  onClick={() => setShowCustomerAutocomplete(true)}
                 />
               </Box>
             </Box>
@@ -169,7 +179,7 @@ const CustomerCheckout = () => {
                   fontWeight: '500',
                 }}
               >
-                {appointmentEditCheckout?.customer?.email}
+                {invoiceDetails?.customer?.email}
               </Body2>
             </Box>
             <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
@@ -180,9 +190,8 @@ const CustomerCheckout = () => {
                   fontWeight: '500',
                 }}
               >
-                {appointmentEditCheckout?.customer?.phone?.prefix
-                  ? `${appointmentEditCheckout?.customer?.phone?.prefix} ${appointmentEditCheckout?.customer?.phone?.number}`
-                  : appointmentEditCheckout?.customer?.phone}
+                {invoiceDetails?.customer?.phone?.prefix}{' '}
+                {invoiceDetails?.customer?.phone?.number}
               </Body2>
             </Box>
           </Box>

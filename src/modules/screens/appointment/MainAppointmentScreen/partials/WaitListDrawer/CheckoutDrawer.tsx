@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
 import { Typography } from '@mui/material';
 import { useGetAppointmentDetails } from 'apis/Appointment/AppointmentApi';
+import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom } from 'jotai';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
@@ -15,8 +15,6 @@ export const checkoutDrawerAtom = atom('');
 export const appointmentEditCheckoutAtom = atom();
 
 export const CheckoutDrawer = () => {
-  const [services, setServices] = useState([]);
-
   const [appointmentEditCheckout, setAppointmentEditCheckout] = useAtom(
     appointmentEditCheckoutAtom
   );
@@ -25,33 +23,10 @@ export const CheckoutDrawer = () => {
 
   const { data: appointmentDetails } = useGetAppointmentDetails(checkoutDrawer);
 
-  useEffect(() => {
-    if (services.length > 0) {
-      setAppointmentEditCheckout({
-        ...appointmentEditCheckout,
-        services: services,
-      });
-    }
-  }, [services]);
+  const { data: invoiceDetails } = useGetInvoiceDetail(
+    appointmentDetails?.invoice
+  );
 
-  useEffect(() => {
-    if (appointmentDetails) {
-      const newServices = appointmentDetails.services.map((item) => ({
-        label: item.service.name,
-        service: item.service.id,
-        employee: item.employee.id,
-        price: item.price,
-        duration: item?.duration,
-        startAt: item?.startAt,
-      }));
-
-      setServices(newServices);
-      setAppointmentEditCheckout({
-        id: checkoutDrawer,
-        customer: appointmentDetails.customer,
-      });
-    }
-  }, [appointmentDetails]);
   return (
     <Box
       sx={{
@@ -82,9 +57,9 @@ export const CheckoutDrawer = () => {
           <H5>Checkout</H5>
         </Box>
         <Divider />
-        <CustomerCheckout />
-        <ServicesCheckout services={services} setServices={setServices} />
-        <ProductsCheckout />
+        <CustomerCheckout invoiceId={appointmentDetails?.invoice} />
+        <ServicesCheckout invoiceId={appointmentDetails?.invoice} />
+        <ProductsCheckout invoiceId={appointmentDetails?.invoice} />
         <MoreCheckout />
       </Box>
 

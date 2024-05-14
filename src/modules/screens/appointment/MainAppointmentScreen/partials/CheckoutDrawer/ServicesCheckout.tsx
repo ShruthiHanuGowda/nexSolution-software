@@ -1,63 +1,64 @@
 import { useState } from 'react';
 import { Autocomplete, ListSubheader, Paper, Typography } from '@mui/material';
 import { useGetEmployeesServiceSearch } from 'apis/Employee/EmployeeApis';
-import { get24HourTimeFromISOString } from 'helpers/date';
-import { useAtomValue } from 'jotai';
+import {
+  useAddInvoiceService,
+  useGetInvoiceDetail,
+} from 'apis/Invoice/invoiceApi';
+import { useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, Box, InputText } from '@flyksoft/design/components';
 import { AddSquare } from '@flyksoft/icons/svg';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import { appintmentTimeAtom } from '../../MainAppointmentScreen';
 import ServiceCheckoutComponent from '../CheckoutDrawer/ServiceCheckoutComponent';
 
-const ServicesCheckout = ({ services, setServices }) => {
+const ServicesCheckout = ({ invoiceId }) => {
   const [serviceQuery, setServiceQuery] = useState(' ');
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
 
   const [showAutocomplete, setShowAutocomplete] = useState(false);
+  const setAlert = useSetAtom(alertAtom);
 
   const { data: searchService } = useGetEmployeesServiceSearch(
     serviceQuery,
     selectedAppintmentTime?.employee
   );
+  const { data: invoiceDetails } = useGetInvoiceDetail(invoiceId);
 
-  // const serviceList =
-  //   searchService?.results
-  //     ?.flatMap((item) => item.services)
-  //     .map((service) => ({
-  //       label: service.name,
-  //       service: service.id,
-  //     })) || [];
+  const addInvoiceService = useAddInvoiceService(invoiceId);
 
   const serviceList =
     searchService?.results?.flatMap((item) =>
       item.services.map((service) => ({
         category: item.name,
         label: service.name,
-        service: service.id,
+        id: service.id,
         price: service.price,
-        duration: service.duration,
-        employee: selectedAppintmentTime?.employee,
-        startAt: get24HourTimeFromISOString(
-          selectedAppintmentTime?.time?.startStr
-        ),
       }))
     ) || [];
 
-  const addService = (service) => {
-    setServices([...services, service]);
+  const handleAddService = (serviceId) => {
+    addInvoiceService.mutate(serviceId, {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Service successfully added!',
+          severity: 'success',
+        });
+        setShowAutocomplete(false);
+      },
+    });
   };
-
   return (
     <Box>
-      {services.map((service, index) => {
+      {invoiceDetails?.services?.map((service, index) => {
         return (
           <ServiceCheckoutComponent
             key={index}
             service={service}
-            index={index}
-            services={services}
-            setServices={setServices}
+            invoiceId={invoiceId}
           />
         );
       })}
@@ -139,10 +140,7 @@ const ServicesCheckout = ({ services, setServices }) => {
             </li>
           )}
           onChange={(event, newValue) => {
-            if (newValue) {
-              setShowAutocomplete(false);
-              addService(newValue);
-            }
+            handleAddService(newValue?.id);
           }}
           renderInput={(params) => (
             <InputText
