@@ -221,14 +221,14 @@ const addInvoiceProduct = async (
   productId: string,
   token: string
 ) => {
-  const response = await fetch(`${BASE_URL}/invoice/${invoiceId}/addService`, {
+  const response = await fetch(`${BASE_URL}/invoice/${invoiceId}/addProduct`, {
     method: 'POST',
     headers: {
       token: token,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      service: productId,
+      product: productId,
     }),
   });
   if (!response.ok) {
