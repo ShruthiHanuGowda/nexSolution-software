@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRef, useState } from 'react';
+
 import {
   Body2,
-  ButtonBase,
+  Box,
   Paper,
   Table,
   TableBody,
@@ -10,21 +10,13 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Box,
 } from '@flyksoft/design';
-import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { AutoComplete } from '@flyksoft/design/components/inputs/AutoComplete/AutoComplete';
-import { ListSubheader } from '@mui/material';
-import {
-  ListItemText,
-  ListItem,
-  List,
-} from '@flyksoft/design/components/importer';
-import { MuiTextField } from '@flyksoft/design/theme/partials/components/inputs/MuiTextField/MuiTextField';
-import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
+import { MenuMultipleChoiceGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceGrouped/MenuMultipleChoiceGrouped';
 
 const options = [
   {
@@ -57,10 +49,34 @@ type ServiceType = {
   serviceOptions: string[];
   addActivated: boolean;
 };
-export const TablePackage = () => {
+export const TablePackage = ({ menueservices }) => {
+  const [withServiceOptions, setWithServiceOptions] = useState([
+    { value: 'Nails', disabled: true },
+    { value: 'Manicure', disabled: false },
+    { value: 'Pedicure', disabled: false },
+    { value: 'Skin Care', disabled: true },
+    { value: 'Facial treatment', disabled: false },
+    { value: 'Hair Treatment', disabled: true },
+    { value: 'Hair deep conditioning', disabled: false },
+    { value: 'Body Massage', disabled: true },
+    { value: 'Full Massage', disabled: false },
+  ]);
+
+  const [withServiceSelected, setWithServiceSelected] = useState<string[]>([]);
+
+  const handleServiceChange = (value: string) => {
+    setWithServiceSelected((prevState) => {
+      if (prevState.indexOf(value) > -1) {
+        return prevState.filter((item) => item !== value);
+      } else {
+        return [...prevState, value];
+      }
+    });
+  };
   const [addServiceType, setAddServiceType] = useState(false);
   const [AddGroupActivated, setAddGroupActivated] = useState(false);
   const [services, setServices] = useState<ServiceType[]>([]);
+  const boxRef = useRef(null);
 
   const handleOptionSelect = (id) => {
     setServices((prevState) => {
@@ -227,11 +243,15 @@ export const TablePackage = () => {
         >
           {services?.map((service) => {
             return (
-              <TableRow sx={{ cursor: 'pointer' }} key={'idmy2'}>
+              <TableRow ref={boxRef} sx={{ cursor: 'pointer' }} key={'idmy2'}>
                 <TableCell scope='row'>
                   {ShowServiceOption(service)}
                   {!service?.addActivated ? (
-                    <Box display='flex' sx={{ mt: 1 , width: '300px' }} flexDirection='column'>
+                    <Box
+                      display='flex'
+                      sx={{ mt: 1, width: '300px' }}
+                      flexDirection='column'
+                    >
                       <Typography
                         sx={{
                           display: 'flex',
@@ -260,32 +280,12 @@ export const TablePackage = () => {
                       </Typography>
                     </Box>
                   ) : (
-                    <AutoComplete
-                      id='search-input'
-                      onChange={(value) => handleOptionSelect(service.id)}
-                      onClose={(value) => handleOptionClose(service.id)}
-                      options={!addServiceType ? optionsProduct : options}
-                      getOptionLabel={(option) => option.category}
-                      ListboxComponent={(props) => (
-                        <List
-                          {...props}
-                          style={{ maxHeight: 300, overflow: 'auto' }}
-                        />
-                      )}
-                      renderOption={(props, option) => (
-                        <ListItem {...props}>
-                          <ListItemText primary={option.category} />
-                        </ListItem>
-                      )}
-                      renderInput={(params) => (
-                        <MuiTextField {...params} label='Search' />
-                      )}
-                      renderGroup={(params) => [
-                        <ListSubheader key={params.key} component='div'>
-                          {params.group.category}
-                        </ListSubheader>,
-                        params.children,
-                      ]}
+                    <MenuMultipleChoiceGrouped
+                      handleClose={() => setFilterValue('')}
+                      boxRef={boxRef}
+                      handleChange={handleServiceChange}
+                      selected={withServiceSelected}
+                      options={menueservices?.results}
                     />
                   )}
                 </TableCell>

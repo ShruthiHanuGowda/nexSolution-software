@@ -213,3 +213,26 @@ export const timeClockSchema = yup.object().shape({
   note: yup.string().optional(),
   paidHours: yup.string().optional(),
 });
+
+const itemPackageSchema = yup.object().shape({
+  quantity: yup.number().integer().min(1).required(),
+  services: yup.array().of(yup.string()).required(),
+  products: yup.array().of(yup.string()).required(),
+  price: yup.number().positive().required(),
+});
+
+export const packageSchema = yup.object().shape({
+  branch: yup.string().required('Branch ID is required'),
+  vat: yup.string().required('vat ID is required'),
+  name: yup.string().required(' name required'),
+  description: yup.string().required('description required'),
+  pointsReward: yup.number().required('points reward is required'),
+  expireMonths: yup.number().required('expire months is required'),
+  initialPayments: yup.boolean().required('initial payment is required'),
+  shareWithFreinds: yup.boolean().required('share with friends is required'),
+  autoRenew: yup.boolean().required('auto renew is required'),
+  showOnline: yup.boolean().required('show online is required'),
+  items: yup.object().shape({
+    items: yup.array().of(itemPackageSchema).required(),
+  }),
+});
