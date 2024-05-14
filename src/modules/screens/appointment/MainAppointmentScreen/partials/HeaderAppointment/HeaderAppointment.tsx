@@ -3,9 +3,14 @@ import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
+import { useAtomValue, useSetAtom } from 'jotai';
 
-import { Body1, Body2, Box, ButtonBase } from '@flyksoft/design';
-import { ArrowLeft, ArrowRight, FilterSvg } from '@flyksoft/icons/svg';
+import { Body1, Body2, Box, ButtonBase, IconButton } from '@flyksoft/design';
+import { AddSvg, ArrowLeft, ArrowRight, FilterSvg } from '@flyksoft/icons/svg';
+import { DocumentSvg } from '@flyksoft/icons/svg/common/DocumentSvg';
+
+import { agendaFilterAtom } from '../FilterDrawer';
+import { checkoutDrawerAtom } from '../WaitListDrawer/CheckoutDrawer';
 const StyledToggleButtonGroup = styled(ToggleButtonGroup)(({ theme }) => ({
   '& .MuiToggleButtonGroup-grouped': {
     margin: theme.spacing(0.5),
@@ -23,8 +28,17 @@ const StyledToggleButtonGroup = styled(ToggleButtonGroup)(({ theme }) => ({
     },
   },
 }));
-export const HeaderAppointment = () => {
+export const HeaderAppointment = ({
+  handleViewChange,
+  handleTodayClick,
+  handlePrevClick,
+  handleNextClick,
+  currentDate,
+  onWaitListClick,
+  onFilterClick,
+}) => {
   const [alignment, setAlignment] = React.useState('left');
+  const setCheckoutDrawer = useSetAtom(checkoutDrawerAtom);
 
   const handleAlignment = (
     event: React.MouseEvent<HTMLElement>,
@@ -32,6 +46,8 @@ export const HeaderAppointment = () => {
   ) => {
     setAlignment(newAlignment);
   };
+  const agenda = useAtomValue(agendaFilterAtom);
+
   return (
     <Box
       sx={{
@@ -39,69 +55,129 @@ export const HeaderAppointment = () => {
         alignItems: 'center',
         justifyContent: 'space-between',
         p: 3,
+        pt: 4,
+        pb: 6,
         pl: 5,
         gap: 5,
       }}
     >
       <Box sx={{ display: 'flex', gap: 1 }}>
-        <Body1>today</Body1>
-        <ButtonBase>
+        <Body1 onClick={handleTodayClick} sx={{ cursor: 'pointer' }}>
+          Today
+        </Body1>
+        <ButtonBase onClick={handlePrevClick}>
           <ArrowLeft />
         </ButtonBase>
-        <ButtonBase>
+        <ButtonBase onClick={handleNextClick}>
           <ArrowRight />
         </ButtonBase>
-        <Body1>28 November</Body1>
+        <Body1>{currentDate}</Body1>
       </Box>
 
-      <div>
-        <Paper
-          elevation={0}
-          sx={{
-            display: 'flex',
-            border: (theme) => `1px solid ${theme.palette.divider}`,
-            flexWrap: 'wrap',
-            borderRadius: (theme) => theme.spacing(1.3),
-            boxShadow: (theme) => theme.shadows[18],
+      {!agenda && (
+        <div>
+          <Paper
+            elevation={0}
+            sx={{
+              display: 'flex',
+              border: (theme) => `1px solid ${theme.palette.divider}`,
+              flexWrap: 'wrap',
+              borderRadius: (theme) => theme.spacing(1.3),
+              boxShadow: (theme) => theme.shadows[18],
 
-            '& .Mui-selected': {
-              backgroundColor: (theme) => theme.palette.grey[50] + '!important',
-              borderRadius: (theme) => theme.spacing(1) + '!important',
+              '& .Mui-selected': {
+                backgroundColor: (theme) =>
+                  theme.palette.grey[50] + '!important',
+                borderRadius: (theme) => theme.spacing(1) + '!important',
+              },
+            }}
+          >
+            <StyledToggleButtonGroup
+              size='small'
+              value={alignment}
+              exclusive
+              onChange={handleAlignment}
+              aria-label='text alignment'
+            >
+              <ToggleButton
+                value='left'
+                aria-label='left aligned'
+                onClick={() => handleViewChange('timeGridDay')}
+              >
+                <Body2 sx={{ px: 3 }}>Day</Body2>
+              </ToggleButton>
+              <ToggleButton
+                value='center'
+                aria-label='centered'
+                onClick={() => handleViewChange('timeGridWeek')}
+              >
+                <Body2 sx={{ px: 3 }}>Week</Body2>
+              </ToggleButton>
+              <ToggleButton
+                value='right'
+                aria-label='right aligned'
+                onClick={() => handleViewChange('dayGridMonth')}
+              >
+                <Body2 sx={{ px: 3 }}>Month</Body2>
+              </ToggleButton>
+            </StyledToggleButtonGroup>
+          </Paper>
+        </div>
+      )}
+      <Box sx={{ display: 'flex', gap: 1 }}>
+        <IconButton
+          onClick={() => setCheckoutDrawer('true')}
+          sx={{
+            backgroundColor: (theme) => theme.palette.primary.main,
+            boxShadow: (theme) => theme.shadows[13],
+            '&:hover': {
+              backgroundColor: (theme) => theme.palette.primary.main,
             },
+            p: 1,
+            borderRadius: '15px',
           }}
         >
-          <StyledToggleButtonGroup
-            size='small'
-            value={alignment}
-            exclusive
-            onChange={handleAlignment}
-            aria-label='text alignment'
-          >
-            <ToggleButton value='left' aria-label='left aligned'>
-              <Body2 sx={{ px: 3 }}>Date</Body2>
-            </ToggleButton>
-            <ToggleButton value='center' aria-label='centered'>
-              <Body2 sx={{ px: 3 }}>Week</Body2>
-            </ToggleButton>
-            <ToggleButton value='right' aria-label='right aligned'>
-              <Body2 sx={{ px: 3 }}>Month</Body2>
-            </ToggleButton>
-          </StyledToggleButtonGroup>
-        </Paper>
-      </div>
-
-      <ButtonBase sx={{ gap: 2 }}>
-        <FilterSvg
+          <AddSvg />
+        </IconButton>
+        <IconButton
+          onClick={() => onWaitListClick()}
           sx={{
-            '& path': {
-              fill: (theme) => theme.palette.primary.darker,
+            width: '117px',
+            backgroundColor: (theme) => theme.palette.primary.main,
+            boxShadow: (theme) => theme.shadows[13],
+            '&:hover': {
+              backgroundColor: (theme) => theme.palette.primary.main,
             },
+            '& .MuiSvgIcon-root': {
+              width: '15px',
+              height: '15px',
+            },
+            p: 1,
+            color: '#FFF',
+            borderRadius: '15px',
+            fontSize: '14px',
+            fontWeight: 500,
+            gap: 1,
           }}
-        />
-        <Body1 sx={{ color: (theme) => theme.palette.primary.darker }}>
-          Filter
-        </Body1>
-      </ButtonBase>
+        >
+          <DocumentSvg />
+          Waitist
+        </IconButton>
+        <IconButton
+          onClick={() => onFilterClick()}
+          sx={{
+            backgroundColor: (theme) => theme.palette.primary.main,
+            boxShadow: (theme) => theme.shadows[13],
+            '&:hover': {
+              backgroundColor: (theme) => theme.palette.primary.main,
+            },
+            p: 1,
+            borderRadius: '15px',
+          }}
+        >
+          <FilterSvg />
+        </IconButton>
+      </Box>
     </Box>
   );
 };

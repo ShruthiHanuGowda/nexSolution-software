@@ -2,14 +2,13 @@ import { useState } from 'react';
 import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
 
 import { Box } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 import { CustomerOverview } from './partials/CustomerOverview/CustomerOverview';
 import { TableSearchAndFilter } from './partials/TableSearchAndFilter';
 
 const MainCustomerScreen = () => {
   const [page, setPage] = useState(1);
-  const { data: customers } = useGetFilteredCustomer(BRANCH_ID);
+  const { data: customers } = useGetFilteredCustomer();
   return (
     <Box
       sx={{

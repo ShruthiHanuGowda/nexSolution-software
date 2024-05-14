@@ -1,22 +1,20 @@
 import React from 'react';
-import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
+
 import { Box } from '@flyksoft/design/components/importer';
-import { useNavigate } from 'react-router-dom';
+import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
 
 interface AddBottomButtonProps {
-  onclick: () => {};
+  onclick: () => void;
 }
 
 export const AddBottomButton: React.FC<AddBottomButtonProps> = (props) => {
-  const navigate = useNavigate();
-
   return (
     <Box
       sx={{
         display: 'flex',
         justifyContent: 'end',
-        backgroundColor: (theme: any) => theme.palette.primary.main,
-        borderRadius: (theme: any) => theme.spacing(1),
+        backgroundColor: (theme) => theme.palette.primary.main,
+        borderRadius: (theme) => theme.spacing(1),
         cursor: 'pointer',
       }}
       p={1}

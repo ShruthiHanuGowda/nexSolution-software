@@ -1,0 +1,402 @@
+import { useState } from 'react';
+import { Avatar, IconButton, Menu, MenuItem, Typography } from '@mui/material';
+import {
+  useAppointmentStatusUpdate,
+  useDeleteAppointment,
+  useGetAppointmentDetails,
+} from 'apis/Appointment/AppointmentApi';
+import { calculateDuration } from 'helpers/date';
+import { atom, useAtom, useSetAtom } from 'jotai';
+
+import { Body2, Box, Divider, H5 } from '@flyksoft/design/components';
+import {
+  ClockSvg,
+  CloseSvg,
+  EditSvg,
+  MessageSvg,
+  MoreDotsSvg,
+} from '@flyksoft/icons/svg';
+import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
+import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+
+import { checkoutDrawerAtom } from './WaitListDrawer/CheckoutDrawer';
+import { appointmentEditDrawerAtom } from './AppointmentEditDrawer';
+
+export const appointmentInfoDrawerAtom = atom('');
+export const AppointmentInfoDrawer = () => {
+  const setCheckoutDrawer = useSetAtom(checkoutDrawerAtom);
+
+  const [appointmentInfoDrawer, setAppointmentInfoDrawer] = useAtom(
+    appointmentInfoDrawerAtom
+  );
+  const setAppointmentEditDrawer = useSetAtom(appointmentEditDrawerAtom);
+  const { data: appointmentDetails } = useGetAppointmentDetails(
+    appointmentInfoDrawer
+  );
+  const updateAppointmentStatus = useAppointmentStatusUpdate(
+    appointmentInfoDrawer
+  );
+
+  const handleStatus = (status: string) => {
+    updateAppointmentStatus.mutate(status, {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Appointment status Updated!',
+          severity: 'success',
+        });
+      },
+    });
+  };
+  //   const selectedWaitlist = useAtomValue(selectedWaitlistAtom);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [checkInAnchorEl, setCheckInAnchorEl] = useState(null);
+  const setAlert = useSetAtom(alertAtom);
+  //   const setWaitListModal = useSetAtom(waitlistDrawerModalAtom);
+
+  const deleteAppointment = useDeleteAppointment();
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const handleRemove = () => {
+    deleteAppointment.mutate(appointmentInfoDrawer, {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Appointment successfully deleted!',
+          severity: 'success',
+        });
+        setAppointmentInfoDrawer('');
+      },
+    });
+
+    setAnchorEl(null);
+  };
+  const handleCheckInClick = (event) => {
+    if (appointmentDetails?.status === 'inService') {
+      setCheckoutDrawer(appointmentInfoDrawer);
+      setAppointmentInfoDrawer('');
+    } else {
+      setCheckInAnchorEl(event.currentTarget);
+    }
+  };
+
+  const handleCheckInClose = () => {
+    setCheckInAnchorEl(null);
+  };
+  return (
+    <Box
+      sx={{
+        borderLeft: (theme) => `1px solid ${theme.palette.grey[400]}`,
+        borderBottom: (theme) => `1px solid ${theme.palette.grey[400]}`,
+        boxShadow: (theme) => theme.shadows[9],
+        backgroundColor: (theme) => theme.palette.background.paper,
+        height: 'calc(100vh - 120px)',
+        overflow: 'auto',
+        position: 'absolute',
+        top: 110,
+        right: 22,
+        zIndex: 100,
+        width: 390,
+        display: 'flex',
+        flexDirection: 'column',
+        borderRadius: '0 25px 25px 0',
+      }}
+    >
+      <Box sx={{ flex: 1 }}>
+        <Box sx={{ flex: 1 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              p: 3,
+              justifyContent: 'space-between',
+            }}
+          >
+            <Box sx={{ display: 'flex', alignItems: 'center' }}>
+              <CloseSvg
+                sx={{ mr: 2, width: '24px', cursor: 'pointer' }}
+                onClick={() => {
+                  //   setWaitListModal(true);
+                  setAppointmentInfoDrawer('');
+                }}
+              />
+              <H5>Appointment</H5>
+            </Box>
+            <Box sx={{ display: 'flex', alignItems: 'center' }}>
+              <IconButton
+                sx={{
+                  mr: 2,
+                  '&.MuiButtonBase-root': {
+                    border: 'unset',
+                    boxShadow: 'unset',
+                  },
+                }}
+                onClick={handleClick}
+              >
+                <MoreDotsSvg />
+              </IconButton>
+              <Menu
+                anchorEl={anchorEl}
+                keepMounted
+                open={Boolean(anchorEl)}
+                onClose={handleClose}
+              >
+                <MenuItem onClick={() => handleRemove()}>Remove</MenuItem>
+                <MenuItem onClick={() => handleStatus('cancel')}>
+                  Cancel
+                </MenuItem>
+                {/* <MenuItem onClick={() => handleStatus('active')}>
+                  Active
+                </MenuItem> */}
+                {/* <MenuItem onClick={() => handleStatus('completed')}>
+                  Completed
+                </MenuItem> */}
+                <MenuItem onClick={() => handleStatus('inService')}>
+                  In Service
+                </MenuItem>
+              </Menu>
+              <EditSvg
+                onClick={() => {
+                  setAppointmentEditDrawer(appointmentDetails?.id);
+                  setAppointmentInfoDrawer('');
+                }}
+              />
+            </Box>
+          </Box>
+          <Divider />
+          {appointmentDetails?.status && (
+            <Box sx={{ p: 3 }}>
+              <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Box
+                    sx={{
+                      width: '16px',
+                      height: '16px',
+                      borderRadius: '50%',
+                      backgroundColor: '#E0DDEE',
+                      border: '1px solid #5546A0',
+                    }}
+                  />
+                  <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                    {appointmentDetails?.status?.charAt(0)?.toUpperCase() +
+                      appointmentDetails?.status?.slice(1)}
+                  </Typography>
+                </Box>
+                <Box
+                  sx={{
+                    borderRadius: '14px',
+                    width: '82px',
+                    height: '28px',
+                    border: '1px solid #808080',
+                    color: '#808080',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    fontSize: '12px',
+                  }}
+                  onClick={handleCheckInClick}
+                >
+                  {appointmentDetails?.status === 'inService'
+                    ? 'CheckOut'
+                    : 'Check-In'}
+                </Box>
+                <Menu
+                  anchorEl={checkInAnchorEl}
+                  keepMounted
+                  open={Boolean(checkInAnchorEl)}
+                  onClose={handleCheckInClose}
+                  sx={{
+                    '& .MuiPaper-root': {
+                      backgroundColor: '#F7F7F9',
+                      border: '1px solid #E0E0E0',
+                    },
+                    '& .MuiButtonBase-root': {
+                      fontSize: '13px',
+                    },
+                  }}
+                >
+                  <MenuItem
+                    onClick={() => {
+                      handleStatus('waiting');
+                      handleCheckInClose();
+                    }}
+                  >
+                    Waiting Room
+                  </MenuItem>
+                  <MenuItem
+                    onClick={() => {
+                      handleStatus('inService');
+                      handleCheckInClose();
+                    }}
+                  >
+                    In Service
+                  </MenuItem>
+                </Menu>
+              </Box>
+            </Box>
+          )}
+          <Divider />
+
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 3,
+              p: 3,
+            }}
+          >
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                width: '100%',
+              }}
+            >
+              <Avatar
+                sx={{
+                  width: 66,
+                  height: 66,
+                  mr: 2,
+                }}
+                alt='customer'
+              />
+              <Box
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  width: '100%',
+                }}
+              >
+                <Box
+                  sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 1,
+                  }}
+                >
+                  <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
+                    {appointmentDetails?.customer?.firstName}{' '}
+                    {appointmentDetails?.customer?.lastName}
+                  </Body2>
+                </Box>
+              </Box>
+            </Box>
+            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+              <MessageSvg />
+              <Body2
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: '500',
+                }}
+              >
+                {appointmentDetails?.customer?.email}
+              </Body2>
+            </Box>
+            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+              <CallSvg />
+              <Body2
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: '500',
+                }}
+              >
+                {appointmentDetails?.customer?.phone?.prefix}-
+                {appointmentDetails?.customer?.phone?.number}
+              </Body2>
+            </Box>
+          </Box>
+
+          <Divider />
+          {appointmentDetails?.services?.map((item) => (
+            <>
+              <Box
+                sx={{ display: 'flex', flexDirection: 'column', p: 3, gap: 2 }}
+              >
+                <Box
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    mb: 2,
+                  }}
+                >
+                  <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
+                    {item?.service?.name}
+                  </Typography>
+                  <Typography sx={{ fontSize: '12px', fontWeight: '600' }}>
+                    AED {item?.price}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+                  <Typography sx={{ fontSize: '12px', color: '#808080' }}>
+                    with
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '500',
+                      color: '#101010',
+                    }}
+                  >
+                    {item.employee?.firstName} {item.employee?.lastName}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+                  <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+                    <Typography sx={{ fontSize: '12px', color: '#808080' }}>
+                      at
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontSize: '14px',
+                        fontWeight: '500',
+                        color: '#101010',
+                      }}
+                    >
+                      {item.startAt}
+                    </Typography>
+                  </Box>
+                  <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+                    <Typography sx={{ fontSize: '12px', color: '#808080' }}>
+                      for
+                    </Typography>
+                    <Typography>
+                      {calculateDuration(item?.startAt, item?.endAt)}
+                    </Typography>
+                  </Box>
+                </Box>
+              </Box>
+              <Divider />
+            </>
+          ))}
+        </Box>
+        <Box sx={{ display: 'flex', gap: 2, flexDirection: 'column', p: 3 }}>
+          <Typography
+            sx={{ fontSize: '14px', fontWeight: '500', color: '#808080' }}
+          >
+            Booking Details
+          </Typography>
+          <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
+            <ClockSvg sx={{ width: '16px', height: '16px' }} />
+            <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
+              Booked on {appointmentDetails?.createdAt}
+            </Typography>
+          </Box>
+          <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
+            <PersonSvg sx={{ width: '16px', height: '16px' }} />
+            <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
+              Booked by {appointmentDetails?.addedBy}
+            </Typography>
+          </Box>
+        </Box>
+      </Box>
+      <Divider />
+    </Box>
+  );
+};

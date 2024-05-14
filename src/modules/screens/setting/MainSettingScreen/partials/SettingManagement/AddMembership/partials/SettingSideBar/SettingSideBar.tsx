@@ -1,23 +1,27 @@
-import { ArrowUp } from '@flyksoft/icons';
-import { Grid } from '@flyksoft/design/components/importer';
-import useMediaQuery from '@mui/material/useMediaQuery';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { SettingSideBarSection } from './partials/SettingSideBarSection';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useGetAllMemberships } from 'apis/settings/membershipApis';
+
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { ROUTES } from '@flyksoft/routes/router';
+import { Grid } from '@flyksoft/design/components/importer';
+import { ArrowUp } from '@flyksoft/icons';
 import { AwardSvg } from '@flyksoft/icons/svg/common/AwardSvg';
+import { ROUTES } from '@flyksoft/routes/router';
+
+import { SettingSideBarSection } from './partials/SettingSideBarSection';
 
 const sideBarArray = [
   {
     Icon: <ArrowUp />,
     name: 'Product',
-    link: 'add-membership',
+    // link: ROUTES.SETTING_ADD_MEMBERSHIP.main.href,
     buttonText: 'Add Membership',
   },
 ];
 const SettingSideBar = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const location = useLocation();
+  const { memberships } = useGetAllMemberships();
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
@@ -41,42 +45,29 @@ const SettingSideBar = () => {
       {sideBarArray?.map((sbEl, index) => (
         <SettingSideBarSection key={index} sbEl={sbEl}></SettingSideBarSection>
       ))}
-      <Body2
-        ml={4.5}
-        fontWeight={600}
-        fontSize={16}
-        mb={2}
-        p={1.5}
-        sx={{
-          cursor: 'pointer',
-          background: isActive('membership')
-            ? (theme) => theme.palette.grey[100]
-            : (theme) => theme.palette.background.paper,
-          display: 'flex',
-          alignItems: 'center',
-        }}
-        onClick={() => navigate(ROUTES.SETTING_MEMBERSHIP.main.href)}
-      >
-        <AwardSvg /> Monthly Nails
-      </Body2>
-      <Body2
-        ml={4.5}
-        fontWeight={600}
-        fontSize={16}
-        mb={2}
-        p={1.5}
-        sx={{
-          cursor: 'pointer',
-          background: isActive('membership')
-            ? (theme) => theme.palette.grey[100]
-            : (theme) => theme.palette.background.paper,
-          display: 'flex',
-          alignItems: 'center',
-        }}
-        onClick={() => navigate(ROUTES.SETTING_MEMBERSHIP.main.href)}
-      >
-        <AwardSvg /> Lip Flipper
-      </Body2>
+      {memberships?.results.map((item) => (
+        <Body2
+          ml={4.5}
+          fontWeight={600}
+          fontSize={16}
+          mb={2}
+          p={1.5}
+          sx={{
+            cursor: 'pointer',
+            background: isActive('membership')
+              ? (theme) => theme.palette.grey[100]
+              : (theme) => theme.palette.background.paper,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+          }}
+          onClick={() =>
+            navigate(`${ROUTES.SETTING_MEMBERSHIP.main.href}?id=${item.id}`)
+          }
+        >
+          <AwardSvg /> {item.name}
+        </Body2>
+      ))}
     </Grid>
   );
 };

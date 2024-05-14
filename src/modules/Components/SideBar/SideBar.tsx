@@ -1,8 +1,8 @@
-import { Grid } from '@flyksoft/design/components/importer';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 
-export const SideBar = ({ children, lean = false }) => {
+import { Grid } from '@flyksoft/design/components/importer';
+
+export const SideBar = ({ children, lean = false, noBorder = false }) => {
   const location = useLocation();
   const isActive = (path) => {
     return location.pathname.includes(path);
@@ -13,7 +13,9 @@ export const SideBar = ({ children, lean = false }) => {
       container
       sx={{
         background: (theme) => theme.palette.background.paper,
-        border: (theme) => `2px solid ${theme.palette.grey[300]}`,
+        border: noBorder
+          ? '0'
+          : (theme) => `2px solid ${theme.palette.grey[300]}`,
         height: '100%',
         borderTop: 'none',
         overFlow: 'hidden',

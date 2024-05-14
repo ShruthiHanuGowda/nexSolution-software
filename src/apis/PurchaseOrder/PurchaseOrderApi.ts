@@ -249,3 +249,43 @@ export const usePurchaseReorder = () => {
     }
   );
 };
+
+const fetchPurchaseChangeStatus = async (
+  id: string,
+  status: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/purchaseOrder/${id}/changeStatus/${status}`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const usePurchaseChangeStatus = (id: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (status: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchPurchaseChangeStatus(id, status, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('purchaseOrders');
+      },
+    }
+  );
+};

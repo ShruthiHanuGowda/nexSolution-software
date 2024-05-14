@@ -54,7 +54,7 @@ export const FormTab = () => {
           >
             <TableRow>
               <TableCell>Number</TableCell>
-              <TableCell>Done date</TableCell>
+              <TableCell>Date</TableCell>
               <TableCell>Form Name</TableCell>
               <TableCell>Status</TableCell>
               <TableCell>View</TableCell>

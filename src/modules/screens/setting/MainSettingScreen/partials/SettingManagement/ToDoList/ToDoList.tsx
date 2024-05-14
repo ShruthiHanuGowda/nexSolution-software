@@ -1,44 +1,38 @@
 import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
-import { useTheme } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
+import { Stack, Typography } from '@mui/material';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useGetToDos } from 'apis/settings/todoApis';
+import moment from 'moment';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Box, Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
 import { ArrowLeft } from '@flyksoft/icons/svg/common copy/ArrowLeft';
+import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
 import { ArrowRight } from '@flyksoft/icons/svg/common/ArrowRight';
-import { Box } from '@flyksoft/design/components/importer';
-import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
 import { ROUTES } from '@flyksoft/routes/router';
-import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
-import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+
+import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
+
+import ToDoItem from './partials/ToDoItem';
+import ToDoItemSkeleton from './partials/ToDoItemSkeleton';
+
 export const ToDoList = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
+  const [date, setDate] = useState(moment());
   const navigate = useNavigate();
-  const DropMenueItems = [
-    {
-      lable: 'Edit',
-      icon: <EditSvg />,
-      onClick: () => navigate(ROUTES.SETTING_EDIT_EXPENSES.main.href),
-    },
-    {
-      lable: 'Delete',
-      icon: <DeleteSvg />,
-      onClick: () => console.log('deletion'),
-    },
-  ];
+  const { todos, isLoading } = useGetToDos(date);
+
   return (
     <>
       <Grid
         container
         sx={{
-          border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
-          borderRadius: (theme: any) => theme.spacing(4.5),
-          boxShadow: (theme: any) => theme.shadows[11],
-          backgroundColor: (theme: any) => theme.palette.grey[100],
+          border: (theme) => `2px solid ${theme.palette.grey[300]}`,
+          borderRadius: (theme) => theme.spacing(4.5),
+          boxShadow: (theme) => theme.shadows[11],
+          backgroundColor: (theme) => theme.palette.grey[100],
           overflow: 'hidden',
           mr: { lg: 3, xs: 2 },
           ml: { lg: 3, xs: 2 },
@@ -90,54 +84,38 @@ export const ToDoList = () => {
               sx={{
                 display: 'flex',
                 flexDirection: 'row',
-                justifyContent: 'start',
+                alignItems: 'center',
               }}
             >
-              <ArrowLeft />
-              <Body2 fontSize={15} fontWeight={500}>
-                November, 2024
+              <ArrowLeft
+                onClick={() => setDate(date.clone().add(-1, 'month'))}
+              />
+              <Body2
+                fontSize={15}
+                fontWeight={500}
+                sx={{ minWidth: '120px', textAlign: 'center' }}
+              >
+                {date.format('MMMM, yyyy')}
               </Body2>
-              <ArrowRight />
+              <ArrowRight
+                onClick={() => setDate(date.clone().add(1, 'month'))}
+              />
             </Box>
           </Grid>
-          <Grid
-            container
-            p={2}
-            lg={8}
-            sx={{
-              borderRadius: (theme: any) => theme.spacing(2.5),
-              border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
-              backgroundColor: (theme: any) => theme.palette.background.paper,
-              width: '550px',
-              [theme.breakpoints.down('sm')]: {
-                width: 'auto',
-              },
-            }}
-            direction='column'
-          >
-            <Grid
-              item
-              sx={{
-                display: 'flex',
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                width: '100%',
-              }}
-            >
-              <Body2>Cleaning the massage room</Body2>
-              <DropMenue items={DropMenueItems} />
-            </Grid>
-            <Grid item>
-              <Body2 fontWeight={400} fontSize={12}>
-                Done
-              </Body2>
-            </Grid>
-            <Grid item>
-              <Body2 fontWeight={400} fontSize={12}>
-                11/5/2023
-              </Body2>
-            </Grid>
-          </Grid>
+          <Stack gap='12px'>
+            {isLoading &&
+              new Array(5).fill(0).map((_, i) => <ToDoItemSkeleton key={i} />)}
+            {todos?.results?.map((item) => (
+              <ToDoItem key={item.id} item={item} />
+            ))}
+            {!isLoading && !todos?.results?.length && (
+              <Typography fontSize='18px' fontWeight={600}>
+                {
+                  'There are no to-do lists or reminders. Add a daily salon to-do list.'
+                }
+              </Typography>
+            )}
+          </Stack>
         </Grid>
       </Grid>
     </>

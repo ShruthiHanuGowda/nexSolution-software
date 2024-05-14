@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { useGetBranchesQuery } from 'apis/Branch/branchApis';
 import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
 import {
   useCreateServiceMutation,
   useGetServiceDetailsQuery,
   useUpdateServiceMutation,
 } from 'apis/Service/serviceApis';
+import { useGetBranches } from 'apis/settings/Business/branch';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
@@ -26,8 +26,9 @@ import {
   Grid,
   Switch,
 } from '@flyksoft/design/components/importer';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+import { ImageFile } from '@flyksoft/modules/Components/ImageFile';
+import { TextImageUploader } from '@flyksoft/modules/Components/UploadImage/UploadImage';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { ROUTES } from '@flyksoft/routes/router';
 export interface Time {
@@ -78,6 +79,7 @@ export const AddService = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
+  const [imageURLs, setImageURLs] = useState<string[]>([]);
 
   const [proccesingTime, setProccesingTime] = useState<boolean>(false);
 
@@ -87,15 +89,15 @@ export const AddService = () => {
 
   const { data: serviceDetail } = useGetServiceDetailsQuery(id);
 
-  const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'service');
+  const { data: categories } = useFetchCategoriesQuery('service');
 
-  const { data: vats } = useGetVatsQuery(BRANCH_ID);
+  const { data: vats } = useGetVatsQuery();
 
-  const { data: branches } = useGetBranchesQuery(BRANCH_ID);
+  const { branches } = useGetBranches();
 
-  const createServiceMutation = useCreateServiceMutation(BRANCH_ID);
+  const createServiceMutation = useCreateServiceMutation();
 
-  const updateServiceMutation = useUpdateServiceMutation(BRANCH_ID);
+  const updateServiceMutation = useUpdateServiceMutation();
   const [alert, setAlert] = useAtom(alertAtom);
 
   useEffect(() => {
@@ -153,6 +155,14 @@ export const AddService = () => {
       });
     }
   };
+
+  const handlePictureDelete = (link: string) => {
+    let newImagesUrls: any[] = [];
+    newImagesUrls = imageURLs.filter((image) => {
+      return image !== link;
+    });
+    setImageURLs(newImagesUrls);
+  };
   const {
     values,
     errors,
@@ -189,6 +199,7 @@ export const AddService = () => {
     validationSchema: ServiceSchema,
     onSubmit,
   });
+
   return (
     <>
       <Grid {...containerStyles} direction='column'>
@@ -286,13 +297,14 @@ export const AddService = () => {
                 // defaultValue='Select an option'
                 fullWidth
                 value={
-                  categories?.results.find((cat) => cat.id === values.category)
-                    ?.name || 'Select an option'
+                  categories?.data?.results?.find(
+                    (cat) => cat.id === values.category
+                  )?.name || 'Select an option'
                 }
                 id='category'
                 onChange={(e) => {
                   const selectedCategoryName = e.target.value;
-                  const selectedCategory = categories?.results?.find(
+                  const selectedCategory = categories?.data?.results?.find(
                     (cat) => cat.name === selectedCategoryName
                   );
                   setFieldValue('category', selectedCategory?.id as string);
@@ -300,7 +312,7 @@ export const AddService = () => {
                 onBlur={handleBlur}
                 renderValue={(selected) => selected}
               >
-                {categories?.results?.map(
+                {categories?.data?.results?.map(
                   (cat: { name: string; id: string }) => (
                     <MenuItem id={cat.id} value={cat.name}>
                       {cat.name}
@@ -349,6 +361,10 @@ export const AddService = () => {
                 value={values.duration}
                 onChange={handleChange}
                 onBlur={handleBlur}
+                type='number'
+                inputProps={{
+                  min: 0,
+                }}
               />
               {errors.duration && touched.duration && (
                 <ErrorTitle>{errors.duration}</ErrorTitle>
@@ -372,6 +388,10 @@ export const AddService = () => {
                 id='price'
                 onChange={handleChange}
                 onBlur={handleBlur}
+                type='number'
+                inputProps={{
+                  min: 0,
+                }}
               />
               {errors.price && touched.price && (
                 <ErrorTitle>{errors.price}</ErrorTitle>
@@ -527,7 +547,7 @@ export const AddService = () => {
                 id='vat'
                 onBlur={handleBlur}
                 value={
-                  vats?.results.find((vat) => vat.id === values.vat)?.amount ||
+                  vats?.results?.find((vat) => vat.id === values.vat)?.amount ||
                   'Select an option'
                 }
                 onChange={(e) => {
@@ -567,6 +587,10 @@ export const AddService = () => {
                 value={values.loyaltyPoint}
                 onChange={handleChange}
                 onBlur={handleBlur}
+                type='number'
+                inputProps={{
+                  min: 0,
+                }}
               />
             </Grid>
             <Grid item mb={2}>
@@ -583,13 +607,12 @@ export const AddService = () => {
                 id='branches'
                 onBlur={handleBlur}
                 value={
-                  branches?.results.find(
-                    (branch) => branch.id === values.branches?.[0]
-                  )?.name || 'Select an option'
+                  branches?.find((branch) => branch.id === values.branches?.[0])
+                    ?.name || 'Select an option'
                 }
                 onChange={(e) => {
                   const selectedBranchName = e.target.value;
-                  const selectedBranch = branches?.results?.find(
+                  const selectedBranch = branches?.find(
                     (branch) => branch.name === selectedBranchName
                   );
                   setFieldValue('branches', [selectedBranch?.id as string]);
@@ -597,7 +620,7 @@ export const AddService = () => {
                 defaultValue='beautiful minds salon'
                 fullWidth
               >
-                {branches?.results?.map((cat: { name: string; id: string }) => (
+                {branches?.map((cat: { name: string; id: string }) => (
                   <MenuItem id={cat.id} value={cat.name}>
                     {cat.name}
                   </MenuItem>
@@ -620,6 +643,40 @@ export const AddService = () => {
                 }
                 label='Service at home'
               />
+            </Grid>
+            <Grid item mb={2} lg={4}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={1}
+              >
+                Price
+              </Body2>
+              <InputText
+                size='small'
+                placeholder='e.g. AED 100.00'
+                name='price2'
+                id='price2'
+                value={''}
+                onChange={() => {}}
+                onBlur={() => {}}
+                type='number'
+                inputProps={{
+                  min: 0,
+                }}
+              />
+            </Grid>
+            <Grid mt={3}>
+              <TextImageUploader
+                setImage={(url: string) => setImageURLs(url)}
+              />
+            </Grid>
+            <Grid container mt={2}>
+              {imageURLs.map((item) => (
+                <ImageFile item={item} handleDelete={handlePictureDelete} />
+              ))}
             </Grid>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
               <Button

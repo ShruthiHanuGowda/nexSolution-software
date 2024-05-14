@@ -1,33 +1,19 @@
-import React, { useState, useEffect } from 'react';
-import {
-  Body1,
-  Body2,
-  Box,
-  Divider,
-  FormControlLabel,
-  Subtitle2,
-  Switch,
-} from '@flyksoft/design';
+import React from 'react';
+
+import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
+
+import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 
 type PermisssionMessageType = {
-  sendMessages: boolean;
-  viewAllConversations: boolean;
-  viewIndividualConversations: boolean;
+  perms: {
+    sendMessages: boolean;
+    viewAllConversations: boolean;
+    viewIndividualConversations: boolean;
+  };
+  setEmployeePermission: any;
 };
 
-export const PermissionMessage: React.FC<PermisssionMessageType> = ({
-  perms,
-}) => {
-  const [sendMessages, setSendMessages] = useState(false);
-  const [viewAllConversations, setViewAllConversations] = useState(false);
-  const [viewIndividualConversations, setViewIndividualConversations] =
-    useState(false);
-
-  useEffect(() => {
-    setSendMessages(perms?.sendMessages);
-    setViewAllConversations(perms?.viewAllConversations);
-    setViewIndividualConversations(perms?.viewAllConversations);
-  }, [perms]);
+export const PermissionMessage: React.FC<PermisssionMessageType> = (props) => {
   return (
     <Box
       sx={{
@@ -36,86 +22,65 @@ export const PermissionMessage: React.FC<PermisssionMessageType> = ({
         border: (theme) => `1px solid ${theme.palette.grey[300]}`,
         boxShadow: (theme) => theme.shadows[17],
         my: 2,
-        p: 4,
+        mx: { xs: 2 },
+        p: { lg: 4, xs: 2 },
       }}
     >
-      <Subtitle2 sx={{ pb: 4 }}>Message</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Message</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
-        <FormControlLabel
-          sx={{
-            alignItems: 'start',
-            '& .MuiTypography-root': {
-              fontSize: '16px',
-              fontWeight: 500,
-            },
+        <SwitchChangerLongType
+          checked={props.perms.viewIndividualConversations}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              viewIndividualConversations:
+                !prevState.viewIndividualConversations,
+            }));
           }}
-          control={
-            <Switch
-              checked={viewIndividualConversations}
-              sx={{ mr: 3 }}
-              size='medium'
-            />
-          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
                 Can view individual sales on calendar
               </Body1>
-              <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
-                Turn off this setting if you don’t want to collect credit cards
-                for services booked with this employee online.
-              </Body2>
             </>
           }
+          subTitle='Turn off this setting if you don’t want to collect credit cards
+                for services booked with this employee online.'
         />
-        <FormControlLabel
-          sx={{
-            alignItems: 'start',
-            '& .MuiTypography-root': {
-              fontSize: '16px',
-              fontWeight: 500,
-            },
+        <SwitchChangerLongType
+          checked={props.perms.viewAllConversations}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              viewAllConversations: !prevState.viewAllConversations,
+            }));
           }}
-          control={
-            <Switch
-              checked={viewAllConversations}
-              sx={{ mr: 3 }}
-              size='medium'
-            />
-          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
                 Can view all conversations
               </Body1>
-              <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
-                Viewing only. Grants access to the message screen, does not
-                allow sending messages.
-              </Body2>
             </>
           }
+          subTitle='Viewing only. Grants access to the message screen, does not
+                allow sending messages.'
         />
-        <FormControlLabel
-          sx={{
-            alignItems: 'start',
-            '& .MuiTypography-root': {
-              fontSize: '16px',
-              fontWeight: 500,
-            },
+        <SwitchChangerLongType
+          checked={props.perms.sendMessages}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              sendMessages: !prevState.sendMessages,
+            }));
           }}
-          control={
-            <Switch checked={sendMessages} sx={{ mr: 3 }} size='medium' />
-          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can send messages</Body1>
-              <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
-                Send message to clients in the conversations that are visible to
-                this person.
-              </Body2>
             </>
           }
+          subTitle='Send message to clients in the conversations that are visible to
+                this person.'
         />
       </Box>
     </Box>

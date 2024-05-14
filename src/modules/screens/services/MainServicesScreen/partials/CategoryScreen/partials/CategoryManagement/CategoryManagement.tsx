@@ -20,7 +20,6 @@ import {
   Grid,
   MenuItem,
 } from '@flyksoft/design/components/importer';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { DeleteSvg, ExportSvg, ImportSvg } from '@flyksoft/icons/svg/common';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common copy/MoreDotsSvg';
 
@@ -32,43 +31,43 @@ const MenuItems = [
     svg: (
       <ImportSvg
         style={{
-          width: '15px',
-          height: '15px',
-          marginRight: '15px',
+          width: '20px',
+          height: '20px',
+          marginRight: '10px',
         }}
       />
     ),
-    subtitle: 'import',
+    subtitle: 'Import',
   },
   {
     svg: (
       <ExportSvg
         style={{
-          width: '15px',
-          height: '15px',
-          marginRight: '15px',
+          width: '20px',
+          height: '20px',
+          marginRight: '10px',
         }}
       />
     ),
-    subtitle: 'export',
+    subtitle: 'Export',
   },
   {
     svg: (
       <DeleteSvg
         style={{
-          width: '15px',
-          height: '15px',
-          marginRight: '15px',
+          width: '20px',
+          height: '20px',
+          marginRight: '10px',
         }}
       />
     ),
-    subtitle: 'delete',
+    subtitle: 'Delete',
   },
 ];
 export const CategoryManagement = (props: any) => {
   const { id } = useParams();
   const location = useLocation();
-  const deleteCategoryMutation = useDeleteCategoryMutation(BRANCH_ID);
+  const deleteCategoryMutation = useDeleteCategoryMutation();
   const { data: categoryDetail } = useGetCategoryDetailsQuery(id!);
   const [openModal, setOpenModal] = useState(false);
   const isActive = (path) => {

@@ -1,24 +1,29 @@
-import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { useGetEmployeeServices } from 'apis/Employee/EmployeeApis';
 import { useUpdateEmployeesService } from 'apis/Service/serviceApis';
+import { useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 import {
-  Body1,
-  Body2,
-  Box,
-  FormControlLabel,
-  Grid,
-  Switch,
+    Body1,
+    Body2,
+    Box,
+    FormControlLabel,
+    Grid,
+    Input,
+    Switch,
 } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
+
 
 export const EmployeeServices = () => {
+  const matches = useMediaQuery('(max-width:450px)');
   const { id } = useParams();
   const { data: employeeServices } = useGetEmployeeServices(id);
-  const updateEmployeeServiceMutation = useUpdateEmployeesService(BRANCH_ID);
+  const updateEmployeeServiceMutation = useUpdateEmployeesService();
 
   const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
+  const [durations, setDurations] = useState({});
+  const [prices, setPrices] = useState({});
   const toggleAdditionalOptionsVisibility = (serviceId) => {
     setVisibleAdditionalOptions((prevState) => {
       if (prevState.includes(serviceId)) {
@@ -31,11 +36,65 @@ export const EmployeeServices = () => {
     });
   };
 
+  const handleDurationChange = (e, item) => {
+    const newDuration = Number(e.target.value);
+
+    setDurations((prevDurations) => ({
+      ...prevDurations,
+      [item?.service?.id]: newDuration,
+    }));
+
+    const newService = {
+      items: [
+        {
+          ...item,
+          service: item?.service?.id,
+          duration: newDuration,
+        },
+      ],
+    };
+
+    updateEmployeeServiceMutation({
+      employeeId: id,
+      updatedService: newService,
+    });
+  };
+  const handlePriceChange = (e, item) => {
+    const newPrice = Number(e.target.value);
+
+    setPrices((prevPrices) => ({
+      ...prevPrices,
+      [item?.service?.id]: newPrice,
+    }));
+
+    const newService = {
+      items: [
+        {
+          ...item,
+          service: item?.service?.id,
+          price: newPrice,
+        },
+      ],
+    };
+
+    updateEmployeeServiceMutation({
+      employeeId: id,
+      updatedService: newService,
+    });
+  };
   return (
     <>
       {employeeServices?.results?.map((cat) => (
         <>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 2 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              mb: 2,
+              ml: 2,
+              mt: 2,
+            }}
+          >
             <Body1 sx={{ fontWeight: 600 }}>{cat?.categoryName}</Body1>
             {/* <ButtonBase>
               <Body1
@@ -56,16 +115,18 @@ export const EmployeeServices = () => {
               sx={{
                 backgroundColor: (theme: any) => theme.palette.background.paper,
                 border: (theme) => `2px solid ${theme.palette.grey[300]}`,
-                borderRadius: (theme: any) => theme.spacing(2.5),
+                borderRadius: (theme: any) => theme.spacing(1.5),
+                width: 'auto',
               }}
               mb={2}
+              mx={2}
               key={item?.service?.id}
             >
               <Grid item mb={4}>
                 <FormControlLabel
                   sx={{
                     '& .MuiTypography-root': {
-                      fontSize: '16px',
+                      fontSize: matches ? '14px' : '16px',
                       fontWeight: 600,
                     },
                   }}
@@ -100,43 +161,67 @@ export const EmployeeServices = () => {
                 direction='row'
                 mb={4}
               >
-                <Grid item ml={6}>
-                  <Body2 fontSize={16} fontWeight={500}>
+                <Grid
+                  item
+                  ml={6}
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Body2 fontSize={{ lg: 16, xs: 12 }} fontWeight={500}>
                     Duration
                   </Body2>
                 </Grid>
                 <Grid item>
-                  <Body2
-                    pl={4}
-                    fontSize={16}
-                    fontWeight={500}
-                    sx={{
-                      borderBottom: (theme) =>
-                        `2px solid ${theme.palette.grey[300]}`,
+                  <Input
+                    type='number'
+                    inputProps={{
+                      min: 0,
                     }}
-                  >
-                    {item?.duration}
-                  </Body2>
+                    value={durations[item?.duration] || item?.duration}
+                    onChange={(e) => handleDurationChange(e, item)}
+                    style={{
+                      '& .MuiInputBase-root': { border: 'none' },
+                      paddingLeft: '16px',
+                      fontSize: '16px',
+                      width: '80px',
+                      fontWeight: 500,
+                    }}
+                  />
                 </Grid>
               </Grid>
               <Grid container justifyContent='space-between' mb={4}>
-                <Grid item ml={6}>
-                  <Body2 fontSize={16} fontWeight={500}>
+                <Grid
+                  item
+                  ml={6}
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Body2 fontSize={{ lg: 16, xs: 12 }} fontWeight={500}>
                     Price
                   </Body2>
                 </Grid>
                 <Grid item>
-                  <Body2
-                    pl={4}
-                    fontWeight={500}
-                    fontSize={16}
-                    sx={{
-                      borderBottom: (theme) =>
-                        `2px solid ${theme.palette.grey[300]}`,
+                  <Input
+                    type='number'
+                    inputProps={{
+                      min: 0,
                     }}
-                  >
-                    AED {item.price}
-                  </Body2>
+                    value={prices[item?.price] || item?.price}
+                    onChange={(e) => handlePriceChange(e, item)}
+                    style={{
+                      '& .MuiInputBase-root': { border: 'none' },
+                      paddingLeft: '16px',
+                      fontSize: '16px',
+                      width: '80px',
+                      fontWeight: 500,
+                    }}
+                  />
                 </Grid>
               </Grid>
               {!visibleAdditionalOptions?.includes(item?.service?.id) ? (
@@ -147,7 +232,7 @@ export const EmployeeServices = () => {
                       color: (theme) => theme.palette.primary.main,
                       cursor: 'pointer',
                     }}
-                    fontSize={16}
+                    fontSize={{ lg: 16, xs: 14 }}
                     onClick={() => {
                       toggleAdditionalOptionsVisibility(item?.service.id);
                     }}
@@ -169,13 +254,13 @@ export const EmployeeServices = () => {
                     mt={2}
                     ml={6}
                   >
-                    <Body2 fontSize={15} fontWeight={500}>
+                    <Body2 fontSize={{ lg: 15, xs: 12 }} fontWeight={500}>
                       Enable in online booking
                     </Body2>
                     <FormControlLabel
                       sx={{
                         '& .MuiTypography-root': {
-                          fontSize: '16px',
+                          fontSize: matches ? '12px' : '16px',
                           fontWeight: 600,
                         },
                       }}
@@ -215,13 +300,17 @@ export const EmployeeServices = () => {
                     mt={3}
                     ml={6}
                   >
-                    <Body2 fontSize={15} fontWeigh={500}>
+                    <Body2 fontSize={{ lg: 15, xs: 12 }} fontWeigh={500}>
                       Online booking
                     </Body2>
                     <Body2
                       fontWeigh={600}
-                      fontSize={14}
-                      sx={{ color: '#5546A0', cursor: 'pointer' }}
+                      fontSize={{ lg: 14, xs: 12 }}
+                      sx={{
+                        color: '#5546A0',
+                        cursor: 'pointer',
+                        marginLeft: '.3rem',
+                      }}
                     >
                       Direct link
                     </Body2>

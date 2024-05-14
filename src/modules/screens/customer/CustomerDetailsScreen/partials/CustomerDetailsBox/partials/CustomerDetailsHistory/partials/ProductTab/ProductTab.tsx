@@ -10,15 +10,12 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 export const ProductTab = () => {
   const { id } = useParams();
-  const { data: customerProducts, isLoading } = useGetFilteredHistoryProduct(
-    BRANCH_ID,
-    id
-  );
+  const { data: customerProducts, isLoading } =
+    useGetFilteredHistoryProduct(id);
 
   if (isLoading) {
     return <Loading />;

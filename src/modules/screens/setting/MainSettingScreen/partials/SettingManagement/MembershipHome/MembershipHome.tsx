@@ -1,14 +1,13 @@
-import { Grid } from '@flyksoft/design/components/importer';
+import { useNavigate } from 'react-router-dom';
+import useMediaQuery from '@mui/material/useMediaQuery';
+
 import {
   Body1,
   Body2,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { AddSvg } from '@flyksoft/icons/svg';
-import { useNavigate } from 'react-router-dom';
-import { ROUTES } from '@flyksoft/routes/router';
+import { Grid } from '@flyksoft/design/components/importer';
+
+import SettingSideBar from '../AddMembership/partials/SettingSideBar/SettingSideBar';
 export const MembershipHome = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
@@ -33,29 +32,7 @@ export const MembershipHome = () => {
       >
         {matches && (
           <Grid item xl={2.5} lg={3} md={3}>
-            <SideBar>
-              <Grid container p={2}>
-                <Button
-                  sx={{
-                    borderRadius: (theme) => theme.spacing(1.5),
-                    p: 0.5,
-                    py: 1.2,
-                    mt: 0,
-                    mb: 3,
-                    fontSize: '14px !important',
-                  }}
-                  variant='contained'
-                  size='small'
-                  fullWidth
-                  startIcon={<AddSvg />}
-                  onClick={() =>
-                    navigate(ROUTES.SETTING_ADD_MEMBERSHIP.main.href)
-                  }
-                >
-                  Add Membership
-                </Button>
-              </Grid>
-            </SideBar>
+            <SettingSideBar />
           </Grid>
         )}
         <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}>

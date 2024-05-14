@@ -21,6 +21,7 @@ import {
   CustomerDetailsAllMembeship,
   CustomerDetailsHistory,
 } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials';
+import { UserProfile } from '@flyksoft/modules/screens/dashboard/MainDashboardScreen/UserProfile/UserProfile';
 import { EmployeeInfo } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials';
 import { AddEmployee } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/AddEmployee';
 import { EmployeeHome } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeHome/EmployeeHome';
@@ -34,8 +35,34 @@ import { ProductHome } from '@flyksoft/modules/screens/product/MainProductScreen
 import { ProductList } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductList/ProductList';
 import { ProductPurchaseCheckout } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductPurchaseCheckout/ProductPurchaseCheckout';
 import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products';
+import { ReorderProducts } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products/ReorderProducts';
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder';
 import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseSendReady/PurchaseSendReady';
+import { AppointmentCancellation } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/AppointmentCancellation/AppointmentCancellation';
+import { BackbarReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BackbarReport/BackbarReport';
+import { BookingRebookingReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BookingRebookingReport/BookingRebookingReport';
+import { BusinessInteligence } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BusinessInteligence/BusinessInteligence';
+import { BusinessInteligenceForcast } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BusinessInteligenceForcast/BusinessInteligenceForcast';
+import { BusinessInteligenceSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BusinessInteligenceSales/BusinessInteligenceSales';
+import { Cashflow } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/Cashflow/Cashflow';
+import { CustomerRetention } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/CustomerRetention/CustomerRetention';
+import { DaysOff } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/DaysOff/DaysOff';
+import { EmployeeSalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/EmployeeSalesReport/EmployeeSalesReport';
+import { GiftCardSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/GiftCardSales/GiftCardSales';
+import { GiftCardUsage } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/GiftCardUsage/GiftCardUsage';
+import { ManualPackageSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ManualPackageSales/ManualPackageSales';
+import { MembershipCancellation } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/MembershipCancellation/MemberhsipCancellation';
+import { MembershipSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/MembershipSales/MembershipSales';
+import { PackageSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PackageSales/PackageSales';
+import { PackageSummary } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PackageSummary/PackageSummary';
+import { PaymentDetails } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PaymentDetails/PaymentDetails';
+import { PaymentSummary } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PaymentSummary/PaymentSummary';
+import { ProductInventory } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductInventory/ProductInventroy';
+import { ProductSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductSales/ProductSales';
+import { Refund } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/Refund/Refund';
+import { SalesForcastReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesForcastReport/SalesForcastReport';
+import { SalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesReport/SalesReport';
+import { ServiceSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ServiceSales/ServiceSales';
 import { AddCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/AddCategory/AddCategory';
 import { AddService } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService/AddService';
 import MainServicesScreen from '@flyksoft/modules/screens/services/MainServicesScreen/MainServicesScreen';
@@ -77,6 +104,7 @@ import { AddNewDailyDealsTablePage } from '@flyksoft/modules/screens/setting/Mai
 import { AddNewDiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddNewDiscountTablePage/AddNewDiscountTablePage';
 import { DailyDealsTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DailyDealsTablePage/DailyDealsTablePage';
 import { DiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DiscountTablePage/DiscountTablePage';
+import { PointSettingPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/PointSettingPage/PointSettingPage';
 import { Expenses } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/Expenses';
 import { AddExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/AddExpense/AddExpense';
 import { EditExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/EditExpense/EditExpense';
@@ -105,8 +133,19 @@ import { EmailAndTextMarketing } from '@flyksoft/modules/screens/setting/MainSet
 import { EmailAndTextMarketingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/EmailAndTextMarketingHome/EmailAndTextMarketingHome';
 import { PhotosHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/PhotosHome/PhotosHome';
 import { PhotoPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/PhotosPage/PhotosPage';
+import { TextContent } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/TextContent/TextContent';
+import { TextPreviewContent } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/TextPreviewContent/TextPreviewContent';
 import { Membership } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Membership/Membership';
 import { MembershipHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MembershipHome/MembershipHome';
+import { AdvancedSettings } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AdvancedSettings/AdvancedSettings';
+import { AppointmentBookedPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentBooked/AppointmentBooked';
+import { AppointmentCancelled } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentCancelled/AppointmentCancelled';
+import { CheckInProcess } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/CheckInProcess/CheckInProcess';
+import { FormSubmitted } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/FormSubmitted/FormSubmitted';
+import { GiftCards } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/GiftCards/GiftCards';
+import { Memberships } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/Membership/Memberships';
+import { SaleClosed } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/SaleClosed/SaleClosed';
+import { WaitlistEntries } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/WaitlistEntries/WaitlistEntries';
 import { EmployeeSection } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/EmployeeSection/EmployeeSection';
 import { Preferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/Preferences/Preferences';
 import { SetupIntegration } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/SetupIntegration/SetupIntegration';
@@ -129,13 +168,9 @@ import { ResourceSchedule } from '@flyksoft/modules/screens/setting/MainSettingS
 import { ResourceServices } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen/partials/ResourceManagement/partials/ResourceServices/ResourceServices';
 import { ResourcesHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourcesHome/ResourcesHome';
 import { SettingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/SettingHome/SettingHome';
-import { TimeClockApproval } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockApproval';
-import { TimeClockCheckedIn } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockCheckedIn';
-import { TimeClockPin } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock/TimeClockPin';
+import { TimeClock } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
-import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo';
-import { PointSettingPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/PointSettingPage/PointSettingPage';
-import { AppointmentBookedPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentBooked/AppointmentBooked';
+import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo/AddToDo';
 import {
   AuthLayout,
   ForgotScreen,
@@ -158,6 +193,16 @@ export const ROUTES = {
       title: 'Dashboard',
     },
   },
+
+  USER_PROFILE_DASHBOARD: {
+    main: {
+      icon: <DashboardHomeSvg />,
+      path: '/user-profile',
+      href: accessRoutes('/user-profile'),
+      title: 'User Profile',
+    },
+  },
+
   APPOINTMENT: {
     main: {
       icon: <AppointmentSvg />,
@@ -171,7 +216,7 @@ export const ROUTES = {
       icon: <CustomerSvg />,
       path: '/customer',
       href: accessRoutes('/customer'),
-      title: 'Customer',
+      title: 'Customers',
     },
   },
   ADD_CUSTOMER: {
@@ -225,7 +270,7 @@ export const ROUTES = {
       icon: <MarketingSvg />,
       path: '/product',
       href: accessRoutes('/product'),
-      title: 'Product',
+      title: 'Products',
     },
   },
   PRODUCT_HOME: {
@@ -300,6 +345,14 @@ export const ROUTES = {
       path: '/product/new-purchase-order/:id',
       href: accessRoutes('/product/new-purchase-order'),
       title: 'New Purchase',
+    },
+  },
+  PRODUCT_REORDER_PURCHASE_ORDER: {
+    main: {
+      icon: <ServicesSvg />,
+      path: '/product/reorder/:id',
+      href: accessRoutes('/product/reorder'),
+      title: 'Reorder Purchase',
     },
   },
   PRODUCT_PRODUCTS: {
@@ -562,14 +615,7 @@ export const ROUTES = {
       title: 'Employee INFO',
     },
   },
-  REPORTS: {
-    main: {
-      icon: <ReportsSvg />,
-      path: '/reports',
-      href: accessRoutes('/reports'),
-      title: 'Reports',
-    },
-  },
+
   SETTING: {
     main: {
       icon: <SettingHomeSvg />,
@@ -991,32 +1037,32 @@ export const ROUTES = {
     },
   },
 
-  SETTING_TIME_CLOCK_APPROVAL: {
-    main: {
-      icon: <SettingHomeSvg />,
-      path: '/setting/timeclock/approval',
-      href: accessRoutes('/setting/timeclock/approval'),
-      title: 'Time Clock',
-    },
-  },
+  // SETTING_TIME_CLOCK_APPROVAL: {
+  //   main: {
+  //     icon: <SettingHomeSvg />,
+  //     path: '/setting/timeclock/approval',
+  //     href: accessRoutes('/setting/timeclock/approval'),
+  //     title: 'Time Clock',
+  //   },
+  // },
 
-  SETTING_TIME_CLOCK_CLOCKIN: {
-    main: {
-      icon: <SettingHomeSvg />,
-      path: '/setting/timeclock/clockin',
-      href: accessRoutes('/setting/timeclock/clockin'),
-      title: 'Time Clock',
-    },
-  },
+  // SETTING_TIME_CLOCK_CLOCKIN: {
+  //   main: {
+  //     icon: <SettingHomeSvg />,
+  //     path: '/setting/timeclock/clockin',
+  //     href: accessRoutes('/setting/timeclock/clockin'),
+  //     title: 'Time Clock',
+  //   },
+  // },
 
-  SETTING_TIME_CLOCK_CHECK_IN: {
-    main: {
-      icon: <SettingHomeSvg />,
-      path: '/setting/timeclock/checkedin',
-      href: accessRoutes('/setting/timeclock/checkedin'),
-      title: 'Setting',
-    },
-  },
+  // SETTING_TIME_CLOCK_CHECK_IN: {
+  //   main: {
+  //     icon: <SettingHomeSvg />,
+  //     path: '/setting/timeclock/checkedin',
+  //     href: accessRoutes('/setting/timeclock/checkedin'),
+  //     title: 'Setting',
+  //   },
+  // },
 
   SETTING_TIME_CLOCK_TABLE: {
     main: {
@@ -1225,6 +1271,24 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MARKETING_TEXT_CONTENT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/text-content',
+      href: accessRoutes('/setting/marketing/text-content'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MARKETING_TEXT_CONTENT_PREVIEW: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/text-content/preview',
+      href: accessRoutes('/setting/marketing/text-content/preview'),
+      title: 'Setting',
+    },
+  },
+
   SETTING_MARKETING_CAMPAIGN_SETTING: {
     main: {
       icon: <SettingHomeSvg />,
@@ -1333,6 +1397,312 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MESSAGE_SETTING_APPOINTMENT_CANCELLED: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/appointment-cancelled',
+      href: accessRoutes('/setting/message-setting/appointment-cancelled'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MESSAGE_SETTING_FORM_SUBMITTED: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/form-submitted',
+      href: accessRoutes('/setting/message-setting/form-submitted'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MESSAGE_SETTING_WAIT_LIST_ENTRIES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/waitlist-entries',
+      href: accessRoutes('/setting/message-setting/waitlist-entries'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MESSAGE_SETTING_CHECK_IN_PROCESS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/checkin_process',
+      href: accessRoutes('/setting/message-setting/checkin_process'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MESSAGE_SETTING_SALE_CLOSED: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/sale-closed',
+      href: accessRoutes('/setting/message-setting/sale-closed'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MESSAGE_SETTING_GIFT_CARDS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/gift-cards',
+      href: accessRoutes('/setting/message-setting/gift-cards'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MESSAGE_SETTING_MEMBERSHIPS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/membership',
+      href: accessRoutes('/setting/message-setting/membership'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MESSAGE_ADVANCED_SETTINGS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/advanced_settings',
+      href: accessRoutes('/setting/message-setting/advanced_settings'),
+      title: 'Setting',
+    },
+  },
+
+  REPORTS: {
+    main: {
+      icon: <ReportsSvg />,
+      path: '/reports',
+      href: accessRoutes('/reports'),
+      title: 'Reports',
+    },
+  },
+
+  REPORTS_SALES_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/sales-report',
+      href: accessRoutes('/reports/sales-report'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_SERVICE_SALES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/service-sales',
+      href: accessRoutes('/reports/service-sales'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_PRODUCT_SALES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/product-sales',
+      href: accessRoutes('/reports/product-sales'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_SALES_FORCAST_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/sales-forcast-report',
+      href: accessRoutes('/reports/sales-forcast-report'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_EMPLOYEE_SALES_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/employee_sales_report',
+      href: accessRoutes('/reports/employee_sales_report'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_BOOKING_REBOOKING_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/booking_rebooking_report',
+      href: accessRoutes('/reports/booking_rebooking_report'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_DAYS_OFF: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/days_off',
+      href: accessRoutes('/reports/days_off'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_GIFT_CARD_USAGE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/gift-card-usage',
+      href: accessRoutes('/reports/gift-card-usage'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_GIFT_CARD_SALES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/gift-card-sales',
+      href: accessRoutes('/reports/gift-card-sales'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_MEMBERSHIP_SALES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/membership-sales',
+      href: accessRoutes('/reports/membership-sales'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_MEMBERSHIP_CANCELLATION: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/membership-cancellation',
+      href: accessRoutes('/reports/membership-cancellation'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_PACKAGE_SUMMARY: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/package_summary',
+      href: accessRoutes('/reports/package_summary'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_PACKAGE_SALES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/package_sales',
+      href: accessRoutes('/reports/package_sales'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_MANUAL_PACKAGE_SALES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/manual_package_sales',
+      href: accessRoutes('/reports/manual_package_sales'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_PAYMENT_SUMMARY: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/payment_summary',
+      href: accessRoutes('/reports/payment_summary'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_PAYMENT_DETAILS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/payment_details',
+      href: accessRoutes('/reports/payment_details'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_REFUND: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/refund',
+      href: accessRoutes('/reports/refund'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_PRODUCT_INVENTORY: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/inventory',
+      href: accessRoutes('/reports/inventory'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_BACKBAR_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/backbar_report',
+      href: accessRoutes('/reports/backbar_report'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_CASH_FLOW: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/cash_flow',
+      href: accessRoutes('/reports/cash_flow'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_BUSINESS_INTELIGENCE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/business_inteligence',
+      href: accessRoutes('/reports/business_inteligence'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_BUSINESS_INTELIGENCE_FORCAST: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/business_forcast',
+      href: accessRoutes('/reports/business_forcast'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_BUSINESS_INTELIGENCE_SALES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/business_sales',
+      href: accessRoutes('/reports/business_sales'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_CUSTOMER_RETENTION: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/customer_retention',
+      href: accessRoutes('/reports/customer_retention'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_APPOINTMENT_CANCELLATION: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/appointment_cancellation',
+      href: accessRoutes('/reports/appointment_cancellation'),
+      title: 'Report',
+    },
+  },
+
   AUTH: {
     main: {
       path: '/auth',
@@ -1403,6 +1773,10 @@ export const router = createBrowserRouter(
               element: <MainDashboardScreen />,
             },
             {
+              path: defineRoutes(ROUTES.USER_PROFILE_DASHBOARD.main.path) + '/',
+              element: <UserProfile />,
+            },
+            {
               path: defineRoutes(ROUTES.APPOINTMENT.main.path) + '/',
               element: <MainAppointmentScreen />,
             },
@@ -1443,7 +1817,7 @@ export const router = createBrowserRouter(
                 },
                 {
                   path: defineRoutes(ROUTES.EMPLOYEES_ADD.main.path),
-                  element: <AddEmployee />,
+                  element: <AddEmployee edit={false} />,
                 },
                 {
                   path: defineRoutes(ROUTES.EMPLOYEES_INFO.main.path),
@@ -1488,6 +1862,12 @@ export const router = createBrowserRouter(
                     ROUTES.PRODUCT_ADD_NEW_PURCHASE_ORDER.main.path
                   ),
                   element: <Products />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.PRODUCT_REORDER_PURCHASE_ORDER.main.path
+                  ),
+                  element: <ReorderProducts />,
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_PRODUCTS.main.path),
@@ -1535,6 +1915,130 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.REPORTS.main.path) + '/',
               element: <MainReportsScreen />,
+              children: [
+                {
+                  path: defineRoutes(ROUTES.REPORTS_SALES_REPORT.main.path),
+                  element: <SalesReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_SERVICE_SALES.main.path),
+                  element: <ServiceSales />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_PRODUCT_SALES.main.path),
+                  element: <ProductSales />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_SALES_FORCAST_REPORT.main.path
+                  ),
+                  element: <SalesForcastReport />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_EMPLOYEE_SALES_REPORT.main.path
+                  ),
+                  element: <EmployeeSalesReport />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_BOOKING_REBOOKING_REPORT.main.path
+                  ),
+                  element: <BookingRebookingReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_DAYS_OFF.main.path),
+                  element: <DaysOff />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_GIFT_CARD_USAGE.main.path),
+                  element: <GiftCardUsage />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_GIFT_CARD_SALES.main.path),
+                  element: <GiftCardSales />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_MEMBERSHIP_SALES.main.path),
+                  element: <MembershipSales />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_MEMBERSHIP_CANCELLATION.main.path
+                  ),
+                  element: <MembershipCancellation />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_PACKAGE_SUMMARY.main.path),
+                  element: <PackageSummary />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_PACKAGE_SALES.main.path),
+                  element: <PackageSales />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.path
+                  ),
+                  element: <ManualPackageSales />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_PAYMENT_SUMMARY.main.path),
+                  element: <PaymentSummary />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_PAYMENT_DETAILS.main.path),
+                  element: <PaymentDetails />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_REFUND.main.path),
+                  element: <Refund />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_PRODUCT_INVENTORY.main.path
+                  ),
+                  element: <ProductInventory />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_BACKBAR_REPORT.main.path),
+                  element: <BackbarReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_CASH_FLOW.main.path),
+                  element: <Cashflow />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_BUSINESS_INTELIGENCE.main.path
+                  ),
+                  element: <BusinessInteligence />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_BUSINESS_INTELIGENCE_FORCAST.main.path
+                  ),
+                  element: <BusinessInteligenceForcast />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_BUSINESS_INTELIGENCE_SALES.main.path
+                  ),
+                  element: <BusinessInteligenceSales />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_CUSTOMER_RETENTION.main.path
+                  ),
+                  element: <CustomerRetention />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.REPORTS_APPOINTMENT_CANCELLATION.main.path
+                  ),
+                  element: <AppointmentCancellation />,
+                },
+              ],
             },
             {
               path: defineRoutes(ROUTES.SERVICES.main.path) + '/',
@@ -1895,20 +2399,20 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_HOME.main.path),
-              element: <TimeClockPin />,
+              element: <TimeClock />,
             },
-            {
-              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_APPROVAL.main.path),
-              element: <TimeClockApproval />,
-            },
-            {
-              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_CLOCKIN.main.path),
-              element: <TimeClockPin />,
-            },
-            {
-              path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_CHECK_IN.main.path),
-              element: <TimeClockCheckedIn />,
-            },
+            // {
+            //   path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_APPROVAL.main.path),
+            //   element: <TimeClockApproval />,
+            // },
+            // {
+            //   path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_CLOCKIN.main.path),
+            //   element: <TimeClockPin />,
+            // },
+            // {
+            //   path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_CHECK_IN.main.path),
+            //   element: <TimeClockCheckedIn />,
+            // },
             {
               path: defineRoutes(ROUTES.SETTING_TIME_CLOCK_TABLE.main.path),
               element: <TimeClockTable />,
@@ -2039,6 +2543,18 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(
+                ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.path
+              ),
+              element: <TextContent />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_TEXT_CONTENT_PREVIEW.main.path
+              ),
+              element: <TextPreviewContent />,
+            },
+            {
+              path: defineRoutes(
                 ROUTES.SETTING_MARKETING_CAMPAIGN_SETTING.main.path
               ),
               element: <CampaignMarketingSetting />,
@@ -2066,7 +2582,9 @@ export const router = createBrowserRouter(
               element: <DiscountTablePage />,
             },
             {
-              path: defineRoutes(ROUTES.SETTING_DISCOUNT_POINT_SETTING.main.path),
+              path: defineRoutes(
+                ROUTES.SETTING_DISCOUNT_POINT_SETTING.main.path
+              ),
               element: <PointSettingPage />,
             },
             {
@@ -2096,6 +2614,54 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_BOOKING.main.path
               ),
               element: <AppointmentBookedPage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_CANCELLED.main.path
+              ),
+              element: <AppointmentCancelled />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_FORM_SUBMITTED.main.path
+              ),
+              element: <FormSubmitted />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_WAIT_LIST_ENTRIES.main.path
+              ),
+              element: <WaitlistEntries />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_CHECK_IN_PROCESS.main.path
+              ),
+              element: <CheckInProcess />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_SALE_CLOSED.main.path
+              ),
+              element: <SaleClosed />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_GIFT_CARDS.main.path
+              ),
+              element: <GiftCards />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_MEMBERSHIPS.main.path
+              ),
+              element: <Memberships />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_ADVANCED_SETTINGS.main.path
+              ),
+              element: <AdvancedSettings />,
             },
           ],
         },

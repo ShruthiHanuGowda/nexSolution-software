@@ -65,13 +65,16 @@ export const Customization = () => {
       </Tabs>
       <CustomTabPanel value={value} index={0}>
         <Box my={2}>
+          <Body2 fontWeight={400} fontSize={15}>
+            Please note:
+          </Body2>
           <Typography mt={1}>
-            <span>
-              Please note:
+            <span style={{ fontSize: 15, fontWeight: 400 }}>
               If you'd like to customize the cancellation policy, go to the
             </span>
             <span style={{
-              color: '#5546A0', width: 'fit-content', borderBottom: '1px solid #5546A0', marginLeft: '3px'
+              color: '#5546A0', width: 'fit-content', borderBottom: '1px solid #5546A0', marginLeft: '3px',
+              cursor: 'pointer'
             }}>
               Cancelation Setting
             </span>

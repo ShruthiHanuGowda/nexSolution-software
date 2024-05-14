@@ -42,7 +42,7 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void 
           <ButtonBase onClick={props.onClose}>
             <CloseSvg />
           </ButtonBase>
-          <Subtitle2>Email to customer with appointment info</Subtitle2>
+          <Subtitle2 ml={1} fontSize={20} fontWeight={500}>Email to customer with appointment info</Subtitle2>
         </Box>
       </Box>
       <Box>
@@ -56,6 +56,7 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void 
           }}
           control={
             <Switch
+              disabled
               defaultChecked={true}
               sx={{ mr: 2 }}
               size='medium'
@@ -116,7 +117,8 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void 
         </Button> : <Box>&nbsp;</Box>}
         <Body2 fontSize={16} fontWeight={600} sx={{
           color: '#5546A0',
-          borderBottom: '1px solid #5546A0'
+          borderBottom: '1px solid #5546A0',
+          cursor: 'pointer'
         }}>
           Send a test
         </Body2>
@@ -132,7 +134,7 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void 
         <Drawer
           sx={{
             '.MuiPaper-root': {
-              width: { lg: '560px', xs: '100%' },
+              width: { lg: '660px', xs: '100%' },
               overflow: 'scroll',
             },
           }}

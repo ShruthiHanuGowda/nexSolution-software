@@ -1,15 +1,16 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useGetServicesQuery } from 'apis/Service/serviceApis';
 
 import { Button, InputText } from '@flyksoft/design';
 import { Grid } from '@flyksoft/design/components/importer';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSvg, SearchSvg } from '@flyksoft/icons/svg';
 
 import { SideBarSectionSub } from './partials';
 
 const SideBarSectionsArray = () => {
-  const { data } = useGetServicesQuery(BRANCH_ID);
+  const [query, setQuery] = useState('');
+  const { data } = useGetServicesQuery(query);
   const navigate = useNavigate();
 
   return (
@@ -33,6 +34,8 @@ const SideBarSectionsArray = () => {
           Add Service
         </Button>
         <InputText
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
           size='tiny'
           sx={{
             width: '100%',
@@ -46,18 +49,20 @@ const SideBarSectionsArray = () => {
             },
             marginBottom: '24px',
           }}
-          placeholder='Search by Category'
+          placeholder='Search service'
           InputProps={{
             endAdornment: <SearchSvg />,
           }}
         />
       </Grid>
-      {data?.results?.map((category) => (
-        <SideBarSectionSub
-          key={category.name}
-          category={category}
-        ></SideBarSectionSub>
-      ))}
+      {data?.results
+        ?.slice(0, -1)
+        ?.map((category) => (
+          <SideBarSectionSub
+            key={category.name}
+            category={category}
+          ></SideBarSectionSub>
+        ))}
     </Grid>
   );
 };

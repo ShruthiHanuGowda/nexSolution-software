@@ -1,0 +1,240 @@
+[33ma0a65ff[m[33m ([m[1;36mHEAD -> [m[1;32mdevelop[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{0}: reset: moving to origin/main
+[33ma0a65ff[m[33m ([m[1;36mHEAD -> [m[1;32mdevelop[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{1}: reset: moving to origin/main
+[33m3c25c4e[m HEAD@{2}: reset: moving to HEAD
+[33m3c25c4e[m HEAD@{3}: reset: moving to HEAD~
+[33mc0e944f[m[33m ([m[1;31morigin/develop[m[33m)[m HEAD@{4}: commit: fix: modal
+[33m3c25c4e[m HEAD@{5}: pull: Fast-forward
+[33md1ef219[m HEAD@{6}: reset: moving to HEAD
+[33md1ef219[m HEAD@{7}: commit: fix: brand name
+[33m4e7ab87[m HEAD@{8}: pull: Fast-forward
+[33m3088e30[m HEAD@{9}: reset: moving to HEAD
+[33m3088e30[m HEAD@{10}: commit: feat: appointment drawers
+[33mded7996[m HEAD@{11}: pull: Fast-forward
+[33md4ab4c9[m HEAD@{12}: reset: moving to HEAD
+[33md4ab4c9[m HEAD@{13}: commit: fix: fix purchase issue
+[33m22a78ef[m HEAD@{14}: pull: Fast-forward
+[33m2ebba9b[m HEAD@{15}: reset: moving to HEAD
+[33m2ebba9b[m HEAD@{16}: commit: feat: appointment
+[33m6f79db4[m HEAD@{17}: pull: Fast-forward
+[33m7289222[m HEAD@{18}: reset: moving to HEAD
+[33m7289222[m HEAD@{19}: commit: fix: time line
+[33mb36c35b[m HEAD@{20}: pull: Fast-forward
+[33m34087b6[m HEAD@{21}: reset: moving to HEAD
+[33m34087b6[m HEAD@{22}: commit: fix: search service
+[33mb8d5e1d[m HEAD@{23}: commit: feat: add product modal
+[33m6e45cf3[m HEAD@{24}: pull: Fast-forward
+[33m54a150f[m HEAD@{25}: reset: moving to HEAD
+[33m54a150f[m HEAD@{26}: commit: fix: purchase order
+[33m775b9c7[m HEAD@{27}: pull: Fast-forward
+[33m5205a81[m HEAD@{28}: reset: moving to HEAD
+[33m5205a81[m HEAD@{29}: commit: feat: add appointment
+[33m6f103a4[m HEAD@{30}: pull: Fast-forward
+[33meb21dfa[m HEAD@{31}: reset: moving to HEAD
+[33meb21dfa[m HEAD@{32}: commit: feat: add appointment
+[33m6949f7f[m HEAD@{33}: commit: fix: alert modal
+[33m5ec041f[m HEAD@{34}: pull: Fast-forward
+[33m870c782[m HEAD@{35}: reset: moving to HEAD
+[33m870c782[m HEAD@{36}: commit: fix: purchase issues
+[33mcd7c9ec[m HEAD@{37}: pull: Fast-forward
+[33m49ec0a2[m HEAD@{38}: reset: moving to HEAD
+[33m49ec0a2[m HEAD@{39}: commit: fix: apointment
+[33m1d4e574[m HEAD@{40}: commit: fix: purchase vendor form
+[33mee56b4e[m HEAD@{41}: commit: fix: employee
+[33ma83b5b8[m HEAD@{42}: pull: Fast-forward
+[33m3242b65[m HEAD@{43}: reset: moving to HEAD
+[33m3242b65[m HEAD@{44}: commit: fix: customer add
+[33m9891fe1[m HEAD@{45}: commit: fix: employee userType
+[33m201f4ae[m HEAD@{46}: commit: fix: employee services
+[33m077191c[m HEAD@{47}: pull: Fast-forward
+[33m6c9aa25[m HEAD@{48}: reset: moving to HEAD
+[33m6c9aa25[m HEAD@{49}: commit: fix: customer issues
+[33m30d29dd[m HEAD@{50}: commit: fix: employee style
+[33m76c723f[m HEAD@{51}: commit: feat: add employee services
+[33mf3e5365[m HEAD@{52}: pull: Fast-forward
+[33m9bea65c[m HEAD@{53}: reset: moving to HEAD
+[33m9bea65c[m HEAD@{54}: commit: fix: vendor product
+[33m7c5f461[m HEAD@{55}: pull: Fast-forward
+[33m2db158e[m HEAD@{56}: reset: moving to HEAD
+[33m2db158e[m HEAD@{57}: reset: moving to HEAD~
+[33m3e61df3[m HEAD@{58}: commit: fix: vendor product
+[33m2db158e[m HEAD@{59}: pull: Fast-forward
+[33m3987ed7[m HEAD@{60}: reset: moving to HEAD
+[33m3987ed7[m HEAD@{61}: commit: feat: add pagination to customer
+[33mc82f5ac[m HEAD@{62}: pull: Fast-forward
+[33mcbe0c31[m HEAD@{63}: reset: moving to HEAD
+[33mcbe0c31[m HEAD@{64}: commit: fix: images style
+[33md64ead2[m HEAD@{65}: commit: fix: edit upload image
+[33mb487009[m HEAD@{66}: pull: Fast-forward
+[33m060e670[m HEAD@{67}: reset: moving to HEAD
+[33m060e670[m HEAD@{68}: commit: fix: add service issue
+[33mb2c63bf[m HEAD@{69}: pull: Fast-forward
+[33mcf0c9e9[m HEAD@{70}: pull: Fast-forward
+[33me72b727[m HEAD@{71}: commit: feat: add filters clear
+[33mcc2c9c4[m HEAD@{72}: pull: Fast-forward
+[33mfab900b[m HEAD@{73}: reset: moving to HEAD
+[33mfab900b[m HEAD@{74}: reset: moving to HEAD~
+[33m9cb48a1[m HEAD@{75}: commit: feat: add filters clear
+[33mfab900b[m HEAD@{76}: commit: feat: sent email modal
+[33m16b8e25[m HEAD@{77}: commit: fix: print button
+[33m5d163f7[m HEAD@{78}: commit: fix: date in purchase order
+[33me34e4c9[m HEAD@{79}: pull: Fast-forward
+[33m7b0d98f[m HEAD@{80}: reset: moving to HEAD
+[33m7b0d98f[m HEAD@{81}: reset: moving to HEAD~
+[33mdbd5812[m HEAD@{82}: commit: fix: date in purchase order
+[33m7b0d98f[m HEAD@{83}: pull: Fast-forward
+[33m748b41a[m HEAD@{84}: commit: fix: reorder
+[33m0db5ce6[m HEAD@{85}: pull: Fast-forward
+[33m5a8e016[m HEAD@{86}: reset: moving to HEAD
+[33m5a8e016[m HEAD@{87}: commit: fix: purchase orders issue
+[33m9ed4300[m HEAD@{88}: commit: fix: filter in purchase orders
+[33m9e7fa98[m HEAD@{89}: commit: feat: purchase order filters
+[33m1616c3f[m HEAD@{90}: pull: Fast-forward
+[33mc8b1faf[m HEAD@{91}: reset: moving to HEAD
+[33mc8b1faf[m HEAD@{92}: commit: fix: fix
+[33m3b0c3e8[m HEAD@{93}: commit: feat: add producrs filter
+[33m874953e[m HEAD@{94}: pull: Fast-forward
+[33mb576eb1[m HEAD@{95}: reset: moving to HEAD
+[33mb576eb1[m HEAD@{96}: commit: fix: import
+[33m5f0b973[m HEAD@{97}: pull: Fast-forward
+[33m2d2946d[m HEAD@{98}: commit: fix: products issues
+[33mc81de70[m HEAD@{99}: pull: Fast-forward
+[33m41657d5[m HEAD@{100}: commit: fix: add form validation
+[33mafc682d[m HEAD@{101}: commit: feat: complete purchase order
+[33m3214a9f[m HEAD@{102}: commit: fix: manage category
+[33mdcb8a15[m HEAD@{103}: commit: feat: add manage brands
+[33m86a5bad[m HEAD@{104}: pull: Fast-forward
+[33m3113868[m HEAD@{105}: reset: moving to HEAD
+[33m3113868[m HEAD@{106}: commit: feat: edit images on edit product
+[33m4de5fa9[m HEAD@{107}: commit: feat: upload product images
+[33m325be00[m HEAD@{108}: pull: Fast-forward
+[33md9c0bf7[m HEAD@{109}: reset: moving to HEAD
+[33md9c0bf7[m HEAD@{110}: commit: fix: breadcrumbs links
+[33mb83613d[m HEAD@{111}: commit: fix: ui bug fixes
+[33mffedc5a[m HEAD@{112}: commit: fix: vendor edit
+[33m095d4b7[m HEAD@{113}: commit: feat: add purchase order
+[33m93175aa[m HEAD@{114}: pull: Fast-forward
+[33md2aa712[m HEAD@{115}: reset: moving to HEAD
+[33md2aa712[m HEAD@{116}: commit: feat: add purchase order overview
+[33m6b6a69b[m HEAD@{117}: pull: Fast-forward
+[33m8f36a44[m HEAD@{118}: commit: feat: delete product
+[33m9375abb[m HEAD@{119}: commit: feat: add edit product
+[33ma4a90c0[m HEAD@{120}: commit: feat: implement edit and delete vendor
+[33m2d27333[m HEAD@{121}: commit: feat: add category edit and delete on product page
+[33mb8bf345[m HEAD@{122}: commit: fix: delete brand
+[33mdce9da6[m HEAD@{123}: pull: Fast-forward
+[33m935687b[m HEAD@{124}: reset: moving to HEAD
+[33m935687b[m HEAD@{125}: commit: feat: add update and delete brand
+[33m1b2ac73[m HEAD@{126}: pull: Fast-forward
+[33m944cdc4[m HEAD@{127}: reset: moving to HEAD
+[33m944cdc4[m HEAD@{128}: commit: feat: add product detail
+[33md57faa0[m HEAD@{129}: pull: Fast-forward
+[33md6e0948[m HEAD@{130}: reset: moving to HEAD
+[33md6e0948[m HEAD@{131}: commit: feat: add vendor api
+[33mc9634fa[m HEAD@{132}: pull: Fast-forward
+[33m2c31257[m HEAD@{133}: reset: moving to HEAD
+[33m2c31257[m HEAD@{134}: commit: fix: products ui
+[33m75caa87[m HEAD@{135}: commit: fix: show products loading
+[33m4c79c8d[m HEAD@{136}: commit: fix: products loading
+[33m929ef7f[m HEAD@{137}: commit: feat: add product
+[33mcc18f78[m HEAD@{138}: pull: Fast-forward
+[33m86ef17d[m HEAD@{139}: reset: moving to HEAD
+[33m86ef17d[m HEAD@{140}: commit: fix: customer timeline
+[33m84520a3[m HEAD@{141}: commit: fix: gift card
+[33mb9ba7e8[m HEAD@{142}: commit: fix: timeline
+[33m70c7843[m HEAD@{143}: commit: fix: customer packages
+[33m7cc5a52[m HEAD@{144}: commit: feat: implement timeline customer
+[33mee5bd51[m HEAD@{145}: pull: Fast-forward
+[33m168a2ce[m HEAD@{146}: reset: moving to HEAD
+[33m168a2ce[m HEAD@{147}: reset: moving to HEAD~
+[33medf1ccf[m HEAD@{148}: commit: feat: implement timeline customer
+[33m168a2ce[m HEAD@{149}: commit: feat: add customer packages api
+[33m2558fb8[m HEAD@{150}: pull: Fast-forward
+[33m4b739f8[m HEAD@{151}: reset: moving to HEAD
+[33m4b739f8[m HEAD@{152}: commit: feat: add cancel membership api
+[33mefb2049[m HEAD@{153}: commit: feat: add cancel modal membership
+[33m2d07108[m HEAD@{154}: commit: feat: add memberships apis
+[33mac22833[m HEAD@{155}: pull: Fast-forward
+[33mf3677d9[m HEAD@{156}: reset: moving to HEAD
+[33mf3677d9[m HEAD@{157}: commit: feat: add membership drawer ui
+[33mf5e0186[m HEAD@{158}: pull: Fast-forward
+[33m763ff71[m HEAD@{159}: reset: moving to HEAD
+[33m763ff71[m HEAD@{160}: pull: Fast-forward
+[33m699f2d6[m HEAD@{161}: commit: feat: add timeline
+[33mf36cb33[m HEAD@{162}: commit: feat: add balance tab
+[33m37ca898[m HEAD@{163}: pull: Fast-forward
+[33mb9940a3[m HEAD@{164}: commit: fix: product history on mobile
+[33m7c025b9[m HEAD@{165}: commit: fix: customer history
+[33m3db3a77[m HEAD@{166}: commit: feat: add balance and gift card
+[33m71bf50f[m HEAD@{167}: pull: Fast-forward
+[33mb4cef1f[m HEAD@{168}: reset: moving to HEAD
+[33mb4cef1f[m HEAD@{169}: commit: feat: add customer history appointment and product
+[33m6e0f906[m HEAD@{170}: pull: Fast-forward
+[33m7d7279a[m HEAD@{171}: reset: moving to HEAD
+[33m7d7279a[m HEAD@{172}: commit: feat: add edit and delete on mobile view
+[33me34e148[m HEAD@{173}: commit: feat: implement filter on customer
+[33mdb52caa[m HEAD@{174}: pull: Fast-forward
+[33m64a73ac[m HEAD@{175}: reset: moving to HEAD
+[33m64a73ac[m HEAD@{176}: commit: fix: edit customer
+[33mdf6cd55[m HEAD@{177}: pull: Fast-forward
+[33m97ee729[m HEAD@{178}: reset: moving to HEAD
+[33m97ee729[m HEAD@{179}: reset: moving to HEAD~
+[33m657ca54[m HEAD@{180}: commit: fix: edit customer
+[33m97ee729[m HEAD@{181}: commit: feat: add edit and delete customer
+[33m89057a7[m HEAD@{182}: pull: Fast-forward
+[33mccba215[m HEAD@{183}: reset: moving to HEAD
+[33mccba215[m HEAD@{184}: commit: feat: show customers
+[33mdcc19a6[m HEAD@{185}: commit: feat: add create customer
+[33med63f9a[m HEAD@{186}: commit: fix: add service
+[33m5137495[m HEAD@{187}: commit: fix: customization exclude employee
+[33ma543430[m HEAD@{188}: commit: fix: customization resource
+[33md4629ed[m HEAD@{189}: commit: fix: online booking api
+[33m4f578ea[m HEAD@{190}: commit: feat: add resource online booking
+[33m3458c4c[m HEAD@{191}: pull: Fast-forward
+[33me88dff9[m HEAD@{192}: reset: moving to HEAD
+[33me88dff9[m HEAD@{193}: commit: feat: customization edit
+[33m610f5bd[m HEAD@{194}: pull: Fast-forward
+[33m4cab72c[m HEAD@{195}: reset: moving to HEAD
+[33m4cab72c[m HEAD@{196}: commit: feat: add employee on service
+[33m1dc59cc[m HEAD@{197}: pull: Fast-forward
+[33mdee0cba[m HEAD@{198}: reset: moving to HEAD
+[33mdee0cba[m HEAD@{199}: commit: fix: link on category
+[33mae10066[m HEAD@{200}: commit: feat: add alert modal on category and service delete
+[33m34b7c04[m HEAD@{201}: commit: feat: add validation on update service
+[33m371ca24[m HEAD@{202}: commit: feat: add service form validation
+[33m14e2101[m HEAD@{203}: pull: Fast-forward
+[33m7af0d77[m HEAD@{204}: reset: moving to HEAD
+[33m7af0d77[m HEAD@{205}: reset: moving to HEAD~
+[33m9d833b3[m HEAD@{206}: commit: feat: add service form validation
+[33m7af0d77[m HEAD@{207}: commit: feat: add service delete api
+[33m39a329c[m HEAD@{208}: commit: feat: add edit service
+[33m562960b[m HEAD@{209}: reset: moving to HEAD~
+[33m672ed4e[m HEAD@{210}: commit: feat: add edit service
+[33m562960b[m HEAD@{211}: pull: Fast-forward
+[33m22e3260[m HEAD@{212}: reset: moving to HEAD
+[33m22e3260[m HEAD@{213}: reset: moving to HEAD~
+[33m3246ba7[m HEAD@{214}: commit: feat: add edit service
+[33m22e3260[m HEAD@{215}: commit: fix: update title after edit category
+[33medc821b[m HEAD@{216}: pull: Fast-forward
+[33ma0f5c7b[m HEAD@{217}: commit: feat: edit service view
+[33m5e63555[m HEAD@{218}: commit: feat: service and category detail api
+[33m842e0f4[m HEAD@{219}: commit: feat: add category delete and edit
+[33mb6184a8[m HEAD@{220}: pull: Fast-forward
+[33m68d40e8[m HEAD@{221}: reset: moving to HEAD
+[33m68d40e8[m HEAD@{222}: commit: fix: remove material core
+[33m605ae9a[m HEAD@{223}: commit: feat: add apis on services page
+[33mc3e62a9[m HEAD@{224}: reset: moving to HEAD
+[33mc3e62a9[m HEAD@{225}: reset: moving to HEAD
+[33mc3e62a9[m HEAD@{226}: reset: moving to HEAD
+[33mc3e62a9[m HEAD@{227}: reset: moving to HEAD
+[33mc3e62a9[m HEAD@{228}: reset: moving to HEAD
+[33mc3e62a9[m HEAD@{229}: commit: fix: revert auth logic
+[33mf3d8b98[m HEAD@{230}: pull: Fast-forward
+[33me12a170[m HEAD@{231}: reset: moving to HEAD
+[33me12a170[m HEAD@{232}: pull: Fast-forward
+[33m637e146[m HEAD@{233}: reset: moving to HEAD
+[33m637e146[m HEAD@{234}: commit: refactor: login api and authentication
+[33m8bf55df[m HEAD@{235}: commit: feat: add prettier to eslint rules
+[33m8a945e3[m HEAD@{236}: commit: fix: update git ignore file
+[33mc736f92[m HEAD@{237}: commit: fix: file names and imports
+[33mff85d35[m HEAD@{238}: checkout: moving from main to develop
+[33m33233ec[m[33m ([m[1;32mmain[m[33m)[m HEAD@{239}: clone: from github.com:FlykSoft/react_admin_panel.git

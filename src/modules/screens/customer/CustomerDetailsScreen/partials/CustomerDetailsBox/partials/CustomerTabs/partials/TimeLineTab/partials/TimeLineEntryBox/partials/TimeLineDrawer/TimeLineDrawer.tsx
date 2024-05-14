@@ -9,11 +9,11 @@ import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import { Body1, Body2, Box, Subtitle2, Subtitle3 } from '@flyksoft/design';
 import { Drawer, Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { DeleteSvg } from '@flyksoft/icons/svg/common';
 import { CloseSvg } from '@flyksoft/icons/svg/common/CloseSvg';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common/MoreDotsSvg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import { timelineAtom } from '../../..';
 import { currentTimeLineNoteAtom } from '..';
@@ -21,13 +21,10 @@ export const TimeLineDrawer = (props: any) => {
   const { id } = useParams();
   const currentTimeLineNote = useAtomValue(currentTimeLineNoteAtom);
   const setCurrentTimeline = useSetAtom(timelineAtom);
+  const setAlert = useSetAtom(alertAtom);
 
-  const { data: timeLine, isLoading } = useGetTimeLine(
-    id,
-    BRANCH_ID,
-    currentTimeLineNote
-  );
-  const deleteTimelineMutation = useDeleteTimeLine(BRANCH_ID, id);
+  const { data: timeLine, isLoading } = useGetTimeLine(id, currentTimeLineNote);
+  const deleteTimelineMutation = useDeleteTimeLine(id);
 
   const handleEdit = () => {
     setCurrentTimeline({
@@ -112,8 +109,23 @@ export const TimeLineDrawer = (props: any) => {
                       <MenuItem
                         sx={{ gap: 1, py: 1 }}
                         onClick={() => {
-                          // setDeleteModal(true);
-                          deleteTimelineMutation.mutate(timeLine?.id);
+                          deleteTimelineMutation.mutate(timeLine?.id, {
+                            onSuccess: () => {
+                              props.onClose();
+                              setAlert({
+                                open: true,
+                                message: 'Note successfully deleted',
+                                severity: 'success',
+                              });
+                            },
+                            onError: () => {
+                              setAlert({
+                                open: true,
+                                message: error.message,
+                                severity: 'error',
+                              });
+                            },
+                          });
                         }}
                       >
                         <DeleteSvg />

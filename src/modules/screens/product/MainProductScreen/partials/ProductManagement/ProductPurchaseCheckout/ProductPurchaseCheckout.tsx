@@ -1,10 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { ButtonBase, Menu } from '@mui/material';
+import MenuItem from '@mui/material/MenuItem';
 import {
+  useDeletePurchaseOrder,
   useGePurchaseOrderDetails,
+  usePurchaseChangeStatus,
   usePurchaseOrderReceive,
 } from 'apis/PurchaseOrder/PurchaseOrderApi';
+import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
+import { Subtitle3 } from '@flyksoft/design';
 import {
   Body1,
   Body2,
@@ -23,6 +29,9 @@ import {
 } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { DeleteSvg, DownloadSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
+import { GetPermissionModal } from '@flyksoft/modules/Components';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import { ProductPurchaseCheckoutModal } from '.';
@@ -30,12 +39,15 @@ import { ProductPurchaseCheckoutModal } from '.';
 export const ProductPurchaseCheckout = () => {
   const [modal, setModal] = useState<boolean>(false);
   const { id } = useParams();
+  const [deleteModal, setDeleteModal] = useState<boolean>(false);
+  const [receiveModal, setReceiveModal] = useState<boolean>(false);
 
   const { data: purchaseOrdersDetails } = useGePurchaseOrderDetails(id);
 
   const [receivedQuantity, setReceivedQuantity] = useState([]);
-
+  const deletePurchaseOrder = useDeletePurchaseOrder();
   const purchaseOrderReceive = usePurchaseOrderReceive(id);
+  const changeStatus = usePurchaseChangeStatus(id);
   useEffect(() => {
     // Map purchaseOrdersDetails.products to an array of objects containing id and receivedQuantity
     const initialReceivedQuantity =
@@ -46,10 +58,17 @@ export const ProductPurchaseCheckout = () => {
     setReceivedQuantity(initialReceivedQuantity);
   }, [purchaseOrdersDetails]);
 
-  console.log('receivedQuantity', receivedQuantity);
-
   const navigate = useNavigate();
   const location = useLocation();
+  // const downloadPageAsPdf = () => {
+  //   const input = document.body;
+  //   html2canvas(input).then((canvas) => {
+  //     const imgData = canvas.toDataURL('image/png');
+  //     const pdf = new jsPDF();
+  //     pdf.addImage(imgData, 'PNG', 0, 0);
+  //     pdf.save('download.pdf');
+  //   });
+  // };
 
   return (
     <>
@@ -68,16 +87,94 @@ export const ProductPurchaseCheckout = () => {
         direction='column'
         m={2}
       >
-        <Grid Item mb={2}>
-          <Body1 ml={2} fontSize={20} fontWeight={500}>
-            PO #{purchaseOrdersDetails?.number}
-          </Body1>
-        </Grid>
-        <Grid item>
-          <Body2 ml={2} fontSize={16} fontWeight={500}>
-            {purchaseOrdersDetails?.orderDate}
-          </Body2>
-        </Grid>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+          <Box>
+            <Grid Item mb={2}>
+              <Body1 ml={2} fontSize={20} fontWeight={500}>
+                PO #{purchaseOrdersDetails?.number}
+              </Body1>
+            </Grid>
+            <Grid item>
+              <Body2 ml={2} fontSize={16} fontWeight={500}>
+                {purchaseOrdersDetails?.orderDate}
+              </Body2>
+            </Grid>
+          </Box>
+          <ButtonBase onClick={(event) => event.stopPropagation()}>
+            <PopupState variant='popover' popupId='demo-popup-menu'>
+              {(popupState) => (
+                <>
+                  <ButtonBase
+                    {...bindTrigger(popupState)}
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 0.5,
+                    }}
+                  >
+                    <MoreDotsSvg color='primary' />
+                  </ButtonBase>
+                  <Menu
+                    slotProps={{
+                      paper: {
+                        sx: {
+                          border: (theme) =>
+                            `1px solid ${theme.palette.grey[400]}`,
+                          boxShadow: (theme) => theme.shadows[14],
+                          borderRadius: (theme) => theme.spacing(1.2),
+                        },
+                      },
+                    }}
+                    {...bindMenu(popupState)}
+                  >
+                    <MenuItem
+                      sx={{ gap: 1, py: 1 }}
+                      onClick={() => {
+                        changeStatus.mutate('close');
+                        navigate(-1);
+                      }}
+                    >
+                      <Grid
+                        Item
+                        sx={{
+                          display: 'flex',
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                        }}
+                      >
+                        <Grid
+                          sx={{
+                            borderRadius: (theme: any) => theme.spacing(2.5),
+                            border: `1px solid #494454`,
+                            backgroundColor: '#E9E8EA',
+                            width: '15px',
+                            height: '15px',
+                            mr: 1,
+                          }}
+                        ></Grid>
+                        <Subtitle3>Close</Subtitle3>
+                      </Grid>
+                    </MenuItem>
+                    <MenuItem
+                      sx={{ gap: 1, py: 1 }}
+                      onClick={() => setDeleteModal(true)}
+                    >
+                      <DeleteSvg style={{ width: 15, height: 15 }} />
+                      <Subtitle3>Delete</Subtitle3>
+                    </MenuItem>
+                    <MenuItem
+                      sx={{ gap: 1, py: 1 }}
+                      onClick={() => window.print()}
+                    >
+                      <DownloadSvg style={{ width: 15, height: 15 }} />
+                      <Subtitle3>Download</Subtitle3>
+                    </MenuItem>
+                  </Menu>
+                </>
+              )}
+            </PopupState>
+          </ButtonBase>
+        </Box>
         <Grid
           ml={2}
           Item
@@ -147,11 +244,9 @@ export const ProductPurchaseCheckout = () => {
                   <TableCell sx={{ fontWeight: 600 }} align='center'>
                     Order QTY
                   </TableCell>
-                  {location.pathname.includes('purchase-received') && (
-                    <TableCell sx={{ fontWeight: 600 }} align='center'>
-                      Received
-                    </TableCell>
-                  )}
+                  <TableCell sx={{ fontWeight: 600 }} align='center'>
+                    Received
+                  </TableCell>
                   <TableCell sx={{ fontWeight: 600 }} align='center'>
                     Price
                   </TableCell>
@@ -180,17 +275,19 @@ export const ProductPurchaseCheckout = () => {
                     <TableCell align='center'>{row.brand}</TableCell>
                     <TableCell align='center'>{row.name}</TableCell>
                     <TableCell align='center'>{row.quantity}</TableCell>
-                    {location.pathname.includes('purchase-received') && (
+                    {location.pathname.includes('purchase-received') ? (
                       <TableCell align='center'>
                         <InputText
                           type='number'
                           inputProps={{
+                            min: 0,
+                            max: row.quantity,
                             style: {
                               padding: '.3rem',
                               height: '30px',
                             },
                           }}
-                          sx={{ width: '40px' }}
+                          sx={{ width: '55px' }}
                           value={receivedQuantity[index]?.receivedQuantity}
                           onChange={(e) => {
                             const newReceivedQuantity = [...receivedQuantity];
@@ -201,6 +298,10 @@ export const ProductPurchaseCheckout = () => {
                             setReceivedQuantity(newReceivedQuantity);
                           }}
                         />
+                      </TableCell>
+                    ) : (
+                      <TableCell align='center'>
+                        {row.receivedQuantity}
                       </TableCell>
                     )}
                     <TableCell align='center'>{row.price}</TableCell>
@@ -217,12 +318,10 @@ export const ProductPurchaseCheckout = () => {
           mt={2}
           sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end' }}
         >
-          {location.pathname.includes('purchase-received') && (
-            <Body2>
-              Total Received: {purchaseOrdersDetails?.currencyType}{' '}
-              {purchaseOrdersDetails?.totalReceivedPrice}
-            </Body2>
-          )}
+          <Body2>
+            Sub Total: {purchaseOrdersDetails?.currencyType}{' '}
+            {purchaseOrdersDetails?.subTotal}
+          </Body2>
           <Body2 mt={2}>
             Vat: {purchaseOrdersDetails?.currencyType}{' '}
             {purchaseOrdersDetails?.totalVat}
@@ -256,10 +355,18 @@ export const ProductPurchaseCheckout = () => {
           variant='contained'
           onClick={() => {
             // purchaseOrderReceive.mutate(receivedQuantity);
-            setModal(true);
+            if (location.pathname.includes('purchase-received')) {
+              setReceiveModal(true);
+            } else {
+              setModal(true);
+              // navigate(`${ROUTES.PRODUCT_PURCHASE_RECEIVED.main.href}/${id}`);
+            }
           }}
         >
-          Send PO
+          {location.pathname.includes('purchase-received') ||
+          location.pathname.includes('purchase-checkout')
+            ? 'Received PO'
+            : 'Send PO'}
         </Button>
       </Box>
       <ProductPurchaseCheckoutModal
@@ -275,7 +382,33 @@ export const ProductPurchaseCheckout = () => {
         subtitle={
           'Would you like to print the purchase order for your records?'
         }
-        permButtonText={'save'}
+        permButtonText={'Submit'}
+      />
+      <GetPermissionModal
+        open={deleteModal}
+        onPermission={() => {
+          deletePurchaseOrder.mutate(purchaseOrdersDetails?.id);
+          setDeleteModal(false);
+          navigate(-1);
+        }}
+        onCancelation={() => setDeleteModal(false)}
+        onClose={() => setDeleteModal(false)}
+        title={`Delete Purchase Order PO#${purchaseOrdersDetails?.number}`}
+        subtitle='Are you sure you want to delete this purchase order?'
+        permButtonText='confirm'
+      />
+
+      <AlertModal
+        body='Confirm to update received quantities? This action is irreversible.'
+        title={`Receive Item`}
+        isOpen={receiveModal}
+        onClose={() => setReceiveModal(false)}
+        onCancel={() => setReceiveModal(false)}
+        onSubmit={() => {
+          purchaseOrderReceive.mutate(receivedQuantity);
+        }}
+        cancelText='Cancel'
+        submitText='Submit'
       />
     </>
   );

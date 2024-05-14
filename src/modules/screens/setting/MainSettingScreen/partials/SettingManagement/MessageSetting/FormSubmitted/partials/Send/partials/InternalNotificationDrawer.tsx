@@ -1,0 +1,196 @@
+import { useState, FunctionComponent } from 'react';
+import {
+  Body2,
+  Box,
+  ButtonBase,
+  Drawer,
+  Subtitle2,
+  Button,
+  Typography
+} from '@flyksoft/design';
+import { CloseSvg } from '@flyksoft/icons/svg';
+import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
+import { InputText } from '@flyksoft/design';
+
+export const InternalNotificationDrawer: FunctionComponent<{ open: boolean, onClose: () => void }> = (
+  props
+) => {
+  const [editEmail, setEditEmail] = useState(false);
+  const list = () => (
+    <Box
+      sx={{
+        pl: { lg: 3, xs: 2 },
+        pt: { lg: 5, xs: 2 },
+        pr: { lg: 3, xs: 2 },
+        overflow: 'scroll',
+      }}
+      role='presentation'
+    >
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          gap: 3,
+          pb: { lg: 5, xs: 4 },
+        }}
+      >
+        <Box sx={{ display: 'flex' }}>
+          <ButtonBase onClick={props.onClose}>
+            <CloseSvg />
+          </ButtonBase>
+          <Subtitle2>Internal notification to specific email address</Subtitle2>
+        </Box>
+      </Box>
+      <Box sx={{
+        display: 'flex',
+        flexDirection: 'row',
+        justifyContent: 'space-between'
+      }}>
+        <Box sx={{ width: '100%' }}>
+          {!editEmail ?
+            <>
+              <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
+                Email recipients
+              </Body2>
+              <Body2 mt={2}>
+                None
+              </Body2>
+            </> :
+            <>
+              <Body2 mb={2} fontWeight={500} fontSize={13}>
+                Email recipients
+              </Body2>
+              <InputText size="small" placeholder='text@example.com' />
+              <Body2 mt={1} fontWeight={500} fontSize={12}>
+                Enter email addresses, separated by commas
+              </Body2>
+              <Body2 mt={4} mb={2} fontWeight={500} fontSize={13}>
+                External forms
+              </Body2>
+              <InputText size="small" placeholder='text@example.com' />
+              <Body2 mt={1} fontWeight={500} fontSize={12}>
+                Enter email addresses, separated by commas
+              </Body2>
+              <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+                <Button variant='outlined' onClick={() => setEditEmail(false)}>
+                  Cancel
+                </Button>
+                <Button
+                  sx={{ borderRadius: '10px !important', px: 4 }}
+                  variant='contained'
+                >
+                  Save
+                </Button>
+              </Box>
+            </>
+          }
+        </Box>
+        {!editEmail && <EditButton onClick={() => setEditEmail(true)} />}
+      </Box>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
+        mt={4}
+      >
+
+        <Body2 sx={{ color: '#808080' }}>
+          This message cannot be customized.
+        </Body2>
+        <Body2 fontSize={16} fontWeight={600} sx={{
+          color: '#5546A0',
+          borderBottom: '1px solid #5546A0'
+        }}>
+          Send a test
+        </Body2>
+      </Box>
+      <Box mt={4} sx={{
+        borderTop: '10px solid #E0DDEE !important',
+        border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
+        borderRadius: (theme: any) => theme.spacing(1.5),
+        boxShadow: (theme: any) => theme.shadows[11],
+        backgroundColor: 'white',
+      }} p={2}>
+        <Body2 fontWeight={500} fontSize={14}>
+          From: test reminders@flyksoft.com
+        </Body2>
+        <Body2 mt={1} fontWeight={500} fontSize={14}>
+          Subject: Your Booking Information
+        </Body2>
+        <Box mt={2} sx={{
+          height: '.1rem', backgroundColor: '#C0C0C0'
+        }}></Box>
+        <Box mt={2} sx={{
+          backgroundColor: '#E0DDEE',
+          textAlign: 'center',
+          fontSize: '20px',
+          fontWeight: '600'
+        }} p={2}>
+          Test
+        </Box>
+        <Box mx={4}>
+          <Body2 mt={2} fontWeight={600}>
+            A form submission has been received.
+          </Body2>
+          <Box mt={2} sx={{
+            backgroundColor: '#E0DDEE',
+            textAlign: 'start',
+            fontSize: '20px',
+            fontWeight: '600',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'flex-end'
+          }} p={2}>
+            <Typography mt={1} fontWeight={500} fontSize={16}>
+              Form: Nasi
+            </Typography>
+            <Body2 mt={1} fontWeight={500} fontSize={16}>
+              Customer: Marchella Miller
+            </Body2>
+            <Body2 mt={1} fontWeight={500} fontSize={16}>
+              Submitted on: Monday, March 18
+            </Body2>
+          </Box>
+          <Body2 fontWeight={500} fontSize={15} mt={4}>
+            Please log in to your Flyksoft account to view the form submission.
+          </Body2>
+          <Box mt={2} sx={{
+            height: '.1rem', backgroundColor: '#C0C0C0'
+          }}></Box>
+          <Box mt={2} sx={{
+            textAlign: 'center', color: '#5546A0'
+          }}>
+            <Body2 fontSize={16} fontWeight={600}>
+              Powered by
+            </Body2>
+            <Body2 mt={2} fontSize={16} fontWeight={600}>
+              Logo
+            </Body2>
+          </Box>
+        </Box>
+      </Box>
+    </Box >
+  );
+  return (
+    <>
+      <div>
+        <Drawer
+          sx={{
+            '.MuiPaper-root': {
+              width: { lg: '660px', xs: '100%' },
+              overflow: 'scroll',
+            },
+          }}
+          anchor='right'
+          open={props.open}
+          onClose={props.onClose}
+        >
+          {list()}
+        </Drawer>
+      </div>
+    </>
+  );
+};

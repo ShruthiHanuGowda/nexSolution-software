@@ -1,6 +1,6 @@
-export type NotificationTypes = {
+export interface INotificationOptions {
   enableSMSForOnline: boolean;
   enableSMSForOther: boolean;
   enableEmailForOnline: boolean;
   enableWhatsappForNewMessages: boolean;
-};
+}

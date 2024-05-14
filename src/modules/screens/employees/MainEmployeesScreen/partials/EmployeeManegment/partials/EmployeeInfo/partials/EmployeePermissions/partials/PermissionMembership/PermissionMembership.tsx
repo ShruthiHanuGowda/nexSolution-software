@@ -1,29 +1,17 @@
-import React, { useState } from 'react';
-import {
-  Body1,
-  Body2,
-  Box,
-  Divider,
-  FormControlLabel,
-  Subtitle2,
-  Switch,
-} from '@flyksoft/design';
-import { useEffect } from 'react';
+import React from 'react';
+
+import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
+
+import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 
 type PermissionMembershipProps = {
-  manageMembershipSetups: boolean;
-  manageMemberships: boolean;
+  perms: { manageMembershipSetups: boolean; manageMemberships: boolean };
+  setEmployeePermission: any;
 };
 
-export const PermissionMembership: React.FC<PermissionMembershipProps> = ({
-  perms,
-}) => {
-  const [manageMembershipSetups, setManageMembershipSetups] = useState(false);
-  const [manageMemberships, setManageMemberships] = useState(false);
-  useEffect(() => {
-    setManageMembershipSetups(perms?.manageMembershipSetups);
-    setManageMemberships(perms?.manageMemberships);
-  }, [perms]);
+export const PermissionMembership: React.FC<PermissionMembershipProps> = (
+  props
+) => {
   return (
     <Box
       sx={{
@@ -32,60 +20,47 @@ export const PermissionMembership: React.FC<PermissionMembershipProps> = ({
         border: (theme) => `1px solid ${theme.palette.grey[300]}`,
         boxShadow: (theme) => theme.shadows[17],
         my: 2,
-        p: 4,
+        mx: { xs: 2 },
+        p: { lg: 4, xs: 2 },
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: 4 }}>Membership</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Membership</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
-        <FormControlLabel
-          sx={{
-            alignItems: 'start',
-            '& .MuiTypography-root': {
-              fontSize: '16px',
-              fontWeight: 500,
-            },
+        <SwitchChangerLongType
+          checked={props.perms.manageMembershipSetups}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              manageMembershipSetups: !prevState.manageMembershipSetups,
+            }));
           }}
-          control={
-            <Switch checked={manageMemberships} sx={{ mr: 3 }} size='medium' />
-          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
                 Can manage memberships
               </Body1>
-              <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
-                Start, change, and cancel client memberships.
-              </Body2>
             </>
           }
+          subTitle='Start, change, and cancel client memberships.'
         />
-        <FormControlLabel
-          sx={{
-            alignItems: 'start',
-            '& .MuiTypography-root': {
-              fontSize: '16px',
-              fontWeight: 500,
-            },
+        <SwitchChangerLongType
+          checked={props.perms.manageMemberships}
+          onChange={() => {
+            props.setEmployeePermission((prevState) => ({
+              ...prevState,
+              manageMemberships: !prevState.manageMemberships,
+            }));
           }}
-          control={
-            <Switch
-              checked={manageMembershipSetups}
-              sx={{ mr: 3 }}
-              size='medium'
-            />
-          }
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
                 Can manage membership setups
               </Body1>
-              <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
-                Create and modify memberships setup via the settings screen.
-              </Body2>
             </>
           }
+          subTitle='Create and modify memberships setup via the settings screen.'
         />
       </Box>
     </Box>

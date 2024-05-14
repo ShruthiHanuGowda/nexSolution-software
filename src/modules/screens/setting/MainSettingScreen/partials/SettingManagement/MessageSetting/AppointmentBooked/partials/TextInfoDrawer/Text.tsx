@@ -11,7 +11,7 @@ export const Text = () => {
       textAlign: 'end',
       minHeight: '300px'
     }} p={10} pt={3} pl={5}>
-      <Message />
+      <Message text={"You're all set! You have an appointment at test today, March 16 at 10:45 AM. Click here to reschedule or cancel: https://flyksoft.com/vr549"} />
     </Box>
   )
 }

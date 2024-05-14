@@ -12,7 +12,6 @@ import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
 import { atom, useSetAtom } from 'jotai';
 
 import { Body2 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSquare, CloseSvg, DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
 
 import {
@@ -24,13 +23,18 @@ import {
 interface ManageCategoryModalProps {
   open: boolean;
   onClose: () => void;
+  type: 'employee' | 'service' | 'category';
 }
 export const selectedCategoryAtom = atom<{
   id: string;
   name: string;
 }>();
 
-const ManageCategoryModal = ({ open, onClose }: ManageCategoryModalProps) => {
+const ManageCategoryModal = ({
+  open,
+  onClose,
+  type = 'product',
+}: ManageCategoryModalProps) => {
   const theme = useTheme();
 
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -39,7 +43,7 @@ const ManageCategoryModal = ({ open, onClose }: ManageCategoryModalProps) => {
   const setSelectedCategory = useSetAtom(selectedCategoryAtom);
   const setDeleteCategoryModal = useSetAtom(deleteCategoryModalAtom);
 
-  const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'product');
+  const { data: categories } = useFetchCategoriesQuery(type);
 
   return (
     <Dialog
@@ -104,7 +108,7 @@ const ManageCategoryModal = ({ open, onClose }: ManageCategoryModalProps) => {
           </Body2>
         </Box>
         <Divider sx={{ height: 4, mt: 2, mb: 2 }} />
-        {categories?.results?.map((item) => (
+        {categories?.data?.results?.map((item) => (
           <Box sx={{ mt: 3, mb: 3, fontWeight: '500' }}>
             <Box
               sx={{

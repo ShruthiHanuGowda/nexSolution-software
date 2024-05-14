@@ -16,7 +16,6 @@ import { useGetCustomerBalance } from 'apis/Customer/customerApi';
 import { atom, useAtom } from 'jotai';
 
 import { Body2, InputText } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { Balance } from '@flyksoft/modules/screens/customer/types';
 
 interface AddBalanceModalProps {
@@ -41,7 +40,7 @@ const AddBalanceModal = ({
   const theme = useTheme();
 
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const updateBalance = useGetCustomerBalance(BRANCH_ID, customerId);
+  const updateBalance = useGetCustomerBalance(customerId);
 
   const onSubmit = () => {
     updateBalance(customerBalance);
@@ -95,6 +94,9 @@ const AddBalanceModal = ({
 
             <InputText
               type='number'
+              inputProps={{
+                min: 0,
+              }}
               value={customerBalance?.amount}
               onChange={(e) => {
                 setCustomerBalance({

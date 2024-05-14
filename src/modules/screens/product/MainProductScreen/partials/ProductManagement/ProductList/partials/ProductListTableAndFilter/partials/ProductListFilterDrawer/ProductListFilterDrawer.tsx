@@ -12,7 +12,6 @@ import {
   MenuItem,
   Subtitle2,
 } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg';
 import { TableFilterDrawerProps } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 
@@ -49,8 +48,8 @@ export const ProductListFilterDrawer: FunctionComponent<
 
   const [productFilter, setProductFilter] = useAtom(productQuerySearch);
 
-  const { data: vendors } = useGetVendors(BRANCH_ID);
-  const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'product');
+  const { data: vendors } = useGetVendors();
+  const { data: categories } = useFetchCategoriesQuery('product');
   const list = () => (
     <Box
       sx={{
@@ -86,24 +85,27 @@ export const ProductListFilterDrawer: FunctionComponent<
           <Select
             fullWidth
             value={
-              categories?.results.find((cat) => cat.id === selectedCat?.id)
-                ?.name || 'Select an option'
+              categories?.data?.results.find(
+                (cat) => cat.id === selectedCat?.id
+              )?.name || 'Select an option'
             }
             id='category'
             onChange={(e) => {
               const selectedCategoryName = e.target.value;
-              const selectedCategory = categories?.results?.find(
+              const selectedCategory = categories?.data?.results?.find(
                 (cat) => cat.name === selectedCategoryName
               );
               setSelectedCat(selectedCategory);
             }}
             renderValue={(selected) => selected}
           >
-            {categories?.results?.map((cat: { name: string; id: string }) => (
-              <MenuItem id={cat.id} value={cat.name}>
-                {cat.name}
-              </MenuItem>
-            ))}
+            {categories?.data?.results?.map(
+              (cat: { name: string; id: string }) => (
+                <MenuItem id={cat.id} value={cat.name}>
+                  {cat.name}
+                </MenuItem>
+              )
+            )}
           </Select>
         </Grid>
         <Grid item mb={1}>

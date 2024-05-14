@@ -2,17 +2,13 @@ import { useParams } from 'react-router-dom';
 import { useGetFilteredHistoryProduct } from 'apis/Customer/customerApi';
 
 import { Box, List } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 import { ProductTabMobileList } from './partials';
 
 export const ProductTabMobile = () => {
   const { id } = useParams();
 
-  const { data: customerProducts } = useGetFilteredHistoryProduct(
-    BRANCH_ID,
-    id
-  );
+  const { data: customerProducts } = useGetFilteredHistoryProduct(id);
   return (
     <Box
       sx={{

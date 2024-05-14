@@ -1,22 +1,20 @@
 import { useState } from 'react';
+import { useParams } from 'react-router';
+import { useGetWorkingHours } from 'apis/Employee/EmployeeApis';
+import moment from 'moment';
+
 import { Body1, Box, ButtonBase } from '@flyksoft/design';
 import { ArrowLeft, ArrowRight } from '@flyksoft/icons/svg';
+
 import { WorkHoursDateList } from './partials';
-import { useParams } from 'react-router';
-import { useGetWorkingHoursQuery } from 'apis/Employee/EmployeeApi';
-import moment from 'moment';
 export const EmployeeWorkHours = () => {
   const { id } = useParams();
   const [filterDays, setFilterDays] = useState(new Date());
-  const {
-    data: employeeHours,
-    error,
-    isLoading,
-  } = useGetWorkingHoursQuery({
+  const { employeeHours, isLoading, isError } = useGetWorkingHours(
     id,
-    startDate: moment(filterDays).toDate().toISOString(),
-    endDate: moment(filterDays).add(7, 'days').toDate().toISOString(),
-  });
+    moment(filterDays).toDate().toISOString(),
+    moment(filterDays).add(7, 'days').toDate().toISOString()
+  );
   const getAfterSevenDays = () => {
     const newFilterDays = moment(filterDays).add(7, 'days').toDate();
     setFilterDays(newFilterDays);
@@ -27,11 +25,18 @@ export const EmployeeWorkHours = () => {
   };
   return (
     <>
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 1,
+          mt: { lg: 0, xs: 2 },
+        }}
+      >
         <ButtonBase onClick={() => getBeforeSevenDays()}>
           <ArrowLeft />
         </ButtonBase>
-        <Body1 sx={{ fontWeight: '600' }}>
+        <Body1 sx={{ fontWeight: '600', fontSize: { lg: 20, xs: 14 } }}>
           {moment(filterDays).format('MMMM DD YYYY')} -
           {moment(filterDays).add(7, 'days').format('MMMM DD YYYY')}
         </Body1>
@@ -47,7 +52,8 @@ export const EmployeeWorkHours = () => {
           border: (theme) => `1px solid ${theme.palette.grey[300]}`,
           boxShadow: (theme) => theme.shadows[17],
           my: 2,
-          p: 3,
+          p: { lg: 3, xs: 1 },
+          mx: { lg: 0, xs: 2 },
         }}
       >
         {employeeHours?.results?.map((workingHrs) => (

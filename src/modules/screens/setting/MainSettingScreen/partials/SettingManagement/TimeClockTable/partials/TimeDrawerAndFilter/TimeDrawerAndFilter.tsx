@@ -1,13 +1,18 @@
 import { useState } from 'react';
-import { Box } from '@flyksoft/design/components/importer';
+import { useAtom } from 'jotai';
+import { timeClockTableFiltersAtom } from 'store/jotai/timeClock';
+
+import { Box, IconButton } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { IconButton } from '@flyksoft/design/components/importer';
 import { FilterSvg, SearchSvg } from '@flyksoft/icons/svg';
+
 import { TimeDrawer } from './TimeDrawer';
 
 export const TimeDrawerAndFilter = () => {
   const [openTableFilterDrawer, setOpenTableFilterDrawer] =
     useState<boolean>(false);
+  const [filters, setFilters] = useAtom(timeClockTableFiltersAtom);
+
   return (
     <>
       <Box
@@ -24,6 +29,8 @@ export const TimeDrawerAndFilter = () => {
         <Box>
           <InputText
             size='tiny'
+            value={filters.query}
+            onChange={(e) => setFilters({ ...filters, query: e.target.value })}
             sx={{
               width: '368px',
               '& .MuiInputBase-root': {

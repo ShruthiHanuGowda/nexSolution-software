@@ -1,39 +1,22 @@
 import { useQuery } from 'react-query';
-import { loginResponseAtom } from 'apis/Login/AuthApi';
+import axios from 'axios';
 import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
+import { TAPIListResult } from 'types/common';
+import { TVat } from 'types/vat';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
-const fetchVats = async (accessToken: string, branchId: string) => {
-  const token = accessToken;
-
-  const response = await fetch(`${BASE_URL}/vats`, {
-    headers: {
-      token: token,
-      branchId: branchId,
-    },
-    method: 'GET',
+export const useGetVatsQuery = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  return useQuery<TAPIListResult<TVat>>({
+    queryKey: ['vats'],
+    queryFn: () =>
+      axios
+        .get(`${BASE_URL}/vats`, {
+          params: { branchId },
+        })
+        .then((x) => x.data),
+    enabled: !!branchId,
   });
-
-  if (!response.ok) {
-    throw new Error('Network response was not ok');
-  }
-
-  return response.json();
-};
-
-export const useGetVatsQuery = (branchId: string) => {
-  const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery(
-    'vats',
-    () => {
-      if (!loginResponse?.accessToken) {
-        throw new Error('Access token is not available');
-      }
-      return fetchVats(loginResponse?.accessToken, branchId);
-    },
-    {
-      enabled: !!loginResponse?.accessToken,
-    }
-  );
 };

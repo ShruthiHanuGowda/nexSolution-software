@@ -18,7 +18,6 @@ import {
 } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 
 import { OnlineBooking } from '../ServiceOnlineBooking';
 
@@ -29,9 +28,9 @@ export const ServiceEditOnlineBooking = () => {
 
   const { id } = useParams();
 
-  const { data: onlineBooking } = useGetOnlineBooking(id!, BRANCH_ID);
+  const { data: onlineBooking } = useGetOnlineBooking(id!);
 
-  const updateOnlineBooking = useUpdateOnlineBooking(BRANCH_ID);
+  const updateOnlineBooking = useUpdateOnlineBooking();
 
   const [newOnlineBooking, setNewOnlineBooking] =
     useState<OnlineBooking | null>(null);

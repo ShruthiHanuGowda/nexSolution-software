@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { useGetVendors } from 'apis/Vendor/VendorApi';
+import { useGetVendorDetails, useGetVendors } from 'apis/Vendor/VendorApi';
 import { getCurrentDate } from 'helpers/date';
 import { atom, useAtom } from 'jotai';
 
@@ -14,7 +14,6 @@ import {
   MenuItem,
 } from '@flyksoft/design/components';
 import { Divider, Grid } from '@flyksoft/design/components/importer';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { ROUTES } from '@flyksoft/routes/router';
 
 interface Product {
@@ -47,7 +46,7 @@ interface PurchaseOrder {
   status: string;
   totalPrice: number;
   totalVat: number;
-  totalReceivedPrice: number;
+  subTotal: number;
 }
 export const initialPurchaseOrder = {
   vendor: null,
@@ -57,7 +56,7 @@ export const initialPurchaseOrder = {
   status: 'close',
   totalPrice: null,
   totalVat: null,
-  totalReceivedPrice: null,
+  subTotal: null,
 };
 
 export const purchaseOrderAtom = atom<PurchaseOrder>(initialPurchaseOrder);
@@ -65,11 +64,14 @@ export const NewPurchaseOrder = () => {
   const navigate = useNavigate();
   const theme = useTheme();
 
-  const [selectedVendor, setSelectedVendor] = useState('');
-  const [error, setError] = useState('');
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
+  const [selectedVendor, setSelectedVendor] = useState(purchaseOrder?.vendor);
+  const [error, setError] = useState('');
 
-  const { data: vendors } = useGetVendors(BRANCH_ID);
+  const { data: vendors } = useGetVendors();
+  const { data: vendorDetail, isLoading } = useGetVendorDetails(
+    selectedVendor?.id
+  );
 
   return (
     <Grid
@@ -106,7 +108,7 @@ export const NewPurchaseOrder = () => {
         <Select
           value={
             vendors?.results.find((vendor) => vendor.id === selectedVendor?.id)
-              ?.name || ''
+              ?.name || purchaseOrder?.vendor?.name
           }
           onChange={(e) => {
             const selectedVendorName = e.target.value;
@@ -132,12 +134,18 @@ export const NewPurchaseOrder = () => {
           Cancel
         </Button>
         <Button
-          sx={{ borderRadius: '10px !important', px: 4 }}
+          sx={{ borderRadius: '10px !important', px: 4, width: '115.36px' }}
           variant='contained'
           onClick={() => {
             setPurchaseOrder({
               ...purchaseOrder,
-              vendor: { id: selectedVendor?.id, name: selectedVendor?.name },
+              vendor: {
+                id: selectedVendor?.id,
+                name: selectedVendor?.name,
+                email: vendorDetail?.email,
+                address: vendorDetail?.address,
+                phone: vendorDetail?.phone,
+              },
               orderDate: getCurrentDate(),
             });
             if (selectedVendor) {
@@ -148,8 +156,9 @@ export const NewPurchaseOrder = () => {
               setError('Select vendor');
             }
           }}
+          loading={isLoading}
         >
-          Create
+          {isLoading ? '' : 'Create'}
         </Button>
       </Box>
     </Grid>

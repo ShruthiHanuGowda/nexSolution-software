@@ -1,7 +1,8 @@
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { useLocation, useNavigate } from 'react-router-dom';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { ROUTES } from '@flyksoft/routes/router';
 
 export const BusinessSetupSideBar = () => {
@@ -13,7 +14,7 @@ export const BusinessSetupSideBar = () => {
       url: ROUTES.SETTING_BUSSINES_DETAILS.main.href,
     },
     { title: 'Branches', url: ROUTES.SETTING_BRANCHES.main.href },
-    { title: 'Phone Numbers', url: ROUTES.SETTING_PHONE_NUMBERS.main.href },
+    // { title: 'Phone Numbers', url: ROUTES.SETTING_PHONE_NUMBERS.main.href },
     {
       title: 'Logo & Branding',
       url: ROUTES.SETTING_LOGO_AND_BRANDING.main.href,

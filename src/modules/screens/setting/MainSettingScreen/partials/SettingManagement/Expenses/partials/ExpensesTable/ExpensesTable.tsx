@@ -1,7 +1,7 @@
-import { useNavigate } from 'react-router-dom';
+import { forwardRef } from 'react';
+import { TExpensesInList } from 'types/expens';
+
 import {
-  Body2,
-  ButtonBase,
   Paper,
   Table,
   TableBody,
@@ -10,10 +10,9 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
-import { ROUTES } from '@flyksoft/routes/router';
-import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
-import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+
+import ExpenseItem from './partials/ExpenseItem';
+import ExpenseSkeleton from './partials/ExpenseSkeleton';
 
 const TABLE_HEADERS = [
   'Date',
@@ -25,34 +24,15 @@ const TABLE_HEADERS = [
   'Total',
 ];
 
-const TABLE_ROWS = [
-  {
-    ID: '2/13/2024',
-    Date: 'Test',
-    PackageName: 'Stationary Expenses',
-    Customer: 'Cash',
-    Status: 'AED 50.00',
-    Price: 'AED 5.00',
-    Total: 'AED 55.00',
-  },
-];
+interface Props {
+  expenses?: TExpensesInList[];
+  isLoading?: boolean;
+  openDrawer: (expense: TExpensesInList) => void;
+}
 
-export const ExpensesTable = (props) => {
-  const navigate = useNavigate();
-  const DropMenueItems = [
-    {
-      lable: 'Edit',
-      icon: <EditSvg />,
-      onClick: () => navigate(ROUTES.SETTING_EDIT_EXPENSES.main.href),
-    },
-    {
-      lable: 'Delete',
-      icon: <DeleteSvg />,
-      onClick: () => console.log('deletion'),
-    },
-  ];
-  return (
-    <TableContainer component={Paper}>
+export const ExpensesTable = forwardRef<HTMLDivElement, Props>(
+  ({ expenses, isLoading, openDrawer }, ref) => (
+    <TableContainer ref={ref} component={Paper}>
       <Table aria-label='simple table'>
         <TableHead
           sx={{
@@ -90,31 +70,17 @@ export const ExpensesTable = (props) => {
             },
           }}
         >
-          {TABLE_ROWS.map((row, index) => (
-            <TableRow
-              onClick={() => props.openDrawer()}
-              sx={{
-                cursor: 'pointer',
-                '& td': {
-                  fontWeight: '600',
-                },
-              }}
-              key={index}
-            >
-              <TableCell scope='row'>{row.ID}</TableCell>
-              <TableCell>{row.Date}&nbsp;</TableCell>
-              <TableCell>{row.PackageName}&nbsp;</TableCell>
-              <TableCell>{row.Customer}&nbsp;</TableCell>
-              <TableCell>{row.Status}&nbsp;</TableCell>
-              <TableCell>{row.Price}&nbsp;</TableCell>
-              <TableCell>{row.Total}</TableCell>
-              <TableCell onClick={(event) => event.stopPropagation()}>
-                <DropMenue items={DropMenueItems} />
-              </TableCell>
-            </TableRow>
+          {isLoading &&
+            new Array(8).fill(1).map((_, i) => <ExpenseSkeleton key={i} />)}
+          {expenses?.map((item) => (
+            <ExpenseItem
+              key={item.id}
+              expense={item}
+              openDrawer={() => openDrawer(item)}
+            />
           ))}
         </TableBody>
       </Table>
     </TableContainer>
-  );
-};
+  )
+);

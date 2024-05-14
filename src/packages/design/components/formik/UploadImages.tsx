@@ -1,0 +1,123 @@
+import { ChangeEvent, FunctionComponent, useMemo, useRef } from 'react';
+import { Grid, Stack } from '@mui/material';
+import { useUploadImages } from 'apis/File/fileApi';
+import { useFormikContext } from 'formik';
+import { TFile } from 'types/common';
+
+import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
+import { ImageFile } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials';
+
+import { Body2 } from '../dataDisplay';
+
+/***
+ * @argument name: will use it as formik field
+ */
+
+interface Props {
+  name: string;
+  multiple?: boolean;
+  title?: string;
+}
+
+const UploadImages: FunctionComponent<Props> = ({
+  name,
+  multiple,
+  title = 'Upload image(s)',
+}) => {
+  const { mutateAsync: uploadFile, isLoading: uploadingFiles } =
+    useUploadImages();
+  const formik = useFormikContext();
+  const hiddenFileInput = useRef<HTMLInputElement>(null);
+  const handleSelectImage = () => {
+    hiddenFileInput.current?.click();
+  };
+  const fieldValue = useMemo(
+    () =>
+      multiple
+        ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          ((formik.values as any)?.[name] as TFile[])
+        : // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          ((formik.values as any)?.[name] as TFile),
+    [formik.values]
+  );
+
+  async function onImageChange(e: ChangeEvent<HTMLInputElement>) {
+    if (e.target.files) {
+      const res = (await uploadFile([...e.target.files])) as {
+        results: TFile[];
+      };
+      if (res) {
+        if (multiple) {
+          formik.setFieldValue(name, [
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            ...((fieldValue as any[]) ?? []),
+            ...res.results,
+          ]);
+        } else {
+          formik.setFieldValue(name, res.results[0]);
+        }
+      }
+    }
+  }
+
+  const handlePictureDelete = (link: TFile) => {
+    if (Array.isArray(fieldValue)) {
+      formik.setFieldValue(
+        name,
+        fieldValue?.filter((i) => i.url !== link.url) || []
+      );
+    } else {
+      formik.setFieldValue(name, undefined);
+    }
+  };
+  console.log('fieldValue', fieldValue);
+  return (
+    <Stack direction='column'>
+      <Grid item mt={4} sx={{ display: 'flex', justifyContent: 'row' }}>
+        <UploadFile
+          sx={{
+            p: 0,
+            m: 0,
+            mr: 1,
+            cursor: 'pointer',
+          }}
+          onClick={handleSelectImage}
+        />
+        <Body2
+          onClick={handleSelectImage}
+          sx={{ color: '#5546A0', cursor: 'pointer' }}
+        >
+          {title}
+        </Body2>
+        <input
+          disabled={uploadingFiles}
+          id='fileInput'
+          style={{
+            display: 'none',
+          }}
+          ref={hiddenFileInput}
+          type='file'
+          onChange={onImageChange}
+        />
+      </Grid>
+      <Grid container mt={2}>
+        {Array.isArray(fieldValue)
+          ? fieldValue?.map((item) => (
+              <ImageFile
+                key={item.file}
+                item={item}
+                handleDelete={handlePictureDelete}
+              />
+            ))
+          : !!fieldValue && (
+              <ImageFile
+                item={fieldValue as TFile}
+                handleDelete={handlePictureDelete}
+              />
+            )}
+      </Grid>
+    </Stack>
+  );
+};
+
+export default UploadImages;

@@ -9,6 +9,8 @@ import { SubscriptionSvg } from '@flyksoft/icons/svg/common/SubscriptionSvg';
 import { FAQSvg } from '@flyksoft/icons/svg/common/FAQSvg';
 import { LogoutSvg } from '@flyksoft/icons/svg/common/LogoutSvg';
 import { SettingSvg } from '@flyksoft/icons/svg/common/SettingSvg';
+import { useNavigate } from 'react-router';
+import { ROUTES } from '@flyksoft/routes/router';
 export const HeaderAvatar = () => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -18,6 +20,7 @@ export const HeaderAvatar = () => {
   const handleClose = () => {
     setAnchorEl(null);
   };
+  const navigate = useNavigate();
   return (
     <>
       <IconButton
@@ -45,7 +48,7 @@ export const HeaderAvatar = () => {
       >
         <MenuItem onClick={handleClose}><ProfileSvg /> <Body2 sx={{
           color: '#808080'
-        }} ml={1}> User Profile</Body2></MenuItem>
+        }} ml={1} onClick={() => navigate(ROUTES.USER_PROFILE_DASHBOARD.main.href)}> User Profile</Body2></MenuItem>
         <MenuItem onClick={handleClose}><SettingSvg /> <Body2 sx={{
           color: '#808080'
         }} ml={1}> Settings</Body2></MenuItem>

@@ -39,6 +39,12 @@ export const AddProductModalTable = ({ productList, setProductList }) => {
                 Product Name
               </TableCell>
               <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+                Category
+              </TableCell>
+              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+                Brand
+              </TableCell>
+              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
                 Business Cost
               </TableCell>
               <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
@@ -82,6 +88,27 @@ export const AddProductModalTable = ({ productList, setProductList }) => {
                     fontWeight: 500,
                     border: 'none',
                     p: 0,
+                  }}
+                >
+                  {info.categoryName}
+                </TableCell>
+                <TableCell
+                  sx={{
+                    fontSize: 13,
+                    fontWeight: 500,
+                    border: 'none',
+                    p: 0,
+                  }}
+                >
+                  {info.brand}
+                </TableCell>
+                <TableCell
+                  sx={{
+                    fontSize: 13,
+                    fontWeight: 500,
+                    border: 'none',
+                    p: 0,
+                    pl: 3,
                   }}
                 >
                   {info.businessCost}

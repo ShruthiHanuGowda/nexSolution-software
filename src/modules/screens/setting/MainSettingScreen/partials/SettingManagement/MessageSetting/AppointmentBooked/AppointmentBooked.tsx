@@ -5,14 +5,25 @@ import {
   Box,
   Grid,
   Body2,
+  Modal,
+  Switch,
+  FormControlLabel
 } from '@flyksoft/design/components';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { Send } from './partials/Send/Send';
 import { When } from './partials/When/When';
-import { SendMessage } from './partials/SendMessage/SendMessage';
 import { InfoDrawer } from './partials/InfoDrawer/InfoDrawer';
 import { TextInfoDrawer } from './partials/TextInfoDrawer/TextInfoDrawer';
 import { InternalNotificationDrawer } from './partials/InternalNotificationDrawer/InternalNotificationDrawer';
+import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
+import { SendExampleEmailModal } from './partials/SendExampleEmailModal/SendExampleEmailModal';
+import { SendInfoToClientBox } from '@flyksoft/modules/Components/SendInfoToClientBox/SendInfoToClientBox';
+import { MessageIconSvg } from '@flyksoft/icons/svg';
+import { MessageCloudIconSvg } from '@flyksoft/icons/svg';
+import { Typography } from '@mui/material';
+import { EmailConfirmationDrawer } from './partials/EmailConfirmationDrawer/EmailConfirmationDrawer';
+import { TextInfoDrawer as TextInfodrawerGeneral } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
+import { EmailReminderDrawer } from './partials/EmailReminderDrawer/EmailReminderDrawer';
 
 export const AppointmentBookedPage = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -20,6 +31,62 @@ export const AppointmentBookedPage = () => {
   const [openDrawer, setOpenDrawer] = useState(false);
   const [textDrawer, setTextDrawer] = useState(false);
   const [internalDrawer, setInternalDrawer] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [openSendExample, setOpenSendExample] = useState(false);
+  const [emailConfirmDrawer, setEmailConfirmDrawer] = useState(false);
+  const [textConfirmDrawer, setTextConfirmDrawer] = useState(false);
+  const [emailReminder, setEmailReminder] = useState(false);
+  const [textReminder, setTextReminder] = useState(false);
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const [chosenReminderOptions, setChosenReminderOptions] = useState<ISendOption[]>([
+
+  ]);
+  const [sendOptionReminder, setSendOptionReminder] = useState<ISendOption[]>([
+    {
+      value: 'Email reminder to customer',
+      disabled: false,
+      onClick: () => setEmailReminder(true),
+      Icon: <MessageIconSvg />,
+    },
+    {
+      value: 'Text message reminder to customer',
+      disabled: false,
+      onClick: () => setTextReminder(true),
+      Icon: <MessageCloudIconSvg />,
+    },
+    {
+      value: 'Email to customer to request confirmation',
+      disabled: false,
+      onClick: () => setEmailConfirmDrawer(true),
+      Icon: <MessageIconSvg />,
+    },
+    {
+      value: 'Text message to customer to request confirmation',
+      disabled: false,
+      onClick: () => setTextConfirmDrawer(true),
+      Icon: <MessageCloudIconSvg />,
+    },
+  ]);
+
+  const sendOptionReminderClickHandler = (value: string) => {
+    if (chosenReminderOptions.length >= 2) {
+      setOpen(true);
+      return;
+    }
+    const sendOptionItem = sendOptionReminder.find((item) => item.value === value);
+    setSendOptionReminder((prevState) => prevState.filter((val) => val.value !== value));
+    setChosenReminderOptions((prevState) => ([...prevState, sendOptionItem]));
+  };
+
+  const sendOptionReminderDeleteHandler = (value: string) => {
+    const sendOptionItem = chosenReminderOptions.find((item) => item.value === value)
+    setChosenReminderOptions((prevState) => prevState.filter((val) => val !== sendOptionItem.value));
+    setSendOptionReminder((prevState) => [...prevState, sendOptionItem]);
+  };
   return (
     <>
       <Grid
@@ -45,7 +112,7 @@ export const AppointmentBookedPage = () => {
           </Grid>
         )}
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
-          <Grid container direction={"column"} mt={2} ml={2} sx={{ justifyContent: "space-between" }}>
+          <Grid container direction={"column"} mt={4} ml={4} sx={{ justifyContent: "space-between" }}>
             <Grid item>
               <Body2 fontSize={20} fontWeight={600}>
                 Appointment Booked
@@ -92,25 +159,26 @@ export const AppointmentBookedPage = () => {
               When
             </Body2>
             <When />
-            <SendMessage />
-            <Body2
-              mt={3}
-              ml={1}
-              sx={{
-                display: 'flex',
-                flexDirection: "row",
-                alignItems: 'center',
-                fontSize: '16px',
-                fontWeight: '500'
-              }}>
+            <SendInfoToClientBox
+              sendOption={sendOptionReminder}
+              sendOptionClickHandler={sendOptionReminderClickHandler}
+              sendOptionDeleteHandler={(value) => sendOptionReminderDeleteHandler(value)}
+              chosenOptions={chosenReminderOptions}
+              value='filterValue'
+              disabled={false}
+            />
+            <Typography mt={3}>
               To manage messages related to check-in go to
-              <Box ml={.5} sx={{
-                color: '#5546A0 !important'
-              }} fontSize={16} fontWeight={500} sx={{ borderBottom: '1px solid #5546A0' }}>
+              <span style={{
+                color: '#5546A0',
+                width: 'fit-content',
+                borderBottom: '1px solid #5546A0',
+                marginLeft: '5px'
+              }} fontSize={16} fontWeight={500}>
                 Check-In Process
-              </Box>
-            </Body2>
-            <Box my={3} ml={1} sx={{ display: 'flex', flexDirection: 'row' }}>
+              </span>
+            </Typography>
+            <Box my={4} ml={1} sx={{ display: 'flex', flexDirection: 'row' }}>
               <Box sx={{
                 backgroundColor: '#5546A0',
                 borderRadius: '5rem',
@@ -118,7 +186,7 @@ export const AppointmentBookedPage = () => {
                 height: '1rem'
               }} mr={2}>
               </Box>
-              <Body2 fontWeight={500} fontSize={16}>
+              <Body2 fontWeight={500} fontSize={16} sx={{ color: '#808080' }}>
                 Appointment time
               </Body2>
             </Box>
@@ -135,8 +203,67 @@ export const AppointmentBookedPage = () => {
             open={internalDrawer}
             onClose={() => setInternalDrawer(false)}
           />
+          <EmailConfirmationDrawer
+            open={emailConfirmDrawer}
+            onClose={() => setEmailConfirmDrawer(false)}
+          />
+          <EmailReminderDrawer
+            open={emailReminder}
+            onClose={() => setEmailReminder(false)}
+          />
         </Grid>
+        <Modal open={open} onClose={handleClose}>
+          <WarningModal
+            title='Message cannot be added'
+            subTitle='Only one text message can be sent per day.'
+            buttonText='ok'
+            onClose={handleClose}
+            onClickHandler={handleClose}
+          />
+        </Modal>
+        <SendExampleEmailModal
+          open={openSendExample}
+          onClose={() => setOpenSendExample(false)}
+          onCancel={() => setOpenSendExample(false)}
+          onClick={() => setOpenSendExample(false)}
+
+        />
       </Grid>
+
+      <TextInfodrawerGeneral
+        open={textConfirmDrawer}
+        message='Please confirm your appointment at test: Monday, March 18 at 11:34 PM.
+Click to Confirm:
+https://mangomint.co/POPvts'
+        title="Text message to customer to request confirmation"
+        onClose={() => setTextConfirmDrawer(false)}
+      />
+
+      <TextInfodrawerGeneral
+        open={textReminder}
+        message='Reminder: Your appointment at test is tomorrow, March 19 at 10:24 AM.Address: Qatar, Sheikh Mohammed bin Rashid Blvd, Dubai.Click here to reschedule or cancel: https://flyksoft.com/hki361'
+        title="Text message reminder to customer"
+        configElements={
+          <>
+            <FormControlLabel
+              sx={{
+                '& .MuiTypography-root': {
+                  fontSize: '16px',
+                  fontWeight: 400,
+                },
+              }}
+              control={
+                <Switch
+                  size='medium'
+                  onChange={() => setTextReminder(true)}
+                />
+              }
+              label='Include form requests'
+            />
+          </>
+        }
+        onClose={() => setTextReminder(false)}
+      />
     </>
   );
 };

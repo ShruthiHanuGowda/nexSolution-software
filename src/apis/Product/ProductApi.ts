@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
@@ -27,7 +28,8 @@ const createProduct = async (
   return response.json();
 };
 
-export const useCreateProduct = (branchId: string) => {
+export const useCreateProduct = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -38,11 +40,12 @@ export const useCreateProduct = (branchId: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return createProduct(branchId, newProduct, loginResponse.accessToken);
+      return createProduct(branchId!, newProduct, loginResponse.accessToken);
     },
     {
       onSuccess: () => {
         queryClient.refetchQueries('products');
+        queryClient.invalidateQueries('vendorProducts');
         navigate('/en/product/products');
       },
       onError: (error) => {
@@ -120,10 +123,11 @@ const fetchProductDetails = async (
   }
   return response.json();
 };
-export const useGetProductDetails = (productId: string, branchId: string) => {
+export const useGetProductDetails = (productId: string) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['productDetails', productId],
+    ['productDetails', productId, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
@@ -131,12 +135,12 @@ export const useGetProductDetails = (productId: string, branchId: string) => {
       }
       return fetchProductDetails(
         productId,
-        branchId,
+        branchId!,
         loginResponse?.accessToken
       );
     },
     {
-      enabled: !!productId && !!loginResponse?.accessToken,
+      enabled: !!productId && !!loginResponse?.accessToken && !!branchId,
     }
   );
 };
@@ -165,10 +169,8 @@ const createInventoryChanges = async (
   return response.json();
 };
 
-export const useCreateInventoryChanges = (
-  branchId: string,
-  productId: string
-) => {
+export const useCreateInventoryChanges = (productId: string) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   return useMutation(
@@ -177,7 +179,7 @@ export const useCreateInventoryChanges = (
         throw new Error('Access token is not available');
       }
       return createInventoryChanges(
-        branchId,
+        branchId!,
         productId,
         newInventory,
         loginResponse.accessToken
@@ -211,7 +213,8 @@ const updateProduct = async (
   return response.json();
 };
 
-export const useGetUpdateProduct = (branchId: string) => {
+export const useGetUpdateProduct = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -221,7 +224,7 @@ export const useGetUpdateProduct = (branchId: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return updateProduct(newProduct, branchId, loginResponse?.accessToken);
+      return updateProduct(newProduct, branchId!, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {
@@ -247,7 +250,8 @@ const deleteProduct = async (branchId: string, id: string, token: string) => {
   return response.json();
 };
 
-export const useDeleteProduct = (branchId: string) => {
+export const useDeleteProduct = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -257,7 +261,7 @@ export const useDeleteProduct = (branchId: string) => {
       if (!loginResponse?.accessToken || !id) {
         throw new Error('Access token is not available');
       }
-      return deleteProduct(branchId, id, loginResponse?.accessToken);
+      return deleteProduct(branchId!, id, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {

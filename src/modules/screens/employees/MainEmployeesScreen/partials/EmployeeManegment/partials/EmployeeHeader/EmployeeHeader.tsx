@@ -1,7 +1,10 @@
 import React, { FunctionComponent, useRef } from 'react';
+import { useParams } from 'react-router';
 import { Avatar, ButtonBase, Divider, Hidden, Modal } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useUpdateEmployeeProfileImageMutation } from 'apis/Employee/EmployeeApi';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import {
@@ -17,11 +20,10 @@ import { ArchiveSvg } from '@flyksoft/icons/svg/common/ArchiveSvg';
 
 import { EmployeeHeaderProps } from './EmployeeHeader.type';
 import { EmployeeArchiveModal, EmployeeChangePassModal } from './partials';
-import { useUpdateEmployeeProfileImageMutation } from 'apis/Employee/EmployeeApi';
-import { useParams } from 'react-router';
 export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   props
 ) => {
+  const matches = useMediaQuery('(max-width:450px)');
   const [changePasswordOpen, setChangePasswordOpen] = React.useState(false);
   const [archiveEmployeeOpen, setArchiveEmployeeOpen] = React.useState(false);
   const handleOpenArchiveModal = () => setArchiveEmployeeOpen(true);
@@ -84,10 +86,12 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
                 position: 'absolute',
                 bottom: 4,
                 right: -4,
+                width: { lg: 40, xs: 20 },
+                height: { lg: 40, xs: 20 },
               }}
               onClick={() => inputRef.current.click()}
             >
-              <EditSvg />
+              <EditSvg style={{ width: matches ? '15px' : '40px' }} />
             </ButtonBase>
             <input
               type='file'
@@ -161,11 +165,12 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
             <EmployeeArchiveModal
               employeeId={props.employeeId}
               onclose={handleCloseArchiveModal}
+              archive={true}
             />
           </Modal>
 
           <Modal open={changePasswordOpen} onClose={handleCloseChangePassModal}>
-            <EmployeeChangePassModal />
+            <EmployeeChangePassModal onClose={handleCloseChangePassModal} />
           </Modal>
         </ButtonBase>
       </Box>

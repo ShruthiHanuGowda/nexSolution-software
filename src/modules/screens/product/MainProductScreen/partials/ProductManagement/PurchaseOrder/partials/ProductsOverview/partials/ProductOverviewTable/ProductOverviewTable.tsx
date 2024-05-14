@@ -178,7 +178,10 @@ export const ProductOverviewTable = () => {
                           sx={{ gap: 1, py: 1 }}
                           onClick={() => {
                             setSelectedPurchase(row?.id);
-                            setReorderModal(true);
+                            // setReorderModal(true);
+                            navigate(
+                              `${ROUTES.PRODUCT_REORDER_PURCHASE_ORDER.main.href}/${row?.id}`
+                            );
                           }}
                         >
                           <Body2>Reorder</Body2>

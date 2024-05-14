@@ -3,7 +3,7 @@ import {
   Box,
 } from '@flyksoft/design';
 
-export const Message = () => {
+export const Message = (props: { text: string }) => {
   return (
     <Box sx={{
       backgroundColor: '#EAE8F4',
@@ -11,11 +11,10 @@ export const Message = () => {
       textAlign: 'start',
       maxWidth: '300px',
       position: 'relative',
-    }} p={2}>
-      <Body2>
-        You're all set! You have an appointment at test today, March 16 at 10:45 AM.
-
-        Click here to reschedule or cancel: https://flyksoft.com/vr549
+      zIndex: 3
+    }} p={2} px={4}>
+      <Body2 >
+        {props.text}
       </Body2>
       <Box
         sx={{
@@ -24,9 +23,9 @@ export const Message = () => {
           height: '1.5rem ',
           position: 'absolute',
           rotate: '25deg',
-          left: '-.3rem',
+          left: '-.5rem',
           bottom: '1rem',
-          zIndex: '-1'
+          zIndex: 2
         }}>
       </Box>
     </Box>

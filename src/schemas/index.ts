@@ -18,6 +18,20 @@ export const customerSchema = yup.object().shape({
   allowOnlineBooking: yup.boolean().required(),
 });
 
+export const employeeSchema = yup.object().shape({
+  firstName: yup.string().required(),
+  lastName: yup.string().required(),
+  birthday: yup.string(),
+  email: yup.string().email().required(),
+  gender: yup.string(),
+  prefixnumber: yup.string().required(),
+  userType: yup.string(),
+  timeClockPin: yup.number(),
+  isServiceProvider: yup.boolean().required(),
+  enableOnlineBooking: yup.boolean().required(),
+  requireCreditCard: yup.boolean().required(),
+});
+
 export const advancedSchema = yup.object().shape({
   username: yup
     .string()
@@ -108,4 +122,117 @@ export const purchaseRecipientSchema = yup.object().shape({
   recipientEmail: yup.string().email().required(),
   recipientPhone: yup.string().required(),
   recipientAddress: yup.string().required(),
+});
+
+export const timeLineSchema = yup.object().shape({
+  note: yup.string().required(),
+  employee: yup.string().required(),
+  date: yup.string().required(),
+  category: yup.string().required(),
+});
+
+export const businessDetailsSchema = yup.object({
+  name: yup.string().required('Name is required'),
+  country: yup.string().required('Country is required'),
+  email: yup
+    .string()
+    .email('Invalid email format')
+    .required('Email is required'),
+  currencyType: yup.string().required('Currency type is required'),
+  website: yup
+    .string()
+    .url('Invalid website URL, e.g. https://example.com')
+    .optional(),
+  id: yup.string().required('ID is required'),
+});
+
+export const branchUploadSchema = yup.object().shape({
+  id: yup.string().trim().notRequired(), // Allow optional ID
+  name: yup.string().trim().required('Branch name is required'),
+  address: yup.string().trim().required('Branch address is required'),
+  city: yup.string().trim().required('Branch city is required'),
+  state: yup.string().trim().required('Branch state is required'),
+  zipcode: yup.string().trim().required('Branch zip code is required'),
+  gender: yup.string().trim().optional(),
+  description: yup.string().trim().required(),
+  vatType: yup.string().trim().required(),
+  email: yup
+    .string()
+    .trim()
+    .email('Invalid email format')
+    .required('Branch email is required'),
+  phone: yup.object().shape({
+    number: yup.string().trim().required('Phone number is required'),
+    prefix: yup
+      .string()
+      .trim()
+      .matches(/^\+971$/, 'Phone prefix must be +971'),
+  }),
+  profile: yup.object().optional(),
+  images: yup.array().optional(),
+  emailCode: yup.string().trim().required(),
+  mobileCode: yup.string().trim().required(),
+  location: yup.object().optional(),
+  tags: yup.array(yup.string().trim()).min(1, 'At least one tag is required'),
+});
+
+export const todoSchema = yup.object({
+  date: yup.string().required('Date is required'),
+  name: yup.string().required('Name is required'),
+  status: yup
+    .string()
+    .oneOf(['done', 'tomorrow', 'upcoming'], 'Invalid status'),
+  description: yup.string().optional(),
+});
+
+export const expenseSchema = yup.object().shape({
+  employee: yup.string().required('Employee is required'),
+  vat: yup.string().required('VAT is required'),
+  name: yup.string().min(2).required('Name is required'),
+  type: yup.string().required('Type is required'),
+  paymentMethod: yup.string().required('Payment method is required'),
+  amount: yup
+    .number()
+    .positive('Amount must be a positive number')
+    .required('Amount is required'),
+  date: yup.string().required('Date is required'),
+  vatPrice: yup.number().optional(),
+  total: yup.number().optional(),
+  currencyType: yup.string().optional(),
+});
+
+export const timeClockSchema = yup.object().shape({
+  branch: yup.object().shape({
+    id: yup.string().required('Branch ID is required'),
+    name: yup.string().required('Branch name is required'),
+  }),
+  employee: yup.object().required('Employee is required'),
+  date: yup.string().required('Date is required'),
+  clockIn: yup.string().required('Clock-in time is required'),
+  clockOut: yup.string().required('Clock-out time is required'),
+  note: yup.string().optional(),
+  paidHours: yup.string().optional(),
+});
+
+const itemPackageSchema = yup.object().shape({
+  quantity: yup.number().integer().min(1).required(),
+  services: yup.array().of(yup.string()).required(),
+  products: yup.array().of(yup.string()).required(),
+  price: yup.number().positive().required(),
+});
+
+export const packageSchema = yup.object().shape({
+  branch: yup.string().required('Branch ID is required'),
+  vat: yup.string().required('vat ID is required'),
+  name: yup.string().required(' name required'),
+  description: yup.string().required('description required'),
+  pointsReward: yup.number().required('points reward is required'),
+  expireMonths: yup.number().required('expire months is required'),
+  initialPayments: yup.boolean().required('initial payment is required'),
+  shareWithFreinds: yup.boolean().required('share with friends is required'),
+  autoRenew: yup.boolean().required('auto renew is required'),
+  showOnline: yup.boolean().required('show online is required'),
+  items: yup.object().shape({
+    items: yup.array().of(itemPackageSchema).required(),
+  }),
 });

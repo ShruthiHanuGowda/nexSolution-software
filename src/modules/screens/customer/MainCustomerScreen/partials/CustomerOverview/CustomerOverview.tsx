@@ -4,9 +4,7 @@ import { useDeleteCustomerMutation } from 'apis/Customer/customerApi';
 import { useAtom } from 'jotai';
 
 import { Box, H5, Hidden, IconButton } from '@flyksoft/design';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
-import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
@@ -28,7 +26,7 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
     selectDeleteCustomerAtom
   );
 
-  const deleteCustomer = useDeleteCustomerMutation(BRANCH_ID);
+  const deleteCustomer = useDeleteCustomerMutation();
 
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
 
@@ -127,6 +125,9 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
           <IconButton
             onClick={() => navigate(ROUTES.ADD_CUSTOMER.main.href)}
             sx={{
+              position: 'absolute',
+              bottom: '18px',
+              right: '70px',
               backgroundColor: (theme) => theme.palette.primary.main,
               boxShadow: (theme) => theme.shadows[13],
               '&:hover': {

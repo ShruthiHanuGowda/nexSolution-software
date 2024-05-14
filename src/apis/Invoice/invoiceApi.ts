@@ -1,0 +1,261 @@
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
+import { useAtomValue } from 'jotai';
+
+import { BASE_URL } from '@flyksoft/helpers/constants';
+const fetchInvoiceDetail = async (id: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/invoice/${id}/details`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetInvoiceDetail = (id: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['invoiceDetail', id],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchInvoiceDetail(id, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!id && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const updateInvoiceCustomer = async (
+  invoiceId: string,
+  customer: any,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/invoice/${invoiceId}/customer`, {
+    method: 'PATCH',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(customer),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useUpdateInvoiceCustomer = (invoiceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (customer: any) => {
+      if (!loginResponse?.accessToken || !invoiceId) {
+        throw new Error('Access token is not available');
+      }
+      return updateInvoiceCustomer(
+        invoiceId,
+        customer,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+      },
+    }
+  );
+};
+
+const updateInvoicePriceItem = async (
+  invoiceId: string,
+  type: string,
+  itemID: string,
+  price: any,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/invoice/${invoiceId}/${type}/${itemID}/changePrice`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(price),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useUpdateInvoicePriceItem = (
+  invoiceId: string,
+  type: string,
+  itemID: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (price: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateInvoicePriceItem(
+        invoiceId,
+        type,
+        itemID,
+        price,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+      },
+    }
+  );
+};
+
+const deleteInvoiceItem = async (
+  invoiceId: string,
+  type: string,
+  itemId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/invoice/${invoiceId}/${type}/${itemId}`,
+    {
+      method: 'DELETE',
+      headers: {
+        token: token,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useDeleteInvoiceItem = (invoiceId: string, type: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (itemId: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return deleteInvoiceItem(
+        invoiceId,
+        type,
+        itemId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+      },
+    }
+  );
+};
+
+const addInvoiceService = async (
+  invoiceId: string,
+  serviceID: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/invoice/${invoiceId}/addService`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      service: serviceID,
+    }),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useAddInvoiceService = (invoiceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (serviceID: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return addInvoiceService(
+        invoiceId,
+        serviceID,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+      },
+    }
+  );
+};
+
+const addInvoiceProduct = async (
+  invoiceId: string,
+  productId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/invoice/${invoiceId}/addProduct`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      product: productId,
+    }),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useAddInvoiceProduct = (invoiceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (productId: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return addInvoiceProduct(
+        invoiceId,
+        productId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+      },
+    }
+  );
+};

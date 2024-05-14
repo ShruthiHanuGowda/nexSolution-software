@@ -1,7 +1,9 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router';
 import { useGetEmployeeDetailsQuery } from 'apis/Employee';
+import { useGetEmployee } from 'apis/Employee/EmployeeApis';
 import { useSetAtom } from 'jotai';
+import moment from 'moment';
 import { NumberParam, useQueryParam } from 'use-query-params';
 
 import { Box, Grid, Hidden, Tab, Tabs } from '@flyksoft/design';
@@ -60,13 +62,7 @@ export const EmployeeInfo = () => {
       describe: '',
     });
   }, []);
-  const {
-    data: employeeDetails,
-    error,
-    isLoading,
-  } = useGetEmployeeDetailsQuery({ id });
-
-  // const { data: employeeDetails, error, isLoading } = useGetEmployeeDetails(id);
+  const { employeeDetails, isLoading, isError } = useGetEmployee(id);
   const [value, setValue] = React.useState(0);
   const [infoBox] = useQueryParam('info-box', NumberParam);
   const infoBoxes = [
@@ -84,7 +80,7 @@ export const EmployeeInfo = () => {
 
   return (
     <>
-      {!isLoading && !error ? (
+      {!isLoading && !isError ? (
         <Box
           sx={{
             borderLeft: (theme) => `2px solid ${theme.palette.grey[300]}`,
@@ -96,7 +92,7 @@ export const EmployeeInfo = () => {
                 name={
                   employeeDetails?.firstName + ' ' + employeeDetails?.lastName
                 }
-                time={`Employee since ${employeeDetails?.employeeSince}`}
+                time={`Employee since ${moment(employeeDetails?.employeeSince).format(' Do MMMM YYYY')}`}
                 employeeId={employeeDetails?.id}
                 image={employeeDetails?.image || ''}
               />
@@ -151,7 +147,25 @@ export const EmployeeInfo = () => {
                   <Tab label='Compensation' {...a11yProps(6)} />
                 </Tabs>
                 <CustomTabPanel value={value} index={0}>
-                  <EmployeeMobileDetails />
+                  <EmployeeMobileDetails employeeDetails={employeeDetails} />
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={1}>
+                  <EmployeeLocation />
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={2}>
+                  <EmployeeNotification />
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={3}>
+                  <EmployeePermissions />
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={4}>
+                  <EmployeeServices />
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={5}>
+                  <EmployeeWorkHours />
+                </CustomTabPanel>
+                <CustomTabPanel value={value} index={6}>
+                  <EmployeeCompensation />
                 </CustomTabPanel>
               </Hidden>
             </Grid>

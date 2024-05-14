@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
@@ -23,7 +24,9 @@ const fetchVendors = async (accessToken: string, branchId: string) => {
   return response.json();
 };
 
-export const useGetVendors = (branchId: string) => {
+export const useGetVendors = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     'vendors',
@@ -31,10 +34,10 @@ export const useGetVendors = (branchId: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchVendors(loginResponse?.accessToken, branchId);
+      return fetchVendors(loginResponse?.accessToken, branchId!);
     },
     {
-      enabled: !!loginResponse?.accessToken,
+      enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
 };
@@ -54,7 +57,8 @@ const createVendor = async (branchId: string, vendor: any, token: string) => {
   }
   return response.json();
 };
-export const useCreateVendor = (branchId: string) => {
+export const useCreateVendor = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -63,7 +67,7 @@ export const useCreateVendor = (branchId: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return createVendor(branchId, vendor, loginResponse?.accessToken);
+      return createVendor(branchId!, vendor, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {
@@ -93,19 +97,24 @@ const fetchVendorDetails = async (
   }
   return response.json();
 };
-export const useGetVendorDetails = (vendorId: string, branchId: string) => {
+export const useGetVendorDetails = (vendorId: string) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['vendorDetails', vendorId],
+    ['vendorDetails', vendorId, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchVendorDetails(vendorId, branchId, loginResponse?.accessToken);
+      return fetchVendorDetails(
+        vendorId,
+        branchId!,
+        loginResponse?.accessToken
+      );
     },
     {
-      enabled: !!vendorId && !!loginResponse?.accessToken,
+      enabled: !!vendorId && !!loginResponse?.accessToken && !!branchId,
     }
   );
 };
@@ -130,7 +139,8 @@ const updateVendor = async (
   return response.json();
 };
 
-export const useUpdateVendor = (branchId: string) => {
+export const useUpdateVendor = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -140,7 +150,7 @@ export const useUpdateVendor = (branchId: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return updateVendor(newVendor, branchId, loginResponse?.accessToken);
+      return updateVendor(newVendor, branchId!, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {
@@ -166,7 +176,8 @@ const deleteVendor = async (branchId: string, id: string, token: string) => {
   return response.json();
 };
 
-export const useDeleteVendor = (branchId: string) => {
+export const useDeleteVendor = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
 
@@ -175,7 +186,7 @@ export const useDeleteVendor = (branchId: string) => {
       if (!loginResponse?.accessToken || !id) {
         throw new Error('Access token is not available');
       }
-      return deleteVendor(branchId, id, loginResponse?.accessToken);
+      return deleteVendor(branchId!, id, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {
@@ -187,12 +198,12 @@ export const useDeleteVendor = (branchId: string) => {
 
 const fetchVendorProducts = async (
   vendorId: string,
-  brandId: string,
-  categoryId: string,
+  query: string,
+  page: string,
   token: string
 ) => {
   const response = await fetch(
-    `${BASE_URL}/vendor/${vendorId}/products?brand=${brandId}&category=${categoryId}`,
+    `${BASE_URL}/vendor/${vendorId}/products?query=${query}&page=${page}`,
     {
       headers: {
         token: token,
@@ -206,12 +217,12 @@ const fetchVendorProducts = async (
 };
 export const useGetVendorProducts = (
   vendorId: string,
-  brandId: string,
-  categoryId: string
+  page: string,
+  query: string
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['vendorProducts', vendorId, categoryId, brandId],
+    ['vendorProducts', vendorId, page, query],
 
     () => {
       if (!loginResponse?.accessToken) {
@@ -219,14 +230,13 @@ export const useGetVendorProducts = (
       }
       return fetchVendorProducts(
         vendorId,
-        brandId,
-        categoryId,
+        query,
+        page,
         loginResponse?.accessToken
       );
     },
     {
-      enabled:
-        !!vendorId && !!brandId && !!categoryId && !!loginResponse?.accessToken,
+      enabled: !!vendorId && !!loginResponse?.accessToken,
     }
   );
 };

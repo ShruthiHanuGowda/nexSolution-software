@@ -67,6 +67,12 @@ export const employeesApi = createApi({
         body: newEmployee,
       }),
       invalidatesTags: ['employees'],
+      // onQueryStarted: (args, { dispatch, queryFulfilled }) => {
+      //   return queryFulfilled.then(() => {
+      //     // Navigate back here
+      //     // history.back();
+      //   });
+      // },
     }),
     updateEmployee: builder.mutation<Employee, Partial<Employee>>({
       query: ({ updatedEmployee }) => {
@@ -77,6 +83,12 @@ export const employeesApi = createApi({
         };
       },
       invalidatesTags: ['employees', 'employee'],
+      onQueryStarted: (args, { dispatch, queryFulfilled }) => {
+        return queryFulfilled.then(() => {
+          // Navigate back here
+          history.back();
+        });
+      },
     }),
     deleteEmployee: builder.mutation<void, number>({
       query: (id) => ({

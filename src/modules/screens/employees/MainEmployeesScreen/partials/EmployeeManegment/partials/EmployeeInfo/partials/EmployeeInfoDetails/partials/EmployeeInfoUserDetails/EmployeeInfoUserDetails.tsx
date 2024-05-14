@@ -18,7 +18,7 @@ export const EmployeeInfoUserDetails: FunctionComponent<
           gap: 0,
         }}
       >
-        <Body1 sx={{ fontWeight: 600, fontSize: { xs: 16 } }}>
+        <Body1 sx={{ fontWeight: 600, fontSize: { lg: 16, xs: 13 } }}>
           {props.title}
         </Body1>
         <Body1

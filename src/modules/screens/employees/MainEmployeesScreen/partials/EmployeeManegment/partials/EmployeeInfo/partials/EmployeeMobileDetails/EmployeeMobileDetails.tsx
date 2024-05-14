@@ -1,18 +1,29 @@
-import { Body2, Box, Button, List } from '@flyksoft/design';
+import { IEmployeeDetails } from 'types/Employee/EmployeeInfo';
+
+import { Body2, Box, Button, List, useTheme } from '@flyksoft/design';
 import { EditSvg } from '@flyksoft/icons/svg';
 
 import { EmployeeInfoUserDetails } from '../EmployeeInfoDetails/partials';
+interface IEmployeeMobileDetailsProps {
+  employeeDetails: IEmployeeDetails;
+}
 
-export const EmployeeMobileDetails = () => {
+export const EmployeeMobileDetails: React.FC<IEmployeeMobileDetailsProps> = (
+  props
+) => {
+  const { email, userType, isServiceProvider, directLink } =
+    props.employeeDetails;
+  const theme = useTheme();
   return (
     <Box
       sx={{
         backgroundColor: (theme) => theme.palette.background.paper,
         borderRadius: (theme) => theme.spacing(3),
-        m: 2,
+        m: { lg: 2, xs: 1 },
         p: 2,
         pb: 0,
         flex: 1,
+        width: '95%',
       }}
     >
       <Box
@@ -44,7 +55,7 @@ export const EmployeeMobileDetails = () => {
       <List
         sx={{
           '& li': {
-            pb: 4,
+            pb: { lg: 4, xs: 2 },
             pt: 0,
           },
           '& p': {
@@ -52,12 +63,15 @@ export const EmployeeMobileDetails = () => {
           },
         }}
       >
-        <EmployeeInfoUserDetails title='email' desc='guy4747@gmail.com' />
-        <EmployeeInfoUserDetails title='User Type' desc='Normal' />
-        <EmployeeInfoUserDetails title='Is service provider' desc='Yes' />
+        <EmployeeInfoUserDetails title='Email' desc={email} />
+        <EmployeeInfoUserDetails title='User Type' desc={userType} />
+        <EmployeeInfoUserDetails
+          title='Is service provider'
+          desc={isServiceProvider ? 'Yes' : 'No'}
+        />
         <EmployeeInfoUserDetails
           title='Online booking direct link'
-          desc='http://booking.Flyksoft.com/123456?Staffid=1'
+          desc={directLink}
         />
       </List>
     </Box>

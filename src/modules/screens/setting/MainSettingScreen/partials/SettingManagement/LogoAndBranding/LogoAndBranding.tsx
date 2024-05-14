@@ -1,30 +1,69 @@
-import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import {
-  Body2,
-  Body1,
-} from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { ChangeEvent, useRef } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
 import { useTheme } from '@mui/system';
-import { Box } from '@flyksoft/design/components/importer';
-import { useNavigate } from 'react-router-dom';
+import { useUploadImages } from 'apis/File/fileApi';
+import {
+  useEditBusinessCover,
+  useEditBusinessProfile,
+  useGetBusinessImages,
+} from 'apis/settings/Business/business';
+import { TFile } from 'types/common';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
+import { ImageFile } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials';
+
+import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
 
 export const LogoAndBranding = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-  const navigate = useNavigate();
+
+  const { businessImages } = useGetBusinessImages();
+  const { editBusinessProfile } = useEditBusinessProfile();
+  const { editBusinessCover } = useEditBusinessCover();
+
+  const { mutateAsync: uploadFile, isLoading: uploadingFiles } =
+    useUploadImages();
+  const hiddenCoverInput = useRef<HTMLInputElement>(null);
+  const hiddenLogoInput = useRef<HTMLInputElement>(null);
+
+  const handleSelectLogo = () => {
+    hiddenLogoInput.current?.click();
+  };
+
+  const handleSelectCover = () => {
+    hiddenCoverInput.current?.click();
+  };
+
+  async function onImageChange(
+    e: ChangeEvent<HTMLInputElement>,
+    target: 'logo' | 'cover'
+  ) {
+    if (e.target.files) {
+      const res = (await uploadFile([...e.target.files])) as {
+        results: TFile[];
+      };
+      if (res) {
+        if (target === 'cover') {
+          await editBusinessCover(res.results[0].file);
+        } else {
+          await editBusinessProfile(res.results[0].file);
+        }
+      }
+    }
+  }
 
   return (
     <>
       <Grid
         container
         sx={{
-          border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
-          borderRadius: (theme: any) => theme.spacing(4.5),
-          boxShadow: (theme: any) => theme.shadows[11],
-          backgroundColor: (theme: any) => theme.palette.grey[100],
+          border: (theme) => `2px solid ${theme.palette.grey[300]}`,
+          borderRadius: (theme) => theme.spacing(4.5),
+          boxShadow: (theme) => theme.shadows[11],
+          backgroundColor: (theme) => theme.palette.grey[100],
           overflow: 'hidden',
           mr: { lg: 3, xs: 2 },
           ml: { lg: 3, xs: 2 },
@@ -57,9 +96,9 @@ export const LogoAndBranding = () => {
               p={2}
               lg={8}
               sx={{
-                borderRadius: (theme: any) => theme.spacing(2.5),
-                border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
-                backgroundColor: (theme: any) => theme.palette.background.paper,
+                borderRadius: (theme) => theme.spacing(2.5),
+                border: (theme) => `2px solid ${theme.palette.grey[200]}`,
+                backgroundColor: (theme) => theme.palette.background.paper,
                 width: '550px',
                 [theme.breakpoints.down('sm')]: {
                   width: 'auto',
@@ -85,13 +124,10 @@ export const LogoAndBranding = () => {
                   will be used for all automated messages as well as Two-Way
                   Texting.
                 </Body2>
-                <Box
-                  mt={2}
-                  sx={{
-                    display: 'flex',
-                    justifyContent: 'start',
-                    flexDirection: 'row',
-                  }}
+                <Grid
+                  item
+                  mt={4}
+                  sx={{ display: 'flex', justifyContent: 'row' }}
                 >
                   <UploadFile
                     sx={{
@@ -100,10 +136,33 @@ export const LogoAndBranding = () => {
                       mr: 1,
                       cursor: 'pointer',
                     }}
-                    fill='#080808'
+                    onClick={handleSelectLogo}
                   />
-                  <Body2>Upload image(s)</Body2>
-                </Box>
+                  <Body2
+                    onClick={handleSelectLogo}
+                    sx={{ color: '#5546A0', cursor: 'pointer' }}
+                  >
+                    Upload logo
+                  </Body2>
+                  <input
+                    disabled={uploadingFiles}
+                    id='fileInput'
+                    style={{
+                      display: 'none',
+                    }}
+                    ref={hiddenLogoInput}
+                    type='file'
+                    onChange={(e) => onImageChange(e, 'logo')}
+                  />
+                </Grid>
+                <Grid container mt={2}>
+                  {businessImages?.profile && (
+                    <ImageFile
+                      item={businessImages.profile as TFile}
+                      disableDelete
+                    />
+                  )}
+                </Grid>
                 <Grid item mb={2} mt={4}>
                   <Body2 fontSize={16} fontWeight={600}>
                     Cover Image
@@ -121,13 +180,10 @@ export const LogoAndBranding = () => {
                   </Body2>
                 </Grid>
                 <Grid item>
-                  <Box
-                    mt={2}
-                    sx={{
-                      display: 'flex',
-                      justifyContent: 'start',
-                      flexDirection: 'row',
-                    }}
+                  <Grid
+                    item
+                    mt={4}
+                    sx={{ display: 'flex', justifyContent: 'row' }}
                   >
                     <UploadFile
                       sx={{
@@ -136,10 +192,33 @@ export const LogoAndBranding = () => {
                         mr: 1,
                         cursor: 'pointer',
                       }}
-                      fill='#080808'
+                      onClick={handleSelectCover}
                     />
-                    <Body2>Upload cover image</Body2>
-                  </Box>
+                    <Body2
+                      onClick={handleSelectCover}
+                      sx={{ color: '#5546A0', cursor: 'pointer' }}
+                    >
+                      Upload cover image
+                    </Body2>
+                    <input
+                      disabled={uploadingFiles}
+                      id='fileInput'
+                      style={{
+                        display: 'none',
+                      }}
+                      ref={hiddenCoverInput}
+                      type='file'
+                      onChange={(e) => onImageChange(e, 'cover')}
+                    />
+                  </Grid>
+                  <Grid container mt={2}>
+                    {businessImages?.cover && (
+                      <ImageFile
+                        item={businessImages.cover as TFile}
+                        disableDelete
+                      />
+                    )}
+                  </Grid>
                 </Grid>
               </Grid>
             </Grid>

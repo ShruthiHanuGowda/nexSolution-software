@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
@@ -57,7 +58,8 @@ const updateServiceResource = async (
   return response.json();
 };
 
-export const useGetResourcesGroups = (branchId: string) => {
+export const useGetResourcesGroups = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     'resourceGroups',
@@ -65,7 +67,7 @@ export const useGetResourcesGroups = (branchId: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchResourceGroups(branchId, loginResponse?.accessToken);
+      return fetchResourceGroups(branchId!, loginResponse?.accessToken);
     },
     {
       enabled: !!loginResponse?.accessToken,
@@ -73,10 +75,8 @@ export const useGetResourcesGroups = (branchId: string) => {
   );
 };
 
-export const useGetResourceGroupItems = (
-  resourceGroupId: string,
-  branchId: string
-) => {
+export const useGetResourceGroupItems = (resourceGroupId: string) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     ['resourceGroupItems', resourceGroupId],
@@ -86,17 +86,18 @@ export const useGetResourceGroupItems = (
       }
       return fetchResourceGroupItems(
         resourceGroupId,
-        branchId,
+        branchId!,
         loginResponse?.accessToken
       );
     },
     {
-      enabled: !!resourceGroupId && !!loginResponse?.accessToken,
+      enabled: !!resourceGroupId && !!loginResponse?.accessToken && !!branchId,
     }
   );
 };
 
-export const useUpdateServiceResource = (branchId: string) => {
+export const useUpdateServiceResource = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const mutation = useMutation(
     ({ serviceId, newResource }) => {
@@ -105,7 +106,7 @@ export const useUpdateServiceResource = (branchId: string) => {
       }
       return updateServiceResource(
         { serviceId, newResource },
-        branchId,
+        branchId!,
         loginResponse?.accessToken
       );
     },

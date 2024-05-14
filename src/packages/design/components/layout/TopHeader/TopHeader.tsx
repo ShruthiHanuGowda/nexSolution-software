@@ -2,12 +2,18 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { styled } from '@mui/material';
 import { useAtom } from 'jotai';
+import moment from 'moment';
 
 import { Body2, Box, Subtitle2 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes';
 import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
-import { HeaderLanguage, HeaderNotification, HeaderSearch, HeaderAvatar } from './partials';
+import {
+  HeaderAvatar,
+  HeaderLanguage,
+  HeaderNotification,
+  HeaderSearch,
+} from './partials';
 
 export const TopHeader = () => {
   const [headerTitle, setHeaderTitle] = useAtom(headerTitleAtom);
@@ -16,7 +22,7 @@ export const TopHeader = () => {
     /\/[0-9a-fA-F]{24}(\/|$)/g,
     '$1'
   );
-
+  const currentDate = moment();
   const CurrentItem = Object.values(ROUTES).find(
     (route) => route.main.href.replace('/:id', '') === pathWithoutId
   );
@@ -75,8 +81,9 @@ export const TopHeader = () => {
             )}
           </Box>
           <Box sx={{ display: 'flex' }}>
-            <Body2 sx={{ fontWeight: '500' }}>Tuesday,</Body2>
-            <Body2 sx={{ fontWeight: '300' }}>7 November 2023</Body2>
+            <Body2 sx={{ fontWeight: '400' }}>
+              {currentDate.format(' Do MMMM YYYY')}
+            </Body2>
           </Box>
         </Box>
         <Box

@@ -1,12 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
+import axios from 'axios';
 import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
+import { TCategory } from 'types/category';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
 export interface Category {
-  id: string;
+  id?: string;
   name: string;
   type: string;
 }
@@ -36,28 +39,6 @@ const createCategory = async (
   return response.json();
 };
 
-const fetchCategories = async (
-  accessToken: string,
-  branchId: string,
-  type: string
-) => {
-  const token = accessToken;
-
-  const response = await fetch(`${BASE_URL}/categories?type=${type}`, {
-    headers: {
-      token: token,
-      branchId: branchId,
-      type: type,
-    },
-    method: 'GET',
-  });
-
-  if (!response.ok) {
-    throw new Error('Network response was not ok');
-  }
-
-  return response.json();
-};
 const updateCategory = async (
   branchId: string,
   { id, name, type }: Category,
@@ -134,24 +115,30 @@ export const useCreateCategoryMutation = () => {
   );
 };
 
-export const useFetchCategoriesQuery = (branchId: string, type: string) => {
+export const useFetchCategoriesQuery = (
+  type: 'service' | 'product' | 'employee'
+) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery(
+  return useQuery<{ results: TCategory[] }>(
     'categories',
-    () => {
-      if (!loginResponse?.accessToken) {
-        throw new Error('Access token is not available');
-      }
-      return fetchCategories(loginResponse?.accessToken, branchId, type);
-    },
+    () =>
+      axios.get(`${BASE_URL}/categories?type=${type}`, {
+        headers: {
+          branchId: branchId,
+          type,
+        },
+      }),
     {
-      enabled: !!loginResponse?.accessToken,
+      enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
 };
 
-export const useUpdateCategoryMutation = (branchId: string) => {
+export const useUpdateCategoryMutation = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const location = useLocation();
@@ -162,7 +149,7 @@ export const useUpdateCategoryMutation = (branchId: string) => {
         throw new Error('Access token is not available');
       }
       return updateCategory(
-        branchId,
+        branchId!,
         { id, name, type },
         loginResponse?.accessToken
       );
@@ -183,7 +170,9 @@ export const useUpdateCategoryMutation = (branchId: string) => {
   );
 };
 
-export const useDeleteCategoryMutation = (branchId: string) => {
+export const useDeleteCategoryMutation = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -193,7 +182,7 @@ export const useDeleteCategoryMutation = (branchId: string) => {
       if (!loginResponse?.accessToken || !serviceId) {
         throw new Error('Access token or serviceId is not available');
       }
-      return deleteCategory(branchId, serviceId, loginResponse?.accessToken);
+      return deleteCategory(branchId!, serviceId, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {

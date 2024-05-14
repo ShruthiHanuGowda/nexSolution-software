@@ -1,6 +1,6 @@
 import { Body1, Body2, Box } from '@flyksoft/design/components';
 
-export const TimeLineAppointment = () => {
+export const TimeLineAppointment = ({ timeLine }) => {
   return (
     <Box
       sx={{
@@ -21,7 +21,7 @@ export const TimeLineAppointment = () => {
           fontSize: { lg: 14, xs: 10 },
         }}
       >
-        14 November, 2023 . Sale#1 (Appointment)
+        {timeLine?.date} . Sale (Appointment)
       </Body2>
 
       <Box>
@@ -66,7 +66,7 @@ export const TimeLineAppointment = () => {
                 fontWeight: 500,
               }}
             >
-              Jenny Cooper
+              {timeLine?.employee}
             </Body1>
           </Box>
           <Box
@@ -92,7 +92,7 @@ export const TimeLineAppointment = () => {
                 fontWeight: 500,
               }}
             >
-              Accept
+              {timeLine?.status}
             </Body1>
           </Box>
         </Box>
@@ -128,9 +128,7 @@ export const TimeLineAppointment = () => {
                 color: (theme) => theme.palette.text.primary,
                 fontWeight: 500,
               }}
-            >
-              5:00 PM
-            </Body1>
+            ></Body1>
           </Box>
           <Box
             sx={{
@@ -155,7 +153,7 @@ export const TimeLineAppointment = () => {
                 fontWeight: 500,
               }}
             >
-              1 hour
+              {timeLine?.duration} Min
             </Body1>
           </Box>
         </Box>

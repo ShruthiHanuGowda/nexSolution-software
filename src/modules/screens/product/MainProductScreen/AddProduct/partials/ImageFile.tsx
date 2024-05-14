@@ -1,25 +1,36 @@
-import { Grid } from '@flyksoft/design/components/importer';
+import { FunctionComponent } from 'react';
+import { Stack, styled } from '@mui/material';
+import Box from '@mui/material/Box';
+import { TFile } from 'types/common';
+
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 
-export const ImageFile = ({ item, handleDelete }) => {
+type PropsWithDelete = {
+  item: TFile;
+  handleDelete: (item: TFile) => void;
+  disableDelete?: false;
+};
+
+type PropsWithoutDelete = {
+  item: TFile;
+  disableDelete: true;
+};
+
+type Props = PropsWithDelete | PropsWithoutDelete;
+
+export const ImageFile: FunctionComponent<Props> = (props) => {
   return (
-    <Grid
+    <Stack
+      alignItems='center'
+      gap='8px'
+      direction='row'
       sx={{
-        borderRadius: (theme: any) => theme.spacing(2.5),
-        border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
-        p: 1,
-        pr: 2,
-        pl: 2,
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexDirection: 'row',
-        minWidth: '250px',
+        borderRadius: (theme) => theme.spacing(2.5),
+        border: (theme) => `2px solid ${theme.palette.grey[200]}`,
+        px: 1,
+        py: 2,
       }}
-      item
-      lg={4}
       m={1}
-      key={item}
     >
       <img
         style={{
@@ -29,12 +40,20 @@ export const ImageFile = ({ item, handleDelete }) => {
           height: '100px',
           objectFit: 'cover',
         }}
-        srcSet={`${item}?w=164&h=164&fit=crop&auto=format&dpr=2 2x`}
-        src={`${item}`}
+        srcSet={`${props.item}?w=164&h=164&fit=crop&auto=format&dpr=2 2x`}
+        src={`${props.item.url}`}
         alt={'item.title'}
         loading='lazy'
       />
-      <TrashSvg onClick={() => handleDelete(item)} />
-    </Grid>
+      {!props.disableDelete && (
+        <Box>
+          <TrashSvg1 onClick={() => props.handleDelete(props.item)} />
+        </Box>
+      )}
+    </Stack>
   );
 };
+
+const TrashSvg1 = styled(TrashSvg)({
+  position: 'relative',
+});

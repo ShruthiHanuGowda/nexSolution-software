@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
@@ -23,18 +24,19 @@ const fetchBrands = async (accessToken: string, branchId: string) => {
   return response.json();
 };
 
-export const useGetBrands = (branchId: string) => {
+export const useGetBrands = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
   return useQuery(
     'brands',
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchBrands(loginResponse?.accessToken, branchId);
+      return fetchBrands(loginResponse?.accessToken, branchId!);
     },
     {
-      enabled: !!loginResponse?.accessToken,
+      enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
 };
@@ -44,7 +46,7 @@ const createBrand = async (branchId: string, name: string, token: string) => {
     method: 'POST',
     headers: {
       token: token,
-      branchId: branchId,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
@@ -56,8 +58,10 @@ const createBrand = async (branchId: string, name: string, token: string) => {
   }
   return response.json();
 };
-export const useCreateBrand = (branchId: string) => {
+export const useCreateBrand = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   return useMutation(
@@ -65,7 +69,7 @@ export const useCreateBrand = (branchId: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return createBrand(branchId, name, loginResponse?.accessToken);
+      return createBrand(branchId!, name, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {
@@ -96,16 +100,17 @@ const updateBrand = async (newBrand: any, branchId: string, token: string) => {
   return response.json();
 };
 
-export const useUpdateBrand = (branchId: string) => {
+export const useUpdateBrand = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (newBrand) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return updateBrand(newBrand, branchId, loginResponse?.accessToken);
+      return updateBrand(newBrand, branchId!, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {
@@ -129,16 +134,17 @@ const deleteBrand = async (branchId: string, id: string, token: string) => {
   return response.json();
 };
 
-export const useDeleteBrand = (branchId: string) => {
+export const useDeleteBrand = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (id: string) => {
       if (!loginResponse?.accessToken || !id) {
         throw new Error('Access token is not available');
       }
-      return deleteBrand(branchId, id, loginResponse?.accessToken);
+      return deleteBrand(branchId!, id, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {

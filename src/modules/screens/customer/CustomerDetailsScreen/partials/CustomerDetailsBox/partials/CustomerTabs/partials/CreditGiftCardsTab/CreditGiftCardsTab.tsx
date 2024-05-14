@@ -3,7 +3,6 @@ import { useParams } from 'react-router-dom';
 import { useGetCustomerCards } from 'apis/Customer/customerApi';
 
 import { Box, H5 } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 import { CreditCardModal } from './partials/CreditCardModal/CreditCardModal';
@@ -12,7 +11,7 @@ import { GiftCardBox } from './partials/GiftCardBox';
 export const CreditGiftCardsTab = () => {
   const [openCreditModal, setOpenCreditModal] = useState<boolean>(false);
   const { id } = useParams();
-  const { data: cards, isLoading } = useGetCustomerCards(id, BRANCH_ID);
+  const { data: cards, isLoading } = useGetCustomerCards(id);
 
   if (isLoading) {
     return <Loading />;
@@ -57,7 +56,7 @@ export const CreditGiftCardsTab = () => {
             <H5
               sx={{
                 fontWeight: { lg: 500, xs: 400 },
-                fontSize: { lg: '20px', xs: '14px' },
+                fontSize: { lg: '18px', xs: '14px' },
               }}
             >
               This customer doesn’t have any gift cards.{' '}

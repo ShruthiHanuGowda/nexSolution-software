@@ -1,55 +1,24 @@
-import { Box, FormControlLabel, Switch } from '@flyksoft/design';
+import { useParams } from 'react-router-dom';
+import { useGetEmployeeLocation } from 'apis/Employee/EmployeeApis';
+
+import { SelectionBox } from './partials/SelectionBox/SelectionBox';
 
 export const EmployeeLocation = () => {
+  const { id } = useParams();
+  if (!id) {
+    console.error('error');
+  }
+  const { data: locations, isError, isLoading } = useGetEmployeeLocation(id);
   return (
     <>
-      <Box
-        sx={{
-          backgroundColor: (theme) => theme.palette.background.paper,
-          borderRadius: (theme) => theme.spacing(3),
-          border: (theme) => `1px solid ${theme.palette.grey[300]}`,
-          boxShadow: (theme) => theme.shadows[17],
-          mb: 4,
-          mt: 1,
-          py: 4,
-          px: 7,
-        }}
-      >
-        <FormControlLabel
-          sx={{
-            '& .MuiTypography-root': {
-              fontSize: '16px',
-              fontWeight: 500,
-            },
-          }}
-          control={
-            <Switch defaultChecked={true} sx={{ mr: 3 }} size='medium' />
-          }
-          label='Beautiful Minds Salon(Main)'
+      {locations?.results?.map((loc) => (
+        <SelectionBox
+          key={loc.id}
+          label={loc.name}
+          id={loc.id}
+          isActive={loc.isActive}
         />
-      </Box>
-      <Box
-        sx={{
-          backgroundColor: (theme) => theme.palette.background.paper,
-          borderRadius: (theme) => theme.spacing(3),
-          border: (theme) => `1px solid ${theme.palette.grey[300]}`,
-          boxShadow: (theme) => theme.shadows[17],
-          my: 2,
-          py: 4,
-          px: 7,
-        }}
-      >
-        <FormControlLabel
-          sx={{
-            '& .MuiTypography-root': {
-              fontSize: '16px',
-              fontWeight: 500,
-            },
-          }}
-          control={<Switch sx={{ mr: 3 }} size='medium' />}
-          label='Beautiful Minds Salon Business Bay'
-        />
-      </Box>
+      ))}
     </>
   );
 };

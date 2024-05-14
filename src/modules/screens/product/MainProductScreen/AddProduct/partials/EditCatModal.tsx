@@ -15,7 +15,6 @@ import { useUpdateCategoryMutation } from 'apis/Category/categoryApi';
 import { useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, InputText } from '@flyksoft/design/components';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 import { manageCategoryModalAtom } from '..';
@@ -29,15 +28,20 @@ export interface Cat {
 interface EditCatModalProps {
   open: boolean;
   onClose: () => void;
+  type: 'service' | 'product' | 'employee';
 }
 
-const EditCatModal = ({ open, onClose }: EditCatModalProps) => {
+const EditCatModal = ({
+  open,
+  onClose,
+  type = 'product',
+}: EditCatModalProps) => {
   const selectedCategory = useAtomValue(selectedCategoryAtom);
   const [value, setValue] = useState(selectedCategory?.name);
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const setManageCategoryModal = useSetAtom(manageCategoryModalAtom);
-  const updateCategoryMutation = useUpdateCategoryMutation(BRANCH_ID);
+  const updateCategoryMutation = useUpdateCategoryMutation();
 
   useEffect(() => {
     if (selectedCategory?.name) {
@@ -49,7 +53,7 @@ const EditCatModal = ({ open, onClose }: EditCatModalProps) => {
     updateCategoryMutation.mutate({
       id: selectedCategory?.id,
       name: value!,
-      type: 'product',
+      type: type,
     });
     setValue(null);
     onClose();

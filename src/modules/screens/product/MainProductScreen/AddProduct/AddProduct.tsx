@@ -3,7 +3,6 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { LoadingButton } from '@mui/lab';
 import { Button, Select, styled, TextField } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
-import { useGetBranchesQuery } from 'apis/Branch/branchApis';
 import { useDeleteBrand, useGetBrands } from 'apis/Brand/BrandApi';
 import {
   useDeleteCategoryMutation,
@@ -16,6 +15,7 @@ import {
   useGetProductDetails,
   useGetUpdateProduct,
 } from 'apis/Product/ProductApi';
+import { useGetBranches } from 'apis/settings/Business/branch';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useDeleteVendor, useGetVendors } from 'apis/Vendor/VendorApi';
 import dayjs from 'dayjs';
@@ -30,7 +30,6 @@ import {
   Grid,
   Switch,
 } from '@flyksoft/design/components/importer';
-import { BRANCH_ID } from '@flyksoft/helpers/constants';
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
@@ -102,26 +101,26 @@ export const AddProduct = () => {
 
   const hiddenFileInput = useRef(null);
   const { id } = useParams();
-  const { data: productDetail } = useGetProductDetails(id, BRANCH_ID);
+  const { data: productDetail } = useGetProductDetails(id);
 
   const navigate = useNavigate();
   const setAlert = useSetAtom(alertAtom);
 
-  const createProduct = useCreateProduct(BRANCH_ID);
+  const createProduct = useCreateProduct();
   const uploadImages = useUploadImages();
-  const { data: brands } = useGetBrands(BRANCH_ID);
+  const { data: brands } = useGetBrands();
 
-  const { data: vendors } = useGetVendors(BRANCH_ID);
-  const { data: vats } = useGetVatsQuery(BRANCH_ID);
-  const { data: branches } = useGetBranchesQuery(BRANCH_ID);
-  const { data: categories } = useFetchCategoriesQuery(BRANCH_ID, 'product');
+  const { data: vendors } = useGetVendors();
+  const { data: vats } = useGetVatsQuery();
+  const { branches } = useGetBranches();
+  const { data: categories } = useFetchCategoriesQuery('product');
 
-  const deleteBrand = useDeleteBrand(BRANCH_ID);
-  const deleteCategoryMutation = useDeleteCategoryMutation(BRANCH_ID);
-  const deleteVendor = useDeleteVendor(BRANCH_ID);
+  const deleteBrand = useDeleteBrand();
+  const deleteCategoryMutation = useDeleteCategoryMutation();
+  const deleteVendor = useDeleteVendor();
   const deleteProductImage = useDeleteProductImage(id!);
 
-  const updateProduct = useGetUpdateProduct(BRANCH_ID);
+  const updateProduct = useGetUpdateProduct();
 
   const isEditMode = location?.pathname.includes('edit-product');
   const handleDeleteBrand = () => {
@@ -232,7 +231,7 @@ export const AddProduct = () => {
     validationSchema: productSchema,
     onSubmit,
   });
-  console.log('editImages', editImages);
+
   useEffect(() => {
     if (isEditMode) {
       if (uploadImages?.data?.results.length > 0) {
@@ -321,14 +320,17 @@ export const AddProduct = () => {
       <ManageCategoryModal
         open={manageCategoryModal}
         onClose={() => setManageCategoryModal(false)}
+        type='product'
       />
       <AddCategoryModal
         open={addCategoryModal}
         onClose={() => setAddCategoryModal(false)}
+        type='product'
       />
       <EditCatModal
         open={editCategoryModal}
         onClose={() => setEditCategoryModal(false)}
+        type='product'
       />
       <AlertModal
         body='This action cannot be undone. Are you sure you want to proceed?'
@@ -354,14 +356,6 @@ export const AddProduct = () => {
         open={manageVendorModal}
         onClose={() => setManageVendorModal(false)}
       />
-      {/* <EditVendorModal
-        open={editVendorModal}
-        onClose={() => setEditVendorModal(false)}
-      />
-      <AddVendorModal
-        open={addVendorModal}
-        onClose={() => setAddVendorModal(false)}
-      /> */}
       <Grid
         container
         m={5}
@@ -469,7 +463,7 @@ export const AddProduct = () => {
             id='brand'
             onBlur={handleBlur}
             value={
-              brands?.results.find((brand) => brand.id === values.brand)
+              brands?.results?.find((brand) => brand.id === values.brand)
                 ?.name || 'Select an option'
             }
             renderValue={(selected) => selected}
@@ -524,13 +518,14 @@ export const AddProduct = () => {
             // defaultValue='Select an option'
             fullWidth
             value={
-              categories?.results.find((cat) => cat.id === values.category)
-                ?.name || 'Select an option'
+              categories?.data?.results.find(
+                (cat) => cat.id === values.category
+              )?.name || 'Select an option'
             }
             id='category'
             onChange={(e) => {
               const selectedCategoryName = e.target.value;
-              const selectedCategory = categories?.results?.find(
+              const selectedCategory = categories?.data?.results?.find(
                 (cat) => cat.name === selectedCategoryName
               );
               setFieldValue('category', selectedCategory?.id as string);
@@ -538,11 +533,13 @@ export const AddProduct = () => {
             onBlur={handleBlur}
             renderValue={(selected) => selected}
           >
-            {categories?.results?.map((cat: { name: string; id: string }) => (
-              <MenuItem id={cat.id} value={cat.name}>
-                {cat.name}
-              </MenuItem>
-            ))}
+            {categories?.data?.results?.map(
+              (cat: { name: string; id: string }) => (
+                <MenuItem id={cat.id} value={cat.name}>
+                  {cat.name}
+                </MenuItem>
+              )
+            )}
           </Select>
           {errors.category && touched.category && (
             <ErrorTitle>{errors.category}</ErrorTitle>
@@ -572,7 +569,7 @@ export const AddProduct = () => {
               }}
               mb={1}
             >
-              purchase cost
+              Purchase cost
             </Body2>
             <InputText
               size='small'
@@ -581,6 +578,10 @@ export const AddProduct = () => {
               id='businessCost'
               onChange={handleChange}
               onBlur={handleBlur}
+              type='number'
+              inputProps={{
+                min: 0,
+              }}
             />
             {errors.businessCost && touched.businessCost && (
               <ErrorTitle>{errors.businessCost}</ErrorTitle>
@@ -594,7 +595,7 @@ export const AddProduct = () => {
               }}
               mb={1}
             >
-              Sell price
+              Retail price
             </Body2>
             <InputText
               size='small'
@@ -603,6 +604,10 @@ export const AddProduct = () => {
               id='price'
               onChange={handleChange}
               onBlur={handleBlur}
+              type='number'
+              inputProps={{
+                min: 0,
+              }}
             />
             {errors.price && touched.price && (
               <ErrorTitle>{errors.price}</ErrorTitle>
@@ -627,6 +632,10 @@ export const AddProduct = () => {
               id='quantity'
               onChange={handleChange}
               onBlur={handleBlur}
+              type='number'
+              inputProps={{
+                min: 0,
+              }}
             />
             {errors.quantity && touched.quantity && (
               <ErrorTitle>{errors.quantity}</ErrorTitle>
@@ -649,6 +658,10 @@ export const AddProduct = () => {
               id='orderLevel'
               onChange={handleChange}
               onBlur={handleBlur}
+              type='number'
+              inputProps={{
+                min: 0,
+              }}
             />
             {errors.orderLevel && touched.orderLevel && (
               <ErrorTitle>{errors.orderLevel}</ErrorTitle>
@@ -671,19 +684,18 @@ export const AddProduct = () => {
             id='branches'
             onBlur={handleBlur}
             value={
-              branches?.results.find(
-                (branch) => branch.id === values.branches?.[0]
-              )?.name || 'Select an option'
+              branches?.find((branch) => branch.id === values.branches?.[0])
+                ?.name || 'Select an option'
             }
             onChange={(e) => {
               const selectedBranchName = e.target.value;
-              const selectedBranch = branches?.results?.find(
+              const selectedBranch = branches?.find(
                 (branch) => branch.name === selectedBranchName
               );
               setFieldValue('branches', [selectedBranch?.id as string]);
             }}
           >
-            {branches?.results?.map((cat: { name: string; id: string }) => (
+            {branches?.map((cat: { name: string; id: string }) => (
               <MenuItem id={cat.id} value={cat.name}>
                 {cat.name}
               </MenuItem>
@@ -709,19 +721,19 @@ export const AddProduct = () => {
             id='storage'
             onBlur={handleBlur}
             value={
-              branches?.results.find((branch) => branch.id === values.storage)
-                ?.name || 'Select an option'
+              branches?.find((branch) => branch.id === values.storage)?.name ||
+              'Select an option'
             }
             onChange={(e) => {
               const selectedBranchName = e.target.value;
-              const selectedBranch = branches?.results?.find(
+              const selectedBranch = branches?.find(
                 (branch) => branch.name === selectedBranchName
               );
               setFieldValue('storage', selectedBranch?.id as string);
             }}
             renderValue={(selected) => selected}
           >
-            {branches?.results?.map((cat: { name: string; id: string }) => (
+            {branches?.map((cat: { name: string; id: string }) => (
               <MenuItem id={cat.id} value={cat.name}>
                 {cat.name}
               </MenuItem>
@@ -748,6 +760,10 @@ export const AddProduct = () => {
             id='points'
             onChange={handleChange}
             onBlur={handleBlur}
+            type='number'
+            inputProps={{
+              min: 0,
+            }}
           />
           {errors.points && touched.points && (
             <ErrorTitle>{errors.points}</ErrorTitle>
