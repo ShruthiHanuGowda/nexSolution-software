@@ -223,16 +223,17 @@ const itemPackageSchema = yup.object().shape({
 
 export const packageSchema = yup.object().shape({
   branch: yup.string().required('Branch ID is required'),
-  vat: yup.string().required('vat ID is required'),
-  name: yup.string().required(' name required'),
-  description: yup.string().required('description required'),
-  pointsReward: yup.number().required('points reward is required'),
-  expireMonths: yup.number().required('expire months is required'),
-  initialPayments: yup.boolean().required('initial payment is required'),
-  shareWithFreinds: yup.boolean().required('share with friends is required'),
-  autoRenew: yup.boolean().required('auto renew is required'),
-  showOnline: yup.boolean().required('show online is required'),
-  items: yup.object().shape({
-    items: yup.array().of(itemPackageSchema).required(),
+  vat: yup.string().required('Vat ID is required'),
+  name: yup.string().required('Name required'),
+  description: yup.string().required('Description required'),
+  pointsReward: yup.number().required('Points reward is required'),
+  expireMonths: yup.number().required('Expire months is required'),
+  initialPayments: yup.object().shape({
+    isActive: yup.boolean().required(),
+    discount: yup.number().notRequired(),
   }),
+  shareWithFreinds: yup.boolean().required('Share with friends is required'),
+  autoRenew: yup.boolean().required('Auto renew is required'),
+  showOnline: yup.boolean().required('Show online is required'),
+  items: yup.array().of(itemPackageSchema).required('Items are required'),
 });

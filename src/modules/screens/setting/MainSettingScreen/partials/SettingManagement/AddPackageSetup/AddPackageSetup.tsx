@@ -3,10 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Select, styled } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useGetServicesQuery } from 'apis';
+import { useGetProducts } from 'apis/Product/ProductApi';
 import { useGetBranches } from 'apis/settings/Business/branch';
+import { useCreatePackageSetup } from 'apis/settings/PackageSetup/PackageSetup';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useFormik } from 'formik';
 import { packageSchema } from 'schemas';
+import { ServiceMember } from 'types/PackageSetup/ServiceMember';
 
 import { Box, MenuItem } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -31,11 +34,32 @@ export const AddPackageSetup = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const [discountPayment, setDiscountPayment] = useState(false);
   const navigate = useNavigate();
+  const {
+    handleCreatePackageSetup,
+    isLoading: createPackageLoading,
+    isSuccess,
+  } = useCreatePackageSetup();
   const { branches, isLoading } = useGetBranches();
   const { data: vats } = useGetVatsQuery();
-  const { data: services } = useGetServicesQuery();
-  console.log('services: ', services);
-  const onSubmit = async (values, actions) => {};
+  const { data: menueServices, isLoading: getServicesLoading } =
+    useGetServicesQuery();
+  const { data: searchProducts, isLoading: loadingProduct } = useGetProducts(
+    '',
+    '',
+    'category',
+    ''
+  );
+  const [services, setServices] = useState<ServiceMember[]>([]);
+  const onSubmit = async (values, actions) => {
+    const serviceItem = services.map((service) => {
+      return {
+        quantity: service.qty,
+        price: service.groupPrice,
+        services: service.serviceGroups.map((srvGroup) => srvGroup.id),
+      };
+    });
+    await handleCreatePackageSetup({ ...values, items: serviceItem });
+  };
   const {
     values,
     errors,
@@ -54,8 +78,11 @@ export const AddPackageSetup = () => {
       name: '',
       description: '',
       pointsReward: 0,
-      expireMonths: 0,
-      initialPayments: false,
+      expireMonths: 1,
+      initialPayments: {
+        isActive: true,
+        discount: 0,
+      },
       shareWithFreinds: false,
       autoRenew: false,
       showOnline: false,
@@ -65,30 +92,30 @@ export const AddPackageSetup = () => {
     onSubmit,
   });
   return (
-    <Grid
-      container
-      sx={{
-        border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
-        borderRadius: (theme: any) => theme.spacing(4.5),
-        boxShadow: (theme: any) => theme.shadows[11],
-        backgroundColor: (theme: any) => theme.palette.grey[100],
-        overflow: 'hidden',
-        mr: { lg: 3, xs: 2 },
-        ml: { lg: 3, xs: 2 },
-        width: 'auto',
-        justifyContent: {
-          xs: 'center',
-          lg: 'start',
-        },
-      }}
-    >
-      {matches && (
-        <Grid item xl={2.5} lg={3} md={3}>
-          <PackageSetupSideBar />
-        </Grid>
-      )}
-      <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}>
-        <form onSubmit={handleSubmit} autoComplete='off'>
+    <form onSubmit={handleSubmit} autoComplete='off'>
+      <Grid
+        container
+        sx={{
+          border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
+          borderRadius: (theme: any) => theme.spacing(4.5),
+          boxShadow: (theme: any) => theme.shadows[11],
+          backgroundColor: (theme: any) => theme.palette.grey[100],
+          overflow: 'hidden',
+          mr: { lg: 3, xs: 2 },
+          ml: { lg: 3, xs: 2 },
+          width: 'auto',
+          justifyContent: {
+            xs: 'center',
+            lg: 'start',
+          },
+        }}
+      >
+        {matches && (
+          <Grid item xl={2.5} lg={3} md={3}>
+            <PackageSetupSideBar />
+          </Grid>
+        )}
+        <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}>
           <Grid
             container
             m={5}
@@ -199,6 +226,7 @@ export const AddPackageSetup = () => {
                 placeholder='e.g. 20'
                 value={values.pointsReward}
                 id='pointsReward'
+                type='number'
                 onChange={handleChange}
                 onBlur={handleBlur}
               />
@@ -230,7 +258,14 @@ export const AddPackageSetup = () => {
               )}
             </Grid>
             <Grid item mb={2}>
-              <TablePackage menueservices={services} />
+              <TablePackage
+                menueservices={menueServices}
+                services={services}
+                setServices={setServices}
+              />
+              {errors.items && touched.items && (
+                <ErrorTitle>{errors.items}</ErrorTitle>
+              )}
             </Grid>
             <Grid item mb={2}>
               <Body2
@@ -277,16 +312,19 @@ export const AddPackageSetup = () => {
               <FormControlLabel
                 control={
                   <Switch
-                    checked={values.initialPayments}
+                    checked={values.initialPayments.isActive}
                     onChange={() =>
-                      setFieldValue('initialPayments', !values.initialPayments)
+                      setFieldValue('initialPayments', {
+                        discount: values?.initialPayments?.discount,
+                        isActive: !values.initialPayments.isActive,
+                      })
                     }
                     name='Discount initial payments'
                   />
                 }
                 label='Discount initial payments'
               />
-              {discountPayment ? (
+              {values.initialPayments.isActive ? (
                 <Box ml={6} mt={2} mr={65}>
                   <Body2
                     sx={{
@@ -297,7 +335,20 @@ export const AddPackageSetup = () => {
                   >
                     Discount
                   </Body2>
-                  <InputText size='small' placeholder='e.g. 20' />
+                  <InputText
+                    size='small'
+                    placeholder='e.g. 20'
+                    value={values.initialPayments.discount}
+                    id='discount'
+                    type='number'
+                    onChange={(e) =>
+                      setFieldValue('initialPayments', {
+                        discount: parseInt(e.target.value),
+                        isActive: values.initialPayments.isActive,
+                      })
+                    }
+                    onBlur={handleBlur}
+                  />
                 </Box>
               ) : null}
             </Grid>
@@ -316,18 +367,21 @@ export const AddPackageSetup = () => {
               />
             </Grid>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-              <Button variant='outlined'>Cancel</Button>
+              <Button variant='outlined' onClick={() => navigate(-1)}>
+                Cancel
+              </Button>
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
+                disabled={isSubmitting}
                 type='submit'
               >
                 Create
               </Button>
             </Box>
           </Grid>
-        </form>
+        </Grid>
       </Grid>
-    </Grid>
+    </form>
   );
 };
 const ErrorTitle = styled('p')({

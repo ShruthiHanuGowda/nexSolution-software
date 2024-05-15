@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { IOption, IService } from 'types/menuGroupTypes';
 
 import {
   Body2,
@@ -18,65 +19,39 @@ import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 import { MenuMultipleChoiceGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceGrouped/MenuMultipleChoiceGrouped';
 
-const options = [
-  {
-    category: 'Nails',
-    subcategories: ['Manicure', 'Pedicure'],
-  },
-  {
-    category: 'Skin Care',
-    subcategories: ['Facial Treatment', 'Acne Treatment'],
-  },
-  {
-    category: 'Hair Treatment',
-    subcategories: ['Haircut', 'Coloring', 'Styling'],
-  },
-];
+export const TablePackage = ({ menueservices, services, setServices }) => {
+  const [withServiceSelected, setWithServiceSelected] = useState<IOption[]>([]);
 
-const optionsProduct = [
-  {
-    category: 'Cleanser',
-    subcategories: ['Manicure', 'Pedicure'],
-  },
-  {
-    category: 'Hair Care',
-    subcategories: ['Treatment', 'Conditioner', 'Hair Mask'],
-  },
-];
+  const [AddGroupActivated, setAddGroupActivated] = useState(false);
+  const boxRef = useRef(null);
 
-type ServiceType = {
-  id: number;
-  serviceOptions: string[];
-  addActivated: boolean;
-};
-export const TablePackage = ({ menueservices }) => {
-  const [withServiceOptions, setWithServiceOptions] = useState([
-    { value: 'Nails', disabled: true },
-    { value: 'Manicure', disabled: false },
-    { value: 'Pedicure', disabled: false },
-    { value: 'Skin Care', disabled: true },
-    { value: 'Facial treatment', disabled: false },
-    { value: 'Hair Treatment', disabled: true },
-    { value: 'Hair deep conditioning', disabled: false },
-    { value: 'Body Massage', disabled: true },
-    { value: 'Full Massage', disabled: false },
-  ]);
-
-  const [withServiceSelected, setWithServiceSelected] = useState<string[]>([]);
-
-  const handleServiceChange = (value: string) => {
+  const handleServiceChange = (value: IOption, serviceMemberId: string) => {
     setWithServiceSelected((prevState) => {
-      if (prevState.indexOf(value) > -1) {
-        return prevState.filter((item) => item !== value);
+      if (prevState.some((serv) => serv.id === value.id)) {
+        return prevState.filter((item) => item.id !== value.id);
       } else {
         return [...prevState, value];
       }
     });
+
+    setServices((prevState) => {
+      return prevState?.map((servMem) => {
+        if (servMem.id === serviceMemberId) {
+          let toBeSettedOption = [];
+          if (servMem.serviceGroups.some((serv) => serv.id === value.id)) {
+            toBeSettedOption = servMem.serviceGroups.filter(
+              (item) => item.id !== value.id
+            );
+          } else {
+            toBeSettedOption = [...servMem.serviceGroups, value];
+          }
+          return { ...servMem, serviceGroups: toBeSettedOption };
+        } else {
+          return servMem;
+        }
+      });
+    });
   };
-  const [addServiceType, setAddServiceType] = useState(false);
-  const [AddGroupActivated, setAddGroupActivated] = useState(false);
-  const [services, setServices] = useState<ServiceType[]>([]);
-  const boxRef = useRef(null);
 
   const handleOptionSelect = (id) => {
     setServices((prevState) => {
@@ -84,7 +59,7 @@ export const TablePackage = ({ menueservices }) => {
         if (service.id === id) {
           return {
             ...service,
-            serviceOptions: [...service.serviceOptions, 'Pedicure'],
+            serviceGroups: [...service.serviceGroups, 'Pedicure'],
           };
         } else {
           return service;
@@ -98,14 +73,14 @@ export const TablePackage = ({ menueservices }) => {
       return prevState.map((serv) => {
         if (serv.id === id) {
           let updatedArr: string[] = [];
-          if (serv.serviceOptions.length > 1) {
-            updatedArr = serv?.serviceOptions?.slice(0, -1);
+          if (serv.serviceGroups.length > 1) {
+            updatedArr = serv?.serviceGroups?.slice(0, -1);
           } else {
             updatedArr = [];
           }
           return {
             ...serv,
-            serviceOptions: updatedArr,
+            serviceGroups: updatedArr,
           };
         } else {
           return serv;
@@ -114,27 +89,27 @@ export const TablePackage = ({ menueservices }) => {
     });
   };
 
-  const ShowServiceOption = (service) => {
-    if (service?.serviceOptions?.length > 1) {
+  const ShowServiceOption = (service: ServiceMember) => {
+    if (service?.serviceGroups?.length > 1) {
       return (
         <>
           <Box sx={{ display: 'flex', flexDirection: 'row' }}>
             <Box mb={2}>
-              Pedicure
+              {service?.serviceGroups[0]?.name}
               <TrashSvg
                 style={{ width: 14, height: 14 }}
                 onClick={() => DeleteServiceOption(service.id)}
               />
             </Box>
           </Box>
-          {service?.serviceOptions?.slice(1)?.map(() => {
+          {service?.serviceGroups?.slice(1)?.map((group: IService) => {
             return (
               <Box ml={2} sx={{ display: 'flex', flexDirection: 'row' }}>
                 <Body2 sx={{ color: '#808080' }} mr={1}>
                   Or
                 </Body2>
                 <Box mb={2}>
-                  Pedicure
+                  {group.name}
                   <TrashSvg
                     style={{ width: 14, height: 14 }}
                     onClick={() => DeleteServiceOption(service.id)}
@@ -145,10 +120,10 @@ export const TablePackage = ({ menueservices }) => {
           })}
         </>
       );
-    } else if (service?.serviceOptions?.length === 1) {
+    } else if (service?.serviceGroups?.length === 1) {
       return (
         <Box mb={2}>
-          Pedicure
+          {service?.serviceGroups[0]?.name}
           <TrashSvg
             style={{ width: 14, height: 14 }}
             onClick={() => DeleteServiceOption(service.id)}
@@ -158,7 +133,6 @@ export const TablePackage = ({ menueservices }) => {
     }
   };
   const handleServiceClick = (id) => {
-    setAddServiceType(true);
     setServices((prevState) => {
       return prevState.map((ser) => {
         if (ser.id === id) {
@@ -172,6 +146,23 @@ export const TablePackage = ({ menueservices }) => {
       });
     });
   };
+
+  const handleServiceAddDeActivated = (id) => {
+    setServices((prevState) => {
+      return prevState.map((ser) => {
+        if (ser.id === id) {
+          return {
+            ...ser,
+            addActivated: !ser.addActivated,
+          };
+        } else {
+          return ser;
+        }
+      });
+    });
+    setWithServiceSelected([]);
+  };
+
   const handleOptionClose = (id) => {
     setServices((prevState) => {
       return prevState.map((ser) => {
@@ -187,7 +178,6 @@ export const TablePackage = ({ menueservices }) => {
     });
   };
   const handleProductClick = (id) => {
-    setAddServiceType(false);
     setServices((prevState) => {
       return prevState.map((ser) => {
         if (ser.id === id) {
@@ -197,6 +187,36 @@ export const TablePackage = ({ menueservices }) => {
           };
         } else {
           return ser;
+        }
+      });
+    });
+  };
+
+  const handleServiceQtyChange = (value: number, id: string) => {
+    setServices((prevState) => {
+      return prevState.map((service) => {
+        if (service.id === id) {
+          return {
+            ...service,
+            qty: value,
+          };
+        } else {
+          return service;
+        }
+      });
+    });
+  };
+
+  const handleServiceGroupPriceChange = (value: number, id: string) => {
+    setServices((prevState) => {
+      return prevState.map((service) => {
+        if (service.id === id) {
+          return {
+            ...service,
+            groupPrice: value,
+          };
+        } else {
+          return service;
         }
       });
     });
@@ -271,7 +291,7 @@ export const TablePackage = ({ menueservices }) => {
                         or
                         <Button
                           sx={{ px: 0.5, m: 0 }}
-                          onClick={() => handleProductClick(service.id)}
+                          onClick={() => console.log('product')}
                           color='primary'
                         >
                           product
@@ -281,9 +301,14 @@ export const TablePackage = ({ menueservices }) => {
                     </Box>
                   ) : (
                     <MenuMultipleChoiceGrouped
-                      handleClose={() => setFilterValue('')}
+                      id='menu multipel addpackage section'
+                      handleClose={() =>
+                        handleServiceAddDeActivated(service.id)
+                      }
                       boxRef={boxRef}
-                      handleChange={handleServiceChange}
+                      handleChange={(val: IOption) =>
+                        handleServiceChange(val, service.id)
+                      }
                       selected={withServiceSelected}
                       options={menueservices?.results}
                     />
@@ -306,8 +331,15 @@ export const TablePackage = ({ menueservices }) => {
                         height: '30px',
                       },
                     }}
+                    type='number'
+                    onChange={(e) =>
+                      handleServiceQtyChange(
+                        parseInt(e.target.value),
+                        service.id
+                      )
+                    }
                     sx={{ width: '50px' }}
-                    value={1}
+                    value={service.qty || 1}
                   />
                 </TableCell>
                 <TableCell>
@@ -319,7 +351,14 @@ export const TablePackage = ({ menueservices }) => {
                       },
                     }}
                     sx={{ width: '100px' }}
-                    value={'AED 00.00'}
+                    type='number'
+                    value={service.groupPrice || 0}
+                    onChange={(e) =>
+                      handleServiceGroupPriceChange(
+                        parseInt(e.target.value),
+                        service.id
+                      )
+                    }
                   />
                 </TableCell>
               </TableRow>
@@ -353,7 +392,9 @@ export const TablePackage = ({ menueservices }) => {
                         {
                           id: services.length + 1,
                           addActivated: false,
-                          serviceOptions: [],
+                          serviceGroups: [],
+                          qty: null,
+                          groupPrice: null,
                         },
                       ])
                     }

@@ -22,7 +22,7 @@ interface IOption {
 interface IMenuMultipleChoiceGroupedProps {
   id: string;
   handleClose: () => void;
-  handleChange: () => void;
+  handleChange: (value: IOption) => void;
   boxRef: any;
   options: IOption[];
   selected: IOption[];
@@ -76,7 +76,7 @@ export const MenuMultipleChoiceGrouped: React.FC<
         </Grid>
         {props.options.map((option) => {
           return (
-            <>
+            <div>
               <MenuItem
                 disabled={true}
                 onClick={() => console.log('meanng')}
@@ -94,19 +94,21 @@ export const MenuMultipleChoiceGrouped: React.FC<
                 return (
                   <MenuItem
                     disabled={false}
-                    onClick={() => props.handleChange(service.name)}
+                    onClick={() => props.handleChange(service)}
                     key={service.id}
-                    value={service.name}
+                    value={service.id}
                     sx={{ py: 0 }}
                   >
                     <Checkbox
-                      checked={props.selected.indexOf(service.name) > -1}
+                      checked={props.selected.some(
+                        (sel) => sel.id === service.id
+                      )}
                     />
                     <ListItemText primary={service.name} />
                   </MenuItem>
                 );
               })}
-            </>
+            </div>
           );
         })}
         {/* {props.options.map((option: IOption) => (
