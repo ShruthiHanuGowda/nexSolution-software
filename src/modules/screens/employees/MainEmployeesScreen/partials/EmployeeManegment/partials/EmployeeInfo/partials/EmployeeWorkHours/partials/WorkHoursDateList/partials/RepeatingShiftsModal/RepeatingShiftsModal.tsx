@@ -16,6 +16,7 @@ import {
 } from '@flyksoft/design';
 import { FormControlLabel, Switch } from '@flyksoft/design/components';
 import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
+import { NotScheduleSelect } from '@flyksoft/modules/Components/RepeatingShiftsModal/partials/NotScheduleSelect/NotScheduleSelect';
 
 import { Shift } from './partials/shift/shift';
 
@@ -48,6 +49,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   } = useCreateWorkingHours();
   const [shifts, setShifts] = useState<Array<ShiftItem>>([]);
   const [notWorking, setNotWorking] = useState<boolean>(false);
+  const [reason, setReason] = useState<string>('');
   const { id } = useParams();
   const { allShiftsForDate, isLoading, isError } = useGetWorkingHoursForDate(
     id,
@@ -82,6 +84,8 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
       type: props.thisDayOnly ? 'dayOnly' : 'repeating',
       times: shifts,
       date: props.date,
+      isNotWorking: notWorking,
+      reason: reason,
     };
     if (props.thisDayOnly) {
       data.isNotWorking = notWorking;
@@ -127,7 +131,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          width: { lg: 800, xs: 300 },
+          width: { lg: 800, xs: 320 },
           backgroundColor: '#101010CC',
           bgcolor: 'background.paper',
           borderRadius: (theme) => theme.spacing(3.5),
@@ -155,7 +159,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             }}
           >
             <Subtitle1
-              fontSize={{ lg: 27, xs: 12 }}
+              fontSize={{ lg: 27, xs: 11 }}
               sx={{ pb: { lg: 4, xs: 2 }, textAlign: 'center' }}
               fontWeight={600}
             >
@@ -175,7 +179,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
 
           {props.thisDayOnly ? (
             <Box
-              my={{ lg: 6, xs: 1 }}
+              my={{ lg: 6, xs: 3 }}
               ml={{ lg: 8 }}
               sx={{
                 width: '100%',
@@ -187,7 +191,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               <FormControlLabel
                 sx={{
                   '& .MuiTypography-root': {
-                    fontSize: matches ? '10px' : '14px',
+                    fontSize: matches ? '10px' : '12px',
                     fontWeight: 600,
                   },
                 }}
@@ -203,99 +207,106 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             </Box>
           ) : null}
 
-          <Grid
-            container
-            alignItems={'center'}
-            justifyContent={'center'}
-            sx={{ width: '100%' }}
-          >
-            {isLoading ? (
-              <div>loading</div>
-            ) : (
-              <>
-                {shifts?.length
-                  ? shifts?.map((item) => (
-                      <Shift
-                        handleStartTimeChange={(value: string) =>
-                          handleStartTime(value, item.id)
-                        }
-                        handleEndTimeChange={(value: string) =>
-                          handleEndTime(value, item.id)
-                        }
-                        handleDelete={deleteShift}
-                        id={item.id}
-                        startAt={item?.startAt}
-                        endAt={item?.endAt}
-                      />
-                    ))
-                  : null}
-                {!shifts?.length && (
-                  <Body1
-                    mb={{ lg: 3, xs: 1 }}
-                    fontWeight={600}
-                    fontSize={{ lg: 16, xs: 10 }}
-                    sx={{ textAlign: 'center' }}
-                  >
-                    There are no shifts on this day
-                  </Body1>
-                )}
-              </>
-            )}
+          {notWorking ? (
+            <NotScheduleSelect
+              reason={reason}
+              handleSetRease={(value : string) => setReason(value)}
+            />
+          ) : (
+            <Grid
+              container
+              alignItems={'center'}
+              justifyContent={'center'}
+              sx={{ width: '100%' }}
+            >
+              {isLoading ? (
+                <div>loading</div>
+              ) : (
+                <>
+                  {shifts?.length
+                    ? shifts?.map((item) => (
+                        <Shift
+                          handleStartTimeChange={(value: string) =>
+                            handleStartTime(value, item.id)
+                          }
+                          handleEndTimeChange={(value: string) =>
+                            handleEndTime(value, item.id)
+                          }
+                          handleDelete={deleteShift}
+                          id={item.id}
+                          startAt={item?.startAt}
+                          endAt={item?.endAt}
+                        />
+                      ))
+                    : null}
+                  {!shifts?.length && (
+                    <Body1
+                      mb={{ lg: 3, xs: 1 }}
+                      fontWeight={600}
+                      fontSize={{ lg: 16, xs: 10 }}
+                      sx={{ textAlign: 'center' }}
+                    >
+                      There are no shifts on this day
+                    </Body1>
+                  )}
+                </>
+              )}
 
-            <ButtonBase sx={{ width: '100%' }}>
-              <OutlineAddSvg
-                style={{
-                  width: matches ? '15px' : 'auto',
-                  height: matches ? '15px' : 'auto',
-                }}
-              />
-              <Body1
-                onClick={() => addShift()}
-                sx={{ color: (theme) => theme.palette.primary.main }}
-                fontSize={{ lg: 16, xs: 10 }}
-              >
-                Add a shift
-              </Body1>
-            </ButtonBase>
-            {!props.thisDayOnly && (
-              <Box
-                sx={{
-                  display: 'flex',
-                  gap: 1,
-                  pt: 3,
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  width: '100%',
-                }}
-              >
-                <OutlineWarningSvg
+              <ButtonBase sx={{ width: '100%' }}>
+                <OutlineAddSvg
                   style={{
                     width: matches ? '15px' : 'auto',
                     height: matches ? '15px' : 'auto',
                   }}
                 />
                 <Body1
-                  fontSize={{ lg: 14, xs: 10 }}
-                  sx={{ color: (theme) => theme.palette.error.main }}
+                  onClick={() => addShift()}
+                  sx={{ color: (theme) => theme.palette.primary.main }}
+                  fontSize={{ lg: 16, xs: 10 }}
                 >
-                  Overlapping shifts are not allowed.
+                  Add a shift
                 </Body1>
-              </Box>
-            )}
-          </Grid>
-
+              </ButtonBase>
+              {!props.thisDayOnly && (
+                <Box
+                  sx={{
+                    display: 'flex',
+                    gap: 1,
+                    pt: 3,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    width: '100%',
+                  }}
+                >
+                  <OutlineWarningSvg
+                    style={{
+                      width: matches ? '15px' : 'auto',
+                      height: matches ? '15px' : 'auto',
+                    }}
+                  />
+                  <Body1
+                    fontSize={{ lg: 14, xs: 10 }}
+                    sx={{ color: (theme) => theme.palette.error.main }}
+                  >
+                    Overlapping shifts are not allowed.
+                  </Body1>
+                </Box>
+              )}
+            </Grid>
+          )}
           <Box
             sx={{
               display: 'flex',
               gap: 2,
               pt: 0,
             }}
-            mt={{ lg: 8 }}
+            mt={{ lg: 8, xs: 4 }}
           >
             <Button
               sx={{ px: 5 }}
               variant='outlined'
               onClick={() => props.onClose()}
+              size={matches ? 'small' : 'medium'}
             >
               Cancel
             </Button>
@@ -304,6 +315,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               variant='contained'
               disabled={isLoading || isCreateLoading}
               onClick={() => submit()}
+              size={matches ? 'small' : 'medium'}
             >
               Save
             </Button>

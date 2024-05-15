@@ -19,6 +19,20 @@ type ShiftProps = {
   endAt: string;
 };
 
+const timeArray = [
+  { value: '8:00:00', lable: '8:00 AM' },
+  { value: '9:00:00', lable: '9:00 AM' },
+  { value: '10:00:00', lable: '10:00 AM' },
+  { value: '11:00:00', lable: '11:00 AM' },
+  { value: '12:00:00', lable: '12:00 AM' },
+  { value: '13:00:00', lable: '13:00 PM' },
+  { value: '14:00:00', lable: '14:00 PM' },
+  { value: '15:00:00', lable: '15:00 PM' },
+  { value: '16:00:00', lable: '16:00 PM' },
+  { value: '17:00:00', lable: '17:00 PM' },
+  { value: '18:00:00', lable: '18:00 PM' },
+];
+
 export const Shift: React.FC<ShiftProps> = ({
   handleDelete,
   handleStartTimeChange,
@@ -35,14 +49,14 @@ export const Shift: React.FC<ShiftProps> = ({
       lg={12}
       sx={{
         alignItems: 'end',
-        gap: { lg: 3, xs: 2 },
+        gap: { lg: 3, xs: 1 },
         pb: { lg: 4, xs: 1 },
       }}
       direction={'row'}
       alignItems={'center'}
-      justifyContent={'center'}
+      justifyContent={matches ? 'space-between' : 'center'}
     >
-      <Grid item lg={4}>
+      <Grid item xs={5} lg={4}>
         <Body2 mb={1} fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010' }}>
           Start Time
         </Body2>
@@ -56,19 +70,7 @@ export const Shift: React.FC<ShiftProps> = ({
           value={startAt}
           onChange={(value) => handleStartTimeChange(value)}
         >
-          {[
-            { value: '8:00:00', lable: '8:00 AM' },
-            { value: '9:00:00', lable: '9:00 AM' },
-            { value: '10:00:00', lable: '10:00 AM' },
-            { value: '11:00:00', lable: '11:00 AM' },
-            { value: '12:00:00', lable: '12:00 AM' },
-            { value: '13:00:00', lable: '13:00 PM' },
-            { value: '14:00:00', lable: '14:00 PM' },
-            { value: '15:00:00', lable: '15:00 PM' },
-            { value: '16:00:00', lable: '16:00 PM' },
-            { value: '17:00:00', lable: '17:00 PM' },
-            { value: '18:00:00', lable: '18:00 PM' },
-          ].map((i) => (
+          {timeArray.map((i) => (
             <MenuItem
               sx={{ fontSize: matches ? '10px' : '16px' }}
               value={i.value}
@@ -78,7 +80,12 @@ export const Shift: React.FC<ShiftProps> = ({
           ))}
         </Select>
       </Grid>
-      <Grid item lg={4} sx={{ alignItems: 'center', justifyContent: 'center' }}>
+      <Grid
+        item
+        lg={4}
+        xs={5}
+        sx={{ alignItems: 'center', justifyContent: 'center' }}
+      >
         <Body2 mb={1} fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010' }}>
           End Time
         </Body2>
@@ -114,7 +121,12 @@ export const Shift: React.FC<ShiftProps> = ({
           ))}
         </Select>
       </Grid>
-      <Grid item lg={1} sx={{ alignItems: 'center', justifyContent: 'center' }}>
+      <Grid
+        item
+        lg={1}
+        xs={1}
+        sx={{ alignItems: 'center', justifyContent: 'center' }}
+      >
         <ButtonBase onClick={() => handleDelete(id)} sx={{ mb: 1 }}>
           <DeleteSvg
             style={{
