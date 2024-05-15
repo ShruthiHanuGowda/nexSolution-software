@@ -16,6 +16,7 @@ export const useCreatePackageSetup = () => {
     mutationKey: ['create-package-setup'],
     mutationFn: (body) => axios.post(`${BASE_URL}/package`, body),
     onSuccess: () => {
+      queryClient.refetchQueries(['packages']);
       setAlert({
         open: true,
         message: `Package setup created successfully!`,
