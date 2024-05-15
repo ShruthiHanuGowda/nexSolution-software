@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Select, styled } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -43,6 +43,7 @@ export const AddPackageSetup = () => {
   const { data: vats } = useGetVatsQuery();
   const { data: menueServices, isLoading: getServicesLoading } =
     useGetServicesQuery();
+  console.log('menueServices: ', menueServices);
   const { data: searchProducts, isLoading: loadingProduct } = useGetProducts(
     '',
     '',
@@ -60,6 +61,11 @@ export const AddPackageSetup = () => {
     });
     await handleCreatePackageSetup({ ...values, items: serviceItem });
   };
+  useEffect(() => {
+    if (isSuccess) {
+      resetForm();
+    }
+  }, [isSuccess]);
   const {
     values,
     errors,
@@ -80,10 +86,9 @@ export const AddPackageSetup = () => {
       pointsReward: 0,
       expireMonths: 1,
       initialPayments: {
-        isActive: true,
+        isActive: false,
         discount: 0,
       },
-      shareWithFreinds: false,
       autoRenew: false,
       showOnline: false,
       items: [],
@@ -91,6 +96,7 @@ export const AddPackageSetup = () => {
     validationSchema: packageSchema,
     onSubmit,
   });
+  console.log('errors: ', errors);
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Grid

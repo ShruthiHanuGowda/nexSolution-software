@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useGetServicesQuery } from 'apis/Service/serviceApis';
+import { useGetServicesQuery } from 'apis';
 
 import { Button, InputText } from '@flyksoft/design';
 import { Grid } from '@flyksoft/design/components/importer';

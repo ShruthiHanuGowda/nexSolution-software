@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import axios, { isAxiosError } from 'axios';
 import { useSetAtom } from 'jotai';
 
@@ -33,4 +33,13 @@ export const useCreatePackageSetup = () => {
     },
   });
   return { handleCreatePackageSetup, isLoading, isSuccess };
+};
+
+export const useGetPackages = () => {
+  const { data, isLoading } = useQuery({
+    queryKey: ['packages'],
+    queryFn: () => axios.get(`${BASE_URL}/packages/`).then((x) => x.data),
+  });
+
+  return { data, isLoading };
 };

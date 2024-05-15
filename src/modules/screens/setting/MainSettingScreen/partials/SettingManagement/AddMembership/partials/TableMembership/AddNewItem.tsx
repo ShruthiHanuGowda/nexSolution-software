@@ -6,7 +6,7 @@ import {
   ListItemText,
   TextField,
 } from '@mui/material';
-import { useGetServices } from 'apis/Service/serviceApis';
+import { useGetAllServices } from 'apis/Service/serviceApis';
 import { useFormikContext } from 'formik';
 import { TMembership, TMembershipItem } from 'types/membership';
 import { TService } from 'types/TService';
@@ -23,7 +23,7 @@ const AddNewItem: FunctionComponent<Props> = ({ item }) => {
   const [addNew, setAddNew] = useState(false);
   const [inputValue, setInputValue] = useState('');
   const formik = useFormikContext<TMembership>();
-  const { data: allServices } = useGetServices();
+  const { data: allServices } = useGetAllServices();
   const flatedAllServices = useMemo(() => {
     if (!allServices?.results) {
       return [];

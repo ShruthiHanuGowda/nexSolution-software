@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
+import { Dispatch, SetStateAction, useRef, useState } from 'react';
 import { IOption, IService } from 'types/menuGroupTypes';
+import { ServiceMember } from 'types/PackageSetup/ServiceMember';
 
 import {
   Body2,
@@ -19,10 +20,18 @@ import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 import { MenuMultipleChoiceGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceGrouped/MenuMultipleChoiceGrouped';
 
-export const TablePackage = ({ menueservices, services, setServices }) => {
-  const [withServiceSelected, setWithServiceSelected] = useState<IOption[]>([]);
+interface ITablePackage {
+  menueservices: any;
+  services: ServiceMember[];
+  setServices: Dispatch<SetStateAction<ServiceMember[]>>;
+}
 
-  const [AddGroupActivated, setAddGroupActivated] = useState(false);
+export const TablePackage: React.FC<ITablePackage> = ({
+  menueservices,
+  services,
+  setServices,
+}) => {
+  const [withServiceSelected, setWithServiceSelected] = useState<IOption[]>([]);
   const boxRef = useRef(null);
 
   const handleServiceChange = (value: IOption, serviceMemberId: string) => {
@@ -53,21 +62,6 @@ export const TablePackage = ({ menueservices, services, setServices }) => {
     });
   };
 
-  const handleOptionSelect = (id) => {
-    setServices((prevState) => {
-      return prevState.map((service) => {
-        if (service.id === id) {
-          return {
-            ...service,
-            serviceGroups: [...service.serviceGroups, 'Pedicure'],
-          };
-        } else {
-          return service;
-        }
-      });
-    });
-  };
-
   const DeleteServiceOption = (id) => {
     setServices((prevState) => {
       return prevState.map((serv) => {
@@ -89,49 +83,6 @@ export const TablePackage = ({ menueservices, services, setServices }) => {
     });
   };
 
-  const ShowServiceOption = (service: ServiceMember) => {
-    if (service?.serviceGroups?.length > 1) {
-      return (
-        <>
-          <Box sx={{ display: 'flex', flexDirection: 'row' }}>
-            <Box mb={2}>
-              {service?.serviceGroups[0]?.name}
-              <TrashSvg
-                style={{ width: 14, height: 14 }}
-                onClick={() => DeleteServiceOption(service.id)}
-              />
-            </Box>
-          </Box>
-          {service?.serviceGroups?.slice(1)?.map((group: IService) => {
-            return (
-              <Box ml={2} sx={{ display: 'flex', flexDirection: 'row' }}>
-                <Body2 sx={{ color: '#808080' }} mr={1}>
-                  Or
-                </Body2>
-                <Box mb={2}>
-                  {group.name}
-                  <TrashSvg
-                    style={{ width: 14, height: 14 }}
-                    onClick={() => DeleteServiceOption(service.id)}
-                  />
-                </Box>
-              </Box>
-            );
-          })}
-        </>
-      );
-    } else if (service?.serviceGroups?.length === 1) {
-      return (
-        <Box mb={2}>
-          {service?.serviceGroups[0]?.name}
-          <TrashSvg
-            style={{ width: 14, height: 14 }}
-            onClick={() => DeleteServiceOption(service.id)}
-          />
-        </Box>
-      );
-    }
-  };
   const handleServiceClick = (id) => {
     setServices((prevState) => {
       return prevState.map((ser) => {
@@ -220,6 +171,50 @@ export const TablePackage = ({ menueservices, services, setServices }) => {
         }
       });
     });
+  };
+
+  const ShowServiceOption = (service: ServiceMember) => {
+    if (service?.serviceGroups?.length > 1) {
+      return (
+        <>
+          <Box sx={{ display: 'flex', flexDirection: 'row' }}>
+            <Box mb={2}>
+              {service?.serviceGroups[0]?.name}
+              <TrashSvg
+                style={{ width: 14, height: 14 }}
+                onClick={() => DeleteServiceOption(service.id)}
+              />
+            </Box>
+          </Box>
+          {service?.serviceGroups?.slice(1)?.map((group: IService) => {
+            return (
+              <Box ml={2} sx={{ display: 'flex', flexDirection: 'row' }}>
+                <Body2 sx={{ color: '#808080' }} mr={1}>
+                  Or
+                </Body2>
+                <Box mb={2}>
+                  {group.name}
+                  <TrashSvg
+                    style={{ width: 14, height: 14 }}
+                    onClick={() => DeleteServiceOption(service.id)}
+                  />
+                </Box>
+              </Box>
+            );
+          })}
+        </>
+      );
+    } else if (service?.serviceGroups?.length === 1) {
+      return (
+        <Box mb={2}>
+          {service?.serviceGroups[0]?.name}
+          <TrashSvg
+            style={{ width: 14, height: 14 }}
+            onClick={() => DeleteServiceOption(service.id)}
+          />
+        </Box>
+      );
+    }
   };
   return (
     <TableContainer component={Paper}>
@@ -339,7 +334,7 @@ export const TablePackage = ({ menueservices, services, setServices }) => {
                       )
                     }
                     sx={{ width: '50px' }}
-                    value={service.qty || 1}
+                    value={service.qty || 0}
                   />
                 </TableCell>
                 <TableCell>
@@ -364,51 +359,49 @@ export const TablePackage = ({ menueservices, services, setServices }) => {
               </TableRow>
             );
           })}
-          {!AddGroupActivated && (
-            <TableRow sx={{ cursor: 'pointer' }} key={'idmy2'}>
-              <TableCell scope='row'>
-                <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
-                  <AddSquare
-                    style={{ cursor: 'pointer' }}
-                    onClick={() =>
-                      setServices((prevState) => [
-                        ...prevState,
-                        { id: services.length + 1, addActivated: false },
-                      ])
-                    }
-                  />{' '}
-                  <Body2
-                    alignItems='center'
-                    justifyContent='center'
-                    display='flex'
-                    sx={{
-                      ml: 1,
-                      color: (theme: any) => theme.palette.primary.main,
-                      cursor: 'pointer',
-                    }}
-                    onClick={() =>
-                      setServices((prevState) => [
-                        ...prevState,
-                        {
-                          id: services.length + 1,
-                          addActivated: false,
-                          serviceGroups: [],
-                          qty: null,
-                          groupPrice: null,
-                        },
-                      ])
-                    }
-                  >
-                    Add Group
-                  </Body2>
-                </Box>
-              </TableCell>
-              <TableCell>&nbsp;</TableCell>
-              <TableCell>&nbsp;</TableCell>
-              <TableCell>&nbsp;</TableCell>
-              <TableCell>&nbsp;</TableCell>
-            </TableRow>
-          )}
+          <TableRow sx={{ cursor: 'pointer' }} key={'idmy2'}>
+            <TableCell scope='row'>
+              <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
+                <AddSquare
+                  style={{ cursor: 'pointer' }}
+                  onClick={() =>
+                    setServices((prevState) => [
+                      ...prevState,
+                      { id: services.length + 1, addActivated: false },
+                    ])
+                  }
+                />{' '}
+                <Body2
+                  alignItems='center'
+                  justifyContent='center'
+                  display='flex'
+                  sx={{
+                    ml: 1,
+                    color: (theme: any) => theme.palette.primary.main,
+                    cursor: 'pointer',
+                  }}
+                  onClick={() =>
+                    setServices((prevState) => [
+                      ...prevState,
+                      {
+                        id: services.length + 1,
+                        addActivated: false,
+                        serviceGroups: [],
+                        qty: 0,
+                        groupPrice: 0,
+                      },
+                    ])
+                  }
+                >
+                  Add Group
+                </Body2>
+              </Box>
+            </TableCell>
+            <TableCell>&nbsp;</TableCell>
+            <TableCell>&nbsp;</TableCell>
+            <TableCell>&nbsp;</TableCell>
+            <TableCell>&nbsp;</TableCell>
+          </TableRow>
         </TableBody>
       </Table>
     </TableContainer>

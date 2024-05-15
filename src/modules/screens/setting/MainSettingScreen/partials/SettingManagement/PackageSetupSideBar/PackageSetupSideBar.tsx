@@ -1,15 +1,17 @@
-import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { Grid } from '@flyksoft/design/components/importer';
 import { useNavigate } from 'react-router-dom';
-import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
-import { ROUTES } from '@flyksoft/routes/router';
-import { AddFolder } from '@flyksoft/icons/svg/common/AddFolder';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Box } from '@flyksoft/design/components/importer';
+import { useGetPackages } from 'apis/settings/PackageSetup/PackageSetup';
 
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { AddFolder } from '@flyksoft/icons/svg/common/AddFolder';
+import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
+import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
+import { ROUTES } from '@flyksoft/routes/router';
 export const PackageSetupSideBar = () => {
   const navigate = useNavigate();
+  const { data: packages, isLoading } = useGetPackages();
+  console.log('packages: ', packages);
   return (
     <SideBar>
       <Grid container p={2} direction='column'>
@@ -46,10 +48,24 @@ export const PackageSetupSideBar = () => {
         >
           Manual Package
         </Button>
-        <Box mt={1.5} sx={{display : 'flex' , flexDirection : 'row' , justifyContent: 'center'}}>
-          <AddFolder />
-          <Body2 fontWeight={600} ml={2}>Christmas Special</Body2>
-        </Box>
+        {!isLoading &&
+          packages?.results?.map((package) => {
+            return (
+              <Box
+                mt={1.5}
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'row',
+                  justifyContent: 'flex-left',
+                }}
+              >
+                <AddFolder />
+                <Body2 fontWeight={600} ml={2}>
+                  {package.name}
+                </Body2>
+              </Box>
+            );
+          })}
       </Grid>
     </SideBar>
   );
