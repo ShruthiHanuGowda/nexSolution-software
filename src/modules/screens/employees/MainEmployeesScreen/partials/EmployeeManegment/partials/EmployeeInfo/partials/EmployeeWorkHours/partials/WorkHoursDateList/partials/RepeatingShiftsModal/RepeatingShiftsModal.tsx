@@ -1,12 +1,19 @@
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
   useCreateWorkingHours,
   useGetWorkingHoursForDate,
 } from 'apis/Employee/EmployeeApis';
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
 
-import { Body1, Box, Button, ButtonBase, Subtitle1 } from '@flyksoft/design';
+import {
+  Body1,
+  Box,
+  Button,
+  ButtonBase,
+  Grid,
+  Subtitle1,
+} from '@flyksoft/design';
 import { FormControlLabel, Switch } from '@flyksoft/design/components';
 import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
 
@@ -120,7 +127,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          width: { lg: 700, xs: 300 },
+          width: { lg: 800, xs: 300 },
           backgroundColor: '#101010CC',
           bgcolor: 'background.paper',
           borderRadius: (theme) => theme.spacing(3.5),
@@ -134,7 +141,6 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             flexDirection: 'column',
             justifyContent: 'center',
             alignItems: 'center',
-            gap: { lg: 9, xs: 3 },
             px: { lg: 12, xs: 2 },
             pb: { lg: 8, xs: 2 },
           }}
@@ -143,21 +149,23 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             sx={{
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'center',
+              justifyContent: 'flex-end',
               alignItems: 'center',
+              width: '100%',
             }}
           >
             <Subtitle1
-              fontSize={{ lg: 20, xs: 12 }}
-              sx={{ pb: { lg: 4, xs: 2 } }}
+              fontSize={{ lg: 27, xs: 12 }}
+              sx={{ pb: { lg: 4, xs: 2 }, textAlign: 'center' }}
+              fontWeight={600}
             >
               {!props.thisDayOnly
                 ? 'Edit shifts for Fridays'
                 : 'Edit shift for Wednesday, Nov 22, 2023'}
             </Subtitle1>
             <Body1
-              sx={{ textAlign: matches ? 'center' : '' }}
-              fontSize={{ lg: 18, xs: 12 }}
+              sx={{ textAlign: matches ? 'center' : '', color: '#808080' }}
+              fontSize={{ lg: 16, xs: 12 }}
             >
               {!props.thisDayOnly
                 ? 'Changes apply to all Fridays starting on Nov 24, 2023. This will not affect days with manual schedule overrides.'
@@ -167,9 +175,14 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
 
           {props.thisDayOnly ? (
             <Box
-              mb={{ lg: -6, xs: 0 }}
-              mt={{ lg: -6, xs: 0 }}
-              sx={{ width: '100%' }}
+              my={{ lg: 6, xs: 1 }}
+              ml={{ lg: 8 }}
+              sx={{
+                width: '100%',
+                display: 'flex',
+                alignItems: 'flex-start',
+                justifyContent: 'flex-start',
+              }}
             >
               <FormControlLabel
                 sx={{
@@ -190,7 +203,12 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             </Box>
           ) : null}
 
-          <Box sx={{ width: '100%' }}>
+          <Grid
+            container
+            alignItems={'center'}
+            justifyContent={'center'}
+            sx={{ width: '100%' }}
+          >
             {isLoading ? (
               <div>loading</div>
             ) : (
@@ -247,6 +265,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
                   pt: 3,
                   justifyContent: 'center',
                   alignItems: 'center',
+                  width: '100%',
                 }}
               >
                 <OutlineWarningSvg
@@ -263,7 +282,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
                 </Body1>
               </Box>
             )}
-          </Box>
+          </Grid>
 
           <Box
             sx={{
@@ -271,6 +290,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               gap: 2,
               pt: 0,
             }}
+            mt={{ lg: 8 }}
           >
             <Button
               sx={{ px: 5 }}

@@ -3,8 +3,8 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 
 import { Body2 } from '@flyksoft/design';
 import {
-  Box,
   ButtonBase,
+  Grid,
   MenuItem,
 } from '@flyksoft/design/components/importer';
 import { Select } from '@flyksoft/design/components/inputs/Select/Select';
@@ -29,21 +29,25 @@ export const Shift: React.FC<ShiftProps> = ({
 }) => {
   const matches = useMediaQuery('(max-width:450px)');
   return (
-    <Box
+    <Grid
+      container
+      item
+      lg={12}
       sx={{
-        display: 'flex',
         alignItems: 'end',
         gap: { lg: 3, xs: 2 },
         pb: { lg: 4, xs: 1 },
       }}
+      direction={'row'}
+      alignItems={'center'}
+      justifyContent={'center'}
     >
-      <Box sx={{ flex: 1 }}>
-        <Body2 fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010' }}>
+      <Grid item lg={4}>
+        <Body2 mb={1} fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010' }}>
           Start Time
         </Body2>
         <Select
           sx={{
-            width: '100px',
             fontSize: { lg: 14, xs: 10 },
             '& .MuiBox-root': {
               fontSize: '10px',
@@ -53,17 +57,17 @@ export const Shift: React.FC<ShiftProps> = ({
           onChange={(value) => handleStartTimeChange(value)}
         >
           {[
-            { value: '8:00:00', lable: '8:00:00' },
-            { value: '9:00:00', lable: '9:00:00' },
-            { value: '10:00:00', lable: '10:00:00' },
-            { value: '11:00:00', lable: '11:00:00' },
-            { value: '12:00:00', lable: '12:00:00' },
-            { value: '13:00:00', lable: '13:00:00' },
-            { value: '14:00:00', lable: '14:00:00' },
-            { value: '15:00:00', lable: '15:00:00' },
-            { value: '16:00:00', lable: '16:00:00' },
-            { value: '17:00:00', lable: '17:00:00' },
-            { value: '18:00:00', lable: '18:00:00' },
+            { value: '8:00:00', lable: '8:00 AM' },
+            { value: '9:00:00', lable: '9:00 AM' },
+            { value: '10:00:00', lable: '10:00 AM' },
+            { value: '11:00:00', lable: '11:00 AM' },
+            { value: '12:00:00', lable: '12:00 AM' },
+            { value: '13:00:00', lable: '13:00 PM' },
+            { value: '14:00:00', lable: '14:00 PM' },
+            { value: '15:00:00', lable: '15:00 PM' },
+            { value: '16:00:00', lable: '16:00 PM' },
+            { value: '17:00:00', lable: '17:00 PM' },
+            { value: '18:00:00', lable: '18:00 PM' },
           ].map((i) => (
             <MenuItem
               sx={{ fontSize: matches ? '10px' : '16px' }}
@@ -73,14 +77,13 @@ export const Shift: React.FC<ShiftProps> = ({
             </MenuItem>
           ))}
         </Select>
-      </Box>
-      <Box sx={{ flex: 1 }}>
-        <Body2 fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010' }}>
+      </Grid>
+      <Grid item lg={4} sx={{ alignItems: 'center', justifyContent: 'center' }}>
+        <Body2 mb={1} fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010' }}>
           End Time
         </Body2>
         <Select
           sx={{
-            width: '100px',
             fontSize: { lg: 14, xs: 10 },
             '& .MuiBox-root': {
               fontSize: '10px',
@@ -90,16 +93,17 @@ export const Shift: React.FC<ShiftProps> = ({
           onChange={(value) => handleEndTimeChange(value)}
         >
           {[
-            { value: '8:00:00', lable: '8:00:00' },
-            { value: '9:00:00', lable: '9:00:00' },
-            { value: '10:00:00', lable: '10:00:00' },
-            { value: '11:00:00', lable: '11:00:00' },
-            { value: '12:00:00', lable: '12:00:00' },
-            { value: '13:00:00', lable: '13:00:00' },
-            { value: '14:00:00', lable: '14:00:00' },
-            { value: '15:00:00', lable: '15:00:00' },
-            { value: '16:00:00', lable: '16:00:00' },
-            { value: '17:00:00', lable: '17:00:00' },
+            { value: '8:00:00', lable: '8:00 AM' },
+            { value: '9:00:00', lable: '9:00 AM' },
+            { value: '10:00:00', lable: '10:00 AM' },
+            { value: '11:00:00', lable: '11:00 AM' },
+            { value: '12:00:00', lable: '12:00 AM' },
+            { value: '13:00:00', lable: '13:00 PM' },
+            { value: '14:00:00', lable: '14:00 PM' },
+            { value: '15:00:00', lable: '15:00 PM' },
+            { value: '16:00:00', lable: '16:00 PM' },
+            { value: '17:00:00', lable: '17:00 PM' },
+            { value: '18:00:00', lable: '18:00 PM' },
           ].map((i) => (
             <MenuItem
               sx={{ fontSize: matches ? '10px' : '16px' }}
@@ -109,15 +113,17 @@ export const Shift: React.FC<ShiftProps> = ({
             </MenuItem>
           ))}
         </Select>
-      </Box>
-      <ButtonBase onClick={() => handleDelete(id)} sx={{ mb: 1 }}>
-        <DeleteSvg
-          style={{
-            width: matches ? '15px' : 'auto',
-            height: matches ? '15px' : 'auto',
-          }}
-        />
-      </ButtonBase>
-    </Box>
+      </Grid>
+      <Grid item lg={1} sx={{ alignItems: 'center', justifyContent: 'center' }}>
+        <ButtonBase onClick={() => handleDelete(id)} sx={{ mb: 1 }}>
+          <DeleteSvg
+            style={{
+              width: matches ? '15px' : 'auto',
+              height: matches ? '15px' : 'auto',
+            }}
+          />
+        </ButtonBase>
+      </Grid>
+    </Grid>
   );
 };
