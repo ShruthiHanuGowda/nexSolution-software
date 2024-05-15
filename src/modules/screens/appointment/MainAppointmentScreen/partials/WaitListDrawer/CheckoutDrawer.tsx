@@ -70,7 +70,7 @@ export const CheckoutDrawer = () => {
             Subtotal
           </Typography>
           <Typography fontSize={14} fontWeight={600}>
-            AED 00.00
+            {invoiceDetails?.currencyType} {invoiceDetails?.subTotal}
           </Typography>
         </Box>
 

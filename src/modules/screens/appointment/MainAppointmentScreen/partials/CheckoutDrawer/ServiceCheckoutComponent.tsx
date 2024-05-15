@@ -90,7 +90,7 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
                 <TrashSvg fill='#808080' onClick={() => handleDelete()} />
               ) : (
                 <Typography fontSize={14} fontWeight={500} color='#101010'>
-                  AED {service.price}
+                  AED {service.discountedPrice}
                 </Typography>
               )}
             </Box>

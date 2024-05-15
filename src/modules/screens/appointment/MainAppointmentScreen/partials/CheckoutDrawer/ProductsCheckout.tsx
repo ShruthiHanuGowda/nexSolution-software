@@ -1,19 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Autocomplete, ListSubheader, Paper, Typography } from '@mui/material';
+import {
+  useAddInvoiceProduct,
+  useGetInvoiceDetail,
+} from 'apis/Invoice/invoiceApi';
 import { useGetProducts } from 'apis/Product/ProductApi';
-import { useAtom } from 'jotai';
+import { useAtom, useSetAtom } from 'jotai';
 
 import { Body2, Box, InputText } from '@flyksoft/design/components';
 import { AddSquare } from '@flyksoft/icons/svg';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import { appointmentEditCheckoutAtom } from '../WaitListDrawer/CheckoutDrawer';
 
 import ProductCheckoutComponent from './ProductCheckoutComponent';
 
-const ProductsCheckout = () => {
-  const [products, setProducts] = useState([]);
-  console.log('products', products);
+const ProductsCheckout = ({ invoiceId }) => {
   const [productQuery, setProductQuery] = useState('');
+  const setAlert = useSetAtom(alertAtom);
 
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const [appointmentEditCheckout, setAppointmentEditCheckout] = useAtom(
@@ -25,39 +29,40 @@ const ProductsCheckout = () => {
     'category',
     productQuery
   );
+  const { data: invoiceDetails } = useGetInvoiceDetail(invoiceId);
+
+  const addInvoiceProduct = useAddInvoiceProduct(invoiceId);
 
   const productList =
     searchProducts?.results?.map((item) => ({
       category: item.category,
       label: item.name,
-      service: item.id,
+      id: item.id,
       price: item.price,
       brand: item.brand,
     })) || [];
 
-  const addProduct = (product) => {
-    setProducts([...products, product]);
+  const handleAddProduct = (productId) => {
+    addInvoiceProduct.mutate(productId, {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Product successfully added!',
+          severity: 'success',
+        });
+        setShowAutocomplete(false);
+      },
+    });
   };
-
-  useEffect(() => {
-    if (products.length > 0) {
-      setAppointmentEditCheckout({
-        ...appointmentEditCheckout,
-        products: products,
-      });
-    }
-  }, [products]);
 
   return (
     <Box>
-      {products.map((product, index) => {
+      {invoiceDetails?.products.map((product, index) => {
         return (
           <ProductCheckoutComponent
             key={index}
             product={product}
-            index={index}
-            products={products}
-            setProducts={setProducts}
+            invoiceId={invoiceId}
           />
         );
       })}
@@ -139,10 +144,7 @@ const ProductsCheckout = () => {
             },
           }}
           onChange={(event, newValue) => {
-            if (newValue) {
-              setShowAutocomplete(false);
-              addProduct(newValue);
-            }
+            handleAddProduct(newValue?.id);
           }}
           renderInput={(params) => (
             <InputText

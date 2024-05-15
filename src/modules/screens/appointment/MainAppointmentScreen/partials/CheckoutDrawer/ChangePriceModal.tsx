@@ -179,7 +179,7 @@ export const ChangePriceModal = ({
                 Final price
               </Typography>
               <Typography sx={{ fontSize: '16px', fontWeight: 600, mr: 1 }}>
-                AED {price - price * (discount / 100)}
+                AED {service?.discountedPrice}
               </Typography>
             </Box>
             <Grid
