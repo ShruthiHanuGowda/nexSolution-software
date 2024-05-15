@@ -259,3 +259,56 @@ export const useAddInvoiceProduct = (invoiceId: string) => {
     }
   );
 };
+
+const updateInvoiceProductPriceItem = async (
+  invoiceId: string,
+  type: string,
+  itemID: string,
+  price: any,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/invoice/${invoiceId}/${type}/${itemID}/changeQuantity`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(price),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useUpdateInvoiceProductPriceItem = (
+  invoiceId: string,
+  type: string,
+  itemID: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (price: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateInvoiceProductPriceItem(
+        invoiceId,
+        type,
+        itemID,
+        price,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+      },
+    }
+  );
+};
