@@ -4,12 +4,14 @@ import { Box, Menu, MenuItem, Typography } from '@mui/material';
 import { AddSquare } from '@flyksoft/icons/svg';
 
 import AddGiftCard from './AddGiftCard';
+import AddMemberships from './AddMemberships';
 import AddPackage from './AddPackage';
 
-const MoreCheckout = () => {
+const MoreCheckout = ({ invoiceId }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [showAddGift, setShowAddGift] = useState(false);
   const [showAddPackage, setShowAddPackage] = useState(false);
+  const [showAddMemberships, setShowAddMemberships] = useState(false);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -34,6 +36,14 @@ const MoreCheckout = () => {
             setAnchorEl(null);
             setShowAddPackage(false);
           }}
+        />
+      ) : showAddMemberships ? (
+        <AddMemberships
+          onClose={() => {
+            setAnchorEl(null);
+            setShowAddMemberships(false);
+          }}
+          invoiceId={invoiceId}
         />
       ) : (
         <Box
@@ -105,6 +115,29 @@ const MoreCheckout = () => {
                   }}
                 >
                   Add package
+                </Typography>
+              </Box>
+            </MenuItem>
+            <MenuItem onClick={() => {}}>
+              <Box
+                display='flex'
+                flexDirection='row'
+                onClick={() => setShowAddMemberships(true)}
+              >
+                <AddSquare style={{ cursor: 'pointer', width: '14px' }} />
+                <Typography
+                  alignItems='center'
+                  justifyContent='center'
+                  display='flex'
+                  sx={{
+                    ml: 1,
+                    fontSize: '14px',
+                    fontWeight: 500,
+                    color: (theme: any) => theme.palette.primary.main,
+                    cursor: 'pointer',
+                  }}
+                >
+                  Add memberships
                 </Typography>
               </Box>
             </MenuItem>

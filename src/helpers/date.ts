@@ -1,3 +1,5 @@
+import dayjs from 'dayjs';
+
 export function formatDate(dateString: string) {
   const date = new Date(dateString);
   const year = date.getFullYear();
@@ -6,7 +8,15 @@ export function formatDate(dateString: string) {
 
   return `${year}-${month}-${day}`;
 }
-
+export function formatDateToMonth(dateString: string) {
+  const date = new Date(dateString);
+  const options = { year: 'numeric', month: 'long' };
+  return new Intl.DateTimeFormat('en-US', options).format(date);
+}
+export function convertTimeToTimePicker(timeString: string) {
+  const [hours, minutes] = timeString.split(':');
+  return dayjs().hour(Number(hours)).minute(Number(minutes));
+}
 export function getCurrentDate() {
   const date = new Date();
   return date.toISOString();

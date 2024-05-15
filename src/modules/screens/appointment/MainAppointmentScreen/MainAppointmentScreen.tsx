@@ -20,6 +20,10 @@ import {
   appointmentInfoDrawerAtom,
 } from './partials/AppointmentInfoDrawer';
 import {
+  CheckoutPreviewDrawer,
+  checkoutPreviewDrawerAtom,
+} from './partials/CheckoutPreviewDrawer';
+import {
   agendaFilterAtom,
   appointmentsFilter,
   FilterDrawer,
@@ -66,7 +70,7 @@ export const newAppintmentTimeAtom = atom(false);
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
   const checkoutDrawer = useAtomValue(checkoutDrawerAtom);
-
+  const checkoutPreviewDrawer = useAtomValue(checkoutPreviewDrawerAtom);
   const [calendarRefs, setCalendarRefs] = useState([]);
 
   const [timeBlockBox, setTimeBlockBox] = useState<boolean>(false);
@@ -459,6 +463,7 @@ const MainAppointmentScreen = () => {
       {filterModal && <FilterDrawer onClose={() => setFilterModal(false)} />}
       {showEntry && <NewWaitListEntryDrawer />}
       {checkoutDrawer && <CheckoutDrawer />}
+      {checkoutPreviewDrawer && <CheckoutPreviewDrawer />}
       {appointmentInfoDrawer && <AppointmentInfoDrawer />}
       {appointmentEditDrawer && <AppointmentEditDrawer />}
     </>

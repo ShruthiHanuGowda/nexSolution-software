@@ -312,3 +312,50 @@ export const useUpdateInvoiceProductPriceItem = (
     }
   );
 };
+
+const addInvoiceMembership = async (
+  invoiceId: string,
+  membershipId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/invoice/${invoiceId}/addMembership`,
+    {
+      method: 'POST',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        membership: membershipId,
+      }),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useAddInvoiceMembership = (invoiceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (membershipId: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return addInvoiceMembership(
+        invoiceId,
+        membershipId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+      },
+    }
+  );
+};
