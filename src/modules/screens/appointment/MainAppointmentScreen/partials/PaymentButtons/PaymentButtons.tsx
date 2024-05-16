@@ -3,7 +3,13 @@ import { Box, Button, Typography } from '@mui/material';
 
 import { InputText } from '@flyksoft/design/components';
 
-const PaymentButtons = ({ onUserPointClick }) => {
+const PaymentButtons = ({
+  onUserPointClick,
+  onCreditClick,
+  onCashClick,
+  onGiftClick,
+  onSelfClick,
+}) => {
   const [amountCharge, setAmountCharge] = useState();
 
   return (
@@ -55,20 +61,36 @@ const PaymentButtons = ({ onUserPointClick }) => {
           >
             Use Point
           </Button>
-          <Button sx={{ width: '160px' }} variant='contained'>
+          <Button
+            sx={{ width: '160px' }}
+            variant='contained'
+            onClick={() => onSelfClick()}
+          >
             Self Checkout
           </Button>
         </Box>
         <Box sx={{ display: 'flex', gap: 2 }}>
-          <Button sx={{ width: '160px' }} variant='contained'>
+          <Button
+            sx={{ width: '160px' }}
+            variant='contained'
+            onClick={() => onCreditClick()}
+          >
             Credit Card
           </Button>
-          <Button sx={{ width: '160px' }} variant='contained'>
+          <Button
+            sx={{ width: '160px' }}
+            variant='contained'
+            onClick={() => onCashClick()}
+          >
             Cash
           </Button>
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-          <Button sx={{ width: '160px' }} variant='contained'>
+          <Button
+            sx={{ width: '160px' }}
+            variant='contained'
+            onClick={() => onGiftClick()}
+          >
             Gift Card
           </Button>
         </Box>

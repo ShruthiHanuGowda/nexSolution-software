@@ -1,17 +1,26 @@
 import { useState } from 'react';
-import { Button, Grid, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom } from 'jotai';
 
-import { Box, Divider, H5, InputText } from '@flyksoft/design/components';
+import { Box, Divider, H5 } from '@flyksoft/design/components';
 import { ArrowLeft } from '@flyksoft/icons/svg';
 
+import CashDetail from './PaymentButtons/CashDetail';
+import CreditCartDetail from './PaymentButtons/CreditCartDetail';
+import GiftCardDetail from './PaymentButtons/GiftCardDetail';
 import PaymentButtons from './PaymentButtons/PaymentButtons';
+import SelfDetail from './PaymentButtons/SelfDetail';
+import UserPointDetail from './PaymentButtons/UserPointDetail';
 
 export const paymentDrawerAtom = atom('');
 export const PaymentDrawer = () => {
   const [paymentDrawer, setPaymentDrawer] = useAtom(paymentDrawerAtom);
   const [userPoint, setUserPoint] = useState(false);
+  const [creditCard, setCreditCard] = useState(false);
+  const [giftCard, setGiftCard] = useState(false);
+  const [cash, setCash] = useState(false);
+  const [self, setSelf] = useState(false);
 
   const { data: invoiceDetails } = useGetInvoiceDetail(paymentDrawer);
 
@@ -103,79 +112,23 @@ export const PaymentDrawer = () => {
           </Box>
           <Divider />
           {userPoint ? (
-            <Box
-              sx={{ display: 'flex', flexDirection: 'column', gap: 2, p: 3 }}
-            >
-              <Box
-                sx={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                }}
-              >
-                <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  Your points
-                </Typography>
-                <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  --
-                </Typography>
-              </Box>
-              <Typography
-                sx={{ fontSize: '14px', fontWeight: '500', color: '#808080' }}
-              >
-                You can get 5% discount for every 100 points.
-              </Typography>
-              <Box
-                sx={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                }}
-              >
-                <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  Use point
-                </Typography>
-                <InputText
-                  //   value={amountCharge}
-                  //   onChange={(e) => setAmountCharge(e.target.value)}
-                  sx={{
-                    width: '108px',
-                    '& .MuiInputBase-root': {
-                      width: '108px',
-                      height: '30px',
-                    },
-                    fontSize: '16px',
-                    fontWeight: '500',
-                  }}
-                >
-                  --
-                </InputText>
-              </Box>
-              <Box
-                sx={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                }}
-              >
-                <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  Discount
-                </Typography>
-                <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  --
-                </Typography>
-              </Box>
-              <Grid marginTop={2} container justifyContent='end' gap={2}>
-                <Button mr={1} sx={{ width: 126 }} variant='outlined'>
-                  Cancel
-                </Button>
-                <Button sx={{ width: 126 }} variant='contained' disabled={true}>
-                  Pay
-                </Button>
-              </Grid>
-            </Box>
+            <UserPointDetail onCancel={() => setUserPoint(false)} />
+          ) : creditCard ? (
+            <CreditCartDetail onCancel={() => setCreditCard(false)} />
+          ) : cash ? (
+            <CashDetail onCancel={() => setCash(false)} />
+          ) : giftCard ? (
+            <GiftCardDetail onCancel={() => setGiftCard(false)} />
+          ) : self ? (
+            <SelfDetail onCancel={() => setSelf(false)} />
           ) : (
-            <PaymentButtons onUserPointClick={setUserPoint(true)} />
+            <PaymentButtons
+              onUserPointClick={() => setUserPoint(true)}
+              onCreditClick={() => setCreditCard(true)}
+              onCashClick={() => setCash(true)}
+              onGiftClick={() => setGiftCard(true)}
+              onSelfClick={() => setSelf(true)}
+            />
           )}
         </Box>
       </Box>
