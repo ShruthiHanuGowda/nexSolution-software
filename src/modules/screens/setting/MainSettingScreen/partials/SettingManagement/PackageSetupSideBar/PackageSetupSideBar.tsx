@@ -57,7 +57,13 @@ export const PackageSetupSideBar = () => {
                   display: 'flex',
                   flexDirection: 'row',
                   justifyContent: 'flex-left',
+                  cursor: 'pointer',
                 }}
+                onClick={() =>
+                  navigate(
+                    `/${ROUTES.SETTING_PACKAGE_DETAIL_HELPER_ROUTE.main.href}/${pckg.id}/detail`
+                  )
+                }
               >
                 <AddFolder />
                 <Body2 fontWeight={600} ml={2}>

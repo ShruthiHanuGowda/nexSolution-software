@@ -44,3 +44,14 @@ export const useGetPackages = () => {
 
   return { data, isLoading };
 };
+
+export const useGetPackageSettingsDetails = (id?: string) => {
+  const { data: packageDetail, isLoading } = useQuery({
+    queryKey: ['package', id],
+    queryFn: () =>
+      axios.get(`${BASE_URL}/package/${id}/details`).then((x) => x.data),
+    enabled: !!id,
+  });
+
+  return { packageDetail, isLoading };
+};

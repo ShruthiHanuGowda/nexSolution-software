@@ -105,6 +105,7 @@ import { AddNewDiscountTablePage } from '@flyksoft/modules/screens/setting/MainS
 import { DailyDealsTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DailyDealsTablePage/DailyDealsTablePage';
 import { DiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DiscountTablePage/DiscountTablePage';
 import { PointSettingPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/PointSettingPage/PointSettingPage';
+import { EachPackageDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/EachPackageDetails/EachPackageDetails';
 import { Expenses } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/Expenses';
 import { AddExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/AddExpense/AddExpense';
 import { EditExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/EditExpense/EditExpense';
@@ -659,6 +660,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_PACKAGE_DETAIL_HELPER_ROUTE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/package/',
+      href: accessRoutes('/setting/package/'),
+      title: 'Settings',
+    },
+  },
+
   SETTING_PACKAGE_SETUP: {
     main: {
       icon: <SettingHomeSvg />,
@@ -673,6 +683,15 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/add_package_setup',
       href: accessRoutes('/setting/add_package_setup'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_PACKAGE_DETAIL: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/package/:id/detail',
+      href: accessRoutes('/setting/package/:id/detail'),
       title: 'Settings',
     },
   },
@@ -2185,6 +2204,11 @@ export const router = createBrowserRouter(
                     defineRoutes(ROUTES.SETTING_ADD_PACKAGE_SETUP.main.path) +
                     '/',
                   element: <AddPackageSetup />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_PACKAGE_DETAIL.main.path) + '/',
+                  element: <EachPackageDetails />,
                 },
                 {
                   path:
