@@ -1,6 +1,8 @@
 import { Dispatch, SetStateAction, useRef, useState } from 'react';
+import { TPaginatedAPIResult } from 'types/common';
 import { IOption, IService } from 'types/menuGroupTypes';
 import { GroupMember } from 'types/PackageSetup/GroupMember';
+import { ProductMember } from 'types/PackageSetup/ProductMember';
 
 import {
   Body2,
@@ -20,9 +22,10 @@ import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 import { MenuMultipleChoiceGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceGrouped/MenuMultipleChoiceGrouped';
 import { MenuMultipleChoiceUnGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceUnGrouped/MenuMultipleChoiceUnGrouped';
+
 interface ITablePackage {
-  menueservices: any;
-  menueproducts: any;
+  menueservices: TPaginatedAPIResult<IOption>;
+  menueproducts: TPaginatedAPIResult<ProductMember>;
   groupMembers: GroupMember[];
   setGroupMembers: Dispatch<SetStateAction<GroupMember[]>>;
 }
@@ -35,7 +38,9 @@ export const TablePackage: React.FC<ITablePackage> = ({
 }) => {
   const boxRef = useRef(null);
   const [withServiceSelected, setWithServiceSelected] = useState<IOption[]>([]);
-  const [withProductSelected, setWithProductSelected] = useState([]);
+  const [withProductSelected, setWithProductSelected] = useState<
+    ProductMember[]
+  >([]);
 
   console.log('menuservices: ', menueservices);
   console.log('menueproducts: ', menueproducts);
@@ -68,7 +73,10 @@ export const TablePackage: React.FC<ITablePackage> = ({
     });
   };
 
-  const handleProductChange = (value: IOption, serviceMemberId: string) => {
+  const handleProductChange = (
+    value: ProductMember,
+    serviceMemberId: string
+  ) => {
     setWithProductSelected((prevState) => {
       if (prevState.some((serv) => serv.id === value.id)) {
         return prevState.filter((item) => item.id !== value.id);
@@ -80,12 +88,12 @@ export const TablePackage: React.FC<ITablePackage> = ({
       return prevState?.map((servMem) => {
         if (servMem.id === serviceMemberId) {
           let toBeSettedOption = [];
-          if (servMem.serviceGroups.some((serv) => serv.id === value.id)) {
-            toBeSettedOption = servMem.serviceGroups.filter(
+          if (servMem.productGroups.some((serv) => serv.id === value.id)) {
+            toBeSettedOption = servMem.productGroups.filter(
               (item) => item.id !== value.id
             );
           } else {
-            toBeSettedOption = [...servMem.serviceGroups, value];
+            toBeSettedOption = [...servMem.productGroups, value];
           }
           return { ...servMem, productGroups: toBeSettedOption };
         } else {
@@ -248,6 +256,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
       );
     }
   };
+
   const ShowProductOption = (service: GroupMember) => {
     if (service?.productGroups?.length > 1) {
       return (
@@ -281,14 +290,14 @@ export const TablePackage: React.FC<ITablePackage> = ({
           })}
         </>
       );
-    } else if (service?.serviceGroups?.length === 1) {
+    } else if (service?.productGroups?.length === 1) {
       return (
         <Box mb={2}>
-          {service?.serviceGroups[0]?.name}
+          {service?.productGroups[0]?.name}
           <TrashSvg
             style={{ width: 14, height: 14 }}
             onClick={() =>
-              DeleteServiceOption(service.id, service?.serviceGroups[0].id)
+              DeleteServiceOption(service.id, service?.productGroups[0].id)
             }
           />
         </Box>
@@ -335,13 +344,13 @@ export const TablePackage: React.FC<ITablePackage> = ({
             },
           }}
         >
-          {groupMembers?.map((service) => {
+          {groupMembers?.map((group) => {
             return (
               <TableRow ref={boxRef} sx={{ cursor: 'pointer' }} key={'idmy2'}>
                 <TableCell scope='row'>
-                  {ShowServiceOption(service)}
-                  {ShowProductOption(service)}
-                  {!service?.addServiceActivated ? (
+                  {ShowServiceOption(group)}
+                  {ShowProductOption(group)}
+                  {!group?.addServiceActivated ? (
                     <Box
                       display='flex'
                       sx={{ mt: 1, width: '300px' }}
@@ -358,7 +367,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
                         Add
                         <Button
                           sx={{ px: 0.5, m: 0 }}
-                          onClick={() => handleServiceClick(service.id)}
+                          onClick={() => handleServiceClick(group.id)}
                           color='primary'
                         >
                           service
@@ -366,7 +375,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
                         or
                         <Button
                           sx={{ px: 0.5, m: 0 }}
-                          onClick={() => handleProductClick(service.id)}
+                          onClick={() => handleProductClick(group.id)}
                           color='primary'
                         >
                           product
@@ -377,28 +386,24 @@ export const TablePackage: React.FC<ITablePackage> = ({
                   ) : (
                     <MenuMultipleChoiceGrouped
                       id='menu multipel addpackage section'
-                      handleClose={() =>
-                        handleServiceAddDeActivated(service.id)
-                      }
+                      handleClose={() => handleServiceAddDeActivated(group.id)}
                       boxRef={boxRef}
                       handleChange={(val: IOption) =>
-                        handleServiceChange(val, service.id)
+                        handleServiceChange(val, group.id)
                       }
                       selected={withServiceSelected}
                       options={menueservices?.results}
                     />
                   )}
-                  {!service?.addProductActivated ? (
+                  {!group?.addProductActivated ? (
                     <></>
                   ) : (
                     <MenuMultipleChoiceUnGrouped
                       id='menu multiple ungrouped add package section'
-                      handleClose={() =>
-                        handleProductAddDeActivated(service.id)
-                      }
+                      handleClose={() => handleProductAddDeActivated(group.id)}
                       boxRef={boxRef}
-                      handleChange={(val: any) =>
-                        handleProductChange(val, service.id)
+                      handleChange={(val: ProductMember) =>
+                        handleProductChange(val, group.id)
                       }
                       selected={withProductSelected}
                       options={menueproducts?.results}
@@ -424,13 +429,10 @@ export const TablePackage: React.FC<ITablePackage> = ({
                     }}
                     type='number'
                     onChange={(e) =>
-                      handleServiceQtyChange(
-                        parseInt(e.target.value),
-                        service.id
-                      )
+                      handleServiceQtyChange(parseInt(e.target.value), group.id)
                     }
                     sx={{ width: '50px' }}
-                    value={service.qty || 0}
+                    value={group.qty || 0}
                   />
                 </TableCell>
                 <TableCell>
@@ -443,11 +445,11 @@ export const TablePackage: React.FC<ITablePackage> = ({
                     }}
                     sx={{ width: '100px' }}
                     type='number'
-                    value={service.groupPrice || 0}
+                    value={group.groupPrice || 0}
                     onChange={(e) =>
                       handleServiceGroupPriceChange(
                         parseInt(e.target.value),
-                        service.id
+                        group.id
                       )
                     }
                   />
@@ -455,7 +457,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
               </TableRow>
             );
           })}
-          <TableRow sx={{ cursor: 'pointer' }} key={'idmy2'}>
+          <TableRow sx={{ cursor: 'pointer' }} key={'table row package row'}>
             <TableCell scope='row'>
               <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
                 <AddSquare
@@ -484,6 +486,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
                         addServiceActivated: false,
                         addProductActivated: false,
                         serviceGroups: [],
+                        productGroups: [],
                         qty: 0,
                         groupPrice: 0,
                       },

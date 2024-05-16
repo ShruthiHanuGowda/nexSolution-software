@@ -4,19 +4,19 @@ import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import { ProductMember } from 'types/PackageSetup/ProductMember';
 
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { SearchSvg } from '@flyksoft/icons/svg';
-
 const ITEM_HEIGHT = 48;
 
 interface IMenuMultipleChoiceUnGroupedProps {
   id: string;
   handleClose: () => void;
-  handleChange: () => void;
+  handleChange: (value: ProductMember) => void;
   boxRef: any;
-  options: any;
-  selected: any;
+  options: ProductMember[];
+  selected: ProductMember[];
 }
 
 export const MenuMultipleChoiceUnGrouped: React.FC<

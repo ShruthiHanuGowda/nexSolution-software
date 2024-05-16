@@ -23,12 +23,6 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 
 import { TablePackage } from './partials/TablePackage/TablePackage';
-interface IItem {
-  quantity: number;
-  services: string[];
-  products: string[];
-  price: number;
-}
 
 export const AddPackageSetup = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -50,11 +44,12 @@ export const AddPackageSetup = () => {
   );
   const [groupMembers, setGroupMembers] = useState<GroupMember[]>([]);
   const onSubmit = async (values, actions) => {
-    const serviceItem = services.map((service) => {
+    const serviceItem = groupMembers.map((service) => {
       return {
         quantity: service.qty,
         price: service.groupPrice,
         services: service.serviceGroups.map((srvGroup) => srvGroup.id),
+        products: service.productGroups.map((prdGroup) => prdGroup.id),
       };
     });
     await handleCreatePackageSetup({ ...values, items: serviceItem });
@@ -94,7 +89,6 @@ export const AddPackageSetup = () => {
     validationSchema: packageSchema,
     onSubmit,
   });
-  console.log('errors: ', errors);
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Grid
