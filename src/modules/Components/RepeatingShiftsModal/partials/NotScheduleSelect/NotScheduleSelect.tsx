@@ -5,7 +5,7 @@ import { Body2, Grid, Select } from '@flyksoft/design/components';
 
 interface INotScheduleSelect {
   reason: string;
-  handleSetRease: () => void;
+  handleSetReason: (value: string) => void;
 }
 
 export const NotScheduleSelect: React.FC<INotScheduleSelect> = (props) => {
@@ -23,7 +23,7 @@ export const NotScheduleSelect: React.FC<INotScheduleSelect> = (props) => {
       </Body2>
       <Select
         onChange={(value) => {
-          props.handleSetRease(value);
+          props.handleSetReason(value);
         }}
         value={props.reason}
         defaultValue='Other'

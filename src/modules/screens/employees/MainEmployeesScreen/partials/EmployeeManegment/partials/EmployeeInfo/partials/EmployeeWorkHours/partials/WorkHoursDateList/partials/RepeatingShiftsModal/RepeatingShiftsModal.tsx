@@ -208,10 +208,18 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
           ) : null}
 
           {notWorking ? (
-            <NotScheduleSelect
-              reason={reason}
-              handleSetRease={(value : string) => setReason(value)}
-            />
+            <Grid
+              container
+              alignItems={'center'}
+              justifyContent={'flex-start'}
+              sx={{ width: '100%' }}
+              ml={{ lg: 10, xs: 0 }}
+            >
+              <NotScheduleSelect
+                reason={reason}
+                handleSetReason={(value: string) => setReason(value)}
+              />
+            </Grid>
           ) : (
             <Grid
               container
