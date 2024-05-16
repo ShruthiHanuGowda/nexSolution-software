@@ -5,6 +5,7 @@ import {
   useCreateWorkingHours,
   useGetWorkingHoursForDate,
 } from 'apis/Employee/EmployeeApis';
+import moment from 'moment';
 
 import {
   Body1,
@@ -39,7 +40,7 @@ type CreateWorkingHour = {
   isNotWorking?: boolean;
 };
 export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
-  props: any
+  props
 ) => {
   const matches = useMediaQuery('(max-width:450px)');
   const {
@@ -165,7 +166,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             >
               {!props.thisDayOnly
                 ? 'Edit shifts for Fridays'
-                : 'Edit shift for Wednesday, Nov 22, 2023'}
+                : `Edit shift for ${moment(props.date).format('MMMM DD YYYY')}`}
             </Subtitle1>
             <Body1
               sx={{ textAlign: matches ? 'center' : '', color: '#808080' }}
