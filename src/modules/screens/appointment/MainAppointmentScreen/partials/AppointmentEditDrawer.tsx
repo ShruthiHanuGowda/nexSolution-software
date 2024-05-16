@@ -4,6 +4,7 @@ import {
   Avatar,
   Button,
   IconButton,
+  ListSubheader,
   Menu,
   MenuItem,
   Paper,
@@ -17,7 +18,11 @@ import {
 } from 'apis/Appointment/AppointmentApi';
 import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
 import { useGetEmployeesServiceSearch } from 'apis/Employee/EmployeeApis';
-import { formatDate } from 'helpers/date';
+import {
+  addMinutes,
+  formatDate,
+  get24HourTimeFromISOString,
+} from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import {
@@ -86,11 +91,23 @@ export const AppointmentEditDrawer = () => {
         label: service.name,
         service: service.id,
         price: service.price,
+        duration: service?.duration,
+        employee: timeInfo?.employee,
+        startAt: get24HourTimeFromISOString(timeInfo?.time?.startStr),
       }))
     ) || [];
 
   const addService = (service) => {
-    setServices([...services, service]);
+    // Calculate the startAt for the new service
+    const lastService = services[services.length - 1];
+    const startAt = lastService
+      ? addMinutes(lastService.startAt, lastService.duration)
+      : get24HourTimeFromISOString(timeInfo?.time?.startStr);
+    // Add the new service with the calculated startAt
+    const newService = { ...service, startAt };
+    setServices([...services, newService]);
+
+    // setServices([...services, service]);
   };
 
   const customersList =
@@ -495,6 +512,31 @@ export const AppointmentEditDrawer = () => {
                         AED {option.price}
                       </Typography>
                     </Box>
+                  </li>
+                )}
+                renderGroup={(params) => (
+                  <li
+                    key={params.key}
+                    style={{
+                      backgroundColor: '#F7F7F9',
+                    }}
+                  >
+                    <ul
+                      style={{
+                        padding: 0,
+                        paddingLeft: '16px',
+                        backgroundColor: '#F7F7F9',
+                      }}
+                    >
+                      <Box>
+                        <ListSubheader
+                          sx={{ padding: 0, backgroundColor: '#F7F7F9' }}
+                        >
+                          {params.group}
+                        </ListSubheader>
+                      </Box>
+                      {params.children}
+                    </ul>
                   </li>
                 )}
                 sx={{

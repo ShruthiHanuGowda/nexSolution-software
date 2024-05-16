@@ -7,7 +7,10 @@ import {
 } from '@mui/material';
 import { TimePicker } from '@mui/x-date-pickers';
 import { useGetServicesEmployeeQuery } from 'apis/Service/serviceApis';
-import { convertTimeToTimePicker } from 'helpers/date';
+import {
+  convertTimeToTimePicker,
+  get24HourTimeFromISOString,
+} from 'helpers/date';
 import { useAtomValue } from 'jotai';
 
 import { Body2, Box, Divider, FormControl } from '@flyksoft/design/components';
@@ -17,13 +20,12 @@ import { appintmentTimeAtom } from '../../MainAppointmentScreen';
 
 const ServiceEditComponent = ({ service, index, services, setServices }) => {
   const timeInfo = useAtomValue(appintmentTimeAtom);
-
+  console.log('servicewwwwwwwwww', service);
   const [selectedEmployee, setSelectedEmployee] = useState(timeInfo?.employee);
 
   const initialTime = convertTimeToTimePicker(service?.startAt);
   const [startTime, setStartTime] = useState(initialTime);
 
-  console.log('startAt', convertTimeToTimePicker(service?.startAt));
   const { data: servicesEmployee, isLoading } = useGetServicesEmployeeQuery(
     service.service,
     ''
@@ -104,13 +106,21 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
                 },
                 '& .MuiButtonBase-root': {
                   border: 'none !important',
+                  boxShadow: 'unset',
                 },
                 '& .MuiInputBase-root': {
                   border: 'none !important',
                 },
               }}
               value={startTime}
-              onChange={(newValue) => setStartTime(newValue)}
+              onChange={(newValue) => {
+                setStartTime(newValue);
+                const selectedService = services.find(
+                  (item) => item.service === service.service
+                );
+
+                selectedService.startAt = get24HourTimeFromISOString(newValue);
+              }}
             />
             {/* <StyledFormControl variant='standard'>
               <Select

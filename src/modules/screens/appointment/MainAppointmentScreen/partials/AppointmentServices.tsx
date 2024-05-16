@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ListSubheader, Typography } from '@mui/material';
 import { useGetEmployeesServiceSearch } from 'apis/Employee/EmployeeApis';
-import { get24HourTimeFromISOString } from 'helpers/date';
+import { addMinutes, get24HourTimeFromISOString } from 'helpers/date';
 import { useAtom, useAtomValue } from 'jotai';
 
 import {
@@ -43,13 +43,22 @@ const AppointmentServices = () => {
         ),
       }))
     ) || [];
-
   const addService = (service) => {
-    setServices([...services, service]);
-    setAppointmentInfo({
-      ...appointmentInfo,
-      services: services,
-    });
+    // Calculate the startAt for the new service
+    const lastService = services[services.length - 1];
+    const startAt = lastService
+      ? addMinutes(lastService.startAt, lastService.duration)
+      : get24HourTimeFromISOString(selectedAppintmentTime?.time?.startStr);
+    // Add the new service with the calculated startAt
+    const newService = { ...service, startAt };
+    setServices([...services, newService]);
+
+    // Update the appointment info
+    setAppointmentInfo((prev) => ({
+      ...prev,
+      services: [...prev.services, newService],
+    }));
+
     setServiceQuery(' ');
     setShowAutocomplete(false);
   };

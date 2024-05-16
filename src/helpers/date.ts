@@ -17,6 +17,7 @@ export function convertTimeToTimePicker(timeString: string) {
   const [hours, minutes] = timeString.split(':');
   return dayjs().hour(Number(hours)).minute(Number(minutes));
 }
+
 export function getCurrentDate() {
   const date = new Date();
   return date.toISOString();
@@ -63,4 +64,18 @@ export function calculateDuration(startAt, endAt) {
   }
 
   return duration;
+}
+
+export function addMinutes(time, minutes) {
+  const [hours, mins] = time.split(':').map(Number);
+
+  const date = new Date();
+  date.setHours(hours, mins);
+  date.setMinutes(date.getMinutes() + minutes);
+
+  return date.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
 }
