@@ -223,14 +223,6 @@ export const AppointmentInfoDrawer = () => {
                 >
                   <MenuItem
                     onClick={() => {
-                      handleStatus('waiting');
-                      handleCheckInClose();
-                    }}
-                  >
-                    Waiting Room
-                  </MenuItem>
-                  <MenuItem
-                    onClick={() => {
                       handleStatus('inService');
                       handleCheckInClose();
                     }}
