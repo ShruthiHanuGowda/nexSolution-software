@@ -9,7 +9,7 @@ import { useCreatePackageSetup } from 'apis/settings/PackageSetup/PackageSetup';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useFormik } from 'formik';
 import { packageSchema } from 'schemas';
-import { ServiceMember } from 'types/PackageSetup/ServiceMember';
+import { GroupMember } from 'types/PackageSetup/GroupMember';
 
 import { Box, MenuItem } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -32,7 +32,6 @@ interface IItem {
 
 export const AddPackageSetup = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const [discountPayment, setDiscountPayment] = useState(false);
   const navigate = useNavigate();
   const {
     handleCreatePackageSetup,
@@ -43,13 +42,13 @@ export const AddPackageSetup = () => {
   const { data: vats } = useGetVatsQuery();
   const { data: menueServices, isLoading: getServicesLoading } =
     useGetServicesQuery();
-  const { data: searchProducts, isLoading: loadingProduct } = useGetProducts(
+  const { data: menueProducts, isLoading: loadingProduct } = useGetProducts(
     '',
     '',
     'category',
     ''
   );
-  const [services, setServices] = useState<ServiceMember[]>([]);
+  const [groupMembers, setGroupMembers] = useState<GroupMember[]>([]);
   const onSubmit = async (values, actions) => {
     const serviceItem = services.map((service) => {
       return {
@@ -265,8 +264,9 @@ export const AddPackageSetup = () => {
             <Grid item mb={2}>
               <TablePackage
                 menueservices={menueServices}
-                services={services}
-                setServices={setServices}
+                menueproducts={menueProducts}
+                groupMembers={groupMembers}
+                setGroupMembers={setGroupMembers}
               />
               {errors.items && touched.items && (
                 <ErrorTitle>{errors.items}</ErrorTitle>

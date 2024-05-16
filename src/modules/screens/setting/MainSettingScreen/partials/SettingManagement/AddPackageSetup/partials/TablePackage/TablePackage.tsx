@@ -1,6 +1,6 @@
 import { Dispatch, SetStateAction, useRef, useState } from 'react';
 import { IOption, IService } from 'types/menuGroupTypes';
-import { ServiceMember } from 'types/PackageSetup/ServiceMember';
+import { GroupMember } from 'types/PackageSetup/GroupMember';
 
 import {
   Body2,
@@ -19,20 +19,27 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 import { MenuMultipleChoiceGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceGrouped/MenuMultipleChoiceGrouped';
-
+import { MenuMultipleChoiceUnGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceUnGrouped/MenuMultipleChoiceUnGrouped';
 interface ITablePackage {
   menueservices: any;
-  services: ServiceMember[];
-  setServices: Dispatch<SetStateAction<ServiceMember[]>>;
+  menueproducts: any;
+  groupMembers: GroupMember[];
+  setGroupMembers: Dispatch<SetStateAction<GroupMember[]>>;
 }
 
 export const TablePackage: React.FC<ITablePackage> = ({
   menueservices,
-  services,
-  setServices,
+  menueproducts,
+  groupMembers,
+  setGroupMembers,
 }) => {
-  const [withServiceSelected, setWithServiceSelected] = useState<IOption[]>([]);
   const boxRef = useRef(null);
+  const [withServiceSelected, setWithServiceSelected] = useState<IOption[]>([]);
+  const [withProductSelected, setWithProductSelected] = useState([]);
+
+  console.log('menuservices: ', menueservices);
+  console.log('menueproducts: ', menueproducts);
+  console.log('groupMembers: ', groupMembers);
 
   const handleServiceChange = (value: IOption, serviceMemberId: string) => {
     setWithServiceSelected((prevState) => {
@@ -42,8 +49,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
         return [...prevState, value];
       }
     });
-
-    setServices((prevState) => {
+    setGroupMembers((prevState) => {
       return prevState?.map((servMem) => {
         if (servMem.id === serviceMemberId) {
           let toBeSettedOption = [];
@@ -62,8 +68,35 @@ export const TablePackage: React.FC<ITablePackage> = ({
     });
   };
 
+  const handleProductChange = (value: IOption, serviceMemberId: string) => {
+    setWithProductSelected((prevState) => {
+      if (prevState.some((serv) => serv.id === value.id)) {
+        return prevState.filter((item) => item.id !== value.id);
+      } else {
+        return [...prevState, value];
+      }
+    });
+    setGroupMembers((prevState) => {
+      return prevState?.map((servMem) => {
+        if (servMem.id === serviceMemberId) {
+          let toBeSettedOption = [];
+          if (servMem.serviceGroups.some((serv) => serv.id === value.id)) {
+            toBeSettedOption = servMem.serviceGroups.filter(
+              (item) => item.id !== value.id
+            );
+          } else {
+            toBeSettedOption = [...servMem.serviceGroups, value];
+          }
+          return { ...servMem, productGroups: toBeSettedOption };
+        } else {
+          return servMem;
+        }
+      });
+    });
+  };
+
   const DeleteServiceOption = (serviceId: string, serviceGroupId: string) => {
-    setServices((prevState) => {
+    setGroupMembers((prevState) => {
       return prevState.map((srv) => {
         if (srv.id === serviceId) {
           const updatedServiceGroups = srv.serviceGroups.filter(
@@ -77,12 +110,12 @@ export const TablePackage: React.FC<ITablePackage> = ({
   };
 
   const handleServiceClick = (id) => {
-    setServices((prevState) => {
+    setGroupMembers((prevState) => {
       return prevState.map((ser) => {
         if (ser.id === id) {
           return {
             ...ser,
-            addActivated: !ser.addActivated,
+            addServiceActivated: !ser.addServiceActivated,
           };
         } else {
           return ser;
@@ -91,13 +124,13 @@ export const TablePackage: React.FC<ITablePackage> = ({
     });
   };
 
-  const handleServiceAddDeActivated = (id) => {
-    setServices((prevState) => {
+  const handleServiceAddDeActivated = (id: string) => {
+    setGroupMembers((prevState) => {
       return prevState.map((ser) => {
         if (ser.id === id) {
           return {
             ...ser,
-            addActivated: !ser.addActivated,
+            addServiceActivated: !ser.addServiceActivated,
           };
         } else {
           return ser;
@@ -107,27 +140,13 @@ export const TablePackage: React.FC<ITablePackage> = ({
     setWithServiceSelected([]);
   };
 
-  const handleOptionClose = (id) => {
-    setServices((prevState) => {
-      return prevState.map((ser) => {
-        if (ser.id === id) {
-          return {
-            ...ser,
-            addActivated: !ser.addActivated,
-          };
-        } else {
-          return ser;
-        }
-      });
-    });
-  };
   const handleProductClick = (id) => {
-    setServices((prevState) => {
+    setGroupMembers((prevState) => {
       return prevState.map((ser) => {
         if (ser.id === id) {
           return {
             ...ser,
-            addActivated: !ser.addActivated,
+            addProductActivated: !ser.addProductActivated,
           };
         } else {
           return ser;
@@ -136,8 +155,24 @@ export const TablePackage: React.FC<ITablePackage> = ({
     });
   };
 
+  const handleProductAddDeActivated = (id: string) => {
+    setGroupMembers((prevState) => {
+      return prevState.map((ser) => {
+        if (ser.id === id) {
+          return {
+            ...ser,
+            addProductActivated: !ser.addProductActivated,
+          };
+        } else {
+          return ser;
+        }
+      });
+    });
+    setWithServiceSelected([]);
+  };
+
   const handleServiceQtyChange = (value: number, id: string) => {
-    setServices((prevState) => {
+    setGroupMembers((prevState) => {
       return prevState.map((service) => {
         if (service.id === id) {
           return {
@@ -152,7 +187,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
   };
 
   const handleServiceGroupPriceChange = (value: number, id: string) => {
-    setServices((prevState) => {
+    setGroupMembers((prevState) => {
       return prevState.map((service) => {
         if (service.id === id) {
           return {
@@ -166,7 +201,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
     });
   };
 
-  const ShowServiceOption = (service: ServiceMember) => {
+  const ShowServiceOption = (service: GroupMember) => {
     if (service?.serviceGroups?.length > 1) {
       return (
         <>
@@ -205,7 +240,56 @@ export const TablePackage: React.FC<ITablePackage> = ({
           {service?.serviceGroups[0]?.name}
           <TrashSvg
             style={{ width: 14, height: 14 }}
-            onClick={() => DeleteServiceOption(service.id)}
+            onClick={() =>
+              DeleteServiceOption(service.id, service?.serviceGroups[0].id)
+            }
+          />
+        </Box>
+      );
+    }
+  };
+  const ShowProductOption = (service: GroupMember) => {
+    if (service?.productGroups?.length > 1) {
+      return (
+        <>
+          <Box sx={{ display: 'flex', flexDirection: 'row' }}>
+            <Box mb={2}>
+              {service?.productGroups[0]?.name}
+              <TrashSvg
+                style={{ width: 14, height: 14 }}
+                onClick={() =>
+                  DeleteServiceOption(service.id, service?.productGroups[0]?.id)
+                }
+              />
+            </Box>
+          </Box>
+          {service?.productGroups?.slice(1)?.map((group: any) => {
+            return (
+              <Box ml={2} sx={{ display: 'flex', flexDirection: 'row' }}>
+                <Body2 sx={{ color: '#808080' }} mr={1}>
+                  Or
+                </Body2>
+                <Box mb={2}>
+                  {group.name}
+                  <TrashSvg
+                    style={{ width: 14, height: 14 }}
+                    onClick={() => DeleteServiceOption(service.id, group.id)}
+                  />
+                </Box>
+              </Box>
+            );
+          })}
+        </>
+      );
+    } else if (service?.serviceGroups?.length === 1) {
+      return (
+        <Box mb={2}>
+          {service?.serviceGroups[0]?.name}
+          <TrashSvg
+            style={{ width: 14, height: 14 }}
+            onClick={() =>
+              DeleteServiceOption(service.id, service?.serviceGroups[0].id)
+            }
           />
         </Box>
       );
@@ -251,12 +335,13 @@ export const TablePackage: React.FC<ITablePackage> = ({
             },
           }}
         >
-          {services?.map((service) => {
+          {groupMembers?.map((service) => {
             return (
               <TableRow ref={boxRef} sx={{ cursor: 'pointer' }} key={'idmy2'}>
                 <TableCell scope='row'>
                   {ShowServiceOption(service)}
-                  {!service?.addActivated ? (
+                  {ShowProductOption(service)}
+                  {!service?.addServiceActivated ? (
                     <Box
                       display='flex'
                       sx={{ mt: 1, width: '300px' }}
@@ -281,7 +366,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
                         or
                         <Button
                           sx={{ px: 0.5, m: 0 }}
-                          onClick={() => console.log('product')}
+                          onClick={() => handleProductClick(service.id)}
                           color='primary'
                         >
                           product
@@ -301,6 +386,22 @@ export const TablePackage: React.FC<ITablePackage> = ({
                       }
                       selected={withServiceSelected}
                       options={menueservices?.results}
+                    />
+                  )}
+                  {!service?.addProductActivated ? (
+                    <></>
+                  ) : (
+                    <MenuMultipleChoiceUnGrouped
+                      id='menu multiple ungrouped add package section'
+                      handleClose={() =>
+                        handleProductAddDeActivated(service.id)
+                      }
+                      boxRef={boxRef}
+                      handleChange={(val: any) =>
+                        handleProductChange(val, service.id)
+                      }
+                      selected={withProductSelected}
+                      options={menueproducts?.results}
                     />
                   )}
                 </TableCell>
@@ -360,9 +461,9 @@ export const TablePackage: React.FC<ITablePackage> = ({
                 <AddSquare
                   style={{ cursor: 'pointer' }}
                   onClick={() =>
-                    setServices((prevState) => [
+                    setGroupMembers((prevState) => [
                       ...prevState,
-                      { id: services.length + 1, addActivated: false },
+                      { id: groupMembers.length + 1, addActivated: false },
                     ])
                   }
                 />{' '}
@@ -376,11 +477,12 @@ export const TablePackage: React.FC<ITablePackage> = ({
                     cursor: 'pointer',
                   }}
                   onClick={() =>
-                    setServices((prevState) => [
+                    setGroupMembers((prevState) => [
                       ...prevState,
                       {
-                        id: services.length + 1,
-                        addActivated: false,
+                        id: groupMembers.length + 1,
+                        addServiceActivated: false,
+                        addProductActivated: false,
                         serviceGroups: [],
                         qty: 0,
                         groupPrice: 0,

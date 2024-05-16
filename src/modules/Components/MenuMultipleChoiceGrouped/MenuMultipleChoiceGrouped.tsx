@@ -111,29 +111,6 @@ export const MenuMultipleChoiceGrouped: React.FC<
             </div>
           );
         })}
-        {/* {props.options.map((option: IOption) => (
-          <MenuItem
-            disabled={option.disabled}
-            onClick={() => props.handleChange(option.value)}
-            key={option.value}
-            value={option.value}
-            sx={{ py: 0 }}
-          >
-            {!option.disabled ? (
-              <>
-                <Checkbox checked={props.selected.indexOf(option.value) > -1} />
-                <ListItemText primary={option.value} />
-              </>
-            ) : (
-              <ListItemText
-                sx={{
-                  color: '#808080',
-                }}
-                primary={option.value}
-              />
-            )}
-          </MenuItem>
-        ))} */}
       </Menu>
     </div>
   );
