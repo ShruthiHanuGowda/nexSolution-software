@@ -4,6 +4,7 @@ import {
   Avatar,
   Button,
   IconButton,
+  ListSubheader,
   Menu,
   MenuItem,
   Paper,
@@ -511,6 +512,31 @@ export const AppointmentEditDrawer = () => {
                         AED {option.price}
                       </Typography>
                     </Box>
+                  </li>
+                )}
+                renderGroup={(params) => (
+                  <li
+                    key={params.key}
+                    style={{
+                      backgroundColor: '#F7F7F9',
+                    }}
+                  >
+                    <ul
+                      style={{
+                        padding: 0,
+                        paddingLeft: '16px',
+                        backgroundColor: '#F7F7F9',
+                      }}
+                    >
+                      <Box>
+                        <ListSubheader
+                          sx={{ padding: 0, backgroundColor: '#F7F7F9' }}
+                        >
+                          {params.group}
+                        </ListSubheader>
+                      </Box>
+                      {params.children}
+                    </ul>
                   </li>
                 )}
                 sx={{
