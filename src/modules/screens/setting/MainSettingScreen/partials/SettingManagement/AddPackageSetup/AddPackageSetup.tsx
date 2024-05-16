@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Button, Select, styled } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useGetServicesQuery } from 'apis';
 import { useGetProducts } from 'apis/Product/ProductApi';
 import { useGetBranches } from 'apis/settings/Business/branch';
-import { useCreatePackageSetup } from 'apis/settings/PackageSetup/PackageSetup';
+import {
+  useCreatePackageSetup,
+  useGetPackageSettingsDetails,
+} from 'apis/settings/PackageSetup/PackageSetup';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useFormik } from 'formik';
 import { packageSchema } from 'schemas';
@@ -23,8 +26,11 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 
 import { TablePackage } from './partials/TablePackage/TablePackage';
+interface IAddPackageSetup {
+  edit: boolean;
+}
 
-export const AddPackageSetup = () => {
+export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
   const {
@@ -42,23 +48,56 @@ export const AddPackageSetup = () => {
     'category',
     ''
   );
+  const { id } = useParams();
+  const { packageDetail, isLoading: isLoadingPackageDetail } =
+    useGetPackageSettingsDetails(id);
+
   const [groupMembers, setGroupMembers] = useState<GroupMember[]>([]);
   const onSubmit = async (values, actions) => {
-    const serviceItem = groupMembers.map((service) => {
-      return {
-        quantity: service.qty,
-        price: service.groupPrice,
-        services: service.serviceGroups.map((srvGroup) => srvGroup.id),
-        products: service.productGroups.map((prdGroup) => prdGroup.id),
-      };
-    });
-    await handleCreatePackageSetup({ ...values, items: serviceItem });
+    if (!edit) {
+      const serviceItem = groupMembers.map((service) => {
+        return {
+          quantity: service.qty,
+          price: service.groupPrice,
+          services: service.serviceGroups.map((srvGroup) => srvGroup.id),
+          products: service.productGroups.map((prdGroup) => prdGroup.id),
+        };
+      });
+      await handleCreatePackageSetup({ ...values, items: serviceItem });
+    }
   };
   useEffect(() => {
     if (isSuccess) {
       resetForm();
     }
   }, [isSuccess]);
+  useEffect(() => {
+    console.log('pacakgeDetails: ', packageDetail);
+    if (props.edit) {
+      const editGroupMembers = packageDetail.items.map((itm) => {
+        return {
+          serviceGroups: itm.services,
+          productGroups: itm.products,
+          addServiceActivated: false,
+          addProductActivated: false,
+          groupPrice: itm.price,
+          qty: itm.quantity,
+        };
+      });
+      setGroupMembers(editGroupMembers);
+      const foundedVat = vats?.results.find(
+        (vt) => vt.id === packageDetail?.vat?.id
+      );
+      const foundedBranch = branches?.find(
+        (brnch) => brnch.id === packageDetail?.branch?.id
+      );
+      setValues({
+        ...packageDetail,
+        vat: foundedVat?.id,
+        branch: foundedBranch?.id,
+      });
+    }
+  }, [packageDetail]);
   const {
     values,
     errors,

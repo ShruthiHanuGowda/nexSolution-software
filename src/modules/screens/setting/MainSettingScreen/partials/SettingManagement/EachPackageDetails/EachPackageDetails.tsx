@@ -127,7 +127,7 @@ export const EachPackageDetails = () => {
                       {...bindMenu(popupState)}
                     >
                       <Link
-                        to={`${ROUTES.SETTING_ADD_MEMBERSHIP.main.href}?id=${packageDetail?.id}`}
+                        to={`${ROUTES.SETTING_EDIT_PACKAGE_SETUP.main.helper}/${packageDetail?.id}`}
                       >
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
@@ -148,27 +148,6 @@ export const EachPackageDetails = () => {
             </ButtonBase>
           </Grid>
           <Divider />
-          <Grid item mt={4}>
-            <Box>
-              <Body2
-                mb={2}
-                sx={{ color: '#808080' }}
-                fontSize={15}
-                fontWeight={500}
-              >
-                Billing Period
-              </Body2>
-              {/* <Body1 fontSize={14} fontWeight={600}>
-                {isLoading ? (
-                  <Skeleton />
-                ) : membership!.period ? (
-                  periodTextMap[membership!.period]
-                ) : (
-                  '-'
-                )}
-              </Body1> */}
-            </Box>
-          </Grid>
           <Grid item>
             <Grid Item mt={4}>
               <TableContainer sx={{ overflowY: 'scroll' }} component={Paper}>

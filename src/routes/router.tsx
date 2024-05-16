@@ -687,6 +687,16 @@ export const ROUTES = {
     },
   },
 
+  SETTING_EDIT_PACKAGE_SETUP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/edit_package_setup/:id',
+      href: accessRoutes('/setting/edit_package_setup/:id'),
+      helper: accessRoutes('/setting/edit_package_setup'),
+      title: 'Settings',
+    },
+  },
+
   SETTING_PACKAGE_DETAIL: {
     main: {
       icon: <SettingHomeSvg />,
@@ -2203,7 +2213,13 @@ export const router = createBrowserRouter(
                   path:
                     defineRoutes(ROUTES.SETTING_ADD_PACKAGE_SETUP.main.path) +
                     '/',
-                  element: <AddPackageSetup />,
+                  element: <AddPackageSetup edit={false} />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_EDIT_PACKAGE_SETUP.main.path) +
+                    '/',
+                  element: <AddPackageSetup edit={true} />,
                 },
                 {
                   path:

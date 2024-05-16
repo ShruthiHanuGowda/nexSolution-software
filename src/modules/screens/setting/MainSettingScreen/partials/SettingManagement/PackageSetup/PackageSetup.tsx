@@ -1,15 +1,12 @@
-import { Grid } from '@flyksoft/design/components/importer';
+import { useNavigate } from 'react-router-dom';
+import useMediaQuery from '@mui/material/useMediaQuery';
+
 import {
   Body1,
   Body2,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { AddSvg } from '@flyksoft/icons/svg';
-import { AddColoredSvg } from '@flyksoft/icons/svg/common/AddColoredSvg';
-import { useNavigate } from 'react-router-dom';
-import { ROUTES } from '@flyksoft/routes/router';
+import { Grid } from '@flyksoft/design/components/importer';
+
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 
 export const PackageSetup = () => {
