@@ -12,7 +12,6 @@ import { AddSquare } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import { appintmentTimeAtom } from '../../MainAppointmentScreen';
-import ServiceCheckoutComponent from '../CheckoutDrawer/ServiceCheckoutComponent';
 
 const ServicesCheckout = ({ invoiceId }) => {
   const [serviceQuery, setServiceQuery] = useState(' ');
@@ -53,7 +52,7 @@ const ServicesCheckout = ({ invoiceId }) => {
   };
   return (
     <Box>
-      {invoiceDetails?.services?.map((service, index) => {
+      {/* {invoiceDetails?.services?.map((service, index) => {
         return (
           <ServiceCheckoutComponent
             key={index}
@@ -61,7 +60,7 @@ const ServicesCheckout = ({ invoiceId }) => {
             invoiceId={invoiceId}
           />
         );
-      })}
+      })} */}
       {showAutocomplete ? (
         <Autocomplete
           PaperComponent={({ children }) => (

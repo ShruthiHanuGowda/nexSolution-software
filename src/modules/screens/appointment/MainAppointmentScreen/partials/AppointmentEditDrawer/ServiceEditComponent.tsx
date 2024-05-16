@@ -2,16 +2,15 @@ import { useState } from 'react';
 import {
   Autocomplete,
   CircularProgress,
-  MenuItem,
-  Select,
   styled,
   TextField,
 } from '@mui/material';
+import { TimePicker } from '@mui/x-date-pickers';
 import { useGetServicesEmployeeQuery } from 'apis/Service/serviceApis';
+import { convertTimeToTimePicker } from 'helpers/date';
 import { useAtomValue } from 'jotai';
 
 import { Body2, Box, Divider, FormControl } from '@flyksoft/design/components';
-import { valueOptions } from '@flyksoft/helpers/constants';
 import { TrashSvg } from '@flyksoft/icons/svg';
 
 import { appintmentTimeAtom } from '../../MainAppointmentScreen';
@@ -20,8 +19,11 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
   const timeInfo = useAtomValue(appintmentTimeAtom);
 
   const [selectedEmployee, setSelectedEmployee] = useState(timeInfo?.employee);
-  const [startTime, setStartTime] = useState(service.startAt);
 
+  const initialTime = convertTimeToTimePicker(service?.startAt);
+  const [startTime, setStartTime] = useState(initialTime);
+
+  console.log('startAt', convertTimeToTimePicker(service?.startAt));
   const { data: servicesEmployee, isLoading } = useGetServicesEmployeeQuery(
     service.service,
     ''
@@ -94,7 +96,23 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
         <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
           <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
             <Body2 sx={{ fontSize: '12px', color: '#808080', mr: 1 }}>at</Body2>
-            <StyledFormControl variant='standard'>
+            <TimePicker
+              sx={{
+                width: '125px',
+                '& .MuiInputBase-input': {
+                  padding: '0px !important',
+                },
+                '& .MuiButtonBase-root': {
+                  border: 'none !important',
+                },
+                '& .MuiInputBase-root': {
+                  border: 'none !important',
+                },
+              }}
+              value={startTime}
+              onChange={(newValue) => setStartTime(newValue)}
+            />
+            {/* <StyledFormControl variant='standard'>
               <Select
                 MenuProps={{
                   PaperProps: {
@@ -120,7 +138,7 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
                   </MenuItem>
                 ))}
               </Select>
-            </StyledFormControl>
+            </StyledFormControl> */}
           </Box>
           <Box sx={{ display: 'flex', gap: 1 }}>
             <Body2 sx={{ fontSize: '12px', color: '#808080' }}>for</Body2>

@@ -572,17 +572,12 @@ export const useAddTimeLine = (customerId: string) => {
   );
 };
 
-const fetchMemberShips = async (
-  customerId: string,
-  branchId: string,
-  token: string
-) => {
+const fetchMemberShips = async (customerId: string, token: string) => {
   const response = await fetch(
     `${BASE_URL}/customer/${customerId}/memberships`,
     {
       headers: {
         token: token,
-        branchId: branchId,
         page: 1,
         itemCount: 100,
       },
@@ -597,17 +592,13 @@ export const useGetMemberships = (customerId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['memberships', customerId, branchId],
+    ['memberships', customerId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchMemberShips(
-        customerId,
-        branchId!,
-        loginResponse?.accessToken
-      );
+      return fetchMemberShips(customerId, loginResponse?.accessToken);
     },
     {
       enabled: !!customerId && !!loginResponse?.accessToken && branchId,

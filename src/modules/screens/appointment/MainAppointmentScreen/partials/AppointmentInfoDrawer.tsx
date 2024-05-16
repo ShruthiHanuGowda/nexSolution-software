@@ -5,7 +5,7 @@ import {
   useDeleteAppointment,
   useGetAppointmentDetails,
 } from 'apis/Appointment/AppointmentApi';
-import { calculateDuration } from 'helpers/date';
+import { calculateDuration, formatDate } from 'helpers/date';
 import { atom, useAtom, useSetAtom } from 'jotai';
 
 import { Body2, Box, Divider, H5 } from '@flyksoft/design/components';
@@ -385,7 +385,7 @@ export const AppointmentInfoDrawer = () => {
           <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
             <ClockSvg sx={{ width: '16px', height: '16px' }} />
             <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
-              Booked on {appointmentDetails?.createdAt}
+              Booked on {formatDate(appointmentDetails?.createdAt)}
             </Typography>
           </Box>
           <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>

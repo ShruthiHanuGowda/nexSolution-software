@@ -1,0 +1,44 @@
+import { Box } from '@mui/material';
+import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
+
+import MembershipCheckoutComponent from './MembershipCheckoutComponent';
+import ProductCheckoutComponent from './ProductCheckoutComponent';
+import ServiceCheckoutComponent from './ServiceCheckoutComponent';
+
+const CheckoutDetails = ({ invoiceId }) => {
+  const { data: invoiceDetails } = useGetInvoiceDetail(invoiceId);
+
+  return (
+    <Box>
+      {invoiceDetails?.services?.map((service, index) => {
+        return (
+          <ServiceCheckoutComponent
+            key={index}
+            service={service}
+            invoiceId={invoiceId}
+          />
+        );
+      })}
+      {invoiceDetails?.products.map((product, index) => {
+        return (
+          <ProductCheckoutComponent
+            key={index}
+            product={product}
+            invoiceId={invoiceId}
+          />
+        );
+      })}
+      {invoiceDetails?.memberships.map((membership, index) => {
+        return (
+          <MembershipCheckoutComponent
+            key={index}
+            membership={membership}
+            invoiceId={invoiceId}
+          />
+        );
+      })}
+    </Box>
+  );
+};
+
+export default CheckoutDetails;

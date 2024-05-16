@@ -17,6 +17,7 @@ import {
 } from 'apis/Appointment/AppointmentApi';
 import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
 import { useGetEmployeesServiceSearch } from 'apis/Employee/EmployeeApis';
+import { formatDate } from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import {
@@ -567,7 +568,7 @@ export const AppointmentEditDrawer = () => {
           <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
             <ClockSvg sx={{ width: '16px', height: '16px' }} />
             <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
-              Booked on {appointmentDetails?.createdAt}
+              Booked on {formatDate(appointmentDetails?.createdAt)}
             </Typography>
           </Box>
           <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
