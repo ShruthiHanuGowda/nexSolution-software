@@ -62,23 +62,16 @@ export const TablePackage: React.FC<ITablePackage> = ({
     });
   };
 
-  const DeleteServiceOption = (id) => {
+  const DeleteServiceOption = (serviceId: string, serviceGroupId: string) => {
     setServices((prevState) => {
-      return prevState.map((serv) => {
-        if (serv.id === id) {
-          let updatedArr: string[] = [];
-          if (serv.serviceGroups.length > 1) {
-            updatedArr = serv?.serviceGroups?.slice(0, -1);
-          } else {
-            updatedArr = [];
-          }
-          return {
-            ...serv,
-            serviceGroups: updatedArr,
-          };
-        } else {
-          return serv;
-        }
+      return prevState.map((srv) => {
+        if (srv.id === serviceId) {
+          const updatedServiceGroups = srv.serviceGroups.filter(
+            (srvGrp) => srvGrp.id != serviceGroupId
+          );
+          const NewSrv = { ...srv, serviceGroups: updatedServiceGroups };
+          return NewSrv;
+        } else return srv;
       });
     });
   };
@@ -182,7 +175,9 @@ export const TablePackage: React.FC<ITablePackage> = ({
               {service?.serviceGroups[0]?.name}
               <TrashSvg
                 style={{ width: 14, height: 14 }}
-                onClick={() => DeleteServiceOption(service.id)}
+                onClick={() =>
+                  DeleteServiceOption(service.id, service?.serviceGroups[0]?.id)
+                }
               />
             </Box>
           </Box>
@@ -196,7 +191,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
                   {group.name}
                   <TrashSvg
                     style={{ width: 14, height: 14 }}
-                    onClick={() => DeleteServiceOption(service.id)}
+                    onClick={() => DeleteServiceOption(service.id, group.id)}
                   />
                 </Box>
               </Box>

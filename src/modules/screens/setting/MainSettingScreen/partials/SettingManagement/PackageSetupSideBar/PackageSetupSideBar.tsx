@@ -49,7 +49,7 @@ export const PackageSetupSideBar = () => {
           Manual Package
         </Button>
         {!isLoading &&
-          packages?.results?.map((package) => {
+          packages?.results?.map((pckg) => {
             return (
               <Box
                 mt={1.5}
@@ -61,7 +61,7 @@ export const PackageSetupSideBar = () => {
               >
                 <AddFolder />
                 <Body2 fontWeight={600} ml={2}>
-                  {package.name}
+                  {pckg.name}
                 </Body2>
               </Box>
             );

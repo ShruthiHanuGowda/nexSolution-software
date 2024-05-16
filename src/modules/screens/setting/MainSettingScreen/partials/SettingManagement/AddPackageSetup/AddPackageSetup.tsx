@@ -43,7 +43,6 @@ export const AddPackageSetup = () => {
   const { data: vats } = useGetVatsQuery();
   const { data: menueServices, isLoading: getServicesLoading } =
     useGetServicesQuery();
-  console.log('menueServices: ', menueServices);
   const { data: searchProducts, isLoading: loadingProduct } = useGetProducts(
     '',
     '',
