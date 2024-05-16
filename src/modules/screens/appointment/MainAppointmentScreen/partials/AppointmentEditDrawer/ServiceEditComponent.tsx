@@ -103,6 +103,7 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
                 },
                 '& .MuiButtonBase-root': {
                   border: 'none !important',
+                  boxShadow: 'unset',
                 },
                 '& .MuiInputBase-root': {
                   border: 'none !important',

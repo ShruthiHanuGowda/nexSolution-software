@@ -91,6 +91,7 @@ export const AppointmentEditDrawer = () => {
         service: service.id,
         price: service.price,
         duration: service?.duration,
+        employee: timeInfo?.employee,
         startAt: get24HourTimeFromISOString(timeInfo?.time?.startStr),
       }))
     ) || [];
