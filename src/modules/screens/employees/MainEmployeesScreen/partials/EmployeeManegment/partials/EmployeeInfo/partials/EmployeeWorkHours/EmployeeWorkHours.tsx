@@ -57,7 +57,11 @@ export const EmployeeWorkHours = () => {
         }}
       >
         {employeeHours?.results?.map((workingHrs) => (
-          <WorkHoursDateList date={workingHrs.date} times={workingHrs.times} />
+          <WorkHoursDateList
+            date={workingHrs.date}
+            times={workingHrs.times}
+            workingHrs={workingHrs}
+          />
         ))}
       </Box>
     </>

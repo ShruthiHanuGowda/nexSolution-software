@@ -10,7 +10,7 @@ interface INotScheduleSelect {
 
 export const NotScheduleSelect: React.FC<INotScheduleSelect> = (props) => {
   return (
-    <Grid item mb={2} lg={5} xs={12} sx={{ width: '100%' }}>
+    <Grid item lg={5} xs={12} sx={{ width: '100%' }}>
       <Body2
         sx={{
           color: (theme: any) => theme.palette.text.primary,

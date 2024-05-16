@@ -40,8 +40,12 @@ export const Shift: React.FC<ShiftProps> = ({
   id,
   startAt,
   endAt,
+  isNotWorking,
+  reason,
 }) => {
   const matches = useMediaQuery('(max-width:450px)');
+  console.log('isNotWorkin: ', isNotWorking);
+  console.log('reason: ', reason);
   return (
     <Grid
       container

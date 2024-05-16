@@ -4,4 +4,5 @@ export type WorkHoursDateListProps = {
   clock: string;
   data: any;
   times: any;
+  workingHrs: any
 };

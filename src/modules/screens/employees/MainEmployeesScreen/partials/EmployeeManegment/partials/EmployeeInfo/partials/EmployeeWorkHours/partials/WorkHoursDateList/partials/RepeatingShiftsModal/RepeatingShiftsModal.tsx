@@ -30,6 +30,8 @@ type RepeatingShiftsModalProps = {
   thisDayOnly: boolean;
   date: string;
   onClose: () => void;
+  isNotWorking?: boolean;
+  reason?: string;
 };
 
 type CreateWorkingHour = {
@@ -38,6 +40,7 @@ type CreateWorkingHour = {
   times: ShiftItem[];
   date: string;
   isNotWorking?: boolean;
+  reason?: string;
 };
 export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   props
@@ -59,7 +62,12 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   const generateRandomId = () => {
     return Math.floor(Math.random() * 1000000); // Adjust the range as needed
   };
-
+  useEffect(() => {
+    if (props?.isNotWorking) {
+      setReason(props?.reason);
+      setNotWorking(true);
+    }
+  }, [props?.reason]);
   useEffect(() => {
     if (allShiftsForDate) {
       setNotWorking(allShiftsForDate?.isNotWorking);
@@ -90,6 +98,9 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
     };
     if (props.thisDayOnly) {
       data.isNotWorking = notWorking;
+    }
+    if (!notWorking) {
+      delete data.reason;
     }
     await handleCreateWorkingHours(data);
   };
@@ -160,20 +171,20 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             }}
           >
             <Subtitle1
-              fontSize={{ lg: 27, xs: 11 }}
+              fontSize={{ lg: 27, xs: 16 }}
               sx={{ pb: { lg: 4, xs: 2 }, textAlign: 'center' }}
               fontWeight={600}
             >
               {!props.thisDayOnly
-                ? 'Edit shifts for Fridays'
+                ? `Edit shifts for ${moment(props.date).format('dddd')}`
                 : `Edit shift for ${moment(props.date).format('MMMM DD YYYY')}`}
             </Subtitle1>
             <Body1
-              sx={{ textAlign: matches ? 'center' : '', color: '#808080' }}
+              sx={{ textAlign: !matches ? 'center' : '', color: '#808080' }}
               fontSize={{ lg: 16, xs: 12 }}
             >
               {!props.thisDayOnly
-                ? 'Changes apply to all Fridays starting on Nov 24, 2023. This will not affect days with manual schedule overrides.'
+                ? `Changes apply to all ${moment(props.date).format('dddd')} starting on ${moment(props.date).format('MMMM DD YYYY')}. This will not affect days with manual schedule overrides.`
                 : 'Changes only affect shifts on this day.'}
             </Body1>
           </Box>
@@ -227,6 +238,10 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               alignItems={'center'}
               justifyContent={'center'}
               sx={{ width: '100%' }}
+              mt={{
+                lg: !props.thisDayOnly ? 6 : 0,
+                xs: !props.thisDayOnly ? 2 : 0,
+              }}
             >
               {isLoading ? (
                 <div>loading</div>
@@ -245,12 +260,14 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
                           id={item.id}
                           startAt={item?.startAt}
                           endAt={item?.endAt}
+                          isNotWorking={item?.isNotWorking || false}
+                          reason={item?.reason || ''}
                         />
                       ))
                     : null}
                   {!shifts?.length && (
                     <Body1
-                      mb={{ lg: 3, xs: 1 }}
+                      my={{ lg: 3, xs: 1 }}
                       fontWeight={600}
                       fontSize={{ lg: 16, xs: 10 }}
                       sx={{ textAlign: 'center' }}
