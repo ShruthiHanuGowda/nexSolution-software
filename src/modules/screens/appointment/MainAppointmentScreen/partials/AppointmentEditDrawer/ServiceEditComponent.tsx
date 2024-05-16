@@ -7,7 +7,10 @@ import {
 } from '@mui/material';
 import { TimePicker } from '@mui/x-date-pickers';
 import { useGetServicesEmployeeQuery } from 'apis/Service/serviceApis';
-import { convertTimeToTimePicker } from 'helpers/date';
+import {
+  convertTimeToTimePicker,
+  get24HourTimeFromISOString,
+} from 'helpers/date';
 import { useAtomValue } from 'jotai';
 
 import { Body2, Box, Divider, FormControl } from '@flyksoft/design/components';
@@ -110,7 +113,14 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
                 },
               }}
               value={startTime}
-              onChange={(newValue) => setStartTime(newValue)}
+              onChange={(newValue) => {
+                setStartTime(newValue);
+                const selectedService = services.find(
+                  (item) => item.service === service.service
+                );
+
+                selectedService.startAt = get24HourTimeFromISOString(newValue);
+              }}
             />
             {/* <StyledFormControl variant='standard'>
               <Select

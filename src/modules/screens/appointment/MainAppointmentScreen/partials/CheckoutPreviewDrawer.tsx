@@ -1,16 +1,19 @@
 import { Avatar, Typography } from '@mui/material';
 import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
 import { formatDateToMonth } from 'helpers/date';
-import { atom, useAtom } from 'jotai';
+import { atom, useAtom, useSetAtom } from 'jotai';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
 import { ArrowLeft } from '@flyksoft/icons/svg';
+
+import { paymentDrawerAtom } from './PaymentDrawer';
 
 export const checkoutPreviewDrawerAtom = atom('');
 export const CheckoutPreviewDrawer = () => {
   const [checkoutPreviewDrawer, setCheckoutPreviewDrawer] = useAtom(
     checkoutPreviewDrawerAtom
   );
+  const setPaymentDrawer = useSetAtom(paymentDrawerAtom);
 
   const { data: invoiceDetails } = useGetInvoiceDetail(checkoutPreviewDrawer);
 
@@ -216,6 +219,10 @@ export const CheckoutPreviewDrawer = () => {
               height: '51px',
             }}
             variant='contained'
+            onClick={() => {
+              setPaymentDrawer(checkoutPreviewDrawer);
+              setCheckoutPreviewDrawer('');
+            }}
           >
             Payment
           </Button>

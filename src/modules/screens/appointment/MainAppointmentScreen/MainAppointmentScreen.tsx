@@ -29,6 +29,7 @@ import {
   FilterDrawer,
 } from './partials/FilterDrawer';
 import { NewAppointmentDrawer } from './partials/NewAppointmentDrawer';
+import { PaymentDrawer, paymentDrawerAtom } from './partials/PaymentDrawer';
 import {
   newEntryModalAtom,
   selectedWaitlistAtom,
@@ -71,6 +72,8 @@ export const newAppintmentTimeAtom = atom(false);
 const MainAppointmentScreen = () => {
   const checkoutDrawer = useAtomValue(checkoutDrawerAtom);
   const checkoutPreviewDrawer = useAtomValue(checkoutPreviewDrawerAtom);
+  const paymentDrawer = useAtomValue(paymentDrawerAtom);
+
   const [calendarRefs, setCalendarRefs] = useState([]);
 
   const [timeBlockBox, setTimeBlockBox] = useState<boolean>(false);
@@ -464,6 +467,7 @@ const MainAppointmentScreen = () => {
       {showEntry && <NewWaitListEntryDrawer />}
       {checkoutDrawer && <CheckoutDrawer />}
       {checkoutPreviewDrawer && <CheckoutPreviewDrawer />}
+      {paymentDrawer && <PaymentDrawer />}
       {appointmentInfoDrawer && <AppointmentInfoDrawer />}
       {appointmentEditDrawer && <AppointmentEditDrawer />}
     </>
