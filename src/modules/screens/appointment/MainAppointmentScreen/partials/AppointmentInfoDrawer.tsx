@@ -245,6 +245,14 @@ export const AppointmentInfoDrawer = () => {
               flexDirection: 'column',
               gap: 3,
               p: 3,
+              cursor: 'pointer',
+            }}
+            onClick={() => {
+              setAppointmentInfoDrawer('');
+              setCustomerDetailDrawerAtom(appointmentDetails?.customer?.id);
+              navigate(
+                `/en/appointment/customer/details/${appointmentDetails?.customer?.id}`
+              );
             }}
           >
             <Box
@@ -274,15 +282,6 @@ export const AppointmentInfoDrawer = () => {
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 1,
-                  }}
-                  onClick={() => {
-                    setAppointmentInfoDrawer('');
-                    setCustomerDetailDrawerAtom(
-                      appointmentDetails?.customer?.id
-                    );
-                    navigate(
-                      `/en/appointment/customer/details/${appointmentDetails?.customer?.id}`
-                    );
                   }}
                 >
                   <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
