@@ -43,7 +43,7 @@ export const servicesApi = createApi({
     // },
   }),
   endpoints: (builder) => ({
-    getServices: builder.query<Service[], void>({
+    getServices: builder.query<any, void>({
       query: () => '/services',
     }),
     createService: builder.mutation<Service, Partial<Service>>({

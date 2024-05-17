@@ -42,10 +42,6 @@ export const TablePackage: React.FC<ITablePackage> = ({
     ProductMember[]
   >([]);
 
-  console.log('menuservices: ', menueservices);
-  console.log('menueproducts: ', menueproducts);
-  console.log('groupMembers: ', groupMembers);
-
   const handleServiceChange = (value: IOption, serviceMemberId: string) => {
     setWithServiceSelected((prevState) => {
       if (prevState.some((serv) => serv.id === value.id)) {
@@ -346,7 +342,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
         >
           {groupMembers?.map((group) => {
             return (
-              <TableRow ref={boxRef} sx={{ cursor: 'pointer' }} key={'idmy2'}>
+              <TableRow ref={boxRef} sx={{ cursor: 'pointer' }} key={group.id}>
                 <TableCell scope='row'>
                   {ShowServiceOption(group)}
                   {ShowProductOption(group)}

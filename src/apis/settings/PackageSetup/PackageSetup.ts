@@ -55,3 +55,30 @@ export const useGetPackageSettingsDetails = (id?: string) => {
 
   return { packageDetail, isLoading };
 };
+
+export const useEditPackage = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const { mutateAsync: handleEditPackage, isLoading } = useMutation({
+    mutationKey: ['update-package'],
+    mutationFn: (body: any) => axios.put(`${BASE_URL}/package`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['packages']);
+      setAlert({
+        open: true,
+        message: 'package edited successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { handleEditPackage, isLoading };
+};

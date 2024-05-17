@@ -11,7 +11,6 @@ import { ROUTES } from '@flyksoft/routes/router';
 export const PackageSetupSideBar = () => {
   const navigate = useNavigate();
   const { data: packages, isLoading } = useGetPackages();
-  console.log('packages: ', packages);
   return (
     <SideBar>
       <Grid container p={2} direction='column'>

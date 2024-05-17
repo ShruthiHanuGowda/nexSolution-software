@@ -232,7 +232,6 @@ export const packageSchema = yup.object().shape({
     isActive: yup.boolean().required(),
     discount: yup.number().notRequired(),
   }),
-  autoRenew: yup.boolean().required('Auto renew is required'),
   showOnline: yup.boolean().required('Show online is required'),
   items: yup.array().of(itemPackageSchema).required('Items are required'),
 });

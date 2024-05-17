@@ -7,6 +7,7 @@ import { useGetProducts } from 'apis/Product/ProductApi';
 import { useGetBranches } from 'apis/settings/Business/branch';
 import {
   useCreatePackageSetup,
+  useEditPackage,
   useGetPackageSettingsDetails,
 } from 'apis/settings/PackageSetup/PackageSetup';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
@@ -38,6 +39,8 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
     isLoading: createPackageLoading,
     isSuccess,
   } = useCreatePackageSetup();
+
+  const { handleEditPackage, isLoading: editPackageLoading } = useEditPackage();
   const { branches, isLoading } = useGetBranches();
   const { data: vats } = useGetVatsQuery();
   const { data: menueServices, isLoading: getServicesLoading } =
@@ -54,26 +57,33 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
 
   const [groupMembers, setGroupMembers] = useState<GroupMember[]>([]);
   const onSubmit = async (values, actions) => {
-    if (!edit) {
-      const serviceItem = groupMembers.map((service) => {
-        return {
-          quantity: service.qty,
-          price: service.groupPrice,
-          services: service.serviceGroups.map((srvGroup) => srvGroup.id),
-          products: service.productGroups.map((prdGroup) => prdGroup.id),
-        };
-      });
-      await handleCreatePackageSetup({ ...values, items: serviceItem });
+    if (!props.edit) {
+      await handleCreatePackageSetup(values);
+    } else {
+      await handleEditPackage(values);
     }
   };
+
+  useEffect(() => {
+    const serviceItem = groupMembers.map((service) => {
+      return {
+        quantity: service.qty,
+        price: service.groupPrice,
+        services: service.serviceGroups.map((srvGroup) => srvGroup.id),
+        products: service.productGroups.map((prdGroup) => prdGroup.id),
+      };
+    });
+    setFieldValue('items', serviceItem);
+  }, [groupMembers]);
+
   useEffect(() => {
     if (isSuccess) {
       resetForm();
     }
   }, [isSuccess]);
+
   useEffect(() => {
-    console.log('pacakgeDetails: ', packageDetail);
-    if (props.edit) {
+    if (props.edit && !isLoadingPackageDetail) {
       const editGroupMembers = packageDetail.items.map((itm) => {
         return {
           serviceGroups: itm.services,
@@ -91,13 +101,23 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
       const foundedBranch = branches?.find(
         (brnch) => brnch.id === packageDetail?.branch?.id
       );
+
       setValues({
         ...packageDetail,
-        vat: foundedVat?.id,
-        branch: foundedBranch?.id,
+        vat: foundedVat?.id || '',
+        branch: foundedBranch?.id || '',
+        items: packageDetail.items.map((itm) => {
+          return {
+            services: itm.services.map((srv) => srv.id),
+            products: itm.products.map((srv) => srv.id),
+            price: itm.price,
+            quantity: itm.quantity,
+          };
+        }),
       });
     }
-  }, [packageDetail]);
+  }, [packageDetail, isLoadingPackageDetail]);
+
   const {
     values,
     errors,
@@ -121,13 +141,13 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
         isActive: false,
         discount: 0,
       },
-      autoRenew: false,
       showOnline: false,
       items: [],
     },
     validationSchema: packageSchema,
     onSubmit,
   });
+
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Grid
@@ -175,7 +195,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                 }}
                 mb={2}
               >
-                New Package
+                {props.edit ? 'Edit Package' : ' New Package'}
               </Body2>
             </Grid>
             <Grid item mb={2} mr={30}>
@@ -296,13 +316,15 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
             </Grid>
             <Grid item mb={2}>
               <TablePackage
-                menueservices={menueServices}
-                menueproducts={menueProducts}
+                menueservices={menueServices || []}
+                menueproducts={menueProducts || []}
                 groupMembers={groupMembers}
                 setGroupMembers={setGroupMembers}
               />
-              {errors.items && touched.items && (
-                <ErrorTitle>{errors.items}</ErrorTitle>
+              {errors?.items?.length && touched.items && (
+                <ErrorTitle>
+                  please make sure to put correct quantity and price for groups
+                </ErrorTitle>
               )}
             </Grid>
             <Grid item mb={2}>
@@ -413,7 +435,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                 disabled={isSubmitting}
                 type='submit'
               >
-                Create
+                {props.edit ? 'Save' : 'Create'}
               </Button>
             </Box>
           </Grid>
