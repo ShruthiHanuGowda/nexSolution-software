@@ -41,7 +41,6 @@ export const TablePackage: React.FC<ITablePackage> = ({
   const [withProductSelected, setWithProductSelected] = useState<
     ProductMember[]
   >([]);
-
   const handleServiceChange = (value: IOption, serviceMemberId: string) => {
     setWithServiceSelected((prevState) => {
       if (prevState.some((serv) => serv.id === value.id)) {
@@ -74,26 +73,26 @@ export const TablePackage: React.FC<ITablePackage> = ({
     serviceMemberId: string
   ) => {
     setWithProductSelected((prevState) => {
-      if (prevState.some((serv) => serv.id === value.id)) {
+      if (prevState.some((prd) => prd.id === value.id)) {
         return prevState.filter((item) => item.id !== value.id);
       } else {
         return [...prevState, value];
       }
     });
     setGroupMembers((prevState) => {
-      return prevState?.map((servMem) => {
-        if (servMem.id === serviceMemberId) {
+      return prevState?.map((grp) => {
+        if (grp.id === serviceMemberId) {
           let toBeSettedOption = [];
-          if (servMem.productGroups.some((serv) => serv.id === value.id)) {
-            toBeSettedOption = servMem.productGroups.filter(
+          if (grp.productGroups.some((serv) => serv.id === value.id)) {
+            toBeSettedOption = grp.productGroups.filter(
               (item) => item.id !== value.id
             );
           } else {
-            toBeSettedOption = [...servMem.productGroups, value];
+            toBeSettedOption = [...grp.productGroups, value];
           }
-          return { ...servMem, productGroups: toBeSettedOption };
+          return { ...grp, productGroups: toBeSettedOption };
         } else {
-          return servMem;
+          return grp;
         }
       });
     });
@@ -113,19 +112,20 @@ export const TablePackage: React.FC<ITablePackage> = ({
     });
   };
 
-  const handleServiceClick = (id) => {
+  const handleServiceClick = (groupId: string, serviceGroup: IOption[]) => {
     setGroupMembers((prevState) => {
-      return prevState.map((ser) => {
-        if (ser.id === id) {
+      return prevState.map((grp) => {
+        if (grp.id === groupId) {
           return {
-            ...ser,
-            addServiceActivated: !ser.addServiceActivated,
+            ...grp,
+            addServiceActivated: !grp.addServiceActivated,
           };
         } else {
-          return ser;
+          return grp;
         }
       });
     });
+    setWithServiceSelected(serviceGroup);
   };
 
   const handleServiceAddDeActivated = (id: string) => {
@@ -144,19 +144,20 @@ export const TablePackage: React.FC<ITablePackage> = ({
     setWithServiceSelected([]);
   };
 
-  const handleProductClick = (id) => {
+  const handleProductClick = (groupId: string, productGroup: ProductMember) => {
     setGroupMembers((prevState) => {
-      return prevState.map((ser) => {
-        if (ser.id === id) {
+      return prevState.map((grp) => {
+        if (grp.id === groupId) {
           return {
-            ...ser,
-            addProductActivated: !ser.addProductActivated,
+            ...grp,
+            addProductActivated: !grp.addProductActivated,
           };
         } else {
-          return ser;
+          return grp;
         }
       });
     });
+    setWithProductSelected(productGroup);
   };
 
   const handleProductAddDeActivated = (id: string) => {
@@ -172,7 +173,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
         }
       });
     });
-    setWithServiceSelected([]);
+    setWithProductSelected([]);
   };
 
   const handleServiceQtyChange = (value: number, id: string) => {
@@ -363,7 +364,9 @@ export const TablePackage: React.FC<ITablePackage> = ({
                         Add
                         <Button
                           sx={{ px: 0.5, m: 0 }}
-                          onClick={() => handleServiceClick(group.id)}
+                          onClick={() =>
+                            handleServiceClick(group.id, group.serviceGroups)
+                          }
                           color='primary'
                         >
                           service
@@ -371,7 +374,9 @@ export const TablePackage: React.FC<ITablePackage> = ({
                         or
                         <Button
                           sx={{ px: 0.5, m: 0 }}
-                          onClick={() => handleProductClick(group.id)}
+                          onClick={() =>
+                            handleProductClick(group.id, group.productGroups)
+                          }
                           color='primary'
                         >
                           product

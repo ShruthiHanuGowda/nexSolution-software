@@ -64,6 +64,7 @@ export const useEditPackage = () => {
     mutationFn: (body: any) => axios.put(`${BASE_URL}/package`, body),
     onSuccess: () => {
       queryClient.refetchQueries(['packages']);
+      queryClient.refetchQueries(['package']);
       setAlert({
         open: true,
         message: 'package edited successfully!',
