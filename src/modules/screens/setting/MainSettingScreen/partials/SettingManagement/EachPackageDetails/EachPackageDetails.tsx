@@ -1,10 +1,10 @@
-import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ButtonBase, Skeleton, Stack, useMediaQuery } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/system';
 import { useGetPackageSettingsDetails } from 'apis/settings/PackageSetup/PackageSetup';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { Subtitle3 } from '@flyksoft/design';
 import {
@@ -158,10 +158,10 @@ export const EachPackageDetails = () => {
                         Service Group
                       </TableCell>
                       <TableCell sx={{ fontWeight: 600 }} align='left'>
-                        Discount Price
+                        Price
                       </TableCell>
                       <TableCell sx={{ fontWeight: 600 }} align='center'>
-                        Qty
+                        Visit
                       </TableCell>
                       <TableCell sx={{ fontWeight: 600 }} align='right'>
                         Group Price
@@ -220,6 +220,20 @@ export const EachPackageDetails = () => {
                                 </Body2>
                               )}
                               {service.name}
+                            </Stack>
+                          ))}
+                          {item?.products?.map((product, index) => (
+                            <Stack
+                              direction='row'
+                              gap='4px'
+                              sx={{ cursor: 'pointer' }}
+                            >
+                              {!!index && (
+                                <Body2 sx={{ color: '#808080' }} mr={1}>
+                                  Or
+                                </Body2>
+                              )}
+                              {product.name}
                             </Stack>
                           ))}
                         </TableCell>

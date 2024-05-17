@@ -317,7 +317,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
           <TableRow>
             <TableCell>Service Group</TableCell>
             <TableCell>&nbsp;</TableCell>
-            <TableCell>Discount Price</TableCell>
+            <TableCell>Price</TableCell>
             <TableCell>Qty</TableCell>
             <TableCell>Group Price</TableCell>
           </TableRow>
@@ -415,7 +415,9 @@ export const TablePackage: React.FC<ITablePackage> = ({
                 <TableCell>
                   <Box display='flex' sx={{ mt: 1 }} flexDirection='column'>
                     <Body2 fontSize={14} fontWeight={500}>
-                      AED 00.00
+                      AED
+                      {group?.serviceGroups[0]?.price ||
+                        group?.productGroups[0]?.price}
                     </Body2>
                     <Body2 sx={{ color: '#808080' }}>Per service</Body2>
                   </Box>
