@@ -250,6 +250,16 @@ export const ROUTES = {
       titlePath: '/customer',
     },
   },
+  APPOINTMENT_CUSTOMER_DETAILS: {
+    main: {
+      icon: <CustomerSvg />,
+      path: '/appointment/customer/details/:id',
+      href: accessRoutes('appointment/customer/details'),
+      title: 'Appointment Customer Detail',
+      subTitle: 'Appointment Customer details',
+      titlePath: '/customer',
+    },
+  },
   CUSTOMER_DETAILS_HISTORY: {
     main: {
       icon: <CustomerSvg />,
@@ -1820,6 +1830,12 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.CUSTOMER_DETAILS.main.path) + '/',
               element: <CustomerDetailsScreen />,
+            },
+            {
+              path:
+                defineRoutes(ROUTES.APPOINTMENT_CUSTOMER_DETAILS.main.path) +
+                '/',
+              element: <MainAppointmentScreen />,
             },
             {
               path:

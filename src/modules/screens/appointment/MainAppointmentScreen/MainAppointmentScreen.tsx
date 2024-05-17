@@ -24,6 +24,10 @@ import {
   checkoutPreviewDrawerAtom,
 } from './partials/CheckoutPreviewDrawer';
 import {
+  CustomerDetailDrawer,
+  CustomerDetailDrawerAtom,
+} from './partials/CustomerDetailDrawer';
+import {
   agendaFilterAtom,
   appointmentsFilter,
   FilterDrawer,
@@ -73,7 +77,7 @@ const MainAppointmentScreen = () => {
   const checkoutDrawer = useAtomValue(checkoutDrawerAtom);
   const checkoutPreviewDrawer = useAtomValue(checkoutPreviewDrawerAtom);
   const paymentDrawer = useAtomValue(paymentDrawerAtom);
-
+  const customerDetailDrawer = useAtomValue(CustomerDetailDrawerAtom);
   const [calendarRefs, setCalendarRefs] = useState([]);
 
   const [timeBlockBox, setTimeBlockBox] = useState<boolean>(false);
@@ -249,7 +253,7 @@ const MainAppointmentScreen = () => {
               <Body2
                 sx={{ fontWeight: 400, fontSize: '10px', color: '#494454' }}
               >
-                {startTime} - {endTime}
+                {/* {startTime} - {endTime} */}
               </Body2>
             </Box>
           </Box>
@@ -468,6 +472,7 @@ const MainAppointmentScreen = () => {
       {checkoutDrawer && <CheckoutDrawer />}
       {checkoutPreviewDrawer && <CheckoutPreviewDrawer />}
       {paymentDrawer && <PaymentDrawer />}
+      {customerDetailDrawer && <CustomerDetailDrawer />}
       {appointmentInfoDrawer && <AppointmentInfoDrawer />}
       {appointmentEditDrawer && <AppointmentEditDrawer />}
     </>

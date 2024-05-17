@@ -601,7 +601,7 @@ export const useGetMemberships = (customerId: string) => {
       return fetchMemberShips(customerId, loginResponse?.accessToken);
     },
     {
-      enabled: !!customerId && !!loginResponse?.accessToken && branchId,
+      enabled: !!customerId && !!loginResponse?.accessToken && !!branchId,
     }
   );
 };
