@@ -20,7 +20,6 @@ import { appintmentTimeAtom } from '../../MainAppointmentScreen';
 
 const ServiceEditComponent = ({ service, index, services, setServices }) => {
   const timeInfo = useAtomValue(appintmentTimeAtom);
-  console.log('servicewwwwwwwwww', service);
   const [selectedEmployee, setSelectedEmployee] = useState(timeInfo?.employee);
 
   const initialTime = convertTimeToTimePicker(service?.startAt);

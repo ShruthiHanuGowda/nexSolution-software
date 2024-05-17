@@ -3,14 +3,20 @@ import ExpandLess from '@mui/icons-material/ExpandLess';
 import {
   Autocomplete,
   Box,
+  CircularProgress,
   Collapse,
   Divider,
   List,
   ListItemButton,
   styled,
+  TextField,
   Typography,
 } from '@mui/material';
-import { useDeleteInvoiceItem } from 'apis/Invoice/invoiceApi';
+import {
+  useDeleteInvoiceItem,
+  useUpdateInvoiceEmployee,
+} from 'apis/Invoice/invoiceApi';
+import { useGetServicesEmployeeQuery } from 'apis/Service/serviceApis';
 import { useSetAtom } from 'jotai';
 
 import { Body2 } from '@flyksoft/design/components';
@@ -22,10 +28,25 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
   const [open, setOpen] = useState(false);
   const [openPriceModal, setOpenPriceModal] = useState(false);
   const setAlert = useSetAtom(alertAtom);
-
+  const [selectedEmployee, setSelectedEmployee] = useState(
+    service?.employee?.id
+  );
+  console.log('service', service, selectedEmployee);
   const deleteInvoiceService = useDeleteInvoiceItem(invoiceId, 'service');
 
-  console.log('service', service?.employee?.firstName);
+  const { data: servicesEmployee, isLoading } = useGetServicesEmployeeQuery(
+    service?.service?.id,
+    ''
+  );
+  const updateServiceEmployee = useUpdateInvoiceEmployee(invoiceId, 'service');
+
+  const employeesList =
+    servicesEmployee?.results?.map((item) => ({
+      label: item?.name,
+      id: item?.id,
+      duration: item?.duration,
+      price: item?.price,
+    })) || [];
 
   const handleDelete = () => {
     deleteInvoiceService.mutate(service?.id, {
@@ -42,6 +63,19 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
   const handleClick = () => {
     setOpen(!open);
   };
+
+  const handleAddEmployee = (employeeId) => {
+    updateServiceEmployee.mutate(employeeId, {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Service employee successfully updated!',
+          severity: 'success',
+        });
+      },
+    });
+  };
+
   return (
     <>
       <ChangePriceModal
@@ -129,9 +163,49 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
           <Typography sx={{ fontSize: '12px', color: '#808080' }}>
             with
           </Typography>
-          <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+          {/* <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
             {service?.employee?.firstName} {service?.employee?.lastName}
-          </Typography>
+          </Typography> */}
+          {isLoading ? (
+            <CircularProgress
+              sx={{
+                width: '40px !important',
+                height: '40px !important',
+              }}
+            />
+          ) : (
+            <StyledAutocomplete
+              disablePortal
+              id='employee'
+              value={
+                employeesList.find(
+                  (employee) => employee.id === selectedEmployee
+                )?.label
+              }
+              options={employeesList}
+              sx={{}}
+              onChange={(event, newValue) => {
+                if (newValue) {
+                  setSelectedEmployee(newValue.id);
+                  handleAddEmployee(newValue.id);
+                  // const selectedService = services.find(
+                  //   (item) => item.service === service.service
+                  // );
+
+                  // selectedService.employee = newValue.id;
+                  // selectedService.price = newValue.price;
+                  // selectedService.duration = newValue.duration;
+                }
+              }}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  placeholder='Employee'
+                  variant='standard'
+                />
+              )}
+            />
+          )}
         </Box>
         <Divider />
       </Box>
