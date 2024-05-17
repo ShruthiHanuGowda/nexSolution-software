@@ -1,14 +1,22 @@
 import { useState } from 'react';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import {
+  Autocomplete,
   Box,
+  CircularProgress,
   Collapse,
   Divider,
   List,
   ListItemButton,
+  styled,
+  TextField,
   Typography,
 } from '@mui/material';
-import { useDeleteInvoiceItem } from 'apis/Invoice/invoiceApi';
+import {
+  useDeleteInvoiceItem,
+  useUpdateInvoiceEmployee,
+} from 'apis/Invoice/invoiceApi';
+import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
 import { useSetAtom } from 'jotai';
 
 import { Body2 } from '@flyksoft/design/components';
@@ -19,10 +27,24 @@ import { ChangeProductPriceModal } from './ChangeProductPriceModal';
 
 const ProductCheckoutComponent = ({ product, invoiceId }) => {
   const [open, setOpen] = useState(false);
+  const [selectedEmployee, setSelectedEmployee] = useState(
+    product?.employee?.id
+  );
   const setAlert = useSetAtom(alertAtom);
   const [openPriceModal, setOpenPriceModal] = useState(false);
 
   const deleteInvoiceProduct = useDeleteInvoiceItem(invoiceId, 'product');
+
+  const { data: searchEmployee, isLoading } = useGetEmployeesSearch(' ');
+  const updateProductEmployee = useUpdateInvoiceEmployee(invoiceId, 'product');
+
+  const employeesList =
+    searchEmployee?.results?.map((item) => ({
+      label: item?.name,
+      id: item?.id,
+      duration: item?.duration,
+      price: item?.price,
+    })) || [];
 
   const handleDelete = () => {
     deleteInvoiceProduct.mutate(product?.id, {
@@ -38,6 +60,18 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
 
   const handleClick = () => {
     setOpen(!open);
+  };
+
+  const handleAddEmployee = (employeeId) => {
+    updateProductEmployee.mutate(employeeId, {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Product employee successfully updated!',
+          severity: 'success',
+        });
+      },
+    });
   };
   return (
     <>
@@ -140,9 +174,49 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
           sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center', pl: 8 }}
         >
           <Body2 sx={{ fontSize: '12px', color: '#808080' }}>sold by</Body2>
-          <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+          {/* <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
             {product?.employee?.firstName} {product?.employee?.lastName}
-          </Typography>
+          </Typography> */}
+          {isLoading ? (
+            <CircularProgress
+              sx={{
+                width: '40px !important',
+                height: '40px !important',
+              }}
+            />
+          ) : (
+            <StyledAutocomplete
+              disablePortal
+              id='employee'
+              value={
+                employeesList.find(
+                  (employee) => employee.id === selectedEmployee
+                )?.label
+              }
+              options={employeesList}
+              sx={{}}
+              onChange={(event, newValue) => {
+                if (newValue) {
+                  setSelectedEmployee(newValue.id);
+                  handleAddEmployee(newValue.id);
+                  // const selectedService = services.find(
+                  //   (item) => item.service === service.service
+                  // );
+
+                  // selectedService.employee = newValue.id;
+                  // selectedService.price = newValue.price;
+                  // selectedService.duration = newValue.duration;
+                }
+              }}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  placeholder='Employee'
+                  variant='standard'
+                />
+              )}
+            />
+          )}
         </Box>
         <Divider />
       </Box>
@@ -150,3 +224,53 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
   );
 };
 export default ProductCheckoutComponent;
+
+const StyledAutocomplete = styled(Autocomplete)({
+  pl: { lg: 5, xs: 4 },
+  alignContent: 'center',
+  '&.MuiAutocomplete-root': {
+    width: 'max-content',
+    minWidth: '210px',
+    paddingLeft: 0,
+  },
+  '& .MuiTypography-root': {
+    fontSize: '14px',
+    fontWeight: 600,
+  },
+
+  '& .MuiInputBase-root': {
+    border: 'unset !important',
+    borderRadius: 0,
+    height: 'unset',
+    padding: '5px',
+  },
+  '& .MuiInputBase-root:hover': {
+    border: 0,
+  },
+  '& .MuiInputBase-input': {
+    textAlign: 'center',
+    padding: '0px !important',
+    border: 'unset',
+  },
+  '& .MuiInputBase-root:focus-within': {
+    border: 0,
+  },
+  '& .MuiInput-root::before': {
+    borderBottom: 'unset',
+  },
+  '& .MuiInput-root:hover::before': {
+    borderBottom: 'unset',
+  },
+  '& .MuiAutocomplete-input': {
+    fontSize: '14px',
+    fontWeight: 500,
+    height: 'unset',
+  },
+  '.MuiAutocomplete-popupIndicator': {
+    border: 'unset !important',
+    boxShadow: 'unset !important',
+  },
+  '& .MuiAutocomplete-clearIndicator': {
+    display: 'none',
+  },
+});
