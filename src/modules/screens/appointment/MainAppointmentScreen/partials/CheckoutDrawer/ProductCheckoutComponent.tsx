@@ -36,7 +36,11 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
   const deleteInvoiceProduct = useDeleteInvoiceItem(invoiceId, 'product');
 
   const { data: searchEmployee, isLoading } = useGetEmployeesSearch(' ');
-  const updateProductEmployee = useUpdateInvoiceEmployee(invoiceId, 'product');
+  const updateProductEmployee = useUpdateInvoiceEmployee(
+    invoiceId,
+    'product',
+    product?.product?.id
+  );
 
   const employeesList =
     searchEmployee?.results?.map((item) => ({

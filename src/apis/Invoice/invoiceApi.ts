@@ -363,11 +363,12 @@ export const useAddInvoiceMembership = (invoiceId: string) => {
 const changeInvoiceEmployee = async (
   invoiceId: string,
   type: string,
+  itemId: string,
   employeeId: string,
   token: string
 ) => {
   const response = await fetch(
-    `${BASE_URL}/invoice/${invoiceId}/${type}/changeEmployee`,
+    `${BASE_URL}/invoice/${invoiceId}/${type}/${itemId}/changeEmployee`,
     {
       method: 'PATCH',
       headers: {
@@ -385,7 +386,11 @@ const changeInvoiceEmployee = async (
   return response.json();
 };
 
-export const useUpdateInvoiceEmployee = (invoiceId: string, type: string) => {
+export const useUpdateInvoiceEmployee = (
+  invoiceId: string,
+  type: string,
+  itemId: string
+) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
 
@@ -397,6 +402,7 @@ export const useUpdateInvoiceEmployee = (invoiceId: string, type: string) => {
       return changeInvoiceEmployee(
         invoiceId,
         type,
+        itemId,
         employeeId,
         loginResponse?.accessToken
       );
