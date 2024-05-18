@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import { Autocomplete, ListSubheader, Paper, Typography } from '@mui/material';
 import { useGetEmployeesServiceSearch } from 'apis/Employee/EmployeeApis';
-import {
-  useAddInvoiceService,
-  useGetInvoiceDetail,
-} from 'apis/Invoice/invoiceApi';
+import { useAddInvoiceService } from 'apis/Invoice/invoiceApi';
 import { useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, Box, InputText } from '@flyksoft/design/components';
@@ -24,7 +21,6 @@ const ServicesCheckout = ({ invoiceId }) => {
     serviceQuery,
     selectedAppintmentTime?.employee
   );
-  const { data: invoiceDetails } = useGetInvoiceDetail(invoiceId);
 
   const addInvoiceService = useAddInvoiceService(invoiceId);
 

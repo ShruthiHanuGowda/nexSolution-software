@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Avatar, IconButton, Menu, MenuItem, Typography } from '@mui/material';
 import {
   useAppointmentStatusUpdate,
@@ -22,11 +23,14 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import { checkoutDrawerAtom } from './WaitListDrawer/CheckoutDrawer';
 import { appointmentEditDrawerAtom } from './AppointmentEditDrawer';
+import { CustomerDetailDrawerAtom } from './CustomerDetailDrawer';
 
 export const appointmentInfoDrawerAtom = atom('');
 export const AppointmentInfoDrawer = () => {
-  const setCheckoutDrawer = useSetAtom(checkoutDrawerAtom);
+  const navigate = useNavigate();
 
+  const setCheckoutDrawer = useSetAtom(checkoutDrawerAtom);
+  const setCustomerDetailDrawerAtom = useSetAtom(CustomerDetailDrawerAtom);
   const [appointmentInfoDrawer, setAppointmentInfoDrawer] = useAtom(
     appointmentInfoDrawerAtom
   );
@@ -241,6 +245,14 @@ export const AppointmentInfoDrawer = () => {
               flexDirection: 'column',
               gap: 3,
               p: 3,
+              cursor: 'pointer',
+            }}
+            onClick={() => {
+              setAppointmentInfoDrawer('');
+              setCustomerDetailDrawerAtom(appointmentDetails?.customer?.id);
+              navigate(
+                `/en/appointment/customer/details/${appointmentDetails?.customer?.id}`
+              );
             }}
           >
             <Box

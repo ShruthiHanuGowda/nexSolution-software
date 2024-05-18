@@ -20,7 +20,6 @@ import { appintmentTimeAtom } from '../../MainAppointmentScreen';
 
 const ServiceEditComponent = ({ service, index, services, setServices }) => {
   const timeInfo = useAtomValue(appintmentTimeAtom);
-  console.log('servicewwwwwwwwww', service);
   const [selectedEmployee, setSelectedEmployee] = useState(timeInfo?.employee);
 
   const initialTime = convertTimeToTimePicker(service?.startAt);
@@ -73,16 +72,27 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
               }
               options={employeesList}
               sx={{}}
+              // onChange={(event, newValue) => {
+              //   if (newValue) {
+              //     setSelectedEmployee(newValue.id);
+              //     const selectedService = services.find(
+              //       (item) => item.service === service.service
+              //     );
+
+              //     selectedService.employee = newValue.id;
+              //     selectedService.price = newValue.price;
+              //     selectedService.duration = newValue.duration;
+              //   }
+              // }}
               onChange={(event, newValue) => {
                 if (newValue) {
                   setSelectedEmployee(newValue.id);
-                  const selectedService = services.find(
-                    (item) => item.service === service.service
-                  );
-
-                  selectedService.employee = newValue.id;
-                  selectedService.price = newValue.price;
-                  selectedService.duration = newValue.duration;
+                  // Directly update the service at the given index
+                  services[index].employee = newValue.id;
+                  services[index].price = newValue.price;
+                  services[index].duration = newValue.duration;
+                  // Trigger a state update to re-render the component
+                  setServices([...services]);
                 }
               }}
               renderInput={(params) => (
@@ -113,13 +123,20 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
                 },
               }}
               value={startTime}
+              // onChange={(newValue) => {
+              //   setStartTime(newValue);
+              //   const selectedService = services.find(
+              //     (item) => item.service === service.service
+              //   );
+
+              //   selectedService.startAt = get24HourTimeFromISOString(newValue);
+              // }}
               onChange={(newValue) => {
                 setStartTime(newValue);
-                const selectedService = services.find(
-                  (item) => item.service === service.service
-                );
-
-                selectedService.startAt = get24HourTimeFromISOString(newValue);
+                // Directly update the service at the given index
+                services[index].startAt = get24HourTimeFromISOString(newValue);
+                // Trigger a state update to re-render the component
+                setServices([...services]);
               }}
             />
             {/* <StyledFormControl variant='standard'>
