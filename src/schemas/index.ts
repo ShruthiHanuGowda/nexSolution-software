@@ -235,3 +235,16 @@ export const packageSchema = yup.object().shape({
   showOnline: yup.boolean().required('Show online is required'),
   items: yup.array().of(itemPackageSchema).required('Items are required'),
 });
+
+export const manualPackageSchema = yup.object().shape({
+  customer: yup.string().required('customer ID is required'),
+  name: yup.string().required('Name required'),
+  expireMonths: yup.number().required('Expire months is required'),
+  initialPayments: yup.object().shape({
+    isActive: yup.boolean().required(),
+    discount: yup.number().notRequired(),
+  }),
+  showOnline: yup.boolean().required('Show online is required'),
+  autoRenew: yup.boolean().required('Auto Renew is required'),
+  items: yup.array().of(itemPackageSchema).required('Items are required'),
+});

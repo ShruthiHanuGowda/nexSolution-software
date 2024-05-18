@@ -1,6 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import axios, { isAxiosError } from 'axios';
 import { useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
@@ -82,4 +82,35 @@ export const useEditPackage = () => {
     },
   });
   return { handleEditPackage, isLoading };
+};
+
+export const useCreateManualPackage = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleCreateManualPackage,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['create-manual-package'],
+    mutationFn: (body) => axios.post(`${BASE_URL}/manualPackage`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['manualPackages']);
+      setAlert({
+        open: true,
+        message: `Manual Package created successfully!`,
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { handleCreateManualPackage, isLoading, isSuccess };
 };

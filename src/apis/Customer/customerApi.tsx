@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
+import axios from 'axios';
 import { useAtomValue } from 'jotai';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
@@ -11,7 +12,7 @@ import {
 } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerDetailsHistory/partials/HistoryFilterDrawer';
 import { timeLineFilterAtom } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerTabs/partials';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
-
+import { CustomerResponse } from 'types/Customer/customer';
 const createCustomer = async (
   branchId: string,
   newCustomer: any,
@@ -926,6 +927,17 @@ export const useDeleteTimeLine = (customerId: string) => {
       onSuccess: () => {
         queryClient.refetchQueries('customerTimeLines');
       },
+    }
+  );
+};
+
+export const useGetCustomersQuery = (query: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery<{results:CustomerResponse[]}>(
+    ['customers', query],
+    () => axios.get(`${BASE_URL}/search/customer/${query}`).then((x) => x.data),
+    {
+      enabled: !!loginResponse?.accessToken,
     }
   );
 };

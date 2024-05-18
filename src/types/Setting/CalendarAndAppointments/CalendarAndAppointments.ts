@@ -1,0 +1,19 @@
+export interface IEnableCancellation {
+  late: boolean;
+  noShow: boolean;
+  normal: boolean;
+}
+
+export interface IVisibleHour {
+  isOpen: boolean;
+  weekDay: number;
+  startAt: string;
+  endAt: string;
+}
+
+export interface IDisplayPreferencesRes {
+  startOfWeek: string;
+  enableCancellations: IEnableCancellation;
+  specialHours: any[];
+  visibleHours: IVisibleHour[];
+}

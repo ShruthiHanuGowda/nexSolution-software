@@ -1,19 +1,21 @@
-import { useState } from 'react'
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { useTheme } from '@mui/system';
-import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
+import { useState } from 'react';
 import RadioGroup from '@mui/material/RadioGroup';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
-import {
-  Button,
-} from '@flyksoft/design/components';
+import { useTheme } from '@mui/system';
 
-export const StartOfWeek = () => {
+import { Button } from '@flyksoft/design/components';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  Box,
+  FormControlLabel,
+  Grid,
+} from '@flyksoft/design/components/importer';
+import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
+import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
+
+export const StartOfWeek = (props) => {
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
-  const [startWeek, setStartWeek] = useState<string>("");
+  const [startWeek, setStartWeek] = useState<string>('');
   function handleAddressChange(event: React.ChangeEvent<HTMLInputElement>) {
     setStartWeek((event.target as HTMLInputElement).value);
   }
@@ -50,52 +52,56 @@ export const StartOfWeek = () => {
         <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
           Week starts on
         </Body2>
-        {editMode ? <Grid item lg={12} mt={2}>
-          <RadioGroup
-            aria-labelledby='demo-controlled-radio-buttons-group'
-            name='controlled-radio-buttons-group'
-            value={startWeek}
-            onChange={handleAddressChange}
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              width: '100%',
-              '.MuiFormControlLabel-root': {
-                marginRight: 1,
-                marginLeft: -0.5,
-              },
-            }}
-          >
-            <FormControlLabel
-              value={'Sunday'}
-              control={<Radio />}
-              label='Sunday'
+        {editMode ? (
+          <Grid item lg={12} mt={2}>
+            <RadioGroup
+              aria-labelledby='demo-controlled-radio-buttons-group'
+              name='controlled-radio-buttons-group'
+              value={startWeek}
               onChange={handleAddressChange}
-            />
-
-            <FormControlLabel
-              value={'Monday'}
-              control={<Radio />}
-              label='Monday'
-              onChange={handleAddressChange}
-            />
-          </RadioGroup>
-          <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-            <Button variant='outlined' onClick={() => setEditMode(false)}>
-              Cancel
-            </Button>
-            <Button
-              sx={{ borderRadius: '10px !important', px: 4 }}
-              variant='contained'
-              onClick={() => setEditMode(false)}
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                width: '100%',
+                '.MuiFormControlLabel-root': {
+                  marginRight: 1,
+                  marginLeft: -0.5,
+                },
+              }}
             >
-              Save
-            </Button>
-          </Box>
-        </Grid> : <Body2 mt={1} fontSize={15} fontWeight={500}>
-          Monday
-        </Body2>}
+              <FormControlLabel
+                value={'Sunday'}
+                control={<Radio />}
+                label='Sunday'
+                onChange={handleAddressChange}
+              />
+
+              <FormControlLabel
+                value={'Monday'}
+                control={<Radio />}
+                label='Monday'
+                onChange={handleAddressChange}
+              />
+            </RadioGroup>
+            <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+              <Button variant='outlined' onClick={() => setEditMode(false)}>
+                Cancel
+              </Button>
+              <Button
+                sx={{ borderRadius: '10px !important', px: 4 }}
+                variant='contained'
+                onClick={() => setEditMode(false)}
+              >
+                Save
+              </Button>
+            </Box>
+          </Grid>
+        ) : (
+          <Body2 mt={1} fontSize={15} fontWeight={500}>
+            {props.startOfWeek}
+          </Body2>
+        )}
       </Grid>
     </Grid>
-  )
-}
+  );
+};

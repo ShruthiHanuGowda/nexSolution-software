@@ -1,17 +1,24 @@
-import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { CalendarAppointmentSidebar } from '../CalendarAppointmentSidebar/CalendarAppointmentSidebar';
 import { useTheme } from '@mui/system';
-import { VisiblityHours } from './partials/VisibleHours/VisibleHours';
+import { useGetBranchDisplayPreferencesQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+
+import { CalendarAppointmentSidebar } from '../CalendarAppointmentSidebar/CalendarAppointmentSidebar';
+
 import { StartOfWeek } from './partials/StartOfWeek/StartOfWeek';
 import { Visiblity } from './partials/Visibility/Visiblity';
-
+import { VisiblityHours } from './partials/VisibleHours/VisibleHours';
 export const DisplayPreferences = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-
+  const {
+    data: displayPreferences,
+    isLoading: displayPerferencesLoading,
+    isError,
+  } = useGetBranchDisplayPreferencesQuery();
+  console.log('displayPreferences: ', displayPreferences);
   return (
     <>
       <Grid
@@ -42,8 +49,8 @@ export const DisplayPreferences = () => {
               Display Preferences
             </Body2>
           </Grid>
-          <VisiblityHours />
-          <StartOfWeek />
+          <VisiblityHours visibleHours={displayPreferences?.visibleHours} />
+          <StartOfWeek startOfWeek={displayPreferences?.startOfWeek} />
           <Visiblity />
         </Grid>
       </Grid>
