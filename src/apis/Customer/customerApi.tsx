@@ -930,53 +930,30 @@ export const useDeleteTimeLine = (customerId: string) => {
   );
 };
 
-// const updateTimeline = async (
-//   branchId: string,
-//   customerId: string,
-//   timelineId: string,
-//   timeline: any,
-//   token: string
-// ) => {
-//   const response = await fetch(
-//     `${BASE_URL}/customer/${customerId}/timeLine/${timelineId}`,
-//     {
-//       method: 'POST',
-//       headers: {
-//         token: token,
-//         branchId: branchId,
-//         id: customerId,
-//         timeline: timelineId,
-//         'Content-Type': 'application/json',
-//       },
-//       body: JSON.stringify(timeline),
-//     }
-//   );
-//   if (!response.ok) {
-//     throw new Error('Network response was not ok');
-//   }
-//   return response.json();
-// };
-// export const useUpdateTimeline = (branchId: string, customerId: string) => {
-//   const loginResponse = useAtomValue(loginResponseAtom);
-//   const query = useQuery(
-//     ['updateTimeline', branchId, filter],
-//     () => {
-//       if (!loginResponse?.accessToken) {
-//         throw new Error('Access token is not available');
-//       }
-//       return updateTimeline(
-//         branchId,
-//         customerId,
-//         timelineId,
-//         timeline,
-//         loginResponse?.accessToken
-//       );
-//     },
-//     {
-//       onSuccess: () => {},
-//       enabled: !!loginResponse?.accessToken,
-//     }
-//   );
+const fetchSearchCustomers = async (query: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/search/customer/${query}`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetSearchCustomers = (query: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['searchCustomers', query],
 
-//   return query;
-// };
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchSearchCustomers(query, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!query && !!loginResponse?.accessToken,
+    }
+  );
+};
