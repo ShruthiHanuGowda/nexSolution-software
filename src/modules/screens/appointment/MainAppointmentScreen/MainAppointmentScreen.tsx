@@ -74,6 +74,7 @@ export const newAppintmentTimeAtom = atom(false);
 
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
+  const [currentView, setCurrentView] = useState('timeGridDay');
   const checkoutDrawer = useAtomValue(checkoutDrawerAtom);
   const checkoutPreviewDrawer = useAtomValue(checkoutPreviewDrawerAtom);
   const paymentDrawer = useAtomValue(paymentDrawerAtom);
@@ -138,7 +139,17 @@ const MainAppointmentScreen = () => {
         .map((_, i) => refs[i] || createRef())
     );
   }, [appointmentFilter?.employeeIds]);
+
+  useEffect(() => {
+    calendarRefs.forEach((ref) => {
+      if (ref.current) {
+        const calendarApi = ref.current.getApi();
+        calendarApi.changeView(currentView);
+      }
+    });
+  }, [currentView]);
   const handleViewChange = (viewName) => {
+    setCurrentView(viewName);
     calendarRefs.forEach((ref) => {
       if (ref.current) {
         const calendarApi = ref.current.getApi();
@@ -217,6 +228,8 @@ const MainAppointmentScreen = () => {
     // Calculate the duration in minutes
     const duration = (endTime.getTime() - startTime.getTime()) / (1000 * 60);
 
+    const view = eventInfo.view.type;
+
     if (agenda) {
       return (
         <Box
@@ -253,13 +266,13 @@ const MainAppointmentScreen = () => {
               <Body2
                 sx={{ fontWeight: 400, fontSize: '10px', color: '#494454' }}
               >
-                {/* {startTime} - {endTime} */}
+                {startTime.toLocaleTimeString()} -{' '}
+                {endTime.toLocaleTimeString()}
               </Body2>
             </Box>
           </Box>
           <Body2 sx={{ fontWeight: 500, fontSize: '12px', color: '#494454' }}>
-            {/* {eventInfo.event.extendedProps.service} */}
-            Manicure
+            {eventInfo.event.extendedProps.service}
           </Body2>
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
             <Badge
@@ -283,46 +296,77 @@ const MainAppointmentScreen = () => {
           </Box>
         </Box>
       );
-    } else
+    } else if (view === 'dayGridMonth') {
+      return (
+        <Avatar
+          sx={{
+            width: 17,
+            height: 17,
+            mr: 1,
+          }}
+          alt='customer'
+          src={eventInfo.event.extendedProps.employeeImage}
+        />
+      );
+    } else if (view === 'timeGridWeek') {
       return (
         <Box
           sx={{
             display: 'flex',
-            p: '2px',
+            px: '4px',
+            pt: '1px',
           }}
         >
           <Avatar
             sx={{
-              width: 17,
-              height: 17,
+              width: 24,
+              height: 24,
               mr: 1,
             }}
             alt='customer'
             src={eventInfo.event.extendedProps.employeeImage}
           />
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-            }}
-          >
-            <Body2 sx={{ fontWeight: 400, fontSize: '11px' }}>
-              {eventInfo?.event?.extendedProps?.customer}
-            </Body2>
-            {duration >= 30 && (
-              <Body2 sx={{ fontWeight: 600, fontSize: '11px' }}>
-                {eventInfo?.event?.extendedProps?.service}
-              </Body2>
-            )}
-            {duration >= 45 && (
-              <Body2 sx={{ fontWeight: 400, fontSize: '8px' }}>
-                {startTime.toLocaleTimeString()} -{' '}
-                {endTime.toLocaleTimeString()}
-              </Body2>
-            )}
-          </Box>
         </Box>
       );
+    }
+    return (
+      <Box
+        sx={{
+          display: 'flex',
+          p: '2px',
+        }}
+      >
+        <Avatar
+          sx={{
+            width: 17,
+            height: 17,
+            mr: 1,
+          }}
+          alt='customer'
+          src={eventInfo.event.extendedProps.employeeImage}
+        />
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+          }}
+        >
+          <Body2 sx={{ fontWeight: 400, fontSize: '11px' }}>
+            {eventInfo?.event?.extendedProps?.customer}
+          </Body2>
+          {duration >= 30 && (
+            <Body2 sx={{ fontWeight: 600, fontSize: '11px' }}>
+              {eventInfo?.event?.extendedProps?.service}
+            </Body2>
+          )}
+          {duration >= 45 && (
+            <Body2 sx={{ fontWeight: 400, fontSize: '8px' }}>
+              {startTime.toLocaleTimeString()} - {endTime.toLocaleTimeString()}
+            </Body2>
+          )}
+        </Box>
+      </Box>
+    );
   }
 
   return (
@@ -354,7 +398,7 @@ const MainAppointmentScreen = () => {
           style={{
             display: 'flex',
             overflowX: 'auto',
-            height: '2375px',
+            height: '1515px',
           }}
         >
           {appointmentFilter?.employeeIds?.length === 0 ? (
@@ -375,6 +419,8 @@ const MainAppointmentScreen = () => {
                 slotDuration='00:15:00'
                 slotLabelInterval='01:00:00'
                 allDaySlot={false}
+                slotMinTime='08:00:00' // Calendar starts at 8 AM
+                slotMaxTime='23:00:00' // Calendar ends at 11 PM
               />
             </div>
           ) : (
@@ -419,6 +465,7 @@ const MainAppointmentScreen = () => {
                     </Body2>
                   </Box>
                   <FullCalendar
+                    key={currentView}
                     ref={calendarRefs[index]}
                     plugins={[
                       dayGridPlugin,
@@ -444,6 +491,44 @@ const MainAppointmentScreen = () => {
                     allDaySlot={false}
                     events={events}
                     initialView={'timeGridDay'}
+                    slotMinTime='08:00:00' // Calendar starts at 8 AM
+                    slotMaxTime='23:00:00' // Calendar ends at 11 PM
+                    dayHeaderContent={(args) => {
+                      const view = args.view.type;
+                      if (view === 'timeGridWeek') {
+                        const date = args.date;
+                        const options = { weekday: 'short', day: 'numeric' };
+                        const dateString = new Intl.DateTimeFormat(
+                          'en-US',
+                          options
+                        ).format(date);
+                        const [weekday, day] = dateString.split(' ');
+                        return (
+                          <div>
+                            <div
+                              style={{ fontSize: '14px', fontWeight: '500' }}
+                            >
+                              {day}
+                            </div>
+                            <div
+                              style={{ fontSize: '14px', fontWeight: '500' }}
+                            >
+                              {weekday}
+                            </div>
+                          </div>
+                        );
+                      } else if (view === 'timeGridDay') {
+                        const date = args.date;
+                        const options = { weekday: 'long' };
+                        const dateString = new Intl.DateTimeFormat(
+                          'en-US',
+                          options
+                        ).format(date);
+                        return dateString;
+                      } else {
+                        return args.text;
+                      }
+                    }}
                   />
                 </div>
               );
@@ -482,9 +567,13 @@ const MainAppointmentScreen = () => {
 export default MainAppointmentScreen;
 
 const StyleWrapper = styled(Box)`
-  /* .fc-event {
-    height: 95px;
-  } */
+  .fc-timeGridWeek-view .fc-event {
+    width: 36px !important;
+    border-radius: 50px;
+  }
+  .fc-timeGridWeek .fc-day {
+    border-right: 1px solid #e0e0e0;
+  }
 
   .hide-axis .fc-timegrid-slot-label {
     display: none;
@@ -509,6 +598,9 @@ const StyleWrapper = styled(Box)`
     height: unset;
   }
   .fc-timegrid-slot {
+    /* background-color: #f7f7f9; */
+  }
+  .fc .fc-today {
     background-color: #f7f7f9;
   }
 `;
