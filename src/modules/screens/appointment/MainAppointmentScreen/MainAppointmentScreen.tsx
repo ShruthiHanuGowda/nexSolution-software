@@ -298,15 +298,27 @@ const MainAppointmentScreen = () => {
       );
     } else if (view === 'dayGridMonth') {
       return (
-        <Avatar
+        <Box
           sx={{
-            width: 17,
-            height: 17,
-            mr: 1,
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            backgroundColor: '#E0DDEE',
+            border: '1px solid #5546A0',
+            width: '37px',
+            height: '37px',
+            borderRadius: '50%',
           }}
-          alt='customer'
-          src={eventInfo.event.extendedProps.employeeImage}
-        />
+        >
+          <Avatar
+            sx={{
+              width: 24,
+              height: 24,
+            }}
+            alt='customer'
+            src={eventInfo.event.extendedProps.employeeImage}
+          />
+        </Box>
       );
     } else if (view === 'timeGridWeek') {
       return (
@@ -578,9 +590,6 @@ const StyleWrapper = styled(Box)`
   .hide-axis .fc-timegrid-slot-label {
     display: none;
   }
-  .fc .fc-today {
-    background-color: red;
-  }
   .fc-list-event-time,
   .fc-list-event-graphic {
     display: none;
@@ -597,10 +606,10 @@ const StyleWrapper = styled(Box)`
   .fc-list-event {
     height: unset;
   }
-  .fc-timegrid-slot {
+  .fc-timegrid-slot-minor {
     /* background-color: #f7f7f9; */
   }
   .fc .fc-today {
-    background-color: #f7f7f9;
+    background-color: #f7f7f9 !important;
   }
 `;
