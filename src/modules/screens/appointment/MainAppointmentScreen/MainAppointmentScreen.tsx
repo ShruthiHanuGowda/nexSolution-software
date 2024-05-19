@@ -441,6 +441,22 @@ const MainAppointmentScreen = () => {
                 id: service.id + service.service + service.startAt,
                 start: service.date + 'T' + service.startAt,
                 end: service.date + 'T' + service.endAt,
+                backgroundColor:
+                  service.status === 'confirmed'
+                    ? '#E0DDEE'
+                    : service.status === 'inService'
+                      ? '#FCE1EB'
+                      : service.status === 'completed'
+                        ? '#D0E3DE'
+                        : '#E9E8EA',
+                borderColor:
+                  service.status === 'confirmed'
+                    ? '#5546A0'
+                    : service.status === 'inService'
+                      ? '#EB5F8C'
+                      : service.status === 'completed'
+                        ? '#00674B'
+                        : '#494454',
                 extendedProps: {
                   customer: service.customer.name,
                   employeeImage: item?.employee?.image,
