@@ -73,7 +73,7 @@ const SearchShowCustomerAppointment = ({
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'flex-start !important',
-                backgroundColor: '##F7F7F9',
+                backgroundColor: '#F7F7F9',
               }}
             >
               <Body2 sx={{ fontSize: '14px', fontWeight: '500' }}>

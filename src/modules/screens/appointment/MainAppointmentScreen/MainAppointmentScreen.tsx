@@ -521,6 +521,7 @@ const MainAppointmentScreen = () => {
                     initialView={'timeGridDay'}
                     slotMinTime='08:00:00' // Calendar starts at 8 AM
                     slotMaxTime='23:00:00' // Calendar ends at 11 PM
+                    nowIndicator={true}
                     dayHeaderContent={(args) => {
                       const view = args.view.type;
                       if (view === 'timeGridWeek') {

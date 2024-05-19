@@ -161,7 +161,30 @@ export const AppointmentInfoDrawer = () => {
                 {/* <MenuItem onClick={() => handleStatus('completed')}>
                   Completed
                 </MenuItem> */}
+                <MenuItem onClick={() => handleStatus('confirmed')}>
+                  <Box
+                    sx={{
+                      mr: 1,
+                      width: '14px',
+                      height: '14px',
+                      borderRadius: '50%',
+                      backgroundColor: '#E0DDEE',
+                      border: '1px solid #5546A0',
+                    }}
+                  />
+                  Confirmed
+                </MenuItem>
                 <MenuItem onClick={() => handleStatus('inService')}>
+                  <Box
+                    sx={{
+                      mr: 1,
+                      width: '14px',
+                      height: '14px',
+                      borderRadius: '50%',
+                      backgroundColor: '#FCDFE9',
+                      border: '1px solid #EB5F8C',
+                    }}
+                  />
                   In Service
                 </MenuItem>
               </Menu>
@@ -183,8 +206,14 @@ export const AppointmentInfoDrawer = () => {
                       width: '16px',
                       height: '16px',
                       borderRadius: '50%',
-                      backgroundColor: '#E0DDEE',
-                      border: '1px solid #5546A0',
+                      backgroundColor:
+                        appointmentDetails?.status === 'confirmed'
+                          ? '#E0DDEE'
+                          : '#FCE1EB',
+                      border:
+                        appointmentDetails?.status === 'confirmed'
+                          ? '1px solid #5546A0'
+                          : '1px solid #EB5F8C',
                     }}
                   />
                   <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
