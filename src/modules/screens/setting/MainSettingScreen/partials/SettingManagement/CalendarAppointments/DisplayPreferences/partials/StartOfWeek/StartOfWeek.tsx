@@ -46,7 +46,7 @@ export const StartOfWeek: React.FC<IStartOfWeek> = (props) => {
         borderRadius: (theme: any) => theme.spacing(2.5),
         border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
         backgroundColor: (theme: any) => theme.palette.background.paper,
-        width: '550px',
+        width: '650px',
         [theme.breakpoints.down('sm')]: {
           width: 'auto',
         },

@@ -27,7 +27,11 @@ export const useGetBranchDisplayPreferencesQuery = () => {
 export const useEditVisibleHours = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
-  const { mutateAsync: handleEditVisibleHours, isLoading } = useMutation({
+  const {
+    mutateAsync: handleEditVisibleHours,
+    isLoading,
+    isSuccess,
+  } = useMutation({
     mutationKey: ['visible-hours'],
     mutationFn: (body: IVisibleHour) =>
       axios.put(`${BASE_URL}/branch/visibleHours`, body),
@@ -49,7 +53,7 @@ export const useEditVisibleHours = () => {
       }
     },
   });
-  return { handleEditVisibleHours, isLoading };
+  return { handleEditVisibleHours, isLoading, isSuccess };
 };
 
 export const useEditBusinessStartWeek = () => {
