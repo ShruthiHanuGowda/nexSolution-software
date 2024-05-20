@@ -214,6 +214,7 @@ export const useAppointmentStatusUpdate = (appointmentId: string) => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('appointmentDetails');
+        queryClient.refetchQueries('appointments');
       },
     }
   );
@@ -249,6 +250,64 @@ export const useUpdateAppointment = () => {
       onSuccess: () => {
         queryClient.refetchQueries('appointmentDetails');
         queryClient.refetchQueries('appointments');
+      },
+    }
+  );
+};
+
+const updateEmployeeAppointment = async (
+  appointmentId: string,
+  itemId: string,
+  employeeId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/appointment/${appointmentId}/${itemId}/employee`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        employee: employeeId,
+      }),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useUpdateAppointmentEmployee = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  return useMutation(
+    ({
+      appointmentId,
+      itemId,
+      employeeId,
+    }: {
+      appointmentId: string;
+      itemId: string;
+      employeeId: string;
+    }) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateEmployeeAppointment(
+        appointmentId,
+        itemId,
+        employeeId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('appointments');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
       },
     }
   );
