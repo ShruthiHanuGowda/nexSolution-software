@@ -5,6 +5,7 @@ import { useAtomValue, useSetAtom } from 'jotai';
 import {
   IDisplayPreferencesRes,
   IStartWeek,
+  IVisibilityCanceledAppointments,
   IVisibleHour,
 } from 'types/Setting/CalendarAndAppointments/CalendarAndAppointments';
 
@@ -77,4 +78,35 @@ export const useEditBusinessStartWeek = () => {
     },
   });
   return { handleEditBusinessStartWeek, isLoading };
+};
+
+export const useEditBusinessVisibilityCanceledAppointments = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleEditBusinessVisibilityCanceledAppointments,
+    isLoading,
+  } = useMutation({
+    mutationKey: ['visible-hours'],
+    mutationFn: (body: IVisibilityCanceledAppointments) =>
+      axios.patch(`${BASE_URL}/business/visibilityCanceledAppointments`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['v-canceled-appointments']);
+      setAlert({
+        open: true,
+        message: 'visibility canceled appointments edited successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { handleEditBusinessVisibilityCanceledAppointments, isLoading };
 };

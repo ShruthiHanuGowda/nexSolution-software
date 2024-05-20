@@ -53,8 +53,14 @@ export const DisplayPreferences = () => {
             isLoading={displayPerferencesLoading}
             visibleHours={displayPreferences?.visibleHours}
           />
-          <StartOfWeek startOfWeek={displayPreferences?.startOfWeek} />
-          <Visiblity />
+          <StartOfWeek
+            startOfWeek={displayPreferences?.startOfWeek}
+            isLoading={displayPerferencesLoading}
+          />
+          <Visiblity
+            isLoading={displayPerferencesLoading}
+            enableCancellations={displayPreferences?.enableCancellations}
+          />
         </Grid>
       </Grid>
     </>

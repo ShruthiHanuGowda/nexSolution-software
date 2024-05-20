@@ -1,28 +1,49 @@
-import { useState } from 'react'
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { useEffect, useState } from 'react';
+import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
+import { useEditBusinessVisibilityCanceledAppointments } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
+
+import { Button } from '@flyksoft/design/components';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import {
-  Button,
-} from '@flyksoft/design/components';
+  Box,
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design/components/importer';
+import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
 
 interface CollTypes {
-  NormalCancellation: boolean;
-  LateCancellation: boolean;
-  NoShow: boolean;
+  normal: boolean;
+  late: boolean;
+  noShow: boolean;
 }
 
-export const Visiblity = () => {
+interface IVisibility {
+  isLoading: boolean;
+  enableCancellations: CollTypes;
+}
+
+export const Visiblity: React.FC<IVisibility> = (props) => {
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [collectionType, setCollectionType] = useState<CollTypes>({
-    NormalCancellation: false,
-    LateCancellation: false,
-    NoShow: false,
+    normal: false,
+    late: false,
+    noShow: false,
   });
+  const { handleEditBusinessVisibilityCanceledAppointments, isLoading } =
+    useEditBusinessVisibilityCanceledAppointments();
+
+  const submitHandleBVCA = async () => {
+    await handleEditBusinessVisibilityCanceledAppointments();
+  };
+  useEffect(() => {
+    if (props?.enableCancellations) {
+      setCollectionType(props?.enableCancellations);
+    }
+  }, [props?.enableCancellations]);
+
   return (
     <Grid
       item
@@ -50,13 +71,12 @@ export const Visiblity = () => {
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
           Usually when appointments are canceled, they are no longer visible on
-          the calendar. Select the types of cancellations you would still like to see
-          as "Canceled" on the calendar.
+          the calendar. Select the types of cancellations you would still like
+          to see as "Canceled" on the calendar.
         </Body2>
       </Grid>
-      {editMode ?
-
-        <Grid container direction="column">
+      {editMode ? (
+        <Grid container direction='column'>
           <FormControlLabel
             sx={{
               marginTop: ' .5rem',
@@ -70,8 +90,13 @@ export const Visiblity = () => {
                 defaultChecked={true}
                 sx={{ mr: 2 }}
                 size='medium'
-                checked={collectionType.NormalCancellation}
-                onChange={() => setCollectionType((prevState) => ({ ...prevState, NormalCancellation: !collectionType.NormalCancellation }))}
+                checked={collectionType.normal}
+                onChange={() =>
+                  setCollectionType((prevState) => ({
+                    ...prevState,
+                    normal: !collectionType.normal,
+                  }))
+                }
               />
             }
             label='Normal Cancellation'
@@ -89,8 +114,13 @@ export const Visiblity = () => {
                 defaultChecked={true}
                 sx={{ mr: 2 }}
                 size='medium'
-                checked={collectionType.LateCancellation}
-                onChange={() => setCollectionType((prevState) => ({ ...prevState, LateCancellation: !collectionType.LateCancellation }))}
+                checked={collectionType.late}
+                onChange={() =>
+                  setCollectionType((prevState) => ({
+                    ...prevState,
+                    late: !collectionType.late,
+                  }))
+                }
               />
             }
             label='Late Cancellation'
@@ -108,8 +138,13 @@ export const Visiblity = () => {
                 defaultChecked={true}
                 sx={{ mr: 2 }}
                 size='medium'
-                checked={collectionType.NoShow}
-                onChange={() => setCollectionType((prevState) => ({ ...prevState, NoShow: !collectionType.NoShow }))}
+                checked={collectionType.noShow}
+                onChange={() =>
+                  setCollectionType((prevState) => ({
+                    ...prevState,
+                    noShow: !collectionType.noShow,
+                  }))
+                }
               />
             }
             label='No Show'
@@ -121,33 +156,31 @@ export const Visiblity = () => {
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
-              onClick={() => setEditMode(false)}
+              disabled={isLoading || props?.isLoading}
+              onClick={() => submitHandleBVCA()}
             >
               Save
             </Button>
           </Box>
         </Grid>
-        :
+      ) : (
         <>
-          <Grid item mt={2}>
-            <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-              Visible on calendar
-            </Body2>
-            <Body2 mt={1} fontSize={15} fontWeight={500}>
-              Late Cancellation, No Show
-            </Body2>
-          </Grid>
-          <Grid item mt={2}>
-            <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-              Visible on calendar
-            </Body2>
-            <Body2 mt={1} fontSize={15} fontWeight={500}>
-              Normal Cancellation
-            </Body2>
-          </Grid>
+          {props.isLoading ? (
+            <Skeleton />
+          ) : (
+            <>
+              <Grid item mt={2}>
+                <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
+                  Visible on calendar
+                </Body2>
+                <Body2 mt={1} fontSize={15} fontWeight={500}>
+                  Normal Cancellation
+                </Body2>
+              </Grid>
+            </>
+          )}
         </>
-      }
-
+      )}
     </Grid>
-  )
-} 
+  );
+};

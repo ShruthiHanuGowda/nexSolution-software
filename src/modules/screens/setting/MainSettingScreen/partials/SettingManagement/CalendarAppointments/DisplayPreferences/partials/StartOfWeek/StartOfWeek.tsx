@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Skeleton } from '@mui/material';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useTheme } from '@mui/system';
 import { useEditBusinessStartWeek } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
@@ -13,7 +14,12 @@ import {
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
 import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
 
-export const StartOfWeek = (props) => {
+interface IStartOfWeek {
+  isLoading: boolean;
+  startOfWeek: string | undefined;
+}
+
+export const StartOfWeek: React.FC<IStartOfWeek> = (props) => {
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [startWeek, setStartWeek] = useState<string>('');
@@ -24,6 +30,13 @@ export const StartOfWeek = (props) => {
   const submitEditStartWeek = () => {
     handleEditBusinessStartWeek({ startOfWeek: startWeek });
   };
+
+  useEffect(() => {
+    if (props?.startOfWeek) {
+      setStartWeek(props.startOfWeek.toLocaleLowerCase());
+    }
+  }, [props.startOfWeek]);
+
   return (
     <Grid
       item
@@ -54,9 +67,13 @@ export const StartOfWeek = (props) => {
         </Body2>
       </Grid>
       <Grid item mt={2}>
-        <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-          Week starts on
-        </Body2>
+        {props.isLoading ? (
+          <Skeleton />
+        ) : (
+          <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
+            Week starts on
+          </Body2>
+        )}
         {editMode ? (
           <Grid item lg={12} mt={2}>
             <RadioGroup
@@ -75,14 +92,14 @@ export const StartOfWeek = (props) => {
               }}
             >
               <FormControlLabel
-                value={'Sunday'}
+                value={'sunday'}
                 control={<Radio />}
                 label='Sunday'
                 onChange={handleAddressChange}
               />
 
               <FormControlLabel
-                value={'Monday'}
+                value={'monday'}
                 control={<Radio />}
                 label='Monday'
                 onChange={handleAddressChange}

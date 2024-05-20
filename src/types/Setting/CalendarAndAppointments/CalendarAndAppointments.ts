@@ -21,3 +21,9 @@ export interface IDisplayPreferencesRes {
 export interface IStartWeek {
   startOfWeek: string;
 }
+
+export interface IVisibilityCanceledAppointments {
+  normal: boolean;
+  late: boolean;
+  noShow: boolean;
+}
