@@ -17,3 +17,7 @@ export interface IDisplayPreferencesRes {
   specialHours: any[];
   visibleHours: IVisibleHour[];
 }
+
+export interface IStartWeek {
+  startOfWeek: string;
+}

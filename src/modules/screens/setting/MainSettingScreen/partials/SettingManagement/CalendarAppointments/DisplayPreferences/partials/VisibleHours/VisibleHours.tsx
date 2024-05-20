@@ -1,17 +1,74 @@
-import { useState } from 'react';
-import { FormLabel } from '@mui/material';
+import React, { useEffect, useState } from 'react';
+import { FormLabel, Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
+import { useEditVisibleHours } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
+import { IVisibleHour } from 'types/Setting/CalendarAndAppointments/CalendarAndAppointments';
 
 import { MenuItem, Select } from '@flyksoft/design';
 import { Button } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
+const HoursOption = [
+  { value: '9:00:00', lable: '9:00 AM' },
+  { value: '10:00:00', lable: '10:00 AM' },
+  { value: '11:00:00', lable: '11:00 AM' },
+  { value: '12:00:00', lable: '12:00 PM' },
+  { value: '13:00:00', lable: '13:00 PM' },
+  { value: '14:00:00', lable: '14:00 PM' },
+  { value: '15:00:00', lable: '15:00 PM' },
+  { value: '16:00:00', lable: '16:00 PM' },
+  { value: '17:00:00', lable: '17:00 PM' },
+  { value: '18:00:00', lable: '18:00 PM' },
+  { value: '19:00:00', lable: '19:00 PM' },
+];
 
-export const VisiblityHours = (props) => {
-  const [editMode, setEditMode] = useState<boolean>(false);
+interface IVisibleHoursProps {
+  isLoading: boolean;
+  visibleHours: IVisibleHour[];
+}
+
+export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
   const theme = useTheme();
+  const [editMode, setEditMode] = useState<boolean>(false);
+  const [visibleHoursList, setVisibleHoursList] = useState<IVisibleHour>([]);
+  const { handleEditVisibleHours, isLoading } = useEditVisibleHours();
 
+  const submitHandleVisibleHours = () => {
+    handleEditVisibleHours({ visibleHours: visibleHoursList });
+  };
+  useEffect(() => {
+    setVisibleHoursList(props.visibleHours);
+  }, [props.visibleHours]);
+
+  const handleEndAtChange = (value: string, index: number) => {
+    setVisibleHoursList((prevState) => {
+      return prevState.map((hour, hIndex) => {
+        if (hIndex === index) {
+          return {
+            ...hour,
+            endAt: value,
+          };
+        } else {
+          return hour;
+        }
+      });
+    });
+  };
+  const handleStartAtChange = (value: string, index: number) => {
+    setVisibleHoursList((prevState) => {
+      return prevState.map((hour, hIndex) => {
+        if (hIndex === index) {
+          return {
+            ...hour,
+            startAt: value,
+          };
+        } else {
+          return hour;
+        }
+      });
+    });
+  };
   return (
     <Grid
       item
@@ -44,68 +101,74 @@ export const VisiblityHours = (props) => {
       </Grid>
       {editMode ? (
         <Grid container direction={'column'}>
-          <Grid
-            mt={2}
-            item
-            sx={{
-              display: 'flex',
-              justifyContent: 'flex-start',
-              flexDirection: 'row',
-            }}
-          >
-            <Box>
-              <FormLabel
+          {props.isLoading ? (
+            <Skeleton />
+          ) : (
+            visibleHoursList?.map((vHour, index) => (
+              <Grid
+                mt={2}
+                item
                 sx={{
-                  marginBottom: '1rem',
-                  color: 'black',
-                  fontWeight: 500,
-                  fontSize: '14px',
+                  display: 'flex',
+                  justifyContent: 'flex-start',
+                  flexDirection: 'row',
                 }}
               >
-                From
-              </FormLabel>
-              <Select
-                sx={{ width: '200px', marginRight: '1rem', marginTop: '.4rem' }}
-                value='8:00 AM'
-                fullWidth
-              >
-                {[
-                  { value: '9:00 AM', lable: '9:00 AM' },
-                  { value: '10:00 AM', lable: '10:00 AM' },
-                ].map((i) => (
-                  <MenuItem value={i.value}>{i.lable}</MenuItem>
-                ))}
-              </Select>
-            </Box>
-            <Box>
-              <FormLabel
-                sx={{
-                  marginBottom: '1rem',
-                  marginTop: '.4rem',
-                  color: 'black',
-                  fontWeight: 500,
-                  fontSize: '14px',
-                }}
-              >
-                Until
-              </FormLabel>
-              <Select
-                sx={{
-                  width: '200px',
-                  marginTop: '.4rem',
-                }}
-                value='11:00 PM'
-                fullWidth
-              >
-                {[
-                  { value: '9:00 AM', lable: '9:00 AM' },
-                  { value: '10:00 AM', lable: '10:00 AM' },
-                ].map((i) => (
-                  <MenuItem value={i.value}>{i.lable}</MenuItem>
-                ))}
-              </Select>
-            </Box>
-          </Grid>
+                <Box>
+                  <FormLabel
+                    sx={{
+                      marginBottom: '1rem',
+                      color: 'black',
+                      fontWeight: 500,
+                      fontSize: '14px',
+                    }}
+                  >
+                    From
+                  </FormLabel>
+                  <Select
+                    sx={{
+                      width: '200px',
+                      marginRight: '1rem',
+                      marginTop: '.4rem',
+                    }}
+                    onChange={(e) => handleStartAtChange(e, index)}
+                    value={vHour.startAt}
+                    fullWidth
+                  >
+                    {HoursOption.map((i) => (
+                      <MenuItem value={i.value}>{i.lable}</MenuItem>
+                    ))}
+                  </Select>
+                </Box>
+                <Box>
+                  <FormLabel
+                    sx={{
+                      marginBottom: '1rem',
+                      marginTop: '.4rem',
+                      color: 'black',
+                      fontWeight: 500,
+                      fontSize: '14px',
+                    }}
+                  >
+                    Until
+                  </FormLabel>
+                  <Select
+                    sx={{
+                      width: '200px',
+                      marginTop: '.4rem',
+                    }}
+                    value={vHour.endAt}
+                    onChange={(e) => handleEndAtChange(e, index)}
+                    fullWidth
+                  >
+                    {HoursOption.map((i) => (
+                      <MenuItem value={i.value}>{i.lable}</MenuItem>
+                    ))}
+                  </Select>
+                </Box>
+              </Grid>
+            ))
+          )}
           <Grid>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
               <Button variant='outlined' onClick={() => setEditMode(false)}>
@@ -114,6 +177,8 @@ export const VisiblityHours = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
+                disabled={isLoading || props.isLoading}
+                onClick={() => submitHandleVisibleHours()}
               >
                 Save
               </Button>
@@ -125,13 +190,17 @@ export const VisiblityHours = (props) => {
           <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
             Visible Hours
           </Body2>
-          {props?.visibleHours?.map((vHour) => {
-            return (
-              <Body2 mt={1} fontSize={15} fontWeight={500}>
-                {`${vHour.startAt} - ${vHour.endAt}`}
-              </Body2>
-            );
-          })}
+          {!props.isLoading ? (
+            props?.visibleHours?.map((vHour) => {
+              return (
+                <Body2 mt={1} fontSize={15} fontWeight={500}>
+                  {`${vHour.startAt} - ${vHour.endAt}`}
+                </Body2>
+              );
+            })
+          ) : (
+            <Skeleton />
+          )}
         </Grid>
       )}
     </Grid>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useTheme } from '@mui/system';
+import { useEditBusinessStartWeek } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
 
 import { Button } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -19,6 +20,10 @@ export const StartOfWeek = (props) => {
   function handleAddressChange(event: React.ChangeEvent<HTMLInputElement>) {
     setStartWeek((event.target as HTMLInputElement).value);
   }
+  const { handleEditBusinessStartWeek, isLoading } = useEditBusinessStartWeek();
+  const submitEditStartWeek = () => {
+    handleEditBusinessStartWeek({ startOfWeek: startWeek });
+  };
   return (
     <Grid
       item
@@ -90,7 +95,8 @@ export const StartOfWeek = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => setEditMode(false)}
+                onClick={() => submitEditStartWeek()}
+                disabled={isLoading}
               >
                 Save
               </Button>

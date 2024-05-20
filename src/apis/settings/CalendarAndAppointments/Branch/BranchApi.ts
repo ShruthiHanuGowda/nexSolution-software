@@ -1,14 +1,16 @@
-import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import {
   IDisplayPreferencesRes,
+  IStartWeek,
   IVisibleHour,
 } from 'types/Setting/CalendarAndAppointments/CalendarAndAppointments';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+
 export const useGetBranchDisplayPreferencesQuery = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery<IDisplayPreferencesRes>(
@@ -25,11 +27,11 @@ export const useEditVisibleHours = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
   const { mutateAsync: handleEditVisibleHours, isLoading } = useMutation({
-    mutationKey: ['display-preferences'],
+    mutationKey: ['visible-hours'],
     mutationFn: (body: IVisibleHour) =>
       axios.put(`${BASE_URL}/branch/visibleHours`, body),
     onSuccess: () => {
-      queryClient.refetchQueries(['visible']);
+      queryClient.refetchQueries(['display-preferences']);
       setAlert({
         open: true,
         message: 'visible hours edited successfully!',
@@ -47,4 +49,32 @@ export const useEditVisibleHours = () => {
     },
   });
   return { handleEditVisibleHours, isLoading };
+};
+
+export const useEditBusinessStartWeek = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const { mutateAsync: handleEditBusinessStartWeek, isLoading } = useMutation({
+    mutationKey: ['visible-hours'],
+    mutationFn: (body: IStartWeek) =>
+      axios.patch(`${BASE_URL}/business/startWeek`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['start-week']);
+      setAlert({
+        open: true,
+        message: 'start of week edited successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { handleEditBusinessStartWeek, isLoading };
 };
