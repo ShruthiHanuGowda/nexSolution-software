@@ -5,11 +5,15 @@ import listPlugin from '@fullcalendar/list';
 import FullCalendar from '@fullcalendar/react';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import { Avatar, Badge, styled } from '@mui/material';
-import { useGetAppointments } from 'apis/Appointment/AppointmentApi';
+import {
+  useGetAppointments,
+  useUpdateAppointmentEmployee,
+} from 'apis/Appointment/AppointmentApi';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
-import { atom, useAtom, useAtomValue } from 'jotai';
+import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, Box } from '@flyksoft/design';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import {
   AppointmentEditDrawer,
@@ -74,6 +78,8 @@ export const newAppintmentTimeAtom = atom(false);
 
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
+  const setAlert = useSetAtom(alertAtom);
+
   const [currentView, setCurrentView] = useState('timeGridDay');
   const checkoutDrawer = useAtomValue(checkoutDrawerAtom);
   const checkoutPreviewDrawer = useAtomValue(checkoutPreviewDrawerAtom);
@@ -113,6 +119,7 @@ const MainAppointmentScreen = () => {
     appointmentFilter.startDate,
     appointmentFilter.endDate
   );
+  const updateEmployeeAppointment = useUpdateAppointmentEmployee();
 
   useEffect(() => {
     if (agenda) {
@@ -381,6 +388,44 @@ const MainAppointmentScreen = () => {
     );
   }
 
+  const handleEventReceive = (info) => {
+    const { id, start, end, extendedProps } = info.event;
+    console.log('addInfo', info, id, start, end);
+    updateEmployeeAppointment.mutate(
+      {
+        appointmentId: id,
+        itemId: extendedProps?.eventId,
+        employeeId: extendedProps?.employeeId,
+      },
+      {
+        onSuccess: () => {
+          setAlert({
+            open: true,
+            message: 'Appointment Updated!',
+            severity: 'success',
+          });
+        },
+      }
+    );
+  };
+
+  const handleEventChange = (changeInfo) => {
+    console.log('changeInfo', changeInfo);
+
+    // const updatedEvent = changeInfo.event.toPlainObject();
+    // setEvents((prevEvents) =>
+    //   prevEvents.map((event) =>
+    //     event.id === updatedEvent.id ? updatedEvent : event
+    //   )
+    // );
+  };
+  const handleEventRemove = (info) => {
+    console.log('info', info);
+
+    // setEvents((prevEvents) =>
+    //   prevEvents.filter((event) => event.id !== info.event.id)
+    // );
+  };
   return (
     <>
       <Box
@@ -501,9 +546,14 @@ const MainAppointmentScreen = () => {
                       interactionPlugin,
                       listPlugin,
                     ]}
-                    // editable={true}
+                    editable={true}
+                    droppable={true}
                     selectable={true}
                     selectMirror={true}
+                    // eventDrop={eventDrop}
+                    eventDrop={handleEventChange}
+                    eventReceive={handleEventReceive}
+                    eventRemove={handleEventRemove}
                     // unselectAuto={false}
                     dayMaxEvents={true}
                     headerToolbar={false}

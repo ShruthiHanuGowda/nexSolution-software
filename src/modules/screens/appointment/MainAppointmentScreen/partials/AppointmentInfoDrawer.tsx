@@ -42,6 +42,12 @@ export const AppointmentInfoDrawer = () => {
     appointmentInfoDrawer
   );
 
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [checkInAnchorEl, setCheckInAnchorEl] = useState(null);
+  const setAlert = useSetAtom(alertAtom);
+
+  const deleteAppointment = useDeleteAppointment();
+
   const handleStatus = (status: string) => {
     updateAppointmentStatus.mutate(status, {
       onSuccess: () => {
@@ -53,13 +59,7 @@ export const AppointmentInfoDrawer = () => {
       },
     });
   };
-  //   const selectedWaitlist = useAtomValue(selectedWaitlistAtom);
-  const [anchorEl, setAnchorEl] = useState(null);
-  const [checkInAnchorEl, setCheckInAnchorEl] = useState(null);
-  const setAlert = useSetAtom(alertAtom);
-  //   const setWaitListModal = useSetAtom(waitlistDrawerModalAtom);
 
-  const deleteAppointment = useDeleteAppointment();
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
