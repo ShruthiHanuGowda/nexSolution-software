@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { FormLabel, Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useEditVisibleHours } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
+import moment from 'moment';
 import { IVisibleHour } from 'types/Setting/CalendarAndAppointments/CalendarAndAppointments';
 
 import { MenuItem, Select } from '@flyksoft/design';
@@ -9,6 +10,7 @@ import { Button } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
+
 const HoursOption = [
   { value: '9:00:00', lable: '9:00 AM' },
   { value: '10:00:00', lable: '10:00 AM' },
@@ -22,6 +24,25 @@ const HoursOption = [
   { value: '18:00:00', lable: '18:00 PM' },
   { value: '19:00:00', lable: '19:00 PM' },
 ];
+
+const dayGen = (dayNum: number) => {
+  switch (dayNum) {
+    case 0:
+      return 'Monday';
+    case 1:
+      return 'Tuesday';
+    case 2:
+      return 'Wednesday';
+    case 3:
+      return 'Thursday';
+    case 4:
+      return 'Friday';
+    case 5:
+      return 'Saturday';
+    case 6:
+      return 'Sunday';
+  }
+};
 
 interface IVisibleHoursProps {
   isLoading: boolean;
@@ -193,9 +214,24 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
           {!props.isLoading ? (
             props?.visibleHours?.map((vHour) => {
               return (
-                <Body2 mt={1} fontSize={15} fontWeight={500}>
-                  {`${vHour.startAt} - ${vHour.endAt}`}
-                </Body2>
+                <Grid
+                  container
+                  item
+                  lg={6}
+                  alignItems={'center'}
+                  justifyContent='space-between'
+                  mt={1}
+                >
+                  <Body2
+                    fontSize={15}
+                    fontWeight={500}
+                  >{`${dayGen(vHour.weekDay)}`}</Body2>
+                  <Body2 fontSize={15} fontWeight={500}>
+                    {`
+                
+                  ${moment(vHour.startAt, 'HH:mm:ss').format('hh:mm A')} - ${moment(vHour.endAt, 'HH:mm:ss').format('hh:mm A')}`}
+                  </Body2>
+                </Grid>
               );
             })
           ) : (
