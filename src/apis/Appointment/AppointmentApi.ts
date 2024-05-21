@@ -255,23 +255,20 @@ export const useUpdateAppointment = () => {
   );
 };
 
-const updateEmployeeAppointment = async (
+const updateAppointmentPosition = async (
   appointmentId: string,
-  itemId: string,
-  employeeId: string,
+  newPositionInfo: any,
   token: string
 ) => {
   const response = await fetch(
-    `${BASE_URL}/appointment/${appointmentId}/${itemId}/employee`,
+    `${BASE_URL}/appointment/${appointmentId}/position`,
     {
-      method: 'PATCH',
+      method: 'PUT',
       headers: {
         token: token,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        employee: employeeId,
-      }),
+      body: JSON.stringify(newPositionInfo),
     }
   );
   if (!response.ok) {
@@ -279,26 +276,23 @@ const updateEmployeeAppointment = async (
   }
   return response.json();
 };
-export const useUpdateAppointmentEmployee = () => {
+export const useUpdateAppointmentPosition = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   return useMutation(
     ({
       appointmentId,
-      itemId,
-      employeeId,
+      newPositionInfo,
     }: {
       appointmentId: string;
-      itemId: string;
-      employeeId: string;
+      newPositionInfo: any;
     }) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return updateEmployeeAppointment(
+      return updateAppointmentPosition(
         appointmentId,
-        itemId,
-        employeeId,
+        newPositionInfo,
         loginResponse?.accessToken
       );
     },

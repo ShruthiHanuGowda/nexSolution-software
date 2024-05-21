@@ -7,9 +7,10 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import { Avatar, Badge, styled } from '@mui/material';
 import {
   useGetAppointments,
-  useUpdateAppointmentEmployee,
+  useUpdateAppointmentPosition,
 } from 'apis/Appointment/AppointmentApi';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
+import { get24HourTimeFromISOString } from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, Box } from '@flyksoft/design';
@@ -23,10 +24,7 @@ import {
   AppointmentInfoDrawer,
   appointmentInfoDrawerAtom,
 } from './partials/AppointmentInfoDrawer';
-import {
-  CheckoutPreviewDrawer,
-  checkoutPreviewDrawerAtom,
-} from './partials/CheckoutPreviewDrawer';
+import { checkoutPreviewDrawerAtom } from './partials/CheckoutPreviewDrawer';
 import {
   CustomerDetailDrawer,
   CustomerDetailDrawerAtom,
@@ -78,8 +76,10 @@ export const newAppintmentTimeAtom = atom(false);
 
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
+  const [droppedEmployeeId, setDroppedEmployeeId] = useState(null);
   const setAlert = useSetAtom(alertAtom);
-
+  const [currentCalendarId, setCurrentCalendarId] = useState(null);
+  console.log('currentCalendarId', currentCalendarId);
   const [currentView, setCurrentView] = useState('timeGridDay');
   const checkoutDrawer = useAtomValue(checkoutDrawerAtom);
   const checkoutPreviewDrawer = useAtomValue(checkoutPreviewDrawerAtom);
@@ -119,7 +119,7 @@ const MainAppointmentScreen = () => {
     appointmentFilter.startDate,
     appointmentFilter.endDate
   );
-  const updateEmployeeAppointment = useUpdateAppointmentEmployee();
+  const updateAppointmentPosition = useUpdateAppointmentPosition();
 
   useEffect(() => {
     if (agenda) {
@@ -196,6 +196,8 @@ const MainAppointmentScreen = () => {
   };
 
   const handleDateSelect = (selectInfo, employeeId) => {
+    console.log('handleDateSelect', handleDateSelect);
+
     setTimeInfo({
       time: selectInfo,
       employee: employeeId,
@@ -205,6 +207,7 @@ const MainAppointmentScreen = () => {
   };
 
   const handleEventClick = (clickInfo) => {
+    console.log('handleEventClick', handleEventClick);
     setTimeInfo({
       time: '',
       employee: clickInfo.event.extendedProps.employeeId,
@@ -391,14 +394,36 @@ const MainAppointmentScreen = () => {
   const handleEventReceive = (info) => {
     const { id, start, end, extendedProps } = info.event;
     console.log('addInfo', info, id, start, end);
-    updateEmployeeAppointment.mutate(
+
+    // Get the FullCalendar API for the calendar where the event was dropped
+    const calendarApi = info.view.calendar;
+
+    // Get the employee ID from the calendar's data-employee-id attribute
+    const calendarElement = calendarApi.el;
+    const employeeId = calendarElement.getAttribute('data-employee-id');
+
+    console.log('Dropped into calendar with employee ID:', calendarApi);
+
+    // Rest of your code...
+  };
+
+  const handleEventDrop = (dropInfo) => {
+    const { id, start, end, extendedProps } = dropInfo.event;
+
+    // Perform API call
+    updateAppointmentPosition.mutate(
       {
-        appointmentId: id,
-        itemId: extendedProps?.eventId,
-        employeeId: extendedProps?.employeeId,
+        appointmentId: extendedProps?.item,
+        newPositionInfo: {
+          employee: extendedProps?.employeeId,
+          date: extendedProps?.date,
+          startAt: get24HourTimeFromISOString(start),
+        },
       },
       {
         onSuccess: () => {
+          // Re-render the target calendar or notify FullCalendar of the change
+          // calendarRefs.current[targetCalendarId].refetchEvents();
           setAlert({
             open: true,
             message: 'Appointment Updated!',
@@ -409,23 +434,13 @@ const MainAppointmentScreen = () => {
     );
   };
 
-  const handleEventChange = (changeInfo) => {
-    console.log('changeInfo', changeInfo);
-
-    // const updatedEvent = changeInfo.event.toPlainObject();
-    // setEvents((prevEvents) =>
-    //   prevEvents.map((event) =>
-    //     event.id === updatedEvent.id ? updatedEvent : event
-    //   )
-    // );
+  const handleDrop = (event) => {
+    event.preventDefault();
+    const employeeId = event.currentTarget.getAttribute('data-employee-id');
+    setDroppedEmployeeId(employeeId);
+    console.log('aaaaaaaaaaddddddddddd', employeeId);
   };
-  const handleEventRemove = (info) => {
-    console.log('info', info);
 
-    // setEvents((prevEvents) =>
-    //   prevEvents.filter((event) => event.id !== info.event.id)
-    // );
-  };
   return (
     <>
       <Box
@@ -508,8 +523,11 @@ const MainAppointmentScreen = () => {
                   employeeId: item?.employee?.id,
                   service: service.service,
                   eventId: service.id,
+                  date: service?.date,
+                  item: service?.item,
                 },
               }));
+
               return (
                 <div
                   style={{ width: '100vw' }}
@@ -537,78 +555,82 @@ const MainAppointmentScreen = () => {
                       {item?.employee?.name}
                     </Body2>
                   </Box>
-                  <FullCalendar
-                    key={currentView}
-                    ref={calendarRefs[index]}
-                    plugins={[
-                      dayGridPlugin,
-                      timeGridPlugin,
-                      interactionPlugin,
-                      listPlugin,
-                    ]}
-                    editable={true}
-                    droppable={true}
-                    selectable={true}
-                    selectMirror={true}
-                    // eventDrop={eventDrop}
-                    eventDrop={handleEventChange}
-                    eventReceive={handleEventReceive}
-                    eventRemove={handleEventRemove}
-                    // unselectAuto={false}
-                    dayMaxEvents={true}
-                    headerToolbar={false}
-                    height='100%'
-                    select={(selectInfo) =>
-                      handleDateSelect(selectInfo, item.employee.id)
-                    }
-                    eventContent={renderEventContent} // custom render function
-                    eventClick={handleEventClick}
-                    // eventsSet={handleEvents} // called after events are initialized/added/changed/removed
-                    slotDuration='00:15:00'
-                    slotLabelInterval='01:00:00'
-                    allDaySlot={false}
-                    events={events}
-                    initialView={'timeGridDay'}
-                    slotMinTime='08:00:00' // Calendar starts at 8 AM
-                    slotMaxTime='23:00:00' // Calendar ends at 11 PM
-                    nowIndicator={true}
-                    dayHeaderContent={(args) => {
-                      const view = args.view.type;
-                      if (view === 'timeGridWeek') {
-                        const date = args.date;
-                        const options = { weekday: 'short', day: 'numeric' };
-                        const dateString = new Intl.DateTimeFormat(
-                          'en-US',
-                          options
-                        ).format(date);
-                        const [weekday, day] = dateString.split(' ');
-                        return (
-                          <div>
-                            <div
-                              style={{ fontSize: '14px', fontWeight: '500' }}
-                            >
-                              {day}
-                            </div>
-                            <div
-                              style={{ fontSize: '14px', fontWeight: '500' }}
-                            >
-                              {weekday}
-                            </div>
-                          </div>
-                        );
-                      } else if (view === 'timeGridDay') {
-                        const date = args.date;
-                        const options = { weekday: 'long' };
-                        const dateString = new Intl.DateTimeFormat(
-                          'en-US',
-                          options
-                        ).format(date);
-                        return dateString;
-                      } else {
-                        return args.text;
+                  <div
+                    style={{ height: '100%' }}
+                    data-employee-id={item.employee.id}
+                    onDrop={handleDrop}
+                    onDragOver={(event) => event.preventDefault()} // Necessary to allow dropping
+                  >
+                    <FullCalendar
+                      data-employee-id={item.employee.id}
+                      key={currentView}
+                      ref={calendarRefs[index]}
+                      plugins={[
+                        dayGridPlugin,
+                        timeGridPlugin,
+                        interactionPlugin,
+                        listPlugin,
+                      ]}
+                      editable={true}
+                      droppable={true}
+                      selectable={true}
+                      selectMirror={true}
+                      eventDrop={handleEventDrop}
+                      eventReceive={handleEventReceive}
+                      dayMaxEvents={true}
+                      headerToolbar={false}
+                      height='100%'
+                      select={(selectInfo) =>
+                        handleDateSelect(selectInfo, item.employee.id)
                       }
-                    }}
-                  />
+                      eventContent={renderEventContent} // custom render function
+                      eventClick={handleEventClick}
+                      slotDuration='00:15:00'
+                      slotLabelInterval='01:00:00'
+                      allDaySlot={false}
+                      events={events}
+                      initialView={'timeGridDay'}
+                      slotMinTime='08:00:00' // Calendar starts at 8 AM
+                      slotMaxTime='23:00:00' // Calendar ends at 11 PM
+                      nowIndicator={true}
+                      dayHeaderContent={(args) => {
+                        const view = args.view.type;
+                        if (view === 'timeGridWeek') {
+                          const date = args.date;
+                          const options = { weekday: 'short', day: 'numeric' };
+                          const dateString = new Intl.DateTimeFormat(
+                            'en-US',
+                            options
+                          ).format(date);
+                          const [weekday, day] = dateString.split(' ');
+                          return (
+                            <div>
+                              <div
+                                style={{ fontSize: '14px', fontWeight: '500' }}
+                              >
+                                {day}
+                              </div>
+                              <div
+                                style={{ fontSize: '14px', fontWeight: '500' }}
+                              >
+                                {weekday}
+                              </div>
+                            </div>
+                          );
+                        } else if (view === 'timeGridDay') {
+                          const date = args.date;
+                          const options = { weekday: 'long' };
+                          const dateString = new Intl.DateTimeFormat(
+                            'en-US',
+                            options
+                          ).format(date);
+                          return dateString;
+                        } else {
+                          return args.text;
+                        }
+                      }}
+                    />
+                  </div>
                 </div>
               );
             })
@@ -634,7 +656,7 @@ const MainAppointmentScreen = () => {
       {filterModal && <FilterDrawer onClose={() => setFilterModal(false)} />}
       {showEntry && <NewWaitListEntryDrawer />}
       {checkoutDrawer && <CheckoutDrawer />}
-      {checkoutPreviewDrawer && <CheckoutPreviewDrawer />}
+      {/* {checkoutPreviewDrawer && <CheckoutPreviewDrawer />} */}
       {paymentDrawer && <PaymentDrawer />}
       {customerDetailDrawer && <CustomerDetailDrawer />}
       {appointmentInfoDrawer && <AppointmentInfoDrawer />}
