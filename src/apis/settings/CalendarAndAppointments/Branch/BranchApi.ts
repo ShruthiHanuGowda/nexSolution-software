@@ -1,9 +1,10 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import {
   IDisplayPreferencesRes,
+  ISchedulingOptions,
   IStartWeek,
   IVisibilityCanceledAppointments,
   IVisibleHour,
@@ -11,7 +12,6 @@ import {
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-
 export const useGetBranchDisplayPreferencesQuery = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery<IDisplayPreferencesRes>(
@@ -154,4 +154,52 @@ export const useEditSpecialHours = () => {
     },
   });
   return { handleEditSpecialHours, isLoading, isSuccess };
+};
+
+export const useGetSchedilingOptionsQuery = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery<ISchedulingOptions>(
+    ['scheduling-options'],
+    () =>
+      axios.get(`${BASE_URL}/business/schedulingOptions`).then((x) => x.data),
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+export const useEditBusinessCalendarTimeSize = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleEditBusinessCalendarTimeSize,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['visible-hours'],
+    mutationFn: (body: { calendarTimeSize: number }) =>
+      axios.patch(`${BASE_URL}/business/CalendarTimeSize`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['scheduling-options']);
+      setAlert({
+        open: true,
+        message: 'calendar time size edited successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return {
+    handleEditBusinessCalendarTimeSize,
+    isLoading,
+    isSuccess,
+  };
 };

@@ -35,3 +35,14 @@ export interface ISpecialHours {
   startAt: string;
   endAt: string;
 }
+
+export interface IBufferTime {
+  isActive: boolean;
+  showOnCalendar: boolean;
+}
+
+export interface ISchedulingOptions {
+  bufferTime: IBufferTime;
+  calendarTimeSize: number;
+  processingAndFinishingTime: boolean;
+}
