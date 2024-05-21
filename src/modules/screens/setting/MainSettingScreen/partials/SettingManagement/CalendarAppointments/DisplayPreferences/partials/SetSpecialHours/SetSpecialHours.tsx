@@ -112,16 +112,18 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
     });
   };
 
-  const handleDeleteSpecial = (id: string) => {
+  const handleDeleteSpecial = (selIndex: number) => {
     setSpecialHours((prevState) => {
-      return prevState.filter((spec) => spec.id !== id);
+      return prevState.filter((spec, index) => {
+        return index !== selIndex;
+      });
     });
   };
 
-  const handleChangeDate = (id: string, value: string) => {
+  const handleChangeDate = (selIndex: number, value: string) => {
     setSpecialHours((prevState) => {
-      return prevState.map((hour) => {
-        if (hour.id === id) {
+      return prevState.map((hour, index) => {
+        if (index === selIndex) {
           return {
             ...hour,
             date: value,
@@ -166,7 +168,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
           <Skeleton />
         ) : (
           <Box>
-            {specialHours?.map((vHour: ISpecialHours, index) => (
+            {specialHours?.map((vHour: ISpecialHours, index: number) => (
               <Grid
                 mt={2}
                 item
@@ -180,7 +182,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
                     id='birthday'
                     onChange={(date) => {
                       if (date && dayjs(date).isValid()) {
-                        handleChangeDate(vHour.id, date);
+                        handleChangeDate(index, date);
                       }
                     }}
                   />
@@ -271,7 +273,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
                   justifyContent='flex-end'
                   alignItems='center'
                 >
-                  <DeleteSvg onClick={() => handleDeleteSpecial(vHour.id)} />
+                  <DeleteSvg onClick={() => handleDeleteSpecial(index)} />
                 </Grid>
               </Grid>
             ))}
