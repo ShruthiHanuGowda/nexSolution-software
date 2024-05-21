@@ -1,7 +1,9 @@
-import { useState } from 'react';
 import { Box, Button, Typography } from '@mui/material';
+import { useAtom } from 'jotai';
 
 import { InputText } from '@flyksoft/design/components';
+
+import { paymentAtom } from '../PaymentDrawer';
 
 const PaymentButtons = ({
   onUserPointClick,
@@ -10,7 +12,7 @@ const PaymentButtons = ({
   onGiftClick,
   onSelfClick,
 }) => {
-  const [amountCharge, setAmountCharge] = useState();
+  const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
 
   return (
     <Box>
@@ -26,8 +28,10 @@ const PaymentButtons = ({
           Amount to charge
         </Typography>
         <InputText
-          value={amountCharge}
-          onChange={(e) => setAmountCharge(e.target.value)}
+          value={paymentInfo.amountToCharge}
+          onChange={(e) =>
+            setPaymentInfo({ ...paymentInfo, amountToCharge: e.target.value })
+          }
           sx={{
             width: '108px',
             '& .MuiInputBase-root': {
@@ -52,48 +56,58 @@ const PaymentButtons = ({
         }}
       >
         <Box sx={{ display: 'flex', gap: 2 }}>
-          <Button
-            sx={{
-              width: '160px',
-            }}
-            variant='contained'
-            onClick={() => onUserPointClick()}
-          >
-            Use Point
-          </Button>
-          <Button
-            sx={{ width: '160px' }}
-            variant='contained'
-            onClick={() => onSelfClick()}
-          >
-            Self Checkout
-          </Button>
+          {!paymentInfo.userPointPayment && (
+            <Button
+              sx={{
+                width: '160px',
+              }}
+              variant='contained'
+              onClick={() => onUserPointClick()}
+            >
+              Use Point
+            </Button>
+          )}
+          {!paymentInfo.selfPayment && (
+            <Button
+              sx={{ width: '160px' }}
+              variant='contained'
+              onClick={() => onSelfClick()}
+            >
+              Self Checkout
+            </Button>
+          )}
         </Box>
         <Box sx={{ display: 'flex', gap: 2 }}>
-          <Button
-            sx={{ width: '160px' }}
-            variant='contained'
-            onClick={() => onCreditClick()}
-          >
-            Credit Card
-          </Button>
-          <Button
-            sx={{ width: '160px' }}
-            variant='contained'
-            onClick={() => onCashClick()}
-          >
-            Cash
-          </Button>
+          {!paymentInfo.creditCardPayment && (
+            <Button
+              sx={{ width: '160px' }}
+              variant='contained'
+              onClick={() => onCreditClick()}
+            >
+              Credit Card
+            </Button>
+          )}
+          {!paymentInfo.cashPayment && (
+            <Button
+              sx={{ width: '160px' }}
+              variant='contained'
+              onClick={() => onCashClick()}
+            >
+              Cash
+            </Button>
+          )}
         </Box>
-        <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-          <Button
-            sx={{ width: '160px' }}
-            variant='contained'
-            onClick={() => onGiftClick()}
-          >
-            Gift Card
-          </Button>
-        </Box>
+        {!paymentInfo.giftPayment && (
+          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+            <Button
+              sx={{ width: '160px' }}
+              variant='contained'
+              onClick={() => onGiftClick()}
+            >
+              Gift Card
+            </Button>
+          </Box>
+        )}
       </Box>
     </Box>
   );

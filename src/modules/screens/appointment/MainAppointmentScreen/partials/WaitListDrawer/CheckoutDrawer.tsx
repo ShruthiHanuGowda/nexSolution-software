@@ -96,6 +96,7 @@ export const CheckoutDrawer = () => {
             variant='contained'
             onClick={() => {
               setPaymentDrawer(appointmentDetails?.invoice);
+              setCheckoutDrawer('');
             }}
           >
             Checkout

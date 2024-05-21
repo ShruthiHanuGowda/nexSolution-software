@@ -21,7 +21,6 @@ const SearchShowCustomerAppointment = ({
   setShowAddCustomer,
 }) => {
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
-  console.log('appointmentInfo', appointmentInfo);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
   // const { data: customers } = useGetFilteredCustomer();
   const { data: customers } = useGetSearchCustomers(' ');
