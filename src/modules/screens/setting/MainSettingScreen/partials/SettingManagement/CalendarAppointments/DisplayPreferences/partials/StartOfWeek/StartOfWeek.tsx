@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { Skeleton } from '@mui/material';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useTheme } from '@mui/system';
@@ -13,7 +14,6 @@ import {
 } from '@flyksoft/design/components/importer';
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
 import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
-
 interface IStartOfWeek {
   isLoading: boolean;
   startOfWeek: string | undefined;
@@ -23,14 +23,21 @@ export const StartOfWeek: React.FC<IStartOfWeek> = (props) => {
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [startWeek, setStartWeek] = useState<string>('');
+  const navigate = useNavigate();
+
   function handleAddressChange(event: React.ChangeEvent<HTMLInputElement>) {
     setStartWeek((event.target as HTMLInputElement).value);
   }
-  const { handleEditBusinessStartWeek, isLoading } = useEditBusinessStartWeek();
+  const { handleEditBusinessStartWeek, isLoading, isSuccess } =
+    useEditBusinessStartWeek();
   const submitEditStartWeek = () => {
     handleEditBusinessStartWeek({ startOfWeek: startWeek });
   };
-
+  useEffect(() => {
+    if (isSuccess) {
+      setEditMode(false);
+    }
+  }, [isSuccess]);
   useEffect(() => {
     if (props?.startOfWeek) {
       setStartWeek(props.startOfWeek.toLocaleLowerCase());

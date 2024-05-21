@@ -44,6 +44,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
     isLoading: displayPerferencesLoading,
     isError,
   } = useGetBranchDisplayPreferencesQuery();
+
   const submitHandleSpecialHours = async () => {
     await handleEditSpecialHours({ specialHours: specialHours });
   };
@@ -53,6 +54,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
       setSpecialHours(displayPreferences?.specialHours);
     }
   }, [displayPreferences]);
+
   const handleEndAtChange = (value: string, index: number) => {
     setSpecialHours((prevState) => {
       return prevState.map((hour, hIndex) => {
@@ -67,6 +69,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
       });
     });
   };
+
   const handleStartAtChange = (value: string, index: number) => {
     setSpecialHours((prevState) => {
       return prevState.map((hour, hIndex) => {
@@ -175,6 +178,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
                 container
                 alignItems={'center'}
                 justifyContent={'space-between'}
+                key={index}
               >
                 <Grid item lg={3}>
                   <StyledDatePicker

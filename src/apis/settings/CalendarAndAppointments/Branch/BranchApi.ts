@@ -59,8 +59,12 @@ export const useEditVisibleHours = () => {
 export const useEditBusinessStartWeek = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
-  const { mutateAsync: handleEditBusinessStartWeek, isLoading } = useMutation({
-    mutationKey: ['visible-hours'],
+  const {
+    mutateAsync: handleEditBusinessStartWeek,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['display-preferences'],
     mutationFn: (body: IStartWeek) =>
       axios.patch(`${BASE_URL}/business/startWeek`, body),
     onSuccess: () => {
@@ -81,7 +85,7 @@ export const useEditBusinessStartWeek = () => {
       }
     },
   });
-  return { handleEditBusinessStartWeek, isLoading };
+  return { handleEditBusinessStartWeek, isLoading, isSuccess };
 };
 
 export const useEditBusinessVisibilityCanceledAppointments = () => {
