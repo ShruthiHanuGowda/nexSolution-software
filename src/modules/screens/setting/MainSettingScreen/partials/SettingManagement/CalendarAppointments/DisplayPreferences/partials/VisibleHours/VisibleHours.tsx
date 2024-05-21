@@ -1,8 +1,8 @@
+import React, { useEffect, useState } from 'react';
 import { FormLabel, Skeleton, Switch } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useEditVisibleHours } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
 import moment from 'moment';
-import React, { useEffect, useState } from 'react';
 import { IVisibleHour } from 'types/Setting/CalendarAndAppointments/CalendarAndAppointments';
 
 import { MenuItem, Select } from '@flyksoft/design';
@@ -165,6 +165,7 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
                     display: 'flex',
                     flexDirection: 'row',
                     alignItems: 'center',
+                    justifyContent: 'center',
                   }}
                   direction={'row'}
                 >
@@ -246,6 +247,18 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
               </Grid>
             ))
           )}
+          <Grid mt={3} item lg={3}>
+            <Body2
+              sx={{
+                color: '#5546A0',
+                borderBottom: '1px solid  #5546A0',
+                width: 'fit-content',
+                cursor: 'pointer',
+              }}
+            >
+              SetSpecialHours
+            </Body2>
+          </Grid>
           <Grid>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
               <Button variant='outlined' onClick={() => setEditMode(false)}>
