@@ -1,7 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import {
   IDisplayPreferencesRes,
   IStartWeek,
@@ -64,11 +64,11 @@ export const useEditBusinessStartWeek = () => {
     isLoading,
     isSuccess,
   } = useMutation({
-    mutationKey: ['display-preferences'],
+    mutationKey: ['business-start-week'],
     mutationFn: (body: IStartWeek) =>
       axios.patch(`${BASE_URL}/business/startWeek`, body),
     onSuccess: () => {
-      queryClient.refetchQueries(['start-week']);
+      queryClient.refetchQueries(['display-preferences']);
       setAlert({
         open: true,
         message: 'start of week edited successfully!',
