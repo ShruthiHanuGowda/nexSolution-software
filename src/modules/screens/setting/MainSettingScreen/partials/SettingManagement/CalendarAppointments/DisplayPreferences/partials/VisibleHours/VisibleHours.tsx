@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { FormLabel, Skeleton, Switch } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useEditVisibleHours } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
@@ -10,6 +11,8 @@ import { Button } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
+import { ROUTES } from '@flyksoft/routes/router';
+
 const HoursOption = [
   { value: '9:00:00', lable: '9:00 AM' },
   { value: '10:00:00', lable: '10:00 AM' },
@@ -52,6 +55,7 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [visibleHoursList, setVisibleHoursList] = useState<IVisibleHour[]>([]);
+  const navigate = useNavigate();
   const { handleEditVisibleHours, isLoading, isSuccess } =
     useEditVisibleHours();
   const submitHandleVisibleHours = async () => {
@@ -255,8 +259,15 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
                 width: 'fit-content',
                 cursor: 'pointer',
               }}
+              onClick={() =>
+                navigate(
+                  ROUTES
+                    .SETTING_CALENDAR_APPOINTMENT_DISPLAY_PREFERENCES_SPECIAL_HOURS
+                    .main.href
+                )
+              }
             >
-              SetSpecialHours
+              Set Special Hours
             </Body2>
           </Grid>
           <Grid>

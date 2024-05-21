@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { FormLabel, Skeleton, Switch } from '@mui/material';
+import React, { useState } from 'react';
+import { FormLabel, Skeleton, styled, Switch } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { useEditVisibleHours } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
+import { DatePicker } from '@mui/x-date-pickers';
+import dayjs from 'dayjs';
 import moment from 'moment';
-import { IVisibleHour } from 'types/Setting/CalendarAndAppointments/CalendarAndAppointments';
+import { ISpecialHours } from 'types/Setting/CalendarAndAppointments/CalendarAndAppointments';
 
 import { MenuItem, Select } from '@flyksoft/design';
 import { Button } from '@flyksoft/design/components';
@@ -11,8 +12,6 @@ import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
-import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
-
 
 const HoursOption = [
   { value: '9:00:00', lable: '9:00 AM' },
@@ -28,31 +27,16 @@ const HoursOption = [
   { value: '19:00:00', lable: '19:00 PM' },
 ];
 
-interface IVisibleHoursProps {
-  isLoading: boolean;
-  visibleHours: IVisibleHour[];
-}
+interface ISetSpecialHoursProps {}
 
-export const SetSpecialHours: React.FC<IVisibleHoursProps> = (props) => {
+export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
   const theme = useTheme();
-  const [editMode, setEditMode] = useState<boolean>(false);
-  const [visibleHoursList, setVisibleHoursList] = useState<IVisibleHour[]>([]);
-  const { handleEditVisibleHours, isLoading, isSuccess } =
-    useEditVisibleHours();
-  const submitHandleVisibleHours = async () => {
-    await handleEditVisibleHours({ visibleHours: visibleHoursList });
-  };
-  useEffect(() => {
-    if (isSuccess) {
-      setEditMode(false);
-    }
-  }, [isSuccess]);
-  useEffect(() => {
-    setVisibleHoursList(props.visibleHours);
-  }, [props.visibleHours]);
+  const [specialHours, setSpecialHours] = useState<ISpecialHours[]>([]);
+
+  const submitHandleVisibleHours = async () => {};
 
   const handleEndAtChange = (value: string, index: number) => {
-    setVisibleHoursList((prevState) => {
+    setSpecialHours((prevState) => {
       return prevState.map((hour, hIndex) => {
         if (hIndex === index) {
           return {
@@ -66,7 +50,7 @@ export const SetSpecialHours: React.FC<IVisibleHoursProps> = (props) => {
     });
   };
   const handleStartAtChange = (value: string, index: number) => {
-    setVisibleHoursList((prevState) => {
+    setSpecialHours((prevState) => {
       return prevState.map((hour, hIndex) => {
         if (hIndex === index) {
           return {
@@ -81,7 +65,7 @@ export const SetSpecialHours: React.FC<IVisibleHoursProps> = (props) => {
   };
 
   const handleIsOpenChange = (index: number) => {
-    setVisibleHoursList((prevState) => {
+    setSpecialHours((prevState) => {
       return prevState.map((hour, hIndex) => {
         if (hIndex === index) {
           return {
@@ -92,6 +76,21 @@ export const SetSpecialHours: React.FC<IVisibleHoursProps> = (props) => {
           return hour;
         }
       });
+    });
+  };
+
+  const handleAddDate = () => {
+    setSpecialHours((prevState) => {
+      return [
+        ...prevState,
+        {
+          id: prevState.length + 1,
+          isOpen: true,
+          date: '',
+          startAt: '',
+          endAt: '',
+        },
+      ];
     });
   };
 
@@ -111,12 +110,12 @@ export const SetSpecialHours: React.FC<IVisibleHoursProps> = (props) => {
       }}
       direction='column'
       mt={4}
+      mb={2}
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
           Set Special Hours
         </Body2>
-        {!editMode && <EditButton onClick={() => setEditMode(true)} />}
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
@@ -124,28 +123,37 @@ export const SetSpecialHours: React.FC<IVisibleHoursProps> = (props) => {
         </Body2>
       </Grid>
       <Grid container direction={'column'}>
-        {props.isLoading ? (
+        {false ? (
           <Skeleton />
         ) : (
-          visibleHoursList?.map((vHour: IVisibleHour, index) => (
-            <>
+          <Box>
+            {specialHours?.map((vHour: ISpecialHours, index) => (
               <Grid
                 mt={2}
                 item
                 container
                 alignItems={'center'}
-                justifyContent={'center'}
+                justifyContent={'space-between'}
               >
-                <Grid item lg={2}>
-                  <Body2 fontSize={16} fontWeight={600}></Body2>
+                <Grid item lg={3}>
+                  <StyledDatePicker
+                    value={dayjs(vHour.date)}
+                    id='birthday'
+                    onChange={(date) => {
+                      if (date && dayjs(date).isValid()) {
+                        console.log('date: ', date);
+                      }
+                    }}
+                  />
                 </Grid>
                 <Grid
-                  lg={3}
+                  lg={2}
                   item
                   sx={{
                     display: 'flex',
                     flexDirection: 'row',
                     alignItems: 'center',
+                    justifyContent: 'center',
                   }}
                   direction={'row'}
                 >
@@ -159,7 +167,7 @@ export const SetSpecialHours: React.FC<IVisibleHoursProps> = (props) => {
                 </Grid>
                 {vHour.isOpen ? (
                   <Grid
-                    lg={6}
+                    lg={5}
                     item
                     container
                     alignItems={'center'}
@@ -220,38 +228,42 @@ export const SetSpecialHours: React.FC<IVisibleHoursProps> = (props) => {
                     </Grid>
                   </Grid>
                 ) : (
-                  <Grid item container lg={7}>
+                  <Grid item container lg={5}>
                     <Body2>&nbsp;</Body2>
                   </Grid>
                 )}
-                <Grid item lg={1}>
+                <Grid
+                  item
+                  lg={1}
+                  sx={{ display: 'flex' }}
+                  justifyContent='flex-end'
+                  alignItems='center'
+                >
                   <DeleteSvg />
                 </Grid>
               </Grid>
-              <ClickText
-                ClickIcon={
-                  <AddSquare
-                    style={{
-                      width: '25px',
-                      height: '25px',
-                    }}
-                  />
-                }
-                onClick={() => console.log('hi')}
-                text={'Add Date'}
-              />
-            </>
-          ))
+            ))}
+            <ClickText
+              ClickIcon={
+                <AddSquare
+                  style={{
+                    width: '25px',
+                    height: '25px',
+                  }}
+                />
+              }
+              onClick={() => handleAddDate()}
+              text={'Add Date'}
+            />
+          </Box>
         )}
         <Grid>
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-            <Button variant='outlined' onClick={() => setEditMode(false)}>
-              Cancel
-            </Button>
+            <Button variant='outlined'>Cancel</Button>
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
-              disabled={isLoading || props.isLoading}
+              disabled={false || false}
               onClick={() => submitHandleVisibleHours()}
             >
               Save
@@ -262,3 +274,12 @@ export const SetSpecialHours: React.FC<IVisibleHoursProps> = (props) => {
     </Grid>
   );
 };
+
+const StyledDatePicker = styled(DatePicker)({
+  '& .MuiInputBase-root input': {
+    padding: '8px',
+  },
+  '& .MuiButtonBase-root': {
+    padding: '4px',
+  },
+});

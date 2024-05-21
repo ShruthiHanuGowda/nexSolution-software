@@ -94,7 +94,7 @@ import { Branches } from '@flyksoft/modules/screens/setting/MainSettingScreen/pa
 import { BusinessDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/BusinessDetails/BusinessDetails';
 import { Cancellations } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/Cancellations/Cancellations';
 import { DisplayPreferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/DisplayPreferences/DisplayPreferences';
-import { SetSpecialHours } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/DisplayPreferences/partials/SetSpecialHours/SetSpecialHours';
+import { SetSpecialHoursPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/DisplayPreferences/partials/SetSpecialHours/SetSpecialHoursPage';
 import { QuickTools } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/QuickTools/QuickTools';
 import { SchedulingOptions } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/SchedulingOptions/SchedulingOptions';
 import { CashDrawerHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerHome/CashDrawerHome';
@@ -2540,7 +2540,7 @@ export const router = createBrowserRouter(
                   .SETTING_CALENDAR_APPOINTMENT_DISPLAY_PREFERENCES_SPECIAL_HOURS
                   .main.path
               ),
-              element: <SetSpecialHours />,
+              element: <SetSpecialHoursPage />,
             },
             {
               path: defineRoutes(

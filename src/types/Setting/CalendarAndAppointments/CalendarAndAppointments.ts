@@ -27,3 +27,11 @@ export interface IVisibilityCanceledAppointments {
   late: boolean;
   noShow: boolean;
 }
+
+export interface ISpecialHours {
+  id?: string;
+  isOpen: boolean;
+  date: string;
+  startAt: string;
+  endAt: string;
+}
