@@ -181,73 +181,68 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
                     onChange={() => handleIsOpenChange(index)}
                   />{' '}
                 </Grid>
-                {vHour.isOpen ? (
-                  <Grid
-                    lg={7}
-                    item
-                    container
-                    alignItems={'center'}
-                    justifyContent={'space-between'}
-                  >
-                    <Grid lg={5.5}>
-                      <FormLabel
-                        sx={{
-                          marginBottom: '1rem',
-                          color: 'black',
-                          fontWeight: 500,
-                          fontSize: '14px',
-                        }}
-                      ></FormLabel>
-                      <Select
-                        sx={{
-                          marginRight: '1rem',
-                          marginTop: '.4rem',
-                        }}
-                        onChange={(e) => handleStartAtChange(e, index)}
-                        value={moment(vHour.startAt, 'HH:mm:ss').format(
-                          'hh:mm A'
-                        )}
-                        fullWidth
-                      >
-                        {HoursOption.map((i) => (
-                          <MenuItem value={i.value}>{i.lable}</MenuItem>
-                        ))}
-                      </Select>
-                    </Grid>
-                    <Grid lg={0.5}>
-                      <Body2>to</Body2>
-                    </Grid>
-                    <Grid lg={5.5}>
-                      <FormLabel
-                        sx={{
-                          marginBottom: '1rem',
-                          marginTop: '.4rem',
-                          color: 'black',
-                          fontWeight: 500,
-                          fontSize: '14px',
-                        }}
-                      ></FormLabel>
-                      <Select
-                        sx={{
-                          marginTop: '.4rem',
-                        }}
-                        value={moment(vHour.endAt, 'HH:mm:ss').format(
-                          'hh:mm A'
-                        )}
-                        onChange={(e) => handleEndAtChange(e, index)}
-                        fullWidth
-                      >
-                        {HoursOption.map((i) => (
-                          <MenuItem value={i.value}>{i.lable}</MenuItem>
-                        ))}
-                      </Select>
-                    </Grid>
+                <Grid
+                  lg={7}
+                  item
+                  container
+                  alignItems={'center'}
+                  justifyContent={'space-between'}
+                >
+                  <Grid lg={5.5}>
+                    <FormLabel
+                      sx={{
+                        marginBottom: '1rem',
+                        color: 'black',
+                        fontWeight: 500,
+                        fontSize: '14px',
+                      }}
+                    ></FormLabel>
+                    <Select
+                      sx={{
+                        marginRight: '1rem',
+                        marginTop: '.4rem',
+                      }}
+                      onChange={(e) => handleStartAtChange(e, index)}
+                      value={moment(vHour.startAt, 'HH:mm:ss').format(
+                        'hh:mm A'
+                      )}
+                      fullWidth
+                    >
+                      {HoursOption.map((i) => (
+                        <MenuItem value={i.value}>{i.lable}</MenuItem>
+                      ))}
+                    </Select>
                   </Grid>
-                ) : (
-                  <Grid item container lg={7}>
-                    <Body2>&nbsp;</Body2>
+                  <Grid lg={0.5}>
+                    <Body2>to</Body2>
                   </Grid>
-                )}
+                  <Grid lg={5.5}>
+                    <FormLabel
+                      sx={{
+                        marginBottom: '1rem',
+                        marginTop: '.4rem',
+                        color: 'black',
+                        fontWeight: 500,
+                        fontSize: '14px',
+                      }}
+                    ></FormLabel>
+                    <Select
+                      sx={{
+                        marginTop: '.4rem',
+                      }}
+                      value={moment(vHour.endAt, 'HH:mm:ss').format('hh:mm A')}
+                      onChange={(e) => handleEndAtChange(e, index)}
+                      fullWidth
+                    >
+                      {HoursOption.map((i) => (
+                        <MenuItem value={i.value}>{i.lable}</MenuItem>
+                      ))}
+                    </Select>
+                  </Grid>
+                </Grid>
+                <Grid item container lg={7}>
+                  <Body2>&nbsp;</Body2>
+                </Grid>
               </Grid>
             ))
           )}
@@ -302,15 +297,23 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
                   justifyContent='space-between'
                   mt={1}
                 >
-                  <Body2
-                    fontSize={15}
-                    fontWeight={500}
-                  >{`${dayGen(vHour.weekDay)}`}</Body2>
-                  <Body2 fontSize={15} fontWeight={500}>
-                    {`
-                
-                  ${moment(vHour.startAt, 'HH:mm:ss').format('hh:mm A')} - ${moment(vHour.endAt, 'HH:mm:ss').format('hh:mm A')}`}
-                  </Body2>
+                  <Grid item lg={5}>
+                    <Body2
+                      fontSize={15}
+                      fontWeight={500}
+                    >{`${dayGen(vHour.weekDay)}`}</Body2>
+                  </Grid>
+                  <Grid item lg={7} alignItems={'flex-start'}>
+                    <Body2
+                      fontSize={15}
+                      sx={{ textAlign: 'start', alignItems: 'flex-end' }}
+                      fontWeight={500}
+                    >
+                      {vHour.isOpen
+                        ? `${moment(vHour.startAt, 'HH:mm:ss').format('hh:mm A')} - ${moment(vHour.endAt, 'HH:mm:ss').format('hh:mm A')}`
+                        : 'Close'}
+                    </Body2>
+                  </Grid>
                 </Grid>
               );
             })
