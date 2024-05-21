@@ -1,7 +1,7 @@
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import {
   IDisplayPreferencesRes,
   IStartWeek,
@@ -94,6 +94,7 @@ export const useEditBusinessVisibilityCanceledAppointments = () => {
   const {
     mutateAsync: handleEditBusinessVisibilityCanceledAppointments,
     isLoading,
+    isSuccess,
   } = useMutation({
     mutationKey: ['visible-hours'],
     mutationFn: (body: IVisibilityCanceledAppointments) =>
@@ -116,7 +117,11 @@ export const useEditBusinessVisibilityCanceledAppointments = () => {
       }
     },
   });
-  return { handleEditBusinessVisibilityCanceledAppointments, isLoading };
+  return {
+    handleEditBusinessVisibilityCanceledAppointments,
+    isLoading,
+    isSuccess,
+  };
 };
 
 export const useEditSpecialHours = () => {

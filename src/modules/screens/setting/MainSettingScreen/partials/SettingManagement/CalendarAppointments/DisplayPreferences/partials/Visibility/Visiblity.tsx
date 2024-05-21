@@ -32,11 +32,18 @@ export const Visiblity: React.FC<IVisibility> = (props) => {
     late: false,
     noShow: false,
   });
-  const { handleEditBusinessVisibilityCanceledAppointments, isLoading } =
-    useEditBusinessVisibilityCanceledAppointments();
-
+  const {
+    handleEditBusinessVisibilityCanceledAppointments,
+    isLoading,
+    isSuccess,
+  } = useEditBusinessVisibilityCanceledAppointments();
+  useEffect(() => {
+    if (isSuccess) {
+      setEditMode(false);
+    }
+  }, [isSuccess]);
   const submitHandleBVCA = async () => {
-    await handleEditBusinessVisibilityCanceledAppointments();
+    await handleEditBusinessVisibilityCanceledAppointments(collectionType);
   };
   useEffect(() => {
     if (props?.enableCancellations) {
@@ -174,7 +181,9 @@ export const Visiblity: React.FC<IVisibility> = (props) => {
                   Visible on calendar
                 </Body2>
                 <Body2 mt={1} fontSize={15} fontWeight={500}>
-                  Normal Cancellation
+                  {collectionType.late ? 'Late Cancellation , ' : ''}
+                  {collectionType.noShow ? 'No Show , ' : ''}
+                  {collectionType.normal ? 'Normal Cancellation' : ''}
                 </Body2>
               </Grid>
             </>
