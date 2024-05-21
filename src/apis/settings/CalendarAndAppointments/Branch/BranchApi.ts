@@ -114,3 +114,35 @@ export const useEditBusinessVisibilityCanceledAppointments = () => {
   });
   return { handleEditBusinessVisibilityCanceledAppointments, isLoading };
 };
+
+export const useEditSpecialHours = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleEditSpecialHours,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['special-hours'],
+    mutationFn: (body: IVisibilityCanceledAppointments) =>
+      axios.put(`${BASE_URL}/branch/specialHours`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['display-preferences']);
+      setAlert({
+        open: true,
+        message: 'special hours edited successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { handleEditSpecialHours, isLoading, isSuccess };
+};

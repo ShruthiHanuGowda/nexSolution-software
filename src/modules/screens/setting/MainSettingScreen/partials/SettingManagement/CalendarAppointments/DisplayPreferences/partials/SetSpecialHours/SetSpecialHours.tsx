@@ -1,7 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { FormLabel, Skeleton, styled, Switch } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { DatePicker } from '@mui/x-date-pickers';
+import {
+  useEditSpecialHours,
+  useGetBranchDisplayPreferencesQuery,
+} from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
 import dayjs from 'dayjs';
 import moment from 'moment';
 import { ISpecialHours } from 'types/Setting/CalendarAndAppointments/CalendarAndAppointments';
@@ -12,7 +17,6 @@ import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
-
 const HoursOption = [
   { value: '9:00:00', lable: '9:00 AM' },
   { value: '10:00:00', lable: '10:00 AM' },
@@ -32,9 +36,23 @@ interface ISetSpecialHoursProps {}
 export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
   const theme = useTheme();
   const [specialHours, setSpecialHours] = useState<ISpecialHours[]>([]);
+  const navigate = useNavigate();
+  const { handleEditSpecialHours, isLoading, isSuccess } =
+    useEditSpecialHours();
+  const {
+    data: displayPreferences,
+    isLoading: displayPerferencesLoading,
+    isError,
+  } = useGetBranchDisplayPreferencesQuery();
+  const submitHandleSpecialHours = async () => {
+    await handleEditSpecialHours({ specialHours: specialHours });
+  };
 
-  const submitHandleVisibleHours = async () => {};
-
+  useEffect(() => {
+    if (displayPreferences) {
+      setSpecialHours(displayPreferences?.specialHours);
+    }
+  }, [displayPreferences]);
   const handleEndAtChange = (value: string, index: number) => {
     setSpecialHours((prevState) => {
       return prevState.map((hour, hIndex) => {
@@ -87,10 +105,31 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
           id: prevState.length + 1,
           isOpen: true,
           date: '',
-          startAt: '',
-          endAt: '',
+          startAt: '9:00:00',
+          endAt: '9:00:00',
         },
       ];
+    });
+  };
+
+  const handleDeleteSpecial = (id: string) => {
+    setSpecialHours((prevState) => {
+      return prevState.filter((spec) => spec.id !== id);
+    });
+  };
+
+  const handleChangeDate = (id: string, value: string) => {
+    setSpecialHours((prevState) => {
+      return prevState.map((hour) => {
+        if (hour.id === id) {
+          return {
+            ...hour,
+            date: value,
+          };
+        } else {
+          return hour;
+        }
+      });
     });
   };
 
@@ -123,7 +162,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
         </Body2>
       </Grid>
       <Grid container direction={'column'}>
-        {false ? (
+        {displayPerferencesLoading ? (
           <Skeleton />
         ) : (
           <Box>
@@ -141,7 +180,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
                     id='birthday'
                     onChange={(date) => {
                       if (date && dayjs(date).isValid()) {
-                        console.log('date: ', date);
+                        handleChangeDate(vHour.id, date);
                       }
                     }}
                   />
@@ -165,73 +204,66 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
                     onChange={() => handleIsOpenChange(index)}
                   />{' '}
                 </Grid>
-                {vHour.isOpen ? (
-                  <Grid
-                    lg={5}
-                    item
-                    container
-                    alignItems={'center'}
-                    justifyContent={'space-between'}
-                  >
-                    <Grid lg={5.5}>
-                      <FormLabel
-                        sx={{
-                          marginBottom: '1rem',
-                          color: 'black',
-                          fontWeight: 500,
-                          fontSize: '14px',
-                        }}
-                      ></FormLabel>
-                      <Select
-                        sx={{
-                          marginRight: '1rem',
-                          marginTop: '.4rem',
-                        }}
-                        onChange={(e) => handleStartAtChange(e, index)}
-                        value={moment(vHour.startAt, 'HH:mm:ss').format(
-                          'hh:mm A'
-                        )}
-                        fullWidth
-                      >
-                        {HoursOption.map((i) => (
-                          <MenuItem value={i.value}>{i.lable}</MenuItem>
-                        ))}
-                      </Select>
-                    </Grid>
-                    <Grid lg={0.5}>
-                      <Body2>to</Body2>
-                    </Grid>
-                    <Grid lg={5.5}>
-                      <FormLabel
-                        sx={{
-                          marginBottom: '1rem',
-                          marginTop: '.4rem',
-                          color: 'black',
-                          fontWeight: 500,
-                          fontSize: '14px',
-                        }}
-                      ></FormLabel>
-                      <Select
-                        sx={{
-                          marginTop: '.4rem',
-                        }}
-                        value={moment(vHour.endAt, 'HH:mm:ss').format(
-                          'hh:mm A'
-                        )}
-                        onChange={(e) => handleEndAtChange(e, index)}
-                        fullWidth
-                      >
-                        {HoursOption.map((i) => (
-                          <MenuItem value={i.value}>{i.lable}</MenuItem>
-                        ))}
-                      </Select>
-                    </Grid>
+                <Grid
+                  lg={5}
+                  item
+                  container
+                  alignItems={'center'}
+                  justifyContent={'space-between'}
+                >
+                  <Grid lg={5.5}>
+                    <FormLabel
+                      sx={{
+                        marginBottom: '1rem',
+                        color: 'black',
+                        fontWeight: 500,
+                        fontSize: '14px',
+                      }}
+                    ></FormLabel>
+                    <Select
+                      sx={{
+                        marginRight: '1rem',
+                        marginTop: '.4rem',
+                      }}
+                      onChange={(e) => handleStartAtChange(e, index)}
+                      value={moment(vHour.startAt, 'HH:mm:ss').format(
+                        'hh:mm A'
+                      )}
+                      fullWidth
+                    >
+                      {HoursOption.map((i) => (
+                        <MenuItem value={i.value}>{i.lable}</MenuItem>
+                      ))}
+                    </Select>
                   </Grid>
-                ) : (
-                  <Grid item container lg={5}>
-                    <Body2>&nbsp;</Body2>
+                  <Grid lg={0.5}>
+                    <Body2>to</Body2>
                   </Grid>
-                )}
+                  <Grid lg={5.5}>
+                    <FormLabel
+                      sx={{
+                        marginBottom: '1rem',
+                        marginTop: '.4rem',
+                        color: 'black',
+                        fontWeight: 500,
+                        fontSize: '14px',
+                      }}
+                    ></FormLabel>
+                    <Select
+                      sx={{
+                        marginTop: '.4rem',
+                      }}
+                      value={moment(vHour.endAt, 'HH:mm:ss').format('hh:mm A')}
+                      onChange={(e) => handleEndAtChange(e, index)}
+                      fullWidth
+                    >
+                      {HoursOption.map((i) => (
+                        <MenuItem value={i.value}>{i.lable}</MenuItem>
+                      ))}
+                    </Select>
+                  </Grid>
+                </Grid>
+
                 <Grid
                   item
                   lg={1}
@@ -239,32 +271,37 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
                   justifyContent='flex-end'
                   alignItems='center'
                 >
-                  <DeleteSvg />
+                  <DeleteSvg onClick={() => handleDeleteSpecial(vHour.id)} />
                 </Grid>
               </Grid>
             ))}
-            <ClickText
-              ClickIcon={
-                <AddSquare
-                  style={{
-                    width: '25px',
-                    height: '25px',
-                  }}
-                />
-              }
-              onClick={() => handleAddDate()}
-              text={'Add Date'}
-            />
+            <Box mt={2} sx={{ cursor: 'pointer' }}>
+              <ClickText
+                ClickIcon={
+                  <AddSquare
+                    style={{
+                      width: '25px',
+                      height: '25px',
+                      cursor: 'pointer',
+                    }}
+                  />
+                }
+                onClick={() => handleAddDate()}
+                text={'Add Date'}
+              />
+            </Box>
           </Box>
         )}
         <Grid>
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-            <Button variant='outlined'>Cancel</Button>
+            <Button variant='outlined' onClick={() => navigate(-1)}>
+              Cancel
+            </Button>
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
-              disabled={false || false}
-              onClick={() => submitHandleVisibleHours()}
+              disabled={isLoading || displayPerferencesLoading}
+              onClick={() => submitHandleSpecialHours()}
             >
               Save
             </Button>
