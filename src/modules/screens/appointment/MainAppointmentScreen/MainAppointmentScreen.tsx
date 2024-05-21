@@ -24,10 +24,7 @@ import {
   AppointmentInfoDrawer,
   appointmentInfoDrawerAtom,
 } from './partials/AppointmentInfoDrawer';
-import {
-  CheckoutPreviewDrawer,
-  checkoutPreviewDrawerAtom,
-} from './partials/CheckoutPreviewDrawer';
+import { checkoutPreviewDrawerAtom } from './partials/CheckoutPreviewDrawer';
 import {
   CustomerDetailDrawer,
   CustomerDetailDrawerAtom,
@@ -659,7 +656,7 @@ const MainAppointmentScreen = () => {
       {filterModal && <FilterDrawer onClose={() => setFilterModal(false)} />}
       {showEntry && <NewWaitListEntryDrawer />}
       {checkoutDrawer && <CheckoutDrawer />}
-      {checkoutPreviewDrawer && <CheckoutPreviewDrawer />}
+      {/* {checkoutPreviewDrawer && <CheckoutPreviewDrawer />} */}
       {paymentDrawer && <PaymentDrawer />}
       {customerDetailDrawer && <CustomerDetailDrawer />}
       {appointmentInfoDrawer && <AppointmentInfoDrawer />}

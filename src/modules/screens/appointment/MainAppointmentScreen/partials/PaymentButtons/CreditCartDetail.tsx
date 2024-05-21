@@ -1,33 +1,46 @@
 import { Box, Button, Grid, Typography } from '@mui/material';
 
-import { AutoComplete } from '@flyksoft/design/components';
+import { InputText } from '@flyksoft/design/components';
 
 const CreditCartDetail = ({ onCancel }) => {
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, p: 3 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}>
       <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
         Credit card payment
       </Typography>
-      <Typography
-        sx={{ fontSize: '16px', fontWeight: '500', color: '#808080' }}
-      >
-        Select the credit card to charge AED 90.00 to:
-      </Typography>
-      <Box>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
         <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-          Credit card
+          Amount Due
         </Typography>
-        <AutoComplete option={[]} />
+        <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>--</Typography>
       </Box>
-      <Typography
+
+      <Box
         sx={{
-          fontSize: '14px',
-          fontWeight: '500',
-          textDecorationLine: 'underline',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
         }}
       >
-        Or add a new credit card
-      </Typography>
+        <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+          Amount received
+        </Typography>
+        <InputText
+          //   value={amountCharge}
+          //   onChange={(e) => setAmountCharge(e.target.value)}
+          sx={{
+            width: '108px',
+            '& .MuiInputBase-root': {
+              width: '108px',
+              height: '30px',
+            },
+            fontSize: '16px',
+            fontWeight: '500',
+          }}
+        >
+          --
+        </InputText>
+      </Box>
       <Grid marginTop={2} container justifyContent='end' gap={2}>
         <Button
           mr={1}
@@ -38,7 +51,7 @@ const CreditCartDetail = ({ onCancel }) => {
           Cancel
         </Button>
         <Button sx={{ width: 126 }} variant='contained'>
-          Charge
+          Confirm
         </Button>
       </Grid>
     </Box>
