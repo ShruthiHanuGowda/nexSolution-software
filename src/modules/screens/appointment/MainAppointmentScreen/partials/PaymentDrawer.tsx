@@ -73,7 +73,7 @@ export const PaymentDrawer = () => {
                 Subtotal
               </Typography>
               <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                --
+                {invoiceDetails?.subTotal}
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -106,7 +106,7 @@ export const PaymentDrawer = () => {
                 Total
               </Typography>
               <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                --
+                {invoiceDetails?.grandTotal}
               </Typography>
             </Box>
           </Box>
