@@ -1,13 +1,38 @@
-import { useState } from 'react'
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import React, { useEffect, useState } from 'react';
+import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
+import { useEditBusinessProcessingAndFinishingTime } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
 
-export const PFTime = () => {
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design/components/importer';
+interface IPFTime {
+  isLoading: boolean;
+  processingAndFinishingTime: boolean;
+}
+
+export const PFTime: React.FC<IPFTime> = (props) => {
   const theme = useTheme();
   const [enableProcessing, setEnableProcessing] = useState<boolean>(false);
+
+  const { handleEditBusinessProcessingAndFinishingTime, isLoading, isSuccess } =
+    useEditBusinessProcessingAndFinishingTime();
+
+  useEffect(() => {
+    handleEditBusinessProcessingAndFinishingTime({
+      processingAndFinishingTime: enableProcessing,
+    });
+  }, [enableProcessing]);
+
+  useEffect(() => {
+    if (props.processingAndFinishingTime) {
+      setEnableProcessing(props?.processingAndFinishingTime);
+    }
+  }, [props?.processingAndFinishingTime]);
+
   return (
     <Grid
       item
@@ -32,36 +57,46 @@ export const PFTime = () => {
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          Processing time is typically used in hair salons for color processing. It
-          represents time where the client is occupied but the service provider can
-          be booked for other services at the same time. It is usually followed by
-          "Finishing Time" at the end of the service.
+          Processing time is typically used in hair salons for color processing.
+          It represents time where the client is occupied but the service
+          provider can be booked for other services at the same time. It is
+          usually followed by "Finishing Time" at the end of the service.
         </Body2>
       </Grid>
       <Grid
         mt={2}
         item
-        sx={{ display: 'flex', justifyContent: "flex-start", flexDirection: 'column' }}>
-        <FormControlLabel
-          sx={{
-            marginTop: ' .5rem',
-            '& .MuiTypography-root': {
-              fontSize: '14px',
-              fontWeight: 500,
-            },
-          }}
-          control={
-            <Switch
-              defaultChecked={true}
-              sx={{ mr: 2 }}
-              size='medium'
-              checked={enableProcessing}
-              onChange={() => setEnableProcessing(!enableProcessing)}
-            />
-          }
-          label='Enable processing and finishing time'
-        />
+        sx={{
+          display: 'flex',
+          justifyContent: 'flex-start',
+          flexDirection: 'column',
+        }}
+      >
+        {props.isLoading ? (
+          <Skeleton />
+        ) : (
+          <FormControlLabel
+            sx={{
+              marginTop: ' .5rem',
+              '& .MuiTypography-root': {
+                fontSize: '14px',
+                fontWeight: 500,
+              },
+            }}
+            control={
+              <Switch
+                defaultChecked={true}
+                sx={{ mr: 2 }}
+                size='medium'
+                checked={enableProcessing}
+                onChange={() => setEnableProcessing(!enableProcessing)}
+                disabled={isLoading}
+              />
+            }
+            label='Enable processing and finishing time'
+          />
+        )}
       </Grid>
     </Grid>
-  )
-}
+  );
+};

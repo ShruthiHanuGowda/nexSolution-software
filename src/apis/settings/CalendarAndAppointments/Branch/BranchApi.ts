@@ -1,7 +1,7 @@
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import {
   IDisplayPreferencesRes,
   ISchedulingOptions,
@@ -199,6 +199,78 @@ export const useEditBusinessCalendarTimeSize = () => {
   });
   return {
     handleEditBusinessCalendarTimeSize,
+    isLoading,
+    isSuccess,
+  };
+};
+
+export const useEditBusinessBufferTime = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleEditBusinessBufferTime,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['visible-hours'],
+    mutationFn: (body: { isActive: boolean; showOnCalendar: boolean }) =>
+      axios.patch(`${BASE_URL}/business/bufferTime`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['scheduling-options']);
+      setAlert({
+        open: true,
+        message: 'buffer time edited successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return {
+    handleEditBusinessBufferTime,
+    isLoading,
+    isSuccess,
+  };
+};
+
+export const useEditBusinessProcessingAndFinishingTime = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleEditBusinessProcessingAndFinishingTime,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['visible-hours'],
+    mutationFn: (body: { isActive: boolean; showOnCalendar: boolean }) =>
+      axios.patch(`${BASE_URL}/business/processingAndFinishingTime`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['scheduling-options']);
+      setAlert({
+        open: true,
+        message: 'processing and finishing time edited successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return {
+    handleEditBusinessProcessingAndFinishingTime,
     isLoading,
     isSuccess,
   };
