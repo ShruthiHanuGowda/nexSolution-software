@@ -1,6 +1,6 @@
 import { Avatar, Typography } from '@mui/material';
 import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
-import { formatDate, formatDateToMonth } from 'helpers/date';
+import { formatDateToMonth } from 'helpers/date';
 import { atom, useAtom } from 'jotai';
 
 import { Box, Divider, H5 } from '@flyksoft/design/components';
@@ -170,9 +170,9 @@ export const FinalCheckoutDrawer = () => {
           </Box>
         </Box>
         <Divider />
-        {(invoiceDetails?.cash || invoiceDetails?.creditCard) && (
+        {(invoiceDetails?.cash > 0 || invoiceDetails?.creditCard > 0) && (
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}>
-            {invoiceDetails?.cash && (
+            {invoiceDetails?.cash > 0 && (
               <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Typography fontSize={14} fontWeight={500}>
                   Cash
@@ -182,7 +182,7 @@ export const FinalCheckoutDrawer = () => {
                 </Typography>
               </Box>
             )}
-            {invoiceDetails?.creditCard && (
+            {invoiceDetails?.creditCard > 0 && (
               <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Typography fontSize={14} fontWeight={500}>
                   Credit Card
@@ -206,17 +206,18 @@ export const FinalCheckoutDrawer = () => {
         <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
           <PersonSvg sx={{ width: '16px', height: '16px' }} />
           <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
-            Created by {invoiceDetails?.addedBy} on --
-            {/* {formatDate(invoiceDetails?.createdAt)} */}
+            Created by {invoiceDetails?.addedBy?.firstName}{' '}
+            {invoiceDetails?.addedBy?.lastName} on{' '}
+            {formatDateToMonth(invoiceDetails?.addedBy?.createdAt)}
           </Typography>
         </Box>
-        {invoiceDetails?.updatedBy && (
+        {invoiceDetails?.updatedBy?.updatedAt && (
           <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
             <PersonSvg sx={{ width: '16px', height: '16px' }} />
             <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
-              Last Updated by {invoiceDetails?.addedBy} on{' '}
-              {formatDate(invoiceDetails?.updatedBy)}
-              {/* {formatDate(invoiceDetails?.createdAt)} */}
+              Last Updated by {invoiceDetails?.updatedBy?.firstName}{' '}
+              {invoiceDetails?.updatedBy?.lastName} on{' '}
+              {formatDateToMonth(invoiceDetails?.updatedBy?.updatedAt)}
             </Typography>
           </Box>
         )}

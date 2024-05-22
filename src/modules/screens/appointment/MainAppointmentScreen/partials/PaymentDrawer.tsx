@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Typography } from '@mui/material';
+import { Button, Typography } from '@mui/material';
 import {
   useGetInvoiceDetail,
   useGetPayInformation,
@@ -7,16 +7,10 @@ import {
 } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
 
-import { Box, Divider, H5 } from '@flyksoft/design/components';
+import { Box, Divider, H5, InputText } from '@flyksoft/design/components';
 import { ArrowLeft } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
-import CashDetail from './PaymentButtons/CashDetail';
-import CreditCartDetail from './PaymentButtons/CreditCartDetail';
-import GiftCardDetail from './PaymentButtons/GiftCardDetail';
-import PaymentButtons from './PaymentButtons/PaymentButtons';
-import SelfDetail from './PaymentButtons/SelfDetail';
-import UserPointDetail from './PaymentButtons/UserPointDetail';
 import { finalCheckoutAtom } from './FinalCheckoutDrawer';
 
 export const initialPaymentInfo = {
@@ -37,17 +31,15 @@ export const paymentAtom = atom(initialPaymentInfo);
 export const PaymentDrawer = () => {
   const [remainingBalance, setRemainingBalance] = useState('');
   const [paymentDrawer, setPaymentDrawer] = useAtom(paymentDrawerAtom);
-  const [userPoint, setUserPoint] = useState(false);
-  const [creditCard, setCreditCard] = useState(false);
-  const [giftCard, setGiftCard] = useState(false);
-  const [cash, setCash] = useState(false);
-  const [self, setSelf] = useState(false);
   const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
   const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
   const setAlert = useSetAtom(alertAtom);
 
-  const { data: invoicePay } = useGetPayInformation();
   const { data: invoiceDetails } = useGetInvoiceDetail(paymentDrawer);
+
+  const [amountValue, setAmountValue] = useState(invoiceDetails.grandTotal);
+
+  const { data: invoicePay } = useGetPayInformation();
   const updatePayInfo = usePostInvoicePay(paymentDrawer);
   const filterNonEmptyValues = (obj) => {
     const newObj = {};
@@ -82,6 +74,7 @@ export const PaymentDrawer = () => {
       setPaymentInfo({
         ...paymentInfo,
         total: invoiceDetails.grandTotal,
+        // amountToCharge: invoiceDetails.grandTotal,
       });
     }
   }, [invoiceDetails]);
@@ -262,26 +255,133 @@ export const PaymentDrawer = () => {
               <Divider />
             </>
           )}
+          <Box>
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                p: 3,
+                alignItems: 'center',
+              }}
+            >
+              <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                Amount to charge
+              </Typography>
+              <InputText
+                value={amountValue}
+                onChange={(e) => setAmountValue(e.target.value)}
+                sx={{
+                  width: '108px',
+                  '& .MuiInputBase-root': {
+                    width: '108px',
+                    height: '30px',
+                  },
+                  fontSize: '16px',
+                  fontWeight: '500',
+                }}
+              />
+            </Box>
+            <Box
+              sx={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: 1,
+                p: 3,
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}
+            >
+              {!paymentInfo.usedPoints.points && (
+                <Button
+                  sx={{
+                    width: '160px',
+                  }}
+                  variant='contained'
+                  // onClick={() => onUserPointClick()}
+                >
+                  Use Point
+                </Button>
+              )}
+              {!paymentInfo.selfPayment && (
+                <Button
+                  sx={{ width: '160px' }}
+                  variant='contained'
+                  // onClick={() => onSelfClick()}
+                >
+                  Self Checkout
+                </Button>
+              )}
+              {!paymentInfo.creditCard && (
+                <Button
+                  sx={{ width: '160px' }}
+                  variant='contained'
+                  onClick={() => {
+                    setPaymentInfo({
+                      ...paymentInfo,
+                      creditCard: amountValue,
+                      paymentMethods: [
+                        ...paymentInfo.paymentMethods,
+                        { method: 'creditCard', amount: amountValue },
+                      ],
+                    });
+                    setAmountValue(
+                      (
+                        Number(paymentInfo.total) -
+                        (Number(paymentInfo.cash) +
+                          Number(amountValue) +
+                          Number(paymentInfo.giftCard))
+                      ).toString()
+                    );
+                  }}
+                >
+                  Credit Card
+                </Button>
+              )}
+              {!paymentInfo.cash && (
+                <Button
+                  sx={{ width: '160px' }}
+                  variant='contained'
+                  onClick={() => {
+                    setPaymentInfo({
+                      ...paymentInfo,
+                      cash: amountValue,
+                      paymentMethods: [
+                        ...paymentInfo.paymentMethods,
+                        { method: 'cash', amount: amountValue },
+                      ],
+                    });
+                    setAmountValue(
+                      (
+                        Number(paymentInfo.total) -
+                        (Number(amountValue) +
+                          Number(paymentInfo.creditCard) +
+                          Number(paymentInfo.giftCard))
+                      ).toString()
+                    );
+                  }}
+                >
+                  Cash
+                </Button>
+              )}
 
-          {userPoint ? (
-            <UserPointDetail onCancel={() => setUserPoint(false)} />
-          ) : creditCard ? (
-            <CreditCartDetail onCancel={() => setCreditCard(false)} />
-          ) : cash ? (
-            <CashDetail onCancel={() => setCash(false)} />
-          ) : giftCard ? (
-            <GiftCardDetail onCancel={() => setGiftCard(false)} />
-          ) : self ? (
-            <SelfDetail onCancel={() => setSelf(false)} />
-          ) : (
-            <PaymentButtons
-              onUserPointClick={() => setUserPoint(true)}
-              onCreditClick={() => setCreditCard(true)}
-              onCashClick={() => setCash(true)}
-              onGiftClick={() => setGiftCard(true)}
-              onSelfClick={() => setSelf(true)}
-            />
-          )}
+              {!paymentInfo.giftCard && (
+                <Button
+                  sx={{ width: '160px' }}
+                  variant='contained'
+                  // onClick={() => onGiftClick()}
+                >
+                  Gift Card
+                </Button>
+              )}
+              <Button
+                sx={{ width: '160px', paddingInline: '10px' }}
+                variant='contained'
+                // onClick={() => onCashClick()}
+              >
+                Customer Balance
+              </Button>
+            </Box>
+          </Box>
         </Box>
       </Box>
     </Box>

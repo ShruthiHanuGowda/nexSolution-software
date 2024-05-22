@@ -434,7 +434,8 @@ export const AppointmentInfoDrawer = () => {
           <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
             <PersonSvg sx={{ width: '16px', height: '16px' }} />
             <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
-              Booked by {appointmentDetails?.addedBy}
+              Booked by {appointmentDetails?.addedBy?.firstName}
+              {appointmentDetails?.addedBy?.lastName}
             </Typography>
           </Box>
         </Box>
