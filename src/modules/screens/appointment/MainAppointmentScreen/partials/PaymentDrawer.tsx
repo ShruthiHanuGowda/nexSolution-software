@@ -19,7 +19,7 @@ import SelfDetail from './PaymentButtons/SelfDetail';
 import UserPointDetail from './PaymentButtons/UserPointDetail';
 import { finalCheckoutAtom } from './FinalCheckoutDrawer';
 
-const initialPaymentInfo = {
+export const initialPaymentInfo = {
   amountToCharge: '',
   creditCard: '',
   giftCard: '',
@@ -168,31 +168,45 @@ export const PaymentDrawer = () => {
                 {invoiceDetails?.vatTotal}
               </Typography>
             </Box>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Box sx={{ display: 'flex', gap: 2 }}>
+            {invoicePay?.tipButtons?.length > 0 && (
+              <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                <Box sx={{ display: 'flex', gap: 2 }}>
+                  <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                    Tip
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '500',
+                      color: '#C0C0C0',
+                    }}
+                  >
+                    10%
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '500',
+                      color: '#C0C0C0',
+                    }}
+                  >
+                    20%
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '500',
+                      color: '#C0C0C0',
+                    }}
+                  >
+                    22%
+                  </Typography>
+                </Box>
                 <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  Tip
-                </Typography>
-                <Typography
-                  sx={{ fontSize: '14px', fontWeight: '500', color: '#C0C0C0' }}
-                >
-                  10%
-                </Typography>
-                <Typography
-                  sx={{ fontSize: '14px', fontWeight: '500', color: '#C0C0C0' }}
-                >
-                  20%
-                </Typography>
-                <Typography
-                  sx={{ fontSize: '14px', fontWeight: '500', color: '#C0C0C0' }}
-                >
-                  22%
+                  --
                 </Typography>
               </Box>
-              <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                --
-              </Typography>
-            </Box>
+            )}
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
               <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                 Total

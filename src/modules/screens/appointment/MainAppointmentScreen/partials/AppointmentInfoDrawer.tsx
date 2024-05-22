@@ -24,10 +24,12 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { checkoutDrawerAtom } from './WaitListDrawer/CheckoutDrawer';
 import { appointmentEditDrawerAtom } from './AppointmentEditDrawer';
 import { CustomerDetailDrawerAtom } from './CustomerDetailDrawer';
+import { finalCheckoutAtom } from './FinalCheckoutDrawer';
 
 export const appointmentInfoDrawerAtom = atom('');
 export const AppointmentInfoDrawer = () => {
   const navigate = useNavigate();
+  const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
 
   const setCheckoutDrawer = useSetAtom(checkoutDrawerAtom);
   const setCustomerDetailDrawerAtom = useSetAtom(CustomerDetailDrawerAtom);
@@ -85,6 +87,9 @@ export const AppointmentInfoDrawer = () => {
   const handleCheckInClick = (event) => {
     if (appointmentDetails?.status === 'inService') {
       setCheckoutDrawer(appointmentInfoDrawer);
+      setAppointmentInfoDrawer('');
+    } else if (appointmentDetails?.status === 'completed') {
+      setFinalCheckout(appointmentDetails?.invoice);
       setAppointmentInfoDrawer('');
     } else {
       setCheckInAnchorEl(event.currentTarget);
@@ -225,26 +230,25 @@ export const AppointmentInfoDrawer = () => {
                       appointmentDetails?.status?.slice(1)}
                   </Typography>
                 </Box>
-                {!(appointmentDetails?.status === 'completed') && (
-                  <Box
-                    sx={{
-                      borderRadius: '14px',
-                      width: '82px',
-                      height: '28px',
-                      border: '1px solid #808080',
-                      color: '#808080',
-                      display: 'flex',
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      fontSize: '12px',
-                    }}
-                    onClick={handleCheckInClick}
-                  >
-                    {appointmentDetails?.status === 'inService'
-                      ? 'CheckOut'
-                      : 'Check-In'}
-                  </Box>
-                )}
+                <Box
+                  sx={{
+                    borderRadius: '14px',
+                    width: '82px',
+                    height: '28px',
+                    border: '1px solid #808080',
+                    color: '#808080',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    fontSize: '12px',
+                  }}
+                  onClick={handleCheckInClick}
+                >
+                  {appointmentDetails?.status === 'inService' ||
+                  appointmentDetails?.status === 'completed'
+                    ? 'CheckOut'
+                    : 'Check-In'}
+                </Box>
                 <Menu
                   anchorEl={checkInAnchorEl}
                   keepMounted
