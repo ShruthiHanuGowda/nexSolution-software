@@ -41,73 +41,73 @@ const PaymentButtons = ({
             fontSize: '16px',
             fontWeight: '500',
           }}
-        >
-          --
-        </InputText>
+        />
       </Box>
       <Box
         sx={{
           display: 'flex',
-          flexDirection: 'column',
+          flexWrap: 'wrap',
           gap: 1,
           p: 3,
           justifyContent: 'center',
           alignItems: 'center',
         }}
       >
-        <Box sx={{ display: 'flex', gap: 2 }}>
-          {!paymentInfo.userPointPayment && (
-            <Button
-              sx={{
-                width: '160px',
-              }}
-              variant='contained'
-              onClick={() => onUserPointClick()}
-            >
-              Use Point
-            </Button>
-          )}
-          {!paymentInfo.selfPayment && (
-            <Button
-              sx={{ width: '160px' }}
-              variant='contained'
-              onClick={() => onSelfClick()}
-            >
-              Self Checkout
-            </Button>
-          )}
-        </Box>
-        <Box sx={{ display: 'flex', gap: 2 }}>
-          {!paymentInfo.creditCardPayment && (
-            <Button
-              sx={{ width: '160px' }}
-              variant='contained'
-              onClick={() => onCreditClick()}
-            >
-              Credit Card
-            </Button>
-          )}
-          {!paymentInfo.cashPayment && (
-            <Button
-              sx={{ width: '160px' }}
-              variant='contained'
-              onClick={() => onCashClick()}
-            >
-              Cash
-            </Button>
-          )}
-        </Box>
-        {!paymentInfo.giftPayment && (
-          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-            <Button
-              sx={{ width: '160px' }}
-              variant='contained'
-              onClick={() => onGiftClick()}
-            >
-              Gift Card
-            </Button>
-          </Box>
+        {!paymentInfo.usedPoints.points && (
+          <Button
+            sx={{
+              width: '160px',
+            }}
+            variant='contained'
+            onClick={() => onUserPointClick()}
+          >
+            Use Point
+          </Button>
         )}
+        {!paymentInfo.selfPayment && (
+          <Button
+            sx={{ width: '160px' }}
+            variant='contained'
+            onClick={() => onSelfClick()}
+          >
+            Self Checkout
+          </Button>
+        )}
+        {!paymentInfo.creditCard && (
+          <Button
+            sx={{ width: '160px' }}
+            variant='contained'
+            onClick={() => onCreditClick()}
+          >
+            Credit Card
+          </Button>
+        )}
+        {!paymentInfo.cash && (
+          <Button
+            sx={{ width: '160px' }}
+            variant='contained'
+            onClick={() => onCashClick()}
+          >
+            Cash
+          </Button>
+        )}
+
+        {!paymentInfo.giftCard && (
+          <Button
+            sx={{ width: '160px' }}
+            variant='contained'
+            onClick={() => onGiftClick()}
+          >
+            Gift Card
+          </Button>
+        )}
+        <Button
+          sx={{ width: '160px', paddingInline: '10px' }}
+          variant='contained'
+          onClick={() => onCashClick()}
+        >
+          Customer Balance
+        </Button>
       </Box>
     </Box>
   );

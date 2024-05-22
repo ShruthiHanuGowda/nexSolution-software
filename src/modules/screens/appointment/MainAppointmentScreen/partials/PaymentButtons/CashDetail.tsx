@@ -83,7 +83,11 @@ const CashDetail = ({ onCancel }) => {
           onClick={() => {
             setPaymentInfo({
               ...paymentInfo,
-              cashPayment: cashValue,
+              cash: cashValue,
+              paymentMethods: [
+                ...paymentInfo.paymentMethods,
+                { method: 'cash', amount: cashValue },
+              ],
               amountToCharge: '',
             });
             onCancel();

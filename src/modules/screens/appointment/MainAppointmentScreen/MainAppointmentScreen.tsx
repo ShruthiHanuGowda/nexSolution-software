@@ -39,7 +39,12 @@ import {
   FinalCheckoutDrawer,
 } from './partials/FinalCheckoutDrawer';
 import { NewAppointmentDrawer } from './partials/NewAppointmentDrawer';
-import { PaymentDrawer, paymentDrawerAtom } from './partials/PaymentDrawer';
+import {
+  initialPaymentInfo,
+  paymentAtom,
+  PaymentDrawer,
+  paymentDrawerAtom,
+} from './partials/PaymentDrawer';
 import {
   newEntryModalAtom,
   selectedWaitlistAtom,
@@ -80,10 +85,12 @@ export const newAppintmentTimeAtom = atom(false);
 
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
+  const setPaymentInfo = useSetAtom(paymentAtom);
+
   const [droppedEmployeeId, setDroppedEmployeeId] = useState(null);
   const setAlert = useSetAtom(alertAtom);
   const [currentCalendarId, setCurrentCalendarId] = useState(null);
-  const finalCheckout = useAtomValue(finalCheckoutAtom);
+  const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
 
   console.log('currentCalendarId', currentCalendarId);
   const [currentView, setCurrentView] = useState('timeGridDay');
@@ -221,6 +228,8 @@ const MainAppointmentScreen = () => {
     setAppointmentEditDrawer('');
     setAppointmentInfoDrawer(clickInfo.event.extendedProps.eventId);
     setPaymentDrawer('');
+    setPaymentInfo(initialPaymentInfo);
+    setFinalCheckout('');
   };
 
   const handleListView = () => {

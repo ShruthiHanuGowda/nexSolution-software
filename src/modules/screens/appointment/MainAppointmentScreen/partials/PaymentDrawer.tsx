@@ -3,11 +3,13 @@ import { Typography } from '@mui/material';
 import {
   useGetInvoiceDetail,
   useGetPayInformation,
+  usePostInvoicePay,
 } from 'apis/Invoice/invoiceApi';
-import { atom, useAtom } from 'jotai';
+import { atom, useAtom, useSetAtom } from 'jotai';
 
 import { Box, Divider, H5 } from '@flyksoft/design/components';
 import { ArrowLeft } from '@flyksoft/icons/svg';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import CashDetail from './PaymentButtons/CashDetail';
 import CreditCartDetail from './PaymentButtons/CreditCartDetail';
@@ -17,13 +19,17 @@ import SelfDetail from './PaymentButtons/SelfDetail';
 import UserPointDetail from './PaymentButtons/UserPointDetail';
 import { finalCheckoutAtom } from './FinalCheckoutDrawer';
 
-const initialPaymentInfo = {
+export const initialPaymentInfo = {
   amountToCharge: '',
-  creditCardPayment: '',
-  giftPayment: '',
-  cashPayment: '',
+  creditCard: '',
+  giftCard: '',
+  cash: '',
   selfPayment: '',
-  userPointPayment: '',
+  usedPoints: {
+    points: 0,
+    discount: 0,
+  },
+  paymentMethods: [],
   total: '',
 };
 export const paymentDrawerAtom = atom('');
@@ -38,15 +44,39 @@ export const PaymentDrawer = () => {
   const [self, setSelf] = useState(false);
   const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
   const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
-
-  console.log(
-    'paymentInfo-PaymentDrawer',
-    remainingBalance === '0',
-    finalCheckout
-  );
+  const setAlert = useSetAtom(alertAtom);
 
   const { data: invoicePay } = useGetPayInformation();
   const { data: invoiceDetails } = useGetInvoiceDetail(paymentDrawer);
+  const updatePayInfo = usePostInvoicePay(paymentDrawer);
+  const filterNonEmptyValues = (obj) => {
+    const newObj = {};
+    for (const key in obj) {
+      if (obj[key] !== '') {
+        newObj[key] = obj[key];
+      }
+    }
+    return newObj;
+  };
+  const filteredPaymentInfo = filterNonEmptyValues(paymentInfo);
+
+  console.log('filteredPaymentInfo', filteredPaymentInfo, paymentInfo);
+  const handlePostInfo = () => {
+    // Filter out non-empty values from paymentInfo
+    const filteredPaymentInfo = filterNonEmptyValues(paymentInfo);
+    updatePayInfo.mutate(filteredPaymentInfo, {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Invoice successfully posted!',
+          severity: 'success',
+        });
+        setFinalCheckout(paymentDrawer);
+        setPaymentDrawer('');
+        setPaymentInfo(initialPaymentInfo);
+      },
+    });
+  };
   useEffect(() => {
     if (invoiceDetails) {
       setPaymentInfo({
@@ -61,16 +91,14 @@ export const PaymentDrawer = () => {
       setRemainingBalance(
         (
           Number(paymentInfo.total) -
-          (Number(paymentInfo.cashPayment) +
-            Number(paymentInfo.creditCardPayment) +
-            Number(paymentInfo.giftPayment))
+          (Number(paymentInfo.cash) +
+            Number(paymentInfo.creditCard) +
+            Number(paymentInfo.giftCard))
         ).toString()
       );
     }
     if (paymentInfo.total && remainingBalance === '0') {
-      setFinalCheckout('id');
-      setPaymentDrawer('');
-      setPaymentInfo(initialPaymentInfo);
+      handlePostInfo();
     }
   }, [paymentInfo, remainingBalance]);
 
@@ -140,31 +168,45 @@ export const PaymentDrawer = () => {
                 {invoiceDetails?.vatTotal}
               </Typography>
             </Box>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Box sx={{ display: 'flex', gap: 2 }}>
+            {invoicePay?.tipButtons?.length > 0 && (
+              <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                <Box sx={{ display: 'flex', gap: 2 }}>
+                  <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                    Tip
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '500',
+                      color: '#C0C0C0',
+                    }}
+                  >
+                    10%
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '500',
+                      color: '#C0C0C0',
+                    }}
+                  >
+                    20%
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '500',
+                      color: '#C0C0C0',
+                    }}
+                  >
+                    22%
+                  </Typography>
+                </Box>
                 <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  Tip
-                </Typography>
-                <Typography
-                  sx={{ fontSize: '14px', fontWeight: '500', color: '#C0C0C0' }}
-                >
-                  10%
-                </Typography>
-                <Typography
-                  sx={{ fontSize: '14px', fontWeight: '500', color: '#C0C0C0' }}
-                >
-                  20%
-                </Typography>
-                <Typography
-                  sx={{ fontSize: '14px', fontWeight: '500', color: '#C0C0C0' }}
-                >
-                  22%
+                  --
                 </Typography>
               </Box>
-              <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                --
-              </Typography>
-            </Box>
+            )}
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
               <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                 Total
@@ -175,12 +217,12 @@ export const PaymentDrawer = () => {
             </Box>
           </Box>
           <Divider />
-          {(paymentInfo.creditCardPayment || paymentInfo.cashPayment) && (
+          {(paymentInfo.creditCard || paymentInfo.cash) && (
             <>
               <Box
                 sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}
               >
-                {paymentInfo.creditCardPayment && (
+                {paymentInfo.creditCard && (
                   <Box
                     sx={{ display: 'flex', justifyContent: 'space-between' }}
                   >
@@ -188,11 +230,11 @@ export const PaymentDrawer = () => {
                       Credit Card
                     </Typography>
                     <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                      {paymentInfo.creditCardPayment}
+                      {paymentInfo.creditCard}
                     </Typography>
                   </Box>
                 )}
-                {paymentInfo.cashPayment && (
+                {paymentInfo.cash && (
                   <Box
                     sx={{ display: 'flex', justifyContent: 'space-between' }}
                   >
@@ -200,7 +242,7 @@ export const PaymentDrawer = () => {
                       Cash
                     </Typography>
                     <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                      {paymentInfo.cashPayment}
+                      {paymentInfo.cash}
                     </Typography>
                   </Box>
                 )}

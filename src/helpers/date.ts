@@ -9,6 +9,10 @@ export function formatDate(dateString: string) {
   return `${year}-${month}-${day}`;
 }
 export function formatDateToMonth(dateString: string) {
+  if (isNaN(Date.parse(dateString))) {
+    console.error('Invalid date string:', dateString);
+    return '';
+  }
   const date = new Date(dateString);
   const options = { year: 'numeric', month: 'long' };
   return new Intl.DateTimeFormat('en-US', options).format(date);

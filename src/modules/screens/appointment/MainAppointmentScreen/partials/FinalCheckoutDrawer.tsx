@@ -1,13 +1,16 @@
 import { Avatar, Typography } from '@mui/material';
+import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
+import { formatDate, formatDateToMonth } from 'helpers/date';
 import { atom, useAtom } from 'jotai';
 
-import { Body2, Box, Divider, H5 } from '@flyksoft/design/components';
+import { Box, Divider, H5 } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
+import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
 
 export const finalCheckoutAtom = atom('');
 export const FinalCheckoutDrawer = () => {
   const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
-
+  const { data: invoiceDetails } = useGetInvoiceDetail(finalCheckout);
   return (
     <Box
       sx={{
@@ -35,7 +38,7 @@ export const FinalCheckoutDrawer = () => {
               setFinalCheckout('');
             }}
           />
-          <H5>Appointment</H5>
+          <H5>Sale</H5>
         </Box>
         <Divider />
         <Box
@@ -43,11 +46,11 @@ export const FinalCheckoutDrawer = () => {
             display: 'flex',
             gap: 1,
             p: 3,
+            alignItems: 'center',
           }}
         >
           <Box
             sx={{
-              mr: 1,
               width: '16px',
               height: '16px',
               borderRadius: '50%',
@@ -56,7 +59,7 @@ export const FinalCheckoutDrawer = () => {
             }}
           />
           <Typography fontSize={16} fontWeight={500}>
-            Completed (Sale #5)
+            Completed
           </Typography>
         </Box>
         <Divider />
@@ -90,31 +93,62 @@ export const FinalCheckoutDrawer = () => {
                 gap: 1,
               }}
             >
-              <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>Name</Body2>
+              <Typography sx={{ fontSize: '16px', fontWeight: '600' }}>
+                {invoiceDetails?.customer?.firstName}{' '}
+                {invoiceDetails?.customer?.lastName}
+              </Typography>
+              <Typography
+                sx={{ fontSize: '12px', fontWeight: '500', color: '#808080' }}
+              >
+                Customer since{' '}
+                {formatDateToMonth(invoiceDetails?.customer?.customerSince)}
+              </Typography>
             </Box>
           </Box>
         </Box>
         <Divider />
 
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography fontSize={16} fontWeight={500}>
-                Service name
-              </Typography>
-              <Typography fontSize={16} fontWeight={500}>
-                --
-              </Typography>
+          {invoiceDetails?.services.map((item) => (
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+              <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                <Typography fontSize={14} fontWeight={600}>
+                  {item?.service?.name}
+                </Typography>
+                <Typography fontSize={12} fontWeight={500}>
+                  {item?.price}
+                </Typography>
+              </Box>
+              <Box sx={{ display: 'flex', gap: 1 }}>
+                <Typography fontSize={12} fontWeight={400} color='#808080'>
+                  with
+                </Typography>
+                <Typography fontSize={14} fontWeight={500}>
+                  {item?.employee?.firstName} {item?.employee?.lastName}
+                </Typography>
+              </Box>
             </Box>
-            <Box sx={{ display: 'flex', gap: 1 }}>
-              <Typography fontSize={12} fontWeight={500} color='#808080'>
-                with
-              </Typography>
-              <Typography fontSize={14} fontWeight={500}>
-                employee
-              </Typography>
+          ))}
+          {invoiceDetails?.products.map((item) => (
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+              <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                <Typography fontSize={14} fontWeight={600}>
+                  {item?.product?.name}
+                </Typography>
+                <Typography fontSize={12} fontWeight={500}>
+                  {item?.price}
+                </Typography>
+              </Box>
+              <Box sx={{ display: 'flex', gap: 1 }}>
+                <Typography fontSize={12} fontWeight={400} color='#808080'>
+                  sold by
+                </Typography>
+                <Typography fontSize={14} fontWeight={500}>
+                  {item?.employee?.firstName} {item?.employee?.lastName}
+                </Typography>
+              </Box>
             </Box>
-          </Box>
+          ))}
         </Box>
         <Divider />
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}>
@@ -123,20 +157,70 @@ export const FinalCheckoutDrawer = () => {
               Subtotal
             </Typography>
             <Typography fontSize={16} fontWeight={500}>
-              --
+              {invoiceDetails?.subTotal}
             </Typography>
           </Box>
           <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
             <Typography fontSize={14} fontWeight={600}>
               Total
             </Typography>
-            <Typography fontSize={14} fontWeight={600}>
-              --
+            <Typography fontSize={16} fontWeight={600}>
+              {invoiceDetails?.grandTotal}
             </Typography>
           </Box>
         </Box>
+        <Divider />
+        {(invoiceDetails?.cash || invoiceDetails?.creditCard) && (
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}>
+            {invoiceDetails?.cash && (
+              <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                <Typography fontSize={14} fontWeight={500}>
+                  Cash
+                </Typography>
+                <Typography fontSize={16} fontWeight={500}>
+                  {invoiceDetails?.cash}
+                </Typography>
+              </Box>
+            )}
+            {invoiceDetails?.creditCard && (
+              <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                <Typography fontSize={14} fontWeight={500}>
+                  Credit Card
+                </Typography>
+                <Typography fontSize={16} fontWeight={500}>
+                  {invoiceDetails?.creditCard}
+                </Typography>
+              </Box>
+            )}
+          </Box>
+        )}
       </Box>
       <Divider sx={{ mt: 3 }} />
+      <Box sx={{ display: 'flex', gap: 2, flexDirection: 'column', p: 3 }}>
+        <Typography
+          sx={{ fontSize: '14px', fontWeight: '500', color: '#808080' }}
+        >
+          Sale Details
+        </Typography>
+
+        <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
+          <PersonSvg sx={{ width: '16px', height: '16px' }} />
+          <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
+            Created by {invoiceDetails?.addedBy} on --
+            {/* {formatDate(invoiceDetails?.createdAt)} */}
+          </Typography>
+        </Box>
+        {invoiceDetails?.updatedBy && (
+          <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
+            <PersonSvg sx={{ width: '16px', height: '16px' }} />
+            <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
+              Last Updated by {invoiceDetails?.addedBy} on{' '}
+              {formatDate(invoiceDetails?.updatedBy)}
+              {/* {formatDate(invoiceDetails?.createdAt)} */}
+            </Typography>
+          </Box>
+        )}
+      </Box>
     </Box>
   );
 };

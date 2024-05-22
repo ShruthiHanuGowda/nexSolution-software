@@ -24,10 +24,12 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { checkoutDrawerAtom } from './WaitListDrawer/CheckoutDrawer';
 import { appointmentEditDrawerAtom } from './AppointmentEditDrawer';
 import { CustomerDetailDrawerAtom } from './CustomerDetailDrawer';
+import { finalCheckoutAtom } from './FinalCheckoutDrawer';
 
 export const appointmentInfoDrawerAtom = atom('');
 export const AppointmentInfoDrawer = () => {
   const navigate = useNavigate();
+  const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
 
   const setCheckoutDrawer = useSetAtom(checkoutDrawerAtom);
   const setCustomerDetailDrawerAtom = useSetAtom(CustomerDetailDrawerAtom);
@@ -85,6 +87,9 @@ export const AppointmentInfoDrawer = () => {
   const handleCheckInClick = (event) => {
     if (appointmentDetails?.status === 'inService') {
       setCheckoutDrawer(appointmentInfoDrawer);
+      setAppointmentInfoDrawer('');
+    } else if (appointmentDetails?.status === 'completed') {
+      setFinalCheckout(appointmentDetails?.invoice);
       setAppointmentInfoDrawer('');
     } else {
       setCheckInAnchorEl(event.currentTarget);
@@ -209,11 +214,15 @@ export const AppointmentInfoDrawer = () => {
                       backgroundColor:
                         appointmentDetails?.status === 'confirmed'
                           ? '#E0DDEE'
-                          : '#FCE1EB',
+                          : appointmentDetails?.status === 'completed'
+                            ? '#D0E3DE'
+                            : '#FCE1EB',
                       border:
                         appointmentDetails?.status === 'confirmed'
                           ? '1px solid #5546A0'
-                          : '1px solid #EB5F8C',
+                          : appointmentDetails?.status === 'completed'
+                            ? '1px solid #00674B'
+                            : '1px solid #EB5F8C',
                     }}
                   />
                   <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
@@ -235,7 +244,8 @@ export const AppointmentInfoDrawer = () => {
                   }}
                   onClick={handleCheckInClick}
                 >
-                  {appointmentDetails?.status === 'inService'
+                  {appointmentDetails?.status === 'inService' ||
+                  appointmentDetails?.status === 'completed'
                     ? 'CheckOut'
                     : 'Check-In'}
                 </Box>
