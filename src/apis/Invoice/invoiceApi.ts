@@ -443,3 +443,42 @@ export const useGetPayInformation = () => {
     }
   );
 };
+
+const updateInvoicePay = async (
+  invoiceId: string,
+  payInfo: any,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/invoice/${invoiceId}/pay`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payInfo),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const usePostInvoicePay = (invoiceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (payInfo: any) => {
+      if (!loginResponse?.accessToken || !invoiceId) {
+        throw new Error('Access token is not available');
+      }
+      return updateInvoicePay(invoiceId, payInfo, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+        queryClient.refetchQueries('appointments');
+      },
+    }
+  );
+};

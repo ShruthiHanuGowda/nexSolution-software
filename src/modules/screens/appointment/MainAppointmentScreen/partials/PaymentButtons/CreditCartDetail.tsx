@@ -65,7 +65,11 @@ const CreditCartDetail = ({ onCancel }) => {
           onClick={() => {
             setPaymentInfo({
               ...paymentInfo,
-              creditCardPayment: creditValue,
+              creditCard: creditValue,
+              paymentMethods: [
+                ...paymentInfo.paymentMethods,
+                { method: 'creditCard', amount: creditValue },
+              ],
               amountToCharge: '',
             });
             onCancel();

@@ -209,11 +209,15 @@ export const AppointmentInfoDrawer = () => {
                       backgroundColor:
                         appointmentDetails?.status === 'confirmed'
                           ? '#E0DDEE'
-                          : '#FCE1EB',
+                          : appointmentDetails?.status === 'completed'
+                            ? '#D0E3DE'
+                            : '#FCE1EB',
                       border:
                         appointmentDetails?.status === 'confirmed'
                           ? '1px solid #5546A0'
-                          : '1px solid #EB5F8C',
+                          : appointmentDetails?.status === 'completed'
+                            ? '1px solid #00674B'
+                            : '1px solid #EB5F8C',
                     }}
                   />
                   <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
@@ -221,24 +225,26 @@ export const AppointmentInfoDrawer = () => {
                       appointmentDetails?.status?.slice(1)}
                   </Typography>
                 </Box>
-                <Box
-                  sx={{
-                    borderRadius: '14px',
-                    width: '82px',
-                    height: '28px',
-                    border: '1px solid #808080',
-                    color: '#808080',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    fontSize: '12px',
-                  }}
-                  onClick={handleCheckInClick}
-                >
-                  {appointmentDetails?.status === 'inService'
-                    ? 'CheckOut'
-                    : 'Check-In'}
-                </Box>
+                {!(appointmentDetails?.status === 'completed') && (
+                  <Box
+                    sx={{
+                      borderRadius: '14px',
+                      width: '82px',
+                      height: '28px',
+                      border: '1px solid #808080',
+                      color: '#808080',
+                      display: 'flex',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      fontSize: '12px',
+                    }}
+                    onClick={handleCheckInClick}
+                  >
+                    {appointmentDetails?.status === 'inService'
+                      ? 'CheckOut'
+                      : 'Check-In'}
+                  </Box>
+                )}
                 <Menu
                   anchorEl={checkInAnchorEl}
                   keepMounted
