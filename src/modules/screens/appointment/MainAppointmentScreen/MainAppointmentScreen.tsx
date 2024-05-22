@@ -90,7 +90,7 @@ const MainAppointmentScreen = () => {
   const [droppedEmployeeId, setDroppedEmployeeId] = useState(null);
   const setAlert = useSetAtom(alertAtom);
   const [currentCalendarId, setCurrentCalendarId] = useState(null);
-  const finalCheckout = useAtomValue(finalCheckoutAtom);
+  const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
 
   console.log('currentCalendarId', currentCalendarId);
   const [currentView, setCurrentView] = useState('timeGridDay');
@@ -229,6 +229,7 @@ const MainAppointmentScreen = () => {
     setAppointmentInfoDrawer(clickInfo.event.extendedProps.eventId);
     setPaymentDrawer('');
     setPaymentInfo(initialPaymentInfo);
+    setFinalCheckout('');
   };
 
   const handleListView = () => {

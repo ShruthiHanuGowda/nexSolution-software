@@ -478,6 +478,7 @@ export const usePostInvoicePay = (invoiceId: string) => {
       onSuccess: () => {
         queryClient.refetchQueries('invoiceDetail');
         queryClient.refetchQueries('appointments');
+        queryClient.refetchQueries('appointmentDetails');
       },
     }
   );
