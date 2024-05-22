@@ -662,7 +662,7 @@ const MainAppointmentScreen = () => {
       {filterModal && <FilterDrawer onClose={() => setFilterModal(false)} />}
       {showEntry && <NewWaitListEntryDrawer />}
       {checkoutDrawer && <CheckoutDrawer />}
-      {1 && <FinalCheckoutDrawer />}
+      {finalCheckout && <FinalCheckoutDrawer />}
       {/* {checkoutPreviewDrawer && <CheckoutPreviewDrawer />} */}
       {paymentDrawer && <PaymentDrawer />}
       {customerDetailDrawer && <CustomerDetailDrawer />}
