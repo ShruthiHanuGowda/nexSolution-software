@@ -414,3 +414,32 @@ export const useUpdateInvoiceEmployee = (
     }
   );
 };
+
+const fetchPayInformation = async (token: string) => {
+  const response = await fetch(`${BASE_URL}/invoice/payInformation`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetPayInformation = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    'payInformation',
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchPayInformation(loginResponse?.accessToken);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};

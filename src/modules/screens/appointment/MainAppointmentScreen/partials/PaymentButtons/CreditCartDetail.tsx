@@ -1,8 +1,15 @@
+import { useState } from 'react';
 import { Box, Button, Grid, Typography } from '@mui/material';
+import { useAtom } from 'jotai';
 
 import { InputText } from '@flyksoft/design/components';
 
+import { paymentAtom } from '../PaymentDrawer';
+
 const CreditCartDetail = ({ onCancel }) => {
+  const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
+  const [creditValue, setCreditValue] = useState('');
+
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}>
       <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
@@ -12,7 +19,9 @@ const CreditCartDetail = ({ onCancel }) => {
         <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
           Amount Due
         </Typography>
-        <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>--</Typography>
+        <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+          {paymentInfo.amountToCharge}
+        </Typography>
       </Box>
 
       <Box
@@ -26,8 +35,8 @@ const CreditCartDetail = ({ onCancel }) => {
           Amount received
         </Typography>
         <InputText
-          //   value={amountCharge}
-          //   onChange={(e) => setAmountCharge(e.target.value)}
+          value={creditValue}
+          onChange={(e) => setCreditValue(e.target.value)}
           sx={{
             width: '108px',
             '& .MuiInputBase-root': {
@@ -50,7 +59,18 @@ const CreditCartDetail = ({ onCancel }) => {
         >
           Cancel
         </Button>
-        <Button sx={{ width: 126 }} variant='contained'>
+        <Button
+          sx={{ width: 126 }}
+          variant='contained'
+          onClick={() => {
+            setPaymentInfo({
+              ...paymentInfo,
+              creditCardPayment: creditValue,
+              amountToCharge: '',
+            });
+            onCancel();
+          }}
+        >
           Confirm
         </Button>
       </Grid>

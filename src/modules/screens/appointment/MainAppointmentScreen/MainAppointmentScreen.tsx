@@ -34,6 +34,10 @@ import {
   appointmentsFilter,
   FilterDrawer,
 } from './partials/FilterDrawer';
+import {
+  finalCheckoutAtom,
+  FinalCheckoutDrawer,
+} from './partials/FinalCheckoutDrawer';
 import { NewAppointmentDrawer } from './partials/NewAppointmentDrawer';
 import { PaymentDrawer, paymentDrawerAtom } from './partials/PaymentDrawer';
 import {
@@ -79,11 +83,13 @@ const MainAppointmentScreen = () => {
   const [droppedEmployeeId, setDroppedEmployeeId] = useState(null);
   const setAlert = useSetAtom(alertAtom);
   const [currentCalendarId, setCurrentCalendarId] = useState(null);
+  const finalCheckout = useAtomValue(finalCheckoutAtom);
+
   console.log('currentCalendarId', currentCalendarId);
   const [currentView, setCurrentView] = useState('timeGridDay');
   const checkoutDrawer = useAtomValue(checkoutDrawerAtom);
   const checkoutPreviewDrawer = useAtomValue(checkoutPreviewDrawerAtom);
-  const paymentDrawer = useAtomValue(paymentDrawerAtom);
+  const [paymentDrawer, setPaymentDrawer] = useAtom(paymentDrawerAtom);
   const customerDetailDrawer = useAtomValue(CustomerDetailDrawerAtom);
   const [calendarRefs, setCalendarRefs] = useState([]);
 
@@ -207,7 +213,6 @@ const MainAppointmentScreen = () => {
   };
 
   const handleEventClick = (clickInfo) => {
-    console.log('handleEventClick', handleEventClick);
     setTimeInfo({
       time: '',
       employee: clickInfo.event.extendedProps.employeeId,
@@ -215,6 +220,7 @@ const MainAppointmentScreen = () => {
     setAppointmentModal(false);
     setAppointmentEditDrawer('');
     setAppointmentInfoDrawer(clickInfo.event.extendedProps.eventId);
+    setPaymentDrawer('');
   };
 
   const handleListView = () => {
@@ -656,6 +662,7 @@ const MainAppointmentScreen = () => {
       {filterModal && <FilterDrawer onClose={() => setFilterModal(false)} />}
       {showEntry && <NewWaitListEntryDrawer />}
       {checkoutDrawer && <CheckoutDrawer />}
+      {finalCheckout && <FinalCheckoutDrawer />}
       {/* {checkoutPreviewDrawer && <CheckoutPreviewDrawer />} */}
       {paymentDrawer && <PaymentDrawer />}
       {customerDetailDrawer && <CustomerDetailDrawer />}
