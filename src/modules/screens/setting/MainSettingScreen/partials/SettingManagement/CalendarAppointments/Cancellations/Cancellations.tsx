@@ -1,20 +1,25 @@
-import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { CalendarAppointmentSidebar } from '../CalendarAppointmentSidebar/CalendarAppointmentSidebar';
 import { useTheme } from '@mui/system';
-import { VisiblityHours } from './partials/VisibleHours/VisibleHours';
-import { StartOfWeek } from './partials/StartOfWeek/StartOfWeek';
-import { Visiblity } from './partials/Visibility/Visiblity';
+import { useGetCancellationOptionsQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+
+import { CalendarAppointmentSidebar } from '../CalendarAppointmentSidebar/CalendarAppointmentSidebar';
+
+import { Late } from './partials/Late/Late';
 import { Policy } from './partials/Policy/Policy';
 import { Self } from './partials/Selft/Selft';
-import { Late } from './partials/Late/Late';
 
 export const Cancellations = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-
+  const {
+    data: cancelationPolicies,
+    isLoading,
+    isSuccess,
+  } = useGetCancellationOptionsQuery();
+  console.log('cancelationPolicies:  ', cancelationPolicies);
   return (
     <>
       <Grid
@@ -45,7 +50,10 @@ export const Cancellations = () => {
               Cancellations
             </Body2>
           </Grid>
-          <Policy />
+          <Policy
+            isLoading={isLoading}
+            poilcy={cancelationPolicies?.policy}
+          />
           <Self />
           <Late />
         </Grid>

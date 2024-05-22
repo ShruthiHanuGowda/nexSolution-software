@@ -275,3 +275,51 @@ export const useEditBusinessProcessingAndFinishingTime = () => {
     isSuccess,
   };
 };
+
+export const useGetCancellationOptionsQuery = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery<ISchedulingOptions>(
+    ['cancellation-options'],
+    () =>
+      axios.get(`${BASE_URL}/business/cancellationOptions`).then((x) => x.data),
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+export const useEditBusinessCancellationPolicy = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleEditBusinessCancellationPolicy,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['cancellation-policy'],
+    mutationFn: (body: { emailAndOnline: string; textMessage: string }) =>
+      axios.patch(`${BASE_URL}/business/cancellationPolicy`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['scheduling-options']);
+      setAlert({
+        open: true,
+        message: 'cancellation policy edited successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return {
+    handleEditBusinessCancellationPolicy,
+    isLoading,
+    isSuccess,
+  };
+};

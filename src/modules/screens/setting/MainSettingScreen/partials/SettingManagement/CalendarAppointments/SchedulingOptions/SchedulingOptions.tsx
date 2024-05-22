@@ -18,7 +18,6 @@ export const SchedulingOptions = () => {
     isLoading,
     isError,
   } = useGetSchedilingOptionsQuery();
-  console.log('schedulingOptions: ', schedulingOptions);
   return (
     <>
       <Grid
