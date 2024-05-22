@@ -137,7 +137,7 @@ export const PaymentDrawer = () => {
                 Vat
               </Typography>
               <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                --
+                {invoiceDetails?.vatTotal}
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
