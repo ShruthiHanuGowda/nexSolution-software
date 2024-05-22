@@ -3,6 +3,7 @@ import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
 import {
+  ICancellations,
   IDisplayPreferencesRes,
   ISchedulingOptions,
   IStartWeek,
@@ -276,18 +277,6 @@ export const useEditBusinessProcessingAndFinishingTime = () => {
   };
 };
 
-export const useGetCancellationOptionsQuery = () => {
-  const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery<ISchedulingOptions>(
-    ['cancellation-options'],
-    () =>
-      axios.get(`${BASE_URL}/business/cancellationOptions`).then((x) => x.data),
-    {
-      enabled: !!loginResponse?.accessToken,
-    }
-  );
-};
-
 export const useEditBusinessCancellationPolicy = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
@@ -300,7 +289,7 @@ export const useEditBusinessCancellationPolicy = () => {
     mutationFn: (body: { emailAndOnline: string; textMessage: string }) =>
       axios.patch(`${BASE_URL}/business/cancellationPolicy`, body),
     onSuccess: () => {
-      queryClient.refetchQueries(['scheduling-options']);
+      queryClient.refetchQueries(['cancellation-options']);
       setAlert({
         open: true,
         message: 'cancellation policy edited successfully!',
@@ -319,6 +308,90 @@ export const useEditBusinessCancellationPolicy = () => {
   });
   return {
     handleEditBusinessCancellationPolicy,
+    isLoading,
+    isSuccess,
+  };
+};
+
+export const useGetCancellationOptionsQuery = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery<ICancellations>(
+    ['cancellation-options'],
+    () =>
+      axios.get(`${BASE_URL}/business/cancellationOptions`).then((x) => x.data),
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+export const useEditBusinessSelfCancellation = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleEditBusinessSelfCancellation,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['self-cancellation'],
+    mutationFn: (body: { selfCancellationDuration: number }) =>
+      axios.patch(`${BASE_URL}/business/selfCancellation`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['cancellation-options']);
+      setAlert({
+        open: true,
+        message: 'self cancellation edited successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return {
+    handleEditBusinessSelfCancellation,
+    isLoading,
+    isSuccess,
+  };
+};
+
+export const useEditBusinessLateCancellation = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleEditBusinessLateCancellation,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['late-cancellation'],
+    mutationFn: (body: { lateCancellationDuration: number }) =>
+      axios.patch(`${BASE_URL}/business/lateCancellation`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['cancellation-options']);
+      setAlert({
+        open: true,
+        message: 'late cancellation edited successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return {
+    handleEditBusinessLateCancellation,
     isLoading,
     isSuccess,
   };

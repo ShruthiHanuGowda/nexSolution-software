@@ -46,3 +46,12 @@ export interface ISchedulingOptions {
   calendarTimeSize: number;
   processingAndFinishingTime: boolean;
 }
+
+export interface ICancellations {
+  policy: {
+    emailAndOnline: string;
+    textMessage: string;
+  };
+  selfCancellationDuration: number;
+  lateCancellationDuration: number;
+}

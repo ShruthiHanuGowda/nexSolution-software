@@ -29,6 +29,7 @@ export const Policy: React.FC<IPolicyProps> = (props) => {
       textMessage: cancellationPolicy,
     });
   };
+
   useEffect(() => {
     if (props?.poilcy) {
       setCancellationPolicy(props.poilcy.textMessage);
@@ -93,7 +94,10 @@ export const Policy: React.FC<IPolicyProps> = (props) => {
                   Cancelation policy for emails and online booking
                 </Body2>
                 <Grid item my={2}>
-                  <WYSEditor onChange={(value) => setEmailAndOnline(value)} />
+                  <WYSEditor
+                    value={emailAndOnline}
+                    onChange={(value) => setEmailAndOnline(value)}
+                  />
                 </Grid>
                 <Body2
                   mb={2}
@@ -108,6 +112,7 @@ export const Policy: React.FC<IPolicyProps> = (props) => {
                   placeholder='Enter cancelation policy'
                   multiline
                   rows={3}
+                  value={cancellationPolicy}
                   onChange={(e) => setCancellationPolicy(e.target.value)}
                 />
                 <Body2 mt={1}>
@@ -160,7 +165,11 @@ export const Policy: React.FC<IPolicyProps> = (props) => {
                         p={2}
                       >
                         <Body2 fontSize={14} fontWeight={600}>
-                          {emailAndOnline}
+                          <div
+                            dangerouslySetInnerHTML={{
+                              __html: emailAndOnline,
+                            }}
+                          />
                         </Body2>
                       </Box>
                     </Grid>
@@ -189,11 +198,7 @@ export const Policy: React.FC<IPolicyProps> = (props) => {
                         p={2}
                       >
                         <Body2 fontSize={14} fontWeight={600}>
-                          <div
-                            dangerouslySetInnerHTML={{
-                              __html: cancellationPolicy,
-                            }}
-                          />
+                          {cancellationPolicy}
                         </Body2>
                       </Box>
                     </Grid>{' '}

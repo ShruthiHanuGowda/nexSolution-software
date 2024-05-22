@@ -14,12 +14,15 @@ import { Self } from './partials/Selft/Selft';
 export const Cancellations = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
+
   const {
     data: cancelationPolicies,
     isLoading,
     isSuccess,
   } = useGetCancellationOptionsQuery();
+
   console.log('cancelationPolicies:  ', cancelationPolicies);
+
   return (
     <>
       <Grid
@@ -50,12 +53,15 @@ export const Cancellations = () => {
               Cancellations
             </Body2>
           </Grid>
-          <Policy
+          <Policy isLoading={isLoading} poilcy={cancelationPolicies?.policy} />
+          <Self
             isLoading={isLoading}
-            poilcy={cancelationPolicies?.policy}
+            self={cancelationPolicies?.selfCancellationDuration}
           />
-          <Self />
-          <Late />
+          <Late
+            isLoading={isLoading}
+            late={cancelationPolicies?.lateCancellationDuration}
+          />
         </Grid>
       </Grid>
     </>
