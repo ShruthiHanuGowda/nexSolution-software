@@ -1,18 +1,21 @@
 import { useState } from 'react';
-
-import { Grid, Box, ButtonBase, Subtitle1 } from '@flyksoft/design';
-import { CloseSvg } from '@flyksoft/icons/svg';
-import {
-  Body2,
-  MenuItem,
-  Select,
-} from '@flyksoft/design';
-import { FormLabel } from '@mui/material';
+import { FormLabel, SelectChangeEvent } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
+import { useGetEmployees } from 'apis/Employee/EmployeeApis';
+import { useGetBranches } from 'apis/settings/Business/branch';
+
 import {
-  Button,
-} from '@flyksoft/design/components';
+  Body2,
+  Box,
+  ButtonBase,
+  Grid,
+  MenuItem,
+  Select,
+  Subtitle1,
+} from '@flyksoft/design';
+import { Button } from '@flyksoft/design/components';
+import { CloseSvg } from '@flyksoft/icons/svg';
 
 interface IInfoModal {
   location: string[];
@@ -28,25 +31,68 @@ const MenuProps = {
   },
 };
 
-const LOCATIONS = ['Beautiful Minds Salon', 'Beautiful Minds Salon Business Bay'];
-const EMPLOYEES = ['Saniya-V', 'Maria-Ela', 'Tini-Mose', 'Tina-Sam'];
+type LocationObj = {
+  id: string;
+  name: string;
+};
 
-export const SetModal = (props: {
-  onClose: () => void;
-}) => {
+type EmployeeObj = {
+  id: string;
+  name: string;
+};
+
+export const SetModal = (props: { onClose: () => void }) => {
   const [info, setInfo] = useState<IInfoModal>({
     location: ['Beautiful Minds Salon'],
     employee: ['Saniya-V'],
     dataRange: 'Today(Feb 5, 2024)',
   });
-  const handleChangeLocation = (event: SelectChangeEvent<typeof branch>) => {
+
+  const [selectedLocations, setSelectedLocations] = useState<LocationObj[]>([]);
+  const [selectedEmployees, setSelectedEmployees] = useState<EmployeeObj[]>([]);
+  const [dateRangeStart, setDateRangeStart] = useState<string>('');
+  const [dateRangeEnd, setDateRangeEnd] = useState<string>('');
+
+  const { branches } = useGetBranches();
+  const { data: employees } = useGetEmployees('', false);
+
+  const handleChangeLocation = (event: SelectChangeEvent<string>) => {
     const value = event;
-    setInfo(prevState => ({ ...prevState, location: typeof value === 'string' ? value.split(',') : value }));
+    const selectedBranches = branches.filter((branch) =>
+      value.includes(branch.name)
+    );
+    const selectedBranchIds = selectedBranches.map((branch) => branch.id);
+    setSelectedLocations(selectedBranchIds);
   };
-  const handleChangeEmployee = (event: SelectChangeEvent<typeof branch>) => {
+
+  const locationNames = () => {
+    let names = [];
+    names = selectedLocations.map((selLoc) =>
+      branches?.find((brnch) => brnch.id === selLoc)
+    );
+    return names;
+  };
+
+  const selectedLocNames = locationNames().map((loc) => loc.name + ', ');
+
+  const handleChangeEmployee = (event: SelectChangeEvent<string>) => {
     const value = event;
-    setInfo(prevState => ({ ...prevState, employee: typeof value === 'string' ? value.split(',') : value }));
+    const selectedEmployees = employees?.results?.filter((emp) =>
+      value?.includes(emp.name)
+    );
+    const selectedEmpIds = selectedEmployees?.map((emp) => emp.id);
+    setSelectedEmployees(selectedEmpIds);
   };
+
+  const employeeList = () => {
+    let emps = [];
+    emps = selectedEmployees?.map((selEmp) =>
+      employees?.results?.find((emp) => emp.id === selEmp)
+    );
+    return emps;
+  };
+  const selectedEmpNames = employeeList()?.map((emp) => emp?.name + ', ');
+
   return (
     <>
       <Box
@@ -68,97 +114,125 @@ export const SetModal = (props: {
           flexDirection: 'column',
         }}
       >
-        <ButtonBase sx={{
-          position: 'absolute',
-          top: '1rem',
-          right: '1rem'
-        }}
+        <ButtonBase
+          sx={{
+            position: 'absolute',
+            top: '1rem',
+            right: '1rem',
+          }}
           onClick={() => props.onClose()}
         >
           <CloseSvg />
         </ButtonBase>
         <Subtitle1 sx={{ pb: 4 }}>Set Days Off</Subtitle1>
-        <Subtitle1 fontWeight={600} fontSize={16} sx={{
-          color: '#808080',
-          width: '500px'
-        }}>
-          Select the employee and date range to use.Normal employee
-          schedules will be overridden and they will be unavailable
-          in online booking on these dates.
+        <Subtitle1
+          fontWeight={600}
+          fontSize={16}
+          sx={{
+            color: '#808080',
+            width: '500px',
+          }}
+        >
+          Select the employee and date range to use.Normal employee schedules
+          will be overridden and they will be unavailable in online booking on
+          these dates.
         </Subtitle1>
         <Grid sx={{ width: '500px' }} mt={3}>
           <Box sx={{ width: '100%' }}>
-            <Body2 sx={{
-              marginBottom: '.5rem',
-              marginTop: '.4rem',
-              color: '#808080',
-              fontWeight: 500,
-              fontSize: '14px',
-            }}>Location(s)</Body2>
+            <Body2
+              sx={{
+                marginBottom: '.5rem',
+                marginTop: '.4rem',
+                color: '#808080',
+                fontWeight: 500,
+                fontSize: '14px',
+              }}
+            >
+              Location(s)
+            </Body2>
             <Select
-              value={info.location}
-              defaultValue='Select markup tools'
+              value={selectedLocNames}
               fullWidth
-              onChange={handleChangeLocation}
+              onChange={(value) => handleChangeLocation(value)}
               name='branch'
-              renderValue={(selected) => selected.join(', ')}
               multiple
               MenuProps={MenuProps}
             >
-              {
-                LOCATIONS.map((location) => (
-                  <MenuItem key={location} value={location} sx={{ py: 0 }}>
-                    <Checkbox checked={info.location.indexOf(location) > -1} />
-                    <ListItemText primary={location} />
-                  </MenuItem>
-                ))
-              }
+              {branches?.map((brnch) => (
+                <MenuItem key={brnch.id} value={brnch.name} sx={{ py: 0 }}>
+                  <Checkbox
+                    checked={locationNames()?.some(
+                      (loc) => loc.id === brnch.id
+                    )}
+                  />
+                  <ListItemText primary={brnch.name} />
+                </MenuItem>
+              ))}
             </Select>
           </Box>
           <Box mt={3}>
-            <Body2 sx={{
-              marginTop: '.4rem',
-              marginBottom: '.5rem',
-              color: '#808080',
-              fontWeight: 500,
-              fontSize: '14px',
-            }}>Employee(s)</Body2>
+            <Body2
+              sx={{
+                marginTop: '.4rem',
+                marginBottom: '.5rem',
+                color: '#808080',
+                fontWeight: 500,
+                fontSize: '14px',
+              }}
+            >
+              Employee(s)
+            </Body2>
             <Select
-              value={info.employee}
+              value={selectedEmpNames}
               defaultValue='Select markup tools'
               fullWidth
               onChange={handleChangeEmployee}
               name='branch'
               multiple
-              renderValue={(selected) => {
-                if (selected.length === 0) {
-                  return <em>Placeholder</em>;
-                }
-
-                return selected.join(', ');
-              }}
               MenuProps={MenuProps}
             >
-              {
-                EMPLOYEES.map((employee) => (
-                  <MenuItem key={employee} value={employee} sx={{ py: 0 }}>
-                    <Checkbox checked={info.employee.indexOf(employee) > -1} />
-                    <ListItemText primary={employee} />
-                  </MenuItem>
-                ))
-              }
+              {employees?.results?.map((employee) => (
+                <MenuItem
+                  key={employee.id}
+                  value={employee.name}
+                  sx={{ py: 0 }}
+                >
+                  <Checkbox
+                    checked={locationNames()?.some((emp) => emp.id === emp.id)}
+                  />
+                  <ListItemText primary={employee.name} />
+                </MenuItem>
+              ))}
             </Select>
           </Box>
           <Box mt={3}>
-            <FormLabel sx={{
-              marginBottom: '1rem', marginTop: '.4rem', color: '#808080', fontWeight: 500, fontSize: '14px'
-            }}>Date range</FormLabel>
-            <Select onChange={(value) => setInfo((prevState) => ({ ...prevState, dataRange: value }))} sx={{
-              marginTop: '.4rem'
-            }} value={info.dataRange} fullWidth>
+            <FormLabel
+              sx={{
+                marginBottom: '1rem',
+                marginTop: '.4rem',
+                color: '#808080',
+                fontWeight: 500,
+                fontSize: '14px',
+              }}
+            >
+              Date range
+            </FormLabel>
+            <Select
+              onChange={(value) =>
+                setInfo((prevState) => ({ ...prevState, dataRange: value }))
+              }
+              sx={{
+                marginTop: '.4rem',
+              }}
+              value={info.dataRange}
+              fullWidth
+            >
               {[
-                { value: 'Today(Feb 5, 2024)', lable: 'Today(Feb 5, 2024)' },
-                { value: 'Tomorrow(Feb 6, 2024)', lable: 'Tomorrow(Feb 6, 2024)' },
+                { value: 'Today(Feb 5, 2024)', lable: 'Today' },
+                {
+                  value: 'Tomorrow(Feb 6, 2024)',
+                  lable: 'Tomorrow(Feb 6, 2024)',
+                },
                 { value: 'This week', lable: 'This week' },
                 { value: 'Next week', lable: 'Next week' },
                 { value: 'Custom time period', lable: 'Custom time period' },
@@ -166,10 +240,23 @@ export const SetModal = (props: {
                 <MenuItem value={i.value}>{i.lable}</MenuItem>
               ))}
             </Select>
-            {
-              info.dataRange === 'Custom time period' &&
-              <Box mt={2} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexDirection: 'row' }}>
-                <Select sx={{ width: '230px' }} label='Start date' value='Mon, Jan 29, 2024' onChange={(e) => console.log()} fullWidth>
+            {info.dataRange === 'Custom time period' && (
+              <Box
+                mt={2}
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexDirection: 'row',
+                }}
+              >
+                <Select
+                  sx={{ width: '230px' }}
+                  label='Start date'
+                  value='Mon, Jan 29, 2024'
+                  onChange={(e) => console.log()}
+                  fullWidth
+                >
                   {[
                     { value: 'Sat, feb 5, 2024', lable: 'Sat, feb 5, 2024' },
                     { value: 'Mon, feb 5, 2024', lable: 'Mon, feb 5, 2024' },
@@ -177,7 +264,13 @@ export const SetModal = (props: {
                     <MenuItem value={i.value}>{i.lable}</MenuItem>
                   ))}
                 </Select>
-                <Select sx={{ width: '230px' }} label='End date' value='Mon, feb 5, 2024' onChange={(e) => console.log()} fullWidth>
+                <Select
+                  sx={{ width: '230px' }}
+                  label='End date'
+                  value='Mon, feb 5, 2024'
+                  onChange={(e) => console.log()}
+                  fullWidth
+                >
                   {[
                     { value: 'Mon, feb 5, 2024', lable: 'Mon, feb 5, 2024' },
                     { value: 'Sat, feb 5, 2024', lable: 'Sat, feb 5, 2024' },
@@ -186,9 +279,12 @@ export const SetModal = (props: {
                   ))}
                 </Select>
               </Box>
-            }
+            )}
           </Box>
-          <Box mt={4} sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>
+          <Box
+            mt={4}
+            sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}
+          >
             <Button variant='outlined' onClick={() => props.onClose()}>
               Cancel
             </Button>
