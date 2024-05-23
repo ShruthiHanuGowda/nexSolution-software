@@ -318,7 +318,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
             <TableCell>Service Group</TableCell>
             <TableCell>&nbsp;</TableCell>
             <TableCell>Price</TableCell>
-            <TableCell>Qty</TableCell>
+            <TableCell>Visit</TableCell>
             <TableCell>Group Price</TableCell>
           </TableRow>
         </TableHead>

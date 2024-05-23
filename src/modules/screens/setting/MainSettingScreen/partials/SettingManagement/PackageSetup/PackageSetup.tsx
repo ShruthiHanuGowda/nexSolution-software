@@ -11,7 +11,7 @@ import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar'
 
 export const PackageSetup = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const navigate = useNavigate();
+
   return (
     <>
       <Grid
