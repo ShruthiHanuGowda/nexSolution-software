@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { useGetFilteredHistoryAppointment } from 'apis/Customer/customerApi';
+import { formatDate } from 'helpers/date';
 
 import {
   Paper,
@@ -42,7 +43,7 @@ export const AppointmentTab = () => {
             <TableCell>Service</TableCell>
             <TableCell>Invoice no</TableCell>
             <TableCell>Price</TableCell>
-            <TableCell>Total Amount</TableCell>
+            {/* <TableCell>Total Amount</TableCell> */}
           </TableRow>
         </TableHead>
         <TableBody
@@ -64,16 +65,20 @@ export const AppointmentTab = () => {
             },
           }}
         >
-          {customerAppointments?.results?.map((row) => (
-            <TableRow sx={{ cursor: 'pointer' }} key={row.id}>
-              <TableCell scope='row'>{row.idNumber}</TableCell>
-              <TableCell>{row.CheckoutDate}</TableCell>
-              <TableCell>{row.Status}</TableCell>
-              <TableCell>{row.Employee}</TableCell>
-              <TableCell>{row.Service}</TableCell>
-              <TableCell>{row.InvoiceNo}</TableCell>
-              <TableCell>{row.Price}</TableCell>
-              <TableCell>{row.TotalAmount}</TableCell>
+          {customerAppointments?.results?.map((row, i) => (
+            <TableRow sx={{ cursor: 'pointer' }} key={row.invoiceNumber}>
+              <TableCell scope='row'>{i + 1}</TableCell>
+              <TableCell>
+                {row.checkoutDate ? formatDate(row.checkoutDate) : ' '}
+              </TableCell>
+              <TableCell>{row.status}</TableCell>
+              <TableCell>{row.employee}</TableCell>
+              <TableCell>{row.service}</TableCell>
+              <TableCell>{row.invoiceNumber}</TableCell>
+              <TableCell>
+                {row.currencyType} {row.price}
+              </TableCell>
+              {/* <TableCell>--</TableCell> */}
             </TableRow>
           ))}
         </TableBody>
