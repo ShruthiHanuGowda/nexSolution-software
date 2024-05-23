@@ -45,12 +45,15 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
   const { data: vats } = useGetVatsQuery();
   const { data: menueServices, isLoading: getServicesLoading } =
     useGetServicesQuery();
+  console.log('menueServices: ', menueServices);
   const { data: menueProducts, isLoading: loadingProduct } = useGetProducts(
     '',
     '',
     'category',
     ''
   );
+  console.log('menueProducts: ', menueProducts);
+
   const { id } = useParams();
   const { packageDetail, isLoading: isLoadingPackageDetail } =
     useGetPackageSettingsDetails(id);
@@ -81,6 +84,22 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
       resetForm();
     }
   }, [isSuccess]);
+  console.log('packageDetail: ', packageDetail);
+
+  const calculateTotalPrice = () => {
+    let Total = 0;
+    groupMembers?.map((grp) => {
+      grp?.serviceGroups?.map((srv) => {
+        Total += srv?.price;
+      });
+    });
+    groupMembers?.map((grp) => {
+      grp?.productGroups?.map((prd) => {
+        Total += prd?.price;
+      });
+    });
+    return Total;
+  };
 
   useEffect(() => {
     if (props.edit && !isLoadingPackageDetail) {
@@ -335,7 +354,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                   textAlign: 'end',
                 }}
               >
-                Total Price: AED 00.00 / month
+                Total Price: AED {calculateTotalPrice()} / month
               </Body2>
             </Grid>
             <Grid item mb={2} mr={30}>

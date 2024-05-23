@@ -67,7 +67,6 @@ export const TablePackage: React.FC<ITablePackage> = ({
       });
     });
   };
-
   const handleProductChange = (
     value: ProductMember,
     serviceMemberId: string
@@ -253,6 +252,8 @@ export const TablePackage: React.FC<ITablePackage> = ({
       );
     }
   };
+
+  console.log('groupMembers:  ', groupMembers);
 
   const ShowProductOption = (service: GroupMember) => {
     if (service?.productGroups?.length > 1) {
