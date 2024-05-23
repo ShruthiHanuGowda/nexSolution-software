@@ -122,6 +122,7 @@ export const useUpdateInvoicePriceItem = (
     {
       onSuccess: () => {
         queryClient.refetchQueries('invoiceDetail');
+        queryClient.refetchQueries('appointments');
       },
     }
   );
@@ -410,6 +411,8 @@ export const useUpdateInvoiceEmployee = (
     {
       onSuccess: () => {
         queryClient.refetchQueries('invoiceDetail');
+        queryClient.refetchQueries('appointments');
+        queryClient.refetchQueries('appointmentDetails');
       },
     }
   );

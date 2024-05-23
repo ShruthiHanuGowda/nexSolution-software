@@ -31,7 +31,6 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
   const [selectedEmployee, setSelectedEmployee] = useState(
     service?.employee?.id
   );
-  console.log('service', service, selectedEmployee);
   const deleteInvoiceService = useDeleteInvoiceItem(invoiceId, 'service');
 
   const { data: servicesEmployee, isLoading } = useGetServicesEmployeeQuery(
