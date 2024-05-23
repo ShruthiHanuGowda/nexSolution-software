@@ -324,8 +324,6 @@ export const AppointmentEditDrawer = () => {
                 }}
                 onChange={(event, newValue) => {
                   if (newValue) {
-                    // setCustomer(newValue.id);
-                    console.log('aaaaaaaaaaa', newValue);
                     setAppointmentEditInfo({
                       ...appointmentEditInfo,
                       customer: newValue,
@@ -489,7 +487,6 @@ export const AppointmentEditDrawer = () => {
                   </Paper>
                 )}
                 disablePortal
-                // value={serviceList.find((item) => item.id === service)?.label}
                 id='combo-box-demo'
                 options={serviceList.sort(
                   (a, b) => -b.category.localeCompare(a.category)

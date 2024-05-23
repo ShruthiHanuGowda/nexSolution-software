@@ -41,7 +41,7 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
   const updateServiceEmployee = useUpdateInvoiceEmployee(
     invoiceId,
     'service',
-    service?.service?.id
+    service?.id
   );
 
   const employeesList =

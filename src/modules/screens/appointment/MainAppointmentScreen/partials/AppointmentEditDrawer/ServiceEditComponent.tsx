@@ -42,7 +42,7 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
     const updatedServices = services.filter((service, i) => i !== index);
     setServices(updatedServices);
   };
-
+  console.log('services', services);
   return (
     <Box key={index}>
       <Box sx={{ p: 3, display: 'flex', flexDirection: 'column' }}>
