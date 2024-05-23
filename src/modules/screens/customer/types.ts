@@ -1,4 +1,4 @@
-export type Status = 'active' | 'cancel' | 'completed' | 'inProcess';
+export type Status = 'inService' | 'cancel' | 'completed' | 'inProcess';
 
 export interface DateRange {
   start: string | null;
@@ -30,7 +30,7 @@ export interface customerProductHistoryFilter {
 export const initialCustomerAppointmentHistoryFilter: customerAppointmentHistoryFilter =
   {
     employee: null,
-    status: 'active',
+    // status: 'completed',
     date: {
       start: null,
       end: null,

@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { useGetFilteredHistoryProduct } from 'apis/Customer/customerApi';
+import { formatDate } from 'helpers/date';
 
 import {
   Paper,
@@ -36,7 +37,7 @@ export const ProductTab = () => {
         >
           <TableRow>
             <TableCell>Purchase Date</TableCell>
-            <TableCell>Branch Name</TableCell>
+            {/* <TableCell>Branch Name</TableCell> */}
             <TableCell>Barcode</TableCell>
             <TableCell>Product</TableCell>
             <TableCell>Invoice no</TableCell>
@@ -66,14 +67,18 @@ export const ProductTab = () => {
         >
           {customerProducts?.results?.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.id}>
-              <TableCell scope='row'>{row.purchaseDate}</TableCell>
-              <TableCell>-</TableCell>
+              <TableCell scope='row'>{formatDate(row.purchaseDate)}</TableCell>
+              {/* <TableCell>-</TableCell> */}
               <TableCell>{row.barcode}</TableCell>
               <TableCell>{row.name}</TableCell>
               <TableCell>{row.invoiceNumber}</TableCell>
               <TableCell>{row.quantity}</TableCell>
-              <TableCell>{row.price}</TableCell>
-              <TableCell>{row.total}</TableCell>
+              <TableCell>
+                {row.currencyType} {row.price}
+              </TableCell>
+              <TableCell>
+                {row.currencyType} {row.total}
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>
