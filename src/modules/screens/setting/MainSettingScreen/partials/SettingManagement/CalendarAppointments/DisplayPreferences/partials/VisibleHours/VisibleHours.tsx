@@ -55,7 +55,6 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [visibleHoursList, setVisibleHoursList] = useState<IVisibleHour[]>([]);
-  console.log('visibleHours: ', visibleHoursList);
   const navigate = useNavigate();
   const { handleEditVisibleHours, isLoading, isSuccess } =
     useEditVisibleHours();

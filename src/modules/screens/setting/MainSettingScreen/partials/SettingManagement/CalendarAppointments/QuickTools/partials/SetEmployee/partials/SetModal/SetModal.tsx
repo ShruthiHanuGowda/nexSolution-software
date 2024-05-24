@@ -163,6 +163,24 @@ export const SetModal = (props: { onClose: () => void }) => {
     }
   }, [isSuccess]);
 
+  const handleSelectAllLocations = () => {
+    const selectedBranches = branches;
+    setFieldValue(
+      'branches',
+      selectedBranches.map((loc) => loc.id)
+    );
+    setSelectedLocations(selectedBranches);
+  };
+
+  const handleSelectAllEmployees = () => {
+    const selectedEmps = employees?.results;
+    setFieldValue(
+      'employees',
+      selectedEmps.map((emp) => emp.id)
+    );
+    setSelectedEmployees(selectedEmps || []);
+  };
+
   const {
     values,
     errors,
@@ -260,10 +278,29 @@ export const SetModal = (props: { onClose: () => void }) => {
                   </MenuItem>
                 ))}
 
-                <MenuItem mt={2}>
-                  <Body2>Select all</Body2>
-                  <Body2>Done</Body2>
-                </MenuItem>
+                <Box
+                  sx={{
+                    width: '100%',
+                    display: 'flex',
+                    justifyContent: 'space-between ',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                  }}
+                  mt={2}
+                >
+                  <Body2
+                    ml={1}
+                    sx={{
+                      borderBottom: '1px solid black',
+                      width: 'fit-content',
+                      cursor: 'pointer',
+                    }}
+                    onClick={() => handleSelectAllLocations()}
+                  >
+                    Select all
+                  </Body2>
+                  <Body2 mr={1}>Done</Body2>
+                </Box>
               </Select>
               {errors.branches && touched.branches && (
                 <ErrorTitle>{errors.branches}</ErrorTitle>
@@ -302,6 +339,29 @@ export const SetModal = (props: { onClose: () => void }) => {
                     <ListItemText primary={employee.name} />
                   </MenuItem>
                 ))}
+                <Box
+                  sx={{
+                    width: '100%',
+                    display: 'flex',
+                    justifyContent: 'space-between ',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                  }}
+                  mt={2}
+                >
+                  <Body2
+                    ml={1}
+                    sx={{
+                      borderBottom: '1px solid black',
+                      width: 'fit-content',
+                      cursor: 'pointer',
+                    }}
+                    onClick={() => handleSelectAllEmployees()}
+                  >
+                    Select all
+                  </Body2>
+                  <Body2 mr={1}>Done</Body2>
+                </Box>
               </Select>
               {errors.employees && touched.employees && (
                 <ErrorTitle>{errors.employees}</ErrorTitle>
