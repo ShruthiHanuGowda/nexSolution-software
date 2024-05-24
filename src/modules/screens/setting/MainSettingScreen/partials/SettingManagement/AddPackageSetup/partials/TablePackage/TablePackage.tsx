@@ -490,8 +490,8 @@ export const TablePackage: React.FC<ITablePackage> = ({
                         addProductActivated: false,
                         serviceGroups: [],
                         productGroups: [],
-                        qty: 0,
-                        groupPrice: 0,
+                        qty: 1,
+                        groupPrice: 1,
                       },
                     ])
                   }

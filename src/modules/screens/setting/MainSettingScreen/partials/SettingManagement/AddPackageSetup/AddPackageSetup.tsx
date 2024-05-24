@@ -40,7 +40,6 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
     isLoading: createPackageLoading,
     isSuccess,
   } = useCreatePackageSetup();
-
   const {
     handleEditPackage,
     isLoading: editPackageLoading,
@@ -59,8 +58,13 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
 
   const { packageDetail, isLoading: isLoadingPackageDetail } =
     useGetPackageSettingsDetails(id);
-  console.log('packageDetail: ', packageDetail);
   const [groupMembers, setGroupMembers] = useState<GroupMember[]>([]);
+  useEffect(() => {
+    if (!props.edit) {
+      resetForm();
+      setGroupMembers([]);
+    }
+  }, [props?.edit]);
   const onSubmit = async (values, actions) => {
     if (!props.edit) {
       await handleCreatePackageSetup(values);
@@ -90,21 +94,6 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
       resetForm();
     }
   }, [isSuccess]);
-
-  const calculateTotalPrice = () => {
-    let Total = 0;
-    groupMembers?.map((grp) => {
-      grp?.serviceGroups?.map((srv) => {
-        Total += srv?.price;
-      });
-    });
-    groupMembers?.map((grp) => {
-      grp?.productGroups?.map((prd) => {
-        Total += prd?.price;
-      });
-    });
-    return Total;
-  };
 
   useEffect(() => {
     if (props.edit && !isLoadingPackageDetail) {
@@ -174,7 +163,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
   const totalPrice = () => {
     let total = 0;
     groupMembers?.map((grp) => {
-      total += parseInt(grp?.price);
+      total += parseInt(grp?.groupPrice);
     });
     return total;
   };
