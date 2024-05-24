@@ -239,9 +239,7 @@ export const EachPackageDetails = () => {
                         </TableCell>
                         <TableCell align='left'>
                           AED&nbsp;
-                          {(
-                            packageDetail?.initialPayments?.discount ?? 0
-                          ).toFixed(2)}
+                          {Number(item?.price / item?.quantity).toFixed(2)}
                         </TableCell>
                         <TableCell align='center'>{item.quantity}</TableCell>
                         <TableCell align='right'>
