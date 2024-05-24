@@ -459,7 +459,16 @@ const MainAppointmentScreen = () => {
     setDroppedEmployeeId(employeeId);
     console.log('aaaaaaaaaaddddddddddd', employeeId);
   };
-
+  // Convert businessWorkingHours to FullCalendar businessHours format
+  const businessHours = appointments?.businessWorkingHours?.workingHours
+    .filter((wh) => wh.isOpen)
+    .map((wh) => ({
+      // Adjust weekDay values to start from Monday
+      daysOfWeek: [(wh.weekDay + 1) % 7],
+      startTime: wh.startAt,
+      endTime: wh.endAt,
+    }));
+  console.log('businessHours', businessHours);
   return (
     <>
       <Box
@@ -590,6 +599,7 @@ const MainAppointmentScreen = () => {
                         interactionPlugin,
                         listPlugin,
                       ]}
+                      businessHours={businessHours}
                       editable={true}
                       droppable={true}
                       selectable={true}

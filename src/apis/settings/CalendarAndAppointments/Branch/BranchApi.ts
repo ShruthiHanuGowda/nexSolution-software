@@ -5,6 +5,7 @@ import { useAtomValue, useSetAtom } from 'jotai';
 import {
   ICancellations,
   IDisplayPreferencesRes,
+  INotWorking,
   ISchedulingOptions,
   IStartWeek,
   IVisibilityCanceledAppointments,
@@ -13,15 +14,18 @@ import {
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import { INotWorking } from 'types/Setting/CalendarAndAppointments/CalendarAndAppointments';
 export const useGetBranchDisplayPreferencesQuery = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
   return useQuery<IDisplayPreferencesRes>(
     ['display-preferences'],
     () =>
       axios.get(`${BASE_URL}/branch/displayPreferences`).then((x) => x.data),
     {
       enabled: !!loginResponse?.accessToken,
+      onSuccess: () => {
+        queryClient.invalidateQueries('appointments');
+      },
     }
   );
 };

@@ -38,7 +38,7 @@ export const FinalCheckoutDrawer = () => {
               setFinalCheckout('');
             }}
           />
-          <H5>Sale</H5>
+          <H5>Sale #{invoiceDetails?.invoiceNumber} (Closed)</H5>
         </Box>
         <Divider />
         <Box
@@ -157,15 +157,23 @@ export const FinalCheckoutDrawer = () => {
               Subtotal
             </Typography>
             <Typography fontSize={16} fontWeight={500}>
-              {invoiceDetails?.subTotal}
+              {invoiceDetails?.currencyType} {invoiceDetails?.subTotal}
             </Typography>
           </Box>
           <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-            <Typography fontSize={14} fontWeight={600}>
+            <Typography fontSize={16} fontWeight={500}>
+              Vat
+            </Typography>
+            <Typography fontSize={16} fontWeight={500}>
+              {invoiceDetails?.currencyType} {invoiceDetails?.vatTotal}
+            </Typography>
+          </Box>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+            <Typography fontSize={16} fontWeight={600}>
               Total
             </Typography>
             <Typography fontSize={16} fontWeight={600}>
-              {invoiceDetails?.grandTotal}
+              {invoiceDetails?.currencyType} {invoiceDetails?.grandTotal}
             </Typography>
           </Box>
         </Box>
@@ -178,7 +186,7 @@ export const FinalCheckoutDrawer = () => {
                   Cash
                 </Typography>
                 <Typography fontSize={16} fontWeight={500}>
-                  {invoiceDetails?.cash}
+                  {invoiceDetails?.currencyType} {invoiceDetails?.cash}
                 </Typography>
               </Box>
             )}
@@ -188,7 +196,7 @@ export const FinalCheckoutDrawer = () => {
                   Credit Card
                 </Typography>
                 <Typography fontSize={16} fontWeight={500}>
-                  {invoiceDetails?.creditCard}
+                  {invoiceDetails?.currencyType} {invoiceDetails?.creditCard}
                 </Typography>
               </Box>
             )}
