@@ -1,6 +1,6 @@
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import axios, { isAxiosError } from 'axios';
 import { useSetAtom } from 'jotai';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
@@ -56,15 +56,19 @@ export const useGetPackageSettingsDetails = (id?: string) => {
   return { packageDetail, isLoading };
 };
 
-export const useEditPackage = () => {
+export const useEditPackage = (id: string) => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
-  const { mutateAsync: handleEditPackage, isLoading } = useMutation({
+  const {
+    mutateAsync: handleEditPackage,
+    isLoading,
+    isSuccess,
+  } = useMutation({
     mutationKey: ['update-package'],
     mutationFn: (body: any) => axios.put(`${BASE_URL}/package`, body),
     onSuccess: () => {
       queryClient.refetchQueries(['packages']);
-      queryClient.refetchQueries(['package']);
+      queryClient.refetchQueries(['package', id]);
       setAlert({
         open: true,
         message: 'package edited successfully!',
@@ -81,7 +85,7 @@ export const useEditPackage = () => {
       }
     },
   });
-  return { handleEditPackage, isLoading };
+  return { handleEditPackage, isLoading, isSuccess };
 };
 
 export const useCreateManualPackage = () => {

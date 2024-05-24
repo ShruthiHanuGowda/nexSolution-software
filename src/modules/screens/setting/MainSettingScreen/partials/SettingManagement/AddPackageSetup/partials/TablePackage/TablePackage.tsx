@@ -41,6 +41,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
   const [withProductSelected, setWithProductSelected] = useState<
     ProductMember[]
   >([]);
+  console.log('groupMembers:  ', groupMembers);
   const handleServiceChange = (value: IOption, serviceMemberId: string) => {
     setWithServiceSelected((prevState) => {
       if (prevState.some((serv) => serv.id === value.id)) {
@@ -176,6 +177,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
   };
 
   const handleServiceQtyChange = (value: number, id: string) => {
+    console.log('id***: ', id);
     setGroupMembers((prevState) => {
       return prevState.map((service) => {
         if (service.id === id) {
@@ -252,8 +254,6 @@ export const TablePackage: React.FC<ITablePackage> = ({
       );
     }
   };
-
-  console.log('groupMembers:  ', groupMembers);
 
   const ShowProductOption = (service: GroupMember) => {
     if (service?.productGroups?.length > 1) {
@@ -417,8 +417,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
                   <Box display='flex' sx={{ mt: 1 }} flexDirection='column'>
                     <Body2 fontSize={14} fontWeight={500}>
                       AED
-                      {group?.serviceGroups[0]?.price ||
-                        group?.productGroups[0]?.price}
+                      {Number(group?.groupPrice / group?.qty).toFixed(2)}
                     </Body2>
                     <Body2 sx={{ color: '#808080' }}>Per service</Body2>
                   </Box>

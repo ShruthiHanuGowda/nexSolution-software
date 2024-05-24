@@ -1,10 +1,10 @@
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ButtonBase, Skeleton, Stack, useMediaQuery } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/system';
 import { useGetPackageSettingsDetails } from 'apis/settings/PackageSetup/PackageSetup';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
-import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { Subtitle3 } from '@flyksoft/design';
 import {
@@ -243,7 +243,7 @@ export const EachPackageDetails = () => {
                             packageDetail?.initialPayments?.discount ?? 0
                           ).toFixed(2)}
                         </TableCell>
-                        <TableCell align='center'>1</TableCell>
+                        <TableCell align='center'>{item.quantity}</TableCell>
                         <TableCell align='right'>
                           AED {item.price.toFixed(2)}
                         </TableCell>

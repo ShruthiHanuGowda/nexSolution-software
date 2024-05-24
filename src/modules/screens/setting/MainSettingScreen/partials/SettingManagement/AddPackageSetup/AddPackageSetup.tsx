@@ -34,30 +34,32 @@ interface IAddPackageSetup {
 export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
+  const { id } = useParams();
   const {
     handleCreatePackageSetup,
     isLoading: createPackageLoading,
     isSuccess,
   } = useCreatePackageSetup();
 
-  const { handleEditPackage, isLoading: editPackageLoading } = useEditPackage();
+  const {
+    handleEditPackage,
+    isLoading: editPackageLoading,
+    isSuccess: isEditSuccess,
+  } = useEditPackage(id);
   const { branches, isLoading } = useGetBranches();
   const { data: vats } = useGetVatsQuery();
   const { data: menueServices, isLoading: getServicesLoading } =
     useGetServicesQuery();
-  console.log('menueServices: ', menueServices);
   const { data: menueProducts, isLoading: loadingProduct } = useGetProducts(
     '',
     '',
     'category',
     ''
   );
-  console.log('menueProducts: ', menueProducts);
 
-  const { id } = useParams();
   const { packageDetail, isLoading: isLoadingPackageDetail } =
     useGetPackageSettingsDetails(id);
-
+  console.log('packageDetail: ', packageDetail);
   const [groupMembers, setGroupMembers] = useState<GroupMember[]>([]);
   const onSubmit = async (values, actions) => {
     if (!props.edit) {
@@ -66,7 +68,11 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
       await handleEditPackage(values);
     }
   };
-
+  useEffect(() => {
+    if (isEditSuccess) {
+      navigate(-1);
+    }
+  }, [isEditSuccess]);
   useEffect(() => {
     const serviceItem = groupMembers.map((service) => {
       return {
@@ -84,7 +90,6 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
       resetForm();
     }
   }, [isSuccess]);
-  console.log('packageDetail: ', packageDetail);
 
   const calculateTotalPrice = () => {
     let Total = 0;
@@ -166,7 +171,13 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
     validationSchema: packageSchema,
     onSubmit,
   });
-
+  const totalPrice = () => {
+    let total = 0;
+    groupMembers?.map((grp) => {
+      total += parseInt(grp?.price);
+    });
+    return total;
+  };
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Grid
@@ -354,7 +365,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                   textAlign: 'end',
                 }}
               >
-                Total Price: AED {calculateTotalPrice()} / month
+                Total Price: AED {totalPrice()} / month
               </Body2>
             </Grid>
             <Grid item mb={2} mr={30}>
