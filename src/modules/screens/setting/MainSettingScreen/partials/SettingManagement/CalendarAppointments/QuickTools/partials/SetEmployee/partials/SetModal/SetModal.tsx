@@ -259,6 +259,11 @@ export const SetModal = (props: { onClose: () => void }) => {
                     <ListItemText primary={brnch.name} />
                   </MenuItem>
                 ))}
+
+                <MenuItem mt={2}>
+                  <Body2>Select all</Body2>
+                  <Body2>Done</Body2>
+                </MenuItem>
               </Select>
               {errors.branches && touched.branches && (
                 <ErrorTitle>{errors.branches}</ErrorTitle>
@@ -369,7 +374,7 @@ export const SetModal = (props: { onClose: () => void }) => {
                   </Grid>
                 </Grid>
               )}
-             
+
               {errors.endDate && touched.endDate && (
                 <ErrorTitle>please put correct dates</ErrorTitle>
               )}
