@@ -38,7 +38,7 @@ export const FinalCheckoutDrawer = () => {
               setFinalCheckout('');
             }}
           />
-          <H5>Sale</H5>
+          <H5>Sale #{invoiceDetails?.invoiceNumber} (Closed)</H5>
         </Box>
         <Divider />
         <Box

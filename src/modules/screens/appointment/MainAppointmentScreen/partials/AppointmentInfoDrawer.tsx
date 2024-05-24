@@ -244,10 +244,11 @@ export const AppointmentInfoDrawer = () => {
                   }}
                   onClick={handleCheckInClick}
                 >
-                  {appointmentDetails?.status === 'inService' ||
-                  appointmentDetails?.status === 'completed'
+                  {appointmentDetails?.status === 'inService'
                     ? 'CheckOut'
-                    : 'Check-In'}
+                    : appointmentDetails?.status === 'completed'
+                      ? 'View Sale'
+                      : 'Check-In'}
                 </Box>
                 <Menu
                   anchorEl={checkInAnchorEl}
