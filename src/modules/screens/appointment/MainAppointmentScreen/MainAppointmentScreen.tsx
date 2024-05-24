@@ -47,6 +47,10 @@ import {
   paymentDrawerAtom,
 } from './partials/PaymentDrawer';
 import {
+  SingleCheckoutDrawer,
+  singleCheckoutDrawerAtom,
+} from './partials/SingleCheckoutDrawer';
+import {
   newEntryModalAtom,
   selectedWaitlistAtom,
   WaitListDrawer,
@@ -87,6 +91,8 @@ export const newAppintmentTimeAtom = atom(false);
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
   const setPaymentInfo = useSetAtom(paymentAtom);
+  const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
+
   const selectedEmployeeItems = useAtomValue(selectedEmployeeItemsAtom);
   const [droppedEmployeeId, setDroppedEmployeeId] = useState(null);
   const setAlert = useSetAtom(alertAtom);
@@ -685,6 +691,7 @@ const MainAppointmentScreen = () => {
       {filterModal && <FilterDrawer onClose={() => setFilterModal(false)} />}
       {showEntry && <NewWaitListEntryDrawer />}
       {checkoutDrawer && <CheckoutDrawer />}
+      {singleCheckoutDrawer && <SingleCheckoutDrawer />}
       {finalCheckout && <FinalCheckoutDrawer />}
       {/* {checkoutPreviewDrawer && <CheckoutPreviewDrawer />} */}
       {paymentDrawer && <PaymentDrawer />}

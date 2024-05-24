@@ -82,7 +82,6 @@ const CustomerCheckout = ({ invoiceId }) => {
               component='li'
               {...props}
               sx={{
-                mb: 1,
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'flex-start !important',

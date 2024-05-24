@@ -530,3 +530,33 @@ export const useAddInvoicePackage = (invoiceId: string) => {
     }
   );
 };
+
+const createInvoice = async (token: string) => {
+  const response = await fetch(`${BASE_URL}/invoice`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useCreateInvoice = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+
+  return useMutation(
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return createInvoice(loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {},
+    }
+  );
+};

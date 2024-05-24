@@ -335,7 +335,6 @@ export const AppointmentEditDrawer = () => {
                     component='li'
                     {...props}
                     sx={{
-                      mb: 1,
                       display: 'flex',
                       flexDirection: 'column',
                       alignItems: 'flex-start !important',
