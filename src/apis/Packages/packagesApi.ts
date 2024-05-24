@@ -33,3 +33,32 @@ export const useSearchPackages = (query: string) => {
     }
   );
 };
+
+const fetchPackages = async (token: string) => {
+  const response = await fetch(`${BASE_URL}/packages`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const usePackages = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    'packages',
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchPackages(loginResponse?.accessToken);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};

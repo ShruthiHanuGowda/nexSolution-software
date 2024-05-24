@@ -11,14 +11,13 @@ import CustomerCheckout from '../CheckoutDrawer/CustomerCheckout';
 import MoreCheckout from '../CheckoutDrawer/MoreCheckout';
 import ProductsCheckout from '../CheckoutDrawer/ProductsCheckout';
 import ServicesCheckout from '../CheckoutDrawer/ServicesCheckout';
-import { checkoutPreviewDrawerAtom } from '../CheckoutPreviewDrawer';
 import { paymentDrawerAtom } from '../PaymentDrawer';
 
 export const checkoutDrawerAtom = atom('');
 
 export const CheckoutDrawer = () => {
   const [checkoutDrawer, setCheckoutDrawer] = useAtom(checkoutDrawerAtom);
-  const setCheckoutPreviewDrawer = useSetAtom(checkoutPreviewDrawerAtom);
+  // const setCheckoutPreviewDrawer = useSetAtom(checkoutPreviewDrawerAtom);
   const setPaymentDrawer = useSetAtom(paymentDrawerAtom);
 
   const { data: appointmentDetails } = useGetAppointmentDetails(checkoutDrawer);

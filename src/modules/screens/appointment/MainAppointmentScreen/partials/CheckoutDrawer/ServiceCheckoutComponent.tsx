@@ -31,7 +31,6 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
   const [selectedEmployee, setSelectedEmployee] = useState(
     service?.employee?.id
   );
-  console.log('service', service, selectedEmployee);
   const deleteInvoiceService = useDeleteInvoiceItem(invoiceId, 'service');
 
   const { data: servicesEmployee, isLoading } = useGetServicesEmployeeQuery(
@@ -41,7 +40,7 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
   const updateServiceEmployee = useUpdateInvoiceEmployee(
     invoiceId,
     'service',
-    service?.service?.id
+    service?.id
   );
 
   const employeesList =
@@ -149,7 +148,7 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
                     Price
                   </Body2>
                   <Typography fontSize={14} fontWeight={500} color='#101010'>
-                    AED {service.price}
+                    AED {service.discountedPrice}
                   </Typography>
                 </Box>
               </Box>

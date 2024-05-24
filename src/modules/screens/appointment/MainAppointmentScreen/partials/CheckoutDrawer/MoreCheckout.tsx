@@ -32,6 +32,7 @@ const MoreCheckout = ({ invoiceId }) => {
         />
       ) : showAddPackage ? (
         <AddPackage
+          invoiceId={invoiceId}
           onClose={() => {
             setAnchorEl(null);
             setShowAddPackage(false);

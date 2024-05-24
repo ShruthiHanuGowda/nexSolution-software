@@ -33,6 +33,7 @@ import {
   agendaFilterAtom,
   appointmentsFilter,
   FilterDrawer,
+  selectedEmployeeItemsAtom,
 } from './partials/FilterDrawer';
 import {
   finalCheckoutAtom,
@@ -86,7 +87,7 @@ export const newAppintmentTimeAtom = atom(false);
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
   const setPaymentInfo = useSetAtom(paymentAtom);
-
+  const selectedEmployeeItems = useAtomValue(selectedEmployeeItemsAtom);
   const [droppedEmployeeId, setDroppedEmployeeId] = useState(null);
   const setAlert = useSetAtom(alertAtom);
   const [currentCalendarId, setCurrentCalendarId] = useState(null);
@@ -141,17 +142,20 @@ const MainAppointmentScreen = () => {
       handleViewChange('timeGridDay');
     }
   }, [agenda]);
+
   useEffect(() => {
     if (searchEmployee) {
-      setAppointmentFilter({
-        ...appointmentFilter,
-        employeeIds: [
-          searchEmployee?.results?.[0]?.id,
-          searchEmployee?.results?.[1]?.id,
-        ],
-      });
+      setAppointmentFilter((prevFilter) => ({
+        ...prevFilter,
+        employeeIds: selectedEmployeeItems.map(
+          (item) =>
+            item.id ||
+            searchEmployee.results?.slice(0, 2).map((employee) => employee.id)
+        ),
+      }));
     }
   }, [searchEmployee]);
+
   useEffect(() => {
     setCalendarRefs((refs) =>
       Array(appointmentFilter?.employeeIds.length)
