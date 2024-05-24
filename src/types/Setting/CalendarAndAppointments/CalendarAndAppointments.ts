@@ -55,3 +55,10 @@ export interface ICancellations {
   selfCancellationDuration: number;
   lateCancellationDuration: number;
 }
+
+export interface INotWorking {
+  branches: string[];
+  employees: string[];
+  startDate: string;
+  endDate: string;
+}

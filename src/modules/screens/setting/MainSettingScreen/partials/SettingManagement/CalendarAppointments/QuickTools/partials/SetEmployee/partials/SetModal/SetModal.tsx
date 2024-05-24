@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Button,
   FormLabel,
@@ -11,8 +11,11 @@ import ListItemText from '@mui/material/ListItemText';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useGetEmployees } from 'apis/Employee/EmployeeApis';
 import { useGetBranches } from 'apis/settings/Business/branch';
+import { useCreateNotWorking } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
 import dayjs from 'dayjs';
+import { useFormik } from 'formik';
 import moment from 'moment';
+import { notWorkingSchema } from 'schemas';
 
 import {
   Body2,
@@ -61,6 +64,10 @@ export const SetModal = (props: { onClose: () => void }) => {
     const selectedBranches = branches.filter((branch) =>
       value.includes(branch.name)
     );
+    setFieldValue(
+      'branches',
+      selectedBranches.map((loc) => loc.id)
+    );
     setSelectedLocations(selectedBranches);
   };
 
@@ -70,6 +77,10 @@ export const SetModal = (props: { onClose: () => void }) => {
     const value = event.target.value as string[];
     const selectedEmps = employees?.results?.filter((emp) =>
       value.includes(emp.name)
+    );
+    setFieldValue(
+      'employees',
+      selectedEmps.map((emp) => emp.id)
     );
     setSelectedEmployees(selectedEmps || []);
   };
@@ -83,18 +94,30 @@ export const SetModal = (props: { onClose: () => void }) => {
           startDate: moment().format('YYYY-MM-DD'),
           endDate: moment().format('YYYY-MM-DD'),
         });
+        setFieldValue('startDate', moment().format('YYYY-MM-DD'));
+        setFieldValue('endDate', moment().format('YYYY-MM-DD'));
         break;
       case 'Tomorrow':
         setDateRange({
           startDate: moment().add(1, 'days').format('YYYY-MM-DD'),
           endDate: moment().add(1, 'days').format('YYYY-MM-DD'),
         });
+        setFieldValue(
+          'startDate',
+          moment().add(1, 'days').format('YYYY-MM-DD')
+        );
+        setFieldValue('endDate', moment().add(1, 'days').format('YYYY-MM-DD'));
         break;
       case 'This week':
         setDateRange({
           startDate: moment().startOf('week').format('YYYY-MM-DD'),
           endDate: moment().endOf('week').format('YYYY-MM-DD'),
         });
+        setFieldValue(
+          'startDate',
+          moment().startOf('week').format('YYYY-MM-DD')
+        );
+        setFieldValue('endDate', moment().endOf('week').format('YYYY-MM-DD'));
         break;
       case 'Next week':
         setDateRange({
@@ -104,6 +127,14 @@ export const SetModal = (props: { onClose: () => void }) => {
             .format('YYYY-MM-DD'),
           endDate: moment().add(1, 'week').endOf('week').format('YYYY-MM-DD'),
         });
+        setFieldValue(
+          'startDate',
+          moment().add(1, 'week').startOf('week').format('YYYY-MM-DD')
+        );
+        setFieldValue(
+          'endDate',
+          moment().add(1, 'week').endOf('week').format('YYYY-MM-DD')
+        );
         break;
       case 'Custom time period':
         setDateRange({
@@ -112,202 +143,256 @@ export const SetModal = (props: { onClose: () => void }) => {
         });
     }
   };
+  const {
+    handleCreateNotWorking,
+    isLoading: createNotWorkingLoading,
+    isSuccess,
+  } = useCreateNotWorking();
 
+  const onSubmit = async () => {
+    await handleCreateNotWorking({
+      branches: selectedLocations.map((loc) => loc.id),
+      employees: selectedEmployees.map((loc) => loc.id),
+      startDate: dateRange?.startDate,
+      endDate: dateRange?.endDate,
+    });
+  };
+  useEffect(() => {
+    if (isSuccess) {
+      props.onClose();
+    }
+  }, [isSuccess]);
+
+  const {
+    values,
+    errors,
+    touched,
+    isSubmitting,
+    handleBlur,
+    handleChange,
+    handleSubmit,
+    setFieldValue,
+    setValues,
+    resetForm,
+  } = useFormik({
+    initialValues: {
+      branches: [],
+      employees: [],
+      startDate: '',
+      endDate: '',
+    },
+    validationSchema: notWorkingSchema,
+    onSubmit,
+  });
+  useEffect(() => {}, [values, errors]);
   return (
     <>
-      <Box
-        sx={{
-          position: 'absolute' as const,
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: 600,
-          backgroundColor: '#101010CC',
-          bgcolor: 'background.paper',
-          borderRadius: (theme) => theme.spacing(3.5),
-          boxShadow: 24,
-          p: 4,
-          pb: 10,
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          flexDirection: 'column',
-        }}
-      >
-        <ButtonBase
+      <form onSubmit={handleSubmit} autoComplete='off'>
+        <Box
           sx={{
-            position: 'absolute',
-            top: '1rem',
-            right: '1rem',
-          }}
-          onClick={() => props.onClose()}
-        >
-          <CloseSvg />
-        </ButtonBase>
-        <Subtitle1 sx={{ pb: 4 }}>Set Days Off</Subtitle1>
-        <Subtitle1
-          fontWeight={600}
-          fontSize={16}
-          sx={{
-            color: '#808080',
-            width: '500px',
+            position: 'absolute' as const,
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: 600,
+            backgroundColor: '#101010CC',
+            bgcolor: 'background.paper',
+            borderRadius: (theme) => theme.spacing(3.5),
+            boxShadow: 24,
+            p: 4,
+            pb: 10,
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            flexDirection: 'column',
           }}
         >
-          Select the employee and date range to use.Normal employee schedules
-          will be overridden and they will be unavailable in online booking on
-          these dates.
-        </Subtitle1>
-        <Grid sx={{ width: '500px' }} mt={3}>
-          <Box sx={{ width: '100%' }}>
-            <Body2
-              sx={{
-                marginBottom: '.5rem',
-                marginTop: '.4rem',
-                color: '#808080',
-                fontWeight: 500,
-                fontSize: '14px',
-              }}
-            >
-              Location(s)
-            </Body2>
-            <Select
-              value={selectedLocNames}
-              fullWidth
-              id='demo-multiple-checkbox-branches-setmodal'
-              onChange={handleChangeLocation}
-              name='branch'
-              renderValue={(selected) => selected.join(', ')}
-              multiple
-              MenuProps={MenuProps}
-            >
-              {branches?.map((brnch) => (
-                <MenuItem key={brnch.id} value={brnch.name} sx={{ py: 0 }}>
-                  <Checkbox checked={selectedLocNames.includes(brnch.name)} />
-                  <ListItemText primary={brnch.name} />
-                </MenuItem>
-              ))}
-            </Select>
-          </Box>
-          <Box mt={3}>
-            <Body2
-              sx={{
-                marginTop: '.4rem',
-                marginBottom: '.5rem',
-                color: '#808080',
-                fontWeight: 500,
-                fontSize: '14px',
-              }}
-            >
-              Employee(s)
-            </Body2>
-            <Select
-              value={selectedEmpNames}
-              fullWidth
-              onChange={handleChangeEmployee}
-              name='branch'
-              multiple
-              MenuProps={MenuProps}
-              renderValue={(selected) => selected.join(', ')}
-            >
-              {employees?.results?.map((employee) => (
-                <MenuItem
-                  key={employee.id}
-                  value={employee.name}
-                  sx={{ py: 0 }}
-                >
-                  <Checkbox
-                    checked={selectedEmpNames.includes(employee.name)}
-                  />
-                  <ListItemText primary={employee.name} />
-                </MenuItem>
-              ))}
-            </Select>
-          </Box>
-          <Box mt={3}>
-            <FormLabel
-              sx={{
-                marginBottom: '1rem',
-                marginTop: '.4rem',
-                color: '#808080',
-                fontWeight: 500,
-                fontSize: '14px',
-              }}
-            >
-              Date range
-            </FormLabel>
-            <Select
-              onChange={(e) => handleDateRangeChange(e.target.value)}
-              sx={{
-                marginTop: '.4rem',
-              }}
-              value={info}
-              fullWidth
-            >
-              {[
-                { value: 'Today', lable: 'Today' },
-                {
-                  value: 'Tomorrow',
-                  lable: 'Tomorrow',
-                },
-                { value: 'This week', lable: 'This week' },
-                { value: 'Next week', lable: 'Next week' },
-                { value: 'Custom time period', lable: 'Custom time period' },
-              ].map((i) => (
-                <MenuItem key={i.value} value={i.value}>
-                  {i.lable}
-                </MenuItem>
-              ))}
-            </Select>
-            {info === 'Custom time period' && (
-              <Grid mt={4} container justifyContent={'space-between'}>
-                <Grid item lg={5.5}>
-                  <StyledDatePicker
-                    value={dayjs(dateRange.startDate)}
-                    id='start-date-set-modal-quick-tools'
-                    onChange={(date) => {
-                      if (date && dayjs(date).isValid()) {
-                        setDateRange((prevState) => ({
-                          ...prevState,
-                          startDate: date,
-                        }));
-                      }
-                    }}
-                  />
-                </Grid>
-                <Grid item lg={5.5}>
-                  <StyledDatePicker
-                    value={dayjs(dateRange.endDate)}
-                    id='end-date-set-modal-quick-tools'
-                    onChange={(date) => {
-                      if (date && dayjs(date).isValid()) {
-                        setDateRange((prevState) => ({
-                          ...prevState,
-                          endDate: date,
-                        }));
-                      }
-                    }}
-                  />
-                </Grid>
-              </Grid>
-            )}
-          </Box>
-          <Box
-            mt={4}
-            sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}
+          <ButtonBase
+            sx={{
+              position: 'absolute',
+              top: '1rem',
+              right: '1rem',
+            }}
+            onClick={() => props.onClose()}
           >
-            <Button variant='outlined' onClick={() => props.onClose()}>
-              Cancel
-            </Button>
-            <Button
-              sx={{ borderRadius: '10px !important', px: 4 }}
-              variant='contained'
-              onClick={() => props.onClose()}
+            <CloseSvg />
+          </ButtonBase>
+          <Subtitle1 sx={{ pb: 4 }}>Set Days Off</Subtitle1>
+          <Subtitle1
+            fontWeight={600}
+            fontSize={16}
+            sx={{
+              color: '#808080',
+              width: '500px',
+            }}
+          >
+            Select the employee and date range to use.Normal employee schedules
+            will be overridden and they will be unavailable in online booking on
+            these dates.
+          </Subtitle1>
+          <Grid sx={{ width: '500px' }} mt={3}>
+            <Box sx={{ width: '100%' }}>
+              <Body2
+                sx={{
+                  marginBottom: '.5rem',
+                  marginTop: '.4rem',
+                  color: '#808080',
+                  fontWeight: 500,
+                  fontSize: '14px',
+                }}
+              >
+                Location(s)
+              </Body2>
+              <Select
+                value={selectedLocNames}
+                fullWidth
+                id='demo-multiple-checkbox-branches-setmodal'
+                onChange={handleChangeLocation}
+                name='branches'
+                renderValue={(selected) => selected.join(', ')}
+                multiple
+                MenuProps={MenuProps}
+              >
+                {branches?.map((brnch) => (
+                  <MenuItem key={brnch.id} value={brnch.name} sx={{ py: 0 }}>
+                    <Checkbox checked={selectedLocNames.includes(brnch.name)} />
+                    <ListItemText primary={brnch.name} />
+                  </MenuItem>
+                ))}
+              </Select>
+              {errors.branches && touched.branches && (
+                <ErrorTitle>{errors.branches}</ErrorTitle>
+              )}
+            </Box>
+            <Box mt={3}>
+              <Body2
+                sx={{
+                  marginTop: '.4rem',
+                  marginBottom: '.5rem',
+                  color: '#808080',
+                  fontWeight: 500,
+                  fontSize: '14px',
+                }}
+              >
+                Employee(s)
+              </Body2>
+              <Select
+                value={selectedEmpNames}
+                fullWidth
+                onChange={handleChangeEmployee}
+                name='employees'
+                multiple
+                MenuProps={MenuProps}
+                renderValue={(selected) => selected.join(', ')}
+              >
+                {employees?.results?.map((employee) => (
+                  <MenuItem
+                    key={employee.id}
+                    value={employee.name}
+                    sx={{ py: 0 }}
+                  >
+                    <Checkbox
+                      checked={selectedEmpNames.includes(employee.name)}
+                    />
+                    <ListItemText primary={employee.name} />
+                  </MenuItem>
+                ))}
+              </Select>
+              {errors.employees && touched.employees && (
+                <ErrorTitle>{errors.employees}</ErrorTitle>
+              )}
+            </Box>
+            <Box mt={3}>
+              <FormLabel
+                sx={{
+                  marginBottom: '1rem',
+                  marginTop: '.4rem',
+                  color: '#808080',
+                  fontWeight: 500,
+                  fontSize: '14px',
+                }}
+              >
+                Date range
+              </FormLabel>
+              <Select
+                onChange={(e) => handleDateRangeChange(e.target.value)}
+                sx={{
+                  marginTop: '.4rem',
+                }}
+                value={info}
+                fullWidth
+              >
+                {[
+                  { value: 'Today', lable: 'Today' },
+                  {
+                    value: 'Tomorrow',
+                    lable: 'Tomorrow',
+                  },
+                  { value: 'This week', lable: 'This week' },
+                  { value: 'Next week', lable: 'Next week' },
+                  { value: 'Custom time period', lable: 'Custom time period' },
+                ].map((i) => (
+                  <MenuItem key={i.value} value={i.value}>
+                    {i.lable}
+                  </MenuItem>
+                ))}
+              </Select>
+              {info === 'Custom time period' && (
+                <Grid mt={4} container justifyContent={'space-between'}>
+                  <Grid item lg={5.5}>
+                    <StyledDatePicker
+                      value={dayjs(dateRange.startDate)}
+                      onChange={(date) => {
+                        if (date && dayjs(date).isValid()) {
+                          setDateRange((prevState) => ({
+                            ...prevState,
+                            startDate: date,
+                          }));
+                          setFieldValue('startDate', date);
+                        }
+                      }}
+                    />
+                  </Grid>
+                  <Grid item lg={5.5}>
+                    <StyledDatePicker
+                      value={dayjs(dateRange.endDate)}
+                      onChange={(date) => {
+                        if (date && dayjs(date).isValid()) {
+                          setDateRange((prevState) => ({
+                            ...prevState,
+                            endDate: date,
+                          }));
+                          setFieldValue('endDate', date);
+                        }
+                      }}
+                    />
+                  </Grid>
+                </Grid>
+              )}
+             
+              {errors.endDate && touched.endDate && (
+                <ErrorTitle>please put correct dates</ErrorTitle>
+              )}
+            </Box>
+            <Box
+              mt={3}
+              sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}
             >
-              Submit
-            </Button>
-          </Box>
-        </Grid>
-      </Box>
+              <Button variant='outlined' onClick={() => props.onClose()}>
+                Cancel
+              </Button>
+              <Button
+                sx={{ borderRadius: '10px !important', px: 4 }}
+                variant='contained'
+                disabled={createNotWorkingLoading || isSubmitting}
+                type='submit'
+              >
+                Submit
+              </Button>
+            </Box>
+          </Grid>
+        </Box>
+      </form>
     </>
   );
 };
@@ -319,4 +404,8 @@ const StyledDatePicker = styled(DatePicker)({
   '& .MuiButtonBase-root': {
     padding: '4px',
   },
+});
+const ErrorTitle = styled('p')({
+  color: 'red',
+  marginTop: '6px',
 });

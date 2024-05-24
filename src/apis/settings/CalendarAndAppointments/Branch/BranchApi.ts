@@ -13,6 +13,7 @@ import {
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { INotWorking } from 'types/Setting/CalendarAndAppointments/CalendarAndAppointments';
 export const useGetBranchDisplayPreferencesQuery = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery<IDisplayPreferencesRes>(
@@ -395,4 +396,35 @@ export const useEditBusinessLateCancellation = () => {
     isLoading,
     isSuccess,
   };
+};
+
+export const useCreateNotWorking = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleCreateNotWorking,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['create-not-working'],
+    mutationFn: (body: INotWorking) =>
+      axios.post(`${BASE_URL}/quick/notWorking`, body),
+    onSuccess: () => {
+      setAlert({
+        open: true,
+        message: `not working created successfully!`,
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { handleCreateNotWorking, isLoading, isSuccess };
 };

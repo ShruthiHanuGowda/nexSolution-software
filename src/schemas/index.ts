@@ -248,3 +248,18 @@ export const manualPackageSchema = yup.object().shape({
   autoRenew: yup.boolean().required('Auto Renew is required'),
   items: yup.array().of(itemPackageSchema).required('Items are required'),
 });
+
+export const notWorkingSchema = yup.object().shape({
+  branches: yup
+    .array()
+    .of(yup.string())
+    .min(1, 'Select at least one location')
+    .required('Required'),
+  employees: yup
+    .array()
+    .of(yup.string())
+    .min(1, 'Select at least one location')
+    .required('Required'),
+  startDate: yup.string().required(),
+  endDate: yup.string().required(),
+});
