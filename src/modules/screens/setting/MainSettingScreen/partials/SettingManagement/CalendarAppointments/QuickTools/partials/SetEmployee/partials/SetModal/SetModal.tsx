@@ -1,9 +1,18 @@
 import { useState } from 'react';
-import { FormLabel, SelectChangeEvent } from '@mui/material';
+import {
+  Button,
+  FormLabel,
+  Select,
+  SelectChangeEvent,
+  styled,
+} from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
+import { DatePicker } from '@mui/x-date-pickers';
 import { useGetEmployees } from 'apis/Employee/EmployeeApis';
 import { useGetBranches } from 'apis/settings/Business/branch';
+import dayjs from 'dayjs';
+import moment from 'moment';
 
 import {
   Body2,
@@ -11,17 +20,10 @@ import {
   ButtonBase,
   Grid,
   MenuItem,
-  Select,
   Subtitle1,
 } from '@flyksoft/design';
-import { Button } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
-interface IInfoModal {
-  location: string[];
-  employee: string[];
-  dataRange: string;
-}
 const MenuProps = {
   PaperProps: {
     style: {
@@ -42,56 +44,74 @@ type EmployeeObj = {
 };
 
 export const SetModal = (props: { onClose: () => void }) => {
-  const [info, setInfo] = useState<IInfoModal>({
-    location: ['Beautiful Minds Salon'],
-    employee: ['Saniya-V'],
-    dataRange: 'Today(Feb 5, 2024)',
-  });
+  const [info, setInfo] = useState('Today(Feb 5, 2024)');
 
   const [selectedLocations, setSelectedLocations] = useState<LocationObj[]>([]);
   const [selectedEmployees, setSelectedEmployees] = useState<EmployeeObj[]>([]);
-  const [dateRangeStart, setDateRangeStart] = useState<string>('');
-  const [dateRangeEnd, setDateRangeEnd] = useState<string>('');
+  const [dateRange, setDateRange] = useState({
+    startDate: '',
+    endDate: '',
+  });
 
   const { branches } = useGetBranches();
   const { data: employees } = useGetEmployees('', false);
 
-  const handleChangeLocation = (event: SelectChangeEvent<string>) => {
-    const value = event;
+  const handleChangeLocation = (event: SelectChangeEvent<string[]>) => {
+    const value = event.target.value as string[];
     const selectedBranches = branches.filter((branch) =>
       value.includes(branch.name)
     );
-    const selectedBranchIds = selectedBranches.map((branch) => branch.id);
-    setSelectedLocations(selectedBranchIds);
+    setSelectedLocations(selectedBranches);
   };
 
-  const locationNames = () => {
-    let names = [];
-    names = selectedLocations.map((selLoc) =>
-      branches?.find((brnch) => brnch.id === selLoc)
+  const selectedLocNames = selectedLocations.map((loc) => loc.name);
+
+  const handleChangeEmployee = (event: SelectChangeEvent<string[]>) => {
+    const value = event.target.value as string[];
+    const selectedEmps = employees?.results?.filter((emp) =>
+      value.includes(emp.name)
     );
-    return names;
+    setSelectedEmployees(selectedEmps || []);
   };
 
-  const selectedLocNames = locationNames().map((loc) => loc.name + ', ');
-
-  const handleChangeEmployee = (event: SelectChangeEvent<string>) => {
-    const value = event;
-    const selectedEmployees = employees?.results?.filter((emp) =>
-      value?.includes(emp.name)
-    );
-    const selectedEmpIds = selectedEmployees?.map((emp) => emp.id);
-    setSelectedEmployees(selectedEmpIds);
+  const selectedEmpNames = selectedEmployees.map((emp) => emp.name);
+  const handleDateRangeChange = (value: string) => {
+    setInfo(value);
+    switch (value) {
+      case 'Today':
+        setDateRange({
+          startDate: moment().format('YYYY-MM-DD'),
+          endDate: moment().format('YYYY-MM-DD'),
+        });
+        break;
+      case 'Tomorrow':
+        setDateRange({
+          startDate: moment().add(1, 'days').format('YYYY-MM-DD'),
+          endDate: moment().add(1, 'days').format('YYYY-MM-DD'),
+        });
+        break;
+      case 'This week':
+        setDateRange({
+          startDate: moment().startOf('week').format('YYYY-MM-DD'),
+          endDate: moment().endOf('week').format('YYYY-MM-DD'),
+        });
+        break;
+      case 'Next week':
+        setDateRange({
+          startDate: moment()
+            .add(1, 'week')
+            .startOf('week')
+            .format('YYYY-MM-DD'),
+          endDate: moment().add(1, 'week').endOf('week').format('YYYY-MM-DD'),
+        });
+        break;
+      case 'Custom time period':
+        setDateRange({
+          startDate: '',
+          endDate: '',
+        });
+    }
   };
-
-  const employeeList = () => {
-    let emps = [];
-    emps = selectedEmployees?.map((selEmp) =>
-      employees?.results?.find((emp) => emp.id === selEmp)
-    );
-    return emps;
-  };
-  const selectedEmpNames = employeeList()?.map((emp) => emp?.name + ', ');
 
   return (
     <>
@@ -153,18 +173,16 @@ export const SetModal = (props: { onClose: () => void }) => {
             <Select
               value={selectedLocNames}
               fullWidth
-              onChange={(value) => handleChangeLocation(value)}
+              id='demo-multiple-checkbox-branches-setmodal'
+              onChange={handleChangeLocation}
               name='branch'
+              renderValue={(selected) => selected.join(', ')}
               multiple
               MenuProps={MenuProps}
             >
               {branches?.map((brnch) => (
                 <MenuItem key={brnch.id} value={brnch.name} sx={{ py: 0 }}>
-                  <Checkbox
-                    checked={locationNames()?.some(
-                      (loc) => loc.id === brnch.id
-                    )}
-                  />
+                  <Checkbox checked={selectedLocNames.includes(brnch.name)} />
                   <ListItemText primary={brnch.name} />
                 </MenuItem>
               ))}
@@ -184,12 +202,12 @@ export const SetModal = (props: { onClose: () => void }) => {
             </Body2>
             <Select
               value={selectedEmpNames}
-              defaultValue='Select markup tools'
               fullWidth
               onChange={handleChangeEmployee}
               name='branch'
               multiple
               MenuProps={MenuProps}
+              renderValue={(selected) => selected.join(', ')}
             >
               {employees?.results?.map((employee) => (
                 <MenuItem
@@ -198,7 +216,7 @@ export const SetModal = (props: { onClose: () => void }) => {
                   sx={{ py: 0 }}
                 >
                   <Checkbox
-                    checked={locationNames()?.some((emp) => emp.id === emp.id)}
+                    checked={selectedEmpNames.includes(employee.name)}
                   />
                   <ListItemText primary={employee.name} />
                 </MenuItem>
@@ -218,67 +236,59 @@ export const SetModal = (props: { onClose: () => void }) => {
               Date range
             </FormLabel>
             <Select
-              onChange={(value) =>
-                setInfo((prevState) => ({ ...prevState, dataRange: value }))
-              }
+              onChange={(e) => handleDateRangeChange(e.target.value)}
               sx={{
                 marginTop: '.4rem',
               }}
-              value={info.dataRange}
+              value={info}
               fullWidth
             >
               {[
-                { value: 'Today(Feb 5, 2024)', lable: 'Today' },
+                { value: 'Today', lable: 'Today' },
                 {
-                  value: 'Tomorrow(Feb 6, 2024)',
-                  lable: 'Tomorrow(Feb 6, 2024)',
+                  value: 'Tomorrow',
+                  lable: 'Tomorrow',
                 },
                 { value: 'This week', lable: 'This week' },
                 { value: 'Next week', lable: 'Next week' },
                 { value: 'Custom time period', lable: 'Custom time period' },
               ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
+                <MenuItem key={i.value} value={i.value}>
+                  {i.lable}
+                </MenuItem>
               ))}
             </Select>
-            {info.dataRange === 'Custom time period' && (
-              <Box
-                mt={2}
-                sx={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  flexDirection: 'row',
-                }}
-              >
-                <Select
-                  sx={{ width: '230px' }}
-                  label='Start date'
-                  value='Mon, Jan 29, 2024'
-                  onChange={(e) => console.log()}
-                  fullWidth
-                >
-                  {[
-                    { value: 'Sat, feb 5, 2024', lable: 'Sat, feb 5, 2024' },
-                    { value: 'Mon, feb 5, 2024', lable: 'Mon, feb 5, 2024' },
-                  ].map((i) => (
-                    <MenuItem value={i.value}>{i.lable}</MenuItem>
-                  ))}
-                </Select>
-                <Select
-                  sx={{ width: '230px' }}
-                  label='End date'
-                  value='Mon, feb 5, 2024'
-                  onChange={(e) => console.log()}
-                  fullWidth
-                >
-                  {[
-                    { value: 'Mon, feb 5, 2024', lable: 'Mon, feb 5, 2024' },
-                    { value: 'Sat, feb 5, 2024', lable: 'Sat, feb 5, 2024' },
-                  ].map((i) => (
-                    <MenuItem value={i.value}>{i.lable}</MenuItem>
-                  ))}
-                </Select>
-              </Box>
+            {info === 'Custom time period' && (
+              <Grid mt={4} container justifyContent={'space-between'}>
+                <Grid item lg={5.5}>
+                  <StyledDatePicker
+                    value={dayjs(dateRange.startDate)}
+                    id='start-date-set-modal-quick-tools'
+                    onChange={(date) => {
+                      if (date && dayjs(date).isValid()) {
+                        setDateRange((prevState) => ({
+                          ...prevState,
+                          startDate: date,
+                        }));
+                      }
+                    }}
+                  />
+                </Grid>
+                <Grid item lg={5.5}>
+                  <StyledDatePicker
+                    value={dayjs(dateRange.endDate)}
+                    id='end-date-set-modal-quick-tools'
+                    onChange={(date) => {
+                      if (date && dayjs(date).isValid()) {
+                        setDateRange((prevState) => ({
+                          ...prevState,
+                          endDate: date,
+                        }));
+                      }
+                    }}
+                  />
+                </Grid>
+              </Grid>
             )}
           </Box>
           <Box
@@ -301,3 +311,12 @@ export const SetModal = (props: { onClose: () => void }) => {
     </>
   );
 };
+
+const StyledDatePicker = styled(DatePicker)({
+  '& .MuiInputBase-root input': {
+    padding: '8px',
+  },
+  '& .MuiButtonBase-root': {
+    padding: '4px',
+  },
+});
