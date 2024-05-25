@@ -13,6 +13,7 @@ import {
   Typography,
 } from '@mui/material';
 import {
+  useClearInvoiceDiscount,
   useDeleteInvoiceItem,
   useUpdateInvoiceEmployee,
 } from 'apis/Invoice/invoiceApi';
@@ -23,9 +24,14 @@ import { Body2 } from '@flyksoft/design/components';
 import { ArrowRight, TrashSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
+import { ApplyItemtoServiceModal } from './ApplyItemtoServiceModal';
 import { ChangeProductPriceModal } from './ChangeProductPriceModal';
 
 const ProductCheckoutComponent = ({ product, invoiceId }) => {
+  const [selectedItem, setSelectedItem] = useState([]);
+  const [showPackageModal, setShowPackageModal] = useState(false);
+  const [selectedDiscountType, setSelectedDiscountType] = useState('');
+
   const [open, setOpen] = useState(false);
   const [selectedEmployee, setSelectedEmployee] = useState(
     product?.employee?.id
@@ -41,7 +47,11 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
     'product',
     product?.product?.id
   );
-
+  const clearDiscount = useClearInvoiceDiscount(
+    invoiceId,
+    'product',
+    product?.id
+  );
   const employeesList =
     searchEmployee?.results?.map((item) => ({
       label: item?.name,
@@ -65,6 +75,20 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
   const handleClick = () => {
     setOpen(!open);
   };
+  const handleClearDiscount = () => {
+    clearDiscount.mutate(
+      {},
+      {
+        onSuccess: () => {
+          setAlert({
+            open: true,
+            message: 'Discount successfully deleted!',
+            severity: 'success',
+          });
+        },
+      }
+    );
+  };
 
   const handleAddEmployee = (employeeId) => {
     updateProductEmployee.mutate(employeeId, {
@@ -85,6 +109,16 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
         onClose={() => setOpenPriceModal(false)}
         invoiceId={invoiceId}
         serviceId={product?.id}
+      />
+      <ApplyItemtoServiceModal
+        service={product}
+        open={showPackageModal}
+        onClose={() => setShowPackageModal(false)}
+        invoiceId={invoiceId}
+        serviceId={product?.id}
+        selectedItem={selectedItem}
+        discountType={selectedDiscountType}
+        itemType='product'
       />
       <Box sx={{ display: 'flex', flexDirection: 'column', mt: 1 }}>
         <List
@@ -125,7 +159,28 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
                 <TrashSvg fill='#808080' onClick={() => handleDelete()} />
               ) : (
                 <Typography fontSize={14} fontWeight={500} color='#101010'>
-                  AED {product?.discountedPrice * product?.quantity}
+                  {/* AED {product?.discountedPrice * product?.quantity} */}
+                  {product.actualPrice !== product.price ? (
+                    <>
+                      <span
+                        style={{
+                          textDecoration: 'line-through',
+                          marginRight: '8px',
+                        }}
+                      >
+                        AED
+                        {Number(
+                          product?.actualPrice * product?.quantity
+                        ).toFixed(2)}
+                      </span>
+                      AED{' '}
+                      {Number(
+                        product?.discountedPrice * product?.quantity
+                      ).toFixed(2)}
+                    </>
+                  ) : (
+                    `AED ${Number(product?.discountedPrice * product?.quantity).toFixed(2)}`
+                  )}
                 </Typography>
               )}
             </Box>
@@ -222,6 +277,68 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
             />
           )}
         </Box>
+        {product?.redemption ? (
+          <Typography
+            sx={{
+              fontSize: '14px',
+              color: '#5546A0',
+              fontWeight: '600',
+              cursor: 'pointer',
+              p: 3,
+              pt: 0,
+              pl: 8,
+            }}
+            onClick={() => handleClearDiscount()}
+          >
+            Remove Package ({product?.redemption?.name})
+          </Typography>
+        ) : (
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              p: 3,
+              pt: 0,
+              pl: 8,
+              gap: 2,
+            }}
+          >
+            {product?.membership?.length > 0 && (
+              <Typography
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  color: '#5546A0',
+                  cursor: 'pointer',
+                }}
+                onClick={() => {
+                  setSelectedItem(product?.membership);
+                  setSelectedDiscountType('membership');
+                  setShowPackageModal(true);
+                }}
+              >
+                Apply a membership({product?.membership?.length} available)
+              </Typography>
+            )}
+            {product?.package?.length > 0 && (
+              <Typography
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  color: '#5546A0',
+                  cursor: 'pointer',
+                }}
+                onClick={() => {
+                  setSelectedItem(product?.package);
+                  setSelectedDiscountType('package');
+                  setShowPackageModal(true);
+                }}
+              >
+                Apply a package({product?.package?.length} available)
+              </Typography>
+            )}
+          </Box>
+        )}
         <Divider />
       </Box>
     </>
