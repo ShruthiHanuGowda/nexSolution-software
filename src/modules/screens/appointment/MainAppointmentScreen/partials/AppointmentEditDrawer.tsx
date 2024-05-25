@@ -269,8 +269,8 @@ export const AppointmentEditDrawer = () => {
                 <MenuItem onClick={() => handleStatus('completed')}>
                   Completed
                 </MenuItem>
-                <MenuItem onClick={() => handleStatus('inprogress')}>
-                  Inprocess
+                <MenuItem onClick={() => handleStatus('inService')}>
+                  In Service
                 </MenuItem>
               </Menu>
               <EditSvg />
