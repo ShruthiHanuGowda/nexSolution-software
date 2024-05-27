@@ -269,8 +269,8 @@ export const AppointmentEditDrawer = () => {
                 <MenuItem onClick={() => handleStatus('completed')}>
                   Completed
                 </MenuItem>
-                <MenuItem onClick={() => handleStatus('inprogress')}>
-                  Inprocess
+                <MenuItem onClick={() => handleStatus('inService')}>
+                  In Service
                 </MenuItem>
               </Menu>
               <EditSvg />
@@ -335,7 +335,6 @@ export const AppointmentEditDrawer = () => {
                     component='li'
                     {...props}
                     sx={{
-                      mb: 1,
                       display: 'flex',
                       flexDirection: 'column',
                       alignItems: 'flex-start !important',

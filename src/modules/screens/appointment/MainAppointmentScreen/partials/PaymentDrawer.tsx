@@ -32,7 +32,7 @@ export const PaymentDrawer = () => {
   const [remainingBalance, setRemainingBalance] = useState('');
   const [paymentDrawer, setPaymentDrawer] = useAtom(paymentDrawerAtom);
   const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
-  const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
+  const setFinalCheckout = useSetAtom(finalCheckoutAtom);
   const setAlert = useSetAtom(alertAtom);
 
   const { data: invoiceDetails } = useGetInvoiceDetail(paymentDrawer);
@@ -50,9 +50,6 @@ export const PaymentDrawer = () => {
     }
     return newObj;
   };
-  const filteredPaymentInfo = filterNonEmptyValues(paymentInfo);
-
-  console.log('filteredPaymentInfo', filteredPaymentInfo, paymentInfo);
   const handlePostInfo = () => {
     // Filter out non-empty values from paymentInfo
     const filteredPaymentInfo = filterNonEmptyValues(paymentInfo);
@@ -63,8 +60,8 @@ export const PaymentDrawer = () => {
           message: 'Invoice successfully posted!',
           severity: 'success',
         });
-        setFinalCheckout(paymentDrawer);
-        setPaymentDrawer('');
+        // setFinalCheckout(paymentDrawer);
+        // setPaymentDrawer('');
         setPaymentInfo(initialPaymentInfo);
       },
     });
@@ -90,7 +87,10 @@ export const PaymentDrawer = () => {
         ).toString()
       );
     }
-    if (paymentInfo.total && remainingBalance === '0') {
+    if (
+      (paymentInfo.total && remainingBalance === '0') ||
+      invoiceDetails.grandTotal === 0
+    ) {
       handlePostInfo();
     }
   }, [paymentInfo, remainingBalance]);

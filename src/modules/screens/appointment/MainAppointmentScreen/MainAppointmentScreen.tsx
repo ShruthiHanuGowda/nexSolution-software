@@ -47,6 +47,10 @@ import {
   paymentDrawerAtom,
 } from './partials/PaymentDrawer';
 import {
+  SingleCheckoutDrawer,
+  singleCheckoutDrawerAtom,
+} from './partials/SingleCheckoutDrawer';
+import {
   newEntryModalAtom,
   selectedWaitlistAtom,
   WaitListDrawer,
@@ -87,6 +91,8 @@ export const newAppintmentTimeAtom = atom(false);
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
   const setPaymentInfo = useSetAtom(paymentAtom);
+  const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
+
   const selectedEmployeeItems = useAtomValue(selectedEmployeeItemsAtom);
   const [droppedEmployeeId, setDroppedEmployeeId] = useState(null);
   const setAlert = useSetAtom(alertAtom);
@@ -253,12 +259,17 @@ const MainAppointmentScreen = () => {
     const endTime = eventInfo?.event?.end
       ? new Date(`1970/01/01 ${eventInfo?.event?.end?.toLocaleTimeString()}`)
       : new Date();
-
     // Calculate the duration in minutes
     const duration = (endTime.getTime() - startTime.getTime()) / (1000 * 60);
 
     const view = eventInfo.view.type;
-
+    console.log(
+      'event',
+      eventInfo?.event?.end,
+      eventInfo?.event,
+      (endTime.getTime() - startTime.getTime()) / (1000 * 60),
+      endTime.getTime()
+    );
     if (agenda) {
       return (
         <Box
@@ -402,7 +413,15 @@ const MainAppointmentScreen = () => {
           )}
           {duration >= 45 && (
             <Body2 sx={{ fontWeight: 400, fontSize: '8px' }}>
-              {startTime.toLocaleTimeString()} - {endTime.toLocaleTimeString()}
+              {startTime.toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit',
+              })}{' '}
+              -{' '}
+              {endTime.toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit',
+              })}
             </Body2>
           )}
         </Box>
@@ -685,8 +704,8 @@ const MainAppointmentScreen = () => {
       {filterModal && <FilterDrawer onClose={() => setFilterModal(false)} />}
       {showEntry && <NewWaitListEntryDrawer />}
       {checkoutDrawer && <CheckoutDrawer />}
+      {singleCheckoutDrawer && <SingleCheckoutDrawer />}
       {finalCheckout && <FinalCheckoutDrawer />}
-      {/* {checkoutPreviewDrawer && <CheckoutPreviewDrawer />} */}
       {paymentDrawer && <PaymentDrawer />}
       {customerDetailDrawer && <CustomerDetailDrawer />}
       {appointmentInfoDrawer && <AppointmentInfoDrawer />}

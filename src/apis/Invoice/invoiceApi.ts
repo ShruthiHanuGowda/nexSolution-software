@@ -1,8 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
-import { useAtomValue } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { finalCheckoutAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/FinalCheckoutDrawer';
+import { paymentDrawerAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/PaymentDrawer';
 const fetchInvoiceDetail = async (id: string, token: string) => {
   const response = await fetch(`${BASE_URL}/invoice/${id}/details`, {
     headers: {
@@ -469,6 +471,8 @@ const updateInvoicePay = async (
 export const usePostInvoicePay = (invoiceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const [paymentDrawer, setPaymentDrawer] = useAtom(paymentDrawerAtom);
+  const setFinalCheckout = useSetAtom(finalCheckoutAtom);
 
   return useMutation(
     (payInfo: any) => {
@@ -479,6 +483,8 @@ export const usePostInvoicePay = (invoiceId: string) => {
     },
     {
       onSuccess: () => {
+        setFinalCheckout(paymentDrawer);
+        setPaymentDrawer('');
         queryClient.refetchQueries('invoiceDetail');
         queryClient.refetchQueries('appointments');
         queryClient.refetchQueries('appointmentDetails');
@@ -520,6 +526,196 @@ export const useAddInvoicePackage = (invoiceId: string) => {
       return addInvoicePackage(
         invoiceId,
         packageId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+      },
+    }
+  );
+};
+
+const createInvoice = async (token: string) => {
+  const response = await fetch(`${BASE_URL}/invoice`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useCreateInvoice = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+
+  return useMutation(
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return createInvoice(loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {},
+    }
+  );
+};
+
+const applyInvoicePackageDiscount = async (
+  invoiceId: string,
+  type: string,
+  itemId: string,
+  packageId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/invoice/${invoiceId}/${type}/${itemId}/applyPackage`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        package: packageId,
+      }),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useApplyInvoicePackageDiscount = (
+  invoiceId: string,
+  type: string,
+  itemId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (packageId: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return applyInvoicePackageDiscount(
+        invoiceId,
+        type,
+        itemId,
+        packageId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+      },
+    }
+  );
+};
+
+const clearInvoiceDiscount = async (
+  invoiceId: string,
+  type: string,
+  itemId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/invoice/${invoiceId}/${type}/${itemId}/clearDiscounts`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useClearInvoiceDiscount = (
+  invoiceId: string,
+  type: string,
+  itemId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return clearInvoiceDiscount(
+        invoiceId,
+        type,
+        itemId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+      },
+    }
+  );
+};
+
+const applyInvoiceMembershipDiscount = async (
+  invoiceId: string,
+  type: string,
+  itemId: string,
+  membershipId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/invoice/${invoiceId}/${type}/${itemId}/applyMembership`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        membership: membershipId,
+      }),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useApplyInvoiceMembershipDiscount = (
+  invoiceId: string,
+  type: string,
+  itemId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (membershipId: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return applyInvoiceMembershipDiscount(
+        invoiceId,
+        type,
+        itemId,
+        membershipId,
         loginResponse?.accessToken
       );
     },

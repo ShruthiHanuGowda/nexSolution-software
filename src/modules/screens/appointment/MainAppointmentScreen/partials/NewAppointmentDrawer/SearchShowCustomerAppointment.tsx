@@ -68,7 +68,6 @@ const SearchShowCustomerAppointment = ({
               component='li'
               {...props}
               sx={{
-                mb: 1,
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'flex-start !important',
@@ -203,8 +202,8 @@ const SearchShowCustomerAppointment = ({
                         backgroundColor: '#1B9F47',
                       }}
                     />
-                    <Typography fontSize={14} fontWeight={500} color='#808080'>
-                      Active | {item?.expiersOn}
+                    <Typography fontSize={12} fontWeight={500} color='#808080'>
+                      Active | {item?.expiresOn}
                     </Typography>
                   </Box>
                 </Box>
