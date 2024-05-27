@@ -19,17 +19,30 @@ import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 
 const HoursOption = [
-  { value: '9:00:00', lable: '9:00 AM' },
-  { value: '10:00:00', lable: '10:00 AM' },
-  { value: '11:00:00', lable: '11:00 AM' },
-  { value: '12:00:00', lable: '12:00 PM' },
-  { value: '13:00:00', lable: '13:00 PM' },
-  { value: '14:00:00', lable: '14:00 PM' },
-  { value: '15:00:00', lable: '15:00 PM' },
-  { value: '16:00:00', lable: '16:00 PM' },
-  { value: '17:00:00', lable: '17:00 PM' },
-  { value: '18:00:00', lable: '18:00 PM' },
-  { value: '19:00:00', lable: '19:00 PM' },
+  { value: '1:00 AM', lable: '1:00 AM' },
+  { value: '2:00 AM', lable: '2:00 AM' },
+  { value: '3:00 AM', lable: '3:00 AM' },
+  { value: '4:00 AM', lable: '4:00 AM' },
+  { value: '5:00 AM', lable: '5:00 AM' },
+  { value: '6:00 AM', lable: '6:00 AM' },
+  { value: '7:00 AM', lable: '7:00 AM' },
+  { value: '8:00 AM', lable: '8:00 AM' },
+  { value: '9:00 AM', lable: '9:00 AM' },
+  { value: '10:00 AM', lable: '10:00 AM' },
+  { value: '11:00 AM', lable: '11:00 AM' },
+  { value: '12:00 AM', lable: '12:00 AM' },
+  { value: '1:00 PM', lable: '1:00 PM' },
+  { value: '2:00 PM', lable: '2:00 PM' },
+  { value: '3:00 PM', lable: '3:00 PM' },
+  { value: '4:00 PM', lable: '4:00 PM' },
+  { value: '5:00 PM', lable: '5:00 PM' },
+  { value: '6:00 PM', lable: '6:00 PM' },
+  { value: '7:00 PM', lable: '7:00 PM' },
+  { value: '8:00 PM', lable: '8:00 PM' },
+  { value: '9:00 PM', lable: '9:00 PM' },
+  { value: '10:00 PM', lable: '10:00 PM' },
+  { value: '11:00 PM', lable: '11:00 PM' },
+  { value: '12:00 PM', lable: '12:00 PM' },
 ];
 
 interface ISetSpecialHoursProps {}
@@ -46,8 +59,20 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
     isError,
   } = useGetBranchDisplayPreferencesQuery();
 
+  useEffect(() => {
+    if (isSuccess) {
+      navigate(-1);
+    }
+  }, [isSuccess]);
+
   const submitHandleSpecialHours = async () => {
-    await handleEditSpecialHours({ specialHours: specialHours });
+    await handleEditSpecialHours({
+      specialHours: specialHours.map((sHour) => ({
+        ...sHour,
+        endAt: moment(sHour.endAt, 'h:mm A').format('HH:mm:ss'),
+        startAt: moment(sHour.startAt, 'h:mm A').format('HH:mm:ss'),
+      })),
+    });
   };
 
   useEffect(() => {
@@ -56,10 +81,10 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
     }
   }, [displayPreferences]);
 
-  const handleEndAtChange = (value: string, index: number) => {
+  const handleEndAtChange = (value: string, id: string) => {
     setSpecialHours((prevState) => {
-      return prevState.map((hour, hIndex) => {
-        if (hIndex === index) {
+      return prevState.map((hour) => {
+        if (hour.id === id) {
           return {
             ...hour,
             endAt: value,
@@ -71,10 +96,10 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
     });
   };
 
-  const handleStartAtChange = (value: string, index: number) => {
+  const handleStartAtChange = (value: string, id: string) => {
     setSpecialHours((prevState) => {
-      return prevState.map((hour, hIndex) => {
-        if (hIndex === index) {
+      return prevState.map((hour) => {
+        if (hour.id === id) {
           return {
             ...hour,
             startAt: value,
@@ -86,10 +111,10 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
     });
   };
 
-  const handleIsOpenChange = (index: number) => {
+  const handleIsOpenChange = (id: string) => {
     setSpecialHours((prevState) => {
-      return prevState.map((hour, hIndex) => {
-        if (hIndex === index) {
+      return prevState.map((hour) => {
+        if (hour.id === id) {
           return {
             ...hour,
             isOpen: !hour.isOpen,
@@ -116,18 +141,15 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
     });
   };
 
-  const handleDeleteSpecial = (selIndex: number) => {
-    setSpecialHours((prevState) => {
-      return prevState.filter((spec, index) => {
-        return index !== selIndex;
-      });
-    });
+  const handleDeleteSpecial = (id: string) => {
+    const newSpeciallArray = specialHours.filter((sHour) => sHour.id !== id);
+    setSpecialHours(newSpeciallArray);
   };
 
-  const handleChangeDate = (selIndex: number, value: string) => {
+  const handleChangeDate = (id: string, value: string) => {
     setSpecialHours((prevState) => {
-      return prevState.map((hour, index) => {
-        if (index === selIndex) {
+      return prevState.map((hour) => {
+        if (hour.id === id) {
           return {
             ...hour,
             date: value,
@@ -179,7 +201,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
                 container
                 alignItems={'center'}
                 justifyContent={'space-between'}
-                key={index}
+                key={vHour.id}
               >
                 <Grid item lg={3}>
                   <StyledDatePicker
@@ -187,7 +209,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
                     id='birthday'
                     onChange={(date) => {
                       if (date && dayjs(date).isValid()) {
-                        handleChangeDate(index, date);
+                        handleChangeDate(vHour.id, date);
                       }
                     }}
                   />
@@ -208,7 +230,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
                   </Body2>
                   <Switch
                     checked={vHour.isOpen}
-                    onChange={() => handleIsOpenChange(index)}
+                    onChange={() => handleIsOpenChange(vHour.id)}
                   />{' '}
                 </Grid>
                 <Grid
@@ -232,7 +254,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
                         marginRight: '1rem',
                         marginTop: '.4rem',
                       }}
-                      onChange={(e) => handleStartAtChange(e, index)}
+                      onChange={(e) => handleStartAtChange(e, vHour.id)}
                       value={moment(vHour.startAt, 'HH:mm:ss').format(
                         'hh:mm A'
                       )}
@@ -261,7 +283,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
                         marginTop: '.4rem',
                       }}
                       value={moment(vHour.endAt, 'HH:mm:ss').format('hh:mm A')}
-                      onChange={(e) => handleEndAtChange(e, index)}
+                      onChange={(e) => handleEndAtChange(e, vHour.id)}
                       fullWidth
                     >
                       {HoursOption.map((i) => (
@@ -278,7 +300,7 @@ export const SetSpecialHours: React.FC<ISetSpecialHoursProps> = (props) => {
                   justifyContent='flex-end'
                   alignItems='center'
                 >
-                  <DeleteSvg onClick={() => handleDeleteSpecial(index)} />
+                  <DeleteSvg onClick={() => handleDeleteSpecial(vHour.id)} />
                 </Grid>
               </Grid>
             ))}

@@ -13,6 +13,7 @@ import { PermissionUserProfile } from './partials/PermissionUserProfile';
 import {
   PermissionCashDrawer,
   PermissionClient,
+  PermissionEmailMarketing,
   PermissionForm,
   PermissionGiftCards,
   PermissionMessage,
@@ -69,6 +70,8 @@ export const employeePermissionsAtom = atom({
   manageEmployees: false,
   manageServiceSettings: false,
   managePaymentsAccounts: false,
+  sendCampaigns: false,
+  editCampaigns: false,
 });
 
 type permType = {
@@ -230,9 +233,13 @@ export const EmployeePermissions = () => {
     }
   }, [permissions]);
 
-  const updateEmployeePermissions = useGetUpdateEmployeePermissions(id);
+  const {
+    updateEmployeePermissions,
+    isLoading: permissionsUpdateLoading,
+    isSuccess: permissionsUpdateSuccess,
+  } = useGetUpdateEmployeePermissions(id);
   useEffect(() => {
-    updateEmployeePermissions.mutate({ permissions: employeePermission });
+    updateEmployeePermissions(employeePermission);
   }, [employeePermission]);
   return (
     <>
@@ -336,6 +343,13 @@ export const EmployeePermissions = () => {
               manageResources: employeePermission.manageResources,
               viewResourcesOnCalendar:
                 employeePermission.viewResourcesOnCalendar,
+            }}
+            setEmployeePermission={setEmployeePermission}
+          />
+          <PermissionEmailMarketing
+            perms={{
+              canEditCampaign: employeePermission.canEditCampaign,
+              canSendCampaign: employeePermission.canSendCampaign,
             }}
             setEmployeePermission={setEmployeePermission}
           />

@@ -45,48 +45,57 @@ type CreateWorkingHour = {
 export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   props
 ) => {
+  const { id } = useParams();
   const matches = useMediaQuery('(max-width:450px)');
   const {
     handleCreateWorkingHours,
     isLoading: isCreateLoading,
     isSuccess,
-  } = useCreateWorkingHours();
+  } = useCreateWorkingHours(id, props.date);
   const [shifts, setShifts] = useState<Array<ShiftItem>>([]);
   const [notWorking, setNotWorking] = useState<boolean>(false);
   const [reason, setReason] = useState<string>('');
-  const { id } = useParams();
   const { allShiftsForDate, isLoading, isError } = useGetWorkingHoursForDate(
     id,
     props.date
   );
   const generateRandomId = () => {
-    return Math.floor(Math.random() * 1000000); // Adjust the range as needed
+    return Math.floor(Math.random() * 1000000);
   };
+
   useEffect(() => {
     if (props?.isNotWorking) {
       setReason(props?.reason);
       setNotWorking(true);
     }
   }, [props?.reason]);
+
+  console.log('allShiftsForDate: ', allShiftsForDate);
+
   useEffect(() => {
     if (allShiftsForDate) {
       setNotWorking(allShiftsForDate?.isNotWorking);
       const shiftsWithId = allShiftsForDate?.times?.map((item) => ({
         ...item,
+        startAt: moment(item.startAt, 'HH:mm:ss').format('h:mm A'),
+        endAt: moment(item.endAt, 'HH:mm:ss').format('h:mm A'),
         id: generateRandomId(),
       }));
       setShifts(shiftsWithId);
     }
   }, [allShiftsForDate]);
+
   const addShift = () => {
     setShifts((prevState) => [
       ...prevState,
       { id: prevState[prevState?.length - 1]?.id + 1 || 1 },
     ]);
   };
+
   const deleteShift = (id) => {
     setShifts((prevState) => prevState.filter((item) => item.id !== id));
   };
+
   const submit = async () => {
     const data: CreateWorkingHour = {
       employee: id,
@@ -102,6 +111,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
     if (!notWorking) {
       delete data.reason;
     }
+    console.log('data:  ', data);
     await handleCreateWorkingHours(data);
   };
 
@@ -117,24 +127,26 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
         if (shift.id === id) {
           return {
             ...shift,
-            startAt: value,
+            startAt: moment(value, 'hh:mm A ').format('HH:mm:ss'),
           };
         } else return shift;
       })
     );
   };
+
   const handleEndTime = (value: string, id: string) => {
     setShifts((prevState) =>
       prevState?.map((shift) => {
         if (shift.id === id) {
           return {
             ...shift,
-            endAt: value,
+            endAt: moment(value, 'hh:mm A ').format('HH:mm:ss'),
           };
         } else return shift;
       })
     );
   };
+
   return (
     <>
       <Box

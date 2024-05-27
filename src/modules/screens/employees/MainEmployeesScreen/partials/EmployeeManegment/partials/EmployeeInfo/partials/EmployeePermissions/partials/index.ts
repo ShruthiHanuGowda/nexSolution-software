@@ -1,9 +1,6 @@
 export * from './PermissionCashDrawer';
-export * from './PermissionCashDrawer';
-export * from './PermissionCashDrawer';
 export * from './PermissionClient';
 export * from './PermissionForm';
-export * from './PermissionGiftCards';
 export * from './PermissionGiftCards';
 export * from './PermissionMembership';
 export * from './PermissionMessage';
@@ -12,5 +9,6 @@ export * from './PermissionReports';
 export * from './PermissionResources';
 export * from './PermissionSales';
 export * from './PermissionsCalender';
+export * from './PermissionsEmailMarketing';
 export * from './PermissionSetting';
 export * from './PermissionTimeClock';

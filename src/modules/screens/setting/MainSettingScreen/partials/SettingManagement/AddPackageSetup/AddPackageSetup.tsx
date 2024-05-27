@@ -105,6 +105,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
           addProductActivated: false,
           groupPrice: itm.price,
           qty: itm.quantity,
+          id: itm.id,
         };
       });
       setGroupMembers(editGroupMembers);

@@ -299,49 +299,38 @@ export const useEmployeeNotificationOptions = (employeeId: string) => {
   );
 };
 
-const updateEmployeePermissions = async (
-  permissions: any,
-  employeeId: string,
-  token: string
-) => {
-  const response = await fetch(
-    `${BASE_URL}/employee/${employeeId}/permissions`,
-    {
-      method: 'PUT',
-      headers: {
-        token: token,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(permissions),
-    }
-  );
-  if (!response.ok) {
-    throw new Error('Network response was not ok');
-  }
-  return response.json();
-};
-
 export const useGetUpdateEmployeePermissions = (employeeId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
 
-  return useMutation(
-    (permissions) => {
-      if (!loginResponse?.accessToken) {
-        throw new Error('Access token is not available');
-      }
-      return updateEmployeePermissions(
-        permissions,
-        employeeId,
-        loginResponse?.accessToken
-      );
+  const {
+    mutateAsync: updateEmployeePermissions,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['employee-permissions'],
+    mutationFn: (permissions) =>
+      axios.put(`${BASE_URL}/employee/${employeeId}/permissions`, permissions),
+    onSuccess: () => {
+      setAlert({
+        open: true,
+        message: 'employees permissions successfully updated!',
+        severity: 'success',
+      });
+      queryClient.invalidateQueries(['employeePermissions']);
     },
-    {
-      onSuccess: () => {
-        queryClient.refetchQueries('employeePermissions');
-      },
-    }
-  );
+    onError: (e: unknown) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { updateEmployeePermissions, isLoading, isSuccess };
 };
 
 export const useAddEmployee = () => {
@@ -559,7 +548,7 @@ export const useGetWorkingHoursForDate = (employeeId: string, date: string) => {
   return { allShiftsForDate, isLoading, isError };
 };
 
-export const useCreateWorkingHours = () => {
+export const useCreateWorkingHours = (id: string, date: string) => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
   const {
@@ -570,6 +559,7 @@ export const useCreateWorkingHours = () => {
     mutationKey: ['create-workinghours'],
     mutationFn: (body) => axios.post(`${BASE_URL}/employee/workingHours`, body),
     onSuccess: () => {
+      queryClient.invalidateQueries(['workingHours', date, id]);
       queryClient.refetchQueries(['workingHours']);
       setAlert({
         open: true,
