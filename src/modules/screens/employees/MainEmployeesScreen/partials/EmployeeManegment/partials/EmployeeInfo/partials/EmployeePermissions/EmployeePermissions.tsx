@@ -70,8 +70,7 @@ export const employeePermissionsAtom = atom({
   manageEmployees: false,
   manageServiceSettings: false,
   managePaymentsAccounts: false,
-  sendCampaigns: false,
-  editCampaigns: false,
+  managePackagesSetups: false,
 });
 
 type permType = {
@@ -228,11 +227,16 @@ export const EmployeePermissions = () => {
           viewPayrollScreen: false,
           managePayrollAdjustments: false,
           processPayrollRuns: false,
+          managePaymentsAccounts: false,
+          manageServiceSettings: false,
+          manageEmployees: false,
+          managePackagesSetups: false,
+          managePackages: false,
         });
       }
     }
   }, [permissions]);
-
+  console.log('employeePermission: ', employeePermission);
   const {
     updateEmployeePermissions,
     isLoading: permissionsUpdateLoading,
@@ -348,8 +352,8 @@ export const EmployeePermissions = () => {
           />
           <PermissionEmailMarketing
             perms={{
-              canEditCampaign: employeePermission.canEditCampaign,
-              canSendCampaign: employeePermission.canSendCampaign,
+              canEditCampaign: employeePermission.editCampaigns,
+              canSendCampaign: employeePermission.sendCampaigns,
             }}
             setEmployeePermission={setEmployeePermission}
           />

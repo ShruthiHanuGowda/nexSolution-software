@@ -67,12 +67,13 @@ export const PermissionSetting: React.FC<PermissionSettingType> = (props) => {
         />
         <SwitchChangerLongType
           onChange={() => {
+            props.perms.managePaymentsAccounts;
             props.setEmployeePermission((prevState) => ({
               ...prevState,
-              managePaymentsAccountss: !prevState.managePaymentsAccountss,
+              managePaymentsAccounts: !prevState.managePaymentsAccounts,
             }));
           }}
-          checked={props.perms.managePaymentsAccountss}
+          checked={props.perms.managePaymentsAccounts}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
