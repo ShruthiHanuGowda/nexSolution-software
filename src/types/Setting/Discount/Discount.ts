@@ -1,0 +1,31 @@
+export interface IItemDiscount {
+  discount: number;
+  visit: number;
+  services: string[];
+  products: string[];
+}
+
+export interface IDiscount {
+  name: string;
+  description: string;
+  startDate: string;
+  startTime: string;
+  expires: {
+    isActive: boolean;
+    date: string;
+    time: string;
+  };
+  promotionalCode: {
+    isActive: boolean;
+    code: string;
+  };
+  totalNumberOfUse: {
+    isActive: boolean;
+    count: number;
+  };
+  minimumPurchaseAmount: {
+    isActive: boolean;
+    amount: number;
+  };
+  items: IItemDiscount[];
+}

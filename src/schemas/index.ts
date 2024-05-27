@@ -263,3 +263,41 @@ export const notWorkingSchema = yup.object().shape({
   startDate: yup.string().required(),
   endDate: yup.string().required(),
 });
+
+export const expireSchema = yup.object().shape({
+  isActive: yup.boolean().required(),
+  date: yup.string().required('date is required'),
+  time: yup.string().required('time is required'),
+});
+
+export const discountItemSchem = yup.object().shape({
+  discount: yup.number().required(),
+  visit: yup.number().required(),
+  services: yup.array().of(yup.string()).min(1).required(),
+  products: yup.array().of(yup.string()).min(1).required(),
+});
+
+export const discountSchema = yup.object().shape({
+  name: yup.string().required('discount is required'),
+  description: yup.string().required('description is required'),
+  startDate: yup.string().required('startDate is required'),
+  startTime: yup.string().required('startTime is required'),
+  expires: yup.object().shape({
+    isActive: yup.boolean().required(),
+    date: yup.string().required('date is required'),
+    time: yup.string().required('time is required'),
+  }),
+  promotionalCode: yup.object().shape({
+    isActive: yup.boolean().required(),
+    code: yup.string().required('code is required'),
+  }),
+  totalNumberOfUse: yup.object().shape({
+    isActive: yup.boolean().required(),
+    count: yup.string().required('count is required'),
+  }),
+  minimumPurchaseAmount: yup.object().shape({
+    isActive: yup.boolean().required(),
+    amount: yup.string().required('amount is required'),
+  }),
+  items: yup.array().of(discountItemSchem).required(),
+});

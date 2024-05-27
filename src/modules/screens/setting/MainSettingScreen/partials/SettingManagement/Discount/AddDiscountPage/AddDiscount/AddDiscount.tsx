@@ -1,19 +1,24 @@
-import { useState } from 'react'
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components';
-import { useTheme } from '@mui/system';
-import {
-  InputText,
-  Select,
-  MenuItem,
-  Button,
-} from '@flyksoft/design/components';
-import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useTheme } from '@mui/system';
+import { useAddDiscount } from 'apis/settings/Discount/discount';
+import { useFormik } from 'formik';
+import { discountSchema } from 'schemas';
+
+import {
+  Body2,
+  Button,
+  InputText,
+  MenuItem,
+  Select,
+} from '@flyksoft/design/components';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
 import { ROUTES } from '@flyksoft/routes/router';
 
 export const AddDiscount = () => {
   const theme = useTheme();
+  const navigate = useNavigate();
   const [discountInfo, setDiscountInfo] = useState({
     hasExpiaryDate: false,
     createPromotionalCode: false,
@@ -21,8 +26,65 @@ export const AddDiscount = () => {
     minimumPurchase: false,
     accessLevel: false,
   });
-  const navigate = useNavigate();
+  const {
+    addDiscount,
+    isLoading: addDiscountLoading,
+    isSuccess: addDiscountSuccess,
+  } = useAddDiscount();
 
+  const onSubmit = () => {};
+
+  const {
+    values,
+    errors,
+    touched,
+    isSubmitting,
+    handleBlur,
+    handleChange,
+    handleSubmit,
+    setFieldValue,
+    setValues,
+    resetForm,
+  } = useFormik({
+    initialValues: {
+      name: '',
+      description: '',
+      startDate: '',
+      startTime: '',
+      expires: {
+        isActive: false,
+        date: '',
+        time: '',
+      },
+      promotionalCode: {
+        isActive: true,
+        code: '',
+      },
+      totalNumberOfUse: {
+        isActive: true,
+        count: 0,
+      },
+      minimumPurchaseAmount: {
+        isActive: true,
+        amount: 0,
+      },
+      items: [
+        {
+          discount: 0,
+          visit: 0,
+          services: [],
+          products: [],
+        },
+      ],
+    },
+    validationSchema: discountSchema,
+    onSubmit,
+  });
+  useEffect(() => {
+    if (addDiscountSuccess) {
+      resetForm();
+    }
+  }, [addDiscountSuccess]);
   return (
     <Grid
       container
@@ -47,7 +109,7 @@ export const AddDiscount = () => {
           New Discount
         </Body2>
       </Grid>
-      <Grid item >
+      <Grid item>
         <Body2
           sx={{
             color: (theme: any) => theme.palette.text.primary,
@@ -81,7 +143,7 @@ export const AddDiscount = () => {
           placeholder='Enter the description'
         />
       </Grid>
-      <Grid mt={2} container justifyContent={"space-between"} direction={"row"}>
+      <Grid mt={2} container justifyContent={'space-between'} direction={'row'}>
         <Grid item lg={5.5}>
           <Body2
             sx={{
@@ -108,14 +170,23 @@ export const AddDiscount = () => {
           >
             StartTime
           </Body2>
-          <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+          <Box
+            sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
+          >
             <InputText
               sx={{ width: '4rem' }}
               onChange={(e) => console.log(e.target.value)}
               size='small'
               placeholder='08'
             />
-            <Body2 fontSize={24} fontWeight={600} sx={{ padding: '0rem .5rem', margin: '0rem .5erm' }}> : </Body2>
+            <Body2
+              fontSize={24}
+              fontWeight={600}
+              sx={{ padding: '0rem .5rem', margin: '0rem .5erm' }}
+            >
+              {' '}
+              :{' '}
+            </Body2>
             <InputText
               sx={{ width: '4rem' }}
               onChange={(e) => console.log(e.target.value)}
@@ -153,14 +224,18 @@ export const AddDiscount = () => {
       <Grid item mt={4}>
         <SwitchWithSubtitle
           checked={discountInfo.hasExpiaryDate}
-          onChange={() => setDiscountInfo({ ...discountInfo, hasExpiaryDate: !discountInfo.hasExpiaryDate })}
-          label="Discount has an expiry date"
+          onChange={() =>
+            setDiscountInfo({
+              ...discountInfo,
+              hasExpiaryDate: !discountInfo.hasExpiaryDate,
+            })
+          }
+          label='Discount has an expiry date'
           subtitle='Give this discount an end date and time'
         />
-        {
-          discountInfo.hasExpiaryDate &&
-          <Grid mt={2} container justifyContent={"end"} direction={"row"}>
-            <Grid mr={.5} item lg={4.5}>
+        {discountInfo.hasExpiaryDate && (
+          <Grid mt={2} container justifyContent={'end'} direction={'row'}>
+            <Grid mr={0.5} item lg={4.5}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -176,7 +251,7 @@ export const AddDiscount = () => {
                 placeholder='2/13/2024'
               />
             </Grid>
-            <Grid item mr={.5} lg={3}>
+            <Grid item mr={0.5} lg={3}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -218,17 +293,21 @@ export const AddDiscount = () => {
               </Select>
             </Grid>
           </Grid>
-        }
+        )}
       </Grid>
       <Grid item mt={2}>
         <SwitchWithSubtitle
           checked={discountInfo.createPromotionalCode}
-          onChange={() => setDiscountInfo({ ...discountInfo, createPromotionalCode: !discountInfo.createPromotionalCode })}
-          label="Create Promotional Code for Online Shopping Cart"
+          onChange={() =>
+            setDiscountInfo({
+              ...discountInfo,
+              createPromotionalCode: !discountInfo.createPromotionalCode,
+            })
+          }
+          label='Create Promotional Code for Online Shopping Cart'
           subtitle='Make this discount available in your online store'
         />
-        {
-          discountInfo.createPromotionalCode &&
+        {discountInfo.createPromotionalCode && (
           <Grid ml={8} mt={2} item lg={3}>
             <Body2
               sx={{
@@ -245,17 +324,21 @@ export const AddDiscount = () => {
               placeholder=''
             />
           </Grid>
-        }
+        )}
       </Grid>
       <Grid item mt={2}>
         <SwitchWithSubtitle
           checked={discountInfo.limitUse}
-          onChange={() => setDiscountInfo({ ...discountInfo, limitUse: !discountInfo.limitUse })}
-          label="Limit Total No. of Uses"
+          onChange={() =>
+            setDiscountInfo({
+              ...discountInfo,
+              limitUse: !discountInfo.limitUse,
+            })
+          }
+          label='Limit Total No. of Uses'
           subtitle='See the total amount of times this discount can be used.'
         />
-        {
-          discountInfo.limitUse &&
+        {discountInfo.limitUse && (
           <Grid ml={8} mt={2} item lg={3}>
             <Body2
               sx={{
@@ -272,17 +355,21 @@ export const AddDiscount = () => {
               placeholder=''
             />
           </Grid>
-        }
+        )}
       </Grid>
       <Grid item mt={2}>
         <SwitchWithSubtitle
           checked={discountInfo.minimumPurchase}
-          onChange={() => setDiscountInfo({ ...discountInfo, minimumPurchase: !discountInfo.minimumPurchase })}
-          label="Minimum Purchase Amount"
+          onChange={() =>
+            setDiscountInfo({
+              ...discountInfo,
+              minimumPurchase: !discountInfo.minimumPurchase,
+            })
+          }
+          label='Minimum Purchase Amount'
           subtitle='Set the minimum purchase amount a customer must spen to qualify for this discount.'
         />
-        {
-          discountInfo.minimumPurchase &&
+        {discountInfo.minimumPurchase && (
           <Grid ml={8} mt={2} item lg={3}>
             <Body2
               sx={{
@@ -299,17 +386,21 @@ export const AddDiscount = () => {
               placeholder=''
             />
           </Grid>
-        }
+        )}
       </Grid>
       <Grid item mt={2}>
         <SwitchWithSubtitle
           checked={discountInfo.accessLevel}
-          onChange={() => setDiscountInfo({ ...discountInfo, accessLevel: !discountInfo.accessLevel })}
-          label="Access Level Required to Offer Discount (In-house Only)"
+          onChange={() =>
+            setDiscountInfo({
+              ...discountInfo,
+              accessLevel: !discountInfo.accessLevel,
+            })
+          }
+          label='Access Level Required to Offer Discount (In-house Only)'
           subtitle='Select the access levels that can offer this discount at checkout.'
         />
-        {
-          discountInfo.accessLevel &&
+        {discountInfo.accessLevel && (
           <Grid ml={8} mt={2} item lg={3}>
             <Body2
               sx={{
@@ -335,7 +426,7 @@ export const AddDiscount = () => {
               ))}
             </Select>
           </Grid>
-        }
+        )}
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
         <Button variant='outlined' onClick={() => navigate(-1)}>
@@ -350,5 +441,5 @@ export const AddDiscount = () => {
         </Button>
       </Box>
     </Grid>
-  )
-}
+  );
+};
