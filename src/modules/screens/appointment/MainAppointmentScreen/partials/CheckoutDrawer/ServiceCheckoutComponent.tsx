@@ -172,7 +172,7 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
                           marginRight: '8px',
                         }}
                       >
-                        AED {service.price}
+                        AED {service.actualPrice}
                       </span>
                       AED {Number(service.discountedPrice).toFixed(2)}
                     </>

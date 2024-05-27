@@ -1,8 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
-import { useAtomValue } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { finalCheckoutAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/FinalCheckoutDrawer';
+import { paymentDrawerAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/PaymentDrawer';
 const fetchInvoiceDetail = async (id: string, token: string) => {
   const response = await fetch(`${BASE_URL}/invoice/${id}/details`, {
     headers: {
@@ -469,6 +471,8 @@ const updateInvoicePay = async (
 export const usePostInvoicePay = (invoiceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const [paymentDrawer, setPaymentDrawer] = useAtom(paymentDrawerAtom);
+  const setFinalCheckout = useSetAtom(finalCheckoutAtom);
 
   return useMutation(
     (payInfo: any) => {
@@ -479,6 +483,8 @@ export const usePostInvoicePay = (invoiceId: string) => {
     },
     {
       onSuccess: () => {
+        setFinalCheckout(paymentDrawer);
+        setPaymentDrawer('');
         queryClient.refetchQueries('invoiceDetail');
         queryClient.refetchQueries('appointments');
         queryClient.refetchQueries('appointmentDetails');

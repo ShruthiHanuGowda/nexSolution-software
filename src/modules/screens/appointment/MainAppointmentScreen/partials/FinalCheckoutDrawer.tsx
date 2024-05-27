@@ -116,7 +116,7 @@ export const FinalCheckoutDrawer = () => {
                   {item?.service?.name}
                 </Typography>
                 <Typography fontSize={12} fontWeight={500}>
-                  {item?.price}
+                  {item?.discountedPrice}
                 </Typography>
               </Box>
               <Box sx={{ display: 'flex', gap: 1 }}>
