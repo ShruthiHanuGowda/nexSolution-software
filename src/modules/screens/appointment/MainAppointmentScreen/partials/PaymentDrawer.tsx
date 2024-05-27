@@ -11,8 +11,6 @@ import { Box, Divider, H5, InputText } from '@flyksoft/design/components';
 import { ArrowLeft } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
-import { finalCheckoutAtom } from './FinalCheckoutDrawer';
-
 export const initialPaymentInfo = {
   amountToCharge: '',
   creditCard: '',
@@ -32,7 +30,6 @@ export const PaymentDrawer = () => {
   const [remainingBalance, setRemainingBalance] = useState('');
   const [paymentDrawer, setPaymentDrawer] = useAtom(paymentDrawerAtom);
   const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
-  const setFinalCheckout = useSetAtom(finalCheckoutAtom);
   const setAlert = useSetAtom(alertAtom);
 
   const { data: invoiceDetails } = useGetInvoiceDetail(paymentDrawer);
@@ -60,8 +57,6 @@ export const PaymentDrawer = () => {
           message: 'Invoice successfully posted!',
           severity: 'success',
         });
-        // setFinalCheckout(paymentDrawer);
-        // setPaymentDrawer('');
         setPaymentInfo(initialPaymentInfo);
       },
     });
