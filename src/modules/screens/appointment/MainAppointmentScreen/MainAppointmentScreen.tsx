@@ -55,6 +55,10 @@ import {
   timeBlockDrawerAtom,
 } from './partials/TimeBlockDrawer';
 import {
+  TimeBlockInfoDrawer,
+  timeBlockInfoDrawerAtom,
+} from './partials/TimeBlockInfoDrawer';
+import {
   newEntryModalAtom,
   selectedWaitlistAtom,
   WaitListDrawer,
@@ -97,6 +101,9 @@ const MainAppointmentScreen = () => {
   const setPaymentInfo = useSetAtom(paymentAtom);
   const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
   const timeBlockDrawer = useAtomValue(timeBlockDrawerAtom);
+  const [timeBlockInfoDrawer, setTimeBlockInfoDrawer] = useAtom(
+    timeBlockInfoDrawerAtom
+  );
 
   const selectedEmployeeItems = useAtomValue(selectedEmployeeItemsAtom);
   const [droppedEmployeeId, setDroppedEmployeeId] = useState(null);
@@ -231,6 +238,8 @@ const MainAppointmentScreen = () => {
       employee: employeeId,
     });
     setAppointmentEditDrawer('');
+    setAppointmentInfoDrawer('');
+    setTimeBlockInfoDrawer('');
     setAppointmentModal(true);
   };
 
@@ -241,10 +250,14 @@ const MainAppointmentScreen = () => {
     });
     setAppointmentModal(false);
     setAppointmentEditDrawer('');
-    setAppointmentInfoDrawer(clickInfo.event.extendedProps.eventId);
     setPaymentDrawer('');
     setPaymentInfo(initialPaymentInfo);
     setFinalCheckout('');
+    if (clickInfo.event.extendedProps.block) {
+      setTimeBlockInfoDrawer(clickInfo.event.extendedProps.eventId);
+    } else {
+      setAppointmentInfoDrawer(clickInfo.event.extendedProps.eventId);
+    }
   };
 
   const handleListView = () => {
@@ -623,6 +636,7 @@ const MainAppointmentScreen = () => {
                   end: block.date + 'T' + block.endAt,
                   className: 'blocked-time',
                   extendedProps: {
+                    eventId: block.id,
                     service: block.reason,
                     reason: block.reason,
                     isRepeat: block.isRepeat,
@@ -764,6 +778,7 @@ const MainAppointmentScreen = () => {
       {singleCheckoutDrawer && <SingleCheckoutDrawer />}
       {finalCheckout && <FinalCheckoutDrawer />}
       {timeBlockDrawer && <TimeBlockDrawer />}
+      {timeBlockInfoDrawer && <TimeBlockInfoDrawer />}
 
       {paymentDrawer && <PaymentDrawer />}
       {customerDetailDrawer && <CustomerDetailDrawer />}
