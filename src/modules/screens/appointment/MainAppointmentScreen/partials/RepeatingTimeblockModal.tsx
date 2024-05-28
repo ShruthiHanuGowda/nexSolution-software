@@ -20,10 +20,13 @@ import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/T
 import { CloseSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
+import { timeBlockInfoDrawerAtom } from './TimeBlockInfoDrawer';
+
 export const RepeatingTimeblockModal = ({ open, onClose, timeBlockId }) => {
   const [week, setWeek] = useState(1);
   const [endDate, setEndDate] = useState();
   const [isRepeating, setIsRepeating] = useState(false);
+  const setTimeBlockInfoDrawer = useSetAtom(timeBlockInfoDrawerAtom);
   const setAlert = useSetAtom(alertAtom);
 
   const updateRepeatingTimeblock = useUpdateTimeblock(timeBlockId);
@@ -42,6 +45,7 @@ export const RepeatingTimeblockModal = ({ open, onClose, timeBlockId }) => {
             severity: 'success',
           });
           onClose();
+          setTimeBlockInfoDrawer('');
         },
       }
     );
