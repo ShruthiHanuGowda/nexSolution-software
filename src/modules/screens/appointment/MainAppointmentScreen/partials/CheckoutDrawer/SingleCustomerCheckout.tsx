@@ -28,13 +28,15 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
 
   const updateInvoiceCustomer = useUpdateInvoiceCustomer(invoiceId);
 
-  const customersList =
-    customers?.results?.map((customer) => ({
+  const customersList = [
+    { label: 'Walk In', id: '' },
+    ...(customers?.results?.map((customer) => ({
       label: customer.name,
       id: customer.id,
       email: customer.email,
       phone: customer.phone,
-    })) || [];
+    })) || []),
+  ];
 
   const handleUpdateCustomer = (customerID) => {
     updateInvoiceCustomer.mutate(
@@ -215,10 +217,16 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
                     gap: 1,
                   }}
                 >
-                  <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
-                    {invoiceDetails?.customer?.firstName}{' '}
-                    {invoiceDetails?.customer?.lastName}
-                  </Body2>
+                  {invoiceDetails?.customer?.firstName ? (
+                    <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
+                      {invoiceDetails?.customer?.firstName}{' '}
+                      {invoiceDetails?.customer?.lastName}
+                    </Body2>
+                  ) : (
+                    <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
+                      Walk in
+                    </Body2>
+                  )}
                 </Box>
                 <TrashSvg
                   fill='#808080'
@@ -226,29 +234,33 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
                 />
               </Box>
             </Box>
-            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-              <MessageSvg />
-              <Body2
-                sx={{
-                  fontSize: '14px',
-                  fontWeight: '500',
-                }}
-              >
-                {invoiceDetails?.customer?.email}
-              </Body2>
-            </Box>
-            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-              <CallSvg />
-              <Body2
-                sx={{
-                  fontSize: '14px',
-                  fontWeight: '500',
-                }}
-              >
-                {invoiceDetails?.customer?.phone?.prefix}{' '}
-                {invoiceDetails?.customer?.phone?.number}
-              </Body2>
-            </Box>
+            {invoiceDetails?.customer?.email && (
+              <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                <MessageSvg />
+                <Body2
+                  sx={{
+                    fontSize: '14px',
+                    fontWeight: '500',
+                  }}
+                >
+                  {invoiceDetails?.customer?.email}
+                </Body2>
+              </Box>
+            )}
+            {invoiceDetails?.customer?.phone?.number && (
+              <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                <CallSvg />
+                <Body2
+                  sx={{
+                    fontSize: '14px',
+                    fontWeight: '500',
+                  }}
+                >
+                  {invoiceDetails?.customer?.phone?.prefix}{' '}
+                  {invoiceDetails?.customer?.phone?.number}
+                </Body2>
+              </Box>
+            )}
           </Box>
           <Divider />
         </>

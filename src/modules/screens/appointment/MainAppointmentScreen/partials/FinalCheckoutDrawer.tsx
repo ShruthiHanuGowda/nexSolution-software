@@ -93,16 +93,24 @@ export const FinalCheckoutDrawer = () => {
                 gap: 1,
               }}
             >
-              <Typography sx={{ fontSize: '16px', fontWeight: '600' }}>
-                {invoiceDetails?.customer?.firstName}{' '}
-                {invoiceDetails?.customer?.lastName}
-              </Typography>
-              <Typography
-                sx={{ fontSize: '12px', fontWeight: '500', color: '#808080' }}
-              >
-                Customer since{' '}
-                {formatDateToMonth(invoiceDetails?.customer?.customerSince)}
-              </Typography>
+              {invoiceDetails?.customer?.firstName ? (
+                <Typography sx={{ fontSize: '16px', fontWeight: '600' }}>
+                  {invoiceDetails?.customer?.firstName}{' '}
+                  {invoiceDetails?.customer?.lastName}
+                </Typography>
+              ) : (
+                <Typography sx={{ fontSize: '16px', fontWeight: '600' }}>
+                  Walk in
+                </Typography>
+              )}
+              {invoiceDetails?.customer?.customerSince && (
+                <Typography
+                  sx={{ fontSize: '12px', fontWeight: '500', color: '#808080' }}
+                >
+                  Customer since{' '}
+                  {formatDateToMonth(invoiceDetails?.customer?.customerSince)}
+                </Typography>
+              )}
             </Box>
           </Box>
         </Box>

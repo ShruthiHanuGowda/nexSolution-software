@@ -39,7 +39,7 @@ export const appointmentsFilter = atom<AppointmentFilter>({
   resourceIds: [],
   serviceCategoryIds: [],
   startDate: '2024-04-01',
-  endDate: '2024-05-30',
+  endDate: '2024-06-30',
 });
 export const selectedEmployeeItemsAtom = atomWithStorage('selectedItems', []);
 export const FilterDrawer = (props: FilterDrawerProps) => {
