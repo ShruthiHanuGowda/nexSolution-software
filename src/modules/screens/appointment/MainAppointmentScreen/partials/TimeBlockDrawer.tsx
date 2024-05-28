@@ -2,8 +2,11 @@ import { useState } from 'react';
 import { Button, TextField } from '@mui/material';
 import { TimePicker } from '@mui/x-date-pickers';
 import { useAddTimeblock } from 'apis/TimeBlock/timeBlockApi';
-import { get24HourTimeFromISOString } from 'helpers/date';
-import { atom, useAtom, useSetAtom } from 'jotai';
+import {
+  convertTimeToTimePicker,
+  get24HourTimeFromISOString,
+} from 'helpers/date';
+import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import {
   Body2,
@@ -15,10 +18,18 @@ import {
 import { CloseSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
+import { appintmentTimeAtom } from '../MainAppointmentScreen';
+
 export const timeBlockDrawerAtom = atom('');
 export const TimeBlockDrawer = () => {
+  const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
   const [timeBlockDrawer, setTimeBlockDrawer] = useAtom(timeBlockDrawerAtom);
-  const [startTime, setStartTime] = useState();
+  const selectedTime = get24HourTimeFromISOString(
+    selectedAppintmentTime?.time?.startStr
+  );
+  const initialTime = convertTimeToTimePicker(selectedTime);
+
+  const [startTime, setStartTime] = useState(initialTime);
   const [duration, setDuration] = useState('');
   const [note, setNote] = useState('');
   const addTimeBlock = useAddTimeblock();
