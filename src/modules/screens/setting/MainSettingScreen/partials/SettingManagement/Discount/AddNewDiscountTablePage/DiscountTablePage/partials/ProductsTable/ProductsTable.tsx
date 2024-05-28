@@ -1,6 +1,6 @@
-
-
 import { useNavigate } from 'react-router-dom';
+import { TextField } from '@mui/material';
+
 import {
   ButtonBase,
   Paper,
@@ -12,16 +12,15 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { DeleteSvg } from '@flyksoft/icons/svg';
-import { TextField } from '@mui/material';
 
 const SERVICES = [
   {
-    product: "Shampoo / Conditioner"
+    product: 'Shampoo / Conditioner',
   },
   {
-    product: "Shampoo / Conditioner /Treatmen / Ceratin"
+    product: 'Shampoo / Conditioner /Treatmen / Ceratin',
   },
-]
+];
 
 export const ProductsTable = (props) => {
   const navigate = useNavigate();
@@ -73,8 +72,32 @@ export const ProductsTable = (props) => {
               key={index}
             >
               <TableCell scope='row'>{row.product}</TableCell>
-              <TableCell> <TextField sx={{ '&.MuiTextField-root': { width: '6rem' }, '& input': { padding: '0rem !important', paddingTop: '.5rem !important' } }} /> </TableCell>
-              <TableCell> <TextField sx={{ '&.MuiTextField-root': { width: '6rem' }, '& input': { padding: '0rem !important', paddingTop: '.5rem !important' } }} /> </TableCell>
+              <TableCell>
+                {' '}
+                <TextField
+                  type='number'
+                  sx={{
+                    '&.MuiTextField-root': { width: '6rem' },
+                    '& input': {
+                      padding: '0rem !important',
+                      paddingTop: '.5rem !important',
+                    },
+                  }}
+                />{' '}
+              </TableCell>
+              <TableCell>
+                {' '}
+                <TextField
+                  type='number'
+                  sx={{
+                    '&.MuiTextField-root': { width: '6rem' },
+                    '& input': {
+                      padding: '0rem !important',
+                      paddingTop: '.5rem !important',
+                    },
+                  }}
+                />{' '}
+              </TableCell>
               <TableCell onClick={(event) => event.stopPropagation()}>
                 <ButtonBase>
                   <DeleteSvg />

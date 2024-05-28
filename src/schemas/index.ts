@@ -282,22 +282,30 @@ export const discountSchema = yup.object().shape({
   description: yup.string().required('description is required'),
   startDate: yup.string().required('startDate is required'),
   startTime: yup.string().required('startTime is required'),
-  expires: yup.object().shape({
-    isActive: yup.boolean().required(),
-    date: yup.string().required('date is required'),
-    time: yup.string().required('time is required'),
-  }),
-  promotionalCode: yup.object().shape({
-    isActive: yup.boolean().required(),
-    code: yup.string().required('code is required'),
-  }),
-  totalNumberOfUse: yup.object().shape({
-    isActive: yup.boolean().required(),
-    count: yup.string().required('count is required'),
-  }),
-  minimumPurchaseAmount: yup.object().shape({
-    isActive: yup.boolean().required(),
-    amount: yup.string().required('amount is required'),
-  }),
-  items: yup.array().of(discountItemSchem).required(),
+  // expires: yup.object().shape({
+  //   isActive: yup.boolean().required(),
+  //   date: yup.string().when('isActive', {
+  //     is: true,
+  //     then: yup.string().required('date is required'),
+  //     otherwise: yup.string(),
+  //   }),
+  //   time: yup.string().when('isActive', {
+  //     is: true,
+  //     then: yup.string().required('time is required'),
+  //     otherwise: yup.string(),
+  //   }),
+  // }),
+  // promotionalCode: yup.object().shape({
+  //   isActive: yup.boolean().required(),
+  //   code: yup.string().required('code is required'),
+  // }),
+  // totalNumberOfUse: yup.object().shape({
+  //   isActive: yup.boolean().required(),
+  //   count: yup.string().required('count is required'),
+  // }),
+  // minimumPurchaseAmount: yup.object().shape({
+  //   isActive: yup.boolean().required(),
+  //   amount: yup.string().required('amount is required'),
+  // }),
+  // items: yup.array().of(discountItemSchem).notRequired(),
 });

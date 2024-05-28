@@ -1,25 +1,24 @@
-import React, { useState } from 'react'
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components';
-import { useTheme } from '@mui/system';
-import {
-  Button,
-  Tab,
-  Tabs,
-  Modal,
-} from '@flyksoft/design/components';
-import { ServiceTable } from './partials/ServicesTable/ServicesTable';
-import { ProductsTable } from './partials/ProductsTable/ProductsTable';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
+import { useTheme } from '@mui/system';
+import { useGetServicesQuery } from 'apis';
+import { useGetProducts } from 'apis/Product/ProductApi';
+import { useAtom } from 'jotai';
+
+import { Body2, Button, Modal, Tab, Tabs } from '@flyksoft/design/components';
+import { Box, Grid } from '@flyksoft/design/components/importer';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { discountAtom } from '../../AddDiscountPage/AddDiscount/AddDiscount';
+import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
+
+import { ProductsTable } from './partials/ProductsTable/ProductsTable';
+import { ServiceTable } from './partials/ServicesTable/ServicesTable';
 interface TabPanelProps {
   children?: React.ReactNode;
   index: number;
   value: number;
 }
-
 
 function CustomTabPanel(props: TabPanelProps) {
   const { children, value, index, ...other } = props;
@@ -39,24 +38,32 @@ function CustomTabPanel(props: TabPanelProps) {
 export const DiscountTablePage = () => {
   const theme = useTheme();
   const navigate = useNavigate();
+  const [discountInfo, setDiscountInfo] = useAtom(discountAtom);
   const [value, setValue] = useState(0);
   const [openModalProduct, setOpenModalProduct] = useState(false);
   const [openModal, setOpenModal] = useState(false);
+  const { data: Services, isLoading: getServicesLoading } =
+    useGetServicesQuery();
+  const { data: Products, isLoading: loadingProduct } = useGetProducts(
+    '',
+    '',
+    'category',
+    ''
+  );
+
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
+
   function a11yProps(index: number) {
     return {
       id: `simple-tab-${index}`,
       'aria-controls': `simple-tabpanel-${index}`,
     };
   }
+
   const handleClose = () => {
     setOpenModal(false);
-  };
-
-  const handleCloseProduct = () => {
-    setOpenModalProduct(false);
   };
 
   return (
@@ -81,7 +88,15 @@ export const DiscountTablePage = () => {
         </Body2>
       </Grid>
       <Grid item>
-        <Box sx={{ width: '100%', pb: 3, display: 'flex', justifyContent: 'space-between', alignItems: 'end' }}>
+        <Box
+          sx={{
+            width: '100%',
+            pb: 3,
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'end',
+          }}
+        >
           <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
             <Tabs
               sx={{
@@ -106,7 +121,9 @@ export const DiscountTablePage = () => {
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
-              onClick={() => { value === 0 ? setOpenModal(true) : setOpenModalProduct(true) }}
+              onClick={() => {
+                setOpenModal(true);
+              }}
             >
               Add
             </Button>
@@ -134,17 +151,13 @@ export const DiscountTablePage = () => {
         </Button>
         <Modal open={openModal} onClose={handleClose}>
           <AddItemModal
+            options={value === 0 ? Services?.results : Products?.results}
             onClose={handleClose}
-            title='Add Service'
-          />
-        </Modal>
-        <Modal open={openModalProduct} onClose={handleCloseProduct}>
-          <AddItemModal
-            onClose={handleCloseProduct}
-            title='Add Product'
+            title={value === 0 ? 'Add Service' : 'Add Product'}
+            type={value === 0 ? 'service' : 'products'}
           />
         </Modal>
       </Box>
     </Grid>
-  )
-}
+  );
+};
