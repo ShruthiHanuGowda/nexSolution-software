@@ -25,7 +25,6 @@ export const RepeatingTimeblockModal = ({ open, onClose, timeBlockId }) => {
   const [endDate, setEndDate] = useState();
   const [isRepeating, setIsRepeating] = useState(false);
   const setAlert = useSetAtom(alertAtom);
-  console.log('sasdadasd', week, dayjs(endDate).format('YYYY-MM-DD'));
 
   const updateRepeatingTimeblock = useUpdateTimeblock(timeBlockId);
 
@@ -39,7 +38,7 @@ export const RepeatingTimeblockModal = ({ open, onClose, timeBlockId }) => {
         onSuccess: () => {
           setAlert({
             open: true,
-            message: 'Price Updated!',
+            message: 'Repeating timeBlock Updated!',
             severity: 'success',
           });
           onClose();
