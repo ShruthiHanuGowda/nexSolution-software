@@ -114,7 +114,7 @@ export const useDeleteTimeblock = (id: string, cancelRepeatingType: string) => {
 };
 
 const updateTimeblock = async (id: string, timeblock: any, token: string) => {
-  const response = await fetch(`${BASE_URL}/timeBlock`, {
+  const response = await fetch(`${BASE_URL}/timeBlock/${id}/repeat`, {
     method: 'PATCH',
     headers: {
       token: token,
