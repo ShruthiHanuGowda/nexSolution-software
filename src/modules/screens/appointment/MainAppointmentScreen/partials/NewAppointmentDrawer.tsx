@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TextField } from '@mui/material';
+import { TextField, Typography } from '@mui/material';
 import { useCreateAppointment } from 'apis/Appointment/AppointmentApi';
 import { getSimpleDate } from 'helpers/date';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
@@ -17,6 +17,7 @@ import SearchShowCustomerAppointment from './NewAppointmentDrawer/SearchShowCust
 import AddNewCustomer from './WaitListDrawer/NewEntryWaitlist/AddNewCustomer';
 import { appointmentInfoDrawerAtom } from './AppointmentInfoDrawer';
 import AppointmentServices from './AppointmentServices';
+import { timeBlockDrawerAtom } from './TimeBlockDrawer';
 
 type TimeBlockDrawerProps = {
   onClose: () => void;
@@ -26,6 +27,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const createAppointment = useCreateAppointment();
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [showAddCustomer, setShowAddCustomer] = useState(false);
+  const setTimeBlockDrawer = useSetAtom(timeBlockDrawerAtom);
 
   const [customer, setCustomer] = useState();
   const [note, setNote] = useState('');
@@ -69,14 +71,32 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
       }}
     >
       <Box sx={{ flex: 1 }}>
-        <Box sx={{ display: 'flex', p: 3, alignItems: 'center' }}>
-          <CloseSvg
-            sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
-            onClick={() => {
-              props.onClose();
-            }}
-          />
-          <H5>New Appointment</H5>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, p: 3 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <CloseSvg
+              sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
+              onClick={() => {
+                props.onClose();
+              }}
+            />
+            <H5>New Appointment</H5>
+          </Box>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <Typography fontSize={14} fontWeight={400} color='#808080'>
+              or
+            </Typography>
+            <Typography
+              fontSize={14}
+              fontWeight={500}
+              sx={{ textDecoration: 'underline' }}
+              onClick={() => {
+                props.onClose();
+                setTimeBlockDrawer(selectedAppintmentTime?.employee);
+              }}
+            >
+              Create time block
+            </Typography>
+          </Box>
         </Box>
         <Divider />
 

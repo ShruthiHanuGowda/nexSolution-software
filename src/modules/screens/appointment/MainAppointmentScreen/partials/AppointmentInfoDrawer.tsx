@@ -29,7 +29,7 @@ import { finalCheckoutAtom } from './FinalCheckoutDrawer';
 export const appointmentInfoDrawerAtom = atom('');
 export const AppointmentInfoDrawer = () => {
   const navigate = useNavigate();
-  const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
+  const setFinalCheckout = useSetAtom(finalCheckoutAtom);
 
   const setCheckoutDrawer = useSetAtom(checkoutDrawerAtom);
   const setCustomerDetailDrawerAtom = useSetAtom(CustomerDetailDrawerAtom);

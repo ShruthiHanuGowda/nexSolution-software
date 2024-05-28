@@ -60,3 +60,14 @@
   --fc-event-border-color: rgba(85, 70, 160, 1);
   --fc-event-text-color: rgba(73, 68, 84, 1);
 }
+
+.blocked-time {
+  background: repeating-linear-gradient(
+    -65deg,
+    #dedde0,
+    #dedde0 5px,
+    #e9e8ea 5px,
+    #e9e8ea 15px
+  );
+  border-color: #494454;
+}

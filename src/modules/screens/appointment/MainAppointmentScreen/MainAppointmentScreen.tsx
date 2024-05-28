@@ -51,6 +51,14 @@ import {
   singleCheckoutDrawerAtom,
 } from './partials/SingleCheckoutDrawer';
 import {
+  TimeBlockDrawer,
+  timeBlockDrawerAtom,
+} from './partials/TimeBlockDrawer';
+import {
+  TimeBlockInfoDrawer,
+  timeBlockInfoDrawerAtom,
+} from './partials/TimeBlockInfoDrawer';
+import {
   newEntryModalAtom,
   selectedWaitlistAtom,
   WaitListDrawer,
@@ -92,6 +100,10 @@ export const newAppintmentTimeAtom = atom(false);
 const MainAppointmentScreen = () => {
   const setPaymentInfo = useSetAtom(paymentAtom);
   const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
+  const timeBlockDrawer = useAtomValue(timeBlockDrawerAtom);
+  const [timeBlockInfoDrawer, setTimeBlockInfoDrawer] = useAtom(
+    timeBlockInfoDrawerAtom
+  );
 
   const selectedEmployeeItems = useAtomValue(selectedEmployeeItemsAtom);
   const [droppedEmployeeId, setDroppedEmployeeId] = useState(null);
@@ -226,6 +238,8 @@ const MainAppointmentScreen = () => {
       employee: employeeId,
     });
     setAppointmentEditDrawer('');
+    setAppointmentInfoDrawer('');
+    setTimeBlockInfoDrawer('');
     setAppointmentModal(true);
   };
 
@@ -236,10 +250,14 @@ const MainAppointmentScreen = () => {
     });
     setAppointmentModal(false);
     setAppointmentEditDrawer('');
-    setAppointmentInfoDrawer(clickInfo.event.extendedProps.eventId);
     setPaymentDrawer('');
     setPaymentInfo(initialPaymentInfo);
     setFinalCheckout('');
+    if (clickInfo.event.extendedProps.block) {
+      setTimeBlockInfoDrawer(clickInfo.event.extendedProps.eventId);
+    } else {
+      setAppointmentInfoDrawer(clickInfo.event.extendedProps.eventId);
+    }
   };
 
   const handleListView = () => {
@@ -350,14 +368,16 @@ const MainAppointmentScreen = () => {
             borderRadius: '50%',
           }}
         >
-          <Avatar
-            sx={{
-              width: 24,
-              height: 24,
-            }}
-            alt='customer'
-            src={eventInfo.event.extendedProps.employeeImage}
-          />
+          {!eventInfo.event.extendedProps.block && (
+            <Avatar
+              sx={{
+                width: 24,
+                height: 24,
+              }}
+              alt='customer'
+              src={eventInfo.event.extendedProps.employeeImage}
+            />
+          )}
         </Box>
       );
     } else if (view === 'timeGridWeek') {
@@ -369,17 +389,49 @@ const MainAppointmentScreen = () => {
             pt: '1px',
           }}
         >
-          <Avatar
-            sx={{
-              width: 24,
-              height: 24,
-              mr: 1,
-            }}
-            alt='customer'
-            src={eventInfo.event.extendedProps.employeeImage}
-          />
+          {!eventInfo.event.extendedProps.block && (
+            <Avatar
+              sx={{
+                width: 24,
+                height: 24,
+                mr: 1,
+              }}
+              alt='customer'
+              src={eventInfo.event.extendedProps.employeeImage}
+            />
+          )}
         </Box>
       );
+    } else if (eventInfo.event.extendedProps.block) {
+      <Box
+        sx={{
+          display: 'flex',
+          p: 3,
+        }}
+      >
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            pl: 2,
+          }}
+        >
+          <Body2 sx={{ fontWeight: 600, fontSize: '11px' }}>
+            {eventInfo?.event?.extendedProps?.service}
+          </Body2>
+          <Body2 sx={{ fontWeight: 400, fontSize: '8px' }}>
+            {startTime.toLocaleTimeString([], {
+              hour: '2-digit',
+              minute: '2-digit',
+            })}{' '}
+            -{' '}
+            {endTime.toLocaleTimeString([], {
+              hour: '2-digit',
+              minute: '2-digit',
+            })}
+          </Body2>
+        </Box>
+      </Box>;
     }
     return (
       <Box
@@ -388,15 +440,17 @@ const MainAppointmentScreen = () => {
           p: '2px',
         }}
       >
-        <Avatar
-          sx={{
-            width: 17,
-            height: 17,
-            mr: 1,
-          }}
-          alt='customer'
-          src={eventInfo.event.extendedProps.employeeImage}
-        />
+        {!eventInfo.event.extendedProps.block && (
+          <Avatar
+            sx={{
+              width: 17,
+              height: 17,
+              mr: 1,
+            }}
+            alt='customer'
+            src={eventInfo.event.extendedProps.employeeImage}
+          />
+        )}
         <Box
           sx={{
             display: 'flex',
@@ -544,36 +598,53 @@ const MainAppointmentScreen = () => {
             </div>
           ) : (
             appointments?.results?.map((item, index) => {
-              const events = item?.services?.map((service) => ({
-                id: service.id + service.service + service.startAt,
-                start: service.date + 'T' + service.startAt,
-                end: service.date + 'T' + service.endAt,
-                backgroundColor:
-                  service.status === 'confirmed'
-                    ? '#E0DDEE'
-                    : service.status === 'inService'
-                      ? '#FCE1EB'
-                      : service.status === 'completed'
-                        ? '#D0E3DE'
-                        : '#E9E8EA',
-                borderColor:
-                  service.status === 'confirmed'
-                    ? '#5546A0'
-                    : service.status === 'inService'
-                      ? '#EB5F8C'
-                      : service.status === 'completed'
-                        ? '#00674B'
-                        : '#494454',
-                extendedProps: {
-                  customer: service.customer.name,
-                  employeeImage: item?.employee?.image,
-                  employeeId: item?.employee?.id,
-                  service: service.service,
-                  eventId: service.id,
-                  date: service?.date,
-                  item: service?.item,
-                },
-              }));
+              const events = [
+                ...item?.services?.map((service) => ({
+                  id: service.id + service.service + service.startAt,
+                  start: service.date + 'T' + service.startAt,
+                  end: service.date + 'T' + service.endAt,
+                  backgroundColor:
+                    service.status === 'confirmed'
+                      ? '#E0DDEE'
+                      : service.status === 'inService'
+                        ? '#FCE1EB'
+                        : service.status === 'completed'
+                          ? '#D0E3DE'
+                          : '#E9E8EA',
+                  borderColor:
+                    service.status === 'confirmed'
+                      ? '#5546A0'
+                      : service.status === 'inService'
+                        ? '#EB5F8C'
+                        : service.status === 'completed'
+                          ? '#00674B'
+                          : '#494454',
+                  extendedProps: {
+                    customer: service.customer.name,
+                    employeeImage: item?.employee?.image,
+                    employeeId: item?.employee?.id,
+                    service: service.service,
+                    eventId: service.id,
+                    date: service?.date,
+                    item: service?.item,
+                    block: false,
+                  },
+                })),
+                ...item?.timeBlocks?.map((block) => ({
+                  id: block.id,
+                  start: block.date + 'T' + block.startAt,
+                  end: block.date + 'T' + block.endAt,
+                  className: 'blocked-time',
+                  extendedProps: {
+                    eventId: block.id,
+                    service: block.reason,
+                    reason: block.reason,
+                    isRepeat: block.isRepeat,
+                    block: true,
+                    borderColor: '#494454',
+                  },
+                })),
+              ];
 
               return (
                 <div
@@ -706,6 +777,9 @@ const MainAppointmentScreen = () => {
       {checkoutDrawer && <CheckoutDrawer />}
       {singleCheckoutDrawer && <SingleCheckoutDrawer />}
       {finalCheckout && <FinalCheckoutDrawer />}
+      {timeBlockDrawer && <TimeBlockDrawer />}
+      {timeBlockInfoDrawer && <TimeBlockInfoDrawer />}
+
       {paymentDrawer && <PaymentDrawer />}
       {customerDetailDrawer && <CustomerDetailDrawer />}
       {appointmentInfoDrawer && <AppointmentInfoDrawer />}
