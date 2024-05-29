@@ -15,7 +15,7 @@ import { useUpdateTimeblock } from 'apis/TimeBlock/timeBlockApi';
 import dayjs from 'dayjs';
 import { useSetAtom } from 'jotai';
 
-import { Box, Grid, Modal } from '@flyksoft/design/components';
+import { Body1, Box, Grid, Modal } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { CloseSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
@@ -82,6 +82,7 @@ export const RepeatingTimeBlockModal = ({ open, onClose, timeBlockId }) => {
             justifyContent: 'center',
             alignItems: 'center',
             flexDirection: 'column',
+            zIndex: '100',
             borderRadius: (theme: any) => theme.spacing(2.5),
             border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
           }}
@@ -96,6 +97,7 @@ export const RepeatingTimeBlockModal = ({ open, onClose, timeBlockId }) => {
           </Grid>
           <Typography
             mt={1}
+            pb={2}
             id='transition-modal-title'
             variant='h6'
             component='h2'
@@ -104,12 +106,21 @@ export const RepeatingTimeBlockModal = ({ open, onClose, timeBlockId }) => {
           >
             Repeating Time Block
           </Typography>
+          <Body1
+            sx={{
+              color: (theme) => theme.palette.text.secondary,
+              fontWeight: 600,
+              pb: 3,
+            }}
+          >
+            Specify the frequency for the repeating time block
+          </Body1>
           <Box
             sx={{
               display: 'flex',
               flexDirection: 'column',
               gap: 2,
-              mt: 6,
+
               width: '322px',
             }}
           >
@@ -130,83 +141,87 @@ export const RepeatingTimeBlockModal = ({ open, onClose, timeBlockId }) => {
               }
               label='Repeating this time block'
             />
-            <Box
-              sx={{
-                display: 'flex',
-                gap: 4,
-                alignItems: 'center',
-              }}
-            >
-              <Typography
-                sx={{
-                  fontSize: '16px',
-                  fontWeight: 600,
-                  mr: '33px',
-                  width: '100%',
-                }}
-              >
-                Every
-              </Typography>
+            {isRepeating && (
+              <>
+                <Box
+                  sx={{
+                    display: 'flex',
+                    gap: 4,
+                    alignItems: 'center',
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontSize: '16px',
+                      fontWeight: 600,
+                      mr: '33px',
+                      width: '100%',
+                    }}
+                  >
+                    Every
+                  </Typography>
 
-              <Select
-                value={week}
-                onChange={(e) => setWeek(e.target.value)}
-                sx={{
-                  '& .MuiSelect-select': {
-                    width: '117px',
-                    padding: '6px !important',
-                  },
-                }}
-              >
-                {[...Array(10).keys()].map((value) => (
-                  <MenuItem key={value + 1} value={value + 1}>
-                    {value + 1}
-                  </MenuItem>
-                ))}
-              </Select>
-              <Typography
-                sx={{
-                  fontSize: '16px',
-                  fontWeight: 600,
-                  mr: 1,
-                  width: '100%',
-                  flexShrink: 0,
-                }}
-              >
-                Week (s)
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                display: 'flex',
-                gap: 4,
-                alignItems: 'center',
-              }}
-            >
-              <Typography
-                sx={{
-                  fontSize: '16px',
-                  fontWeight: 600,
-                  mr: 1,
-                  width: '100%',
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                End Date
-              </Typography>
-              <StyledDatePicker
-                sx={{
-                  '& .MuiInputBase-root input': {
-                    padding: '11px 14px',
-                  },
-                }}
-                value={endDate}
-                onChange={(date) => {
-                  setEndDate(date);
-                }}
-                renderInput={(params) => <TextField {...params} />}
-              />
-            </Box>
+                  <Select
+                    value={week}
+                    onChange={(e) => setWeek(e.target.value)}
+                    sx={{
+                      '& .MuiSelect-select': {
+                        width: '117px',
+                        padding: '6px !important',
+                      },
+                    }}
+                  >
+                    {[...Array(10).keys()].map((value) => (
+                      <MenuItem key={value + 1} value={value + 1}>
+                        {value + 1}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                  <Typography
+                    sx={{
+                      fontSize: '16px',
+                      fontWeight: 600,
+                      mr: 1,
+                      width: '100%',
+                      flexShrink: 0,
+                    }}
+                  >
+                    Week (s)
+                  </Typography>
+                </Box>
+                <Box
+                  sx={{
+                    display: 'flex',
+                    gap: 4,
+                    alignItems: 'center',
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontSize: '16px',
+                      fontWeight: 600,
+                      mr: 1,
+                      width: '100%',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    End Date
+                  </Typography>
+                  <StyledDatePicker
+                    sx={{
+                      '& .MuiInputBase-root input': {
+                        padding: '11px 14px',
+                      },
+                    }}
+                    value={endDate}
+                    onChange={(date) => {
+                      setEndDate(date);
+                    }}
+                    renderInput={(params) => <TextField {...params} />}
+                  />
+                </Box>
+              </>
+            )}
             <Grid
               item
               sx={{
