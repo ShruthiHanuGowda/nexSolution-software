@@ -1,16 +1,12 @@
 import { useState } from 'react';
 import { IconButton, Menu, MenuItem, Typography } from '@mui/material';
-import {
-  useDeleteTimeblock,
-  useGetTimeblockDetail,
-} from 'apis/TimeBlock/timeBlockApi';
+import { useGetTimeblockDetail } from 'apis/TimeBlock/timeBlockApi';
 import { formatDate } from 'helpers/date';
-import { atom, useAtom, useSetAtom } from 'jotai';
+import { atom, useAtom } from 'jotai';
 
 import { Box, Divider, H5 } from '@flyksoft/design/components';
 import { ClockSvg, CloseSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
-import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import { RepeatingTimeBlockDeleteModal } from './RepeatingTimeBlockDeleteModal';
 import { RepeatingTimeBlockModal } from './RepeatingTimeblockModal';
@@ -22,15 +18,10 @@ export const TimeBlockInfoDrawer = () => {
   const [timeBlockInfoDrawer, setTimeBlockInfoDrawer] = useAtom(
     timeBlockInfoDrawerAtom
   );
-  const setAlert = useSetAtom(alertAtom);
 
   const [anchorEl, setAnchorEl] = useState(null);
 
   const { data: timeblockDetails } = useGetTimeblockDetail(timeBlockInfoDrawer);
-  const deleteTimeBlock = useDeleteTimeblock(
-    timeBlockInfoDrawer,
-    timeblockDetails?.repeating?.isActive
-  );
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -40,20 +31,6 @@ export const TimeBlockInfoDrawer = () => {
     setAnchorEl(null);
   };
 
-  const handleRemove = () => {
-    deleteTimeBlock.mutate('', {
-      onSuccess: () => {
-        setAlert({
-          open: true,
-          message: 'TimeBlock successfully deleted!',
-          severity: 'success',
-        });
-        setTimeBlockInfoDrawer('');
-      },
-    });
-
-    setAnchorEl(null);
-  };
   return (
     <>
       <RepeatingTimeBlockDeleteModal

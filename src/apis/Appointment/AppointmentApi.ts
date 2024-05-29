@@ -322,3 +322,49 @@ export const useUpdateAppointmentPosition = () => {
     }
   );
 };
+
+const addRepeatingAppointment = async (
+  appointmentId: string,
+  repeatAppointment: any,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/appointment/${appointmentId}/repeating`,
+    {
+      method: 'POST',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(repeatAppointment),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useAddRepeatingAppointment = (appointmentId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  return useMutation(
+    (repeatAppointment: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return addRepeatingAppointment(
+        appointmentId,
+        repeatAppointment,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('appointments');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+      },
+    }
+  );
+};

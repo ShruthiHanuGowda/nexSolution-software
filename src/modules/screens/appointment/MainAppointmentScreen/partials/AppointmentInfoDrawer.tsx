@@ -25,11 +25,15 @@ import { appointmentEditDrawerAtom } from './AppointmentEditDrawer';
 import { CancelAppointmentModal } from './CancelAppointmentModal';
 import { CustomerDetailDrawerAtom } from './CustomerDetailDrawer';
 import { finalCheckoutAtom } from './FinalCheckoutDrawer';
+import { NotifAppointmentModal } from './NotifAppointmentModal';
+import { RepeatingAppointmentModal } from './RepeatingAppointmentModal';
 
 export const appointmentInfoDrawerAtom = atom('');
 export const AppointmentInfoDrawer = () => {
   const navigate = useNavigate();
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
+  const [openRepeatingModal, setOpenRepeatingModal] = useState(false);
+  const [openNotifModal, setOpenNotifModal] = useState(false);
   const setFinalCheckout = useSetAtom(finalCheckoutAtom);
 
   const setCheckoutDrawer = useSetAtom(checkoutDrawerAtom);
@@ -86,6 +90,16 @@ export const AppointmentInfoDrawer = () => {
   };
   return (
     <>
+      <NotifAppointmentModal
+        appointmentInfo={appointmentInfoDrawer}
+        open={openNotifModal}
+        onClose={() => setOpenNotifModal(false)}
+      />
+      <RepeatingAppointmentModal
+        appointmentInfo={appointmentInfoDrawer}
+        open={openRepeatingModal}
+        onClose={() => setOpenRepeatingModal(false)}
+      />
       <CancelAppointmentModal
         open={openDeleteModal}
         onClose={() => setOpenDeleteModal(false)}
@@ -149,12 +163,12 @@ export const AppointmentInfoDrawer = () => {
                   <MenuItem onClick={() => setOpenDeleteModal(true)}>
                     Cancel / Void
                   </MenuItem>
-                  <MenuItem onClick={() => handleStatus('cancel')}>
-                    Cancel
+                  <MenuItem onClick={() => setOpenRepeatingModal(true)}>
+                    Make Repeating
                   </MenuItem>
-                  {/* <MenuItem onClick={() => handleStatus('active')}>
-                  Active
-                </MenuItem> */}
+                  <MenuItem onClick={() => setOpenNotifModal(true)}>
+                    Resend Notifications
+                  </MenuItem>
                   {/* <MenuItem onClick={() => handleStatus('completed')}>
                   Completed
                 </MenuItem> */}
