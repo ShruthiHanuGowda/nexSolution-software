@@ -24,7 +24,7 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
   const [itemOptions, setItemOptions] = useState([]);
   console.log('itemOptions: ', itemOptions);
   console.log('options: ', props.options);
-
+  console.log('optionsSelected: ', optionsSelected);
   useEffect(() => {
     if (props.type === 'products') {
       if (props?.options?.length) {
@@ -73,7 +73,7 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
   const handleDeSelectAllOptions = () => {};
 
   const showGroupHandler = (id: string) => {
-    setServiceOptions((prevState) => {
+    setItemOptions((prevState) => {
       return prevState.map((srv) => {
         if (srv.id === id) {
           return { ...srv, show: !srv.show };
@@ -139,7 +139,11 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
                 },
               },
             }}
-            placeholder='Search by Service'
+            placeholder={
+              props.type === 'service'
+                ? 'Search by Service'
+                : 'Search by Product'
+            }
             InputProps={{
               endAdornment: <SearchSvg />,
             }}
@@ -157,7 +161,7 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
           }}
         >
           <Body2 sx={{ color: '#808080' }} fontSize={16} fontWeight={600}>
-            Service Category
+            {props.type === 'service' ? 'Service Category' : 'Product Category'}
           </Body2>
           <Body2>Create Group</Body2>
         </Grid>
@@ -182,6 +186,7 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
             showGroupHandler={(id: string) => {
               showGroupHandler(id);
             }}
+            type={props.type}
           />
         </Grid>
         <Box

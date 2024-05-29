@@ -23,6 +23,7 @@ interface SelectMultipleChoiceProps {
   selectAll: () => void;
   deSelectAll: () => void;
   showGroupHandler: (id: string) => void;
+  type: string;
 }
 
 export const SelectMultipleChoiceGrouped: React.FC<
