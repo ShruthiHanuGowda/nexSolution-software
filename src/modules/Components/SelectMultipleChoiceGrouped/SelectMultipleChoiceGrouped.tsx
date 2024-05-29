@@ -12,7 +12,7 @@ interface IService {
 interface IOption {
   name: string;
   id: string;
-  services: IService[];
+  subs: IService[];
 }
 
 interface SelectMultipleChoiceProps {
@@ -50,7 +50,7 @@ export const SelectMultipleChoiceGrouped: React.FC<
               <ArrowRight />
             </MenuItem>
             {option.show &&
-              option.services.map((service) => {
+              option.subs.map((service) => {
                 return (
                   <MenuItem
                     disabled={false}

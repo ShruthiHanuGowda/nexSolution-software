@@ -44,6 +44,7 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
           id: index + 1,
           name: value.name,
           subs: value.subs,
+          show: false,
         }));
         setItemOptions(groupedItems);
       }
@@ -52,7 +53,7 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
         props?.options.map((srv) => ({
           ...srv,
           show: false,
-          services: srv.services,
+          subs: srv.services,
         }))
       );
     }
