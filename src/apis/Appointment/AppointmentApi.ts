@@ -137,9 +137,15 @@ export const useGetAppointmentDetails = (appointmentId: string) => {
   );
 };
 
-const deleteAppointment = async (id: string, token: string) => {
+const deleteAppointment = async (
+  id: string,
+  cancelType: string,
+  isRepeating: string,
+  cancelRepeatingType: string,
+  token: string
+) => {
   const response = await fetch(
-    `${BASE_URL}/appointment/${id}?cancelType=delete&isRepeating=false`,
+    `${BASE_URL}/appointment/${id}?cancelType=${cancelType}&isRepeating=${isRepeating}&cancelRepeatingType=${cancelRepeatingType}`,
     {
       method: 'DELETE',
       headers: {
@@ -153,7 +159,11 @@ const deleteAppointment = async (id: string, token: string) => {
   return response.json();
 };
 
-export const useDeleteAppointment = () => {
+export const useDeleteAppointment = (
+  cancelType: string,
+  isRepeating: string,
+  cancelRepeatingType: string
+) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
 
@@ -162,7 +172,13 @@ export const useDeleteAppointment = () => {
       if (!loginResponse?.accessToken || !id) {
         throw new Error('Access token is not available');
       }
-      return deleteAppointment(id, loginResponse?.accessToken);
+      return deleteAppointment(
+        id,
+        cancelType,
+        isRepeating,
+        cancelRepeatingType,
+        loginResponse?.accessToken
+      );
     },
     {
       onSuccess: () => {

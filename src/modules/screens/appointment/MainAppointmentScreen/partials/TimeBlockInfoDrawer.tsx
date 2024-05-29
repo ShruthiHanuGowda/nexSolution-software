@@ -12,11 +12,13 @@ import { ClockSvg, CloseSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
+import { RepeatingTimeBlockDeleteModal } from './RepeatingTimeBlockDeleteModal';
 import { RepeatingTimeBlockModal } from './RepeatingTimeblockModal';
 
 export const timeBlockInfoDrawerAtom = atom('');
 export const TimeBlockInfoDrawer = () => {
   const [openModal, setOpenModal] = useState(false);
+  const [openDeleteModal, setOpenDeleteModal] = useState(false);
   const [timeBlockInfoDrawer, setTimeBlockInfoDrawer] = useAtom(
     timeBlockInfoDrawerAtom
   );
@@ -25,7 +27,10 @@ export const TimeBlockInfoDrawer = () => {
   const [anchorEl, setAnchorEl] = useState(null);
 
   const { data: timeblockDetails } = useGetTimeblockDetail(timeBlockInfoDrawer);
-  const deleteTimeBlock = useDeleteTimeblock(timeBlockInfoDrawer, '');
+  const deleteTimeBlock = useDeleteTimeblock(
+    timeBlockInfoDrawer,
+    timeblockDetails?.repeating?.isActive
+  );
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -36,7 +41,7 @@ export const TimeBlockInfoDrawer = () => {
   };
 
   const handleRemove = () => {
-    deleteTimeBlock.mutate(timeblockDetails?.repeating?.isActive, {
+    deleteTimeBlock.mutate('', {
       onSuccess: () => {
         setAlert({
           open: true,
@@ -51,6 +56,11 @@ export const TimeBlockInfoDrawer = () => {
   };
   return (
     <>
+      <RepeatingTimeBlockDeleteModal
+        timeBlockId={timeBlockInfoDrawer}
+        open={openDeleteModal}
+        onClose={() => setOpenDeleteModal(false)}
+      />
       <RepeatingTimeBlockModal
         timeBlockId={timeBlockInfoDrawer}
         open={openModal}
@@ -110,7 +120,9 @@ export const TimeBlockInfoDrawer = () => {
                 open={Boolean(anchorEl)}
                 onClose={handleClose}
               >
-                <MenuItem onClick={() => handleRemove()}>Delete</MenuItem>
+                <MenuItem onClick={() => setOpenDeleteModal(true)}>
+                  Delete
+                </MenuItem>
                 <MenuItem onClick={() => setOpenModal(true)}>
                   Make Repeating{' '}
                 </MenuItem>
