@@ -12,7 +12,7 @@ import { ClockSvg, CloseSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
-import { RepeatingTimeblockModal } from './RepeatingTimeblockModal';
+import { RepeatingTimeBlockModal } from './RepeatingTimeBlockModal';
 
 export const timeBlockInfoDrawerAtom = atom('');
 export const TimeBlockInfoDrawer = () => {
@@ -51,7 +51,7 @@ export const TimeBlockInfoDrawer = () => {
   };
   return (
     <>
-      <RepeatingTimeblockModal
+      <RepeatingTimeBlockModal
         timeBlockId={timeBlockInfoDrawer}
         open={openModal}
         onClose={() => setOpenModal(false)}

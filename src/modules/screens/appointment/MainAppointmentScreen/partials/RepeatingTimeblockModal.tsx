@@ -22,7 +22,7 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import { timeBlockInfoDrawerAtom } from './TimeBlockInfoDrawer';
 
-export const RepeatingTimeblockModal = ({ open, onClose, timeBlockId }) => {
+export const RepeatingTimeBlockModal = ({ open, onClose, timeBlockId }) => {
   const [week, setWeek] = useState(1);
   const [endDate, setEndDate] = useState();
   const [isRepeating, setIsRepeating] = useState(false);
