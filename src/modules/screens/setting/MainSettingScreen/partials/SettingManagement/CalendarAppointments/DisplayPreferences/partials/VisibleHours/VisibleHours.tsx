@@ -14,10 +14,18 @@ import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
 import { ROUTES } from '@flyksoft/routes/router';
 
 const HoursOption = [
+  { value: '1:00 AM', lable: '1:00 AM' },
+  { value: '2:00 AM', lable: '2:00 AM' },
+  { value: '3:00 AM', lable: '3:00 AM' },
+  { value: '4:00 AM', lable: '4:00 AM' },
+  { value: '5:00 AM', lable: '5:00 AM' },
+  { value: '6:00 AM', lable: '6:00 AM' },
+  { value: '7:00 AM', lable: '7:00 AM' },
+  { value: '8:00 AM', lable: '8:00 AM' },
   { value: '9:00 AM', lable: '9:00 AM' },
   { value: '10:00 AM', lable: '10:00 AM' },
   { value: '11:00 AM', lable: '11:00 AM' },
-  { value: '12:00 AM', lable: '12:00 AM' },
+  { value: '12:00 PM', lable: '12:00 PM' },
   { value: '1:00 PM', lable: '1:00 PM' },
   { value: '2:00 PM', lable: '2:00 PM' },
   { value: '3:00 PM', lable: '3:00 PM' },
@@ -25,6 +33,11 @@ const HoursOption = [
   { value: '5:00 PM', lable: '5:00 PM' },
   { value: '6:00 PM', lable: '6:00 PM' },
   { value: '7:00 PM', lable: '7:00 PM' },
+  { value: '8:00 PM', lable: '8:00 PM' },
+  { value: '9:00 PM', lable: '9:00 PM' },
+  { value: '10:00 PM', lable: '10:00 PM' },
+  { value: '11:00 PM', lable: '11:00 PM' },
+  { value: '12:00 AM', lable: '12:00 AM' },
 ];
 
 const dayGen = (dayNum: number) => {
@@ -58,6 +71,7 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
   const navigate = useNavigate();
   const { handleEditVisibleHours, isLoading, isSuccess } =
     useEditVisibleHours();
+
   const submitHandleVisibleHours = async () => {
     await handleEditVisibleHours({
       visibleHours: visibleHoursList.map((vHour) => ({
@@ -67,18 +81,20 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
       })),
     });
   };
+
   useEffect(() => {
     if (isSuccess) {
       setEditMode(false);
     }
   }, [isSuccess]);
+
   useEffect(() => {
     setVisibleHoursList(props.visibleHours);
   }, [props.visibleHours]);
 
   const handleEndAtChange = (value: string, weekDay: number) => {
     setVisibleHoursList((prevState) => {
-      return prevState.map((hour, hIndex) => {
+      return prevState.map((hour) => {
         if (hour.weekDay === weekDay) {
           return {
             ...hour,
@@ -92,7 +108,7 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
   };
   const handleStartAtChange = (value: string, weekDay: number) => {
     setVisibleHoursList((prevState) => {
-      return prevState.map((hour, hIndex) => {
+      return prevState.map((hour) => {
         if (hour.weekDay === weekDay) {
           return {
             ...hour,

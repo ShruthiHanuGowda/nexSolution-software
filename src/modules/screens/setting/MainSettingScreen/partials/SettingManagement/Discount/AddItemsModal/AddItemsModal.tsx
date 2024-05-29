@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useAtom } from 'jotai';
 import { IService } from 'types/menuGroupTypes';
 
 import {
@@ -11,6 +12,12 @@ import {
 } from '@flyksoft/design';
 import { CloseSvg, SearchSvg } from '@flyksoft/icons/svg';
 import { SelectMultipleChoiceGrouped } from '@flyksoft/modules/Components/SelectMultipleChoiceGrouped/SelectMultipleChoiceGrouped';
+
+import {
+  productItemOptionSelected,
+  serviceItemOptionSelected,
+} from '../AddNewDiscountTablePage/DiscountTablePage/DiscountTablePage';
+
 interface IAddItemModalProps {
   onClose: () => void;
   title: string;
@@ -22,9 +29,13 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
   console.log('props.products: ', props.products);
   const [optionsSelected, setOptionSelected] = useState([]);
   const [itemOptions, setItemOptions] = useState([]);
+  const [serviceItems, setServiceItems] = useAtom(serviceItemOptionSelected);
+  const [productItems, setProductItems] = useAtom(productItemOptionSelected);
+
   console.log('itemOptions: ', itemOptions);
   console.log('options: ', props.options);
   console.log('optionsSelected: ', optionsSelected);
+  console.log('serviceItems&&&:  ', serviceItems);
   useEffect(() => {
     if (props.type === 'products') {
       if (props?.options?.length) {
@@ -81,6 +92,35 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
         } else return srv;
       });
     });
+  };
+
+  const handleAddItemToTable = () => {
+    if (props.type === 'service') {
+      setServiceItems((prevState) => {
+        return [
+          ...prevState,
+          {
+            id: prevState.length + 1,
+            items: optionsSelected,
+            visits: 1,
+            discounts: 1,
+          },
+        ];
+      });
+    } else {
+      setProductItems((prevState) => {
+        return [
+          ...prevState,
+          {
+            id: prevState.length + 1,
+            items: optionsSelected,
+            visits: 1,
+            discounts: 1,
+          },
+        ];
+      });
+    }
+    props.onClose();
   };
 
   return (
@@ -209,7 +249,7 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
           <Button
             sx={{ borderRadius: '10px !important', px: 8 }}
             variant='contained'
-            onClick={() => console.log('')}
+            onClick={() => handleAddItemToTable()}
           >
             Add
           </Button>

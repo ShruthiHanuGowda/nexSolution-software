@@ -1,7 +1,10 @@
 import { useNavigate } from 'react-router-dom';
 import { TextField } from '@mui/material';
+import { useAtom } from 'jotai';
+import { IOption } from 'types/menuGroupTypes';
 
 import {
+  Body2,
   ButtonBase,
   Paper,
   Table,
@@ -13,14 +16,29 @@ import {
 } from '@flyksoft/design';
 import { DeleteSvg } from '@flyksoft/icons/svg';
 
-const SERVICES = [
-  {
-    service: 'Haircut',
-  },
-];
+import { serviceItemOptionSelected } from '../../DiscountTablePage';
+interface ItemOptionsSelected {
+  items: IOption[];
+  discounts: number;
+  visits: number;
+  id: string;
+}
 
-export const ServiceTable = (props) => {
+interface IServiceTableProps {
+  serviceItemOptionSelected: ItemOptionsSelected[];
+}
+
+export const ServiceTable: React.FC<IServiceTableProps> = (props) => {
   const navigate = useNavigate();
+  const [serviceItems, setServiceItems] = useAtom(serviceItemOptionSelected);
+
+  const handleDiscountChange = (id: string | number) => {
+    // setServiceItems((prevState) => {
+    //  return prevState.map(())
+    // })
+  };
+
+  const handleVisitChange = (id: string | number) => {};
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -59,7 +77,7 @@ export const ServiceTable = (props) => {
             },
           }}
         >
-          {SERVICES.map((row, index) => (
+          {props?.serviceItemOptionSelected.map((service, index) => (
             <TableRow
               sx={{
                 cursor: 'pointer',
@@ -67,9 +85,13 @@ export const ServiceTable = (props) => {
                   fontWeight: '600',
                 },
               }}
-              key={index}
+              key={service?.id || index}
             >
-              <TableCell scope='row'>{row.service}</TableCell>
+              <TableCell scope='row'>
+                {service?.items?.map((srv) => {
+                  return <Body2>{srv?.name}</Body2>;
+                })}
+              </TableCell>
               <TableCell>
                 {' '}
                 <TextField

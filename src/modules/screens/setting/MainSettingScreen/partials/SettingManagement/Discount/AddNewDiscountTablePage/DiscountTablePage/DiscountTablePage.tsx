@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { useTheme } from '@mui/system';
 import { useGetServicesQuery } from 'apis';
 import { useGetProducts } from 'apis/Product/ProductApi';
-import { useAtom } from 'jotai';
+import { atom, useAtom } from 'jotai';
 
 import { Body2, Button, Modal, Tab, Tabs } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
@@ -19,6 +19,8 @@ interface TabPanelProps {
   index: number;
   value: number;
 }
+export const serviceItemOptionSelected = atom([]);
+export const productItemOptionSelected = atom([]);
 
 function CustomTabPanel(props: TabPanelProps) {
   const { children, value, index, ...other } = props;
@@ -50,7 +52,11 @@ export const DiscountTablePage = () => {
     'category',
     ''
   );
+  const [serviceItems, setServiceItems] = useAtom(serviceItemOptionSelected);
+  const [productItems, setProductItems] = useAtom(productItemOptionSelected);
 
+  console.log('serviceItems:  ', serviceItems);
+  console.log('productItems:  ', productItems);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -131,10 +137,10 @@ export const DiscountTablePage = () => {
         </Box>
         <Grid item>
           <CustomTabPanel value={value} index={0}>
-            <ServiceTable />
+            <ServiceTable serviceItemOptionSelected={serviceItems} />
           </CustomTabPanel>
           <CustomTabPanel value={value} index={1}>
-            <ProductsTable />
+            <ProductsTable productItemOptionSelected={productItems} />
           </CustomTabPanel>
         </Grid>
       </Grid>
