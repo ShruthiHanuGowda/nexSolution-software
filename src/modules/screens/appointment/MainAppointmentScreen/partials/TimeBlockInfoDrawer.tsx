@@ -12,7 +12,7 @@ import { ClockSvg, CloseSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
-import { RepeatingTimeBlockModal } from './RepeatingTimeBlockModal';
+import { RepeatingTimeBlockModal } from './RepeatingTimeblockModal';
 
 export const timeBlockInfoDrawerAtom = atom('');
 export const TimeBlockInfoDrawer = () => {
