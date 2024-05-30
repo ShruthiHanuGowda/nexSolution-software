@@ -1,4 +1,3 @@
-import { useNavigate } from 'react-router-dom';
 import { TextField } from '@mui/material';
 import { useAtom } from 'jotai';
 import { IOption } from 'types/menuGroupTypes';
@@ -30,7 +29,6 @@ interface IServiceTableProps {
 }
 
 export const ServiceTable: React.FC<IServiceTableProps> = (props) => {
-  const navigate = useNavigate();
   const [serviceItems, setServiceItems] = useAtom<IDiscountItemService[]>(
     serviceItemOptionSelected
   );
@@ -41,20 +39,20 @@ export const ServiceTable: React.FC<IServiceTableProps> = (props) => {
         if (service.id === id) {
           return {
             ...service,
-            discounts: discount,
+            discount: discount,
           };
         } else return service;
       });
     });
   };
 
-  const handleVisitChange = (id: string | number, visits: number) => {
+  const handleVisitChange = (id: string | number, visit: number) => {
     setServiceItems((prevState) => {
       return prevState.map((service) => {
         if (service.id === id) {
           return {
             ...service,
-            visits: visits,
+            visit: visit,
           };
         } else return service;
       });
@@ -136,7 +134,7 @@ export const ServiceTable: React.FC<IServiceTableProps> = (props) => {
                   onChange={(e) =>
                     handleDiscountChange(service.id, parseInt(e.target.value))
                   }
-                  value={service.discounts}
+                  value={service.discount}
                 />{' '}
               </TableCell>
               <TableCell>
@@ -153,7 +151,7 @@ export const ServiceTable: React.FC<IServiceTableProps> = (props) => {
                   onChange={(e) =>
                     handleVisitChange(service.id, parseInt(e.target.value))
                   }
-                  value={service.visits}
+                  value={service.visit}
                 />{' '}
               </TableCell>
               <TableCell>

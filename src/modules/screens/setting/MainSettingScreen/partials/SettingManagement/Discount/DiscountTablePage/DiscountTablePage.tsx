@@ -1,45 +1,39 @@
-import { useState } from 'react';
+import { useNavigate } from 'react-router';
+import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { DiscountSidebar } from '../DiscountSidebar';
-import { useTheme } from '@mui/system';
+import { useGetDiscounts } from 'apis/settings/Discount/discount';
+
+import { Body2, Box, Grid } from '@flyksoft/design/components';
 import {
-  Button,
-  Box,
-  Grid,
-  Body2,
-  Tab,
-  Tabs,
-} from '@flyksoft/design/components';
-import { UploadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
-import { SharedTable } from '../SharedTable/SharedTable';
-import { EditSvg, DeleteSvg } from '@flyksoft/icons/svg';
+  DeleteSvg,
+  EditSvg,
+  FlashDiskSvg,
+  UploadSvg,
+} from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 
-const rows = [
-  {
-    Date: '2/13/2024',
-    Name: 'Test',
-    CreatedBy: 'Admin',
-    DateRange: '2/13/2024 to 3/13/2024',
-    Status: 'AED 50.00',
-    Revenue: '0',
-  },
-];
-const DropMenueItems = [
-  {
-    lable: 'Edit',
-    icon: <EditSvg />,
-    onClick: () => console.log('peaceful like wind'),
-  },
-  {
-    lable: 'Delete',
-    icon: <DeleteSvg />,
-    onClick: () => console.log('deletion'),
-  },
-];
+import { DiscountSidebar } from '../DiscountSidebar';
+import { SharedTable } from '../SharedTable/SharedTable';
 
 export const DiscountTablePage = () => {
+  const navigate = useNavigate();
+  const DropMenueItems = [
+    {
+      lable: 'Edit',
+      icon: <EditSvg />,
+      onClick: (id: string) => {
+        navigate(ROUTES.SETTING_DISCOUNT_EDIT_BASE.main.href + id);
+      },
+    },
+    {
+      lable: 'Delete',
+      icon: <DeleteSvg />,
+      onClick: () => console.log('deletion'),
+    },
+  ];
   const matches = useMediaQuery('(min-width:900px)');
+  const { data: discountList, isLoading } = useGetDiscounts();
+  console.log('discountList: ', discountList);
   return (
     <>
       <Grid
@@ -65,7 +59,13 @@ export const DiscountTablePage = () => {
           </Grid>
         )}
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
-          <Grid container direction={"row"} mt={2} ml={2} sx={{ justifyContent: "space-between" }}>
+          <Grid
+            container
+            direction={'row'}
+            mt={2}
+            ml={2}
+            sx={{ justifyContent: 'space-between' }}
+          >
             <Grid item>
               <Body2 fontSize={20} fontWeight={600}>
                 Discount
@@ -101,11 +101,15 @@ export const DiscountTablePage = () => {
               </Box>
             </Grid>
           </Grid>
-          <SharedTable
-            rows={rows}
-            DropMenueItems={DropMenueItems}
-            addRoute={ROUTES.SETTING_DISCOUNT_ADD.main.href}
-          />
+          {isLoading ? (
+            <Skeleton />
+          ) : (
+            <SharedTable
+              rows={discountList?.results}
+              DropMenueItems={DropMenueItems}
+              addRoute={ROUTES.SETTING_DISCOUNT_ADD.main.href}
+            />
+          )}
         </Grid>
       </Grid>
     </>

@@ -3,7 +3,10 @@ import { useNavigate } from 'react-router';
 import { useTheme } from '@mui/system';
 import { useGetServicesQuery } from 'apis';
 import { useGetProducts } from 'apis/Product/ProductApi';
-import { useAddDiscount } from 'apis/settings/Discount/discount';
+import {
+  useAddDiscount,
+  useEditDiscount,
+} from 'apis/settings/Discount/discount';
 import { atom, useAtom } from 'jotai';
 
 import { Body2, Button, Modal, Tab, Tabs } from '@flyksoft/design/components';
@@ -15,12 +18,12 @@ import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
 
 import { ProductsTable } from './partials/ProductsTable/ProductsTable';
 import { ServiceTable } from './partials/ServicesTable/ServicesTable';
-
 interface TabPanelProps {
   children?: React.ReactNode;
   index: number;
   value: number;
 }
+
 export const serviceItemOptionSelected = atom([]);
 export const productItemOptionSelected = atom([]);
 
@@ -44,7 +47,6 @@ export const DiscountTablePage = () => {
   const navigate = useNavigate();
   const [discountInfo, setDiscountInfo] = useAtom(discountAtom);
   const [value, setValue] = useState(0);
-  const [openModalProduct, setOpenModalProduct] = useState(false);
   const [openModal, setOpenModal] = useState(false);
   const { data: Services, isLoading: getServicesLoading } =
     useGetServicesQuery();
@@ -55,6 +57,12 @@ export const DiscountTablePage = () => {
     isSuccess: addIsSuccess,
   } = useAddDiscount();
 
+  const {
+    editDiscountHandler,
+    isLoading: editIsLoading,
+    isSuccess: editIsSuccess,
+  } = useEditDiscount();
+
   const { data: Products, isLoading: loadingProduct } = useGetProducts(
     '',
     '',
@@ -63,6 +71,13 @@ export const DiscountTablePage = () => {
   );
   const [serviceItems, setServiceItems] = useAtom(serviceItemOptionSelected);
   const [productItems, setProductItems] = useAtom(productItemOptionSelected);
+
+  useEffect(() => {
+    if (discountInfo) {
+      setServiceItems(discountInfo.services);
+      setProductItems(discountInfo.products);
+    }
+  }, [discountInfo]);
 
   console.log('serviceItems:  ', serviceItems);
   console.log('productItems:  ', productItems);
@@ -97,17 +112,22 @@ export const DiscountTablePage = () => {
         products: prdItm.products.map((prds) => prds.id),
       };
     });
-
-    addDiscount({
-      ...discountInfo,
-    });
+    if (discountInfo.edit) {
+      editDiscountHandler({
+        ...discountInfo,
+      });
+    } else {
+      addDiscount({
+        ...discountInfo,
+      });
+    }
   };
 
   useEffect(() => {
-    if (addIsSuccess) {
+    if (addIsSuccess || editIsSuccess) {
       navigate(ROUTES.SETTING_DISCOUNT_TABLE.main.href);
     }
-  }, [addIsSuccess]);
+  }, [addIsSuccess, editIsSuccess]);
 
   return (
     <Grid
@@ -127,7 +147,7 @@ export const DiscountTablePage = () => {
     >
       <Grid item justifyContent='space-between' alignItems='center'>
         <Body2 mb={3} fontWeight={600} fontSize={20}>
-          New Discount
+          {discountInfo?.edit ? 'Edit Discount' : 'New Discount'}
         </Body2>
       </Grid>
       <Grid item>
@@ -188,6 +208,7 @@ export const DiscountTablePage = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
+          disabled={addIsLoading || editIsLoading}
           onClick={() => saveDiscount()}
         >
           Save

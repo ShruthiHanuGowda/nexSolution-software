@@ -1394,6 +1394,24 @@ export const ROUTES = {
     },
   },
 
+  SETTING_DISCOUNT_EDIT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/edit/:id',
+      href: accessRoutes('/setting/discount/edit/:id'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_DISCOUNT_EDIT_BASE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/edit/',
+      href: accessRoutes('/setting/discount/edit/'),
+      title: 'Setting',
+    },
+  },
+
   SETTING_DISCOUNT_POINT_SETTING: {
     main: {
       icon: <SettingHomeSvg />,
@@ -2665,7 +2683,11 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(ROUTES.SETTING_DISCOUNT_ADD.main.path),
-              element: <AddDiscountPage />,
+              element: <AddDiscountPage edit={false} />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_DISCOUNT_EDIT.main.path),
+              element: <AddDiscountPage edit={true} />,
             },
             {
               path: defineRoutes(ROUTES.SETTING_DISCOUNT_ADD_TABLE.main.path),

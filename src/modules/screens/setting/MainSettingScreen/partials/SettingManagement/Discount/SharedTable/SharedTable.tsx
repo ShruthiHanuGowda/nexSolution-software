@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router';
 import { useMediaQuery, useTheme } from '@mui/material';
 
@@ -15,8 +15,8 @@ interface ISharedTableProps extends ITableOverviewProps {
 export const SharedTable: React.FC<ISharedTableProps> = (props) => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
-  const [campaignInfoOpen, setCampaignInfoOpen] = useState<boolean>(false);
   const navigate = useNavigate();
+
   return (
     <>
       <Box>

@@ -19,7 +19,6 @@ import { DeleteSvg } from '@flyksoft/icons/svg';
 import { productItemOptionSelected } from '../../DiscountTablePage';
 
 export const ProductsTable = (props) => {
-  const navigate = useNavigate();
   const [productItems, setProductItems] = useAtom<IDiscountItemProduct[]>(
     productItemOptionSelected
   );
@@ -32,20 +31,20 @@ export const ProductsTable = (props) => {
         if (prd.id === id) {
           return {
             ...prd,
-            discounts: discount,
+            discount: discount,
           };
         } else return prd;
       });
     });
   };
 
-  const handleVisitChange = (id: string | number, visits: number) => {
+  const handleVisitChange = (id: string | number, visit: number) => {
     setProductItems((prevState) => {
       return prevState.map((prd) => {
         if (prd.id === id) {
           return {
             ...prd,
-            visits: visits,
+            visit: visit,
           };
         } else return prd;
       });
@@ -127,7 +126,7 @@ export const ProductsTable = (props) => {
                   onChange={(e) =>
                     handleDiscountChange(prd.id, parseInt(e.target.value))
                   }
-                  value={prd.discounts}
+                  value={prd.discount}
                 />{' '}
               </TableCell>
               <TableCell>
@@ -144,7 +143,7 @@ export const ProductsTable = (props) => {
                   onChange={(e) =>
                     handleVisitChange(prd.id, parseInt(e.target.value))
                   }
-                  value={prd.visits}
+                  value={prd.visit}
                 />{' '}
               </TableCell>
               <TableCell>
