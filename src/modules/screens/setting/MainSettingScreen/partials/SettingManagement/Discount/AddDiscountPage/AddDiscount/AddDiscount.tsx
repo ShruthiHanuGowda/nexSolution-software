@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTheme } from '@mui/system';
-import { useAddDiscount } from 'apis/settings/Discount/discount';
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
+import moment from 'moment';
 import { discountSchema } from 'schemas';
 
 import {
@@ -20,7 +20,43 @@ import StyledDatePicker from '@flyksoft/modules/Components/StyledDatePicker/Styl
 import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
 import { ROUTES } from '@flyksoft/routes/router';
 
-export const discountAtom = atom({});
+export const discountAtom = atom({
+  name: '',
+  description: '',
+  startDate: '',
+  startTime: '',
+  expires: {
+    isActive: false,
+    date: '',
+    time: '',
+  },
+  promotionalCode: {
+    isActive: false,
+    code: '',
+  },
+  totalNumberOfUse: {
+    isActive: false,
+    count: 0,
+  },
+  minimumPurchaseAmount: {
+    isActive: false,
+    amount: 0,
+  },
+  services: [
+    {
+      discount: 0,
+      visit: 0,
+      services: [],
+    },
+  ],
+  products: [
+    {
+      discount: 0,
+      visit: 0,
+      products: [],
+    },
+  ],
+});
 
 export const AddDiscount = () => {
   const theme = useTheme();
@@ -29,21 +65,36 @@ export const AddDiscount = () => {
   const [startDateHour, setStartDateHour] = useState('');
   const [startDateMinute, setStartDateMinute] = useState('');
   const [startDateSesh, setStartDateSesh] = useState('AM');
+  const [expDateHour, setExpDateHour] = useState('');
+  const [expDateMinute, setExpDateMinute] = useState('');
+  const [expDateSesh, setExpDateSesh] = useState('AM');
 
   useEffect(() => {
     if (startDateHour && startDateMinute && startDateSesh) {
-      setFieldValue(
-        'startTime',
-        startDateHour + ':' + startDateMinute + startDateSesh
-      );
+      const time =
+        String(parseInt(startDateHour, 10)).padStart(2, '0') +
+        ':' +
+        String(parseInt(startDateMinute, 10)).padStart(2, '0') +
+        ' ' +
+        startDateSesh;
+      setFieldValue('startTime', moment(time, 'hh:mm A').format('HH:mm:ss'));
     }
   }, [startDateHour, startDateMinute, startDateSesh]);
-
-  const {
-    addDiscount,
-    isLoading: addDiscountLoading,
-    isSuccess: addDiscountSuccess,
-  } = useAddDiscount();
+  useEffect(() => {
+    if (expDateHour && startDateMinute && expDateSesh) {
+      const time =
+        String(parseInt(expDateHour, 10)).padStart(2, '0') +
+        ':' +
+        String(parseInt(expDateMinute, 10)).padStart(2, '0') +
+        ' ' +
+        expDateSesh;
+      setFieldValue('expires', {
+        isActive: values.expires.isActive,
+        date: dayjs(date).format('YYYY-MM-DD'),
+        time: moment(time, 'hh:mm A').format('HH:mm:ss'),
+      });
+    }
+  }, [expDateHour, expDateMinute, expDateSesh]);
 
   const onSubmit = (values, actions) => {
     setDiscountInfo(values);
@@ -84,25 +135,14 @@ export const AddDiscount = () => {
         isActive: false,
         amount: 0,
       },
-      items: [
-        {
-          discount: 0,
-          visit: 0,
-          services: [],
-          products: [],
-        },
-      ],
+      services: [],
+      products: [],
     },
     validationSchema: discountSchema,
     onSubmit,
   });
   console.log('errors: ', errors);
   console.log('values: ', values);
-  useEffect(() => {
-    if (addDiscountSuccess) {
-      resetForm();
-    }
-  }, [addDiscountSuccess]);
 
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
@@ -284,38 +324,22 @@ export const AddDiscount = () => {
             onChange={() =>
               setFieldValue('expires', {
                 isActive: !values.expires.isActive,
-                date: '',
-                time: '',
+                date: values.expires.date,
+                time: values.expires.time,
               })
             }
             label='Discount has an expiry date'
             subtitle='Give this discount an end date and time'
           />
           {values.expires.isActive && (
-            <Grid mt={2} container justifyContent={'end'} direction={'row'}>
-              <Grid mr={0.5} item lg={4.5}>
-                <Body2
-                  sx={{
-                    color: (theme: any) => theme.palette.text.primary,
-                    fontWeight: 600,
-                  }}
-                  mb={1}
-                >
-                  Start Date
-                </Body2>
-                <InputText
-                  onChange={(e) =>
-                    setFieldValue('expires', {
-                      isActive: values.expires.isActive,
-                      date: e.target.value,
-                      time: '',
-                    })
-                  }
-                  size='small'
-                  placeholder='2/13/2024'
-                />
-              </Grid>
-              <Grid item mr={0.5} lg={3}>
+            <Grid
+              mt={2}
+              container
+              justifyContent={'flex-start'}
+              direction={'row'}
+              ml={8}
+            >
+              <Grid ml={1} item lg={3.5}>
                 <Body2
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
@@ -324,15 +348,73 @@ export const AddDiscount = () => {
                   }}
                   mb={1}
                 >
-                  StartTime
+                  End Date
                 </Body2>
-                <InputText
-                  onChange={(e) => console.log(e.target.value)}
-                  size='small'
-                  placeholder='08:00'
+                <StyledDatePicker
+                  value={dayjs(values.expires.time)}
+                  id='endExptDate'
+                  onChange={(date) => {
+                    if (date && dayjs(date).isValid()) {
+                      setFieldValue('expires', {
+                        isActive: values.expires.isActive,
+                        date: dayjs(date).format('YYYY-MM-DD'),
+                        time: values.expires.time,
+                      });
+                    }
+                  }}
+                  onBlur={handleBlur}
                 />
+                {errors.startDate && touched.startDate && (
+                  <ErrorTitle>{errors.startDate}</ErrorTitle>
+                )}
               </Grid>
-              <Grid item lg={3}>
+              <Grid ml={1} item lg={3}>
+                <Body2
+                  sx={{
+                    color: (theme: any) => theme.palette.text.primary,
+                    fontWeight: 500,
+                  }}
+                  mb={1}
+                >
+                  End Time
+                </Body2>
+                <Box
+                  sx={{
+                    display: 'flex',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                  }}
+                >
+                  <InputText
+                    sx={{ width: '4rem' }}
+                    onChange={(e) => setExpDateHour(e.target.value)}
+                    size='small'
+                    placeholder='08'
+                    value={expDateHour}
+                    type='number'
+                  />
+                  <Body2
+                    fontSize={24}
+                    fontWeight={600}
+                    sx={{ padding: '0rem .5rem', margin: '0rem .5erm' }}
+                  >
+                    {' '}
+                    :{' '}
+                  </Body2>
+                  <InputText
+                    sx={{ width: '4rem' }}
+                    onChange={(e) => setExpDateMinute(e.target.value)}
+                    size='small'
+                    placeholder='00'
+                    value={expDateMinute}
+                    type='number'
+                  />
+                </Box>
+                {errors.startTime && touched.startTime && (
+                  <ErrorTitle>{errors.startTime}</ErrorTitle>
+                )}
+              </Grid>
+              <Grid item ml={1} lg={3}>
                 <Body2
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
@@ -344,7 +426,7 @@ export const AddDiscount = () => {
                 </Body2>
                 <Select
                   onChange={(value) => {
-                    console.log(value);
+                    setExpDateSesh(value);
                   }}
                   defaultValue='AM'
                   fullWidth
@@ -366,7 +448,7 @@ export const AddDiscount = () => {
             onChange={() =>
               setFieldValue('promotionalCode', {
                 isActive: !values.promotionalCode.isActive,
-                date: '',
+                date: values.promotionalCode.code,
               })
             }
             label='Create Promotional Code for Online Shopping Cart'
@@ -386,12 +468,11 @@ export const AddDiscount = () => {
               <InputText
                 onChange={(e) =>
                   setFieldValue('promotionalCode', {
-                    isActive: !values.promotionalCode.isActive,
+                    isActive: values.promotionalCode.isActive,
                     date: e.target.value,
                   })
                 }
                 size='small'
-                placeholder=''
               />
             </Grid>
           )}
@@ -402,7 +483,7 @@ export const AddDiscount = () => {
             onChange={(e) =>
               setFieldValue('totalNumberOfUse', {
                 isActive: !values.totalNumberOfUse.isActive,
-                date: e.target.value,
+                date: values.totalNumberOfUse.count,
               })
             }
             label='Limit Total No. of Uses'
@@ -422,12 +503,12 @@ export const AddDiscount = () => {
               <InputText
                 onChange={(e) =>
                   setFieldValue('totalNumberOfUse', {
-                    isActive: !values.totalNumberOfUse.isActive,
+                    isActive: values.totalNumberOfUse.isActive,
                     date: e.target.value,
                   })
                 }
+                type='number'
                 size='small'
-                placeholder=''
               />
             </Grid>
           )}
@@ -438,7 +519,7 @@ export const AddDiscount = () => {
             onChange={() =>
               setFieldValue('minimumPurchaseAmount', {
                 isActive: !values.minimumPurchaseAmount.isActive,
-                date: '',
+                date: values.minimumPurchaseAmount.amount,
               })
             }
             label='Minimum Purchase Amount'
@@ -456,9 +537,14 @@ export const AddDiscount = () => {
                 Total no. of Uses
               </Body2>
               <InputText
-                onChange={(e) => console.log(e.target.value)}
+                onChange={(e) =>
+                  setFieldValue('minimumPurchaseAmount', {
+                    isActive: values.minimumPurchaseAmount.isActive,
+                    date: e.target.value,
+                  })
+                }
+                type='number'
                 size='small'
-                placeholder=''
               />
             </Grid>
           )}

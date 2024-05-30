@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTheme } from '@mui/system';
 import { useGetServicesQuery } from 'apis';
 import { useGetProducts } from 'apis/Product/ProductApi';
+import { useAddDiscount } from 'apis/settings/Discount/discount';
 import { atom, useAtom } from 'jotai';
 
 import { Body2, Button, Modal, Tab, Tabs } from '@flyksoft/design/components';
@@ -14,6 +15,7 @@ import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
 
 import { ProductsTable } from './partials/ProductsTable/ProductsTable';
 import { ServiceTable } from './partials/ServicesTable/ServicesTable';
+
 interface TabPanelProps {
   children?: React.ReactNode;
   index: number;
@@ -46,6 +48,13 @@ export const DiscountTablePage = () => {
   const [openModal, setOpenModal] = useState(false);
   const { data: Services, isLoading: getServicesLoading } =
     useGetServicesQuery();
+
+  const {
+    addDiscount,
+    isLoading: addIsLoading,
+    isSuccess: addIsSuccess,
+  } = useAddDiscount();
+
   const { data: Products, isLoading: loadingProduct } = useGetProducts(
     '',
     '',
@@ -57,6 +66,7 @@ export const DiscountTablePage = () => {
 
   console.log('serviceItems:  ', serviceItems);
   console.log('productItems:  ', productItems);
+  console.log('discountInfo:  ', discountInfo);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -71,6 +81,33 @@ export const DiscountTablePage = () => {
   const handleClose = () => {
     setOpenModal(false);
   };
+
+  const saveDiscount = () => {
+    discountInfo.services = serviceItems.map((srvItm) => {
+      delete srvItm.id;
+      return {
+        ...srvItm,
+        services: srvItm.services.map((srvs) => srvs.id),
+      };
+    });
+    discountInfo.products = productItems.map((prdItm) => {
+      delete prdItm.id;
+      return {
+        ...prdItm,
+        products: prdItm.products.map((prds) => prds.id),
+      };
+    });
+
+    addDiscount({
+      ...discountInfo,
+    });
+  };
+
+  useEffect(() => {
+    if (addIsSuccess) {
+      navigate(ROUTES.SETTING_DISCOUNT_TABLE.main.href);
+    }
+  }, [addIsSuccess]);
 
   return (
     <Grid
@@ -151,7 +188,7 @@ export const DiscountTablePage = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
-          onClick={() => navigate(ROUTES.SETTING_DISCOUNT_TABLE.main.href)}
+          onClick={() => saveDiscount()}
         >
           Save
         </Button>

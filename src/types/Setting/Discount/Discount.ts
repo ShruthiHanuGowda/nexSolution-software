@@ -1,3 +1,5 @@
+import { IProduct, IService } from 'types/menuGroupTypes';
+
 export interface IItemDiscount {
   discount: number;
   visit: number;
@@ -28,4 +30,18 @@ export interface IDiscount {
     amount: number;
   };
   items: IItemDiscount[];
+}
+
+export interface IDiscountItemBase {
+  id: number;
+  visits: number;
+  discounts: number;
+}
+
+export interface IDiscountItemService extends IDiscountItemBase {
+  items: IService[];
+}
+
+export interface IDiscountItemProduct extends IDiscountItemBase {
+  items: IProduct[];
 }

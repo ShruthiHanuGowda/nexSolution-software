@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { TextField } from '@mui/material';
 import { useAtom } from 'jotai';
 import { IOption } from 'types/menuGroupTypes';
+import { IDiscountItemService } from 'types/Setting/Discount/Discount';
 
 import {
   Body2,
@@ -30,15 +31,44 @@ interface IServiceTableProps {
 
 export const ServiceTable: React.FC<IServiceTableProps> = (props) => {
   const navigate = useNavigate();
-  const [serviceItems, setServiceItems] = useAtom(serviceItemOptionSelected);
+  const [serviceItems, setServiceItems] = useAtom<IDiscountItemService[]>(
+    serviceItemOptionSelected
+  );
 
-  const handleDiscountChange = (id: string | number) => {
-    // setServiceItems((prevState) => {
-    //  return prevState.map(())
-    // })
+  const handleDiscountChange = (id: string | number, discount: number) => {
+    setServiceItems((prevState) => {
+      return prevState.map((service) => {
+        if (service.id === id) {
+          return {
+            ...service,
+            discounts: discount,
+          };
+        } else return service;
+      });
+    });
   };
 
-  const handleVisitChange = (id: string | number) => {};
+  const handleVisitChange = (id: string | number, visits: number) => {
+    setServiceItems((prevState) => {
+      return prevState.map((service) => {
+        if (service.id === id) {
+          return {
+            ...service,
+            visits: visits,
+          };
+        } else return service;
+      });
+    });
+  };
+
+  const handleDeleteService = (id: string | number) => {
+    setServiceItems((prevState) => {
+      return prevState.filter((service) => {
+        return service.id !== id;
+      });
+    });
+  };
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -88,7 +118,7 @@ export const ServiceTable: React.FC<IServiceTableProps> = (props) => {
               key={service?.id || index}
             >
               <TableCell scope='row'>
-                {service?.items?.map((srv) => {
+                {service?.services?.map((srv) => {
                   return <Body2>{srv?.name}</Body2>;
                 })}
               </TableCell>
@@ -103,6 +133,10 @@ export const ServiceTable: React.FC<IServiceTableProps> = (props) => {
                       paddingTop: '.5rem !important',
                     },
                   }}
+                  onChange={(e) =>
+                    handleDiscountChange(service.id, parseInt(e.target.value))
+                  }
+                  value={service.discounts}
                 />{' '}
               </TableCell>
               <TableCell>
@@ -116,10 +150,19 @@ export const ServiceTable: React.FC<IServiceTableProps> = (props) => {
                       paddingTop: '.5rem !important',
                     },
                   }}
+                  onChange={(e) =>
+                    handleVisitChange(service.id, parseInt(e.target.value))
+                  }
+                  value={service.visits}
                 />{' '}
               </TableCell>
-              <TableCell onClick={(event) => event.stopPropagation()}>
-                <ButtonBase>
+              <TableCell>
+                <ButtonBase
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    handleDeleteService(service.id);
+                  }}
+                >
                   <DeleteSvg />
                 </ButtonBase>
               </TableCell>

@@ -106,6 +106,7 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
       });
     });
   };
+  
   const handleStartAtChange = (value: string, weekDay: number) => {
     setVisibleHoursList((prevState) => {
       return prevState.map((hour) => {

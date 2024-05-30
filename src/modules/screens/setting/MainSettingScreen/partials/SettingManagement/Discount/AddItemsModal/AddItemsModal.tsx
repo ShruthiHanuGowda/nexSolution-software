@@ -101,7 +101,7 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
           ...prevState,
           {
             id: prevState.length + 1,
-            items: optionsSelected,
+            services: optionsSelected,
             visits: 1,
             discounts: 1,
           },
@@ -113,7 +113,7 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
           ...prevState,
           {
             id: prevState.length + 1,
-            items: optionsSelected,
+            products: optionsSelected,
             visits: 1,
             discounts: 1,
           },
