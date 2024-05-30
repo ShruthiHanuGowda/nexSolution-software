@@ -89,12 +89,12 @@ const deleteTimeblock = async (
   return response.json();
 };
 
-export const useDeleteTimeblock = (id: string, cancelRepeatingType: string) => {
+export const useDeleteTimeblock = (id: string, isRepeating: boolean) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
 
   return useMutation(
-    (isRepeating: boolean) => {
+    (cancelRepeatingType: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }

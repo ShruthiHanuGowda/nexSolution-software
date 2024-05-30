@@ -137,9 +137,15 @@ export const useGetAppointmentDetails = (appointmentId: string) => {
   );
 };
 
-const deleteAppointment = async (id: string, token: string) => {
+const deleteAppointment = async (
+  id: string,
+  cancelType: string,
+  isRepeating: string,
+  cancelRepeatingType: string,
+  token: string
+) => {
   const response = await fetch(
-    `${BASE_URL}/appointment/${id}?cancelType=delete&isRepeating=false`,
+    `${BASE_URL}/appointment/${id}?cancelType=${cancelType}&isRepeating=${isRepeating}&cancelRepeatingType=${cancelRepeatingType}`,
     {
       method: 'DELETE',
       headers: {
@@ -153,7 +159,11 @@ const deleteAppointment = async (id: string, token: string) => {
   return response.json();
 };
 
-export const useDeleteAppointment = () => {
+export const useDeleteAppointment = (
+  cancelType: string,
+  isRepeating: string,
+  cancelRepeatingType: string
+) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
 
@@ -162,7 +172,13 @@ export const useDeleteAppointment = () => {
       if (!loginResponse?.accessToken || !id) {
         throw new Error('Access token is not available');
       }
-      return deleteAppointment(id, loginResponse?.accessToken);
+      return deleteAppointment(
+        id,
+        cancelType,
+        isRepeating,
+        cancelRepeatingType,
+        loginResponse?.accessToken
+      );
     },
     {
       onSuccess: () => {
@@ -293,6 +309,52 @@ export const useUpdateAppointmentPosition = () => {
       return updateAppointmentPosition(
         appointmentId,
         newPositionInfo,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('appointments');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+      },
+    }
+  );
+};
+
+const addRepeatingAppointment = async (
+  appointmentId: string,
+  repeatAppointment: any,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/appointment/${appointmentId}/repeating`,
+    {
+      method: 'POST',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(repeatAppointment),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useAddRepeatingAppointment = (appointmentId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  return useMutation(
+    (repeatAppointment: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return addRepeatingAppointment(
+        appointmentId,
+        repeatAppointment,
         loginResponse?.accessToken
       );
     },
