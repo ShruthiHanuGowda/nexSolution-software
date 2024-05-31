@@ -1,15 +1,13 @@
-import { useNavigate } from 'react-router';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useGetDiscounts } from 'apis/settings/Discount/discount';
+import {
+  useDeleteDiscount,
+  useGetDiscounts,
+} from 'apis/settings/Discount/discount';
+import { useNavigate } from 'react-router';
 
 import { Body2, Box, Grid } from '@flyksoft/design/components';
-import {
-  DeleteSvg,
-  EditSvg,
-  FlashDiskSvg,
-  UploadSvg,
-} from '@flyksoft/icons/svg';
+import { FlashDiskSvg, UploadSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import { DiscountSidebar } from '../DiscountSidebar';
@@ -17,22 +15,30 @@ import { SharedTable } from '../SharedTable/SharedTable';
 
 export const DiscountTablePage = () => {
   const navigate = useNavigate();
+  const matches = useMediaQuery('(min-width:900px)');
+  const { data: discountList, isLoading } = useGetDiscounts();
+  const {
+    deleteDiscountHandler,
+    isLoading: deleteLoading,
+    isSuccess: deleteSuccess,
+  } = useDeleteDiscount();
   const DropMenueItems = [
     {
       lable: 'Edit',
-      icon: <EditSvg />,
       onClick: (id: string) => {
         navigate(ROUTES.SETTING_DISCOUNT_EDIT_BASE.main.href + id);
       },
     },
     {
-      lable: 'Delete',
-      icon: <DeleteSvg />,
+      lable: 'Duplicate',
       onClick: () => console.log('deletion'),
     },
+    {
+      lable: 'Delete',
+      onClick: (id: string) => deleteDiscountHandler(id),
+    },
   ];
-  const matches = useMediaQuery('(min-width:900px)');
-  const { data: discountList, isLoading } = useGetDiscounts();
+
   console.log('discountList: ', discountList);
   return (
     <>
@@ -101,7 +107,7 @@ export const DiscountTablePage = () => {
               </Box>
             </Grid>
           </Grid>
-          {isLoading ? (
+          {(isLoading || deleteLoading) ? (
             <Skeleton />
           ) : (
             <SharedTable

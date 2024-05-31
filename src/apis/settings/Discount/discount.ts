@@ -129,3 +129,36 @@ export const useEditDiscount = () => {
   });
   return { editDiscountHandler, isLoading, isSuccess };
 };
+
+export const useDeleteDiscount = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: deleteDiscountHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['delete-discount'],
+    mutationFn: (discountId: string) =>
+      axios.delete(`${BASE_URL}/discount/${discountId}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['discounts']);
+      queryClient.invalidateQueries(['discount-details']);
+      setAlert({
+        open: true,
+        message: 'discount deleted successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { deleteDiscountHandler, isLoading, isSuccess };
+};

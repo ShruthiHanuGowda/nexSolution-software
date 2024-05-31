@@ -5,7 +5,7 @@ import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import { Subtitle3 } from '@flyksoft/design';
-import { MoreDotsSvg } from '@flyksoft/icons/svg';
+import { MenuKebabIcon } from '@flyksoft/icons/svg';
 
 interface ItemOptionType {
   lable: string;
@@ -32,7 +32,7 @@ export const DropMenue: React.FC<DropMenueType> = (props) => {
                 gap: 0.5,
               }}
             >
-              <MoreDotsSvg color='primary' />
+              <MenuKebabIcon color='primary' />
             </ButtonBase>
             <Menu
               slotProps={{
@@ -48,11 +48,13 @@ export const DropMenue: React.FC<DropMenueType> = (props) => {
             >
               {props.items?.map((item) => (
                 <MenuItem
-                  sx={{ gap: 1, py: 0 }}
+                  sx={{ gap: 1, py: 0.5 }}
                   onClick={() => item.onClick(props.info)}
                 >
                   {item.icon}
-                  <Subtitle3>{item.lable}</Subtitle3>
+                  <Subtitle3 fontSize={14} fontWeight={500}>
+                    {item.lable}
+                  </Subtitle3>
                 </MenuItem>
               ))}
             </Menu>
