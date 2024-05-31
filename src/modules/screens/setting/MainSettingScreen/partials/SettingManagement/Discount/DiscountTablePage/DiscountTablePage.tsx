@@ -1,10 +1,10 @@
+import { useNavigate } from 'react-router';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
   useDeleteDiscount,
   useGetDiscounts,
 } from 'apis/settings/Discount/discount';
-import { useNavigate } from 'react-router';
 
 import { Body2, Box, Grid } from '@flyksoft/design/components';
 import { FlashDiskSvg, UploadSvg } from '@flyksoft/icons/svg';
@@ -107,7 +107,7 @@ export const DiscountTablePage = () => {
               </Box>
             </Grid>
           </Grid>
-          {(isLoading || deleteLoading) ? (
+          {isLoading || deleteLoading ? (
             <Skeleton />
           ) : (
             <SharedTable

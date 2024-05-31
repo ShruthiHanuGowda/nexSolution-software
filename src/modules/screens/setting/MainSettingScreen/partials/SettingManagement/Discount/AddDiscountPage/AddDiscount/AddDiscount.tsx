@@ -75,6 +75,7 @@ export const AddDiscount = ({ edit }) => {
   console.log('id: ', id);
   const { data: discountDetail, isLoading: getDetailIsLoading } =
     useGetDiscountDetails(id);
+
   console.log('discountDetail: ', discountDetail);
 
   useEffect(() => {
@@ -114,10 +115,10 @@ export const AddDiscount = ({ edit }) => {
     if (!edit) {
       resetForm();
     }
-  });
+  }, [edit]);
 
   useEffect(() => {
-    if (discountDetail) {
+    if (discountDetail && edit) {
       const startTime = moment(discountDetail?.startTime, 'HH:mm:ss').format(
         'hh:mm A'
       );
@@ -512,7 +513,7 @@ export const AddDiscount = ({ edit }) => {
                 onChange={() =>
                   setFieldValue('promotionalCode', {
                     isActive: !values.promotionalCode.isActive,
-                    date: values.promotionalCode.code,
+                    code: values.promotionalCode.code,
                   })
                 }
                 label='Create Promotional Code for Online Shopping Cart'
@@ -533,10 +534,11 @@ export const AddDiscount = ({ edit }) => {
                     onChange={(e) =>
                       setFieldValue('promotionalCode', {
                         isActive: values.promotionalCode.isActive,
-                        date: e.target.value,
+                        code: e.target.value,
                       })
                     }
                     size='small'
+                    value={values.promotionalCode.code}
                   />
                 </Grid>
               )}
@@ -547,7 +549,7 @@ export const AddDiscount = ({ edit }) => {
                 onChange={(e) =>
                   setFieldValue('totalNumberOfUse', {
                     isActive: !values.totalNumberOfUse.isActive,
-                    date: values.totalNumberOfUse.count,
+                    count: values.totalNumberOfUse.count,
                   })
                 }
                 label='Limit Total No. of Uses'
@@ -568,11 +570,12 @@ export const AddDiscount = ({ edit }) => {
                     onChange={(e) =>
                       setFieldValue('totalNumberOfUse', {
                         isActive: values.totalNumberOfUse.isActive,
-                        date: parseInt(e.target.value),
+                        count: parseInt(e.target.value),
                       })
                     }
                     type='number'
                     size='small'
+                    value={values.totalNumberOfUse.count}
                   />
                 </Grid>
               )}
@@ -583,7 +586,7 @@ export const AddDiscount = ({ edit }) => {
                 onChange={() =>
                   setFieldValue('minimumPurchaseAmount', {
                     isActive: !values.minimumPurchaseAmount.isActive,
-                    date: values.minimumPurchaseAmount.amount,
+                    amount: values.minimumPurchaseAmount.amount,
                   })
                 }
                 label='Minimum Purchase Amount'
@@ -604,9 +607,10 @@ export const AddDiscount = ({ edit }) => {
                     onChange={(e) =>
                       setFieldValue('minimumPurchaseAmount', {
                         isActive: values.minimumPurchaseAmount.isActive,
-                        date: parseInt(e.target.value),
+                        amount: parseInt(e.target.value),
                       })
                     }
+                    value={values.minimumPurchaseAmount.amount}
                     type='number'
                     size='small'
                   />
