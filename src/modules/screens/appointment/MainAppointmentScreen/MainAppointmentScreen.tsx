@@ -279,15 +279,13 @@ const MainAppointmentScreen = () => {
       : new Date();
     // Calculate the duration in minutes
     const duration = (endTime.getTime() - startTime.getTime()) / (1000 * 60);
+    const isWorkingHour = eventInfo.event.display === 'background';
 
+    // Skip rendering content for working hour events
+    if (isWorkingHour) {
+      return null;
+    }
     const view = eventInfo.view.type;
-    console.log(
-      'event',
-      eventInfo?.event?.end,
-      eventInfo?.event,
-      (endTime.getTime() - startTime.getTime()) / (1000 * 60),
-      endTime.getTime()
-    );
     if (agenda) {
       return (
         <Box
@@ -530,18 +528,40 @@ const MainAppointmentScreen = () => {
     event.preventDefault();
     const employeeId = event.currentTarget.getAttribute('data-employee-id');
     setDroppedEmployeeId(employeeId);
-    console.log('aaaaaaaaaaddddddddddd', employeeId);
   };
-  // Convert businessWorkingHours to FullCalendar businessHours format
-  const businessHours = appointments?.businessWorkingHours?.workingHours
-    .filter((wh) => wh.isOpen)
-    .map((wh) => ({
-      // Adjust weekDay values to start from Monday
-      daysOfWeek: [(wh.weekDay + 1) % 7],
-      startTime: wh.startAt,
-      endTime: wh.endAt,
-    }));
-  console.log('businessHours', businessHours);
+
+  const getWorkingHoursForDay = (dayOfWeek, workingHours) => {
+    const adjustedDayOfWeek = (dayOfWeek + 6) % 7;
+    const dayHours = workingHours.find(
+      (hours) => hours.weekDay === adjustedDayOfWeek
+    );
+    if (dayHours && dayHours.isOpen) {
+      return {
+        slotMinTime: dayHours.startAt,
+        slotMaxTime: dayHours.endAt,
+      };
+    }
+    return {
+      slotMinTime: '08:00:00',
+      slotMaxTime: '23:00:00',
+    };
+  };
+
+  const createBusinessHoursEvents = (employee) => {
+    return (employee?.workingHours || []).flatMap((wh) => {
+      const workingDate = new Date(wh.date).toISOString().split('T')[0]; // YYYY-MM-DD
+
+      return (wh.times || []).map((time) => {
+        return {
+          start: `${workingDate}T${time.startAt}`,
+          end: `${workingDate}T${time.endAt}`,
+          display: 'background',
+          color: '#C3E6C3', // Very light green background color
+        };
+      });
+    });
+  };
+
   return (
     <>
       <Box
@@ -646,6 +666,9 @@ const MainAppointmentScreen = () => {
                 })),
               ];
 
+              const businessHoursEvents = createBusinessHoursEvents(
+                item.employee
+              );
               return (
                 <div
                   style={{ width: '100vw' }}
@@ -689,7 +712,6 @@ const MainAppointmentScreen = () => {
                         interactionPlugin,
                         listPlugin,
                       ]}
-                      businessHours={businessHours}
                       editable={true}
                       droppable={true}
                       selectable={true}
@@ -707,10 +729,26 @@ const MainAppointmentScreen = () => {
                       slotDuration='00:15:00'
                       slotLabelInterval='01:00:00'
                       allDaySlot={false}
-                      events={events}
+                      events={[...events, ...businessHoursEvents]}
                       initialView={'timeGridDay'}
-                      slotMinTime='08:00:00' // Calendar starts at 8 AM
-                      slotMaxTime='23:00:00' // Calendar ends at 11 PM
+                      datesSet={(dateInfo) => {
+                        const viewDate = new Date(dateInfo.start);
+                        const viewDayOfWeek = viewDate.getDay();
+
+                        const { slotMinTime, slotMaxTime } =
+                          getWorkingHoursForDay(
+                            viewDayOfWeek,
+                            appointments.businessWorkingHours.workingHours
+                          );
+                        dateInfo.view.calendar.setOption(
+                          'slotMinTime',
+                          slotMinTime
+                        );
+                        dateInfo.view.calendar.setOption(
+                          'slotMaxTime',
+                          slotMaxTime
+                        );
+                      }}
                       nowIndicator={true}
                       dayHeaderContent={(args) => {
                         const view = args.view.type;
