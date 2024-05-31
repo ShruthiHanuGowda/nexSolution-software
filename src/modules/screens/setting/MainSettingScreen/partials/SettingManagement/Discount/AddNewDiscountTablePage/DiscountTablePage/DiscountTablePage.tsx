@@ -79,9 +79,6 @@ export const DiscountTablePage = () => {
     }
   }, [discountInfo]);
 
-  console.log('serviceItems:  ', serviceItems);
-  console.log('productItems:  ', productItems);
-  console.log('discountInfo:  ', discountInfo);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };

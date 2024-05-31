@@ -10,6 +10,9 @@ import { TableOverview } from './TableOverview';
 
 interface ISharedTableProps extends ITableOverviewProps {
   addRoute: string;
+  lastPage: number;
+  handlePageChange: (page: number) => void;
+  page: number;
 }
 
 export const SharedTable: React.FC<ISharedTableProps> = (props) => {
@@ -45,8 +48,10 @@ export const SharedTable: React.FC<ISharedTableProps> = (props) => {
               },
             }}
             size={!isMatch ? 'large' : 'medium'}
-            count={4}
-            defaultPage={0}
+            count={props.lastPage}
+            page={props.page}
+            defaultPage={1}
+            onChange={(_, value) => props.handlePageChange(value)}
             shape='rounded'
           />
           <Box></Box>

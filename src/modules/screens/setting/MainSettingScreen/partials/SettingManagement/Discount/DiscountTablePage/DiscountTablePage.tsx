@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
   useDeleteDiscount,
+  useDuplicateDiscount,
   useGetDiscounts,
 } from 'apis/settings/Discount/discount';
 
@@ -16,12 +18,23 @@ import { SharedTable } from '../SharedTable/SharedTable';
 export const DiscountTablePage = () => {
   const navigate = useNavigate();
   const matches = useMediaQuery('(min-width:900px)');
-  const { data: discountList, isLoading } = useGetDiscounts();
+  const [page, setPage] = useState<number>(1);
+  const { data: discountList, isLoading } = useGetDiscounts(page);
+  console.log('page: ', page);
   const {
     deleteDiscountHandler,
     isLoading: deleteLoading,
     isSuccess: deleteSuccess,
   } = useDeleteDiscount();
+
+  const {
+    duplicateDiscountHandler,
+    isLoading: duplicateLoading,
+    isSuccess: duplicateSuccess,
+  } = useDuplicateDiscount();
+  const handlePageChange = (page: number) => {
+    setPage(page);
+  };
   const DropMenueItems = [
     {
       lable: 'Edit',
@@ -31,7 +44,7 @@ export const DiscountTablePage = () => {
     },
     {
       lable: 'Duplicate',
-      onClick: () => console.log('deletion'),
+      onClick: (id: string) => duplicateDiscountHandler(id),
     },
     {
       lable: 'Delete',
@@ -39,7 +52,6 @@ export const DiscountTablePage = () => {
     },
   ];
 
-  console.log('discountList: ', discountList);
   return (
     <>
       <Grid
@@ -107,13 +119,16 @@ export const DiscountTablePage = () => {
               </Box>
             </Grid>
           </Grid>
-          {isLoading || deleteLoading ? (
+          {isLoading || deleteLoading || duplicateLoading ? (
             <Skeleton />
           ) : (
             <SharedTable
               rows={discountList?.results}
               DropMenueItems={DropMenueItems}
               addRoute={ROUTES.SETTING_DISCOUNT_ADD.main.href}
+              lastPage={discountList?.lastPage}
+              page={page}
+              handlePageChange={handlePageChange}
             />
           )}
         </Grid>

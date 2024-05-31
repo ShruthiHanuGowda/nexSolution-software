@@ -72,11 +72,8 @@ export const AddDiscount = ({ edit }) => {
   const [expDateMinute, setExpDateMinute] = useState(0);
   const [expDateSesh, setExpDateSesh] = useState('AM');
   const { id } = useParams();
-  console.log('id: ', id);
   const { data: discountDetail, isLoading: getDetailIsLoading } =
     useGetDiscountDetails(id);
-
-  console.log('discountDetail: ', discountDetail);
 
   useEffect(() => {
     if (startDateHour && startDateMinute && startDateSesh) {
@@ -183,9 +180,6 @@ export const AddDiscount = ({ edit }) => {
     validationSchema: discountSchema,
     onSubmit,
   });
-
-  console.log('errors: ', errors);
-  console.log('values: ', values);
 
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>

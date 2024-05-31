@@ -43,27 +43,31 @@ export const useAddDiscount = () => {
   };
 };
 
-const fetchDiscounts = async (token: string) => {
-  const response = await fetch(`${BASE_URL}/discounts?page=1&itemCount=100`, {
-    headers: {
-      token: token,
-    },
-  });
+const fetchDiscounts = async (page: number, token: string) => {
+  console.log('egtPggee: ', page);
+  const response = await fetch(
+    `${BASE_URL}/discounts?page=${page}&itemCount=10`,
+    {
+      headers: {
+        token: token,
+      },
+    }
+  );
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
   return response.json();
 };
 
-export const useGetDiscounts = () => {
+export const useGetDiscounts = (page: number) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['discounts'],
+    ['discounts', page],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchDiscounts(loginResponse?.accessToken);
+      return fetchDiscounts(page, loginResponse?.accessToken);
     },
     {
       enabled: !!loginResponse?.accessToken,
@@ -163,4 +167,37 @@ export const useDeleteDiscount = () => {
     },
   });
   return { deleteDiscountHandler, isLoading, isSuccess };
+};
+
+export const useDuplicateDiscount = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: duplicateDiscountHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['duplicate-discount'],
+    mutationFn: (discountID: string) =>
+      axios.post(`${BASE_URL}/duplicateDiscount`, { id: discountID }),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['discounts']);
+      queryClient.invalidateQueries(['discount-details']);
+      setAlert({
+        open: true,
+        message: 'discount duplicated successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { duplicateDiscountHandler, isLoading, isSuccess };
 };
