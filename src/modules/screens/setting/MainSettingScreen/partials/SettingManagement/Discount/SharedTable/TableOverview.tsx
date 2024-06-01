@@ -55,15 +55,15 @@ export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
             },
           }}
         >
-          {props.rows.map((row) => (
-            <TableRow sx={{ cursor: 'pointer' }} key={row.id}>
+          {props?.rows?.map((row) => (
+            <TableRow sx={{ cursor: 'pointer' }} key={row?.id}>
               <TableCell scope='row'>{row?.date}</TableCell>
-              <TableCell>{row.name}</TableCell>
-              <TableCell>{row.createdBy}</TableCell>
-              <TableCell>{row.dateRange.startDate}</TableCell>
-              <TableCell>{row.visits}</TableCell>
+              <TableCell>{row?.name}</TableCell>
+              <TableCell>{row?.createdBy}</TableCell>
+              <TableCell>{row?.dateRange?.startDate}</TableCell>
+              <TableCell>{row?.visits}</TableCell>
               <TableCell>
-                <DropMenue items={props.DropMenueItems} info={row.id} />
+                <DropMenue items={props.DropMenueItems} info={row?.id} />
               </TableCell>
             </TableRow>
           ))}

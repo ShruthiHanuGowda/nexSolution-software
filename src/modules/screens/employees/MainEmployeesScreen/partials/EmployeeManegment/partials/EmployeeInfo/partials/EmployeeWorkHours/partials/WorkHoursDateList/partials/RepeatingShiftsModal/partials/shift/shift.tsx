@@ -79,7 +79,7 @@ export const Shift: React.FC<ShiftProps> = ({
           sx={{
             fontSize: { lg: 14, xs: 10 },
             '& .MuiBox-root': {
-              fontSize: '10px',
+              fontSize: matches ? '10px' : '14px',
             },
           }}
           value={startAt}
@@ -108,7 +108,7 @@ export const Shift: React.FC<ShiftProps> = ({
           sx={{
             fontSize: { lg: 14, xs: 10 },
             '& .MuiBox-root': {
-              fontSize: '10px',
+              fontSize: matches ? '10px' : '14px',
             },
           }}
           value={endAt}

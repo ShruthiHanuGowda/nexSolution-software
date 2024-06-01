@@ -99,7 +99,7 @@ import { QuickTools } from '@flyksoft/modules/screens/setting/MainSettingScreen/
 import { SchedulingOptions } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/SchedulingOptions/SchedulingOptions';
 import { CashDrawerHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerHome/CashDrawerHome';
 import { CashDrawerTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerTable/CashDrawerTable';
-import { AddDailyDealsPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddDailyDealsPage/AddDailyDealsPage';
+import { AddDailyDealPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddDailyDealPage/AddDailyDealPage';
 import { AddDiscountPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddDiscountPage/AddDiscountPage';
 import { AddNewDailyDealsTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddNewDailyDealsTablePage/AddNewDailyDealsTablePage';
 import { AddNewDiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddNewDiscountTablePage/AddNewDiscountTablePage';
@@ -2699,7 +2699,7 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(ROUTES.SETTING_DAILY_DEALS_ADD.main.path),
-              element: <AddDailyDealsPage />,
+              element: <AddDailyDealPage edit={false} />,
             },
             {
               path: defineRoutes(

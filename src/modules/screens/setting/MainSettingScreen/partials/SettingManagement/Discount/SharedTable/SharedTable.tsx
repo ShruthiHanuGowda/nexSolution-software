@@ -26,7 +26,7 @@ export const SharedTable: React.FC<ISharedTableProps> = (props) => {
         <Box sx={{ flex: 1 }} pb={40}>
           <TableOverview
             DropMenueItems={props.DropMenueItems}
-            rows={props.rows}
+            rows={props?.rows}
           />
         </Box>
         <Box

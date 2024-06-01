@@ -215,7 +215,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               <FormControlLabel
                 sx={{
                   '& .MuiTypography-root': {
-                    fontSize: matches ? '10px' : '12px',
+                    fontSize: matches ? '10px' : '14px',
                     fontWeight: 600,
                   },
                 }}

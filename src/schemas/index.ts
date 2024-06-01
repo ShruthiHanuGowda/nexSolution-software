@@ -309,3 +309,12 @@ export const discountSchema = yup.object().shape({
   // }),
   // items: yup.array().of(discountItemSchem).notRequired(),
 });
+
+export const dailyDealsSchema = yup.object().shape({
+  name: yup.string().required('discount is required'),
+  description: yup.string().required('description is required'),
+  startDate: yup.string().required('startDate is required'),
+  startTime: yup.string().required('startTime is required'),
+  branch: yup.string().required('branch is required'),
+  image: yup.string().required('image is required'),
+});
