@@ -26,16 +26,11 @@ interface IAddItemModalProps {
 }
 
 export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
-  console.log('props.products: ', props.products);
   const [optionsSelected, setOptionSelected] = useState([]);
   const [itemOptions, setItemOptions] = useState([]);
   const [serviceItems, setServiceItems] = useAtom(serviceItemOptionSelected);
   const [productItems, setProductItems] = useAtom(productItemOptionSelected);
 
-  console.log('itemOptions: ', itemOptions);
-  console.log('options: ', props.options);
-  console.log('optionsSelected: ', optionsSelected);
-  console.log('serviceItems&&&:  ', serviceItems);
   useEffect(() => {
     if (props.type === 'products') {
       if (props?.options?.length) {

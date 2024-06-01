@@ -1,25 +1,27 @@
-import React, { useState } from 'react'
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components';
 import { useTheme } from '@mui/system';
-import {
-  Button,
-  Tab,
-  Tabs,
-  Modal,
-} from '@flyksoft/design/components';
-import { ServiceTable } from '../../AddNewDiscountTablePage/DiscountTablePage/partials/ServicesTable/ServicesTable';
-import { ProductsTable } from '../../AddNewDiscountTablePage/DiscountTablePage/partials/ProductsTable/ProductsTable';
-import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
+import { useGetServicesQuery } from 'apis';
+import { useGetProducts } from 'apis/Product/ProductApi';
+import { useAddDailyDeals } from 'apis/settings/Discount/dailydeals';
+import { useAtom } from 'jotai';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { ROUTES } from '@flyksoft/routes/router';
 
+import { Body2, Button, Modal, Tab, Tabs } from '@flyksoft/design/components';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+
+import { dailyDealAtom } from '../../AddDailyDealPage/AddDailyDeal/AddDailyDeal';
+import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
+import {
+  productItemOptionSelected,
+  serviceItemOptionSelected,
+} from '../../AddNewDiscountTablePage/DiscountTablePage/DiscountTablePage';
+import { ProductsTable } from '../../AddNewDiscountTablePage/DiscountTablePage/partials/ProductsTable/ProductsTable';
+import { ServiceTable } from '../../AddNewDiscountTablePage/DiscountTablePage/partials/ServicesTable/ServicesTable';
 interface TabPanelProps {
   children?: React.ReactNode;
   index: number;
   value: number;
 }
-
 
 function CustomTabPanel(props: TabPanelProps) {
   const { children, value, index, ...other } = props;
@@ -38,25 +40,50 @@ function CustomTabPanel(props: TabPanelProps) {
 
 export const DailyDealsTablePage = () => {
   const theme = useTheme();
+  const navigate = useNavigate();
   const [openModal, setOpenModal] = useState(false);
   const [openModalProduct, setOpenModalProduct] = useState(false);
   const [value, setValue] = useState(0);
-  const navigate = useNavigate();
+  const [dailyDealInfo, setDailyDealInfo] = useAtom(dailyDealAtom);
+
+  const { data: Services, isLoading: getServicesLoading } =
+    useGetServicesQuery();
+
+  const {
+    addDailyDeals,
+    isLoading: addIsLoading,
+    isSuccess: addIsSuccess,
+  } = useAddDailyDeals();
+
+  const { data: Products, isLoading: loadingProduct } = useGetProducts(
+    '',
+    '',
+    'category',
+    ''
+  );
+
+  const [serviceItems, setServiceItems] = useAtom(serviceItemOptionSelected);
+  const [productItems, setProductItems] = useAtom(productItemOptionSelected);
+
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
+
   function a11yProps(index: number) {
     return {
       id: `simple-tab-${index}`,
       'aria-controls': `simple-tabpanel-${index}`,
     };
   }
+
   const handleClose = () => {
-    setOpenModal(false)
+    setOpenModal(false);
+  };
+
+  const saveDailyDeals = () => {
+    addDailyDeals(dailyDealInfo)
   }
-  const handleCloseProduct = () => {
-    setOpenModalProduct(false)
-  }
+
   return (
     <Grid
       container
@@ -79,7 +106,15 @@ export const DailyDealsTablePage = () => {
         </Body2>
       </Grid>
       <Grid item>
-        <Box sx={{ width: '100%', pb: 3, display: 'flex', justifyContent: 'space-between', alignItems: 'end' }}>
+        <Box
+          sx={{
+            width: '100%',
+            pb: 3,
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'end',
+          }}
+        >
           <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
             <Tabs
               sx={{
@@ -104,7 +139,9 @@ export const DailyDealsTablePage = () => {
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
-              onClick={() => { value === 0 ? setOpenModal(true) : setOpenModalProduct(true) }}
+              onClick={() => {
+                setOpenModal(true);
+              }}
             >
               Add
             </Button>
@@ -112,10 +149,10 @@ export const DailyDealsTablePage = () => {
         </Box>
         <Grid item>
           <CustomTabPanel value={value} index={0}>
-            <ServiceTable />
+            <ServiceTable serviceItemOptionSelected={serviceItems} />
           </CustomTabPanel>
           <CustomTabPanel value={value} index={1}>
-            <ProductsTable />
+            <ProductsTable productItemOptionSelected={productItems} />
           </CustomTabPanel>
         </Grid>
       </Grid>
@@ -126,23 +163,19 @@ export const DailyDealsTablePage = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
-          onClick={() => navigate(ROUTES.SETTING_DAILY_DEALS_TABLE.main.href)}
+          onClick={() => saveDailyDeals()}
         >
           Save
         </Button>
       </Box>
       <Modal open={openModal} onClose={handleClose}>
         <AddItemModal
+          options={value === 0 ? Services?.results : Products?.results}
           onClose={handleClose}
-          title='Add Service'
-        />
-      </Modal>
-      <Modal open={openModalProduct} onClose={handleCloseProduct}>
-        <AddItemModal
-          onClose={handleCloseProduct}
-          title='Add Product'
+          title={value === 0 ? 'Add Service' : 'Add Product'}
+          type={value === 0 ? 'service' : 'products'}
         />
       </Modal>
     </Grid>
-  )
-}
+  );
+};

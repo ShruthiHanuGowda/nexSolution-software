@@ -1,5 +1,5 @@
-import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 import { Grid } from '@flyksoft/design/components/importer';
+import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 
 export const ImageFile = ({ item, handleDelete }) => {
   return (

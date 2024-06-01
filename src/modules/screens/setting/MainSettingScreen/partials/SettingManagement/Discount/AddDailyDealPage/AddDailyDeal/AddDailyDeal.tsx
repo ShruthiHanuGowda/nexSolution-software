@@ -1,12 +1,12 @@
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { useGetDiscountDetails } from 'apis/settings/Discount/discount';
+import { useGetBranches } from 'apis/settings/Business/branch';
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
 import moment from 'moment';
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
 import { dailyDealsSchema } from 'schemas';
 
 import {
@@ -15,14 +15,17 @@ import {
   InputText,
   MenuItem,
   Select,
+  Typography,
 } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
+import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
 import StyledDatePicker from '@flyksoft/modules/Components/StyledDatePicker/StyledDatePicker';
 import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
 import { ROUTES } from '@flyksoft/routes/router';
 
-export const discountAtom = atom({
+export const dailyDealAtom = atom({
+  branch: '',
   name: '',
   description: '',
   startDate: '',
@@ -32,48 +35,40 @@ export const discountAtom = atom({
     date: '',
     time: '',
   },
-  promotionalCode: {
+  limitPerCustomer: {
     isActive: false,
-    code: '',
+    count: 0,
   },
   totalNumberOfUse: {
     isActive: false,
     count: 0,
   },
-  minimumPurchaseAmount: {
-    isActive: false,
-    amount: 0,
-  },
-  services: [
-    {
-      discount: 0,
-      visit: 0,
-      services: [],
-    },
-  ],
-  products: [
-    {
-      discount: 0,
-      visit: 0,
-      products: [],
-    },
-  ],
+  newCustomerOnly: false,
+  image: '',
+  services: [],
+  products: [],
   edit: false,
 });
 
 export const AddDailyDeal = ({ edit }) => {
   const theme = useTheme();
   const navigate = useNavigate();
-  const [discountInfo, setDiscountInfo] = useAtom(discountAtom);
+  const [dailyDealInfo, setDailyDealInfo] = useAtom(dailyDealAtom);
   const [startDateHour, setStartDateHour] = useState(0);
   const [startDateMinute, setStartDateMinute] = useState(0);
   const [startDateSesh, setStartDateSesh] = useState('AM');
   const [expDateHour, setExpDateHour] = useState(0);
   const [expDateMinute, setExpDateMinute] = useState(0);
   const [expDateSesh, setExpDateSesh] = useState('AM');
+  const { branches } = useGetBranches();
   const { id } = useParams();
-  const { data: discountDetail, isLoading: getDetailIsLoading } =
-    useGetDiscountDetails(id);
+  const hiddenFileInput = useRef(null);
+
+  // const { data: discountDetail, isLoading: getDetailIsLoading } =
+  //   useGetDiscountDetails(id);
+  const handleClick = (event) => {
+    hiddenFileInput.current.click();
+  };
   useEffect(() => {
     if (startDateHour && startDateMinute && startDateSesh) {
       const time =
@@ -103,43 +98,42 @@ export const AddDailyDeal = ({ edit }) => {
   }, [expDateHour, expDateMinute, expDateSesh]);
 
   const onSubmit = (values, actions) => {
-    setDiscountInfo({ ...values, edit: !!edit });
-    navigate(ROUTES.SETTING_DISCOUNT_ADD_TABLE.main.href);
+    setDailyDealInfo({ ...values, edit: !!edit });
+    navigate(ROUTES.SETTING_DAILY_DEALS_ADD_TABLE.main.href);
   };
-
   useEffect(() => {
     if (!edit) {
       resetForm();
     }
   }, [edit]);
 
-  useEffect(() => {
-    if (discountDetail && edit) {
-      const startTime = moment(discountDetail?.startTime, 'HH:mm:ss').format(
-        'hh:mm A'
-      );
-      const startTimeSplited = startTime.split(' ');
-      const timeSplited = startTimeSplited[0].split(':');
+  // useEffect(() => {
+  //   if (discountDetail && edit) {
+  //     const startTime = moment(discountDetail?.startTime, 'HH:mm:ss').format(
+  //       'hh:mm A'
+  //     );
+  //     const startTimeSplited = startTime.split(' ');
+  //     const timeSplited = startTimeSplited[0].split(':');
 
-      setStartDateSesh(startTimeSplited[1].trim());
+  //     setStartDateSesh(startTimeSplited[1].trim());
 
-      setStartDateHour(parseInt(timeSplited[0]));
-      setStartDateMinute(parseInt(timeSplited[1]));
+  //     setStartDateHour(parseInt(timeSplited[0]));
+  //     setStartDateMinute(parseInt(timeSplited[1]));
 
-      const expireTime = moment(
-        discountDetail?.expires?.time,
-        'HH:mm:ss'
-      ).format('hh:mm A');
-      const expireTimeSplited = expireTime.split(' ');
-      const expSplited = expireTimeSplited[0].split(':');
+  //     const expireTime = moment(
+  //       discountDetail?.expires?.time,
+  //       'HH:mm:ss'
+  //     ).format('hh:mm A');
+  //     const expireTimeSplited = expireTime.split(' ');
+  //     const expSplited = expireTimeSplited[0].split(':');
 
-      setExpDateSesh(expireTimeSplited[1].trim());
-      setExpDateHour(parseInt(expSplited[0]));
-      setExpDateMinute(parseInt(expSplited[1]));
-      setValues(discountDetail);
-    }
-  }, [edit, discountDetail]);
-
+  //     setExpDateSesh(expireTimeSplited[1].trim());
+  //     setExpDateHour(parseInt(expSplited[0]));
+  //     setExpDateMinute(parseInt(expSplited[1]));
+  //     setValues(discountDetail);
+  //   }
+  // }, [edit, discountDetail]);
+  function onImageChange(e: any) {}
   const {
     values,
     errors,
@@ -157,7 +151,8 @@ export const AddDailyDeal = ({ edit }) => {
       description: '',
       startDate: '',
       startTime: '',
-      image: '',
+      image: 'sdf',
+      branch: '',
       expires: {
         isActive: false,
         date: '',
@@ -178,6 +173,7 @@ export const AddDailyDeal = ({ edit }) => {
     validationSchema: dailyDealsSchema,
     onSubmit,
   });
+  console.log('errors: ', errors);
 
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
@@ -213,9 +209,9 @@ export const AddDailyDeal = ({ edit }) => {
             fontSize={13}
             mb={1}
           >
-            Discount Name
+            Daily Deal Name
           </Body2>
-          {getDetailIsLoading ? (
+          {false ? (
             <Skeleton />
           ) : (
             <InputText
@@ -243,7 +239,7 @@ export const AddDailyDeal = ({ edit }) => {
           >
             Description
           </Body2>
-          {getDetailIsLoading ? (
+          {false ? (
             <Skeleton />
           ) : (
             <InputText
@@ -260,7 +256,7 @@ export const AddDailyDeal = ({ edit }) => {
             <ErrorTitle>{errors.description}</ErrorTitle>
           )}
         </Grid>
-        {getDetailIsLoading ? (
+        {false ? (
           <Skeleton />
         ) : (
           <>
@@ -374,26 +370,37 @@ export const AddDailyDeal = ({ edit }) => {
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
-                  fontWeight: 500,
+                  fontWeight: 600,
                 }}
                 mb={1}
               >
-                branches
+                Branch
               </Body2>
               <Select
-                onChange={(value) => {
-                  console.log('value');
-                }}
                 fullWidth
-                value={'br1'}
+                id='branch'
+                onBlur={handleBlur}
+                value={
+                  branches?.find((brnch) => brnch.id === values.branch)?.name ||
+                  'Select a branch'
+                }
+                onChange={(e) => {
+                  const selectedBranchName = e;
+                  const selectedBranch = branches?.find(
+                    (branch) => branch.name === selectedBranchName
+                  );
+                  setFieldValue('branch', selectedBranch?.id);
+                }}
               >
-                {[
-                  { value: 'br1', lable: 'br1' },
-                  { value: 'br2', lable: 'br2' },
-                ].map((i) => (
-                  <MenuItem value={i.value}>{i.lable}</MenuItem>
+                {branches?.map((brnch: { name: string; id: string }) => (
+                  <MenuItem id={brnch.id} value={brnch.name}>
+                    {brnch.name}
+                  </MenuItem>
                 ))}
               </Select>
+              {errors.branch && touched.branch && (
+                <ErrorTitle>{errors.branch}</ErrorTitle>
+              )}
             </Grid>
             <Grid item mt={4}>
               <SwitchWithSubtitle
@@ -598,40 +605,47 @@ export const AddDailyDeal = ({ edit }) => {
             </Grid>
             <Grid item mt={2}>
               <SwitchWithSubtitle
-                checked={values.minimumPurchaseAmount.isActive}
+                checked={values.newCustomerOnly}
                 onChange={() =>
-                  setFieldValue('minimumPurchaseAmount', {
-                    isActive: !values.minimumPurchaseAmount.isActive,
-                    amount: values.minimumPurchaseAmount.amount,
-                  })
+                  // setValues('newCustomerOnly', !values.newCustomerOnly)
+                  console.log('sdf')
                 }
-                label='Minimum Purchase Amount'
-                subtitle='Set the minimum purchase amount a customer must spen to qualify for this discount.'
+                label='New Customers Only'
+                subtitle='This Discount will only be eligible for new customers.'
               />
-              {values.minimumPurchaseAmount.isActive && (
-                <Grid ml={8} mt={2} item lg={3}>
-                  <Body2
-                    sx={{
-                      color: (theme: any) => theme.palette.text.primary,
-                      fontWeight: 600,
-                    }}
-                    mb={1}
-                  >
-                    Total no. of Uses
-                  </Body2>
-                  <InputText
-                    onChange={(e) =>
-                      setFieldValue('minimumPurchaseAmount', {
-                        isActive: values.minimumPurchaseAmount.isActive,
-                        amount: parseInt(e.target.value),
-                      })
-                    }
-                    value={values.minimumPurchaseAmount.amount}
-                    type='number'
-                    size='small'
-                  />
-                </Grid>
-              )}
+            </Grid>
+            <Grid item mb={2}>
+              <Body2 mb={4}>Photos</Body2>
+              <Typography
+                sx={{
+                  color: (theme) => theme.palette.primary.main,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center', // Align items vertically in the center
+                  position: 'relative',
+                  zIndex: 1,
+                }}
+                onClick={handleClick}
+              >
+                <UploadFile
+                  sx={{
+                    p: 0,
+                    m: 0,
+                    mr: 1,
+                    cursor: 'pointer',
+                  }}
+                />
+                Upload image(s)
+                <input
+                  id='fileInput'
+                  style={{
+                    display: 'none',
+                  }}
+                  ref={hiddenFileInput}
+                  type='file'
+                  onChange={onImageChange}
+                />
+              </Typography>
             </Grid>
           </>
         )}
@@ -643,7 +657,7 @@ export const AddDailyDeal = ({ edit }) => {
             sx={{ borderRadius: '10px !important', px: 4 }}
             variant='contained'
             type='submit'
-            disabled={getDetailIsLoading}
+            disabled={false}
           >
             Next
           </Button>
