@@ -20,7 +20,6 @@ export const DiscountTablePage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const [page, setPage] = useState<number>(1);
   const { data: discountList, isLoading } = useGetDiscounts(page);
-  console.log('page: ', page);
   const {
     deleteDiscountHandler,
     isLoading: deleteLoading,

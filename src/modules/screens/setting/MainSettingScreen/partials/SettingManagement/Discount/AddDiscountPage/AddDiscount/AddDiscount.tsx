@@ -74,7 +74,7 @@ export const AddDiscount = ({ edit }) => {
   const { id } = useParams();
   const { data: discountDetail, isLoading: getDetailIsLoading } =
     useGetDiscountDetails(id);
-
+  console.log('startDateSesh1111: ', startDateSesh);
   useEffect(() => {
     if (startDateHour && startDateMinute && startDateSesh) {
       const time =
@@ -122,7 +122,8 @@ export const AddDiscount = ({ edit }) => {
       const startTimeSplited = startTime.split(' ');
       const timeSplited = startTimeSplited[0].split(':');
 
-      setStartDateSesh(startTimeSplited[1]);
+      setStartDateSesh(startTimeSplited[1].trim());
+
       setStartDateHour(parseInt(timeSplited[0]));
       setStartDateMinute(parseInt(timeSplited[1]));
 
@@ -133,7 +134,7 @@ export const AddDiscount = ({ edit }) => {
       const expireTimeSplited = expireTime.split(' ');
       const expSplited = expireTimeSplited[0].split(':');
 
-      setExpDateSesh(expireTimeSplited[1]);
+      setExpDateSesh(expireTimeSplited[1].trim());
       setExpDateHour(parseInt(expSplited[0]));
       setExpDateMinute(parseInt(expSplited[1]));
       setValues(discountDetail);
@@ -360,8 +361,8 @@ export const AddDiscount = ({ edit }) => {
                   onChange={(value) => {
                     setStartDateSesh(value);
                   }}
-                  defaultValue='AM'
                   fullWidth
+                  value={startDateSesh}
                 >
                   {[
                     { value: 'AM', lable: 'AM' },
@@ -487,7 +488,6 @@ export const AddDiscount = ({ edit }) => {
                         setExpDateSesh(value);
                       }}
                       value={expDateSesh}
-                      defaultValue='AM'
                       fullWidth
                     >
                       {[
