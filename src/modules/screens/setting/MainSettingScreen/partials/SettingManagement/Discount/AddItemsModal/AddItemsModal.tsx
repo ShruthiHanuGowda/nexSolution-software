@@ -1,47 +1,123 @@
-import React, { useState } from 'react';
-import { Body2, Box, ButtonBase, Grid, Button } from '@flyksoft/design';
-import { CloseSvg, SearchSvg } from '@flyksoft/icons/svg';
+import React, { useEffect, useState } from 'react';
+import { useAtom } from 'jotai';
+import { IService } from 'types/menuGroupTypes';
+
 import {
+  Body2,
+  Box,
+  Button,
+  ButtonBase,
+  Grid,
   InputText,
 } from '@flyksoft/design';
-import { SelectMultipleChoice } from '@flyksoft/modules/Components/SelectMultipleChoice/SelectMultipleChoice';
+import { CloseSvg, SearchSvg } from '@flyksoft/icons/svg';
+import { SelectMultipleChoiceGrouped } from '@flyksoft/modules/Components/SelectMultipleChoiceGrouped/SelectMultipleChoiceGrouped';
+
+import {
+  productItemOptionSelected,
+  serviceItemOptionSelected,
+} from '../AddNewDiscountTablePage/DiscountTablePage/DiscountTablePage';
 
 interface IAddItemModalProps {
   onClose: () => void;
   title: string;
+  options: any;
+  type: string;
 }
 
 export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
-  const [optionsOfFirstGroup, setOptionsOfFirstGroup] = useState([{ id: 1, value: 'Long Cut', checked: false }, { id: 2, value: 'Short cut', checked: false },]);
-  const handleFirstGroupChange = (id) => {
-    setOptionsOfFirstGroup((prevState) => {
-      return prevState.map((option) => {
-        if (option.id === id) {
-          return {
-            ...option,
-            checked: !option.checked
-          }
-        } else {
-          return option
-        }
-      })
-    })
-  }
-  const handleSelectAllOptions = () => {
-    setOptionsOfFirstGroup((prevState) => {
-      return prevState.map((option) => {
-        return { ...option, checked: true }
-      })
-    })
-  }
+  const [optionsSelected, setOptionSelected] = useState([]);
+  const [itemOptions, setItemOptions] = useState([]);
+  const [serviceItems, setServiceItems] = useAtom(serviceItemOptionSelected);
+  const [productItems, setProductItems] = useAtom(productItemOptionSelected);
 
-  const handleDeSelectAllOptions = () => {
-    setOptionsOfFirstGroup((prevState) => {
-      return prevState.map((option) => {
-        return { ...option, checked: false }
-      })
-    })
-  }
+  useEffect(() => {
+    if (props.type === 'products') {
+      if (props?.options?.length) {
+        const groupedItems = Object.entries(
+          props?.options?.reduce((acc, item) => {
+            const key = item.category;
+            if (!acc[key]) {
+              acc[key] = {
+                name: key,
+                subs: [],
+              };
+            }
+            acc[key].subs.push(item);
+            return acc;
+          }, {})
+        ).map(([key, value], index) => ({
+          id: index + 1,
+          name: value.name,
+          subs: value.subs,
+          show: false,
+        }));
+        setItemOptions(groupedItems);
+      }
+    } else {
+      setItemOptions(
+        props?.options.map((srv) => ({
+          ...srv,
+          show: false,
+          subs: srv.services,
+        }))
+      );
+    }
+  }, [props?.options]);
+
+  const handleFirstGroupChange = (service: IService) => {
+    setOptionSelected((prevState) => {
+      if (prevState.some((serv) => serv.id === service.id)) {
+        return prevState.filter((item) => item.id !== service.id);
+      } else {
+        return [...prevState, service];
+      }
+    });
+  };
+
+  const handleSelectAllOptions = () => {};
+
+  const handleDeSelectAllOptions = () => {};
+
+  const showGroupHandler = (id: string) => {
+    setItemOptions((prevState) => {
+      return prevState.map((srv) => {
+        if (srv.id === id) {
+          return { ...srv, show: !srv.show };
+        } else return srv;
+      });
+    });
+  };
+
+  const handleAddItemToTable = () => {
+    if (props.type === 'service') {
+      setServiceItems((prevState) => {
+        return [
+          ...prevState,
+          {
+            id: prevState.length + 1,
+            services: optionsSelected,
+            visits: 1,
+            discounts: 1,
+          },
+        ];
+      });
+    } else {
+      setProductItems((prevState) => {
+        return [
+          ...prevState,
+          {
+            id: prevState.length + 1,
+            products: optionsSelected,
+            visits: 1,
+            discounts: 1,
+          },
+        ];
+      });
+    }
+    props.onClose();
+  };
+
   return (
     <Box
       sx={{
@@ -59,15 +135,23 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
-        alignItems: 'center'
+        alignItems: 'center',
+        maxHeight: 700,
+        overflowY: 'scroll',
       }}
     >
-      <Grid sx={{ width: '400px' }} container direction="column" alignItems={"center"}>
-        <ButtonBase sx={{
-          position: 'absolute',
-          top: '1rem',
-          right: '1rem'
-        }}
+      <Grid
+        sx={{ width: '400px' }}
+        container
+        direction='column'
+        alignItems={'center'}
+      >
+        <ButtonBase
+          sx={{
+            position: 'absolute',
+            top: '1rem',
+            right: '1rem',
+          }}
           onClick={() => props.onClose()}
         >
           <CloseSvg />
@@ -91,46 +175,81 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
                 },
               },
             }}
-            placeholder='Search by Service'
+            placeholder={
+              props.type === 'service'
+                ? 'Search by Service'
+                : 'Search by Product'
+            }
             InputProps={{
               endAdornment: <SearchSvg />,
             }}
           />
         </Grid>
-        <Grid lg={12} mt={2} item sx={{ display: 'flex', flexDirection: "row", justifyContent: "space-between", width: "100%" }}>
+        <Grid
+          lg={12}
+          mt={2}
+          item
+          sx={{
+            display: 'flex',
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            width: '100%',
+          }}
+        >
           <Body2 sx={{ color: '#808080' }} fontSize={16} fontWeight={600}>
-            Service Category
+            {props.type === 'service' ? 'Service Category' : 'Product Category'}
           </Body2>
-          <Body2>
-            Create Group
-          </Body2>
+          <Body2>Create Group</Body2>
         </Grid>
-        <Grid lg={12} mt={2} sx={{
-          width: '100%', border: 'none', '& .MuiInputBase-root': {
-            border: 'none'
-          }
-        }} item>
-          <SelectMultipleChoice
-            options={optionsOfFirstGroup}
-            onChange={(id: number) => handleFirstGroupChange(id)}
-            title="Haircuts"
+        <Grid
+          lg={12}
+          mt={2}
+          sx={{
+            width: '100%',
+            border: 'none',
+            '& .MuiInputBase-root': {
+              border: 'none',
+            },
+          }}
+          item
+        >
+          <SelectMultipleChoiceGrouped
+            options={itemOptions}
+            onChange={(option: any) => handleFirstGroupChange(option)}
+            selected={optionsSelected}
             selectAll={() => handleSelectAllOptions()}
             deSelectAll={() => handleDeSelectAllOptions()}
+            showGroupHandler={(id: string) => {
+              showGroupHandler(id);
+            }}
+            type={props.type}
           />
         </Grid>
-        <Box mt={8} sx={{ width: '100%', display: 'flex', justifyContent: 'space-around', gap: 2 }}>
-          <Button sx={{ px: 8 }} variant='outlined' onClick={() => props.onClose()}>
+        <Box
+          mt={8}
+          sx={{
+            width: '100%',
+            display: 'flex',
+            justifyContent: 'space-around',
+            gap: 2,
+          }}
+        >
+          <Button
+            sx={{ px: 8 }}
+            variant='outlined'
+            onClick={() => props.onClose()}
+          >
             Cancel
           </Button>
           <Button
             sx={{ borderRadius: '10px !important', px: 8 }}
             variant='contained'
-            onClick={() => console.log('')}
+            onClick={() => handleAddItemToTable()}
           >
             Add
           </Button>
         </Box>
       </Grid>
     </Box>
-  )
-}
+  );
+};

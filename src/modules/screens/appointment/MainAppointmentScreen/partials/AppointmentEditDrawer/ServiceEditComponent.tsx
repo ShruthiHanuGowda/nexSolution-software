@@ -2,25 +2,28 @@ import { useState } from 'react';
 import {
   Autocomplete,
   CircularProgress,
-  MenuItem,
-  Select,
   styled,
   TextField,
 } from '@mui/material';
+import { TimePicker } from '@mui/x-date-pickers';
 import { useGetServicesEmployeeQuery } from 'apis/Service/serviceApis';
+import {
+  convertTimeToTimePicker,
+  get24HourTimeFromISOString,
+} from 'helpers/date';
 import { useAtomValue } from 'jotai';
 
 import { Body2, Box, Divider, FormControl } from '@flyksoft/design/components';
-import { valueOptions } from '@flyksoft/helpers/constants';
 import { TrashSvg } from '@flyksoft/icons/svg';
 
 import { appintmentTimeAtom } from '../../MainAppointmentScreen';
 
 const ServiceEditComponent = ({ service, index, services, setServices }) => {
   const timeInfo = useAtomValue(appintmentTimeAtom);
-
   const [selectedEmployee, setSelectedEmployee] = useState(timeInfo?.employee);
-  const [startTime, setStartTime] = useState(service.startAt);
+
+  const initialTime = convertTimeToTimePicker(service?.startAt);
+  const [startTime, setStartTime] = useState(initialTime);
 
   const { data: servicesEmployee, isLoading } = useGetServicesEmployeeQuery(
     service.service,
@@ -39,7 +42,7 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
     const updatedServices = services.filter((service, i) => i !== index);
     setServices(updatedServices);
   };
-
+  console.log('services', services);
   return (
     <Box key={index}>
       <Box sx={{ p: 3, display: 'flex', flexDirection: 'column' }}>
@@ -69,16 +72,27 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
               }
               options={employeesList}
               sx={{}}
+              // onChange={(event, newValue) => {
+              //   if (newValue) {
+              //     setSelectedEmployee(newValue.id);
+              //     const selectedService = services.find(
+              //       (item) => item.service === service.service
+              //     );
+
+              //     selectedService.employee = newValue.id;
+              //     selectedService.price = newValue.price;
+              //     selectedService.duration = newValue.duration;
+              //   }
+              // }}
               onChange={(event, newValue) => {
                 if (newValue) {
                   setSelectedEmployee(newValue.id);
-                  const selectedService = services.find(
-                    (item) => item.service === service.service
-                  );
-
-                  selectedService.employee = newValue.id;
-                  selectedService.price = newValue.price;
-                  selectedService.duration = newValue.duration;
+                  // Directly update the service at the given index
+                  services[index].employee = newValue.id;
+                  services[index].price = newValue.price;
+                  services[index].duration = newValue.duration;
+                  // Trigger a state update to re-render the component
+                  setServices([...services]);
                 }
               }}
               renderInput={(params) => (
@@ -94,7 +108,38 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
         <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
           <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
             <Body2 sx={{ fontSize: '12px', color: '#808080', mr: 1 }}>at</Body2>
-            <StyledFormControl variant='standard'>
+            <TimePicker
+              sx={{
+                width: '125px',
+                '& .MuiInputBase-input': {
+                  padding: '0px !important',
+                },
+                '& .MuiButtonBase-root': {
+                  border: 'none !important',
+                  boxShadow: 'unset',
+                },
+                '& .MuiInputBase-root': {
+                  border: 'none !important',
+                },
+              }}
+              value={startTime}
+              // onChange={(newValue) => {
+              //   setStartTime(newValue);
+              //   const selectedService = services.find(
+              //     (item) => item.service === service.service
+              //   );
+
+              //   selectedService.startAt = get24HourTimeFromISOString(newValue);
+              // }}
+              onChange={(newValue) => {
+                setStartTime(newValue);
+                // Directly update the service at the given index
+                services[index].startAt = get24HourTimeFromISOString(newValue);
+                // Trigger a state update to re-render the component
+                setServices([...services]);
+              }}
+            />
+            {/* <StyledFormControl variant='standard'>
               <Select
                 MenuProps={{
                   PaperProps: {
@@ -120,7 +165,7 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
                   </MenuItem>
                 ))}
               </Select>
-            </StyledFormControl>
+            </StyledFormControl> */}
           </Box>
           <Box sx={{ display: 'flex', gap: 1 }}>
             <Body2 sx={{ fontSize: '12px', color: '#808080' }}>for</Body2>

@@ -1,25 +1,31 @@
-import React, { useState } from 'react'
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components';
-import { useTheme } from '@mui/system';
-import {
-  Button,
-  Tab,
-  Tabs,
-  Modal,
-} from '@flyksoft/design/components';
-import { ServiceTable } from './partials/ServicesTable/ServicesTable';
-import { ProductsTable } from './partials/ProductsTable/ProductsTable';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
+import { useTheme } from '@mui/system';
+import { useGetServicesQuery } from 'apis';
+import { useGetProducts } from 'apis/Product/ProductApi';
+import {
+  useAddDiscount,
+  useEditDiscount,
+} from 'apis/settings/Discount/discount';
+import { atom, useAtom } from 'jotai';
+
+import { Body2, Button, Modal, Tab, Tabs } from '@flyksoft/design/components';
+import { Box, Grid } from '@flyksoft/design/components/importer';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { discountAtom } from '../../AddDiscountPage/AddDiscount/AddDiscount';
+import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
+
+import { ProductsTable } from './partials/ProductsTable/ProductsTable';
+import { ServiceTable } from './partials/ServicesTable/ServicesTable';
 interface TabPanelProps {
   children?: React.ReactNode;
   index: number;
   value: number;
 }
 
+export const serviceItemOptionSelected = atom([]);
+export const productItemOptionSelected = atom([]);
 
 function CustomTabPanel(props: TabPanelProps) {
   const { children, value, index, ...other } = props;
@@ -39,25 +45,86 @@ function CustomTabPanel(props: TabPanelProps) {
 export const DiscountTablePage = () => {
   const theme = useTheme();
   const navigate = useNavigate();
+  const [discountInfo, setDiscountInfo] = useAtom(discountAtom);
   const [value, setValue] = useState(0);
-  const [openModalProduct, setOpenModalProduct] = useState(false);
   const [openModal, setOpenModal] = useState(false);
+  const { data: Services, isLoading: getServicesLoading } =
+    useGetServicesQuery();
+
+  const {
+    addDiscount,
+    isLoading: addIsLoading,
+    isSuccess: addIsSuccess,
+  } = useAddDiscount();
+
+  const {
+    editDiscountHandler,
+    isLoading: editIsLoading,
+    isSuccess: editIsSuccess,
+  } = useEditDiscount();
+
+  const { data: Products, isLoading: loadingProduct } = useGetProducts(
+    '',
+    '',
+    'category',
+    ''
+  );
+  const [serviceItems, setServiceItems] = useAtom(serviceItemOptionSelected);
+  const [productItems, setProductItems] = useAtom(productItemOptionSelected);
+
+  useEffect(() => {
+    if (discountInfo) {
+      setServiceItems(discountInfo.services);
+      setProductItems(discountInfo.products);
+    }
+  }, [discountInfo]);
+
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
+
   function a11yProps(index: number) {
     return {
       id: `simple-tab-${index}`,
       'aria-controls': `simple-tabpanel-${index}`,
     };
   }
+
   const handleClose = () => {
     setOpenModal(false);
   };
 
-  const handleCloseProduct = () => {
-    setOpenModalProduct(false);
+  const saveDiscount = () => {
+    discountInfo.services = serviceItems.map((srvItm) => {
+      delete srvItm.id;
+      return {
+        ...srvItm,
+        services: srvItm.services.map((srvs) => srvs.id),
+      };
+    });
+    discountInfo.products = productItems.map((prdItm) => {
+      delete prdItm.id;
+      return {
+        ...prdItm,
+        products: prdItm.products.map((prds) => prds.id),
+      };
+    });
+    if (discountInfo.edit) {
+      editDiscountHandler({
+        ...discountInfo,
+      });
+    } else {
+      addDiscount({
+        ...discountInfo,
+      });
+    }
   };
+
+  useEffect(() => {
+    if (addIsSuccess || editIsSuccess) {
+      navigate(ROUTES.SETTING_DISCOUNT_TABLE.main.href);
+    }
+  }, [addIsSuccess, editIsSuccess]);
 
   return (
     <Grid
@@ -77,11 +144,19 @@ export const DiscountTablePage = () => {
     >
       <Grid item justifyContent='space-between' alignItems='center'>
         <Body2 mb={3} fontWeight={600} fontSize={20}>
-          New Discount
+          {discountInfo?.edit ? 'Edit Discount' : 'New Discount'}
         </Body2>
       </Grid>
       <Grid item>
-        <Box sx={{ width: '100%', pb: 3, display: 'flex', justifyContent: 'space-between', alignItems: 'end' }}>
+        <Box
+          sx={{
+            width: '100%',
+            pb: 3,
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'end',
+          }}
+        >
           <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
             <Tabs
               sx={{
@@ -106,7 +181,10 @@ export const DiscountTablePage = () => {
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
-              onClick={() => { value === 0 ? setOpenModal(true) : setOpenModalProduct(true) }}
+              disabled={getServicesLoading || loadingProduct}
+              onClick={() => {
+                setOpenModal(true);
+              }}
             >
               Add
             </Button>
@@ -114,10 +192,10 @@ export const DiscountTablePage = () => {
         </Box>
         <Grid item>
           <CustomTabPanel value={value} index={0}>
-            <ServiceTable />
+            <ServiceTable serviceItemOptionSelected={serviceItems} />
           </CustomTabPanel>
           <CustomTabPanel value={value} index={1}>
-            <ProductsTable />
+            <ProductsTable productItemOptionSelected={productItems} />
           </CustomTabPanel>
         </Grid>
       </Grid>
@@ -128,23 +206,20 @@ export const DiscountTablePage = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
-          onClick={() => navigate(ROUTES.SETTING_DISCOUNT_TABLE.main.href)}
+          disabled={addIsLoading || editIsLoading}
+          onClick={() => saveDiscount()}
         >
           Save
         </Button>
         <Modal open={openModal} onClose={handleClose}>
           <AddItemModal
+            options={value === 0 ? Services?.results : Products?.results}
             onClose={handleClose}
-            title='Add Service'
-          />
-        </Modal>
-        <Modal open={openModalProduct} onClose={handleCloseProduct}>
-          <AddItemModal
-            onClose={handleCloseProduct}
-            title='Add Product'
+            title={value === 0 ? 'Add Service' : 'Add Product'}
+            type={value === 0 ? 'service' : 'products'}
           />
         </Modal>
       </Box>
     </Grid>
-  )
-}
+  );
+};

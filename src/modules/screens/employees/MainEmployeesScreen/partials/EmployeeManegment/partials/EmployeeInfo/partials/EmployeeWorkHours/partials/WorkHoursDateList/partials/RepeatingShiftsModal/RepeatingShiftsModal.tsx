@@ -1,14 +1,23 @@
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
   useCreateWorkingHours,
   useGetWorkingHoursForDate,
 } from 'apis/Employee/EmployeeApis';
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
+import moment from 'moment';
 
-import { Body1, Box, Button, ButtonBase, Subtitle1 } from '@flyksoft/design';
+import {
+  Body1,
+  Box,
+  Button,
+  ButtonBase,
+  Grid,
+  Subtitle1,
+} from '@flyksoft/design';
 import { FormControlLabel, Switch } from '@flyksoft/design/components';
 import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
+import { NotScheduleSelect } from '@flyksoft/modules/Components/RepeatingShiftsModal/partials/NotScheduleSelect/NotScheduleSelect';
 
 import { Shift } from './partials/shift/shift';
 
@@ -21,6 +30,8 @@ type RepeatingShiftsModalProps = {
   thisDayOnly: boolean;
   date: string;
   onClose: () => void;
+  isNotWorking?: boolean;
+  reason?: string;
 };
 
 type CreateWorkingHour = {
@@ -29,56 +40,78 @@ type CreateWorkingHour = {
   times: ShiftItem[];
   date: string;
   isNotWorking?: boolean;
+  reason?: string;
 };
 export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
-  props: any
+  props
 ) => {
+  const { id } = useParams();
   const matches = useMediaQuery('(max-width:450px)');
   const {
     handleCreateWorkingHours,
     isLoading: isCreateLoading,
     isSuccess,
-  } = useCreateWorkingHours();
+  } = useCreateWorkingHours(id, props.date);
   const [shifts, setShifts] = useState<Array<ShiftItem>>([]);
   const [notWorking, setNotWorking] = useState<boolean>(false);
-  const { id } = useParams();
+  const [reason, setReason] = useState<string>('');
   const { allShiftsForDate, isLoading, isError } = useGetWorkingHoursForDate(
     id,
     props.date
   );
   const generateRandomId = () => {
-    return Math.floor(Math.random() * 1000000); // Adjust the range as needed
+    return Math.floor(Math.random() * 1000000);
   };
+
+  useEffect(() => {
+    if (props?.isNotWorking) {
+      setReason(props?.reason);
+      setNotWorking(true);
+    }
+  }, [props?.reason]);
+
+  console.log('allShiftsForDate: ', allShiftsForDate);
 
   useEffect(() => {
     if (allShiftsForDate) {
       setNotWorking(allShiftsForDate?.isNotWorking);
       const shiftsWithId = allShiftsForDate?.times?.map((item) => ({
         ...item,
+        startAt: moment(item.startAt, 'HH:mm:ss').format('h:mm A'),
+        endAt: moment(item.endAt, 'HH:mm:ss').format('h:mm A'),
         id: generateRandomId(),
       }));
       setShifts(shiftsWithId);
     }
   }, [allShiftsForDate]);
+
   const addShift = () => {
     setShifts((prevState) => [
       ...prevState,
       { id: prevState[prevState?.length - 1]?.id + 1 || 1 },
     ]);
   };
+
   const deleteShift = (id) => {
     setShifts((prevState) => prevState.filter((item) => item.id !== id));
   };
+
   const submit = async () => {
     const data: CreateWorkingHour = {
       employee: id,
       type: props.thisDayOnly ? 'dayOnly' : 'repeating',
       times: shifts,
       date: props.date,
+      isNotWorking: notWorking,
+      reason: reason,
     };
     if (props.thisDayOnly) {
       data.isNotWorking = notWorking;
     }
+    if (!notWorking) {
+      delete data.reason;
+    }
+    console.log('data:  ', data);
     await handleCreateWorkingHours(data);
   };
 
@@ -94,24 +127,26 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
         if (shift.id === id) {
           return {
             ...shift,
-            startAt: value,
+            startAt: moment(value, 'hh:mm A ').format('HH:mm:ss'),
           };
         } else return shift;
       })
     );
   };
+
   const handleEndTime = (value: string, id: string) => {
     setShifts((prevState) =>
       prevState?.map((shift) => {
         if (shift.id === id) {
           return {
             ...shift,
-            endAt: value,
+            endAt: moment(value, 'hh:mm A ').format('HH:mm:ss'),
           };
         } else return shift;
       })
     );
   };
+
   return (
     <>
       <Box
@@ -120,7 +155,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          width: { lg: 700, xs: 300 },
+          width: { lg: 800, xs: 320 },
           backgroundColor: '#101010CC',
           bgcolor: 'background.paper',
           borderRadius: (theme) => theme.spacing(3.5),
@@ -134,7 +169,6 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             flexDirection: 'column',
             justifyContent: 'center',
             alignItems: 'center',
-            gap: { lg: 9, xs: 3 },
             px: { lg: 12, xs: 2 },
             pb: { lg: 8, xs: 2 },
           }}
@@ -143,33 +177,40 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             sx={{
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'center',
+              justifyContent: 'flex-end',
               alignItems: 'center',
+              width: '100%',
             }}
           >
             <Subtitle1
-              fontSize={{ lg: 20, xs: 12 }}
-              sx={{ pb: { lg: 4, xs: 2 } }}
+              fontSize={{ lg: 27, xs: 16 }}
+              sx={{ pb: { lg: 4, xs: 2 }, textAlign: 'center' }}
+              fontWeight={600}
             >
               {!props.thisDayOnly
-                ? 'Edit shifts for Fridays'
-                : 'Edit shift for Wednesday, Nov 22, 2023'}
+                ? `Edit shifts for ${moment(props.date).format('dddd')}`
+                : `Edit shift for ${moment(props.date).format('MMMM DD YYYY')}`}
             </Subtitle1>
             <Body1
-              sx={{ textAlign: matches ? 'center' : '' }}
-              fontSize={{ lg: 18, xs: 12 }}
+              sx={{ textAlign: !matches ? 'center' : '', color: '#808080' }}
+              fontSize={{ lg: 16, xs: 12 }}
             >
               {!props.thisDayOnly
-                ? 'Changes apply to all Fridays starting on Nov 24, 2023. This will not affect days with manual schedule overrides.'
+                ? `Changes apply to all ${moment(props.date).format('dddd')} starting on ${moment(props.date).format('MMMM DD YYYY')}. This will not affect days with manual schedule overrides.`
                 : 'Changes only affect shifts on this day.'}
             </Body1>
           </Box>
 
           {props.thisDayOnly ? (
             <Box
-              mb={{ lg: -6, xs: 0 }}
-              mt={{ lg: -6, xs: 0 }}
-              sx={{ width: '100%' }}
+              my={{ lg: 6, xs: 3 }}
+              ml={{ lg: 8 }}
+              sx={{
+                width: '100%',
+                display: 'flex',
+                alignItems: 'flex-start',
+                justifyContent: 'flex-start',
+              }}
             >
               <FormControlLabel
                 sx={{
@@ -190,92 +231,120 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             </Box>
           ) : null}
 
-          <Box sx={{ width: '100%' }}>
-            {isLoading ? (
-              <div>loading</div>
-            ) : (
-              <>
-                {shifts?.length
-                  ? shifts?.map((item) => (
-                      <Shift
-                        handleStartTimeChange={(value: string) =>
-                          handleStartTime(value, item.id)
-                        }
-                        handleEndTimeChange={(value: string) =>
-                          handleEndTime(value, item.id)
-                        }
-                        handleDelete={deleteShift}
-                        id={item.id}
-                        startAt={item?.startAt}
-                        endAt={item?.endAt}
-                      />
-                    ))
-                  : null}
-                {!shifts?.length && (
-                  <Body1
-                    mb={{ lg: 3, xs: 1 }}
-                    fontWeight={600}
-                    fontSize={{ lg: 16, xs: 10 }}
-                    sx={{ textAlign: 'center' }}
-                  >
-                    There are no shifts on this day
-                  </Body1>
-                )}
-              </>
-            )}
-
-            <ButtonBase sx={{ width: '100%' }}>
-              <OutlineAddSvg
-                style={{
-                  width: matches ? '15px' : 'auto',
-                  height: matches ? '15px' : 'auto',
-                }}
+          {notWorking ? (
+            <Grid
+              container
+              alignItems={'center'}
+              justifyContent={'flex-start'}
+              sx={{ width: '100%' }}
+              ml={{ lg: 10, xs: 0 }}
+            >
+              <NotScheduleSelect
+                reason={reason}
+                handleSetReason={(value: string) => setReason(value)}
               />
-              <Body1
-                onClick={() => addShift()}
-                sx={{ color: (theme) => theme.palette.primary.main }}
-                fontSize={{ lg: 16, xs: 10 }}
-              >
-                Add a shift
-              </Body1>
-            </ButtonBase>
-            {!props.thisDayOnly && (
-              <Box
-                sx={{
-                  display: 'flex',
-                  gap: 1,
-                  pt: 3,
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
-              >
-                <OutlineWarningSvg
+            </Grid>
+          ) : (
+            <Grid
+              container
+              alignItems={'center'}
+              justifyContent={'center'}
+              sx={{ width: '100%' }}
+              mt={{
+                lg: !props.thisDayOnly ? 6 : 0,
+                xs: !props.thisDayOnly ? 2 : 0,
+              }}
+            >
+              {isLoading ? (
+                <div>loading</div>
+              ) : (
+                <>
+                  {shifts?.length
+                    ? shifts?.map((item) => (
+                        <Shift
+                          handleStartTimeChange={(value: string) =>
+                            handleStartTime(value, item.id)
+                          }
+                          handleEndTimeChange={(value: string) =>
+                            handleEndTime(value, item.id)
+                          }
+                          handleDelete={deleteShift}
+                          id={item.id}
+                          startAt={item?.startAt}
+                          endAt={item?.endAt}
+                          isNotWorking={item?.isNotWorking || false}
+                          reason={item?.reason || ''}
+                        />
+                      ))
+                    : null}
+                  {!shifts?.length && (
+                    <Body1
+                      my={{ lg: 3, xs: 1 }}
+                      fontWeight={600}
+                      fontSize={{ lg: 16, xs: 10 }}
+                      sx={{ textAlign: 'center' }}
+                    >
+                      There are no shifts on this day
+                    </Body1>
+                  )}
+                </>
+              )}
+
+              <ButtonBase sx={{ width: '100%' }}>
+                <OutlineAddSvg
                   style={{
                     width: matches ? '15px' : 'auto',
                     height: matches ? '15px' : 'auto',
                   }}
                 />
                 <Body1
-                  fontSize={{ lg: 14, xs: 10 }}
-                  sx={{ color: (theme) => theme.palette.error.main }}
+                  onClick={() => addShift()}
+                  sx={{ color: (theme) => theme.palette.primary.main }}
+                  fontSize={{ lg: 16, xs: 10 }}
                 >
-                  Overlapping shifts are not allowed.
+                  Add a shift
                 </Body1>
-              </Box>
-            )}
-          </Box>
-
+              </ButtonBase>
+              {!props.thisDayOnly && (
+                <Box
+                  sx={{
+                    display: 'flex',
+                    gap: 1,
+                    pt: 3,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    width: '100%',
+                  }}
+                >
+                  <OutlineWarningSvg
+                    style={{
+                      width: matches ? '15px' : 'auto',
+                      height: matches ? '15px' : 'auto',
+                    }}
+                  />
+                  <Body1
+                    fontSize={{ lg: 14, xs: 10 }}
+                    sx={{ color: (theme) => theme.palette.error.main }}
+                  >
+                    Overlapping shifts are not allowed.
+                  </Body1>
+                </Box>
+              )}
+            </Grid>
+          )}
           <Box
             sx={{
               display: 'flex',
               gap: 2,
               pt: 0,
             }}
+            mt={{ lg: 8, xs: 4 }}
           >
             <Button
               sx={{ px: 5 }}
               variant='outlined'
               onClick={() => props.onClose()}
+              size={matches ? 'small' : 'medium'}
             >
               Cancel
             </Button>
@@ -284,6 +353,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               variant='contained'
               disabled={isLoading || isCreateLoading}
               onClick={() => submit()}
+              size={matches ? 'small' : 'medium'}
             >
               Save
             </Button>

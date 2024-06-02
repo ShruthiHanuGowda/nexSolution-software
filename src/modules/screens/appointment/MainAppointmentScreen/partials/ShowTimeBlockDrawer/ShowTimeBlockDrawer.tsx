@@ -17,7 +17,6 @@ import { ClockSvg, CloseSvg, EditSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { UserSvg } from '@flyksoft/icons/svg/common/UserSvg';
 
 import { RepeatingTimeBlockModal } from '..';
-
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ShowTimeBlockDrawer = (props: any) => {
   const [open, setOpen] = React.useState(false);

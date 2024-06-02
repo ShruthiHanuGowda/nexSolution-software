@@ -5,24 +5,18 @@ import {
   useGetInvoiceDetail,
 } from 'apis/Invoice/invoiceApi';
 import { useGetProducts } from 'apis/Product/ProductApi';
-import { useAtom, useSetAtom } from 'jotai';
+import { useSetAtom } from 'jotai';
 
 import { Body2, Box, InputText } from '@flyksoft/design/components';
 import { AddSquare } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-
-import { appointmentEditCheckoutAtom } from '../WaitListDrawer/CheckoutDrawer';
-
-import ProductCheckoutComponent from './ProductCheckoutComponent';
 
 const ProductsCheckout = ({ invoiceId }) => {
   const [productQuery, setProductQuery] = useState('');
   const setAlert = useSetAtom(alertAtom);
 
   const [showAutocomplete, setShowAutocomplete] = useState(false);
-  const [appointmentEditCheckout, setAppointmentEditCheckout] = useAtom(
-    appointmentEditCheckoutAtom
-  );
+
   const { data: searchProducts, isLoading } = useGetProducts(
     '',
     '',
@@ -57,7 +51,7 @@ const ProductsCheckout = ({ invoiceId }) => {
 
   return (
     <Box>
-      {invoiceDetails?.products.map((product, index) => {
+      {/* {invoiceDetails?.products.map((product, index) => {
         return (
           <ProductCheckoutComponent
             key={index}
@@ -65,7 +59,7 @@ const ProductsCheckout = ({ invoiceId }) => {
             invoiceId={invoiceId}
           />
         );
-      })}
+      })} */}
       {showAutocomplete ? (
         <Autocomplete
           PaperComponent={({ children }) => (

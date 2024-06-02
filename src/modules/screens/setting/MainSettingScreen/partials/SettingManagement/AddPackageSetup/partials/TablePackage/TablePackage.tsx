@@ -1,4 +1,8 @@
-import { useRef, useState } from 'react';
+import { Dispatch, SetStateAction, useRef, useState } from 'react';
+import { TPaginatedAPIResult } from 'types/common';
+import { IOption, IService } from 'types/menuGroupTypes';
+import { GroupMember } from 'types/PackageSetup/GroupMember';
+import { ProductMember } from 'types/PackageSetup/ProductMember';
 
 import {
   Body2,
@@ -17,74 +21,169 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 import { MenuMultipleChoiceGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceGrouped/MenuMultipleChoiceGrouped';
+import { MenuMultipleChoiceUnGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceUnGrouped/MenuMultipleChoiceUnGrouped';
 
-const options = [
-  {
-    category: 'Nails',
-    subcategories: ['Manicure', 'Pedicure'],
-  },
-  {
-    category: 'Skin Care',
-    subcategories: ['Facial Treatment', 'Acne Treatment'],
-  },
-  {
-    category: 'Hair Treatment',
-    subcategories: ['Haircut', 'Coloring', 'Styling'],
-  },
-];
+interface ITablePackage {
+  menueservices: TPaginatedAPIResult<IOption>;
+  menueproducts: TPaginatedAPIResult<ProductMember>;
+  groupMembers: GroupMember[];
+  setGroupMembers: Dispatch<SetStateAction<GroupMember[]>>;
+}
 
-const optionsProduct = [
-  {
-    category: 'Cleanser',
-    subcategories: ['Manicure', 'Pedicure'],
-  },
-  {
-    category: 'Hair Care',
-    subcategories: ['Treatment', 'Conditioner', 'Hair Mask'],
-  },
-];
-
-type ServiceType = {
-  id: number;
-  serviceOptions: string[];
-  addActivated: boolean;
-};
-export const TablePackage = ({ menueservices }) => {
-  const [withServiceOptions, setWithServiceOptions] = useState([
-    { value: 'Nails', disabled: true },
-    { value: 'Manicure', disabled: false },
-    { value: 'Pedicure', disabled: false },
-    { value: 'Skin Care', disabled: true },
-    { value: 'Facial treatment', disabled: false },
-    { value: 'Hair Treatment', disabled: true },
-    { value: 'Hair deep conditioning', disabled: false },
-    { value: 'Body Massage', disabled: true },
-    { value: 'Full Massage', disabled: false },
-  ]);
-
-  const [withServiceSelected, setWithServiceSelected] = useState<string[]>([]);
-
-  const handleServiceChange = (value: string) => {
+export const TablePackage: React.FC<ITablePackage> = ({
+  menueservices,
+  menueproducts,
+  groupMembers,
+  setGroupMembers,
+}) => {
+  const boxRef = useRef(null);
+  const [withServiceSelected, setWithServiceSelected] = useState<IOption[]>([]);
+  const [withProductSelected, setWithProductSelected] = useState<
+    ProductMember[]
+  >([]);
+  console.log('groupMembers:  ', groupMembers);
+  const handleServiceChange = (value: IOption, serviceMemberId: string) => {
     setWithServiceSelected((prevState) => {
-      if (prevState.indexOf(value) > -1) {
-        return prevState.filter((item) => item !== value);
+      if (prevState.some((serv) => serv.id === value.id)) {
+        return prevState.filter((item) => item.id !== value.id);
       } else {
         return [...prevState, value];
       }
     });
+    setGroupMembers((prevState) => {
+      return prevState?.map((servMem) => {
+        if (servMem.id === serviceMemberId) {
+          let toBeSettedOption = [];
+          if (servMem.serviceGroups.some((serv) => serv.id === value.id)) {
+            toBeSettedOption = servMem.serviceGroups.filter(
+              (item) => item.id !== value.id
+            );
+          } else {
+            toBeSettedOption = [...servMem.serviceGroups, value];
+          }
+          return { ...servMem, serviceGroups: toBeSettedOption };
+        } else {
+          return servMem;
+        }
+      });
+    });
   };
-  const [addServiceType, setAddServiceType] = useState(false);
-  const [AddGroupActivated, setAddGroupActivated] = useState(false);
-  const [services, setServices] = useState<ServiceType[]>([]);
-  const boxRef = useRef(null);
+  const handleProductChange = (
+    value: ProductMember,
+    serviceMemberId: string
+  ) => {
+    setWithProductSelected((prevState) => {
+      if (prevState.some((prd) => prd.id === value.id)) {
+        return prevState.filter((item) => item.id !== value.id);
+      } else {
+        return [...prevState, value];
+      }
+    });
+    setGroupMembers((prevState) => {
+      return prevState?.map((grp) => {
+        if (grp.id === serviceMemberId) {
+          let toBeSettedOption = [];
+          if (grp.productGroups.some((serv) => serv.id === value.id)) {
+            toBeSettedOption = grp.productGroups.filter(
+              (item) => item.id !== value.id
+            );
+          } else {
+            toBeSettedOption = [...grp.productGroups, value];
+          }
+          return { ...grp, productGroups: toBeSettedOption };
+        } else {
+          return grp;
+        }
+      });
+    });
+  };
 
-  const handleOptionSelect = (id) => {
-    setServices((prevState) => {
+  const DeleteServiceOption = (serviceId: string, serviceGroupId: string) => {
+    setGroupMembers((prevState) => {
+      return prevState.map((srv) => {
+        if (srv.id === serviceId) {
+          const updatedServiceGroups = srv.serviceGroups.filter(
+            (srvGrp) => srvGrp.id != serviceGroupId
+          );
+          const NewSrv = { ...srv, serviceGroups: updatedServiceGroups };
+          return NewSrv;
+        } else return srv;
+      });
+    });
+  };
+
+  const handleServiceClick = (groupId: string, serviceGroup: IOption[]) => {
+    setGroupMembers((prevState) => {
+      return prevState.map((grp) => {
+        if (grp.id === groupId) {
+          return {
+            ...grp,
+            addServiceActivated: !grp.addServiceActivated,
+          };
+        } else {
+          return grp;
+        }
+      });
+    });
+    setWithServiceSelected(serviceGroup);
+  };
+
+  const handleServiceAddDeActivated = (id: string) => {
+    setGroupMembers((prevState) => {
+      return prevState.map((ser) => {
+        if (ser.id === id) {
+          return {
+            ...ser,
+            addServiceActivated: !ser.addServiceActivated,
+          };
+        } else {
+          return ser;
+        }
+      });
+    });
+    setWithServiceSelected([]);
+  };
+
+  const handleProductClick = (groupId: string, productGroup: ProductMember) => {
+    setGroupMembers((prevState) => {
+      return prevState.map((grp) => {
+        if (grp.id === groupId) {
+          return {
+            ...grp,
+            addProductActivated: !grp.addProductActivated,
+          };
+        } else {
+          return grp;
+        }
+      });
+    });
+    setWithProductSelected(productGroup);
+  };
+
+  const handleProductAddDeActivated = (id: string) => {
+    setGroupMembers((prevState) => {
+      return prevState.map((ser) => {
+        if (ser.id === id) {
+          return {
+            ...ser,
+            addProductActivated: !ser.addProductActivated,
+          };
+        } else {
+          return ser;
+        }
+      });
+    });
+    setWithProductSelected([]);
+  };
+
+  const handleServiceQtyChange = (value: number, id: string) => {
+    console.log('id***: ', id);
+    setGroupMembers((prevState) => {
       return prevState.map((service) => {
         if (service.id === id) {
           return {
             ...service,
-            serviceOptions: [...service.serviceOptions, 'Pedicure'],
+            qty: value,
           };
         } else {
           return service;
@@ -93,51 +192,47 @@ export const TablePackage = ({ menueservices }) => {
     });
   };
 
-  const DeleteServiceOption = (id) => {
-    setServices((prevState) => {
-      return prevState.map((serv) => {
-        if (serv.id === id) {
-          let updatedArr: string[] = [];
-          if (serv.serviceOptions.length > 1) {
-            updatedArr = serv?.serviceOptions?.slice(0, -1);
-          } else {
-            updatedArr = [];
-          }
+  const handleServiceGroupPriceChange = (value: number, id: string) => {
+    setGroupMembers((prevState) => {
+      return prevState.map((service) => {
+        if (service.id === id) {
           return {
-            ...serv,
-            serviceOptions: updatedArr,
+            ...service,
+            groupPrice: value,
           };
         } else {
-          return serv;
+          return service;
         }
       });
     });
   };
 
-  const ShowServiceOption = (service) => {
-    if (service?.serviceOptions?.length > 1) {
+  const ShowServiceOption = (service: GroupMember) => {
+    if (service?.serviceGroups?.length > 1) {
       return (
         <>
           <Box sx={{ display: 'flex', flexDirection: 'row' }}>
             <Box mb={2}>
-              Pedicure
+              {service?.serviceGroups[0]?.name}
               <TrashSvg
                 style={{ width: 14, height: 14 }}
-                onClick={() => DeleteServiceOption(service.id)}
+                onClick={() =>
+                  DeleteServiceOption(service.id, service?.serviceGroups[0]?.id)
+                }
               />
             </Box>
           </Box>
-          {service?.serviceOptions?.slice(1)?.map(() => {
+          {service?.serviceGroups?.slice(1)?.map((group: IService) => {
             return (
               <Box ml={2} sx={{ display: 'flex', flexDirection: 'row' }}>
                 <Body2 sx={{ color: '#808080' }} mr={1}>
                   Or
                 </Body2>
                 <Box mb={2}>
-                  Pedicure
+                  {group.name}
                   <TrashSvg
                     style={{ width: 14, height: 14 }}
-                    onClick={() => DeleteServiceOption(service.id)}
+                    onClick={() => DeleteServiceOption(service.id, group.id)}
                   />
                 </Box>
               </Box>
@@ -145,61 +240,67 @@ export const TablePackage = ({ menueservices }) => {
           })}
         </>
       );
-    } else if (service?.serviceOptions?.length === 1) {
+    } else if (service?.serviceGroups?.length === 1) {
       return (
         <Box mb={2}>
-          Pedicure
+          {service?.serviceGroups[0]?.name}
           <TrashSvg
             style={{ width: 14, height: 14 }}
-            onClick={() => DeleteServiceOption(service.id)}
+            onClick={() =>
+              DeleteServiceOption(service.id, service?.serviceGroups[0].id)
+            }
           />
         </Box>
       );
     }
   };
-  const handleServiceClick = (id) => {
-    setAddServiceType(true);
-    setServices((prevState) => {
-      return prevState.map((ser) => {
-        if (ser.id === id) {
-          return {
-            ...ser,
-            addActivated: !ser.addActivated,
-          };
-        } else {
-          return ser;
-        }
-      });
-    });
-  };
-  const handleOptionClose = (id) => {
-    setServices((prevState) => {
-      return prevState.map((ser) => {
-        if (ser.id === id) {
-          return {
-            ...ser,
-            addActivated: !ser.addActivated,
-          };
-        } else {
-          return ser;
-        }
-      });
-    });
-  };
-  const handleProductClick = (id) => {
-    setAddServiceType(false);
-    setServices((prevState) => {
-      return prevState.map((ser) => {
-        if (ser.id === id) {
-          return {
-            ...ser,
-            addActivated: !ser.addActivated,
-          };
-        } else {
-          return ser;
-        }
-      });
-    });
+
+  const ShowProductOption = (service: GroupMember) => {
+    if (service?.productGroups?.length > 1) {
+      return (
+        <>
+          <Box sx={{ display: 'flex', flexDirection: 'row' }}>
+            <Box mb={2}>
+              {service?.productGroups[0]?.name}
+              <TrashSvg
+                style={{ width: 14, height: 14 }}
+                onClick={() =>
+                  DeleteServiceOption(service.id, service?.productGroups[0]?.id)
+                }
+              />
+            </Box>
+          </Box>
+          {service?.productGroups?.slice(1)?.map((group: any) => {
+            return (
+              <Box ml={2} sx={{ display: 'flex', flexDirection: 'row' }}>
+                <Body2 sx={{ color: '#808080' }} mr={1}>
+                  Or
+                </Body2>
+                <Box mb={2}>
+                  {group.name}
+                  <TrashSvg
+                    style={{ width: 14, height: 14 }}
+                    onClick={() => DeleteServiceOption(service.id, group.id)}
+                  />
+                </Box>
+              </Box>
+            );
+          })}
+        </>
+      );
+    } else if (service?.productGroups?.length === 1) {
+      return (
+        <Box mb={2}>
+          {service?.productGroups[0]?.name}
+          <TrashSvg
+            style={{ width: 14, height: 14 }}
+            onClick={() =>
+              DeleteServiceOption(service.id, service?.productGroups[0].id)
+            }
+          />
+        </Box>
+      );
+    }
   };
   return (
     <TableContainer component={Paper}>
@@ -217,8 +318,8 @@ export const TablePackage = ({ menueservices }) => {
           <TableRow>
             <TableCell>Service Group</TableCell>
             <TableCell>&nbsp;</TableCell>
-            <TableCell>Discount Price</TableCell>
-            <TableCell>Qty</TableCell>
+            <TableCell>Price</TableCell>
+            <TableCell>Visit</TableCell>
             <TableCell>Group Price</TableCell>
           </TableRow>
         </TableHead>
@@ -241,12 +342,13 @@ export const TablePackage = ({ menueservices }) => {
             },
           }}
         >
-          {services?.map((service) => {
+          {groupMembers?.map((group) => {
             return (
-              <TableRow ref={boxRef} sx={{ cursor: 'pointer' }} key={'idmy2'}>
+              <TableRow ref={boxRef} sx={{ cursor: 'pointer' }} key={group.id}>
                 <TableCell scope='row'>
-                  {ShowServiceOption(service)}
-                  {!service?.addActivated ? (
+                  {ShowServiceOption(group)}
+                  {ShowProductOption(group)}
+                  {!group?.addServiceActivated ? (
                     <Box
                       display='flex'
                       sx={{ mt: 1, width: '300px' }}
@@ -263,7 +365,9 @@ export const TablePackage = ({ menueservices }) => {
                         Add
                         <Button
                           sx={{ px: 0.5, m: 0 }}
-                          onClick={() => handleServiceClick(service.id)}
+                          onClick={() =>
+                            handleServiceClick(group.id, group.serviceGroups)
+                          }
                           color='primary'
                         >
                           service
@@ -271,7 +375,9 @@ export const TablePackage = ({ menueservices }) => {
                         or
                         <Button
                           sx={{ px: 0.5, m: 0 }}
-                          onClick={() => handleProductClick(service.id)}
+                          onClick={() =>
+                            handleProductClick(group.id, group.productGroups)
+                          }
                           color='primary'
                         >
                           product
@@ -281,11 +387,28 @@ export const TablePackage = ({ menueservices }) => {
                     </Box>
                   ) : (
                     <MenuMultipleChoiceGrouped
-                      handleClose={() => setFilterValue('')}
+                      id='menu multipel addpackage section'
+                      handleClose={() => handleServiceAddDeActivated(group.id)}
                       boxRef={boxRef}
-                      handleChange={handleServiceChange}
+                      handleChange={(val: IOption) =>
+                        handleServiceChange(val, group.id)
+                      }
                       selected={withServiceSelected}
                       options={menueservices?.results}
+                    />
+                  )}
+                  {!group?.addProductActivated ? (
+                    <></>
+                  ) : (
+                    <MenuMultipleChoiceUnGrouped
+                      id='menu multiple ungrouped add package section'
+                      handleClose={() => handleProductAddDeActivated(group.id)}
+                      boxRef={boxRef}
+                      handleChange={(val: ProductMember) =>
+                        handleProductChange(val, group.id)
+                      }
+                      selected={withProductSelected}
+                      options={menueproducts?.results}
                     />
                   )}
                 </TableCell>
@@ -293,7 +416,8 @@ export const TablePackage = ({ menueservices }) => {
                 <TableCell>
                   <Box display='flex' sx={{ mt: 1 }} flexDirection='column'>
                     <Body2 fontSize={14} fontWeight={500}>
-                      AED 00.00
+                      AED
+                      {Number(group?.groupPrice / group?.qty).toFixed(2)}
                     </Body2>
                     <Body2 sx={{ color: '#808080' }}>Per service</Body2>
                   </Box>
@@ -306,8 +430,12 @@ export const TablePackage = ({ menueservices }) => {
                         height: '30px',
                       },
                     }}
+                    type='number'
+                    onChange={(e) =>
+                      handleServiceQtyChange(parseInt(e.target.value), group.id)
+                    }
                     sx={{ width: '50px' }}
-                    value={1}
+                    value={group.qty || 0}
                   />
                 </TableCell>
                 <TableCell>
@@ -319,55 +447,64 @@ export const TablePackage = ({ menueservices }) => {
                       },
                     }}
                     sx={{ width: '100px' }}
-                    value={'AED 00.00'}
+                    type='number'
+                    value={group.groupPrice || 0}
+                    onChange={(e) =>
+                      handleServiceGroupPriceChange(
+                        parseInt(e.target.value),
+                        group.id
+                      )
+                    }
                   />
                 </TableCell>
               </TableRow>
             );
           })}
-          {!AddGroupActivated && (
-            <TableRow sx={{ cursor: 'pointer' }} key={'idmy2'}>
-              <TableCell scope='row'>
-                <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
-                  <AddSquare
-                    style={{ cursor: 'pointer' }}
-                    onClick={() =>
-                      setServices((prevState) => [
-                        ...prevState,
-                        { id: services.length + 1, addActivated: false },
-                      ])
-                    }
-                  />{' '}
-                  <Body2
-                    alignItems='center'
-                    justifyContent='center'
-                    display='flex'
-                    sx={{
-                      ml: 1,
-                      color: (theme: any) => theme.palette.primary.main,
-                      cursor: 'pointer',
-                    }}
-                    onClick={() =>
-                      setServices((prevState) => [
-                        ...prevState,
-                        {
-                          id: services.length + 1,
-                          addActivated: false,
-                          serviceOptions: [],
-                        },
-                      ])
-                    }
-                  >
-                    Add Group
-                  </Body2>
-                </Box>
-              </TableCell>
-              <TableCell>&nbsp;</TableCell>
-              <TableCell>&nbsp;</TableCell>
-              <TableCell>&nbsp;</TableCell>
-              <TableCell>&nbsp;</TableCell>
-            </TableRow>
-          )}
+          <TableRow sx={{ cursor: 'pointer' }} key={'table row package row'}>
+            <TableCell scope='row'>
+              <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
+                <AddSquare
+                  style={{ cursor: 'pointer' }}
+                  onClick={() =>
+                    setGroupMembers((prevState) => [
+                      ...prevState,
+                      { id: groupMembers.length + 1, addActivated: false },
+                    ])
+                  }
+                />{' '}
+                <Body2
+                  alignItems='center'
+                  justifyContent='center'
+                  display='flex'
+                  sx={{
+                    ml: 1,
+                    color: (theme: any) => theme.palette.primary.main,
+                    cursor: 'pointer',
+                  }}
+                  onClick={() =>
+                    setGroupMembers((prevState) => [
+                      ...prevState,
+                      {
+                        id: groupMembers.length + 1,
+                        addServiceActivated: false,
+                        addProductActivated: false,
+                        serviceGroups: [],
+                        productGroups: [],
+                        qty: 1,
+                        groupPrice: 1,
+                      },
+                    ])
+                  }
+                >
+                  Add Group
+                </Body2>
+              </Box>
+            </TableCell>
+            <TableCell>&nbsp;</TableCell>
+            <TableCell>&nbsp;</TableCell>
+            <TableCell>&nbsp;</TableCell>
+            <TableCell>&nbsp;</TableCell>
+          </TableRow>
         </TableBody>
       </Table>
     </TableContainer>

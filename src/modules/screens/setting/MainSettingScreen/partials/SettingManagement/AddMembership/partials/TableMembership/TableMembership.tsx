@@ -121,7 +121,7 @@ export const TableMembership = () => {
               );
             })}
           {/* {!AddGroupActivated && ( */}
-          <TableRow key={'idmy2'}>
+          <TableRow key={'table membership row add group'}>
             <TableCell scope='row'>
               <Box
                 display='flex'

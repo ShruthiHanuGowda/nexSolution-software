@@ -1,15 +1,14 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { DiscountSidebar } from '../DiscountSidebar';
-import {
-  Box,
-  Grid,
-  Body2,
-} from '@flyksoft/design/components';
-import { UploadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
-import { SharedTable } from '../SharedTable/SharedTable';
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useGetDiscounts } from 'apis/settings/Discount/discount';
+
+import { Body2, Box, Grid } from '@flyksoft/design/components';
+import { FlashDiskSvg, UploadSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { DiscountSidebar } from '../DiscountSidebar';
+import { SharedTable } from '../SharedTable/SharedTable';
 const rows = [
   {
     Date: '2/13/2024',
@@ -38,6 +37,11 @@ const DropMenueItems = [
 export const DailyDealsTablePage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
+  const [page, setPage] = useState<number>(1);
+  const { data: discountList, isLoading } = useGetDiscounts(page);
+  const handlePageChange = (page: number) => {
+    setPage(page);
+  };
   return (
     <>
       <Grid
@@ -63,7 +67,13 @@ export const DailyDealsTablePage = () => {
           </Grid>
         )}
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
-          <Grid container direction={"row"} mt={2} ml={2} sx={{ justifyContent: "space-between" }}>
+          <Grid
+            container
+            direction={'row'}
+            mt={2}
+            ml={2}
+            sx={{ justifyContent: 'space-between' }}
+          >
             <Grid item>
               <Body2 fontSize={20} fontWeight={600}>
                 Daily Deals
@@ -100,9 +110,12 @@ export const DailyDealsTablePage = () => {
             </Grid>
           </Grid>
           <SharedTable
-            rows={rows}
+            rows={discountList?.results}
             DropMenueItems={DropMenueItems}
             addRoute={ROUTES.SETTING_DAILY_DEALS_ADD.main.href}
+            lastPage={discountList?.lastPage}
+            page={page}
+            handlePageChange={handlePageChange}
           />
         </Grid>
       </Grid>

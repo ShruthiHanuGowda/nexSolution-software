@@ -1,3 +1,5 @@
+import dayjs from 'dayjs';
+
 export function formatDate(dateString: string) {
   const date = new Date(dateString);
   const year = date.getFullYear();
@@ -5,6 +7,19 @@ export function formatDate(dateString: string) {
   const day = String(date.getDate()).padStart(2, '0');
 
   return `${year}-${month}-${day}`;
+}
+export function formatDateToMonth(dateString: string) {
+  if (isNaN(Date.parse(dateString))) {
+    console.error('Invalid date string:', dateString);
+    return '';
+  }
+  const date = new Date(dateString);
+  const options = { year: 'numeric', month: 'long' };
+  return new Intl.DateTimeFormat('en-US', options).format(date);
+}
+export function convertTimeToTimePicker(timeString: string) {
+  const [hours, minutes] = timeString.split(':');
+  return dayjs().hour(Number(hours)).minute(Number(minutes));
 }
 
 export function getCurrentDate() {
@@ -53,4 +68,18 @@ export function calculateDuration(startAt, endAt) {
   }
 
   return duration;
+}
+
+export function addMinutes(time, minutes) {
+  const [hours, mins] = time.split(':').map(Number);
+
+  const date = new Date();
+  date.setHours(hours, mins);
+  date.setMinutes(date.getMinutes() + minutes);
+
+  return date.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
 }

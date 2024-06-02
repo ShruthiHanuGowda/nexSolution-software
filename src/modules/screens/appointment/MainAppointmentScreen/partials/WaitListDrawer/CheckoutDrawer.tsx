@@ -1,25 +1,24 @@
 import { Typography } from '@mui/material';
 import { useGetAppointmentDetails } from 'apis/Appointment/AppointmentApi';
 import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
-import { atom, useAtom } from 'jotai';
+import { atom, useAtom, useSetAtom } from 'jotai';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
+import CheckoutDetails from '../CheckoutDrawer/CheckoutDetails';
 import CustomerCheckout from '../CheckoutDrawer/CustomerCheckout';
 import MoreCheckout from '../CheckoutDrawer/MoreCheckout';
 import ProductsCheckout from '../CheckoutDrawer/ProductsCheckout';
 import ServicesCheckout from '../CheckoutDrawer/ServicesCheckout';
+import { paymentDrawerAtom } from '../PaymentDrawer';
 
 export const checkoutDrawerAtom = atom('');
-export const appointmentEditCheckoutAtom = atom();
 
 export const CheckoutDrawer = () => {
-  const [appointmentEditCheckout, setAppointmentEditCheckout] = useAtom(
-    appointmentEditCheckoutAtom
-  );
-  console.log('appointmentEditCheckout', appointmentEditCheckout);
   const [checkoutDrawer, setCheckoutDrawer] = useAtom(checkoutDrawerAtom);
+  // const setCheckoutPreviewDrawer = useSetAtom(checkoutPreviewDrawerAtom);
+  const setPaymentDrawer = useSetAtom(paymentDrawerAtom);
 
   const { data: appointmentDetails } = useGetAppointmentDetails(checkoutDrawer);
 
@@ -57,10 +56,12 @@ export const CheckoutDrawer = () => {
           <H5>Checkout</H5>
         </Box>
         <Divider />
+
         <CustomerCheckout invoiceId={appointmentDetails?.invoice} />
+        <CheckoutDetails invoiceId={appointmentDetails?.invoice} />
         <ServicesCheckout invoiceId={appointmentDetails?.invoice} />
         <ProductsCheckout invoiceId={appointmentDetails?.invoice} />
-        <MoreCheckout />
+        <MoreCheckout invoiceId={appointmentDetails?.invoice} />
       </Box>
 
       <Divider sx={{ mt: 3 }} />
@@ -70,7 +71,7 @@ export const CheckoutDrawer = () => {
             Subtotal
           </Typography>
           <Typography fontSize={14} fontWeight={600}>
-            AED 00.00
+            {invoiceDetails?.currencyType} {invoiceDetails?.subTotal}
           </Typography>
         </Box>
 
@@ -92,8 +93,12 @@ export const CheckoutDrawer = () => {
               height: '51px',
             }}
             variant='contained'
+            onClick={() => {
+              setPaymentDrawer(appointmentDetails?.invoice);
+              setCheckoutDrawer('');
+            }}
           >
-            Payment
+            Checkout
           </Button>
         </Box>
       </Box>

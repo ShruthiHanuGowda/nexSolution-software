@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { ListSubheader } from '@mui/material';
+
 import {
   Body2,
-  ButtonBase,
+  Box,
   Paper,
   Table,
   TableBody,
@@ -10,21 +11,19 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Box,
 } from '@flyksoft/design';
-import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { AutoComplete } from '@flyksoft/design/components/inputs/AutoComplete/AutoComplete';
-import { ListSubheader } from '@mui/material';
-import {
-  ListItemText,
-  ListItem,
-  List,
-} from '@flyksoft/design/components/importer';
-import { MuiTextField } from '@flyksoft/design/theme/partials/components/inputs/MuiTextField/MuiTextField';
-import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import {
+  List,
+  ListItem,
+  ListItemText,
+} from '@flyksoft/design/components/importer';
+import { AutoComplete } from '@flyksoft/design/components/inputs/AutoComplete/AutoComplete';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { MuiTextField } from '@flyksoft/design/theme/partials/components/inputs/MuiTextField/MuiTextField';
+import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 
 const options = [
   {
@@ -227,7 +226,10 @@ export const TableManualPackage = () => {
         >
           {services?.map((service) => {
             return (
-              <TableRow sx={{ cursor: 'pointer' }} key={'idmy2'}>
+              <TableRow
+                sx={{ cursor: 'pointer' }}
+                key={'services row table manual packages'}
+              >
                 <TableCell scope='row'>
                   {ShowServiceOption(service)}
                   {!service?.addActivated ? (
@@ -332,7 +334,10 @@ export const TableManualPackage = () => {
             );
           })}
           {!AddGroupActivated && (
-            <TableRow sx={{ cursor: 'pointer' }} key={'idmy2'}>
+            <TableRow
+              sx={{ cursor: 'pointer' }}
+              key={'add group activated table manual package'}
+            >
               <TableCell scope='row'>
                 <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
                   <AddSquare

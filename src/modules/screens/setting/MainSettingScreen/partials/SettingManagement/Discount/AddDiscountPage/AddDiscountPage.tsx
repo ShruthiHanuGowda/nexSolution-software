@@ -1,17 +1,14 @@
-import { useState } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
+
+import { Grid } from '@flyksoft/design/components';
+
 import { DiscountSidebar } from '../DiscountSidebar';
-import { useTheme } from '@mui/system';
-import {
-  Button,
-  Box,
-  Grid,
-  Body2
-} from '@flyksoft/design/components';
+
 import { AddDiscount } from './AddDiscount/AddDiscount';
 
-export const AddDiscountPage = () => {
+export const AddDiscountPage = ({ edit }) => {
   const matches = useMediaQuery('(min-width:900px)');
+  
   return (
     <>
       <Grid
@@ -37,7 +34,7 @@ export const AddDiscountPage = () => {
           </Grid>
         )}
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
-          <AddDiscount />
+          <AddDiscount edit={edit} />
         </Grid>
       </Grid>
     </>

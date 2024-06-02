@@ -37,6 +37,7 @@ export * from './ImportSvg';
 export * from './LeftTailedArrow';
 export * from './LocationSvg';
 export * from './MarketingSvg';
+export * from './MenuKebab';
 export * from './MenuMeatballs';
 export * from './MenuMobileIcon';
 export * from './MessageCloudIcon';

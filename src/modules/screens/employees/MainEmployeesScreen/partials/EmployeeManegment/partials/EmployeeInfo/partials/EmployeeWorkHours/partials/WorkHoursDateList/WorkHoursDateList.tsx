@@ -49,13 +49,19 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
             p: { lg: 3, xs: 1 },
           }}
         >
-          {props?.times?.map((time) => (
+          {!props?.workingHrs?.isNotWorking ? (
+            props?.times?.map((time) => (
+              <Body2 sx={{ fontWeight: 600 }} fontSize={{ lg: 16, xs: 9 }}>
+                {' '}
+                {moment(time.startAt, 'HH:mm:ss').format('h:mm A')} -
+                {moment(time.endAt, 'HH:mm:ss').format('h:mm A')}
+              </Body2>
+            ))
+          ) : (
             <Body2 sx={{ fontWeight: 600 }} fontSize={{ lg: 16, xs: 9 }}>
-              {' '}
-              {moment(time.startAt, 'HH:mm:ss').format('h:mm A')} -
-              {moment(time.endAt, 'HH:mm:ss').format('h:mm A')}
+              {`Not Working: ${props?.workingHrs?.reason}`}
             </Body2>
-          ))}
+          )}
           {props?.times?.length === 0 && (
             <Body2 sx={{ fontWeight: 600 }}> </Body2>
           )}
@@ -76,6 +82,8 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
             handleClose();
             setOpenRepeatingShiftsModal(true);
           }}
+          isNotWorking={props?.workingHrs?.isNotWorking}
+          reason={props?.workingHrs?.reason}
         />
       </Modal>
 
@@ -87,6 +95,8 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
           onClose={() => setOpenRepeatingShiftsModal(false)}
           date={props.date}
           thisDayOnly={thisDayOnly}
+          isNotWorking={props?.workingHrs?.isNotWorking}
+          reason={props?.workingHrs?.reason}
         />
       </Modal>
     </>

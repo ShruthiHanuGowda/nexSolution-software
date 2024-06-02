@@ -192,10 +192,10 @@ export const Membership = () => {
                         Service Group
                       </TableCell>
                       <TableCell sx={{ fontWeight: 600 }} align='left'>
-                        Discount Price
+                        Price
                       </TableCell>
                       <TableCell sx={{ fontWeight: 600 }} align='center'>
-                        Qty
+                        Visit
                       </TableCell>
                       <TableCell sx={{ fontWeight: 600 }} align='right'>
                         Group Price

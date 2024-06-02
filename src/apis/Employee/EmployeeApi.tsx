@@ -174,8 +174,6 @@ export const employeesApi = createApi({
   }),
 });
 
-console.log('employeesApi: ', employeesApi);
-
 export const {
   useGetEmployeesQuery,
   useCreateEmployeeMutation,

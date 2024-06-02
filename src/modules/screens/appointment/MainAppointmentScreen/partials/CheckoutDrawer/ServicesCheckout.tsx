@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import { Autocomplete, ListSubheader, Paper, Typography } from '@mui/material';
 import { useGetEmployeesServiceSearch } from 'apis/Employee/EmployeeApis';
-import {
-  useAddInvoiceService,
-  useGetInvoiceDetail,
-} from 'apis/Invoice/invoiceApi';
+import { useAddInvoiceService } from 'apis/Invoice/invoiceApi';
 import { useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, Box, InputText } from '@flyksoft/design/components';
@@ -12,7 +9,6 @@ import { AddSquare } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import { appintmentTimeAtom } from '../../MainAppointmentScreen';
-import ServiceCheckoutComponent from '../CheckoutDrawer/ServiceCheckoutComponent';
 
 const ServicesCheckout = ({ invoiceId }) => {
   const [serviceQuery, setServiceQuery] = useState(' ');
@@ -25,7 +21,6 @@ const ServicesCheckout = ({ invoiceId }) => {
     serviceQuery,
     selectedAppintmentTime?.employee
   );
-  const { data: invoiceDetails } = useGetInvoiceDetail(invoiceId);
 
   const addInvoiceService = useAddInvoiceService(invoiceId);
 
@@ -53,7 +48,7 @@ const ServicesCheckout = ({ invoiceId }) => {
   };
   return (
     <Box>
-      {invoiceDetails?.services?.map((service, index) => {
+      {/* {invoiceDetails?.services?.map((service, index) => {
         return (
           <ServiceCheckoutComponent
             key={index}
@@ -61,7 +56,7 @@ const ServicesCheckout = ({ invoiceId }) => {
             invoiceId={invoiceId}
           />
         );
-      })}
+      })} */}
       {showAutocomplete ? (
         <Autocomplete
           PaperComponent={({ children }) => (

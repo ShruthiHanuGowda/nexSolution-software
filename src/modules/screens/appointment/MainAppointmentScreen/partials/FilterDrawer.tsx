@@ -8,6 +8,7 @@ import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
 import { useGetResourcesGroups } from 'apis/Resource/resourseApi';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
 import { atom, useAtom } from 'jotai';
+import { atomWithStorage } from 'jotai/utils';
 
 import {
   Box,
@@ -38,12 +39,13 @@ export const appointmentsFilter = atom<AppointmentFilter>({
   resourceIds: [],
   serviceCategoryIds: [],
   startDate: '2024-04-01',
-  endDate: '2024-05-30',
+  endDate: '2024-06-30',
 });
+export const selectedEmployeeItemsAtom = atomWithStorage('selectedItems', []);
 export const FilterDrawer = (props: FilterDrawerProps) => {
   const [employeeQuery, setEmployeeQuery] = useState(' ');
   const [employees, setEmployees] = useAtom(selectedEmployeeAppointmentsAtom);
-  const [selectedItems, setSelectedItems] = useState(employees);
+  const [selectedItems, setSelectedItems] = useAtom(selectedEmployeeItemsAtom);
   const [selectedCatItems, setSelectedCatItems] = useState([]);
   const [selectedSourceItems, setSelectedSourseItems] = useState([]);
   const [agenda, setAgenda] = useAtom(agendaFilterAtom);
@@ -53,7 +55,6 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
   const { data: searchEmployee } = useGetEmployeesSearch(employeeQuery);
   const { data: categories } = useFetchCategoriesQuery('service');
   const { data: resourcesGroups } = useGetResourcesGroups();
-  console.log('appointmentFilter1', appointmentFilter);
   const employeesList =
     searchEmployee?.results?.map((employee) => ({
       label: employee.name,

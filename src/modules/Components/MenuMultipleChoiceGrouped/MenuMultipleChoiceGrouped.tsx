@@ -22,7 +22,7 @@ interface IOption {
 interface IMenuMultipleChoiceGroupedProps {
   id: string;
   handleClose: () => void;
-  handleChange: () => void;
+  handleChange: (value: IOption) => void;
   boxRef: any;
   options: IOption[];
   selected: IOption[];
@@ -76,7 +76,7 @@ export const MenuMultipleChoiceGrouped: React.FC<
         </Grid>
         {props.options.map((option) => {
           return (
-            <>
+            <div>
               <MenuItem
                 disabled={true}
                 onClick={() => console.log('meanng')}
@@ -94,44 +94,23 @@ export const MenuMultipleChoiceGrouped: React.FC<
                 return (
                   <MenuItem
                     disabled={false}
-                    onClick={() => props.handleChange(service.name)}
+                    onClick={() => props.handleChange(service)}
                     key={service.id}
-                    value={service.name}
+                    value={service.id}
                     sx={{ py: 0 }}
                   >
                     <Checkbox
-                      checked={props.selected.indexOf(service.name) > -1}
+                      checked={props.selected.some(
+                        (sel) => sel.id === service.id
+                      )}
                     />
                     <ListItemText primary={service.name} />
                   </MenuItem>
                 );
               })}
-            </>
+            </div>
           );
         })}
-        {/* {props.options.map((option: IOption) => (
-          <MenuItem
-            disabled={option.disabled}
-            onClick={() => props.handleChange(option.value)}
-            key={option.value}
-            value={option.value}
-            sx={{ py: 0 }}
-          >
-            {!option.disabled ? (
-              <>
-                <Checkbox checked={props.selected.indexOf(option.value) > -1} />
-                <ListItemText primary={option.value} />
-              </>
-            ) : (
-              <ListItemText
-                sx={{
-                  color: '#808080',
-                }}
-                primary={option.value}
-              />
-            )}
-          </MenuItem>
-        ))} */}
       </Menu>
     </div>
   );

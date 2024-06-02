@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router';
 import { useMediaQuery, useTheme } from '@mui/material';
 
@@ -10,20 +10,23 @@ import { TableOverview } from './TableOverview';
 
 interface ISharedTableProps extends ITableOverviewProps {
   addRoute: string;
+  lastPage: number;
+  handlePageChange: (page: number) => void;
+  page: number;
 }
 
 export const SharedTable: React.FC<ISharedTableProps> = (props) => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
-  const [campaignInfoOpen, setCampaignInfoOpen] = useState<boolean>(false);
   const navigate = useNavigate();
+
   return (
     <>
       <Box>
         <Box sx={{ flex: 1 }} pb={40}>
           <TableOverview
             DropMenueItems={props.DropMenueItems}
-            rows={props.rows}
+            rows={props?.rows}
           />
         </Box>
         <Box
@@ -45,8 +48,10 @@ export const SharedTable: React.FC<ISharedTableProps> = (props) => {
               },
             }}
             size={!isMatch ? 'large' : 'medium'}
-            count={4}
-            defaultPage={0}
+            count={props.lastPage}
+            page={props.page}
+            defaultPage={1}
+            onChange={(_, value) => props.handlePageChange(value)}
             shape='rounded'
           />
           <Box></Box>

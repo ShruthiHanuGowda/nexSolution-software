@@ -1,8 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
+import axios from 'axios';
 import { useAtomValue } from 'jotai';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
+import { CustomerResponse } from 'types/Customer/customer';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import {
@@ -11,7 +13,6 @@ import {
 } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerDetailsHistory/partials/HistoryFilterDrawer';
 import { timeLineFilterAtom } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerTabs/partials';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
-
 const createCustomer = async (
   branchId: string,
   newCustomer: any,
@@ -572,17 +573,12 @@ export const useAddTimeLine = (customerId: string) => {
   );
 };
 
-const fetchMemberShips = async (
-  customerId: string,
-  branchId: string,
-  token: string
-) => {
+const fetchMemberShips = async (customerId: string, token: string) => {
   const response = await fetch(
     `${BASE_URL}/customer/${customerId}/memberships`,
     {
       headers: {
         token: token,
-        branchId: branchId,
         page: 1,
         itemCount: 100,
       },
@@ -597,20 +593,16 @@ export const useGetMemberships = (customerId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['memberships', customerId, branchId],
+    ['memberships', customerId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchMemberShips(
-        customerId,
-        branchId!,
-        loginResponse?.accessToken
-      );
+      return fetchMemberShips(customerId, loginResponse?.accessToken);
     },
     {
-      enabled: !!customerId && !!loginResponse?.accessToken && branchId,
+      enabled: !!customerId && !!loginResponse?.accessToken && !!branchId,
     }
   );
 };
@@ -938,54 +930,40 @@ export const useDeleteTimeLine = (customerId: string) => {
     }
   );
 };
+export const useGetCustomersQuery = (query: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery<{ results: CustomerResponse[] }>(
+    ['customers', query],
+    () => axios.get(`${BASE_URL}/search/customer/${query}`).then((x) => x.data),
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+const fetchSearchCustomers = async (query: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/search/customer/${query}`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetSearchCustomers = (query: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['searchCustomers', query],
 
-// const updateTimeline = async (
-//   branchId: string,
-//   customerId: string,
-//   timelineId: string,
-//   timeline: any,
-//   token: string
-// ) => {
-//   const response = await fetch(
-//     `${BASE_URL}/customer/${customerId}/timeLine/${timelineId}`,
-//     {
-//       method: 'POST',
-//       headers: {
-//         token: token,
-//         branchId: branchId,
-//         id: customerId,
-//         timeline: timelineId,
-//         'Content-Type': 'application/json',
-//       },
-//       body: JSON.stringify(timeline),
-//     }
-//   );
-//   if (!response.ok) {
-//     throw new Error('Network response was not ok');
-//   }
-//   return response.json();
-// };
-// export const useUpdateTimeline = (branchId: string, customerId: string) => {
-//   const loginResponse = useAtomValue(loginResponseAtom);
-//   const query = useQuery(
-//     ['updateTimeline', branchId, filter],
-//     () => {
-//       if (!loginResponse?.accessToken) {
-//         throw new Error('Access token is not available');
-//       }
-//       return updateTimeline(
-//         branchId,
-//         customerId,
-//         timelineId,
-//         timeline,
-//         loginResponse?.accessToken
-//       );
-//     },
-//     {
-//       onSuccess: () => {},
-//       enabled: !!loginResponse?.accessToken,
-//     }
-//   );
-
-//   return query;
-// };
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchSearchCustomers(query, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!query && !!loginResponse?.accessToken,
+    }
+  );
+};

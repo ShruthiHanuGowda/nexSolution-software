@@ -1,7 +1,10 @@
-
-
 import { useNavigate } from 'react-router-dom';
+import { TextField } from '@mui/material';
+import { useAtom } from 'jotai';
+import { IDiscountItemProduct } from 'types/Setting/Discount/Discount';
+
 import {
+  Body2,
   ButtonBase,
   Paper,
   Table,
@@ -12,19 +15,50 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { DeleteSvg } from '@flyksoft/icons/svg';
-import { TextField } from '@mui/material';
 
-const SERVICES = [
-  {
-    product: "Shampoo / Conditioner"
-  },
-  {
-    product: "Shampoo / Conditioner /Treatmen / Ceratin"
-  },
-]
+import { productItemOptionSelected } from '../../DiscountTablePage';
 
 export const ProductsTable = (props) => {
-  const navigate = useNavigate();
+  const [productItems, setProductItems] = useAtom<IDiscountItemProduct[]>(
+    productItemOptionSelected
+  );
+
+  console.log('productItems: ', productItems);
+
+  const handleDiscountChange = (id: string | number, discount: number) => {
+    setProductItems((prevState) => {
+      return prevState.map((prd) => {
+        if (prd.id === id) {
+          return {
+            ...prd,
+            discount: discount,
+          };
+        } else return prd;
+      });
+    });
+  };
+
+  const handleVisitChange = (id: string | number, visit: number) => {
+    setProductItems((prevState) => {
+      return prevState.map((prd) => {
+        if (prd.id === id) {
+          return {
+            ...prd,
+            visit: visit,
+          };
+        } else return prd;
+      });
+    });
+  };
+
+  const handleDeleteProduct = (id: string | number) => {
+    setProductItems((prevState) => {
+      return prevState.filter((prd) => {
+        return prd.id !== id;
+      });
+    });
+  };
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -62,7 +96,7 @@ export const ProductsTable = (props) => {
             },
           }}
         >
-          {SERVICES.map((row, index) => (
+          {productItems.map((prd, index) => (
             <TableRow
               sx={{
                 cursor: 'pointer',
@@ -70,13 +104,55 @@ export const ProductsTable = (props) => {
                   fontWeight: '600',
                 },
               }}
-              key={index}
+              key={prd?.id || index}
             >
-              <TableCell scope='row'>{row.product}</TableCell>
-              <TableCell> <TextField sx={{ '&.MuiTextField-root': { width: '6rem' }, '& input': { padding: '0rem !important', paddingTop: '.5rem !important' } }} /> </TableCell>
-              <TableCell> <TextField sx={{ '&.MuiTextField-root': { width: '6rem' }, '& input': { padding: '0rem !important', paddingTop: '.5rem !important' } }} /> </TableCell>
-              <TableCell onClick={(event) => event.stopPropagation()}>
-                <ButtonBase>
+              <TableCell scope='row'>
+                {' '}
+                {prd?.products?.map((eachPrd) => {
+                  return <Body2>{eachPrd?.name}</Body2>;
+                })}
+              </TableCell>
+              <TableCell>
+                {' '}
+                <TextField
+                  type='number'
+                  sx={{
+                    '&.MuiTextField-root': { width: '6rem' },
+                    '& input': {
+                      padding: '0rem !important',
+                      paddingTop: '.5rem !important',
+                    },
+                  }}
+                  onChange={(e) =>
+                    handleDiscountChange(prd.id, parseInt(e.target.value))
+                  }
+                  value={prd.discount}
+                />{' '}
+              </TableCell>
+              <TableCell>
+                {' '}
+                <TextField
+                  type='number'
+                  sx={{
+                    '&.MuiTextField-root': { width: '6rem' },
+                    '& input': {
+                      padding: '0rem !important',
+                      paddingTop: '.5rem !important',
+                    },
+                  }}
+                  onChange={(e) =>
+                    handleVisitChange(prd.id, parseInt(e.target.value))
+                  }
+                  value={prd.visit}
+                />{' '}
+              </TableCell>
+              <TableCell>
+                <ButtonBase
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    handleDeleteProduct(prd.id);
+                  }}
+                >
                   <DeleteSvg />
                 </ButtonBase>
               </TableCell>

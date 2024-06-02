@@ -1,8 +1,8 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { TService } from 'types/TService';
 
@@ -239,14 +239,13 @@ export const useGetServicesQuery = (query: string) => {
   );
 };
 
-export const useGetServices = () => {
-  const { data } = useQuery<{
+export const useGetAllServices = () => {
+  const { data, isLoading } = useQuery<{
     enableProcessingAndFinishingTime: boolean;
     enableBufferTime: boolean;
     results: TService[];
-  }>(['services'], () => axios.get(`${BASE_URL}/services`).then((x) => x.data));
-
-  return { data };
+  }>(['services'], () => axios.get(`${BASE_URL}/services/`).then((x) => x.data));
+  return { data, isLoading };
 };
 
 export const useCreateServiceMutation = () => {

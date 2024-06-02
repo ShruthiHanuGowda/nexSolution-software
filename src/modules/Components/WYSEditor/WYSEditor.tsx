@@ -1,29 +1,43 @@
-import { useState, useRef } from 'react';
+import { useMemo, useState } from 'react';
 import JoditEditor from 'jodit-react';
 
-export const WYSEditor = ({ placeholder }) => {
-  const editor = useRef(null);
+export const WYSEditor = ({ placeholder, onChange, value }) => {
   const [content, setContent] = useState('');
-  const joditButtons = [
-    "bold",
-    "italic",
-    "link",
-  ];
-  const toolbarConfig = {
-    buttons: 'bold,italic,underline', // Specify the buttons you need
+  const config = {
+    buttons: [
+      'bold',
+      'italic',
+      'underline',
+      'strikethrough',
+      '|',
+      'ul',
+      'ol',
+      '|',
+      'center',
+      'left',
+      'right',
+      'justify',
+      '|',
+      'link',
+      'image',
+    ],
+    uploader: { insertImageAsBase64URI: true },
+    removeButtons: ['brush', 'file'],
+    showXPathInStatusbar: false,
+    showCharsCounter: false,
+    showWordsCounter: false,
+    toolbarAdaptive: false,
   };
-  return (
-    <JoditEditor
-      ref={editor}
-      value={content}
-      config={{
-        buttons: ['bold', 'italic','link', 'ul'],
-        readonly: false,
-        toolbarAdaptive: false
-      }}
-      tabIndex={1}
-      onBlur={newContent => setContent(newContent)}
-      onChange={() => { }}
-    />
+  return useMemo(
+    () => (
+      <JoditEditor
+        value={value}
+        config={config}
+        onBlur={(newContent) => setContent(newContent)} // preferred to use only this option to update the content for performance reasons
+        tabIndex={1}
+        onChange={(value) => onChange(value)}
+      />
+    ),
+    []
   );
 };

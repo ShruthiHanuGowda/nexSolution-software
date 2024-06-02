@@ -1,5 +1,5 @@
-import React, { ReactNode, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React from 'react';
+
 import {
   Paper,
   Table,
@@ -10,7 +10,8 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { DropMenue } from '@flyksoft/modules/Components';
-import { IDropMenueItem, ITableHeader, ITableOverviewProps } from './SharedTable.type';
+
+import { ITableOverviewProps } from './SharedTable.type';
 
 export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
   return (
@@ -31,8 +32,7 @@ export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
             <TableCell>Name</TableCell>
             <TableCell>Created by</TableCell>
             <TableCell>Date range</TableCell>
-            <TableCell>Status</TableCell>
-            <TableCell>Revenue</TableCell>
+            <TableCell>Visits</TableCell>
             <TableCell></TableCell>
           </TableRow>
         </TableHead>
@@ -55,25 +55,20 @@ export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
             },
           }}
         >
-          {props.rows.map((row) => (
-            <TableRow
-              sx={{ cursor: 'pointer' }}
-              key={row.Date}
-            >
-              <TableCell scope='row'>{row.Date}</TableCell>
-              <TableCell>{row.Name}</TableCell>
-              <TableCell>{row.CreatedBy}</TableCell>
-              <TableCell>{row.DateRange}</TableCell>
-              <TableCell>{row.Status}</TableCell>
-              <TableCell>{row.Revenue}</TableCell>
+          {props?.rows?.map((row) => (
+            <TableRow sx={{ cursor: 'pointer' }} key={row?.id}>
+              <TableCell scope='row'>{row?.date}</TableCell>
+              <TableCell>{row?.name}</TableCell>
+              <TableCell>{row?.createdBy}</TableCell>
+              <TableCell>{row?.dateRange?.startDate}</TableCell>
+              <TableCell>{row?.visits}</TableCell>
               <TableCell>
-                <DropMenue items={props.DropMenueItems} />
+                <DropMenue items={props.DropMenueItems} info={row?.id} />
               </TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
-
     </TableContainer>
   );
 };

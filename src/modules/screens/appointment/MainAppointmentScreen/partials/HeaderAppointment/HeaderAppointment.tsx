@@ -3,6 +3,7 @@ import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
+import { useCreateInvoice } from 'apis/Invoice/invoiceApi';
 import { useAtomValue, useSetAtom } from 'jotai';
 
 import { Body1, Body2, Box, ButtonBase, IconButton } from '@flyksoft/design';
@@ -10,6 +11,7 @@ import { AddSvg, ArrowLeft, ArrowRight, FilterSvg } from '@flyksoft/icons/svg';
 import { DocumentSvg } from '@flyksoft/icons/svg/common/DocumentSvg';
 
 import { agendaFilterAtom } from '../FilterDrawer';
+import { singleCheckoutDrawerAtom } from '../SingleCheckoutDrawer';
 import { checkoutDrawerAtom } from '../WaitListDrawer/CheckoutDrawer';
 const StyledToggleButtonGroup = styled(ToggleButtonGroup)(({ theme }) => ({
   '& .MuiToggleButtonGroup-grouped': {
@@ -39,7 +41,8 @@ export const HeaderAppointment = ({
 }) => {
   const [alignment, setAlignment] = React.useState('left');
   const setCheckoutDrawer = useSetAtom(checkoutDrawerAtom);
-
+  const createInvoice = useCreateInvoice();
+  const setSingleCheckoutDrawer = useSetAtom(singleCheckoutDrawerAtom);
   const handleAlignment = (
     event: React.MouseEvent<HTMLElement>,
     newAlignment: string
@@ -126,7 +129,17 @@ export const HeaderAppointment = ({
       )}
       <Box sx={{ display: 'flex', gap: 1 }}>
         <IconButton
-          onClick={() => setCheckoutDrawer('true')}
+          onClick={() => {
+            createInvoice.mutate(
+              {},
+              {
+                onSuccess: (data) => {
+                  console.log('data', data);
+                  setSingleCheckoutDrawer(data.id);
+                },
+              }
+            );
+          }}
           sx={{
             backgroundColor: (theme) => theme.palette.primary.main,
             boxShadow: (theme) => theme.shadows[13],

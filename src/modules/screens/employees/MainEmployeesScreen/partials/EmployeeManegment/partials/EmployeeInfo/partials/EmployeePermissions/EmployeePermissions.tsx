@@ -13,6 +13,7 @@ import { PermissionUserProfile } from './partials/PermissionUserProfile';
 import {
   PermissionCashDrawer,
   PermissionClient,
+  PermissionEmailMarketing,
   PermissionForm,
   PermissionGiftCards,
   PermissionMessage,
@@ -69,6 +70,7 @@ export const employeePermissionsAtom = atom({
   manageEmployees: false,
   manageServiceSettings: false,
   managePaymentsAccounts: false,
+  managePackagesSetups: false,
 });
 
 type permType = {
@@ -225,14 +227,23 @@ export const EmployeePermissions = () => {
           viewPayrollScreen: false,
           managePayrollAdjustments: false,
           processPayrollRuns: false,
+          managePaymentsAccounts: false,
+          manageServiceSettings: false,
+          manageEmployees: false,
+          managePackagesSetups: false,
+          managePackages: false,
         });
       }
     }
   }, [permissions]);
-
-  const updateEmployeePermissions = useGetUpdateEmployeePermissions(id);
+  console.log('employeePermission: ', employeePermission);
+  const {
+    updateEmployeePermissions,
+    isLoading: permissionsUpdateLoading,
+    isSuccess: permissionsUpdateSuccess,
+  } = useGetUpdateEmployeePermissions(id);
   useEffect(() => {
-    updateEmployeePermissions.mutate({ permissions: employeePermission });
+    updateEmployeePermissions(employeePermission);
   }, [employeePermission]);
   return (
     <>
@@ -336,6 +347,13 @@ export const EmployeePermissions = () => {
               manageResources: employeePermission.manageResources,
               viewResourcesOnCalendar:
                 employeePermission.viewResourcesOnCalendar,
+            }}
+            setEmployeePermission={setEmployeePermission}
+          />
+          <PermissionEmailMarketing
+            perms={{
+              canEditCampaign: employeePermission.editCampaigns,
+              canSendCampaign: employeePermission.sendCampaigns,
             }}
             setEmployeePermission={setEmployeePermission}
           />

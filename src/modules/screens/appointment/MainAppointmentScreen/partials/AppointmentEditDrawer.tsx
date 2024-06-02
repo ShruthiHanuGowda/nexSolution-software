@@ -4,6 +4,7 @@ import {
   Avatar,
   Button,
   IconButton,
+  ListSubheader,
   Menu,
   MenuItem,
   Paper,
@@ -17,6 +18,11 @@ import {
 } from 'apis/Appointment/AppointmentApi';
 import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
 import { useGetEmployeesServiceSearch } from 'apis/Employee/EmployeeApis';
+import {
+  addMinutes,
+  formatDate,
+  get24HourTimeFromISOString,
+} from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import {
@@ -85,11 +91,23 @@ export const AppointmentEditDrawer = () => {
         label: service.name,
         service: service.id,
         price: service.price,
+        duration: service?.duration,
+        employee: timeInfo?.employee,
+        startAt: get24HourTimeFromISOString(timeInfo?.time?.startStr),
       }))
     ) || [];
 
   const addService = (service) => {
-    setServices([...services, service]);
+    // Calculate the startAt for the new service
+    const lastService = services[services.length - 1];
+    const startAt = lastService
+      ? addMinutes(lastService.startAt, lastService.duration)
+      : get24HourTimeFromISOString(timeInfo?.time?.startStr);
+    // Add the new service with the calculated startAt
+    const newService = { ...service, startAt };
+    setServices([...services, newService]);
+
+    // setServices([...services, service]);
   };
 
   const customersList =
@@ -251,8 +269,8 @@ export const AppointmentEditDrawer = () => {
                 <MenuItem onClick={() => handleStatus('completed')}>
                   Completed
                 </MenuItem>
-                <MenuItem onClick={() => handleStatus('inprogress')}>
-                  Inprocess
+                <MenuItem onClick={() => handleStatus('inService')}>
+                  In Service
                 </MenuItem>
               </Menu>
               <EditSvg />
@@ -306,8 +324,6 @@ export const AppointmentEditDrawer = () => {
                 }}
                 onChange={(event, newValue) => {
                   if (newValue) {
-                    // setCustomer(newValue.id);
-                    console.log('aaaaaaaaaaa', newValue);
                     setAppointmentEditInfo({
                       ...appointmentEditInfo,
                       customer: newValue,
@@ -319,7 +335,6 @@ export const AppointmentEditDrawer = () => {
                     component='li'
                     {...props}
                     sx={{
-                      mb: 1,
                       display: 'flex',
                       flexDirection: 'column',
                       alignItems: 'flex-start !important',
@@ -471,7 +486,6 @@ export const AppointmentEditDrawer = () => {
                   </Paper>
                 )}
                 disablePortal
-                // value={serviceList.find((item) => item.id === service)?.label}
                 id='combo-box-demo'
                 options={serviceList.sort(
                   (a, b) => -b.category.localeCompare(a.category)
@@ -494,6 +508,31 @@ export const AppointmentEditDrawer = () => {
                         AED {option.price}
                       </Typography>
                     </Box>
+                  </li>
+                )}
+                renderGroup={(params) => (
+                  <li
+                    key={params.key}
+                    style={{
+                      backgroundColor: '#F7F7F9',
+                    }}
+                  >
+                    <ul
+                      style={{
+                        padding: 0,
+                        paddingLeft: '16px',
+                        backgroundColor: '#F7F7F9',
+                      }}
+                    >
+                      <Box>
+                        <ListSubheader
+                          sx={{ padding: 0, backgroundColor: '#F7F7F9' }}
+                        >
+                          {params.group}
+                        </ListSubheader>
+                      </Box>
+                      {params.children}
+                    </ul>
                   </li>
                 )}
                 sx={{
@@ -567,7 +606,7 @@ export const AppointmentEditDrawer = () => {
           <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
             <ClockSvg sx={{ width: '16px', height: '16px' }} />
             <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
-              Booked on {appointmentDetails?.createdAt}
+              Booked on {formatDate(appointmentDetails?.createdAt)}
             </Typography>
           </Box>
           <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>

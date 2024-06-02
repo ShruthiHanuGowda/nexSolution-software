@@ -94,17 +94,19 @@ import { Branches } from '@flyksoft/modules/screens/setting/MainSettingScreen/pa
 import { BusinessDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/BusinessDetails/BusinessDetails';
 import { Cancellations } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/Cancellations/Cancellations';
 import { DisplayPreferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/DisplayPreferences/DisplayPreferences';
+import { SetSpecialHoursPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/DisplayPreferences/partials/SetSpecialHours/SetSpecialHoursPage';
 import { QuickTools } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/QuickTools/QuickTools';
 import { SchedulingOptions } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CalendarAppointments/SchedulingOptions/SchedulingOptions';
 import { CashDrawerHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerHome/CashDrawerHome';
 import { CashDrawerTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/CashDrawer/CashDrawerTable/CashDrawerTable';
-import { AddDailyDealsPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddDailyDealsPage/AddDailyDealsPage';
+import { AddDailyDealPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddDailyDealPage/AddDailyDealPage';
 import { AddDiscountPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddDiscountPage/AddDiscountPage';
 import { AddNewDailyDealsTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddNewDailyDealsTablePage/AddNewDailyDealsTablePage';
 import { AddNewDiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/AddNewDiscountTablePage/AddNewDiscountTablePage';
 import { DailyDealsTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DailyDealsTablePage/DailyDealsTablePage';
 import { DiscountTablePage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/DiscountTablePage/DiscountTablePage';
 import { PointSettingPage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Discount/PointSettingPage/PointSettingPage';
+import { EachPackageDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/EachPackageDetails/EachPackageDetails';
 import { Expenses } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/Expenses';
 import { AddExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/AddExpense/AddExpense';
 import { EditExpense } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Expenses/partials/EditExpense/EditExpense';
@@ -246,6 +248,16 @@ export const ROUTES = {
       href: accessRoutes('/customer/details'),
       title: 'Customer',
       subTitle: 'Customer details',
+      titlePath: '/customer',
+    },
+  },
+  APPOINTMENT_CUSTOMER_DETAILS: {
+    main: {
+      icon: <CustomerSvg />,
+      path: '/appointment/customer/details/:id',
+      href: accessRoutes('appointment/customer/details'),
+      title: 'Appointment Customer Detail',
+      subTitle: 'Appointment Customer details',
       titlePath: '/customer',
     },
   },
@@ -659,6 +671,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_PACKAGE_DETAIL_HELPER_ROUTE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/package/',
+      href: accessRoutes('/setting/package/'),
+      title: 'Settings',
+    },
+  },
+
   SETTING_PACKAGE_SETUP: {
     main: {
       icon: <SettingHomeSvg />,
@@ -673,6 +694,25 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/add_package_setup',
       href: accessRoutes('/setting/add_package_setup'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_EDIT_PACKAGE_SETUP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/edit_package_setup/:id',
+      href: accessRoutes('/setting/edit_package_setup/:id'),
+      helper: accessRoutes('/setting/edit_package_setup'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_PACKAGE_DETAIL: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/package/:id/detail',
+      href: accessRoutes('/setting/package/:id/detail'),
       title: 'Settings',
     },
   },
@@ -1145,6 +1185,17 @@ export const ROUTES = {
     },
   },
 
+  SETTING_CALENDAR_APPOINTMENT_DISPLAY_PREFERENCES_SPECIAL_HOURS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/calendar_appointment/display_preferences/special_hours',
+      href: accessRoutes(
+        '/setting/calendar_appointment/display_preferences/special_hours'
+      ),
+      title: 'Setting',
+    },
+  },
+
   SETTING_CALENDAR_APPOINTMENT_SCHEDULING_OPTIONS: {
     main: {
       icon: <SettingHomeSvg />,
@@ -1339,6 +1390,24 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/discount/add',
       href: accessRoutes('/setting/discount/add'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_DISCOUNT_EDIT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/edit/:id',
+      href: accessRoutes('/setting/discount/edit/:id'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_DISCOUNT_EDIT_BASE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/edit/',
+      href: accessRoutes('/setting/discount/edit/'),
       title: 'Setting',
     },
   },
@@ -1794,6 +1863,12 @@ export const router = createBrowserRouter(
             },
             {
               path:
+                defineRoutes(ROUTES.APPOINTMENT_CUSTOMER_DETAILS.main.path) +
+                '/',
+              element: <MainAppointmentScreen />,
+            },
+            {
+              path:
                 defineRoutes(ROUTES.CUSTOMER_DETAILS_HISTORY.main.path) + '/',
               element: <CustomerDetailsHistory />,
             },
@@ -2184,7 +2259,18 @@ export const router = createBrowserRouter(
                   path:
                     defineRoutes(ROUTES.SETTING_ADD_PACKAGE_SETUP.main.path) +
                     '/',
-                  element: <AddPackageSetup />,
+                  element: <AddPackageSetup edit={false} />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_EDIT_PACKAGE_SETUP.main.path) +
+                    '/',
+                  element: <AddPackageSetup edit={true} />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_PACKAGE_DETAIL.main.path) + '/',
+                  element: <EachPackageDetails />,
                 },
                 {
                   path:
@@ -2468,6 +2554,14 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(
+                ROUTES
+                  .SETTING_CALENDAR_APPOINTMENT_DISPLAY_PREFERENCES_SPECIAL_HOURS
+                  .main.path
+              ),
+              element: <SetSpecialHoursPage />,
+            },
+            {
+              path: defineRoutes(
                 ROUTES.SETTING_CALENDAR_APPOINTMENT_SCHEDULING_OPTIONS.main.path
               ),
               element: <SchedulingOptions />,
@@ -2589,7 +2683,11 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(ROUTES.SETTING_DISCOUNT_ADD.main.path),
-              element: <AddDiscountPage />,
+              element: <AddDiscountPage edit={false} />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_DISCOUNT_EDIT.main.path),
+              element: <AddDiscountPage edit={true} />,
             },
             {
               path: defineRoutes(ROUTES.SETTING_DISCOUNT_ADD_TABLE.main.path),
@@ -2601,7 +2699,7 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(ROUTES.SETTING_DAILY_DEALS_ADD.main.path),
-              element: <AddDailyDealsPage />,
+              element: <AddDailyDealPage edit={false} />,
             },
             {
               path: defineRoutes(

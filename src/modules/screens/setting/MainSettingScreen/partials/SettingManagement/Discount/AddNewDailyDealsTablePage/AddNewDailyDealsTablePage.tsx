@@ -1,13 +1,9 @@
-import { useState } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
+
+import { Grid } from '@flyksoft/design/components';
+
 import { DiscountSidebar } from '../DiscountSidebar';
-import { useTheme } from '@mui/system';
-import {
-  Button,
-  Box,
-  Grid,
-  Body2
-} from '@flyksoft/design/components';
+
 import { DailyDealsTablePage } from './DailyDealsTablePage/DailyDealsTablPage';
 
 export const AddNewDailyDealsTablePage = () => {

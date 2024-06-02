@@ -3,29 +3,65 @@ import ExpandLess from '@mui/icons-material/ExpandLess';
 import {
   Autocomplete,
   Box,
+  CircularProgress,
   Collapse,
   Divider,
   List,
   ListItemButton,
   styled,
+  TextField,
   Typography,
 } from '@mui/material';
-import { useDeleteInvoiceItem } from 'apis/Invoice/invoiceApi';
+import {
+  useClearInvoiceDiscount,
+  useDeleteInvoiceItem,
+  useUpdateInvoiceEmployee,
+} from 'apis/Invoice/invoiceApi';
+import { useGetServicesEmployeeQuery } from 'apis/Service/serviceApis';
 import { useSetAtom } from 'jotai';
 
 import { Body2 } from '@flyksoft/design/components';
 import { ArrowRight, TrashSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
+import { ApplyItemtoServiceModal } from './ApplyItemtoServiceModal';
 import { ChangePriceModal } from './ChangePriceModal';
+
 const ServiceCheckoutComponent = ({ service, invoiceId }) => {
   const [open, setOpen] = useState(false);
   const [openPriceModal, setOpenPriceModal] = useState(false);
+  const [selectedItem, setSelectedItem] = useState([]);
+  const [showPackageModal, setShowPackageModal] = useState(false);
+  const [selectedDiscountType, setSelectedDiscountType] = useState('');
+
   const setAlert = useSetAtom(alertAtom);
-
+  const [selectedEmployee, setSelectedEmployee] = useState(
+    service?.employee?.id
+  );
   const deleteInvoiceService = useDeleteInvoiceItem(invoiceId, 'service');
+  const clearDiscount = useClearInvoiceDiscount(
+    invoiceId,
+    'service',
+    service?.id
+  );
 
-  console.log('service', service?.employee?.firstName);
+  const { data: servicesEmployee, isLoading } = useGetServicesEmployeeQuery(
+    service?.service?.id,
+    ''
+  );
+  const updateServiceEmployee = useUpdateInvoiceEmployee(
+    invoiceId,
+    'service',
+    service?.id
+  );
+
+  const employeesList =
+    servicesEmployee?.results?.map((item) => ({
+      label: item?.name,
+      id: item?.id,
+      duration: item?.duration,
+      price: item?.price,
+    })) || [];
 
   const handleDelete = () => {
     deleteInvoiceService.mutate(service?.id, {
@@ -39,9 +75,37 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
     });
   };
 
+  const handleClearDiscount = () => {
+    clearDiscount.mutate(
+      {},
+      {
+        onSuccess: () => {
+          setAlert({
+            open: true,
+            message: 'Discount successfully deleted!',
+            severity: 'success',
+          });
+        },
+      }
+    );
+  };
+
   const handleClick = () => {
     setOpen(!open);
   };
+
+  const handleAddEmployee = (employeeId) => {
+    updateServiceEmployee.mutate(employeeId, {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Service employee successfully updated!',
+          severity: 'success',
+        });
+      },
+    });
+  };
+
   return (
     <>
       <ChangePriceModal
@@ -50,6 +114,16 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
         onClose={() => setOpenPriceModal(false)}
         invoiceId={invoiceId}
         serviceId={service?.id}
+      />
+      <ApplyItemtoServiceModal
+        service={service}
+        open={showPackageModal}
+        onClose={() => setShowPackageModal(false)}
+        invoiceId={invoiceId}
+        serviceId={service?.id}
+        selectedItem={selectedItem}
+        discountType={selectedDiscountType}
+        itemType='service'
       />
       <Box sx={{ display: 'flex', flexDirection: 'column', mt: 1 }}>
         <List
@@ -90,7 +164,21 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
                 <TrashSvg fill='#808080' onClick={() => handleDelete()} />
               ) : (
                 <Typography fontSize={14} fontWeight={500} color='#101010'>
-                  AED {service.price}
+                  {service.actualPrice !== service.price ? (
+                    <>
+                      <span
+                        style={{
+                          textDecoration: 'line-through',
+                          marginRight: '8px',
+                        }}
+                      >
+                        AED {service.actualPrice}
+                      </span>
+                      AED {Number(service.discountedPrice).toFixed(2)}
+                    </>
+                  ) : (
+                    `AED ${Number(service.discountedPrice).toFixed(2)}`
+                  )}
                 </Typography>
               )}
             </Box>
@@ -111,7 +199,7 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
                     Price
                   </Body2>
                   <Typography fontSize={14} fontWeight={500} color='#101010'>
-                    AED {service.price}
+                    AED {service.discountedPrice}
                   </Typography>
                 </Box>
               </Box>
@@ -129,10 +217,119 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
           <Typography sx={{ fontSize: '12px', color: '#808080' }}>
             with
           </Typography>
-          <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+          {/* <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
             {service?.employee?.firstName} {service?.employee?.lastName}
-          </Typography>
+          </Typography> */}
+          {isLoading ? (
+            <CircularProgress
+              sx={{
+                width: '40px !important',
+                height: '40px !important',
+              }}
+            />
+          ) : (
+            <StyledAutocomplete
+              disablePortal
+              id='employee'
+              value={
+                employeesList.find(
+                  (employee) => employee.id === selectedEmployee
+                )?.label
+              }
+              options={employeesList}
+              sx={{}}
+              onChange={(event, newValue) => {
+                if (newValue) {
+                  setSelectedEmployee(newValue.id);
+                  handleAddEmployee(newValue.id);
+                  // const selectedService = services.find(
+                  //   (item) => item.service === service.service
+                  // );
+
+                  // selectedService.employee = newValue.id;
+                  // selectedService.price = newValue.price;
+                  // selectedService.duration = newValue.duration;
+                }
+              }}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  placeholder='Employee'
+                  variant='standard'
+                />
+              )}
+            />
+          )}
         </Box>
+        {service?.redemption ? (
+          <Typography
+            sx={{
+              fontSize: '14px',
+              color: '#5546A0',
+              fontWeight: '600',
+              cursor: 'pointer',
+              p: 3,
+              pt: 0,
+              pl: 8,
+            }}
+            onClick={() => handleClearDiscount()}
+          >
+            Remove Package ({service?.redemption?.name})
+          </Typography>
+        ) : (
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              p: 3,
+              pt: 0,
+              pl: 8,
+              gap: 2,
+            }}
+          >
+            {service?.membership?.length > 0 && (
+              <Typography
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  color: '#5546A0',
+                  cursor: 'pointer',
+                }}
+                onClick={() => {
+                  setSelectedItem(service?.membership);
+                  setSelectedDiscountType('membership');
+                  setShowPackageModal(true);
+                }}
+              >
+                Apply a membership({service?.membership?.length} available)
+              </Typography>
+            )}
+            {service?.package?.length > 0 && (
+              <Typography
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  color: '#5546A0',
+                  cursor: 'pointer',
+                }}
+                onClick={() => {
+                  setSelectedItem(service?.package);
+                  setSelectedDiscountType('package');
+                  setShowPackageModal(true);
+                }}
+              >
+                Apply a package({service?.package?.length} available)
+              </Typography>
+            )}
+            {/* {service?.membership?.length > 0 && (
+            <Typography
+              sx={{ fontSize: '14px', fontWeight: '600', color: '#5546A0' }}
+            >
+              Apply a use point({service?.membership?.length} available)
+            </Typography>
+          )} */}
+          </Box>
+        )}
         <Divider />
       </Box>
     </>

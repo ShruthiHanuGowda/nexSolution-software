@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Autocomplete, Box } from '@mui/material';
-import { useSearchPackages } from 'apis/Packages/packagesApi';
+import { useAddInvoicePackage } from 'apis/Invoice/invoiceApi';
+import { usePackages } from 'apis/Packages/packagesApi';
+import { useSetAtom } from 'jotai';
 
 import { InputText } from '@flyksoft/design/components';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 const PACKAGES = [
   {
@@ -26,9 +29,12 @@ const PACKAGES = [
     price: 80,
   },
 ];
-const AddPackage = ({ onClose }) => {
+const AddPackage = ({ onClose, invoiceId }) => {
   const autocompleteRef = useRef();
+  const setAlert = useSetAtom(alertAtom);
 
+  const { data: packages } = usePackages();
+  const updateInvoicePackage = useAddInvoicePackage(invoiceId);
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -47,25 +53,36 @@ const AddPackage = ({ onClose }) => {
 
   const [packageQuery, setPackageQuery] = useState('');
 
-  const { data: searchPackages } = useSearchPackages(packageQuery);
+  // const { data: searchPackages } = useSearchPackages(packageQuery);
 
-  const packageList =
-    searchPackages?.results.map((item) => ({
-      label: item.name,
-      id: item.id,
-    })) || [];
+  // const packageList =
+  //   searchPackages?.results?.map((item) => ({
+  //     label: item.name,
+  //     id: item.id,
+  //   })) || [];
 
   const tempPackageList =
-    PACKAGES.map((item) => ({
+    packages?.results?.map((item) => ({
       label: item.name,
       id: item.id,
     })) || [];
+
+  const handleAddPackage = (packageId) => {
+    updateInvoicePackage.mutate(packageId, {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Service successfully added!',
+          severity: 'success',
+        });
+        onClose();
+      },
+    });
+  };
+
   return (
     <Box ref={autocompleteRef}>
       <Autocomplete
-        // onBlur={() => {
-        //   onClose();
-        // }}
         disablePortal
         id='combo-box-demo'
         options={tempPackageList}
@@ -89,6 +106,7 @@ const AddPackage = ({ onClose }) => {
         }}
         onChange={(event, newValue) => {
           if (newValue) {
+            handleAddPackage(newValue.id);
             // setShowAutocomplete(false);
             // addService(newValue);
           }

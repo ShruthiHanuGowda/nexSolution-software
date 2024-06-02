@@ -1,5 +1,5 @@
-import { Avatar } from '@mui/material';
-import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
+import { Avatar, Typography } from '@mui/material';
+import { useGetSearchCustomers } from 'apis/Customer/customerApi';
 import { useAtom } from 'jotai';
 
 import {
@@ -9,7 +9,7 @@ import {
   Divider,
   InputText,
 } from '@flyksoft/design/components';
-import { AddSquare, MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
+import { AddSquare, AwardSvg, MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 
@@ -21,9 +21,9 @@ const SearchShowCustomerAppointment = ({
   setShowAddCustomer,
 }) => {
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
-
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
-  const { data: customers } = useGetFilteredCustomer();
+  // const { data: customers } = useGetFilteredCustomer();
+  const { data: customers } = useGetSearchCustomers(' ');
 
   const customersList =
     customers?.results?.map((customer) => ({
@@ -31,6 +31,7 @@ const SearchShowCustomerAppointment = ({
       id: customer.id,
       phone: customer.phone,
       email: customer.email,
+      membership: customer.membership,
     })) || [];
   return (
     <Box sx={{ pt: 1, mb: '40px' }}>
@@ -67,11 +68,10 @@ const SearchShowCustomerAppointment = ({
               component='li'
               {...props}
               sx={{
-                mb: 1,
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'flex-start !important',
-                backgroundColor: '##F7F7F9',
+                backgroundColor: '#F7F7F9',
               }}
             >
               <Body2 sx={{ fontSize: '14px', fontWeight: '500' }}>
@@ -172,28 +172,68 @@ const SearchShowCustomerAppointment = ({
                 />
               </Box>
             </Box>
-            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-              <MessageSvg />
-              <Body2
-                sx={{
-                  fontSize: '14px',
-                  fontWeight: '500',
-                }}
-              >
-                {appointmentInfo?.customer?.email}
-              </Body2>
-            </Box>
-            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-              <CallSvg />
-              <Body2
-                sx={{
-                  fontSize: '14px',
-                  fontWeight: '500',
-                }}
-              >
-                {appointmentInfo?.customer?.phone}
-              </Body2>
-            </Box>
+            {appointmentInfo?.customer?.membership?.length > 0 ? (
+              appointmentInfo?.customer?.membership?.map((item) => (
+                <Box
+                  key={item?.id}
+                  sx={{
+                    border: '1.5px solid #C0C0C0',
+                    borderRadius: '5px',
+                    p: 2,
+                    display: 'flex',
+                    flexDirection: 'column',
+                  }}
+                >
+                  <Box
+                    sx={{ display: 'flex', justifyContent: 'space-between' }}
+                  >
+                    <Typography fontSize={14} fontWeight={600}>
+                      {item?.name}
+                    </Typography>
+                    <AwardSvg />
+                  </Box>
+                  <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                    <Box
+                      sx={{
+                        mr: 1,
+                        width: '12px',
+                        height: '12px',
+                        borderRadius: '50%',
+                        backgroundColor: '#1B9F47',
+                      }}
+                    />
+                    <Typography fontSize={12} fontWeight={500} color='#808080'>
+                      Active | {item?.expiresOn}
+                    </Typography>
+                  </Box>
+                </Box>
+              ))
+            ) : (
+              <>
+                <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                  <MessageSvg />
+                  <Body2
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '500',
+                    }}
+                  >
+                    {appointmentInfo?.customer?.email}
+                  </Body2>
+                </Box>
+                <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                  <CallSvg />
+                  <Body2
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '500',
+                    }}
+                  >
+                    {appointmentInfo?.customer?.phone}
+                  </Body2>
+                </Box>
+              </>
+            )}
           </Box>
           <Divider />
         </>

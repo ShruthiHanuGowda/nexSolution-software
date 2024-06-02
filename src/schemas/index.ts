@@ -223,16 +223,98 @@ const itemPackageSchema = yup.object().shape({
 
 export const packageSchema = yup.object().shape({
   branch: yup.string().required('Branch ID is required'),
-  vat: yup.string().required('vat ID is required'),
-  name: yup.string().required(' name required'),
-  description: yup.string().required('description required'),
-  pointsReward: yup.number().required('points reward is required'),
-  expireMonths: yup.number().required('expire months is required'),
-  initialPayments: yup.boolean().required('initial payment is required'),
-  shareWithFreinds: yup.boolean().required('share with friends is required'),
-  autoRenew: yup.boolean().required('auto renew is required'),
-  showOnline: yup.boolean().required('show online is required'),
-  items: yup.object().shape({
-    items: yup.array().of(itemPackageSchema).required(),
+  vat: yup.string().required('Vat ID is required'),
+  name: yup.string().required('Name required'),
+  description: yup.string().required('Description required'),
+  pointsReward: yup.number().required('Points reward is required'),
+  expireMonths: yup.number().required('Expire months is required'),
+  initialPayments: yup.object().shape({
+    isActive: yup.boolean().required(),
+    discount: yup.number().notRequired(),
   }),
+  showOnline: yup.boolean().required('Show online is required'),
+  items: yup.array().of(itemPackageSchema).required('Items are required'),
+});
+
+export const manualPackageSchema = yup.object().shape({
+  customer: yup.string().required('customer ID is required'),
+  name: yup.string().required('Name required'),
+  expireMonths: yup.number().required('Expire months is required'),
+  initialPayments: yup.object().shape({
+    isActive: yup.boolean().required(),
+    discount: yup.number().notRequired(),
+  }),
+  showOnline: yup.boolean().required('Show online is required'),
+  autoRenew: yup.boolean().required('Auto Renew is required'),
+  items: yup.array().of(itemPackageSchema).required('Items are required'),
+});
+
+export const notWorkingSchema = yup.object().shape({
+  branches: yup
+    .array()
+    .of(yup.string())
+    .min(1, 'Select at least one location')
+    .required('Required'),
+  employees: yup
+    .array()
+    .of(yup.string())
+    .min(1, 'Select at least one location')
+    .required('Required'),
+  startDate: yup.string().required(),
+  endDate: yup.string().required(),
+});
+
+export const expireSchema = yup.object().shape({
+  isActive: yup.boolean().required(),
+  date: yup.string().required('date is required'),
+  time: yup.string().required('time is required'),
+});
+
+export const discountItemSchem = yup.object().shape({
+  discount: yup.number().required(),
+  visit: yup.number().required(),
+  services: yup.array().of(yup.string()).min(1).required(),
+  products: yup.array().of(yup.string()).min(1).required(),
+});
+
+export const discountSchema = yup.object().shape({
+  name: yup.string().required('discount is required'),
+  description: yup.string().required('description is required'),
+  startDate: yup.string().required('startDate is required'),
+  startTime: yup.string().required('startTime is required'),
+  // expires: yup.object().shape({
+  //   isActive: yup.boolean().required(),
+  //   date: yup.string().when('isActive', {
+  //     is: true,
+  //     then: yup.string().required('date is required'),
+  //     otherwise: yup.string(),
+  //   }),
+  //   time: yup.string().when('isActive', {
+  //     is: true,
+  //     then: yup.string().required('time is required'),
+  //     otherwise: yup.string(),
+  //   }),
+  // }),
+  // promotionalCode: yup.object().shape({
+  //   isActive: yup.boolean().required(),
+  //   code: yup.string().required('code is required'),
+  // }),
+  // totalNumberOfUse: yup.object().shape({
+  //   isActive: yup.boolean().required(),
+  //   count: yup.string().required('count is required'),
+  // }),
+  // minimumPurchaseAmount: yup.object().shape({
+  //   isActive: yup.boolean().required(),
+  //   amount: yup.string().required('amount is required'),
+  // }),
+  // items: yup.array().of(discountItemSchem).notRequired(),
+});
+
+export const dailyDealsSchema = yup.object().shape({
+  name: yup.string().required('discount is required'),
+  description: yup.string().required('description is required'),
+  startDate: yup.string().required('startDate is required'),
+  startTime: yup.string().required('startTime is required'),
+  branch: yup.string().required('branch is required'),
+  image: yup.string().required('image is required'),
 });

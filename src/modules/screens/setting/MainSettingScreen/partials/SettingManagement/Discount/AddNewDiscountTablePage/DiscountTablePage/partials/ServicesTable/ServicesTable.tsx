@@ -1,7 +1,10 @@
+import { TextField } from '@mui/material';
+import { useAtom } from 'jotai';
+import { IOption } from 'types/menuGroupTypes';
+import { IDiscountItemService } from 'types/Setting/Discount/Discount';
 
-
-import { useNavigate } from 'react-router-dom';
 import {
+  Body2,
   ButtonBase,
   Paper,
   Table,
@@ -12,16 +15,58 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { DeleteSvg } from '@flyksoft/icons/svg';
-import { TextField } from '@mui/material';
 
-const SERVICES = [
-  {
-    service: "Haircut"
-  }
-]
+import { serviceItemOptionSelected } from '../../DiscountTablePage';
+interface ItemOptionsSelected {
+  items: IOption[];
+  discounts: number;
+  visits: number;
+  id: string;
+}
 
-export const ServiceTable = (props) => {
-  const navigate = useNavigate();
+interface IServiceTableProps {
+  serviceItemOptionSelected: ItemOptionsSelected[];
+}
+
+export const ServiceTable: React.FC<IServiceTableProps> = (props) => {
+  const [serviceItems, setServiceItems] = useAtom<IDiscountItemService[]>(
+    serviceItemOptionSelected
+  );
+
+  const handleDiscountChange = (id: string | number, discount: number) => {
+    setServiceItems((prevState) => {
+      return prevState.map((service) => {
+        if (service.id === id) {
+          return {
+            ...service,
+            discount: discount,
+          };
+        } else return service;
+      });
+    });
+  };
+
+  const handleVisitChange = (id: string | number, visit: number) => {
+    setServiceItems((prevState) => {
+      return prevState.map((service) => {
+        if (service.id === id) {
+          return {
+            ...service,
+            visit: visit,
+          };
+        } else return service;
+      });
+    });
+  };
+
+  const handleDeleteService = (id: string | number) => {
+    setServiceItems((prevState) => {
+      return prevState.filter((service) => {
+        return service.id !== id;
+      });
+    });
+  };
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -60,7 +105,7 @@ export const ServiceTable = (props) => {
             },
           }}
         >
-          {SERVICES.map((row, index) => (
+          {props?.serviceItemOptionSelected.map((service, index) => (
             <TableRow
               sx={{
                 cursor: 'pointer',
@@ -68,13 +113,54 @@ export const ServiceTable = (props) => {
                   fontWeight: '600',
                 },
               }}
-              key={index}
+              key={service?.id || index}
             >
-              <TableCell scope='row'>{row.service}</TableCell>
-              <TableCell> <TextField sx={{ '&.MuiTextField-root': { width: '6rem' }, '& input': { padding: '0rem !important', paddingTop: '.5rem !important' } }} /> </TableCell>
-              <TableCell> <TextField sx={{ '&.MuiTextField-root': { width: '6rem' }, '& input': { padding: '0rem !important', paddingTop: '.5rem !important' } }} /> </TableCell>
-              <TableCell onClick={(event) => event.stopPropagation()}>
-                <ButtonBase>
+              <TableCell scope='row'>
+                {service?.services?.map((srv) => {
+                  return <Body2>{srv?.name}</Body2>;
+                })}
+              </TableCell>
+              <TableCell>
+                {' '}
+                <TextField
+                  type='number'
+                  sx={{
+                    '&.MuiTextField-root': { width: '6rem' },
+                    '& input': {
+                      padding: '0rem !important',
+                      paddingTop: '.5rem !important',
+                    },
+                  }}
+                  onChange={(e) =>
+                    handleDiscountChange(service.id, parseInt(e.target.value))
+                  }
+                  value={service.discount}
+                />{' '}
+              </TableCell>
+              <TableCell>
+                {' '}
+                <TextField
+                  type='number'
+                  sx={{
+                    '&.MuiTextField-root': { width: '6rem' },
+                    '& input': {
+                      padding: '0rem !important',
+                      paddingTop: '.5rem !important',
+                    },
+                  }}
+                  onChange={(e) =>
+                    handleVisitChange(service.id, parseInt(e.target.value))
+                  }
+                  value={service.visit}
+                />{' '}
+              </TableCell>
+              <TableCell>
+                <ButtonBase
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    handleDeleteService(service.id);
+                  }}
+                >
                   <DeleteSvg />
                 </ButtonBase>
               </TableCell>

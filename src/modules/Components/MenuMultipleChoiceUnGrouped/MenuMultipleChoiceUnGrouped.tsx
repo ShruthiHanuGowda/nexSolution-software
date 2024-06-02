@@ -1,24 +1,27 @@
-import React, { useState } from 'react';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
+import React from 'react';
+import { TextField } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { TextField } from '@mui/material';
-import { SearchSvg } from '@flyksoft/icons/svg';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import { ProductMember } from 'types/PackageSetup/ProductMember';
 
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import { SearchSvg } from '@flyksoft/icons/svg';
 const ITEM_HEIGHT = 48;
 
 interface IMenuMultipleChoiceUnGroupedProps {
   id: string;
   handleClose: () => void;
-  handleChange: () => void;
+  handleChange: (value: ProductMember) => void;
   boxRef: any;
-  options: string[];
-  selected: string[];
+  options: ProductMember[];
+  selected: ProductMember[];
 }
 
-export const MenuMultipleChoiceUnGrouped: React.FC<IMenuMultipleChoiceUnGroupedProps> = (props) => {
+export const MenuMultipleChoiceUnGrouped: React.FC<
+  IMenuMultipleChoiceUnGroupedProps
+> = (props) => {
   return (
     <div>
       <Menu
@@ -37,12 +40,17 @@ export const MenuMultipleChoiceUnGrouped: React.FC<IMenuMultipleChoiceUnGroupedP
         }}
         sx={{ '& .MuiList-root': { paddingTop: '0' } }}
       >
-        <Grid item pt={0} mt={0} sx={{
-          backgroundColor: '#F0F0F0',
-          display: 'flex',
-          flexDirection: 'row',
-          alignItems: 'center'
-        }}>
+        <Grid
+          item
+          pt={0}
+          mt={0}
+          sx={{
+            backgroundColor: '#F0F0F0',
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}
+        >
           <Box ml={2}>
             <SearchSvg />
           </Box>
@@ -52,15 +60,24 @@ export const MenuMultipleChoiceUnGrouped: React.FC<IMenuMultipleChoiceUnGroupedP
               '& .MuiInputBase-root': { border: 'none' },
               '& .MuiInputBase-root:focus-within': { border: 'none' },
               '& .MuiInputBase-root:hover': { border: 'none' },
-            }} placeholder='search category' />
+            }}
+            placeholder='search category'
+          />
         </Grid>
         {props.options.map((option) => (
-          <MenuItem onClick={() => props.handleChange(option)} key={option} value={option} sx={{ py: 0 }}>
-            <Checkbox checked={props.selected.indexOf(option) > -1} />
-            <ListItemText primary={option} />
+          <MenuItem
+            onClick={() => props.handleChange(option)}
+            key={option.id}
+            value={option.id}
+            sx={{ py: 0 }}
+          >
+            <Checkbox
+              checked={props.selected.some((sel) => sel.id === option.id)}
+            />
+            <ListItemText primary={option.name} />
           </MenuItem>
         ))}
       </Menu>
     </div>
   );
-}
+};
