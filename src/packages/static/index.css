@@ -59,6 +59,9 @@
   --fc-event-bg-color: rgba(224, 221, 238, 1);
   --fc-event-border-color: rgba(85, 70, 160, 1);
   --fc-event-text-color: rgba(73, 68, 84, 1);
+  --fc-neutral-bg-color:#ffd9d9;
+  --fc-page-bg-color: #ffd9d9;
+  --fc-border-color:#aeaeae
 }
 
 .blocked-time {

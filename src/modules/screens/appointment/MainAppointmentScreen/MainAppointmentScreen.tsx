@@ -1,4 +1,4 @@
-import { createRef, useEffect, useState } from 'react';
+import { createRef, useEffect, useRef, useState } from 'react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import listPlugin from '@fullcalendar/list';
@@ -89,6 +89,29 @@ export interface Appointment {
   customer: Customer;
   service: Service;
 }
+// React hook to use the Intersection Observer API
+function useIntersectionObserver(elementRef, options) {
+  const [isIntersecting, setIntersecting] = useState(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      setIntersecting(entry.isIntersecting);
+    }, options);
+
+    if (elementRef.current) {
+      observer.observe(elementRef.current);
+    }
+
+    return () => {
+      if (elementRef.current instanceof Element) {
+        observer.unobserve(elementRef.current);
+      }
+    };
+  }, [elementRef, options]);
+
+  return isIntersecting;
+}
+
 const initialAppointment = {};
 
 export const appointmentAtom = atom<Appointment>(initialAppointment);
@@ -98,6 +121,10 @@ export const newAppintmentTimeAtom = atom(false);
 
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
+  const avatarRef = useRef(null);
+  const isAvatarVisible = useIntersectionObserver(avatarRef, {});
+  console.log('isAvatarVisible', isAvatarVisible);
+
   const setPaymentInfo = useSetAtom(paymentAtom);
   const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
   const timeBlockDrawer = useAtomValue(timeBlockDrawerAtom);
@@ -142,6 +169,8 @@ const MainAppointmentScreen = () => {
     new Date().toLocaleDateString()
   );
   const [timeInfo, setTimeInfo] = useAtom(appintmentTimeAtom);
+  const [employees, setEmployees] = useState();
+  console.log('employees', employees);
   const { data: searchEmployee } = useGetEmployeesSearch(' ');
 
   const { data: appointments } = useGetAppointments(
@@ -152,6 +181,13 @@ const MainAppointmentScreen = () => {
     appointmentFilter.endDate
   );
   const updateAppointmentPosition = useUpdateAppointmentPosition();
+
+  useEffect(() => {
+    if (appointments) {
+      const employees = appointments?.results?.map((item) => item.employee);
+      setEmployees(employees);
+    }
+  }, [appointments]);
 
   useEffect(() => {
     if (agenda) {
@@ -556,7 +592,9 @@ const MainAppointmentScreen = () => {
           start: `${workingDate}T${time.startAt}`,
           end: `${workingDate}T${time.endAt}`,
           display: 'background',
-          color: '#C3E6C3', // Very light green background color
+          // color: '#C3E6C3', // Very light green background color
+          color: '#fff',
+          border: '1px solid black',
         };
       });
     });
@@ -577,6 +615,48 @@ const MainAppointmentScreen = () => {
           height: 'calc(100vh - 120px)',
         }}
       >
+        <Box
+          sx={{
+            display:
+              isAvatarVisible === null
+                ? 'none'
+                : isAvatarVisible
+                  ? 'none'
+                  : 'flex',
+            width: '100%',
+            justifyContent: 'space-around',
+            pt: 1,
+            position: 'sticky',
+            top: 0,
+            zIndex: 100,
+            backgroundColor: '#f7f7f9',
+          }}
+        >
+          {employees?.map((item) => (
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                mb: 2,
+              }}
+              id='sticky-avatar'
+            >
+              <Avatar
+                sx={{
+                  width: 36,
+                  height: 36,
+                  mr: 1,
+                }}
+                alt='customer'
+                src={item?.image}
+              />
+              <Body2 sx={{ fontSize: '16px', fontWeight: 500 }}>
+                {item?.name}
+              </Body2>
+            </Box>
+          ))}
+        </Box>
         <HeaderAppointment
           handleViewChange={handleViewChange}
           handleTodayClick={handleTodayClick}
@@ -590,8 +670,7 @@ const MainAppointmentScreen = () => {
         <StyleWrapper
           style={{
             display: 'flex',
-            overflowX: 'auto',
-            height: '1515px',
+            height: '1370px',
           }}
         >
           {appointmentFilter?.employeeIds?.length === 0 ? (
@@ -605,10 +684,7 @@ const MainAppointmentScreen = () => {
                 initialView='timeGridDay'
                 headerToolbar={false}
                 height='100%'
-                select={handleDateSelect}
                 eventContent={renderEventContent} // custom render function
-                // eventClick={handleEventClick}
-                // eventsSet={handleEvents} // called after events are initialized/added/changed/removed
                 slotDuration='00:15:00'
                 slotLabelInterval='01:00:00'
                 allDaySlot={false}
@@ -676,6 +752,7 @@ const MainAppointmentScreen = () => {
                   key={item.employee.id}
                 >
                   <Box
+                    ref={avatarRef}
                     sx={{
                       display: 'flex',
                       alignItems: 'center',
@@ -724,7 +801,18 @@ const MainAppointmentScreen = () => {
                       select={(selectInfo) =>
                         handleDateSelect(selectInfo, item.employee.id)
                       }
-                      eventContent={renderEventContent} // custom render function
+                      // eventContent={renderEventContent}
+                      eventContent={(args) => {
+                        // Check if the event is a business hours event
+                        if (args.event.display === 'background') {
+                          return {
+                            html: `<div style="opacity: 0.5; border: 2px solid black; height: 100%; width: 100%"></div>`,
+                          };
+                        } else {
+                          // Existing rendering for other events
+                          return renderEventContent(args);
+                        }
+                      }}
                       eventClick={handleEventClick}
                       slotDuration='00:15:00'
                       slotLabelInterval='01:00:00'
@@ -856,10 +944,13 @@ const StyleWrapper = styled(Box)`
   .fc-list-event {
     height: unset;
   }
-  .fc-timegrid-slot-minor {
-    /* background-color: #f7f7f9; */
-  }
+  /* .fc-timegrid-slot-minor {
+    background-color: #f7f7f9;
+  } */
   .fc .fc-today {
-    background-color: #f7f7f9 !important;
+    background-color: #dedde0 !important;
+  }
+  .fc-view {
+    background-color: #dedde0 !important;
   }
 `;
