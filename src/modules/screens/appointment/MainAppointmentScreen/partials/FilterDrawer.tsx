@@ -7,7 +7,7 @@ import TextField from '@mui/material/TextField';
 import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
 import { useGetResourcesGroups } from 'apis/Resource/resourseApi';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
-import { atom, useAtom } from 'jotai';
+import { atom, useAtom, useSetAtom } from 'jotai';
 import { atomWithStorage } from 'jotai/utils';
 
 import {
@@ -24,7 +24,7 @@ type FilterDrawerProps = {
 interface AppointmentFilter {
   employeeIds: string[];
   resourceIds: string[];
-  serviceCategoryIds: string[];
+  employeeCategoryIds: string[];
   startDate: string;
   endDate: string;
 }
@@ -37,23 +37,29 @@ export const agendaFilterAtom = atom(false);
 export const appointmentsFilter = atom<AppointmentFilter>({
   employeeIds: [],
   resourceIds: [],
-  serviceCategoryIds: [],
+  employeeCategoryIds: [],
   startDate: '2024-04-01',
   endDate: '2024-06-30',
 });
 export const selectedEmployeeItemsAtom = atomWithStorage('selectedItems', []);
+export const selectedCategoriesItemsAtom = atomWithStorage(
+  'selectedCatItems',
+  []
+);
 export const FilterDrawer = (props: FilterDrawerProps) => {
-  const [employeeQuery, setEmployeeQuery] = useState(' ');
-  const [employees, setEmployees] = useAtom(selectedEmployeeAppointmentsAtom);
+  const setEmployees = useSetAtom(selectedEmployeeAppointmentsAtom);
   const [selectedItems, setSelectedItems] = useAtom(selectedEmployeeItemsAtom);
-  const [selectedCatItems, setSelectedCatItems] = useState([]);
   const [selectedSourceItems, setSelectedSourseItems] = useState([]);
   const [agenda, setAgenda] = useAtom(agendaFilterAtom);
 
   const [appointmentFilter, setAppointmentFilter] = useAtom(appointmentsFilter);
 
-  const { data: searchEmployee } = useGetEmployeesSearch(employeeQuery);
-  const { data: categories } = useFetchCategoriesQuery('service');
+  const [selectedCatItems, setSelectedCatItems] = useAtom(
+    selectedCategoriesItemsAtom
+  );
+
+  const { data: searchEmployee } = useGetEmployeesSearch(' ');
+  const { data: categories } = useFetchCategoriesQuery('employee');
   const { data: resourcesGroups } = useGetResourcesGroups();
   const employeesList =
     searchEmployee?.results?.map((employee) => ({
@@ -62,11 +68,10 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
     })) || [];
 
   const categoriesList =
-    categories?.results?.map((cat) => ({
+    categories?.data?.results?.map((cat) => ({
       label: cat.name,
       id: cat.id,
     })) || [];
-
   const resourcesList =
     resourcesGroups?.results?.map((resource) => ({
       label: resource.name,
@@ -92,9 +97,7 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
         borderRadius: '0 25px 25px 0',
       }}
     >
-      <Box
-      // sx={{ flex: 1 }}
-      >
+      <Box>
         <H5 sx={{ p: 3 }}>Filter</H5>
         <Divider />
       </Box>
@@ -309,7 +312,7 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
             setAppointmentFilter({
               ...appointmentFilter,
               employeeIds: selectedItems.map((item) => item.id),
-              serviceCategoryIds: selectedCatItems.map((item) => item.id),
+              employeeCategoryIds: selectedCatItems.map((item) => item.id),
               resourceIds: selectedSourceItems.map((item) => item.id),
             });
             props.onClose();

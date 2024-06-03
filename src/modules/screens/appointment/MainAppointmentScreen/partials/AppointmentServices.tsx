@@ -16,15 +16,13 @@ import { AddSquare } from '@flyksoft/icons/svg';
 import { appintmentTimeAtom, appointmentAtom } from '../MainAppointmentScreen';
 
 import ServiceComponent from './WaitListDrawer/AddServiceMenu/ServiceComponent';
-import { selectedNewAppointmentTimeAtom } from './NewAppointmentDrawer';
 
-const AppointmentServices = () => {
+const AppointmentServices = ({ startTime }) => {
   const [serviceQuery, setServiceQuery] = useState(' ');
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [services, setServices] = useState([]);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
-  const startTime = useAtomValue(selectedNewAppointmentTimeAtom);
 
   const { data: searchService } = useGetEmployeesServiceSearch(
     serviceQuery,

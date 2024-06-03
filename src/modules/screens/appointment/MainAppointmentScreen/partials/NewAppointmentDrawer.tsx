@@ -2,12 +2,9 @@ import { useState } from 'react';
 import { styled, TextField, Typography } from '@mui/material';
 import { DatePicker, TimePicker } from '@mui/x-date-pickers';
 import { useCreateAppointment } from 'apis/Appointment/AppointmentApi';
-import {
-  convertTimeToTimePicker,
-  get24HourTimeFromISOString,
-  getSimpleDate,
-} from 'helpers/date';
-import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
+import dayjs from 'dayjs';
+import { convertTimeToTimePicker, convertToDateString } from 'helpers/date';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
@@ -29,46 +26,31 @@ type TimeBlockDrawerProps = {
   timeInfo: any;
 };
 // Derived atom to get the initial time from the selected appointment time
-export const initialTimeAtom = atom((get) => {
-  const selectedAppointmentTime = get(appintmentTimeAtom);
-  if (selectedAppointmentTime) {
-    const date1 = new Date(selectedAppointmentTime.time.start);
-    const hours = date1.getHours().toString().padStart(2, '0');
-    const minutes = date1.getMinutes().toString().padStart(2, '0');
-    const time = `${hours}:${minutes}`;
-    return convertTimeToTimePicker(time);
-  }
-  return null;
-});
 
-// Atom to hold the selected new appointment time, with the initial state set to the initial time
-export const selectedNewAppointmentTimeAtom = atom((get) =>
-  get(initialTimeAtom)
-);
 export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const createAppointment = useCreateAppointment();
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [showAddCustomer, setShowAddCustomer] = useState(false);
   const setTimeBlockDrawer = useSetAtom(timeBlockDrawerAtom);
-  const [date, setDate] = useState();
   const [customer, setCustomer] = useState();
   const [note, setNote] = useState('');
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
+  const [date, setDate] = useState(dayjs(selectedAppintmentTime?.time?.start));
   const date1 = new Date(selectedAppintmentTime?.time?.start);
   const hours = date1.getHours().toString().padStart(2, '0'); // get hours and pad with 0 if necessary
   const minutes = date1.getMinutes().toString().padStart(2, '0'); // get minutes and pad with 0 if necessary
   const time = `${hours}:${minutes}`;
   const initialTime = convertTimeToTimePicker(time);
-  const [startTime, setStartTime] = useAtom(selectedNewAppointmentTimeAtom);
+  const [startTime, setStartTime] = useState(initialTime);
   const setAppointmentInfoDrawer = useSetAtom(appointmentInfoDrawerAtom);
   const setAppointmentModal = useSetAtom(newAppintmentTimeAtom);
-  console.log('startTime', startTime, get24HourTimeFromISOString(startTime));
+
   const handleBook = () => {
     createAppointment.mutate(
       {
         ...appointmentInfo,
         customer: appointmentInfo.customer.id,
-        date: getSimpleDate(selectedAppintmentTime?.time?.startStr),
+        date: convertToDateString(date),
       },
       {
         onSuccess: (data) => {
@@ -202,7 +184,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
           />
         )}
 
-        <AppointmentServices />
+        <AppointmentServices startTime={startTime} />
 
         <TextField
           sx={{

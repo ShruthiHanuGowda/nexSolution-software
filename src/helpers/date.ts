@@ -30,6 +30,13 @@ export function getCurrentDate() {
 export function getSimpleDate(date: string) {
   return date.split('T')[0];
 }
+export function convertToDateString(isoString: string) {
+  const date = new Date(isoString);
+  const year = date.getFullYear();
+  const month = (date.getMonth() + 1).toString().padStart(2, '0'); // get month and pad with 0 if necessary
+  const day = date.getDate().toString().padStart(2, '0'); // get day and pad with 0 if necessary
+  return `${year}-${month}-${day}`; // concatenate year, month, and day
+}
 
 export function getTimeFromISOString(isoString: string) {
   const date = new Date(isoString);

@@ -42,7 +42,7 @@ export const useCreateAppointment = () => {
 const fetchAppointments = async (
   employeeIds,
   resourceIds,
-  serviceCategoryIds,
+  employeeCategoryIds,
   startDate,
   endDate,
   token: string
@@ -56,7 +56,7 @@ const fetchAppointments = async (
     body: JSON.stringify({
       employeeIds,
       resourceIds,
-      serviceCategoryIds,
+      employeeCategoryIds,
       startDate,
       endDate,
     }),
@@ -70,7 +70,7 @@ const fetchAppointments = async (
 export const useGetAppointments = (
   employeeIds,
   resourceIds,
-  serviceCategoryIds,
+  employeeCategoryIds,
   startDate,
   endDate
 ) => {
@@ -80,7 +80,7 @@ export const useGetAppointments = (
       'appointments',
       employeeIds,
       resourceIds,
-      serviceCategoryIds,
+      employeeCategoryIds,
       startDate,
       endDate,
     ],
@@ -91,7 +91,7 @@ export const useGetAppointments = (
       return fetchAppointments(
         employeeIds,
         resourceIds,
-        serviceCategoryIds,
+        employeeCategoryIds,
         startDate,
         endDate,
         loginResponse?.accessToken

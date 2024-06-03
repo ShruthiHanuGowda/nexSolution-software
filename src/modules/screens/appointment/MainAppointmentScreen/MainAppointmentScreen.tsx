@@ -1,4 +1,4 @@
-import { createRef, useEffect, useRef, useState } from 'react';
+import { createRef, useEffect, useState } from 'react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import listPlugin from '@fullcalendar/list';
@@ -14,6 +14,7 @@ import { get24HourTimeFromISOString } from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, Box } from '@flyksoft/design';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import {
@@ -33,6 +34,7 @@ import {
   agendaFilterAtom,
   appointmentsFilter,
   FilterDrawer,
+  selectedCategoriesItemsAtom,
   selectedEmployeeItemsAtom,
 } from './partials/FilterDrawer';
 import {
@@ -90,27 +92,6 @@ export interface Appointment {
   service: Service;
 }
 // React hook to use the Intersection Observer API
-function useIntersectionObserver(elementRef, options) {
-  const [isIntersecting, setIntersecting] = useState(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      setIntersecting(entry.isIntersecting);
-    }, options);
-
-    if (elementRef.current) {
-      observer.observe(elementRef.current);
-    }
-
-    return () => {
-      if (elementRef.current instanceof Element) {
-        observer.unobserve(elementRef.current);
-      }
-    };
-  }, [elementRef, options]);
-
-  return isIntersecting;
-}
 
 const initialAppointment = {};
 
@@ -121,10 +102,6 @@ export const newAppintmentTimeAtom = atom(false);
 
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
-  const avatarRef = useRef(null);
-  const isAvatarVisible = useIntersectionObserver(avatarRef, {});
-  console.log('isAvatarVisible', isAvatarVisible);
-
   const setPaymentInfo = useSetAtom(paymentAtom);
   const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
   const timeBlockDrawer = useAtomValue(timeBlockDrawerAtom);
@@ -133,6 +110,7 @@ const MainAppointmentScreen = () => {
   );
 
   const selectedEmployeeItems = useAtomValue(selectedEmployeeItemsAtom);
+  const selectedCatItems = useAtomValue(selectedCategoriesItemsAtom);
   const [droppedEmployeeId, setDroppedEmployeeId] = useState(null);
   const setAlert = useSetAtom(alertAtom);
   const [currentCalendarId, setCurrentCalendarId] = useState(null);
@@ -170,13 +148,13 @@ const MainAppointmentScreen = () => {
   );
   const [timeInfo, setTimeInfo] = useAtom(appintmentTimeAtom);
   const [employees, setEmployees] = useState();
-  console.log('employees', employees);
+
   const { data: searchEmployee } = useGetEmployeesSearch(' ');
 
-  const { data: appointments } = useGetAppointments(
+  const { data: appointments, isLoading } = useGetAppointments(
     appointmentFilter.employeeIds,
     appointmentFilter.resourceIds,
-    appointmentFilter.serviceCategoryIds,
+    appointmentFilter.employeeCategoryIds,
     appointmentFilter.startDate,
     appointmentFilter.endDate
   );
@@ -206,6 +184,7 @@ const MainAppointmentScreen = () => {
             item.id ||
             searchEmployee.results?.slice(0, 2).map((employee) => employee.id)
         ),
+        employeeCategoryIds: selectedCatItems?.map((item) => item.id),
       }));
     }
   }, [searchEmployee]);
@@ -315,7 +294,8 @@ const MainAppointmentScreen = () => {
       : new Date();
     // Calculate the duration in minutes
     const duration = (endTime.getTime() - startTime.getTime()) / (1000 * 60);
-    const isWorkingHour = eventInfo.event.display === 'background';
+    // const isWorkingHour = eventInfo.event.display === 'background';
+    const isWorkingHour = eventInfo.event.display === 'inverse-background';
 
     // Skip rendering content for working hour events
     if (isWorkingHour) {
@@ -560,12 +540,6 @@ const MainAppointmentScreen = () => {
     );
   };
 
-  const handleDrop = (event) => {
-    event.preventDefault();
-    const employeeId = event.currentTarget.getAttribute('data-employee-id');
-    setDroppedEmployeeId(employeeId);
-  };
-
   const getWorkingHoursForDay = (dayOfWeek, workingHours) => {
     const adjustedDayOfWeek = (dayOfWeek + 6) % 7;
     const dayHours = workingHours.find(
@@ -589,17 +563,19 @@ const MainAppointmentScreen = () => {
 
       return (wh.times || []).map((time) => {
         return {
+          groupId: 'testGroupId',
           start: `${workingDate}T${time.startAt}`,
           end: `${workingDate}T${time.endAt}`,
-          display: 'background',
-          // color: '#C3E6C3', // Very light green background color
-          color: '#fff',
-          border: '1px solid black',
+          display: 'inverse-background',
+          color: '#B0B0B0',
         };
       });
     });
   };
 
+  if (isLoading) {
+    return <Loading />;
+  }
   return (
     <>
       <Box
@@ -615,19 +591,23 @@ const MainAppointmentScreen = () => {
           height: 'calc(100vh - 120px)',
         }}
       >
+        <HeaderAppointment
+          handleViewChange={handleViewChange}
+          handleTodayClick={handleTodayClick}
+          handlePrevClick={handlePrevClick}
+          handleNextClick={handleNextClick}
+          currentDate={currentDate}
+          onWaitListClick={() => setWaitListModal(true)}
+          onFilterClick={() => setFilterModal(true)}
+        />
         <Box
           sx={{
-            display:
-              isAvatarVisible === null
-                ? 'none'
-                : isAvatarVisible
-                  ? 'none'
-                  : 'flex',
+            display: 'flex',
             width: '100%',
             justifyContent: 'space-around',
             pt: 1,
             position: 'sticky',
-            top: 0,
+            top: 117,
             zIndex: 100,
             backgroundColor: '#f7f7f9',
           }}
@@ -657,16 +637,6 @@ const MainAppointmentScreen = () => {
             </Box>
           ))}
         </Box>
-        <HeaderAppointment
-          handleViewChange={handleViewChange}
-          handleTodayClick={handleTodayClick}
-          handlePrevClick={handlePrevClick}
-          handleNextClick={handleNextClick}
-          currentDate={currentDate}
-          onWaitListClick={() => setWaitListModal(true)}
-          onFilterClick={() => setFilterModal(true)}
-        />
-
         <StyleWrapper
           style={{
             display: 'flex',
@@ -751,131 +721,91 @@ const MainAppointmentScreen = () => {
                   className={index !== 0 ? 'hide-axis' : ''}
                   key={item.employee.id}
                 >
-                  <Box
-                    ref={avatarRef}
-                    sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      mb: 2,
-                    }}
-                  >
-                    <Avatar
-                      sx={{
-                        width: 36,
-                        height: 36,
-                        mr: 1,
-                      }}
-                      alt='customer'
-                      src={item?.employee?.image}
-                    />
-                    <Body2 sx={{ fontSize: '16px', fontWeight: 500 }}>
-                      {item?.employee?.name}
-                    </Body2>
-                  </Box>
-                  <div
-                    style={{ height: '100%' }}
+                  <FullCalendar
                     data-employee-id={item.employee.id}
-                    onDrop={handleDrop}
-                    onDragOver={(event) => event.preventDefault()} // Necessary to allow dropping
-                  >
-                    <FullCalendar
-                      data-employee-id={item.employee.id}
-                      key={currentView}
-                      ref={calendarRefs[index]}
-                      plugins={[
-                        dayGridPlugin,
-                        timeGridPlugin,
-                        interactionPlugin,
-                        listPlugin,
-                      ]}
-                      editable={true}
-                      droppable={true}
-                      selectable={true}
-                      selectMirror={true}
-                      eventDrop={handleEventDrop}
-                      eventReceive={handleEventReceive}
-                      dayMaxEvents={true}
-                      headerToolbar={false}
-                      height='100%'
-                      select={(selectInfo) =>
-                        handleDateSelect(selectInfo, item.employee.id)
-                      }
-                      // eventContent={renderEventContent}
-                      eventContent={(args) => {
-                        // Check if the event is a business hours event
-                        if (args.event.display === 'background') {
-                          return {
-                            html: `<div style="opacity: 0.5; border: 2px solid black; height: 100%; width: 100%"></div>`,
-                          };
-                        } else {
-                          // Existing rendering for other events
-                          return renderEventContent(args);
-                        }
-                      }}
-                      eventClick={handleEventClick}
-                      slotDuration='00:15:00'
-                      slotLabelInterval='01:00:00'
-                      allDaySlot={false}
-                      events={[...events, ...businessHoursEvents]}
-                      initialView={'timeGridDay'}
-                      datesSet={(dateInfo) => {
-                        const viewDate = new Date(dateInfo.start);
-                        const viewDayOfWeek = viewDate.getDay();
+                    key={currentView}
+                    ref={calendarRefs[index]}
+                    plugins={[
+                      dayGridPlugin,
+                      timeGridPlugin,
+                      interactionPlugin,
+                      listPlugin,
+                    ]}
+                    editable={true}
+                    droppable={true}
+                    selectable={true}
+                    selectMirror={true}
+                    eventDrop={handleEventDrop}
+                    eventReceive={handleEventReceive}
+                    dayMaxEvents={true}
+                    headerToolbar={false}
+                    height='100%'
+                    select={(selectInfo) =>
+                      handleDateSelect(selectInfo, item.employee.id)
+                    }
+                    eventContent={renderEventContent}
+                    eventClick={handleEventClick}
+                    slotDuration='00:15:00'
+                    slotLabelInterval='01:00:00'
+                    allDaySlot={false}
+                    events={[...events, ...businessHoursEvents]}
+                    initialView={'timeGridDay'}
+                    datesSet={(dateInfo) => {
+                      const viewDate = new Date(dateInfo.start);
+                      const viewDayOfWeek = viewDate.getDay();
 
-                        const { slotMinTime, slotMaxTime } =
-                          getWorkingHoursForDay(
-                            viewDayOfWeek,
-                            appointments.businessWorkingHours.workingHours
-                          );
-                        dateInfo.view.calendar.setOption(
-                          'slotMinTime',
-                          slotMinTime
+                      const { slotMinTime, slotMaxTime } =
+                        getWorkingHoursForDay(
+                          viewDayOfWeek,
+                          appointments.businessWorkingHours.workingHours
                         );
-                        dateInfo.view.calendar.setOption(
-                          'slotMaxTime',
-                          slotMaxTime
-                        );
-                      }}
-                      nowIndicator={true}
-                      dayHeaderContent={(args) => {
-                        const view = args.view.type;
-                        if (view === 'timeGridWeek') {
-                          const date = args.date;
-                          const options = { weekday: 'short', day: 'numeric' };
-                          const dateString = new Intl.DateTimeFormat(
-                            'en-US',
-                            options
-                          ).format(date);
-                          const [weekday, day] = dateString.split(' ');
-                          return (
-                            <div>
-                              <div
-                                style={{ fontSize: '14px', fontWeight: '500' }}
-                              >
-                                {day}
-                              </div>
-                              <div
-                                style={{ fontSize: '14px', fontWeight: '500' }}
-                              >
-                                {weekday}
-                              </div>
+                      dateInfo.view.calendar.setOption(
+                        'slotMinTime',
+                        slotMinTime
+                      );
+                      dateInfo.view.calendar.setOption(
+                        'slotMaxTime',
+                        slotMaxTime
+                      );
+                    }}
+                    nowIndicator={true}
+                    dayHeaderContent={(args) => {
+                      const view = args.view.type;
+                      if (view === 'timeGridWeek') {
+                        const date = args.date;
+                        const options = { weekday: 'short', day: 'numeric' };
+                        const dateString = new Intl.DateTimeFormat(
+                          'en-US',
+                          options
+                        ).format(date);
+                        const [weekday, day] = dateString.split(' ');
+                        return (
+                          <div>
+                            <div
+                              style={{ fontSize: '14px', fontWeight: '500' }}
+                            >
+                              {day}
                             </div>
-                          );
-                        } else if (view === 'timeGridDay') {
-                          const date = args.date;
-                          const options = { weekday: 'long' };
-                          const dateString = new Intl.DateTimeFormat(
-                            'en-US',
-                            options
-                          ).format(date);
-                          return dateString;
-                        } else {
-                          return args.text;
-                        }
-                      }}
-                    />
-                  </div>
+                            <div
+                              style={{ fontSize: '14px', fontWeight: '500' }}
+                            >
+                              {weekday}
+                            </div>
+                          </div>
+                        );
+                      } else if (view === 'timeGridDay') {
+                        const date = args.date;
+                        const options = { weekday: 'long' };
+                        const dateString = new Intl.DateTimeFormat(
+                          'en-US',
+                          options
+                        ).format(date);
+                        return dateString;
+                      } else {
+                        return args.text;
+                      }
+                    }}
+                  />
                 </div>
               );
             })
@@ -948,9 +878,15 @@ const StyleWrapper = styled(Box)`
     background-color: #f7f7f9;
   } */
   .fc .fc-today {
-    background-color: #dedde0 !important;
+    background-color: #f7f7f9 !important;
   }
   .fc-view {
-    background-color: #dedde0 !important;
+    background-color: #f7f7f9 !important;
+  }
+  .fc-timegrid-slot-label {
+    border: 0;
+  }
+  .fc-scrollgrid-shrink {
+    border-top: 1px solid #aeaeae;
   }
 `;

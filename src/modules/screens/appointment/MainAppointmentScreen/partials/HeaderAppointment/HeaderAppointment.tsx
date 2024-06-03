@@ -54,6 +54,9 @@ export const HeaderAppointment = ({
   return (
     <Box
       sx={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 100,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -62,6 +65,7 @@ export const HeaderAppointment = ({
         pb: 6,
         pl: 5,
         gap: 5,
+        backgroundColor: '#f7f7f9',
       }}
     >
       <Box sx={{ display: 'flex', gap: 1 }}>
