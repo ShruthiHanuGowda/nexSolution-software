@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { IDailyDeals } from 'types/Setting/Discount/DailyDeals';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -42,12 +43,17 @@ export const useAddDailyDeals = () => {
   };
 };
 
-const fetchDailyDeals = async (page: number, token: string) => {
+const fetchDailyDeals = async (
+  page: number,
+  token: string,
+  branchId: string
+) => {
   const response = await fetch(
     `${BASE_URL}/dailyDeals?page=${page}&itemCount=10`,
     {
       headers: {
         token: token,
+        branchId: branchId,
       },
     }
   );
@@ -59,13 +65,14 @@ const fetchDailyDeals = async (page: number, token: string) => {
 
 export const useGetDailyDeals = (page: number) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
   return useQuery(
     ['daily-deals', page],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchDailyDeals(page, loginResponse?.accessToken);
+      return fetchDailyDeals(page, loginResponse?.accessToken, branchId);
     },
     {
       enabled: !!loginResponse?.accessToken,

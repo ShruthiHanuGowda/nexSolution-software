@@ -1,7 +1,10 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useDeleteDailyDeals, useGetDailyDeals } from 'apis/settings/Discount/dailydeals';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import {
+  useDeleteDailyDeals,
+  useGetDailyDeals,
+} from 'apis/settings/Discount/dailydeals';
 
 import { Body2, Box, Grid } from '@flyksoft/design/components';
 import { FlashDiskSvg, UploadSvg } from '@flyksoft/icons/svg';

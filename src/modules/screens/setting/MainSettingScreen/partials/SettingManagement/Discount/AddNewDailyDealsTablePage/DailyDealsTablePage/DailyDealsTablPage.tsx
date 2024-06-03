@@ -43,7 +43,6 @@ export const DailyDealsTablePage = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const [openModal, setOpenModal] = useState(false);
-  const [openModalProduct, setOpenModalProduct] = useState(false);
   const [value, setValue] = useState(0);
   const [dailyDealInfo, setDailyDealInfo] = useAtom(dailyDealAtom);
 

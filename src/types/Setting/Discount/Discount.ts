@@ -34,8 +34,8 @@ export interface IDiscount {
 
 export interface IDiscountItemBase {
   id: number;
-  visits: number;
-  discounts: number;
+  visit: number;
+  discount: number;
 }
 
 export interface IDiscountItemService extends IDiscountItemBase {
