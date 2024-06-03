@@ -1,3 +1,4 @@
+/* eslint-disable no-unsafe-optional-chaining */
 import { createRef, useEffect, useState } from 'react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
@@ -572,7 +573,59 @@ const MainAppointmentScreen = () => {
       });
     });
   };
+  const createEvents = (item) => {
+    if (!item) return [];
 
+    const services = item.services || [];
+    const timeBlocks = item.timeBlocks || [];
+    return [
+      ...services?.map((service) => ({
+        id: service.id + service.service + service.startAt,
+        start: service.date + 'T' + service.startAt,
+        end: service.date + 'T' + service.endAt,
+        backgroundColor:
+          service.status === 'confirmed'
+            ? '#E0DDEE'
+            : service.status === 'inService'
+              ? '#FCE1EB'
+              : service.status === 'completed'
+                ? '#D0E3DE'
+                : '#E9E8EA',
+        borderColor:
+          service.status === 'confirmed'
+            ? '#5546A0'
+            : service.status === 'inService'
+              ? '#EB5F8C'
+              : service.status === 'completed'
+                ? '#00674B'
+                : '#494454',
+        extendedProps: {
+          customer: service.customer.name,
+          employeeImage: item?.employee?.image,
+          employeeId: item?.employee?.id,
+          service: service.service,
+          eventId: service.id,
+          date: service?.date,
+          item: service?.item,
+          block: false,
+        },
+      })),
+      ...timeBlocks?.map((block) => ({
+        id: block.id,
+        start: block.date + 'T' + block.startAt,
+        end: block.date + 'T' + block.endAt,
+        className: 'blocked-time',
+        extendedProps: {
+          eventId: block.id,
+          service: block.reason,
+          reason: block.reason,
+          isRepeat: block.isRepeat,
+          block: true,
+          borderColor: '#494454',
+        },
+      })),
+    ];
+  };
   if (isLoading) {
     return <Loading />;
   }
@@ -664,53 +717,7 @@ const MainAppointmentScreen = () => {
             </div>
           ) : (
             appointments?.results?.map((item, index) => {
-              const events = [
-                ...item?.services?.map((service) => ({
-                  id: service.id + service.service + service.startAt,
-                  start: service.date + 'T' + service.startAt,
-                  end: service.date + 'T' + service.endAt,
-                  backgroundColor:
-                    service.status === 'confirmed'
-                      ? '#E0DDEE'
-                      : service.status === 'inService'
-                        ? '#FCE1EB'
-                        : service.status === 'completed'
-                          ? '#D0E3DE'
-                          : '#E9E8EA',
-                  borderColor:
-                    service.status === 'confirmed'
-                      ? '#5546A0'
-                      : service.status === 'inService'
-                        ? '#EB5F8C'
-                        : service.status === 'completed'
-                          ? '#00674B'
-                          : '#494454',
-                  extendedProps: {
-                    customer: service.customer.name,
-                    employeeImage: item?.employee?.image,
-                    employeeId: item?.employee?.id,
-                    service: service.service,
-                    eventId: service.id,
-                    date: service?.date,
-                    item: service?.item,
-                    block: false,
-                  },
-                })),
-                ...item?.timeBlocks?.map((block) => ({
-                  id: block.id,
-                  start: block.date + 'T' + block.startAt,
-                  end: block.date + 'T' + block.endAt,
-                  className: 'blocked-time',
-                  extendedProps: {
-                    eventId: block.id,
-                    service: block.reason,
-                    reason: block.reason,
-                    isRepeat: block.isRepeat,
-                    block: true,
-                    borderColor: '#494454',
-                  },
-                })),
-              ];
+              const events = createEvents(item);
 
               const businessHoursEvents = createBusinessHoursEvents(
                 item.employee
