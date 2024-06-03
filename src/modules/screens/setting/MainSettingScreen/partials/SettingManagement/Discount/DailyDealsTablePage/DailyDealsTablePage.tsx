@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
   useDeleteDailyDeals,
@@ -39,13 +40,14 @@ export const DailyDealsTablePage = () => {
     },
     {
       lable: 'Duplicate',
-      onClick: (id: string) => deleteDailyDealsHandler(id),
+      onClick: (id: string) => console.log(id),
     },
     {
       lable: 'Delete',
-      onClick: (id: string) => console.log(id),
+      onClick: (id: string) => deleteDailyDealsHandler(id),
     },
   ];
+
   const handlePageChange = (page: number) => {
     setPage(page);
   };
@@ -116,14 +118,18 @@ export const DailyDealsTablePage = () => {
               </Box>
             </Grid>
           </Grid>
-          <SharedTable
-            rows={discountList?.results}
-            DropMenueItems={DropMenueItems}
-            addRoute={ROUTES.SETTING_DAILY_DEALS_ADD.main.href}
-            lastPage={discountList?.lastPage}
-            page={page}
-            handlePageChange={handlePageChange}
-          />
+          {isLoading || deleteLoading ? (
+            <Skeleton />
+          ) : (
+            <SharedTable
+              rows={discountList?.results}
+              DropMenueItems={DropMenueItems}
+              addRoute={ROUTES.SETTING_DAILY_DEALS_ADD.main.href}
+              lastPage={discountList?.lastPage}
+              page={page}
+              handlePageChange={handlePageChange}
+            />
+          )}
         </Grid>
       </Grid>
     </>

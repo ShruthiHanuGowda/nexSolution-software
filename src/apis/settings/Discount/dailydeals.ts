@@ -92,7 +92,7 @@ export const useDeleteDailyDeals = () => {
     mutationFn: (dailyDealId: string) =>
       axios.delete(`${BASE_URL}/dailyDeal/${dailyDealId}`),
     onSuccess: () => {
-      queryClient.invalidateQueries(['dailydeals']);
+      queryClient.invalidateQueries(['daily-deals']);
       setAlert({
         open: true,
         message: 'daily deals deleted successfully!',

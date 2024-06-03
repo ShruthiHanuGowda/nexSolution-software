@@ -13,6 +13,7 @@ interface ISharedTableProps extends ITableOverviewProps {
   lastPage: number;
   handlePageChange: (page: number) => void;
   page: number;
+  DropMenueItems: [];
 }
 
 export const SharedTable: React.FC<ISharedTableProps> = (props) => {
