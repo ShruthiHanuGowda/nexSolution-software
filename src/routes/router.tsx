@@ -1457,6 +1457,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_DAILY_DEAL_EDIT_BASE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/daily-deals/edit/',
+      href: accessRoutes('/setting/discount/daily-deals/edit/'),
+      title: 'Setting',
+    },
+  },
+
   SETTING_DAILY_DEALS_ADD_TABLE: {
     main: {
       icon: <SettingHomeSvg />,

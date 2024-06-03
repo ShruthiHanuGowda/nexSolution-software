@@ -1,12 +1,13 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { IDailyDeals } from 'types/Setting/Discount/DailyDeals';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+
 export const useAddDailyDeals = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
@@ -142,4 +143,64 @@ export const useDuplicateDailyDeals = () => {
     },
   });
   return { duplicateDailyDealsHandler, isLoading, isSuccess };
+};
+
+const fetchDailyDealDetails = async (dailyDealID: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/dailyDeal/${dailyDealID}/details`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetDailyDealDetails = (dailyDealID: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['daily-deals-details'],
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchDailyDealDetails(dailyDealID, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+export const useEditDailyDeals = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: editDailyDealsHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['update-daily-deals'],
+    mutationFn: (dailyDeal: any) =>
+      axios.put(`${BASE_URL}/dailyDeals`, dailyDeal),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['daily-deals']);
+      setAlert({
+        open: true,
+        message: 'daily deals updated successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { editDailyDealsHandler, isLoading, isSuccess };
 };

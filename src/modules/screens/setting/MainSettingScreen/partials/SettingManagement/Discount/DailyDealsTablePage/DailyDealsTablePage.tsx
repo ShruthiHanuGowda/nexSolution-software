@@ -35,7 +35,7 @@ export const DailyDealsTablePage = () => {
     {
       lable: 'Edit',
       onClick: (id: string) => {
-        navigate(ROUTES.SETTING_DISCOUNT_EDIT_BASE.main.href + id);
+        navigate(ROUTES.SETTING_DAILY_DEAL_EDIT_BASE.main.href + id);
       },
     },
     {

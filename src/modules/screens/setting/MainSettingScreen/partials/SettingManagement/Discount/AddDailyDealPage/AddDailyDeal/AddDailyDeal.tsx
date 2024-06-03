@@ -4,6 +4,7 @@ import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useUploadImages } from 'apis/File/fileApi';
 import { useGetBranches } from 'apis/settings/Business/branch';
+import { useGetDailyDealDetails } from 'apis/settings/Discount/dailydeals';
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
@@ -26,6 +27,7 @@ import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import StyledDatePicker from '@flyksoft/modules/Components/StyledDatePicker/StyledDatePicker';
 import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
 import { ROUTES } from '@flyksoft/routes/router';
+
 export const dailyDealAtom = atom({
   branch: '',
   name: '',
@@ -66,10 +68,11 @@ export const AddDailyDeal = ({ edit }) => {
   const { branches } = useGetBranches();
   const { id } = useParams();
   const hiddenFileInput = useRef(null);
+  const { data: dailyDealDetail, isLoading: getDailyDealsIsLoading } =
+    useGetDailyDealDetails(id);
 
   const onSubmit = (values, actions) => {
     setDailyDealInfo({ ...values, edit: !!edit });
-    console.log('values: ', values);
     navigate(ROUTES.SETTING_DAILY_DEALS_ADD_TABLE.main.href);
   };
 
@@ -152,33 +155,42 @@ export const AddDailyDeal = ({ edit }) => {
       resetForm();
     }
   }, [edit]);
+  console.log('values: ', values);
+  console.log('values.branch: ', values.branch);
+  useEffect(() => {
+    if (dailyDealDetail && edit) {
+      const startTime = moment(dailyDealDetail?.startTime, 'HH:mm:ss').format(
+        'hh:mm A'
+      );
+      const startTimeSplited = startTime.split(' ');
+      const timeSplited = startTimeSplited[0].split(':');
 
-  // useEffect(() => {
-  //   if (discountDetail && edit) {
-  //     const startTime = moment(discountDetail?.startTime, 'HH:mm:ss').format(
-  //       'hh:mm A'
-  //     );
-  //     const startTimeSplited = startTime.split(' ');
-  //     const timeSplited = startTimeSplited[0].split(':');
+      setStartDateSesh(startTimeSplited[1].trim());
 
-  //     setStartDateSesh(startTimeSplited[1].trim());
+      setStartDateHour(parseInt(timeSplited[0]));
+      setStartDateMinute(parseInt(timeSplited[1]));
 
-  //     setStartDateHour(parseInt(timeSplited[0]));
-  //     setStartDateMinute(parseInt(timeSplited[1]));
+      const expireTime = moment(
+        dailyDealDetail?.expires?.time,
+        'HH:mm:ss'
+      ).format('hh:mm A');
+      const expireTimeSplited = expireTime.split(' ');
+      const expSplited = expireTimeSplited[0].split(':');
 
-  //     const expireTime = moment(
-  //       discountDetail?.expires?.time,
-  //       'HH:mm:ss'
-  //     ).format('hh:mm A');
-  //     const expireTimeSplited = expireTime.split(' ');
-  //     const expSplited = expireTimeSplited[0].split(':');
+      setExpDateSesh(expireTimeSplited[1].trim());
+      setExpDateHour(parseInt(expSplited[0]));
+      setExpDateMinute(parseInt(expSplited[1]));
+      console.log('dailyDealDetail?.branch?.id: ', dailyDealDetail?.branch?.id);
+      setImages([{ file: null, url: dailyDealDetail.image }]);
+      setValues({ ...dailyDealDetail, branch: dailyDealDetail?.branch?.id });
+    }
+  }, [edit, dailyDealDetail]);
 
-  //     setExpDateSesh(expireTimeSplited[1].trim());
-  //     setExpDateHour(parseInt(expSplited[0]));
-  //     setExpDateMinute(parseInt(expSplited[1]));
-  //     setValues(discountDetail);
-  //   }
-  // }, [edit, discountDetail]);
+  useEffect(() => {
+    if (edit && dailyDealDetail) {
+      setFieldValue('branch', dailyDealDetail?.branch?.id);
+    }
+  }, [edit, dailyDealDetail]);
 
   useEffect(() => {
     // if (isEditMode) {
@@ -221,6 +233,23 @@ export const AddDailyDeal = ({ edit }) => {
     // }
   }
 
+  const handlePictureDelete = (url: string) => {
+    if (edit && images?.length > 0) {
+      const newEditImages = images.filter((image) => image.url !== url);
+      setEditImages(newEditImages);
+      setFieldValue(
+        'images',
+        editImages?.map((image) => image.file)
+      );
+    } else {
+      const newImages = images.filter((image) => image.url !== url);
+      setImages(newImages);
+      setFieldValue(
+        'images',
+        images?.map((image) => image.file)
+      );
+    }
+  };
   console.log('errors: ', errors);
 
   return (
@@ -259,7 +288,7 @@ export const AddDailyDeal = ({ edit }) => {
           >
             Daily Deal Name
           </Body2>
-          {false ? (
+          {getDailyDealsIsLoading ? (
             <Skeleton />
           ) : (
             <InputText
@@ -287,7 +316,7 @@ export const AddDailyDeal = ({ edit }) => {
           >
             Description
           </Body2>
-          {false ? (
+          {getDailyDealsIsLoading ? (
             <Skeleton />
           ) : (
             <InputText
@@ -304,7 +333,7 @@ export const AddDailyDeal = ({ edit }) => {
             <ErrorTitle>{errors.description}</ErrorTitle>
           )}
         </Grid>
-        {false ? (
+        {getDailyDealsIsLoading ? (
           <Skeleton />
         ) : (
           <>
@@ -427,10 +456,14 @@ export const AddDailyDeal = ({ edit }) => {
               <Select
                 fullWidth
                 id='branch'
+                name='branch'
                 onBlur={handleBlur}
                 value={
-                  branches?.find((brnch) => brnch.id === values.branch)?.name ||
-                  'Select a branch'
+                  branches?.find((brnch) => {
+                    console.log('brnch: ', brnch);
+                    console.log('values.branch: ', values.branch);
+                    return brnch.id === values.branch;
+                  })?.name || 'Select a branch'
                 }
                 onChange={(e) => {
                   const selectedBranchName = e;

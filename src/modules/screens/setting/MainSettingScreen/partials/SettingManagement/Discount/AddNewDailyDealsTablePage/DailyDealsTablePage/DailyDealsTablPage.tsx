@@ -3,7 +3,10 @@ import { useNavigate } from 'react-router';
 import { useTheme } from '@mui/system';
 import { useGetServicesQuery } from 'apis';
 import { useGetProducts } from 'apis/Product/ProductApi';
-import { useAddDailyDeals } from 'apis/settings/Discount/dailydeals';
+import {
+  useAddDailyDeals,
+  useEditDailyDeals,
+} from 'apis/settings/Discount/dailydeals';
 import { useAtom } from 'jotai';
 
 import { Body2, Button, Modal, Tab, Tabs } from '@flyksoft/design/components';
@@ -55,6 +58,12 @@ export const DailyDealsTablePage = () => {
     isSuccess: addIsSuccess,
   } = useAddDailyDeals();
 
+  const {
+    editDailyDealsHandler,
+    isLoading: editIsLoading,
+    isSuccess: editIsSuccess,
+  } = useEditDailyDeals();
+
   const { data: Products, isLoading: loadingProduct } = useGetProducts(
     '',
     '',
@@ -80,6 +89,13 @@ export const DailyDealsTablePage = () => {
     setOpenModal(false);
   };
 
+  useEffect(() => {
+    if (dailyDealInfo) {
+      setServiceItems(dailyDealInfo.services);
+      setProductItems(dailyDealInfo.products);
+    }
+  }, [dailyDealInfo]);
+
   const saveDailyDeals = () => {
     dailyDealInfo.services = serviceItems.map((srvItm) => {
       delete srvItm.id;
@@ -96,15 +112,23 @@ export const DailyDealsTablePage = () => {
         products: prdItm.products.map((prds) => prds.id),
       };
     });
-    delete dailyDealInfo?.edit;
-    addDailyDeals(dailyDealInfo);
+
+    if (dailyDealInfo.edit) {
+      delete dailyDealInfo?.edit;
+      editDailyDealsHandler({
+        ...dailyDealInfo,
+      });
+    } else {
+      delete dailyDealInfo?.edit;
+      addDailyDeals(dailyDealInfo);
+    }
   };
 
   useEffect(() => {
-    if (addIsSuccess) {
+    if (addIsSuccess || editIsSuccess) {
       navigate(ROUTES.SETTING_DAILY_DEALS_TABLE.main.href);
     }
-  }, [addIsSuccess]);
+  }, [addIsSuccess, editIsSuccess]);
 
   return (
     <Grid
@@ -186,7 +210,7 @@ export const DailyDealsTablePage = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
-          disabled={addIsLoading}
+          disabled={addIsLoading || editIsLoading}
           onClick={() => saveDailyDeals()}
         >
           Save
