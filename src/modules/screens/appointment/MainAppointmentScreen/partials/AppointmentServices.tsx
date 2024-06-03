@@ -16,6 +16,7 @@ import { AddSquare } from '@flyksoft/icons/svg';
 import { appintmentTimeAtom, appointmentAtom } from '../MainAppointmentScreen';
 
 import ServiceComponent from './WaitListDrawer/AddServiceMenu/ServiceComponent';
+import { selectedNewAppointmentTimeAtom } from './NewAppointmentDrawer';
 
 const AppointmentServices = () => {
   const [serviceQuery, setServiceQuery] = useState(' ');
@@ -23,6 +24,7 @@ const AppointmentServices = () => {
   const [services, setServices] = useState([]);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
+  const startTime = useAtomValue(selectedNewAppointmentTimeAtom);
 
   const { data: searchService } = useGetEmployeesServiceSearch(
     serviceQuery,
@@ -38,9 +40,7 @@ const AppointmentServices = () => {
         price: service.price,
         duration: service.duration,
         employee: selectedAppintmentTime?.employee,
-        startAt: get24HourTimeFromISOString(
-          selectedAppintmentTime?.time?.startStr
-        ),
+        startAt: get24HourTimeFromISOString(startTime),
       }))
     ) || [];
   const addService = (service) => {
@@ -48,7 +48,7 @@ const AppointmentServices = () => {
     const lastService = services[services.length - 1];
     const startAt = lastService
       ? addMinutes(lastService.startAt, lastService.duration)
-      : get24HourTimeFromISOString(selectedAppintmentTime?.time?.startStr);
+      : get24HourTimeFromISOString(startTime);
     // Add the new service with the calculated startAt
     const newService = { ...service, startAt };
     setServices([...services, newService]);
