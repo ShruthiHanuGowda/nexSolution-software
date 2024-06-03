@@ -44,7 +44,6 @@ export const useAddDiscount = () => {
 };
 
 const fetchDiscounts = async (page: number, token: string) => {
-  console.log('egtPggee: ', page);
   const response = await fetch(
     `${BASE_URL}/discounts?page=${page}&itemCount=10`,
     {

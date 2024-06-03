@@ -26,6 +26,7 @@ interface ItemOptionsSelected {
 
 interface IServiceTableProps {
   serviceItemOptionSelected: ItemOptionsSelected[];
+  dailyDeal?: boolean;
 }
 
 export const ServiceTable: React.FC<IServiceTableProps> = (props) => {

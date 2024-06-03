@@ -1448,6 +1448,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_DAILY_DEALS_EDIT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/discount/daily-deals/edit/:id',
+      href: accessRoutes('/setting/discount/daily-deals/edit/:id'),
+      title: 'Setting',
+    },
+  },
+
   SETTING_DAILY_DEALS_ADD_TABLE: {
     main: {
       icon: <SettingHomeSvg />,
@@ -2700,6 +2709,10 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(ROUTES.SETTING_DAILY_DEALS_ADD.main.path),
               element: <AddDailyDealPage edit={false} />,
+            },
+            {
+              path: defineRoutes(ROUTES.SETTING_DAILY_DEALS_EDIT.main.path),
+              element: <AddDailyDealPage edit={true} />,
             },
             {
               path: defineRoutes(

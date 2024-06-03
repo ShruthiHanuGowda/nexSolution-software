@@ -1,7 +1,7 @@
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useDeleteDailyDeals, useGetDailyDeals } from 'apis/settings/Discount/dailydeals';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useGetDiscounts } from 'apis/settings/Discount/discount';
 
 import { Body2, Box, Grid } from '@flyksoft/design/components';
 import { FlashDiskSvg, UploadSvg } from '@flyksoft/icons/svg';
@@ -9,36 +9,40 @@ import { ROUTES } from '@flyksoft/routes/router';
 
 import { DiscountSidebar } from '../DiscountSidebar';
 import { SharedTable } from '../SharedTable/SharedTable';
-const rows = [
-  {
-    Date: '2/13/2024',
-    Name: 'Test',
-    CreatedBy: 'Admin',
-    DateRange: '2/13/2024 to 3/13/2024',
-    Status: 'AED 50.00',
-    Revenue: '0',
-  },
-];
-const DropMenueItems = [
-  {
-    lable: 'Edit',
-    onClick: () => console.log('peaceful like wind'),
-  },
-  {
-    lable: 'Duplicate',
-    onClick: () => console.log('deletion'),
-  },
-  {
-    lable: 'Delete',
-    onClick: () => console.log('deletion'),
-  },
-];
 
 export const DailyDealsTablePage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
   const [page, setPage] = useState<number>(1);
-  const { data: discountList, isLoading } = useGetDiscounts(page);
+  const { data: discountList, isLoading } = useGetDailyDeals(page);
+  const {
+    deleteDailyDealsHandler,
+    isLoading: deleteLoading,
+    isSuccess: deleteSuccess,
+  } = useDeleteDailyDeals();
+
+  // const {
+  //   duplicateDiscountHandler,
+  //   isLoading: duplicateLoading,
+  //   isSuccess: duplicateSuccess,
+  // } = useDuplicateDiscount();
+
+  const DropMenueItems = [
+    {
+      lable: 'Edit',
+      onClick: (id: string) => {
+        navigate(ROUTES.SETTING_DISCOUNT_EDIT_BASE.main.href + id);
+      },
+    },
+    {
+      lable: 'Duplicate',
+      onClick: (id: string) => deleteDailyDealsHandler(id),
+    },
+    {
+      lable: 'Delete',
+      onClick: (id: string) => console.log(id),
+    },
+  ];
   const handlePageChange = (page: number) => {
     setPage(page);
   };

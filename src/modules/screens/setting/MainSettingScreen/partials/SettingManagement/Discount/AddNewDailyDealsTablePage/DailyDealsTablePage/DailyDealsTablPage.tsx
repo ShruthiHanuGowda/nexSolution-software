@@ -1,13 +1,14 @@
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { useTheme } from '@mui/system';
 import { useGetServicesQuery } from 'apis';
 import { useGetProducts } from 'apis/Product/ProductApi';
 import { useAddDailyDeals } from 'apis/settings/Discount/dailydeals';
 import { useAtom } from 'jotai';
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router';
 
 import { Body2, Button, Modal, Tab, Tabs } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
+import { ROUTES } from '@flyksoft/routes/router';
 
 import { dailyDealAtom } from '../../AddDailyDealPage/AddDailyDeal/AddDailyDeal';
 import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
@@ -81,8 +82,30 @@ export const DailyDealsTablePage = () => {
   };
 
   const saveDailyDeals = () => {
-    addDailyDeals(dailyDealInfo)
-  }
+    dailyDealInfo.services = serviceItems.map((srvItm) => {
+      delete srvItm.id;
+      return {
+        ...srvItm,
+        services: srvItm.services.map((srvs) => srvs.id),
+      };
+    });
+
+    dailyDealInfo.products = productItems.map((prdItm) => {
+      delete prdItm.id;
+      return {
+        ...prdItm,
+        products: prdItm.products.map((prds) => prds.id),
+      };
+    });
+    delete dailyDealInfo?.edit;
+    addDailyDeals(dailyDealInfo);
+  };
+
+  useEffect(() => {
+    if (addIsSuccess) {
+      navigate(ROUTES.SETTING_DAILY_DEALS_TABLE.main.href);
+    }
+  }, [addIsSuccess]);
 
   return (
     <Grid
@@ -139,6 +162,7 @@ export const DailyDealsTablePage = () => {
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
+              disabled={getServicesLoading || loadingProduct}
               onClick={() => {
                 setOpenModal(true);
               }}
@@ -163,6 +187,7 @@ export const DailyDealsTablePage = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
+          disabled={addIsLoading}
           onClick={() => saveDailyDeals()}
         >
           Save

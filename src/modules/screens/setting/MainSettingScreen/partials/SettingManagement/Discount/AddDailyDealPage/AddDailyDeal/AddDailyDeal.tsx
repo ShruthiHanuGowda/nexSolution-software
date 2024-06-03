@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
+import { useUploadImages } from 'apis/File/fileApi';
 import { useGetBranches } from 'apis/settings/Business/branch';
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
@@ -20,10 +21,11 @@ import {
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
+import { ImageFile } from '@flyksoft/modules/Components/ImageFile';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import StyledDatePicker from '@flyksoft/modules/Components/StyledDatePicker/StyledDatePicker';
 import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
 import { ROUTES } from '@flyksoft/routes/router';
-
 export const dailyDealAtom = atom({
   branch: '',
   name: '',
@@ -53,6 +55,7 @@ export const dailyDealAtom = atom({
 export const AddDailyDeal = ({ edit }) => {
   const theme = useTheme();
   const navigate = useNavigate();
+  const [images, setImages] = useState<{ file: File; url: string }[]>([]);
   const [dailyDealInfo, setDailyDealInfo] = useAtom(dailyDealAtom);
   const [startDateHour, setStartDateHour] = useState(0);
   const [startDateMinute, setStartDateMinute] = useState(0);
@@ -64,11 +67,58 @@ export const AddDailyDeal = ({ edit }) => {
   const { id } = useParams();
   const hiddenFileInput = useRef(null);
 
+  const onSubmit = (values, actions) => {
+    setDailyDealInfo({ ...values, edit: !!edit });
+    console.log('values: ', values);
+    navigate(ROUTES.SETTING_DAILY_DEALS_ADD_TABLE.main.href);
+  };
+
+  const {
+    values,
+    errors,
+    touched,
+    isSubmitting,
+    handleBlur,
+    handleChange,
+    handleSubmit,
+    setFieldValue,
+    setValues,
+    resetForm,
+  } = useFormik({
+    initialValues: {
+      name: '',
+      description: '',
+      startDate: '',
+      startTime: '',
+      image: '',
+      branch: '',
+      expires: {
+        isActive: false,
+        date: '',
+        time: '',
+      },
+      totalNumberOfUse: {
+        isActive: false,
+        count: 0,
+      },
+      limitPerCustomer: {
+        isActive: false,
+        count: 0,
+      },
+      newCustomerOnly: false,
+      services: [],
+      products: [],
+    },
+    validationSchema: dailyDealsSchema,
+    onSubmit,
+  });
   // const { data: discountDetail, isLoading: getDetailIsLoading } =
   //   useGetDiscountDetails(id);
+  const uploadImages = useUploadImages();
   const handleClick = (event) => {
     hiddenFileInput.current.click();
   };
+
   useEffect(() => {
     if (startDateHour && startDateMinute && startDateSesh) {
       const time =
@@ -97,10 +147,6 @@ export const AddDailyDeal = ({ edit }) => {
     }
   }, [expDateHour, expDateMinute, expDateSesh]);
 
-  const onSubmit = (values, actions) => {
-    setDailyDealInfo({ ...values, edit: !!edit });
-    navigate(ROUTES.SETTING_DAILY_DEALS_ADD_TABLE.main.href);
-  };
   useEffect(() => {
     if (!edit) {
       resetForm();
@@ -133,46 +179,48 @@ export const AddDailyDeal = ({ edit }) => {
   //     setValues(discountDetail);
   //   }
   // }, [edit, discountDetail]);
-  function onImageChange(e: any) {}
-  const {
-    values,
-    errors,
-    touched,
-    isSubmitting,
-    handleBlur,
-    handleChange,
-    handleSubmit,
-    setFieldValue,
-    setValues,
-    resetForm,
-  } = useFormik({
-    initialValues: {
-      name: '',
-      description: '',
-      startDate: '',
-      startTime: '',
-      image: 'sdf',
-      branch: '',
-      expires: {
-        isActive: false,
-        date: '',
-        time: '',
-      },
-      totalNumberOfUse: {
-        isActive: false,
-        count: 0,
-      },
-      limitPerCustomer: {
-        isActive: false,
-        count: 0,
-      },
-      newCustomerOnly: false,
-      services: [],
-      products: [],
-    },
-    validationSchema: dailyDealsSchema,
-    onSubmit,
-  });
+
+  useEffect(() => {
+    // if (isEditMode) {
+    //   if (uploadImages?.data?.results.length > 0) {
+    //     setEditImages([
+    //       // ...images,
+    //       ...editImages,
+    //       ...(Array.isArray(uploadImages?.data?.results)
+    //         ? uploadImages?.data?.results
+    //         : []),
+    //     ]);
+    //   }
+    // } else {
+    if (uploadImages?.data?.results.length) {
+      const fileImages = uploadImages?.data?.results?.map(
+        (image) => image.file
+      );
+      setFieldValue('image', fileImages[0]);
+    }
+    // }
+  }, [uploadImages?.data, setFieldValue, images]);
+
+  function onImageChange(e: any) {
+    // if (isEditMode) {
+    //   const newImages = [...e.target.files].map((file) => ({
+    //     file,
+    //     url: URL.createObjectURL(file),
+    //   }));
+    //   uploadImages.mutate([...newImages.map((image) => image.file)]);
+    // } else {
+    const newImages = [...e.target.files].map((file) => ({
+      file,
+      url: URL.createObjectURL(file),
+    }));
+    setImages([...images, ...newImages]);
+    uploadImages.mutate([
+      ...images.map((image) => image.file),
+      ...newImages.map((image) => image.file),
+    ]);
+    // }
+  }
+
   console.log('errors: ', errors);
 
   return (
@@ -302,7 +350,7 @@ export const AddDailyDeal = ({ edit }) => {
                   }}
                   mb={1}
                 >
-                  StartTime
+                  Start Time
                 </Body2>
                 <Box
                   sx={{
@@ -312,7 +360,7 @@ export const AddDailyDeal = ({ edit }) => {
                   }}
                 >
                   <InputText
-                    sx={{ width: '4rem' }}
+                    sx={{ width: 'auto' }}
                     onChange={(e) => setStartDateHour(e.target.value)}
                     size='small'
                     placeholder='08'
@@ -328,7 +376,7 @@ export const AddDailyDeal = ({ edit }) => {
                     :{' '}
                   </Body2>
                   <InputText
-                    sx={{ width: '4rem' }}
+                    sx={{ width: 'auto' }}
                     onChange={(e) => setStartDateMinute(e.target.value)}
                     size='small'
                     placeholder='00'
@@ -370,7 +418,7 @@ export const AddDailyDeal = ({ edit }) => {
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
-                  fontWeight: 600,
+                  fontWeight: 500,
                 }}
                 mb={1}
               >
@@ -470,7 +518,7 @@ export const AddDailyDeal = ({ edit }) => {
                       }}
                     >
                       <InputText
-                        sx={{ width: '4rem' }}
+                        sx={{ width: 'auto' }}
                         onChange={(e) =>
                           setExpDateHour(parseInt(e.target.value))
                         }
@@ -488,7 +536,7 @@ export const AddDailyDeal = ({ edit }) => {
                         :{' '}
                       </Body2>
                       <InputText
-                        sx={{ width: '4rem' }}
+                        sx={{ width: 'auto' }}
                         onChange={(e) =>
                           setExpDateMinute(parseInt(e.target.value))
                         }
@@ -536,7 +584,7 @@ export const AddDailyDeal = ({ edit }) => {
                 onChange={() =>
                   setFieldValue('totalNumberOfUse', {
                     isActive: !values.totalNumberOfUse.isActive,
-                    code: values.totalNumberOfUse.count,
+                    count: values.totalNumberOfUse.count,
                   })
                 }
                 label='Limit Total No. of Uses'
@@ -551,17 +599,18 @@ export const AddDailyDeal = ({ edit }) => {
                     }}
                     mb={1}
                   >
-                    Promo Code
+                    Total no. of Uses*
                   </Body2>
                   <InputText
                     onChange={(e) =>
                       setFieldValue('totalNumberOfUse', {
                         isActive: values.totalNumberOfUse.isActive,
-                        code: e.target.value,
+                        count: parseInt(e.target.value),
                       })
                     }
+                    type='number'
                     size='small'
-                    value={values.totalNumberOfUse.code}
+                    value={values.totalNumberOfUse.count}
                   />
                 </Grid>
               )}
@@ -591,7 +640,7 @@ export const AddDailyDeal = ({ edit }) => {
                   </Body2>
                   <InputText
                     onChange={(e) =>
-                      setFieldValue('totalNumberOfUse', {
+                      setFieldValue('limitPerCustomer', {
                         isActive: values.limitPerCustomer.isActive,
                         count: parseInt(e.target.value),
                       })
@@ -607,8 +656,7 @@ export const AddDailyDeal = ({ edit }) => {
               <SwitchWithSubtitle
                 checked={values.newCustomerOnly}
                 onChange={() =>
-                  // setValues('newCustomerOnly', !values.newCustomerOnly)
-                  console.log('sdf')
+                  setFieldValue('newCustomerOnly', !values.newCustomerOnly)
                 }
                 label='New Customers Only'
                 subtitle='This Discount will only be eligible for new customers.'
@@ -646,6 +694,24 @@ export const AddDailyDeal = ({ edit }) => {
                   onChange={onImageChange}
                 />
               </Typography>
+              <Grid container mt={2}>
+                {uploadImages?.isLoading ? (
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      width: '100%',
+                    }}
+                  >
+                    <Loading />
+                  </Box>
+                ) : (
+                  images.map((image) => (
+                    <ImageFile item={image.url} handleDelete={() => {}} />
+                  ))
+                )}
+              </Grid>
             </Grid>
           </>
         )}
@@ -657,7 +723,7 @@ export const AddDailyDeal = ({ edit }) => {
             sx={{ borderRadius: '10px !important', px: 4 }}
             variant='contained'
             type='submit'
-            disabled={false}
+            disabled={uploadImages?.isLoading}
           >
             Next
           </Button>

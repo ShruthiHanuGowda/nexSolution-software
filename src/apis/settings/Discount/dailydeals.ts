@@ -1,11 +1,11 @@
-import { useMutation, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
-import { useSetAtom } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { IDailyDeals } from 'types/Setting/Discount/DailyDeals';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-
 export const useAddDailyDeals = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
@@ -40,4 +40,99 @@ export const useAddDailyDeals = () => {
     isLoading,
     isSuccess,
   };
+};
+
+const fetchDailyDeals = async (page: number, token: string) => {
+  const response = await fetch(
+    `${BASE_URL}/dailyDeals?page=${page}&itemCount=10`,
+    {
+      headers: {
+        token: token,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetDailyDeals = (page: number) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['daily-deals', page],
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchDailyDeals(page, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+export const useDeleteDailyDeals = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: deleteDailyDealsHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['delete-daily-deals'],
+    mutationFn: (dailyDealId: string) =>
+      axios.delete(`${BASE_URL}/dailyDeal/${dailyDealId}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['dailydeals']);
+      setAlert({
+        open: true,
+        message: 'daily deals deleted successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { deleteDailyDealsHandler, isLoading, isSuccess };
+};
+
+export const useDuplicateDailyDeals = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: duplicateDailyDealsHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['duplicate-discount'],
+    mutationFn: (discountID: string) =>
+      axios.post(`${BASE_URL}/duplicateDiscount`, { id: discountID }),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['dailydeals']);
+      setAlert({
+        open: true,
+        message: 'discount duplicated successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { duplicateDailyDealsHandler, isLoading, isSuccess };
 };

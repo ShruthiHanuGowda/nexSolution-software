@@ -74,7 +74,7 @@ export const AddDiscount = ({ edit }) => {
   const { id } = useParams();
   const { data: discountDetail, isLoading: getDetailIsLoading } =
     useGetDiscountDetails(id);
-  console.log('startDateSesh1111: ', startDateSesh);
+
   useEffect(() => {
     if (startDateHour && startDateMinute && startDateSesh) {
       const time =
