@@ -875,4 +875,7 @@ const StyleWrapper = styled(Box)`
   .fc-scrollgrid-shrink {
     border-top: 1px solid #aeaeae;
   }
+  .fc-day-today {
+    background-color: white !important;
+  }
 `;
