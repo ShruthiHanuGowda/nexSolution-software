@@ -8,35 +8,47 @@ import {
 } from '@flyksoft/design';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { CloseSvg } from '@flyksoft/icons/svg';
-import { postCreateNewGiftCards } from 'apis/settings/giftCards/getGiftCards';
+import { useCreateGiftCards } from 'apis/settings/giftCards/useGiftCards';
 import { useFormik } from 'formik';
 import { useAtom } from 'jotai';
-import { FC } from 'react';
+import { FC, useEffect, useState } from 'react';
+
+import SearchShowCustomer from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsTable/partials/SearchShowCustomer/SearchShowCustomer';
 import { drawerManager } from '../../GiftCardsTable';
-import { useCreateGiftCards } from 'apis/settings/giftCards/useGiftCards';
 
 export const NewGiftCardDrawer: FC<any> = (props) => {
-  const { data } = useCreateGiftCards();
+  const {
+    handleCreateNewGiftCard,
+    isLoading: handleCreateNewGiftCardLoading,
+    isSuccess,
+  } = useCreateGiftCards();
   const [, setNewTimeDrawerOpen] = useAtom(drawerManager);
+  const [customer, setCustomer] = useState();
+  const [showAddCustomer, setShowAddCustomer] = useState(false);
   const formik = useFormik<newGiftCardsProps>({
     initialValues: {
-      number: undefined,
+      code: undefined,
       balance: undefined,
-      ownerCustomer: undefined,
-      notes: undefined,
+      customer: undefined,
+      note: undefined,
+      purchaseBy: undefined,
     },
-    onSubmit: async (values) => {
-      console.log(values.balance, values);
 
+    onSubmit: async (values) => {
       try {
-        // await postCreateNewGiftCards(values);
+        await handleCreateNewGiftCard(values);
         setNewTimeDrawerOpen(false);
       } catch (error) {
         console.error(error);
       }
     },
+
     // validationSchema: customerSchema,
   });
+
+  useEffect(() => {
+    console.log('ssss', customer, showAddCustomer);
+  }, [customer, showAddCustomer]);
   return (
     <>
       <Drawer
@@ -91,8 +103,8 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
                 </Body2>
 
                 <InputText
-                  name='number'
-                  value={formik.values.number}
+                  name='code'
+                  value={formik.values.code}
                   onChange={formik.handleChange}
                   size='small'
                   placeholder='Enter gift card number'
@@ -128,12 +140,31 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
                 >
                   Owner Customer
                 </Body2>
-                <InputText
-                  name='ownerCustomer'
-                  value={formik.values.ownerCustomer}
-                  onChange={formik.handleChange}
-                  size='small'
-                  placeholder='Search or create customer'
+                <SearchShowCustomer
+                  customer={customer}
+                  value={formik.values.customer}
+                  name='customer'
+                  setCustomer={(e: any) => formik.setFieldValue('customer', e)}
+                />
+              </Grid>
+              <Grid item lg={12} mt={3}>
+                <Body2
+                  sx={{
+                    color: (theme: any) => theme.palette.text.primary,
+                    fontWeight: 600,
+                    fontSize: 13,
+                  }}
+                  mb={1}
+                >
+                  Purchasing Customer
+                </Body2>
+                <SearchShowCustomer
+                  customer={customer}
+                  value={formik.values.purchaseBy}
+                  name='purchaseBy'
+                  setCustomer={(e: any) =>
+                    formik.setFieldValue('purchaseBy', e)
+                  }
                 />
               </Grid>
               <Grid item lg={12} mt={3}>
@@ -149,7 +180,7 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
                 </Body2>
                 <InputText
                   name='notes'
-                  value={formik.values.notes}
+                  value={formik.values.note}
                   onChange={formik.handleChange}
                   size='small'
                   placeholder=''

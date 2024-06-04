@@ -9,7 +9,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { drawerManager } from '../GiftCardManagement/partials/GiftCardsTable/GiftCardsTable';
 
 export const GiftCardSidebar = () => {
-  const [newTimeDrawerOpen, setNewTimeDrawerOpen] = useAtom(drawerManager);
+  const [, setNewGiftCardDrawerOpen] = useAtom(drawerManager);
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -18,13 +18,22 @@ export const GiftCardSidebar = () => {
       title: 'Gift Cards',
       url: ROUTES.SETTING_GIFT_CARD_SCREEN_GIFTCARDS.main.href,
     },
-    { title: 'Online Sales', url: ROUTES.SETTING_GIFT_CARD_SCREEN_ONLINESALES.main.href },
-    { title: 'Artwork', url: ROUTES.SETTING_GIFT_CARD_SCREEN_ARTWORK.main.href },
+    {
+      title: 'Online Sales',
+      url: ROUTES.SETTING_GIFT_CARD_SCREEN_ONLINESALES.main.href,
+    },
+    {
+      title: 'Artwork',
+      url: ROUTES.SETTING_GIFT_CARD_SCREEN_ARTWORK.main.href,
+    },
     {
       title: 'Preferences',
       url: ROUTES.SETTING_GIFT_CARD_SCREEN_PREFERENCES.main.href,
     },
-    { title: 'Promotions', url: ROUTES.SETTING_GIFT_CARD_SCREEN_PROMOTION.main.href },
+    {
+      title: 'Promotions',
+      url: ROUTES.SETTING_GIFT_CARD_SCREEN_PROMOTION.main.href,
+    },
   ];
 
   const isActive = (path) => {
@@ -44,9 +53,11 @@ export const GiftCardSidebar = () => {
         size='small'
         fullWidth
         startIcon={<AddSvg />}
-        onClick={() =>{setNewTimeDrawerOpen(true)}}
+        onClick={() => {
+          setNewGiftCardDrawerOpen(true);
+        }}
       >
-        Add Gift Card   
+        Add Gift Card
       </Button>
       <Grid container p={2} direction='column'>
         {SideBarItem.map((item) => {

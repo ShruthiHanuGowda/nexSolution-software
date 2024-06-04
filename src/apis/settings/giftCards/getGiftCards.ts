@@ -1,21 +1,10 @@
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import axios from 'axios';
 
-export const postCreateNewGiftCards = async (
-  data: newGiftCardsProps,
-  token: string,
-  branchId: string
-) => {
-  const response = await fetch(`${BASE_URL}/giftcard`, {
-    method: 'POST',
-    headers: {
-      token: token,
-      branchId: branchId,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(data),
-  });
-  if (!response.ok) {
-    throw new Error('Network response was not ok');
+export const postCreateNewGiftCards = async (data: any) => {
+  const response = await axios.post(`${BASE_URL}/giftcard`, data);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
   }
-  return response.json();
+  return response.data;
 };
