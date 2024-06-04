@@ -318,3 +318,9 @@ export const dailyDealsSchema = yup.object().shape({
   branch: yup.string().required('branch is required'),
   image: yup.string().required('image is required'),
 });
+
+export const pointSettingSchema = yup.object().shape({
+  description: yup.string().required('description is required'),
+  enableUseForService: yup.boolean().required('enable use for service is required'),
+  enableUseForDiscount: yup.boolean().required('enable use for discount is required'),
+});

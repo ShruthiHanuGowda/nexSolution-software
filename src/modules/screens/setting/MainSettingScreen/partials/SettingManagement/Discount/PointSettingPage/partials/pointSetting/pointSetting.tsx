@@ -2,8 +2,10 @@ import { Body2, Button, InputText, Tab, Tabs } from '@flyksoft/design/components
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
 import { useTheme } from '@mui/system';
+import { useFormik } from 'formik';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import { pointSettingSchema } from 'schemas';
 import { GetDiscoverTier } from './partials/getDiscountTier/getDiscoverTier';
 import { GetServiceTier } from './partials/getServiceTier/getServiceTier';
 
@@ -39,8 +41,28 @@ export const PointSetting = () => {
   const [value, setValue] = useState(0);
   const [getService, setGetService] = useState(false);
   const [getDiscount, setGetDiscount] = useState(false);
+  const onSubmit = () => {
 
-  const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
+  }
+  const {
+    values,
+    errors,
+    touched,
+    isSubmitting,
+    handleBlur,
+    handleChange,
+    handleSubmit,
+    setFieldValue,
+    setValues,
+    resetForm,
+  } = useFormik({
+    initialValues: {
+      description: '',
+    },
+    validationSchema: pointSettingSchema,
+    onSubmit,
+  });
+  const handleChangeTab = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
   return (
@@ -102,7 +124,7 @@ export const PointSetting = () => {
             },
           }}
           value={value}
-          onChange={handleChange}
+          onChange={handleChangeTab}
           aria-label='basic tabs example'
         >
           <Tab label='Services' {...a11yProps(0)} />
@@ -138,7 +160,7 @@ export const PointSetting = () => {
           variant='contained'
           onClick={() => console.log('sdf')}
         >
-          Next
+          Save
         </Button>
       </Box>
     </Grid>

@@ -1,9 +1,9 @@
-import React from 'react';
 import { TextField } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import React from 'react';
 
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { SearchSvg } from '@flyksoft/icons/svg';
@@ -74,7 +74,7 @@ export const MenuMultipleChoiceGrouped: React.FC<
             placeholder='search category'
           />
         </Grid>
-        {props.options.map((option) => {
+        {props?.options?.map((option) => {
           return (
             <div>
               <MenuItem
@@ -90,7 +90,7 @@ export const MenuMultipleChoiceGrouped: React.FC<
                   primary={option.name}
                 />
               </MenuItem>
-              {option.services.map((service) => {
+              {option?.services?.map((service) => {
                 return (
                   <MenuItem
                     disabled={false}

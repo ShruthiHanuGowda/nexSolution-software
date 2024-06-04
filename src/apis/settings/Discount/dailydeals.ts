@@ -11,8 +11,6 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 export const useAddDailyDeals = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
-  const branchId = useAtomValue(selectedBranchIdAtom);
-  const loginResponse = useAtomValue(loginResponseAtom);
   const {
     mutateAsync: addDailyDeals,
     isLoading,

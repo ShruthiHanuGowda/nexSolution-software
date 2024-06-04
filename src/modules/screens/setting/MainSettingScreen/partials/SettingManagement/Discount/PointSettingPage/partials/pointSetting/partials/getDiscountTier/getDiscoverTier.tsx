@@ -1,17 +1,42 @@
-import { useState, useRef } from 'react'
-import { Grid, Box } from '@flyksoft/design/components/importer';
 import {
-  InputText,
-  Button,
-  MenuItem,
-  Select,
+  Body2,
+  InputText
 } from '@flyksoft/design/components';
-import { ClickText } from '@flyksoft/modules/Components/ClickText';
-import { Body2 } from '@flyksoft/design/components';
+import { Box, Grid } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg';
+import { ClickText } from '@flyksoft/modules/Components/ClickText';
+import { useState } from 'react';
 
 export const GetDiscoverTier = () => {
   const [tiers, setTiers] = useState([{ id: 1 }]);
+
+  const handlePointsChange = (value: number, tierID: number) => {
+    setTiers((prevState) => {
+      return prevState.map((tier) => {
+        if (tier.id === tierID) {
+          return {
+            ...tier,
+            points: value
+          }
+        } else return tier
+      })
+    })
+  }
+
+
+  const handleDiscountChange = (value: number, tierID: number) => {
+    setTiers((prevState) => {
+      return prevState.map((tier) => {
+        if (tier.id === tierID) {
+          return {
+            ...tier,
+            points: value
+          }
+        } else return tier
+      })
+    })
+  }
+
   return (
     <Grid container mb={2} justifyContent={"flex-start"}>
       {
@@ -31,7 +56,10 @@ export const GetDiscoverTier = () => {
                       padding: '8px 16px',
                     },
                   },
-                }} />
+                }}
+                  type='number'
+                  onChange={(e) => handlePointsChange(parseInt(e.target.value), tier.id)}
+                />
               </Grid>
               <Grid lg={5} item >
                 <Body2 fontWeight={500} fontSize={13}>
@@ -46,7 +74,9 @@ export const GetDiscoverTier = () => {
                       padding: '8px 16px',
                     },
                   },
-                }} />
+                }}
+                  onChange={(e) => handleDiscountChange(parseInt(e.target.value), tier.id)}
+                />
               </Grid>
             </Grid>
           )
