@@ -11,6 +11,7 @@ import { Body2, Box, Grid } from '@flyksoft/design/components';
 import { FlashDiskSvg, UploadSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { useDuplicateDailyDeals } from 'apis/settings/Discount/dailydeals';
 import { DiscountSidebar } from '../DiscountSidebar';
 import { SharedTable } from '../SharedTable/SharedTable';
 
@@ -24,12 +25,12 @@ export const DailyDealsTablePage = () => {
     isLoading: deleteLoading,
     isSuccess: deleteSuccess,
   } = useDeleteDailyDeals();
-  let mychnge = 0
-  // const {
-  //   duplicateDiscountHandler,
-  //   isLoading: duplicateLoading,
-  //   isSuccess: duplicateSuccess,
-  // } = useDuplicateDiscount();
+
+  const {
+    duplicateDailyDealsHandler,
+    isLoading: duplicateLoading,
+    isSuccess: duplicateSuccess,
+  } = useDuplicateDailyDeals();
 
   const DropMenueItems = [
     {
@@ -40,7 +41,7 @@ export const DailyDealsTablePage = () => {
     },
     {
       lable: 'Duplicate',
-      onClick: (id: string) => console.log(id),
+      onClick: (id: string) => duplicateDailyDealsHandler(id),
     },
     {
       lable: 'Delete',
@@ -118,7 +119,7 @@ export const DailyDealsTablePage = () => {
               </Box>
             </Grid>
           </Grid>
-          {isLoading || deleteLoading ? (
+          {isLoading || deleteLoading || duplicateLoading ? (
             <Skeleton />
           ) : (
             <SharedTable

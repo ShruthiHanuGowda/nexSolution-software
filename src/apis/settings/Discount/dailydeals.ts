@@ -121,14 +121,14 @@ export const useDuplicateDailyDeals = () => {
     isLoading,
     isSuccess,
   } = useMutation({
-    mutationKey: ['duplicate-discount'],
-    mutationFn: (discountID: string) =>
-      axios.post(`${BASE_URL}/duplicateDiscount`, { id: discountID }),
+    mutationKey: ['duplicate-daily-deals'],
+    mutationFn: (dailyDealID: string) =>
+      axios.post(`${BASE_URL}/duplicateDailyDeal`, { id: dailyDealID }),
     onSuccess: () => {
-      queryClient.invalidateQueries(['dailydeals']);
+      queryClient.invalidateQueries(['daily-deals']);
       setAlert({
         open: true,
-        message: 'discount duplicated successfully!',
+        message: 'daily deal duplicated successfully!',
         severity: 'success',
       });
     },
