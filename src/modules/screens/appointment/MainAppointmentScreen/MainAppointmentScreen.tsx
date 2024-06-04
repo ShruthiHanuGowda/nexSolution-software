@@ -6,17 +6,13 @@ import listPlugin from '@fullcalendar/list';
 import FullCalendar from '@fullcalendar/react';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import { Avatar, Badge, styled } from '@mui/material';
-import {
-  useGetAppointments,
-  useUpdateAppointmentPosition,
-} from 'apis/Appointment/AppointmentApi';
+import { useGetAppointments } from 'apis/Appointment/AppointmentApi';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
 import { get24HourTimeFromISOString } from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, Box } from '@flyksoft/design';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import {
   AppointmentEditDrawer,
@@ -26,7 +22,6 @@ import {
   AppointmentInfoDrawer,
   appointmentInfoDrawerAtom,
 } from './partials/AppointmentInfoDrawer';
-import { checkoutPreviewDrawerAtom } from './partials/CheckoutPreviewDrawer';
 import {
   CustomerDetailDrawer,
   CustomerDetailDrawerAtom,
@@ -43,6 +38,7 @@ import {
   FinalCheckoutDrawer,
 } from './partials/FinalCheckoutDrawer';
 import { NewAppointmentDrawer } from './partials/NewAppointmentDrawer';
+import { NotifyMoveCustomerModal } from './partials/NotifyMoveCustomerModal';
 import {
   initialPaymentInfo,
   paymentAtom,
@@ -103,6 +99,13 @@ export const newAppintmentTimeAtom = atom(false);
 
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
+  const [openMoveModal, setOpenMoveModal] = useState({
+    open: false,
+    appointmentId: '',
+    employeeId: '',
+    date: '',
+    startAt: '',
+  });
   const setPaymentInfo = useSetAtom(paymentAtom);
   const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
   const timeBlockDrawer = useAtomValue(timeBlockDrawerAtom);
@@ -112,15 +115,10 @@ const MainAppointmentScreen = () => {
 
   const selectedEmployeeItems = useAtomValue(selectedEmployeeItemsAtom);
   const selectedCatItems = useAtomValue(selectedCategoriesItemsAtom);
-  const [droppedEmployeeId, setDroppedEmployeeId] = useState(null);
-  const setAlert = useSetAtom(alertAtom);
-  const [currentCalendarId, setCurrentCalendarId] = useState(null);
   const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
 
-  console.log('currentCalendarId', currentCalendarId);
   const [currentView, setCurrentView] = useState('timeGridDay');
   const checkoutDrawer = useAtomValue(checkoutDrawerAtom);
-  const checkoutPreviewDrawer = useAtomValue(checkoutPreviewDrawerAtom);
   const [paymentDrawer, setPaymentDrawer] = useAtom(paymentDrawerAtom);
   const customerDetailDrawer = useAtomValue(CustomerDetailDrawerAtom);
   const [calendarRefs, setCalendarRefs] = useState([]);
@@ -159,7 +157,6 @@ const MainAppointmentScreen = () => {
     appointmentFilter.startDate,
     appointmentFilter.endDate
   );
-  const updateAppointmentPosition = useUpdateAppointmentPosition();
 
   useEffect(() => {
     if (appointments) {
@@ -498,47 +495,27 @@ const MainAppointmentScreen = () => {
     );
   }
 
-  const handleEventReceive = (info) => {
-    const { id, start, end, extendedProps } = info.event;
-    console.log('addInfo', info, id, start, end);
+  const handleEventReceive = async (info, employeeId) => {
+    const { start, extendedProps } = info.event;
 
-    // Get the FullCalendar API for the calendar where the event was dropped
-    const calendarApi = info.view.calendar;
-
-    // Get the employee ID from the calendar's data-employee-id attribute
-    const calendarElement = calendarApi.el;
-    const employeeId = calendarElement.getAttribute('data-employee-id');
-
-    console.log('Dropped into calendar with employee ID:', calendarApi);
-
-    // Rest of your code...
+    setOpenMoveModal({
+      open: true,
+      appointmentId: extendedProps?.item,
+      employeeId: employeeId,
+      date: extendedProps?.date,
+      startAt: get24HourTimeFromISOString(start),
+    });
   };
 
   const handleEventDrop = (dropInfo) => {
-    const { id, start, end, extendedProps } = dropInfo.event;
-
-    // Perform API call
-    updateAppointmentPosition.mutate(
-      {
-        appointmentId: extendedProps?.item,
-        newPositionInfo: {
-          employee: extendedProps?.employeeId,
-          date: extendedProps?.date,
-          startAt: get24HourTimeFromISOString(start),
-        },
-      },
-      {
-        onSuccess: () => {
-          // Re-render the target calendar or notify FullCalendar of the change
-          // calendarRefs.current[targetCalendarId].refetchEvents();
-          setAlert({
-            open: true,
-            message: 'Appointment Updated!',
-            severity: 'success',
-          });
-        },
-      }
-    );
+    const { start, extendedProps } = dropInfo.event;
+    setOpenMoveModal({
+      open: true,
+      appointmentId: extendedProps?.item,
+      employeeId: extendedProps?.employeeId,
+      date: extendedProps?.date,
+      startAt: get24HourTimeFromISOString(start),
+    });
   };
 
   const getWorkingHoursForDay = (dayOfWeek, workingHours) => {
@@ -700,14 +677,10 @@ const MainAppointmentScreen = () => {
             <div style={{ width: '100vw' }}>
               <FullCalendar
                 plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
-                editable={true}
-                selectable={true}
-                selectMirror={true}
                 dayMaxEvents={true}
                 initialView='timeGridDay'
                 headerToolbar={false}
                 height='100%'
-                eventContent={renderEventContent} // custom render function
                 slotDuration='00:15:00'
                 slotLabelInterval='01:00:00'
                 allDaySlot={false}
@@ -718,7 +691,6 @@ const MainAppointmentScreen = () => {
           ) : (
             appointments?.results?.map((item, index) => {
               const events = createEvents(item);
-
               const businessHoursEvents = createBusinessHoursEvents(
                 item.employee
               );
@@ -727,6 +699,7 @@ const MainAppointmentScreen = () => {
                   style={{ width: '100vw' }}
                   className={index !== 0 ? 'hide-axis' : ''}
                   key={item.employee.id}
+                  data-employee-id={item.employee.id}
                 >
                   <FullCalendar
                     data-employee-id={item.employee.id}
@@ -743,7 +716,9 @@ const MainAppointmentScreen = () => {
                     selectable={true}
                     selectMirror={true}
                     eventDrop={handleEventDrop}
-                    eventReceive={handleEventReceive}
+                    eventReceive={(info) =>
+                      handleEventReceive(info, item.employee.id)
+                    }
                     dayMaxEvents={true}
                     headerToolbar={false}
                     height='100%'
@@ -847,6 +822,10 @@ const MainAppointmentScreen = () => {
       {customerDetailDrawer && <CustomerDetailDrawer />}
       {appointmentInfoDrawer && <AppointmentInfoDrawer />}
       {appointmentEditDrawer && <AppointmentEditDrawer />}
+      <NotifyMoveCustomerModal
+        openMoveModal={openMoveModal}
+        onClose={() => setOpenMoveModal({ ...openMoveModal, open: false })}
+      />
     </>
   );
 };
