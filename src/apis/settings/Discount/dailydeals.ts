@@ -145,7 +145,7 @@ export const useDuplicateDailyDeals = () => {
   return { duplicateDailyDealsHandler, isLoading, isSuccess };
 };
 
-const fetchDailyDealDetails = async (dailyDealID: string, token: string) => {
+const fetchDailyDealDetails = async (dailyDealID: string | undefined, token: string) => {
   const response = await fetch(`${BASE_URL}/dailyDeal/${dailyDealID}/details`, {
     headers: {
       token: token,
@@ -157,7 +157,8 @@ const fetchDailyDealDetails = async (dailyDealID: string, token: string) => {
   return response.json();
 };
 
-export const useGetDailyDealDetails = (dailyDealID: string) => {
+export const useGetDailyDealDetails = (dailyDealID: string | undefined) => {
+
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     ['daily-deals-details'],
@@ -168,7 +169,7 @@ export const useGetDailyDealDetails = (dailyDealID: string) => {
       return fetchDailyDealDetails(dailyDealID, loginResponse?.accessToken);
     },
     {
-      enabled: !!loginResponse?.accessToken,
+      enabled: !!loginResponse?.accessToken || !dailyDealID,
     }
   );
 };
@@ -186,6 +187,7 @@ export const useEditDailyDeals = () => {
       axios.put(`${BASE_URL}/dailyDeals`, dailyDeal),
     onSuccess: () => {
       queryClient.invalidateQueries(['daily-deals']);
+      queryClient.invalidateQueries(['daily-deals-details']);
       setAlert({
         open: true,
         message: 'daily deals updated successfully!',
@@ -204,3 +206,4 @@ export const useEditDailyDeals = () => {
   });
   return { editDailyDealsHandler, isLoading, isSuccess };
 };
+

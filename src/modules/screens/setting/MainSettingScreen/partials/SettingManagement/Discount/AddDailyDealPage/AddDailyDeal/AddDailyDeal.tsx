@@ -1,5 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useUploadImages } from 'apis/File/fileApi';
@@ -9,6 +7,8 @@ import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
 import moment from 'moment';
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
 import { dailyDealsSchema } from 'schemas';
 
 import {
@@ -57,7 +57,7 @@ export const dailyDealAtom = atom({
 export const AddDailyDeal = ({ edit }) => {
   const theme = useTheme();
   const navigate = useNavigate();
-  const [images, setImages] = useState<{ file: File; url: string }[]>([]);
+  const [images, setImages] = useState<{ file: File; url: string }>({});
   const [dailyDealInfo, setDailyDealInfo] = useAtom(dailyDealAtom);
   const [startDateHour, setStartDateHour] = useState(0);
   const [startDateMinute, setStartDateMinute] = useState(0);
@@ -70,12 +70,16 @@ export const AddDailyDeal = ({ edit }) => {
   const hiddenFileInput = useRef(null);
   const { data: dailyDealDetail, isLoading: getDailyDealsIsLoading } =
     useGetDailyDealDetails(id);
-
+  console.log('dailyDealDetail:  ', dailyDealDetail)
+  const uploadImages = useUploadImages();
   const onSubmit = (values, actions) => {
     setDailyDealInfo({ ...values, edit: !!edit });
     navigate(ROUTES.SETTING_DAILY_DEALS_ADD_TABLE.main.href);
   };
-
+  const handleClick = (event) => {
+    hiddenFileInput.current.click();
+  };
+  console.log('imagessss: ', images)
   const {
     values,
     errors,
@@ -115,13 +119,7 @@ export const AddDailyDeal = ({ edit }) => {
     validationSchema: dailyDealsSchema,
     onSubmit,
   });
-  // const { data: discountDetail, isLoading: getDetailIsLoading } =
-  //   useGetDiscountDetails(id);
-  const uploadImages = useUploadImages();
-  const handleClick = (event) => {
-    hiddenFileInput.current.click();
-  };
-
+  console.log('vlues: ', values)
   useEffect(() => {
     if (startDateHour && startDateMinute && startDateSesh) {
       const time =
@@ -155,8 +153,8 @@ export const AddDailyDeal = ({ edit }) => {
       resetForm();
     }
   }, [edit]);
-  console.log('values: ', values);
-  console.log('values.branch: ', values.branch);
+
+
   useEffect(() => {
     if (dailyDealDetail && edit) {
       const startTime = moment(dailyDealDetail?.startTime, 'HH:mm:ss').format(
@@ -180,19 +178,14 @@ export const AddDailyDeal = ({ edit }) => {
       setExpDateSesh(expireTimeSplited[1].trim());
       setExpDateHour(parseInt(expSplited[0]));
       setExpDateMinute(parseInt(expSplited[1]));
-      console.log('dailyDealDetail?.branch?.id: ', dailyDealDetail?.branch?.id);
-      setImages([{ file: null, url: dailyDealDetail.image }]);
-      setValues({ ...dailyDealDetail, branch: dailyDealDetail?.branch?.id });
+      setImages(dailyDealDetail?.image);
+      setValues({ ...dailyDealDetail, branch: dailyDealDetail?.branch?.id, image: dailyDealDetail?.image?.url });
     }
   }, [edit, dailyDealDetail]);
 
-  useEffect(() => {
-    if (edit && dailyDealDetail) {
-      setFieldValue('branch', dailyDealDetail?.branch?.id);
-    }
-  }, [edit, dailyDealDetail]);
 
   useEffect(() => {
+    console.log('uploadImages?.data?.results:  ', uploadImages?.data?.results)
     // if (isEditMode) {
     //   if (uploadImages?.data?.results.length > 0) {
     //     setEditImages([
@@ -214,6 +207,11 @@ export const AddDailyDeal = ({ edit }) => {
   }, [uploadImages?.data, setFieldValue, images]);
 
   function onImageChange(e: any) {
+    console.log('e file: ', e.target.files)
+    let targetFile = e.target.files[0];
+    if (images.url) {
+      return
+    }
     // if (isEditMode) {
     //   const newImages = [...e.target.files].map((file) => ({
     //     file,
@@ -221,36 +219,36 @@ export const AddDailyDeal = ({ edit }) => {
     //   }));
     //   uploadImages.mutate([...newImages.map((image) => image.file)]);
     // } else {
-    const newImages = [...e.target.files].map((file) => ({
-      file,
-      url: URL.createObjectURL(file),
-    }));
-    setImages([...images, ...newImages]);
+
+    const newImages = {
+      file: targetFile,
+      url: URL.createObjectURL(targetFile),
+    }
+
+    setImages(newImages);
     uploadImages.mutate([
-      ...images.map((image) => image.file),
-      ...newImages.map((image) => image.file),
+      newImages.file
     ]);
     // }
+
   }
 
   const handlePictureDelete = (url: string) => {
-    if (edit && images?.length > 0) {
-      const newEditImages = images.filter((image) => image.url !== url);
-      setEditImages(newEditImages);
-      setFieldValue(
-        'images',
-        editImages?.map((image) => image.file)
-      );
-    } else {
-      const newImages = images.filter((image) => image.url !== url);
-      setImages(newImages);
-      setFieldValue(
-        'images',
-        images?.map((image) => image.file)
-      );
-    }
+    // if (edit && images?.length > 0) {
+    //   const newEditImages = images.filter((image) => image.url !== url);
+    //   setEditImages(newEditImages);
+    //   setFieldValue(
+    //     'images',
+    //     editImages?.map((image) => image.file)
+    //   );
+    // } else {
+    setImages({});
+    setFieldValue(
+      'image',
+      ''
+    );
+    // }
   };
-  console.log('errors: ', errors);
 
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
@@ -288,7 +286,7 @@ export const AddDailyDeal = ({ edit }) => {
           >
             Daily Deal Name
           </Body2>
-          {getDailyDealsIsLoading ? (
+          {getDailyDealsIsLoading && edit ? (
             <Skeleton />
           ) : (
             <InputText
@@ -316,7 +314,7 @@ export const AddDailyDeal = ({ edit }) => {
           >
             Description
           </Body2>
-          {getDailyDealsIsLoading ? (
+          {getDailyDealsIsLoading && edit ? (
             <Skeleton />
           ) : (
             <InputText
@@ -333,7 +331,7 @@ export const AddDailyDeal = ({ edit }) => {
             <ErrorTitle>{errors.description}</ErrorTitle>
           )}
         </Grid>
-        {getDailyDealsIsLoading ? (
+        {getDailyDealsIsLoading && edit ? (
           <Skeleton />
         ) : (
           <>
@@ -460,8 +458,6 @@ export const AddDailyDeal = ({ edit }) => {
                 onBlur={handleBlur}
                 value={
                   branches?.find((brnch) => {
-                    console.log('brnch: ', brnch);
-                    console.log('values.branch: ', values.branch);
                     return brnch.id === values.branch;
                   })?.name || 'Select a branch'
                 }
@@ -716,7 +712,7 @@ export const AddDailyDeal = ({ edit }) => {
                     cursor: 'pointer',
                   }}
                 />
-                Upload image(s)
+                Upload image
                 <input
                   id='fileInput'
                   style={{
@@ -725,6 +721,8 @@ export const AddDailyDeal = ({ edit }) => {
                   ref={hiddenFileInput}
                   type='file'
                   onChange={onImageChange}
+                  accept="image/*"
+                  multiple={false}
                 />
               </Typography>
               <Grid container mt={2}>
@@ -740,11 +738,13 @@ export const AddDailyDeal = ({ edit }) => {
                     <Loading />
                   </Box>
                 ) : (
-                  images.map((image) => (
-                    <ImageFile item={image.url} handleDelete={() => {}} />
-                  ))
+                  images.url &&
+                  <ImageFile item={images.url} handleDelete={() => { handlePictureDelete(images.url) }} />
                 )}
               </Grid>
+              {errors.image && touched.image && (
+                <ErrorTitle>{errors.image}</ErrorTitle>
+              )}
             </Grid>
           </>
         )}
