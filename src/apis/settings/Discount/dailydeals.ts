@@ -11,13 +11,15 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 export const useAddDailyDeals = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const loginResponse = useAtomValue(loginResponseAtom);
   const {
     mutateAsync: addDailyDeals,
     isLoading,
     isSuccess,
   } = useMutation({
     mutationFn: (dailyDeals: IDailyDeals) =>
-      axios.post(`${BASE_URL}/dailyDeals`, dailyDeals),
+    axios.post(`${BASE_URL}/dailyDeals`, dailyDeals),
     onSuccess: () => {
       queryClient.invalidateQueries(['daily-deals']);
       setAlert({

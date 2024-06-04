@@ -62,7 +62,7 @@ export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
               <TableCell>{row?.createdBy}</TableCell>
               <TableCell>{row?.dateRange?.startDate}</TableCell>
               <TableCell>{row?.visits}</TableCell>
-              <TableCell>
+              <TableCell align='right'>
                 <DropMenue items={props.DropMenueItems} info={row?.id} />
               </TableCell>
             </TableRow>

@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useGetDiscountDetails } from 'apis/settings/Discount/discount';
@@ -7,6 +5,8 @@ import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
 import moment from 'moment';
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
 import { discountSchema } from 'schemas';
 
 import {
@@ -121,7 +121,7 @@ export const AddDiscount = ({ edit }) => {
       );
       const startTimeSplited = startTime.split(' ');
       const timeSplited = startTimeSplited[0].split(':');
-
+      console.log('startTimeSplited[1].trim(): ', startTimeSplited[1].trim())
       setStartDateSesh(startTimeSplited[1].trim());
 
       setStartDateHour(parseInt(timeSplited[0]));
@@ -140,7 +140,7 @@ export const AddDiscount = ({ edit }) => {
       setValues(discountDetail);
     }
   }, [edit, discountDetail]);
-
+  console.log('startDateSesh: ', startDateSesh)
   const {
     values,
     errors,
@@ -218,7 +218,7 @@ export const AddDiscount = ({ edit }) => {
           >
             Discount Name
           </Body2>
-          {getDetailIsLoading ? (
+          {getDetailIsLoading && edit ? (
             <Skeleton />
           ) : (
             <InputText
@@ -246,7 +246,7 @@ export const AddDiscount = ({ edit }) => {
           >
             Description
           </Body2>
-          {getDetailIsLoading ? (
+          {getDetailIsLoading && edit ? (
             <Skeleton />
           ) : (
             <InputText
@@ -263,7 +263,7 @@ export const AddDiscount = ({ edit }) => {
             <ErrorTitle>{errors.description}</ErrorTitle>
           )}
         </Grid>
-        {getDetailIsLoading ? (
+        {getDetailIsLoading && edit ? (
           <Skeleton />
         ) : (
           <>
@@ -319,7 +319,7 @@ export const AddDiscount = ({ edit }) => {
                   }}
                 >
                   <InputText
-                    sx={{ width: '4rem' }}
+                    sx={{ width: 'auto' }}
                     onChange={(e) => setStartDateHour(e.target.value)}
                     size='small'
                     placeholder='08'
@@ -335,7 +335,7 @@ export const AddDiscount = ({ edit }) => {
                     :{' '}
                   </Body2>
                   <InputText
-                    sx={{ width: '4rem' }}
+                    sx={{ width: 'auto' }}
                     onChange={(e) => setStartDateMinute(e.target.value)}
                     size='small'
                     placeholder='00'
@@ -363,6 +363,7 @@ export const AddDiscount = ({ edit }) => {
                   }}
                   fullWidth
                   value={startDateSesh}
+                  defaultValue={startDateSesh}
                 >
                   {[
                     { value: 'AM', lable: 'AM' },
@@ -441,7 +442,7 @@ export const AddDiscount = ({ edit }) => {
                       }}
                     >
                       <InputText
-                        sx={{ width: '4rem' }}
+                        sx={{ width: 'auto' }}
                         onChange={(e) =>
                           setExpDateHour(parseInt(e.target.value))
                         }
@@ -459,7 +460,7 @@ export const AddDiscount = ({ edit }) => {
                         :{' '}
                       </Body2>
                       <InputText
-                        sx={{ width: '4rem' }}
+                        sx={{ width: 'auto' }}
                         onChange={(e) =>
                           setExpDateMinute(parseInt(e.target.value))
                         }
@@ -621,7 +622,7 @@ export const AddDiscount = ({ edit }) => {
             sx={{ borderRadius: '10px !important', px: 4 }}
             variant='contained'
             type='submit'
-            disabled={getDetailIsLoading}
+            disabled={getDetailIsLoading && edit}
           >
             Next
           </Button>

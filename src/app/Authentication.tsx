@@ -1,8 +1,8 @@
-import React, { ReactNode, useEffect } from 'react';
-import { useDispatch } from 'react-redux';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtom, useAtomValue } from 'jotai';
+import React, { ReactNode, useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 import { setUser } from 'reducers';
 import { branchIdAtomEffect } from 'store/jotai/branch';
 

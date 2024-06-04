@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
 import { useAtom } from 'jotai';
+import React, { useEffect, useState } from 'react';
 import { IService } from 'types/menuGroupTypes';
 
 import {
@@ -75,9 +75,11 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
     });
   };
 
-  const handleSelectAllOptions = () => {};
+  const handleSelectAllOptions = () => {
+    setItemOptions(props.options)
+  };
 
-  const handleDeSelectAllOptions = () => {};
+  const handleDeSelectAllOptions = () => { };
 
   const showGroupHandler = (id: string) => {
     setItemOptions((prevState) => {
@@ -199,7 +201,7 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
           <Body2 sx={{ color: '#808080' }} fontSize={16} fontWeight={600}>
             {props.type === 'service' ? 'Service Category' : 'Product Category'}
           </Body2>
-          <Body2>Create Group</Body2>
+          <Body2 sx={{ color: '#5546A0', borderBottom: '1px solid #5546A0' }}>Create Group</Body2>
         </Grid>
         <Grid
           lg={12}

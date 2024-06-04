@@ -1,21 +1,26 @@
-import { useState, useRef } from 'react'
-import { Grid, Box } from '@flyksoft/design/components/importer';
 import {
+  Body2,
   InputText,
-  Button,
   MenuItem,
-  Select,
+  Select
 } from '@flyksoft/design/components';
-import { ClickText } from '@flyksoft/modules/Components/ClickText';
-import { Body2 } from '@flyksoft/design/components';
+import { Box, Grid } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg';
-import { MenuGrouped } from '@flyksoft/modules/Components/MenuGrouped/MenuGrouped';
-import { MenueListGroupedWithSearch } from '@flyksoft/modules/Components/MenueListGroupedWithSearch/MenueListGroupedWithSearch';
+import { ClickText } from '@flyksoft/modules/Components/ClickText';
+import { MenuMultipleChoiceGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceGrouped/MenuMultipleChoiceGrouped';
+import { useGetServicesQuery } from 'apis';
+import { useRef, useState } from 'react';
+import { IOption } from 'types/menuGroupTypes';
 export const GetServiceTier = () => {
   const [tiers, setTiers] = useState([{ id: 1 }]);
   const [service, setService] = useState('');
   const boxRef = useRef(null);
+  const { data: Services, isLoading: getServicesLoading } =
+    useGetServicesQuery();
   console.log('service: ', service)
+  const handleServiceChange = (value: IOption, serviceMemberId: string) => {
+
+  };
   return (
     <Grid container mb={2} justifyContent={"flex-start"}>
       {
@@ -56,14 +61,15 @@ export const GetServiceTier = () => {
                 </Select>}
                 {service === 'Select service' &&
                   <Box mt={-8}>
-                    <MenueListGroupedWithSearch
+                    <MenuMultipleChoiceGrouped
+                      id='menu multipel addpackage section'
                       handleClose={() => setService('')}
                       boxRef={boxRef}
-                      value={''}
-                      handleClick={(value: string) => { }}
-                      items={[{ value: { title: 'Nails', sub: '30AED' }, disabled: true }, { value: { title: 'Medicure', sub: '50AED' }, disabled: false }, { value: { title: 'Pedicure', sub: '300AED' }, disabled: false }]}
-                      menuId="idiid"
-                      searchBar={true}
+                      handleChange={(val: IOption) =>
+                        handleServiceChange(val, '')
+                      }
+                      selected={[]}
+                      options={Services?.results}
                     />
                   </Box>
                 }

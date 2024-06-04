@@ -1,23 +1,48 @@
-import { useState } from 'react'
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components';
-import { useTheme } from '@mui/system';
-import {
-  InputText,
-  Button,
-} from '@flyksoft/design/components';
-import { ClickText } from '@flyksoft/modules/Components/ClickText';
-import { DocumentUpload } from '@flyksoft/icons/svg';
-import { useNavigate } from 'react-router';
-import { ROUTES } from '@flyksoft/routes/router';
+import { Body2, Button, InputText, Tab, Tabs } from '@flyksoft/design/components';
+import { Box, Grid } from '@flyksoft/design/components/importer';
 import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
-import { GetServiceTier } from './partials/getServiceTier/getServiceTier';
+import { useTheme } from '@mui/system';
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import { GetDiscoverTier } from './partials/getDiscountTier/getDiscoverTier';
+import { GetServiceTier } from './partials/getServiceTier/getServiceTier';
+
+interface TabPanelProps {
+  children?: React.ReactNode;
+  index: number;
+  value: number;
+}
+function CustomTabPanel(props: TabPanelProps) {
+  const { children, value, index, ...other } = props;
+  return (
+    <div
+      role='tabpanel'
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}
+    >
+      {value === index && <>{children}</>}
+    </div>
+  );
+}
+function a11yProps(index: number) {
+  return {
+    id: `simple-tab-${index}`,
+    'aria-controls': `simple-tabpanel-${index}`,
+  };
+}
+
 export const PointSetting = () => {
   const theme = useTheme();
   const navigate = useNavigate();
+  const [value, setValue] = useState(0);
   const [getService, setGetService] = useState(false);
   const [getDiscount, setGetDiscount] = useState(false);
+
+  const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
   return (
     <Grid
       container
@@ -64,24 +89,46 @@ export const PointSetting = () => {
           placeholder='Enter the description'
         />
       </Grid>
-      <SwitchWithSubtitle
-        checked={getService}
-        onChange={() => setGetService(!getService)}
-        label="Use for get service"
-        subtitle='Determine the points required to get the free service.'
-      />
-      {getService &&
-        <GetServiceTier />
-      }
-      <SwitchWithSubtitle
-        checked={getDiscount}
-        onChange={() => setGetDiscount(!getDiscount)}
-        label="Use for get discount"
-        subtitle='Choose the amount of discount and points to be used.'
-      />
-      {getDiscount &&
+      <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+        <Tabs
+          sx={{
+            width: { lg: '240px', xs: '100%' },
+            pt: 3,
+            '.MuiTabs-indicator': {
+              height: 3,
+            },
+            '.MuiTabs-flexContainer': {
+              borderBottom: 0,
+            },
+          }}
+          value={value}
+          onChange={handleChange}
+          aria-label='basic tabs example'
+        >
+          <Tab label='Services' {...a11yProps(0)} />
+          <Tab label='Products' {...a11yProps(1)} />
+        </Tabs>
+      </Box>
+      <CustomTabPanel value={value} index={0}>
+        <Box mt={6}>
+          <SwitchWithSubtitle
+            checked={getService}
+            onChange={() => setGetService(!getService)}
+            label="Use for get service"
+            subtitle='Determine the points required to get the free service.'
+          />
+          {getService && <GetServiceTier />}
+        </Box>
+      </CustomTabPanel>
+      <CustomTabPanel value={value} index={1}>
+        <SwitchWithSubtitle
+          checked={getDiscount}
+          onChange={() => setGetDiscount(!getDiscount)}
+          label="Use for get discount"
+          subtitle='Choose the amount of discount and points to be used.'
+        />
         <GetDiscoverTier />
-      }
+      </CustomTabPanel>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
         <Button variant='outlined' onClick={() => console.log(false)}>
           Cancel
