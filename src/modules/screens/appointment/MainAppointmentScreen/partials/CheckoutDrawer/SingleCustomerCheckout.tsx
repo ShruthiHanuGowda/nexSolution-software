@@ -28,15 +28,13 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
 
   const updateInvoiceCustomer = useUpdateInvoiceCustomer(invoiceId);
 
-  const customersList = [
-    { label: 'Walk In', id: '' },
-    ...(customers?.results?.map((customer) => ({
+  const customersList =
+    customers?.results?.map((customer) => ({
       label: customer.name,
       id: customer.id,
       email: customer.email,
       phone: customer.phone,
-    })) || []),
-  ];
+    })) || [];
 
   const handleUpdateCustomer = (customerID) => {
     updateInvoiceCustomer.mutate(

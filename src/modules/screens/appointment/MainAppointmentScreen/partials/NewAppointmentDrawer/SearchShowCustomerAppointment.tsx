@@ -25,14 +25,16 @@ const SearchShowCustomerAppointment = ({
   // const { data: customers } = useGetFilteredCustomer();
   const { data: customers } = useGetSearchCustomers(' ');
 
-  const customersList =
-    customers?.results?.map((customer) => ({
+  const customersList = [
+    { label: 'Walk In', id: '' },
+    ...(customers?.results?.map((customer) => ({
       label: customer.name,
       id: customer.id,
       phone: customer.phone,
       email: customer.email,
       membership: customer.membership,
-    })) || [];
+    })) || []),
+  ];
   return (
     <Box sx={{ pt: 1, mb: '40px' }}>
       {!appointmentInfo?.customer?.label ? (
@@ -210,28 +212,32 @@ const SearchShowCustomerAppointment = ({
               ))
             ) : (
               <>
-                <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                  <MessageSvg />
-                  <Body2
-                    sx={{
-                      fontSize: '14px',
-                      fontWeight: '500',
-                    }}
-                  >
-                    {appointmentInfo?.customer?.email}
-                  </Body2>
-                </Box>
-                <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                  <CallSvg />
-                  <Body2
-                    sx={{
-                      fontSize: '14px',
-                      fontWeight: '500',
-                    }}
-                  >
-                    {appointmentInfo?.customer?.phone}
-                  </Body2>
-                </Box>
+                {appointmentInfo?.customer?.email && (
+                  <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                    <MessageSvg />
+                    <Body2
+                      sx={{
+                        fontSize: '14px',
+                        fontWeight: '500',
+                      }}
+                    >
+                      {appointmentInfo?.customer?.email}
+                    </Body2>
+                  </Box>
+                )}
+                {appointmentInfo?.customer?.phone && (
+                  <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                    <CallSvg />
+                    <Body2
+                      sx={{
+                        fontSize: '14px',
+                        fontWeight: '500',
+                      }}
+                    >
+                      {appointmentInfo?.customer?.phone}
+                    </Body2>
+                  </Box>
+                )}
               </>
             )}
           </Box>
