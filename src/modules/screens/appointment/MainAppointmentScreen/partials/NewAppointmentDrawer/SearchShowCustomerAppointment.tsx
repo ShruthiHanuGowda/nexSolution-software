@@ -26,7 +26,7 @@ const SearchShowCustomerAppointment = ({
   const { data: customers } = useGetSearchCustomers(' ');
 
   const customersList = [
-    { label: 'Walk In', id: '' },
+    { label: 'Walk In', id: null },
     ...(customers?.results?.map((customer) => ({
       label: customer.name,
       id: customer.id,
