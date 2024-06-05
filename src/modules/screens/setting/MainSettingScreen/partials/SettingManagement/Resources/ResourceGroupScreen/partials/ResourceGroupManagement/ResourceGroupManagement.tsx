@@ -1,45 +1,66 @@
-import {
-  Grid,
-  Divider,
-} from '@flyksoft/design/components/importer';
-import {
-  Body2,
-  Body1,
-} from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
-import { useLocation, useNavigate } from 'react-router';
-import { Link, useParams } from 'react-router-dom';
+import {
+  Body2
+} from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  Divider,
+  Grid,
+} from '@flyksoft/design/components/importer';
+import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { DropMenue } from '@flyksoft/modules/Components';
 import { ROUTES } from '@flyksoft/routes/router';
-import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
-import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import { Skeleton } from '@mui/material';
+import { useDeleteResourceGroup, useGetResourceGroupDetails } from 'apis/settings/Resources/Resources';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 const SideTabs = [
   { title: 'Details', route: 'room/Details' },
   { title: 'Advanced', route: 'room/Advanced' },
 ];
 
 export const ResourceGroupManagement = (props: any) => {
+  let { id } = useParams();
+  const {
+    data: resourceDetail,
+    isLoading,
+    isSuccess
+  } = useGetResourceGroupDetails(id);
 
-  let { name } = useParams();
+  const {
+    deleteResourceGroupHandler,
+    isLoading: deleteIsLoading,
+    isSuccess: deleteIsSuccess
+  } = useDeleteResourceGroup()
   const location = useLocation();
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
   const navigate = useNavigate();
+
   const DropMenueItems = [
     {
       lable: 'Delete',
       icon: <DeleteSvg />,
-      onClick: () => console.log('deletion'),
+      onClick: (id: string) => deleteResourceGroupHandler(id),
     },
   ];
+  useEffect(() => {
+    if (deleteIsSuccess) {
+      navigate(ROUTES.SETTING_RESOURCES_HOME.main.href)
+    }
+  }, [deleteIsSuccess])
+
   return (
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
-        <Body2 fontSize={24} fontWeight={600}>
-          Room
+        {isLoading || deleteIsLoading ? <Skeleton /> : <Body2 fontSize={20} fontWeight={600}>
+          {resourceDetail.name}
         </Body2>
-        <DropMenue items={DropMenueItems} />
+        }
+        {isLoading ? <Skeleton /> :
+          <DropMenue items={DropMenueItems} info={id} />
+        }
       </Grid>
       <Grid mt={3}>
         <Divider />
@@ -50,6 +71,7 @@ export const ResourceGroupManagement = (props: any) => {
             <Grid item mb={5}>
               <Link to={tab.route.toLocaleLowerCase()}>
                 <Typography
+                  fontSize={15}
                   style={{
                     color: isActive(tab.route.toLocaleLowerCase())
                       ? '#101010'
@@ -65,7 +87,8 @@ export const ResourceGroupManagement = (props: any) => {
             </Grid>
           ))}
         </Grid>
-        {props.outlet}
+        {deleteIsLoading ? <Skeleton /> :
+          props.outlet}
       </Grid>
     </Grid>
   );

@@ -15,6 +15,7 @@ export const useAddResource = () => {
       axios.post(`${BASE_URL}/resource`, resource),
     onSuccess: () => {
       queryClient.refetchQueries(['setting-resources']);
+      queryClient.refetchQueries(['resources']);
       setAlert({
         open: true,
         message: 'resource added successfully!',
@@ -38,45 +39,6 @@ export const useAddResource = () => {
     isSuccess
   };
 };
-
-const fetchResources = async (
-  page: number,
-  token: string,
-  branchId: string
-) => {
-  const response = await fetch(
-    `${BASE_URL}/dailyDeals?page=${page}&itemCount=10`,
-    {
-      headers: {
-        token: token,
-        branchId: branchId,
-      },
-    }
-  );
-  if (!response.ok) {
-    throw new Error('Network response was not ok');
-  }
-  return response.json();
-};
-
-export const useGetResource = (page: number) => {
-  const loginResponse = useAtomValue(loginResponseAtom);
-  const branchId = useAtomValue(selectedBranchIdAtom);
-  return useQuery(
-    ['setting-resources', page],
-    () => {
-      if (!loginResponse?.accessToken) {
-        throw new Error('Access token is not available');
-      }
-      return fetchResources(page, loginResponse?.accessToken, branchId);
-    },
-    {
-      enabled: !!loginResponse?.accessToken,
-    }
-  );
-};
-
-
 
 const fetchGroupResources = async (
   token: string,
@@ -114,8 +76,6 @@ export const useGetGroupResource = () => {
   );
 };
 
-
-
 export const useAddResourceGroup = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
@@ -124,6 +84,7 @@ export const useAddResourceGroup = () => {
       axios.post(`${BASE_URL}/resourceGroup`, {name: resourceGroup}),
     onSuccess: () => {
       queryClient.refetchQueries(['setting-group-resources']);
+      queryClient.refetchQueries(['resources']);
       setAlert({
         open: true,
         message: 'resource group added successfully!',
@@ -148,3 +109,100 @@ export const useAddResourceGroup = () => {
   };
 };
 
+const fetchResources = async (
+  token: string,
+  branchId: string | undefined
+) => {
+  const response = await fetch(
+    `${BASE_URL}/resources`,
+    {
+      headers: {
+        token: token,
+        branchId: branchId || '',
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetResources = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  return useQuery(
+    ['resources'],
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchResources( loginResponse?.accessToken, branchId);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const fetchResourceGroupDetail = async (resourceID: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/resourceGroup/${resourceID}/details`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetResourceGroupDetails = (resourceID: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['resource-details' , resourceID],
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchResourceGroupDetail(resourceID, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+export const useDeleteResourceGroup = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: deleteResourceGroupHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['delete-setting-group-resources'],
+    mutationFn: (resourceID: string) =>
+      axios.delete(`${BASE_URL}/resourceGroup/${resourceID}`),
+    onSuccess: () => {
+      queryClient.refetchQueries(['setting-group-resources']);
+      queryClient.refetchQueries(['resource-details']);
+      queryClient.refetchQueries(['resources']);
+      setAlert({
+        open: true,
+        message: 'resource group deleted successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { deleteResourceGroupHandler, isLoading, isSuccess };
+};

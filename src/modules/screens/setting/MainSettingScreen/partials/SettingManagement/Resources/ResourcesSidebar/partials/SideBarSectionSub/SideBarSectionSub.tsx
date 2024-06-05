@@ -1,6 +1,6 @@
+import Collapse from '@mui/material/Collapse';
 import React, { ReactNode, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Collapse from '@mui/material/Collapse';
 
 import { Box } from '@flyksoft/design';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
@@ -9,7 +9,7 @@ import {
   ListItemText,
 } from '@flyksoft/design/components/importer';
 import { AddProduct, ArrowDown, ArrowUp } from '@flyksoft/icons';
-
+import { ROUTES } from '@flyksoft/routes/router';
 interface MenuItemsType {
   id: number;
   name: string;
@@ -32,7 +32,7 @@ export const SideBarSectionSub: React.FC<SideBarSectionSubPropsType> = ({ resour
 
   function handleClick() {
     setOpen(!open);
-    navigate(resource.href);
+    navigate((`${ROUTES.SETTING_RESOURCES_SCREEN_GROUP.main.href}/${resource.id}/details`));
   }
   return (
     <>
@@ -59,7 +59,7 @@ export const SideBarSectionSub: React.FC<SideBarSectionSubPropsType> = ({ resour
           }}
           primary={resource.name}
         />
-        {resource?.subs?.length > 0 ? (
+        {resource?.resources?.length > 0 ? (
           open ? (
             <ArrowUp />
           ) : (
@@ -68,8 +68,8 @@ export const SideBarSectionSub: React.FC<SideBarSectionSubPropsType> = ({ resour
         ) : null}
       </Box>
       <Collapse in={open} timeout='auto' unmountOnExit>
-        {resource?.subs?.map((sub: MenuItemsType) => (
-          <Link to={sub.href} key={sub.id}>
+        {resource?.resources?.map((sub: MenuItemsType) => (
+          <Link to={sub.name} key={sub.id}>
             <Typography fontSize={14} sx={{ ml: 9, mt: 1, color: 'black' }}>
               {sub.name}
             </Typography>

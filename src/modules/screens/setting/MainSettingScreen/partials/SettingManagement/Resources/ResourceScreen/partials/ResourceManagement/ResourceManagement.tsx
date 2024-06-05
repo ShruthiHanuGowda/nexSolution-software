@@ -1,19 +1,17 @@
-import {
-  Grid,
-  Divider,
-} from '@flyksoft/design/components/importer';
-import {
-  Body2,
-  Body1,
-} from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
-import { useLocation, useNavigate } from 'react-router';
-import { Link, useParams } from 'react-router-dom';
+import {
+  Body2
+} from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  Divider,
+  Grid,
+} from '@flyksoft/design/components/importer';
+import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { DropMenue } from '@flyksoft/modules/Components';
 import { Box } from '@mui/system';
-import { ROUTES } from '@flyksoft/routes/router';
-import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
-import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import { useLocation, useNavigate } from 'react-router';
+import { Link, useParams } from 'react-router-dom';
+
 const SideTabs = [
   { title: 'Details', route: 'room/Details' },
   { title: 'Schedule', route: 'room/Schedule' },
@@ -21,12 +19,13 @@ const SideTabs = [
 ];
 
 export const ResourceManagement = (props: any) => {
-  let { name } = useParams();
+  let { id } = useParams();
+
   const location = useLocation();
+  const navigate = useNavigate();
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
-  const navigate = useNavigate();
   const DropMenueItems = [
     {
       lable: 'Delete',
@@ -39,7 +38,7 @@ export const ResourceManagement = (props: any) => {
       <Grid container justifyContent='space-between'>
         <Box>
           <Body2 fontSize={15} fontWeight={500} sx={{ color: '#808080' }}>
-            Room
+            Room22
           </Body2>
           <Body2 fontSize={20} fontWeight={600}>vip1</Body2>
         </Box>
@@ -54,6 +53,7 @@ export const ResourceManagement = (props: any) => {
             <Grid item mb={5}>
               <Link to={tab.route.toLocaleLowerCase()}>
                 <Typography
+                  fontSize={15}
                   style={{
                     color: isActive(tab.route.toLocaleLowerCase())
                       ? '#101010'
