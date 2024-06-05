@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Dispatch, SetStateAction, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import { useMediaQuery, useTheme } from '@mui/material';
 import { Box, Pagination } from '@flyksoft/design';
@@ -6,9 +6,12 @@ import { TableOverview } from './partials/TableOverview/TableOverview';
 import { AddBottomButton } from '@flyksoft/modules/Components';
 import { NewGiftCardDrawer } from './partials/NewGiftCardDrawer/NewGiftCardDrawer';
 import { GiftCardFilter } from './partials/GiftCardFilter/GiftCardFilter';
+import { atom, useAtom } from 'jotai';
+
+export const drawerManager = atom(false);
 
 export const GiftCardsTable = () => {
-  const [newTimeDrawerOpen, setNewTimeDrawerOpen] = useState(false);
+  const [newTimeDrawerOpen, setNewTimeDrawerOpen] = useAtom(drawerManager);
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
 
@@ -52,7 +55,7 @@ export const GiftCardsTable = () => {
             defaultPage={0}
             shape='rounded'
           />
-          <AddBottomButton onclick={() => setNewTimeDrawerOpen(true)} />
+          {/* <AddBottomButton onclick={() => setNewTimeDrawerOpen(true)} /> */}
         </Box>
         <NewGiftCardDrawer open={newTimeDrawerOpen} onClose={() => setNewTimeDrawerOpen(false)} />
       </Box>

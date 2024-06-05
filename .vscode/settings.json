@@ -4,7 +4,7 @@
     "editor.formatOnSave": true
   },
   "[typescript]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint",
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": true
   },
   "[javascriptreact]": {
@@ -12,7 +12,11 @@
     "editor.formatOnSave": true
   },
   "[typescriptreact]": {
+<<<<<<< HEAD
     "editor.defaultFormatter": "vscode.typescript-language-features",
+=======
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+>>>>>>> fd27a01d (add giftcart hook and currect sidebar)
     "editor.formatOnSave": true
   },
   "editor.codeActionsOnSave": {
