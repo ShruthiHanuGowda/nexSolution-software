@@ -164,7 +164,7 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
                 <TrashSvg fill='#808080' onClick={() => handleDelete()} />
               ) : (
                 <Typography fontSize={14} fontWeight={500} color='#101010'>
-                  {service.actualPrice !== service.price ? (
+                  {service.actualPrice !== service.discountedPrice ? (
                     <>
                       <span
                         style={{
@@ -321,13 +321,18 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
                 Apply a package({service?.package?.length} available)
               </Typography>
             )}
-            {/* {service?.membership?.length > 0 && (
-            <Typography
-              sx={{ fontSize: '14px', fontWeight: '600', color: '#5546A0' }}
-            >
-              Apply a use point({service?.membership?.length} available)
-            </Typography>
-          )} */}
+            {service?.discountD?.length > 0 && (
+              <Typography
+                sx={{ fontSize: '14px', fontWeight: '600', color: '#5546A0' }}
+                onClick={() => {
+                  setSelectedItem(service?.discountD);
+                  setSelectedDiscountType('discountCode');
+                  setShowPackageModal(true);
+                }}
+              >
+                Apply a discount code({service?.discountD?.length} available)
+              </Typography>
+            )}
           </Box>
         )}
         <Divider />

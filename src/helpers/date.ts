@@ -90,3 +90,15 @@ export function addMinutes(time, minutes) {
     hour12: false,
   });
 }
+
+export function calcDifferentHoursHeight(slotMinTime, slotMaxTime) {
+  // Add a dummy date part to each time
+  const dummyDate = '1970-01-01'; // This date is arbitrary and doesn't affect the calculation
+  const minTimeDate = new Date(`${dummyDate}T${slotMinTime}`);
+  const maxTimeDate = new Date(`${dummyDate}T${slotMaxTime}`);
+
+  // Calculate the difference in hours
+  const diffHours = (maxTimeDate - minTimeDate) / (1000 * 60 * 60);
+  const height = diffHours * 96 + 26;
+  return height;
+}

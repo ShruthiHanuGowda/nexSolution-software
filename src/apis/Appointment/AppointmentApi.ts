@@ -1,8 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
-import { useAtomValue } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 const createAppointment = async (appointment: any, token: string) => {
   const response = await fetch(`${BASE_URL}/appointment`, {
@@ -295,6 +296,8 @@ const updateAppointmentPosition = async (
 export const useUpdateAppointmentPosition = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+
   return useMutation(
     ({
       appointmentId,
@@ -318,6 +321,11 @@ export const useUpdateAppointmentPosition = () => {
       },
       onError: (error) => {
         console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );

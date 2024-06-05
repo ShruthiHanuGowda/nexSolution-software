@@ -2,6 +2,7 @@ import { Button } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
 import {
+  useApplyInvoiceDiscount,
   useApplyInvoiceMembershipDiscount,
   useApplyInvoicePackageDiscount,
 } from 'apis/Invoice/invoiceApi';
@@ -32,11 +33,28 @@ export const ApplyItemtoServiceModal = ({
     itemType,
     serviceId
   );
+  const updateDiscountInvoice = useApplyInvoiceDiscount(
+    invoiceId,
+    itemType,
+    serviceId
+  );
+
   const setAlert = useSetAtom(alertAtom);
 
   const handleApply = (itemId: string) => {
     if (discountType === 'package') {
       updatePackageInvoice.mutate(itemId, {
+        onSuccess: () => {
+          setAlert({
+            open: true,
+            message: 'Price Updated!',
+            severity: 'success',
+          });
+          onClose();
+        },
+      });
+    } else if (discountType === 'discountCode') {
+      updateDiscountInvoice.mutate(itemId, {
         onSuccess: () => {
           setAlert({
             open: true,
@@ -111,7 +129,12 @@ export const ApplyItemtoServiceModal = ({
             fontSize={20}
             fontWeight={600}
           >
-            Apply A {discountType === 'package' ? 'Package' : 'Membership'}{' '}
+            Apply A{' '}
+            {discountType === 'package'
+              ? 'Package'
+              : discountType === 'discountCode'
+                ? 'Discount'
+                : 'Membership'}{' '}
             {itemType === 'service' ? 'Service' : 'Product'}
           </Typography>
           {selectedItem?.map((item) => (
@@ -138,7 +161,9 @@ export const ApplyItemtoServiceModal = ({
                       color: '#808080',
                     }}
                   >
-                    part of:
+                    {discountType === 'discountCode'
+                      ? 'Discount amount:'
+                      : 'part of:'}
                   </Typography>
                   <Typography sx={{ fontSize: '16px', fontWeight: 500 }}>
                     {item?.name}
