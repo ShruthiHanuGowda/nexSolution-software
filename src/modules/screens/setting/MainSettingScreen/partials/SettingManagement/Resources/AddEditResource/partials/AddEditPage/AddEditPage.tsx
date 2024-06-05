@@ -1,27 +1,23 @@
-import { useState } from 'react';
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import {
-  InputText,
-  Select,
-  MenuItem,
   Button,
+  InputText,
+  MenuItem,
+  Select,
 } from '@flyksoft/design/components';
-import { ROUTES } from '@flyksoft/routes/router';
-import { useTheme } from '@mui/system';
-import { ClickText } from '@flyksoft/modules/Components/ClickText';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Box, Grid, ListItemText } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg';
-import Checkbox from '@mui/material/Checkbox';
-import ListItemText from '@mui/material/ListItemText';
-import { useNavigate } from 'react-router';
+import { ClickText } from '@flyksoft/modules/Components/ClickText';
+import { ROUTES } from '@flyksoft/routes/router';
+import CheckBox from '@mui/icons-material/CheckBox';
 import { SelectChangeEvent } from '@mui/material/Select';
-
-const BRANCHES = [
-  'Beautiful Minds Salon',
-  'Beautiful Minds Salon Business Bay'
-];
-
+import { useTheme } from '@mui/system';
+import { useGetBranches } from 'apis/settings/Business/branch';
+import { useAddResource, useGetGroupResource } from 'apis/settings/Resources/Resources';
+import { useFormik } from 'formik';
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
+import { resourceSettingSchema } from 'schemas';
 const MenuProps = {
   PaperProps: {
     style: {
@@ -37,12 +33,43 @@ export const AddEditPage = (props: { edit: boolean }) => {
   const [branch, setBranch] = useState<string[]>([]);
   const [country, setCountry] = useState('');
   const navigate = useNavigate();
-  const handleChange = (event: SelectChangeEvent<typeof branch>) => {
+  const { branches } = useGetBranches();
+  const { addResource, isLoading, isSuccess } = useAddResource();
+  const { data: resourceGroups, isLoading: resourceGroupLoading, isSuccess: resourceGroupSuccess } = useGetGroupResource();
+  console.log('resourceGroups: ', resourceGroups)
+  const onSubmit = () => { }
+
+  const {
+    values,
+    errors,
+    touched,
+    isSubmitting,
+    handleBlur,
+    handleChange,
+    handleSubmit,
+    setFieldValue,
+    setValues,
+    resetForm,
+  } = useFormik({
+    initialValues: {
+      name: "",
+      group: "",
+      branches: []
+    },
+    validationSchema: resourceSettingSchema,
+    onSubmit,
+  });
+
+  const handleChangeBranch = (event: SelectChangeEvent<typeof branch>) => {
     const value = event;
+    console.log('value****: ', value);
+    const result = branches?.filter(brnch => value?.includes(brnch.name))?.map(brnch => brnch.id);
+    console.log('result***: ', result)
     setBranch(
-      typeof value === 'string' ? value.split(',') : value,
+      typeof value === 'string' ? value.split(',') : result,
     );
   };
+
   return (
     <Grid
       container
@@ -70,9 +97,10 @@ export const AddEditPage = (props: { edit: boolean }) => {
       </Grid>
       <Grid item mt={3}>
         <Body2
+          fontSize={13}
           sx={{
             color: (theme: any) => theme.palette.text.primary,
-            fontWeight: 600,
+            fontWeight: 500,
           }}
           mb={1}
         >
@@ -87,9 +115,10 @@ export const AddEditPage = (props: { edit: boolean }) => {
       </Grid>
       <Grid item mt={3}>
         <Body2
+          fontSize={13}
           sx={{
             color: (theme: any) => theme.palette.text.primary,
-            fontWeight: 600,
+            fontWeight: 500,
           }}
           mb={1}
         >
@@ -102,12 +131,8 @@ export const AddEditPage = (props: { edit: boolean }) => {
           defaultValue='Select group'
           fullWidth
         >
-          {[
-            { value: 'group1', lable: 'group1' },
-            { value: 'group2', lable: 'group2' },
-            { value: 'group3', lable: 'group3' },
-          ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
+          {resourceGroups?.results?.map((i) => (
+            <MenuItem value={i.name}>{i.name}</MenuItem>
           ))}
         </Select>
       </Grid>
@@ -132,17 +157,17 @@ export const AddEditPage = (props: { edit: boolean }) => {
           value={branch}
           defaultValue='Select markup tools'
           fullWidth
-          onChange={handleChange}
+          onChange={handleChangeBranch}
           name='branch'
           renderValue={(selected) => selected.join(', ')}
           multiple
           MenuProps={MenuProps}
         >
           {
-            BRANCHES.map((name) => (
-              <MenuItem key={name} value={name} sx={{ py: 0 }}>
-                <Checkbox checked={branch.indexOf(name) > -1} />
-                <ListItemText primary={name} />
+            branches?.map((brnch: { name: string; id: string }) => (
+              <MenuItem id={brnch.id} value={brnch.name}>
+                <CheckBox checked={false} />
+                <ListItemText primary={brnch.name} />
               </MenuItem>
             ))
           }
@@ -159,6 +184,6 @@ export const AddEditPage = (props: { edit: boolean }) => {
           Create
         </Button>
       </Box>
-    </Grid>
+    </Grid >
   );
 };
