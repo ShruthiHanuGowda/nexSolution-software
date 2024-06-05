@@ -2,13 +2,12 @@ import {
   Body2,
   InputText
 } from '@flyksoft/design/components';
-import { Box, Grid } from '@flyksoft/design/components/importer';
-import { AddSquare } from '@flyksoft/icons/svg';
+import { Box, ButtonBase, Grid } from '@flyksoft/design/components/importer';
+import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { useAtom } from 'jotai';
 import { IDiscountPoint } from 'types/Setting/Discount/PointSetting';
 import { pointSettingAtom } from '../../pointSetting';
-
 export const GetDiscoverTier = () => {
   const [pointsSettingInfo, setPointSettingInfo] = useAtom(pointSettingAtom);
 
@@ -58,6 +57,16 @@ export const GetDiscoverTier = () => {
     })
   }
 
+
+  const handleDeleteTier = (id:  string) => {
+    setPointSettingInfo(prevState => {
+      return {
+        ...prevState,
+        discounts: prevState.discounts.filter((disc) => disc.id !== id)
+      }
+    })
+  }
+
   return (
     <Grid container mb={2} justifyContent={"flex-start"}>
       {
@@ -65,7 +74,7 @@ export const GetDiscoverTier = () => {
           return (
             <Grid container ml={8} mt={4}>
               <Grid lg={5} item mr={2} >
-                <Body2 fontWeight={500} fontSize={13}>
+                <Body2 mb={2} fontWeight={500} fontSize={13}>
                   Points
                 </Body2>
                 <InputText placeholder='e.g 100' sx={{
@@ -83,7 +92,7 @@ export const GetDiscoverTier = () => {
                 />
               </Grid>
               <Grid lg={5} item >
-                <Body2 fontWeight={500} fontSize={13}>
+                <Body2 mb={2} fontWeight={500} fontSize={13}>
                   Discount
                 </Body2>
                 <InputText placeholder='e.g. 10%' sx={{
@@ -98,6 +107,16 @@ export const GetDiscoverTier = () => {
                 }}
                   onChange={(e) => handleDiscountChange(parseInt(e.target.value), disc.id)}
                 />
+              </Grid>
+              <Grid sx={{display: 'flex' , alignItems: "center" , justifyContent: 'center' , flexDirection: 'column'}} lg={1}>
+                <Body2 mb={2} fontWeight={500} fontSize={13}>
+                  &nbsp;
+                  </Body2>
+                  <Box>
+                  <ButtonBase onClick={() => handleDeleteTier(disc.id)}>
+                  <DeleteSvg width={'80'} height={'80'}/>
+                </ButtonBase>
+                  </Box>
               </Grid>
             </Grid>
           )

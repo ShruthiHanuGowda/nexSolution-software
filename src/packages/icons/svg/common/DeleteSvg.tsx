@@ -1,15 +1,15 @@
-import { FunctionComponent } from 'react';
 import { SvgIconProps } from '@mui/material';
+import { FunctionComponent } from 'react';
 
 import { SvgTemplete } from '@flyksoft/icons';
 
 export const DeleteSvg: FunctionComponent<SvgIconProps> = (props) => {
-  const { fill = '#2D264B' } = props;
+  const { fill = '#2D264B' , width = '20' , height = '20'} = props;
   return (
     <SvgTemplete {...props}>
       <svg
-        width='20'
-        height='20'
+        width={width}
+        height={height}
         viewBox='0 0 20 20'
         fill='none'
         xmlns='http://www.w3.org/2000/svg'

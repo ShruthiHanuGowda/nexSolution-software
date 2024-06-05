@@ -29,12 +29,11 @@ export const PointSetting = () => {
     isLoading,
     isSuccess
   } = useAddPointSetting();
-  console.log('pointsSettingInfo.services: ' , pointsSettingInfo.services);
   const onSubmit = (values, actions) => { 
     let dataservices =  pointsSettingInfo.services.map((srv) => {
       return {
         points: srv.points,
-        service: srv.service.id
+        service: srv.service.serviceID
       }
     })
     let datadiscounts = pointsSettingInfo.discounts.map((disc) => {
