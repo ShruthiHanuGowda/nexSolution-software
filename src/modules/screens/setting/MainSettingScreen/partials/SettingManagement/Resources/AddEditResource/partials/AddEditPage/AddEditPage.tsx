@@ -30,7 +30,6 @@ const MenuProps = {
 export const AddEditPage = (props: { edit: boolean }) => {
   const theme = useTheme();
   const [branch, setBranch] = useState<string[]>([]);
-  const [country, setCountry] = useState('');
   const navigate = useNavigate();
   const { branches } = useGetBranches();
   const { addResourceHandler, isLoading, isSuccess } = useAddResource();

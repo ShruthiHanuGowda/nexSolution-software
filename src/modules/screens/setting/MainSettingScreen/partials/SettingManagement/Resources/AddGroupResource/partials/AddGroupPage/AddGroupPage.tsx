@@ -1,17 +1,33 @@
-import { useState } from 'react';
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import {
-  InputText,
   Button,
+  InputText,
 } from '@flyksoft/design/components';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
 import { useTheme } from '@mui/system';
+import { useAddResourceGroup } from 'apis/settings/Resources/Resources';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-
 export const AddGroupPage = (props: { edit: boolean }) => {
   const theme = useTheme();
   const [group, setGroup] = useState('');
+  const [isError, setIsError] = useState(false);
   const navigate = useNavigate();
+  const { addResourceGroupHandler, isLoading, isSuccess } = useAddResourceGroup();
+  const submitAddResGrp = () => {
+    if (!group) {
+      setIsError(true);
+      return
+    }
+    addResourceGroupHandler(group)
+  }
+
+  useEffect(() => {
+    if (isSuccess) {
+      navigate(-1)
+    }
+  }, [isSuccess])
 
   return (
     <Grid
@@ -37,22 +53,27 @@ export const AddGroupPage = (props: { edit: boolean }) => {
           {props?.edit ? "Edit Resource Group" : "New Resource Group"}
         </Body2>
       </Grid>
-      <Grid item mt={2}>
+      <Grid item mt={4}>
         <Body2
           sx={{
             color: (theme: any) => theme.palette.text.primary,
-            fontWeight: 600,
+            fontWeight: 500,
           }}
+          fontSize={13}
           mb={1}
         >
           Group Name
         </Body2>
         <InputText
           value={group}
-          onChange={(e) => setGroup(e.target.value)}
+          onChange={(e) => { setIsError(false); setGroup(e.target.value) }}
+          onBlur={() => setIsError(false)}
           size='small'
           placeholder='Enter group name'
         />
+        {isError && <ErrorTitle>
+          group name required
+        </ErrorTitle>}
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
         <Button variant='outlined' onClick={() => navigate(-1)}>
@@ -61,6 +82,8 @@ export const AddGroupPage = (props: { edit: boolean }) => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
+          disabled={isLoading}
+          onClick={submitAddResGrp}
         >
           Create
         </Button>

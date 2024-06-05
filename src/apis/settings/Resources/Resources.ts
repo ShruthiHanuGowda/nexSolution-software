@@ -114,3 +114,37 @@ export const useGetGroupResource = () => {
   );
 };
 
+
+
+export const useAddResourceGroup = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const { mutateAsync: addResourceGroupHandler, isLoading , isSuccess } = useMutation({
+    mutationFn: (resourceGroup: string) =>
+      axios.post(`${BASE_URL}/resourceGroup`, {name: resourceGroup}),
+    onSuccess: () => {
+      queryClient.refetchQueries(['setting-group-resources']);
+      setAlert({
+        open: true,
+        message: 'resource group added successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+
+  return {
+    addResourceGroupHandler,
+    isLoading,
+    isSuccess
+  };
+};
+
