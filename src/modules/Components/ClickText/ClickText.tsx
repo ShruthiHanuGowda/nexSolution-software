@@ -27,7 +27,7 @@ export const ClickText: React.FC<ClickTextPropsType> = (props) => {
           cursor: 'pointer',
         }}
         onClick={() => props.onClick()}
-        fontSize={{ lg: 16, xs: 12 }}
+        fontSize={{ lg: 13, xs: 12 }}
       >
         {props.text}
       </Body2>

@@ -15,6 +15,11 @@ export const useAddResource = () => {
       axios.post(`${BASE_URL}/resource`, resource),
     onSuccess: () => {
       queryClient.refetchQueries(['setting-resources']);
+      setAlert({
+        open: true,
+        message: 'resource added successfully!',
+        severity: 'success',
+      });
     },
     onError: (e) => {
       if (isAxiosError(e)) {
