@@ -1,5 +1,4 @@
-import { IOption } from "types/menuGroupTypes";
-
+import { IOption, IService } from "types/menuGroupTypes";
 export interface ITier { 
     id: number;
     service? : IOption;
@@ -8,13 +7,16 @@ export interface ITier {
 }
 
 export interface IServicePoint { 
-    service: string;
+    service: IService;
     points: number;
+    id: string;
+    menue: boolean;
 }
 
 export interface IDiscount {
     discount: number;
     points: number;
+    id: string;
 }
  
 export interface IPointSetting {

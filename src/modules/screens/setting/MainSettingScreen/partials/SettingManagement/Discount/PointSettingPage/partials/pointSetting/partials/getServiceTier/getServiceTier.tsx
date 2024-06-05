@@ -1,101 +1,121 @@
 import {
   Body2,
   InputText,
-  MenuItem,
-  Select
 } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { MenuMultipleChoiceGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceGrouped/MenuMultipleChoiceGrouped';
+import { MenuItem, Select } from '@mui/material';
 import { useGetServicesQuery } from 'apis';
+import { useAtom } from 'jotai';
 import { useRef, useState } from 'react';
-import { ITier } from 'types/Setting/Discount/PointSetting';
 import { IOption } from 'types/menuGroupTypes';
+import { pointSettingAtom } from '../../pointSetting';
 
 export const GetServiceTier = () => {
-  const [tiers, setTiers] = useState<ITier[]>([{ id: 1 }]);
   const [service, setService] = useState<string>('');
-  const [withServiceSelected, setWithServiceSelected] = useState<IOption[]>([]);
+  const [pointsSettingInfo, setPointSettingInfo] = useAtom(pointSettingAtom);
   const boxRef = useRef(null);
   const { data: Services, isLoading: getServicesLoading } =
     useGetServicesQuery();
 
-  const onSubmit = (values, actions) => {
-    console.log('on submit');
-  }
-
-
-
   console.log('service: ', service);
-  const handleServiceChange = (value: IOption, tierID: number) => {
-    setWithServiceSelected([value]);
+
+  const handleServiceChange = (value: IOption, srvID: string) => {
     setService(value.name);
-    setTiers((prevState) => {
-      return prevState.map((tier) => {
-        if (tier.id === tierID) {
-          return {
-            ...tier,
-            service: value,
-          }
-        } else return tier
-      })
+    setPointSettingInfo(prevState => {
+      return {
+        ...prevState,
+        services: prevState.services.map((srv) => {
+          if (srv.id === srvID) {
+            return {
+              ...srv,
+              service: value,
+            }
+          } else return srv
+        })
+      }
     })
   };
 
-  const handleOpenTierMenue = (value: string, tierID: number) => {
-    console.log('valueee: ', value)
-    setService(value)
-    setTiers((prevState) => {
-      return prevState.map((tier) => {
-        if (tier.id === tierID) {
-          return {
-            ...tier,
-            menue: true,
-          }
-        } else return tier
-      })
+  const handleOpenTierMenue = (value: string, srvID: string) => {
+    setService(value);
+    setPointSettingInfo(prevState => {
+      return {
+        ...prevState,
+        services: prevState.services.map((srv) => {
+          if (srv.id === srvID) {
+            return {
+              ...srv,
+              menue: true,
+            }
+          } else return srv
+        })
+      }
     })
   }
 
-  const handleCloseTierMenue = (tierID: number) => {
+  const handleCloseTierMenue = (srvID: string) => {
     setService('');
-    setTiers((prevState) => {
-      return prevState.map((tier) => {
-        if (tier.id === tierID) {
-          return {
-            ...tier,
-            menue: false,
-          }
-        } else return tier
-      })
+    setPointSettingInfo(prevState => {
+      return {
+        ...prevState,
+        services: prevState.services.map((srv) => {
+          if (srv.id === srvID) {
+            return {
+              ...srv,
+              menue: false,
+            }
+          } else return srv
+        })
+      }
     })
   }
 
-  const handlePointsChange = (value: number, tierID: number) => {
-    setTiers((prevState) => {
-      return prevState.map((tier) => {
-        if (tier.id === tierID) {
-          return {
-            ...tier,
-            points: value
-          }
-        } else return tier
-      })
+  const handlePointsChange = (value: number, srvID: string) => {
+    setPointSettingInfo(prevState => {
+      return {
+        ...prevState,
+        services: prevState.services.map((srv) => {
+          if (srv.id === srvID) {
+            return {
+              ...srv,
+              points: value
+            }
+          } else return srv
+        })
+      }
     })
   }
 
-  console.log('withServiceSelected: ', withServiceSelected);
-  console.log('tiers: ', tiers);
-
+  const handleAddServiceToPointSettingInfo = () => {
+    setPointSettingInfo(prevState => {
+      return {
+        ...prevState,
+        services: [...prevState.services, {
+          service: {
+            name: '',
+            id: Math.floor(Math.random() * 1000000).toString(),
+            price: 0,
+            currencyType: 'AED',
+          },
+          points: 1,
+          id: Math.floor(Math.random() * 1000000).toString(),
+          menue: false,
+        }
+        ]
+      }
+    })
+  }
 
   return (
     <Grid container mb={2} justifyContent={"flex-start"}>
       {
-        tiers.map((tier) => {
+        pointsSettingInfo?.services?.map((srv) => {
           return (
             <Grid container ml={8} mt={4}>
-              <Grid lg={2} item mr={2} >
+              <Grid lg={3} item mr={2} >
                 <Body2 fontWeight={500} fontSize={13}>
                   Points
                 </Body2>
@@ -112,7 +132,7 @@ export const GetServiceTier = () => {
                     },
                   }}
                   type='number'
-                  onChange={(e) => handlePointsChange(parseInt(e.target.value), tier.id)}
+                  onChange={(e) => handlePointsChange(parseInt(e.target.value), srv.id)}
                 />
               </Grid>
               <Grid lg={8} item ref={boxRef}>
@@ -120,12 +140,10 @@ export const GetServiceTier = () => {
                   Service
                 </Body2>
                 <Select
-                  onChange={(value) => {
-                    console.log('vvvvva: ', value);
-                    handleOpenTierMenue(value, tier.id)
+                  onChange={(e) => {
+                    handleOpenTierMenue(e.target.value, srv.id)
                   }}
-                  value={tier?.service?.name || 'Select service'}
-                  defaultValue={tier?.service?.name}
+                  value={service}
                   fullWidth
                 >
                   {[
@@ -134,16 +152,16 @@ export const GetServiceTier = () => {
                     <MenuItem value={i.value}>{i.lable}</MenuItem>
                   ))}
                 </Select>
-                {tier.menue &&
+                {srv.menue &&
                   <Box mt={-8}>
                     <MenuMultipleChoiceGrouped
                       id='menu multipel addpackage section'
-                      handleClose={() => handleCloseTierMenue(tier.id)}
+                      handleClose={() => handleCloseTierMenue(srv.id)}
                       boxRef={boxRef}
                       handleChange={(val: IOption) =>
-                        handleServiceChange(val, tier.id)
+                        handleServiceChange(val, srv.id)
                       }
-                      selected={[{ ...tier?.service }]}
+                      selected={[srv.service]}
                       options={Services?.results}
                     />
                   </Box>
@@ -157,7 +175,7 @@ export const GetServiceTier = () => {
         <ClickText
           ClickIcon={<AddSquare />}
           text='Add tier'
-          onClick={() => setTiers([...tiers, { id: tiers.length + 1 }])}
+          onClick={() => handleAddServiceToPointSettingInfo()}
         />
       </Box>
     </Grid >

@@ -1,39 +1,24 @@
 import { Body2, Button, InputText, Tab, Tabs } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
+import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
 import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
+import { CustomTabPanel, a11yProps } from '@flyksoft/modules/Components/TabsPanelConfigs/TabasPanelConfigs';
 import { useTheme } from '@mui/system';
 import { useFormik } from 'formik';
+import { atom, useAtom } from 'jotai';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { pointSettingSchema } from 'schemas';
+import { IPointSetting } from 'types/Setting/Discount/PointSetting';
 import { GetDiscoverTier } from './partials/getDiscountTier/getDiscoverTier';
 import { GetServiceTier } from './partials/getServiceTier/getServiceTier';
-
-interface TabPanelProps {
-  children?: React.ReactNode;
-  index: number;
-  value: number;
-}
-function CustomTabPanel(props: TabPanelProps) {
-  const { children, value, index, ...other } = props;
-  return (
-    <div
-      role='tabpanel'
-      hidden={value !== index}
-      id={`simple-tabpanel-${index}`}
-      aria-labelledby={`simple-tab-${index}`}
-      {...other}
-    >
-      {value === index && <>{children}</>}
-    </div>
-  );
-}
-function a11yProps(index: number) {
-  return {
-    id: `simple-tab-${index}`,
-    'aria-controls': `simple-tabpanel-${index}`,
-  };
-}
+export const pointSettingAtom = atom<IPointSetting>({
+  description: '',
+  enableUseForService: false,
+  enableUseForDiscount: false,
+  services: [],
+  discounts: []
+});
 
 export const PointSetting = () => {
   const theme = useTheme();
@@ -41,9 +26,10 @@ export const PointSetting = () => {
   const [value, setValue] = useState(0);
   const [getService, setGetService] = useState(false);
   const [getDiscount, setGetDiscount] = useState(false);
-  const onSubmit = () => {
+  const [pointsSettingInfo, setPointSettingInfo] = useAtom(pointSettingAtom);
 
-  }
+  const onSubmit = () => { }
+
   const {
     values,
     errors,
@@ -58,6 +44,8 @@ export const PointSetting = () => {
   } = useFormik({
     initialValues: {
       description: '',
+      enableUseForService: false,
+      enableUseForDiscount: false,
     },
     validationSchema: pointSettingSchema,
     onSubmit,
@@ -106,10 +94,16 @@ export const PointSetting = () => {
           Description
         </Body2>
         <InputText
-          onChange={(e) => console.log(e.target.value)}
           size='small'
           placeholder='Enter the description'
+          value={values.description}
+          id='description'
+          onChange={handleChange}
+          onBlur={handleBlur}
         />
+        {errors.description && touched.description && (
+          <ErrorTitle>{errors.description}</ErrorTitle>
+        )}
       </Grid>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs
@@ -134,22 +128,27 @@ export const PointSetting = () => {
       <CustomTabPanel value={value} index={0}>
         <Box mt={6}>
           <SwitchWithSubtitle
-            checked={getService}
-            onChange={() => setGetService(!getService)}
+            checked={values.enableUseForService}
+            onChange={() => {
+              setFieldValue('enableUseForService', !values.enableUseForService)
+            }}
             label="Use for get service"
             subtitle='Determine the points required to get the free service.'
           />
-          {getService && <GetServiceTier />}
+          {values.enableUseForService && <GetServiceTier />}
         </Box>
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
-        <SwitchWithSubtitle
-          checked={getDiscount}
-          onChange={() => setGetDiscount(!getDiscount)}
-          label="Use for get discount"
-          subtitle='Choose the amount of discount and points to be used.'
-        />
-        <GetDiscoverTier />
+        <Box mt={6}>
+          <SwitchWithSubtitle
+            checked={values.enableUseForDiscount}
+            onChange={() => setFieldValue('enableUseForDiscount', !values.enableUseForDiscount)
+            }
+            label="Use for get discount"
+            subtitle='Choose the amount of discount and points to be used.'
+          />
+          {values.enableUseForDiscount && <GetDiscoverTier />}
+        </Box>
       </CustomTabPanel>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
         <Button variant='outlined' onClick={() => console.log(false)}>
