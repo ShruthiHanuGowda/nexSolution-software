@@ -13,7 +13,7 @@ export interface IServicePoint {
     menue: boolean;
 }
 
-export interface IDiscount {
+export interface IDiscountPoint {
     discount: number;
     points: number;
     id: string;
@@ -24,5 +24,5 @@ export interface IPointSetting {
     enableUseForService: boolean;
     enableUseForDiscount: boolean;
     services: IServicePoint[],
-    discounts: IDiscount[]
+    discounts: IDiscountPoint[]
   }

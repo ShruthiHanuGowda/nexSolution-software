@@ -70,7 +70,6 @@ export const AddDailyDeal = ({ edit }) => {
   const hiddenFileInput = useRef(null);
   const { data: dailyDealDetail, isLoading: getDailyDealsIsLoading } =
     useGetDailyDealDetails(id);
-  console.log('dailyDealDetail:  ', dailyDealDetail)
   const uploadImages = useUploadImages();
   const onSubmit = (values, actions) => {
     setDailyDealInfo({ ...values, edit: !!edit });
@@ -79,7 +78,6 @@ export const AddDailyDeal = ({ edit }) => {
   const handleClick = (event) => {
     hiddenFileInput.current.click();
   };
-  console.log('imagessss: ', images)
   const {
     values,
     errors,
@@ -119,7 +117,6 @@ export const AddDailyDeal = ({ edit }) => {
     validationSchema: dailyDealsSchema,
     onSubmit,
   });
-  console.log('vlues: ', values)
   useEffect(() => {
     if (startDateHour && startDateMinute && startDateSesh) {
       const time =
@@ -185,41 +182,19 @@ export const AddDailyDeal = ({ edit }) => {
 
 
   useEffect(() => {
-    console.log('uploadImages?.data?.results:  ', uploadImages?.data?.results)
-    // if (isEditMode) {
-    //   if (uploadImages?.data?.results.length > 0) {
-    //     setEditImages([
-    //       // ...images,
-    //       ...editImages,
-    //       ...(Array.isArray(uploadImages?.data?.results)
-    //         ? uploadImages?.data?.results
-    //         : []),
-    //     ]);
-    //   }
-    // } else {
     if (uploadImages?.data?.results.length) {
       const fileImages = uploadImages?.data?.results?.map(
         (image) => image.file
       );
       setFieldValue('image', fileImages[0]);
     }
-    // }
   }, [uploadImages?.data, setFieldValue, images]);
 
   function onImageChange(e: any) {
-    console.log('e file: ', e.target.files)
     let targetFile = e.target.files[0];
     if (images.url) {
       return
     }
-    // if (isEditMode) {
-    //   const newImages = [...e.target.files].map((file) => ({
-    //     file,
-    //     url: URL.createObjectURL(file),
-    //   }));
-    //   uploadImages.mutate([...newImages.map((image) => image.file)]);
-    // } else {
-
     const newImages = {
       file: targetFile,
       url: URL.createObjectURL(targetFile),
@@ -229,25 +204,14 @@ export const AddDailyDeal = ({ edit }) => {
     uploadImages.mutate([
       newImages.file
     ]);
-    // }
-
   }
 
   const handlePictureDelete = (url: string) => {
-    // if (edit && images?.length > 0) {
-    //   const newEditImages = images.filter((image) => image.url !== url);
-    //   setEditImages(newEditImages);
-    //   setFieldValue(
-    //     'images',
-    //     editImages?.map((image) => image.file)
-    //   );
-    // } else {
     setImages({});
     setFieldValue(
       'image',
       ''
     );
-    // }
   };
 
   return (

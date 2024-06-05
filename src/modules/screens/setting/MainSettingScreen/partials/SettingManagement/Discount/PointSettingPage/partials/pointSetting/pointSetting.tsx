@@ -4,10 +4,10 @@ import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
 import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
 import { CustomTabPanel, a11yProps } from '@flyksoft/modules/Components/TabsPanelConfigs/TabasPanelConfigs';
 import { useTheme } from '@mui/system';
+import { useAddPointSetting } from 'apis/settings/Discount/pointSetting';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
 import { pointSettingSchema } from 'schemas';
 import { IPointSetting } from 'types/Setting/Discount/PointSetting';
 import { GetDiscoverTier } from './partials/getDiscountTier/getDiscoverTier';
@@ -22,14 +22,29 @@ export const pointSettingAtom = atom<IPointSetting>({
 
 export const PointSetting = () => {
   const theme = useTheme();
-  const navigate = useNavigate();
   const [value, setValue] = useState(0);
-  const [getService, setGetService] = useState(false);
-  const [getDiscount, setGetDiscount] = useState(false);
   const [pointsSettingInfo, setPointSettingInfo] = useAtom(pointSettingAtom);
-
-  const onSubmit = () => { }
-
+  const {
+    addPointSetting,
+    isLoading,
+    isSuccess
+  } = useAddPointSetting();
+  console.log('pointsSettingInfo.services: ' , pointsSettingInfo.services);
+  const onSubmit = (values, actions) => { 
+    let dataservices =  pointsSettingInfo.services.map((srv) => {
+      return {
+        points: srv.points,
+        service: srv.service.id
+      }
+    })
+    let datadiscounts = pointsSettingInfo.discounts.map((disc) => {
+      return {
+        discount: disc.discount,
+        points: disc.points
+      }
+    })
+    addPointSetting({...values, services: dataservices, discounts: datadiscounts})
+  }
   const {
     values,
     errors,
@@ -50,10 +65,13 @@ export const PointSetting = () => {
     validationSchema: pointSettingSchema,
     onSubmit,
   });
+
   const handleChangeTab = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
   return (
+    <form onSubmit={handleSubmit} autoComplete='off'>
+
     <Grid
       container
       p={2}
@@ -122,7 +140,7 @@ export const PointSetting = () => {
           aria-label='basic tabs example'
         >
           <Tab label='Services' {...a11yProps(0)} />
-          <Tab label='Products' {...a11yProps(1)} />
+          <Tab label='Discount' {...a11yProps(1)} />
         </Tabs>
       </Box>
       <CustomTabPanel value={value} index={0}>
@@ -157,11 +175,13 @@ export const PointSetting = () => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
-          onClick={() => console.log('sdf')}
+          type='submit'
+          disabled={isLoading}
         >
           Save
         </Button>
       </Box>
     </Grid>
+    </form>
   )
 }

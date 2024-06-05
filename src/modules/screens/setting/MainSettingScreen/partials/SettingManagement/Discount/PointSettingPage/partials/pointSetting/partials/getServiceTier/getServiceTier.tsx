@@ -14,13 +14,11 @@ import { IOption } from 'types/menuGroupTypes';
 import { pointSettingAtom } from '../../pointSetting';
 
 export const GetServiceTier = () => {
+  const boxRef = useRef(null);
   const [service, setService] = useState<string>('');
   const [pointsSettingInfo, setPointSettingInfo] = useAtom(pointSettingAtom);
-  const boxRef = useRef(null);
   const { data: Services, isLoading: getServicesLoading } =
     useGetServicesQuery();
-
-  console.log('service: ', service);
 
   const handleServiceChange = (value: IOption, srvID: string) => {
     setService(value.name);

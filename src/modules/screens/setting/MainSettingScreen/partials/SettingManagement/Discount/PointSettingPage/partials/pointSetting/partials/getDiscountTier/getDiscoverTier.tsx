@@ -5,42 +5,63 @@ import {
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
-import { useState } from 'react';
+import { useAtom } from 'jotai';
+import { IDiscountPoint } from 'types/Setting/Discount/PointSetting';
+import { pointSettingAtom } from '../../pointSetting';
 
 export const GetDiscoverTier = () => {
-  const [tiers, setTiers] = useState([{ id: 1 }]);
+  const [pointsSettingInfo, setPointSettingInfo] = useAtom(pointSettingAtom);
 
-  const handlePointsChange = (value: number, tierID: number) => {
-    setTiers((prevState) => {
-      return prevState.map((tier) => {
-        if (tier.id === tierID) {
-          return {
-            ...tier,
-            points: value
-          }
-        } else return tier
-      })
+  const handlePointsChange = (value: number, discID: string) => {
+    setPointSettingInfo(prevState => {
+      return {
+        ...prevState,
+        discounts: prevState.discounts.map((disc) => {
+          if (disc.id === discID) {
+            return {
+              ...disc,
+              discount: value,
+            }
+          } else return disc
+        })
+      }
     })
   }
 
 
-  const handleDiscountChange = (value: number, tierID: number) => {
-    setTiers((prevState) => {
-      return prevState.map((tier) => {
-        if (tier.id === tierID) {
-          return {
-            ...tier,
-            points: value
-          }
-        } else return tier
-      })
+  const handleDiscountChange = (value: number, discID: string) => {
+    setPointSettingInfo(prevState => {
+      return {
+        ...prevState,
+        discounts: prevState.discounts.map((disc) => {
+          if (disc.id === discID) {
+            return {
+              ...disc,
+              points: value,
+            }
+          } else return disc
+        })
+      }
+    })
+  }
+
+  const handleAddDiscountToPoint = () => {
+    setPointSettingInfo(prevState => {
+      return {
+        ...prevState,
+        discounts: [...prevState.discounts,   {
+          discount: 0,
+          points: 0,
+          id: Math.floor(Math.random() * 1000000).toString(),
+        }]
+      }
     })
   }
 
   return (
     <Grid container mb={2} justifyContent={"flex-start"}>
       {
-        tiers.map((tier) => {
+        pointsSettingInfo.discounts.map((disc : IDiscountPoint) => {
           return (
             <Grid container ml={8} mt={4}>
               <Grid lg={5} item mr={2} >
@@ -58,7 +79,7 @@ export const GetDiscoverTier = () => {
                   },
                 }}
                   type='number'
-                  onChange={(e) => handlePointsChange(parseInt(e.target.value), tier.id)}
+                  onChange={(e) => handlePointsChange(parseInt(e.target.value), disc.id)}
                 />
               </Grid>
               <Grid lg={5} item >
@@ -75,7 +96,7 @@ export const GetDiscoverTier = () => {
                     },
                   },
                 }}
-                  onChange={(e) => handleDiscountChange(parseInt(e.target.value), tier.id)}
+                  onChange={(e) => handleDiscountChange(parseInt(e.target.value), disc.id)}
                 />
               </Grid>
             </Grid>
@@ -86,7 +107,7 @@ export const GetDiscoverTier = () => {
         <ClickText
           ClickIcon={<AddSquare />}
           text='Add tier'
-          onClick={() => setTiers([...tiers, { id: tiers.length + 1 }])}
+          onClick={() => handleAddDiscountToPoint()}
         />
       </Box>
     </Grid >

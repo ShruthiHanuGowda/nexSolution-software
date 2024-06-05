@@ -1,5 +1,3 @@
-import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
 import { useTheme } from '@mui/system';
 import { useGetServicesQuery } from 'apis';
 import { useGetProducts } from 'apis/Product/ProductApi';
@@ -8,6 +6,8 @@ import {
   useEditDiscount,
 } from 'apis/settings/Discount/discount';
 import { atom, useAtom } from 'jotai';
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 
 import { Body2, Button, Modal, Tab, Tabs } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
