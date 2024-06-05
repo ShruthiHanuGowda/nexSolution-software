@@ -8,3 +8,13 @@ export const postCreateNewGiftCards = async (data: any) => {
   }
   return response.data;
 };
+
+export const getAllGiftCards = async (page: number, itemCount: number) => {
+  const response = await axios.get(`${BASE_URL}/giftcards`, {
+    params: { page, itemCount },
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+};

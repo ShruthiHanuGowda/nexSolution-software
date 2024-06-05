@@ -7,19 +7,22 @@ import {
   Box,
   InputText,
 } from '@flyksoft/design/components';
+import { AddSquare } from '@flyksoft/icons/svg';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
+import { useEffect, useState } from 'react';
 // import { appointmentAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 
 const SearchShowCustomer = ({
   customer,
   setCustomer,
   setShowAddCustomer,
+  newValue,
 }: any) => {
   // const [customerInfo, setcustomerInfo] = useAtom(appointmentAtom);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
   // const { data: customers } = useGetFilteredCustomer();
-  const { data: customers } = useGetSearchCustomers(' ');
-
+  const { data: customers, refetch } = useGetSearchCustomers(' ');
+  const [inputValue, setInputValue] = useState('');
   const customersList =
     customers?.results?.map(
       (customer: {
@@ -36,11 +39,25 @@ const SearchShowCustomer = ({
         membership: customer.membership,
       })
     ) || [];
+  useEffect(() => {
+    refetch();
+    if (newValue) {
+      setInputValue(
+        customersList.find((item: any) => item.id === newValue)?.label
+      );
+    }
+    customersList.find((item: any) => item.id === customer)?.label;
+  }, [customers, newValue, customer]);
+
   return (
     <Box sx={{ pt: '0px', mb: '40px', mt: 0 }}>
       <Autocomplete
         disablePortal
-        value={customersList.find((item: any) => item.id === customer)?.label}
+        value={
+          inputValue
+          // ?
+          // : customersList.find((item: any) => item.id === customer)?.label
+        }
         id='combo-box-demo'
         options={customersList}
         sx={{
@@ -59,10 +76,6 @@ const SearchShowCustomer = ({
         onChange={(event, newValue) => {
           if (newValue) {
             setCustomer(newValue.id);
-            // setAppointmentInfo({
-            //   ...appointmentInfo,
-            //   customer: newValue,
-            // });
           }
         }}
         renderInput={(params) => (
@@ -82,6 +95,28 @@ const SearchShowCustomer = ({
             }}
           />
         )}
+        noOptionsText={
+          <Box
+            display='flex'
+            // sx={{ mt: 1, pl: 3, pt: 1 }}
+            flexDirection='row'
+            onClick={setShowAddCustomer}
+          >
+            <AddSquare style={{ cursor: 'pointer', width: '14px' }} />{' '}
+            <Body2
+              alignItems='center'
+              justifyContent='center'
+              display='flex'
+              sx={{
+                ml: 1,
+                color: (theme: any) => theme.palette.primary.main,
+                cursor: 'pointer',
+              }}
+            >
+              Add Customer
+            </Body2>
+          </Box>
+        }
         renderOption={(props, option) => (
           <Box
             component='li'
@@ -113,26 +148,3 @@ const SearchShowCustomer = ({
 };
 
 export default SearchShowCustomer;
-
-// noOptionsText={
-//   <Box
-//     display='flex'
-//     // sx={{ mt: 1, pl: 3, pt: 1 }}
-//     flexDirection='row'
-//     onClick={() => setShowAddCustomer(true)}
-//   >
-//     <AddSquare style={{ cursor: 'pointer', width: '14px' }} />{' '}
-//     <Body2
-//       alignItems='center'
-//       justifyContent='center'
-//       display='flex'
-//       sx={{
-//         ml: 1,
-//         color: (theme: any) => theme.palette.primary.main,
-//         cursor: 'pointer',
-//       }}
-//     >
-//       Add Customer
-//     </Body2>
-//   </Box>
-// }

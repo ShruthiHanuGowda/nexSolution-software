@@ -33,6 +33,7 @@
     "@mui/x-data-grid": "^6.18.3",
     "@mui/x-date-pickers": "^6.19.6",
     "@reduxjs/toolkit": "^2.1.0",
+    "@tanstack/react-query-devtools": "^5.40.1",
     "@types/moment": "^2.13.0",
     "async-mutex": "^0.4.1",
     "axios": "^1.6.8",
