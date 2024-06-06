@@ -1,26 +1,28 @@
 import { useState } from 'react';
 import { Autocomplete, Avatar } from '@mui/material';
-import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
+import { useGetSearchCustomers } from 'apis/Customer/customerApi';
 import {
   useGetInvoiceDetail,
   useUpdateInvoiceCustomer,
 } from 'apis/Invoice/invoiceApi';
-import { useAtom, useSetAtom } from 'jotai';
+import { useSetAtom } from 'jotai';
 
 import { Body2, Box, Divider, InputText } from '@flyksoft/design/components';
-import { MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
+import { AddSquare, MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
+
+import AddNewCustomer from '../WaitListDrawer/NewEntryWaitlist/AddNewCustomer';
 
 const CustomerCheckout = ({ invoiceId }) => {
   const [showCustomerAutocomplete, setShowCustomerAutocomplete] =
     useState(false);
-  const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
-
+  const [showAddNewCustomer, setShowAddNewCustomer] = useState(false);
+  const [searchCustomerPhrase, setSearchCustomerPhrase] = useState(' ');
   const setAlert = useSetAtom(alertAtom);
 
-  const { data: customers } = useGetFilteredCustomer();
+  const { data: customers } = useGetSearchCustomers(searchCustomerPhrase);
+
   const { data: invoiceDetails } = useGetInvoiceDetail(invoiceId);
 
   const updateInvoiceCustomer = useUpdateInvoiceCustomer(invoiceId);
@@ -29,8 +31,14 @@ const CustomerCheckout = ({ invoiceId }) => {
     customers?.results?.map((customer) => ({
       label: customer.name,
       id: customer.id,
+      phone: customer.phone,
       email: customer.email,
     })) || [];
+
+  const filterOptions = createFilterOptions({
+    matchFrom: 'any',
+    stringify: (option) => `${option.label} ${option.phone}`,
+  });
 
   const handleUpdateCustomer = (customerID) => {
     updateInvoiceCustomer.mutate(
@@ -51,9 +59,12 @@ const CustomerCheckout = ({ invoiceId }) => {
   };
   return (
     <Box sx={{ pt: 1 }}>
-      {showCustomerAutocomplete ? (
+      {showAddNewCustomer ? (
+        <AddNewCustomer onClose={() => setShowAddNewCustomer(false)} />
+      ) : showCustomerAutocomplete ? (
         <Autocomplete
           disablePortal
+          filterOptions={filterOptions}
           value={
             customersList.find(
               (item) => item.id === invoiceDetails?.customer?.id
@@ -85,7 +96,7 @@ const CustomerCheckout = ({ invoiceId }) => {
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'flex-start !important',
-                backgroundColor: '##F7F7F9',
+                backgroundColor: '#F7F7F9',
               }}
             >
               <Body2 sx={{ fontSize: '14px', fontWeight: '500' }}>
@@ -106,10 +117,7 @@ const CustomerCheckout = ({ invoiceId }) => {
             <InputText
               {...params}
               onChange={(e) => {
-                setCustomerFilter({
-                  ...customerFilter,
-                  query: e.target.value,
-                });
+                setSearchCustomerPhrase(e.target.value);
               }}
               placeholder='Search customer...'
               sx={{
@@ -119,6 +127,27 @@ const CustomerCheckout = ({ invoiceId }) => {
               }}
             />
           )}
+          noOptionsText={
+            <Box
+              display='flex'
+              flexDirection='row'
+              onClick={() => setShowAddNewCustomer(true)}
+            >
+              <AddSquare style={{ cursor: 'pointer', width: '14px' }} />{' '}
+              <Body2
+                alignItems='center'
+                justifyContent='center'
+                display='flex'
+                sx={{
+                  ml: 1,
+                  color: (theme: any) => theme.palette.primary.main,
+                  cursor: 'pointer',
+                }}
+              >
+                Add Customer
+              </Body2>
+            </Box>
+          }
         />
       ) : (
         <>

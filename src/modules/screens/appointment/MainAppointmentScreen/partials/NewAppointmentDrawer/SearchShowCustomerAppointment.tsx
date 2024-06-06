@@ -1,4 +1,5 @@
-import { Avatar, Typography } from '@mui/material';
+import { useState } from 'react';
+import { Avatar, createFilterOptions, Typography } from '@mui/material';
 import { useGetSearchCustomers } from 'apis/Customer/customerApi';
 import { useAtom } from 'jotai';
 
@@ -20,10 +21,10 @@ const SearchShowCustomerAppointment = ({
   setCustomer,
   setShowAddCustomer,
 }) => {
+  const [searchCustomerPhrase, setSearchCustomerPhrase] = useState(' ');
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
-  // const { data: customers } = useGetFilteredCustomer();
-  const { data: customers } = useGetSearchCustomers(' ');
+  const { data: customers } = useGetSearchCustomers(searchCustomerPhrase);
 
   const customersList = [
     { label: 'Walk In', id: null },
@@ -35,11 +36,16 @@ const SearchShowCustomerAppointment = ({
       membership: customer.membership,
     })) || []),
   ];
+  const filterOptions = createFilterOptions({
+    matchFrom: 'any',
+    stringify: (option) => `${option.label} ${option.phone}`,
+  });
   return (
     <Box sx={{ pt: 1, mb: '40px' }}>
       {!appointmentInfo?.customer?.label ? (
         <Autocomplete
           disablePortal
+          filterOptions={filterOptions}
           value={customersList.find((item) => item.id === customer)?.label}
           id='combo-box-demo'
           options={customersList}
@@ -56,7 +62,7 @@ const SearchShowCustomerAppointment = ({
               paddingLeft: '8px',
             },
           }}
-          onChange={(event, newValue) => {
+          onChange={(e, newValue) => {
             if (newValue) {
               setCustomer(newValue.id);
               setAppointmentInfo({
@@ -94,6 +100,7 @@ const SearchShowCustomerAppointment = ({
             <InputText
               {...params}
               onChange={(e) => {
+                setSearchCustomerPhrase(e.target.value);
                 setCustomerFilter({
                   ...customerFilter,
                   query: e.target.value,

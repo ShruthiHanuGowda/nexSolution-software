@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Autocomplete,
   CircularProgress,
@@ -42,7 +42,12 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
     const updatedServices = services.filter((service, i) => i !== index);
     setServices(updatedServices);
   };
-  console.log('services', services);
+
+  useEffect(() => {
+    const initialTime = convertTimeToTimePicker(service?.startAt);
+    setStartTime(initialTime);
+  }, [service]);
+
   return (
     <Box key={index}>
       <Box sx={{ p: 3, display: 'flex', flexDirection: 'column' }}>

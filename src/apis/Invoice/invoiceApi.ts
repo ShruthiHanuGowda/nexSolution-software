@@ -3,6 +3,7 @@ import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { finalCheckoutAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/FinalCheckoutDrawer';
 import { paymentDrawerAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/PaymentDrawer';
 const fetchInvoiceDetail = async (id: string, token: string) => {
@@ -600,6 +601,7 @@ export const useApplyInvoicePackageDiscount = (
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
 
   return useMutation(
     (packageId: string) => {
@@ -617,6 +619,14 @@ export const useApplyInvoicePackageDiscount = (
     {
       onSuccess: () => {
         queryClient.refetchQueries('invoiceDetail');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
@@ -705,6 +715,7 @@ export const useApplyInvoiceMembershipDiscount = (
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
 
   return useMutation(
     (membershipId: string) => {
@@ -722,6 +733,14 @@ export const useApplyInvoiceMembershipDiscount = (
     {
       onSuccess: () => {
         queryClient.refetchQueries('invoiceDetail');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
@@ -760,6 +779,7 @@ export const useApplyInvoiceDiscount = (
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
 
   return useMutation(
     (discountId: string) => {
@@ -777,6 +797,78 @@ export const useApplyInvoiceDiscount = (
     {
       onSuccess: () => {
         queryClient.refetchQueries('invoiceDetail');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};
+
+const applyInvoiceDailyDiscount = async (
+  invoiceId: string,
+  type: string,
+  itemId: string,
+  discountId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/invoice/${invoiceId}/${type}/${itemId}/applyDailydeal`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        dailydeal: discountId,
+      }),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useApplyInvoiceDailyDiscount = (
+  invoiceId: string,
+  type: string,
+  itemId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+
+  return useMutation(
+    (discountId: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return applyInvoiceDailyDiscount(
+        invoiceId,
+        type,
+        itemId,
+        discountId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
