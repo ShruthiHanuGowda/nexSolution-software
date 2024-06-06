@@ -17,7 +17,6 @@ export const GetServiceTier = () => {
   const [pointsSettingInfo, setPointSettingInfo] = useAtom(pointSettingAtom);
   const { data: Services, isLoading: getServicesLoading } =
     useGetServicesQuery();
-  console.log('services: ' , Services?.results);
 
   const serviceList =
   Services?.results?.flatMap((item) =>
