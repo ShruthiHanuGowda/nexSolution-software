@@ -1,12 +1,17 @@
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import {
-  UseQueryOptions,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from 'react-query';
-import { getAllGiftCards, postCreateNewGiftCards } from './getGiftCards';
+  GiftCardsDetailsProps,
+  GiftCardsResultProps,
+  newGiftCardsProps,
+} from 'types/Setting/GiftCards/giftCards';
+import {
+  getAllGiftCards,
+  getAllGiftCardsRequest,
+  getGiftCardsDetails,
+  postCreateNewGiftCards,
+} from './getGiftCards';
 
 export const useCreateGiftCards = () => {
   const queryClient = useQueryClient();
@@ -42,13 +47,21 @@ export const useCreateGiftCards = () => {
 };
 
 export const useAllGiftCards = (
-  page: number,
-  itemCount: number,
-  options?: UseQueryOptions
+  data: getAllGiftCardsRequest,
+  options?: any
 ) => {
-  const result = useQuery<any>(
-    ['giftCard', 'allGiftCards', page],
-    async () => await getAllGiftCards(page, itemCount),
+  const result = useQuery<GiftCardsResultProps>(
+    ['giftCard', 'allGiftCards', data],
+    async () => await getAllGiftCards(data),
+    options
+  );
+  return result;
+};
+
+export const useGetGiftCardDetails = (id: string, options?: any) => {
+  const result = useQuery<GiftCardsDetailsProps>(
+    ['giftCard', 'allGiftCards', id],
+    async () => await getGiftCardsDetails(id),
     options
   );
   return result;

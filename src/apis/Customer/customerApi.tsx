@@ -980,7 +980,10 @@ export const useGetCustomersQuery = (query: string) => {
     }
   );
 };
-const fetchSearchCustomers = async (query: string, token: string) => {
+const fetchSearchCustomers = async (
+  query: string,
+  token: string
+): Promise<any> => {
   const response = await fetch(`${BASE_URL}/search/customer/${query}`, {
     headers: {
       token: token,

@@ -10,16 +10,33 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { useAllGiftCards } from 'apis/settings/giftCards/useGiftCards';
+import { getAllGiftCardsRequest } from 'apis/settings/giftCards/getGiftCards';
+import {
+  useAllGiftCards,
+  useGetGiftCardDetails,
+} from 'apis/settings/giftCards/useGiftCards';
+import { atom, useAtom } from 'jotai';
 import { useEffect, useState } from 'react';
+import { GiftCardDetailsDrawer } from '../GiftCardDetailsView/GiftCardDetailsDrawer';
 import { GiftCardFilter } from '../GiftCardFilter/GiftCardFilter';
 
-export const TableOverview = (props) => {
-  const [searchParams, setSearchParams] = useState({ page: 1, itemCount: 8 });
-  const { data, isLoading, refetch } = useAllGiftCards(
-    searchParams.page,
-    searchParams.itemCount
-  );
+export const drawerManager = atom({
+  show: false,
+  GiftId: '',
+});
+
+export const TableOverview = (props: any) => {
+  const [GiftCardDrawerOpen, setGiftCardDrawerOpen] = useAtom(drawerManager);
+  const [searchParams, setSearchParams] = useState<getAllGiftCardsRequest>({
+    page: 1,
+    itemCount: 8,
+    query: undefined,
+  });
+  const { data, isLoading, refetch } = useAllGiftCards(searchParams);
+  const { data: giftCardDetails, isLoading: giftCardDetailsLoading } =
+    useGetGiftCardDetails(GiftCardDrawerOpen.GiftId, {
+      enabled: !!GiftCardDrawerOpen.GiftId,
+    });
   useEffect(() => {
     if (props.refech) {
       setSearchParams({ ...searchParams, page: 1 });
@@ -27,11 +44,26 @@ export const TableOverview = (props) => {
     }
   }, [props.refech]);
   if (isLoading) {
-    return <Loading />;
+    return (
+      <>
+        <GiftCardFilter
+          search={searchParams.query}
+          onChange={(e) => {
+            setSearchParams({ ...searchParams, query: e.target.value });
+          }}
+        />
+        <Loading />
+      </>
+    );
   }
   return (
     <>
-      <GiftCardFilter />
+      <GiftCardFilter
+        search={searchParams.query}
+        onChange={(e) => {
+          setSearchParams({ ...searchParams, query: e.target.value });
+        }}
+      />
       <TableContainer component={Paper}>
         <Table aria-label='simple table'>
           <TableHead
@@ -73,12 +105,23 @@ export const TableOverview = (props) => {
             {data &&
               data.results.map((item: any) => {
                 return (
-                  <TableRow key={item.id}>
+                  <TableRow
+                    key={item.id}
+                    onClick={() =>
+                      setGiftCardDrawerOpen({
+                        ...GiftCardDrawerOpen,
+                        show: true,
+                        GiftId: item.id,
+                      })
+                    }
+                  >
                     <TableCell>{item.code}</TableCell>
                     <TableCell>{item.balance}</TableCell>
-                    <TableCell></TableCell>
                     <TableCell>
-                      {item.customer.firstName} {item.customer.lastName}
+                      {item?.purchaseBy?.firstName} {item?.purchaseBy?.lastName}
+                    </TableCell>
+                    <TableCell>
+                      {item?.customer.firstName} {item?.customer.lastName}
                     </TableCell>
                   </TableRow>
                 );
@@ -113,8 +156,16 @@ export const TableOverview = (props) => {
           defaultPage={searchParams.page}
           shape='rounded'
         />
-        {/* <AddBottomButton onclick={() => setNewTimeDrawerOpen(true)} /> */}
+        {/* <AddBottomButton onclick={() => setGiftCardDrawerOpen(true)} /> */}
       </Box>
+      <GiftCardDetailsDrawer
+        data={giftCardDetails}
+        dataLoading={giftCardDetailsLoading}
+        open={GiftCardDrawerOpen.show}
+        onClose={() =>
+          setGiftCardDrawerOpen({ ...GiftCardDrawerOpen, show: false })
+        }
+      ></GiftCardDetailsDrawer>
     </>
   );
 };

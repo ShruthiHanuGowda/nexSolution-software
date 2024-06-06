@@ -11,7 +11,7 @@ import { CloseSvg } from '@flyksoft/icons/svg';
 import { useCreateGiftCards } from 'apis/settings/giftCards/useGiftCards';
 import { useFormik } from 'formik';
 import { useAtom } from 'jotai';
-import { FC, useEffect, useState } from 'react';
+import { FC, useState } from 'react';
 
 import SearchShowCustomer from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsTable/partials/SearchShowCustomer/SearchShowCustomer';
 import {
@@ -30,6 +30,7 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
   } = useCreateGiftCards();
   const [, setNewTimeDrawerOpen] = useAtom(drawerManager);
   const [customer, setCustomer] = useState();
+  const [purchaseBy, setPurchaseBy] = useState();
   const [showAddCustomer, setShowAddCustomer] = useState({
     customer: false,
     purchaseBy: false,
@@ -160,6 +161,7 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
                   />
                 ) : (
                   <SearchShowCustomer
+                    key={'customer'}
                     customer={customer}
                     newValue={formik.values.customer}
                     name='customer'
@@ -195,17 +197,17 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
                     onClose={() => {
                       setShowAddCustomer({
                         ...showAddCustomer,
-
                         purchaseBy: false,
                       });
                     }}
                   />
                 ) : (
                   <SearchShowCustomer
-                    customer={customer}
+                    key={'purchaseby'}
+                    customer={purchaseBy}
                     value={formik.values.purchaseBy}
                     newValue={formik.values.purchaseBy}
-                    name='customer'
+                    name='purchaseBy'
                     setCustomer={(e: any) =>
                       formik.setFieldValue('purchaseBy', e)
                     }

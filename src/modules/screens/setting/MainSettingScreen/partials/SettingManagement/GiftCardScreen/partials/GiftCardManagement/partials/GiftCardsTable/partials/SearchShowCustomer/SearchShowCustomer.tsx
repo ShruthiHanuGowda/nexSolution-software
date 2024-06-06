@@ -1,5 +1,4 @@
 import { useGetSearchCustomers } from 'apis/Customer/customerApi';
-import { useAtom } from 'jotai';
 
 import {
   Autocomplete,
@@ -8,7 +7,6 @@ import {
   InputText,
 } from '@flyksoft/design/components';
 import { AddSquare } from '@flyksoft/icons/svg';
-import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 import { useEffect, useState } from 'react';
 // import { appointmentAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 
@@ -19,9 +17,13 @@ const SearchShowCustomer = ({
   newValue,
 }: any) => {
   // const [customerInfo, setcustomerInfo] = useAtom(appointmentAtom);
-  const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
+  const [customerFilter, setCustomerFilter] = useState<any>({
+    query: undefined,
+  });
   // const { data: customers } = useGetFilteredCustomer();
-  const { data: customers, refetch } = useGetSearchCustomers(' ');
+  const { data: customers, refetch } = useGetSearchCustomers(
+    String(customerFilter.query || '')
+  );
   const [inputValue, setInputValue] = useState('');
   const customersList =
     customers?.results?.map(
@@ -40,15 +42,26 @@ const SearchShowCustomer = ({
       })
     ) || [];
   useEffect(() => {
-    refetch();
+    console.log(newValue, customer, customers);
+
     if (newValue) {
       setInputValue(
         customersList.find((item: any) => item.id === newValue)?.label
       );
+    } else {
+      // setCustomerFilter({ ...customerFilter, query: '' });
+      setInputValue(
+        customersList.find((item: any) => item.id === customer)?.label
+      );
     }
-    customersList.find((item: any) => item.id === customer)?.label;
-  }, [customers, newValue, customer]);
+  }, [customers]);
 
+  useEffect(() => {
+    if (newValue) {
+      setCustomerFilter({ ...customerFilter, query: newValue });
+    }
+    refetch();
+  }, [newValue]);
   return (
     <Box sx={{ pt: '0px', mb: '40px', mt: 0 }}>
       <Autocomplete
@@ -73,9 +86,10 @@ const SearchShowCustomer = ({
             paddingLeft: '0px',
           },
         }}
-        onChange={(event, newValue) => {
-          if (newValue) {
-            setCustomer(newValue.id);
+        onChange={(event, newdata: any) => {
+          console.log('sss', event, newdata);
+          if (newdata) {
+            setCustomer(newdata?.id);
           }
         }}
         renderInput={(params) => (
@@ -117,7 +131,7 @@ const SearchShowCustomer = ({
             </Body2>
           </Box>
         }
-        renderOption={(props, option) => (
+        renderOption={(props, option: any) => (
           <Box
             component='li'
             {...props}
