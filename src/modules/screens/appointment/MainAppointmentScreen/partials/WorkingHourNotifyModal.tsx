@@ -104,7 +104,10 @@ export const WorkingHourNotifyModal = ({ open, onClose, onConfirm }) => {
                 ml={2}
                 sx={{ borderRadius: '10px !important', width: '155px' }}
                 variant='contained'
-                onClick={() => onConfirm()}
+                onClick={() => {
+                  onConfirm();
+                  onClose();
+                }}
               >
                 Continue
               </Button>

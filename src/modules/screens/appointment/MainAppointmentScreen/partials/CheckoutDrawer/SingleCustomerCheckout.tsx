@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Autocomplete, Avatar } from '@mui/material';
-import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
+import { useGetSearchCustomers } from 'apis/Customer/customerApi';
 import {
   useGetInvoiceDetail,
   useUpdateInvoiceCustomer,
@@ -19,11 +19,12 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
     useState(false);
   const [showAddCustomer, setShowAddCustomer] = useState(true);
   const [showAddNewCustomer, setShowAddNewCustomer] = useState(false);
-  // const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
+  const [searchCustomerPhrase, setSearchCustomerPhrase] = useState(' ');
 
   const setAlert = useSetAtom(alertAtom);
 
-  const { data: customers } = useGetFilteredCustomer();
+  const { data: customers } = useGetSearchCustomers(searchCustomerPhrase);
+
   const { data: invoiceDetails } = useGetInvoiceDetail(invoiceId);
 
   const updateInvoiceCustomer = useUpdateInvoiceCustomer(invoiceId);
@@ -49,7 +50,6 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
             severity: 'success',
           });
           setShowCustomerAutocomplete(false);
-          // setCustomerFilter(true);
         },
       }
     );
@@ -140,12 +140,9 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
           renderInput={(params) => (
             <InputText
               {...params}
-              // onChange={(e) => {
-              //   setCustomerFilter({
-              //     ...customerFilter,
-              //     query: e.target.value,
-              //   });
-              // }}
+              onChange={(e) => {
+                setSearchCustomerPhrase(e.target.value);
+              }}
               placeholder='Search customer...'
               sx={{
                 '& .MuiAutocomplete-endAdornment': {
