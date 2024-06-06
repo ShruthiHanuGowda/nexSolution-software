@@ -7,7 +7,7 @@ import { useTheme } from '@mui/system';
 import { useAddPointSetting } from 'apis/settings/Discount/pointSetting';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { pointSettingSchema } from 'schemas';
 import { IPointSetting } from 'types/Setting/Discount/PointSetting';
 import { GetDiscoverTier } from './partials/getDiscountTier/getDiscoverTier';
@@ -44,6 +44,19 @@ export const PointSetting = () => {
     })
     addPointSetting({...values, services: dataservices, discounts: datadiscounts})
   }
+  useEffect(() => {
+    if(isSuccess){
+      resetForm();
+      setPointSettingInfo({
+        description: '',
+        enableUseForService: false,
+        enableUseForDiscount: false,
+        services: [],
+        discounts: []
+      })
+      setValue(0)
+    }
+  },[isSuccess])
   const {
     values,
     errors,
