@@ -40,6 +40,7 @@ export * from './MarketingSvg';
 export * from './MenuKebab';
 export * from './MenuMeatballs';
 export * from './MenuMobileIcon';
+export * from './MenueMeatBallSvg';
 export * from './MessageCloudIcon';
 export * from './MessageIcon';
 export * from './MessageSvg';

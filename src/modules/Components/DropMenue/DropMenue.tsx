@@ -1,12 +1,11 @@
-import { ReactNode } from 'react';
 import { ButtonBase } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import { Subtitle3 } from '@flyksoft/design';
-import { MenuKebabIcon } from '@flyksoft/icons/svg';
-
+import { MenuKebabIcon, MenueMeatBallSvg } from '@flyksoft/icons/svg';
+import { ReactNode } from 'react';
 interface ItemOptionType {
   lable: string;
   onClick: () => void;
@@ -16,9 +15,11 @@ interface ItemOptionType {
 interface DropMenueType {
   items: ItemOptionType[];
   info?: any;
+  verticalMenueSvg?: boolean
 }
 
 export const DropMenue: React.FC<DropMenueType> = (props) => {
+  const { verticalMenueSvg = true } = props
   return (
     <ButtonBase onClick={(event) => event.stopPropagation()}>
       <PopupState variant='popover' popupId='demo-popup-menu'>
@@ -32,7 +33,7 @@ export const DropMenue: React.FC<DropMenueType> = (props) => {
                 gap: 0.5,
               }}
             >
-              <MenuKebabIcon color='primary' />
+              {verticalMenueSvg ? <MenuKebabIcon color='primary' /> : <MenueMeatBallSvg />}
             </ButtonBase>
             <Menu
               slotProps={{

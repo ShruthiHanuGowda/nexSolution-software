@@ -990,6 +990,15 @@ export const ROUTES = {
   SETTING_RESOURCES_EDIT_GROUP: {
     main: {
       icon: <SettingHomeSvg />,
+      path: '/setting/resources/group/edit/:id',
+      href: accessRoutes('/setting/resources/group/edit/:id'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_RESOURCES_EDIT_GROUP_HREF: {
+    main: {
+      icon: <SettingHomeSvg />,
       path: '/setting/resources/group/edit',
       href: accessRoutes('/setting/resources/group/edit'),
       title: 'Settings',

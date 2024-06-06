@@ -14,9 +14,10 @@ import { useDeleteResourceGroup, useGetResourceGroupDetails } from 'apis/setting
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+
 const SideTabs = [
-  { title: 'Details', route: 'room/Details' },
-  { title: 'Advanced', route: 'room/Advanced' },
+  { title: 'Details', route: 'Details' },
+  { title: 'Advanced', route: 'Advanced' },
 ];
 
 export const ResourceGroupManagement = (props: any) => {
@@ -33,7 +34,7 @@ export const ResourceGroupManagement = (props: any) => {
     isSuccess: deleteIsSuccess
   } = useDeleteResourceGroup()
   const location = useLocation();
-  const isActive = (path) => {
+  const isActive = (path: string) => {
     return location.pathname.includes(path);
   };
   const navigate = useNavigate();
@@ -59,7 +60,7 @@ export const ResourceGroupManagement = (props: any) => {
         </Body2>
         }
         {isLoading ? <Skeleton /> :
-          <DropMenue items={DropMenueItems} info={id} />
+          <DropMenue items={DropMenueItems} info={id} verticalMenueSvg={false} />
         }
       </Grid>
       <Grid mt={3}>

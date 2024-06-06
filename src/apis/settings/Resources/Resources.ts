@@ -206,3 +206,37 @@ export const useDeleteResourceGroup = () => {
   });
   return { deleteResourceGroupHandler, isLoading, isSuccess };
 };
+
+export const useEditResourceGroup = (resGrpId : string) => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: editResourceGroupHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['update-resource-group'],
+    mutationFn: (resourceGroupName: string) =>
+      axios.patch(`${BASE_URL}/resourceGroup/${resGrpId}/name`, {name: resourceGroupName}),
+    onSuccess: () => {
+      queryClient.refetchQueries(['setting-group-resources']);
+      queryClient.refetchQueries(['resource-details']);
+      queryClient.refetchQueries(['resources']);
+      setAlert({
+        open: true,
+        message: 'resource group updated successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { editResourceGroupHandler, isLoading, isSuccess };
+};
