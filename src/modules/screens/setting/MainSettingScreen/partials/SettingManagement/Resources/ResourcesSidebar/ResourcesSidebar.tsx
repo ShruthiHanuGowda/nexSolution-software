@@ -14,7 +14,6 @@ export const ResourcesSideBar = () => {
   const theme = useTheme();
   const location = useLocation();
   const { data: resources, isLoading, isSuccess } = useGetResources();
-  console.log('resources**: ', resources)
   const isActive = (path) => {
     return location.pathname.includes(path);
   };

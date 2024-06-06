@@ -55,11 +55,11 @@ export const ResourceGroupManagement = (props: any) => {
   return (
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
-        {isLoading || deleteIsLoading ? <Skeleton /> : <Body2 fontSize={20} fontWeight={600}>
-          {resourceDetail.name}
+        {isLoading || deleteIsLoading ? <Skeleton width={100}/> : <Body2 fontSize={20} fontWeight={600}>
+          {resourceDetail?.name}
         </Body2>
         }
-        {isLoading ? <Skeleton /> :
+        {isLoading ? <Skeleton width={50} /> :
           <DropMenue items={DropMenueItems} info={id} verticalMenueSvg={false} />
         }
       </Grid>
@@ -70,7 +70,7 @@ export const ResourceGroupManagement = (props: any) => {
         <Grid lg={2} container direction='column'>
           {SideTabs.map((tab) => (
             <Grid item mb={5}>
-              <Link to={tab.route.toLocaleLowerCase()}>
+              <Link to={`${ROUTES.SETTING_RESOURCES_SCREEN_GROUP.main.href}/${id}/${tab.route.toLocaleLowerCase()}`}>
                 <Typography
                   fontSize={15}
                   style={{

@@ -1,19 +1,20 @@
-import { useState } from 'react';
+import { Body1, Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import {
-  Grid,
-  Box,
+  Grid
 } from '@flyksoft/design/components/importer';
-import { useTheme } from '@flyksoft/design/hooks/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { useNavigate } from 'react-router-dom';
-import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { useTheme } from '@flyksoft/design/hooks/importer';
 import { EditSvg } from '@flyksoft/icons/svg';
-import { ROUTES } from '@flyksoft/routes/router';
+import { Skeleton } from '@mui/material';
+import { useGetResourceGroupDetails } from 'apis/settings/Resources/Resources';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const ResourceGroupAdvanced = () => {
   const theme = useTheme();
   const navigate = useNavigate();
+  let { id } = useParams();
+  const { data: resourceDetail, isLoading, isSuccess } = useGetResourceGroupDetails(id);
+
   return (
     <>
       <Grid
@@ -61,14 +62,14 @@ export const ResourceGroupAdvanced = () => {
               Edit
             </Button>
           </Grid>
-          <Grid item mb={2} mt={4}>
-            <Body1 sx={{ color: '#808080' }} fontWeight={600} fontSize={16}>
+         {isLoading ? <Skeleton width={100}/> :  <Grid item mb={2} mt={4}>
+            <Body1 mb={1} sx={{ color: '#808080' }} fontWeight={600} fontSize={16}>
               Show in calendar view
             </Body1>
             <Body2 fontSize={15} fontWeight={500}>
-              Yes
+              {resourceDetail?.showInCalendar ?  "Yes" : "No"}
             </Body2>
-          </Grid>
+          </Grid>}
         </Grid>
       </Grid>
     </>
