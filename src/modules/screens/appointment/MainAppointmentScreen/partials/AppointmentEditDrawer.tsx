@@ -8,8 +8,11 @@ import {
   Menu,
   MenuItem,
   Paper,
+  styled,
+  TextField,
   Typography,
 } from '@mui/material';
+import { DatePicker, TimePicker } from '@mui/x-date-pickers';
 import {
   useAppointmentStatusUpdate,
   useDeleteAppointment,
@@ -18,8 +21,10 @@ import {
 } from 'apis/Appointment/AppointmentApi';
 import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
 import { useGetEmployeesServiceSearch } from 'apis/Employee/EmployeeApis';
+import dayjs from 'dayjs';
 import {
   addMinutes,
+  convertTimeToTimePicker,
   formatDate,
   get24HourTimeFromISOString,
 } from 'helpers/date';
@@ -74,13 +79,22 @@ export const AppointmentEditDrawer = () => {
 
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const [serviceQuery, setServiceQuery] = useState(' ');
-
+  const [anchorEl, setAnchorEl] = useState(null);
+  const setAlert = useSetAtom(alertAtom);
   const timeInfo = useAtomValue(appintmentTimeAtom);
+
+  const initialTime = convertTimeToTimePicker(
+    appointmentDetails?.services[0]?.startAt
+  );
+  const [date, setDate] = useState(dayjs(appointmentDetails?.date));
+  const [startTime, setStartTime] = useState(initialTime);
+  console.log('services', services, startTime);
 
   const { data: searchService } = useGetEmployeesServiceSearch(
     serviceQuery,
     timeInfo?.employee
   );
+  const deleteAppointment = useDeleteAppointment();
 
   const updateAppointment = useUpdateAppointment();
 
@@ -106,8 +120,6 @@ export const AppointmentEditDrawer = () => {
     // Add the new service with the calculated startAt
     const newService = { ...service, startAt };
     setServices([...services, newService]);
-
-    // setServices([...services, service]);
   };
 
   const customersList =
@@ -117,6 +129,20 @@ export const AppointmentEditDrawer = () => {
       phone: customer.phone,
       email: customer.email,
     })) || [];
+  useEffect(() => {
+    // Calculate the new startAt for each service
+    let newServices = [];
+    let previousEnd = get24HourTimeFromISOString(startTime);
+
+    newServices = services.map((service) => {
+      const startAt = previousEnd;
+      previousEnd = addMinutes(startAt, service.duration);
+      return { ...service, startAt };
+    });
+
+    // Update the services state
+    setServices(newServices);
+  }, [startTime]);
 
   useEffect(() => {
     if (services.length > 0) {
@@ -137,7 +163,6 @@ export const AppointmentEditDrawer = () => {
         duration: item?.duration,
         startAt: item?.startAt,
       }));
-
       setServices(newServices);
       setAppointmentEditInfo({
         id: appointmentEditDrawer,
@@ -177,10 +202,6 @@ export const AppointmentEditDrawer = () => {
     );
   };
 
-  const [anchorEl, setAnchorEl] = useState(null);
-  const setAlert = useSetAtom(alertAtom);
-
-  const deleteAppointment = useDeleteAppointment();
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -277,25 +298,69 @@ export const AppointmentEditDrawer = () => {
             </Box>
           </Box>
           <Divider />
-          {appointmentDetails?.status && (
-            <Box sx={{ p: 3 }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <Box
-                  sx={{
-                    width: '16px',
-                    height: '16px',
-                    borderRadius: '50%',
-                    backgroundColor: '#E0DDEE',
-                    border: '1px solid #5546A0',
-                  }}
-                />
-                <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                  {appointmentDetails?.status?.charAt(0)?.toUpperCase() +
-                    appointmentDetails?.status?.slice(1)}
-                </Typography>
-              </Box>
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1,
+                width: '187px',
+                height: '48px',
+                borderRight: '1px solid #E0E0E0',
+                px: 3,
+              }}
+            >
+              <Typography fontSize={14} fontWeight={400} color='#808080'>
+                on
+              </Typography>
+              <StyledDatePicker
+                sx={{
+                  '& .MuiInputBase-root input': {
+                    padding: '11px 14px',
+                  },
+                }}
+                value={date}
+                onChange={(date) => {
+                  setDate(date);
+                }}
+                renderInput={(params) => <TextField {...params} />}
+              />
             </Box>
-          )}
+
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1,
+                px: 3,
+                width: '187px',
+              }}
+            >
+              <Typography fontSize={14} fontWeight={400} color='#808080'>
+                at
+              </Typography>
+              <TimePicker
+                sx={{
+                  '& .MuiInputBase-input': {
+                    padding: '0px !important',
+                  },
+                  '& .MuiButtonBase-root': {
+                    border: 'none !important',
+                    boxShadow: 'unset',
+                  },
+                  '& .MuiInputBase-root': {
+                    border: 'none !important',
+                    flexShrink: 0,
+                    width: '130px',
+                  },
+                }}
+                value={startTime}
+                onChange={(newValue) => {
+                  setStartTime(newValue);
+                }}
+              />
+            </Box>
+          </Box>
           <Divider />
 
           <Box sx={{ pt: 1 }}>
@@ -650,3 +715,24 @@ export const AppointmentEditDrawer = () => {
     </Box>
   );
 };
+const StyledDatePicker = styled(DatePicker)({
+  '& .MuiInputBase-root': {
+    border: 0,
+  },
+  '& .MuiInputBase-root:hover': {
+    border: 0,
+  },
+  '& .MuiInputBase-root input': {
+    padding: '0 !important',
+    width: '94px',
+    flexShrink: 0,
+  },
+  '& .MuiButtonBase-root': {
+    padding: '3px',
+    border: 0,
+    boxShadow: 'unset',
+  },
+  '& .MuiInputBase-root:focus-within': {
+    border: 0,
+  },
+});

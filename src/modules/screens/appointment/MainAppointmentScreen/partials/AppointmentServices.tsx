@@ -41,6 +41,27 @@ const AppointmentServices = ({ startTime }) => {
         startAt: get24HourTimeFromISOString(startTime),
       }))
     ) || [];
+  useEffect(() => {
+    // Calculate the new startAt for each service
+    let newServices = [];
+    let previousEnd = get24HourTimeFromISOString(startTime);
+
+    newServices = services.map((service) => {
+      const startAt = previousEnd;
+      previousEnd = addMinutes(previousEnd, service.duration);
+      return { ...service, startAt };
+    });
+
+    // Update the services state
+    setServices(newServices);
+
+    // Update the appointment info
+    setAppointmentInfo((prev) => ({
+      ...prev,
+      services: newServices,
+    }));
+  }, [startTime]);
+
   const addService = (service) => {
     // Calculate the startAt for the new service
     const lastService = services[services.length - 1];
@@ -93,7 +114,6 @@ const AppointmentServices = ({ startTime }) => {
             </Paper>
           )}
           disablePortal
-          // value={serviceList.find((item) => item.id === service)?.label}
           id='combo-box-demo'
           options={serviceList.sort(
             (a, b) => -b.category.localeCompare(a.category)

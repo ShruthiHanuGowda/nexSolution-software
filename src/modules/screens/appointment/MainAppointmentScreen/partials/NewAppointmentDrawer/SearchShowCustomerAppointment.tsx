@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Avatar, Typography } from '@mui/material';
+import { Avatar, createFilterOptions, Typography } from '@mui/material';
 import { useGetSearchCustomers } from 'apis/Customer/customerApi';
 import { useAtom } from 'jotai';
 
@@ -24,7 +24,6 @@ const SearchShowCustomerAppointment = ({
   const [searchCustomerPhrase, setSearchCustomerPhrase] = useState(' ');
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
-  // const { data: customers } = useGetFilteredCustomer();
   const { data: customers } = useGetSearchCustomers(searchCustomerPhrase);
 
   const customersList = [
@@ -37,11 +36,16 @@ const SearchShowCustomerAppointment = ({
       membership: customer.membership,
     })) || []),
   ];
+  const filterOptions = createFilterOptions({
+    matchFrom: 'any',
+    stringify: (option) => `${option.label} ${option.phone}`,
+  });
   return (
     <Box sx={{ pt: 1, mb: '40px' }}>
       {!appointmentInfo?.customer?.label ? (
         <Autocomplete
           disablePortal
+          filterOptions={filterOptions}
           value={customersList.find((item) => item.id === customer)?.label}
           id='combo-box-demo'
           options={customersList}

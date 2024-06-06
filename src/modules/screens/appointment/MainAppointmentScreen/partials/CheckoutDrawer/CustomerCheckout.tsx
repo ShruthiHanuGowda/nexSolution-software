@@ -5,20 +5,18 @@ import {
   useGetInvoiceDetail,
   useUpdateInvoiceCustomer,
 } from 'apis/Invoice/invoiceApi';
-import { useAtom, useSetAtom } from 'jotai';
+import { useSetAtom } from 'jotai';
 
 import { Body2, Box, Divider, InputText } from '@flyksoft/design/components';
 import { AddSquare, MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 
 import AddNewCustomer from '../WaitListDrawer/NewEntryWaitlist/AddNewCustomer';
 
 const CustomerCheckout = ({ invoiceId }) => {
   const [showCustomerAutocomplete, setShowCustomerAutocomplete] =
     useState(false);
-  const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
   const [showAddNewCustomer, setShowAddNewCustomer] = useState(false);
   const [searchCustomerPhrase, setSearchCustomerPhrase] = useState(' ');
   const setAlert = useSetAtom(alertAtom);
@@ -36,6 +34,11 @@ const CustomerCheckout = ({ invoiceId }) => {
       phone: customer.phone,
       email: customer.email,
     })) || [];
+
+  const filterOptions = createFilterOptions({
+    matchFrom: 'any',
+    stringify: (option) => `${option.label} ${option.phone}`,
+  });
 
   const handleUpdateCustomer = (customerID) => {
     updateInvoiceCustomer.mutate(
@@ -61,6 +64,7 @@ const CustomerCheckout = ({ invoiceId }) => {
       ) : showCustomerAutocomplete ? (
         <Autocomplete
           disablePortal
+          filterOptions={filterOptions}
           value={
             customersList.find(
               (item) => item.id === invoiceDetails?.customer?.id

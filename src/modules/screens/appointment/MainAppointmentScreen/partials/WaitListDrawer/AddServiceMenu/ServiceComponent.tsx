@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Autocomplete,
   CircularProgress,
@@ -13,7 +13,7 @@ import {
 } from 'helpers/date';
 import { useAtomValue } from 'jotai';
 
-import { Body2, Box, Divider, FormControl } from '@flyksoft/design/components';
+import { Body2, Box, Divider } from '@flyksoft/design/components';
 import { TrashSvg } from '@flyksoft/icons/svg';
 
 import { appintmentTimeAtom } from '../../../MainAppointmentScreen';
@@ -32,6 +32,11 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
     service.service,
     ''
   );
+
+  useEffect(() => {
+    const initialTime = convertTimeToTimePicker(service?.startAt);
+    setStartTime(initialTime);
+  }, [service]);
 
   const employeesList =
     servicesEmployee?.results?.map((item) => ({
@@ -123,74 +128,10 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
                 selectedService.startAt = get24HourTimeFromISOString(newValue);
               }}
             />
-            {/* <StyledFormControl variant='standard'>
-              <Select
-                MenuProps={{
-                  PaperProps: {
-                    style: {
-                      maxHeight: '400px',
-                    },
-                  },
-                }}
-                value={startTime}
-                placeholder='Select time'
-                onChange={(e) => {
-                  setStartTime(e.target.value);
-                  const selectedService = services.find(
-                    (item) => item.service === service.service
-                  );
-
-                  selectedService.startAt = e.target.value;
-                }}
-              >
-                {valueOptions.map((option, i) => (
-                  <MenuItem key={option} value={option}>
-                    {option}
-                  </MenuItem>
-                ))}
-              </Select>
-            </StyledFormControl> */}
           </Box>
           <Box sx={{ display: 'flex', gap: 1 }}>
             <Body2 sx={{ fontSize: '12px', color: '#808080' }}>for</Body2>
             <Body2>{service?.duration}</Body2>
-
-            {/* <InputText
-              type='number'
-              inputProps={{ min: 0 }}
-              value={duration}
-              onChange={(e) => {
-                setDuration(e.target.value);
-                const selectedService = services.find(
-                  (item) => item.service === service.service
-                );
-
-                selectedService.duration = e.target.value;
-              }}
-              placeholder='Duration'
-              sx={{
-                '& .MuiInputBase-root': {
-                  border: 0,
-                  borderBottom: '1px #949494 solid',
-                  borderRadius: 0,
-                },
-                '& .MuiInputBase-root:hover': {
-                  border: 0,
-                  borderBottom: '1px black solid',
-                },
-                '& .MuiInputBase-input': {
-                  textAlign: 'center',
-                  padding: '0px !important',
-                  border: 'unset',
-                  fontSize: '14px',
-                  fontWeight: 500,
-                },
-                '& .MuiInputBase-root:focus-within': {
-                  border: 0,
-                  borderBottom: '1px black solid',
-                },
-              }}
-            /> */}
           </Box>
         </Box>
       </Box>
@@ -199,29 +140,6 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
   );
 };
 export default ServiceComponent;
-
-const StyledFormControl = styled(FormControl)({
-  mr: 4,
-  minWidth: 120,
-  '& .MuiInputBase-root': {
-    border: 'unset',
-  },
-  '& .MuiInputBase-root:hover': {
-    border: 'unset',
-  },
-  '& .MuiSelect-root:hover': {
-    border: 'unset',
-  },
-  '& .MuiInput-input:focus': {
-    backgroundColor: 'unset',
-  },
-  '& .MuiInput-underline:before': {
-    borderBottom: 'unset',
-  },
-  '& .MuiInput-underline:hover:before': {
-    borderBottom: 'unset',
-  },
-});
 
 const StyledAutocomplete = styled(Autocomplete)({
   pl: { lg: 5, xs: 4 },

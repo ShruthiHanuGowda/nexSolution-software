@@ -25,7 +25,6 @@ type TimeBlockDrawerProps = {
   onClose: () => void;
   timeInfo: any;
 };
-// Derived atom to get the initial time from the selected appointment time
 
 export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const createAppointment = useCreateAppointment();
@@ -61,6 +60,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
       }
     );
   };
+
   return (
     <Box
       sx={{

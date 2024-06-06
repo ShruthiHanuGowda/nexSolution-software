@@ -37,6 +37,11 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
       phone: customer.phone,
     })) || [];
 
+  const filterOptions = createFilterOptions({
+    matchFrom: 'any',
+    stringify: (option) => `${option.label} ${option.phone}`,
+  });
+
   const handleUpdateCustomer = (customerID) => {
     updateInvoiceCustomer.mutate(
       {
@@ -89,6 +94,7 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
       ) : showCustomerAutocomplete ? (
         <Autocomplete
           disablePortal
+          filterOptions={filterOptions}
           value={
             customersList.find(
               (item) => item.id === invoiceDetails?.customer?.id
