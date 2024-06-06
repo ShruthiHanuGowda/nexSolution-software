@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Avatar, Typography } from '@mui/material';
 import { useGetSearchCustomers } from 'apis/Customer/customerApi';
 import { useAtom } from 'jotai';
@@ -20,10 +21,11 @@ const SearchShowCustomerAppointment = ({
   setCustomer,
   setShowAddCustomer,
 }) => {
+  const [searchCustomerPhrase, setSearchCustomerPhrase] = useState(' ');
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
   // const { data: customers } = useGetFilteredCustomer();
-  const { data: customers } = useGetSearchCustomers(' ');
+  const { data: customers } = useGetSearchCustomers(searchCustomerPhrase);
 
   const customersList = [
     { label: 'Walk In', id: null },
@@ -56,7 +58,7 @@ const SearchShowCustomerAppointment = ({
               paddingLeft: '8px',
             },
           }}
-          onChange={(event, newValue) => {
+          onChange={(e, newValue) => {
             if (newValue) {
               setCustomer(newValue.id);
               setAppointmentInfo({
@@ -94,6 +96,7 @@ const SearchShowCustomerAppointment = ({
             <InputText
               {...params}
               onChange={(e) => {
+                setSearchCustomerPhrase(e.target.value);
                 setCustomerFilter({
                   ...customerFilter,
                   query: e.target.value,
