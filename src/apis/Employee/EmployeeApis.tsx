@@ -498,6 +498,7 @@ export const useGetWorkingHours = (
   endDate: string
 ) => {
   const setAlert = useSetAtom(alertAtom);
+  const queryClient = useQueryClient();
   const {
     data: employeeHours,
     isLoading,
@@ -518,6 +519,9 @@ export const useGetWorkingHours = (
           severity: 'error',
         });
       }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries('appointments'); // Invalidate the 'appointments' query on success
     },
   });
   return { employeeHours, isLoading, isError };

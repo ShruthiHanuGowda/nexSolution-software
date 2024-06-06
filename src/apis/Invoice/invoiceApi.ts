@@ -726,3 +726,58 @@ export const useApplyInvoiceMembershipDiscount = (
     }
   );
 };
+
+const applyInvoiceDiscount = async (
+  invoiceId: string,
+  type: string,
+  itemId: string,
+  discountId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/invoice/${invoiceId}/${type}/${itemId}/applyDiscount`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        discount: discountId,
+      }),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useApplyInvoiceDiscount = (
+  invoiceId: string,
+  type: string,
+  itemId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (discountId: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return applyInvoiceDiscount(
+        invoiceId,
+        type,
+        itemId,
+        discountId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+      },
+    }
+  );
+};

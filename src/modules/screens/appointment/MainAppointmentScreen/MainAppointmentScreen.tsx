@@ -8,7 +8,10 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import { Avatar, Badge, styled } from '@mui/material';
 import { useGetAppointments } from 'apis/Appointment/AppointmentApi';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
-import { get24HourTimeFromISOString } from 'helpers/date';
+import {
+  calcDifferentHoursHeight,
+  get24HourTimeFromISOString,
+} from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, Box } from '@flyksoft/design';
@@ -292,7 +295,6 @@ const MainAppointmentScreen = () => {
       : new Date();
     // Calculate the duration in minutes
     const duration = (endTime.getTime() - startTime.getTime()) / (1000 * 60);
-    // const isWorkingHour = eventInfo.event.display === 'background';
     const isWorkingHour = eventInfo.event.display === 'inverse-background';
 
     // Skip rendering content for working hour events
@@ -534,7 +536,14 @@ const MainAppointmentScreen = () => {
       slotMaxTime: '23:00:00',
     };
   };
-
+  const eventDidMount = (info) => {
+    if (
+      info.view.type === 'timeGridWeek' &&
+      info.event.display === 'inverse-background'
+    ) {
+      info.el.classList.add('working-hours');
+    }
+  };
   const createBusinessHoursEvents = (employee) => {
     return (employee?.workingHours || []).flatMap((wh) => {
       const workingDate = new Date(wh.date).toISOString().split('T')[0]; // YYYY-MM-DD
@@ -546,6 +555,9 @@ const MainAppointmentScreen = () => {
           end: `${workingDate}T${time.endAt}`,
           display: 'inverse-background',
           color: '#B0B0B0',
+          extendedProps: {
+            workingHour: true,
+          },
         };
       });
     });
@@ -603,6 +615,7 @@ const MainAppointmentScreen = () => {
       })),
     ];
   };
+
   if (isLoading) {
     return <Loading />;
   }
@@ -670,7 +683,6 @@ const MainAppointmentScreen = () => {
         <StyleWrapper
           style={{
             display: 'flex',
-            height: '1370px',
           }}
         >
           {appointmentFilter?.employeeIds?.length === 0 ? (
@@ -719,6 +731,7 @@ const MainAppointmentScreen = () => {
                     eventReceive={(info) =>
                       handleEventReceive(info, item.employee.id)
                     }
+                    eventDidMount={eventDidMount}
                     dayMaxEvents={true}
                     headerToolbar={false}
                     height='100%'
@@ -748,6 +761,21 @@ const MainAppointmentScreen = () => {
                       dateInfo.view.calendar.setOption(
                         'slotMaxTime',
                         slotMaxTime
+                      );
+                      let diffHoursHeight;
+                      if (dateInfo.view.type === 'timeGridWeek') {
+                        diffHoursHeight =
+                          calcDifferentHoursHeight(slotMinTime, slotMaxTime) +
+                          13;
+                      } else {
+                        diffHoursHeight = calcDifferentHoursHeight(
+                          slotMinTime,
+                          slotMaxTime
+                        );
+                      }
+                      dateInfo.view.calendar.setOption(
+                        'height',
+                        diffHoursHeight
                       );
                     }}
                     nowIndicator={true}
@@ -855,19 +883,15 @@ const StyleWrapper = styled(Box)`
   }
   .fc-theme-standard td,
   .fc-theme-standard th {
-    /* border: unset; */
   }
   .fc-list-event {
     height: unset;
   }
-  /* .fc-timegrid-slot-minor {
-    background-color: #f7f7f9;
-  } */
   .fc .fc-today {
-    background-color: #f7f7f9 !important;
+    background-color: white !important;
   }
   .fc-view {
-    background-color: #f7f7f9 !important;
+    background-color: white !important;
   }
   .fc-timegrid-slot-label {
     border: 0;
@@ -877,5 +901,9 @@ const StyleWrapper = styled(Box)`
   }
   .fc-day-today {
     background-color: white !important;
+  }
+  .fc-timeGridWeek-view .working-hours {
+    border-radius: 0 !important;
+    width: unset !important;
   }
 `;
