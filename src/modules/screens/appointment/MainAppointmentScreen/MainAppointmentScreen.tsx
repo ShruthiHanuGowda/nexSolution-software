@@ -70,6 +70,7 @@ import {
   checkoutDrawerAtom,
 } from './partials/WaitListDrawer/CheckoutDrawer';
 import { WaitListInfoDrawer } from './partials/WaitListDrawer/WaitListInfoDrawer';
+import { WorkingHourNotifyModal } from './partials/WorkingHourNotifyModal';
 import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
 
@@ -109,6 +110,7 @@ const MainAppointmentScreen = () => {
     date: '',
     startAt: '',
   });
+  const [openWorkingHourModal, setOpenWorkingHourModal] = useState(false);
   const setPaymentInfo = useSetAtom(paymentAtom);
   const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
   const timeBlockDrawer = useAtomValue(timeBlockDrawerAtom);
@@ -215,7 +217,12 @@ const MainAppointmentScreen = () => {
       }
     });
   };
-
+  const handleSelectAppointment = () => {
+    setAppointmentEditDrawer('');
+    setAppointmentInfoDrawer('');
+    setTimeBlockInfoDrawer('');
+    setAppointmentModal(true);
+  };
   const handleTodayClick = () => {
     calendarRefs.forEach((ref) => {
       if (ref.current) {
@@ -247,16 +254,51 @@ const MainAppointmentScreen = () => {
   };
 
   const handleDateSelect = (selectInfo, employeeId) => {
-    console.log('handleDateSelect', handleDateSelect);
-
     setTimeInfo({
       time: selectInfo,
       employee: employeeId,
     });
-    setAppointmentEditDrawer('');
-    setAppointmentInfoDrawer('');
-    setTimeBlockInfoDrawer('');
-    setAppointmentModal(true);
+
+    // Find the employee's working hours
+    const employee = appointments.results.find(
+      (item) => item.employee.id === employeeId
+    );
+    const workingHours = employee?.employee?.workingHours || [];
+
+    // Check if the selected time falls within the working hours
+    const selectedStart = new Date(selectInfo.startStr);
+    const selectedEnd = new Date(selectInfo.endStr);
+    let isInWorkingHours = false;
+
+    for (const wh of workingHours) {
+      const workingDate = new Date(wh.date);
+      if (
+        workingDate.toISOString().split('T')[0] ===
+        selectedStart.toISOString().split('T')[0]
+      ) {
+        for (const time of wh.times) {
+          const workingStart = new Date(
+            `${workingDate.toISOString().split('T')[0]}T${time.startAt}`
+          );
+          const workingEnd = new Date(
+            `${workingDate.toISOString().split('T')[0]}T${time.endAt}`
+          );
+          if (selectedStart >= workingStart && selectedEnd <= workingEnd) {
+            isInWorkingHours = true;
+            break;
+          }
+        }
+      }
+      if (isInWorkingHours) {
+        break;
+      }
+    }
+
+    if (!isInWorkingHours) {
+      setOpenWorkingHourModal(true);
+    } else {
+      handleSelectAppointment();
+    }
   };
 
   const handleEventClick = (clickInfo) => {
@@ -853,6 +895,13 @@ const MainAppointmentScreen = () => {
       <NotifyMoveCustomerModal
         openMoveModal={openMoveModal}
         onClose={() => setOpenMoveModal({ ...openMoveModal, open: false })}
+      />
+      <WorkingHourNotifyModal
+        open={openWorkingHourModal}
+        onClose={() => setOpenWorkingHourModal(false)}
+        onConfirm={() => {
+          handleSelectAppointment();
+        }}
       />
     </>
   );
