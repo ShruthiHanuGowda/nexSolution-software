@@ -3,6 +3,7 @@ import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { finalCheckoutAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/FinalCheckoutDrawer';
 import { paymentDrawerAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/PaymentDrawer';
 const fetchInvoiceDetail = async (id: string, token: string) => {
@@ -600,6 +601,7 @@ export const useApplyInvoicePackageDiscount = (
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
 
   return useMutation(
     (packageId: string) => {
@@ -617,6 +619,14 @@ export const useApplyInvoicePackageDiscount = (
     {
       onSuccess: () => {
         queryClient.refetchQueries('invoiceDetail');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
@@ -705,6 +715,7 @@ export const useApplyInvoiceMembershipDiscount = (
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
 
   return useMutation(
     (membershipId: string) => {
@@ -722,6 +733,14 @@ export const useApplyInvoiceMembershipDiscount = (
     {
       onSuccess: () => {
         queryClient.refetchQueries('invoiceDetail');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
@@ -760,6 +779,7 @@ export const useApplyInvoiceDiscount = (
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
 
   return useMutation(
     (discountId: string) => {
@@ -777,6 +797,14 @@ export const useApplyInvoiceDiscount = (
     {
       onSuccess: () => {
         queryClient.refetchQueries('invoiceDetail');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
@@ -815,6 +843,7 @@ export const useApplyInvoiceDailyDiscount = (
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
 
   return useMutation(
     (discountId: string) => {
@@ -832,6 +861,14 @@ export const useApplyInvoiceDailyDiscount = (
     {
       onSuccess: () => {
         queryClient.refetchQueries('invoiceDetail');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
