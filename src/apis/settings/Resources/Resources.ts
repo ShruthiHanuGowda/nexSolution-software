@@ -159,8 +159,8 @@ const fetchResourceGroupDetail = async (resourceID: string, token: string) => {
 
 export const useGetResourceGroupDetails = (resourceID: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery(
-    ['resource-details' , resourceID],
+  return useQuery<{name: string; id: string ; showInCalendar: boolean }>(
+    ['resource-details', resourceID],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
@@ -239,4 +239,38 @@ export const useEditResourceGroup = (resGrpId : string) => {
     },
   });
   return { editResourceGroupHandler, isLoading, isSuccess };
+};
+
+export const useEditResourceGroupShowInCalendar = (resGrpId : string) => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: editResourceGroupShowInCalendarHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['update-resource-group'],
+    mutationFn: (show: boolean) =>
+      axios.patch(`${BASE_URL}/resourceGroup/${resGrpId}/showInCalendar`, {showInCalendar: show}),
+    onSuccess: () => {
+      queryClient.refetchQueries(['setting-group-resources']);
+      queryClient.refetchQueries(['resource-details']);
+      queryClient.refetchQueries(['resources']);
+      setAlert({
+        open: true,
+        message: 'resource group show in calendar updated successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { editResourceGroupShowInCalendarHandler, isLoading, isSuccess };
 };

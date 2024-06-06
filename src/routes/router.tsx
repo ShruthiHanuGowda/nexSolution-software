@@ -1026,8 +1026,8 @@ export const ROUTES = {
   SETTING_RESOURCES_SCREEN_GROUP_ADVANCED: {
     main: {
       icon: <SettingHomeSvg />,
-      path: '/setting/resources/screen-group/:name/advanced',
-      href: accessRoutes('/setting/resources/screen-group/:name/advanced'),
+      path: '/setting/resources/screen-group/:id/advanced',
+      href: accessRoutes('/setting/resources/screen-group/:id/advanced'),
       title: 'Settings',
     },
   },
@@ -1035,8 +1035,8 @@ export const ROUTES = {
   SETTING_RESOURCES_GROUP_EDIT_ADVANCED: {
     main: {
       icon: <SettingHomeSvg />,
-      path: '/setting/resources/screen-group/:name/advanced/edit',
-      href: accessRoutes('/setting/resources/screen-group/:name/advanced/edit'),
+      path: '/setting/resources/screen-group/:id/advanced/edit',
+      href: accessRoutes('/setting/resources/screen-group/:id/advanced/edit'),
       title: 'Settings',
     },
   },

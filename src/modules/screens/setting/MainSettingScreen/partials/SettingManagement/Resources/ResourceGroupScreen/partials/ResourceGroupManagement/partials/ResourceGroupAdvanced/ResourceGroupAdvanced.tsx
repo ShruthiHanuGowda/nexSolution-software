@@ -13,6 +13,7 @@ export const ResourceGroupAdvanced = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   let { id } = useParams();
+  console.log('888888: '  , id)
   const { data: resourceDetail, isLoading, isSuccess } = useGetResourceGroupDetails(id);
 
   return (

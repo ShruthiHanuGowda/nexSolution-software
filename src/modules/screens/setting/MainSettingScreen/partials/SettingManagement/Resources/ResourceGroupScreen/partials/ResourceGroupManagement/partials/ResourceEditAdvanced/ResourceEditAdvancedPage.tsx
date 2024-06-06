@@ -1,18 +1,37 @@
-import { useState } from 'react';
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import {
-  InputText,
-  Button,
+  Button
 } from '@flyksoft/design/components';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Box, FormControlLabel, Grid, Switch } from '@flyksoft/design/components/importer';
+import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
+import { useEditResourceGroupShowInCalendar, useGetResourceGroupDetails } from 'apis/settings/Resources/Resources';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
+import { useParams } from 'react-router-dom';
 
-export const ResourceEditAdvancedPage = (props: any) => {
+export const ResourceEditAdvancedPage = () => {
   const theme = useTheme();
   const [advancedOpt, setAdvancedOpt] = useState(false);
+  let { id } = useParams();
   const navigate = useNavigate();
+
+  const {
+    editResourceGroupShowInCalendarHandler, 
+    isLoading: editIsLoading,
+    isSuccess: editIsSuccess
+  } = useEditResourceGroupShowInCalendar(id);
+
+  const { data: resourceDetail, isLoading, isSuccess } = useGetResourceGroupDetails(id);
+  
+  const handleSaveResourceGroup = () => {
+    editResourceGroupShowInCalendarHandler(advancedOpt)
+  }
+
+  useEffect(() => {
+    setAdvancedOpt(resourceDetail?.showInCalendar)
+  },[resourceDetail?.showInCalendar])
+
   return (
     <Grid
       container
@@ -38,22 +57,23 @@ export const ResourceEditAdvancedPage = (props: any) => {
         </Body2>
       </Grid>
       <Grid item m={2} ml={2}>
-        <FormControlLabel
+        {isLoading? <Skeleton /> :  <FormControlLabel
           sx={{
             '& .MuiTypography-root': {
-              fontSize: '16px',
-              fontWeight: 600,
+              fontSize: '14px',
+              fontWeight: 500,
             },
           }}
           control={
             <Switch
+              disabled={editIsLoading}
               checked={advancedOpt}
               onChange={() => setAdvancedOpt(!advancedOpt)}
               name='Show in calendar view'
             />
           }
           label={'Show in calendar view'}
-        />
+        />}
         <Body2 mt={2} ml={6} fontSize={14} fontWeight={500} sx={{ color: '#808080' }}>
           Turn off this option if you don’t want resources from this group to
           be visible on the calendar. This can be useful in situations where you
@@ -68,6 +88,8 @@ export const ResourceEditAdvancedPage = (props: any) => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
+          onClick={() => handleSaveResourceGroup()}
+          disabled={editIsLoading}
         >
           Save
         </Button>
