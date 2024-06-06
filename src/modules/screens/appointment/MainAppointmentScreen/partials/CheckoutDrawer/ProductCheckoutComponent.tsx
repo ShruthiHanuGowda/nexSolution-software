@@ -337,6 +337,23 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
                 Apply a package({product?.package?.length} available)
               </Typography>
             )}
+            {product?.discountD?.length > 0 && (
+              <Typography
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  color: '#5546A0',
+                  cursor: 'pointer',
+                }}
+                onClick={() => {
+                  setSelectedItem(product?.discountD);
+                  setSelectedDiscountType('discountCode');
+                  setShowPackageModal(true);
+                }}
+              >
+                Apply a discount({product?.discountD?.length} available)
+              </Typography>
+            )}
           </Box>
         )}
         <Divider />
