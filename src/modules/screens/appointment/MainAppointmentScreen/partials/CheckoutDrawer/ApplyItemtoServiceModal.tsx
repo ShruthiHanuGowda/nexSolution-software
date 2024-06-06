@@ -2,6 +2,7 @@ import { Button } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
 import {
+  useApplyInvoiceDailyDiscount,
   useApplyInvoiceDiscount,
   useApplyInvoiceMembershipDiscount,
   useApplyInvoicePackageDiscount,
@@ -38,6 +39,11 @@ export const ApplyItemtoServiceModal = ({
     itemType,
     serviceId
   );
+  const updateDaillyDiscountInvoice = useApplyInvoiceDailyDiscount(
+    invoiceId,
+    itemType,
+    serviceId
+  );
 
   const setAlert = useSetAtom(alertAtom);
 
@@ -55,6 +61,17 @@ export const ApplyItemtoServiceModal = ({
       });
     } else if (discountType === 'discountCode') {
       updateDiscountInvoice.mutate(itemId, {
+        onSuccess: () => {
+          setAlert({
+            open: true,
+            message: 'Price Updated!',
+            severity: 'success',
+          });
+          onClose();
+        },
+      });
+    } else if (discountType === 'dailyDeal') {
+      updateDaillyDiscountInvoice.mutate(itemId, {
         onSuccess: () => {
           setAlert({
             open: true,
@@ -134,7 +151,9 @@ export const ApplyItemtoServiceModal = ({
               ? 'Package'
               : discountType === 'discountCode'
                 ? 'Discount'
-                : 'Membership'}{' '}
+                : discountType === 'dailyDeal'
+                  ? 'Daily deal'
+                  : 'Membership'}{' '}
             {itemType === 'service' ? 'Service' : 'Product'}
           </Typography>
           {selectedItem?.map((item) => (
@@ -161,12 +180,16 @@ export const ApplyItemtoServiceModal = ({
                       color: '#808080',
                     }}
                   >
-                    {discountType === 'discountCode'
+                    {discountType === 'discountCode' ||
+                    discountType === 'dailyDeal'
                       ? 'Discount amount:'
                       : 'part of:'}
                   </Typography>
                   <Typography sx={{ fontSize: '16px', fontWeight: 500 }}>
-                    {item?.name}
+                    {discountType === 'discountCode' ||
+                    discountType === 'dailyDeal'
+                      ? item?.discountAmount
+                      : item?.name}
                   </Typography>
                 </Box>
               </Box>

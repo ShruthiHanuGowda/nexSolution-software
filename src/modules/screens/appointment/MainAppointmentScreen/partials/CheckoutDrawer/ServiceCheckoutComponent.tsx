@@ -274,7 +274,15 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
             }}
             onClick={() => handleClearDiscount()}
           >
-            Remove Package ({service?.redemption?.name})
+            Remove{' '}
+            {service?.redemption?.discountType === 'discountD'
+              ? 'Discount'
+              : service?.redemption?.discountType === 'package'
+                ? 'Package'
+                : service?.redemption?.discountType === 'membership'
+                  ? 'Membership'
+                  : 'Daily deal'}{' '}
+            ({service?.redemption?.name})
           </Typography>
         ) : (
           <Box
@@ -331,6 +339,18 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
                 }}
               >
                 Apply a discount code({service?.discountD?.length} available)
+              </Typography>
+            )}
+            {service?.dailydeal?.length > 0 && (
+              <Typography
+                sx={{ fontSize: '14px', fontWeight: '600', color: '#5546A0' }}
+                onClick={() => {
+                  setSelectedItem(service?.dailydeal);
+                  setSelectedDiscountType('dailyDeal');
+                  setShowPackageModal(true);
+                }}
+              >
+                Apply a daily deal({service?.dailydeal?.length} available)
               </Typography>
             )}
           </Box>

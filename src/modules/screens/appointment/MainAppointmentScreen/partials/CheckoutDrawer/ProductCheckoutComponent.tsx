@@ -354,6 +354,23 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
                 Apply a discount({product?.discountD?.length} available)
               </Typography>
             )}
+            {product?.dailydeal?.length > 0 && (
+              <Typography
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  color: '#5546A0',
+                  cursor: 'pointer',
+                }}
+                onClick={() => {
+                  setSelectedItem(product?.dailydeal);
+                  setSelectedDiscountType('dailyDeal');
+                  setShowPackageModal(true);
+                }}
+              >
+                Apply a daily deal({product?.dailydeal?.length} available)
+              </Typography>
+            )}
           </Box>
         )}
         <Divider />
