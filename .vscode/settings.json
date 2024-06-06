@@ -12,11 +12,7 @@
     "editor.formatOnSave": true
   },
   "[typescriptreact]": {
-<<<<<<< HEAD
     "editor.defaultFormatter": "vscode.typescript-language-features",
-=======
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
->>>>>>> fd27a01d (add giftcart hook and currect sidebar)
     "editor.formatOnSave": true
   },
   "editor.codeActionsOnSave": {
