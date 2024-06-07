@@ -1,17 +1,17 @@
-import { useState } from 'react';
-import { useTheme } from '@flyksoft/design/hooks/importer';
-import { useNavigate } from 'react-router-dom';
-import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
-import RadioGroup from '@mui/material/RadioGroup';
-import { WorkHoursDateList } from '@flyksoft/modules/Components/WorkHoursDateList/WorkHoursDateList';
-import { ArrowLeft, ArrowRight } from '@flyksoft/icons/svg';
-import moment from 'moment';
-import { Grid, Body2, Body1, Box, ButtonBase, Modal } from '@flyksoft/design';
+import { Body1, Body2, Box, ButtonBase, Grid, Modal } from '@flyksoft/design';
 import { FormControlLabel } from '@flyksoft/design/components';
-import { WorkHourEditModal } from '@flyksoft/modules/Components/WorkHourEditModal/WorkHourEditModal';
-import { RepeatingShiftsModal } from '@flyksoft/modules/Components/RepeatingShiftsModal/RepeatingShiftsModal';
+import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
+import { useTheme } from '@flyksoft/design/hooks/importer';
+import { ArrowLeft, ArrowRight } from '@flyksoft/icons/svg';
 import { OverrideEditModal } from '@flyksoft/modules/Components/OverrideEditModal/OverrideEditModal';
-
+import { RepeatingShiftsModal } from '@flyksoft/modules/Components/RepeatingShiftsModal/RepeatingShiftsModal';
+import { WorkHourEditModal } from '@flyksoft/modules/Components/WorkHourEditModal/WorkHourEditModal';
+import { WorkHoursDateList } from '@flyksoft/modules/Components/WorkHoursDateList/WorkHoursDateList';
+import RadioGroup from '@mui/material/RadioGroup';
+import { useGetResourceDetails } from 'apis/settings/Resources/Resources';
+import moment from 'moment';
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 const workhoursarray = [
   {
     "isNotWorking": false,
@@ -127,7 +127,20 @@ export const ResourceSchedule = () => {
   const handleClose = () => setOpen(false);
   const [openRepeatingShiftsModal, setOpenRepeatingShiftsModal] = useState(false);
   const [openOverrideModal, setOpenOverrideModal] = useState<boolean>(false);
+  const {id} = useParams()
+  const{ 
+    data: resourceDetails , 
+    isLoading: resDetailIsLoading, 
+    isSuccess:resDetailsIsSuccess
+  } = useGetResourceDetails(id);
+  console.log('rrr: ' , resourceDetails);
+  console.log('id: ' , id);
 
+  useEffect(() => {
+    if(resourceDetails){
+      setResourceType(resourceDetails?.availableType)
+    }
+  },[resourceDetails])
   function handleResourceTypeRadioChange(
     event: React.ChangeEvent<HTMLInputElement>
   ) {
@@ -175,7 +188,7 @@ export const ResourceSchedule = () => {
               },
               marginLeft: '8px',
             }}
-            value={'one'}
+            value={'always'}
             control={<Radio />}
             label='Always available'
           />
@@ -191,7 +204,7 @@ export const ResourceSchedule = () => {
             to certain days/times.
           </Body2>
           <FormControlLabel
-            value={'more'}
+            value={'onllySpecificDay'}
             sx={{
               '& .MuiTypography-root': {
                 fontSize: '14px',
@@ -215,7 +228,7 @@ export const ResourceSchedule = () => {
           </Body2>
         </RadioGroup>
       </Grid>
-      {resourceType === 'more' ?
+      {resourceType === 'onllySpecificDay' ?
         <>
           <Box mt={3} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <ButtonBase onClick={() => console.log()}>

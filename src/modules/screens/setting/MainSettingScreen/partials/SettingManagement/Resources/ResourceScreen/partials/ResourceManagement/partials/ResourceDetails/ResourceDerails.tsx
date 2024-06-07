@@ -9,9 +9,10 @@ import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
 import { useTheme } from '@flyksoft/design/hooks/importer';
 import { EditSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
+import { Skeleton } from '@mui/material';
 import RadioGroup from '@mui/material/RadioGroup';
-import { useEditResourceUseType } from 'apis/settings/Resources/Resources';
-import { useState } from 'react';
+import { useEditResourceUseType, useGetResourceDetails } from 'apis/settings/Resources/Resources';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const ResourceDetails = () => {
@@ -21,12 +22,23 @@ export const ResourceDetails = () => {
   const {id} = useParams();
   const navigate = useNavigate();
   const{ editResourceUseType , isLoading , isSuccess} = useEditResourceUseType(id);
+  const{ 
+    data: resourceDetails , 
+    isLoading: resDetailIsLoading, 
+    isSuccess:resDetailsIsSuccess
+  } = useGetResourceDetails(id);
   function handleResourceTypeRadioChange(
     event: React.ChangeEvent<HTMLInputElement>
   ) {
     editResourceUseType({useType : event.target.value , numberAtATime :numberOfAppointments })
     setResourceType((event.target as HTMLInputElement).value);
   }
+
+  useEffect(() => {
+    if(resourceDetails){
+      setResourceType(resourceDetails?.useType || "")
+    }
+  },[resourceDetails])
   return (
     <Grid container lg={8}>
       <Grid
@@ -68,7 +80,7 @@ export const ResourceDetails = () => {
               variant='outlined'
               size='small'
               startIcon={<EditSvg />}
-              onClick={() => navigate(ROUTES.SETTING_RESOURCES_EDIT.main.href)}
+              onClick={() => navigate(`${ROUTES.SETTING_RESOURCES_HOME.main.href}/edit/${id}`)}
             >
               Edit
             </Button>
@@ -77,13 +89,13 @@ export const ResourceDetails = () => {
             <Body1 mb={1} sx={{ color: '#808080' }} fontWeight={600} fontSize={16}>
               Name
             </Body1>
-            <Body2 fontSize={15} fontWeight={500}>
-              Vip1
-            </Body2>
+            {resDetailIsLoading ? <Skeleton width={100} /> : <Body2 fontSize={15} fontWeight={500}>
+             {resourceDetails?.name}
+            </Body2>}
           </Grid>
         </Grid>
       </Grid>
-      <Grid
+  <Grid
         container
         p={2}
         mt={4}
@@ -101,7 +113,7 @@ export const ResourceDetails = () => {
         <Body2 mb={2} fontSize={16} fontWeight={500} >
           How many appointments can use this resource at the same time?
         </Body2>
-        <RadioGroup
+        {resDetailIsLoading?  <Skeleton width={100} /> :    <RadioGroup
           aria-labelledby='demo-controlled-radio-buttons-group'
           name='controlled-radio-buttons-group'
           value={resourceType}
@@ -206,7 +218,7 @@ export const ResourceDetails = () => {
           >
             Advanced option for resources with no capacity limit.
           </Body2>
-        </RadioGroup>
+        </RadioGroup>}
       </Grid>
     </Grid>
   );

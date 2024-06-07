@@ -2,7 +2,6 @@ import {
   Button,
   InputText,
   MenuItem,
-  Select,
 } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid, ListItemText } from '@flyksoft/design/components/importer';
@@ -10,14 +9,17 @@ import { AddSquare } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
 import { ROUTES } from '@flyksoft/routes/router';
-import { SelectChangeEvent } from '@mui/material/Select';
+import { Skeleton } from '@mui/material';
+import Select, { SelectChangeEvent } from '@mui/material/Select';
 import { useTheme } from '@mui/system';
 import { useGetBranches } from 'apis/settings/Business/branch';
-import { useAddResource, useGetGroupResource } from 'apis/settings/Resources/Resources';
+import { useAddResource, useGetGroupResource, useGetResourceDetails } from 'apis/settings/Resources/Resources';
 import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useParams } from 'react-router-dom';
 import { resourceSettingSchema } from 'schemas';
+
 const MenuProps = {
   PaperProps: {
     style: {
@@ -28,7 +30,9 @@ const MenuProps = {
 };
 
 export const AddEditPage = (props: { edit: boolean }) => {
+  const {edit} = props;
   const theme = useTheme();
+  const {id} = useParams();
   const [branch, setBranch] = useState<string[]>([]);
   const navigate = useNavigate();
   const { branches } = useGetBranches();
@@ -38,6 +42,12 @@ export const AddEditPage = (props: { edit: boolean }) => {
     isLoading: resourceGroupLoading,
     isSuccess: resourceGroupSuccess
   } = useGetGroupResource();
+  const{ 
+    data: resourceDetails , 
+    isLoading: resDetailIsLoading, 
+    isSuccess:resDetailsIsSuccess
+  } = useGetResourceDetails(id);
+  console.log('resourceDetails: ',resourceDetails)
   const onSubmit = (values, actions) => {
     addResourceHandler({ ...values })
   }
@@ -66,6 +76,13 @@ export const AddEditPage = (props: { edit: boolean }) => {
     validationSchema: resourceSettingSchema,
     onSubmit,
   });
+
+  useEffect(( ) => {
+    if(resourceDetails  && edit){
+      setValues(resourceDetails)
+    }
+  },[resourceDetails])
+
 
   const handleChangeBranch = (event: SelectChangeEvent<typeof branch>) => {
     const value = event;
@@ -107,6 +124,7 @@ export const AddEditPage = (props: { edit: boolean }) => {
           </Body2>
         </Grid>
         <Grid item mt={3}>
+         {resDetailIsLoading ? <Skeleton width={100}/> :  <Grid item>
           <Body2
             fontSize={13}
             sx={{
@@ -133,7 +151,9 @@ export const AddEditPage = (props: { edit: boolean }) => {
           {errors.name && touched.name && (
             <ErrorTitle>{errors.name}</ErrorTitle>
           )}
-          <Grid item mt={3}>
+          </Grid>}
+        {
+        resDetailIsLoading ? <Skeleton /> : <Grid item mt={3}>
             <Body2
               fontSize={13}
               sx={{
@@ -160,14 +180,15 @@ export const AddEditPage = (props: { edit: boolean }) => {
               <ErrorTitle>{errors.group}</ErrorTitle>
             )}
           </Grid>
-          <Grid item mt={.5}>
+          }
+          {resDetailIsLoading ? <Skeleton /> :  <Grid item mt={.5}>
             <ClickText
               text="Add group"
               ClickIcon={<AddSquare />}
               onClick={() => navigate(ROUTES.SETTING_RESOURCES_ADD_GROUP.main.href)}
             />
-          </Grid>
-          <Grid item mt={3}>
+          </Grid>}
+         {resDetailIsLoading ? <Skeleton /> :  <Grid item mt={3}>
             <Body2
               fontSize={13}
               sx={{
@@ -200,7 +221,7 @@ export const AddEditPage = (props: { edit: boolean }) => {
             {errors.branches && touched.branches && (
               <ErrorTitle>{errors.branches}</ErrorTitle>
             )}
-          </Grid>
+          </Grid>}
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
             <Button variant='outlined' onClick={() => navigate(-1)}>
               Cancel

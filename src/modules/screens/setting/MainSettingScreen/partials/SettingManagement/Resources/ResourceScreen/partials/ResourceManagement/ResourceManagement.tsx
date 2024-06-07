@@ -11,11 +11,10 @@ import { DropMenue } from '@flyksoft/modules/Components';
 import { ROUTES } from '@flyksoft/routes/router';
 import { Skeleton } from '@mui/material';
 import { Box } from '@mui/system';
-import { useDeleteResource } from 'apis/settings/Resources/Resources';
+import { useDeleteResource, useGetResourceDetails } from 'apis/settings/Resources/Resources';
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link, useParams } from 'react-router-dom';
-
 const SideTabs = [
   { title: 'Details', route: 'Details' },
   { title: 'Schedule', route: 'Schedule' },
@@ -30,7 +29,17 @@ export const ResourceManagement = (props: any) => {
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
-  const {  deleteResourceHandler , isLoading: deleteIsLoading , isSuccess: deleteIsSuccess} = useDeleteResource();
+  const {  
+    deleteResourceHandler, 
+    isLoading: deleteIsLoading,
+    isSuccess: deleteIsSuccess
+  } = useDeleteResource();
+  
+  const{ 
+    data: resourceDetails , 
+    isLoading: resDetailIsLoading, 
+    isSuccess:resDetailsIsSuccess
+  } = useGetResourceDetails(id);
 
   useEffect(() => {
     if(deleteIsSuccess){
@@ -45,15 +54,16 @@ export const ResourceManagement = (props: any) => {
       onClick: (id: string) => deleteResourceHandler(id),
     },
   ];
+  console.log('resourceDetails##: ', resourceDetails)
   return (
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
-        <Box>
+        {resDetailIsLoading ? <Skeleton width={100}/> :  <Box>
           <Body2 mb={2} fontSize={15} fontWeight={500} sx={{ color: '#808080' }}>
-            Room22
+            {resourceDetails?.group?.name}
           </Body2>
-          <Body2 fontSize={20} fontWeight={600}>vip1</Body2>
-        </Box>
+          <Body2 fontSize={20} fontWeight={600}>{resourceDetails?.name}</Body2>
+        </Box>}
         <DropMenue verticalMenueSvg={false} items={DropMenueItems} info={id}/>
       </Grid>
       <Grid mt={3}>
@@ -63,7 +73,7 @@ export const ResourceManagement = (props: any) => {
         <Grid lg={2} container direction='column'>
           {SideTabs.map((tab) => (
             <Grid item mb={5}>
-              <Link to={tab.route.toLocaleLowerCase()}>
+              <Link to={`${ROUTES.SETTING_RESOURCES_SCREEN.main.href}/${id}/${tab.route.toLocaleLowerCase()}`}>
                 <Typography
                   fontSize={15}
                   style={{

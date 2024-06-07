@@ -290,7 +290,7 @@ export const useEditResourceUseType = (resId : string) => {
     onSuccess: () => {
       queryClient.refetchQueries(['setting-group-resources']);
       queryClient.refetchQueries(['resource-details']);
-      queryClient.refetchQueries(['resources']);
+      queryClient.refetchQueries(['setting-resource-details']);
       setAlert({
         open: true,
         message: 'resource use type updated successfully!',
@@ -342,4 +342,34 @@ export const useDeleteResource = () => {
     },
   });
   return { deleteResourceHandler, isLoading, isSuccess };
+};
+
+
+
+const fetchResourceDetail = async (resourceID: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/resource/${resourceID}/details`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetResourceDetails = (resourceID: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery<{name: string; id: string ; showInCalendar: boolean }>(
+    ['setting-resource-details', resourceID],
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchResourceDetail(resourceID, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
 };

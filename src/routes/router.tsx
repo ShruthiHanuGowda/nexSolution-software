@@ -972,8 +972,8 @@ export const ROUTES = {
   SETTING_RESOURCES_EDIT: {
     main: {
       icon: <SettingHomeSvg />,
-      path: '/setting/resources/edit',
-      href: accessRoutes('/setting/resources/edit'),
+      path: '/setting/resources/edit/:id',
+      href: accessRoutes('/setting/resources/edit/:id'),
       title: 'Settings',
     },
   },
@@ -1062,8 +1062,8 @@ export const ROUTES = {
   SETTING_RESOURCES_SCREEN_SCHEDULE: {
     main: {
       icon: <SettingHomeSvg />,
-      path: '/setting/resources/screen/:name/schedule',
-      href: accessRoutes('/setting/resources/screen/:name/schedule'),
+      path: '/setting/resources/screen/:id/schedule',
+      href: accessRoutes('/setting/resources/screen/:id/schedule'),
       title: 'Settings',
     },
   },

@@ -2,11 +2,10 @@ import Collapse from '@mui/material/Collapse';
 import React, { ReactNode, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
-import { Box } from '@flyksoft/design';
+import { Body2, Box } from '@flyksoft/design';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import {
-  ListItemIcon,
-  ListItemText,
+  ListItemIcon
 } from '@flyksoft/design/components/importer';
 import { AddProduct, ArrowDown, ArrowUp } from '@flyksoft/icons';
 import { ROUTES } from '@flyksoft/routes/router';
@@ -31,35 +30,39 @@ export const SideBarSectionSub: React.FC<SideBarSectionSubPropsType> = ({ resour
   const navigate = useNavigate();
 
   function handleClick() {
-    setOpen(!open);
     navigate((`${ROUTES.SETTING_RESOURCES_SCREEN_GROUP.main.href}/${resource.id}/details`));
   }
+  function handleClickOpen() {
+    setOpen(!open);
 
+  }
   return (
     <>
       <Box
         sx={{
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center',
+          justifyContent: 'space-between',
           cursor: 'pointer',
           p: 1,
         }}
-        onClick={handleClick}
       >
         <ListItemIcon>
           <AddProduct />
         </ListItemIcon>
-        <ListItemText
+        <Body2
+        fontSize={14}
+        fontWeight={600}
           sx={{
+            minWidth:100,
             alignItems: 'center',
             '& .MuiTypography-root': {
-              fontSize: '13px',
-              fontWeight: 900,
+              width: 'fit-content',
             },
           }}
-          primary={resource.name}
-        />
+          onClick={handleClick}
+        >{resource.name}</Body2>
+        <Box sx={{width: '100%',display: 'flex' ,justifyContent: 'flex-end'}} onClick={handleClickOpen}>
         {resource?.resources?.length > 0 ? (
           open ? (
             <ArrowUp />
@@ -67,6 +70,7 @@ export const SideBarSectionSub: React.FC<SideBarSectionSubPropsType> = ({ resour
             <ArrowDown />
           )
         ) : null}
+        </Box>
       </Box>
       <Collapse in={open} timeout='auto' unmountOnExit>
         {resource?.resources?.map((sub: MenuItemsType) => (
