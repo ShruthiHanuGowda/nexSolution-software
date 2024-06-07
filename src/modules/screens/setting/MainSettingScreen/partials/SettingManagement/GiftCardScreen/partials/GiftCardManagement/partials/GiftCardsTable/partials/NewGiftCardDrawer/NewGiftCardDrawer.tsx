@@ -60,7 +60,7 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
     },
 
     onSubmit: async (values) => {
-      console.log({ values });
+
       try {
         if (!!props.Editing.showModal) {
           await editNewGiftCards(values)

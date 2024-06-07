@@ -42,9 +42,6 @@ export const GiftCardSendEmail: FC<GiftCardSendEmailProps> = ({
     }
   }
 
-  useEffect(() => {
-    console.log(sendEmailAction)
-  }, [])
 
   return (
     <>
