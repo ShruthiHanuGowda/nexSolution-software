@@ -1,12 +1,16 @@
-import { Grid } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { ROUTES } from '@flyksoft/routes/router';
+import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { AddSvg } from '@flyksoft/icons/svg';
+import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
+import { ROUTES } from '@flyksoft/routes/router';
+import { useAtom } from 'jotai';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { drawerManager } from '../GiftCardManagement/partials/GiftCardsTable/GiftCardsTable';
 
 export const GiftCardSidebar = () => {
+  const [, setNewGiftCardDrawerOpen] = useAtom(drawerManager);
+
   const location = useLocation();
   const navigate = useNavigate();
   const SideBarItem = [
@@ -14,13 +18,22 @@ export const GiftCardSidebar = () => {
       title: 'Gift Cards',
       url: ROUTES.SETTING_GIFT_CARD_SCREEN_GIFTCARDS.main.href,
     },
-    { title: 'Online Sales', url: ROUTES.SETTING_GIFT_CARD_SCREEN_ONLINESALES.main.href },
-    { title: 'Artwork', url: ROUTES.SETTING_GIFT_CARD_SCREEN_ARTWORK.main.href },
+    {
+      title: 'Online Sales',
+      url: ROUTES.SETTING_GIFT_CARD_SCREEN_ONLINESALES.main.href,
+    },
+    {
+      title: 'Artwork',
+      url: ROUTES.SETTING_GIFT_CARD_SCREEN_ARTWORK.main.href,
+    },
     {
       title: 'Preferences',
       url: ROUTES.SETTING_GIFT_CARD_SCREEN_PREFERENCES.main.href,
     },
-    { title: 'Promotions', url: ROUTES.SETTING_GIFT_CARD_SCREEN_PROMOTION.main.href },
+    {
+      title: 'Promotions',
+      url: ROUTES.SETTING_GIFT_CARD_SCREEN_PROMOTION.main.href,
+    },
   ];
 
   const isActive = (path) => {
@@ -40,7 +53,9 @@ export const GiftCardSidebar = () => {
         size='small'
         fullWidth
         startIcon={<AddSvg />}
-        onClick={() => console.log('hi')}
+        onClick={() => {
+          setNewGiftCardDrawerOpen(true);
+        }}
       >
         Add Gift Card
       </Button>

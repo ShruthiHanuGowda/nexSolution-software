@@ -1,57 +1,100 @@
-import { FunctionComponent, useState } from 'react';
-import { Body2 } from '@flyksoft/design';
-import { InputText } from '@flyksoft/design';
 import {
+  Body2,
   Button,
   ButtonBase,
   Drawer,
+  InputText,
+  Subtitle2,
 } from '@flyksoft/design';
-import { CloseSvg } from '@flyksoft/icons/svg';
 import { Box, Grid } from '@flyksoft/design/components/importer';
-import { Subtitle2 } from '@flyksoft/design';
+import { CloseSvg } from '@flyksoft/icons/svg';
+import { useCreateGiftCards } from 'apis/settings/giftCards/useGiftCards';
+import { useFormik } from 'formik';
+import { useAtom } from 'jotai';
+import { FC, useState } from 'react';
 
-export const NewGiftCardDrawer: FunctionComponent<any> = (
-  props
-) => {
-  const [newGiftCardInfo, setNewGiftCardInfo] = useState({
-    number: null,
-    balance: null,
-    ownerCustomer: null,
-    notes: null,
+import SearchShowCustomer from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsTable/partials/SearchShowCustomer/SearchShowCustomer';
+import {
+  createCustomerShortCut,
+  useCreateCustomerShortCut,
+} from 'apis/Customer/customerApi';
+import { parsePhoneNumber } from 'helpers/phone';
+import { MuiTelInput } from 'mui-tel-input';
+import { drawerManager } from '../../GiftCardsTable';
+
+export const NewGiftCardDrawer: FC<any> = (props) => {
+  const {
+    handleCreateNewGiftCard,
+    isLoading: handleCreateNewGiftCardLoading,
+    isSuccess,
+  } = useCreateGiftCards();
+  const [, setNewTimeDrawerOpen] = useAtom(drawerManager);
+  const [customer, setCustomer] = useState();
+  const [purchaseBy, setPurchaseBy] = useState();
+  const [showAddCustomer, setShowAddCustomer] = useState({
+    customer: false,
+    purchaseBy: false,
   });
+  const formik = useFormik<newGiftCardsProps>({
+    initialValues: {
+      code: undefined,
+      balance: undefined,
+      customer: undefined,
+      note: undefined,
+      purchaseBy: undefined,
+    },
+
+    onSubmit: async (values) => {
+      try {
+        await handleCreateNewGiftCard(values);
+        setNewTimeDrawerOpen(false);
+      } catch (error) {
+        console.error(error);
+      }
+    },
+
+    // validationSchema: customerSchema,
+  });
+
   return (
     <>
-      <div>
-        <Drawer
+      <Drawer
+        sx={{
+          '.MuiPaper-root': {
+            width: { lg: '360px', xs: '100%' },
+          },
+        }}
+        anchor='right'
+        open={props.open}
+        onClose={props.onClose}
+      >
+        <Box
           sx={{
-            '.MuiPaper-root': {
-              width: { lg: '360px', xs: '100%' },
-            },
+            pl: { lg: 3, xs: 2 },
+            pt: { lg: 5, xs: 2 },
+            pr: { lg: 3, xs: 2 },
           }}
-          anchor='right'
-          open={props.open}
-          onClose={props.onClose}
+          role='presentation'
         >
           <Box
             sx={{
-              pl: { lg: 3, xs: 2 },
-              pt: { lg: 5, xs: 2 },
-              pr: { lg: 3, xs: 2 },
+              display: 'flex',
+              gap: 3,
+              pb: { lg: 5, xs: 4 },
             }}
-            role='presentation'
           >
-            <Box
-              sx={{
-                display: 'flex',
-                gap: 3,
-                pb: { lg: 5, xs: 4 },
-              }}
-            >
-              <ButtonBase onClick={props.onClose}>
-                <CloseSvg />
-              </ButtonBase>
-              <Subtitle2>New Gift Card</Subtitle2>
-            </Box>
+            <ButtonBase onClick={props.onClose}>
+              <CloseSvg />
+            </ButtonBase>
+            <Subtitle2 className=''>New Gift Card</Subtitle2>
+          </Box>
+          <form
+            onSubmit={(e) => {
+              console.log({ e });
+              e.preventDefault();
+              formik.handleSubmit(e);
+            }}
+          >
             <Grid>
               <Grid item lg={12}>
                 <Body2
@@ -64,9 +107,11 @@ export const NewGiftCardDrawer: FunctionComponent<any> = (
                 >
                   Number
                 </Body2>
+
                 <InputText
-                  value={newGiftCardInfo.number}
-                  onChange={(e) => setNewGiftCardInfo(prevState => ({ ...prevState, number: e.target.value }))}
+                  name='code'
+                  value={formik.values.code}
+                  onChange={formik.handleChange}
                   size='small'
                   placeholder='Enter gift card number'
                 />
@@ -83,8 +128,9 @@ export const NewGiftCardDrawer: FunctionComponent<any> = (
                   Balance
                 </Body2>
                 <InputText
-                  value={newGiftCardInfo.balance}
-                  onChange={(e) => setNewGiftCardInfo(prevState => ({ ...prevState, balance: e.target.value }))}
+                  name='balance'
+                  value={formik.values.balance}
+                  onChange={formik.handleChange}
                   size='small'
                   placeholder='AED 00.00'
                 />
@@ -100,12 +146,79 @@ export const NewGiftCardDrawer: FunctionComponent<any> = (
                 >
                   Owner Customer
                 </Body2>
-                <InputText
-                  value={newGiftCardInfo.ownerCustomer}
-                  onChange={(e) => setNewGiftCardInfo(prevState => ({ ...prevState, ownerCustomer: e.target.value }))}
-                  size='small'
-                  placeholder='Search or create customer'
-                />
+
+                {showAddCustomer.customer ? (
+                  <AddNewCustomer
+                    customerResultID={(e: any) => {
+                      formik.setFieldValue('customer', e);
+                    }}
+                    onClose={() => {
+                      setShowAddCustomer({
+                        ...showAddCustomer,
+                        customer: false,
+                      });
+                    }}
+                  />
+                ) : (
+                  <SearchShowCustomer
+                    key={'customer'}
+                    customer={customer}
+                    newValue={formik.values.customer}
+                    name='customer'
+                    setCustomer={(e: any) =>
+                      formik.setFieldValue('customer', e)
+                    }
+                    setShowAddCustomer={() => {
+                      setShowAddCustomer({
+                        ...showAddCustomer,
+                        customer: true,
+                      });
+                    }}
+                  />
+                )}
+              </Grid>
+              <Grid item lg={12} mt={3}>
+                <Body2
+                  sx={{
+                    color: (theme: any) => theme.palette.text.primary,
+                    fontWeight: 600,
+                    fontSize: 13,
+                  }}
+                  mb={1}
+                >
+                  Purchasing Customer
+                </Body2>
+
+                {showAddCustomer.purchaseBy ? (
+                  <AddNewCustomer
+                    customerResultID={(e: any) => {
+                      formik.setFieldValue('purchaseBy', e);
+                    }}
+                    onClose={() => {
+                      setShowAddCustomer({
+                        ...showAddCustomer,
+                        purchaseBy: false,
+                      });
+                    }}
+                  />
+                ) : (
+                  <SearchShowCustomer
+                    key={'purchaseby'}
+                    customer={purchaseBy}
+                    value={formik.values.purchaseBy}
+                    newValue={formik.values.purchaseBy}
+                    name='purchaseBy'
+                    setCustomer={(e: any) =>
+                      formik.setFieldValue('purchaseBy', e)
+                    }
+                    setShowAddCustomer={() =>
+                      setShowAddCustomer({
+                        ...showAddCustomer,
+                        purchaseBy: true,
+                      })
+                    }
+                  />
+                )}
               </Grid>
               <Grid item lg={12} mt={3}>
                 <Body2
@@ -119,26 +232,247 @@ export const NewGiftCardDrawer: FunctionComponent<any> = (
                   Notes
                 </Body2>
                 <InputText
-                  value={newGiftCardInfo.notes}
-                  onChange={(e) => setNewGiftCardInfo(prevState => ({ ...prevState, notes: e.target.value }))}
+                  name='notes'
+                  value={formik.values.note}
+                  onChange={formik.handleChange}
                   size='small'
                   placeholder=''
                   multiline
                 />
               </Grid>
-              <Box mt={20} sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>
-                <Button variant='outlined'>Cancel</Button>
+              <Box
+                mt={20}
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  gap: 2,
+                  py: 4,
+                }}
+              >
+                <Button
+                  variant='outlined'
+                  type='reset'
+                  onClick={() => setNewTimeDrawerOpen(false)}
+                >
+                  Cancel
+                </Button>
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
+                  type='submit'
                 >
                   Apply
                 </Button>
               </Box>
             </Grid>
+          </form>
+        </Box>
+      </Drawer>
+    </>
+  );
+};
+interface newCustomer {
+  firstName: string | undefined;
+  lastName: string | undefined;
+  day: string | undefined;
+  month: string | undefined;
+  year: string | undefined;
+  email: string | undefined;
+  phone: string | undefined;
+  gender: string | undefined;
+  country: string | undefined;
+  address: string | undefined;
+  reminderByEmail: boolean;
+  reminderBySms: boolean;
+  reminderByWhatsapp: boolean;
+  allowOnlineBooking: boolean;
+  referredBy: string | undefined;
+}
+
+const AddNewCustomer = (props: any) => {
+  const createCustomer = useCreateCustomerShortCut();
+
+  const formikNewCustomer = useFormik<newCustomer>({
+    initialValues: {
+      firstName: undefined,
+      lastName: undefined,
+      day: undefined,
+      month: undefined,
+      year: undefined,
+      email: undefined,
+      phone: undefined,
+      gender: undefined,
+      country: undefined,
+      address: undefined,
+      reminderByEmail: false,
+      reminderBySms: false,
+      reminderByWhatsapp: false,
+      allowOnlineBooking: false,
+      referredBy: undefined,
+    },
+
+    onSubmit: async (values) => {
+      try {
+        const result = await createCustomerShortCut({
+          ...values,
+          birthday:
+            String(values?.day) + String(values?.month) + String(values?.year),
+          phone: parsePhoneNumber(String(values.phone)),
+        });
+
+        if (result) {
+          props.customerResultID(String(result.id || ''));
+          props.onClose();
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    },
+
+    // validationSchema: customerSchema,
+  });
+  return (
+    <>
+      {/* <Subtitle2 className=''>New Custumer </Subtitle2> */}
+      <form>
+        <Grid>
+          <Grid item lg={12}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+                fontSize: 13,
+              }}
+              mb={1}
+            >
+              First Name
+            </Body2>
+
+            <InputText
+              name='firstName'
+              value={formikNewCustomer.values.firstName}
+              onChange={formikNewCustomer.handleChange}
+              size='small'
+              placeholder='Enter First Name'
+            />
+          </Grid>
+          <Grid item lg={12} mt={3}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+                fontSize: 13,
+              }}
+              mb={1}
+            >
+              Last Name
+            </Body2>
+            <InputText
+              name='lastName'
+              value={formikNewCustomer.values.lastName}
+              onChange={formikNewCustomer.handleChange}
+              size='small'
+              placeholder='Enter Last Name'
+            />
+          </Grid>
+          <Grid item lg={12} mt={3}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+                fontSize: 13,
+              }}
+              mb={1}
+            >
+              Email
+            </Body2>
+            <InputText
+              name='email'
+              value={formikNewCustomer.values.email}
+              onChange={formikNewCustomer.handleChange}
+              size='small'
+              placeholder='Enter Email'
+            />
+          </Grid>
+
+          <Grid item lg={12} mt={3}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+                fontSize: 13,
+              }}
+              mb={1}
+            >
+              Phone Number
+            </Body2>
+            <MuiTelInput
+              defaultCountry='AE'
+              sx={{
+                '& .MuiButtonBase-root': {
+                  border: 'none',
+                  backgroundColor: 'inherit',
+                  borderRadius: 0,
+                  '&:hover': {
+                    backgroundColor: 'transparent',
+                  },
+                },
+              }}
+              size='small'
+              // label='phone Number'
+              value={formikNewCustomer.values.phone}
+              name='phone'
+              id='phone'
+              onChange={(value) =>
+                formikNewCustomer.setFieldValue('phone', value)
+              }
+              // onBlur={formikNewCustomer.handleBlur}
+              placeholder='Enter Phone Number'
+            />
+          </Grid>
+          <Grid item lg={12} mt={3}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+                fontSize: 13,
+              }}
+              mb={1}
+            >
+              referredBy
+            </Body2>
+            <InputText
+              name='referredBy'
+              value={formikNewCustomer.values.referredBy}
+              onChange={formikNewCustomer.handleChange}
+              size='small'
+              placeholder='referred By'
+            />
+          </Grid>
+
+          <Box
+            mt={0}
+            sx={{
+              display: 'flex',
+              justifyContent: 'end',
+              gap: 2,
+              py: 4,
+            }}
+          >
+            <Button
+              sx={{ borderRadius: '10px !important', px: 4 }}
+              variant='contained'
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                formikNewCustomer.submitForm();
+              }}
+            >
+              Create
+            </Button>
           </Box>
-        </Drawer>
-      </div>
+        </Grid>
+      </form>
     </>
   );
 };

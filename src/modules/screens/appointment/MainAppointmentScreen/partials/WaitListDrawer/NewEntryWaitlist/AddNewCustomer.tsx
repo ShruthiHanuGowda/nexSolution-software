@@ -16,7 +16,7 @@ import { customerSchema } from 'schemas';
 import { Body2, InputText } from '@flyksoft/design/components';
 const AddNewCustomer = ({ onClose }) => {
   const createCustomer = useCreateCustomer();
-
+ 
   const formik = useFormik({
     initialValues: {
       firstName: '',

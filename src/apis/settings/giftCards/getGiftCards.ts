@@ -1,0 +1,40 @@
+import { BASE_URL } from '@flyksoft/helpers/constants';
+import axios from 'axios';
+import {
+  GiftCardsDetailsProps,
+  GiftCardsResultProps,
+} from 'types/Setting/GiftCards/giftCards';
+
+export const postCreateNewGiftCards = async (data: any) => {
+  const response = await axios.post(`${BASE_URL}/giftcard`, data);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+};
+
+export interface getAllGiftCardsRequest {
+  page: number;
+  itemCount: number;
+  query: string | undefined;
+}
+export const getAllGiftCards = async (
+  data: getAllGiftCardsRequest
+): Promise<GiftCardsResultProps> => {
+  const response = await axios.get(`${BASE_URL}/giftcards`, {
+    params: data,
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+};
+export const getGiftCardsDetails = async (
+  id: string
+): Promise<GiftCardsDetailsProps> => {
+  const response = await axios.get(`${BASE_URL}/giftcard/${id}/details`);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+};
