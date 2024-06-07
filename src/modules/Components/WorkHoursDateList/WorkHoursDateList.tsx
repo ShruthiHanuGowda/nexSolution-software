@@ -1,8 +1,10 @@
-import { FunctionComponent } from 'react';
 import { Body2, Box, ButtonBase, H6, Modal, Subtitle3 } from '@flyksoft/design';
 import { EditSvg } from '@flyksoft/icons/svg';
 import moment from 'moment';
-
+import { FunctionComponent, useState } from 'react';
+import { OverrideEditModal } from '../OverrideEditModal/OverrideEditModal';
+import { RepeatingShiftsModal } from '../RepeatingShiftsModal/RepeatingShiftsModal';
+import { WorkHourEditModal } from '../WorkHourEditModal/WorkHourEditModal';
 interface WorkHoursDateListPropsType {
   date: string;
   time: string;
@@ -18,6 +20,12 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListPropsType> = 
   props
 ) => {
   const parsedDate = moment(props.date);
+  const [openRepeatingShiftsModal, setOpenRepeatingShiftsModal] = useState(false);
+  const [openOverrideModal, setOpenOverrideModal] = useState<boolean>(false);
+  const [thisDayOnly, setThisDayOnly] = useState<boolean>(false);
+  const [open, setOpen] = useState<boolean>(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
 
   return (
     <>
@@ -60,12 +68,52 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListPropsType> = 
             }}>
               Overridden
             </Body2>}
-            <ButtonBase onClick={() => props.handleOpen()}>
+            <ButtonBase onClick={() => handleOpen()}>
               <EditSvg />
             </ButtonBase>
           </Box>
-
         </Box>
+        <Modal open={open} onClose={handleClose}>
+            <WorkHourEditModal
+              onRepeating={(thisDayOnly) => {
+                setThisDayOnly(thisDayOnly);
+                handleClose();
+                setOpenRepeatingShiftsModal(true);
+              }}
+              onClose={handleClose}
+            />
+          </Modal>
+        <Modal
+            open={openRepeatingShiftsModal}
+            onClose={() => setOpenRepeatingShiftsModal(false)}
+          >
+            <RepeatingShiftsModal
+              onClose={() => setOpenRepeatingShiftsModal(false)}
+              date={props.date}
+              thisDayOnly={thisDayOnly}
+              title={!thisDayOnly
+                ? `Edit shifts for ${moment(props.date).format('dddd')}`
+                : `Edit shift for ${moment(props.date).format('MMMM DD YYYY')}`}
+              
+              subtitle= {!thisDayOnly
+                ? `Changes apply to all ${moment(props.date).format('dddd')} starting on ${moment(props.date).format('MMMM DD YYYY')}. This will not affect days with manual schedule overrides.`
+                : 'Changes only affect shifts on this day.'}
+              commandTitle="Add a schedule"
+              showShiftAlaram={false}
+            />
+          </Modal>
+
+          <Modal
+            open={openOverrideModal}
+            onClose={() => setOpenOverrideModal(false)}
+          >
+            <OverrideEditModal
+              onRevert={(thisDayOnly) => {
+                setOpenOverrideModal(false)
+              }}
+              onClose={() => setOpenOverrideModal(false)}
+            />
+          </Modal>
       </Box >
     </>
   );

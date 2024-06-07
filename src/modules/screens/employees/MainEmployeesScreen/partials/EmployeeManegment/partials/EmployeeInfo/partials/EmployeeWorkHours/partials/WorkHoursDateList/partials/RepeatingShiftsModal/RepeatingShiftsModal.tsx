@@ -1,12 +1,3 @@
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import {
-  useCreateWorkingHours,
-  useGetWorkingHoursForDate,
-} from 'apis/Employee/EmployeeApis';
-import moment from 'moment';
-
 import {
   Body1,
   Box,
@@ -18,7 +9,14 @@ import {
 import { FormControlLabel, Switch } from '@flyksoft/design/components';
 import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
 import { NotScheduleSelect } from '@flyksoft/modules/Components/RepeatingShiftsModal/partials/NotScheduleSelect/NotScheduleSelect';
-
+import useMediaQuery from '@mui/material/useMediaQuery';
+import {
+  useCreateWorkingHours,
+  useGetWorkingHoursForDate,
+} from 'apis/Employee/EmployeeApis';
+import moment from 'moment';
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router';
 import { Shift } from './partials/shift/shift';
 
 type ShiftItem = {
@@ -70,7 +68,6 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
     }
   }, [props?.reason]);
 
-  console.log('allShiftsForDate: ', allShiftsForDate);
 
   useEffect(() => {
     if (allShiftsForDate) {
@@ -111,7 +108,6 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
     if (!notWorking) {
       delete data.reason;
     }
-    console.log('data:  ', data);
     await handleCreateWorkingHours(data);
   };
 
@@ -309,6 +305,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
                 <Box
                   sx={{
                     display: 'flex',
+
                     gap: 1,
                     pt: 3,
                     justifyContent: 'center',

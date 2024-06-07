@@ -373,3 +373,69 @@ export const useGetResourceDetails = (resourceID: string) => {
     }
   );
 };
+
+export const useGetResourceWorkingHours = (
+  resourceID: string,
+  startDate: string,
+  endDate: string
+) => {
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    data: resourceWorkingHours,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ['workingHours', startDate, endDate],
+    queryFn: () =>
+      axios
+        .get(
+          `${BASE_URL}/resource/${resourceID}/workingHours?startDate=${startDate}&endDate=${endDate}`
+        )
+        .then((x) => x.data),
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+    onSuccess: () => {
+    },
+  });
+  return { resourceWorkingHours, isLoading, isError };
+};
+
+
+export const useGetResourceWorkingHoursOfDate = (
+  resourceID: string,
+  date: string,
+) => {
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    data: resourceWorkingHoursOfDate,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ['date-workingHours', date],
+    queryFn: () =>
+      axios
+        .get(
+          `${BASE_URL}/resource/${resourceID}/workingHour/${date}`
+        )
+        .then((x) => x.data),
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+    onSuccess: () => {
+    },
+  });
+  return { resourceWorkingHoursOfDate, isLoading, isError };
+};
