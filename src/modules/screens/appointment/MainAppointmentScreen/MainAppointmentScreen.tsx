@@ -8,6 +8,7 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import { Avatar, Badge, styled } from '@mui/material';
 import { useGetAppointments } from 'apis/Appointment/AppointmentApi';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
+import dayjs from 'dayjs';
 import {
   calcDifferentHoursHeight,
   get24HourTimeFromISOString,
@@ -147,9 +148,10 @@ const MainAppointmentScreen = () => {
     newAppintmentTimeAtom
   );
   const [filterModal, setFilterModal] = useState(false);
-  const [currentDate, setCurrentDate] = useState(
-    new Date().toLocaleDateString()
+  const [selectedDate, setSelectedDate] = useState(
+    dayjs(new Date().toLocaleDateString())
   );
+  console.log('selectedDate', selectedDate);
   const [timeInfo, setTimeInfo] = useAtom(appintmentTimeAtom);
   const [employees, setEmployees] = useState();
 
@@ -208,6 +210,23 @@ const MainAppointmentScreen = () => {
       }
     });
   }, [currentView]);
+
+  useEffect(() => {
+    if (selectedDate) {
+      // Convert selectedDate to local time zone
+      const localSelectedDate = new Date(selectedDate)
+        .toISOString()
+        .split('T')[0];
+
+      calendarRefs.forEach((ref) => {
+        if (ref.current) {
+          const calendarApi = ref.current.getApi();
+          calendarApi.gotoDate(localSelectedDate);
+        }
+      });
+    }
+  }, [selectedDate]);
+
   const handleViewChange = (viewName) => {
     setCurrentView(viewName);
     calendarRefs.forEach((ref) => {
@@ -228,28 +247,34 @@ const MainAppointmentScreen = () => {
       if (ref.current) {
         const calendarApi = ref.current.getApi();
         calendarApi.today();
-        setCurrentDate(calendarApi.getDate().toLocaleDateString());
+        setSelectedDate(dayjs(calendarApi.getDate().toISOString()));
       }
     });
   };
 
   const handlePrevClick = () => {
-    calendarRefs.forEach((ref) => {
-      if (ref.current) {
-        const calendarApi = ref.current.getApi();
-        calendarApi.prev();
-        setCurrentDate(calendarApi.getDate().toLocaleDateString());
-      }
+    setSelectedDate((prevSelectedDate) => {
+      const newSelectedDate = dayjs(prevSelectedDate).subtract(1, 'day');
+      calendarRefs.forEach((ref) => {
+        if (ref.current) {
+          const calendarApi = ref.current.getApi();
+          calendarApi.gotoDate(newSelectedDate.toISOString());
+        }
+      });
+      return newSelectedDate;
     });
   };
 
   const handleNextClick = () => {
-    calendarRefs.forEach((ref) => {
-      if (ref.current) {
-        const calendarApi = ref.current.getApi();
-        calendarApi.next();
-        setCurrentDate(calendarApi.getDate().toLocaleDateString());
-      }
+    setSelectedDate((prevSelectedDate) => {
+      const newSelectedDate = dayjs(prevSelectedDate).add(1, 'day');
+      calendarRefs.forEach((ref) => {
+        if (ref.current) {
+          const calendarApi = ref.current.getApi();
+          calendarApi.gotoDate(newSelectedDate.toISOString());
+        }
+      });
+      return newSelectedDate;
     });
   };
 
@@ -681,9 +706,10 @@ const MainAppointmentScreen = () => {
           handleTodayClick={handleTodayClick}
           handlePrevClick={handlePrevClick}
           handleNextClick={handleNextClick}
-          currentDate={currentDate}
           onWaitListClick={() => setWaitListModal(true)}
           onFilterClick={() => setFilterModal(true)}
+          selectedDate={selectedDate}
+          setSelectedDate={setSelectedDate}
         />
         <Box
           sx={{
