@@ -8,18 +8,22 @@ import {
 } from '@flyksoft/design';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { CloseSvg } from '@flyksoft/icons/svg';
-import { useCreateGiftCards } from 'apis/settings/giftCards/useGiftCards';
+import { useCreateGiftCards, useGetGiftCardDetails } from 'apis/settings/giftCards/useGiftCards';
 import { useFormik } from 'formik';
-import { useAtom } from 'jotai';
-import { FC, useState } from 'react';
+import { useAtom, useSetAtom } from 'jotai';
+import { FC, useEffect, useState } from 'react';
 
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import SearchShowCustomer from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsTable/partials/SearchShowCustomer/SearchShowCustomer';
 import {
   createCustomerShortCut,
   useCreateCustomerShortCut,
 } from 'apis/Customer/customerApi';
+import { editNewGiftCards } from 'apis/settings/giftCards/getGiftCards';
 import { parsePhoneNumber } from 'helpers/phone';
 import { MuiTelInput } from 'mui-tel-input';
+import { newGiftCardsProps } from 'types/Setting/GiftCards/giftCards';
 import { drawerManager } from '../../GiftCardsTable';
 
 export const NewGiftCardDrawer: FC<any> = (props) => {
@@ -28,9 +32,18 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
     isLoading: handleCreateNewGiftCardLoading,
     isSuccess,
   } = useCreateGiftCards();
+
+
+  const { data: giftCardDetails, isLoading: giftCardDetailsLoading, refetch } =
+    useGetGiftCardDetails(props.Editing.giftId, {
+      enabled: !!props.Editing.showModal,
+    });
+
   const [, setNewTimeDrawerOpen] = useAtom(drawerManager);
+  const setAlert = useSetAtom(alertAtom);
   const [customer, setCustomer] = useState();
   const [purchaseBy, setPurchaseBy] = useState();
+
   const [showAddCustomer, setShowAddCustomer] = useState({
     customer: false,
     purchaseBy: false,
@@ -42,12 +55,32 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
       customer: undefined,
       note: undefined,
       purchaseBy: undefined,
+      id: undefined
+
     },
 
     onSubmit: async (values) => {
+      console.log({ values });
       try {
-        await handleCreateNewGiftCard(values);
+        if (!!props.Editing.showModal) {
+          await editNewGiftCards(values)
+          refetch()
+          setAlert({
+            open: true,
+            message: `GiftCard edit successfully!`,
+            severity: 'success',
+          });
+        } else {
+
+          await handleCreateNewGiftCard(values);
+          setAlert({
+            open: true,
+            message: `GiftCard create successfully!`,
+            severity: 'success',
+          });
+        }
         setNewTimeDrawerOpen(false);
+        props.onClose()
       } catch (error) {
         console.error(error);
       }
@@ -56,6 +89,45 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
     // validationSchema: customerSchema,
   });
 
+  useEffect(() => {
+    if (giftCardDetails && !!props.Editing.showModal) {
+      formik.setFieldValue("code", giftCardDetails.code)
+      formik.setFieldValue("balance", giftCardDetails.balance)
+      formik.setFieldValue("customer", giftCardDetails.customer.id)
+      formik.setFieldValue("purchaseBy", giftCardDetails.purchaseBy.id)
+      formik.setFieldValue("note", giftCardDetails.note)
+      formik.setFieldValue("id", giftCardDetails.id)
+    }
+  }, [giftCardDetails, props.Editing.showModal])
+
+  useEffect(() => {
+    if (!!props.Editing.showModal) {
+      refetch()
+    }
+  }, [props.Editing.showModal])
+
+
+  useEffect(() => {
+    if (!props.Editing.showModal) {
+
+      formik.setFieldValue("code", undefined)
+      formik.setFieldValue("balance", undefined)
+      formik.setFieldValue("customer", undefined)
+      formik.setFieldValue("purchaseBy", undefined)
+      formik.setFieldValue("note", undefined)
+      formik.setFieldValue("id", undefined)
+
+    }
+
+  }, [props.open])
+
+  if (giftCardDetailsLoading) {
+    return (
+      <>
+        <Loading />
+      </>
+    );
+  }
   return (
     <>
       <Drawer
@@ -86,11 +158,12 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
             <ButtonBase onClick={props.onClose}>
               <CloseSvg />
             </ButtonBase>
-            <Subtitle2 className=''>New Gift Card</Subtitle2>
+            {props.Editing.showModal ? <Subtitle2 className=''>Edit Gift Card</Subtitle2> :
+              <Subtitle2 className=''>New Gift Card</Subtitle2>}
           </Box>
           <form
             onSubmit={(e) => {
-              console.log({ e });
+
               e.preventDefault();
               formik.handleSubmit(e);
             }}
@@ -232,7 +305,7 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
                   Notes
                 </Body2>
                 <InputText
-                  name='notes'
+                  name='note'
                   value={formik.values.note}
                   onChange={formik.handleChange}
                   size='small'
@@ -256,13 +329,22 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
                 >
                   Cancel
                 </Button>
-                <Button
-                  sx={{ borderRadius: '10px !important', px: 4 }}
-                  variant='contained'
-                  type='submit'
-                >
-                  Apply
-                </Button>
+                {!!props.Editing.showModal ?
+                  <Button
+                    sx={{ borderRadius: '10px !important', px: 4 }}
+                    variant='contained'
+                    type='submit'
+                  >
+                    Edit
+                  </Button> :
+                  <Button
+                    sx={{ borderRadius: '10px !important', px: 4 }}
+                    variant='contained'
+                    type='submit'
+                  >
+                    Apply
+                  </Button>
+                }
               </Box>
             </Grid>
           </form>

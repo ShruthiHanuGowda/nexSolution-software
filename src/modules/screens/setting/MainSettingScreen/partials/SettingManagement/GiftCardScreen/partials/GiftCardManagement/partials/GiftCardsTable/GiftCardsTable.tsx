@@ -6,9 +6,11 @@ import { NewGiftCardDrawer } from './partials/NewGiftCardDrawer/NewGiftCardDrawe
 import { TableOverview } from './partials/TableOverview/TableOverview';
 
 export const drawerManager = atom(false);
+export const giftCardEditingAccess = atom({ showModal: false, giftId: '' });
 
 export const GiftCardsTable = () => {
   const [newTimeDrawerOpen, setNewTimeDrawerOpen] = useAtom(drawerManager);
+  const [giftCardEditing, setgiftCardEditing] = useAtom(giftCardEditingAccess);
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
 
@@ -27,8 +29,10 @@ export const GiftCardsTable = () => {
         </Box>
 
         <NewGiftCardDrawer
-          open={newTimeDrawerOpen}
-          onClose={() => setNewTimeDrawerOpen(false)}
+          open={newTimeDrawerOpen || giftCardEditing.showModal}
+          onClose={() => { setNewTimeDrawerOpen(false); setgiftCardEditing({ ...giftCardEditing, showModal: false }) }}
+          Editing={giftCardEditing}
+
         />
       </Box>
     </>
