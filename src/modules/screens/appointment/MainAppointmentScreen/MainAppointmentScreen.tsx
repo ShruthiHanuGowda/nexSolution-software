@@ -476,25 +476,117 @@ const MainAppointmentScreen = () => {
       );
     } else if (view === 'timeGridWeek') {
       return (
-        <Box
-          sx={{
-            display: 'flex',
-            px: '4px',
-            pt: '1px',
-          }}
-        >
-          {!eventInfo.event.extendedProps.block && (
-            <Avatar
+        <>
+          {appointmentFilter?.employeeIds?.length !== 1 ? (
+            <Box
               sx={{
-                width: 24,
-                height: 24,
-                mr: 1,
+                display: 'flex',
+                px: '4px',
+                pt: '1px',
               }}
-              alt='customer'
-              src={eventInfo.event.extendedProps.employeeImage}
-            />
+            >
+              {!eventInfo.event.extendedProps.block && (
+                <Avatar
+                  sx={{
+                    width: 24,
+                    height: 24,
+                    mr: 1,
+                  }}
+                  alt='customer'
+                  src={eventInfo.event.extendedProps.employeeImage}
+                />
+              )}
+            </Box>
+          ) : (
+            <Box
+              sx={{
+                display: 'flex',
+                p: '2px',
+                position: 'relative',
+              }}
+            >
+              {!eventInfo.event.extendedProps.block && (
+                <Avatar
+                  sx={{
+                    width: 17,
+                    height: 17,
+                    mr: 1,
+                  }}
+                  alt='customer'
+                  src={eventInfo.event.extendedProps.employeeImage}
+                />
+              )}
+              <Box
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                }}
+              >
+                <Body2 sx={{ fontWeight: 400, fontSize: '11px' }}>
+                  {eventInfo?.event?.extendedProps?.customer}
+                </Body2>
+                {duration >= 30 && (
+                  <Body2 sx={{ fontWeight: 600, fontSize: '11px' }}>
+                    {eventInfo?.event?.extendedProps?.service}
+                  </Body2>
+                )}
+                {duration >= 45 && (
+                  <Body2 sx={{ fontWeight: 400, fontSize: '8px' }}>
+                    {startTime.toLocaleTimeString([], {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}{' '}
+                    -{' '}
+                    {endTime.toLocaleTimeString([], {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
+                  </Body2>
+                )}
+              </Box>
+              <Box
+                sx={{
+                  display: 'flex',
+                  gap: '4px',
+                  position: 'absolute',
+                  bottom: 0,
+                  right: '4px',
+                }}
+              >
+                {eventInfo.event.extendedProps.isRepeat && (
+                  <RepeateSvg
+                    style={{
+                      right: '4px',
+                      width: '12px',
+                      height: '12px',
+                      color: '#5546A0',
+                    }}
+                  />
+                )}
+                {eventInfo.event.extendedProps.hasNote && (
+                  <EditSvg
+                    style={{
+                      right: '4px',
+                      width: '12px',
+                      height: '12px',
+                      color: '#5546A0',
+                    }}
+                  />
+                )}
+                {eventInfo.event.extendedProps.membership && (
+                  <AwardSvg
+                    style={{
+                      right: '4px',
+                      width: '12px',
+                      height: '12px',
+                      color: '#5546A0',
+                    }}
+                  />
+                )}
+              </Box>
+            </Box>
           )}
-        </Box>
+        </>
       );
     } else if (eventInfo.event.extendedProps.block) {
       <Box
@@ -808,6 +900,7 @@ const MainAppointmentScreen = () => {
           ))}
         </Box>
         <StyleWrapper
+          employeeIdsLength={appointmentFilter?.employeeIds?.length}
           style={{
             display: 'flex',
           }}
@@ -999,8 +1092,12 @@ export default MainAppointmentScreen;
 
 const StyleWrapper = styled(Box)`
   .fc-timeGridWeek-view .fc-event {
-    width: 36px !important;
-    border-radius: 50px;
+    ${(props) =>
+      props.employeeIdsLength !== 1 &&
+      `
+      width: 36px !important;
+      border-radius: 50px;
+    `}
   }
   .fc-timeGridWeek .fc-day {
     border-right: 1px solid #e0e0e0;
