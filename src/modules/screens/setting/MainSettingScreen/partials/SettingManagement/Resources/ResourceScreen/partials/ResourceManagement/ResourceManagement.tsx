@@ -8,14 +8,18 @@ import {
 } from '@flyksoft/design/components/importer';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { DropMenue } from '@flyksoft/modules/Components';
+import { ROUTES } from '@flyksoft/routes/router';
+import { Skeleton } from '@mui/material';
 import { Box } from '@mui/system';
+import { useDeleteResource } from 'apis/settings/Resources/Resources';
+import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Link, useParams } from 'react-router-dom';
 
 const SideTabs = [
-  { title: 'Details', route: 'room/Details' },
-  { title: 'Schedule', route: 'room/Schedule' },
-  { title: 'Services', route: 'room/Services' },
+  { title: 'Details', route: 'Details' },
+  { title: 'Schedule', route: 'Schedule' },
+  { title: 'Services', route: 'Services' },
 ];
 
 export const ResourceManagement = (props: any) => {
@@ -26,23 +30,31 @@ export const ResourceManagement = (props: any) => {
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
+  const {  deleteResourceHandler , isLoading: deleteIsLoading , isSuccess: deleteIsSuccess} = useDeleteResource();
+
+  useEffect(() => {
+    if(deleteIsSuccess){
+      navigate(ROUTES.SETTING_RESOURCES_HOME.main.href);
+    }
+  },[deleteIsSuccess])
+
   const DropMenueItems = [
     {
       lable: 'Delete',
       icon: <DeleteSvg />,
-      onClick: () => console.log('deletion'),
+      onClick: (id: string) => deleteResourceHandler(id),
     },
   ];
   return (
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
         <Box>
-          <Body2 fontSize={15} fontWeight={500} sx={{ color: '#808080' }}>
+          <Body2 mb={2} fontSize={15} fontWeight={500} sx={{ color: '#808080' }}>
             Room22
           </Body2>
           <Body2 fontSize={20} fontWeight={600}>vip1</Body2>
         </Box>
-        <DropMenue items={DropMenueItems} />
+        <DropMenue verticalMenueSvg={false} items={DropMenueItems} info={id}/>
       </Grid>
       <Grid mt={3}>
         <Divider />
@@ -69,7 +81,7 @@ export const ResourceManagement = (props: any) => {
             </Grid>
           ))}
         </Grid>
-        {props.outlet}
+        { deleteIsLoading ? <Skeleton width={300} height={50}/> : props.outlet}
       </Grid>
     </Grid>
   );

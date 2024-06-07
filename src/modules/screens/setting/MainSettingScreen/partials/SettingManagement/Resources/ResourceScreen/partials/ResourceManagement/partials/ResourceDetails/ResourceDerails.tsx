@@ -1,27 +1,30 @@
-import { useState } from 'react';
+import { InputText } from '@flyksoft/design/components';
+import { Body1, Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import {
-  Grid,
-  Box,
+  FormControlLabel,
+  Grid
 } from '@flyksoft/design/components/importer';
-import { useTheme } from '@flyksoft/design/hooks/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { useNavigate } from 'react-router-dom';
-import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
+import { useTheme } from '@flyksoft/design/hooks/importer';
 import { EditSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
-import { InputText } from '@flyksoft/design/components';
+import { useEditResourceUseType } from 'apis/settings/Resources/Resources';
+import { useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+
 export const ResourceDetails = () => {
   const [resourceType, setResourceType] = useState<string>('');
   const [numberOfAppointments, setNumberOfAppointments] = useState<number>(1)
   const theme = useTheme();
+  const {id} = useParams();
   const navigate = useNavigate();
+  const{ editResourceUseType , isLoading , isSuccess} = useEditResourceUseType(id);
   function handleResourceTypeRadioChange(
     event: React.ChangeEvent<HTMLInputElement>
   ) {
+    editResourceUseType({useType : event.target.value , numberAtATime :numberOfAppointments })
     setResourceType((event.target as HTMLInputElement).value);
   }
   return (
@@ -71,7 +74,7 @@ export const ResourceDetails = () => {
             </Button>
           </Grid>
           <Grid item mb={2} mt={4}>
-            <Body1 sx={{ color: '#808080' }} fontWeight={600} fontSize={16}>
+            <Body1 mb={1} sx={{ color: '#808080' }} fontWeight={600} fontSize={16}>
               Name
             </Body1>
             <Body2 fontSize={15} fontWeight={500}>
@@ -121,7 +124,8 @@ export const ResourceDetails = () => {
               },
               marginLeft: '8px',
             }}
-            value={'one'}
+            value={'oneAppointment'}
+            disabled={isLoading}
             control={<Radio />}
             label='One appointment at a time'
           />
@@ -136,7 +140,7 @@ export const ResourceDetails = () => {
             Most common option. Only one appointment can be assigned at a time.
           </Body2>
           <FormControlLabel
-            value={'more'}
+            value={'specificNumber'}
             sx={{
               '& .MuiTypography-root': {
                 fontSize: '14px',
@@ -144,6 +148,7 @@ export const ResourceDetails = () => {
               },
               marginLeft: '8px',
             }}
+            disabled={isLoading}
             control={<Radio />}
             label='Specific number of appointments'
           />
@@ -176,11 +181,10 @@ export const ResourceDetails = () => {
                   placeholder='1'
                 />
               </Grid>
-
               : null
           }
           <FormControlLabel
-            value={'nolimit'}
+            value={'noLimit'}
             sx={{
               '& .MuiTypography-root': {
                 fontSize: '14px',
@@ -188,6 +192,7 @@ export const ResourceDetails = () => {
               },
               marginLeft: '8px',
             }}
+            disabled={isLoading}
             control={<Radio />}
             label='No limit of appointments'
           />

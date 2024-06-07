@@ -1053,8 +1053,8 @@ export const ROUTES = {
   SETTING_RESOURCES_SCREEN_DETAILS: {
     main: {
       icon: <SettingHomeSvg />,
-      path: '/setting/resources/screen/:name/details',
-      href: accessRoutes('/setting/resources/screen/:name/details'),
+      path: '/setting/resources/screen/:id/details',
+      href: accessRoutes('/setting/resources/screen/:/details'),
       title: 'Settings',
     },
   },

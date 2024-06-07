@@ -34,6 +34,7 @@ export const SideBarSectionSub: React.FC<SideBarSectionSubPropsType> = ({ resour
     setOpen(!open);
     navigate((`${ROUTES.SETTING_RESOURCES_SCREEN_GROUP.main.href}/${resource.id}/details`));
   }
+
   return (
     <>
       <Box
@@ -69,7 +70,7 @@ export const SideBarSectionSub: React.FC<SideBarSectionSubPropsType> = ({ resour
       </Box>
       <Collapse in={open} timeout='auto' unmountOnExit>
         {resource?.resources?.map((sub: MenuItemsType) => (
-          <Link to={sub.name} key={sub.id}>
+          <Link to={`${ROUTES.SETTING_RESOURCES_SCREEN.main.href}/${sub.id}/details`} key={sub.id}>
             <Typography fontSize={14} sx={{ ml: 9, mt: 1, color: 'black' }}>
               {sub.name}
             </Typography>

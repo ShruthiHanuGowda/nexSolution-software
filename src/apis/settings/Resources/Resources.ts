@@ -274,3 +274,72 @@ export const useEditResourceGroupShowInCalendar = (resGrpId : string) => {
   });
   return { editResourceGroupShowInCalendarHandler, isLoading, isSuccess };
 };
+
+
+export const useEditResourceUseType = (resId : string) => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: editResourceUseType,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['update-resource-group'],
+    mutationFn: (useTypeBody: {useType: string; numberAtATime: number}) =>
+      axios.patch(`${BASE_URL}/resource/${resId}/useType`, useTypeBody),
+    onSuccess: () => {
+      queryClient.refetchQueries(['setting-group-resources']);
+      queryClient.refetchQueries(['resource-details']);
+      queryClient.refetchQueries(['resources']);
+      setAlert({
+        open: true,
+        message: 'resource use type updated successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { editResourceUseType, isLoading, isSuccess };
+};
+
+export const useDeleteResource = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: deleteResourceHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['delete-setting-resources'],
+    mutationFn: (resourceID: string) =>
+      axios.delete(`${BASE_URL}/resource/${resourceID}`),
+    onSuccess: () => {
+      queryClient.refetchQueries(['setting-group-resources']);
+      queryClient.refetchQueries(['resource-details']);
+      queryClient.refetchQueries(['resources']);
+      setAlert({
+        open: true,
+        message: 'resource deleted successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { deleteResourceHandler, isLoading, isSuccess };
+};
