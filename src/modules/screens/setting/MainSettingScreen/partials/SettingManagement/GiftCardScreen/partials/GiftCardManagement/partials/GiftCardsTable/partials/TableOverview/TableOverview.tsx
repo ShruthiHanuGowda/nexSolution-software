@@ -26,23 +26,39 @@ export const drawerManager = atom({
 });
 
 export const TableOverview = (props: any) => {
+
   const [GiftCardDrawerOpen, setGiftCardDrawerOpen] = useAtom(drawerManager);
   const [searchParams, setSearchParams] = useState<getAllGiftCardsRequest>({
     page: 1,
     itemCount: 8,
     query: undefined,
   });
+
+
   const { data, isLoading, refetch } = useAllGiftCards(searchParams);
-  const { data: giftCardDetails, isLoading: giftCardDetailsLoading } =
+  const { data: giftCardDetails, isLoading: giftCardDetailsLoading, refetch: dataDetailsRefech } =
     useGetGiftCardDetails(GiftCardDrawerOpen.GiftId, {
       enabled: !!GiftCardDrawerOpen.GiftId,
     });
+
+
+
+
   useEffect(() => {
     if (props.refech) {
       setSearchParams({ ...searchParams, page: 1 });
       refetch();
     }
   }, [props.refech]);
+
+  // this control list when action is delete giftcard
+  useEffect(() => {
+    if (GiftCardDrawerOpen.show === false) {
+      refetch()
+    }
+  }, [GiftCardDrawerOpen.show])
+
+
   if (isLoading) {
     return (
       <>
@@ -107,12 +123,14 @@ export const TableOverview = (props: any) => {
                 return (
                   <TableRow
                     key={item.id}
-                    onClick={() =>
+                    onClick={() => {
                       setGiftCardDrawerOpen({
                         ...GiftCardDrawerOpen,
                         show: true,
                         GiftId: item.id,
                       })
+                      dataDetailsRefech()
+                    }
                     }
                   >
                     <TableCell>{item.code}</TableCell>
@@ -158,7 +176,7 @@ export const TableOverview = (props: any) => {
         />
         {/* <AddBottomButton onclick={() => setGiftCardDrawerOpen(true)} /> */}
       </Box>
-      <GiftCardDetailsDrawer
+      {GiftCardDrawerOpen.show && <GiftCardDetailsDrawer
         data={giftCardDetails}
         dataLoading={giftCardDetailsLoading}
         open={GiftCardDrawerOpen.show}
@@ -166,6 +184,7 @@ export const TableOverview = (props: any) => {
           setGiftCardDrawerOpen({ ...GiftCardDrawerOpen, show: false })
         }
       ></GiftCardDetailsDrawer>
+      }
     </>
   );
 };
