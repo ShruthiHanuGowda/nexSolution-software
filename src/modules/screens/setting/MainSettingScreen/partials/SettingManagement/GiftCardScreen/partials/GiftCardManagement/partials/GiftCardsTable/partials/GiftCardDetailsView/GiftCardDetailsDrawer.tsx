@@ -1,6 +1,7 @@
 import { Body1, Body2, Drawer, Subtitle2 } from '@flyksoft/design';
 import {
   Box,
+  ButtonBase,
   Grid,
   Paper,
   Table,
@@ -10,12 +11,20 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design/components/importer';
-import { FC, useEffect } from 'react';
+import { FC, useEffect, useState } from 'react';
 
-import { ClockSvg } from '@flyksoft/icons/svg';
+import { ClockSvg, EditSvg } from '@flyksoft/icons/svg';
+import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { Button, DialogActions, DialogContent, DialogContentText } from '@mui/material';
+import Dialog from '@mui/material/Dialog/Dialog';
+import { deleteGiftCards } from 'apis/settings/giftCards/getGiftCards';
 import { convertToDateString } from 'helpers/date';
+import { useAtom, useSetAtom } from 'jotai';
 import { GiftCardsDetailsProps } from 'types/Setting/GiftCards/giftCards';
+import { giftCardEditingAccess } from '../../GiftCardsTable';
+import { GiftCardSendEmail } from '../GiftCardSendEmail/GiftCardSendEmail';
 
 interface GiftCardDetailsDrawerProps {
   dataLoading: boolean;
@@ -29,9 +38,48 @@ export const GiftCardDetailsDrawer: FC<GiftCardDetailsDrawerProps> = ({
   open,
   onClose,
 }) => {
+  const setAlert = useSetAtom(alertAtom);
+  const [giftCardEditing, setgiftCardEditing] = useAtom(giftCardEditingAccess);
+
+  const [deleteGiftCardAction, setdeleteGiftCardAction] = useState<{ showDialog: boolean, giftcardId?: string }>({ showDialog: false, giftcardId: String(data?.id) })
+  const [sendEmailGiftCardAction, setsendEmailGiftCardAction] = useState<{ showDialog: boolean, giftcardId: string }>({ showDialog: false, giftcardId: String(data?.id) })
+  const DropMenueItems = [
+    {
+      lable: 'Send Digital Gift card',
+      icon: <></>,
+      onClick: () => { setsendEmailGiftCardAction({ ...sendEmailGiftCardAction, showDialog: true }) },
+    },
+    {
+      lable: 'Delete',
+      icon: <></>,
+      onClick: () => setdeleteGiftCardAction({ showDialog: true, giftcardId: data?.id }),
+    }
+  ];
   useEffect(() => {
-    console.log(dataLoading, data);
-  }, []);
+    if (data) {
+      setdeleteGiftCardAction({ ...deleteGiftCardAction, giftcardId: String(data?.id) })
+      setsendEmailGiftCardAction({ ...sendEmailGiftCardAction, giftcardId: String(data?.id) })
+    }
+
+  }, [data])
+  const deleteGiftCardFunction = async () => {
+    try {
+      await deleteGiftCards(String(deleteGiftCardAction.giftcardId))
+      setdeleteGiftCardAction({ giftcardId: undefined, showDialog: false });
+      onClose()
+      setAlert({
+        open: true,
+        message: `GiftCard delete successfully!`,
+        severity: 'success',
+      });
+    } catch (error) {
+      setAlert({
+        open: true,
+        message: `Error in detele GiftCard!`,
+        severity: 'error',
+      });
+    }
+  }
 
   return (
     <>
@@ -61,12 +109,22 @@ export const GiftCardDetailsDrawer: FC<GiftCardDetailsDrawerProps> = ({
                 display: 'flex',
                 gap: 3,
                 pb: { lg: 5, xs: 4 },
+                justifyContent: 'space-between'
               }}
             >
               {/* <ButtonBase onClick={props.onClose}>
               <CloseSvg />
             </ButtonBase> */}
               <Subtitle2 className=''>Gift Card</Subtitle2>
+              <div>
+
+                <DropMenue items={DropMenueItems} verticalMenueSvg={false} />
+
+                {/* </DropMenue> */}
+                <ButtonBase sx={{ ml: "16px" }} onClick={() => { setgiftCardEditing({ giftId: String(data?.id), showModal: true }) }} >
+                  <EditSvg />
+                </ButtonBase>
+              </div>
             </Box>
 
             <Grid>
@@ -287,6 +345,46 @@ export const GiftCardDetailsDrawer: FC<GiftCardDetailsDrawerProps> = ({
           </Box>
         )}
       </Drawer>
+
+
+      <Dialog
+        fullWidth
+        open={deleteGiftCardAction.showDialog}
+        onClose={() => setdeleteGiftCardAction({ ...deleteGiftCardAction, showDialog: false })}
+        aria-labelledby='responsive-dialog-title'
+      >
+        {/* <DialogTitle id='responsive-dialog-title'>delete Gift card</DialogTitle> */}
+        <DialogContent>
+          <DialogContentText
+            sx={{
+              color: (theme) => theme.palette.text.secondary,
+              fontWeight: 600,
+            }}
+          >
+            Are you sure to delete this Gift card?
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button
+            onClick={deleteGiftCardFunction}
+            variant='contained'
+            color='primary'
+          >
+            Delete
+          </Button>
+          <Button
+            autoFocus
+            onClick={() => setdeleteGiftCardAction({ ...deleteGiftCardAction, showDialog: false })}
+            variant="contained"
+            color='error'
+          >
+            Cancel
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {sendEmailGiftCardAction.showDialog && <GiftCardSendEmail GiftCardId={sendEmailGiftCardAction.giftcardId} open={sendEmailGiftCardAction.showDialog} onClose={() => setsendEmailGiftCardAction({ ...sendEmailGiftCardAction, showDialog: false })} />}
     </>
   );
 };
+

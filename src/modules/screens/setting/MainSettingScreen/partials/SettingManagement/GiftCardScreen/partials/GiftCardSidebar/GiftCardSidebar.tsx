@@ -6,11 +6,11 @@ import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { ROUTES } from '@flyksoft/routes/router';
 import { useAtom } from 'jotai';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { drawerManager } from '../GiftCardManagement/partials/GiftCardsTable/GiftCardsTable';
+import { drawerManager, giftCardEditingAccess } from '../GiftCardManagement/partials/GiftCardsTable/GiftCardsTable';
 
 export const GiftCardSidebar = () => {
   const [, setNewGiftCardDrawerOpen] = useAtom(drawerManager);
-
+  const [, setgiftCardEditing] = useAtom(giftCardEditingAccess);
   const location = useLocation();
   const navigate = useNavigate();
   const SideBarItem = [
@@ -54,7 +54,9 @@ export const GiftCardSidebar = () => {
         fullWidth
         startIcon={<AddSvg />}
         onClick={() => {
+          setgiftCardEditing({ giftId: '', showModal: false })
           setNewGiftCardDrawerOpen(true);
+
         }}
       >
         Add Gift Card

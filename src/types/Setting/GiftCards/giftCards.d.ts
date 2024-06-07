@@ -6,6 +6,7 @@ export interface newGiftCardsProps {
   customer: string | undefined;
   purchaseBy;
   note?: string;
+  id?: string;
 }
 
 export interface GiftCardsResultProps {
@@ -43,4 +44,5 @@ export interface GiftCardsDetailsProps {
     type: Istring;
   }[];
   createdAt: string;
+  note?: string;
 }
