@@ -2,6 +2,7 @@ import {
   Button,
   InputText,
   MenuItem,
+  Select
 } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid, ListItemText } from '@flyksoft/design/components/importer';
@@ -10,7 +11,7 @@ import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
 import { ROUTES } from '@flyksoft/routes/router';
 import { Skeleton } from '@mui/material';
-import Select, { SelectChangeEvent } from '@mui/material/Select';
+import { SelectChangeEvent } from '@mui/material/Select';
 import { useTheme } from '@mui/system';
 import { useGetBranches } from 'apis/settings/Business/branch';
 import { useAddResource, useGetGroupResource, useGetResourceDetails } from 'apis/settings/Resources/Resources';
@@ -30,9 +31,9 @@ const MenuProps = {
 };
 
 export const AddEditPage = (props: { edit: boolean }) => {
-  const {edit} = props;
+  const { edit } = props;
   const theme = useTheme();
-  const {id} = useParams();
+  const { id } = useParams();
   const [branch, setBranch] = useState<string[]>([]);
   const navigate = useNavigate();
   const { branches } = useGetBranches();
@@ -42,12 +43,12 @@ export const AddEditPage = (props: { edit: boolean }) => {
     isLoading: resourceGroupLoading,
     isSuccess: resourceGroupSuccess
   } = useGetGroupResource();
-  const{ 
-    data: resourceDetails , 
-    isLoading: resDetailIsLoading, 
-    isSuccess:resDetailsIsSuccess
+  const {
+    data: resourceDetails,
+    isLoading: resDetailIsLoading,
+    isSuccess: resDetailsIsSuccess
   } = useGetResourceDetails(id);
-  console.log('resourceDetails: ',resourceDetails)
+  console.log('resourceDetails: ', resourceDetails)
   const onSubmit = (values, actions) => {
     addResourceHandler({ ...values })
   }
@@ -77,11 +78,11 @@ export const AddEditPage = (props: { edit: boolean }) => {
     onSubmit,
   });
 
-  useEffect(( ) => {
-    if(resourceDetails  && edit){
+  useEffect(() => {
+    if (resourceDetails && edit) {
       setValues(resourceDetails)
     }
-  },[resourceDetails])
+  }, [resourceDetails])
 
 
   const handleChangeBranch = (event: SelectChangeEvent<typeof branch>) => {
@@ -124,36 +125,7 @@ export const AddEditPage = (props: { edit: boolean }) => {
           </Body2>
         </Grid>
         <Grid item mt={3}>
-         {resDetailIsLoading ? <Skeleton width={100}/> :  <Grid item>
-          <Body2
-            fontSize={13}
-            sx={{
-              color: (theme: any) => theme.palette.text.primary,
-              fontWeight: 500,
-            }}
-            mb={1}
-          >
-            Resource Name
-          </Body2>
-          <InputText
-            size='small'
-            placeholder='champagne Room, Machine 1, etc.'
-            sx={{
-              '& .MuiInputBase-input::placeholder': {
-                fontSize: '13px',
-              },
-            }}
-            value={values.name}
-            id='name'
-            onChange={handleChange}
-            onBlur={handleBlur}
-          />
-          {errors.name && touched.name && (
-            <ErrorTitle>{errors.name}</ErrorTitle>
-          )}
-          </Grid>}
-        {
-        resDetailIsLoading ? <Skeleton /> : <Grid item mt={3}>
+          {resDetailIsLoading ? <Skeleton width={100} /> : <Grid item>
             <Body2
               fontSize={13}
               sx={{
@@ -162,33 +134,62 @@ export const AddEditPage = (props: { edit: boolean }) => {
               }}
               mb={1}
             >
-              Group Name
+              Resource Name
             </Body2>
-            <Select
-              onChange={(value) => {
-                handleGroupChanged(value);
+            <InputText
+              size='small'
+              placeholder='champagne Room, Machine 1, etc.'
+              sx={{
+                '& .MuiInputBase-input::placeholder': {
+                  fontSize: '13px',
+                },
               }}
-              defaultValue='Select group'
-              fullWidth
-              id='group'
-            >
-              {resourceGroups?.results?.map((i) => (
-                <MenuItem value={i.name}>{i.name}</MenuItem>
-              ))}
-            </Select>
-            {errors.group && touched.group && (
-              <ErrorTitle>{errors.group}</ErrorTitle>
+              value={values.name}
+              id='name'
+              onChange={handleChange}
+              onBlur={handleBlur}
+            />
+            {errors.name && touched.name && (
+              <ErrorTitle>{errors.name}</ErrorTitle>
             )}
-          </Grid>
+          </Grid>}
+          {
+            resDetailIsLoading ? <Skeleton /> : <Grid item mt={3}>
+              <Body2
+                fontSize={13}
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 500,
+                }}
+                mb={1}
+              >
+                Group Name
+              </Body2>
+              <Select
+                onChange={(value) => {
+                  handleGroupChanged(value);
+                }}
+                defaultValue='Select group'
+                fullWidth
+                id='group'
+              >
+                {resourceGroups?.results?.map((i) => (
+                  <MenuItem value={i.name}>{i.name}</MenuItem>
+                ))}
+              </Select>
+              {errors.group && touched.group && (
+                <ErrorTitle>{errors.group}</ErrorTitle>
+              )}
+            </Grid>
           }
-          {resDetailIsLoading ? <Skeleton /> :  <Grid item mt={.5}>
+          {resDetailIsLoading ? <Skeleton /> : <Grid item mt={.5}>
             <ClickText
               text="Add group"
               ClickIcon={<AddSquare />}
               onClick={() => navigate(ROUTES.SETTING_RESOURCES_ADD_GROUP.main.href)}
             />
           </Grid>}
-         {resDetailIsLoading ? <Skeleton /> :  <Grid item mt={3}>
+          {resDetailIsLoading ? <Skeleton /> : <Grid item mt={3}>
             <Body2
               fontSize={13}
               sx={{
