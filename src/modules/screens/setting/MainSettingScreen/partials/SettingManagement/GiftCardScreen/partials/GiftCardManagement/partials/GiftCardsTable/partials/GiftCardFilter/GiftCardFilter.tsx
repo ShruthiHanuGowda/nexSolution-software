@@ -1,8 +1,17 @@
 import { Box } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { SearchSvg } from '@flyksoft/icons/svg';
+import { FC } from 'react';
 
-export const GiftCardFilter = () => {
+interface GiftCardFilterProps {
+  search: string | undefined;
+  onChange: (e: any) => void;
+}
+
+export const GiftCardFilter: FC<GiftCardFilterProps> = ({
+  search,
+  onChange,
+}) => {
   return (
     <>
       <Box
@@ -30,10 +39,12 @@ export const GiftCardFilter = () => {
                 },
               },
             }}
+            value={search}
             placeholder='Search by name or phone number'
             InputProps={{
               endAdornment: <SearchSvg />,
             }}
+            onChange={onChange}
           />
         </Box>
       </Box>

@@ -1,8 +1,8 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { CustomerResponse } from 'types/Customer/customer';
 
@@ -31,6 +31,20 @@ const createCustomer = async (
     throw new Error('Network response was not ok');
   }
   return response.json();
+};
+
+export const createCustomerShortCut = async (
+  newCustomer: any
+): Promise<any> => {
+  const response = await axios.post(
+    `${BASE_URL}/customer/shortcut`,
+    newCustomer
+  );
+
+  if (!response) {
+    throw new Error('Network response was not ok');
+  }
+  return response.data;
 };
 
 const fetchFilteredCustomers = async (
@@ -72,6 +86,32 @@ export const useCreateCustomer = () => {
         if (location.pathname.includes('/create')) {
           navigate('/en/customer');
         }
+      },
+    }
+  );
+};
+
+export const useCreateCustomerShortCut = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  return useMutation(
+    (newService: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return createCustomerShortCut(
+        branchId!,
+        newService,
+        loginResponse.accessToken
+      );
+    },
+    {
+      onSuccess: (e) => {
+        queryClient.refetchQueries('filteredCustomers');
       },
     }
   );
@@ -940,7 +980,10 @@ export const useGetCustomersQuery = (query: string) => {
     }
   );
 };
-const fetchSearchCustomers = async (query: string, token: string) => {
+const fetchSearchCustomers = async (
+  query: string,
+  token: string
+): Promise<any> => {
   const response = await fetch(`${BASE_URL}/search/customer/${query}`, {
     headers: {
       token: token,

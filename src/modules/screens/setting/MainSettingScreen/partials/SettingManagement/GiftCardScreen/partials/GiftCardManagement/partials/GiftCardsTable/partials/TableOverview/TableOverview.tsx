@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
+  Box,
+  Pagination,
   Paper,
   Table,
   TableBody,
@@ -9,49 +9,163 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { getAllGiftCardsRequest } from 'apis/settings/giftCards/getGiftCards';
+import {
+  useAllGiftCards,
+  useGetGiftCardDetails,
+} from 'apis/settings/giftCards/useGiftCards';
+import { atom, useAtom } from 'jotai';
+import { useEffect, useState } from 'react';
+import { GiftCardDetailsDrawer } from '../GiftCardDetailsView/GiftCardDetailsDrawer';
+import { GiftCardFilter } from '../GiftCardFilter/GiftCardFilter';
 
-export const TableOverview = () => {
+export const drawerManager = atom({
+  show: false,
+  GiftId: '',
+});
+
+export const TableOverview = (props: any) => {
+  const [GiftCardDrawerOpen, setGiftCardDrawerOpen] = useAtom(drawerManager);
+  const [searchParams, setSearchParams] = useState<getAllGiftCardsRequest>({
+    page: 1,
+    itemCount: 8,
+    query: undefined,
+  });
+  const { data, isLoading, refetch } = useAllGiftCards(searchParams);
+  const { data: giftCardDetails, isLoading: giftCardDetailsLoading } =
+    useGetGiftCardDetails(GiftCardDrawerOpen.GiftId, {
+      enabled: !!GiftCardDrawerOpen.GiftId,
+    });
+  useEffect(() => {
+    if (props.refech) {
+      setSearchParams({ ...searchParams, page: 1 });
+      refetch();
+    }
+  }, [props.refech]);
+  if (isLoading) {
+    return (
+      <>
+        <GiftCardFilter
+          search={searchParams.query}
+          onChange={(e) => {
+            setSearchParams({ ...searchParams, query: e.target.value });
+          }}
+        />
+        <Loading />
+      </>
+    );
+  }
   return (
-    <TableContainer component={Paper}>
-      <Table aria-label='simple table'>
-        <TableHead
-          sx={{
-            '& th': {
-              backgroundColor: (theme) => theme.palette.grey[100],
-              fontSize: '14px',
-              fontWeight: 600,
-              color: (theme) => theme.palette.text.primary,
-            },
-          }}
-        >
-          <TableRow>
-            <TableCell>Number</TableCell>
-            <TableCell>Balance</TableCell>
-            <TableCell>Purchasing Customer</TableCell>
-            <TableCell>Owner Customer</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody
-          sx={{
-            backgroundColor: (theme) => theme.palette.grey[100],
-            '& tr': {
-              '& td': {
-                fontSize: '13px',
+    <>
+      <GiftCardFilter
+        search={searchParams.query}
+        onChange={(e) => {
+          setSearchParams({ ...searchParams, query: e.target.value });
+        }}
+      />
+      <TableContainer component={Paper}>
+        <Table aria-label='simple table'>
+          <TableHead
+            sx={{
+              '& th': {
+                backgroundColor: (theme) => theme.palette.grey[100],
+                fontSize: '14px',
+                fontWeight: 600,
+                color: (theme) => theme.palette.text.primary,
               },
-            },
-            '& th': {
-              fontSize: '16px',
-              fontWeight: '500',
-              color: (theme) => theme.palette.common.black,
-            },
-            borderRadius: '0',
-            '& tr:nth-of-type(odd)': {
-              backgroundColor: (theme) => theme.palette.common.white,
+            }}
+          >
+            <TableRow>
+              <TableCell>Number</TableCell>
+              <TableCell>Balance</TableCell>
+              <TableCell>Purchasing Customer</TableCell>
+              <TableCell>Owner Customer</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody
+            sx={{
+              backgroundColor: (theme) => theme.palette.grey[100],
+              '& tr': {
+                '& td': {
+                  fontSize: '13px',
+                },
+              },
+              '& th': {
+                fontSize: '16px',
+                fontWeight: '500',
+                color: (theme) => theme.palette.common.black,
+              },
+              borderRadius: '0',
+              '& tr:nth-of-type(odd)': {
+                backgroundColor: (theme) => theme.palette.common.white,
+              },
+            }}
+          >
+            {data &&
+              data.results.map((item: any) => {
+                return (
+                  <TableRow
+                    key={item.id}
+                    onClick={() =>
+                      setGiftCardDrawerOpen({
+                        ...GiftCardDrawerOpen,
+                        show: true,
+                        GiftId: item.id,
+                      })
+                    }
+                  >
+                    <TableCell>{item.code}</TableCell>
+                    <TableCell>{item.balance}</TableCell>
+                    <TableCell>
+                      {item?.purchaseBy?.firstName} {item?.purchaseBy?.lastName}
+                    </TableCell>
+                    <TableCell>
+                      {item?.customer.firstName} {item?.customer.lastName}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+          </TableBody>
+        </Table>
+      </TableContainer>
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          pt: 4,
+          '& button': {
+            fontWeight: 600,
+          },
+        }}
+        mx={4}
+        mb={4}
+      >
+        <Pagination
+          sx={{
+            '& .MuiPaginationItem-previousNext ': {
+              backgroundColor: '#FCFCFC !important',
             },
           }}
-        >
-        </TableBody>
-      </Table>
-    </TableContainer >
+          //  size={!isMatch ? 'large' : 'medium'}
+          onChange={(e, value) =>
+            setSearchParams({ ...searchParams, page: value })
+          }
+          count={data?.lastPage}
+          defaultPage={searchParams.page}
+          shape='rounded'
+        />
+        {/* <AddBottomButton onclick={() => setGiftCardDrawerOpen(true)} /> */}
+      </Box>
+      <GiftCardDetailsDrawer
+        data={giftCardDetails}
+        dataLoading={giftCardDetailsLoading}
+        open={GiftCardDrawerOpen.show}
+        onClose={() =>
+          setGiftCardDrawerOpen({ ...GiftCardDrawerOpen, show: false })
+        }
+      ></GiftCardDetailsDrawer>
+    </>
   );
 };
