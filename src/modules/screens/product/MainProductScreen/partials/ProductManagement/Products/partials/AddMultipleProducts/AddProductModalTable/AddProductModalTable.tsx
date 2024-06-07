@@ -58,7 +58,7 @@ export const AddProductModalTable = ({ productList, setProductList }) => {
           </TableHead>
           <TableBody>
             {productList?.map((info) => (
-              <TableRow sx={{ border: 'none' }}>
+              <TableRow sx={{ border: 'none' }} key={info.id}>
                 <TableCell
                   sx={{
                     fontSize: 13,
@@ -121,7 +121,8 @@ export const AddProductModalTable = ({ productList, setProductList }) => {
                     p: 0,
                   }}
                 >
-                  {info.quantity}
+                  {/* {info.quantity} */}
+                  {info?.quantity[0]?.count}
                 </TableCell>
 
                 <TableCell

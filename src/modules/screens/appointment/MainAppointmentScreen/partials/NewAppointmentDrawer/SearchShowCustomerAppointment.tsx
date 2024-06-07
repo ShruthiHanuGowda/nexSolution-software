@@ -25,7 +25,7 @@ const SearchShowCustomerAppointment = ({
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
   const { data: customers } = useGetSearchCustomers(searchCustomerPhrase);
-
+  console.log('appointmentInfo', appointmentInfo);
   const customersList = [
     { label: 'Walk In', id: null },
     ...(customers?.results?.map((customer) => ({

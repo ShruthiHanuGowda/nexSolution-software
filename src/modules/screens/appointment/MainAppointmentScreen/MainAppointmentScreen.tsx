@@ -16,6 +16,8 @@ import {
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, Box } from '@flyksoft/design';
+import { AwardSvg, EditSvg } from '@flyksoft/icons/svg';
+import { RepeateSvg } from '@flyksoft/icons/svg/common/RepeateSvg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 import {
@@ -75,6 +77,8 @@ import { WorkingHourNotifyModal } from './partials/WorkingHourNotifyModal';
 import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
 
+// import 'tippy.js/dist/tippy.css'; // optional for styling
+
 export type TimeBoxType = {
   x: number;
   y: number;
@@ -111,6 +115,8 @@ const MainAppointmentScreen = () => {
     date: '',
     startAt: '',
   });
+  const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
+
   const [openWorkingHourModal, setOpenWorkingHourModal] = useState(false);
   const setPaymentInfo = useSetAtom(paymentAtom);
   const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
@@ -151,7 +157,6 @@ const MainAppointmentScreen = () => {
   const [selectedDate, setSelectedDate] = useState(
     dayjs(new Date().toLocaleDateString())
   );
-  console.log('selectedDate', selectedDate);
   const [timeInfo, setTimeInfo] = useAtom(appintmentTimeAtom);
   const [employees, setEmployees] = useState();
 
@@ -331,6 +336,7 @@ const MainAppointmentScreen = () => {
       time: '',
       employee: clickInfo.event.extendedProps.employeeId,
     });
+    setAppointmentInfo({});
     setAppointmentModal(false);
     setAppointmentEditDrawer('');
     setPaymentDrawer('');
@@ -351,7 +357,6 @@ const MainAppointmentScreen = () => {
       }
     });
   };
-
   function renderEventContent(eventInfo) {
     // Format the start and end times
     const startTime = eventInfo?.event?.start
@@ -422,15 +427,23 @@ const MainAppointmentScreen = () => {
                   width: '10px',
                   height: '10px',
                   borderRadius: '50%',
+                  backgroundColor:
+                    eventInfo.event.extendedProps.status === 'confirmed'
+                      ? '#5546A0'
+                      : eventInfo.event.extendedProps.status === 'inService'
+                        ? '#EB5F8C'
+                        : eventInfo.event.extendedProps.status === 'completed'
+                          ? '#00674B'
+                          : '#494454',
                 },
               }}
-              color='primary'
               overlap='circular'
               badgeContent=' '
               variant='dot'
             />
             <Body2 sx={{ fontWeight: 500, fontSize: '12px', color: '#494454' }}>
-              Confirmed
+              {/* Confirmed */}
+              {eventInfo.event.extendedProps.status}
             </Body2>
           </Box>
         </Box>
@@ -519,6 +532,7 @@ const MainAppointmentScreen = () => {
         sx={{
           display: 'flex',
           p: '2px',
+          position: 'relative',
         }}
       >
         {!eventInfo.event.extendedProps.block && (
@@ -558,6 +572,46 @@ const MainAppointmentScreen = () => {
                 minute: '2-digit',
               })}
             </Body2>
+          )}
+        </Box>
+        <Box
+          sx={{
+            display: 'flex',
+            gap: '4px',
+            position: 'absolute',
+            bottom: 0,
+            right: '4px',
+          }}
+        >
+          {eventInfo.event.extendedProps.isRepeat && (
+            <RepeateSvg
+              style={{
+                right: '4px',
+                width: '12px',
+                height: '12px',
+                color: '#5546A0',
+              }}
+            />
+          )}
+          {eventInfo.event.extendedProps.hasNote && (
+            <EditSvg
+              style={{
+                right: '4px',
+                width: '12px',
+                height: '12px',
+                color: '#5546A0',
+              }}
+            />
+          )}
+          {eventInfo.event.extendedProps.membership && (
+            <AwardSvg
+              style={{
+                right: '4px',
+                width: '12px',
+                height: '12px',
+                color: '#5546A0',
+              }}
+            />
           )}
         </Box>
       </Box>
@@ -664,6 +718,11 @@ const MainAppointmentScreen = () => {
           date: service?.date,
           item: service?.item,
           block: false,
+          status: service?.status,
+          isRepeat: service?.hasRepeating,
+          hasNote: service?.hasNote,
+          isOnline: service?.isOnline,
+          membership: service?.membership,
         },
       })),
       ...timeBlocks?.map((block) => ({
@@ -800,6 +859,11 @@ const MainAppointmentScreen = () => {
                       handleEventReceive(info, item.employee.id)
                     }
                     eventDidMount={eventDidMount}
+                    // eventDidMount={function (info) {
+                    //   tippy(info.el, {
+                    //     content: info.event.title,
+                    //   });
+                    // }}
                     dayMaxEvents={true}
                     headerToolbar={false}
                     height='100%'
@@ -890,11 +954,9 @@ const MainAppointmentScreen = () => {
           )}
         </StyleWrapper>
       </Box>
+
       {appointmentModal && (
-        <NewAppointmentDrawer
-          onClose={() => setAppointmentModal(false)}
-          timeInfo={timeInfo}
-        />
+        <NewAppointmentDrawer onClose={() => setAppointmentModal(false)} />
       )}
 
       {timeBlockBox && (
