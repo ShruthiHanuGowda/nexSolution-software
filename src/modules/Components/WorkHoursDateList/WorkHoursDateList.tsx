@@ -15,7 +15,6 @@ interface WorkHoursDateListPropsType {
   clock: string;
   isNotSchedule: boolean;
   reason: string;
-  data: any;
   times: any;
   handleOpen: () => void;
   isOverridden: boolean;
@@ -41,7 +40,7 @@ export const WorkHoursDateList: FunctionComponent<
   };
   const handleClose = () => setOpen(false);
   const { deleteResourceWorkingHandler, isLoading, isSuccess } =
-    useDeleteWorkingHour();
+    useDeleteWorkingHour(props.date);
 
   useEffect(() => {
     if (isSuccess) {
@@ -152,16 +151,18 @@ export const WorkHoursDateList: FunctionComponent<
         >
           <OverrideEditModal
             onRevert={() => {
-              // setOpenRepeatingShiftsModal(true);
-              deleteResourceWorkingHandler(id, props.date);
+              deleteResourceWorkingHandler(id);
             }}
             onDayOverride={() => {
               setOpenRepeatingShiftsModal(true);
               setOpenOverrideModal(false);
-              // console.log('its override');
             }}
-            title='                Edit the override made to Jan 31, 2024            '
-            subtitle='                Schedule will revert to regular Wednesday shifts            '
+            title={`
+            Edit the override made to 
+              ${moment(props.date).format('MMMM DD YYYY')}, 
+              ${moment(props.date).format('dddd')}
+            `}
+            subtitle={`Schedule will revert to regular ${moment(props.date).format('dddd')} shifts`}
             onClose={() => setOpenOverrideModal(false)}
           />
         </Modal>

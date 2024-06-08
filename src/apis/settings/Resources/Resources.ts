@@ -568,7 +568,7 @@ export const useGetResourceService = (resourceID: string) => {
   return { resourceServices, isLoading, isError };
 };
 
-export const useDeleteWorkingHour = () => {
+export const useDeleteWorkingHour = (date: string) => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
   const {
@@ -577,7 +577,7 @@ export const useDeleteWorkingHour = () => {
     isSuccess,
   } = useMutation({
     mutationKey: ['delete-setting-resources-workinghour'],
-    mutationFn: (resourceID: string, date: string) =>
+    mutationFn: (resourceID: string) =>
       axios.delete(`${BASE_URL}/resource/${resourceID}/workingHour/${date}`),
     onSuccess: () => {
       queryClient.refetchQueries(['date-workingHours']);
