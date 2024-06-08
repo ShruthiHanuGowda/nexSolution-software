@@ -1,8 +1,10 @@
 import React from 'react';
+import { TextField } from '@mui/material';
 import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
+import { DatePicker } from '@mui/x-date-pickers';
 import { useCreateInvoice } from 'apis/Invoice/invoiceApi';
 import { useAtomValue, useSetAtom } from 'jotai';
 
@@ -12,7 +14,6 @@ import { DocumentSvg } from '@flyksoft/icons/svg/common/DocumentSvg';
 
 import { agendaFilterAtom } from '../FilterDrawer';
 import { singleCheckoutDrawerAtom } from '../SingleCheckoutDrawer';
-import { checkoutDrawerAtom } from '../WaitListDrawer/CheckoutDrawer';
 const StyledToggleButtonGroup = styled(ToggleButtonGroup)(({ theme }) => ({
   '& .MuiToggleButtonGroup-grouped': {
     margin: theme.spacing(0.5),
@@ -35,12 +36,12 @@ export const HeaderAppointment = ({
   handleTodayClick,
   handlePrevClick,
   handleNextClick,
-  currentDate,
   onWaitListClick,
   onFilterClick,
+  selectedDate,
+  setSelectedDate,
 }) => {
   const [alignment, setAlignment] = React.useState('left');
-  const setCheckoutDrawer = useSetAtom(checkoutDrawerAtom);
   const createInvoice = useCreateInvoice();
   const setSingleCheckoutDrawer = useSetAtom(singleCheckoutDrawerAtom);
   const handleAlignment = (
@@ -78,7 +79,19 @@ export const HeaderAppointment = ({
         <ButtonBase onClick={handleNextClick}>
           <ArrowRight />
         </ButtonBase>
-        <Body1>{currentDate}</Body1>
+        {/* <Body1>{currentDate}</Body1> */}
+        <StyledDatePicker
+          sx={{
+            '& .MuiInputBase-root input': {
+              padding: '11px 14px',
+            },
+          }}
+          value={selectedDate}
+          onChange={(date) => {
+            setSelectedDate(date);
+          }}
+          renderInput={(params) => <TextField {...params} />}
+        />
       </Box>
 
       {!agenda && (
@@ -198,3 +211,25 @@ export const HeaderAppointment = ({
     </Box>
   );
 };
+
+const StyledDatePicker = styled(DatePicker)({
+  '& .MuiInputBase-root': {
+    border: 0,
+  },
+  '& .MuiInputBase-root:hover': {
+    border: 0,
+  },
+  '& .MuiInputBase-root input': {
+    padding: '0 !important',
+    width: '94px',
+    flexShrink: 0,
+  },
+  '& .MuiButtonBase-root': {
+    padding: '3px',
+    border: 0,
+    boxShadow: 'unset',
+  },
+  '& .MuiInputBase-root:focus-within': {
+    border: 0,
+  },
+});

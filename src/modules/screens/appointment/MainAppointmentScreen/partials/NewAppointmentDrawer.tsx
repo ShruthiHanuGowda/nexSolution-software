@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { styled, TextField, Typography } from '@mui/material';
 import { DatePicker, TimePicker } from '@mui/x-date-pickers';
 import { useCreateAppointment } from 'apis/Appointment/AppointmentApi';
@@ -23,7 +23,6 @@ import { timeBlockDrawerAtom } from './TimeBlockDrawer';
 
 type TimeBlockDrawerProps = {
   onClose: () => void;
-  timeInfo: any;
 };
 
 export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
@@ -60,7 +59,14 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
       }
     );
   };
-
+  useEffect(() => {
+    const date1 = new Date(selectedAppintmentTime?.time?.start);
+    const hours = date1.getHours().toString().padStart(2, '0'); // get hours and pad with 0 if necessary
+    const minutes = date1.getMinutes().toString().padStart(2, '0'); // get minutes and pad with 0 if necessary
+    const time = `${hours}:${minutes}`;
+    const initialTime = convertTimeToTimePicker(time);
+    setStartTime(initialTime);
+  }, [selectedAppintmentTime]);
   return (
     <Box
       sx={{
@@ -86,6 +92,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
             <CloseSvg
               sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
               onClick={() => {
+                setAppointmentInfo({});
                 props.onClose();
               }}
             />
@@ -221,7 +228,13 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
           bottom: 0,
         }}
       >
-        <Button onClick={() => props.onClose()} variant='outlined'>
+        <Button
+          onClick={() => {
+            setAppointmentInfo({});
+            props.onClose();
+          }}
+          variant='outlined'
+        >
           Cancel
         </Button>
         <Button

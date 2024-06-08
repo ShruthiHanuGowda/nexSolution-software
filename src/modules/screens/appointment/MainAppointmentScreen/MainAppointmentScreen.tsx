@@ -8,6 +8,7 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import { Avatar, Badge, styled } from '@mui/material';
 import { useGetAppointments } from 'apis/Appointment/AppointmentApi';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
+import dayjs from 'dayjs';
 import {
   calcDifferentHoursHeight,
   get24HourTimeFromISOString,
@@ -15,6 +16,8 @@ import {
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, Box } from '@flyksoft/design';
+import { AwardSvg, EditSvg } from '@flyksoft/icons/svg';
+import { RepeateSvg } from '@flyksoft/icons/svg/common/RepeateSvg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 import {
@@ -74,6 +77,8 @@ import { WorkingHourNotifyModal } from './partials/WorkingHourNotifyModal';
 import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
 
+// import 'tippy.js/dist/tippy.css'; // optional for styling
+
 export type TimeBoxType = {
   x: number;
   y: number;
@@ -110,6 +115,8 @@ const MainAppointmentScreen = () => {
     date: '',
     startAt: '',
   });
+  const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
+
   const [openWorkingHourModal, setOpenWorkingHourModal] = useState(false);
   const setPaymentInfo = useSetAtom(paymentAtom);
   const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
@@ -147,8 +154,8 @@ const MainAppointmentScreen = () => {
     newAppintmentTimeAtom
   );
   const [filterModal, setFilterModal] = useState(false);
-  const [currentDate, setCurrentDate] = useState(
-    new Date().toLocaleDateString()
+  const [selectedDate, setSelectedDate] = useState(
+    dayjs(new Date().toLocaleDateString())
   );
   const [timeInfo, setTimeInfo] = useAtom(appintmentTimeAtom);
   const [employees, setEmployees] = useState();
@@ -208,6 +215,23 @@ const MainAppointmentScreen = () => {
       }
     });
   }, [currentView]);
+
+  useEffect(() => {
+    if (selectedDate) {
+      // Convert selectedDate to local time zone
+      const localSelectedDate = new Date(selectedDate)
+        .toISOString()
+        .split('T')[0];
+
+      calendarRefs.forEach((ref) => {
+        if (ref.current) {
+          const calendarApi = ref.current.getApi();
+          calendarApi.gotoDate(localSelectedDate);
+        }
+      });
+    }
+  }, [selectedDate]);
+
   const handleViewChange = (viewName) => {
     setCurrentView(viewName);
     calendarRefs.forEach((ref) => {
@@ -228,28 +252,34 @@ const MainAppointmentScreen = () => {
       if (ref.current) {
         const calendarApi = ref.current.getApi();
         calendarApi.today();
-        setCurrentDate(calendarApi.getDate().toLocaleDateString());
+        setSelectedDate(dayjs(calendarApi.getDate().toISOString()));
       }
     });
   };
 
   const handlePrevClick = () => {
-    calendarRefs.forEach((ref) => {
-      if (ref.current) {
-        const calendarApi = ref.current.getApi();
-        calendarApi.prev();
-        setCurrentDate(calendarApi.getDate().toLocaleDateString());
-      }
+    setSelectedDate((prevSelectedDate) => {
+      const newSelectedDate = dayjs(prevSelectedDate).subtract(1, 'day');
+      calendarRefs.forEach((ref) => {
+        if (ref.current) {
+          const calendarApi = ref.current.getApi();
+          calendarApi.gotoDate(newSelectedDate.toISOString());
+        }
+      });
+      return newSelectedDate;
     });
   };
 
   const handleNextClick = () => {
-    calendarRefs.forEach((ref) => {
-      if (ref.current) {
-        const calendarApi = ref.current.getApi();
-        calendarApi.next();
-        setCurrentDate(calendarApi.getDate().toLocaleDateString());
-      }
+    setSelectedDate((prevSelectedDate) => {
+      const newSelectedDate = dayjs(prevSelectedDate).add(1, 'day');
+      calendarRefs.forEach((ref) => {
+        if (ref.current) {
+          const calendarApi = ref.current.getApi();
+          calendarApi.gotoDate(newSelectedDate.toISOString());
+        }
+      });
+      return newSelectedDate;
     });
   };
 
@@ -306,6 +336,7 @@ const MainAppointmentScreen = () => {
       time: '',
       employee: clickInfo.event.extendedProps.employeeId,
     });
+    setAppointmentInfo({});
     setAppointmentModal(false);
     setAppointmentEditDrawer('');
     setPaymentDrawer('');
@@ -326,7 +357,6 @@ const MainAppointmentScreen = () => {
       }
     });
   };
-
   function renderEventContent(eventInfo) {
     // Format the start and end times
     const startTime = eventInfo?.event?.start
@@ -397,15 +427,23 @@ const MainAppointmentScreen = () => {
                   width: '10px',
                   height: '10px',
                   borderRadius: '50%',
+                  backgroundColor:
+                    eventInfo.event.extendedProps.status === 'confirmed'
+                      ? '#5546A0'
+                      : eventInfo.event.extendedProps.status === 'inService'
+                        ? '#EB5F8C'
+                        : eventInfo.event.extendedProps.status === 'completed'
+                          ? '#00674B'
+                          : '#494454',
                 },
               }}
-              color='primary'
               overlap='circular'
               badgeContent=' '
               variant='dot'
             />
             <Body2 sx={{ fontWeight: 500, fontSize: '12px', color: '#494454' }}>
-              Confirmed
+              {/* Confirmed */}
+              {eventInfo.event.extendedProps.status}
             </Body2>
           </Box>
         </Box>
@@ -438,25 +476,117 @@ const MainAppointmentScreen = () => {
       );
     } else if (view === 'timeGridWeek') {
       return (
-        <Box
-          sx={{
-            display: 'flex',
-            px: '4px',
-            pt: '1px',
-          }}
-        >
-          {!eventInfo.event.extendedProps.block && (
-            <Avatar
+        <>
+          {appointmentFilter?.employeeIds?.length !== 1 ? (
+            <Box
               sx={{
-                width: 24,
-                height: 24,
-                mr: 1,
+                display: 'flex',
+                px: '4px',
+                pt: '1px',
               }}
-              alt='customer'
-              src={eventInfo.event.extendedProps.employeeImage}
-            />
+            >
+              {!eventInfo.event.extendedProps.block && (
+                <Avatar
+                  sx={{
+                    width: 24,
+                    height: 24,
+                    mr: 1,
+                  }}
+                  alt='customer'
+                  src={eventInfo.event.extendedProps.employeeImage}
+                />
+              )}
+            </Box>
+          ) : (
+            <Box
+              sx={{
+                display: 'flex',
+                p: '2px',
+                position: 'relative',
+              }}
+            >
+              {!eventInfo.event.extendedProps.block && (
+                <Avatar
+                  sx={{
+                    width: 17,
+                    height: 17,
+                    mr: 1,
+                  }}
+                  alt='customer'
+                  src={eventInfo.event.extendedProps.employeeImage}
+                />
+              )}
+              <Box
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                }}
+              >
+                <Body2 sx={{ fontWeight: 400, fontSize: '11px' }}>
+                  {eventInfo?.event?.extendedProps?.customer}
+                </Body2>
+                {duration >= 30 && (
+                  <Body2 sx={{ fontWeight: 600, fontSize: '11px' }}>
+                    {eventInfo?.event?.extendedProps?.service}
+                  </Body2>
+                )}
+                {duration >= 45 && (
+                  <Body2 sx={{ fontWeight: 400, fontSize: '8px' }}>
+                    {startTime.toLocaleTimeString([], {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}{' '}
+                    -{' '}
+                    {endTime.toLocaleTimeString([], {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
+                  </Body2>
+                )}
+              </Box>
+              <Box
+                sx={{
+                  display: 'flex',
+                  gap: '4px',
+                  position: 'absolute',
+                  bottom: 0,
+                  right: '4px',
+                }}
+              >
+                {eventInfo.event.extendedProps.isRepeat && (
+                  <RepeateSvg
+                    style={{
+                      right: '4px',
+                      width: '12px',
+                      height: '12px',
+                      color: '#5546A0',
+                    }}
+                  />
+                )}
+                {eventInfo.event.extendedProps.hasNote && (
+                  <EditSvg
+                    style={{
+                      right: '4px',
+                      width: '12px',
+                      height: '12px',
+                      color: '#5546A0',
+                    }}
+                  />
+                )}
+                {eventInfo.event.extendedProps.membership && (
+                  <AwardSvg
+                    style={{
+                      right: '4px',
+                      width: '12px',
+                      height: '12px',
+                      color: '#5546A0',
+                    }}
+                  />
+                )}
+              </Box>
+            </Box>
           )}
-        </Box>
+        </>
       );
     } else if (eventInfo.event.extendedProps.block) {
       <Box
@@ -494,6 +624,7 @@ const MainAppointmentScreen = () => {
         sx={{
           display: 'flex',
           p: '2px',
+          position: 'relative',
         }}
       >
         {!eventInfo.event.extendedProps.block && (
@@ -533,6 +664,46 @@ const MainAppointmentScreen = () => {
                 minute: '2-digit',
               })}
             </Body2>
+          )}
+        </Box>
+        <Box
+          sx={{
+            display: 'flex',
+            gap: '4px',
+            position: 'absolute',
+            bottom: 0,
+            right: '4px',
+          }}
+        >
+          {eventInfo.event.extendedProps.isRepeat && (
+            <RepeateSvg
+              style={{
+                right: '4px',
+                width: '12px',
+                height: '12px',
+                color: '#5546A0',
+              }}
+            />
+          )}
+          {eventInfo.event.extendedProps.hasNote && (
+            <EditSvg
+              style={{
+                right: '4px',
+                width: '12px',
+                height: '12px',
+                color: '#5546A0',
+              }}
+            />
+          )}
+          {eventInfo.event.extendedProps.membership && (
+            <AwardSvg
+              style={{
+                right: '4px',
+                width: '12px',
+                height: '12px',
+                color: '#5546A0',
+              }}
+            />
           )}
         </Box>
       </Box>
@@ -639,6 +810,11 @@ const MainAppointmentScreen = () => {
           date: service?.date,
           item: service?.item,
           block: false,
+          status: service?.status,
+          isRepeat: service?.hasRepeating,
+          hasNote: service?.hasNote,
+          isOnline: service?.isOnline,
+          membership: service?.membership,
         },
       })),
       ...timeBlocks?.map((block) => ({
@@ -681,9 +857,10 @@ const MainAppointmentScreen = () => {
           handleTodayClick={handleTodayClick}
           handlePrevClick={handlePrevClick}
           handleNextClick={handleNextClick}
-          currentDate={currentDate}
           onWaitListClick={() => setWaitListModal(true)}
           onFilterClick={() => setFilterModal(true)}
+          selectedDate={selectedDate}
+          setSelectedDate={setSelectedDate}
         />
         <Box
           sx={{
@@ -723,6 +900,7 @@ const MainAppointmentScreen = () => {
           ))}
         </Box>
         <StyleWrapper
+          employeeIdsLength={appointmentFilter?.employeeIds?.length}
           style={{
             display: 'flex',
           }}
@@ -774,6 +952,11 @@ const MainAppointmentScreen = () => {
                       handleEventReceive(info, item.employee.id)
                     }
                     eventDidMount={eventDidMount}
+                    // eventDidMount={function (info) {
+                    //   tippy(info.el, {
+                    //     content: info.event.title,
+                    //   });
+                    // }}
                     dayMaxEvents={true}
                     headerToolbar={false}
                     height='100%'
@@ -864,11 +1047,9 @@ const MainAppointmentScreen = () => {
           )}
         </StyleWrapper>
       </Box>
+
       {appointmentModal && (
-        <NewAppointmentDrawer
-          onClose={() => setAppointmentModal(false)}
-          timeInfo={timeInfo}
-        />
+        <NewAppointmentDrawer onClose={() => setAppointmentModal(false)} />
       )}
 
       {timeBlockBox && (
@@ -911,8 +1092,12 @@ export default MainAppointmentScreen;
 
 const StyleWrapper = styled(Box)`
   .fc-timeGridWeek-view .fc-event {
-    width: 36px !important;
-    border-radius: 50px;
+    ${(props) =>
+      props.employeeIdsLength !== 1 &&
+      `
+      width: 36px !important;
+      border-radius: 50px;
+    `}
   }
   .fc-timeGridWeek .fc-day {
     border-right: 1px solid #e0e0e0;
