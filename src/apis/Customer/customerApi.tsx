@@ -154,7 +154,7 @@ export const useGetFilteredCustomer = () => {
       );
     },
     {
-      onSuccess: () => {},
+      onSuccess: () => { },
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
@@ -344,7 +344,7 @@ export const useGetFilteredHistoryAppointment = (customerId: string) => {
       );
     },
     {
-      onSuccess: () => {},
+      onSuccess: () => { },
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
@@ -393,7 +393,7 @@ export const useGetFilteredHistoryProduct = (customerId: string) => {
       );
     },
     {
-      onSuccess: () => {},
+      onSuccess: () => { },
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );

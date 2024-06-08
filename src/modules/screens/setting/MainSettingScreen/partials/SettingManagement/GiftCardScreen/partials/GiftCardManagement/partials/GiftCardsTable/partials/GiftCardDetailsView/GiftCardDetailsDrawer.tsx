@@ -15,10 +15,9 @@ import { FC, useEffect, useState } from 'react';
 
 import { ClockSvg, EditSvg } from '@flyksoft/icons/svg';
 import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import { Button, DialogActions, DialogContent, DialogContentText } from '@mui/material';
-import Dialog from '@mui/material/Dialog/Dialog';
 import { deleteGiftCards } from 'apis/settings/giftCards/getGiftCards';
 import { convertToDateString } from 'helpers/date';
 import { useAtom, useSetAtom } from 'jotai';
@@ -223,6 +222,29 @@ export const GiftCardDetailsDrawer: FC<GiftCardDetailsDrawerProps> = ({
                 <Body1
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
+                    fontWeight: 300,
+                    fontSize: 13,
+                  }}
+                  mb={1}
+                >
+                  notes
+                </Body1>
+
+                <Body2
+                  sx={{
+                    color: (theme: any) => theme.palette.text.primary,
+                    fontWeight: 500,
+                    fontSize: 13,
+                  }}
+                  mb={1}
+                >
+                  {data?.note}
+                </Body2>
+              </Grid>
+              <Grid item lg={12} mb={3}>
+                <Body1
+                  sx={{
+                    color: (theme: any) => theme.palette.text.primary,
                     fontWeight: 600,
                     fontSize: 13,
                   }}
@@ -346,41 +368,19 @@ export const GiftCardDetailsDrawer: FC<GiftCardDetailsDrawerProps> = ({
       </Drawer>
 
 
-      <Dialog
-        fullWidth
-        open={deleteGiftCardAction.showDialog}
-        onClose={() => setdeleteGiftCardAction({ ...deleteGiftCardAction, showDialog: false })}
-        aria-labelledby='responsive-dialog-title'
-      >
-        {/* <DialogTitle id='responsive-dialog-title'>delete Gift card</DialogTitle> */}
-        <DialogContent>
-          <DialogContentText
-            sx={{
-              color: (theme) => theme.palette.text.secondary,
-              fontWeight: 600,
-            }}
-          >
-            Are you sure to delete this Gift card?
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button
-            onClick={deleteGiftCardFunction}
-            variant='contained'
-            color='primary'
-          >
-            Delete
-          </Button>
-          <Button
-            autoFocus
-            onClick={() => setdeleteGiftCardAction({ ...deleteGiftCardAction, showDialog: false })}
-            variant="contained"
-            color='error'
-          >
-            Cancel
-          </Button>
-        </DialogActions>
-      </Dialog>
+
+      {deleteGiftCardAction.showDialog && (
+        <AlertModal
+          body={'Are you sure to delete this Gift card?'}
+          title={'Delete Gift Card'}
+          submitText={'delete'}
+          cancelText={'cancel'}
+          onSubmit={deleteGiftCardFunction}
+          onCancel={() => setdeleteGiftCardAction({ ...deleteGiftCardAction, showDialog: false })}
+          isOpen={deleteGiftCardAction.showDialog}
+          onClose={() => setdeleteGiftCardAction({ ...deleteGiftCardAction, showDialog: false })}
+        ></AlertModal >
+      )}
 
       {sendEmailGiftCardAction.showDialog && <GiftCardSendEmail GiftCardId={sendEmailGiftCardAction.giftcardId} open={sendEmailGiftCardAction.showDialog} onClose={() => setsendEmailGiftCardAction({ ...sendEmailGiftCardAction, showDialog: false })} />}
     </>

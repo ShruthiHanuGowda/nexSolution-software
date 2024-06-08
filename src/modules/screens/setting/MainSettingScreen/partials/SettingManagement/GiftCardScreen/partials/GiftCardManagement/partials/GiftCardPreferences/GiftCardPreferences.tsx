@@ -1,13 +1,28 @@
 import { Body2 } from '@flyksoft/design/components';
 import {
-  Grid,
   FormControlLabel,
+  Grid,
   Switch,
 } from '@flyksoft/design/components/importer';
 import { useTheme } from '@mui/system';
+import { postGiftcardNumber, posttoggleGiftcardNumber } from 'apis/settings/giftCards/getGiftCards';
+import { useEffect, useState } from 'react';
 
 export const GiftCardsPreferences = () => {
   const theme = useTheme();
+  const [toggleControl, setToggleControl] = useState(true)
+
+
+  const getGiftcardautoGenerateNumberStatus = async () => {
+
+    const result = await postGiftcardNumber()
+    setToggleControl(result.autoGenerateNumber)
+
+  }
+  useEffect(() => {
+    getGiftcardautoGenerateNumberStatus()
+
+  }, [])
 
   return (
     <>
@@ -62,8 +77,13 @@ export const GiftCardsPreferences = () => {
                 }}
                 control={
                   <Switch
-                    checked={true}
-                    onChange={() => console.log('hi')}
+                    checked={toggleControl}
+                    onChange={() => {
+                      setToggleControl((prev) => {
+                        posttoggleGiftcardNumber(!prev)
+                        return !prev
+                      })
+                    }}
                   />
                 }
                 label={'Automatically generate gift card number'}

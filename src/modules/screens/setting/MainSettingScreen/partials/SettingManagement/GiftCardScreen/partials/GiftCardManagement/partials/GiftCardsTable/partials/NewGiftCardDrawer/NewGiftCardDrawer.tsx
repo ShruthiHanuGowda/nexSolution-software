@@ -20,7 +20,7 @@ import {
   createCustomerShortCut,
   useCreateCustomerShortCut,
 } from 'apis/Customer/customerApi';
-import { editNewGiftCards } from 'apis/settings/giftCards/getGiftCards';
+import { editNewGiftCards, postGiftcardNumber } from 'apis/settings/giftCards/getGiftCards';
 import { parsePhoneNumber } from 'helpers/phone';
 import { MuiTelInput } from 'mui-tel-input';
 import { newGiftCardsProps } from 'types/Setting/GiftCards/giftCards';
@@ -45,6 +45,10 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
   const [customer, setCustomer] = useState();
   const [purchaseBy, setPurchaseBy] = useState();
 
+  const [autoGenerateNumber, setautoGenerateNumber] = useState<{
+    number: string;
+    autoGenerateNumber: true;
+  }>()
   const [showAddCustomer, setShowAddCustomer] = useState({
     customer: false,
     purchaseBy: false,
@@ -84,11 +88,24 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
         props.onClose()
       } catch (error) {
         console.error(error);
+
       }
     },
 
+
     // validationSchema: customerSchema,
   });
+
+  const getGiftcardautoGenerateNumberStatus = async () => {
+
+    const result = await postGiftcardNumber()
+    if (result.autoGenerateNumber) {
+      formik.setFieldValue('code', result.number)
+    }
+    setautoGenerateNumber(result)
+
+  }
+
 
   useEffect(() => {
     if (giftCardDetails && !!props.Editing.showModal) {
@@ -119,7 +136,7 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
       formik.setFieldValue("id", undefined)
 
     }
-
+    getGiftcardautoGenerateNumberStatus()
   }, [props.open])
 
   if (giftCardDetailsLoading) {
@@ -183,8 +200,9 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
                 </Body2>
 
                 <InputText
+                  disabled={autoGenerateNumber?.autoGenerateNumber}
                   name='code'
-                  value={formik.values.code}
+                  value={autoGenerateNumber?.autoGenerateNumber ? autoGenerateNumber?.number : formik.values.code}
                   onChange={formik.handleChange}
                   size='small'
                   placeholder='Enter gift card number'
@@ -374,6 +392,7 @@ interface newCustomer {
 
 const AddNewCustomer = (props: any) => {
   const createCustomer = useCreateCustomerShortCut();
+  const setAlert = useSetAtom(alertAtom);
 
   const formikNewCustomer = useFormik<newCustomer>({
     initialValues: {
@@ -407,8 +426,13 @@ const AddNewCustomer = (props: any) => {
           props.customerResultID(String(result.id || ''));
           props.onClose();
         }
-      } catch (error) {
-        console.error(error);
+      } catch (error: any) {
+        console.error(error.response.data.error);
+        setAlert({
+          open: true,
+          message: String(error.response.data.error),
+          severity: 'error',
+        });
       }
     },
 

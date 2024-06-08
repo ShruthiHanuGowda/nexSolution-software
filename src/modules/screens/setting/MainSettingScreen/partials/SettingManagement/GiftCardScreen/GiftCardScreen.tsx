@@ -1,9 +1,8 @@
-import { useState } from 'recat';
 import { Box, Grid } from '@flyksoft/design/components/importer';
-import { Outlet } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { GiftCardSidebar } from './partials/GiftCardSidebar/GiftCardSidebar';
+import { Outlet } from 'react-router-dom';
 import { GiftCardManagement } from './partials/GiftCardManagement/GiftCardManagement';
+import { GiftCardSidebar } from './partials/GiftCardSidebar/GiftCardSidebar';
 export const GiftCardScreen = () => {
   const matches = useMediaQuery('(min-width:900px)');
 
@@ -27,7 +26,7 @@ export const GiftCardScreen = () => {
         }}
       >
         {matches && (
-          <Grid item xl={2.5} lg={3} md={3}>
+          <Grid item xl={2.5} lg={3.5} md={3}>
             <GiftCardSidebar />
           </Grid>
         )}
