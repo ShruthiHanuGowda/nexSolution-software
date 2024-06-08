@@ -567,3 +567,36 @@ export const useGetResourceService = (resourceID: string) => {
   });
   return { resourceServices, isLoading, isError };
 };
+
+export const useDeleteWorkingHour = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: deleteResourceWorkingHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['delete-setting-resources-workinghour'],
+    mutationFn: (resourceID: string, date: string) =>
+      axios.delete(`${BASE_URL}/resource/${resourceID}/workingHour/${date}`),
+    onSuccess: () => {
+      queryClient.refetchQueries(['date-workingHours']);
+      queryClient.refetchQueries(['workingHours']);
+      setAlert({
+        open: true,
+        message: 'resource working hour deleted successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { deleteResourceWorkingHandler, isLoading, isSuccess };
+};

@@ -1,4 +1,6 @@
-import { FunctionComponent, useState } from 'react';
+import { FunctionComponent, useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { useDeleteWorkingHour } from 'apis/settings/Resources/Resources';
 import moment from 'moment';
 
 import { Body2, Box, ButtonBase, H6, Modal, Subtitle3 } from '@flyksoft/design';
@@ -29,6 +31,7 @@ export const WorkHoursDateList: FunctionComponent<
   const [openOverrideModal, setOpenOverrideModal] = useState<boolean>(false);
   const [thisDayOnly, setThisDayOnly] = useState<boolean>(false);
   const [open, setOpen] = useState<boolean>(false);
+  const { id } = useParams();
   const handleOpen = () => {
     if (props?.isOverridden) {
       setOpenOverrideModal(true);
@@ -37,6 +40,14 @@ export const WorkHoursDateList: FunctionComponent<
     }
   };
   const handleClose = () => setOpen(false);
+  const { deleteResourceWorkingHandler, isLoading, isSuccess } =
+    useDeleteWorkingHour();
+
+  useEffect(() => {
+    if (isSuccess) {
+      setOpenOverrideModal(false);
+    }
+  }, [isSuccess]);
 
   return (
     <>
@@ -141,8 +152,8 @@ export const WorkHoursDateList: FunctionComponent<
         >
           <OverrideEditModal
             onRevert={() => {
-              setOpenRepeatingShiftsModal(true);
-              setOpenOverrideModal(false);
+              // setOpenRepeatingShiftsModal(true);
+              deleteResourceWorkingHandler(id, props.date);
             }}
             onDayOverride={() => {
               setOpenRepeatingShiftsModal(true);
