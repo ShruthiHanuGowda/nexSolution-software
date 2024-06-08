@@ -46,3 +46,19 @@ export interface GiftCardsDetailsProps {
   createdAt: string;
   note?: string;
 }
+
+interface giftCardArtwork {
+  statics: [
+    {
+      file: 'string';
+      url: 'string';
+    },
+  ];
+  artworks: [
+    {
+      id: 'string';
+      file: 'string';
+      url: 'string';
+    },
+  ];
+}
