@@ -7,6 +7,7 @@ import { useTheme } from '@mui/system';
 import { useGetBranches } from 'apis/settings/Business/branch';
 import {
   useAddResource,
+  useEditResource,
   useGetGroupResource,
   useGetResourceDetails,
 } from 'apis/settings/Resources/Resources';
@@ -20,7 +21,6 @@ import { AddSquare } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
 import { ROUTES } from '@flyksoft/routes/router';
-
 const MenuProps = {
   PaperProps: {
     style: {
@@ -48,16 +48,26 @@ export const AddEditPage = (props: { edit: boolean }) => {
     isSuccess: resDetailsIsSuccess,
   } = useGetResourceDetails(id);
 
+  const {
+    handleEditResource,
+    isLoading: editIsLoading,
+    isSuccess: editIsSuccess,
+  } = useEditResource(id);
+
   console.log('resourceDetails: ', resourceDetails);
 
   const onSubmit = (values, actions) => {
-    addResourceHandler({ ...values });
+    if (props.edit) {
+      handleEditResource({ ...values });
+    } else {
+      addResourceHandler({ ...values });
+    }
   };
   useEffect(() => {
-    if (isSuccess) {
+    if (isSuccess || editIsLoading) {
       navigate(-1);
     }
-  }, [isSuccess]);
+  }, [isSuccess || editIsLoading]);
   const {
     values,
     errors,
@@ -259,9 +269,9 @@ export const AddEditPage = (props: { edit: boolean }) => {
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
               type='submit'
-              disabled={isLoading}
+              disabled={isLoading || editIsLoading}
             >
-              Create
+              {props.edit ? 'Save' : 'Create'}
             </Button>
           </Box>
         </Grid>

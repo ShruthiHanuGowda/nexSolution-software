@@ -1,9 +1,15 @@
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router';
+import {
+  useAddResourceWorkingHours,
+  useGetResourceWorkingHoursOfDate,
+} from 'apis/settings/Resources/Resources';
+import moment from 'moment';
+
 import { Body1, Box, Button, ButtonBase, Subtitle1 } from '@flyksoft/design';
 import { FormControlLabel, Switch } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
-import { useGetResourceWorkingHoursOfDate } from 'apis/settings/Resources/Resources';
-import React, { useState } from 'react';
-import { useParams } from 'react-router';
+
 import { NotScheduleSelect } from './partials/NotScheduleSelect/NotScheduleSelect';
 import { ShiftsList } from './partials/ShiftsList/ShiftsList';
 type ShiftItem = {
@@ -22,31 +28,35 @@ type RepeatingShiftsModalProps = {
   showShiftAlaram: boolean;
 };
 
-type CreateWorkingHour = {
-  employee: string;
-  type: string;
-  times: ShiftItem[];
-  date: string;
-  isNotWorking?: boolean;
-};
-
 export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   props
 ) => {
   const [shifts, setShifts] = useState<Array<ShiftItem>>([]);
   const [notWorking, setNotWorking] = useState<boolean>(false);
+  const [reason, setReason] = useState('closed');
   const { id } = useParams();
-  const {resourceWorkingHoursOfDate, isLoading, isError} = useGetResourceWorkingHoursOfDate(id , props?.date);
-  console.log('resourceWorkingHoursOfDate: ' , resourceWorkingHoursOfDate);
+  const { resourceWorkingHoursOfDate, isLoading, isError } =
+    useGetResourceWorkingHoursOfDate(id, props?.date);
+
+  const {
+    addResourceWorkingHours,
+    isLoading: addWrkHrIsLoading,
+    isSuccess: addWrkHrIsSuccess,
+  } = useAddResourceWorkingHours();
+
+  console.log('resourceWorkingHoursOfDate: ', resourceWorkingHoursOfDate);
+
   const addShift = () => {
     setShifts((prevState) => [
       ...prevState,
       { id: prevState[prevState?.length - 1]?.id + 1 || 1 },
     ]);
   };
+
   const deleteShift = (id) => {
     setShifts((prevState) => prevState.filter((item) => item.id !== id));
   };
+
   const handleStartTime = (value: string, id: string) => {
     setShifts((prevState) =>
       prevState?.map((shift) => {
@@ -59,6 +69,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
       })
     );
   };
+
   const handleEndTime = (value: string, id: string) => {
     setShifts((prevState) =>
       prevState?.map((shift) => {
@@ -71,6 +82,29 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
       })
     );
   };
+
+  const saveWorkingHours = () => {
+    addResourceWorkingHours({
+      isNotSchedule: notWorking,
+      reason: reason,
+      resource: id,
+      type: props.thisDayOnly ? 'dayOnly' : 'repeating',
+      times: shifts.map((shift) => {
+        return {
+          startAt: moment(shift.startAt, 'h:mm A').format('HH:mm:ss'),
+          endAt: moment(shift.endAt, 'h:mm A').format('HH:mm:ss'),
+        };
+      }),
+      date: props.date,
+    });
+  };
+
+  useEffect(() => {
+    if (addWrkHrIsSuccess) {
+      props.onClose();
+    }
+  }, [addWrkHrIsSuccess]);
+
   return (
     <>
       <Box
@@ -96,14 +130,15 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             gap: 9,
             px: 12,
             pb: 8,
-            position: 'relative'
+            position: 'relative',
           }}
         >
-          <ButtonBase sx={{
-            position: 'absolute',
-            top: '.1rem',
-            right: '1rem'
-          }}
+          <ButtonBase
+            sx={{
+              position: 'absolute',
+              top: '.1rem',
+              right: '1rem',
+            }}
             onClick={() => props.onClose()}
           >
             <CloseSvg />
@@ -116,12 +151,8 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               alignItems: 'center',
             }}
           >
-            <Subtitle1 sx={{ pb: 4 }}>
-              {props.title}
-            </Subtitle1>
-            <Body1>
-              {props.subtitle}
-            </Body1>
+            <Subtitle1 sx={{ pb: 4 }}>{props.title}</Subtitle1>
+            <Body1>{props.subtitle}</Body1>
           </Box>
 
           {props.thisDayOnly ? (
@@ -144,21 +175,22 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               />
             </Box>
           ) : null}
-          {
-            notWorking ?
-              <NotScheduleSelect />
-              :
-              <ShiftsList
-                shifts={shifts}
-                handleEndTime={handleEndTime}
-                handleStartTime={handleStartTime}
-                addShift={addShift}
-                thisDayOnly={props?.thisDayOnly}
-                deleteShift={deleteShift}
-                commandTitle={props.commandTitle}
-                showShiftAlaram={props.showShiftAlaram}
-              />
-          }
+          {notWorking ? (
+            <NotScheduleSelect
+              handleSetReason={(value: string) => setReason(value)}
+            />
+          ) : (
+            <ShiftsList
+              shifts={shifts}
+              handleEndTime={handleEndTime}
+              handleStartTime={handleStartTime}
+              addShift={addShift}
+              thisDayOnly={props?.thisDayOnly}
+              deleteShift={deleteShift}
+              commandTitle={props.commandTitle}
+              showShiftAlaram={props.showShiftAlaram}
+            />
+          )}
           <Box
             sx={{
               display: 'flex',
@@ -176,7 +208,8 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             <Button
               sx={{ borderRadius: '10px !important', px: 6 }}
               variant='contained'
-              onClick={() => submit()}
+              onClick={() => saveWorkingHours()}
+              disabled={addWrkHrIsLoading}
             >
               Save
             </Button>

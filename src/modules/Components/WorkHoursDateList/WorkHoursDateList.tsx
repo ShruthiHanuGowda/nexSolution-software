@@ -1,7 +1,9 @@
+import { FunctionComponent, useState } from 'react';
+import moment from 'moment';
+
 import { Body2, Box, ButtonBase, H6, Modal, Subtitle3 } from '@flyksoft/design';
 import { EditSvg } from '@flyksoft/icons/svg';
-import moment from 'moment';
-import { FunctionComponent, useState } from 'react';
+
 import { OverrideEditModal } from '../OverrideEditModal/OverrideEditModal';
 import { RepeatingShiftsModal } from '../RepeatingShiftsModal/RepeatingShiftsModal';
 import { WorkHourEditModal } from '../WorkHourEditModal/WorkHourEditModal';
@@ -9,6 +11,8 @@ interface WorkHoursDateListPropsType {
   date: string;
   time: string;
   clock: string;
+  isNotSchedule: boolean;
+  reason: string;
   data: any;
   times: any;
   handleOpen: () => void;
@@ -16,11 +20,12 @@ interface WorkHoursDateListPropsType {
   handleOpenOverriddenModal: () => void;
 }
 
-export const WorkHoursDateList: FunctionComponent<WorkHoursDateListPropsType> = (
-  props
-) => {
+export const WorkHoursDateList: FunctionComponent<
+  WorkHoursDateListPropsType
+> = (props) => {
   const parsedDate = moment(props.date);
-  const [openRepeatingShiftsModal, setOpenRepeatingShiftsModal] = useState(false);
+  const [openRepeatingShiftsModal, setOpenRepeatingShiftsModal] =
+    useState(false);
   const [openOverrideModal, setOpenOverrideModal] = useState<boolean>(false);
   const [thisDayOnly, setThisDayOnly] = useState<boolean>(false);
   const [open, setOpen] = useState<boolean>(false);
@@ -46,75 +51,96 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListPropsType> = 
             p: 3,
           }}
         >
-          {props?.times?.map((time) => {
-            return (
-              <Body2 sx={{ fontWeight: 600 }}>
+          {!props?.isNotSchedule ? (
+            props?.times?.map((time) => (
+              <Body2 sx={{ fontWeight: 600 }} fontSize={{ lg: 16, xs: 9 }}>
                 {' '}
                 {moment(time.startAt, 'HH:mm:ss').format('h:mm A')} -
                 {moment(time.endAt, 'HH:mm:ss').format('h:mm A')}
               </Body2>
-            )
-          })}
-          {props?.times?.length === 0 && (
-            <Body2 sx={{
-              fontWeight: 600, fontSize: 14, color: props.isOverridden ? '#101010' : '#808080'
-            }} >Not Schedule</Body2>
+            ))
+          ) : (
+            <Body2 sx={{ fontWeight: 600 }} fontSize={{ lg: 16, xs: 9 }}>
+              {`Not Working: ${props?.reason}`}
+            </Body2>
           )}
-          <Box sx={{ display: 'flex', flexDirection: 'row', alignitems: 'center' }}>
-            {props.isOverridden && <Body2 mr={1} onClick={() => props.handleOpenOverriddenModal()} sx={{
-              color: '#5546A0',
-              borderBottom: '1px solid #5546A0',
-              cursor: 'pointer'
-            }}>
-              Overridden
-            </Body2>}
+          {props?.times?.length === 0 && (
+            <Body2
+              sx={{
+                fontWeight: 600,
+                fontSize: 14,
+                color: props.isOverridden ? '#101010' : '#808080',
+              }}
+            >
+              Not Schedule
+            </Body2>
+          )}
+          <Box
+            sx={{ display: 'flex', flexDirection: 'row', alignitems: 'center' }}
+          >
+            {props.isOverridden && (
+              <Body2
+                mr={1}
+                onClick={() => props.handleOpenOverriddenModal()}
+                sx={{
+                  color: '#5546A0',
+                  borderBottom: '1px solid #5546A0',
+                  cursor: 'pointer',
+                }}
+              >
+                Overridden
+              </Body2>
+            )}
             <ButtonBase onClick={() => handleOpen()}>
               <EditSvg />
             </ButtonBase>
           </Box>
         </Box>
         <Modal open={open} onClose={handleClose}>
-            <WorkHourEditModal
-              onRepeating={(thisDayOnly) => {
-                setThisDayOnly(thisDayOnly);
-                handleClose();
-                setOpenRepeatingShiftsModal(true);
-              }}
-              onClose={handleClose}
-            />
-          </Modal>
+          <WorkHourEditModal
+            onRepeating={(thisDayOnly) => {
+              setThisDayOnly(thisDayOnly);
+              handleClose();
+              setOpenRepeatingShiftsModal(true);
+            }}
+            onClose={handleClose}
+          />
+        </Modal>
         <Modal
-            open={openRepeatingShiftsModal}
+          open={openRepeatingShiftsModal}
+          onClose={() => setOpenRepeatingShiftsModal(false)}
+        >
+          <RepeatingShiftsModal
             onClose={() => setOpenRepeatingShiftsModal(false)}
-          >
-            <RepeatingShiftsModal
-              onClose={() => setOpenRepeatingShiftsModal(false)}
-              date={props.date}
-              thisDayOnly={thisDayOnly}
-              title={!thisDayOnly
+            date={props.date}
+            thisDayOnly={thisDayOnly}
+            title={
+              !thisDayOnly
                 ? `Edit shifts for ${moment(props.date).format('dddd')}`
-                : `Edit shift for ${moment(props.date).format('MMMM DD YYYY')}`}
-              
-              subtitle= {!thisDayOnly
+                : `Edit shift for ${moment(props.date).format('MMMM DD YYYY')}`
+            }
+            subtitle={
+              !thisDayOnly
                 ? `Changes apply to all ${moment(props.date).format('dddd')} starting on ${moment(props.date).format('MMMM DD YYYY')}. This will not affect days with manual schedule overrides.`
-                : 'Changes only affect shifts on this day.'}
-              commandTitle="Add a schedule"
-              showShiftAlaram={false}
-            />
-          </Modal>
+                : 'Changes only affect shifts on this day.'
+            }
+            commandTitle='Add a schedule'
+            showShiftAlaram={false}
+          />
+        </Modal>
 
-          <Modal
-            open={openOverrideModal}
+        <Modal
+          open={openOverrideModal}
+          onClose={() => setOpenOverrideModal(false)}
+        >
+          <OverrideEditModal
+            onRevert={(thisDayOnly) => {
+              setOpenOverrideModal(false);
+            }}
             onClose={() => setOpenOverrideModal(false)}
-          >
-            <OverrideEditModal
-              onRevert={(thisDayOnly) => {
-                setOpenOverrideModal(false)
-              }}
-              onClose={() => setOpenOverrideModal(false)}
-            />
-          </Modal>
-      </Box >
+          />
+        </Modal>
+      </Box>
     </>
   );
 };

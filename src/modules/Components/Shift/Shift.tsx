@@ -1,8 +1,13 @@
+import React from 'react';
+
 import { Body2 } from '@flyksoft/design';
-import { Box, ButtonBase, MenuItem } from '@flyksoft/design/components/importer';
+import {
+  Box,
+  ButtonBase,
+  MenuItem,
+} from '@flyksoft/design/components/importer';
 import { Select } from '@flyksoft/design/components/inputs/Select/Select';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
-import React from 'react';
 
 type ShiftProps = {
   handleDelete: () => void;
@@ -40,7 +45,6 @@ const timeArray = [
   { value: '12:00 AM', lable: '12:00 AM' },
 ];
 
-
 export const Shift: React.FC<ShiftProps> = ({
   handleDelete,
   handleStartTimeChange,
@@ -63,11 +67,18 @@ export const Shift: React.FC<ShiftProps> = ({
           Start Time
         </Body2>
         <Select
+          sx={{
+            '& .MuiBox-root': {
+              fontSize: '14px',
+            },
+          }}
           value={startAt}
           onChange={(value) => handleStartTimeChange(value)}
         >
           {timeArray.map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
+            <MenuItem sx={{ fontSize: '16px' }} value={i.value}>
+              {i.lable}
+            </MenuItem>
           ))}
         </Select>
       </Box>
@@ -75,7 +86,15 @@ export const Shift: React.FC<ShiftProps> = ({
         <Body2 mb={1} fontSize={14} sx={{ color: '#101010' }}>
           End Time
         </Body2>
-        <Select value={endAt} onChange={(value) => handleEndTimeChange(value)}>
+        <Select
+          sx={{
+            '& .MuiBox-root': {
+              fontSize: '14px',
+            },
+          }}
+          value={endAt}
+          onChange={(value) => handleEndTimeChange(value)}
+        >
           {timeArray.map((i) => (
             <MenuItem value={i.value}>{i.lable}</MenuItem>
           ))}

@@ -1,48 +1,50 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import RadioGroup from '@mui/material/RadioGroup';
+import {
+  useGetResourceDetails,
+  useGetResourceWorkingHours,
+} from 'apis/settings/Resources/Resources';
+import moment from 'moment';
+
 import { Body1, Body2, Box, ButtonBase, Grid } from '@flyksoft/design';
 import { FormControlLabel } from '@flyksoft/design/components';
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
 import { useTheme } from '@flyksoft/design/hooks/importer';
 import { ArrowLeft, ArrowRight } from '@flyksoft/icons/svg';
 import { WorkHoursDateList } from '@flyksoft/modules/Components/WorkHoursDateList/WorkHoursDateList';
-import RadioGroup from '@mui/material/RadioGroup';
-import { useGetResourceDetails, useGetResourceWorkingHours } from 'apis/settings/Resources/Resources';
-import moment from 'moment';
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-
 
 export const ResourceSchedule = () => {
   const [resourceType, setResourceType] = useState<string>('');
   const [open, setOpen] = useState<boolean>(false);
-  const [thisDayOnly, setThisDayOnly] = useState<boolean>(false);
   const [filterDays, setFilterDays] = useState(new Date());
   const theme = useTheme();
   const navigate = useNavigate();
 
-  const {id} = useParams()
-  const{ 
-    data: resourceDetails , 
-    isLoading: resDetailIsLoading, 
-    isSuccess:resDetailsIsSuccess
-  } = useGetResourceDetails(id);
- 
+  const { id } = useParams();
   const {
-   resourceWorkingHours,
+    data: resourceDetails,
+    isLoading: resDetailIsLoading,
+    isSuccess: resDetailsIsSuccess,
+  } = useGetResourceDetails(id);
+
+  const {
+    resourceWorkingHours,
     isLoading: wrkHrsIsLoading,
-    isSuccess : wrkHrsIsSuccess
+    isSuccess: wrkHrsIsSuccess,
   } = useGetResourceWorkingHours(
-    id , 
+    id,
     moment(filterDays).toDate().toISOString(),
-  moment(filterDays).add(7, 'days').toDate().toISOString()
+    moment(filterDays).add(7, 'days').toDate().toISOString()
   );
 
-  console.log('resourceWorkingHours: ' , resourceWorkingHours);
-  
+  console.log('resourceWorkingHours: ', resourceWorkingHours);
+
   useEffect(() => {
-    if(resourceDetails){
-      setResourceType(resourceDetails?.availableType)
+    if (resourceDetails) {
+      setResourceType(resourceDetails?.availableType);
     }
-  },[resourceDetails])
+  }, [resourceDetails]);
   function handleResourceTypeRadioChange(
     event: React.ChangeEvent<HTMLInputElement>
   ) {
@@ -111,8 +113,8 @@ export const ResourceSchedule = () => {
             }}
             ml={5}
           >
-            Most common option where a resource is always available and not limited
-            to certain days/times.
+            Most common option where a resource is always available and not
+            limited to certain days/times.
           </Body2>
           <FormControlLabel
             value={'onllySpecificDay'}
@@ -139,19 +141,19 @@ export const ResourceSchedule = () => {
           </Body2>
         </RadioGroup>
       </Grid>
-      {resourceType === 'onllySpecificDay' ?
+      {resourceType === 'onllySpecificDay' ? (
         <>
           <Box mt={3} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          <ButtonBase onClick={() => getBeforeSevenDays()}>
-          <ArrowLeft />
-        </ButtonBase>
-        <Body1 sx={{ fontWeight: '600', fontSize: { lg: 16, xs: 14 } }}>
-          {moment(filterDays).format('MMMM DD YYYY')} -
-          {moment(filterDays).add(7, 'days').format('MMMM DD YYYY')}
-        </Body1>
-        <ButtonBase onClick={() => getAfterSevenDays()}>
-          <ArrowRight />
-        </ButtonBase>
+            <ButtonBase onClick={() => getBeforeSevenDays()}>
+              <ArrowLeft />
+            </ButtonBase>
+            <Body1 sx={{ fontWeight: '600', fontSize: { lg: 16, xs: 14 } }}>
+              {moment(filterDays).format('MMMM DD YYYY')} -
+              {moment(filterDays).add(7, 'days').format('MMMM DD YYYY')}
+            </Body1>
+            <ButtonBase onClick={() => getAfterSevenDays()}>
+              <ArrowRight />
+            </ButtonBase>
           </Box>
           <Box
             sx={{
@@ -168,9 +170,11 @@ export const ResourceSchedule = () => {
               <WorkHoursDateList
                 date={workingHrs.date}
                 times={workingHrs.times}
+                isNotSchedule={workingHrs.isNotSchedule}
+                reason={workingHrs.reason}
                 isOverridden={workingHrs.isOverridden}
                 handleOpen={() => setOpen(true)}
-                handleOpenOverriddenModal={() => 
+                handleOpenOverriddenModal={() =>
                   // setOpenOverrideModal(true)
                   console.log('oovv')
                 }
@@ -178,7 +182,7 @@ export const ResourceSchedule = () => {
             ))}
           </Box>
         </>
-        : null}
-    </Grid >
+      ) : null}
+    </Grid>
   );
 };

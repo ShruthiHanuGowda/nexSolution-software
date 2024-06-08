@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { Body1, Box, ButtonBase } from '@flyksoft/design';
 import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
 import { Shift } from '@flyksoft/modules/Components/Shift/Shift';
@@ -10,18 +11,18 @@ interface ShiftsListPropsType {
   handleStartTime: () => void;
   handleEndTime: () => void;
   commandTitle: string;
-  showShiftAlaram: boolean
+  showShiftAlaram: boolean;
 }
-export const ShiftsList: React.FC<ShiftsListPropsType> = (
-  { shifts,
-    addShift,
-    deleteShift,
-    thisDayOnly,
-    handleStartTime,
-    handleEndTime,
-    commandTitle,
-    showShiftAlaram
-  }) => {
+export const ShiftsList: React.FC<ShiftsListPropsType> = ({
+  shifts,
+  addShift,
+  deleteShift,
+  thisDayOnly,
+  handleStartTime,
+  handleEndTime,
+  commandTitle,
+  showShiftAlaram,
+}) => {
   return (
     <Box sx={{ width: '100%' }}>
       {shifts?.map((item) => (
@@ -29,9 +30,7 @@ export const ShiftsList: React.FC<ShiftsListPropsType> = (
           handleStartTimeChange={(value: string) =>
             handleStartTime(value, item.id)
           }
-          handleEndTimeChange={(value: string) =>
-            handleEndTime(value, item.id)
-          }
+          handleEndTimeChange={(value: string) => handleEndTime(value, item.id)}
           handleDelete={deleteShift}
           id={item.id}
           startAt={item?.startAt}
@@ -57,7 +56,7 @@ export const ShiftsList: React.FC<ShiftsListPropsType> = (
           {commandTitle}
         </Body1>
       </ButtonBase>
-      {(!thisDayOnly && showShiftAlaram) && (
+      {!thisDayOnly && showShiftAlaram && (
         <Box
           sx={{
             display: 'flex',
@@ -75,5 +74,5 @@ export const ShiftsList: React.FC<ShiftsListPropsType> = (
         </Box>
       )}
     </Box>
-  )
-}
+  );
+};

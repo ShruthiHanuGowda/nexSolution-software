@@ -3,7 +3,7 @@ import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
-import { IResource } from 'types/Resource/Resource';
+import { IResource, IResourceWorkingHours } from 'types/Resource/Resource';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
@@ -440,15 +440,15 @@ export const useAddResourceWorkingHours = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
   const {
-    mutateAsync: addResourceGroupWokringHours,
+    mutateAsync: addResourceWorkingHours,
     isLoading,
     isSuccess,
   } = useMutation({
     mutationFn: (resWrkHours: IResourceWorkingHours) =>
-      axios.post(`${BASE_URL}/resource/workingHours`, { name: resourceGroup }),
+      axios.post(`${BASE_URL}/resource/workingHours`, resWrkHours),
     onSuccess: () => {
-      queryClient.refetchQueries(['setting-group-resources']);
-      queryClient.refetchQueries(['resources']);
+      queryClient.refetchQueries(['date-workingHours']);
+      queryClient.refetchQueries(['workingHours']);
       setAlert({
         open: true,
         message: 'resource working hours added successfully!',
@@ -467,8 +467,41 @@ export const useAddResourceWorkingHours = () => {
   });
 
   return {
-    addResourceGroupWokringHours,
+    addResourceWorkingHours,
     isLoading,
     isSuccess,
   };
+};
+
+export const useEditResource = (resourceId: string) => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleEditResource,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['update-package'],
+    mutationFn: (body: any) => axios.put(`${BASE_URL}/resource`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['setting-resources']);
+      queryClient.refetchQueries(['resources']);
+      queryClient.refetchQueries(['setting-resource-details', resourceId]);
+      setAlert({
+        open: true,
+        message: 'resource edited successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { handleEditResource, isLoading, isSuccess };
 };

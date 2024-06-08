@@ -30,14 +30,15 @@ export const WorkHourEditModal = (props: {
             justifyContent: 'center',
             alignItems: 'center',
             gap: 6,
-            position: 'relative'
+            position: 'relative',
           }}
         >
-          <ButtonBase sx={{
-            position: 'absolute',
-            top: '.1rem',
-            right: '1rem'
-          }}
+          <ButtonBase
+            sx={{
+              position: 'absolute',
+              top: '.1rem',
+              right: '1rem',
+            }}
             onClick={() => props.onClose()}
           >
             <CloseSvg />
