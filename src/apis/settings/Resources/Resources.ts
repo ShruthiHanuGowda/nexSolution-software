@@ -1,16 +1,21 @@
-import { BASE_URL } from '@flyksoft/helpers/constants';
-import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { IResource } from 'types/Resource/Resource';
+
+import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 export const useAddResource = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
-  const { mutateAsync: addResourceHandler, isLoading , isSuccess } = useMutation({
+  const {
+    mutateAsync: addResourceHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
     mutationFn: (resource: IResource) =>
       axios.post(`${BASE_URL}/resource`, resource),
     onSuccess: () => {
@@ -36,23 +41,17 @@ export const useAddResource = () => {
   return {
     addResourceHandler,
     isLoading,
-    isSuccess
+    isSuccess,
   };
 };
 
-const fetchGroupResources = async (
-  token: string,
-  branchId: string
-) => {
-  const response = await fetch(
-    `${BASE_URL}/resourceGroups`,
-    {
-      headers: {
-        token: token,
-        branchId: branchId,
-      },
-    }
-  );
+const fetchGroupResources = async (token: string, branchId: string) => {
+  const response = await fetch(`${BASE_URL}/resourceGroups`, {
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
@@ -68,7 +67,7 @@ export const useGetGroupResource = () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchGroupResources( loginResponse?.accessToken, branchId);
+      return fetchGroupResources(loginResponse?.accessToken, branchId);
     },
     {
       enabled: !!loginResponse?.accessToken,
@@ -79,9 +78,13 @@ export const useGetGroupResource = () => {
 export const useAddResourceGroup = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
-  const { mutateAsync: addResourceGroupHandler, isLoading , isSuccess } = useMutation({
+  const {
+    mutateAsync: addResourceGroupHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
     mutationFn: (resourceGroup: string) =>
-      axios.post(`${BASE_URL}/resourceGroup`, {name: resourceGroup}),
+      axios.post(`${BASE_URL}/resourceGroup`, { name: resourceGroup }),
     onSuccess: () => {
       queryClient.refetchQueries(['setting-group-resources']);
       queryClient.refetchQueries(['resources']);
@@ -105,23 +108,17 @@ export const useAddResourceGroup = () => {
   return {
     addResourceGroupHandler,
     isLoading,
-    isSuccess
+    isSuccess,
   };
 };
 
-const fetchResources = async (
-  token: string,
-  branchId: string | undefined
-) => {
-  const response = await fetch(
-    `${BASE_URL}/resources`,
-    {
-      headers: {
-        token: token,
-        branchId: branchId || '',
-      },
-    }
-  );
+const fetchResources = async (token: string, branchId: string | undefined) => {
+  const response = await fetch(`${BASE_URL}/resources`, {
+    headers: {
+      token: token,
+      branchId: branchId || '',
+    },
+  });
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
@@ -137,7 +134,7 @@ export const useGetResources = () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchResources( loginResponse?.accessToken, branchId);
+      return fetchResources(loginResponse?.accessToken, branchId);
     },
     {
       enabled: !!loginResponse?.accessToken,
@@ -146,11 +143,14 @@ export const useGetResources = () => {
 };
 
 const fetchResourceGroupDetail = async (resourceID: string, token: string) => {
-  const response = await fetch(`${BASE_URL}/resourceGroup/${resourceID}/details`, {
-    headers: {
-      token: token,
-    },
-  });
+  const response = await fetch(
+    `${BASE_URL}/resourceGroup/${resourceID}/details`,
+    {
+      headers: {
+        token: token,
+      },
+    }
+  );
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
@@ -159,7 +159,7 @@ const fetchResourceGroupDetail = async (resourceID: string, token: string) => {
 
 export const useGetResourceGroupDetails = (resourceID: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery<{name: string; id: string ; showInCalendar: boolean }>(
+  return useQuery<{ name: string; id: string; showInCalendar: boolean }>(
     ['resource-details', resourceID],
     () => {
       if (!loginResponse?.accessToken) {
@@ -207,7 +207,7 @@ export const useDeleteResourceGroup = () => {
   return { deleteResourceGroupHandler, isLoading, isSuccess };
 };
 
-export const useEditResourceGroup = (resGrpId : string) => {
+export const useEditResourceGroup = (resGrpId: string) => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
   const {
@@ -217,7 +217,9 @@ export const useEditResourceGroup = (resGrpId : string) => {
   } = useMutation({
     mutationKey: ['update-resource-group'],
     mutationFn: (resourceGroupName: string) =>
-      axios.patch(`${BASE_URL}/resourceGroup/${resGrpId}/name`, {name: resourceGroupName}),
+      axios.patch(`${BASE_URL}/resourceGroup/${resGrpId}/name`, {
+        name: resourceGroupName,
+      }),
     onSuccess: () => {
       queryClient.refetchQueries(['setting-group-resources']);
       queryClient.refetchQueries(['resource-details']);
@@ -241,7 +243,7 @@ export const useEditResourceGroup = (resGrpId : string) => {
   return { editResourceGroupHandler, isLoading, isSuccess };
 };
 
-export const useEditResourceGroupShowInCalendar = (resGrpId : string) => {
+export const useEditResourceGroupShowInCalendar = (resGrpId: string) => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
   const {
@@ -251,7 +253,9 @@ export const useEditResourceGroupShowInCalendar = (resGrpId : string) => {
   } = useMutation({
     mutationKey: ['update-resource-group'],
     mutationFn: (show: boolean) =>
-      axios.patch(`${BASE_URL}/resourceGroup/${resGrpId}/showInCalendar`, {showInCalendar: show}),
+      axios.patch(`${BASE_URL}/resourceGroup/${resGrpId}/showInCalendar`, {
+        showInCalendar: show,
+      }),
     onSuccess: () => {
       queryClient.refetchQueries(['setting-group-resources']);
       queryClient.refetchQueries(['resource-details']);
@@ -275,8 +279,7 @@ export const useEditResourceGroupShowInCalendar = (resGrpId : string) => {
   return { editResourceGroupShowInCalendarHandler, isLoading, isSuccess };
 };
 
-
-export const useEditResourceUseType = (resId : string) => {
+export const useEditResourceUseType = (resId: string) => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
   const {
@@ -285,7 +288,7 @@ export const useEditResourceUseType = (resId : string) => {
     isSuccess,
   } = useMutation({
     mutationKey: ['update-resource-group'],
-    mutationFn: (useTypeBody: {useType: string; numberAtATime: number}) =>
+    mutationFn: (useTypeBody: { useType: string; numberAtATime: number }) =>
       axios.patch(`${BASE_URL}/resource/${resId}/useType`, useTypeBody),
     onSuccess: () => {
       queryClient.refetchQueries(['setting-group-resources']);
@@ -344,8 +347,6 @@ export const useDeleteResource = () => {
   return { deleteResourceHandler, isLoading, isSuccess };
 };
 
-
-
 const fetchResourceDetail = async (resourceID: string, token: string) => {
   const response = await fetch(`${BASE_URL}/resource/${resourceID}/details`, {
     headers: {
@@ -360,7 +361,7 @@ const fetchResourceDetail = async (resourceID: string, token: string) => {
 
 export const useGetResourceDetails = (resourceID: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery<{name: string; id: string ; showInCalendar: boolean }>(
+  return useQuery<{ name: string; id: string; showInCalendar: boolean }>(
     ['setting-resource-details', resourceID],
     () => {
       if (!loginResponse?.accessToken) {
@@ -401,16 +402,14 @@ export const useGetResourceWorkingHours = (
         });
       }
     },
-    onSuccess: () => {
-    },
+    onSuccess: () => {},
   });
   return { resourceWorkingHours, isLoading, isError };
 };
 
-
 export const useGetResourceWorkingHoursOfDate = (
   resourceID: string,
-  date: string,
+  date: string
 ) => {
   const setAlert = useSetAtom(alertAtom);
   const {
@@ -421,9 +420,7 @@ export const useGetResourceWorkingHoursOfDate = (
     queryKey: ['date-workingHours', date],
     queryFn: () =>
       axios
-        .get(
-          `${BASE_URL}/resource/${resourceID}/workingHour/${date}`
-        )
+        .get(`${BASE_URL}/resource/${resourceID}/workingHour/${date}`)
         .then((x) => x.data),
     onError: (e) => {
       if (isAxiosError(e)) {
@@ -434,8 +431,44 @@ export const useGetResourceWorkingHoursOfDate = (
         });
       }
     },
-    onSuccess: () => {
-    },
+    onSuccess: () => {},
   });
   return { resourceWorkingHoursOfDate, isLoading, isError };
+};
+
+export const useAddResourceWorkingHours = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: addResourceGroupWokringHours,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationFn: (resWrkHours: IResourceWorkingHours) =>
+      axios.post(`${BASE_URL}/resource/workingHours`, { name: resourceGroup }),
+    onSuccess: () => {
+      queryClient.refetchQueries(['setting-group-resources']);
+      queryClient.refetchQueries(['resources']);
+      setAlert({
+        open: true,
+        message: 'resource working hours added successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+
+  return {
+    addResourceGroupWokringHours,
+    isLoading,
+    isSuccess,
+  };
 };
