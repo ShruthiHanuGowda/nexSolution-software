@@ -14,7 +14,12 @@ import {
 import { useFormik } from 'formik';
 import { resourceSettingSchema } from 'schemas';
 
-import { Button, InputText, MenuItem } from '@flyksoft/design/components';
+import {
+  Button,
+  CheckBox,
+  InputText,
+  MenuItem,
+} from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid, ListItemText } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg';
@@ -252,6 +257,7 @@ export const AddEditPage = (props: { edit: boolean }) => {
               >
                 {branches?.map((brnch: { name: string; id: string }) => (
                   <MenuItem id={brnch.id} value={brnch.name}>
+                    <CheckBox checked={values.branches?.includes(brnch.id)} />
                     <ListItemText primary={brnch.name} />
                   </MenuItem>
                 ))}

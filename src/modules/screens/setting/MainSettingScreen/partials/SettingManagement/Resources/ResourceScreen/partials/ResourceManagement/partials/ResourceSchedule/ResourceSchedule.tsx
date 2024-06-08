@@ -43,7 +43,6 @@ export const ResourceSchedule = () => {
     isLoading: editAvailableTypeLoading,
     isSuccess: editAvailableTypeSuccess,
   } = useEditResourceAvailableType(id);
-  console.log('resourceWorkingHours: ', resourceWorkingHours);
 
   useEffect(() => {
     if (resourceDetails) {
@@ -180,10 +179,6 @@ export const ResourceSchedule = () => {
                 reason={workingHrs.reason}
                 isOverridden={workingHrs.isOverridden}
                 handleOpen={() => setOpen(true)}
-                handleOpenOverriddenModal={() =>
-                  // setOpenOverrideModal(true)
-                  console.log('oovv')
-                }
               />
             ))}
           </Box>

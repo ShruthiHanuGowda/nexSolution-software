@@ -29,7 +29,13 @@ export const WorkHoursDateList: FunctionComponent<
   const [openOverrideModal, setOpenOverrideModal] = useState<boolean>(false);
   const [thisDayOnly, setThisDayOnly] = useState<boolean>(false);
   const [open, setOpen] = useState<boolean>(false);
-  const handleOpen = () => setOpen(true);
+  const handleOpen = () => {
+    if (props?.isOverridden) {
+      setOpenOverrideModal(true);
+    } else {
+      setOpen(true);
+    }
+  };
   const handleClose = () => setOpen(false);
 
   return (
@@ -81,7 +87,7 @@ export const WorkHoursDateList: FunctionComponent<
             {props.isOverridden && (
               <Body2
                 mr={1}
-                onClick={() => props.handleOpenOverriddenModal()}
+                onClick={() => setOpenOverrideModal(true)}
                 sx={{
                   color: '#5546A0',
                   borderBottom: '1px solid #5546A0',
@@ -134,9 +140,17 @@ export const WorkHoursDateList: FunctionComponent<
           onClose={() => setOpenOverrideModal(false)}
         >
           <OverrideEditModal
-            onRevert={(thisDayOnly) => {
+            onRevert={() => {
+              setOpenRepeatingShiftsModal(true);
               setOpenOverrideModal(false);
             }}
+            onDayOverride={() => {
+              setOpenRepeatingShiftsModal(true);
+              setOpenOverrideModal(false);
+              // console.log('its override');
+            }}
+            title='                Edit the override made to Jan 31, 2024            '
+            subtitle='                Schedule will revert to regular Wednesday shifts            '
             onClose={() => setOpenOverrideModal(false)}
           />
         </Modal>

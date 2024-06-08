@@ -105,6 +105,20 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
     }
   }, [addWrkHrIsSuccess]);
 
+  useEffect(() => {
+    if (resourceWorkingHoursOfDate) {
+      setShifts(
+        resourceWorkingHoursOfDate?.times.map((time) => {
+          return {
+            ...time,
+            startAt: moment(time.startAt, 'HH:mm:ss ').format('h:mm A'),
+            endAt: moment(time.endAt, 'HH:mm:ss ').format('h:mm A'),
+          };
+        })
+      );
+    }
+  }, [resourceWorkingHoursOfDate]);
+
   return (
     <>
       <Box
@@ -151,7 +165,9 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               alignItems: 'center',
             }}
           >
-            <Subtitle1 sx={{ pb: 4 }}>{props.title}</Subtitle1>
+            <Subtitle1 sx={{ pb: 4, textAlign: 'center' }}>
+              {props.title}
+            </Subtitle1>
             <Body1>{props.subtitle}</Body1>
           </Box>
 

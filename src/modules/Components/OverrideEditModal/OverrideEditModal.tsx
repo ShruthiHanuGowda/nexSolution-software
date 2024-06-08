@@ -5,7 +5,10 @@ import { CloseSvg } from '@flyksoft/icons/svg';
 
 export const OverrideEditModal = (props: {
   onRevert: Dispatch<SetStateAction<any>>;
+  onDayOverride: () => void;
   onClose: () => void;
+  title: string;
+  subtitle: string;
 }) => {
   return (
     <>
@@ -34,17 +37,18 @@ export const OverrideEditModal = (props: {
             position: 'relative',
           }}
         >
-          <ButtonBase sx={{
-            position: 'absolute',
-            top: '.1rem',
-            right: '1rem'
-          }}
+          <ButtonBase
+            sx={{
+              position: 'absolute',
+              top: '.1rem',
+              right: '1rem',
+            }}
             onClick={() => props.onClose()}
           >
             <CloseSvg />
           </ButtonBase>
           <Subtitle1 sx={{ pb: 4 }}>What would you like to edit?</Subtitle1>
-          <ButtonBase onClick={() => props.onRevert(false)}>
+          <ButtonBase onClick={() => props.onDayOverride()}>
             <Box
               sx={{
                 border: (theme) => `2px solid ${theme.palette.text.secondary}`,
@@ -58,7 +62,7 @@ export const OverrideEditModal = (props: {
             >
               <Subtitle1>Day override</Subtitle1>
               <Body1 sx={{ color: (theme) => theme.palette.text.secondary }}>
-                Edit the override made to Jan 31, 2024
+                {props.title}
               </Body1>
             </Box>
           </ButtonBase>
@@ -76,7 +80,7 @@ export const OverrideEditModal = (props: {
             >
               <Subtitle1>Revert to regular schedule</Subtitle1>
               <Body1 sx={{ color: (theme) => theme.palette.text.secondary }}>
-                Schedule will revert to regular Wednesday shifts
+                {props.subtitle}
               </Body1>
             </Box>
           </ButtonBase>

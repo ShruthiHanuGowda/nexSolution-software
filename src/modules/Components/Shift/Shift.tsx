@@ -96,7 +96,9 @@ export const Shift: React.FC<ShiftProps> = ({
           onChange={(value) => handleEndTimeChange(value)}
         >
           {timeArray.map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
+            <MenuItem sx={{ fontSize: '16px' }} value={i.value}>
+              {i.lable}
+            </MenuItem>
           ))}
         </Select>
       </Box>
