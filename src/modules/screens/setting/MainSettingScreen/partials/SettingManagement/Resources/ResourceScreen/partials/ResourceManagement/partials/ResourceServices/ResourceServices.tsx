@@ -1,5 +1,5 @@
-import { useParams } from 'react-router-dom';
-import { Skeleton } from '@mui/material';
+import { useNavigate, useParams } from 'react-router-dom';
+import { Skeleton, Typography } from '@mui/material';
 import { useGetResourceService } from 'apis/settings/Resources/Resources';
 
 import {
@@ -8,24 +8,11 @@ import {
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { useTheme } from '@flyksoft/design/hooks/importer';
-const ServiceInfoList = [
-  {
-    title: 'Haircuts',
-    description: 'Long Cut',
-  },
-  {
-    title: 'Styling',
-    description: 'Blowout',
-  },
-  {
-    title: 'Color',
-    description: 'Full Color',
-  },
-];
-
+import { ROUTES } from '@flyksoft/routes/router';
 export const ResourceServices = () => {
   const theme = useTheme();
   const { id } = useParams();
+  const navigate = useNavigate();
   const { resourceServices, isLoading, isSuccess } = useGetResourceService(id);
   console.log('resourceServices: ', resourceServices);
 
@@ -60,28 +47,57 @@ export const ResourceServices = () => {
             </Body2>
           </Grid>
           {isLoading ? (
-            <Skeleton />
+            <Box mt={5}>
+              <Skeleton />
+            </Box>
           ) : (
             <Grid item mb={2} mt={4}>
-              {resourceServices?.results.map((srv) => {
-                return (
-                  <Box mb={4}>
-                    <Body1
-                      sx={{ color: '#808080' }}
-                      fontWeight={600}
-                      fontSize={16}
-                      mb={1}
+              {resourceServices?.results?.length ? (
+                resourceServices?.results.map((srv) => {
+                  return (
+                    <Box mb={4}>
+                      <Body1
+                        sx={{ color: '#808080' }}
+                        fontWeight={600}
+                        fontSize={16}
+                        mb={1}
+                      >
+                        {srv.name}
+                      </Body1>
+                      {srv.services.map((service) => (
+                        <Body2 fontSize={15} fontWeight={500}>
+                          {service}
+                        </Body2>
+                      ))}
+                    </Box>
+                  );
+                })
+              ) : (
+                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                  <Typography
+                    fontSize={14}
+                    fontWeight={500}
+                    sx={{ color: '#808080' }}
+                  >
+                    To assign this resource to services, go to the
+                    <span
+                      style={{
+                        color: '#5546A0',
+                        width: 'fit-content',
+                        borderBottom: '1px solid #5546A0',
+                        marginLeft: '.4rem',
+                        cursor: 'pointer',
+                      }}
+                      onClick={() => navigate(ROUTES.SERVICES_HOME.main.href)}
                     >
-                      {srv.name}
-                    </Body1>
-                    {srv.services.map((service) => (
-                      <Body2 fontSize={15} fontWeight={500}>
-                        {service}
-                      </Body2>
-                    ))}
-                  </Box>
-                );
-              })}
+                      Service Settings
+                    </span>
+                  </Typography>
+                  <Body2 mt={5} fontSize={14} fontWeight={600}>
+                    Not assigned to any services yet.
+                  </Body2>
+                </Box>
+              )}
             </Grid>
           )}
         </Grid>

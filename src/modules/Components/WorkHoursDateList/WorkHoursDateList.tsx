@@ -64,7 +64,7 @@ export const WorkHoursDateList: FunctionComponent<
               {`Not Working: ${props?.reason}`}
             </Body2>
           )}
-          {props?.times?.length === 0 && (
+          {props?.times?.length === 0 && !props.isNotSchedule && (
             <Body2
               sx={{
                 fontWeight: 600,

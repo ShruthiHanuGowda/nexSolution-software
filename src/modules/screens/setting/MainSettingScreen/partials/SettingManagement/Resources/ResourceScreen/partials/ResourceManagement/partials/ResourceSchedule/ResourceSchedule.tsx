@@ -123,7 +123,7 @@ export const ResourceSchedule = () => {
             limited to certain days/times.
           </Body2>
           <FormControlLabel
-            value={'onllySpecificDay'}
+            value={'onlySpecificDay'}
             sx={{
               '& .MuiTypography-root': {
                 fontSize: '14px',
@@ -147,7 +147,7 @@ export const ResourceSchedule = () => {
           </Body2>
         </RadioGroup>
       </Grid>
-      {resourceType === 'onllySpecificDay' ? (
+      {resourceType === 'onlySpecificDay' ? (
         <>
           <Box mt={3} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <ButtonBase onClick={() => getBeforeSevenDays()}>
