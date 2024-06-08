@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import {
-  Grid,
-  Box,
-} from '@flyksoft/design/components/importer';
-import { useTheme } from '@flyksoft/design/hooks/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { useNavigate } from 'react-router-dom';
-import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { useParams } from 'react-router-dom';
+import { Skeleton } from '@mui/material';
+import { useGetResourceService } from 'apis/settings/Resources/Resources';
 
+import {
+  Body1,
+  Body2,
+} from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import { useTheme } from '@flyksoft/design/hooks/importer';
 const ServiceInfoList = [
   {
     title: 'Haircuts',
@@ -21,11 +21,14 @@ const ServiceInfoList = [
     title: 'Color',
     description: 'Full Color',
   },
-
-]
+];
 
 export const ResourceServices = () => {
   const theme = useTheme();
+  const { id } = useParams();
+  const { resourceServices, isLoading, isSuccess } = useGetResourceService(id);
+  console.log('resourceServices: ', resourceServices);
+
   return (
     <Grid container lg={8}>
       <Grid
@@ -43,30 +46,44 @@ export const ResourceServices = () => {
         direction='column'
       >
         <Grid container direction='column'>
-          <Grid item mt={2} sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center'
-          }}>
+          <Grid
+            item
+            mt={2}
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
             <Body2 fontWeight={600} fontSize={20}>
               Assigned to the following services
             </Body2>
           </Grid>
-          <Grid item mb={2} mt={4}>
-            {
-              ServiceInfoList.map((info) => {
+          {isLoading ? (
+            <Skeleton />
+          ) : (
+            <Grid item mb={2} mt={4}>
+              {resourceServices?.results.map((srv) => {
                 return (
-                  <Box mb={2}>
-                    <Body1 sx={{ color: '#808080' }} fontWeight={600} fontSize={16}>
-                      {info.title}
+                  <Box mb={4}>
+                    <Body1
+                      sx={{ color: '#808080' }}
+                      fontWeight={600}
+                      fontSize={16}
+                      mb={1}
+                    >
+                      {srv.name}
                     </Body1>
-                    <Body2 fontSize={15} fontWeight={500}>
-                      {info.description}
-                    </Body2>
-                  </Box>)
-              })
-            }
-          </Grid>
+                    {srv.services.map((service) => (
+                      <Body2 fontSize={15} fontWeight={500}>
+                        {service}
+                      </Body2>
+                    ))}
+                  </Box>
+                );
+              })}
+            </Grid>
+          )}
         </Grid>
       </Grid>
     </Grid>

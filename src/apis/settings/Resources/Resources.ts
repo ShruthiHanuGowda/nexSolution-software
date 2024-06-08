@@ -313,6 +313,42 @@ export const useEditResourceUseType = (resId: string) => {
   return { editResourceUseType, isLoading, isSuccess };
 };
 
+export const useEditResourceAvailableType = (resId: string) => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: editResourceAvailableType,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['update-resource-group-available-type'],
+    mutationFn: (useTypeBody: string) =>
+      axios.patch(`${BASE_URL}/resource/${resId}/availableType`, {
+        availableType: useTypeBody,
+      }),
+    onSuccess: () => {
+      queryClient.refetchQueries(['setting-group-resources']);
+      queryClient.refetchQueries(['resource-details']);
+      queryClient.refetchQueries(['setting-resource-details']);
+      setAlert({
+        open: true,
+        message: 'resource available type updated successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { editResourceAvailableType, isLoading, isSuccess };
+};
+
 export const useDeleteResource = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
@@ -504,4 +540,30 @@ export const useEditResource = (resourceId: string) => {
     },
   });
   return { handleEditResource, isLoading, isSuccess };
+};
+
+export const useGetResourceService = (resourceID: string) => {
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    data: resourceServices,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ['resource-service'],
+    queryFn: () =>
+      axios
+        .get(`${BASE_URL}/resource/${resourceID}/services`)
+        .then((x) => x.data),
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+    onSuccess: () => {},
+  });
+  return { resourceServices, isLoading, isError };
 };

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import RadioGroup from '@mui/material/RadioGroup';
 import {
+  useEditResourceAvailableType,
   useGetResourceDetails,
   useGetResourceWorkingHours,
 } from 'apis/settings/Resources/Resources';
@@ -37,7 +38,11 @@ export const ResourceSchedule = () => {
     moment(filterDays).toDate().toISOString(),
     moment(filterDays).add(7, 'days').toDate().toISOString()
   );
-
+  const {
+    editResourceAvailableType,
+    isLoading: editAvailableTypeLoading,
+    isSuccess: editAvailableTypeSuccess,
+  } = useEditResourceAvailableType(id);
   console.log('resourceWorkingHours: ', resourceWorkingHours);
 
   useEffect(() => {
@@ -49,6 +54,7 @@ export const ResourceSchedule = () => {
     event: React.ChangeEvent<HTMLInputElement>
   ) {
     setResourceType((event.target as HTMLInputElement).value);
+    editResourceAvailableType((event.target as HTMLInputElement).value);
   }
 
   const getAfterSevenDays = () => {
