@@ -44,8 +44,6 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
     isSuccess: addWrkHrIsSuccess,
   } = useAddResourceWorkingHours();
 
-  console.log('resourceWorkingHoursOfDate: ', resourceWorkingHoursOfDate);
-
   const addShift = () => {
     setShifts((prevState) => [
       ...prevState,

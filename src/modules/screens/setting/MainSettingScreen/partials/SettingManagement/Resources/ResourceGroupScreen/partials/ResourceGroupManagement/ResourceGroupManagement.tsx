@@ -1,19 +1,18 @@
-import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
-import {
-  Body2
-} from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import {
-  Divider,
-  Grid,
-} from '@flyksoft/design/components/importer';
-import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
-import { DropMenue } from '@flyksoft/modules/Components';
-import { ROUTES } from '@flyksoft/routes/router';
-import { Skeleton } from '@mui/material';
-import { useDeleteResourceGroup, useGetResourceGroupDetails } from 'apis/settings/Resources/Resources';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Skeleton } from '@mui/material';
+import {
+  useDeleteResourceGroup,
+  useGetResourceGroupDetails,
+} from 'apis/settings/Resources/Resources';
+
+import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Divider, Grid } from '@flyksoft/design/components/importer';
+import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import { DropMenue, GetPermissionModal } from '@flyksoft/modules/Components';
+import { ROUTES } from '@flyksoft/routes/router';
 
 const SideTabs = [
   { title: 'Details', route: 'Details' },
@@ -21,18 +20,20 @@ const SideTabs = [
 ];
 
 export const ResourceGroupManagement = (props: any) => {
-  let { id } = useParams();
+  const { id } = useParams();
+  const [errModal, setErrModal] = useState(false);
   const {
     data: resourceDetail,
     isLoading,
-    isSuccess
+    isSuccess,
   } = useGetResourceGroupDetails(id);
 
   const {
     deleteResourceGroupHandler,
     isLoading: deleteIsLoading,
-    isSuccess: deleteIsSuccess
-  } = useDeleteResourceGroup()
+    isSuccess: deleteIsSuccess,
+  } = useDeleteResourceGroup();
+
   const location = useLocation();
   const isActive = (path: string) => {
     return location.pathname.includes(path);
@@ -43,25 +44,36 @@ export const ResourceGroupManagement = (props: any) => {
     {
       lable: 'Delete',
       icon: <DeleteSvg />,
-      onClick: (id: string) => deleteResourceGroupHandler(id),
+      onClick: (id: string) => {
+        setErrModal(true);
+      },
     },
   ];
   useEffect(() => {
     if (deleteIsSuccess) {
-      navigate(ROUTES.SETTING_RESOURCES_HOME.main.href)
+      navigate(ROUTES.SETTING_RESOURCES_HOME.main.href);
     }
-  }, [deleteIsSuccess])
+  }, [deleteIsSuccess]);
 
   return (
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
-        {isLoading || deleteIsLoading ? <Skeleton width={100}/> : <Body2 fontSize={20} fontWeight={600}>
-          {resourceDetail?.name}
-        </Body2>
-        }
-        {isLoading ? <Skeleton width={50} /> :
-          <DropMenue items={DropMenueItems} info={id} verticalMenueSvg={false} />
-        }
+        {isLoading || deleteIsLoading ? (
+          <Skeleton width={100} />
+        ) : (
+          <Body2 fontSize={20} fontWeight={600}>
+            {resourceDetail?.name}
+          </Body2>
+        )}
+        {isLoading ? (
+          <Skeleton width={50} />
+        ) : (
+          <DropMenue
+            items={DropMenueItems}
+            info={id}
+            verticalMenueSvg={false}
+          />
+        )}
       </Grid>
       <Grid mt={3}>
         <Divider />
@@ -70,7 +82,9 @@ export const ResourceGroupManagement = (props: any) => {
         <Grid lg={2} container direction='column'>
           {SideTabs.map((tab) => (
             <Grid item mb={5}>
-              <Link to={`${ROUTES.SETTING_RESOURCES_SCREEN_GROUP.main.href}/${id}/${tab.route.toLocaleLowerCase()}`}>
+              <Link
+                to={`${ROUTES.SETTING_RESOURCES_SCREEN_GROUP.main.href}/${id}/${tab.route.toLocaleLowerCase()}`}
+              >
                 <Typography
                   fontSize={15}
                   style={{
@@ -88,9 +102,17 @@ export const ResourceGroupManagement = (props: any) => {
             </Grid>
           ))}
         </Grid>
-        {deleteIsLoading ? <Skeleton /> :
-          props.outlet}
+        {deleteIsLoading ? <Skeleton /> : props.outlet}
       </Grid>
+      <GetPermissionModal
+        open={errModal}
+        onPermission={() => deleteResourceGroupHandler(id)}
+        onCancelation={() => setErrModal(false)}
+        onClose={() => setErrModal(false)}
+        subtitle='Are you sure you want to delete this group resource ?'
+        title='Delete Group Resource'
+        permButtonText='delete'
+      />
     </Grid>
   );
 };
