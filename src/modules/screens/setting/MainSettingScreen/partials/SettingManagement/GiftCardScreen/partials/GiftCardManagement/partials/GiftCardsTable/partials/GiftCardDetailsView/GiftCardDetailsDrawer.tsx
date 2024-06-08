@@ -40,7 +40,6 @@ export const GiftCardDetailsDrawer: FC<GiftCardDetailsDrawerProps> = ({
 }) => {
   const setAlert = useSetAtom(alertAtom);
   const [giftCardEditing, setgiftCardEditing] = useAtom(giftCardEditingAccess);
-
   const [deleteGiftCardAction, setdeleteGiftCardAction] = useState<{ showDialog: boolean, giftcardId?: string }>({ showDialog: false, giftcardId: String(data?.id) })
   const [sendEmailGiftCardAction, setsendEmailGiftCardAction] = useState<{ showDialog: boolean, giftcardId: string }>({ showDialog: false, giftcardId: String(data?.id) })
   const DropMenueItems = [

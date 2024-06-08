@@ -41,6 +41,7 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
 
   const [, setNewTimeDrawerOpen] = useAtom(drawerManager);
   const setAlert = useSetAtom(alertAtom);
+
   const [customer, setCustomer] = useState();
   const [purchaseBy, setPurchaseBy] = useState();
 

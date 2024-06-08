@@ -1,17 +1,54 @@
-import { Body2 } from '@flyksoft/design/components';
+import { Body2, Typography } from '@flyksoft/design/components';
 import {
+  Box,
   Grid,
 } from '@flyksoft/design/components/importer';
+import { DeleteSvg } from '@flyksoft/icons/svg';
+import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { useTheme } from '@mui/system';
-import { ClickText } from '@flyksoft/modules/Components/ClickText';
-import { UploadSvg } from '@flyksoft/icons/svg';
-import GiftCardImage from '../../../../../../../../../../../../public/giftcard1.jpg'
+import { useUploadImages } from 'apis/File/fileApi';
+import { useAllGiftCardsArtwork, useCreateGiftCardArtwork, usedeleteeGiftCardArtwork } from 'apis/settings/artwork/useArtwork';
+import { useSetAtom } from 'jotai';
+import { useEffect, useRef } from 'react';
 
 export const GiftCardsArtwork = () => {
   const theme = useTheme();
+  const { data } = useAllGiftCardsArtwork()
+  const setAlert = useSetAtom(alertAtom);
 
+  const uploadImages = useUploadImages();
+  const { handleCreateNewGiftCardArtwork, isLoading } = useCreateGiftCardArtwork()
+  const { handleDeleteGiftCardArtwork } = usedeleteeGiftCardArtwork();
+  const hiddenFileInput = useRef<HTMLInputElement>(null);
+
+
+
+  useEffect(() => {
+    if (uploadImages?.data) {
+      const result: { results?: any[] } = uploadImages?.data;
+      result.results && handleCreateNewGiftCardArtwork(result.results[0].file)
+    }
+  }, [uploadImages?.data]);
+
+
+  if (isLoading) {
+    return <Loading></Loading>
+  }
   return (
     <>
+      {/* <AlertModal body={'dfd'} title={'dfdf'} submitText={'dffd'} cancelText={'fdfd'}
+        onSubmit={function (): void {
+          throw new Error('Function not implemented.');
+        }}
+        onCancel={function (): void {
+          throw new Error('Function not implemented.');
+        }}
+        isOpen={true}
+        onClose={function (): void {
+          throw new Error('Function not implemented.');
+        }}></AlertModal> */}
       <Grid
         container
         px={3}
@@ -23,16 +60,18 @@ export const GiftCardsArtwork = () => {
             Artwork
           </Body2>
         </Grid>
-        <Grid item mt={4}>
+        <Grid item mt={4} mb={4}>
           <Grid
             container
             p={2}
-            lg={8}
+            // lg={8}
+            width={'100%'}
             sx={{
               borderRadius: (theme: any) => theme.spacing(2.5),
               border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
               backgroundColor: (theme: any) => theme.palette.background.paper,
-              width: '600px', // Default width for larger screens
+              width: '100%', // Default width for larger screens
+              maxWidth: '100%',
               [theme.breakpoints.down('sm')]: {
                 width: 'auto', // Set width to auto for screens under 800px
               },
@@ -51,54 +90,104 @@ export const GiftCardsArtwork = () => {
                 email message for the digital gift card.
               </Body2>
             </Grid>
-            <Grid container my={3} gap={2}>
-              <Grid item>
-                <img
-                  src={GiftCardImage}
-                  style={{
-                    width: '250px',
-                    height: '150px',
-                  }}
-                />
-              </Grid>
-              <Grid item>
-                <img
-                  src={GiftCardImage}
-                  style={{
-                    width: '250px',
-                    height: '150px',
-                  }}
-                />
-              </Grid>
-              <Grid item>
-                <img
-                  src={GiftCardImage}
-                  style={{
-                    width: '250px',
-                    height: '150px',
-                  }}
-                />
-              </Grid>
-              <Grid item>
-                <img
-                  src={GiftCardImage}
-                  style={{
-                    width: '250px',
-                    height: '150px',
-                  }}
-                />
-              </Grid>
+            <Grid container my={3} gap={2} display={"flex"} >
+              {data?.statics.map(artworkStatic => {
+                return (
+                  <Grid item>
+                    <img
+                      src={artworkStatic.url}
+                      style={{
+                        width: '250px',
+                        height: '150px',
+                      }}
+                    />
+                  </Grid>
+                )
+              })}
+              {data?.artworks.map(artwork => {
+                return (
+                  <Grid item position={"relative"}>
+                    <Box onClick={() => { handleDeleteGiftCardArtwork(artwork.id) }} position={'absolute'} top={'-7px'} right={'-7px'} bgcolor={'white'} p={'5px'} borderRadius={"50%"} border={'1px solid #E0E0E0'} display={'flex'} justifyContent={'center'} alignItems={'center'}>
+                      <DeleteSvg sx={{ width: '16px', height: '16px' }} />
+                    </Box>
+
+                    <img
+                      src={artwork.url}
+                      style={{
+                        width: '250px',
+                        height: '150px',
+                      }}
+                    />
+                  </Grid>
+                )
+              })}
+
+
             </Grid>
             <Grid item>
-              <ClickText
-                ClickIcon={<UploadSvg />}
-                onClick={() => console.log()}
-                text="Upload your own design"
-              />
+
+
+
+              <Typography
+                sx={{
+                  color: (theme) => theme.palette.primary.main,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  position: 'relative',
+                  zIndex: 1,
+                }}
+                onClick={() => { hiddenFileInput?.current?.click() }}
+              >
+                <UploadFile
+                  sx={{
+                    p: 0,
+                    m: 0,
+                    mr: 1,
+                    cursor: 'pointer',
+                  }}
+                />
+                Upload your own design
+                <input
+                  id='fileInput'
+                  style={{
+                    display: 'none',
+                  }}
+                  ref={hiddenFileInput}
+                  type='file'
+                  onChange={(e) => {
+                    if (e.target.files) {
+                      let targetFile = e.target.files[0];
+                      const newImages = {
+                        file: targetFile,
+                        url: URL.createObjectURL(targetFile),
+                      }
+                      try {
+                        uploadImages.mutate([
+                          newImages.file
+                        ]);
+                        setAlert({
+                          open: true,
+                          message: "Image upload successfuly!",
+                          severity: 'success',
+                        });
+                      } catch (error) {
+                        setAlert({
+                          open: true,
+                          message: String(error),
+                          severity: 'error',
+                        });
+                      }
+
+
+                    }
+                  }}
+                />
+              </Typography>
             </Grid>
           </Grid>
         </Grid>
-      </Grid>
+      </Grid >
     </>
   );
 };
