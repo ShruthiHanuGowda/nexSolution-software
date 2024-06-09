@@ -99,6 +99,6 @@ export function calcDifferentHoursHeight(slotMinTime, slotMaxTime) {
 
   // Calculate the difference in hours
   const diffHours = (maxTimeDate - minTimeDate) / (1000 * 60 * 60);
-  const height = diffHours * 96 + 26;
+  const height = diffHours * 96 + 27;
   return height;
 }

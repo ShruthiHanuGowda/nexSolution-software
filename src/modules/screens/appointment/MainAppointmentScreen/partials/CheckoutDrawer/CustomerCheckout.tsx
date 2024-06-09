@@ -10,6 +10,7 @@ import { useSetAtom } from 'jotai';
 import { Body2, Box, Divider, InputText } from '@flyksoft/design/components';
 import { AddSquare, MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import AddNewCustomer from '../WaitListDrawer/NewEntryWaitlist/AddNewCustomer';
@@ -23,7 +24,7 @@ const CustomerCheckout = ({ invoiceId }) => {
 
   const { data: customers } = useGetSearchCustomers(searchCustomerPhrase);
 
-  const { data: invoiceDetails } = useGetInvoiceDetail(invoiceId);
+  const { data: invoiceDetails, isLoading } = useGetInvoiceDetail(invoiceId);
 
   const updateInvoiceCustomer = useUpdateInvoiceCustomer(invoiceId);
 
@@ -57,6 +58,9 @@ const CustomerCheckout = ({ invoiceId }) => {
       }
     );
   };
+  if (isLoading) {
+    return <Loading />;
+  }
   return (
     <Box sx={{ pt: 1 }}>
       {showAddNewCustomer ? (
@@ -189,8 +193,9 @@ const CustomerCheckout = ({ invoiceId }) => {
                   }}
                 >
                   <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
-                    {invoiceDetails?.customer?.firstName}{' '}
-                    {invoiceDetails?.customer?.lastName}
+                    {!invoiceDetails?.customer
+                      ? 'Walk in'
+                      : `${invoiceDetails?.customer?.firstName} ${invoiceDetails?.customer?.lastName}`}
                   </Body2>
                 </Box>
                 <TrashSvg
@@ -199,29 +204,33 @@ const CustomerCheckout = ({ invoiceId }) => {
                 />
               </Box>
             </Box>
-            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-              <MessageSvg />
-              <Body2
-                sx={{
-                  fontSize: '14px',
-                  fontWeight: '500',
-                }}
-              >
-                {invoiceDetails?.customer?.email}
-              </Body2>
-            </Box>
-            <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-              <CallSvg />
-              <Body2
-                sx={{
-                  fontSize: '14px',
-                  fontWeight: '500',
-                }}
-              >
-                {invoiceDetails?.customer?.phone?.prefix}{' '}
-                {invoiceDetails?.customer?.phone?.number}
-              </Body2>
-            </Box>
+            {invoiceDetails?.customer?.email && (
+              <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                <MessageSvg />
+                <Body2
+                  sx={{
+                    fontSize: '14px',
+                    fontWeight: '500',
+                  }}
+                >
+                  {invoiceDetails?.customer?.email}
+                </Body2>
+              </Box>
+            )}
+            {invoiceDetails?.customer?.phone?.number && (
+              <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                <CallSvg />
+                <Body2
+                  sx={{
+                    fontSize: '14px',
+                    fontWeight: '500',
+                  }}
+                >
+                  {invoiceDetails?.customer?.phone?.prefix}{' '}
+                  {invoiceDetails?.customer?.phone?.number}
+                </Body2>
+              </Box>
+            )}
           </Box>
           <Divider />
         </>

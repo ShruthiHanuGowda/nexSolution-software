@@ -309,3 +309,31 @@ export const useDeleteProductImage = (productId: string) => {
     }
   );
 };
+
+const fetchBusinessDetails = async (token: string) => {
+  const response = await fetch(`${BASE_URL}/business`, {
+    headers: {
+      token: token,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetBusinessDetails = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    'businessDetail',
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchBusinessDetails(loginResponse?.accessToken);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};

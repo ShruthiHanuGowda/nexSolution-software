@@ -65,7 +65,17 @@ export const CheckoutDrawer = () => {
       </Box>
 
       <Divider sx={{ mt: 3 }} />
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 3,
+          p: 3,
+          position: 'sticky',
+          bottom: 0,
+          backgroundColor: 'white',
+        }}
+      >
         <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
           <Typography fontSize={14} fontWeight={600}>
             Subtotal

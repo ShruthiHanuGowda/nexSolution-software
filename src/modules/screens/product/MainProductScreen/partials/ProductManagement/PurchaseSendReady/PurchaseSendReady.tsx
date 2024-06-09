@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { styled } from '@mui/material';
 import RadioGroup from '@mui/material/RadioGroup';
+import { useGetBusinessDetails } from 'apis/Product/ProductApi';
 import { useCreatePurchaseOrder } from 'apis/PurchaseOrder/PurchaseOrderApi';
 import { useFormik } from 'formik';
 import { useAtom, useAtomValue } from 'jotai';
@@ -33,6 +34,8 @@ export const PurchaseSendReady = () => {
     setAddress((event.target as HTMLInputElement).value);
   }
   const createPurchaseOrder = useCreatePurchaseOrder();
+  const { data: businessData } = useGetBusinessDetails();
+
   console.log('purchaseOrder', purchaseOrder);
   const onSubmit = async (values, actions) => {
     setPurchaseOrder({
@@ -98,6 +101,17 @@ export const PurchaseSendReady = () => {
       return <ErrorTitle>Please Fill Form</ErrorTitle>;
     }
   };
+
+  useEffect(() => {
+    if (businessData) {
+      setValues({
+        recipientName: businessData.name,
+        recipientEmail: businessData.email,
+        recipientPhone: businessData.phone,
+        recipientAddress: businessData.address,
+      });
+    }
+  }, [businessData]);
   return (
     <>
       <Grid sx={{ display: 'flex', flexDirection: 'column' }}>
@@ -169,7 +183,7 @@ export const PurchaseSendReady = () => {
                     Name
                   </Body2>
                   <Body1 fontSize={15} fontWeight={500}>
-                    {purchaseOrder?.recipientAddress?.name}
+                    {businessData?.name}
                   </Body1>
                 </Grid>
                 <Grid item lg={12} mt={3}>
@@ -195,7 +209,7 @@ export const PurchaseSendReady = () => {
                     Email
                   </Body2>
                   <Body1 fontSize={15} fontWeight={500}>
-                    {purchaseOrder?.recipientAddress?.email}
+                    {businessData?.email}
                   </Body1>
                 </Grid>
                 <Grid item lg={12} mt={3}>

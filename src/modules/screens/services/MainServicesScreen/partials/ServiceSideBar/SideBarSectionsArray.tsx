@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useGetServicesQuery } from 'apis';
+import { useGetAllServicesQuery } from 'apis/Service/serviceApis';
 
 import { Button, InputText } from '@flyksoft/design';
 import { Grid } from '@flyksoft/design/components/importer';
@@ -10,7 +10,7 @@ import { SideBarSectionSub } from './partials';
 
 const SideBarSectionsArray = () => {
   const [query, setQuery] = useState('');
-  const { data } = useGetServicesQuery(query);
+  const { data } = useGetAllServicesQuery(query);
   const navigate = useNavigate();
 
   return (
@@ -55,14 +55,12 @@ const SideBarSectionsArray = () => {
           }}
         />
       </Grid>
-      {data?.results
-        ?.slice(0, -1)
-        ?.map((category) => (
-          <SideBarSectionSub
-            key={category.name}
-            category={category}
-          ></SideBarSectionSub>
-        ))}
+      {data?.results?.map((category) => (
+        <SideBarSectionSub
+          key={category.name}
+          category={category}
+        ></SideBarSectionSub>
+      ))}
     </Grid>
   );
 };

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Select, styled } from '@mui/material';
+import { Checkbox, ListItemText, Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
 import {
@@ -80,7 +80,7 @@ export const AddService = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [imageURLs, setImageURLs] = useState<string[]>([]);
-
+  const [showServicePriceHome, setShowServicePriceHome] = useState(false);
   const [proccesingTime, setProccesingTime] = useState<boolean>(false);
 
   const [bufferTime, setBufferingTime] = useState<boolean>(false);
@@ -110,7 +110,7 @@ export const AddService = () => {
         category: serviceDetail?.category?.id,
         duration: serviceDetail?.duration,
         price: serviceDetail?.price,
-        branches: [serviceDetail?.branches?.[0]?.id],
+        branches: serviceDetail?.branches?.map((branch) => branch.id),
         vat: serviceDetail?.vat?.id,
         loyaltyPoint: serviceDetail?.loyaltyPoint,
         processingTime: serviceDetail?.processingTime,
@@ -593,6 +593,7 @@ export const AddService = () => {
                 }}
               />
             </Grid>
+
             <Grid item mb={2}>
               <Body2
                 sx={{
@@ -605,24 +606,24 @@ export const AddService = () => {
               </Body2>
               <Select
                 id='branches'
+                multiple
                 onBlur={handleBlur}
-                value={
-                  branches?.find((branch) => branch.id === values.branches?.[0])
-                    ?.name || 'Select an option'
-                }
+                value={values.branches || []}
                 onChange={(e) => {
-                  const selectedBranchName = e.target.value;
-                  const selectedBranch = branches?.find(
-                    (branch) => branch.name === selectedBranchName
-                  );
-                  setFieldValue('branches', [selectedBranch?.id as string]);
+                  setFieldValue('branches', e.target.value);
                 }}
-                defaultValue='beautiful minds salon'
+                renderValue={(selected) =>
+                  branches
+                    .filter((branch) => selected.includes(branch?.id))
+                    .map((branch) => branch.name)
+                    .join(', ')
+                }
                 fullWidth
               >
                 {branches?.map((cat: { name: string; id: string }) => (
-                  <MenuItem id={cat.id} value={cat.name}>
-                    {cat.name}
+                  <MenuItem id={cat.id} value={cat.id}>
+                    <Checkbox checked={values.branches.indexOf(cat.id) > -1} />
+                    <ListItemText primary={cat.name} />
                   </MenuItem>
                 ))}
               </Select>
@@ -638,36 +639,39 @@ export const AddService = () => {
                     checked={values.serviceAtHome}
                     onChange={() => {
                       setFieldValue('serviceAtHome', !values.serviceAtHome);
+                      setShowServicePriceHome(!showServicePriceHome);
                     }}
                   />
                 }
                 label='Service at home'
               />
             </Grid>
-            <Grid item mb={2} lg={4}>
-              <Body2
-                sx={{
-                  color: (theme: any) => theme.palette.text.primary,
-                  fontWeight: 600,
-                }}
-                mb={1}
-              >
-                Price
-              </Body2>
-              <InputText
-                size='small'
-                placeholder='e.g. AED 100.00'
-                name='price2'
-                id='price2'
-                value={''}
-                onChange={() => {}}
-                onBlur={() => {}}
-                type='number'
-                inputProps={{
-                  min: 0,
-                }}
-              />
-            </Grid>
+            {showServicePriceHome && (
+              <Grid item mb={2} lg={4}>
+                <Body2
+                  sx={{
+                    color: (theme: any) => theme.palette.text.primary,
+                    fontWeight: 600,
+                  }}
+                  mb={1}
+                >
+                  Price
+                </Body2>
+                <InputText
+                  size='small'
+                  placeholder='e.g. AED 100.00'
+                  name='price2'
+                  id='price2'
+                  value={''}
+                  onChange={() => {}}
+                  onBlur={() => {}}
+                  type='number'
+                  inputProps={{
+                    min: 0,
+                  }}
+                />
+              </Grid>
+            )}
             <Grid mt={3}>
               <TextImageUploader
                 setImage={(url: string) => setImageURLs(url)}
