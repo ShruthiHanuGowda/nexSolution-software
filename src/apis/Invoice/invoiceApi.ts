@@ -882,3 +882,57 @@ export const useApplyInvoiceDailyDiscount = (
     }
   );
 };
+
+const applyInvoiceNote = async (
+  invoiceId: string,
+  note: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/invoice/${invoiceId}/updateNote`, {
+    method: 'PATCH',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      note: note,
+    }),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useApplyInvoiceNote = (invoiceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+
+  return useMutation(
+    (note: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return applyInvoiceNote(invoiceId, note, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+        setAlert({
+          open: true,
+          message: 'Invoice Note successfully updated.',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};
