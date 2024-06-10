@@ -32,14 +32,12 @@ export const AddManualPackage = () => {
   const { data: customers, isLoading, isError } = useGetCustomersQuery('');
   const { data: menueServices, isLoading: getServicesLoading } =
     useGetServicesQuery('');
-  console.log('menueServices: ', menueServices);
   const { data: menueProducts, isLoading: loadingProduct } = useGetProducts(
     '',
     '',
     'category',
     ''
   );
-  console.log('menueProducts: ', menueProducts);
   const [groupMembers, setGroupMembers] = useState<GroupMember[]>([]);
 
   const {
@@ -83,8 +81,6 @@ export const AddManualPackage = () => {
     validationSchema: manualPackageSchema,
     onSubmit,
   });
-  console.log('values***: ', values);
-  console.log('errors***: ', errors);
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Grid

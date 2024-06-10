@@ -1,10 +1,11 @@
+import React from 'react';
 import { TextField } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import React from 'react';
 
+import { Body2 } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { SearchSvg } from '@flyksoft/icons/svg';
 const ITEM_HEIGHT = 68;
@@ -76,7 +77,7 @@ export const MenuMultipleChoiceGrouped: React.FC<
         </Grid>
         {props?.options?.map((option) => {
           return (
-            <div>
+            <div style={{ backgroundColor: '#F7F7F9' }}>
               <MenuItem
                 disabled={true}
                 onClick={() => console.log('meanng')}
@@ -97,14 +98,34 @@ export const MenuMultipleChoiceGrouped: React.FC<
                     onClick={() => props.handleChange(service)}
                     key={service.id}
                     value={service.id}
-                    sx={{ py: 0 }}
+                    sx={{ py: 0, justifyContent: 'space-between' }}
                   >
-                    <Checkbox
-                      checked={props.selected.some(
-                        (sel) => sel.id === service.id
-                      )}
-                    />
-                    <ListItemText primary={service.name} />
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <Checkbox
+                        checked={props.selected.some(
+                          (sel) => sel.id === service.id
+                        )}
+                      />
+                      <ListItemText
+                        sx={{
+                          '& .MuiTypography-root': {
+                            fontSize: '14px',
+                            fontWeight: '600',
+                          },
+                        }}
+                        primary={service.name}
+                      />
+                    </Box>
+                    <Body2
+                      fontWeight={600}
+                      fontSize={12}
+                    >{`${service?.currencyType} ${service?.price}`}</Body2>
                   </MenuItem>
                 );
               })}

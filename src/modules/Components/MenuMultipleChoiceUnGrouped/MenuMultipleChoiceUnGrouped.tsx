@@ -6,6 +6,7 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { ProductMember } from 'types/PackageSetup/ProductMember';
 
+import { Body2 } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { SearchSvg } from '@flyksoft/icons/svg';
 const ITEM_HEIGHT = 48;
@@ -22,6 +23,7 @@ interface IMenuMultipleChoiceUnGroupedProps {
 export const MenuMultipleChoiceUnGrouped: React.FC<
   IMenuMultipleChoiceUnGroupedProps
 > = (props) => {
+  console.log('options: ', props.options);
   return (
     <div>
       <Menu
@@ -38,7 +40,9 @@ export const MenuMultipleChoiceUnGrouped: React.FC<
             width: '400px',
           },
         }}
-        sx={{ '& .MuiList-root': { paddingTop: '0' } }}
+        sx={{
+          '& .MuiList-root': { paddingTop: '0' },
+        }}
       >
         <Grid
           item
@@ -69,12 +73,33 @@ export const MenuMultipleChoiceUnGrouped: React.FC<
             onClick={() => props.handleChange(option)}
             key={option.id}
             value={option.id}
-            sx={{ py: 0 }}
+            sx={{ py: 0, justifyContent: 'space-between' }}
           >
-            <Checkbox
-              checked={props.selected.some((sel) => sel.id === option.id)}
-            />
-            <ListItemText primary={option.name} />
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+              }}
+            >
+              <Checkbox
+                checked={props.selected.some((sel) => sel.id === option.id)}
+              />
+              <ListItemText
+                sx={{
+                  '& .MuiTypography-root': {
+                    fontSize: '14px',
+                    fontWeight: '600',
+                  },
+                }}
+                primary={option.name}
+              />
+            </Box>
+            <Box>
+              <Body2 fontSize={12} fontWeight={600}>
+                {`${option.currencyType} ${option.price}`}
+              </Body2>
+            </Box>
           </MenuItem>
         ))}
       </Menu>

@@ -41,7 +41,6 @@ export const TablePackage: React.FC<ITablePackage> = ({
   const [withProductSelected, setWithProductSelected] = useState<
     ProductMember[]
   >([]);
-  console.log('groupMembers:  ', groupMembers);
   const handleServiceChange = (value: IOption, serviceMemberId: string) => {
     setWithServiceSelected((prevState) => {
       if (prevState.some((serv) => serv.id === value.id)) {
