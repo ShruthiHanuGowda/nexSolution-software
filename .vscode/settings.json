@@ -12,7 +12,11 @@
     "editor.formatOnSave": true
   },
   "[typescriptreact]": {
+<<<<<<< HEAD
     "editor.defaultFormatter": "dbaeumer.vscode-eslint",
+=======
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+>>>>>>> 4f38a561 (giftcard promote done)
     "editor.formatOnSave": true
   },
   "editor.codeActionsOnSave": {
