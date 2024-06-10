@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Select, styled } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -6,6 +6,7 @@ import { useGetCustomersQuery } from 'apis/Customer/customerApi';
 import { useGetProducts } from 'apis/Product/ProductApi';
 import { useGetServicesQuery } from 'apis/Service/serviceApis';
 import { useCreateManualPackage } from 'apis/settings/PackageSetup/PackageSetup';
+import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useFormik } from 'formik';
 import { manualPackageSchema } from 'schemas';
 import { CustomerResponse } from 'types/Customer/customer';
@@ -23,6 +24,7 @@ import {
   Switch,
 } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { ROUTES } from '@flyksoft/routes/router';
 
 import { TablePackage } from '../AddPackageSetup/partials';
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
@@ -39,11 +41,12 @@ export const AddManualPackage = () => {
     ''
   );
   const [groupMembers, setGroupMembers] = useState<GroupMember[]>([]);
+  const { data: vats } = useGetVatsQuery();
 
   const {
     handleCreateManualPackage,
     isLoading: createManualPackageLoading,
-    isError: errorManualPackage,
+    isSuccess: successManualPackage,
   } = useCreateManualPackage();
 
   const onSubmit = async (values, actions) => {
@@ -88,6 +91,15 @@ export const AddManualPackage = () => {
     });
     return total;
   };
+
+  useEffect(() => {
+    if (successManualPackage) {
+      resetForm();
+      setGroupMembers([]);
+      navigate(ROUTES.SETTING_PACKAGE_LIST.main.href);
+    }
+  }, [successManualPackage]);
+
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Grid
@@ -190,6 +202,42 @@ export const AddManualPackage = () => {
               </Select>
               {errors.customer && touched.customer && (
                 <ErrorTitle>{errors.customer}</ErrorTitle>
+              )}
+            </Grid>
+            <Grid item mb={2} mr={30}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                }}
+                mb={1}
+              >
+                Vat
+              </Body2>
+              <Select
+                fullWidth
+                id='vat'
+                onBlur={handleBlur}
+                value={
+                  vats?.results.find((vat) => vat.id === values.vat)?.amount ||
+                  'Select an option'
+                }
+                onChange={(e) => {
+                  const selectedVatAmount = e.target.value;
+                  const selectedVat = vats?.results?.find(
+                    (vat) => vat.amount === selectedVatAmount
+                  );
+                  setFieldValue('vat', selectedVat?.id as string);
+                }}
+              >
+                {vats?.results?.map((vat) => (
+                  <MenuItem key={vat.id} value={vat.amount}>
+                    {vat.amount}
+                  </MenuItem>
+                ))}
+              </Select>
+              {errors.vat && touched.vat && (
+                <ErrorTitle>{errors.vat}</ErrorTitle>
               )}
             </Grid>
             <Grid item mb={2}>
@@ -306,6 +354,7 @@ export const AddManualPackage = () => {
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
                 type='submit'
+                disabled={createManualPackageLoading}
               >
                 Create
               </Button>
