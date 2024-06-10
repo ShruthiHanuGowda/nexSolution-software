@@ -18,6 +18,13 @@ export const customerSchema = yup.object().shape({
   allowOnlineBooking: yup.boolean().required(),
 });
 
+export const customerShortcutSchema = yup.object().shape({
+  firstName: yup.string().required(),
+  lastName: yup.string().required(),
+  email: yup.string().email(),
+  phone: yup.string().required(),
+});
+
 export const employeeSchema = yup.object().shape({
   firstName: yup.string().required(),
   lastName: yup.string().required(),

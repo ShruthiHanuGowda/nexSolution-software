@@ -1,44 +1,37 @@
-import {
-  Box,
-  Button,
-  FormHelperText,
-  Grid,
-  MenuItem,
-  Select,
-} from '@mui/material';
-import { useCreateCustomer } from 'apis/Customer/customerApi';
+import { Box, Button, Grid } from '@mui/material';
+import { useCreateCustomerShortCut } from 'apis/Customer/customerApi';
 import { useFormik } from 'formik';
-import { countries } from 'helpers/countries';
 import { parsePhoneNumber } from 'helpers/phone';
 import { useAtom } from 'jotai';
 import { MuiTelInput } from 'mui-tel-input';
-import { customerSchema } from 'schemas';
+import { customerShortcutSchema } from 'schemas';
 
 import { Body2, InputText } from '@flyksoft/design/components';
 
 import { appointmentAtom } from '../../../MainAppointmentScreen';
 const AddNewCustomer = ({ onClose }) => {
-  const createCustomer = useCreateCustomer();
+  const createCustomer = useCreateCustomerShortCut();
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
 
   const formik = useFormik({
     initialValues: {
       firstName: '',
       lastName: '',
-      day: '',
-      month: '',
-      year: '',
+      // day: '',
+      // month: '',
+      // year: '',
       email: '',
       phone: '',
-      gender: '',
-      country: '',
-      address: '',
-      reminderByEmail: false,
-      reminderBySms: false,
-      reminderByWhatsapp: false,
-      allowOnlineBooking: false,
+      // gender: '',
+      // country: '',
+      // address: '',
+      // reminderByEmail: false,
+      // reminderBySms: false,
+      // reminderByWhatsapp: false,
+      // allowOnlineBooking: false,
     },
     onSubmit: async (values) => {
+      console.log('values', values);
       try {
         await createCustomer.mutate({
           ...values,
@@ -53,7 +46,7 @@ const AddNewCustomer = ({ onClose }) => {
         console.error(error);
       }
     },
-    validationSchema: customerSchema,
+    validationSchema: customerShortcutSchema,
   });
   return (
     <form
@@ -111,7 +104,7 @@ const AddNewCustomer = ({ onClose }) => {
             }
           />
         </Grid>
-        <Grid item lg={12} mt={3}>
+        {/* <Grid item lg={12} mt={3}>
           <Body2
             mb={1}
             fontSize={14}
@@ -140,7 +133,7 @@ const AddNewCustomer = ({ onClose }) => {
               {formik.errors.gender}
             </FormHelperText>
           ) : null}
-        </Grid>
+        </Grid> */}
         <Grid item lg={12} mt={3}>
           <Body2
             mb={1}
@@ -193,7 +186,7 @@ const AddNewCustomer = ({ onClose }) => {
               : ''
           }
         />
-        <Box
+        {/* <Box
           sx={{
             mt: 3,
             lg: 12,
@@ -229,7 +222,7 @@ const AddNewCustomer = ({ onClose }) => {
               {formik.errors.country}
             </FormHelperText>
           ) : null}
-        </Box>
+        </Box> */}
         <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, mt: 3 }}>
           <Button variant='outlined' onClick={() => onClose()}>
             Cancel
