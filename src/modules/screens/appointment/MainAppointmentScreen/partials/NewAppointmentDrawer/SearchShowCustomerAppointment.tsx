@@ -39,6 +39,7 @@ const SearchShowCustomerAppointment = ({
     matchFrom: 'any',
     stringify: (option) => `${option.label} ${option.phone}`,
   });
+  console.log('appointmentInfo', appointmentInfo);
   return (
     <Box sx={{ pt: 1, mb: '40px' }}>
       {!appointmentInfo?.customer?.label ? (

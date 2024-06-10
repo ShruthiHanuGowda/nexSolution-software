@@ -110,6 +110,15 @@ export const PurchaseSendReady = () => {
         recipientPhone: businessData.phone,
         recipientAddress: businessData.address,
       });
+      setPurchaseOrder({
+        ...purchaseOrder,
+        recipientAddress: {
+          name: businessData.name,
+          email: businessData.email,
+          phone: businessData.phone,
+          address: businessData.address,
+        },
+      });
     }
   }, [businessData]);
   return (
@@ -196,7 +205,7 @@ export const PurchaseSendReady = () => {
                     Address
                   </Body2>
                   <Body1 fontSize={15} fontWeight={500}>
-                    {purchaseOrder?.recipientAddress?.address}
+                    {businessData?.address}
                   </Body1>
                 </Grid>
                 <Grid item lg={12} mt={3}>
@@ -222,7 +231,7 @@ export const PurchaseSendReady = () => {
                     Phone Number
                   </Body2>
                   <Body1 fontSize={15} fontWeight={500}>
-                    {purchaseOrder?.recipientAddress?.phone}
+                    {businessData?.phone}
                   </Body1>
                 </Grid>
               </>

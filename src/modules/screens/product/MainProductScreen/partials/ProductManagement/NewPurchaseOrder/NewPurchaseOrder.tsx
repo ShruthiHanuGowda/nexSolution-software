@@ -57,6 +57,7 @@ export const initialPurchaseOrder = {
   totalPrice: null,
   totalVat: null,
   subTotal: null,
+  totalReceivedPrice: 0,
 };
 
 export const purchaseOrderAtom = atom<PurchaseOrder>(initialPurchaseOrder);

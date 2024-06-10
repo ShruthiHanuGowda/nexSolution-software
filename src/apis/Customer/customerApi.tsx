@@ -1,12 +1,13 @@
-import { loginResponseAtom } from 'apis/Login/AuthApi';
-import axios from 'axios';
-import { useAtomValue } from 'jotai';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
+import axios from 'axios';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { CustomerResponse } from 'types/Customer/customer';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { appointmentAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 import {
   customerAppointmentHistoryFilter,
   customerProductHistoryFilter,
@@ -33,18 +34,27 @@ const createCustomer = async (
   return response.json();
 };
 
-export const createCustomerShortCut = async (
-  newCustomer: any
-): Promise<any> => {
-  const response = await axios.post(
-    `${BASE_URL}/customer/shortcut`,
-    newCustomer
-  );
+export const createCustomerShortCut = async (customer: any): Promise<any> => {
+  const response = await axios.post(`${BASE_URL}/customer/shortcut`, customer);
 
   if (!response) {
     throw new Error('Network response was not ok');
   }
   return response.data;
+};
+const createNewCustomerShortCut = async (customer: any, token: string) => {
+  const response = await fetch(`${BASE_URL}/customer/shortcut`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(customer),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
 };
 
 const fetchFilteredCustomers = async (
@@ -92,25 +102,28 @@ export const useCreateCustomer = () => {
 };
 
 export const useCreateCustomerShortCut = () => {
-  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
-  const location = useLocation();
-
+  const setAppointmentInfo = useSetAtom(appointmentAtom);
   return useMutation(
-    (newService: any) => {
+    (customer: any) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return createCustomerShortCut(
-        branchId!,
-        newService,
-        loginResponse.accessToken
-      );
+      return createNewCustomerShortCut(customer, loginResponse.accessToken);
     },
     {
-      onSuccess: (e) => {
+      onSuccess: (data) => {
+        // data is the response from your createNewCustomerShortCut
+        setAppointmentInfo((prev) => ({
+          ...prev,
+          customer: {
+            label: data.name,
+            id: data.id,
+            phone: data.phone,
+            email: data.email,
+          }, // set the customer info in the appointment
+        }));
         queryClient.refetchQueries('filteredCustomers');
       },
     }
@@ -154,7 +167,7 @@ export const useGetFilteredCustomer = () => {
       );
     },
     {
-      onSuccess: () => { },
+      onSuccess: () => {},
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
@@ -344,7 +357,7 @@ export const useGetFilteredHistoryAppointment = (customerId: string) => {
       );
     },
     {
-      onSuccess: () => { },
+      onSuccess: () => {},
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
@@ -393,7 +406,7 @@ export const useGetFilteredHistoryProduct = (customerId: string) => {
       );
     },
     {
-      onSuccess: () => { },
+      onSuccess: () => {},
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
