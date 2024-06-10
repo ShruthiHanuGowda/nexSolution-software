@@ -1,20 +1,26 @@
 import { useState } from 'react';
-import { Grid, Box, Divider } from '@flyksoft/design/components/importer';
+import { useNavigate, useParams } from 'react-router-dom';
+import { Skeleton } from '@mui/material';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useGetManualPackageDetails } from 'apis/settings/PackageSetup/PackageSetup';
+
+import { Hidden, Tab, Tabs } from '@flyksoft/design';
+import { Avatar } from '@flyksoft/design/components/dataDisplay/Avatar/Avatar';
 import {
   Body1,
   Body2,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useNavigate } from 'react-router-dom';
-import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
-import { PackageDetailList } from './partials/PackageDetailList/PackageDetailList';
-import { Avatar } from '@flyksoft/design/components/dataDisplay/Avatar/Avatar';
-import { Hidden, Tab, Tabs } from '@flyksoft/design';
-import { PackagePaymentList } from './partials/PackagePaymentList/PackagePaymentList';
-import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
-import { ROUTES } from '@flyksoft/routes/router';
-import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { Box, Divider, Grid } from '@flyksoft/design/components/importer';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
+import { ROUTES } from '@flyksoft/routes/router';
+
+import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
+
+import { PackageDetailList } from './partials/PackageDetailList/PackageDetailList';
+import { PackagePaymentList } from './partials/PackagePaymentList/PackagePaymentList';
+
 import './PackageDetail.css';
 function CustomTabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -53,8 +59,14 @@ export const PackagDetails = () => {
   ];
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
+  const { id } = useParams();
   const [value, setValue] = useState(0);
-
+  const {
+    data: manualPackageDetail,
+    isLoading,
+    isSuccess,
+  } = useGetManualPackageDetails(id);
+  console.log('manualPackageDetail: ', manualPackageDetail);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -135,63 +147,67 @@ export const PackagDetails = () => {
               </Box>
             </Grid>
             <Grid item>
-              <Box>
-                <CustomTabPanel value={value} index={0}>
-                  <Hidden mdDown>
-                    <>
-                      <Grid
-                        item
-                        ml={2}
-                        mt={2}
-                        mb={2}
-                        sx={{ display: 'flex', alignItems: 'center' }}
-                      >
-                        <Avatar
-                          sx={{
-                            width: { lg: 66, xs: 40 },
-                            height: { lg: 66, xs: 40 },
-                          }}
-                        />
-                        <Box
-                          ml={3}
-                          sx={{ display: 'flex', flexDirection: 'column' }}
+              {isLoading ? (
+                <Skeleton width={100} />
+              ) : (
+                <Box>
+                  <CustomTabPanel value={value} index={0}>
+                    <Hidden mdDown>
+                      <>
+                        <Grid
+                          item
+                          ml={2}
+                          mt={2}
+                          mb={2}
+                          sx={{ display: 'flex', alignItems: 'center' }}
                         >
-                          <Body2 fontWeight={600} fontSize={16}>
-                            Martin Peter
-                          </Body2>
+                          <Avatar
+                            sx={{
+                              width: { lg: 66, xs: 40 },
+                              height: { lg: 66, xs: 40 },
+                            }}
+                          />
+                          <Box
+                            ml={3}
+                            sx={{ display: 'flex', flexDirection: 'column' }}
+                          >
+                            <Body2 fontWeight={600} fontSize={16}>
+                              Martin Peter
+                            </Body2>
+                            <Body2
+                              mt={2}
+                              sx={{ color: '#808080' }}
+                              fontSize={12}
+                              fontWeight={500}
+                            >
+                              Customer since November 2023
+                            </Body2>
+                          </Box>
+                        </Grid>
+                        <Grid item ml={2} mt={2}>
                           <Body2
-                            mt={2}
+                            mb={2}
                             sx={{ color: '#808080' }}
-                            fontSize={12}
+                            fontSize={15}
                             fontWeight={500}
                           >
-                            Customer since November 2023
+                            Expire Date
                           </Body2>
-                        </Box>
-                      </Grid>
-                      <Grid item ml={2} mt={2}>
-                        <Body2
-                          mb={2}
-                          sx={{ color: '#808080' }}
-                          fontSize={15}
-                          fontWeight={500}
-                        >
-                          Expire Date
-                        </Body2>
-                        <Body1 fontSize={14} fontWeight={500}>
-                          After 3 month
-                        </Body1>
-                      </Grid>
-                      <Grid item mt={2}>
-                        <PackageDetailList />
-                      </Grid>
-                    </>
-                  </Hidden>
-                </CustomTabPanel>
-                <CustomTabPanel value={value} index={1}>
-                  <PackagePaymentList />
-                </CustomTabPanel>
-              </Box>
+                          <Body1 fontSize={14} fontWeight={500}>
+                            After 3 month
+                          </Body1>
+                        </Grid>
+                        <Grid item mt={2}>
+                          <PackageDetailList />
+                        </Grid>
+                      </>
+                    </Hidden>
+                  </CustomTabPanel>
+                  <CustomTabPanel value={value} index={1}>
+                    <PackagePaymentList />
+                  </CustomTabPanel>
+                </Box>
+              )}
             </Grid>
           </Grid>
         </Grid>

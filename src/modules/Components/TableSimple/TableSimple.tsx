@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import moment from 'moment';
 
 import {
   Body2,
@@ -15,11 +16,10 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { MoreDotsSvg } from '@flyksoft/icons/svg';
-import { ROUTES } from '@flyksoft/routes/router';
-import { ImportSvg } from '@flyksoft/icons/svg/common/ImportSvg';
 import { ExportSvg } from '@flyksoft/icons/svg/common/ExportSvg';
+import { ImportSvg } from '@flyksoft/icons/svg/common/ImportSvg';
 import { RefreshSvg } from '@flyksoft/icons/svg/common/RefreshSvg';
-
+import { ROUTES } from '@flyksoft/routes/router';
 export const TableSimple = (props) => {
   const navigate = useNavigate();
   return (
@@ -72,12 +72,15 @@ export const TableSimple = (props) => {
               }}
               key={index}
             >
-              <TableCell scope='row'>{row.ID}</TableCell>
-              <TableCell>{row.Date}&nbsp;</TableCell>
-              <TableCell>{row.PackageName}&nbsp;</TableCell>
-              <TableCell>{row.Customer}&nbsp;</TableCell>
-              <TableCell>{row.Status}&nbsp;</TableCell>
-              <TableCell>{row.Price}&nbsp;</TableCell>
+              <TableCell scope='row'>{row.id}</TableCell>
+              <TableCell>
+                {' '}
+                {moment(row.createdAt).format('YYYY-MM-DD')}{' '}
+              </TableCell>
+              <TableCell>{row.name}</TableCell>
+              <TableCell>{row.customer}&nbsp;</TableCell>
+              <TableCell>{row.status}&nbsp;</TableCell>
+              <TableCell>{row.price}&nbsp;</TableCell>
               <TableCell onClick={(event) => event.stopPropagation()}>
                 <PopupState variant='popover' popupId='demo-popup-menu'>
                   {(popupState) => (

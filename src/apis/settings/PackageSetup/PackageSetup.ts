@@ -118,3 +118,55 @@ export const useCreateManualPackage = () => {
   });
   return { handleCreateManualPackage, isLoading, isSuccess };
 };
+
+export const useGetManualPackages = () => {
+  const { data, isLoading } = useQuery({
+    queryKey: ['manual-packages'],
+    queryFn: () => axios.get(`${BASE_URL}/manualPackages/`).then((x) => x.data),
+  });
+
+  return { data, isLoading };
+};
+
+export const useDeleteManualPackage = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: deleteManualPackageHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['delete-manual-package'],
+    mutationFn: (manualPId: string) =>
+      axios.delete(`${BASE_URL}/manualPackage/${manualPId}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['manual-packages']);
+      setAlert({
+        open: true,
+        message: 'manual package deleted successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { deleteManualPackageHandler, isLoading, isSuccess };
+};
+
+export const useGetManualPackageDetails = (id?: string) => {
+  const { data: manualPackageDetail, isLoading } = useQuery({
+    queryKey: ['manual-package', id],
+    queryFn: () =>
+      axios.get(`${BASE_URL}/manualPackage/${id}/details`).then((x) => x.data),
+    enabled: !!id,
+  });
+
+  return { manualPackageDetail, isLoading };
+};

@@ -735,11 +735,20 @@ export const ROUTES = {
     },
   },
 
-  SETTING_PACKAGE_DETAILS: {
+  SETTING_MANUAL_PACKAGE_DETAILS: {
     main: {
       icon: <SettingHomeSvg />,
-      path: '/setting/package_details',
-      href: accessRoutes('/setting/package_details'),
+      path: '/setting/manual-package_details/:id',
+      href: accessRoutes('/setting/manual-package_details/:id'),
+      title: 'Settings',
+    },
+  },
+
+  SETTING_MANUAL_PACKAGE_DETAILS_BASE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/manual-package_details',
+      href: accessRoutes('/setting/manual-package_details'),
       title: 'Settings',
     },
   },
@@ -2306,8 +2315,9 @@ export const router = createBrowserRouter(
                 },
                 {
                   path:
-                    defineRoutes(ROUTES.SETTING_PACKAGE_DETAILS.main.path) +
-                    '/',
+                    defineRoutes(
+                      ROUTES.SETTING_MANUAL_PACKAGE_DETAILS.main.path
+                    ) + '/',
                   element: <PackagDetails />,
                 },
                 {

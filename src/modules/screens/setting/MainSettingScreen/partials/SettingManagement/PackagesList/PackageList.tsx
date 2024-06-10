@@ -1,12 +1,20 @@
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import useMediaQuery from '@mui/material/useMediaQuery';
 import { useNavigate } from 'react-router-dom';
-import { TableSimple } from '@flyksoft/modules/Components/TableSimple/TableSimple';
+import { Skeleton } from '@mui/material';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import {
+  useDeleteManualPackage,
+  useGetManualPackages,
+} from 'apis/settings/PackageSetup/PackageSetup';
+
+import { Box, Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { SearchSvg } from '@flyksoft/icons/svg';
-import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
 import { ROUTES } from '@flyksoft/routes/router';
+
+import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
+
+import { ManualPackageTable } from './ManualPackageTable/ManualPackageTable';
 
 const TABLE_HEADERS = [
   'ID',
@@ -17,21 +25,29 @@ const TABLE_HEADERS = [
   'Price',
 ];
 
-const TABLE_ROWS = [
-  {
-    ID: '1',
-    Date: '2/22/2024',
-    PackageName: 'Manual pc1',
-    Customer: 'Martin Peter',
-    Status: 'Completed',
-    Price: 'AED 200.00',
-  },
-];
-
 export const PackageList = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
-
+  const { data: manualPackageData, isLoading } = useGetManualPackages();
+  const {
+    deleteManualPackageHandler,
+    isLoading: deleteIsLoading,
+    isSuccess: deleteIsSuccess,
+  } = useDeleteManualPackage();
+  const DropMenueItems = [
+    {
+      lable: 'Edit',
+      onClick: (id: string) => {
+        navigate(
+          ROUTES.SETTING_MANUAL_PACKAGE_DETAILS_BASE.main.href + '/' + id
+        );
+      },
+    },
+    {
+      lable: 'Delete',
+      onClick: (id: string) => deleteManualPackageHandler(id),
+    },
+  ];
   return (
     <>
       <Grid
@@ -98,19 +114,32 @@ export const PackageList = () => {
               />
             </Box>
           </Box>
-          <TableSimple headers={TABLE_HEADERS} rows={TABLE_ROWS} />
-          <Grid item sx={{ position: 'absolute', bottom: '1.5rem', right :'1.5rem' }}>
+          {isLoading || deleteIsLoading ? (
+            <Skeleton />
+          ) : (
+            <ManualPackageTable
+              headers={TABLE_HEADERS}
+              rows={manualPackageData?.results}
+              DropMenueItems={DropMenueItems}
+            />
+          )}
+          <Grid
+            item
+            sx={{ position: 'absolute', bottom: '1.5rem', right: '1.5rem' }}
+          >
             <Box
               sx={{
                 display: 'flex',
                 justifyContent: 'end',
                 backgroundColor: (theme: any) => theme.palette.primary.main,
                 borderRadius: (theme: any) => theme.spacing(1),
-                cursor : 'pointer'
+                cursor: 'pointer',
               }}
               p={1}
               mt={30}
-              onClick={() => navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href)}
+              onClick={() =>
+                navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href)
+              }
             >
               <AddSvg />
             </Box>
