@@ -81,6 +81,13 @@ export const AddManualPackage = () => {
     validationSchema: manualPackageSchema,
     onSubmit,
   });
+  const totalPrice = () => {
+    let total = 0;
+    groupMembers?.map((grp) => {
+      total += parseInt(grp?.groupPrice);
+    });
+    return total;
+  };
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Grid
@@ -201,7 +208,7 @@ export const AddManualPackage = () => {
                   textAlign: 'end',
                 }}
               >
-                Total Price: AED 00.00 / month
+                Total Price: AED {totalPrice()} / month
               </Body2>
             </Grid>
             <Grid item mb={2} mr={30}>
