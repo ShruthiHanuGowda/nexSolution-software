@@ -3,10 +3,7 @@ import {
   Autocomplete,
   Avatar,
   Button,
-  IconButton,
   ListSubheader,
-  Menu,
-  MenuItem,
   Paper,
   styled,
   TextField,
@@ -41,9 +38,7 @@ import {
   AddSquare,
   ClockSvg,
   CloseSvg,
-  EditSvg,
   MessageSvg,
-  MoreDotsSvg,
   TrashSvg,
 } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
@@ -121,7 +116,7 @@ export const AppointmentEditDrawer = () => {
     const newService = { ...service, startAt };
     setServices([...services, newService]);
   };
-
+  console.log('appointmentEditInfo', appointmentEditInfo);
   const customersList =
     customers?.results?.map((customer) => ({
       label: customer.name,
@@ -186,8 +181,8 @@ export const AppointmentEditDrawer = () => {
     updateAppointment.mutate(
       {
         ...appointmentEditInfo,
-        date: appointmentDetails.date,
-        customer: appointmentEditInfo.customer.id,
+        date: date,
+        customer: appointmentEditInfo?.customer?.id,
       },
       {
         onSuccess: () => {
@@ -261,7 +256,7 @@ export const AppointmentEditDrawer = () => {
               />
               <H5>Appointment</H5>
             </Box>
-            <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            {/* <Box sx={{ display: 'flex', alignItems: 'center' }}>
               <IconButton
                 sx={{
                   mr: 2,
@@ -295,7 +290,7 @@ export const AppointmentEditDrawer = () => {
                 </MenuItem>
               </Menu>
               <EditSvg />
-            </Box>
+            </Box> */}
           </Box>
           <Divider />
           <Box sx={{ display: 'flex', alignItems: 'center' }}>

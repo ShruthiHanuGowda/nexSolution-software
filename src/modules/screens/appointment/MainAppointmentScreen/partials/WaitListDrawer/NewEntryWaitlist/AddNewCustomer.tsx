@@ -10,13 +10,17 @@ import { useCreateCustomer } from 'apis/Customer/customerApi';
 import { useFormik } from 'formik';
 import { countries } from 'helpers/countries';
 import { parsePhoneNumber } from 'helpers/phone';
+import { useAtom } from 'jotai';
 import { MuiTelInput } from 'mui-tel-input';
 import { customerSchema } from 'schemas';
 
 import { Body2, InputText } from '@flyksoft/design/components';
+
+import { appointmentAtom } from '../../../MainAppointmentScreen';
 const AddNewCustomer = ({ onClose }) => {
   const createCustomer = useCreateCustomer();
- 
+  const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
+
   const formik = useFormik({
     initialValues: {
       firstName: '',
@@ -40,6 +44,10 @@ const AddNewCustomer = ({ onClose }) => {
           ...values,
           phone: parsePhoneNumber(values.phone),
         });
+        // setAppointmentInfo({
+        //   ...appointmentInfo,
+        //   customer: newValue,
+        // });
         onClose();
       } catch (error) {
         console.error(error);

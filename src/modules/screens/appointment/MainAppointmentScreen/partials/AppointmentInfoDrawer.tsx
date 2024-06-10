@@ -18,6 +18,7 @@ import {
 } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import { checkoutDrawerAtom } from './WaitListDrawer/CheckoutDrawer';
@@ -42,7 +43,7 @@ export const AppointmentInfoDrawer = () => {
     appointmentInfoDrawerAtom
   );
   const setAppointmentEditDrawer = useSetAtom(appointmentEditDrawerAtom);
-  const { data: appointmentDetails } = useGetAppointmentDetails(
+  const { data: appointmentDetails, isLoading } = useGetAppointmentDetails(
     appointmentInfoDrawer
   );
   const updateAppointmentStatus = useAppointmentStatusUpdate(
@@ -88,6 +89,7 @@ export const AppointmentInfoDrawer = () => {
   const handleCheckInClose = () => {
     setCheckInAnchorEl(null);
   };
+  if (isLoading) return <Loading />;
   return (
     <>
       <NotifAppointmentModal
@@ -135,7 +137,6 @@ export const AppointmentInfoDrawer = () => {
                 <CloseSvg
                   sx={{ mr: 2, width: '24px', cursor: 'pointer' }}
                   onClick={() => {
-                    //   setWaitListModal(true);
                     setAppointmentInfoDrawer('');
                   }}
                 />
@@ -169,9 +170,6 @@ export const AppointmentInfoDrawer = () => {
                   <MenuItem onClick={() => setOpenNotifModal(true)}>
                     Resend Notifications
                   </MenuItem>
-                  {/* <MenuItem onClick={() => handleStatus('completed')}>
-                  Completed
-                </MenuItem> */}
                   <MenuItem onClick={() => handleStatus('confirmed')}>
                     <Box
                       sx={{
@@ -331,35 +329,40 @@ export const AppointmentInfoDrawer = () => {
                     }}
                   >
                     <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
-                      {appointmentDetails?.customer?.firstName}{' '}
-                      {appointmentDetails?.customer?.lastName}
+                      {!appointmentDetails?.customer
+                        ? 'Walk in'
+                        : `${appointmentDetails?.customer?.firstName} ${appointmentDetails?.customer?.lastName}`}
                     </Body2>
                   </Box>
                 </Box>
               </Box>
-              <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                <MessageSvg />
-                <Body2
-                  sx={{
-                    fontSize: '14px',
-                    fontWeight: '500',
-                  }}
-                >
-                  {appointmentDetails?.customer?.email}
-                </Body2>
-              </Box>
-              <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                <CallSvg />
-                <Body2
-                  sx={{
-                    fontSize: '14px',
-                    fontWeight: '500',
-                  }}
-                >
-                  {appointmentDetails?.customer?.phone?.prefix}-
-                  {appointmentDetails?.customer?.phone?.number}
-                </Body2>
-              </Box>
+              {appointmentDetails?.customer?.email && (
+                <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                  <MessageSvg />
+                  <Body2
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '500',
+                    }}
+                  >
+                    {appointmentDetails?.customer?.email}
+                  </Body2>
+                </Box>
+              )}
+              {appointmentDetails?.customer?.phone?.number && (
+                <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                  <CallSvg />
+                  <Body2
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '500',
+                    }}
+                  >
+                    {appointmentDetails?.customer?.phone?.prefix}-
+                    {appointmentDetails?.customer?.phone?.number}
+                  </Body2>
+                </Box>
+              )}
             </Box>
 
             <Divider />

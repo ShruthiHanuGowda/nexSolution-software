@@ -200,6 +200,7 @@ const addInvoiceService = async (
 export const useAddInvoiceService = (invoiceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
 
   return useMutation(
     (serviceID: string) => {
@@ -215,6 +216,14 @@ export const useAddInvoiceService = (invoiceId: string) => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('invoiceDetail');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );

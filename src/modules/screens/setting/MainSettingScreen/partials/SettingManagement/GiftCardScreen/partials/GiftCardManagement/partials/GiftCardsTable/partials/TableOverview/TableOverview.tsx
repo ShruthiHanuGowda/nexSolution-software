@@ -83,7 +83,9 @@ export const TableOverview = (props: any) => {
       <TableContainer component={Paper}>
         <Table aria-label='simple table'>
           <TableHead
+
             sx={{
+              width: '100%',
               '& th': {
                 backgroundColor: (theme) => theme.palette.grey[100],
                 fontSize: '14px',

@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { LoadingButton } from '@mui/lab';
-import { Button, Select, styled, TextField } from '@mui/material';
+import {
+  Button,
+  Checkbox,
+  ListItemText,
+  Select,
+  styled,
+  TextField,
+} from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useDeleteBrand, useGetBrands } from 'apis/Brand/BrandApi';
 import {
@@ -149,7 +156,7 @@ export const AddProduct = () => {
         price: productDetail?.price,
         quantity: productDetail?.quantity,
         orderLevel: productDetail?.reorderLevel,
-        branches: [productDetail?.branches?.[0]?.id],
+        branches: productDetail?.branches?.map((branch) => branch.id),
         storage: productDetail?.storage?.id,
         points: productDetail?.points,
         vat: productDetail?.vat?.id,
@@ -668,7 +675,7 @@ export const AddProduct = () => {
             )}
           </Grid>
         </Grid>
-        <Grid item mb={2}>
+        {/* <Grid item mb={2}>
           <Body2
             sx={{
               color: (theme: any) => theme.palette.text.primary,
@@ -698,6 +705,43 @@ export const AddProduct = () => {
             {branches?.map((cat: { name: string; id: string }) => (
               <MenuItem id={cat.id} value={cat.name}>
                 {cat.name}
+              </MenuItem>
+            ))}
+          </Select>
+          {errors.branches && touched.branches && (
+            <ErrorTitle>{errors.branches}</ErrorTitle>
+          )}
+        </Grid> */}
+        <Grid item mb={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Branch
+          </Body2>
+          <Select
+            id='branches'
+            multiple
+            onBlur={handleBlur}
+            value={values.branches || []}
+            onChange={(e) => {
+              setFieldValue('branches', e.target.value);
+            }}
+            renderValue={(selected) =>
+              branches
+                .filter((branch) => selected.includes(branch?.id))
+                .map((branch) => branch.name)
+                .join(', ')
+            }
+            fullWidth
+          >
+            {branches?.map((cat: { name: string; id: string }) => (
+              <MenuItem id={cat.id} value={cat.id}>
+                <Checkbox checked={values.branches.indexOf(cat.id) > -1} />
+                <ListItemText primary={cat.name} />
               </MenuItem>
             ))}
           </Select>

@@ -4,6 +4,7 @@ import {
   GiftCardsDetailsProps,
   GiftCardsResultProps,
 } from 'types/Setting/GiftCards/giftCards';
+import { boolean } from 'yup';
 
 export const postCreateNewGiftCards = async (data: any) => {
   const response = await axios.post(`${BASE_URL}/giftcard`, data);
@@ -59,6 +60,29 @@ export const getGiftCardsDetails = async (
   id: string
 ): Promise<GiftCardsDetailsProps> => {
   const response = await axios.get(`${BASE_URL}/giftcard/${id}/details`);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+};
+
+export const posttoggleGiftcardNumber = async (
+  autoGenerateNumber: boolean
+): Promise<any> => {
+  const response = await axios.patch(`${BASE_URL}/toggle/giftcardNumbers`, {
+    autoGenerateNumber,
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+};
+
+export const postGiftcardNumber = async (): Promise<{
+  number: string;
+  autoGenerateNumber: true;
+}> => {
+  const response = await axios.get(`${BASE_URL}/giftcardNumbers`);
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }

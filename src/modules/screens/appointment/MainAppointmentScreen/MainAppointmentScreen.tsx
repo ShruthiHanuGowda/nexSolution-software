@@ -991,7 +991,7 @@ const MainAppointmentScreen = () => {
                       if (dateInfo.view.type === 'timeGridWeek') {
                         diffHoursHeight =
                           calcDifferentHoursHeight(slotMinTime, slotMaxTime) +
-                          13;
+                          14;
                       } else {
                         diffHoursHeight = calcDifferentHoursHeight(
                           slotMinTime,
@@ -1139,5 +1139,9 @@ const StyleWrapper = styled(Box)`
   .fc-timeGridWeek-view .working-hours {
     border-radius: 0 !important;
     width: unset !important;
+  }
+  .fc-col-header-cell-cushion {
+    font-family: 'Inter', 'Quicksand';
+    font-weight: 500;
   }
 `;

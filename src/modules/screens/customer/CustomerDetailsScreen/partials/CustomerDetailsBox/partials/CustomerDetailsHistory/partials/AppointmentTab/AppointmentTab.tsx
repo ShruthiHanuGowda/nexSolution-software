@@ -69,12 +69,14 @@ export const AppointmentTab = () => {
             <TableRow sx={{ cursor: 'pointer' }} key={row.invoiceNumber}>
               <TableCell scope='row'>{i + 1}</TableCell>
               <TableCell>
-                {row.checkoutDate ? formatDate(row.checkoutDate) : ' '}
+                {row.checkoutDate ? formatDate(row.checkoutDate) : 'N/A'}
               </TableCell>
               <TableCell>{row.status}</TableCell>
               <TableCell>{row.employee}</TableCell>
               <TableCell>{row.service}</TableCell>
-              <TableCell>{row.invoiceNumber}</TableCell>
+              <TableCell>
+                {row.invoiceNumber ? row.invoiceNumber : 'N/A'}
+              </TableCell>
               <TableCell>
                 {row.currencyType} {row.price}
               </TableCell>
