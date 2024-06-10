@@ -59,8 +59,6 @@ export const AddEditPage = (props: { edit: boolean }) => {
     isSuccess: editIsSuccess,
   } = useEditResource(id);
 
-  console.log('resourceDetails: ', resourceDetails);
-
   const onSubmit = (values, actions) => {
     if (props.edit) {
       handleEditResource({ ...values });
@@ -73,6 +71,7 @@ export const AddEditPage = (props: { edit: boolean }) => {
       navigate(-1);
     }
   }, [isSuccess || editIsLoading]);
+
   const {
     values,
     errors,
@@ -107,7 +106,6 @@ export const AddEditPage = (props: { edit: boolean }) => {
 
   const handleChangeBranch = (event: SelectChangeEvent<string[]>) => {
     const value = event.target.value;
-    console.log('value: ', value);
     const foundBranches = branches
       ?.filter((brnch) => value?.includes(brnch.name))
       ?.map((brnch) => brnch.id);

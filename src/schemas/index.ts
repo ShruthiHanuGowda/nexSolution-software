@@ -295,13 +295,106 @@ export const dailyDealsSchema = yup.object().shape({
 
 export const pointSettingSchema = yup.object().shape({
   description: yup.string().required('description is required'),
-  enableUseForService: yup.boolean().required('enable use for service is required'),
-  enableUseForDiscount: yup.boolean().required('enable use for discount is required'),
+  enableUseForService: yup
+    .boolean()
+    .required('enable use for service is required'),
+  enableUseForDiscount: yup
+    .boolean()
+    .required('enable use for discount is required'),
 });
-
 
 export const resourceSettingSchema = yup.object().shape({
   name: yup.string().required('name is required'),
   group: yup.string().required('group is required'),
 });
 
+export const campaignSchema = yup.object().shape({
+  name: yup.string().required('campaign name is required'),
+  subject: yup.string().required('subject is required'),
+  preview: yup.string().required('preview is required'),
+  customerType: yup
+    .string()
+    .oneOf(['all', 'filter'], 'Value must be either "all" or "filter"')
+    .required('This field is required'),
+  // filter: {
+  //   withServiceProvider: [
+  //     {
+  //       id: 'string',
+  //       name: 'string',
+  //     },
+  //   ],
+  //   withService: [
+  //     {
+  //       id: 'string',
+  //       name: 'string',
+  //     },
+  //   ],
+  //   withServiceInCategory: [
+  //     {
+  //       id: 'string',
+  //       name: 'string',
+  //     },
+  //   ],
+  //   atLocation: [
+  //     {
+  //       id: 'string',
+  //       name: 'string',
+  //     },
+  //   ],
+  //   onDate: {
+  //     startDate: 'string',
+  //     endDate: 'string',
+  //   },
+  //   moreThanDaysAgo: {
+  //     daysAgo: 0,
+  //     enableClientsWithNoAppointments: true,
+  //   },
+  //   hasFutureAppointment: true,
+  //   hasNoFutureAppointment: true,
+  //   profileCreatedOn: {
+  //     startDate: 'string',
+  //     endDate: 'string',
+  //   },
+  //   hadFirstAppointmentOn: {
+  //     startDate: 'string',
+  //     endDate: 'string',
+  //   },
+  //   spentMoreThan: 0,
+  //   hasMembership: [
+  //     {
+  //       id: 'string',
+  //       name: 'string',
+  //     },
+  //   ],
+  //   birthday: 0,
+  //   gender: 'any',
+  //   referredBy: 'string',
+  //   tag: 'string',
+  // },
+  deliveryMethod: yup
+    .string()
+    .oneOf(
+      ['email', 'text', 'whatsApp'],
+      'Value must be either "email" or "text" or "whatsApp"'
+    )
+    .required('This field is required'),
+  content: yup.string().required('content is required'),
+  sendType: yup
+    .string()
+    .oneOf(
+      ['immediately', 'later'],
+      'Value must be either "immediately" or "later"'
+    )
+    .required('This field is required'),
+  status: yup
+    .string()
+    .oneOf(
+      ['draft', 'schedule', 'queue'],
+      'Value must be either "draft" or "schedule" or "queue"'
+    )
+    .required('This field is required'),
+  schedule: yup.object().shape({
+    date: yup.boolean().required(),
+    time: yup.number().notRequired(),
+  }),
+});

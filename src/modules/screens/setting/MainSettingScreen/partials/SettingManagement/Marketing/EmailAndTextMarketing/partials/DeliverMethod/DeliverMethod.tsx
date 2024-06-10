@@ -1,17 +1,20 @@
-import React, { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { useTheme } from '@mui/system';
+import React from 'react';
 import RadioGroup from '@mui/material/RadioGroup';
-import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
-import {
-  FormControlLabel,
-} from '@flyksoft/design/components/importer';
+import { useTheme } from '@mui/system';
+import { FormikProps } from 'formik';
+import { CampaignFormValues } from 'types/Campaign/Campaign';
 
-export const DeliveryMethod = (props: any) => {
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { FormControlLabel, Grid } from '@flyksoft/design/components/importer';
+import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
+import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
+interface NewCampaignProps {
+  formik: FormikProps<CampaignFormValues>;
+}
+export const DeliveryMethod: React.FC<NewCampaignProps> = ({ formik }) => {
   const theme = useTheme();
   function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
-    props.setDeliverMethod(event.target.value)
+    formik.setFieldValue('deliveryMethod', event.target.value);
   }
   return (
     <>
@@ -40,7 +43,7 @@ export const DeliveryMethod = (props: any) => {
           <RadioGroup
             aria-labelledby='demo-controlled-radio-buttons-group'
             name='controlled-radio-buttons-group'
-            value={props.deliverMethod}
+            value={formik.values.deliveryMethod}
             onChange={handleIncDecRadioChange}
             sx={{
               display: 'flex',
@@ -56,7 +59,6 @@ export const DeliveryMethod = (props: any) => {
               value={'email'}
               control={<Radio />}
               label='Email'
-              onChange={handleIncDecRadioChange}
             />
             <FormControlLabel
               value={'text'}
@@ -71,10 +73,9 @@ export const DeliveryMethod = (props: any) => {
                 },
               }}
               label='Text'
-              onChange={handleIncDecRadioChange}
             />
             <FormControlLabel
-              value={'whatsapp'}
+              value={'whatsApp'}
               control={<Radio />}
               sx={{
                 '&.MuiTypography-root': {
@@ -86,11 +87,13 @@ export const DeliveryMethod = (props: any) => {
                 },
               }}
               label='WhatsApp'
-              onChange={handleIncDecRadioChange}
             />
           </RadioGroup>
         </Grid>
+        {formik.errors.deliveryMethod && formik.touched.deliveryMethod && (
+          <ErrorTitle>{formik.errors.deliveryMethod}</ErrorTitle>
+        )}
       </Grid>
     </>
-  )
-} 
+  );
+};

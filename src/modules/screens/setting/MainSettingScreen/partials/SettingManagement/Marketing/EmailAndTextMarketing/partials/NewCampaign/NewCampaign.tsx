@@ -1,12 +1,20 @@
-import { useState } from 'react'
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { useState } from 'react';
 import { useTheme } from '@mui/system';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { FormikProps } from 'formik';
+import { CampaignFormValues } from 'types/Campaign/Campaign';
 
-export const NewCampaign = () => {
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
+interface NewCampaignProps {
+  formik: FormikProps<CampaignFormValues>;
+}
+
+export const NewCampaign: React.FC<NewCampaignProps> = ({ formik }) => {
   const theme = useTheme();
-  const [advancedOpt, setAdvancedOpt] = useState<boolean>(false)
+  const [advancedOpt, setAdvancedOpt] = useState<boolean>(false);
+
   return (
     <>
       <Grid
@@ -31,7 +39,7 @@ export const NewCampaign = () => {
             New Campaign
           </Body2>
         </Grid>
-        <Grid mt={3} container direction="column">
+        <Grid mt={3} container direction='column'>
           <Body2
             sx={{
               color: (theme: any) => theme.palette.text.primary,
@@ -42,13 +50,18 @@ export const NewCampaign = () => {
             Campaign Name
           </Body2>
           <InputText
-            value={''}
-            onChange={(e) => console.log('ho')}
             size='small'
             placeholder='Enter campaign name'
+            value={formik.values.name}
+            id='name'
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
           />
+          {formik.errors.name && formik.touched.name && (
+            <ErrorTitle>{formik.errors.name}</ErrorTitle>
+          )}
         </Grid>
-        <Grid mt={3} container direction="column">
+        <Grid mt={3} container direction='column'>
           <Body2
             sx={{
               color: (theme: any) => theme.palette.text.primary,
@@ -59,19 +72,31 @@ export const NewCampaign = () => {
             Subject line
           </Body2>
           <InputText
-            value={''}
-            onChange={(e) => console.log('ho')}
             size='small'
             placeholder='Enter a subject line'
+            value={formik.values.subject}
+            id='subject'
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
           />
+          {formik.errors.subject && formik.touched.subject && (
+            <ErrorTitle>{formik.errors.subject}</ErrorTitle>
+          )}
         </Grid>
         <Grid item mt={2}>
-          {!advancedOpt ? <Body2 onClick={() => setAdvancedOpt(true)} fontSize={16} fontWeight={500} sx={{
-            color: '#5546A0',
-            cursort: 'pointer'
-          }}>
-            Advanced Option
-          </Body2> :
+          {!advancedOpt ? (
+            <Body2
+              onClick={() => setAdvancedOpt(true)}
+              fontSize={16}
+              fontWeight={500}
+              sx={{
+                color: '#5546A0',
+                cursort: 'pointer',
+              }}
+            >
+              Advanced Option
+            </Body2>
+          ) : (
             <>
               <Body2
                 sx={{
@@ -80,27 +105,33 @@ export const NewCampaign = () => {
                 }}
                 mb={1}
               >
-                Subject line
+                Preview Text
               </Body2>
               <InputText
-                value={''}
-                onChange={(e) => console.log('ho')}
                 size='small'
-                placeholder='Enter a subject line'
+                placeholder='Enter a preview text'
+                value={formik.values.preview}
+                id='preview'
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
               />
+              {formik.errors.preview && formik.touched.preview && (
+                <ErrorTitle>{formik.errors.preview}</ErrorTitle>
+              )}
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
                   fontWeight: 600,
                 }}
-                mb={1}
+                mt={1}
               >
-                The text will appear in the email preview after the subject line.
+                The text will appear in the email preview after the subject
+                line.
               </Body2>
             </>
-          }
+          )}
         </Grid>
       </Grid>
     </>
-  )
-} 
+  );
+};

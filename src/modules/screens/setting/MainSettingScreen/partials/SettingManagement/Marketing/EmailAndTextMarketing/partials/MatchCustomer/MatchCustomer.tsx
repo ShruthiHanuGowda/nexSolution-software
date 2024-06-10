@@ -1,11 +1,13 @@
 import React from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { useTheme } from '@mui/system';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
 export const MatchCustomer = () => {
   const theme = useTheme();
-  function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
-  }
+  function handleIncDecRadioChange(
+    event: React.ChangeEvent<HTMLInputElement>
+  ) {}
   return (
     <>
       <Grid
@@ -25,13 +27,14 @@ export const MatchCustomer = () => {
       >
         <Grid container justifyContent='space-between' alignItems='center'>
           <Body2 fontWeight={500} fontSize={14}>
-            Select Delivery Method
+            No customers match your filters right now.
           </Body2>
         </Grid>
         <Grid item>
-          <Body2 sx={{
-            color: '#808080'
-          }}
+          <Body2
+            sx={{
+              color: '#808080',
+            }}
             fontWeight={500}
             fontSize={14}
           >
@@ -40,5 +43,5 @@ export const MatchCustomer = () => {
         </Grid>
       </Grid>
     </>
-  )
-} 
+  );
+};
