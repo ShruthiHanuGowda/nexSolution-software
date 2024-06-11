@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { useFormik } from 'formik';
+import { atom } from 'jotai';
 import { campaignSchema } from 'schemas';
 
 import { Box, Button, Grid } from '@flyksoft/design/components';
@@ -14,6 +15,37 @@ import { DeliveryMethod } from './partials/DeliverMethod/DeliverMethod';
 import { MatchCustomer } from './partials/MatchCustomer/MatchCustomer';
 import { NewCampaign } from './partials/NewCampaign/NewCampaign';
 import { SendCampaignTo } from './partials/SendCampaignTo/SendCampaignTo';
+
+export const campaignFilterAtom = atom({
+  withServiceProvider: [],
+  withService: [],
+  withServiceInCategory: [],
+  atLocation: [],
+  onDate: {
+    startDate: '',
+    endDate: '',
+  },
+  moreThanDaysAgo: {
+    daysAgo: 0,
+    enableClientsWithNoAppointments: false,
+  },
+  hasFutureAppointment: false,
+  hasNoFutureAppointment: false,
+  profileCreatedOn: {
+    startDate: '',
+    endDate: '',
+  },
+  hadFirstAppointmentOn: {
+    startDate: '',
+    endDate: '',
+  },
+  spentMoreThan: 0,
+  hasMembership: [],
+  birthday: 0,
+  gender: '',
+  referredBy: '',
+  tag: '',
+});
 
 export const EmailAndTextMarketing = () => {
   const matches = useMediaQuery('(min-width:900px)');

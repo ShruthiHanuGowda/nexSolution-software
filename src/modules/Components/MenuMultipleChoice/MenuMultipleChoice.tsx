@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
+import { Body2 } from '@flyksoft/design/components';
+import { Grid } from '@flyksoft/design/components/importer';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import React from 'react';
 
 const ITEM_HEIGHT = 60;
 
@@ -13,7 +13,7 @@ interface IMenuMultipleChoiceProps {
   handleClose: () => void;
   handleChange: () => void;
   boxRef: any;
-  options: string[];
+  options: any[];
   selected: string[];
   ItemHeight?: number;
   footerOpt?: boolean
@@ -39,10 +39,10 @@ export const MenuMultipleChoice: React.FC<IMenuMultipleChoiceProps> = (props) =>
         }}
         sx={{ '& .MuiList-root': { paddingBottom: '0' } }}
       >
-        {props.options.map((option) => (
-          <MenuItem onClick={() => props.handleChange(option)} key={option} value={option} sx={{ py: 0 }}>
+        {props?.options?.map((option) => (
+          <MenuItem onClick={() => props.handleChange(option)} key={option.id} value={option.name} sx={{ py: 0 }}>
             <Checkbox checked={props.selected.indexOf(option) > -1} />
-            <ListItemText primary={option} />
+            <ListItemText primary={option.name} />
           </MenuItem>
         ))}
         {!props?.footerOpt ? <Grid item p={1} sx={{

@@ -1,8 +1,14 @@
 import React, { useRef, useState } from 'react';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useTheme } from '@mui/system';
+import { useGetServicesQuery } from 'apis';
+import { useGetEmployees } from 'apis/Employee/EmployeeApis';
+import { useGetProducts } from 'apis/Product/ProductApi';
 import { FormikProps } from 'formik';
+import { useAtom } from 'jotai';
 import { CampaignFormValues } from 'types/Campaign/Campaign';
+import { IOption } from 'types/menuGroupTypes';
+import { ProductMember } from 'types/PackageSetup/ProductMember';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import {
@@ -20,6 +26,8 @@ import { MenuMultipleChoice } from '@flyksoft/modules/Components/MenuMultipleCho
 import { MenuMultipleChoiceGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceGrouped/MenuMultipleChoiceGrouped';
 import { MenuMultipleChoiceUnGrouped } from '@flyksoft/modules/Components/MenuMultipleChoiceUnGrouped/MenuMultipleChoiceUnGrouped';
 
+import { campaignFilterAtom } from '../../EmailAndTextMarketing';
+
 import { CustomTimePeriodMenu } from './partials/CustomTimePeriod/CustomTimePeriod';
 import { MoreThanXDayMenu } from './partials/MoreThanXDay/MoreThanXDay';
 import { ReferedByMenu } from './partials/ReferedBy/ReferedBy';
@@ -30,14 +38,34 @@ interface NewCampaignProps {
 }
 export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
   const theme = useTheme();
+  const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
+  const { data: employees, isLoading: employeeIsLoading } = useGetEmployees(
+    '',
+    false
+  );
+  const { data: Services, isLoading: getServicesLoading } =
+    useGetServicesQuery();
+  console.log('employees: ', employees);
+  const { data: menueProducts, isLoading: loadingProduct } = useGetProducts(
+    '',
+    '',
+    'category',
+    ''
+  );
+  console.log('menueProducts: ', menueProducts);
+
   const [sendTo, setSendTo] = useState('allcustomer');
   const [showFilter, setShowFilter] = useState(false);
   const [filterValue, setFilterValue] = useState('');
   const [withServiceProviderSelected, setWithServiceProviderSelected] =
-    useState<string[]>([]);
-  const [withServiceSelected, setWithServiceSelected] = useState<string[]>([]);
+    useState<{ name: string; id: string }[]>([]);
+  const [withServiceSelected, setWithServiceSelected] = useState<IOption[]>([]);
+  console.log('withServiceSelected: ', withServiceSelected);
+
   const [withServiceInCategorySelected, setWithServiceInCategorySelected] =
-    useState<string[]>([]);
+    useState<ProductMember[]>([]);
+  console.log('withServiceInCategorySelected: ', withServiceInCategorySelected);
+
   const [atLocationSelected, setAtLocationSelected] = useState<string[]>([]);
   const [hasMembershipSelected, setHasMembershipSelected] = useState<string[]>(
     []
@@ -64,41 +92,6 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     { value: 'Referred by', disabled: false },
     { value: 'Tag', disabled: false },
   ]);
-  const [withServiceProviderOptions, setWithServiceProviderOptions] = useState([
-    'None',
-    'Atria',
-    'Callisto',
-    'Dione',
-    'Ganymede',
-    'Hangouts Call',
-    'Luna',
-    'Oberon',
-    'Phobos',
-    'Pyxis',
-    'Sedna',
-    'Titania',
-    'Triton',
-    'Umbriel',
-  ]);
-  const [withServiceOptions, setWithServiceOptions] = useState([
-    { value: 'Nails', disabled: true },
-    { value: 'Manicure', disabled: false },
-    { value: 'Pedicure', disabled: false },
-    { value: 'Skin Care', disabled: true },
-    { value: 'Facial treatment', disabled: false },
-    { value: 'Hair Treatment', disabled: true },
-    { value: 'Hair deep conditioning', disabled: false },
-    { value: 'Body Massage', disabled: true },
-    { value: 'Full Massage', disabled: false },
-  ]);
-  const [withServiceInCategoryOptions, setWithServiceInCategoryOptions] =
-    useState([
-      'Nails',
-      'Skin Care',
-      'Hair Treatment',
-      'Body Massage',
-      'Haircut',
-    ]);
   const [atLocationOptions, setAtLocationOptions] = useState([
     'Beautiful Minds salon',
     'Beautiful Minds salon Business Bay',
@@ -145,30 +138,30 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
   ]);
 
   const boxRef = useRef(null);
-  const handleChange = (value: string) => {
+  const handleChange = (value: { name: string; id: string }) => {
     setWithServiceProviderSelected((prevState) => {
-      if (prevState.indexOf(value) > -1) {
-        return prevState.filter((item) => item !== value);
+      if (prevState.some((withSrv) => withSrv.name === value.name)) {
+        return prevState.filter((item) => item.name !== value.name);
       } else {
         return [...prevState, value];
       }
     });
   };
 
-  const handleServiceChange = (value: string) => {
+  const handleServiceChange = (value: IOption) => {
     setWithServiceSelected((prevState) => {
-      if (prevState.indexOf(value) > -1) {
-        return prevState.filter((item) => item !== value);
+      if (prevState.some((withSrv) => withSrv.name === value.name)) {
+        return prevState.filter((item) => item.name !== value.name);
       } else {
         return [...prevState, value];
       }
     });
   };
 
-  const handleChangeInCategory = (value: string) => {
+  const handleChangeInCategory = (value: ProductMember) => {
     setWithServiceInCategorySelected((prevState) => {
-      if (prevState.indexOf(value) > -1) {
-        return prevState.filter((item) => item !== value);
+      if (prevState.some((withPrd) => withPrd.name === value.name)) {
+        return prevState.filter((item) => item.name !== value.name);
       } else {
         return [...prevState, value];
       }
@@ -300,11 +293,15 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
         {sendTo === 'filter' ? (
           <Grid ml={2} item mt={2}>
             <Body2 mb={2}>Filters:</Body2>
-            <FilterItem
-              property='With service provider'
-              value='Saniya, Tina, and 1 other'
-              onDelete={() => console.log('')}
-            />
+            {withServiceProviderSelected.length && (
+              <FilterItem
+                property='With service provider'
+                value={withServiceProviderSelected.map(
+                  (withSrv) => `${withSrv.name} ,`
+                )}
+                onDelete={() => console.log('')}
+              />
+            )}
             <ClickText
               onClick={() => setShowFilter(!showFilter)}
               ClickIcon={<AddSquare />}
@@ -326,25 +323,30 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                   boxRef={boxRef}
                   handleChange={handleChange}
                   selected={withServiceProviderSelected}
-                  options={withServiceProviderOptions}
+                  options={employees?.results}
                 />
               )}
-              {filterValue === 'With service' && (
+              {!getServicesLoading && filterValue === 'With service' && (
                 <MenuMultipleChoiceGrouped
+                  id='menu multipel addpackage section'
                   handleClose={() => setFilterValue('')}
                   boxRef={boxRef}
-                  handleChange={handleServiceChange}
+                  handleChange={(val: IOption) => handleServiceChange(val)}
                   selected={withServiceSelected}
-                  options={withServiceOptions}
+                  options={Services?.results}
                 />
               )}
+
               {filterValue === 'With service in category' && (
                 <MenuMultipleChoiceUnGrouped
+                  id='menu multiple ungrouped add package section'
                   handleClose={() => setFilterValue('')}
                   boxRef={boxRef}
-                  handleChange={handleChangeInCategory}
+                  handleChange={(val: ProductMember) =>
+                    handleChangeInCategory(val)
+                  }
                   selected={withServiceInCategorySelected}
-                  options={withServiceInCategoryOptions}
+                  options={menueProducts?.results}
                 />
               )}
               {filterValue === 'At location' && (
