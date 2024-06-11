@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import axios, { isAxiosError } from 'axios';
 import { useSetAtom } from 'jotai';
+import { IManualPackageDetail } from 'types/manualPackage/manualPackage';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
@@ -99,7 +100,7 @@ export const useCreateManualPackage = () => {
     mutationKey: ['create-manual-package'],
     mutationFn: (body) => axios.post(`${BASE_URL}/manualPackage`, body),
     onSuccess: () => {
-      queryClient.refetchQueries(['manualPackages']);
+      queryClient.refetchQueries(['manual-packages']);
       setAlert({
         open: true,
         message: `Manual Package created successfully!`,
@@ -161,12 +162,15 @@ export const useDeleteManualPackage = () => {
 };
 
 export const useGetManualPackageDetails = (id?: string) => {
-  const { data: manualPackageDetail, isLoading } = useQuery({
-    queryKey: ['manual-package', id],
-    queryFn: () =>
-      axios.get(`${BASE_URL}/manualPackage/${id}/details`).then((x) => x.data),
-    enabled: !!id,
-  });
+  const { data: manualPackageDetail, isLoading } =
+    useQuery<IManualPackageDetail>({
+      queryKey: ['manual-package', id],
+      queryFn: () =>
+        axios
+          .get(`${BASE_URL}/manualPackage/${id}/details`)
+          .then((x) => x.data),
+      enabled: !!id,
+    });
 
   return { manualPackageDetail, isLoading };
 };

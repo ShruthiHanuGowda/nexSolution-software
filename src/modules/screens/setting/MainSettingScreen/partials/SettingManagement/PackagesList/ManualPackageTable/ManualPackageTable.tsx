@@ -69,7 +69,6 @@ export const ManualPackageTable = (props) => {
               }}
               key={index}
             >
-              <TableCell scope='row'>{row.id}</TableCell>
               <TableCell>
                 {' '}
                 {moment(row.createdAt).format('YYYY-MM-DD')}{' '}

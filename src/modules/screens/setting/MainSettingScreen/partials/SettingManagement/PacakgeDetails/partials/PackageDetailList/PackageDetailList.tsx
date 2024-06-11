@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+
 import {
   Paper,
   Table,
@@ -26,7 +27,12 @@ const rows = [
     GroupPrice: 'AED 200.00',
   },
 ];
-export const PackageDetailList = () => {
+
+interface IPackageDetailList {
+  items: [];
+}
+
+export const PackageDetailList: React.FC<IPackageDetailList> = (props) => {
   const navigate = useNavigate();
 
   return (

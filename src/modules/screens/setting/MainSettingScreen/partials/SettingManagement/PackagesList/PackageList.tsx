@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -10,20 +11,14 @@ import { Box, Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { SearchSvg } from '@flyksoft/icons/svg';
 import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
+import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 
 import { ManualPackageTable } from './ManualPackageTable/ManualPackageTable';
 
-const TABLE_HEADERS = [
-  'ID',
-  'Date',
-  'Package Name',
-  'Customer',
-  'Status',
-  'Price',
-];
+const TABLE_HEADERS = ['Date', 'Package Name', 'Customer', 'Status', 'Price'];
 
 export const PackageList = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -34,6 +29,7 @@ export const PackageList = () => {
     isLoading: deleteIsLoading,
     isSuccess: deleteIsSuccess,
   } = useDeleteManualPackage();
+  const [deleteModal, setDeleteModal] = useState(false);
   const DropMenueItems = [
     {
       lable: 'Edit',
@@ -45,7 +41,7 @@ export const PackageList = () => {
     },
     {
       lable: 'Delete',
-      onClick: (id: string) => deleteManualPackageHandler(id),
+      onClick: (id: string) => setDeleteModal(true),
     },
   ];
   return (
@@ -125,18 +121,20 @@ export const PackageList = () => {
           )}
           <Grid
             item
-            sx={{ position: 'absolute', bottom: '1.5rem', right: '1.5rem' }}
+            lg={12}
+            sx={{ display: 'flex', justifyContent: 'flex-end' }}
           >
             <Box
               sx={{
                 display: 'flex',
-                justifyContent: 'end',
+                justifyContent: 'start',
                 backgroundColor: (theme: any) => theme.palette.primary.main,
                 borderRadius: (theme: any) => theme.spacing(1),
                 cursor: 'pointer',
               }}
+              mt={2}
+              mr={1}
               p={1}
-              mt={30}
               onClick={() =>
                 navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href)
               }
@@ -146,6 +144,15 @@ export const PackageList = () => {
           </Grid>
         </Grid>
       </Grid>
+      <GetPermissionModal
+        open={deleteModal}
+        onPermission={() => deleteManualPackageHandler(id)}
+        onCancelation={() => setDeleteModal(false)}
+        onClose={() => setDeleteModal(false)}
+        title='Delete Manual Package'
+        subtitle='Are you sure you want to delete this manaual package?'
+        permButtonText='Confirm'
+      />
     </>
   );
 };
