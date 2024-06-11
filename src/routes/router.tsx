@@ -155,6 +155,7 @@ import { PackagDetails } from '@flyksoft/modules/screens/setting/MainSettingScre
 import { PackageSetup } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PackageSetup/PackageSetup';
 import { PackageList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PackagesList/PackageList';
 import { PaymentCheckoutAdvancedSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutAdvancedSetting/PaymentCheckoutAdvancedSetting';
+import PaymentCheckoutInvoices from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutInvoices/PaymentCheckoutInvoices';
 import { PaymentCheckoutReceiptSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutReceiptSetting/PaymentCheckoutReceiptSetting';
 import { PayrollHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PayrollHome/PayrollHome';
 import { PhoneNumbers } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PhoneNumbers/PhoneNumbers';
@@ -1301,6 +1302,22 @@ export const ROUTES = {
       path: '/setting/payment_checkout/receipt',
       href: accessRoutes('/setting/payment_checkout/receipt'),
       title: 'Setting',
+    },
+  },
+  SETTING_PAYMENT_CHECKOUT_INVOICES: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/payment_checkout/invoices',
+      href: accessRoutes('/setting/payment_checkout/invoices'),
+      title: 'Invoices',
+    },
+  },
+  SETTING_PAYMENT_CHECKOUT_BACKBAR: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/payment_checkout/backbar',
+      href: accessRoutes('/setting/payment_checkout/backbar'),
+      title: 'Backbar',
     },
   },
 
@@ -2648,6 +2665,18 @@ export const router = createBrowserRouter(
             {
               path: defineRoutes(
                 ROUTES.SETTING_PAYMENT_CHECKOUT_RECEIPT_SETTING.main.path
+              ),
+              element: <PaymentCheckoutReceiptSetting />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_PAYMENT_CHECKOUT_INVOICES.main.path
+              ),
+              element: <PaymentCheckoutInvoices />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_PAYMENT_CHECKOUT_BACKBAR.main.path
               ),
               element: <PaymentCheckoutReceiptSetting />,
             },
