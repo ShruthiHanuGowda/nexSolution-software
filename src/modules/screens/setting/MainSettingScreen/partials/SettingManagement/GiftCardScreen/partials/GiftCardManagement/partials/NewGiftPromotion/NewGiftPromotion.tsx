@@ -10,8 +10,9 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  useMediaQuery,
 } from '@mui/material';
-import { styled, useMediaQuery, useTheme } from '@mui/system';
+import { styled, useTheme } from '@mui/system';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useAllGiftCardsArtwork } from 'apis/settings/artwork/useArtwork';
 import {
@@ -24,6 +25,7 @@ import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { FC, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+
 
 const StyledDatePicker = styled(DatePicker)({
   flexShrink: 0,

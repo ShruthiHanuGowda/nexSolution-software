@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useGetManualPackageDetails } from 'apis/settings/PackageSetup/PackageSetup';
+import { useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { Hidden, Tab, Tabs } from '@flyksoft/design';
 import { Avatar } from '@flyksoft/design/components/dataDisplay/Avatar/Avatar';
