@@ -38,6 +38,7 @@ export const AppointmentTab = () => {
           <TableRow>
             <TableCell>ID</TableCell>
             <TableCell>Checkout Date</TableCell>
+            <TableCell>Appointment Date</TableCell>
             <TableCell>Status</TableCell>
             <TableCell>Employee</TableCell>
             <TableCell>Service</TableCell>
@@ -71,6 +72,7 @@ export const AppointmentTab = () => {
               <TableCell>
                 {row.checkoutDate ? formatDate(row.checkoutDate) : 'N/A'}
               </TableCell>
+              <TableCell>{row.date ? formatDate(row.date) : 'N/A'}</TableCell>
               <TableCell>{row.status}</TableCell>
               <TableCell>{row.employee}</TableCell>
               <TableCell>{row.service}</TableCell>
