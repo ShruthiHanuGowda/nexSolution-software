@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useGetManualPackageDetails } from 'apis/settings/PackageSetup/PackageSetup';
+import {
+  useDeleteManualPackage,
+  useGetManualPackageDetails,
+} from 'apis/settings/PackageSetup/PackageSetup';
 import moment from 'moment';
 
 import { Hidden, Tab, Tabs } from '@flyksoft/design';
@@ -14,6 +17,7 @@ import {
 import { Box, Divider, Grid } from '@flyksoft/design/components/importer';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
+import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
 import { ROUTES } from '@flyksoft/routes/router';
 
@@ -46,6 +50,7 @@ function a11yProps(index: number) {
 }
 
 export const PackagDetails = () => {
+  const [deleteModal, setDeleteModal] = useState(false);
   const DropMenueItems = [
     {
       lable: 'Edit',
@@ -55,16 +60,25 @@ export const PackagDetails = () => {
     {
       lable: 'Delete',
       icon: <DeleteSvg />,
-      onClick: () => console.log('deletion'),
+      onClick: () => setDeleteModal(true),
     },
   ];
+  const {
+    deleteManualPackageHandler,
+    isLoading: deleteIsLoading,
+    isSuccess: deleteIsSuccess,
+  } = useDeleteManualPackage();
+  useEffect(() => {
+    if (deleteIsSuccess) {
+      navigate(ROUTES.SETTING_PACKAGE_LIST.main.href);
+    }
+  }, [deleteIsSuccess]);
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
   const { id } = useParams();
   const [value, setValue] = useState(0);
   const { manualPackageDetail, isLoading, isSuccess } =
     useGetManualPackageDetails(id);
-  console.log('manualPackageDetail: ', manualPackageDetail);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -221,6 +235,15 @@ export const PackagDetails = () => {
           </Grid>
         </Grid>
       </Grid>
+      <GetPermissionModal
+        open={deleteModal}
+        onPermission={() => deleteManualPackageHandler(id)}
+        onCancelation={() => setDeleteModal(false)}
+        onClose={() => setDeleteModal(false)}
+        title='Delete Manual Package'
+        subtitle='Are you sure you want to delete this manaual package?'
+        permButtonText='Confirm'
+      />
     </>
   );
 };

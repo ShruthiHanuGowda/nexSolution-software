@@ -12,22 +12,6 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes/router';
-const rows = [
-  {
-    ID: '1',
-    ServiceGroup: 'Manicure',
-    DiscountPrice: 'AED 20.00',
-    QTY: '3',
-    GroupPrice: 'AED 20.00',
-  },
-  {
-    ID: '2',
-    ServiceGroup: 'Shampoo',
-    DiscountPrice: 'AED 40.00',
-    QTY: '5',
-    GroupPrice: 'AED 200.00',
-  },
-];
 
 interface IPackageDetailList {
   items: [];

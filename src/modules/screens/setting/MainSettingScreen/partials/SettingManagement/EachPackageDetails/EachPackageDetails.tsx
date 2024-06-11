@@ -35,9 +35,7 @@ export const EachPackageDetails = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const { id } = useParams();
-  console.log('id: ', id);
   const { packageDetail, isLoading } = useGetPackageSettingsDetails(id);
-  console.log('packageDetail: ', packageDetail);
   const handleDelete = async () => {};
 
   return (
