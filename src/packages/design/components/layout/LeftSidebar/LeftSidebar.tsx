@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 import {
   Box,
   ButtonBase,
@@ -9,9 +7,10 @@ import {
   LeftSidebarStyles,
 } from '@flyksoft/design';
 import { SidebarToggleSvg } from '@flyksoft/icons/svg';
-
+import { atom, useAtom } from 'jotai';
+export const openLeftSidebarAtom = atom(true);
 export const LeftSidebar = () => {
-  const [openLeftSidebar, setOpenLeftSidebar] = useState<boolean>(true);
+  const [openLeftSidebar, setOpenLeftSidebar] = useAtom(openLeftSidebarAtom);
   return (
     <Box
       sx={{

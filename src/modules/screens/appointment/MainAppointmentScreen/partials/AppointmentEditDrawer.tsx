@@ -1,18 +1,15 @@
-import { useEffect, useState } from 'react';
 import {
   Autocomplete,
   Avatar,
   Button,
   ListSubheader,
   Paper,
-  styled,
   TextField,
   Typography,
+  styled,
 } from '@mui/material';
 import { DatePicker, TimePicker } from '@mui/x-date-pickers';
 import {
-  useAppointmentStatusUpdate,
-  useDeleteAppointment,
   useGetAppointmentDetails,
   useUpdateAppointment,
 } from 'apis/Appointment/AppointmentApi';
@@ -26,6 +23,7 @@ import {
   get24HourTimeFromISOString,
 } from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useEffect, useState } from 'react';
 
 import {
   Body2,
@@ -63,9 +61,6 @@ export const AppointmentEditDrawer = () => {
   const { data: appointmentDetails } = useGetAppointmentDetails(
     appointmentEditDrawer
   );
-  const updateAppointmentStatus = useAppointmentStatusUpdate(
-    appointmentEditDrawer
-  );
   const [appointmentEditInfo, setAppointmentEditInfo] = useAtom(
     appointmentEditInfoAtom
   );
@@ -74,22 +69,21 @@ export const AppointmentEditDrawer = () => {
 
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const [serviceQuery, setServiceQuery] = useState(' ');
-  const [anchorEl, setAnchorEl] = useState(null);
   const setAlert = useSetAtom(alertAtom);
   const timeInfo = useAtomValue(appintmentTimeAtom);
 
   const initialTime = convertTimeToTimePicker(
     appointmentDetails?.services[0]?.startAt
   );
-  const [date, setDate] = useState(dayjs(appointmentDetails?.date));
+  const isoDate = new Date(appointmentDetails?.date).toISOString();
+  const [date, setDate] = useState(dayjs(isoDate));
   const [startTime, setStartTime] = useState(initialTime);
-  console.log('services', services, startTime);
+  console.log('date', date, formatDate(date));
 
   const { data: searchService } = useGetEmployeesServiceSearch(
     serviceQuery,
     timeInfo?.employee
   );
-  const deleteAppointment = useDeleteAppointment();
 
   const updateAppointment = useUpdateAppointment();
 
@@ -166,22 +160,11 @@ export const AppointmentEditDrawer = () => {
     }
   }, [appointmentDetails]);
 
-  const handleStatus = (status: string) => {
-    updateAppointmentStatus.mutate(status, {
-      onSuccess: () => {
-        setAlert({
-          open: true,
-          message: 'Appointment status Updated!',
-          severity: 'success',
-        });
-      },
-    });
-  };
   const handleSave = () => {
     updateAppointment.mutate(
       {
         ...appointmentEditInfo,
-        date: date,
+        date: new Date(formatDate(date)).toISOString(),
         customer: appointmentEditInfo?.customer?.id,
       },
       {
@@ -197,28 +180,6 @@ export const AppointmentEditDrawer = () => {
     );
   };
 
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
-  const handleRemove = () => {
-    deleteAppointment.mutate(appointmentEditDrawer, {
-      onSuccess: () => {
-        setAlert({
-          open: true,
-          message: 'Appointment successfully deleted!',
-          severity: 'success',
-        });
-        setAppointmentInfoDrawer('');
-      },
-    });
-
-    setAnchorEl(null);
-  };
   return (
     <Box
       sx={{
@@ -256,41 +217,6 @@ export const AppointmentEditDrawer = () => {
               />
               <H5>Appointment</H5>
             </Box>
-            {/* <Box sx={{ display: 'flex', alignItems: 'center' }}>
-              <IconButton
-                sx={{
-                  mr: 2,
-                  '&.MuiButtonBase-root': {
-                    border: 'unset',
-                    boxShadow: 'unset',
-                  },
-                }}
-                onClick={handleClick}
-              >
-                <MoreDotsSvg />
-              </IconButton>
-              <Menu
-                anchorEl={anchorEl}
-                keepMounted
-                open={Boolean(anchorEl)}
-                onClose={handleClose}
-              >
-                <MenuItem onClick={() => handleRemove()}>Remove</MenuItem>
-                <MenuItem onClick={() => handleStatus('cancel')}>
-                  Cancel
-                </MenuItem>
-                <MenuItem onClick={() => handleStatus('active')}>
-                  Active
-                </MenuItem>
-                <MenuItem onClick={() => handleStatus('completed')}>
-                  Completed
-                </MenuItem>
-                <MenuItem onClick={() => handleStatus('inService')}>
-                  In Service
-                </MenuItem>
-              </Menu>
-              <EditSvg />
-            </Box> */}
           </Box>
           <Divider />
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
