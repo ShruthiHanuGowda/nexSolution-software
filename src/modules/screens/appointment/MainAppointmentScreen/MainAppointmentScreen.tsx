@@ -469,7 +469,7 @@ const MainAppointmentScreen = () => {
                 height: 24,
               }}
               alt='customer'
-              src={eventInfo.event.extendedProps.employeeImage}
+              src={eventInfo.event.extendedProps.customerImage}
             />
           )}
         </Box>
@@ -491,9 +491,12 @@ const MainAppointmentScreen = () => {
                     width: 24,
                     height: 24,
                     mr: 1,
+                    // backgroundColor: '#E9E8EA',
+
+                    '&. MuiAvatar-root': {},
                   }}
                   alt='customer'
-                  src={eventInfo.event.extendedProps.employeeImage}
+                  src={eventInfo.event.extendedProps.customerImage}
                 />
               )}
             </Box>
@@ -513,7 +516,7 @@ const MainAppointmentScreen = () => {
                     mr: 1,
                   }}
                   alt='customer'
-                  src={eventInfo.event.extendedProps.employeeImage}
+                  src={eventInfo.event.extendedProps.customerImage}
                 />
               )}
               <Box
@@ -635,7 +638,7 @@ const MainAppointmentScreen = () => {
               mr: 1,
             }}
             alt='customer'
-            src={eventInfo.event.extendedProps.employeeImage}
+            src={eventInfo.event.extendedProps.customerImage}
           />
         )}
         <Box
@@ -803,7 +806,7 @@ const MainAppointmentScreen = () => {
                 : '#494454',
         extendedProps: {
           customer: service.customer.name,
-          employeeImage: item?.employee?.image,
+          customerImage: service.customer.image,
           employeeId: item?.employee?.id,
           service: service.service,
           eventId: service.id,
@@ -1145,3 +1148,5 @@ const StyleWrapper = styled(Box)`
     font-weight: 500;
   }
 `;
+
+const StyledAvatar = styled(Avatar)({});
