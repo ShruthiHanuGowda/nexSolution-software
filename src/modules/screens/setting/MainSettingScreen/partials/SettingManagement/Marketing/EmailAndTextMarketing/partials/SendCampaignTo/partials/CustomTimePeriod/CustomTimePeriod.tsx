@@ -1,16 +1,10 @@
 import React from 'react';
-import { MenuItem } from '@flyksoft/design/components';
-import { FormControl } from '@flyksoft/design/components';
 import Menu from '@mui/material/Menu';
-import Checkbox from '@mui/material/Checkbox';
-import ListItemText from '@mui/material/ListItemText';
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { TextField } from '@mui/material';
-import { SearchSvg } from '@flyksoft/icons/svg';
-import { Button } from '@flyksoft/design/components';
-import { Body2 } from '@flyksoft/design/components';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import dayjs from 'dayjs';
 
+import { Body2, Button, FormControl } from '@flyksoft/design/components';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import StyledDatePicker from '@flyksoft/modules/Components/StyledDatePicker/StyledDatePicker';
 const ITEM_HEIGHT = 48;
 
 export const CustomTimePeriodMenu: React.FC<any> = (props) => {
@@ -35,30 +29,39 @@ export const CustomTimePeriodMenu: React.FC<any> = (props) => {
         <Grid item>
           <Box
             sx={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
+              display: 'flex',
+              flexDirection: 'row',
+              justifyContent: 'space-between',
               marginBottom: '1rem',
-            }}>
+            }}
+          >
             <Box>
               <Body2 mb={1} fontWeight={500} fontSize={14}>
                 Start date
               </Body2>
-              <InputText
-                value={''}
-                onChange={(e) => console.log('ho')}
-                size='small'
-                placeholder='Enter campaign name' />
+              <StyledDatePicker
+                value={dayjs(new Date())}
+                id='start date picker'
+                onChange={(date) => {
+                  if (date && dayjs(date).isValid()) {
+                    console.log(dayjs(date).format('YYYY-MM-DD'));
+                  }
+                }}
+              />
             </Box>
             <Box sx={{ marginLeft: '1rem' }}>
               <Body2 mb={1} fontWeight={500} fontSize={14}>
                 End date
               </Body2>
-              <InputText
-                value={''}
-                onChange={(e) => console.log('ho')}
-                size='small'
-                placeholder='Enter campaign name' />
+              <StyledDatePicker
+                value={dayjs(new Date())}
+                id='end date picker'
+                onChange={(date) => {
+                  if (date && dayjs(date).isValid()) {
+                    console.log(dayjs(date).format('YYYY-MM-DD'));
+                  }
+                }}
+              />
             </Box>
           </Box>
           <Button
@@ -71,5 +74,5 @@ export const CustomTimePeriodMenu: React.FC<any> = (props) => {
         </Grid>
       </Menu>
     </FormControl>
-  )
-}
+  );
+};

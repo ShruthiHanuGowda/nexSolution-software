@@ -4,6 +4,7 @@ import { useTheme } from '@mui/system';
 import { useGetServicesQuery } from 'apis';
 import { useGetEmployees } from 'apis/Employee/EmployeeApis';
 import { useGetProducts } from 'apis/Product/ProductApi';
+import { useGetBranches } from 'apis/settings/Business/branch';
 import { FormikProps } from 'formik';
 import { useAtom } from 'jotai';
 import { CampaignFormValues } from 'types/Campaign/Campaign';
@@ -33,6 +34,7 @@ import { MoreThanXDayMenu } from './partials/MoreThanXDay/MoreThanXDay';
 import { ReferedByMenu } from './partials/ReferedBy/ReferedBy';
 import { SpentMoreThanMenu } from './partials/SpentMoreThan/SpentMoreThan';
 import { TagMenu } from './partials/Tag/Tag';
+import useGetFilterOnDate from './useGetFilterOnDate';
 interface NewCampaignProps {
   formik: FormikProps<CampaignFormValues>;
 }
@@ -53,6 +55,8 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     ''
   );
   console.log('menueProducts: ', menueProducts);
+  const { branches, isLoading: branchesIsLoading } = useGetBranches();
+  console.log('branches: ', branches);
 
   const [sendTo, setSendTo] = useState('allcustomer');
   const [showFilter, setShowFilter] = useState(false);
@@ -66,7 +70,9 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     useState<ProductMember[]>([]);
   console.log('withServiceInCategorySelected: ', withServiceInCategorySelected);
 
-  const [atLocationSelected, setAtLocationSelected] = useState<string[]>([]);
+  const [atLocationSelected, setAtLocationSelected] = useState<any[]>([]);
+  console.log('atLocationSelected: ', atLocationSelected);
+
   const [hasMembershipSelected, setHasMembershipSelected] = useState<string[]>(
     []
   );
@@ -92,20 +98,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     { value: 'Referred by', disabled: false },
     { value: 'Tag', disabled: false },
   ]);
-  const [atLocationOptions, setAtLocationOptions] = useState([
-    'Beautiful Minds salon',
-    'Beautiful Minds salon Business Bay',
-  ]);
-  const [filterOnDate, setFilterOnDate] = useState([
-    { value: 'Today(Mar 28)', disabled: false },
-    { value: 'Yesterday(Mar 27)', disabled: false },
-    { value: 'This Week(Mar 25- Mar 31)', disabled: false },
-    { value: 'Last Week(Mar 18- Mar 24)', disabled: false },
-    { value: 'Last two Weeks(Mar 11- Mar 23)', disabled: false },
-    { value: 'Custom Time Period', disabled: false },
-    { value: 'March 2024', disabled: false },
-    { value: 'February 2024', disabled: false },
-  ]);
+  const [filterOnDate, setFilterOnDate] = useGetFilterOnDate();
 
   const [hasMembershipOption, setHasMembershipOption] = useState([
     'Monthly Nails',
@@ -168,10 +161,10 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     });
   };
 
-  const handleChangeAtLocation = (value: string) => {
+  const handleChangeAtLocation = (value: { name: string; id: string }) => {
     setAtLocationSelected((prevState) => {
-      if (prevState.indexOf(value) > -1) {
-        return prevState.filter((item) => item !== value);
+      if (prevState.some((val) => val.name === value.name)) {
+        return prevState.filter((item) => item.name !== value, name);
       } else {
         return [...prevState, value];
       }
@@ -353,14 +346,12 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                 <MenuMultipleChoice
                   handleClose={() => setFilterValue('')}
                   boxRef={boxRef}
-                  handleChange={handleChangeAtLocation}
+                  handleChange={(value: any) => handleChangeAtLocation(value)}
                   selected={atLocationSelected}
-                  options={atLocationOptions}
+                  options={branches}
                 />
               )}
-              {(filterValue === 'On date' ||
-                filterValue === 'Profile created on' ||
-                filterValue === 'Had first appointment on') && (
+              {filterValue === 'On date' && (
                 <MenuGrouped
                   handleClose={() => setShowFilter(false)}
                   value={filterValue}

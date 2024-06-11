@@ -1,10 +1,10 @@
 import React from 'react';
-import { MenuItem } from '@flyksoft/design/components';
-import { FormControl } from '@flyksoft/design/components';
-import Menu from '@mui/material/Menu';
-import { SearchSvg } from '@flyksoft/icons/svg';
-import { Grid, Box } from '@flyksoft/design/components/importer';
 import { TextField } from '@mui/material';
+import Menu from '@mui/material/Menu';
+
+import { FormControl, MenuItem } from '@flyksoft/design/components';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import { SearchSvg } from '@flyksoft/icons/svg';
 
 const ITEM_HEIGHT = 48;
 
@@ -42,34 +42,44 @@ export const MenuGrouped: React.FC<IMenuGroupedProps> = (props) => {
           },
         }}
       >
-        {props.searchBar && <Grid item pt={0} mt={0} sx={{
-          backgroundColor: '#F0F0F0',
-          display: 'flex',
-          flexDirection: 'row',
-          alignItems: 'center'
-        }}>
-          <Box ml={2}>
-            <SearchSvg />
-          </Box>
-          <TextField
+        {props.searchBar && (
+          <Grid
+            item
+            pt={0}
+            mt={0}
             sx={{
               backgroundColor: '#F0F0F0',
-              '& .MuiInputBase-root': { border: 'none' },
-              '& .MuiInputBase-root:focus-within': { border: 'none' },
-              '& .MuiInputBase-root:hover': { border: 'none' },
-            }} placeholder='search category' />
-        </Grid>}
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'center',
+            }}
+          >
+            <Box ml={2}>
+              <SearchSvg />
+            </Box>
+            <TextField
+              sx={{
+                backgroundColor: '#F0F0F0',
+                '& .MuiInputBase-root': { border: 'none' },
+                '& .MuiInputBase-root:focus-within': { border: 'none' },
+                '& .MuiInputBase-root:hover': { border: 'none' },
+              }}
+              placeholder='search category'
+            />
+          </Grid>
+        )}
         {props.items.map((item) => (
           <MenuItem
             onClick={() => {
               props.handleClick(item.value);
               props.handleClose();
             }}
-            disabled={item.disabled}>
+            disabled={item.disabled}
+          >
             {item.value}
           </MenuItem>
         ))}
       </Menu>
     </FormControl>
-  )
-}
+  );
+};
