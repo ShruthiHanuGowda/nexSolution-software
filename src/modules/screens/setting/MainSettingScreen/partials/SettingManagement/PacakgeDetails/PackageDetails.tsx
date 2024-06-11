@@ -55,7 +55,7 @@ export const PackagDetails = () => {
     {
       lable: 'Edit',
       icon: <EditFillSvg />,
-      onClick: () => navigate(ROUTES.SETTING_EDIT_EXPENSES.main.href),
+      onClick: () => navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href),
     },
     {
       lable: 'Delete',
