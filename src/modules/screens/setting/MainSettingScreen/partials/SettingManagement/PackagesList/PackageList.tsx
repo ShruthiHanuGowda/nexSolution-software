@@ -10,7 +10,6 @@ import {
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { SearchSvg } from '@flyksoft/icons/svg';
-import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { ROUTES } from '@flyksoft/routes/router';
 
@@ -23,7 +22,8 @@ const TABLE_HEADERS = ['Date', 'Package Name', 'Customer', 'Status', 'Price'];
 export const PackageList = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
-  const { data: manualPackageData, isLoading } = useGetManualPackages();
+  const [page, setPage] = useState<number>(1);
+  const { data: manualPackageData, isLoading } = useGetManualPackages(page);
   const {
     deleteManualPackageHandler,
     isLoading: deleteIsLoading,
@@ -41,9 +41,12 @@ export const PackageList = () => {
     },
     {
       lable: 'Delete',
-      onClick: (id: string) => setDeleteModal(true),
+      onClick: () => setDeleteModal(true),
     },
   ];
+  const handlePageChange = (page: number) => {
+    setPage(page);
+  };
   return (
     <>
       <Grid
@@ -117,31 +120,11 @@ export const PackageList = () => {
               headers={TABLE_HEADERS}
               rows={manualPackageData?.results}
               DropMenueItems={DropMenueItems}
+              lastPage={manualPackageData?.lastPage}
+              handlePageChange={handlePageChange}
+              page={page}
             />
           )}
-          <Grid
-            item
-            lg={12}
-            sx={{ display: 'flex', justifyContent: 'flex-end' }}
-          >
-            <Box
-              sx={{
-                display: 'flex',
-                justifyContent: 'start',
-                backgroundColor: (theme: any) => theme.palette.primary.main,
-                borderRadius: (theme: any) => theme.spacing(1),
-                cursor: 'pointer',
-              }}
-              mt={2}
-              mr={1}
-              p={1}
-              onClick={() =>
-                navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href)
-              }
-            >
-              <AddSvg />
-            </Box>
-          </Grid>
         </Grid>
       </Grid>
       <GetPermissionModal

@@ -41,6 +41,7 @@ export const AddManualPackage = () => {
     ''
   );
   const [groupMembers, setGroupMembers] = useState<GroupMember[]>([]);
+
   const { data: vats } = useGetVatsQuery();
 
   const {
@@ -48,6 +49,17 @@ export const AddManualPackage = () => {
     isLoading: createManualPackageLoading,
     isSuccess: successManualPackage,
   } = useCreateManualPackage();
+  useEffect(() => {
+    const items = groupMembers.map((service) => {
+      return {
+        quantity: service.qty,
+        price: service.groupPrice,
+        services: service.serviceGroups.map((srvGroup) => srvGroup.id),
+        products: service.productGroups.map((prdGroup) => prdGroup.id),
+      };
+    });
+    setFieldValue('items', items);
+  }, [groupMembers]);
 
   const onSubmit = async (values, actions) => {
     await handleCreateManualPackage(values);

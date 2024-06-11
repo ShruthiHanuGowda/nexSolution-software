@@ -120,10 +120,11 @@ export const useCreateManualPackage = () => {
   return { handleCreateManualPackage, isLoading, isSuccess };
 };
 
-export const useGetManualPackages = () => {
+export const useGetManualPackages = (page: number) => {
   const { data, isLoading } = useQuery({
-    queryKey: ['manual-packages'],
-    queryFn: () => axios.get(`${BASE_URL}/manualPackages/`).then((x) => x.data),
+    queryKey: ['manual-packages', page],
+    queryFn: () =>
+      axios.get(`${BASE_URL}/manualPackages?page=${page}`).then((x) => x.data),
   });
 
   return { data, isLoading };
