@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
+import { useCreateCampaign } from 'apis/settings/Marketing/Marketing';
 import { useFormik } from 'formik';
 import { atom } from 'jotai';
 import { campaignSchema } from 'schemas';
@@ -57,7 +58,15 @@ export const EmailAndTextMarketing = () => {
       navigate(ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.href);
     } else navigate(ROUTES.SETTING_MARKETING_CONTENT.main.href);
   };
-  const onSubmit = (values, actions) => {};
+  const {
+    handleCreateCampaign,
+    isLoading: createCampaignLoading,
+    isSuccess,
+  } = useCreateCampaign();
+
+  const onSubmit = (values, actions) => {
+    handleCreateCampaign(values);
+  };
 
   const formik = useFormik({
     initialValues: {
@@ -107,7 +116,7 @@ export const EmailAndTextMarketing = () => {
     validationSchema: campaignSchema,
     onSubmit,
   });
-
+  console.log('erros: ', formik.errors);
   return (
     <>
       <form onSubmit={formik.handleSubmit} autoComplete='off'>

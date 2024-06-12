@@ -42,6 +42,7 @@ interface NewCampaignProps {
 export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
   const theme = useTheme();
   const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
+  console.log('campaignFilter&&&&&: ', campaignFilter);
   const { data: employees, isLoading: employeeIsLoading } = useGetEmployees(
     '',
     false
@@ -135,6 +136,21 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
         return [...prevState, value];
       }
     });
+
+    // setCampaignFilter((prevState) => {
+    //   const withServiceProvider = prevState.withServiceProvider.some(
+    //     (withSrv) => withSrv.name === value.name
+    //   )
+    //     ? prevState.withServiceProvider.filter(
+    //         (item) => item.name !== value.name
+    //       )
+    //     : [...prevState.withServiceProvider, value];
+
+    //   return {
+    //     ...prevState,
+    //     withServiceProvider,
+    //   };
+    // });
   };
 
   const handleServiceChange = (value: IOption) => {

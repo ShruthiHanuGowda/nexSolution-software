@@ -318,7 +318,7 @@ export const resourceSettingSchema = yup.object().shape({
 export const campaignSchema = yup.object().shape({
   name: yup.string().required('campaign name is required'),
   subject: yup.string().required('subject is required'),
-  preview: yup.string().required('preview is required'),
+  preview: yup.string(),
   customerType: yup
     .string()
     .oneOf(['all', 'filter'], 'Value must be either "all" or "filter"')
