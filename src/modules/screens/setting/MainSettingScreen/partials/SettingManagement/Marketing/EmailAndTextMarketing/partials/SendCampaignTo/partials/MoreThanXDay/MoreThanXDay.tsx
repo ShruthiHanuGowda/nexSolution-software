@@ -64,8 +64,8 @@ export const MoreThanXDayMenu: React.FC<any> = (props) => {
             <FormControlLabel
               control={
                 <Switch
-                  checked={includeCustomers}
-                  onChange={() => setIncludeCustomers(!includeCustomers)}
+                  checked={props.enabledValue}
+                  onChange={() => props.onChangeEnable()}
                   name='Include customers with no appointments'
                 />
               }
@@ -76,7 +76,9 @@ export const MoreThanXDayMenu: React.FC<any> = (props) => {
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
-              onClick={() => props.handleClick()}
+              onClick={() =>
+                props.handleClick(parseInt(props.dayValue), includeCustomers)
+              }
             >
               Apply
             </Button>

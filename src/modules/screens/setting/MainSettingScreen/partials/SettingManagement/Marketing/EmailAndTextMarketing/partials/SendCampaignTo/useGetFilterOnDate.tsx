@@ -6,57 +6,57 @@ const useGetFilterOnDate = () => {
     {
       value: `Today (${moment(new Date()).format('MMM DD')})`,
       disabled: false,
-      label: 'Today(Mar 28)',
+      isoValue: moment(new Date()).format('YYYY-M-D'),
     },
     {
       value: `Yesterday (${moment(new Date()).subtract(1, 'days').format('MMM DD')})`,
       disabled: false,
-      label: 'Yesterday(Mar 27)',
+      isoValue: moment(new Date()).subtract(1, 'days').format('YYYY-M-D'),
     },
     {
       value: `This Week  (${moment(new Date()).format('MMM DD')} - ${moment(new Date()).add(1, 'week').format('MMM DD')})`,
       disabled: false,
-      label: 'This Week(Mar 25- Mar 31)',
+      isoValue: moment(new Date()).format('YYYY-M-D'),
     },
     {
       value: `Last Week (${moment(new Date()).subtract(1, 'week').format('MMM DD')} - ${moment(new Date()).format('MMM DD')})`,
       disabled: false,
-      label: 'Last Week(Mar 18- Mar 24)',
+      isoValue: moment(new Date()).subtract(1, 'week').format('YYYY-M-D'),
     },
     {
       value: `Last two Weeks (${moment(new Date()).subtract(2, 'week').format('MMM DD')} - ${moment(new Date()).format('MMM DD')})`,
       disabled: false,
-      label: 'Last two Weeks(Mar 11- Mar 23)',
+      isoValue: moment(new Date()).subtract(2, 'week').format('YYYY-M-D'),
     },
     {
       value: `${moment(new Date()).format('MMM')} ${moment(new Date()).format('YYYY')}`,
       disabled: false,
-      label: 'March 2024',
+      isoValue: moment(new Date()).format('YYYY-M-D'),
     },
     {
       value: `${moment(new Date()).add(1, 'month').format('MMM')} ${moment(new Date()).format('YYYY')}`,
       disabled: false,
-      label: 'February 2024',
+      isoValue: moment(new Date()).add(1, 'month').format('YYYY-M-D'),
     },
     {
       value: `${moment(new Date()).add(2, 'month').format('MMM')} ${moment(new Date()).format('YYYY')}`,
       disabled: false,
-      label: 'February 2024',
+      isoValue: moment(new Date()).add(2, 'month').format('YYYY-M-D'),
     },
     {
       value: `${moment(new Date()).add(3, 'month').format('MMM')} ${moment(new Date()).format('YYYY')}`,
       disabled: false,
-      label: 'February 2024',
+      isoValue: moment(new Date()).add(3, 'month').format('YYYY-M-D'),
     },
     {
       value: `${moment(new Date()).add(4, 'month').format('MMM')} ${moment(new Date()).format('YYYY')}`,
       disabled: false,
-      label: 'February 2024',
+      isoValue: moment(new Date()).add(4, 'month').format('YYYY-M-D'),
     },
     {
       value: `${moment(new Date()).add(5, 'month').format('MMM')} ${moment(new Date()).format('YYYY')}`,
       disabled: false,
-      label: 'February 2024',
+      isoValue: moment(new Date()).add(5, 'month').format('YYYY-M-D'),
     },
     {
       value: 'Custom Time Period',

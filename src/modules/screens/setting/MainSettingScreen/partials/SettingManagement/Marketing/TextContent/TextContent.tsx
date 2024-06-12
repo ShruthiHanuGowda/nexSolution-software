@@ -1,20 +1,18 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
-import { useTheme } from '@mui/system';
-import {
-  Button,
-  Box,
-  Grid,
-  Body2
-} from '@flyksoft/design/components';
 import { useNavigate } from 'react-router';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/system';
+
+import { Body2, Box, Button, Grid } from '@flyksoft/design/components';
 import { WYSEditor } from '@flyksoft/modules/Components';
 import { ROUTES } from '@flyksoft/routes/router';
+
+import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
 
 export const TextContent = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const navigate = useNavigate();
+
   return (
     <>
       <Grid
@@ -46,19 +44,29 @@ export const TextContent = () => {
               backgroundColor: (theme: any) => theme.palette.background.paper,
               width: '700px',
             }}
-            container>
+            container
+          >
             <Grid item>
               <Body2 fontSize={20} fontWeight={600}>
                 Content
               </Body2>
-              <Body2 sx={{
-                color: '#808080'
-              }} mt={3} fontSize={13} fontWeight={500}>
+              <Body2
+                sx={{
+                  color: '#808080',
+                }}
+                mt={3}
+                fontSize={13}
+                fontWeight={500}
+              >
                 Text Message
               </Body2>
             </Grid>
             <Grid item lg={12} gap={2} mt={2}>
-              <WYSEditor />
+              <WYSEditor
+                placeholder={'Enter the text of marketing text message'}
+                value={''}
+                onChange={() => console.log('')}
+              />
             </Grid>
             <Grid
               item
@@ -68,14 +76,20 @@ export const TextContent = () => {
               }}
               direction='column'
             >
-              <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+              <Box
+                sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
+              >
                 <Button variant='outlined' onClick={() => navigate(-1)}>
                   Back
                 </Button>
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
-                  onClick={() => navigate(ROUTES.SETTING_MARKETING_TEXT_CONTENT_PREVIEW.main.href)}
+                  onClick={() =>
+                    navigate(
+                      ROUTES.SETTING_MARKETING_TEXT_CONTENT_PREVIEW.main.href
+                    )
+                  }
                 >
                   Save
                 </Button>

@@ -35,6 +35,7 @@ export const WYSEditor = ({ placeholder, onChange, value }) => {
         config={config}
         onBlur={(newContent) => setContent(newContent)} // preferred to use only this option to update the content for performance reasons
         tabIndex={1}
+        placeholder={placeholder}
         onChange={(value) => onChange(value)}
       />
     ),

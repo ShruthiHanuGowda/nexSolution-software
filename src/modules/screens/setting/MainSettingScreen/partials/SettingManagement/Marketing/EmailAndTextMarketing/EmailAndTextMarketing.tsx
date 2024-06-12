@@ -65,7 +65,8 @@ export const EmailAndTextMarketing = () => {
   } = useCreateCampaign();
 
   const onSubmit = (values, actions) => {
-    handleCreateCampaign(values);
+    // handleCreateCampaign(values);
+    navigate(ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.href);
   };
 
   const formik = useFormik({
@@ -174,7 +175,7 @@ export const EmailAndTextMarketing = () => {
                     variant='contained'
                     type='submit'
                   >
-                    Save
+                    Next
                   </Button>
                 </Box>
               </Grid>
