@@ -42,7 +42,7 @@ const SearchShowCustomer = ({
       })
     ) || [];
   useEffect(() => {
-    console.log(newValue, customer, customers);
+    // console.log(newValue, customer, customers);
 
     if (newValue) {
       setInputValue(

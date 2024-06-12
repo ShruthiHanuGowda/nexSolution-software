@@ -1,0 +1,113 @@
+import {
+    Autocomplete,
+    Body2,
+    Box,
+    InputText,
+    Typography,
+} from '@flyksoft/design/components';
+import { useSearchBackBarEmploee } from 'apis/settings/backbar/useBackBar';
+import { useEffect, useState } from 'react';
+// import { appointmentAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
+
+const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
+    const [inputSearch, setInputSearch] = useState<string>('');
+    const [selectOption, setSelectOption] = useState<any>();
+    const { data: products } = useSearchBackBarEmploee(String(inputSearch));
+    const ProductList = products?.results?.flatMap((product) => {
+        return { ...product };
+    });
+
+    useEffect(() => {
+        if (selectOption) setEmploye(selectOption.id);
+    }, [selectOption]);
+
+    useEffect(() => {
+        if (selectedEmploy && ProductList) {
+            // alert(selectedEmploy)
+            setSelectOption({ name: selectedEmploy });
+            setInputSearch(selectedEmploy);
+            // console.log(ProductList.find((item: any) => item.name === selectedEmploy)?.name, selectOption)
+        }
+    }, [ProductList]);
+    return (
+        <Box>
+            <Autocomplete
+                disablePortal
+                value={selectOption}
+                defaultValue={{ name: selectedEmploy, id: 'sds' }}
+                id='combo-box-demo'
+                options={ProductList ? ProductList : []}
+                sx={{
+                    px: { lg: 0, xs: 0 },
+
+                    '& .MuiInputBase-input': {
+                        fontWeight: '500 !important',
+                        fontSize: '14px',
+                    },
+                    '& .MuiOutlinedInput-root': {
+                        padding: 0,
+                        paddingLeft: '0px',
+                    },
+                }}
+                onChange={(event, newdata: any) => {
+                    setSelectOption(newdata);
+                }}
+                renderInput={(params) => (
+                    <InputText
+                        {...params}
+                        onChange={(e) => {
+                            setInputSearch(e.target.value);
+                        }}
+                        defaultValue={'inputSearch'}
+                        placeholder='Search employee...'
+                        sx={{
+                            '& .MuiAutocomplete-endAdornment': {
+                                display: 'none',
+                            },
+                        }}
+                    />
+                )}
+                getOptionLabel={(option) => option.name}
+                renderOption={(props, option) => {
+                    return (
+                        <li {...props}>
+                            <Box
+                                sx={{
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    width: '100%',
+                                }}
+                            >
+                                <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
+                                    {option.name}
+                                </Typography>
+                            </Box>
+                        </li>
+                    );
+                }}
+                noOptionsText={
+                    <Box
+                        display='flex'
+                        // sx={{ mt: 1, pl: 3, pt: 1 }}
+                        flexDirection='row'
+                    >
+                        <Body2
+                            alignItems='center'
+                            justifyContent='center'
+                            display='flex'
+                            sx={{
+                                ml: 1,
+                                color: (theme: any) => theme.palette.primary.main,
+                                cursor: 'pointer',
+                            }}
+                        >
+                            No Employee
+                        </Body2>
+                    </Box>
+                }
+            />
+        </Box>
+    );
+};
+
+export default SearchProductEmployee;
