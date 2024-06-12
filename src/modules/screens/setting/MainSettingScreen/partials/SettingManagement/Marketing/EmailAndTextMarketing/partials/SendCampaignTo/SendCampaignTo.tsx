@@ -61,6 +61,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
   const [sendTo, setSendTo] = useState('allcustomer');
   const [showFilter, setShowFilter] = useState(false);
   const [filterValue, setFilterValue] = useState('');
+  console.log('filterValue***: ', filterValue);
   const [withServiceProviderSelected, setWithServiceProviderSelected] =
     useState<{ name: string; id: string }[]>([]);
   const [withServiceSelected, setWithServiceSelected] = useState<IOption[]>([]);
@@ -72,6 +73,16 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
 
   const [atLocationSelected, setAtLocationSelected] = useState<any[]>([]);
   console.log('atLocationSelected: ', atLocationSelected);
+
+  const [onDate, setOnDate] = useState('');
+  console.log('onDate: ', onDate);
+
+  const [lastAppointment, setLastAppointment] = useState(0);
+  console.log('lastAppointment: ', lastAppointment);
+
+  const [profileCreatedOn, setProfileCreatedOn] = useState('');
+
+  const [firstAppointment, setFirstAppointment] = useState('');
 
   const [hasMembershipSelected, setHasMembershipSelected] = useState<string[]>(
     []
@@ -169,6 +180,23 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
         return [...prevState, value];
       }
     });
+  };
+
+  const handleOnDate = (value: string) => {
+    setOnDate(value);
+    setFilterValue('');
+  };
+
+  console.log('filterValue: ', filterValue);
+
+  const handleProfileCreatedOn = (value: string) => {
+    setProfileCreatedOn(value);
+    setFilterValue('');
+  };
+
+  const handleHadFirstAppointmentOn = (value: string) => {
+    setFirstAppointment(value);
+    setFilterValue('');
   };
 
   const handleChangeHasMembership = (value: string) => {
@@ -286,7 +314,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
         {sendTo === 'filter' ? (
           <Grid ml={2} item mt={2}>
             <Body2 mb={2}>Filters:</Body2>
-            {withServiceProviderSelected.length && (
+            {withServiceProviderSelected.length ? (
               <FilterItem
                 property='With service provider'
                 value={withServiceProviderSelected.map(
@@ -294,7 +322,71 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                 )}
                 onDelete={() => console.log('')}
               />
-            )}
+            ) : null}
+            {withServiceSelected.length ? (
+              <FilterItem
+                property='With service'
+                value={withServiceSelected.map(
+                  (withSrv) => `${withSrv.name} ,`
+                )}
+                onDelete={() => console.log('')}
+              />
+            ) : null}
+            {withServiceInCategorySelected.length ? (
+              <FilterItem
+                property='With service in category'
+                value={withServiceInCategorySelected.map(
+                  (withSrv) => `${withSrv.name} ,`
+                )}
+                onDelete={() => console.log('')}
+              />
+            ) : null}
+            {atLocationSelected.length ? (
+              <FilterItem
+                property='at location'
+                value={atLocationSelected.map((withSrv) => `${withSrv.name} ,`)}
+                onDelete={() => console.log('')}
+              />
+            ) : null}
+            {onDate !== '' ? (
+              <FilterItem
+                property='on date'
+                value={onDate}
+                onDelete={() => console.log('')}
+              />
+            ) : null}
+            {profileCreatedOn !== '' ? (
+              <FilterItem
+                property='profile crreated on'
+                value={profileCreatedOn}
+                onDelete={() => console.log('')}
+              />
+            ) : null}
+
+            {firstAppointment !== '' ? (
+              <FilterItem
+                property='Had first appointment on'
+                value={firstAppointment}
+                onDelete={() => console.log('')}
+              />
+            ) : null}
+
+            {lastAppointment !== 0 ? (
+              <FilterItem
+                property='more than x days'
+                value={lastAppointment}
+                onDelete={() => console.log('')}
+              />
+            ) : null}
+
+            {filterValue === 'Has future appointment' ||
+            filterValue === 'Has no future appointment' ? (
+              <FilterItem
+                property='Has future appointment'
+                value={filterValue === 'Has future appointment' ? 'yes' : 'no'}
+                onDelete={() => console.log('')}
+              />
+            ) : null}
             <ClickText
               onClick={() => setShowFilter(!showFilter)}
               ClickIcon={<AddSquare />}
@@ -319,6 +411,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                   options={employees?.results}
                 />
               )}
+
               {!getServicesLoading && filterValue === 'With service' && (
                 <MenuMultipleChoiceGrouped
                   id='menu multipel addpackage section'
@@ -342,6 +435,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                   options={menueProducts?.results}
                 />
               )}
+
               {filterValue === 'At location' && (
                 <MenuMultipleChoice
                   handleClose={() => setFilterValue('')}
@@ -351,31 +445,59 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                   options={branches}
                 />
               )}
+
               {filterValue === 'On date' && (
                 <MenuGrouped
                   handleClose={() => setShowFilter(false)}
                   value={filterValue}
                   boxRef={boxRef}
-                  handleClick={(value) => setFilterValue(value)}
+                  handleClick={(value) => handleOnDate(value)}
                   items={filterOnDate}
                 />
               )}
-              {filterValue === 'Custom Time Period' && (
+
+              {onDate === 'Custom Time Period' && (
                 <CustomTimePeriodMenu
                   handleClose={() => setShowFilter(false)}
                   value={filterValue}
                   boxRef={boxRef}
-                  handleClick={(value) => setFilterValue('')}
+                  handleClick={(value) => {
+                    setOnDate('');
+                  }}
                 />
               )}
+
               {filterValue === 'More than(x) days ago' && (
                 <MoreThanXDayMenu
                   handleClose={() => setShowFilter(false)}
                   value={filterValue}
                   boxRef={boxRef}
-                  handleClick={(value) => setFilterValue('')}
+                  handleClick={() => setFilterValue('')}
+                  onChangeDay={(day: number) => setLastAppointment(day)}
+                  dayValue={lastAppointment}
                 />
               )}
+
+              {filterValue === 'Profile created on' && (
+                <MenuGrouped
+                  handleClose={() => setShowFilter(false)}
+                  value={filterValue}
+                  boxRef={boxRef}
+                  handleClick={(value) => handleProfileCreatedOn(value)}
+                  items={filterOnDate}
+                />
+              )}
+
+              {filterValue === 'Had first appointment on' && (
+                <MenuGrouped
+                  handleClose={() => setShowFilter(false)}
+                  value={filterValue}
+                  boxRef={boxRef}
+                  handleClick={(value) => handleHadFirstAppointmentOn(value)}
+                  items={filterOnDate}
+                />
+              )}
+
               {filterValue === 'Spent more than' && (
                 <SpentMoreThanMenu
                   handleClose={() => setShowFilter(false)}

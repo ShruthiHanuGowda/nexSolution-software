@@ -1,14 +1,9 @@
-import React, { useState } from 'react';
-import { FormControl } from '@flyksoft/design/components';
+import React from 'react';
 import Menu from '@mui/material/Menu';
+
+import { Body2, Button, FormControl } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
-import { Button } from '@flyksoft/design/components';
-import { Body2 } from '@flyksoft/design/components';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import {
-  Switch,
-  FormControlLabel,
-} from '@flyksoft/design/components/importer';
 
 const ITEM_HEIGHT = 60;
 
@@ -21,7 +16,7 @@ export const SpentMoreThanMenu: React.FC<any> = (props) => {
           'aria-labelledby': 'long-button2',
         }}
         anchorEl={props.boxRef.current}
-        open={true}
+        open={props.filterValue === 'Spent more than'}
         onClose={props.handleClose}
         PaperProps={{
           style: {
@@ -31,7 +26,7 @@ export const SpentMoreThanMenu: React.FC<any> = (props) => {
         }}
         sx={{ '& .MuiList-root': { padding: '1rem' } }}
       >
-        <Grid container direction={"column"}>
+        <Grid container direction={'column'}>
           <Grid item my={2}>
             <Body2 fontSize={14} fontWeight={500}>
               Spent more than
@@ -39,10 +34,15 @@ export const SpentMoreThanMenu: React.FC<any> = (props) => {
           </Grid>
           <Grid item mb={2}>
             <InputText
-              value={''}
-              onChange={(e) => console.log('ho')}
-              size='small'
-              placeholder='e.g. AED 100.00' />
+              value={props.dayValue}
+              onChange={(e) => {
+                console.log('value: ', e.target.value);
+                props.onChangeDay(e.target.value);
+              }}
+              size='medium'
+              type='number'
+              placeholder='e.g. AED 100.00'
+            />
           </Grid>
           <Grid item>
             <Button
@@ -56,5 +56,5 @@ export const SpentMoreThanMenu: React.FC<any> = (props) => {
         </Grid>
       </Menu>
     </FormControl>
-  )
-}
+  );
+};

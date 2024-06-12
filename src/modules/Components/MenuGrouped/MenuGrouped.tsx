@@ -6,7 +6,7 @@ import { FormControl, MenuItem } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { SearchSvg } from '@flyksoft/icons/svg';
 
-const ITEM_HEIGHT = 48;
+const ITEM_HEIGHT = 80;
 
 interface IItem {
   value: 'string';
