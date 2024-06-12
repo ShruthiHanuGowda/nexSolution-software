@@ -1,8 +1,8 @@
-import { Grid } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
 import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { ROUTES } from '@flyksoft/routes/router';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 export const PaymentCheckoutSidebar = () => {
   const location = useLocation();
@@ -12,6 +12,7 @@ export const PaymentCheckoutSidebar = () => {
       title: 'Receipt Setting',
       url: ROUTES.SETTING_PAYMENT_CHECKOUT_RECEIPT_SETTING.main.href,
     },
+    { title: 'Backbar', url: ROUTES.SETTING_PAYMENT_CHECKOUT_BACKBAR_SETTING.main.href },
     { title: 'Advanced Settings', url: ROUTES.SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING.main.href },
   ];
 

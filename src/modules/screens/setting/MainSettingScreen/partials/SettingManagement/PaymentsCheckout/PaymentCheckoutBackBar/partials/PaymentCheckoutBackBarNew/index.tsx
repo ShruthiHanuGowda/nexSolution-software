@@ -1,0 +1,326 @@
+import { Body2, InputText } from "@flyksoft/design/components"
+import { AddSquare } from "@flyksoft/icons/svg"
+import { Button, Grid, Paper, Table, TableBody, TableCell, TableContainer, TableFooter, TableHead, TableRow, Typography, styled } from "@mui/material"
+import { DatePicker } from "@mui/x-date-pickers"
+import { detailsBackBar } from "apis/settings/backbar/backBarApi"
+import { useBackBarDetails, useCreateBackBar, useSearchBackBarProduct, useUpdateBackBar } from "apis/settings/backbar/useBackBar"
+import dayjs from "dayjs"
+import { useEffect, useState } from "react"
+import SearchProductEmployee from "../PaymentCheckoutBackBarSearchEmployee"
+import SearchProductBackbar from "../PaymentCheckoutBackBarSearchProduct"
+
+const StyledDatePicker = styled(DatePicker)({
+  flexShrink: 0,
+  width: '245px',
+  border: 'none',
+  '& .MuiInputBase-root': {
+    border: 'none'
+  },
+  '& .MuiInputBase-root:hover': {
+    border: 'none'
+  },
+
+  '& .MuiInputBase-root input': {
+    padding: '11px 14px',
+    border: 'none'
+  },
+});
+const PaymentCheckoutNewBackbar = ({ setNewBackBar, editItemID, editItemDialog }: any) => {
+  const [queryProduct, setQueryProduct] = useState('')
+  const { data } = useSearchBackBarProduct(queryProduct);
+  const { handleCreateBackBar, isLoading } = useCreateBackBar();
+  const details = useBackBarDetails()
+  const updateFunction = useUpdateBackBar()
+  const [addNewProduct, setAddNewProduct] = useState(false);
+  const [date, setDate] = useState('')
+  const [BackbarNumber, setBackbarNumber] = useState('')
+  const [backbarData, setBackbarData] = useState<{
+    barcode: string;
+    businessCost: number;
+    category: string;
+    currencyType: string;
+    id: string;
+    name: string;
+    employee?: string;
+    QTY?: number;
+  }[]>([])
+
+  const [Total, setTotal] = useState(0);
+
+  const updateQTY = (index: number, newQTY: number) => {
+    setBackbarData(prevData => {
+      // Create a copy of the current state
+      const updatedData = [...prevData];
+
+      // Ensure the index is within bounds
+      if (index >= 0 && index < updatedData.length) {
+        // Create a copy of the item to be updated
+        const updatedItem = { ...updatedData[index], QTY: Number(newQTY) };
+
+        // Update the item in the copied array
+        updatedData[index] = updatedItem;
+      }
+
+      // Return the updated array to update the state
+      return updatedData;
+    });
+  }
+  const updateEmployee = (index: number, newEmployee: string) => {
+    setBackbarData(prevData => {
+      // Create a copy of the current state
+      const updatedData = [...prevData];
+
+      // Ensure the index is within bounds
+      if (index >= 0 && index < updatedData.length) {
+        // Create a copy of the item to be updated
+        const updatedItem = { ...updatedData[index], employee: newEmployee };
+
+        // Update the item in the copied array
+        updatedData[index] = updatedItem;
+      }
+
+      // Return the updated array to update the state
+      return updatedData;
+    });
+  };
+  useEffect(() => {
+    backbarData.map((item) => {
+      if (item.QTY)
+        setTotal(Total + item.businessCost * item.QTY)
+    })
+  }, [backbarData])
+
+  const getEditDate = async () => {
+
+
+    const editdata = await detailsBackBar(editItemID)
+    const convertedItems = editdata.items.map(item => ({
+      barcode: item.product.barcode,
+      businessCost: item.businessCost,
+      category: editdata.backbarNumber, // Assuming category is backbarNumber, modify as needed
+      currencyType: editdata.currencyType,
+      id: item.product.id,
+      name: item.product.name,
+      employee: item.employee.name,
+      QTY: item.quantity
+    }));
+
+    // Insert the converted items into the state
+    setBackbarData(prevData => [...prevData, ...convertedItems]);
+    setDate(editdata.date); setBackbarNumber(editdata.backbarNumber)
+  }
+  useEffect(() => {
+    if (editItemID)
+      getEditDate()
+  }, [editItemID])
+  return (
+    <>
+
+      <Grid container bgcolor={"white"} border={1} borderRadius={"15px"} px={4} py={2} mr={1} borderColor={"ActiveBorder"} >
+        <Grid item mb={'40px'} mt={4} xs={12}>
+
+          <Body2 fontWeight={600} fontSize={20}>
+            Backbar {editItemID && (BackbarNumber && BackbarNumber)}
+          </Body2>
+
+          {/* <Grid item mt={2}>
+    <Body2 fontWeight={600} fontSize={16} sx={{
+      color: '#808080'
+    }}>
+      Make adjustments to the checkout and more advanced settings.
+    </Body2>
+  </Grid> */}
+        </Grid>
+        <Grid item mb={'40px'}>
+          <Typography variant="body1" color="initial" fontSize={16} sx={{ color: '#808080', fontWeight: '500' }} mb={2}>Date Order : {editItemID && dayjs(date).format('MMMM D, YYYY')}</Typography>
+          <Typography variant="body1" color="initial" fontSize={16} sx={{ color: '#808080', fontWeight: '400', borderBottom: '1px solid #808080' }} >
+            <StyledDatePicker
+              sx={{
+                width: '100%',
+                '& .MuiInputBase-root input': {
+                  padding: '11px 14px',
+                },
+              }}
+              name={'startDate'}
+              // value={dayjs(date).format('MMMM D, YYYY')}
+              format="MMMM D, YYYY"
+              // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
+              // defaultValue={'June 20, 2024'}
+
+              // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
+              onChange={(e: any) => setDate(e)}
+            />
+          </Typography>
+        </Grid>
+
+        <Grid item xs={12}>
+          <TableContainer component={Paper}>
+            <Table aria-label='simple table'>
+              <TableHead
+                sx={{
+                  width: '100%',
+                  '& th': {
+                    fontSize: '14px',
+                    fontWeight: 600,
+                    color: (theme) => theme.palette.text.primary,
+                  },
+                }}
+              >
+                <TableRow>
+                  <TableCell>Product</TableCell>
+                  <TableCell>Barcode</TableCell>
+                  <TableCell>Employee</TableCell>
+                  <TableCell>QTY</TableCell>
+                  <TableCell>Business Cost</TableCell>
+                  <TableCell>Total</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody
+                sx={{
+                  backgroundColor: (theme) => theme.palette.grey[100],
+                  '& tr': {
+                    '& td': {
+                      fontSize: '13px',
+                    },
+                  },
+                  '& th': {
+                    fontSize: '16px',
+                    fontWeight: '500',
+                    color: (theme) => theme.palette.common.black,
+                  },
+                  borderRadius: '0',
+                  '& tr:nth-of-type(odd)': {
+                    backgroundColor: (theme) => theme.palette.common.white,
+                  },
+                }}
+              >
+                {
+
+                  backbarData && backbarData.map((item, index) => {
+                    if (item) {
+                      return (
+                        <TableRow key={`index${index}`}>
+                          <TableCell >{item?.name}</TableCell>
+                          <TableCell >{item?.barcode}</TableCell>
+                          <TableCell ><SearchProductEmployee setEmploye={(e: any) => { updateEmployee(index, e) }} selectedEmploy={editItemID && item.employee} /></TableCell>
+                          <TableCell >
+                            <InputText
+                              name='QTY'
+                              size='small'
+                              placeholder='QTY'
+                              type="number"
+                              value={item.QTY}
+                              onChange={(e: any) => { updateQTY(index, e.target.value); }}
+                            /></TableCell>
+                          <TableCell >{item.currencyType} {item?.businessCost}</TableCell>
+                          <TableCell >{item.currencyType} {item?.QTY ? item?.QTY * item?.businessCost : '--'}</TableCell>
+                        </TableRow>
+                      )
+                    }
+                  })}
+
+              </TableBody>
+              <TableFooter>
+                <TableRow>
+                  <TableCell colSpan={6}
+                    onClick={() => setAddNewProduct(true)}>
+                    {addNewProduct ? <>
+                      <SearchProductBackbar
+                        setBackbarData={(newItem: {
+                          barcode: string;
+                          businessCost: number;
+                          category: string;
+                          currencyType: string;
+                          id: string;
+                          name: string;
+                          employee?: string;
+                          QTY?: number
+                        }) => {
+                          setBackbarData(prevData => [...prevData, newItem]);
+                          setAddNewProduct(false)
+                        }}
+                      />
+                    </> :
+
+                      <Typography
+                        sx={{
+                          color: (theme) => theme.palette.primary.main,
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          position: 'relative',
+                          zIndex: 1,
+                        }}
+                      >
+                        <AddSquare sx={{ marginRight: 1 }} />  Add Product
+                      </Typography>
+                    }
+                  </TableCell>
+                </TableRow>
+              </TableFooter>
+            </Table>
+          </TableContainer>
+        </Grid>
+        <Grid item xs={12}>
+          <Typography
+            sx={{
+
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              position: 'relative',
+              zIndex: 1,
+              fontSize: '20px',
+              mt: 4
+            }}
+          >
+            Total: {backbarData.length > 0 && backbarData[0].currencyType && backbarData[0]?.currencyType} {Total}
+          </Typography>
+
+        </Grid>
+        <Grid item xs={12} sx={{ display: "flex", justifyContent: 'end' }}>
+
+          <Button onClick={() => editItemID ? editItemDialog() : setNewBackBar(false)}>cancel</Button>
+          {editItemID ?
+            <Button
+              variant="contained"
+              sx={{
+                bgcolor: (theme) => theme.palette.primary.main,
+                ml: 2,
+                borderRadius: '10px'
+              }}
+              onClick={async () => {
+                try {
+                  await updateFunction.mutateAsync(
+                    { id: editItemID, date: date, items: backbarData.map((item => { return { ...item, employee: String(item.employee), product: item.id, quantity: Number(item.QTY), busienssCost: item.businessCost } })) })
+                  editItemDialog()
+                } catch (error: any) {
+                  console.log(error && error.message.data.error)
+                }
+              }}
+            >Edit</Button> :
+            <Button
+              variant="contained"
+              sx={{
+                bgcolor: (theme) => theme.palette.primary.main,
+                ml: 2,
+                borderRadius: '10px'
+              }}
+              onClick={async () => {
+                try {
+                  await handleCreateBackBar(
+                    { date: date, items: backbarData.map((item => { return { ...item, employee: String(item.employee), product: item.id, quantity: Number(item.QTY), busienssCost: item.businessCost } })) })
+                  setNewBackBar(false)
+                } catch (error: any) {
+                  console.log(error && error.message.data.error)
+                }
+              }}
+            >Save</Button>
+          }
+        </Grid>
+      </Grid >
+    </>
+  )
+}
+
+export default PaymentCheckoutNewBackbar

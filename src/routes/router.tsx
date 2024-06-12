@@ -185,6 +185,7 @@ import {
   MainReportsScreen,
 } from '@flyksoft/routes';
 import { Providers } from '@flyksoft/system';
+import { PaymentCheckoutBackBar } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutBackBar/PaymentCheckoutBackBar';
 
 export const ROUTES = {
   DASHBOARD: {
@@ -1303,6 +1304,16 @@ export const ROUTES = {
       title: 'Setting',
     },
   },
+
+  SETTING_PAYMENT_CHECKOUT_BACKBAR_SETTING: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/payment_checkout/back_bar',
+      href: accessRoutes('/setting/payment_checkout/back_bar'),
+      title: 'Setting',
+    },
+  },
+
 
   SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING: {
     main: {
@@ -2650,6 +2661,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_PAYMENT_CHECKOUT_RECEIPT_SETTING.main.path
               ),
               element: <PaymentCheckoutReceiptSetting />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_PAYMENT_CHECKOUT_BACKBAR_SETTING.main.path
+              ),
+              element: <PaymentCheckoutBackBar />,
             },
             {
               path: defineRoutes(
