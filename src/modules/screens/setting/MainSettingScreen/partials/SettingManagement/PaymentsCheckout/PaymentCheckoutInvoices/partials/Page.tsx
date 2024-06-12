@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { useTheme } from '@emotion/react';
+import { useMediaQuery } from '@mui/material';
 import { useCreateInvoice, useGetInvoices } from 'apis/Invoice/invoiceApi';
 import { useAtom, useSetAtom } from 'jotai';
 
@@ -5,6 +8,7 @@ import {
   Box,
   IconButton,
   InputText,
+  Pagination,
   Paper,
   Table,
   TableBody,
@@ -25,62 +29,29 @@ import { singleCheckoutDrawerAtom } from '@flyksoft/modules/screens/appointment/
 
 import { filterInvoicesDrawerAtom } from './FilterInvoicesDrawer';
 
-const invoicesData = [
-  {
-    saleNumber: 1001,
-    date: '2024-06-01',
-    customerName: 'John Doe',
-    status: 'Complete',
-    total: 100,
-  },
-  {
-    saleNumber: 1002,
-    date: '2024-06-02',
-    customerName: 'Jane Smith',
-    status: 'Pending',
-    total: 200,
-  },
-  {
-    saleNumber: 1003,
-    date: '2024-06-03',
-    customerName: 'Bob Johnson',
-    status: 'Cancelled',
-    total: 0,
-  },
-  {
-    saleNumber: 1004,
-    date: '2024-06-04',
-    customerName: 'Alice Williams',
-    status: 'Complete',
-    total: 150,
-  },
-  {
-    saleNumber: 1005,
-    date: '2024-06-05',
-    customerName: 'Charlie Brown',
-    status: 'Complete',
-    total: 300,
-  },
-];
 const Page = () => {
   const [openFilter, setOpenFilter] = useAtom(filterInvoicesDrawerAtom);
   const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
+  const [pageCount, setPageCount] = useState(1);
   const setSingleCheckoutDrawer = useSetAtom(singleCheckoutDrawerAtom);
   const createInvoice = useCreateInvoice();
+  const theme = useTheme();
+
+  const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
 
   const { data: invoices } = useGetInvoices({
-    sale: 'string',
-    fromAmount: 0,
-    toAmount: 0,
-    status: 'open',
-    paymentMethod: 'string',
-    saleDate: {
-      start: 'string',
-      end: 'string',
-    },
-    includeEmployees: ['string'],
-    page: 0,
-    itemCount: 0,
+    // sale: 'string',
+    // fromAmount: 0,
+    // toAmount: 0,
+    // status: 'open',
+    // paymentMethod: 'string',
+    // saleDate: {
+    //   start: 'string',
+    //   end: 'string',
+    // },
+    // includeEmployees: ['string'],
+    page: pageCount,
+    itemCount: 10,
   });
   return (
     <Box
@@ -205,17 +176,19 @@ const Page = () => {
               },
             }}
           >
-            {invoicesData?.map((row) => (
+            {invoices?.results?.map((row) => (
               <TableRow
                 sx={{ cursor: 'pointer' }}
-                key={row.saleNumber}
-                onClick={() => setFinalCheckout(true)}
+                key={row.invoiceNumber}
+                onClick={() => setFinalCheckout(row?.id)}
               >
-                <TableCell>{row.saleNumber}</TableCell>
-                <TableCell>{row.date}</TableCell>
-                <TableCell>{row.customerName}</TableCell>
-                <TableCell>{row.status}</TableCell>
-                <TableCell>{row.total}</TableCell>
+                <TableCell>
+                  {row.invoiceNumber ? row.invoiceNumber : 'N/A'}
+                </TableCell>
+                <TableCell>{row.date ? row.date : 'N/A'}</TableCell>
+                <TableCell>{row.customer ? row.customer : 'N/A'}</TableCell>
+                <TableCell>{row.status ? row.status : 'N/A'}</TableCell>
+                <TableCell>{row.total ? row.total : 'N/A'}</TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -235,20 +208,22 @@ const Page = () => {
           pb: { lg: 0, xs: 3 },
         }}
       >
-        {/* <Pagination
-          sx={{
-            '& .MuiPaginationItem-previousNext ': {
-              backgroundColor: '#FCFCFC !important',
-            },
-          }}
-          size={!isMatch ? 'large' : 'medium'}
-          count={Math.ceil(totalCustomers / 5)}
-          defaultPage={customerFilter.page}
-          shape='rounded'
-          onChange={(event, value) =>
-            setCustomerFilter({ ...customerFilter, page: value })
-          }
-        /> */}
+        {Math.ceil(invoices?.maxItemsCount / 10) > 1 && (
+          <Pagination
+            sx={{
+              '& .MuiPaginationItem-previousNext ': {
+                backgroundColor: '#FCFCFC !important',
+              },
+              mt: 2,
+            }}
+            size={!isMatch ? 'large' : 'medium'}
+            count={Math.ceil(invoices?.maxItemsCount / 10)}
+            defaultPage={1}
+            shape='rounded'
+            page={pageCount}
+            onChange={(event, value) => setPageCount(value)}
+          />
+        )}
 
         <IconButton
           onClick={() => {
