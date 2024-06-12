@@ -1,4 +1,5 @@
 /* eslint-disable no-unsafe-optional-chaining */
+import { createRef, useEffect, useState } from 'react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import listPlugin from '@fullcalendar/list';
@@ -13,15 +14,12 @@ import {
   get24HourTimeFromISOString,
 } from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { createRef, useEffect, useState } from 'react';
 
 import { Body2, Box, openLeftSidebarAtom } from '@flyksoft/design';
 import { AwardSvg, EditSvg } from '@flyksoft/icons/svg';
 import { RepeateSvg } from '@flyksoft/icons/svg/common/RepeateSvg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
-import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
-import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
 import {
   AppointmentEditDrawer,
   appointmentEditDrawerAtom,
@@ -35,22 +33,22 @@ import {
   CustomerDetailDrawerAtom,
 } from './partials/CustomerDetailDrawer';
 import {
-  FilterDrawer,
   agendaFilterAtom,
   appointmentsFilter,
+  FilterDrawer,
   selectedCategoriesItemsAtom,
   selectedEmployeeItemsAtom,
 } from './partials/FilterDrawer';
 import {
-  FinalCheckoutDrawer,
   finalCheckoutAtom,
+  FinalCheckoutDrawer,
 } from './partials/FinalCheckoutDrawer';
 import { NewAppointmentDrawer } from './partials/NewAppointmentDrawer';
 import { NotifyMoveCustomerModal } from './partials/NotifyMoveCustomerModal';
 import {
-  PaymentDrawer,
   initialPaymentInfo,
   paymentAtom,
+  PaymentDrawer,
   paymentDrawerAtom,
 } from './partials/PaymentDrawer';
 import {
@@ -66,9 +64,9 @@ import {
   timeBlockInfoDrawerAtom,
 } from './partials/TimeBlockInfoDrawer';
 import {
-  WaitListDrawer,
   newEntryModalAtom,
   selectedWaitlistAtom,
+  WaitListDrawer,
 } from './partials/WaitListDrawer';
 import {
   CheckoutDrawer,
@@ -76,6 +74,8 @@ import {
 } from './partials/WaitListDrawer/CheckoutDrawer';
 import { WaitListInfoDrawer } from './partials/WaitListDrawer/WaitListInfoDrawer';
 import { WorkingHourNotifyModal } from './partials/WorkingHourNotifyModal';
+import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
+import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
 
 // import 'tippy.js/dist/tippy.css'; // optional for styling
 

@@ -146,7 +146,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                     Payment Method:
                   </Typography>
                   <Typography fontSize={12} fontWeight={600}>
-                    {invoiceDetails?.paymentMethods[0]}
+                    {invoiceDetails?.paymentMethods[0]?.method}
                   </Typography>
                 </Box>
                 <Box sx={{ display: 'flex', flexDirection: 'column' }}>

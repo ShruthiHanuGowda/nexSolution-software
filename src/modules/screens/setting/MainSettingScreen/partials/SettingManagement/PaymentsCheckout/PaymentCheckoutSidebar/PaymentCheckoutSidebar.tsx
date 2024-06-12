@@ -1,7 +1,8 @@
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { useLocation, useNavigate } from 'react-router-dom';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { ROUTES } from '@flyksoft/routes/router';
 
 export const PaymentCheckoutSidebar = () => {
@@ -9,10 +10,21 @@ export const PaymentCheckoutSidebar = () => {
   const navigate = useNavigate();
   const SideBarItem = [
     {
+      title: 'Invoices',
+      url: ROUTES.SETTING_PAYMENT_CHECKOUT_INVOICES.main.href,
+    },
+    {
+      title: 'Backbar',
+      url: ROUTES.SETTING_PAYMENT_CHECKOUT_BACKBAR.main.href,
+    },
+    {
       title: 'Receipt Setting',
       url: ROUTES.SETTING_PAYMENT_CHECKOUT_RECEIPT_SETTING.main.href,
     },
-    { title: 'Advanced Settings', url: ROUTES.SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING.main.href },
+    {
+      title: 'Advanced Settings',
+      url: ROUTES.SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING.main.href,
+    },
   ];
 
   const isActive = (path) => {

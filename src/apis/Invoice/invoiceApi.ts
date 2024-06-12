@@ -936,3 +936,34 @@ export const useApplyInvoiceNote = (invoiceId: string) => {
     }
   );
 };
+
+const fetchInvoices = async (filter: any, token: string) => {
+  const response = await fetch(`${BASE_URL}/invoices`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(filter),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetInvoices = (filter: any) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['allInvoices', filter],
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchInvoices(filter, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
