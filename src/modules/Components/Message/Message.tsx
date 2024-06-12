@@ -1,20 +1,21 @@
-import {
-  Body2,
-  Box,
-} from '@flyksoft/design';
+import { Body2, Box } from '@flyksoft/design';
 
 export const Message = (props: { text: string }) => {
   return (
-    <Box sx={{
-      backgroundColor: '#EAE8F4',
-      borderRadius: '15px',
-      textAlign: 'start',
-      maxWidth: '300px',
-      position: 'relative',
-      zIndex: 3
-    }} p={2} px={4}>
-      <Body2 >
-        {props.text}
+    <Box
+      sx={{
+        backgroundColor: '#EAE8F4',
+        borderRadius: '15px',
+        textAlign: 'start',
+        maxWidth: '300px',
+        position: 'relative',
+        zIndex: 3,
+      }}
+      p={2}
+      px={4}
+    >
+      <Body2>
+        <div dangerouslySetInnerHTML={{ __html: props.text }} />
       </Body2>
       <Box
         sx={{
@@ -25,9 +26,9 @@ export const Message = (props: { text: string }) => {
           rotate: '25deg',
           left: '-.5rem',
           bottom: '1rem',
-          zIndex: 2
-        }}>
-      </Box>
+          zIndex: 2,
+        }}
+      ></Box>
     </Box>
-  )
-}
+  );
+};

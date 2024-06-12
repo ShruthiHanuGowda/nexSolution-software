@@ -135,10 +135,13 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
       setCampaignFilter((prevState) => {
         return {
           ...prevState,
-          hasFutureAppointment:
-            filterValue === 'Has future appointment' ? true : false,
-          hasNoFutureAppointment:
-            filterValue === 'Has no future appointment' ? true : false,
+          filter: {
+            ...prevState.filter,
+            hasFutureAppointment:
+              filterValue === 'Has future appointment' ? true : false,
+            hasNoFutureAppointment:
+              filterValue === 'Has no future appointment' ? true : false,
+          },
         };
       });
     }
@@ -153,17 +156,20 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     });
 
     setCampaignFilter((prevState) => {
-      const withServiceProvider = prevState.withServiceProvider.some(
+      const withServiceProvider = prevState.filter.withServiceProvider.some(
         (withSrv) => withSrv.name === value.name
       )
-        ? prevState.withServiceProvider.filter(
+        ? prevState.filter.withServiceProvider.filter(
             (item) => item.name !== value.name
           )
-        : [...prevState.withServiceProvider, value];
+        : [...prevState.filter.withServiceProvider, value];
 
       return {
         ...prevState,
-        withServiceProvider,
+        filter: {
+          ...prevState.filter,
+          withServiceProvider,
+        },
       };
     });
   };
@@ -178,15 +184,20 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     });
 
     setCampaignFilter((prevState) => {
-      const withService = prevState.withService.some(
+      const withService = prevState.filter.withService.some(
         (withSrv) => withSrv.name === value.name
       )
-        ? prevState.withService.filter((item) => item.name !== value.name)
-        : [...prevState.withService, value];
+        ? prevState.filter.withService.filter(
+            (item) => item.name !== value.name
+          )
+        : [...prevState.filter.withService, value];
 
       return {
         ...prevState,
-        withService,
+        filter: {
+          ...prevState.filter,
+          withService,
+        },
       };
     });
   };
@@ -201,17 +212,20 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     });
 
     setCampaignFilter((prevState) => {
-      const withServiceInCategory = prevState.withServiceInCategory.some(
+      const withServiceInCategory = prevState.filter.withServiceInCategory.some(
         (withSrv) => withSrv.name === value.name
       )
-        ? prevState.withServiceInCategory.filter(
+        ? prevState.filter.withServiceInCategory.filter(
             (item) => item.name !== value.name
           )
-        : [...prevState.withService, value];
+        : [...prevState.filter.withService, value];
 
       return {
         ...prevState,
-        withServiceInCategory,
+        filter: {
+          ...prevState.filter,
+          withServiceInCategory,
+        },
       };
     });
   };
@@ -226,15 +240,18 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     });
 
     setCampaignFilter((prevState) => {
-      const atLocation = prevState.atLocation.some(
+      const atLocation = prevState.filter.atLocation.some(
         (withSrv) => withSrv.name === value.name
       )
-        ? prevState.atLocation.filter((item) => item.name !== value.name)
-        : [...prevState.atLocation, value];
+        ? prevState.filter.atLocation.filter((item) => item.name !== value.name)
+        : [...prevState.filter.atLocation, value];
 
       return {
         ...prevState,
-        atLocation,
+        filter: {
+          ...prevState.filter,
+          atLocation,
+        },
       };
     });
   };
@@ -248,9 +265,12 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     setCampaignFilter((prevState) => {
       return {
         ...prevState,
-        onDate: {
-          startDate: foundedIsoValue.isoValue,
-          endDate: '',
+        filter: {
+          ...prevState.filter,
+          onDate: {
+            startDate: foundedIsoValue.isoValue,
+            endDate: '',
+          },
         },
       };
     });
@@ -265,9 +285,12 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     setCampaignFilter((prevState) => {
       return {
         ...prevState,
-        onDate: {
-          startDate: startDate,
-          endDate: endDate,
+        filter: {
+          ...prevState.filter,
+          onDate: {
+            startDate: startDate,
+            endDate: endDate,
+          },
         },
       };
     });
@@ -281,9 +304,12 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     setCampaignFilter((prevState) => {
       return {
         ...prevState,
-        profileCreatedOn: {
-          startDate: foundedIsoValue.isoValue,
-          endDate: '',
+        filter: {
+          ...prevState.filter,
+          profileCreatedOn: {
+            startDate: foundedIsoValue.isoValue,
+            endDate: '',
+          },
         },
       };
     });
@@ -297,9 +323,12 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     setCampaignFilter((prevState) => {
       return {
         ...prevState,
-        profileCreatedOn: {
-          startDate: startDate,
-          endDate: endDate,
+        filter: {
+          ...prevState.filter,
+          profileCreatedOn: {
+            startDate: startDate,
+            endDate: endDate,
+          },
         },
       };
     });
@@ -314,9 +343,12 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     setCampaignFilter((prevState) => {
       return {
         ...prevState,
-        hadFirstAppointmentOn: {
-          startDate: foundedIsoValue.isoValue,
-          endDate: '',
+        filter: {
+          ...prevState.filter,
+          hadFirstAppointmentOn: {
+            startDate: foundedIsoValue.isoValue,
+            endDate: '',
+          },
         },
       };
     });
@@ -330,9 +362,12 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     setCampaignFilter((prevState) => {
       return {
         ...prevState,
-        hadFirstAppointmentOn: {
-          startDate: startDate,
-          endDate: endDate,
+        filter: {
+          ...prevState.filter,
+          hadFirstAppointmentOn: {
+            startDate: startDate,
+            endDate: endDate,
+          },
         },
       };
     });
@@ -348,7 +383,10 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     setCampaignFilter((prevState) => {
       return {
         ...prevState,
-        spentMoreThan: parseInt(value),
+        filter: {
+          ...prevState.filter,
+          spentMoreThan: parseInt(value),
+        },
       };
     });
   };
@@ -357,7 +395,10 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     setCampaignFilter((prevState) => {
       return {
         ...prevState,
-        referredBy: refered,
+        filter: {
+          ...prevState.filter,
+          referredBy: refered,
+        },
       };
     });
   };
@@ -367,7 +408,10 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     setCampaignFilter((prevState) => {
       return {
         ...prevState,
-        tag: tag,
+        filter: {
+          ...prevState.filter,
+          tag: tag,
+        },
       };
     });
   };
@@ -381,15 +425,20 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     });
 
     setCampaignFilter((prevState) => {
-      const hasMembership = prevState.hasMembership.some(
+      const hasMembership = prevState.filter.hasMembership.some(
         (withSrv) => withSrv.name === value.name
       )
-        ? prevState.hasMembership.filter((item) => item.name !== value.name)
-        : [...prevState.hasMembership, value];
+        ? prevState.filter.hasMembership.filter(
+            (item) => item.name !== value.name
+          )
+        : [...prevState.filter.hasMembership, value];
 
       return {
         ...prevState,
-        hasMembership,
+        filter: {
+          ...prevState.filter,
+          hasMembership,
+        },
       };
     });
   };
@@ -404,15 +453,18 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     });
 
     setCampaignFilter((prevState) => {
-      const birthday = prevState.birthday.some(
+      const birthday = prevState.filter.birthday.some(
         (withSrv) => withSrv.name === value.name
       )
-        ? prevState.birthday.filter((item) => item.name !== value.name)
-        : [...prevState.birthday, value];
+        ? prevState.filter.birthday.filter((item) => item.name !== value.name)
+        : [...prevState.filter.birthday, value];
 
       return {
         ...prevState,
-        birthday,
+        filter: {
+          ...prevState.filter,
+          birthday,
+        },
       };
     });
   };
@@ -427,15 +479,19 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     });
 
     setCampaignFilter((prevState) => {
-      const gender = prevState.gender.some(
+      const gender = prevState.filter.gender.some(
         (withSrv) => withSrv.name === value.name
       )
-        ? prevState.gender.filter((item) => item.name !== value.name)
-        : [...prevState.gender, value];
+        ? prevState.filter.gender.filter((item) => item.name !== value.name)
+        : [...prevState.filter.gender, value];
 
       return {
         ...prevState,
-        gender,
+
+        filter: {
+          ...prevState.filter,
+          gender,
+        },
       };
     });
   };
@@ -566,10 +622,10 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                 onDelete={() => console.log('')}
               />
             ) : null}
-            {campaignFilter.onDate.startDate !== '' ? (
+            {campaignFilter.filter.onDate.startDate !== '' ? (
               <FilterItem
                 property='on date'
-                value={`${campaignFilter.onDate.startDate} - ${campaignFilter.onDate.endDate}`}
+                value={`${campaignFilter.filter.onDate.startDate} - ${campaignFilter.filter.onDate.endDate}`}
                 onDelete={() => console.log('')}
               />
             ) : null}
@@ -580,10 +636,10 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                 onDelete={() => console.log('')}
               />
             ) : null}
-            {campaignFilter.profileCreatedOn.startDate !== '' ? (
+            {campaignFilter.filter.profileCreatedOn.startDate !== '' ? (
               <FilterItem
                 property='profile created on'
-                value={`${campaignFilter.profileCreatedOn.startDate} - ${campaignFilter.profileCreatedOn.endDate}`}
+                value={`${campaignFilter.filter.profileCreatedOn.startDate} - ${campaignFilter.filter.profileCreatedOn.endDate}`}
                 onDelete={() => console.log('')}
               />
             ) : null}
@@ -594,10 +650,10 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                 onDelete={() => console.log('')}
               />
             ) : null}
-            {campaignFilter.hadFirstAppointmentOn.startDate !== '' ? (
+            {campaignFilter.filter.hadFirstAppointmentOn.startDate !== '' ? (
               <FilterItem
                 property='had first appointment on'
-                value={`${campaignFilter.hadFirstAppointmentOn.startDate} - ${campaignFilter.hadFirstAppointmentOn.endDate}`}
+                value={`${campaignFilter.filter.hadFirstAppointmentOn.startDate} - ${campaignFilter.filter.hadFirstAppointmentOn.endDate}`}
                 onDelete={() => console.log('')}
               />
             ) : null}
@@ -781,7 +837,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                   onChangeDay={(day: number) => setLastAppointment(day)}
                   dayValue={lastAppointment}
                   enabledValue={
-                    campaignFilter.moreThanDaysAgo
+                    campaignFilter.filter.moreThanDaysAgo
                       .enableClientsWithNoAppointments
                   }
                   onChangeEnable={() =>

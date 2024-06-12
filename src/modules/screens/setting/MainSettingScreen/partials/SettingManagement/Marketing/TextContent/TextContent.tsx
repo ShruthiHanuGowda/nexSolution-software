@@ -1,17 +1,20 @@
 import { useNavigate } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
+import { useAtom } from 'jotai';
 
 import { Body2, Box, Button, Grid } from '@flyksoft/design/components';
 import { WYSEditor } from '@flyksoft/modules/Components';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { campaignFilterAtom } from '../EmailAndTextMarketing/EmailAndTextMarketing';
 import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
 
 export const TextContent = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const navigate = useNavigate();
+  const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
 
   return (
     <>
@@ -65,7 +68,14 @@ export const TextContent = () => {
               <WYSEditor
                 placeholder={'Enter the text of marketing text message'}
                 value={''}
-                onChange={() => console.log('')}
+                onChange={(value: string) =>
+                  setCampaignFilter((prevState) => {
+                    return {
+                      ...prevState,
+                      content: value,
+                    };
+                  })
+                }
               />
             </Grid>
             <Grid

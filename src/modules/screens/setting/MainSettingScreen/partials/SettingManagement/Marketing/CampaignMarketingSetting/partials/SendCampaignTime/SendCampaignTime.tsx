@@ -1,23 +1,35 @@
-import { useState } from 'react'
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { useTheme } from '@mui/system';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { useState } from 'react';
 import RadioGroup from '@mui/material/RadioGroup';
-import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
+import { useTheme } from '@mui/system';
+import { useAtom } from 'jotai';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import {
+  Box,
   FormControlLabel,
+  Grid,
+  MenuItem,
 } from '@flyksoft/design/components/importer';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
 import { Select } from '@flyksoft/design/components/inputs/Select/Select';
-import { MenuItem } from '@flyksoft/design/components/importer';
+
+import { campaignFilterAtom } from '../../../EmailAndTextMarketing/EmailAndTextMarketing';
 
 export const SendCampaignTime = () => {
   const theme = useTheme();
   const [advancedOpt, setAdvancedOpt] = useState<boolean>(false);
   const [sendTo, setSendTo] = useState('');
+  const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
 
   function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
     setSendTo((event.target as HTMLInputElement).value);
+    setCampaignFilter((prevState) => {
+      return {
+        ...prevState,
+        sendType: event.target.value,
+      };
+    });
   }
 
   return (
@@ -36,12 +48,13 @@ export const SendCampaignTime = () => {
         direction='column'
         mt={2}
       >
-        <Grid mt={3} container direction="column">
+        <Grid mt={3} container direction='column'>
           <Body2
             sx={{
               color: (theme: any) => theme.palette.text.primary,
               fontWeight: 600,
             }}
+            fontSize={14}
             mb={1}
           >
             When do you want to send this campaign?
@@ -64,90 +77,134 @@ export const SendCampaignTime = () => {
             }}
           >
             <FormControlLabel
-              value={'Immediately'}
+              value={'immediately'}
               control={<Radio />}
               label='Immediately'
-              onChange={handleIncDecRadioChange}
             />
-            <Body2 ml={4.5} mb={4} fontWeight={500} fontSize={13} sx={{
-              color: '#808080'
-            }}>
+            <Body2
+              ml={4.5}
+              mb={4}
+              fontWeight={500}
+              fontSize={13}
+              sx={{
+                color: '#808080',
+              }}
+            >
               The campaign will be sent immediately
             </Body2>
             <FormControlLabel
-              value={'Later'}
+              value={'later'}
               control={<Radio />}
               sx={{
                 '&.MuiTypography-root': {
                   fontWeight: 500,
-                }
+                },
               }}
               label='Later'
-              onChange={handleIncDecRadioChange}
             />
 
-            <Body2 ml={4.5} mb={4} fontWeight={500} fontSize={13} sx={{
-              color: '#808080'
-            }}>
+            <Body2
+              ml={4.5}
+              mb={4}
+              fontWeight={500}
+              fontSize={13}
+              sx={{
+                color: '#808080',
+              }}
+            >
               Schedule the campaign to send at a later date and time
             </Body2>
-            {
-              sendTo === "Later" ?
-                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                  <Box ml={4} sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start' }} >
-                    <Body2 fontSize={14} fontWeight={500} sx={{
-                      color: '#808080'
-                    }} >Date</Body2>
-                    <Select
-                      sx={{ marginLeft: '2rem', border: 'none' }}
-                      value={'January 6, 2024'}
-                      onChange={(value) => console.log('')}
-                    >
-                      {[
-                        { value: 'January 7, 2024', lable: 'January 7, 2024' },
-                        { value: 'January 8, 2024', lable: 'January 8, 2024' },
-                        { value: 'January 9, 2024', lable: 'January 9, 2024' },
-                      ].map((i) => (
-                        <MenuItem value={i.value}>{i.lable}</MenuItem>
-                      ))}
-                    </Select>
-                  </Box>
-                  <Box my={2} ml={4} sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start' }} >
-                    <Body2 fontSize={14} fontWeight={500} sx={{
-                      color: '#808080'
-                    }} >Time</Body2>
-                    <Select
-                      sx={{ marginLeft: '2rem', border: 'none' }}
-                      value={'10:00 PM'}
-                      onChange={(value) => console.log('')}
-                    >
-                      {[
-                        { value: '10:00 PM', lable: '10:00 PM' },
-                        { value: '11:00 PM', lable: '11:00 PM' },
-                        { value: '12:00 PM', lable: '12:00 PM' },
-                      ].map((i) => (
-                        <MenuItem value={i.value}>{i.lable}</MenuItem>
-                      ))}
-                    </Select>
-                  </Box>
+            {sendTo === 'later' ? (
+              <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                <Box
+                  ml={4}
+                  sx={{
+                    display: 'flex',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'flex-start',
+                  }}
+                >
+                  <Body2
+                    fontSize={14}
+                    fontWeight={500}
+                    sx={{
+                      color: '#808080',
+                    }}
+                  >
+                    Date
+                  </Body2>
+                  <Select
+                    sx={{ marginLeft: '2rem', border: 'none' }}
+                    value={'January 6, 2024'}
+                    onChange={(value) => console.log('')}
+                  >
+                    {[
+                      { value: 'January 7, 2024', lable: 'January 7, 2024' },
+                      { value: 'January 8, 2024', lable: 'January 8, 2024' },
+                      { value: 'January 9, 2024', lable: 'January 9, 2024' },
+                    ].map((i) => (
+                      <MenuItem value={i.value}>{i.lable}</MenuItem>
+                    ))}
+                  </Select>
                 </Box>
-                : null
-            }
+                <Box
+                  my={2}
+                  ml={4}
+                  sx={{
+                    display: 'flex',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'flex-start',
+                  }}
+                >
+                  <Body2
+                    fontSize={14}
+                    fontWeight={500}
+                    sx={{
+                      color: '#808080',
+                    }}
+                  >
+                    Time
+                  </Body2>
+                  <Select
+                    sx={{ marginLeft: '2rem', border: 'none' }}
+                    value={'10:00 PM'}
+                    onChange={(value) => console.log('')}
+                  >
+                    {[
+                      { value: '10:00 PM', lable: '10:00 PM' },
+                      { value: '11:00 PM', lable: '11:00 PM' },
+                      { value: '12:00 PM', lable: '12:00 PM' },
+                    ].map((i) => (
+                      <MenuItem value={i.value}>{i.lable}</MenuItem>
+                    ))}
+                  </Select>
+                </Box>
+              </Box>
+            ) : null}
           </RadioGroup>
         </Grid>
         <Grid item ml={4}>
           <Body2 fontWeight={500} fontSize={13}>
-            To send or schedule a campaign a contact email needs to be added to your
-            location settings.
+            To send or schedule a campaign a contact email needs to be added to
+            your location settings.
           </Body2>
         </Grid>
         <Grid item mt={2} ml={4}>
-          {!advancedOpt ? <Body2 onClick={() => console.log('sdf')} fontSize={16} fontWeight={500} sx={{
-            color: '#5546A0',
-            cursort: 'pointer'
-          }}>
-            Go to setting
-          </Body2> :
+          {!advancedOpt ? (
+            <Body2
+              onClick={() => console.log('sdf')}
+              fontSize={13}
+              fontWeight={500}
+              sx={{
+                color: '#5546A0',
+                cursort: 'pointer',
+              }}
+            >
+              Go to setting
+            </Body2>
+          ) : (
             <>
               <Body2
                 sx={{
@@ -171,12 +228,13 @@ export const SendCampaignTime = () => {
                 }}
                 mb={1}
               >
-                The text will appear in the email preview after the subject line.
+                The text will appear in the email preview after the subject
+                line.
               </Body2>
             </>
-          }
+          )}
         </Grid>
-      </Grid >
+      </Grid>
     </>
-  )
-} 
+  );
+};

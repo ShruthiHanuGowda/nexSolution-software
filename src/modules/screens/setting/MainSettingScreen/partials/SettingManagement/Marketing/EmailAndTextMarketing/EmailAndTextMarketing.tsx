@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
-import { useCreateCampaign } from 'apis/settings/Marketing/Marketing';
 import { useFormik } from 'formik';
 import { atom } from 'jotai';
 import { campaignSchema } from 'schemas';
@@ -18,34 +17,48 @@ import { NewCampaign } from './partials/NewCampaign/NewCampaign';
 import { SendCampaignTo } from './partials/SendCampaignTo/SendCampaignTo';
 
 export const campaignFilterAtom = atom({
-  withServiceProvider: [],
-  withService: [],
-  withServiceInCategory: [],
-  atLocation: [],
-  onDate: {
-    startDate: '',
-    endDate: '',
+  name: '',
+  subject: '',
+  preview: '',
+  customerType: '',
+  filter: {
+    withServiceProvider: [],
+    withService: [],
+    withServiceInCategory: [],
+    atLocation: [],
+    onDate: {
+      startDate: '',
+      endDate: '',
+    },
+    moreThanDaysAgo: {
+      daysAgo: 0,
+      enableClientsWithNoAppointments: false,
+    },
+    hasFutureAppointment: false,
+    hasNoFutureAppointment: false,
+    profileCreatedOn: {
+      startDate: '',
+      endDate: '',
+    },
+    hadFirstAppointmentOn: {
+      startDate: '',
+      endDate: '',
+    },
+    spentMoreThan: 0,
+    hasMembership: [],
+    birthday: 0,
+    gender: '',
+    referredBy: '',
+    tag: '',
   },
-  moreThanDaysAgo: {
-    daysAgo: 0,
-    enableClientsWithNoAppointments: false,
+  deliveryMethod: '',
+  content: '',
+  sendType: '',
+  status: '',
+  schedule: {
+    date: '',
+    time: '',
   },
-  hasFutureAppointment: false,
-  hasNoFutureAppointment: false,
-  profileCreatedOn: {
-    startDate: '',
-    endDate: '',
-  },
-  hadFirstAppointmentOn: {
-    startDate: '',
-    endDate: '',
-  },
-  spentMoreThan: 0,
-  hasMembership: [],
-  birthday: 0,
-  gender: '',
-  referredBy: '',
-  tag: '',
 });
 
 export const EmailAndTextMarketing = () => {
@@ -58,11 +71,6 @@ export const EmailAndTextMarketing = () => {
       navigate(ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.href);
     } else navigate(ROUTES.SETTING_MARKETING_CONTENT.main.href);
   };
-  const {
-    handleCreateCampaign,
-    isLoading: createCampaignLoading,
-    isSuccess,
-  } = useCreateCampaign();
 
   const onSubmit = (values, actions) => {
     // handleCreateCampaign(values);
