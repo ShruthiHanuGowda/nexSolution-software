@@ -1,8 +1,9 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
+
+import { Grid } from '@flyksoft/design/components';
+
 import { DiscountSidebar } from '../DiscountSidebar';
-import {
-  Grid,
-} from '@flyksoft/design/components';
+
 import { PointSetting } from './partials/pointSetting/pointSetting';
 
 export const PointSettingPage = () => {
