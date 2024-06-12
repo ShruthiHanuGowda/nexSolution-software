@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { useTheme } from '@emotion/react';
 import {
+  Checkbox as CheckCheckBoxMUI,
   Paper,
   Table,
   TableBody,
@@ -9,103 +8,175 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  useMediaQuery,
 } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
-import { useGetVendorProducts } from 'apis/Vendor/VendorApi';
-import { useAtom } from 'jotai';
+import { useApplyInvoiceRefund } from 'apis/Invoice/invoiceApi';
 
-import {
-  Box,
-  CheckBox,
-  Grid,
-  InputText,
-  Modal,
-} from '@flyksoft/design/components';
+import { Box, Grid, InputText, Modal } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { CloseSvg } from '@flyksoft/icons/svg';
-import { purchaseOrderAtom } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder';
 
 interface MyComponentProps {
   open: boolean;
   onClose: () => void;
+  invoiceId: string;
+  invoiceDetails: any;
 }
-const productList1 = [
-  {
-    serviceProduct: 'Haircut',
-    employee: 'John Doe',
-    qty: 1,
-    price: 50,
-    tax: 5,
-    total: 55,
-    cash: 55,
-    balance: 0,
-  },
-  {
-    serviceProduct: 'Shampoo',
-    employee: 'Jane Smith',
-    qty: 2,
-    price: 20,
-    tax: 4,
-    total: 44,
-    cash: 44,
-    balance: 0,
-  },
-  {
-    serviceProduct: 'Hair Color',
-    employee: 'Alice Johnson',
-    qty: 1,
-    price: 100,
-    tax: 10,
-    total: 110,
-    cash: 50,
-    balance: 60,
-  },
-];
+
 export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
   open,
   onClose,
+  invoiceId,
+  invoiceDetails,
 }) => {
-  const [reason, setReason] = useState('');
-  const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
-  const { id } = useParams();
-  const theme = useTheme();
-  const [page, setPage] = useState(1);
-  const [query, setQuery] = useState('');
-  const { data: vendorProducts } = useGetVendorProducts(id, page, query);
+  const [services, setServices] = useState([]);
+  const [products, setProducts] = useState([]);
+  const [quantity, setQuantity] = useState([]);
+  const [cash, setCash] = useState([]);
+  const [balance, setBalance] = useState([]);
+  const [reason, setReason] = useState(' ');
+  const [returnToStock, setReturnToStock] = useState(false);
 
-  const [productList, setProductList] = useState(productList1);
+  const [itemsList, setItemsList] = useState([]);
+  const [totalRefundValue, setTotalRefundValue] = useState(0);
+  const updateRefund = useApplyInvoiceRefund(invoiceId);
+  useEffect(() => {
+    if (invoiceDetails) {
+      setItemsList([...invoiceDetails?.services, ...invoiceDetails?.products]);
+    }
+  }, [invoiceDetails]);
+  useEffect(() => {
+    setServices((prevServices) => {
+      return prevServices.map((service) => {
+        const index = itemsList.findIndex((item) => item.id === service.id);
+        if (index !== -1) {
+          const cashValue = cash[index] || 0;
+          const balanceValue = balance[index] || 0;
+          const quantityValue = quantity[index] || 1;
+          return {
+            ...service,
+            cash: cashValue,
+            balance: balanceValue,
+            quantity: quantityValue,
+          };
+        } else {
+          return service;
+        }
+      });
+    });
 
-  const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
+    setProducts((prevProducts) => {
+      return prevProducts.map((product) => {
+        const index = itemsList.findIndex((item) => item.id === product.id);
+        if (index !== -1) {
+          const cashValue = cash[index] || 0;
+          const balanceValue = balance[index] || 0;
+          const quantityValue = quantity[index] || 1;
+          return {
+            ...product,
+            cash: cashValue,
+            balance: balanceValue,
+            quantity: quantityValue,
+          };
+        } else {
+          return product;
+        }
+      });
+    });
+  }, [quantity, cash, balance]);
 
   useEffect(() => {
-    if (vendorProducts) {
-      setProductList(vendorProducts?.results);
-    }
-  }, [vendorProducts]);
+    let totalRefund = 0;
+
+    // Calculate total refund value
+    // Sum up cash and balance for services
+    services.forEach((service) => {
+      totalRefund += service.cash;
+      totalRefund += service.balance;
+    });
+
+    // Sum up cash and balance for products
+    products.forEach((product) => {
+      totalRefund += product.cash;
+      totalRefund += product.balance;
+    });
+
+    // Now totalRefund contains the sum of cash and balance for all services and products
+    setTotalRefundValue(totalRefund);
+  }, [services, products]);
 
   const handleCreate = () => {
-    const newProductList = productList?.filter((item) => item.checked) || [];
+    updateRefund.mutate(
+      {
+        services: services,
+        products: products,
+        returnToStock: returnToStock,
+        reason: reason,
+      },
+      {
+        onSuccess: () => {
+          onClose();
+          setServices([]);
+          setProducts([]);
+          setCash([]);
+          setBalance([]);
+          setQuantity([]);
+        },
+      }
+    );
+  };
+  const checkBoxHandler = (id, index) => {
+    const item = itemsList.find((item) => item.id === id);
+    if (item) {
+      const isService = item.service !== undefined;
+      const isProduct = item.product !== undefined;
 
-    // Combine the existing products and new products into one array
-    const combinedProducts = [
-      ...(purchaseOrder.products || []),
-      ...newProductList,
-    ];
+      const cashValue = cash[index] || 0;
+      const balanceValue = balance[index] || 0;
+      const quantityValue = quantity[index] || 1;
 
-    // Create a new array that only includes unique products
-    const uniqueProducts = Array.from(
-      new Set(combinedProducts.map((product) => product.id))
-    ).map((id) => combinedProducts.find((product) => product.id === id));
-
-    setPurchaseOrder({
-      ...purchaseOrder,
-      products: uniqueProducts,
-    });
-    setProductList(vendorProducts?.results);
-    onClose();
+      if (isService) {
+        setServices((prevServices) => {
+          const isItemChecked = prevServices.some(
+            (service) => service.id === item.id
+          );
+          if (isItemChecked) {
+            return prevServices.filter((service) => service.id !== item.id);
+          } else {
+            return [
+              ...prevServices,
+              {
+                id: item.id,
+                cash: cashValue,
+                balance: balanceValue,
+                quantity: quantityValue,
+              },
+            ];
+          }
+        });
+      } else if (isProduct) {
+        setProducts((prevProducts) => {
+          const isItemChecked = prevProducts.some(
+            (product) => product.id === item.id
+          );
+          if (isItemChecked) {
+            return prevProducts.filter((product) => product.id !== item.id);
+          } else {
+            return [
+              ...prevProducts,
+              {
+                id: item.id,
+                cash: cashValue,
+                balance: balanceValue,
+                quantity: quantityValue,
+              },
+            ];
+          }
+        });
+      }
+    }
   };
   return (
     <Modal
@@ -113,7 +184,7 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
       aria-describedby='transition-modal-description'
       open={open}
       onClose={() => {
-        setProductList([]);
+        setItemsList([]);
         onClose();
       }}
       closeAfterTransition
@@ -214,14 +285,14 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                     </TableRow>
                   </TableHead>
                   <TableBody>
-                    {productList?.map((info, index) => (
+                    {itemsList?.map((item, index) => (
                       <TableRow
                         sx={{
                           border: 'none',
                           backgroundColor:
                             index % 2 === 0 ? '#F7F7F9' : 'white',
                         }}
-                        key={info.id}
+                        key={item.id}
                       >
                         <TableCell
                           sx={{
@@ -231,9 +302,15 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             p: 0,
                           }}
                         >
-                          <CheckBox
-                            onChange={() => checkBoxHandler(info.id)}
-                            checked={info.checked}
+                          <CheckCheckBoxMUI
+                            sx={{
+                              '& .MuiSvgIcon-root': {
+                                width: '12px',
+                                height: '12px',
+                              },
+                            }}
+                            onChange={() => checkBoxHandler(item.id, index)}
+                            checked={item.checked}
                           />
                         </TableCell>
                         <TableCell
@@ -244,7 +321,8 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             p: 0,
                           }}
                         >
-                          {info.serviceProduct}
+                          {item?.service?.name}
+                          {item?.product?.name}
                         </TableCell>
                         <TableCell
                           sx={{
@@ -254,7 +332,7 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             p: 0,
                           }}
                         >
-                          {info.employee}
+                          {item?.employee?.firstName} {item?.employee?.lastName}
                         </TableCell>
                         <TableCell
                           sx={{
@@ -264,7 +342,23 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             p: 0,
                           }}
                         >
-                          {info.qty}
+                          <InputText
+                            type='number'
+                            inputProps={{
+                              min: 0,
+                              style: {
+                                padding: '.3rem',
+                                height: '30px',
+                              },
+                            }}
+                            sx={{ width: '60px' }}
+                            value={quantity[index]}
+                            onChange={(e) => {
+                              const newQuantities = [...quantity];
+                              newQuantities[index] = Number(e.target.value);
+                              setQuantity(newQuantities);
+                            }}
+                          />
                         </TableCell>
                         <TableCell
                           sx={{
@@ -275,7 +369,7 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             pl: 3,
                           }}
                         >
-                          {info.price}
+                          {item.price}
                         </TableCell>
                         <TableCell
                           sx={{
@@ -285,7 +379,7 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             p: 0,
                           }}
                         >
-                          {info?.tax}
+                          {item?.tax}
                         </TableCell>
 
                         <TableCell
@@ -296,7 +390,7 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             p: 0,
                           }}
                         >
-                          {info.total}
+                          {item.discountedPrice}
                         </TableCell>
                         <TableCell
                           sx={{
@@ -306,7 +400,23 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             p: 0,
                           }}
                         >
-                          {info.cash}
+                          <InputText
+                            type='number'
+                            inputProps={{
+                              min: 0,
+                              style: {
+                                padding: '.3rem',
+                                height: '30px',
+                              },
+                            }}
+                            sx={{ width: '60px' }}
+                            value={cash[index]}
+                            onChange={(e) => {
+                              const newCash = [...cash];
+                              newCash[index] = Number(e.target.value);
+                              setCash(newCash);
+                            }}
+                          />
                         </TableCell>
                         <TableCell
                           sx={{
@@ -316,7 +426,23 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             p: 0,
                           }}
                         >
-                          {info.balance}
+                          <InputText
+                            type='number'
+                            inputProps={{
+                              min: 0,
+                              style: {
+                                padding: '.3rem',
+                                height: '30px',
+                              },
+                            }}
+                            sx={{ width: '60px' }}
+                            value={balance[index]}
+                            onChange={(e) => {
+                              const newBalance = [...balance];
+                              newBalance[index] = Number(e.target.value);
+                              setBalance(newBalance);
+                            }}
+                          />
                         </TableCell>
                       </TableRow>
                     ))}
@@ -325,18 +451,39 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                 <Box
                   sx={{
                     display: 'flex',
-                    justifyContent: 'end',
+                    justifyContent: 'space-between',
                     width: '100%',
                     mt: 2,
                   }}
                 >
+                  <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                    <CheckCheckBoxMUI
+                      sx={{
+                        '& .MuiSvgIcon-root': {
+                          width: '12px',
+                          height: '12px',
+                        },
+                      }}
+                      value={returnToStock}
+                      onChange={() => setReturnToStock(!returnToStock)}
+                    />
+                    <Typography
+                      sx={{
+                        fontSize: 14,
+                        fontWeight: 600,
+                      }}
+                    >
+                      Return to stock
+                    </Typography>
+                  </Box>
                   <Typography
                     sx={{
                       fontSize: 14,
                       fontWeight: 600,
                     }}
                   >
-                    Total Refund: AED 00.00
+                    Total Refund: {invoiceDetails?.currencyType}{' '}
+                    {totalRefundValue}
                   </Typography>
                 </Box>
                 <Box>
@@ -377,7 +524,14 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                 mr={2}
                 sx={{ mr: 1 }}
                 variant='outlined'
-                onClick={() => onClose()}
+                onClick={() => {
+                  onClose();
+                  setServices([]);
+                  setProducts([]);
+                  setCash([]);
+                  setBalance([]);
+                  setQuantity([]);
+                }}
               >
                 Cancel
               </Button>
@@ -386,6 +540,7 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                 sx={{ borderRadius: '10px !important' }}
                 variant='contained'
                 onClick={handleCreate}
+                disabled={services.length + products.length === 0}
               >
                 Create
               </Button>

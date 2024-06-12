@@ -71,6 +71,8 @@ export const FinalCheckoutDrawer = () => {
           setOpenRefundModal(false);
           handleClose();
         }}
+        invoiceId={finalCheckout}
+        invoiceDetails={invoiceDetails}
       />
       <Box
         sx={{
