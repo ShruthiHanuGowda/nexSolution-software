@@ -1,11 +1,14 @@
 import React from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { useTheme } from '@mui/system';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
 
 export const CampaignInfo = () => {
   const theme = useTheme();
-  function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) { }
+  function handleIncDecRadioChange(
+    event: React.ChangeEvent<HTMLInputElement>
+  ) {}
   return (
     <>
       <Grid
@@ -29,15 +32,12 @@ export const CampaignInfo = () => {
           </Body2>
         </Grid>
         <Grid item mt={4}>
-          <Body2
-            fontWeight={500}
-            fontSize={13}
-          >
-            Your current balance is 300 credits. The new balance after sending or scheduling
-            will be 300 credits.
+          <Body2 fontWeight={500} fontSize={13}>
+            Your current balance is 300 credits. The new balance after sending
+            or scheduling will be 300 credits.
           </Body2>
         </Grid>
       </Grid>
     </>
-  )
-} 
+  );
+};

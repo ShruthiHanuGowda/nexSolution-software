@@ -9,11 +9,18 @@ export const PaymentCheckoutSidebar = () => {
   const navigate = useNavigate();
   const SideBarItem = [
     {
+      title: 'Invoices',
+      url: ROUTES.SETTING_PAYMENT_CHECKOUT_INVOICES.main.href,
+    },
+    {
+      title: 'Backbar',
+      url: ROUTES.SETTING_PAYMENT_CHECKOUT_BACKBAR.main.href,
+    },
+    {
       title: 'Receipt Setting',
       url: ROUTES.SETTING_PAYMENT_CHECKOUT_RECEIPT_SETTING.main.href,
     },
-    { title: 'Backbar', url: ROUTES.SETTING_PAYMENT_CHECKOUT_BACKBAR_SETTING.main.href },
-    { title: 'Advanced Settings', url: ROUTES.SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING.main.href },
+    { title: 'Advanced Settings', url: ROUTES.SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING.main.href }
   ];
 
   const isActive = (path) => {

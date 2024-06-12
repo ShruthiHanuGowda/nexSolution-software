@@ -1,10 +1,10 @@
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import axios, { isAxiosError } from 'axios';
 import { useSetAtom } from 'jotai';
-import { useMutation, useQueryClient } from 'react-query';
+import { IPointSetting } from 'types/Setting/Discount/PointSetting';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import { IPointSetting } from 'types/Setting/Discount/PointSetting';
 
 export const useAddPointSetting = () => {
   const queryClient = useQueryClient();
@@ -15,7 +15,7 @@ export const useAddPointSetting = () => {
     isSuccess,
   } = useMutation({
     mutationFn: (pointsetting: IPointSetting) =>
-    axios.post(`${BASE_URL}/point`, pointsetting),
+      axios.post(`${BASE_URL}/point`, pointsetting),
     onSuccess: () => {
       queryClient.invalidateQueries(['point-setting']);
       setAlert({
@@ -40,4 +40,13 @@ export const useAddPointSetting = () => {
     isLoading,
     isSuccess,
   };
+};
+
+export const useGetPointSetting = () => {
+  const { data: pointSettingDetail, isLoading } = useQuery({
+    queryKey: ['point-setting'],
+    queryFn: () => axios.get(`${BASE_URL}/point/`).then((x) => x.data),
+  });
+
+  return { pointSettingDetail, isLoading };
 };

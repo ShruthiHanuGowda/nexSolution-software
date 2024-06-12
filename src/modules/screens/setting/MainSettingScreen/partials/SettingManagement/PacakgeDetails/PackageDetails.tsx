@@ -1,8 +1,12 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useGetManualPackageDetails } from 'apis/settings/PackageSetup/PackageSetup';
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import {
+  useDeleteManualPackage,
+  useGetManualPackageDetails,
+} from 'apis/settings/PackageSetup/PackageSetup';
+import moment from 'moment';
 
 import { Hidden, Tab, Tabs } from '@flyksoft/design';
 import { Avatar } from '@flyksoft/design/components/dataDisplay/Avatar/Avatar';
@@ -12,7 +16,8 @@ import {
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Divider, Grid } from '@flyksoft/design/components/importer';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
-import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
+import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
 import { ROUTES } from '@flyksoft/routes/router';
 
@@ -45,28 +50,35 @@ function a11yProps(index: number) {
 }
 
 export const PackagDetails = () => {
+  const [deleteModal, setDeleteModal] = useState(false);
   const DropMenueItems = [
     {
       lable: 'Edit',
-      icon: <EditSvg />,
-      onClick: () => navigate(ROUTES.SETTING_EDIT_EXPENSES.main.href),
+      icon: <EditFillSvg />,
+      onClick: () => navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href),
     },
     {
       lable: 'Delete',
       icon: <DeleteSvg />,
-      onClick: () => console.log('deletion'),
+      onClick: () => setDeleteModal(true),
     },
   ];
+  const {
+    deleteManualPackageHandler,
+    isLoading: deleteIsLoading,
+    isSuccess: deleteIsSuccess,
+  } = useDeleteManualPackage();
+  useEffect(() => {
+    if (deleteIsSuccess) {
+      navigate(ROUTES.SETTING_PACKAGE_LIST.main.href);
+    }
+  }, [deleteIsSuccess]);
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
   const { id } = useParams();
   const [value, setValue] = useState(0);
-  const {
-    data: manualPackageDetail,
-    isLoading,
-    isSuccess,
-  } = useGetManualPackageDetails(id);
-  console.log('manualPackageDetail: ', manualPackageDetail);
+  const { manualPackageDetail, isLoading, isSuccess } =
+    useGetManualPackageDetails(id);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -118,18 +130,22 @@ export const PackagDetails = () => {
                 Manual package name
               </Body2>
               <Box mr={5}>
-                <DropMenue items={DropMenueItems} />
+                <DropMenue items={DropMenueItems} verticalMenueSvg={false} />
               </Box>
             </Grid>
             <Grid item mt={4} mb={4}>
               <Body2 fontSize={20} fontWeight={600}>
-                Manual pc1
+                {manualPackageDetail?.name}
               </Body2>
             </Grid>
             <Divider />
             <Grid item my={3}>
               <Box
-                sx={{ borderBottom: 1, borderColor: 'divider', width: '400px' }}
+                sx={{
+                  borderBottom: 1,
+                  borderColor: 'divider',
+                  width: 'fit-content',
+                }}
               >
                 <Tabs
                   value={value}
@@ -139,6 +155,7 @@ export const PackagDetails = () => {
                     '&.MuiTabs-flexContainer': {
                       justifyContent: 'flex-start !important',
                     },
+                    width: 'fit-content',
                   }}
                 >
                   <Tab label='Details' {...a11yProps(0)} />
@@ -166,6 +183,7 @@ export const PackagDetails = () => {
                               width: { lg: 66, xs: 40 },
                               height: { lg: 66, xs: 40 },
                             }}
+                            src={manualPackageDetail?.customer?.image || ''}
                           />
                           <Box
                             ml={3}
@@ -180,7 +198,10 @@ export const PackagDetails = () => {
                               fontSize={12}
                               fontWeight={500}
                             >
-                              Customer since November 2023
+                              Customer since{' '}
+                              {moment(
+                                manualPackageDetail?.customer?.customerSince
+                              ).format('MMM Y')}
                             </Body2>
                           </Box>
                         </Grid>
@@ -194,11 +215,13 @@ export const PackagDetails = () => {
                             Expire Date
                           </Body2>
                           <Body1 fontSize={14} fontWeight={500}>
-                            After 3 month
+                            After {manualPackageDetail?.expireMonths} month
                           </Body1>
                         </Grid>
                         <Grid item mt={2}>
-                          <PackageDetailList />
+                          <PackageDetailList
+                            items={manualPackageDetail?.items}
+                          />
                         </Grid>
                       </>
                     </Hidden>
@@ -212,6 +235,15 @@ export const PackagDetails = () => {
           </Grid>
         </Grid>
       </Grid>
+      <GetPermissionModal
+        open={deleteModal}
+        onPermission={() => deleteManualPackageHandler(id)}
+        onCancelation={() => setDeleteModal(false)}
+        onClose={() => setDeleteModal(false)}
+        title='Delete Manual Package'
+        subtitle='Are you sure you want to delete this manaual package?'
+        permButtonText='Confirm'
+      />
     </>
   );
 };

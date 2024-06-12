@@ -1,5 +1,8 @@
 import { useNavigate } from 'react-router-dom';
+import { Stack } from '@mui/material';
+
 import {
+  Body2,
   Paper,
   Table,
   TableBody,
@@ -10,23 +13,11 @@ import {
 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes/router';
 
-const rows = [
-  {
-    ID: '1',
-    ServiceGroup: 'Manicure',
-    DiscountPrice: 'AED 20.00',
-    QTY: '3',
-    GroupPrice: 'AED 20.00',
-  },
-  {
-    ID: '2',
-    ServiceGroup: 'Shampoo',
-    DiscountPrice: 'AED 40.00',
-    QTY: '5',
-    GroupPrice: 'AED 200.00',
-  },
-];
-export const PackageDetailList = () => {
+interface IPackageDetailList {
+  items: [];
+}
+
+export const PackageDetailList: React.FC<IPackageDetailList> = (props) => {
   const navigate = useNavigate();
 
   return (
@@ -65,17 +56,39 @@ export const PackageDetailList = () => {
             borderRadius: '0',
           }}
         >
-          {rows.map((row) => (
+          {props?.items?.map((item) => (
             <TableRow
               onClick={() => navigate(ROUTES.PRODUCT_DETAILS.main.href)}
               sx={{ cursor: 'pointer' }}
-              key={row.ID}
+              key={item.id}
             >
-              <TableCell scope='row'>{row.ServiceGroup}</TableCell>
+              <TableCell scope='row'>
+                {item?.services.map((service, index) => (
+                  <Stack direction='row' gap='4px' sx={{ cursor: 'pointer' }}>
+                    {!!index && (
+                      <Body2 sx={{ color: '#808080' }} mr={1}>
+                        Or
+                      </Body2>
+                    )}
+                    {service.name}
+                  </Stack>
+                ))}
+                {item?.products?.map((product, index) => (
+                  <Stack direction='row' gap='4px' sx={{ cursor: 'pointer' }}>
+                    {!!index && (
+                      <Body2 sx={{ color: '#808080' }} mr={1}>
+                        Or
+                      </Body2>
+                    )}
+                    {product.name}
+                  </Stack>
+                ))}
+                s
+              </TableCell>
               <TableCell scope='row'>&nbsp;</TableCell>
-              <TableCell align='right'>{row.DiscountPrice}&nbsp;</TableCell>
-              <TableCell align='right'>{row.QTY}&nbsp;</TableCell>
-              <TableCell align='right'>{row.GroupPrice}&nbsp;</TableCell>
+              <TableCell align='right'>{item?.itemPrice}&nbsp;</TableCell>
+              <TableCell align='right'>{item?.quantity}&nbsp;</TableCell>
+              <TableCell align='right'>{item?.price}&nbsp;</TableCell>
             </TableRow>
           ))}
         </TableBody>

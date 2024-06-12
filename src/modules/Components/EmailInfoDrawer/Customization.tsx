@@ -1,14 +1,9 @@
 import { useState } from 'react';
-import {
-  Body2,
-  Box,
-} from '@flyksoft/design';
+
+import { Body2, Box } from '@flyksoft/design';
+import { Tab, Tabs } from '@flyksoft/design/components';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { WYSEditor } from '@flyksoft/modules/Components';
-import {
-  Tab,
-  Tabs,
-} from '@flyksoft/design/components';
 
 function CustomTabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -37,13 +32,17 @@ export const Customization = () => {
     };
   }
   return (
-    <Box mt={4} sx={{
-      borderTop: '10px solid #E0DDEE !important',
-      border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
-      borderRadius: (theme: any) => theme.spacing(1.5),
-      boxShadow: (theme: any) => theme.shadows[11],
-      backgroundColor: 'white',
-    }} p={2}>
+    <Box
+      mt={4}
+      sx={{
+        borderTop: '10px solid #E0DDEE !important',
+        border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
+        borderRadius: (theme: any) => theme.spacing(1.5),
+        boxShadow: (theme: any) => theme.shadows[11],
+        backgroundColor: 'white',
+      }}
+      p={2}
+    >
       <Tabs
         sx={{
           width: { lg: '240px', xs: '100%' },
@@ -64,7 +63,13 @@ export const Customization = () => {
       </Tabs>
       <CustomTabPanel value={value} index={0}>
         <Box my={2}>
-          <Body2 mt={3} mb={2} sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
+          <Body2
+            mt={3}
+            mb={2}
+            sx={{ color: '#808080' }}
+            fontWeight={500}
+            fontSize={14}
+          >
             Additional Text
           </Body2>
           <WYSEditor />
@@ -78,26 +83,21 @@ export const Customization = () => {
           display: 'flex',
           gap: 2,
           pt: 0,
-          justifyContent: 'flex-end'
+          justifyContent: 'flex-end',
         }}
-        textAlign={"start"}
+        textAlign={'start'}
       >
-        <Button
-          sx={{ px: 5 }}
-          variant='outlined'
-          onClick={() => { }}
-        >
+        <Button sx={{ px: 5 }} variant='outlined' onClick={() => {}}>
           Cancel
         </Button>
         <Button
           sx={{ borderRadius: '10px !important', px: 6 }}
           variant='contained'
-          onClick={() => { }}
+          onClick={() => {}}
         >
           Save
         </Button>
       </Box>
     </Box>
-
-  )
-}
+  );
+};

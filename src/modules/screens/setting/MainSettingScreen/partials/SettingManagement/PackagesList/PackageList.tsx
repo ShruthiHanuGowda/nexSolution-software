@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -9,31 +10,26 @@ import {
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { SearchSvg } from '@flyksoft/icons/svg';
-import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
+import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 
 import { ManualPackageTable } from './ManualPackageTable/ManualPackageTable';
 
-const TABLE_HEADERS = [
-  'ID',
-  'Date',
-  'Package Name',
-  'Customer',
-  'Status',
-  'Price',
-];
+const TABLE_HEADERS = ['Date', 'Package Name', 'Customer', 'Status', 'Price'];
 
 export const PackageList = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
-  const { data: manualPackageData, isLoading } = useGetManualPackages();
+  const [page, setPage] = useState<number>(1);
+  const { data: manualPackageData, isLoading } = useGetManualPackages(page);
   const {
     deleteManualPackageHandler,
     isLoading: deleteIsLoading,
     isSuccess: deleteIsSuccess,
   } = useDeleteManualPackage();
+  const [deleteModal, setDeleteModal] = useState(false);
   const DropMenueItems = [
     {
       lable: 'Edit',
@@ -45,9 +41,12 @@ export const PackageList = () => {
     },
     {
       lable: 'Delete',
-      onClick: (id: string) => deleteManualPackageHandler(id),
+      onClick: () => setDeleteModal(true),
     },
   ];
+  const handlePageChange = (page: number) => {
+    setPage(page);
+  };
   return (
     <>
       <Grid
@@ -121,31 +120,22 @@ export const PackageList = () => {
               headers={TABLE_HEADERS}
               rows={manualPackageData?.results}
               DropMenueItems={DropMenueItems}
+              lastPage={manualPackageData?.lastPage}
+              handlePageChange={handlePageChange}
+              page={page}
             />
           )}
-          <Grid
-            item
-            sx={{ position: 'absolute', bottom: '1.5rem', right: '1.5rem' }}
-          >
-            <Box
-              sx={{
-                display: 'flex',
-                justifyContent: 'end',
-                backgroundColor: (theme: any) => theme.palette.primary.main,
-                borderRadius: (theme: any) => theme.spacing(1),
-                cursor: 'pointer',
-              }}
-              p={1}
-              mt={30}
-              onClick={() =>
-                navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href)
-              }
-            >
-              <AddSvg />
-            </Box>
-          </Grid>
         </Grid>
       </Grid>
+      <GetPermissionModal
+        open={deleteModal}
+        onPermission={() => deleteManualPackageHandler(id)}
+        onCancelation={() => setDeleteModal(false)}
+        onClose={() => setDeleteModal(false)}
+        title='Delete Manual Package'
+        subtitle='Are you sure you want to delete this manaual package?'
+        permButtonText='Confirm'
+      />
     </>
   );
 };

@@ -1,20 +1,32 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
-import { useTheme } from '@mui/system';
-import {
-  Button,
-  Box,
-  Grid
-} from '@flyksoft/design/components';
-import { SendCampaignTime } from './partials/SendCampaignTime/SendCampaignTime';
-import { CampaignInfo } from './partials/CampaignInfo/CampaignInfo';
 import { useNavigate } from 'react-router';
-import { ROUTES } from '@flyksoft/routes/router';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/system';
+import { useCreateCampaign } from 'apis/settings/Marketing/Marketing';
+import { useAtom } from 'jotai';
+
+import { Box, Button, Grid } from '@flyksoft/design/components';
+
+import { campaignFilterAtom } from '../EmailAndTextMarketing/EmailAndTextMarketing';
+import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
+
+import { CampaignInfo } from './partials/CampaignInfo/CampaignInfo';
+import { SendCampaignTime } from './partials/SendCampaignTime/SendCampaignTime';
 
 export const CampaignMarketingSetting = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const navigate = useNavigate();
+  const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
+  const {
+    handleCreateCampaign,
+    isLoading: createCampaignLoading,
+    isSuccess,
+  } = useCreateCampaign();
+
+  const handleSave = () => {
+    handleCreateCampaign(campaignFilter);
+  };
+
   return (
     <>
       <Grid
@@ -54,14 +66,16 @@ export const CampaignMarketingSetting = () => {
             >
               <SendCampaignTime />
               <CampaignInfo />
-              <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+              <Box
+                sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
+              >
                 <Button variant='outlined' onClick={() => navigate(-1)}>
                   Cancel
                 </Button>
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
-                  onClick={() => navigate(ROUTES.SETTING_MARKETING_CAMPAIGN_TABLE.main.href)}
+                  onClick={() => handleSave()}
                 >
                   Save
                 </Button>

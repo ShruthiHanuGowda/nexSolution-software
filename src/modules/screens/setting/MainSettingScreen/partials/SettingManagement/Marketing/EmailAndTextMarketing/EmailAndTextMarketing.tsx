@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { useFormik } from 'formik';
+import { atom } from 'jotai';
 import { campaignSchema } from 'schemas';
 
 import { Box, Button, Grid } from '@flyksoft/design/components';
@@ -15,6 +16,51 @@ import { MatchCustomer } from './partials/MatchCustomer/MatchCustomer';
 import { NewCampaign } from './partials/NewCampaign/NewCampaign';
 import { SendCampaignTo } from './partials/SendCampaignTo/SendCampaignTo';
 
+export const campaignFilterAtom = atom({
+  name: '',
+  subject: '',
+  preview: '',
+  customerType: '',
+  filter: {
+    withServiceProvider: [],
+    withService: [],
+    withServiceInCategory: [],
+    atLocation: [],
+    onDate: {
+      startDate: '',
+      endDate: '',
+    },
+    moreThanDaysAgo: {
+      daysAgo: 0,
+      enableClientsWithNoAppointments: false,
+    },
+    hasFutureAppointment: false,
+    hasNoFutureAppointment: false,
+    profileCreatedOn: {
+      startDate: '',
+      endDate: '',
+    },
+    hadFirstAppointmentOn: {
+      startDate: '',
+      endDate: '',
+    },
+    spentMoreThan: 0,
+    hasMembership: [],
+    birthday: 0,
+    gender: '',
+    referredBy: '',
+    tag: '',
+  },
+  deliveryMethod: '',
+  content: '',
+  sendType: '',
+  status: '',
+  schedule: {
+    date: '',
+    time: '',
+  },
+});
+
 export const EmailAndTextMarketing = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
@@ -25,7 +71,11 @@ export const EmailAndTextMarketing = () => {
       navigate(ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.href);
     } else navigate(ROUTES.SETTING_MARKETING_CONTENT.main.href);
   };
-  const onSubmit = (values, actions) => {};
+
+  const onSubmit = (values, actions) => {
+    // handleCreateCampaign(values);
+    navigate(ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.href);
+  };
 
   const formik = useFormik({
     initialValues: {
@@ -75,7 +125,7 @@ export const EmailAndTextMarketing = () => {
     validationSchema: campaignSchema,
     onSubmit,
   });
-
+  console.log('erros: ', formik.errors);
   return (
     <>
       <form onSubmit={formik.handleSubmit} autoComplete='off'>
@@ -133,7 +183,7 @@ export const EmailAndTextMarketing = () => {
                     variant='contained'
                     type='submit'
                   >
-                    Save
+                    Next
                   </Button>
                 </Box>
               </Grid>

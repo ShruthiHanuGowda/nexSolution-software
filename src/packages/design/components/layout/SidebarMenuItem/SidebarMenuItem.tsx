@@ -1,5 +1,6 @@
 import { FunctionComponent } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
+import { useSetAtom } from 'jotai';
 
 import {
   Box,
@@ -8,10 +9,15 @@ import {
   MenuItemStyles,
   Typography,
 } from '@flyksoft/design';
+import { finalCheckoutAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/FinalCheckoutDrawer';
+import { singleCheckoutDrawerAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/SingleCheckoutDrawer';
 
 export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
   const location = useLocation();
   const Tag = props.href ? NavLink : ButtonBase;
+  const setFinalCheckout = useSetAtom(finalCheckoutAtom);
+  const setSingleCheckoutDrawer = useSetAtom(singleCheckoutDrawerAtom);
+
   return (
     <Box
       sx={{
@@ -33,6 +39,12 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
             : ''
         }
         to={props.href ?? '#'}
+        onClick={() => {
+          if (props.title === 'Appointment' || props.title === 'Settings') {
+            setFinalCheckout('');
+            setSingleCheckoutDrawer('');
+          }
+        }}
       >
         <Box component='span' zIndex={100}>
           {props.icon}

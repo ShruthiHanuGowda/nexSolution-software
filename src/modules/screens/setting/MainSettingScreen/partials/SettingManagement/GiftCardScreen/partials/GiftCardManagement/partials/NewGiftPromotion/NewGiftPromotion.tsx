@@ -36,7 +36,7 @@ const StyledDatePicker = styled(DatePicker)({
 });
 interface NewGiftPromotionProps {
   EditData?: getAllGiftCardsPromoteResponse['results'][0];
-  onClose: () => void;
+  onClose?: () => void;
 }
 export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
   EditData,

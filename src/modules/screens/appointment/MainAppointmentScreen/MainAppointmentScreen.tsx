@@ -15,7 +15,7 @@ import {
 } from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
-import { Body2, Box } from '@flyksoft/design';
+import { Body2, Box, openLeftSidebarAtom } from '@flyksoft/design';
 import { AwardSvg, EditSvg } from '@flyksoft/icons/svg';
 import { RepeateSvg } from '@flyksoft/icons/svg/common/RepeateSvg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
@@ -116,6 +116,7 @@ const MainAppointmentScreen = () => {
     startAt: '',
   });
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
+  const [openLeftSidebar, setOpenLeftSidebar] = useAtom(openLeftSidebarAtom);
 
   const [openWorkingHourModal, setOpenWorkingHourModal] = useState(false);
   const setPaymentInfo = useSetAtom(paymentAtom);
@@ -169,7 +170,20 @@ const MainAppointmentScreen = () => {
     appointmentFilter.startDate,
     appointmentFilter.endDate
   );
+  useEffect(() => {
+    // Add a delay before calling updateSize
+    const timer = setTimeout(() => {
+      calendarRefs.forEach((ref) => {
+        if (ref.current) {
+          const calendarApi = ref.current.getApi();
+          calendarApi.updateSize();
+        }
+      });
+    }, 200); // Adjust the delay as needed
 
+    // Clear the timer when the component unmounts
+    return () => clearTimeout(timer);
+  }, [openLeftSidebar]);
   useEffect(() => {
     if (appointments) {
       const employees = appointments?.results?.map((item) => item.employee);

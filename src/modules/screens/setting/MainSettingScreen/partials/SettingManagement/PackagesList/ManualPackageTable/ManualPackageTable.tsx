@@ -1,7 +1,10 @@
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import moment from 'moment';
 
 import {
+  Box,
+  Pagination,
   Paper,
   Table,
   TableBody,
@@ -10,10 +13,17 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { DropMenue } from '@flyksoft/modules/Components';
+import { AddBottomButton, DropMenue } from '@flyksoft/modules/Components';
 import { ROUTES } from '@flyksoft/routes/router';
+interface IManualPackageTableProps {
+  page: number;
+  lastPage: number;
+  handlePageChange: (value: number) => void;
+}
 
-export const ManualPackageTable = (props) => {
+export const ManualPackageTable: React.FC<IManualPackageTableProps> = (
+  props
+) => {
   const navigate = useNavigate();
   return (
     <TableContainer component={Paper}>
@@ -69,7 +79,6 @@ export const ManualPackageTable = (props) => {
               }}
               key={index}
             >
-              <TableCell scope='row'>{row.id}</TableCell>
               <TableCell>
                 {' '}
                 {moment(row.createdAt).format('YYYY-MM-DD')}{' '}
@@ -85,6 +94,40 @@ export const ManualPackageTable = (props) => {
           ))}
         </TableBody>
       </Table>
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          backgroundColor: (theme: any) => theme.palette.grey[100],
+          '& button': {
+            fontWeight: 600,
+          },
+        }}
+        pt={2}
+      >
+        <Pagination
+          sx={{
+            '& .MuiPaginationItem-previousNext ': {
+              backgroundColor: '#FCFCFC !important',
+            },
+          }}
+          size={'medium'}
+          count={props.lastPage}
+          page={props.page}
+          defaultPage={1}
+          onChange={(_, value) => props.handlePageChange(value)}
+          shape='rounded'
+        />
+        <Box></Box>
+        <Box mr={2}>
+          <AddBottomButton
+            onclick={() =>
+              navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href)
+            }
+          />
+        </Box>
+      </Box>
     </TableContainer>
   );
 };

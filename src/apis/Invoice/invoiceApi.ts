@@ -936,3 +936,90 @@ export const useApplyInvoiceNote = (invoiceId: string) => {
     }
   );
 };
+
+const fetchInvoices = async (filter: any, token: string) => {
+  const response = await fetch(`${BASE_URL}/invoices`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(filter),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useGetInvoices = (filter: any) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  return useQuery(
+    ['allInvoices', filter],
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchInvoices(filter, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+interface ErrorResponse {
+  error: string;
+}
+const applyInvoiceRefund = async (
+  invoiceId: string,
+  refund: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/invoice/${invoiceId}/refund`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(refund),
+  });
+  if (!response.ok) {
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
+  }
+  return response.json();
+};
+
+export const useApplyInvoiceRefund = (invoiceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+
+  return useMutation(
+    (refund: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return applyInvoiceRefund(invoiceId, refund, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+        queryClient.refetchQueries('allInvoices');
+        setAlert({
+          open: true,
+          message: 'Invoice Refund successfully updated.',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};

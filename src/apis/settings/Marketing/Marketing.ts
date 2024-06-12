@@ -1,0 +1,39 @@
+import { useMutation, useQueryClient } from 'react-query';
+import axios, { isAxiosError } from 'axios';
+import { useSetAtom } from 'jotai';
+import { CampaignFormValues } from 'types/Campaign/Campaign';
+
+import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+
+export const useCreateCampaign = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleCreateCampaign,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['create-campaign-setup'],
+    mutationFn: (body: CampaignFormValues) =>
+      axios.post(`${BASE_URL}/campaign`, body),
+    onSuccess: () => {
+      queryClient.refetchQueries(['campaigns']);
+      setAlert({
+        open: true,
+        message: `campaign created successfully!`,
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { handleCreateCampaign, isLoading, isSuccess };
+};

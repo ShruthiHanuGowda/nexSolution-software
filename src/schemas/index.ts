@@ -318,7 +318,7 @@ export const resourceSettingSchema = yup.object().shape({
 export const campaignSchema = yup.object().shape({
   name: yup.string().required('campaign name is required'),
   subject: yup.string().required('subject is required'),
-  preview: yup.string().required('preview is required'),
+  preview: yup.string(),
   customerType: yup
     .string()
     .oneOf(['all', 'filter'], 'Value must be either "all" or "filter"')
@@ -385,23 +385,23 @@ export const campaignSchema = yup.object().shape({
       'Value must be either "email" or "text" or "whatsApp"'
     )
     .required('This field is required'),
-  content: yup.string().required('content is required'),
+  content: yup.string(),
   sendType: yup
     .string()
     .oneOf(
       ['immediately', 'later'],
       'Value must be either "immediately" or "later"'
     )
-    .required('This field is required'),
+    .notRequired(),
   status: yup
     .string()
     .oneOf(
       ['draft', 'schedule', 'queue'],
       'Value must be either "draft" or "schedule" or "queue"'
     )
-    .required('This field is required'),
+    .notRequired(),
   schedule: yup.object().shape({
-    date: yup.boolean().required(),
+    date: yup.boolean().notRequired(),
     time: yup.number().notRequired(),
   }),
 });

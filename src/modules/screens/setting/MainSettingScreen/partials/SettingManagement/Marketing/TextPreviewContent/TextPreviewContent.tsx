@@ -1,20 +1,20 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
-import { useTheme } from '@mui/system';
-import {
-  Button,
-  Box,
-  Grid,
-  Body2
-} from '@flyksoft/design/components';
 import { useNavigate } from 'react-router';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/system';
+import { useAtom } from 'jotai';
+
+import { Body2, Box, Button, Grid } from '@flyksoft/design/components';
 import { Message } from '@flyksoft/modules/Components/Message/Message';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { campaignFilterAtom } from '../EmailAndTextMarketing/EmailAndTextMarketing';
+import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
 export const TextPreviewContent = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const navigate = useNavigate();
+  const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
+
   return (
     <>
       <Grid
@@ -46,19 +46,25 @@ export const TextPreviewContent = () => {
               backgroundColor: (theme: any) => theme.palette.background.paper,
               width: '700px',
             }}
-            container>
+            container
+          >
             <Grid item>
               <Body2 fontSize={20} fontWeight={600}>
                 Content
               </Body2>
-              <Body2 sx={{
-                color: '#808080'
-              }} mt={3} fontSize={13} fontWeight={500}>
+              <Body2
+                sx={{
+                  color: '#808080',
+                }}
+                mt={3}
+                fontSize={13}
+                fontWeight={500}
+              >
                 Text Message
               </Body2>
             </Grid>
             <Grid item lg={12} gap={2} mt={2}>
-              <Message text={"You're all set! You have an appointment at test today, March 16 at 10:45 AM. Click here to reschedule or cancel: https://flyksoft.com/vr549"} />
+              <Message text={campaignFilter.content} />
             </Grid>
             <Grid
               item
@@ -68,14 +74,20 @@ export const TextPreviewContent = () => {
               }}
               direction='column'
             >
-              <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+              <Box
+                sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
+              >
                 <Button variant='outlined' onClick={() => navigate(-1)}>
                   Back
                 </Button>
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
-                  onClick={() => navigate(ROUTES.SETTING_MARKETING_CAMPAIGN_TABLE.main.href)}
+                  onClick={() =>
+                    navigate(
+                      ROUTES.SETTING_MARKETING_CAMPAIGN_SETTING.main.href
+                    )
+                  }
                 >
                   Next
                 </Button>
