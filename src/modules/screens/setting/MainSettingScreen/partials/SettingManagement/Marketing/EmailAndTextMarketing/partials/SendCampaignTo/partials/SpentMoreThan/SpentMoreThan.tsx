@@ -16,7 +16,7 @@ export const SpentMoreThanMenu: React.FC<any> = (props) => {
           'aria-labelledby': 'long-button2',
         }}
         anchorEl={props.boxRef.current}
-        open={props.filterValue === 'Spent more than'}
+        open={true}
         onClose={props.handleClose}
         PaperProps={{
           style: {
@@ -36,10 +36,9 @@ export const SpentMoreThanMenu: React.FC<any> = (props) => {
             <InputText
               value={props.dayValue}
               onChange={(e) => {
-                console.log('value: ', e.target.value);
-                props.onChangeDay(e.target.value);
+                props.onSpentChange(e.target.value);
               }}
-              size='medium'
+              size='small'
               type='number'
               placeholder='e.g. AED 100.00'
             />

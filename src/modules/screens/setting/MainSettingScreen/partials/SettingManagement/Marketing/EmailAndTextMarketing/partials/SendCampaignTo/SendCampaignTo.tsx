@@ -5,6 +5,7 @@ import { useGetServicesQuery } from 'apis';
 import { useGetEmployees } from 'apis/Employee/EmployeeApis';
 import { useGetProducts } from 'apis/Product/ProductApi';
 import { useGetBranches } from 'apis/settings/Business/branch';
+import { useGetAllMemberships } from 'apis/settings/membershipApis';
 import { FormikProps } from 'formik';
 import { useAtom } from 'jotai';
 import { CampaignFormValues } from 'types/Campaign/Campaign';
@@ -47,48 +48,40 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
   );
   const { data: Services, isLoading: getServicesLoading } =
     useGetServicesQuery();
-  console.log('employees: ', employees);
+  const { memberships, isLoading: membershipIsLoading } =
+    useGetAllMemberships();
+  console.log('memberships: ', memberships);
+
   const { data: menueProducts, isLoading: loadingProduct } = useGetProducts(
     '',
     '',
     'category',
     ''
   );
-  console.log('menueProducts: ', menueProducts);
   const { branches, isLoading: branchesIsLoading } = useGetBranches();
-  console.log('branches: ', branches);
-
   const [sendTo, setSendTo] = useState('allcustomer');
   const [showFilter, setShowFilter] = useState(false);
   const [filterValue, setFilterValue] = useState('');
-  console.log('filterValue***: ', filterValue);
   const [withServiceProviderSelected, setWithServiceProviderSelected] =
     useState<{ name: string; id: string }[]>([]);
   const [withServiceSelected, setWithServiceSelected] = useState<IOption[]>([]);
-  console.log('withServiceSelected: ', withServiceSelected);
-
   const [withServiceInCategorySelected, setWithServiceInCategorySelected] =
     useState<ProductMember[]>([]);
-  console.log('withServiceInCategorySelected: ', withServiceInCategorySelected);
 
   const [atLocationSelected, setAtLocationSelected] = useState<any[]>([]);
-  console.log('atLocationSelected: ', atLocationSelected);
-
   const [onDate, setOnDate] = useState('');
-  console.log('onDate: ', onDate);
-
   const [lastAppointment, setLastAppointment] = useState(0);
-  console.log('lastAppointment: ', lastAppointment);
-
   const [profileCreatedOn, setProfileCreatedOn] = useState('');
 
   const [firstAppointment, setFirstAppointment] = useState('');
 
-  const [hasMembershipSelected, setHasMembershipSelected] = useState<string[]>(
-    []
-  );
+  const [spentOn, setSpentOn] = useState(0);
+
+  const [hasMembershipSelected, setHasMembershipSelected] = useState<any[]>([]);
   const [birthdaySelected, setBirthdaySelected] = useState<string[]>([]);
   const [genderSelected, setGenderSelected] = useState<string[]>([]);
+  const [referedTo, setReferedTo] = useState('');
+  const [tag, setTag] = useState('');
   const [filterCampaignItems, setFilterCampaignItems] = useState([
     { value: 'Has or had appointment', disabled: true },
     { value: 'With service provider', disabled: false },
@@ -111,34 +104,26 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
   ]);
   const [filterOnDate, setFilterOnDate] = useGetFilterOnDate();
 
-  const [hasMembershipOption, setHasMembershipOption] = useState([
-    'Monthly Nails',
-    'Lip Flipper',
-    'Massage Membership',
-    'Signature Facial Monthly',
-    'Forever Lip Blush',
-  ]);
-
   const [birthdayOption, setBirthdayOption] = useState([
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
+    { name: 'January', id: 0 },
+    { name: 'February', id: 1 },
+    { name: 'March', id: 2 },
+    { name: 'April', id: 3 },
+    { name: 'May', id: 4 },
+    { name: 'June', id: 5 },
+    { name: 'July', id: 6 },
+    { name: 'August', id: 7 },
+    { name: 'September', id: 8 },
+    { name: 'October', id: 9 },
+    { name: 'November', id: 10 },
+    { name: 'December', id: 11 },
   ]);
   const [genderOption, setGenderOption] = useState([
-    'Any Gender',
-    'Female',
-    'Male',
-    'Non-Binary',
-    'Not Specified',
+    { name: 'Any Gender', id: 'any' },
+    { name: 'Female', id: 'female' },
+    { name: 'Male', id: 'male' },
+    { name: 'Non-Binary', id: 'nonBinary' },
+    { name: 'Not Specified', id: 'notSpecified' },
   ]);
 
   const boxRef = useRef(null);
@@ -199,10 +184,17 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     setFilterValue('');
   };
 
-  const handleChangeHasMembership = (value: string) => {
+  const handleRefereChange = (refered: string) => {
+    setReferedTo(refered);
+  };
+
+  const handleTagChange = (tag: string) => {
+    setTag(tag);
+  };
+  const handleChangeHasMembership = (value: { name: string; id: string }) => {
     setHasMembershipSelected((prevState) => {
-      if (prevState.indexOf(value) > -1) {
-        return prevState.filter((item) => item !== value);
+      if (prevState.some((val) => val.name === value.name)) {
+        return prevState.filter((item) => item.name !== value.name);
       } else {
         return [...prevState, value];
       }
@@ -371,6 +363,14 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
               />
             ) : null}
 
+            {spentOn !== 0 ? (
+              <FilterItem
+                property='Spent more than'
+                value={spentOn}
+                onDelete={() => console.log('')}
+              />
+            ) : null}
+
             {lastAppointment !== 0 ? (
               <FilterItem
                 property='more than x days'
@@ -378,7 +378,44 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                 onDelete={() => console.log('')}
               />
             ) : null}
+            {hasMembershipSelected.length ? (
+              <FilterItem
+                property='Has membership'
+                value={hasMembershipSelected.map(
+                  (mmberShip) => `${mmberShip.name} ,`
+                )}
+                onDelete={() => console.log('')}
+              />
+            ) : null}
+            {birthdaySelected.length ? (
+              <FilterItem
+                property='Birthday'
+                value={birthdaySelected.map((brthDay) => `${brthDay.name} ,`)}
+                onDelete={() => console.log('')}
+              />
+            ) : null}
+            {genderSelected.length ? (
+              <FilterItem
+                property='Gender'
+                value={genderSelected.map((gnder) => `${gnder.name} ,`)}
+                onDelete={() => console.log('')}
+              />
+            ) : null}
+            {referedTo !== '' ? (
+              <FilterItem
+                property='Reffered by'
+                value={referedTo}
+                onDelete={() => console.log('')}
+              />
+            ) : null}
 
+            {tag !== '' ? (
+              <FilterItem
+                property='Tag'
+                value={tag}
+                onDelete={() => console.log('')}
+              />
+            ) : null}
             {filterValue === 'Has future appointment' ||
             filterValue === 'Has no future appointment' ? (
               <FilterItem
@@ -504,6 +541,8 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                   value={filterValue}
                   boxRef={boxRef}
                   handleClick={(value) => setFilterValue('')}
+                  onSpentChange={(value) => setSpentOn(value)}
+                  spentValue={spentOn}
                 />
               )}
               {filterValue === 'Has membership' && (
@@ -512,7 +551,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                   boxRef={boxRef}
                   handleChange={handleChangeHasMembership}
                   selected={hasMembershipSelected}
-                  options={hasMembershipOption}
+                  options={memberships?.results}
                 />
               )}
               {filterValue === 'Birthday' && (
@@ -542,6 +581,8 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                   value={filterValue}
                   boxRef={boxRef}
                   handleClick={(value) => setFilterValue('')}
+                  onRefereChange={handleRefereChange}
+                  reffered={referedTo}
                 />
               )}
               {filterValue === 'Tag' && (
@@ -550,6 +591,8 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                   value={filterValue}
                   boxRef={boxRef}
                   handleClick={(value) => setFilterValue('')}
+                  onTagChange={handleTagChange}
+                  tagValue={tag}
                 />
               )}
             </Box>

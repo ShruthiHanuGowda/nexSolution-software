@@ -1,14 +1,9 @@
-import React, { useState } from 'react';
-import { FormControl } from '@flyksoft/design/components';
+import React from 'react';
 import Menu from '@mui/material/Menu';
+
+import { Body2, Button, FormControl } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
-import { Button } from '@flyksoft/design/components';
-import { Body2 } from '@flyksoft/design/components';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import {
-  Switch,
-  FormControlLabel,
-} from '@flyksoft/design/components/importer';
 
 const ITEM_HEIGHT = 60;
 
@@ -31,7 +26,7 @@ export const ReferedByMenu: React.FC<any> = (props) => {
         }}
         sx={{ '& .MuiList-root': { padding: '1rem' } }}
       >
-        <Grid container direction={"column"}>
+        <Grid container direction={'column'}>
           <Grid item my={2}>
             <Body2 fontSize={14} fontWeight={500}>
               Referred by
@@ -39,10 +34,11 @@ export const ReferedByMenu: React.FC<any> = (props) => {
           </Grid>
           <Grid item mb={2}>
             <InputText
-              value={''}
-              onChange={(e) => console.log('ho')}
+              value={props.reffered}
+              onChange={(e) => props.onRefereChange(e.target.value)}
               size='small'
-              placeholder='Filter by referrals' />
+              placeholder='Filter by referrals'
+            />
           </Grid>
           <Grid item>
             <Button
@@ -56,5 +52,5 @@ export const ReferedByMenu: React.FC<any> = (props) => {
         </Grid>
       </Menu>
     </FormControl>
-  )
-}
+  );
+};
