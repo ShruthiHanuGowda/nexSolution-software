@@ -1,4 +1,3 @@
-
 import {
     Autocomplete,
     Body2,
@@ -10,34 +9,28 @@ import { useSearchBackBarEmploee } from 'apis/settings/backbar/useBackBar';
 import { useEffect, useState } from 'react';
 // import { appointmentAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 
-const SearchProductEmployee = ({
-    setEmploye, selectedEmploy
-}: any) => {
-    const [inputSearch, setInputSearch] = useState<string>('')
-    const [selectOption, setSelectOption] = useState<any>()
-    const { data: products } = useSearchBackBarEmploee(String(inputSearch))
-    const ProductList =
-        products?.results?.flatMap((product) => {
-            return { ...product }
-        });
+const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
+    const [inputSearch, setInputSearch] = useState<string>('');
+    const [selectOption, setSelectOption] = useState<any>();
+    const { data: products } = useSearchBackBarEmploee(String(inputSearch));
+    const ProductList = products?.results?.flatMap((product) => {
+        return { ...product };
+    });
 
     useEffect(() => {
-        if (selectOption)
-            setEmploye(selectOption.id)
-    }, [selectOption])
+        if (selectOption) setEmploye(selectOption.id);
+    }, [selectOption]);
 
     useEffect(() => {
         if (selectedEmploy && ProductList) {
             // alert(selectedEmploy)
-            setSelectOption({ name: selectedEmploy })
-            setInputSearch(
-                selectedEmploy
-            )
+            setSelectOption({ name: selectedEmploy });
+            setInputSearch(selectedEmploy);
             // console.log(ProductList.find((item: any) => item.name === selectedEmploy)?.name, selectOption)
         }
-    }, [ProductList])
+    }, [ProductList]);
     return (
-        <Box >
+        <Box>
             <Autocomplete
                 disablePortal
                 value={selectOption}
@@ -45,7 +38,6 @@ const SearchProductEmployee = ({
                 id='combo-box-demo'
                 options={ProductList ? ProductList : []}
                 sx={{
-
                     px: { lg: 0, xs: 0 },
 
                     '& .MuiInputBase-input': {
@@ -58,15 +50,15 @@ const SearchProductEmployee = ({
                     },
                 }}
                 onChange={(event, newdata: any) => {
-                    setSelectOption(newdata)
+                    setSelectOption(newdata);
                 }}
                 renderInput={(params) => (
                     <InputText
                         {...params}
                         onChange={(e) => {
-                            setInputSearch(e.target.value)
+                            setInputSearch(e.target.value);
                         }}
-                        defaultValue={"inputSearch"}
+                        defaultValue={'inputSearch'}
                         placeholder='Search employee...'
                         sx={{
                             '& .MuiAutocomplete-endAdornment': {
@@ -76,11 +68,8 @@ const SearchProductEmployee = ({
                     />
                 )}
                 getOptionLabel={(option) => option.name}
-
                 renderOption={(props, option) => {
-
                     return (
-
                         <li {...props}>
                             <Box
                                 sx={{
@@ -92,21 +81,16 @@ const SearchProductEmployee = ({
                                 <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
                                     {option.name}
                                 </Typography>
-
                             </Box>
                         </li>
-
-                    )
+                    );
                 }}
-
                 noOptionsText={
                     <Box
                         display='flex'
                         // sx={{ mt: 1, pl: 3, pt: 1 }}
                         flexDirection='row'
-
                     >
-
                         <Body2
                             alignItems='center'
                             justifyContent='center'
@@ -119,11 +103,10 @@ const SearchProductEmployee = ({
                         >
                             No Employee
                         </Body2>
-                    </Box >
+                    </Box>
                 }
-
             />
-        </Box >
+        </Box>
     );
 };
 
