@@ -54,7 +54,7 @@ export const campaignFilterAtom = atom({
   deliveryMethod: '',
   content: '',
   sendType: '',
-  status: '',
+  status: 'queue',
   schedule: {
     date: '',
     time: '',

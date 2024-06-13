@@ -75,6 +75,7 @@ export const CampaignMarketingSetting = () => {
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
+                  disabled={createCampaignLoading}
                   onClick={() => handleSave()}
                 >
                   Save
