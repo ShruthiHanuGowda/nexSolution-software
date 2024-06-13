@@ -28,8 +28,10 @@ import { finalCheckoutAtom } from '@flyksoft/modules/screens/appointment/MainApp
 import { singleCheckoutDrawerAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/SingleCheckoutDrawer';
 
 import {
+  filterInvoicesAmountAtom,
   filterInvoicesDateAtom,
   filterInvoicesDrawerAtom,
+  filterInvoicesEmployeesAtom,
   filterInvoicesPaymentMethodAtom,
   filterInvoicesStatusAtom,
 } from './FilterInvoicesDrawer';
@@ -45,17 +47,20 @@ const Page = () => {
   const status = useAtomValue(filterInvoicesStatusAtom);
   const paymentMethod = useAtomValue(filterInvoicesPaymentMethodAtom);
   const date = useAtomValue(filterInvoicesDateAtom);
+  const amount = useAtomValue(filterInvoicesAmountAtom);
+
+  const selectedEmployeeItems = useAtomValue(filterInvoicesEmployeesAtom);
   const { data: invoices } = useGetInvoices({
     // sale: 'string',
-    // fromAmount: 0,
-    // toAmount: 0,
+    fromAmount: amount.fromAmount,
+    toAmount: amount.toAmount,
     status: status,
     paymentMethod: paymentMethod,
     // saleDate: {
     //   start: 'string',
     //   end: 'string',
     // },
-    // includeEmployees: ['string'],
+    includeEmployees: selectedEmployeeItems?.map((item) => item.id),
     page: pageCount,
     itemCount: 10,
   });

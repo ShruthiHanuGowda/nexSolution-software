@@ -21,20 +21,29 @@ export const filterInvoicesDrawerAtom = atom(false);
 export const filterInvoicesStatusAtom = atom();
 export const filterInvoicesPaymentMethodAtom = atom();
 export const filterInvoicesDateAtom = atom();
+export const filterInvoicesEmployeesAtom = atom([]);
+export const filterInvoicesAmountAtom = atom({
+  fromAmount: 0,
+  toAmount: 0,
+});
 export const FilterInvoicesDrawer = () => {
-  const [selectedEmployeeItems, setSelectedEmployeeItems] = useState([]);
+  const [query, setQuery] = useState(' ');
+  const [selectedEmployeeItems, setSelectedEmployeeItems] = useAtom(
+    filterInvoicesEmployeesAtom
+  );
 
   const [openFilter, setOpenFilter] = useAtom(filterInvoicesDrawerAtom);
   const [status, setStatus] = useAtom(filterInvoicesStatusAtom);
   const [date, setDate] = useAtom(filterInvoicesDateAtom);
+  const [amount, setAmount] = useAtom(filterInvoicesAmountAtom);
   const [paymentMethod, setPaymentMethod] = useAtom(
     filterInvoicesPaymentMethodAtom
   );
   const icon = <CheckBoxOutlineBlankIcon fontSize='small' />;
   const checkedIcon = <CheckBoxIcon fontSize='small' />;
-  console.log('status', status);
+  console.log('amount', amount);
 
-  const { data: searchEmployee } = useGetEmployeesSearch(' ');
+  const { data: searchEmployee } = useGetEmployeesSearch(query);
 
   const employeesList =
     searchEmployee?.results?.map((employee) => ({
@@ -100,9 +109,11 @@ export const FilterInvoicesDrawer = () => {
               }}
               size='small'
               placeholder='e.g. AED 30.00'
-              // value={values.businessCost}
+              value={amount.fromAmount}
               id='businessCost'
-              // onChange={handleChange}
+              onChange={(e) =>
+                setAmount({ ...amount, fromAmount: e.target.value })
+              }
               type='number'
               inputProps={{
                 min: 0,
@@ -138,9 +149,11 @@ export const FilterInvoicesDrawer = () => {
               }}
               size='small'
               placeholder='e.g. AED 30.00'
-              // value={values.price}
+              value={amount.toAmount}
               id='price'
-              // onChange={handleChange}
+              onChange={(e) =>
+                setAmount({ ...amount, toAmount: e.target.value })
+              }
               type='number'
               inputProps={{
                 min: 0,
@@ -250,7 +263,28 @@ export const FilterInvoicesDrawer = () => {
             Includes Employee
           </Body2>
           <Autocomplete
-            // value={selectedItems}
+            value={selectedEmployeeItems}
+            onChange={(event, value) => {
+              const lastSelectedItem = value[value.length - 1];
+              const isAlreadySelected = selectedEmployeeItems.some(
+                (item) => item.id === lastSelectedItem.id
+              );
+
+              if (isAlreadySelected) {
+                // If the item is already selected, deselect it
+                setSelectedEmployeeItems((prevSelectedItems) =>
+                  prevSelectedItems.filter(
+                    (item) => item.id !== lastSelectedItem.id
+                  )
+                );
+              } else {
+                // If the item is not selected, select it
+                setSelectedEmployeeItems((prevSelectedItems) => [
+                  ...prevSelectedItems,
+                  lastSelectedItem,
+                ]);
+              }
+            }}
             sx={{
               '& .MuiAutocomplete-endAdornment': {
                 height: 'unset',
@@ -267,13 +301,17 @@ export const FilterInvoicesDrawer = () => {
                   icon={icon}
                   checkedIcon={checkedIcon}
                   style={{ marginRight: 8 }}
-                  // checked={selectedItems.some((item) => item.id === option.id)}
+                  checked={selectedEmployeeItems.some(
+                    (item) => item.id === option.id
+                  )}
                 />
                 {option.label}
               </li>
             )}
             renderInput={(params) => (
               <TextField
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
                 {...params}
                 placeholder='Employee'
                 sx={{
