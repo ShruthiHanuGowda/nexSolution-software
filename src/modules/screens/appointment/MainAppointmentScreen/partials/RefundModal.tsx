@@ -379,7 +379,7 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             p: 0,
                           }}
                         >
-                          {item?.tax}
+                          {item?.vat}
                         </TableCell>
 
                         <TableCell
