@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import {
@@ -10,18 +11,36 @@ import {
   TextField,
 } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
-import { countries } from 'helpers/countries';
+import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
 import { atom, useAtom } from 'jotai';
 
 import { Body2, Box, H5, InputText } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 export const filterInvoicesDrawerAtom = atom(false);
+export const filterInvoicesStatusAtom = atom();
+export const filterInvoicesPaymentMethodAtom = atom();
+export const filterInvoicesDateAtom = atom();
 export const FilterInvoicesDrawer = () => {
+  const [selectedEmployeeItems, setSelectedEmployeeItems] = useState([]);
+
   const [openFilter, setOpenFilter] = useAtom(filterInvoicesDrawerAtom);
+  const [status, setStatus] = useAtom(filterInvoicesStatusAtom);
+  const [date, setDate] = useAtom(filterInvoicesDateAtom);
+  const [paymentMethod, setPaymentMethod] = useAtom(
+    filterInvoicesPaymentMethodAtom
+  );
   const icon = <CheckBoxOutlineBlankIcon fontSize='small' />;
   const checkedIcon = <CheckBoxIcon fontSize='small' />;
+  console.log('status', status);
 
+  const { data: searchEmployee } = useGetEmployeesSearch(' ');
+
+  const employeesList =
+    searchEmployee?.results?.map((employee) => ({
+      label: employee.name,
+      id: employee.id,
+    })) || [];
   return (
     <Box
       sx={{
@@ -71,6 +90,13 @@ export const FilterInvoicesDrawer = () => {
                 '& .MuiInputBase-root': {
                   border: '1px solid #E0E0E0 ',
                 },
+                '& .MuiInputBase-root:hover': {
+                  border: '1px solid #E0E0E0 ',
+                },
+                '& .MuiInputBase-input::placeholder': {
+                  fontSize: '13px',
+                  fontWeight: '500 !important',
+                },
               }}
               size='small'
               placeholder='e.g. AED 30.00'
@@ -101,6 +127,13 @@ export const FilterInvoicesDrawer = () => {
                 },
                 '& .MuiInputBase-root': {
                   border: '1px solid #E0E0E0 ',
+                },
+                '& .MuiInputBase-root:hover': {
+                  border: '1px solid #E0E0E0 ',
+                },
+                '& .MuiInputBase-input::placeholder': {
+                  fontSize: '13px',
+                  fontWeight: '500 !important',
                 },
               }}
               size='small'
@@ -134,14 +167,14 @@ export const FilterInvoicesDrawer = () => {
             }}
             name='currencyType'
             id='currencyType'
-            // value={formik.values.currencyType}
-            // inputProps={{
-            //   onChange: formik.handleChange,
-            // }}
+            value={status}
+            onChange={(e) => {
+              setStatus(e.target.value);
+            }}
             fullWidth
           >
-            {countries.map((i) => (
-              <MenuItem value={i.currency}>{i.currency}</MenuItem>
+            {['open', 'close', 'void'].map((item) => (
+              <MenuItem value={item}>{item}</MenuItem>
             ))}
           </Select>
         </Grid>
@@ -164,14 +197,22 @@ export const FilterInvoicesDrawer = () => {
             }}
             name='currencyType'
             id='currencyType'
-            // value={formik.values.currencyType}
-            // inputProps={{
-            //   onChange: formik.handleChange,
-            // }}
+            value={paymentMethod}
+            onChange={(e) => {
+              setPaymentMethod(e.target.value);
+            }}
             fullWidth
           >
-            {countries.map((i) => (
-              <MenuItem value={i.currency}>{i.currency}</MenuItem>
+            {[
+              'Cash',
+              'Bank',
+              'Cheque',
+              'Credit Card',
+              'Master Card',
+              'Visa Card',
+              'American Express',
+            ].map((item) => (
+              <MenuItem value={item}>{item}</MenuItem>
             ))}
           </Select>
         </Grid>
@@ -191,13 +232,10 @@ export const FilterInvoicesDrawer = () => {
                 padding: '11px 14px',
               },
             }}
-            // value={firstAppointmentDate?.start}
-            // onChange={(date) => {
-            //   setFirstAppointmentDate({
-            //     ...firstAppointmentDate,
-            //     start: date,
-            //   });
-            // }}
+            value={date}
+            onChange={(date) => {
+              setDate(date);
+            }}
             renderInput={(params) => <TextField {...params} />}
           />
         </Grid>
@@ -220,9 +258,9 @@ export const FilterInvoicesDrawer = () => {
             }}
             multiple
             id='checkboxes-tags-demo'
-            options={[]}
+            options={employeesList}
             disableCloseOnSelect
-            // getOptionLabel={(option) => option.label}
+            getOptionLabel={(option) => option.label}
             renderOption={(props, option, { selected }) => (
               <li {...props} style={{ backgroundColor: '#F7F7F9' }}>
                 <Checkbox

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTheme } from '@emotion/react';
 import { useMediaQuery } from '@mui/material';
 import { useCreateInvoice, useGetInvoices } from 'apis/Invoice/invoiceApi';
-import { useAtom, useSetAtom } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import {
   Box,
@@ -27,7 +27,12 @@ import {
 import { finalCheckoutAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/FinalCheckoutDrawer';
 import { singleCheckoutDrawerAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/SingleCheckoutDrawer';
 
-import { filterInvoicesDrawerAtom } from './FilterInvoicesDrawer';
+import {
+  filterInvoicesDateAtom,
+  filterInvoicesDrawerAtom,
+  filterInvoicesPaymentMethodAtom,
+  filterInvoicesStatusAtom,
+} from './FilterInvoicesDrawer';
 
 const Page = () => {
   const [openFilter, setOpenFilter] = useAtom(filterInvoicesDrawerAtom);
@@ -36,15 +41,16 @@ const Page = () => {
   const setSingleCheckoutDrawer = useSetAtom(singleCheckoutDrawerAtom);
   const createInvoice = useCreateInvoice();
   const theme = useTheme();
-
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
-
+  const status = useAtomValue(filterInvoicesStatusAtom);
+  const paymentMethod = useAtomValue(filterInvoicesPaymentMethodAtom);
+  const date = useAtomValue(filterInvoicesDateAtom);
   const { data: invoices } = useGetInvoices({
     // sale: 'string',
     // fromAmount: 0,
     // toAmount: 0,
-    // status: 'open',
-    // paymentMethod: 'string',
+    status: status,
+    paymentMethod: paymentMethod,
     // saleDate: {
     //   start: 'string',
     //   end: 'string',
