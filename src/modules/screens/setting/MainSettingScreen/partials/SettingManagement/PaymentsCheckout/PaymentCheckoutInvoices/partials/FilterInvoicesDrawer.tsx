@@ -1,11 +1,26 @@
+import CheckBoxIcon from '@mui/icons-material/CheckBox';
+import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
+import {
+  Autocomplete,
+  Checkbox,
+  Grid,
+  MenuItem,
+  Select,
+  styled,
+  TextField,
+} from '@mui/material';
+import { DatePicker } from '@mui/x-date-pickers';
+import { countries } from 'helpers/countries';
 import { atom, useAtom } from 'jotai';
 
-import { Box, H5 } from '@flyksoft/design/components';
+import { Body2, Box, H5, InputText } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 export const filterInvoicesDrawerAtom = atom(false);
 export const FilterInvoicesDrawer = () => {
   const [openFilter, setOpenFilter] = useAtom(filterInvoicesDrawerAtom);
+  const icon = <CheckBoxOutlineBlankIcon fontSize='small' />;
+  const checkedIcon = <CheckBoxIcon fontSize='small' />;
 
   return (
     <Box
@@ -35,26 +50,216 @@ export const FilterInvoicesDrawer = () => {
         />
         <H5>Filter</H5>
       </Box>
-
-      {/* <Box
-        sx={{
-          display: 'flex',
-          justifyContent: 'center',
-          gap: 2,
-          py: 4,
-          mt: 'auto',
-        }}
-      >
-        <Button onClick={() => props.onClose()} variant='outlined'>
-          Cancel
-        </Button>
-        <Button
-          sx={{ borderRadius: '10px !important', px: 4 }}
-          variant='contained'
-        >
-          Apply
-        </Button>
-      </Box> */}
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, p: 2 }}>
+        <Box sx={{ display: 'flex' }} justifyContent='space-between'>
+          <Box sx={{ display: 'flex', flexDirection: 'column' }} mr={2}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              From amount
+            </Body2>
+            <InputText
+              sx={{
+                '& .MuiInputBase-input': {
+                  backgroundColor: '#F7F7F9',
+                  border: '1px solid #E0E0E0 ',
+                },
+                '& .MuiInputBase-root': {
+                  border: '1px solid #E0E0E0 ',
+                },
+              }}
+              size='small'
+              placeholder='e.g. AED 30.00'
+              // value={values.businessCost}
+              id='businessCost'
+              // onChange={handleChange}
+              type='number'
+              inputProps={{
+                min: 0,
+              }}
+            />
+          </Box>
+          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              To amount
+            </Body2>
+            <InputText
+              sx={{
+                '& .MuiInputBase-input': {
+                  backgroundColor: '#F7F7F9',
+                  border: '1px solid #E0E0E0 ',
+                },
+                '& .MuiInputBase-root': {
+                  border: '1px solid #E0E0E0 ',
+                },
+              }}
+              size='small'
+              placeholder='e.g. AED 30.00'
+              // value={values.price}
+              id='price'
+              // onChange={handleChange}
+              type='number'
+              inputProps={{
+                min: 0,
+              }}
+            />
+          </Box>
+        </Box>
+        <Grid item mt={3}>
+          <Body2
+            sx={{
+              color: (theme) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Status
+          </Body2>
+          <Select
+            sx={{
+              '& .MuiSelect-select': {
+                backgroundColor: '#F7F7F9',
+                marginRight: 0,
+              },
+            }}
+            name='currencyType'
+            id='currencyType'
+            // value={formik.values.currencyType}
+            // inputProps={{
+            //   onChange: formik.handleChange,
+            // }}
+            fullWidth
+          >
+            {countries.map((i) => (
+              <MenuItem value={i.currency}>{i.currency}</MenuItem>
+            ))}
+          </Select>
+        </Grid>
+        <Grid item mt={3}>
+          <Body2
+            sx={{
+              color: (theme) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Payment Method
+          </Body2>
+          <Select
+            sx={{
+              '& .MuiSelect-select': {
+                backgroundColor: '#F7F7F9',
+                marginRight: 0,
+              },
+            }}
+            name='currencyType'
+            id='currencyType'
+            // value={formik.values.currencyType}
+            // inputProps={{
+            //   onChange: formik.handleChange,
+            // }}
+            fullWidth
+          >
+            {countries.map((i) => (
+              <MenuItem value={i.currency}>{i.currency}</MenuItem>
+            ))}
+          </Select>
+        </Grid>
+        <Grid item mt={3}>
+          <Body2
+            sx={{
+              color: (theme) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Sale Date
+          </Body2>
+          <StyledDatePicker
+            sx={{
+              '& .MuiInputBase-root input': {
+                padding: '11px 14px',
+              },
+            }}
+            // value={firstAppointmentDate?.start}
+            // onChange={(date) => {
+            //   setFirstAppointmentDate({
+            //     ...firstAppointmentDate,
+            //     start: date,
+            //   });
+            // }}
+            renderInput={(params) => <TextField {...params} />}
+          />
+        </Grid>
+        <Grid item mt={3}>
+          <Body2
+            sx={{
+              color: (theme) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            Includes Employee
+          </Body2>
+          <Autocomplete
+            // value={selectedItems}
+            sx={{
+              '& .MuiAutocomplete-endAdornment': {
+                height: 'unset',
+              },
+            }}
+            multiple
+            id='checkboxes-tags-demo'
+            options={[]}
+            disableCloseOnSelect
+            // getOptionLabel={(option) => option.label}
+            renderOption={(props, option, { selected }) => (
+              <li {...props} style={{ backgroundColor: '#F7F7F9' }}>
+                <Checkbox
+                  icon={icon}
+                  checkedIcon={checkedIcon}
+                  style={{ marginRight: 8 }}
+                  // checked={selectedItems.some((item) => item.id === option.id)}
+                />
+                {option.label}
+              </li>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                placeholder='Employee'
+                sx={{
+                  backgroundColor: '#F7F7F9',
+                }}
+              />
+            )}
+            renderTags={() => null}
+          />
+        </Grid>
+      </Box>
     </Box>
   );
 };
+
+const StyledDatePicker = styled(DatePicker)({
+  '& .MuiInputBase-root': {
+    backgroundColor: '#F7F7F9',
+    height: '45px',
+  },
+  '& .MuiInputBase-root input': {
+    padding: '11px 14px',
+  },
+  '& .MuiButtonBase-root': {
+    padding: '4px',
+  },
+});
