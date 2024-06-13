@@ -20,11 +20,12 @@ import { CloseSvg } from '@flyksoft/icons/svg';
 export const filterInvoicesDrawerAtom = atom(false);
 export const filterInvoicesStatusAtom = atom();
 export const filterInvoicesPaymentMethodAtom = atom();
-export const filterInvoicesDateAtom = atom();
+export const filterInvoicesStartDateAtom = atom();
+export const filterInvoicesEndDateAtom = atom();
 export const filterInvoicesEmployeesAtom = atom([]);
 export const filterInvoicesAmountAtom = atom({
-  fromAmount: 0,
-  toAmount: 0,
+  fromAmount: '',
+  toAmount: '',
 });
 export const FilterInvoicesDrawer = () => {
   const [query, setQuery] = useState(' ');
@@ -34,7 +35,8 @@ export const FilterInvoicesDrawer = () => {
 
   const [openFilter, setOpenFilter] = useAtom(filterInvoicesDrawerAtom);
   const [status, setStatus] = useAtom(filterInvoicesStatusAtom);
-  const [date, setDate] = useAtom(filterInvoicesDateAtom);
+  const [startDate, setStartDate] = useAtom(filterInvoicesStartDateAtom);
+  const [endDate, setEndDate] = useAtom(filterInvoicesEndDateAtom);
   const [amount, setAmount] = useAtom(filterInvoicesAmountAtom);
   const [paymentMethod, setPaymentMethod] = useAtom(
     filterInvoicesPaymentMethodAtom
@@ -229,29 +231,54 @@ export const FilterInvoicesDrawer = () => {
             ))}
           </Select>
         </Grid>
-        <Grid item mt={3}>
-          <Body2
-            sx={{
-              color: (theme) => theme.palette.text.primary,
-              fontWeight: 600,
-            }}
-            mb={1}
-          >
-            Sale Date
-          </Body2>
-          <StyledDatePicker
-            sx={{
-              '& .MuiInputBase-root input': {
-                padding: '11px 14px',
-              },
-            }}
-            value={date}
-            onChange={(date) => {
-              setDate(date);
-            }}
-            renderInput={(params) => <TextField {...params} />}
-          />
-        </Grid>
+        <Box display='flex' flexDirection='column'>
+          <Grid item mt={3}>
+            <Body2
+              sx={{
+                color: (theme) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              Start Sale Date
+            </Body2>
+            <StyledDatePicker
+              sx={{
+                '& .MuiInputBase-root input': {
+                  padding: '11px 14px',
+                },
+              }}
+              value={startDate}
+              onChange={(date) => {
+                setStartDate(date);
+              }}
+              renderInput={(params) => <TextField {...params} />}
+            />
+          </Grid>
+          <Grid item mt={2}>
+            <Body2
+              sx={{
+                color: (theme) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              End Sale Date
+            </Body2>
+            <StyledDatePicker
+              sx={{
+                '& .MuiInputBase-root input': {
+                  padding: '11px 14px',
+                },
+              }}
+              value={endDate}
+              onChange={(date) => {
+                setEndDate(date);
+              }}
+              renderInput={(params) => <TextField {...params} />}
+            />
+          </Grid>
+        </Box>
         <Grid item mt={3}>
           <Body2
             sx={{

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useTheme } from '@emotion/react';
-import { useMediaQuery } from '@mui/material';
+import { Button, useMediaQuery } from '@mui/material';
 import { useCreateInvoice, useGetInvoices } from 'apis/Invoice/invoiceApi';
-import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useAtom, useSetAtom } from 'jotai';
 
 import {
   Box,
@@ -29,41 +29,59 @@ import { singleCheckoutDrawerAtom } from '@flyksoft/modules/screens/appointment/
 
 import {
   filterInvoicesAmountAtom,
-  filterInvoicesDateAtom,
   filterInvoicesDrawerAtom,
   filterInvoicesEmployeesAtom,
+  filterInvoicesEndDateAtom,
   filterInvoicesPaymentMethodAtom,
+  filterInvoicesStartDateAtom,
   filterInvoicesStatusAtom,
 } from './FilterInvoicesDrawer';
 
 const Page = () => {
   const [openFilter, setOpenFilter] = useAtom(filterInvoicesDrawerAtom);
   const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
+  const [sale, setSale] = useState();
   const [pageCount, setPageCount] = useState(1);
   const setSingleCheckoutDrawer = useSetAtom(singleCheckoutDrawerAtom);
   const createInvoice = useCreateInvoice();
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
-  const status = useAtomValue(filterInvoicesStatusAtom);
-  const paymentMethod = useAtomValue(filterInvoicesPaymentMethodAtom);
-  const date = useAtomValue(filterInvoicesDateAtom);
-  const amount = useAtomValue(filterInvoicesAmountAtom);
+  const [status, setStatus] = useAtom(filterInvoicesStatusAtom);
+  const [startDate, setStartDate] = useAtom(filterInvoicesStartDateAtom);
+  const [endDate, setEndDate] = useAtom(filterInvoicesEndDateAtom);
+  const [amount, setAmount] = useAtom(filterInvoicesAmountAtom);
+  const [paymentMethod, setPaymentMethod] = useAtom(
+    filterInvoicesPaymentMethodAtom
+  );
+  const [selectedEmployeeItems, setSelectedEmployeeItems] = useAtom(
+    filterInvoicesEmployeesAtom
+  );
+  console.log('wwwwww', status, startDate, endDate, amount, paymentMethod);
+  const hasFilter =
+    status ||
+    paymentMethod ||
+    startDate ||
+    endDate ||
+    // sale ||
+    amount.fromAmount ||
+    amount.toAmount ||
+    selectedEmployeeItems.length > 0;
 
-  const selectedEmployeeItems = useAtomValue(filterInvoicesEmployeesAtom);
   const { data: invoices } = useGetInvoices({
-    // sale: 'string',
-    fromAmount: amount.fromAmount,
-    toAmount: amount.toAmount,
+    sale: sale,
+    fromAmount: amount.fromAmount.length > 0 ? amount.fromAmount : 0,
+    toAmount: amount.toAmount.length > 0 ? amount.toAmount : 0,
     status: status,
     paymentMethod: paymentMethod,
-    // saleDate: {
-    //   start: 'string',
-    //   end: 'string',
-    // },
+    saleDate: {
+      start: startDate,
+      end: endDate,
+    },
     includeEmployees: selectedEmployeeItems?.map((item) => item.id),
     page: pageCount,
     itemCount: 10,
   });
+
   return (
     <Box
       sx={{
@@ -94,13 +112,8 @@ const Page = () => {
           }}
         >
           <InputText
-            //   value={customerFilter?.query}
-            //   onChange={(e) =>
-            //     setCustomerFilter({
-            //       ...customerFilter,
-            //       query: e.target.value,
-            //     })
-            //   }
+            value={sale}
+            onChange={(e) => setSale(e.target.value)}
             size='tiny'
             sx={{
               width: '368px',
@@ -113,7 +126,7 @@ const Page = () => {
                 },
               },
             }}
-            placeholder='Search by name or phone number'
+            placeholder='Search by sale number'
             InputProps={{
               endAdornment: <SearchSvg />,
             }}
@@ -132,6 +145,24 @@ const Page = () => {
           >
             <FilterSvg />
           </IconButton>
+          {hasFilter && (
+            <Button
+              mr={1}
+              sx={{ px: 1 }}
+              variant='outlined'
+              onClick={() => {
+                setStatus(null);
+                setStartDate();
+                setEndDate();
+                setAmount({ fromAmount: '', toAmount: '' });
+                setPaymentMethod('');
+                setSelectedEmployeeItems([]);
+                // setSale(null);
+              }}
+            >
+              Clear Filters
+            </Button>
+          )}
         </Box>
         <Box
           sx={{
