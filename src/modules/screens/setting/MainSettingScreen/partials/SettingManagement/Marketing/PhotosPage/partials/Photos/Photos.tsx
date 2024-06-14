@@ -1,17 +1,18 @@
-import { useState, useRef, useEffect } from 'react';
 import {
-  Button,
-  Box,
   Grid
 } from '@flyksoft/design/components';
 import { AddBottomButton } from '@flyksoft/modules/Components';
+import { useCreatePhotoCampaign, useGetPhotos } from 'apis/settings/Marketing/Marketing';
+import { useEffect, useRef, useState } from 'react';
 import { Photo } from './partials/Photo/Photo';
-
 export const Photos = () => {
   const inputRef = useRef(null);
   const [images, setImages] = useState<File[]>([]);
   const [imageURLs, setImageURLs] = useState<string[]>([]);
-
+  const [page, setPage] = useState(1);
+  const { handleCreatePhoto, isLoading, isSuccess } = useCreatePhotoCampaign();
+  const { data: allPhotos, isLoading: allPhotosIsLoading } = useGetPhotos(page);
+  console.log('allPhotos: ', allPhotos);
   const handleClick = () => {
     inputRef.current.click();
   };
@@ -23,10 +24,17 @@ export const Photos = () => {
     setImageURLs(newImageUrls);
   }, [images]);
 
+  const onImageChange = async (e: any) => {
+    console.log('e.target.files: ', e.target.files[0]);
+    // setImages([...images, ...e.target.files]);
+    const newImages = {
+      file: e.target.files[0],
+      url: URL.createObjectURL(e.target.files[0]),
+    };
+    let result = await handleCreatePhoto(newImages.file);
+    console.log('result: ', result);
+  };
 
-  function onImageChange(e: any) {
-    setImages([...images, ...e.target.files]);
-  }
 
   const handlePictureDelete = (link: string) => {
     let newImagesUrls: any[] = [];
@@ -47,8 +55,8 @@ export const Photos = () => {
       }}>
       <Grid mt={2} container gap={2}>
         {
-          imageURLs.map((src) => (
-            <Photo src={src} handleDelete={handlePictureDelete} />
+          allPhotos?.results?.map((pht) => (
+            <Photo src={pht.image} handleDelete={handlePictureDelete} />
           ))
         }
       </Grid>
@@ -60,6 +68,7 @@ export const Photos = () => {
           style={{ display: 'none' }}
           accept='image/*'
           onChange={(e) => onImageChange(e)}
+          multiple={false}
         />
       </Grid>
     </Grid>

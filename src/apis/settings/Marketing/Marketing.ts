@@ -40,9 +40,11 @@ export const useCreateCampaign = () => {
 
 export const useGetCampaigns = (page: number, query: string) => {
   const { data, isLoading } = useQuery({
-    queryKey: ['campaigns', page , query],
+    queryKey: ['campaigns', page, query],
     queryFn: () =>
-      axios.get(`${BASE_URL}/campaigns?page=${page}&itemCount=10&query=${query}`).then((x) => x.data),
+      axios
+        .get(`${BASE_URL}/campaigns?page=${page}&itemCount=10&query=${query}`)
+        .then((x) => x.data),
   });
 
   return { data, isLoading };
@@ -68,7 +70,7 @@ export const useDuplicateCampaign = () => {
   } = useMutation({
     mutationKey: ['duplicate-campaign-setup'],
     mutationFn: (campaignId: string) =>
-      axios.post(`${BASE_URL}/duplicateCampaign`,{id: campaignId}),
+      axios.post(`${BASE_URL}/duplicateCampaign`, { id: campaignId }),
     onSuccess: () => {
       queryClient.refetchQueries(['campaigns']);
       setAlert({
@@ -88,4 +90,56 @@ export const useDuplicateCampaign = () => {
     },
   });
   return { handleDuplicateCampaign, isLoading, isSuccess };
+};
+
+export const useCreatePhotoCampaign = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleCreatePhoto,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['create-photo-campaign'],
+    mutationFn: (image: File) => {
+      const form = new FormData();
+      form.append('image', image);
+      return axios.post(`${BASE_URL}/photo`, form, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+    },
+    onSuccess: () => {
+      queryClient.refetchQueries(['photos']);
+      setAlert({
+        open: true,
+        message: `photo created successfully!`,
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { handleCreatePhoto, isLoading, isSuccess };
+};
+
+
+export const useGetPhotos = (page: number) => {
+  const { data, isLoading } = useQuery({
+    queryKey: ['photos', page],
+    queryFn: () =>
+      axios
+        .get(`${BASE_URL}/photos?page=${page}&itemCount=10`)
+        .then((x) => x.data),
+  });
+
+  return { data, isLoading };
 };
