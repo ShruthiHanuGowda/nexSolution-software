@@ -36,7 +36,6 @@ export const Photos = () => {
 
 
   const handlePictureDelete = (photoID: string) => {
-    console.log('photoID: ', photoID);
     deletePhotoHandler(photoID);
   };
 
