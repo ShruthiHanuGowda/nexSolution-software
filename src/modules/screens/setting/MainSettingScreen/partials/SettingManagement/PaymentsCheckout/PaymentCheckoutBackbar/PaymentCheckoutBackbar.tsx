@@ -1,7 +1,4 @@
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
-import { AddSvg } from '@flyksoft/icons/index.ts';
-import { Button } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { useEffect, useState } from 'react';
@@ -28,6 +25,7 @@ export const PaymentCheckoutBackBar = () => {
           borderRadius: (theme: any) => theme.spacing(4.5),
           boxShadow: (theme: any) => theme.shadows[11],
           backgroundColor: (theme: any) => theme.palette.grey[100],
+
           overflow: 'hidden',
           mr: { lg: 3, xs: 2 },
           ml: { lg: 3, xs: 2 },
@@ -39,11 +37,11 @@ export const PaymentCheckoutBackBar = () => {
         }}
       >
         {matches && (
-          <Grid item xl={2.5} lg={3} md={3}>
+          <Grid item xl={2} lg={2} md={3}>
             <PaymentCheckoutSidebar />
           </Grid>
         )}
-        <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2} mb={5} position={'relative'}>
+        <Grid item xl={10} lg={10} md={9} sm={12} xs={12} mb={5} position={'relative'}>
 
           {newBackBar ?
             <>
@@ -53,41 +51,14 @@ export const PaymentCheckoutBackBar = () => {
               </Grid>
             </> :
             <>
-              <Grid item mt={4}>
+              {/* <Grid item mt={4}>
                 <Body2 fontWeight={600} fontSize={20}>
                   Backbar
                 </Body2>
-              </Grid>
-              {/* <Grid item mt={2}>
-            <Body2 fontWeight={600} fontSize={16} sx={{
-              color: '#808080'
-            }}>
-              Make adjustments to the checkout and more advanced settings.
-            </Body2>
-          </Grid> */}
-              <Button
-                sx={{
-                  borderRadius: (theme) => theme.spacing(1.5),
-                  p: '0 !important' as any,
-                  fontSize: '14px !important',
-                  position: 'absolute',
-                  width: '35px',
-                  height: '35px',
-                  bottom: '0',
-                  right: '35px'
-                }}
-                variant='contained'
-                size='small'
-                fullWidth
-                onClick={() => {
-                  setNewBackBar(true)
-                }}
+              </Grid> */}
 
-              >
-                <AddSvg />
-              </Button>
               <Grid item mt={4}>
-                <PaymentCheckoutBackBarTable />
+                <PaymentCheckoutBackBarTable setNewBackBar={setNewBackBar} />
               </Grid>
             </>
           }

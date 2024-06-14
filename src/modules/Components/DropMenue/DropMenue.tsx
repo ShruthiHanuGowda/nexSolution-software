@@ -22,7 +22,7 @@ export const DropMenue: React.FC<DropMenueType> = (props) => {
   const { verticalMenueSvg = true } = props;
   return (
     <ButtonBase onClick={(event) => event.stopPropagation()}>
-      <PopupState variant='popover' popupId='demo-popup-menu'>
+      <PopupState variant='popover' popupId='demo-popup-menu' >
         {(popupState) => (
           <>
             <ButtonBase
@@ -40,6 +40,7 @@ export const DropMenue: React.FC<DropMenueType> = (props) => {
               )}
             </ButtonBase>
             <Menu
+
               slotProps={{
                 paper: {
                   sx: {
@@ -57,7 +58,7 @@ export const DropMenue: React.FC<DropMenueType> = (props) => {
                   onClick={() => item.onClick(props.info)}
                 >
                   {item.icon}
-                  <Subtitle3 fontSize={14} fontWeight={500}>
+                  <Subtitle3 fontSize={14} fontFamily={'inherit'} fontWeight={500}>
                     {item.lable}
                   </Subtitle3>
                 </MenuItem>
