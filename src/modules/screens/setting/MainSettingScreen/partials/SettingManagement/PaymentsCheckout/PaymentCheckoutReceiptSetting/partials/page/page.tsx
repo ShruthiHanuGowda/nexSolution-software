@@ -189,7 +189,7 @@ export const Page = () => {
           mt={4}
           justifyContent={'space-between'}
         >
-          <Grid item lg={2.5} xs={5}> <Body2 mb={1} fontWeight={500} fontSize={13}>
+          <Grid item lg={2.5} xs={5.5}> <Body2 mb={1} fontWeight={500} fontSize={13}>
             Margin right
           </Body2>
             <InputText
@@ -210,7 +210,7 @@ export const Page = () => {
               }}
             />
           </Grid>
-          <Grid item lg={2.5} xs={5}> <Body2 mb={1} fontWeight={500} fontSize={13}>
+          <Grid item lg={2.5} xs={5.5}> <Body2 mb={1} fontWeight={500} fontSize={13}>
             Margin Left
           </Body2>
             <InputText
@@ -231,7 +231,7 @@ export const Page = () => {
               }}
             />
           </Grid>
-          <Grid item lg={2.5} xs={5}>
+          <Grid item lg={2.5} xs={5.5}>
             <Body2 mb={1} fontWeight={500} fontSize={13}>
               Margin Top
             </Body2>
@@ -253,7 +253,7 @@ export const Page = () => {
               }}
             />
           </Grid >
-          <Grid item lg={2.5} xs={5}>
+          <Grid item lg={2.5} xs={5.5}>
             <Body2 mb={1} fontWeight={500} fontSize={13}>
               Margin Bottom
             </Body2>
@@ -282,7 +282,7 @@ export const Page = () => {
           mt={4}
           justifyContent={'space-between'}
         >
-          <Grid item lg={2.5} xs={5} >
+          <Grid item lg={2.5} xs={5.5} >
             <Body2 mb={1} fontWeight={500} fontSize={13}>
               Date Type
             </Body2>
@@ -312,7 +312,7 @@ export const Page = () => {
               ))}
             </Select>
           </Grid>
-          <Grid item lg={2.5} xs={5}>       <Body2 mb={1} fontWeight={500} fontSize={13}>
+          <Grid item lg={2.5} xs={5.5}>       <Body2 mb={1} fontWeight={500} fontSize={13}>
             Discount Text
           </Body2>
             <InputText
@@ -333,7 +333,7 @@ export const Page = () => {
               onChange={formik.handleChange}
             />
           </Grid>
-          <Grid item lg={2.5} xs={5}>      <Body2 mb={1} fontWeight={500} fontSize={13}>
+          <Grid item lg={2.5} xs={5.5}>      <Body2 mb={1} fontWeight={500} fontSize={13}>
             Vat Text
           </Body2>
             <InputText
@@ -354,7 +354,7 @@ export const Page = () => {
               }}
             />
           </Grid >
-          <Grid item lg={2.5} xs={5}>      <Body2 mb={1} fontWeight={500} fontSize={13}>
+          <Grid item lg={2.5} xs={5.5}>      <Body2 mb={1} fontWeight={500} fontSize={13}>
             Change Text
           </Body2>
             <InputText
@@ -382,7 +382,7 @@ export const Page = () => {
           mt={4}
           justifyContent={'space-between'}
         >
-          <Grid item lg={5.5} xs={5}>
+          <Grid item lg={5.7} xs={5.5}>
             <Body2 mb={1} fontWeight={500} fontSize={13}>
               Subtotal Text
             </Body2>
@@ -404,7 +404,7 @@ export const Page = () => {
               onChange={formik.handleChange}
             />
           </Grid>
-          <Grid item lg={5.5} xs={5}>
+          <Grid item lg={5.7} xs={5.5}>
             <Body2 mb={1} fontWeight={500} fontSize={13}>
               Grand-total Text
             </Body2>
@@ -426,7 +426,7 @@ export const Page = () => {
               }}
             />
           </Grid>
-        </Grid>
+        </Grid >
         <Grid mt={4} container direction={'column'}>
           <Grid item>
             <FormControlLabel
