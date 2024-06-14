@@ -11,7 +11,7 @@ import {
   TableRow,
 } from '@flyksoft/design';
 interface ITableOverviewProps {
-  onClickDetail: (type) => void;
+  onClickDetail: (id: string) => void;
 }
 
 export const TableOverview: React.FC<ITableOverviewProps> = (props) => {

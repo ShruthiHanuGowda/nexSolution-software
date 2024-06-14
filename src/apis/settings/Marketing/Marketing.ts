@@ -47,3 +47,45 @@ export const useGetCampaigns = (page: number, query: string) => {
 
   return { data, isLoading };
 };
+
+export const useGetCampaignDetails = (id?: string) => {
+  const { data: campaignDetail, isLoading } = useQuery({
+    queryKey: ['campaign-detail', id],
+    queryFn: () =>
+      axios.get(`${BASE_URL}/campaign/${id}/details`).then((x) => x.data),
+    enabled: !!id,
+  });
+  return { campaignDetail, isLoading };
+};
+
+export const useDuplicateCampaign = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleDuplicateCampaign,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['duplicate-campaign-setup'],
+    mutationFn: (campaignId: string) =>
+      axios.post(`${BASE_URL}/duplicateCampaign`,{id: campaignId}),
+    onSuccess: () => {
+      queryClient.refetchQueries(['campaigns']);
+      setAlert({
+        open: true,
+        message: `campaign created successfully!`,
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { handleDuplicateCampaign, isLoading, isSuccess };
+};

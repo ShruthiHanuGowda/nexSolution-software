@@ -21,6 +21,7 @@ export const CampaignTable = ({
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const [campaignInfoOpen, setCampaignInfoOpen] = useState<boolean>(false);
   const [type, setType] = useState<string>('email');
+  const [campaignId, setCampaignId] = useState('');
   const navigate = useNavigate();
   return (
     <>
@@ -31,9 +32,9 @@ export const CampaignTable = ({
         />
         <Box sx={{ flex: 1 }}>
           <TableOverview
-            onClickDetail={(type) => {
+            onClickDetail={(id: string) => {
               setCampaignInfoOpen(true);
-              setType(type);
+              setCampaignId(id);
             }}
             rows={rows}
           />
@@ -81,6 +82,7 @@ export const CampaignTable = ({
         open={campaignInfoOpen}
         onClose={() => setCampaignInfoOpen(false)}
         type={type}
+        campaignId={campaignId}
       />
     </>
   );

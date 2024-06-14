@@ -1,21 +1,28 @@
-import { useState, FunctionComponent } from 'react';
+import { FunctionComponent, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Skeleton } from '@mui/material';
+import {
+  useDuplicateCampaign,
+  useGetCampaignDetails,
+} from 'apis/settings/Marketing/Marketing';
+import moment from 'moment';
+
 import {
   Body2,
   Box,
   ButtonBase,
   Drawer,
-  Subtitle2,
   Grid,
+  Subtitle2,
   Tab,
   Tabs,
-  Button
 } from '@flyksoft/design';
 import { CloseSvg } from '@flyksoft/icons/svg';
-import SalonImage from '../../../../../../../../../../public/SalonImage.jpg'
+import { DropMenue } from '@flyksoft/modules/Components';
+import { ROUTES } from '@flyksoft/routes/router';
+
 import { ContentDrawer } from './DrawerSections/Content';
 import { Recipients } from './DrawerSections/Recipients';
-import { DropMenue } from '@flyksoft/modules/Components';
-
 function CustomTabPanel(props: TabPanelProps) {
   const { children, value, index, ...other } = props;
 
@@ -32,10 +39,23 @@ function CustomTabPanel(props: TabPanelProps) {
   );
 }
 
-export const CampaignInfoDrawer: FunctionComponent<any> = (
-  props
-) => {
+export const CampaignInfoDrawer: FunctionComponent<any> = (props) => {
   const [value, setValue] = useState(0);
+  console.log('campaignID: ', props.campaignId);
+  const { campaignDetail, isLoading: campaignDetailIsLoading } =
+    useGetCampaignDetails(props.campaignId);
+  console.log('campaignDetail: ', campaignDetail);
+  const navigate = useNavigate();
+  const {
+    handleDuplicateCampaign,
+    isLoading: duplicateIsLoading,
+    isSuccess: duplicateIsSuccess,
+  } = useDuplicateCampaign();
+  useEffect(() => {
+    if (duplicateIsSuccess) {
+      navigate(ROUTES.SETTING_MARKETING_CAMPAIGN_TABLE.main.href);
+    }
+  }, [duplicateIsSuccess]);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -45,6 +65,13 @@ export const CampaignInfoDrawer: FunctionComponent<any> = (
       'aria-controls': `simple-tabpanel-${index}`,
     };
   }
+
+  const DropMenueItems = [
+    {
+      lable: 'Duplicate',
+      onClick: () => handleDuplicateCampaign(props.campaignId),
+    },
+  ];
   const list = () => (
     <Box
       sx={{
@@ -67,55 +94,89 @@ export const CampaignInfoDrawer: FunctionComponent<any> = (
           <ButtonBase onClick={props.onClose}>
             <CloseSvg />
           </ButtonBase>
-          <Subtitle2>Campaign Details</Subtitle2>
+          <Subtitle2 ml={2} fontWeight={400} fontSize={20}>
+            Campaign Details
+          </Subtitle2>
         </Box>
-        <DropMenue />
+        <DropMenue items={DropMenueItems} verticalMenueSvg={false} />
       </Box>
-      <Body2 fontSize={20} fontWeight={500}>
-        Test
-      </Body2>
-      <Body2 mt={2} sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
-        <Box mr={1} sx={{
-          width: '1rem', height: '1rem', backgroundColor: '#1B9F47', borderRadius: '10rem'
-        }}>
-
+      {campaignDetailIsLoading || duplicateIsLoading ? (
+        <Box ml={2}>
+          <Skeleton height={30} width={100} />
         </Box>
-        Sent on Saturday Feb 10, 2024, 11:30 AM
-      </Body2>
-      <Grid item lg={12}>
-        <Box sx={{ width: '100%', pb: 3, display: 'flex', justifyContent: 'space-between', alignItems: 'end' }}>
-          <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-            <Tabs
+      ) : (
+        <>
+          <Body2 fontSize={20} fontWeight={500}>
+            {campaignDetail?.name}
+          </Body2>
+          <Body2
+            mt={2}
+            sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
+          >
+            <Box
+              mr={1}
               sx={{
-                width: { lg: '240px', xs: '100%' },
-                pt: 3,
-                '.MuiTabs-indicator': {
-                  height: 3,
-                },
-                '.MuiTabs-flexContainer': {
-                  borderBottom: 0,
-                },
+                width: '1rem',
+                height: '1rem',
+                backgroundColor: '#1B9F47',
+                borderRadius: '10rem',
               }}
-              value={value}
-              onChange={handleChange}
-              aria-label='basic tabs example'
-            >
-              <Tab label='Content' {...a11yProps(0)} />
-              <Tab label='Recipients' {...a11yProps(1)} />
-            </Tabs>
-          </Box>
+            ></Box>
+            Sent on Saturday{' '}
+            {moment(campaignDetail?.schedule?.date).format('MMM DD YYYY')}-
+            {moment(campaignDetail?.schedule?.time, 'HH:mm:ss').format(
+              'h:mm A'
+            )}
+          </Body2>
+        </>
+      )}
+      {campaignDetailIsLoading || duplicateIsLoading ? (
+        <Box ml={2}>
+          <Skeleton width={300} height={40} />
         </Box>
-        <Grid item>
-          <CustomTabPanel value={value} index={0}>
-            <ContentDrawer type={props.type} />
-          </CustomTabPanel>
-          <CustomTabPanel value={value} index={1}>
-            <Recipients />
-          </CustomTabPanel>
+      ) : (
+        <Grid item lg={12}>
+          <Box
+            sx={{
+              width: '100%',
+              pb: 3,
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'end',
+            }}
+          >
+            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+              <Tabs
+                sx={{
+                  width: { lg: '240px', xs: '100%' },
+                  pt: 3,
+                  '.MuiTabs-indicator': {
+                    height: 3,
+                  },
+                  '.MuiTabs-flexContainer': {
+                    borderBottom: 0,
+                  },
+                }}
+                value={value}
+                onChange={handleChange}
+                aria-label='basic tabs example'
+              >
+                <Tab label='Content' {...a11yProps(0)} />
+                <Tab label='Recipients' {...a11yProps(1)} />
+              </Tabs>
+            </Box>
+          </Box>
+          <Grid item>
+            <CustomTabPanel value={value} index={0}>
+              <ContentDrawer type={props.type} />
+            </CustomTabPanel>
+            <CustomTabPanel value={value} index={1}>
+              <Recipients recipients={campaignDetail?.recipients} />
+            </CustomTabPanel>
+          </Grid>
         </Grid>
-      </Grid>
-
-    </Box >
+      )}
+    </Box>
   );
   return (
     <>
@@ -124,7 +185,7 @@ export const CampaignInfoDrawer: FunctionComponent<any> = (
           sx={{
             '.MuiPaper-root': {
               width: { lg: '560px', xs: '100%' },
-              overflow: 'hidden'
+              overflow: 'hidden',
             },
           }}
           anchor='right'
