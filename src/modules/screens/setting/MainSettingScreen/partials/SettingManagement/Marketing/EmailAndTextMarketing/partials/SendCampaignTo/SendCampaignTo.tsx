@@ -457,7 +457,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
         (withSrv) => withSrv.name === value.name
       )
         ? prevState.filter.birthday.filter((item) => item.name !== value.name)
-        : [...prevState.filter.birthday, value];
+        : [...prevState.filter.birthday, value.id];
 
       return {
         ...prevState,
@@ -483,7 +483,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
         (withSrv) => withSrv.name === value.name
       )
         ? prevState.filter.gender.filter((item) => item.name !== value.name)
-        : [...prevState.filter.gender, value];
+        : [...prevState.filter.gender, value.id];
 
       return {
         ...prevState,
@@ -499,6 +499,12 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
   function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
     setSendTo((event.target as HTMLInputElement).value);
     formik.setFieldValue('customerType', event.target.value);
+    setCampaignFilter((prevState) => {
+      return {
+        ...prevState,
+        customerType: event.target.value,
+      };
+    });
   }
 
   const handleDeleteWithServiceProviderFilter = () => {

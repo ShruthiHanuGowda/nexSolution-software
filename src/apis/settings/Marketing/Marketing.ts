@@ -1,6 +1,6 @@
-import { useMutation, useQueryClient } from 'react-query';
 import axios, { isAxiosError } from 'axios';
 import { useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { CampaignFormValues } from 'types/Campaign/Campaign';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -36,4 +36,14 @@ export const useCreateCampaign = () => {
     },
   });
   return { handleCreateCampaign, isLoading, isSuccess };
+};
+
+export const useGetCampaigns = (page: number, query: string) => {
+  const { data, isLoading } = useQuery({
+    queryKey: ['campaigns', page , query],
+    queryFn: () =>
+      axios.get(`${BASE_URL}/campaigns?page=${page}&itemCount=10&query=${query}`).then((x) => x.data),
+  });
+
+  return { data, isLoading };
 };

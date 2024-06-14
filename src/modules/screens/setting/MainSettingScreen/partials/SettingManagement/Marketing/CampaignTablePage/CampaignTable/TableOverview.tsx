@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
   Paper,
   Table,
@@ -9,7 +7,6 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { CampaignInfoDrawer } from './CampaignInfoDrawer';
 
 const rows = [
   {
@@ -76,23 +73,22 @@ export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
             },
           }}
         >
-          {rows.map((row) => (
+          {props?.rows?.map((row) => (
             <TableRow
               sx={{ cursor: 'pointer' }}
               key={row.Campaign}
               onClick={() => props.onClickDetail(row.type)}
             >
-              <TableCell scope='row'>{row.Campaign}</TableCell>
-              <TableCell>{row.Status}</TableCell>
-              <TableCell>{row.Delivered}</TableCell>
+              <TableCell scope='row'>{row.name}</TableCell>
+              <TableCell>{row.status}</TableCell>
+              <TableCell>{row.delivered}</TableCell>
               <TableCell>{row.Opened}</TableCell>
               <TableCell>{row.Clicked}</TableCell>
-              <TableCell>{row.type}</TableCell>
+              <TableCell>{row.deliveryMethod}</TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
-
     </TableContainer>
   );
 };

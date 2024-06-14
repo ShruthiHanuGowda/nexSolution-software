@@ -2,6 +2,7 @@ import { useState } from 'react';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useTheme } from '@mui/system';
 import { useAtom } from 'jotai';
+import moment from 'moment';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import {
@@ -31,6 +32,74 @@ export const SendCampaignTime = () => {
       };
     });
   }
+  const [days, setDays] = useState([
+    {
+      label: `${moment(new Date()).format('MMM DD')}`,
+      value: moment(new Date()).format('YYYY-M-D'),
+    },
+    {
+      label: `${moment(new Date()).add(1, 'day').format('MMM DD')}`,
+      value: moment(new Date()).add(1, 'day').format('YYYY-M-D'),
+    },
+    {
+      label: `${moment(new Date()).add(2, 'day').format('MMM DD')}`,
+      value: moment(new Date()).add(2, 'day').format('YYYY-M-D'),
+    },
+    {
+      label: `${moment(new Date()).add(3, 'day').format('MMM DD')}`,
+      value: moment(new Date()).add(3, 'day').format('YYYY-M-D'),
+    },
+  ]);
+  const timeArray = [
+    { value: '1:00 AM', lable: '1:00 AM' },
+    { value: '2:00 AM', lable: '2:00 AM' },
+    { value: '3:00 AM', lable: '3:00 AM' },
+    { value: '4:00 AM', lable: '4:00 AM' },
+    { value: '5:00 AM', lable: '5:00 AM' },
+    { value: '6:00 AM', lable: '6:00 AM' },
+    { value: '7:00 AM', lable: '7:00 AM' },
+    { value: '8:00 AM', lable: '8:00 AM' },
+    { value: '9:00 AM', lable: '9:00 AM' },
+    { value: '10:00 AM', lable: '10:00 AM' },
+    { value: '11:00 AM', lable: '11:00 AM' },
+    { value: '12:00 PM', lable: '12:00 PM' },
+    { value: '1:00 PM', lable: '1:00 PM' },
+    { value: '2:00 PM', lable: '2:00 PM' },
+    { value: '3:00 PM', lable: '3:00 PM' },
+    { value: '4:00 PM', lable: '4:00 PM' },
+    { value: '5:00 PM', lable: '5:00 PM' },
+    { value: '6:00 PM', lable: '6:00 PM' },
+    { value: '7:00 PM', lable: '7:00 PM' },
+    { value: '8:00 PM', lable: '8:00 PM' },
+    { value: '9:00 PM', lable: '9:00 PM' },
+    { value: '10:00 PM', lable: '10:00 PM' },
+    { value: '11:00 PM', lable: '11:00 PM' },
+    { value: '12:00 AM', lable: '12:00 AM' },
+  ];
+
+  const handleDayChange = (day: string) => {
+    setCampaignFilter((prevState) => {
+      return {
+        ...prevState,
+        schedule: {
+          date: day,
+          time: campaignFilter.schedule.time,
+        },
+      };
+    });
+  };
+
+  const handleTimeChange = (time: string) => {
+    setCampaignFilter((prevState) => {
+      return {
+        ...prevState,
+        schedule: {
+          date: campaignFilter.schedule.date,
+          time: moment(time, 'h:mm A ').format('HH:mm:ss'),
+        },
+      };
+    });
+  };
 
   return (
     <>
@@ -136,15 +205,11 @@ export const SendCampaignTime = () => {
                   </Body2>
                   <Select
                     sx={{ marginLeft: '2rem', border: 'none' }}
-                    value={'January 6, 2024'}
-                    onChange={(value) => console.log('')}
+                    value={campaignFilter.schedule.date}
+                    onChange={(value) => handleDayChange(value)}
                   >
-                    {[
-                      { value: 'January 7, 2024', lable: 'January 7, 2024' },
-                      { value: 'January 8, 2024', lable: 'January 8, 2024' },
-                      { value: 'January 9, 2024', lable: 'January 9, 2024' },
-                    ].map((i) => (
-                      <MenuItem value={i.value}>{i.lable}</MenuItem>
+                    {days.map((i) => (
+                      <MenuItem value={i.value}>{i.label}</MenuItem>
                     ))}
                   </Select>
                 </Box>
@@ -170,13 +235,9 @@ export const SendCampaignTime = () => {
                   <Select
                     sx={{ marginLeft: '2rem', border: 'none' }}
                     value={'10:00 PM'}
-                    onChange={(value) => console.log('')}
+                    onChange={(value) => handleTimeChange(value)}
                   >
-                    {[
-                      { value: '10:00 PM', lable: '10:00 PM' },
-                      { value: '11:00 PM', lable: '11:00 PM' },
-                      { value: '12:00 PM', lable: '12:00 PM' },
-                    ].map((i) => (
+                    {timeArray.map((i) => (
                       <MenuItem value={i.value}>{i.lable}</MenuItem>
                     ))}
                   </Select>

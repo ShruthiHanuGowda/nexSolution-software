@@ -1,21 +1,33 @@
-import { useState } from 'react'
+import { useState } from 'react';
 import { useMediaQuery, useTheme } from '@mui/material';
+
 import { Box } from '@flyksoft/design';
-import { TableOverview } from './TableOverview';
 import { AddBottomButton } from '@flyksoft/modules/Components';
+
 import { CampaignDrawerAndFilter } from './CampaignDrawerAndFilter';
 import { CampaignInfoDrawer } from './CampaignInfoDrawer';
-export const CampaignTable = () => {
+import { TableOverview } from './TableOverview';
+
+export const CampaignTable = ({ rows, query, handleSetQuery }) => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
-  const [campaignInfoOpen, setCampaignInfoOpen] = useState<boolean>(false)
-  const [type, setType] = useState<string>('email')
+  const [campaignInfoOpen, setCampaignInfoOpen] = useState<boolean>(false);
+  const [type, setType] = useState<string>('email');
   return (
     <>
       <Box>
-        <CampaignDrawerAndFilter />
+        <CampaignDrawerAndFilter
+          handleSetQuery={handleSetQuery}
+          query={query}
+        />
         <Box sx={{ flex: 1 }}>
-          <TableOverview onClickDetail={(type) => { setCampaignInfoOpen(true); setType(type) }} />
+          <TableOverview
+            onClickDetail={(type) => {
+              setCampaignInfoOpen(true);
+              setType(type);
+            }}
+            rows={rows}
+          />
         </Box>
         <Box
           sx={{
@@ -29,9 +41,8 @@ export const CampaignTable = () => {
           }}
           mb={4}
         >
-          <Box>
-          </Box>
-          <AddBottomButton onclick={() => { }} />
+          <Box></Box>
+          <AddBottomButton onclick={() => {}} />
         </Box>
       </Box>
       <CampaignInfoDrawer

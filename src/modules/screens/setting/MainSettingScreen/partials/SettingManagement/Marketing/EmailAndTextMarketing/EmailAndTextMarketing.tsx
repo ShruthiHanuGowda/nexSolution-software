@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { useFormik } from 'formik';
-import { atom } from 'jotai';
+import { atom, useAtom } from 'jotai';
 import { campaignSchema } from 'schemas';
 
 import { Box, Button, Grid } from '@flyksoft/design/components';
@@ -15,7 +15,6 @@ import { DeliveryMethod } from './partials/DeliverMethod/DeliverMethod';
 import { MatchCustomer } from './partials/MatchCustomer/MatchCustomer';
 import { NewCampaign } from './partials/NewCampaign/NewCampaign';
 import { SendCampaignTo } from './partials/SendCampaignTo/SendCampaignTo';
-
 export const campaignFilterAtom = atom({
   name: '',
   subject: '',
@@ -46,8 +45,8 @@ export const campaignFilterAtom = atom({
     },
     spentMoreThan: 0,
     hasMembership: [],
-    birthday: 0,
-    gender: '',
+    birthday: [],
+    gender: [],
     referredBy: '',
     tag: '',
   },
@@ -65,18 +64,33 @@ export const EmailAndTextMarketing = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const navigate = useNavigate();
+  const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
   const [deliverMethod, setDeliverMethod] = useState('');
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const handleSaveNavigation = () => {
     if (deliverMethod === 'text') {
       navigate(ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.href);
     } else navigate(ROUTES.SETTING_MARKETING_CONTENT.main.href);
   };
 
-  const onSubmit = (values, actions) => {
-    // handleCreateCampaign(values);
-    navigate(ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.href);
-  };
+  useEffect(() => {
+    if (isSubmitted) {
+      navigate(ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.href);
+    }
+  }, [isSubmitted]);
 
+  const onSubmit = (values, actions) => {
+    console.log('valuessss: ', values);
+    setCampaignFilter((prevState) => {
+      return {
+        ...prevState,
+        subject: values.subject,
+        name: values.name,
+        preview: values.preview,
+      };
+    });
+    setIsSubmitted(true);
+  };
   const formik = useFormik({
     initialValues: {
       name: '',
@@ -125,6 +139,7 @@ export const EmailAndTextMarketing = () => {
     validationSchema: campaignSchema,
     onSubmit,
   });
+
   console.log('erros: ', formik.errors);
   return (
     <>
