@@ -1,15 +1,32 @@
-import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
+import { AddSvg, DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
 import { DropMenue } from '@flyksoft/modules/Components';
 import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 
-import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import { ShowSvg } from '@flyksoft/icons/svg/common/ShowSvg';
+import { Button, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography, styled } from '@mui/material';
+import { DatePicker } from '@mui/x-date-pickers';
 import { allBackbarProps } from 'apis/settings/backbar/backBarApi';
 import { useAllBackBar, useDeleteBackBar } from 'apis/settings/backbar/useBackBar';
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import PaymentCheckoutNewBackbar from '../PaymentCheckoutBackBarNew';
+import { padding } from '@mui/system';
 
-const PaymentCheckoutBackBarTable = () => {
+
+const StyledDatePicker = styled(DatePicker)({
+  flexShrink: 0,
+  width: '245px',
+  border: 'none',
+  '& .MuiInputBase-root': {
+    borderColor: '#E0E0E0',
+  },
+  '& .MuiInputBase-root input': {
+    padding: '11px 14px',
+    borderColor: '#E0E0E0',
+  },
+});
+
+const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
   const [quaryBackbar, setQueryBackbar] = useState<allBackbarProps>({
     startDate: '',
     endDate: '',
@@ -31,7 +48,58 @@ const PaymentCheckoutBackBarTable = () => {
   }
   return (
     <>
-      {canDelete.showDialog &&
+      <Typography variant="body1" color="initial" fontSize={13} sx={{ color: '#808080', fontWeight: '500', display: "inline-block", ml: "32px", mb: "32px" }} >
+        Date
+        <StyledDatePicker
+          sx={{
+            width: '100%',
+            mt: '8px',
+            bgcolor: 'white',
+            fontSize: '14px',
+            borderColor: (theme) => theme.palette.grey['200'],
+            '& .MuiInputBase-root input': {
+              padding: '11px 14px',
+              borderColor: (theme) => theme.palette.grey['200'],
+              fontSize: '14px',
+              '& .MuiButtonBase-root': {
+                margin: 1,
+                padding: '5px',
+              }
+            },
+          }}
+          name={'startDate'}
+          // value={dayjs(date).format('MMMM D, YYYY')}
+          format="MMMM D, YYYY"
+        // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
+        // defaultValue={'June 20, 2024'}
+
+        // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
+        // onChange={(e: any) => setDate(e)}
+        />
+      </Typography >
+      <Button
+        sx={{
+          borderRadius: (theme) => theme.spacing(1.5),
+          p: '0 !important' as any,
+          fontSize: '14px !important',
+          position: 'absolute',
+          width: '35px',
+          height: '35px',
+          bottom: '0',
+          right: '35px'
+        }}
+        variant='contained'
+        size='small'
+        fullWidth
+        onClick={() => {
+          setNewBackBar(true)
+        }}
+
+      >
+        <AddSvg />
+      </Button>
+      {
+        canDelete.showDialog &&
         <AlertModal
           body={'Are you sure to delete this Backbar?'}
           title={'Delete BackBar'}
@@ -48,7 +116,7 @@ const PaymentCheckoutBackBarTable = () => {
         ></AlertModal>
       }
 
-      <TableContainer component={Paper}>
+      <TableContainer component={Paper} sx={{ width: "100%" }}>
         <Table aria-label='simple table'>
           <TableHead
             sx={{
@@ -100,27 +168,37 @@ const PaymentCheckoutBackBarTable = () => {
                     key={item.id}
                     onClick={() => { }}
                   >
-                    <TableCell>{item.backbarNumber}</TableCell>
+                    <TableCell># {item.backbarNumber}</TableCell>
                     <TableCell>{dayjs(item.date).format('MMMM D, YYYY')}</TableCell>
                     <TableCell>{item.quantity}</TableCell>
                     <TableCell>{item.total}</TableCell>
-                    <TableCell>
+                    <TableCell sx={{ textAlign: 'right' }}>
                       <DropMenue
+                        verticalMenueSvg={true}
                         items={[
                           {
-                            lable: 'Delete',
-                            icon: <DeleteSvg />,
-                            onClick: async () => {
-                              setCanDelete({ showDialog: true, id: item.id });
-                            },
-                          },
-                          {
-                            lable: 'Edit/View',
-                            icon: <EditSvg />,
+                            lable: 'View',
+                            icon: <ShowSvg sx={{ width: '15px', height: '15px', mr: '16px' }} />,
                             onClick: () => {
                               setCanEdit({ data: item, showDialog: true });
                             },
                           },
+                          {
+                            lable: 'Edit',
+                            icon: <EditSvg sx={{ width: '15px', height: '15px', mr: '16px' }} />,
+                            onClick: () => {
+                              setCanEdit({ data: item, showDialog: true });
+                            },
+                          },
+                          {
+
+                            lable: 'Delete',
+                            icon: <DeleteSvg sx={{ width: '15px', height: '15px', mr: '16px' }} />,
+                            onClick: async () => {
+                              setCanDelete({ showDialog: true, id: item.id });
+                            },
+                          },
+
                         ]}
                       /></TableCell>
 
