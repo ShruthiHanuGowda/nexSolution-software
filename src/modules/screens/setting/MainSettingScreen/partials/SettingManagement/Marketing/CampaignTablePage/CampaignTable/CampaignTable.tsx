@@ -1,21 +1,42 @@
-import { useState } from 'react'
-import { useMediaQuery, useTheme } from '@mui/material';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Pagination, useMediaQuery, useTheme } from '@mui/material';
+
 import { Box } from '@flyksoft/design';
-import { TableOverview } from './TableOverview';
 import { AddBottomButton } from '@flyksoft/modules/Components';
+import { ROUTES } from '@flyksoft/routes/router';
+
 import { CampaignDrawerAndFilter } from './CampaignDrawerAndFilter';
 import { CampaignInfoDrawer } from './CampaignInfoDrawer';
-export const CampaignTable = () => {
+import { TableOverview } from './TableOverview';
+export const CampaignTable = ({
+  rows,
+  query,
+  handleSetQuery,
+  page,
+  lastPage,
+  handlePageChange,
+}) => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
-  const [campaignInfoOpen, setCampaignInfoOpen] = useState<boolean>(false)
-  const [type, setType] = useState<string>('email')
+  const [campaignInfoOpen, setCampaignInfoOpen] = useState<boolean>(false);
+  const [type, setType] = useState<string>('email');
+  const navigate = useNavigate();
   return (
     <>
       <Box>
-        <CampaignDrawerAndFilter />
+        <CampaignDrawerAndFilter
+          handleSetQuery={handleSetQuery}
+          query={query}
+        />
         <Box sx={{ flex: 1 }}>
-          <TableOverview onClickDetail={(type) => { setCampaignInfoOpen(true); setType(type) }} />
+          <TableOverview
+            onClickDetail={(type) => {
+              setCampaignInfoOpen(true);
+              setType(type);
+            }}
+            rows={rows}
+          />
         </Box>
         <Box
           sx={{
@@ -23,15 +44,37 @@ export const CampaignTable = () => {
             justifyContent: 'space-between',
             alignItems: 'center',
             pt: 4,
+            ml: 2,
             '& button': {
               fontWeight: 600,
             },
           }}
           mb={4}
         >
-          <Box>
+          <Pagination
+            sx={{
+              '& .MuiPaginationItem-previousNext ': {
+                backgroundColor: '#FCFCFC !important',
+              },
+            }}
+            size={!isMatch ? 'large' : 'medium'}
+            count={lastPage}
+            page={page}
+            defaultPage={1}
+            onChange={(_, value) => handlePageChange(value)}
+            shape='rounded'
+          />
+          <Box></Box>
+          <Box mr={2}>
+            <AddBottomButton
+              onclick={() =>
+                navigate(
+                  ROUTES.SETTING_MARKETING_EMAIL_AND_TEXT_MARKETING_CAMPAIGN
+                    .main.href
+                )
+              }
+            />
           </Box>
-          <AddBottomButton onclick={() => { }} />
         </Box>
       </Box>
       <CampaignInfoDrawer

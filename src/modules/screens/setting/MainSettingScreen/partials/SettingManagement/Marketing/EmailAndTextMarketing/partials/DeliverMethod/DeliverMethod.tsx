@@ -2,19 +2,29 @@ import React from 'react';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useTheme } from '@mui/system';
 import { FormikProps } from 'formik';
+import { useAtom } from 'jotai';
 import { CampaignFormValues } from 'types/Campaign/Campaign';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { FormControlLabel, Grid } from '@flyksoft/design/components/importer';
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
 import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
+
+import { campaignFilterAtom } from '../../EmailAndTextMarketing';
 interface NewCampaignProps {
   formik: FormikProps<CampaignFormValues>;
 }
 export const DeliveryMethod: React.FC<NewCampaignProps> = ({ formik }) => {
   const theme = useTheme();
+  const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
   function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
     formik.setFieldValue('deliveryMethod', event.target.value);
+    setCampaignFilter((prevState) => {
+      return {
+        ...prevState,
+        deliveryMethod: event.target.value,
+      };
+    });
   }
   return (
     <>

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
@@ -5,6 +6,7 @@ import { useAtom } from 'jotai';
 
 import { Body2, Box, Button, Grid } from '@flyksoft/design/components';
 import { WYSEditor } from '@flyksoft/modules/Components';
+import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import { campaignFilterAtom } from '../EmailAndTextMarketing/EmailAndTextMarketing';
@@ -15,7 +17,14 @@ export const TextContent = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
-
+  const [hasError, setHasError] = useState(false);
+  const handleNextStep = () => {
+    if (campaignFilter.content === '') {
+      setHasError(true);
+    } else {
+      navigate(ROUTES.SETTING_MARKETING_TEXT_CONTENT_PREVIEW.main.href);
+    }
+  };
   return (
     <>
       <Grid
@@ -68,15 +77,19 @@ export const TextContent = () => {
               <WYSEditor
                 placeholder={'Enter the text of marketing text message'}
                 value={''}
-                onChange={(value: string) =>
+                onChange={(value: string) => {
+                  setHasError(false);
                   setCampaignFilter((prevState) => {
                     return {
                       ...prevState,
                       content: value,
                     };
-                  })
-                }
+                  });
+                }}
               />
+              {hasError && (
+                <ErrorTitle>please enter some content to continue</ErrorTitle>
+              )}
             </Grid>
             <Grid
               item
@@ -95,13 +108,11 @@ export const TextContent = () => {
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
-                  onClick={() =>
-                    navigate(
-                      ROUTES.SETTING_MARKETING_TEXT_CONTENT_PREVIEW.main.href
-                    )
-                  }
+                  onClick={() => {
+                    handleNextStep();
+                  }}
                 >
-                  Save
+                  Next
                 </Button>
               </Box>
             </Grid>

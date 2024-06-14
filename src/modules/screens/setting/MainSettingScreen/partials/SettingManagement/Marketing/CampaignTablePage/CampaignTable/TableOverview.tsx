@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import moment from 'moment';
+
 import {
+  Body2,
   Paper,
   Table,
   TableBody,
@@ -9,27 +10,6 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { CampaignInfoDrawer } from './CampaignInfoDrawer';
-
-const rows = [
-  {
-    Campaign: 'Test',
-    Status: 'Draft',
-    Delivered: '-',
-    Opened: '-',
-    Clicked: '-',
-    type: 'email',
-  },
-  {
-    Campaign: 'Test2',
-    Status: 'Draft2',
-    Delivered: '-2',
-    Opened: '-2',
-    Clicked: '-2',
-    type: 'text',
-  },
-];
-
 interface ITableOverviewProps {
   onClickDetail: (type) => void;
 }
@@ -51,10 +31,7 @@ export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
           <TableRow>
             <TableCell>Campaign</TableCell>
             <TableCell>Status</TableCell>
-            <TableCell>Delivered</TableCell>
-            <TableCell>Opened</TableCell>
-            <TableCell>Clicked</TableCell>
-            <TableCell>type</TableCell>
+            <TableCell align='center'>Delivered</TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -76,23 +53,30 @@ export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
             },
           }}
         >
-          {rows.map((row) => (
+          {props?.rows?.map((row) => (
             <TableRow
               sx={{ cursor: 'pointer' }}
-              key={row.Campaign}
-              onClick={() => props.onClickDetail(row.type)}
+              key={row.id}
+              onClick={() => props.onClickDetail(row.id)}
             >
-              <TableCell scope='row'>{row.Campaign}</TableCell>
-              <TableCell>{row.Status}</TableCell>
-              <TableCell>{row.Delivered}</TableCell>
-              <TableCell>{row.Opened}</TableCell>
-              <TableCell>{row.Clicked}</TableCell>
-              <TableCell>{row.type}</TableCell>
+              <TableCell scope='row'>
+                {row.name}
+                <Body2
+                  mt={0.5}
+                  fontWeight={400}
+                  fontSize={10}
+                  sx={{ color: '#101010' }}
+                >
+                  Created on{' '}
+                  {moment(row.createdAt).format('MMM DD YYYY - HH:MM A')}
+                </Body2>
+              </TableCell>
+              <TableCell>{row.status}</TableCell>
+              <TableCell align='center'>{row.delivered}</TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
-
     </TableContainer>
   );
 };

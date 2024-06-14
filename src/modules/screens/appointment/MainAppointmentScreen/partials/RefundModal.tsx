@@ -202,7 +202,7 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
             top: '50%',
             left: '50%',
             transform: 'translate(-50%, -50%)',
-            width: 800,
+            width: 1068,
             bgcolor: 'background.paper',
             boxShadow: 24,
             p: 4,
@@ -347,11 +347,11 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             inputProps={{
                               min: 0,
                               style: {
-                                padding: '.3rem',
-                                height: '30px',
+                                padding: '.2rem',
+                                fontSize: '12px',
                               },
                             }}
-                            sx={{ width: '60px' }}
+                            sx={{ width: '60px', my: '12px' }}
                             value={quantity[index]}
                             onChange={(e) => {
                               const newQuantities = [...quantity];
@@ -379,7 +379,7 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             p: 0,
                           }}
                         >
-                          {item?.tax}
+                          {item?.vat}
                         </TableCell>
 
                         <TableCell
@@ -405,11 +405,11 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             inputProps={{
                               min: 0,
                               style: {
-                                padding: '.3rem',
-                                height: '30px',
+                                padding: '.2rem',
+                                fontSize: '12px',
                               },
                             }}
-                            sx={{ width: '60px' }}
+                            sx={{ width: '101px', my: '12px' }}
                             value={cash[index]}
                             onChange={(e) => {
                               const newCash = [...cash];
@@ -431,11 +431,11 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             inputProps={{
                               min: 0,
                               style: {
-                                padding: '.3rem',
-                                height: '30px',
+                                padding: '.2rem',
+                                fontSize: '12px',
                               },
                             }}
-                            sx={{ width: '60px' }}
+                            sx={{ width: '101px', my: '12px' }}
                             value={balance[index]}
                             onChange={(e) => {
                               const newBalance = [...balance];

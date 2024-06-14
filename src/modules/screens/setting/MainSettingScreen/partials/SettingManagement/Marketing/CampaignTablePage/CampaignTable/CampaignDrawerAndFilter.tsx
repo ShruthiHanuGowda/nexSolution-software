@@ -1,11 +1,8 @@
-import { useState } from 'react';
 import { Box } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { IconButton } from '@flyksoft/design/components/importer';
-import { FilterSvg, SearchSvg } from '@flyksoft/icons/svg';
+import { SearchSvg } from '@flyksoft/icons/svg';
 
-export const CampaignDrawerAndFilter = () => {
-
+export const CampaignDrawerAndFilter = ({ query, handleSetQuery }) => {
   return (
     <>
       <Box
@@ -32,6 +29,10 @@ export const CampaignDrawerAndFilter = () => {
                   padding: '8px 16px',
                 },
               },
+            }}
+            value={query}
+            onChange={(e) => {
+              handleSetQuery(e.target.value);
             }}
             placeholder='Search by name or phone number'
             InputProps={{

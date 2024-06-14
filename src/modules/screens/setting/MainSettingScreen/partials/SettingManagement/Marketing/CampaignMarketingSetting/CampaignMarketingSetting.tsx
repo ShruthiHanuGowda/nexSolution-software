@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
@@ -5,6 +6,7 @@ import { useCreateCampaign } from 'apis/settings/Marketing/Marketing';
 import { useAtom } from 'jotai';
 
 import { Box, Button, Grid } from '@flyksoft/design/components';
+import { ROUTES } from '@flyksoft/routes/router';
 
 import { campaignFilterAtom } from '../EmailAndTextMarketing/EmailAndTextMarketing';
 import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
@@ -24,8 +26,30 @@ export const CampaignMarketingSetting = () => {
   } = useCreateCampaign();
 
   const handleSave = () => {
-    handleCreateCampaign(campaignFilter);
+    const sendFinalCampaignObject = {
+      ...campaignFilter,
+      filter: {
+        ...campaignFilter.filter,
+        onDate: campaignFilter.filter.onDate.startDate
+          ? campaignFilter.filter.onDate
+          : null,
+        profileCreatedOn: campaignFilter.filter.profileCreatedOn.startDate
+          ? campaignFilter.filter.profileCreatedOn
+          : null,
+        hadFirstAppointmentOn: campaignFilter.filter.hadFirstAppointmentOn
+          .startDate
+          ? campaignFilter.filter.hadFirstAppointmentOn
+          : null,
+      },
+    };
+    handleCreateCampaign(sendFinalCampaignObject);
   };
+
+  useEffect(() => {
+    if (isSuccess) {
+      navigate(ROUTES.SETTING_MARKETING_CAMPAIGN_TABLE.main.href);
+    }
+  }, [isSuccess]);
 
   return (
     <>
@@ -75,6 +99,7 @@ export const CampaignMarketingSetting = () => {
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
+                  disabled={createCampaignLoading}
                   onClick={() => handleSave()}
                 >
                   Save

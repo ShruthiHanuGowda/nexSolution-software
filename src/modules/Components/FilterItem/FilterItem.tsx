@@ -37,7 +37,7 @@ export const FilterItem: React.FC<IFilterItemProps> = (props) => {
         </Body2>
         :<Body2 ml={2}>{props.value}</Body2>
       </Box>
-      <ButtonBase sx={{ marginRight: '2rem' }}>
+      <ButtonBase onClick={() => props.onDelete()} sx={{ marginRight: '2rem' }}>
         <CloseSvg />
       </ButtonBase>
     </Grid>

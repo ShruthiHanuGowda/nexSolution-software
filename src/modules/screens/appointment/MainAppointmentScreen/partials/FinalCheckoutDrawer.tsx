@@ -107,7 +107,9 @@ export const FinalCheckoutDrawer = () => {
                   setFinalCheckout('');
                 }}
               />
-              <H5>Sale #{invoiceDetails?.invoiceNumber} (Closed)</H5>
+              <H5>
+                Sale #{invoiceDetails?.invoiceNumber} ({invoiceDetails?.status})
+              </H5>
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
               <IconButton
