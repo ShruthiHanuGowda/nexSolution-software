@@ -131,7 +131,6 @@ export const useCreatePhotoCampaign = () => {
   return { handleCreatePhoto, isLoading, isSuccess };
 };
 
-
 export const useGetPhotos = (page: number) => {
   const { data, isLoading } = useQuery({
     queryKey: ['photos', page],
@@ -142,4 +141,37 @@ export const useGetPhotos = (page: number) => {
   });
 
   return { data, isLoading };
+};
+
+
+export const useDeletePhoto = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: deletePhotoHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['delete-photo'],
+    mutationFn: (photoID: string) =>
+      axios.delete(`${BASE_URL}/photo/${photoID}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['photos']);
+      setAlert({
+        open: true,
+        message: 'photo deleted successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { deletePhotoHandler, isLoading, isSuccess };
 };
