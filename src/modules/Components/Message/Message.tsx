@@ -14,7 +14,7 @@ export const Message = (props: { text: string }) => {
       p={2}
       px={4}
     >
-      <Body2>
+      <Body2 fontSize={14} fontWeight={400}>
         <div dangerouslySetInnerHTML={{ __html: props.text }} />
       </Body2>
       <Box

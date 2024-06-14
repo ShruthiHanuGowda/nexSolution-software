@@ -1,11 +1,11 @@
-import { FunctionComponent, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Skeleton } from '@mui/material';
 import {
   useDuplicateCampaign,
   useGetCampaignDetails,
 } from 'apis/settings/Marketing/Marketing';
 import moment from 'moment';
+import { FunctionComponent, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import {
   Body2,
@@ -23,6 +23,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 
 import { ContentDrawer } from './DrawerSections/Content';
 import { Recipients } from './DrawerSections/Recipients';
+
 function CustomTabPanel(props: TabPanelProps) {
   const { children, value, index, ...other } = props;
 
@@ -168,10 +169,16 @@ export const CampaignInfoDrawer: FunctionComponent<any> = (props) => {
           </Box>
           <Grid item>
             <CustomTabPanel value={value} index={0}>
-              <ContentDrawer type={props.type} />
+              <ContentDrawer type={campaignDetail?.deliveryMethod} content={campaignDetail?.content} />
             </CustomTabPanel>
             <CustomTabPanel value={value} index={1}>
-              <Recipients recipients={campaignDetail?.recipients} />
+              {
+                campaignDetail?.recipients.length ?
+                  <Recipients recipients={campaignDetail?.recipients} />
+                  : <Body2 ml={1} fontSize={15} fontWeight={400}>
+                    No customer yet.
+                  </Body2>
+              }
             </CustomTabPanel>
           </Grid>
         </Grid>
