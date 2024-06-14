@@ -1,8 +1,8 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { CustomerResponse } from 'types/Customer/customer';
 
@@ -167,7 +167,7 @@ export const useGetFilteredCustomer = () => {
       );
     },
     {
-      onSuccess: () => {},
+      onSuccess: () => { },
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
@@ -344,7 +344,7 @@ export const useGetFilteredHistoryAppointment = (customerId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const filter = useAtomValue(customerAppointmentHistoryFilter);
   const query = useQuery(
-    ['filteredCustomerHistoryAppointment', branchId, filter],
+    ['filteredCustomerHistoryAppointment', branchId, filter, customerId],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
@@ -357,7 +357,7 @@ export const useGetFilteredHistoryAppointment = (customerId: string) => {
       );
     },
     {
-      onSuccess: () => {},
+      onSuccess: () => { },
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
@@ -393,7 +393,7 @@ export const useGetFilteredHistoryProduct = (customerId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const filter = useAtomValue(customerProductHistoryFilter);
   const query = useQuery(
-    ['filteredCustomerHistoryProduct', branchId, filter],
+    ['filteredCustomerHistoryProduct', branchId, filter, customerId],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
@@ -406,7 +406,7 @@ export const useGetFilteredHistoryProduct = (customerId: string) => {
       );
     },
     {
-      onSuccess: () => {},
+      onSuccess: () => { },
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
