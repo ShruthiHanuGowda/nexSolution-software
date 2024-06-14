@@ -7,10 +7,14 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { useAtom } from 'jotai';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { drawerManager, giftCardEditingAccess } from '../GiftCardManagement/partials/GiftCardsTable/GiftCardsTable';
+import { NewGiftCardDrawer } from '../GiftCardManagement/partials/GiftCardsTable/partials/NewGiftCardDrawer/NewGiftCardDrawer';
+
 
 export const GiftCardSidebar = () => {
-  const [, setNewGiftCardDrawerOpen] = useAtom(drawerManager);
-  const [, setgiftCardEditing] = useAtom(giftCardEditingAccess);
+
+
+  const [newTimeDrawerOpen, setNewTimeDrawerOpen] = useAtom(drawerManager);
+  const [giftCardEditing, setgiftCardEditing] = useAtom(giftCardEditingAccess);
   const location = useLocation();
   const navigate = useNavigate();
   const SideBarItem = [
@@ -55,7 +59,7 @@ export const GiftCardSidebar = () => {
         startIcon={<AddSvg />}
         onClick={() => {
           setgiftCardEditing({ giftId: '', showModal: false })
-          setNewGiftCardDrawerOpen(true);
+          setNewTimeDrawerOpen(true);
 
         }}
       >
@@ -79,6 +83,13 @@ export const GiftCardSidebar = () => {
           );
         })}
       </Grid>
+
+      <NewGiftCardDrawer
+        open={newTimeDrawerOpen || giftCardEditing.showModal}
+        onClose={() => { setNewTimeDrawerOpen(false); setgiftCardEditing({ ...giftCardEditing, showModal: false }) }}
+        Editing={giftCardEditing}
+
+      />
     </SideBar>
   );
 };

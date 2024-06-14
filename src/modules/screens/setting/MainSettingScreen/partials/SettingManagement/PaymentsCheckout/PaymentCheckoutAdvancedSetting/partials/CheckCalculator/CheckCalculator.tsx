@@ -1,16 +1,33 @@
-import { useState } from 'react'
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { useTheme } from '@mui/system';
 import {
   Grid
 } from '@flyksoft/design/components';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
+import { useTheme } from '@mui/system';
+import { getAdvancedSettingResult, updatecalculatorForCash } from 'apis/settings/advanceSetting/advanceSettingApi';
+import { FC, useEffect, useState } from 'react';
+import { QueryObserverResult, RefetchOptions, RefetchQueryFilters } from 'react-query';
 
-export const CheckPayments = () => {
+
+
+interface CheckPaymentsCalculatorProps {
+  data: getAdvancedSettingResult["calculatorForCash"],
+  advanceSettingRefetch: <TPageData>(options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>
+}
+
+export const CheckPaymentsCalculator: FC<CheckPaymentsCalculatorProps> = ({ data, advanceSettingRefetch }) => {
   const theme = useTheme();
   const [cashPayment, setCashPayment] = useState<boolean>(false);
+  useEffect(() => {
+    if (data) {
+      setCashPayment(data.isActive);
+    }
+  }, [data])
 
+  const updateCheckPaymentsCalculator = async (data: boolean) => {
+    await updatecalculatorForCash(!data)
+    await advanceSettingRefetch()
+  }
   return (
     <Grid
       item
@@ -52,11 +69,14 @@ export const CheckPayments = () => {
             }}
             control={
               <Switch
-                defaultChecked={true}
+
                 sx={{ mr: 2 }}
                 size='medium'
                 checked={cashPayment}
-                onChange={() => setCashPayment(!cashPayment)}
+                onChange={() => setCashPayment((prev => {
+                  updateCheckPaymentsCalculator(!prev);
+                  return !prev
+                }))}
               />
             }
             label='Show change calculator'

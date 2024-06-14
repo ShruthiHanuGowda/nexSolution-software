@@ -1,25 +1,46 @@
-import { useState } from 'react'
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { useTheme } from '@mui/system';
-import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
 import {
-  Button,
-  Box,
   Grid
 } from '@flyksoft/design/components';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { useTheme } from '@mui/system';
+import { getAdvancedSettingResult, updatetipOptions } from 'apis/settings/advanceSetting/advanceSettingApi';
+import { FC, useEffect, useState } from 'react';
+import { QueryObserverResult, RefetchOptions, RefetchQueryFilters } from 'react-query';
 
-export const TipOptions = () => {
+interface TipOptionsProps {
+  data: getAdvancedSettingResult["tipOptions"],
+  advanceSettingRefetch: <TPageData>(options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>
+
+
+}
+export const TipOptions: FC<TipOptionsProps> = ({ data, advanceSettingRefetch }) => {
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [askForTip, setAskForTip] = useState<boolean>(false);
   const [askForTipOnProduct, setAskForTipOnProduct] = useState<boolean>(false);
+  const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    if (data) {
+      setAskForTip(data.isActive);
+      setAskForTipOnProduct(data.onlyContainProducts)
+    }
+  }, [data])
+
+
+
+  const updateDate = async (askForTiptemp: boolean, askForTipOnProducttemp: boolean) => {
+    await updatetipOptions({ isActive: askForTiptemp, onlyContainProducts: askForTipOnProducttemp });
+    await advanceSettingRefetch()
+    setLoading(false)
+  }
+
 
   return (
     <Grid
       item
-      p={2}
+      p={'32px'}
       mb={2}
       lg={11}
       sx={{
@@ -45,50 +66,69 @@ export const TipOptions = () => {
           when checking out at a front desk display.
         </Body2>
       </Grid>
-      <Grid container direction="column">
-        <Grid item mt={3}>
-          <FormControlLabel
-            sx={{
-              marginTop: ' .5rem',
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 500,
-              },
-            }}
-            control={
-              <Switch
-                defaultChecked={true}
-                sx={{ mr: 2 }}
-                size='medium'
-                checked={askForTip}
-                onChange={() => setAskForTip(!askForTip)}
+      {loading
+        ? <Loading /> :
+        <>
+
+          <Grid container direction="column">
+            <Grid item mt={3}>
+              <FormControlLabel
+                sx={{
+                  marginTop: ' .5rem',
+                  '& .MuiTypography-root': {
+                    fontSize: '14px',
+                    fontWeight: 500,
+                  },
+                }}
+                control={
+                  <Switch
+
+                    sx={{ mr: 2 }}
+                    size='medium'
+                    checked={askForTip}
+                    onChange={() => {
+                      setAskForTip((prev) => {
+                        setLoading(true)
+                        updateDate(!prev, askForTipOnProduct)
+                        return !prev
+                      })
+                    }}
+                  />
+                }
+                label='Ask customers for tip'
               />
-            }
-            label='Ask customers for tip'
-          />
-        </Grid>
-        <Grid item mt={1}>
-          <FormControlLabel
-            sx={{
-              marginTop: ' .5rem',
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 500,
-              },
-            }}
-            control={
-              <Switch
-                defaultChecked={true}
-                sx={{ mr: 2 }}
-                size='medium'
-                checked={askForTipOnProduct}
-                onChange={() => setAskForTipOnProduct(!askForTipOnProduct)}
+            </Grid>
+            <Grid item mt={1}>
+              <FormControlLabel
+                sx={{
+                  marginTop: ' .5rem',
+                  '& .MuiTypography-root': {
+                    fontSize: '14px',
+                    fontWeight: 500,
+                  },
+                }}
+                control={
+                  <Switch
+
+                    sx={{ mr: 2 }}
+                    size='medium'
+                    checked={askForTipOnProduct}
+                    onChange={() => {
+                      setAskForTipOnProduct((prev) => {
+                        setLoading(true)
+                        updateDate(askForTip, !prev)
+                        return !prev
+                      })
+                    }}
+
+                  />
+                }
+                label='Ask Customers for tip on sales that only contain products'
               />
-            }
-            label='Ask Customers for tip on sales that only contain products'
-          />
-        </Grid>
-      </Grid>
+            </Grid>
+          </Grid>
+        </>
+      }
     </Grid>
   )
 } 

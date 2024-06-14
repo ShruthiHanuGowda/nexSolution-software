@@ -1,26 +1,33 @@
-import { useState } from 'react'
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { useTheme } from '@mui/system';
-import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
 import {
-  InputText,
-  Select,
-  MenuItem,
-  Button,
   Box,
-  Grid
+  Button,
+  Grid,
+  InputText
 } from '@flyksoft/design/components';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
+import { useTheme } from '@mui/system';
+import { getAdvancedSettingResult, updatePeymentMethod } from 'apis/settings/advanceSetting/advanceSettingApi';
+import { FC, useEffect, useState } from 'react';
+import { QueryObserverResult, RefetchOptions, RefetchQueryFilters } from 'react-query';
 
-
-export const CustomPaymentMethod = () => {
+interface CustomPaymentMethodProps {
+  data: getAdvancedSettingResult["paymentMethods"],
+  advanceSettingRefetch: <TPageData>(options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>
+}
+export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({ data, advanceSettingRefetch }) => {
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [paymentButton, setPaymentButton] = useState<string>('');
-
+  useEffect(() => {
+    if (data) {
+      setPaymentButton(data);
+    }
+  }, [data])
   return (
     <Grid
       item
-      p={2}
+      p={'32px'}
       mb={2}
       lg={11}
       sx={{
@@ -74,7 +81,7 @@ export const CustomPaymentMethod = () => {
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
-              onClick={() => setEditMode(false)}
+              onClick={async () => { await updatePeymentMethod(paymentButton); advanceSettingRefetch(); setEditMode(false) }}
             >
               Save
             </Button>

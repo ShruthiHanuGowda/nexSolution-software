@@ -195,7 +195,7 @@ export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
                         Start Date
                       </Body2>
                       <Body2 mt={1} fontSize={15}>
-                        {dayjs(item.startDate).format('MMMM D, YYYY')}
+                        {item.startDate && dayjs(item.startDate).format('MMMM D, YYYY')}
                       </Body2>
                     </Grid>
                     <Grid item mt={3}>
@@ -209,7 +209,7 @@ export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
                         End Date
                       </Body2>
                       <Body2 mt={1} fontSize={15}>
-                        {dayjs(item.endDate).format('MMMM D, YYYY')}
+                        {item.endDate && dayjs(item.endDate).format('MMMM D, YYYY')}
                       </Body2>
                     </Grid>
                   </Grid>
