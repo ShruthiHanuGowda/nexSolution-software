@@ -42,7 +42,6 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const [startTime, setStartTime] = useState(initialTime);
   const setAppointmentInfoDrawer = useSetAtom(appointmentInfoDrawerAtom);
   const setAppointmentModal = useSetAtom(newAppintmentTimeAtom);
-
   const handleBook = () => {
     createAppointment.mutate(
       {

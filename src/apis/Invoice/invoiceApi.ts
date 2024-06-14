@@ -1,6 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
@@ -967,7 +967,7 @@ export const useGetInvoices = (filter: any) => {
     }
   );
 };
-interface ErrorResponse {
+export interface ErrorResponse {
   error: string;
 }
 const applyInvoiceRefund = async (
