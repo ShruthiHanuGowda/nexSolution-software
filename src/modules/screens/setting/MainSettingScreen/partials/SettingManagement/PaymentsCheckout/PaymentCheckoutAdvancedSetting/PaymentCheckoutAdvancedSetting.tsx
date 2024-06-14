@@ -1,21 +1,32 @@
-import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading.tsx';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { PaymentCheckoutSidebar } from '../PaymentCheckoutSidebar/PaymentCheckoutSidebar.tsx'
 import { useTheme } from '@mui/system';
+import { useGetAdvancedSetting } from 'apis/settings/advanceSetting/useAdvanceSettingApi.ts';
+import { useEffect } from 'react';
+import { PaymentCheckoutSidebar } from '../PaymentCheckoutSidebar/PaymentCheckoutSidebar.tsx';
+import { CheckPayments } from './partials/CheckPayments/CheckPayments.tsx';
 import { CustomPaymentMethod } from './partials/CustomePaymentMethod/CustomPaymentMethod.tsx';
+import { EmployeeAssignment } from './partials/EmployeeAssignment/EmployeeAssignment.tsx';
+import { SignatureOption } from './partials/SignatureOption/SignatureOption.tsx';
 import { TipButtons } from './partials/TipButtons/TipButtons.tsx';
 import { TipOptions } from './partials/TipOptions/TipOptions.tsx';
-import { SignatureOption } from './partials/SignatureOption/SignatureOption.tsx';
-import { CheckPayments } from './partials/CheckPayments/CheckPayments.tsx';
-import { EmployeeAssignment } from './partials/EmployeeAssignment/EmployeeAssignment.tsx';
-import { ReceiptSetting } from './partials/ReceiptSetting/ReceiptSetting.tsx';
+import { VatService } from './partials/vatService/vatService.tsx';
+import { CheckPaymentsCalculator } from './partials/CheckCalculator/CheckCalculator.tsx';
 
 export const PaymentCheckoutAdvancedSetting = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
 
+  const { data: advanceSetting, isLoading, refetch: advanceSettingRefetch } = useGetAdvancedSetting()
+
+  useEffect(() => {
+    console.log(advanceSetting)
+  }, [advanceSetting])
+  if (isLoading) {
+    <Loading />
+  }
   return (
     <>
       <Grid
@@ -53,13 +64,19 @@ export const PaymentCheckoutAdvancedSetting = () => {
               Make adjustments to the checkout and more advanced settings.
             </Body2>
           </Grid>
-          <CustomPaymentMethod />
-          <TipButtons />
-          <TipOptions />
-          <SignatureOption />
-          <CheckPayments />
-          <EmployeeAssignment />
-          <ReceiptSetting />
+          {advanceSetting &&
+            <>
+              <CustomPaymentMethod data={advanceSetting?.paymentMethods} advanceSettingRefetch={advanceSettingRefetch} />
+              <TipButtons data={advanceSetting?.tipButtons} advanceSettingRefetch={advanceSettingRefetch} />
+              <TipOptions data={advanceSetting?.tipOptions} advanceSettingRefetch={advanceSettingRefetch} />
+              <VatService />
+              <SignatureOption data={advanceSetting?.signatureOptions} advanceSettingRefetch={advanceSettingRefetch} />
+              <CheckPaymentsCalculator data={advanceSetting?.calculatorForCash} advanceSettingRefetch={advanceSettingRefetch} />
+              <CheckPayments data={advanceSetting?.checkPayments} advanceSettingRefetch={advanceSettingRefetch} />
+              <EmployeeAssignment data={advanceSetting?.employeeAssignments} advanceSettingRefetch={advanceSettingRefetch} />
+              {/* <ReceiptSetting /> */}
+            </>
+          }
         </Grid>
       </Grid>
     </>

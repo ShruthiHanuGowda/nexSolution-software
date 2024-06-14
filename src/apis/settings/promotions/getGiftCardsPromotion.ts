@@ -65,11 +65,29 @@ export interface UpdateGiftCardPromoteRequest {
   endDate: string;
   image: string;
 }
+export interface UpdateGiftCardPromoteRequesttemp {
+  id?: string;
+  name: string;
+  description: string;
+  value: number;
+  price: number;
+  startDate: string | null;
+  endDate: string | null;
+  image: string;
+}
 export const UpdateGiftCardPromote = async (
   data: UpdateGiftCardPromoteRequest
 ): Promise<any> => {
+  let dataTemp: UpdateGiftCardPromoteRequesttemp = { ...data };
+  if (data.endDate === '') {
+    dataTemp = { ...dataTemp, endDate: null };
+  }
+  if (data.startDate === '') {
+    dataTemp = { ...dataTemp, startDate: null };
+  }
+  console.log('========', dataTemp);
   const response = await axios.put(`${BASE_URL}/giftcardPromotion`, {
-    ...data,
+    ...dataTemp,
   });
   if (response.status !== 200) {
     throw new Error(response.statusText);
@@ -88,11 +106,29 @@ export interface postNewGiftCardPromoteRequest {
   id?: string;
 }
 
+export interface postNewGiftCardPromoteRequesttemp {
+  name: string;
+  description: string;
+  value: number;
+  price: number;
+  startDate: string | null;
+  endDate: string | null;
+  image: string;
+  id?: string;
+}
+
 export const postNewGiftCardPromote = async (
   data: postNewGiftCardPromoteRequest
 ): Promise<any> => {
+  let dataTemp: postNewGiftCardPromoteRequesttemp = { ...data };
+  if (data.endDate === '') {
+    dataTemp = { ...dataTemp, endDate: null };
+  }
+  if (data.startDate === '') {
+    dataTemp = { ...dataTemp, startDate: null };
+  }
   const response = await axios.post(`${BASE_URL}/giftcardPromotion`, {
-    ...data,
+    ...dataTemp,
   });
   if (response.status !== 200) {
     throw new Error(response.statusText);

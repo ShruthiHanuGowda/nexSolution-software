@@ -10,7 +10,6 @@ import { useAllBackBar, useDeleteBackBar } from 'apis/settings/backbar/useBackBa
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import PaymentCheckoutNewBackbar from '../PaymentCheckoutBackBarNew';
-import { padding } from '@mui/system';
 
 
 const StyledDatePicker = styled(DatePicker)({
@@ -70,11 +69,11 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
           name={'startDate'}
           // value={dayjs(date).format('MMMM D, YYYY')}
           format="MMMM D, YYYY"
-        // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
-        // defaultValue={'June 20, 2024'}
+          // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
+          // defaultValue={'June 20, 2024'}
 
-        // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
-        // onChange={(e: any) => setDate(e)}
+          // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
+          onChange={(e: any) => setQueryBackbar({ ...quaryBackbar, endDate: dayjs(e).format('DD/MM/YYYY') })}
         />
       </Typography >
       <Button

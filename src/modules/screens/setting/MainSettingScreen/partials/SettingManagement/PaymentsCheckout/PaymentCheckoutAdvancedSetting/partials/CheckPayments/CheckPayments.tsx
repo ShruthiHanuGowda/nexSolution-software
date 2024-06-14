@@ -1,20 +1,36 @@
-import { useState } from 'react'
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { useTheme } from '@mui/system';
 import {
   Grid
 } from '@flyksoft/design/components';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
+import { useTheme } from '@mui/system';
+import { getAdvancedSettingResult, updatescheckPayments } from 'apis/settings/advanceSetting/advanceSettingApi';
+import { FC, useEffect, useState } from 'react';
+import { QueryObserverResult, RefetchOptions, RefetchQueryFilters } from 'react-query';
 
-export const CheckPayments = () => {
+
+interface CheckPaymentsProps {
+  data: getAdvancedSettingResult["checkPayments"],
+  advanceSettingRefetch: <TPageData>(options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>
+}
+
+export const CheckPayments: FC<CheckPaymentsProps> = ({ data, advanceSettingRefetch }) => {
   const theme = useTheme();
   const [checkPayments, setCheckPayments] = useState<boolean>(false);
+  useEffect(() => {
+    if (data) {
+      setCheckPayments(data.isActive);
+    }
+  }, [data])
 
+  const updateCheckPayments = async (data: boolean) => {
+    await updatescheckPayments(!data)
+    await advanceSettingRefetch()
+  }
   return (
     <Grid
       item
-      p={2}
+      p={'32px'}
       mb={2}
       lg={11}
       sx={{
@@ -52,11 +68,14 @@ export const CheckPayments = () => {
             }}
             control={
               <Switch
-                defaultChecked={true}
+
                 sx={{ mr: 2 }}
                 size='medium'
                 checked={checkPayments}
-                onChange={() => setCheckPayments(!checkPayments)}
+                onChange={() => setCheckPayments((prev => {
+                  updateCheckPayments(!prev);
+                  return !prev
+                }))}
               />
             }
             label='Enable check payments'
