@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
@@ -7,6 +8,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { TService } from 'types/TService';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import {
   Service,
   Time,
@@ -45,7 +47,8 @@ const createService = async (
     body: JSON.stringify(newService),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
 };
@@ -264,6 +267,7 @@ export const useCreateServiceMutation = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
   const navigate = useNavigate();
   return useMutation(
     (newService: Service) => {
@@ -277,6 +281,19 @@ export const useCreateServiceMutation = () => {
         queryClient.refetchQueries('services');
         queryClient.refetchQueries('servicesQuery');
         navigate('../');
+        setAlert({
+          open: true,
+          message: 'Service successfully added!',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
