@@ -17,7 +17,7 @@ export const ImageFile = ({ item, handleDelete }) => {
         minWidth: '250px',
       }}
       item
-      lg={4}
+      lg={2}
       m={1}
       key={item}
     >

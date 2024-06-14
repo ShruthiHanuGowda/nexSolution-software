@@ -1,43 +1,129 @@
-import { useState, useRef, useEffect } from 'react'
-import { Grid, Box } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { useTheme } from '@mui/system';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { Select, MenuItem, Button } from '@flyksoft/design/components';
-import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
+import { Button, MenuItem, Select } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  Box,
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design/components/importer';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import { ImageFile } from '@flyksoft/modules/Components/ImageFile';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { useTheme } from '@mui/system';
+import { useUploadImages } from 'apis/File/fileApi';
+import { receiptDetilasProps } from 'apis/settings/receipt/receiptApi';
+import { useReceiptDetials, usedeleteImageReceiptDetials, useupdateImageReceiptDetials, useupdateReceiptDetials } from 'apis/settings/receipt/useReceipt';
+import { useFormik } from 'formik';
+import { useSetAtom } from 'jotai';
+import { useEffect, useRef, useState } from 'react';
 
 export const Page = () => {
   const theme = useTheme();
-  const [bookingOne, setBookingOne] = useState<boolean>(false);
-  const [imageURLs, setImageURLs] = useState<string[]>([]);
-  const [images, setImages] = useState<File[]>([]);
-  const hiddenFileInput = useRef(null);
+  const [imagesurl, setImagesurl] = useState<string | undefined>(undefined);
+  const hiddenFileInput = useRef<HTMLInputElement>(null);
+  const setAlert = useSetAtom(alertAtom);
+  const uploadImages = useUploadImages();
+  const { data } = useReceiptDetials();
+  const updateReceiptDetials = useupdateReceiptDetials();
+  const updateImageReceiptDetials = useupdateImageReceiptDetials();
+  const deleteImageReceiptDetials = usedeleteImageReceiptDetials()
+  const formik = useFormik<receiptDetilasProps>({
+    initialValues: {
+      margin: {
+        right: 0,
+        left: 0,
+        top: 0,
+        bottom: 0,
+      },
+      header: '',
+      footer: '',
+      dateType: 'date',
+      discountText: '',
+      vatText: '',
+      changeText: '',
+      subtotalText: '',
+      grandtotalText: '',
+      enableShowEmployee: false,
+      enableHideQuantity: false,
+      enableHideVat: false,
+      enableHideChange: false,
+      enableHidePaymentMethod: false,
+    },
+
+    onSubmit: async (values) => {
+      try {
+        await updateReceiptDetials.mutateAsync({ ...values })
+      } catch (error) {
+        console.error(error);
+      }
+    },
+
+    // validationSchema: customerSchema,
+  });
+
+  async function onImageChange(e: any) {
+    if (e.target.files) {
+      let targetFile = e.target.files[0];
+      const newImages = {
+        file: targetFile,
+        url: URL.createObjectURL(targetFile),
+      };
+      try {
+        await uploadImages.mutateAsync([newImages.file]).then(async () => {
+        });
+
+      } catch (error) {
+        setAlert({
+          open: true,
+          message: String(error),
+          severity: 'error',
+        });
+      }
+    }
+  }
+  useEffect(() => {
+    const uploadData: any = uploadImages.data;
+    if (uploadData) {
+      formik.setFieldValue('image', uploadData.results[0].file);
+      try {
+        updateImageReceiptDetials.mutateAsync(uploadData.results[0].file);
+        // const imageUrl = URL.createObjectURL(targetFile);
+        // setImagesurl(imageUrl);
+        setAlert({
+          open: true,
+          message: 'Image upload successfuly!',
+          severity: 'success',
+        });
+      } catch (error) {
+
+      }
+
+    }
+
+  }, [uploadImages.data])
+  const handlePictureDelete = async (link: string) => {
+    console.log("delete")
+    await deleteImageReceiptDetials.mutateAsync()
+    setImagesurl(undefined);
+  };
+
+  const handleClick = (event: any) => {
+    hiddenFileInput.current?.click();
+  };
 
   useEffect(() => {
-    if (images.length < 1) return;
-    const newImageUrls: any[] = [];
-    images.forEach((image) => newImageUrls.push(URL.createObjectURL(image)));
-    setImageURLs(newImageUrls);
-  }, [images]);
+    if (data) {
+      data.image && setImagesurl(data.image);
+      console.log("==========>", data, data.image?.split('/'))
+      formik.setValues({ ...data, image: data.image?.split('/')[data.image?.split('/').length - 1] });
+    }
+  }, [data]);
 
-  const handleClick = (event) => {
-    hiddenFileInput.current.click();
-  };
-  function onImageChange(e: any) {
-    setImages([...images, ...e.target.files]);
-  }
-
-  const handlePictureDelete = (link: string) => {
-    let newImagesUrls: any[] = [];
-    newImagesUrls = imageURLs.filter((image) => {
-      return image !== link;
-    });
-    setImageURLs(newImagesUrls);
-  };
+  useEffect(() => {
+    console.log(formik.values);
+  }, [formik.values]);
 
   return (
     <>
@@ -45,7 +131,8 @@ export const Page = () => {
         container
         p={2}
         mb={5}
-        lg={11}
+        lg={12}
+
         sx={{
           borderRadius: (theme: any) => theme.spacing(2.5),
           border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
@@ -59,22 +146,52 @@ export const Page = () => {
         mt={4}
       >
         <Grid item>
-          <Body2 mb={2} fontWeight={500} fontSize={13}>
+          <Body2 mb={1} fontWeight={500} fontSize={13}>
             Header Text
           </Body2>
-          <InputText defaultValue={"Enter the header text"} multiline rows={2} onChange={() => console.log('na')} />
+          <InputText
+            sx={{
+              '& .MuiInputBase-root': {
+                borderColor: (theme) => theme.palette.grey['200'],
+                bgcolor: '#FCFCFC'
+              }
+            }}
+            placeholder={'Enter the header text'}
+            name='header'
+            value={formik.values.header}
+            multiline
+            rows={2}
+            onChange={formik.handleChange}
+          />
         </Grid>
         <Grid item mt={3}>
-          <Body2 mb={2} fontWeight={500} fontSize={13}>
+          <Body2 mb={1} fontWeight={500} fontSize={13}>
             Footer Text
           </Body2>
-          <InputText defaultValue={"Enter the footer text"} multiline rows={2} onChange={() => console.log('na')} />
+          <InputText
+            defaultValue={'Enter the footer text'}
+            name='footer'
+            value={formik.values.footer}
+            multiline
+            rows={2}
+            onChange={formik.handleChange}
+            sx={{
+              '& .MuiInputBase-root': {
+                borderColor: (theme) => theme.palette.grey['200'],
+                bgcolor: '#FCFCFC'
+              }
+            }}
+          />
         </Grid>
-        <Grid container direction={"row"} mt={4} justifyContent={"space-between"}>
-          <Grid item lg={2.5} >
-            <Body2 mb={2} fontWeight={500} fontSize={13}>
-              Margin right
-            </Body2>
+        <Grid
+          container
+          direction={'row'}
+          mt={4}
+          justifyContent={'space-between'}
+        >
+          <Grid item lg={2.5} xs={5.5}> <Body2 mb={1} fontWeight={500} fontSize={13}>
+            Margin right
+          </Body2>
             <InputText
               inputProps={{
                 style: {
@@ -82,14 +199,20 @@ export const Page = () => {
                   height: '30px',
                 },
               }}
-              defaultValue={"2/13/2024"}
-              onChange={() => console.log('na')}
+              name='margin.right'
+              value={formik.values.margin.right}
+              onChange={formik.handleChange}
+              sx={{
+                '& .MuiInputBase-root': {
+                  borderColor: (theme) => theme.palette.grey['200'],
+                  bgcolor: '#FCFCFC'
+                }
+              }}
             />
           </Grid>
-          <Grid item lg={2.5}>
-            <Body2 mb={2} fontWeight={500} fontSize={13}>
-              Margin Left
-            </Body2>
+          <Grid item lg={2.5} xs={5.5}> <Body2 mb={1} fontWeight={500} fontSize={13}>
+            Margin Left
+          </Body2>
             <InputText
               inputProps={{
                 style: {
@@ -97,12 +220,19 @@ export const Page = () => {
                   height: '30px',
                 },
               }}
-              defaultValue={"2/13/2024"}
-              onChange={() => console.log('na')}
+              name='margin.left'
+              value={formik.values.margin.left}
+              onChange={formik.handleChange}
+              sx={{
+                '& .MuiInputBase-root': {
+                  borderColor: (theme) => theme.palette.grey['200'],
+                  bgcolor: '#FCFCFC'
+                }
+              }}
             />
           </Grid>
-          <Grid item lg={2.5}>
-            <Body2 mb={2} fontWeight={500} fontSize={13}>
+          <Grid item lg={2.5} xs={5.5}>
+            <Body2 mb={1} fontWeight={500} fontSize={13}>
               Margin Top
             </Body2>
             <InputText
@@ -112,50 +242,100 @@ export const Page = () => {
                   height: '30px',
                 },
               }}
-              defaultValue={"2/13/2024"}
-              onChange={() => console.log('na')}
+              name='margin.top'
+              value={formik.values.margin.top}
+              onChange={formik.handleChange}
+              sx={{
+                '& .MuiInputBase-root': {
+                  borderColor: (theme) => theme.palette.grey['200'],
+                  bgcolor: '#FCFCFC'
+                }
+              }}
             />
-          </Grid>
-          <Grid item lg={2.5}>
-            <Body2 mb={2} fontWeight={500} fontSize={13}>
+          </Grid >
+          <Grid item lg={2.5} xs={5.5}>
+            <Body2 mb={1} fontWeight={500} fontSize={13}>
               Margin Bottom
             </Body2>
-            <InputText inputProps={{
-              style: {
-                padding: '.3rem',
-                height: '30px',
-              },
-            }}
-              defaultValue={"2/13/2024"}
-              onChange={() => console.log('na')}
+            <InputText
+              inputProps={{
+                style: {
+                  padding: '.3rem',
+                  height: '30px',
+                },
+              }}
+              name='margin.bottom'
+              value={formik.values.margin.bottom}
+              onChange={formik.handleChange}
+              sx={{
+                '& .MuiInputBase-root': {
+                  borderColor: (theme) => theme.palette.grey['200'],
+                  bgcolor: '#FCFCFC'
+                }
+              }}
             />
-          </Grid>
-        </Grid>
-        <Grid container direction={"row"} mt={4} justifyContent={"space-between"}>
-          <Grid item lg={2.5} >
-            <Body2 mb={2} fontWeight={500} fontSize={13}>
+          </Grid >
+        </Grid >
+        <Grid
+          container
+          direction={'row'}
+          mt={4}
+          justifyContent={'space-between'}
+        >
+          <Grid item lg={2.5} xs={5.5} >
+            <Body2 mb={1} fontWeight={500} fontSize={13}>
               Date Type
             </Body2>
             <Select
-              onChange={(value) => {
-                setBookingOne(value);
+              name='dateType'
+              value={formik.values.dateType}
+              onChange={(e) => {
+                console.log(e), formik.setFieldValue('dateType', e);
               }}
-              defaultValue='Date'
               fullWidth
+              sx={{
+
+                borderColor: (theme) => theme.palette.grey['200'],
+                bgcolor: '#FCFCFC',
+                width: '100%',
+                '& .MuiInputBase-root': {
+                  borderColor: (theme) => theme.palette.grey['200']
+                }
+              }}
             >
               {[
-                { value: 'Date', lable: 'Date' },
-                { value: 'Date and Time', lable: 'Date and Time' },
-                { value: 'Time', lable: 'Time' },
+                { value: 'date', lable: 'Date' },
+                { value: 'dateTime', lable: 'Date and Time' },
+                { value: 'time', lable: 'Time' },
               ].map((i) => (
                 <MenuItem value={i.value}>{i.lable}</MenuItem>
               ))}
             </Select>
           </Grid>
-          <Grid item lg={2.5}>
-            <Body2 mb={2} fontWeight={500} fontSize={13}>
-              Discount Text
-            </Body2>
+          <Grid item lg={2.5} xs={5.5}>       <Body2 mb={1} fontWeight={500} fontSize={13}>
+            Discount Text
+          </Body2>
+            <InputText
+              sx={{
+                '& .MuiInputBase-root': {
+                  borderColor: (theme) => theme.palette.grey['200'],
+                  bgcolor: '#FCFCFC'
+                }
+              }}
+              inputProps={{
+                style: {
+                  padding: '.3rem',
+                  height: '30px',
+                },
+              }}
+              name='discountText'
+              value={formik.values.discountText}
+              onChange={formik.handleChange}
+            />
+          </Grid>
+          <Grid item lg={2.5} xs={5.5}>      <Body2 mb={1} fontWeight={500} fontSize={13}>
+            Vat Text
+          </Body2>
             <InputText
               inputProps={{
                 style: {
@@ -163,14 +343,20 @@ export const Page = () => {
                   height: '30px',
                 },
               }}
-              defaultValue={"2/13/2024"}
-              onChange={() => console.log('na')}
+              name='vatText'
+              value={formik.values.vatText}
+              onChange={formik.handleChange}
+              sx={{
+                '& .MuiInputBase-root': {
+                  borderColor: (theme) => theme.palette.grey['200'],
+                  bgcolor: '#FCFCFC'
+                }
+              }}
             />
-          </Grid>
-          <Grid item lg={2.5}>
-            <Body2 mb={2} fontWeight={500} fontSize={13}>
-              Vat Text
-            </Body2>
+          </Grid >
+          <Grid item lg={2.5} xs={5.5}>      <Body2 mb={1} fontWeight={500} fontSize={13}>
+            Change Text
+          </Body2>
             <InputText
               inputProps={{
                 style: {
@@ -178,28 +364,26 @@ export const Page = () => {
                   height: '30px',
                 },
               }}
-              defaultValue={"2/13/2024"}
-              onChange={() => console.log('na')}
+              name='changeText'
+              value={formik.values.changeText}
+              onChange={formik.handleChange}
+              sx={{
+                '& .MuiInputBase-root': {
+                  borderColor: (theme) => theme.palette.grey['200'],
+                  bgcolor: '#FCFCFC'
+                }
+              }}
             />
-          </Grid>
-          <Grid item lg={2.5}>
-            <Body2 mb={2} fontWeight={500} fontSize={13}>
-              Change Text
-            </Body2>
-            <InputText inputProps={{
-              style: {
-                padding: '.3rem',
-                height: '30px',
-              },
-            }}
-              defaultValue={"2/13/2024"}
-              onChange={() => console.log('na')}
-            />
-          </Grid>
-        </Grid>
-        <Grid container direction={"row"} mt={4} justifyContent={"space-between"}>
-          <Grid item lg={5.5} >
-            <Body2 mb={2} fontWeight={500} fontSize={13}>
+          </Grid >
+        </Grid >
+        <Grid
+          container
+          direction={'row'}
+          mt={4}
+          justifyContent={'space-between'}
+        >
+          <Grid item lg={5.7} xs={5.5}>
+            <Body2 mb={1} fontWeight={500} fontSize={13}>
               Subtotal Text
             </Body2>
             <InputText
@@ -209,12 +393,19 @@ export const Page = () => {
                   height: '30px',
                 },
               }}
-              defaultValue={""}
-              onChange={() => console.log('na')}
+              sx={{
+                '& .MuiInputBase-root': {
+                  borderColor: (theme) => theme.palette.grey['200'],
+                  bgcolor: '#FCFCFC'
+                }
+              }}
+              name='subtotalText'
+              value={formik.values.subtotalText}
+              onChange={formik.handleChange}
             />
           </Grid>
-          <Grid item lg={5.5}>
-            <Body2 mb={2} fontWeight={500} fontSize={13}>
+          <Grid item lg={5.7} xs={5.5}>
+            <Body2 mb={1} fontWeight={500} fontSize={13}>
               Grand-total Text
             </Body2>
             <InputText
@@ -224,14 +415,22 @@ export const Page = () => {
                   height: '30px',
                 },
               }}
-              defaultValue={""}
-              onChange={() => console.log('na')}
+              name='grandtotalText'
+              value={formik.values.grandtotalText}
+              onChange={formik.handleChange}
+              sx={{
+                '& .MuiInputBase-root': {
+                  borderColor: (theme) => theme.palette.grey['200'],
+                  bgcolor: '#FCFCFC'
+                }
+              }}
             />
           </Grid>
-        </Grid>
-        <Grid mt={4} container direction={"column"}>
+        </Grid >
+        <Grid mt={4} container direction={'column'}>
           <Grid item>
             <FormControlLabel
+              name='enableShowEmployee'
               sx={{
                 marginTop: ' .5rem',
                 '& .MuiTypography-root': {
@@ -241,11 +440,10 @@ export const Page = () => {
               }}
               control={
                 <Switch
-                  defaultChecked={true}
                   sx={{ mr: 2 }}
                   size='medium'
-                  checked={bookingOne}
-                  onChange={() => console.log('')}
+                  checked={formik.values.enableShowEmployee}
+                  onChange={formik.handleChange}
                 />
               }
               label='Show Employee'
@@ -253,6 +451,7 @@ export const Page = () => {
           </Grid>
           <Grid item>
             <FormControlLabel
+              name='enableHideQuantity'
               sx={{
                 marginTop: ' .5rem',
                 '& .MuiTypography-root': {
@@ -262,11 +461,10 @@ export const Page = () => {
               }}
               control={
                 <Switch
-                  defaultChecked={true}
                   sx={{ mr: 2 }}
                   size='medium'
-                  checked={bookingOne}
-                  onChange={() => setBookingOne(!bookingOne)}
+                  checked={formik.values.enableHideQuantity}
+                  onChange={formik.handleChange}
                 />
               }
               label='Hide item Quantity'
@@ -281,13 +479,13 @@ export const Page = () => {
                   fontWeight: 500,
                 },
               }}
+              name='enableHideVat'
               control={
                 <Switch
-                  defaultChecked={true}
                   sx={{ mr: 2 }}
                   size='medium'
-                  checked={bookingOne}
-                  onChange={() => setBookingOne(!bookingOne)}
+                  checked={formik.values.enableHideVat}
+                  onChange={formik.handleChange}
                 />
               }
               label='Hide Vat'
@@ -304,11 +502,11 @@ export const Page = () => {
               }}
               control={
                 <Switch
-                  defaultChecked={true}
+                  name='enableHideChange'
                   sx={{ mr: 2 }}
                   size='medium'
-                  checked={bookingOne}
-                  onChange={() => setBookingOne(!bookingOne)}
+                  checked={formik.values.enableHideChange}
+                  onChange={formik.handleChange}
                 />
               }
               label='Hide Change'
@@ -325,11 +523,11 @@ export const Page = () => {
               }}
               control={
                 <Switch
-                  defaultChecked={true}
+                  name='enableHidePaymentMethod'
                   sx={{ mr: 2 }}
                   size='medium'
-                  checked={bookingOne}
-                  onChange={() => setBookingOne(!bookingOne)}
+                  checked={formik.values.enableHidePaymentMethod}
+                  onChange={formik.handleChange}
                 />
               }
               label='Hide Payment method'
@@ -354,9 +552,11 @@ export const Page = () => {
                 m: 0,
                 mr: 1,
                 cursor: 'pointer',
+                fontSize: '16px',
+                fontWeight: '500'
               }}
             />
-            Upload image(s)
+            Upload Logo
             <input
               id='fileInput'
               style={{
@@ -367,27 +567,28 @@ export const Page = () => {
               onChange={onImageChange}
             />
           </Typography>
-          <Grid container mt={2}>
-            {imageURLs.map((item) => (
-              <ImageFile item={item} handleDelete={handlePictureDelete} />
-            ))}
-          </Grid>
+
+          {imagesurl && (
+            <Grid container mt={2}>
+              <ImageFile item={imagesurl} handleDelete={handlePictureDelete} />
+            </Grid>
+          )}
         </Grid>
         <Grid item mt={2}>
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-            <Button variant='outlined' onClick={() => console.log("")}>
+            <Button variant='outlined' onClick={() => console.log('')}>
               Cancel
             </Button>
             <Button
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
-              onClick={() => console.log("")}
+              onClick={() => formik.handleSubmit()}
             >
               Save
             </Button>
           </Box>
         </Grid>
-      </Grid>
+      </Grid >
     </>
-  )
-} 
+  );
+};
