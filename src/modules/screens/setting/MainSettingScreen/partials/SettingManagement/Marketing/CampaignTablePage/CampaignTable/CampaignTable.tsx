@@ -1,18 +1,27 @@
 import { useState } from 'react';
-import { useMediaQuery, useTheme } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
+import { Pagination, useMediaQuery, useTheme } from '@mui/material';
 
 import { Box } from '@flyksoft/design';
 import { AddBottomButton } from '@flyksoft/modules/Components';
+import { ROUTES } from '@flyksoft/routes/router';
 
 import { CampaignDrawerAndFilter } from './CampaignDrawerAndFilter';
 import { CampaignInfoDrawer } from './CampaignInfoDrawer';
 import { TableOverview } from './TableOverview';
-
-export const CampaignTable = ({ rows, query, handleSetQuery }) => {
+export const CampaignTable = ({
+  rows,
+  query,
+  handleSetQuery,
+  page,
+  lastPage,
+  handlePageChange,
+}) => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const [campaignInfoOpen, setCampaignInfoOpen] = useState<boolean>(false);
   const [type, setType] = useState<string>('email');
+  const navigate = useNavigate();
   return (
     <>
       <Box>
@@ -35,14 +44,37 @@ export const CampaignTable = ({ rows, query, handleSetQuery }) => {
             justifyContent: 'space-between',
             alignItems: 'center',
             pt: 4,
+            ml: 2,
             '& button': {
               fontWeight: 600,
             },
           }}
           mb={4}
         >
+          <Pagination
+            sx={{
+              '& .MuiPaginationItem-previousNext ': {
+                backgroundColor: '#FCFCFC !important',
+              },
+            }}
+            size={!isMatch ? 'large' : 'medium'}
+            count={lastPage}
+            page={page}
+            defaultPage={1}
+            onChange={(_, value) => handlePageChange(value)}
+            shape='rounded'
+          />
           <Box></Box>
-          <AddBottomButton onclick={() => {}} />
+          <Box mr={2}>
+            <AddBottomButton
+              onclick={() =>
+                navigate(
+                  ROUTES.SETTING_MARKETING_EMAIL_AND_TEXT_MARKETING_CAMPAIGN
+                    .main.href
+                )
+              }
+            />
+          </Box>
         </Box>
       </Box>
       <CampaignInfoDrawer

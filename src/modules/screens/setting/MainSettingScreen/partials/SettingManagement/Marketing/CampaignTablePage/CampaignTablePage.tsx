@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { useGetCampaigns } from 'apis/settings/Marketing/Marketing';
@@ -14,7 +15,6 @@ export const MarketingCampaignTablePage = () => {
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
   console.log('query: ', query);
-  const [templateModalOpen, setTemplateModalOpen] = useState(false);
   const theme = useTheme();
   const { data, isLoading } = useGetCampaigns(page, query);
   console.log('data: ', data);
@@ -42,13 +42,20 @@ export const MarketingCampaignTablePage = () => {
             <MarketingSidebar />
           </Grid>
         )}
-        <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
-          <CampaignTable
-            rows={data?.results}
-            query={query}
-            handleSetQuery={(query: string) => setQuery(query)}
-          />
-        </Grid>
+        {isLoading ? (
+          <Skeleton width={100} />
+        ) : (
+          <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
+            <CampaignTable
+              rows={data?.results}
+              query={query}
+              handleSetQuery={(query: string) => setQuery(query)}
+              page={page}
+              lastPage={data?.lastPage}
+              handlePageChange={(page: number) => setPage(page)}
+            />
+          </Grid>
+        )}
       </Grid>
     </>
   );
