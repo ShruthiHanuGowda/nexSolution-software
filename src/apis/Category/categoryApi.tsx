@@ -122,7 +122,7 @@ export const useFetchCategoriesQuery = (
 
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery<{ results: TCategory[] }>(
-    'categories',
+    ['categories', type],
     () =>
       axios.get(`${BASE_URL}/categories?type=${type}`, {
         headers: {
