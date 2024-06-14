@@ -1,14 +1,20 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
-const createWaitlist = async (waitlist: any, token: string) => {
+const createWaitlist = async (
+  branchId: string,
+  waitlist: any,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/waitlist`, {
     method: 'POST',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(waitlist),
@@ -21,12 +27,14 @@ const createWaitlist = async (waitlist: any, token: string) => {
 export const useCreateWaitlist = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useMutation(
     (waitlist: any) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return createWaitlist(waitlist, loginResponse?.accessToken);
+      return createWaitlist(branchId!, waitlist, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {
@@ -39,11 +47,12 @@ export const useCreateWaitlist = () => {
   );
 };
 
-const fetchWaitlists = async (token: string) => {
+const fetchWaitlists = async (branchId: string, token: string) => {
   const response = await fetch(`${BASE_URL}/waitlists`, {
     method: 'Get',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
   });
@@ -55,13 +64,15 @@ const fetchWaitlists = async (token: string) => {
 
 export const useGetWaitlists = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    'waitlists',
+    ['waitlists', branchId],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchWaitlists(loginResponse?.accessToken);
+      return fetchWaitlists(branchId!, loginResponse?.accessToken);
     },
     {
       enabled: !!loginResponse?.accessToken,
@@ -69,10 +80,15 @@ export const useGetWaitlists = () => {
   );
 };
 
-const fetchWaitlistDetails = async (waitlistId: string, token: string) => {
+const fetchWaitlistDetails = async (
+  branchId: string,
+  waitlistId: string,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/waitlist/${waitlistId}/details`, {
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -82,14 +98,20 @@ const fetchWaitlistDetails = async (waitlistId: string, token: string) => {
 };
 export const useGetWaitlistDetails = (waitlistId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['waitlistDetails', waitlistId],
+    ['waitlistDetails', waitlistId, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchWaitlistDetails(waitlistId, loginResponse?.accessToken);
+      return fetchWaitlistDetails(
+        branchId!,
+        waitlistId,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!waitlistId && !!loginResponse?.accessToken,
@@ -97,11 +119,12 @@ export const useGetWaitlistDetails = (waitlistId: string) => {
   );
 };
 
-const deleteWaitlist = async (id: string, token: string) => {
+const deleteWaitlist = async (branchId: string, id: string, token: string) => {
   const response = await fetch(`${BASE_URL}/waitlist/${id}`, {
     method: 'DELETE',
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -113,13 +136,14 @@ const deleteWaitlist = async (id: string, token: string) => {
 export const useDeleteWaitlist = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (id: string) => {
       if (!loginResponse?.accessToken || !id) {
         throw new Error('Access token is not available');
       }
-      return deleteWaitlist(id, loginResponse?.accessToken);
+      return deleteWaitlist(branchId!, id, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {

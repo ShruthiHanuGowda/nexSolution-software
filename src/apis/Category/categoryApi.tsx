@@ -18,6 +18,7 @@ interface CategoryResponse extends Category {
   enableOnlineBooking: true;
 }
 const createCategory = async (
+  branchId: string,
   { name, type }: { name: string; type: string },
   token: string
 ) => {
@@ -25,6 +26,7 @@ const createCategory = async (
     method: 'POST',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
@@ -74,13 +76,14 @@ const deleteCategory = async (branchId: string, id: string, token: string) => {
 };
 
 const fetchCategoryDetails = async (
+  branchId: string,
   id: string,
   token: string
 ): Promise<CategoryResponse> => {
   const response = await fetch(`${BASE_URL}/category/${id}/details`, {
     headers: {
       token: token,
-      branchId: '1',
+      branchId: branchId,
     },
   });
   if (!response.ok) {
@@ -93,12 +96,18 @@ export const useCreateCategoryMutation = () => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const location = useLocation();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useMutation(
     ({ name, type }: Category) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return createCategory({ name, type }, loginResponse?.accessToken);
+      return createCategory(
+        branchId!,
+        { name, type },
+        loginResponse?.accessToken
+      );
     },
     {
       onSuccess: () => {
@@ -122,7 +131,7 @@ export const useFetchCategoriesQuery = (
 
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery<{ results: TCategory[] }>(
-    ['categories', type],
+    ['categories', type, branchId],
     () =>
       axios.get(`${BASE_URL}/categories?type=${type}`, {
         headers: {
@@ -198,13 +207,19 @@ export const useDeleteCategoryMutation = () => {
 
 export const useGetCategoryDetailsQuery = (serviceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery<CategoryResponse>(
-    ['categoryDetails', serviceId],
+    ['categoryDetails', serviceId, branchId],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchCategoryDetails(serviceId, loginResponse?.accessToken);
+      return fetchCategoryDetails(
+        branchId!,
+        serviceId,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!serviceId,

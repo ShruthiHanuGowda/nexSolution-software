@@ -1,13 +1,19 @@
 import { useQuery } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
-const fetchSearchPackages = async (query: string, token: string) => {
+const fetchSearchPackages = async (
+  branchId: string,
+  query: string,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/search/packages/${query}`, {
     headers: {
       token: token,
+      branchId,
       query: query,
     },
   });
@@ -19,14 +25,16 @@ const fetchSearchPackages = async (query: string, token: string) => {
 
 export const useSearchPackages = (query: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['searchPackages', query],
+    ['searchPackages', query, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchSearchPackages(query, loginResponse?.accessToken);
+      return fetchSearchPackages(branchId!, query, loginResponse?.accessToken);
     },
     {
       enabled: !!loginResponse?.accessToken,
@@ -34,10 +42,11 @@ export const useSearchPackages = (query: string) => {
   );
 };
 
-const fetchPackages = async (token: string) => {
+const fetchPackages = async (branchId: string, token: string) => {
   const response = await fetch(`${BASE_URL}/packages`, {
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -48,14 +57,16 @@ const fetchPackages = async (token: string) => {
 
 export const usePackages = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    'packages',
+    ['packages', branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchPackages(loginResponse?.accessToken);
+      return fetchPackages(branchId!, loginResponse?.accessToken);
     },
     {
       enabled: !!loginResponse?.accessToken,

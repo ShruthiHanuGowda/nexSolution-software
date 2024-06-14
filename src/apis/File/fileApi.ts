@@ -1,10 +1,11 @@
 import { useMutation } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
-const createFile = async (images: File[], token: string) => {
+const createFile = async (branchId: string, images: File[], token: string) => {
   const formData = new FormData();
   images.forEach((image) => {
     formData.append('files', image);
@@ -14,6 +15,7 @@ const createFile = async (images: File[], token: string) => {
     method: 'POST',
     headers: {
       token: token,
+      branchId,
     },
     body: formData,
   });
@@ -25,10 +27,12 @@ const createFile = async (images: File[], token: string) => {
 };
 export const useUploadImages = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useMutation((images: File[]) => {
     if (!loginResponse?.accessToken) {
       throw new Error('Access token is not available');
     }
-    return createFile(images, loginResponse.accessToken);
+    return createFile(branchId!, images, loginResponse.accessToken);
   });
 };

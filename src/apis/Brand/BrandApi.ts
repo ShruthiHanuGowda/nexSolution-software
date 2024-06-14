@@ -28,7 +28,7 @@ export const useGetBrands = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
   return useQuery(
-    'brands',
+    ['brands', branchId],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
@@ -74,7 +74,6 @@ export const useCreateBrand = () => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('brands');
-        // queryClient.refetchQueries('categories');
         navigate('../add-product');
       },
       onError: (error) => {
