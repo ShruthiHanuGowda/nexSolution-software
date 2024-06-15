@@ -125,6 +125,38 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     { name: 'Not Specified', id: 'notSpecified' },
   ]);
 
+  //code block to make all filters component work in edit mode
+  useEffect(() => {
+    console.log(
+      'campaignFilter.filter.withServiceProvider: ',
+      campaignFilter.filter.withServiceProvider
+    );
+    if (campaignFilter.edit) {
+      setWithServiceProviderSelected(campaignFilter.filter.withServiceProvider);
+      setWithServiceSelected(campaignFilter.filter.withService);
+      setWithServiceInCategorySelected(
+        campaignFilter.filter.withServiceInCategory
+      );
+      setGenderSelected(campaignFilter.filter.gender);
+      setAtLocationSelected(campaignFilter.filter.atLocation);
+      setCampaignFilter((prevState) => {
+        return {
+          ...prevState,
+          filter: {
+            ...prevState.filter,
+            withServiceProvider: campaignFilter.filter.withServiceProvider.map(
+              (itm) => itm.id
+            ),
+            withService: campaignFilter.filter.withService.map((itm) => itm.id),
+            withServiceInCategory:
+              campaignFilter.filter.withServiceInCategory.map((itm) => itm.id),
+            gender: campaignFilter.filter.gender.map((itm) => itm.id),
+            atLocation: campaignFilter.filter.atLocation.map((itm) => itm.id),
+          },
+        };
+      });
+    }
+  }, [campaignFilter.edit]);
   const boxRef = useRef(null);
 
   useEffect(() => {
@@ -177,6 +209,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
   };
 
   const handleServiceChange = (value: IOption) => {
+    console.log('valuuuuuu: ', value);
     setWithServiceSelected((prevState) => {
       if (prevState.some((withSrv) => withSrv.name === value.name)) {
         return prevState.filter((item) => item.name !== value.name);

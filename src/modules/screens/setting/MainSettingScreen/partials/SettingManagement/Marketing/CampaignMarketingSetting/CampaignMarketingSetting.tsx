@@ -30,7 +30,7 @@ export const CampaignMarketingSetting = () => {
     handleEditCampaign,
     isLoading: editIsLoading,
     isSuccess: editIsSuccess,
-  } = useEditCampaign();
+  } = useEditCampaign(campaignFilter.id);
   const handleSave = () => {
     const sendFinalCampaignObject = {
       ...campaignFilter,
@@ -60,6 +60,12 @@ export const CampaignMarketingSetting = () => {
       navigate(ROUTES.SETTING_MARKETING_CAMPAIGN_TABLE.main.href);
     }
   }, [isSuccess]);
+
+  useEffect(() => {
+    if (editIsSuccess) {
+      navigate(`${ROUTES.SETTING_MARKETING_CAMPAIGN_TABLE.main.href}`);
+    }
+  }, [editIsSuccess]);
 
   return (
     <>

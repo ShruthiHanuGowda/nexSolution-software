@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useParams } from 'react-router-dom';
+import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { useGetCampaignDetails } from 'apis/settings/Marketing/Marketing';
@@ -78,6 +79,52 @@ export const EmailAndTextMarketing = ({ edit }) => {
     if (campaignDetail && edit) {
       setCampaignFilter({ ...campaignDetail, id: id, edit: true });
       formik.setValues(campaignDetail);
+    } else {
+      setCampaignFilter({
+        name: '',
+        subject: '',
+        preview: '',
+        customerType: '',
+        filter: {
+          withServiceProvider: [],
+          withService: [],
+          withServiceInCategory: [],
+          atLocation: [],
+          onDate: {
+            startDate: '',
+            endDate: '',
+          },
+          moreThanDaysAgo: {
+            daysAgo: 0,
+            enableClientsWithNoAppointments: false,
+          },
+          hasFutureAppointment: false,
+          hasNoFutureAppointment: false,
+          profileCreatedOn: {
+            startDate: '',
+            endDate: '',
+          },
+          hadFirstAppointmentOn: {
+            startDate: '',
+            endDate: '',
+          },
+          spentMoreThan: 0,
+          hasMembership: [],
+          birthday: [],
+          gender: [],
+          referredBy: '',
+          tag: '',
+        },
+        deliveryMethod: '',
+        content: '',
+        sendType: '',
+        status: 'draft',
+        schedule: {
+          date: '',
+          time: '',
+        },
+      });
+      formik.resetForm();
     }
   }, [campaignDetail]);
 
@@ -174,43 +221,54 @@ export const EmailAndTextMarketing = ({ edit }) => {
             </Grid>
           )}
           <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}>
-            <Grid item>
-              <NewCampaign edit={edit} formik={formik} />
-              <SendCampaignTo edit={edit} formik={formik} />
-              <DeliveryMethod
-                edit={edit}
-                setDeliverMethod={setDeliverMethod}
-                deliverMethod={deliverMethod}
-                formik={formik}
-              />
-              <MatchCustomer />
-              <Grid
-                item
-                lg={11}
-                sx={{
-                  width: '550px',
-                  [theme.breakpoints.down('sm')]: {
-                    width: 'auto',
-                  },
-                }}
-                direction='column'
-              >
-                <Box
-                  sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
+            {campaignDetailIsLoading ? (
+              <Box ml={2}>
+                <Skeleton width={100} height={30} />
+              </Box>
+            ) : (
+              <Grid item>
+                <NewCampaign edit={edit} formik={formik} />
+                <SendCampaignTo edit={edit} formik={formik} />
+                <DeliveryMethod
+                  edit={edit}
+                  setDeliverMethod={setDeliverMethod}
+                  deliverMethod={deliverMethod}
+                  formik={formik}
+                />
+                <MatchCustomer />
+                <Grid
+                  item
+                  lg={11}
+                  sx={{
+                    width: '550px',
+                    [theme.breakpoints.down('sm')]: {
+                      width: 'auto',
+                    },
+                  }}
+                  direction='column'
                 >
-                  <Button variant='outlined' onClick={() => navigate(-1)}>
-                    Cancel
-                  </Button>
-                  <Button
-                    sx={{ borderRadius: '10px !important', px: 4 }}
-                    variant='contained'
-                    type='submit'
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      justifyContent: 'end',
+                      gap: 2,
+                      py: 4,
+                    }}
                   >
-                    Next
-                  </Button>
-                </Box>
+                    <Button variant='outlined' onClick={() => navigate(-1)}>
+                      Cancel
+                    </Button>
+                    <Button
+                      sx={{ borderRadius: '10px !important', px: 4 }}
+                      variant='contained'
+                      type='submit'
+                    >
+                      Next
+                    </Button>
+                  </Box>
+                </Grid>
               </Grid>
-            </Grid>
+            )}
           </Grid>
         </Grid>
       </form>

@@ -232,7 +232,10 @@ export const SendCampaignTime = () => {
                   </Body2>
                   <Select
                     sx={{ marginLeft: '2rem', border: 'none' }}
-                    value={campaignFilter?.schedule?.time}
+                    value={moment(
+                      campaignFilter?.schedule?.time,
+                      'HH:mm:ss  '
+                    ).format('h:mm A')}
                     onChange={(value) => handleTimeChange(value)}
                   >
                     {timeArray.map((i) => (

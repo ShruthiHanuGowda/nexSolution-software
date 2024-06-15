@@ -175,7 +175,7 @@ export const useDeletePhoto = () => {
   return { deletePhotoHandler, isLoading, isSuccess };
 };
 
-export const useEditCampaign = () => {
+export const useEditCampaign = (id: string) => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
   const {
@@ -187,8 +187,8 @@ export const useEditCampaign = () => {
     mutationFn: (body: CampaignFormValues & { id: string }) =>
       axios.put(`${BASE_URL}/campaign`, body),
     onSuccess: () => {
-      queryClient.invalidateQueries(['campaigns']);
-      queryClient.invalidateQueries(['campaign-detail']);
+      queryClient.refetchQueries(['campaigns']);
+      queryClient.refetchQueries(['campaign-detail', id]);
 
       setAlert({
         open: true,
