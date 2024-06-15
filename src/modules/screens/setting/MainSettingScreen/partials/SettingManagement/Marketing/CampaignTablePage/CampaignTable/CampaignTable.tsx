@@ -23,6 +23,19 @@ export const CampaignTable = ({
   const [type, setType] = useState<string>('email');
   const [campaignId, setCampaignId] = useState('');
   const navigate = useNavigate();
+  const handleCampaignNavigationBasedOnStatus = (
+    id: string,
+    status: string
+  ) => {
+    if (status === 'draft') {
+      navigate(
+        `${ROUTES.SETTING_MARKETING_EMAIL_AND_TEXT_MARKETING_CAMPAIGN.main.href}/${id}`
+      );
+    } else {
+      setCampaignInfoOpen(true);
+      setCampaignId(id);
+    }
+  };
   return (
     <>
       <Box>
@@ -32,10 +45,9 @@ export const CampaignTable = ({
         />
         <Box sx={{ flex: 1 }}>
           <TableOverview
-            onClickDetail={(id: string) => {
-              setCampaignInfoOpen(true);
-              setCampaignId(id);
-            }}
+            onClickDetail={(id: string, status: string) =>
+              handleCampaignNavigationBasedOnStatus(id, status)
+            }
             rows={rows}
           />
         </Box>

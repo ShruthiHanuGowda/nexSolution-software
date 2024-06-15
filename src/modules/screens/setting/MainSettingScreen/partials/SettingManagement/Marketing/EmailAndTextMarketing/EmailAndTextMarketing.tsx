@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useParams } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
+import { useGetCampaignDetails } from 'apis/settings/Marketing/Marketing';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
 import { campaignSchema } from 'schemas';
@@ -15,6 +17,7 @@ import { DeliveryMethod } from './partials/DeliverMethod/DeliverMethod';
 import { MatchCustomer } from './partials/MatchCustomer/MatchCustomer';
 import { NewCampaign } from './partials/NewCampaign/NewCampaign';
 import { SendCampaignTo } from './partials/SendCampaignTo/SendCampaignTo';
+
 export const campaignFilterAtom = atom({
   name: '',
   subject: '',
@@ -53,25 +56,30 @@ export const campaignFilterAtom = atom({
   deliveryMethod: '',
   content: '',
   sendType: '',
-  status: 'queue',
+  status: 'draft',
   schedule: {
     date: '',
     time: '',
   },
 });
 
-export const EmailAndTextMarketing = () => {
+export const EmailAndTextMarketing = ({ edit }) => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const navigate = useNavigate();
   const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
   const [deliverMethod, setDeliverMethod] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const handleSaveNavigation = () => {
-    if (deliverMethod === 'text') {
-      navigate(ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.href);
-    } else navigate(ROUTES.SETTING_MARKETING_CONTENT.main.href);
-  };
+  const { id } = useParams();
+  const { campaignDetail, isLoading: campaignDetailIsLoading } =
+    useGetCampaignDetails(id);
+
+  useEffect(() => {
+    if (campaignDetail && edit) {
+      setCampaignFilter({ ...campaignDetail, id: id, edit: true });
+      formik.setValues(campaignDetail);
+    }
+  }, [campaignDetail]);
 
   useEffect(() => {
     if (isSubmitted) {
@@ -80,7 +88,6 @@ export const EmailAndTextMarketing = () => {
   }, [isSubmitted]);
 
   const onSubmit = (values, actions) => {
-    console.log('valuessss: ', values);
     setCampaignFilter((prevState) => {
       return {
         ...prevState,
@@ -168,9 +175,10 @@ export const EmailAndTextMarketing = () => {
           )}
           <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}>
             <Grid item>
-              <NewCampaign formik={formik} />
-              <SendCampaignTo formik={formik} />
+              <NewCampaign edit={edit} formik={formik} />
+              <SendCampaignTo edit={edit} formik={formik} />
               <DeliveryMethod
+                edit={edit}
                 setDeliverMethod={setDeliverMethod}
                 deliverMethod={deliverMethod}
                 formik={formik}

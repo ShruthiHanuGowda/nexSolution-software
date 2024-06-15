@@ -59,7 +59,6 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     ''
   );
   const { branches, isLoading: branchesIsLoading } = useGetBranches();
-  const [sendTo, setSendTo] = useState('allcustomer');
   const [showFilter, setShowFilter] = useState(false);
   const [filterValue, setFilterValue] = useState('');
   const [withServiceProviderSelected, setWithServiceProviderSelected] =
@@ -127,6 +126,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
   ]);
 
   const boxRef = useRef(null);
+
   useEffect(() => {
     if (
       filterValue === 'Has future appointment' ||
@@ -497,7 +497,6 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
   };
 
   function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
-    setSendTo((event.target as HTMLInputElement).value);
     formik.setFieldValue('customerType', event.target.value);
     setCampaignFilter((prevState) => {
       return {
@@ -736,7 +735,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
           <RadioGroup
             aria-labelledby='demo-controlled-radio-buttons-group'
             name='controlled-radio-buttons-group'
-            value={sendTo}
+            value={campaignFilter.customerType}
             onChange={handleIncDecRadioChange}
             sx={{
               display: 'flex',
@@ -787,7 +786,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
             </Body2>
           </RadioGroup>
         </Grid>
-        {sendTo === 'filter' ? (
+        {campaignFilter.customerType === 'filter' ? (
           <Grid ml={2} item mt={2}>
             <Body2 mb={2}>Filters:</Body2>
             {withServiceProviderSelected.length ? (
@@ -831,10 +830,11 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                 onDelete={() => handleDeleteOnDateFilter()}
               />
             ) : null}
-            {campaignFilter.filter.onDate.endDate !== '' ? (
+            {campaignFilter.filter?.onDate?.endDate !== '' &&
+            campaignFilter.filter?.onDate ? (
               <FilterItem
                 property='on date'
-                value={`${campaignFilter.filter.onDate.startDate} - ${campaignFilter.filter.onDate.endDate}`}
+                value={`${campaignFilter.filter.onDate?.startDate} - ${campaignFilter.filter.onDate.endDate}`}
                 onDelete={() => handleDeleteOnDateFilter()}
               />
             ) : null}
@@ -845,10 +845,11 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                 onDelete={() => handleDeleteProfileCreatedOn()}
               />
             ) : null}
-            {campaignFilter.filter.profileCreatedOn.endDate !== '' ? (
+            {campaignFilter.filter.profileCreatedOn?.endDate !== '' &&
+            campaignFilter.filter.profileCreatedOn ? (
               <FilterItem
                 property='profile created on'
-                value={`${campaignFilter.filter.profileCreatedOn.startDate} - ${campaignFilter.filter.profileCreatedOn.endDate}`}
+                value={`${campaignFilter.filter.profileCreatedOn?.startDate} - ${campaignFilter.filter.profileCreatedOn.endDate}`}
                 onDelete={() => handleDeleteProfileCreatedOn()}
               />
             ) : null}
@@ -859,10 +860,11 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                 onDelete={() => handleDeleteFirstAppointment()}
               />
             ) : null}
-            {campaignFilter.filter.hadFirstAppointmentOn.endDate !== '' ? (
+            {campaignFilter.filter.hadFirstAppointmentOn?.endDate !== '' &&
+            campaignFilter.filter.hadFirstAppointmentOn ? (
               <FilterItem
                 property='had first appointment on'
-                value={`${campaignFilter.filter.hadFirstAppointmentOn.startDate} - ${campaignFilter.filter.hadFirstAppointmentOn.endDate}`}
+                value={`${campaignFilter.filter.hadFirstAppointmentOn?.startDate} - ${campaignFilter.filter.hadFirstAppointmentOn.endDate}`}
                 onDelete={() => handleDeleteFirstAppointment()}
               />
             ) : null}

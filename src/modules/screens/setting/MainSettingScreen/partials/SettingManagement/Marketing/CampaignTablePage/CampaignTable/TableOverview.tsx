@@ -57,7 +57,7 @@ export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
             <TableRow
               sx={{ cursor: 'pointer' }}
               key={row.id}
-              onClick={() => props.onClickDetail(row.id)}
+              onClick={() => props.onClickDetail(row.id, row.status)}
             >
               <TableCell scope='row'>
                 {row.name}

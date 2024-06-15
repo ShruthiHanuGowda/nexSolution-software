@@ -1,6 +1,6 @@
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import axios, { isAxiosError } from 'axios';
 import { useSetAtom } from 'jotai';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { CampaignFormValues } from 'types/Campaign/Campaign';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -143,7 +143,6 @@ export const useGetPhotos = (page: number) => {
   return { data, isLoading };
 };
 
-
 export const useDeletePhoto = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
@@ -174,4 +173,38 @@ export const useDeletePhoto = () => {
     },
   });
   return { deletePhotoHandler, isLoading, isSuccess };
+};
+
+export const useEditCampaign = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const {
+    mutateAsync: handleEditCampaign,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['update-campaign'],
+    mutationFn: (body: CampaignFormValues & { id: string }) =>
+      axios.put(`${BASE_URL}/campaign`, body),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['campaigns']);
+      queryClient.invalidateQueries(['campaign-detail']);
+
+      setAlert({
+        open: true,
+        message: 'Cover updated successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { handleEditCampaign, isLoading, isSuccess };
 };

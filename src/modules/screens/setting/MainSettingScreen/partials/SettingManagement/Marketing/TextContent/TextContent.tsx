@@ -12,7 +12,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { campaignFilterAtom } from '../EmailAndTextMarketing/EmailAndTextMarketing';
 import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
 
-export const TextContent = () => {
+export const TextContent = ({ edit }) => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const navigate = useNavigate();
@@ -76,7 +76,7 @@ export const TextContent = () => {
             <Grid item lg={12} gap={2} mt={2}>
               <WYSEditor
                 placeholder={'Enter the text of marketing text message'}
-                value={''}
+                value={campaignFilter?.content}
                 onChange={(value: string) => {
                   setHasError(false);
                   setCampaignFilter((prevState) => {

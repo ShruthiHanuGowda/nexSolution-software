@@ -20,11 +20,9 @@ import { campaignFilterAtom } from '../../../EmailAndTextMarketing/EmailAndTextM
 export const SendCampaignTime = () => {
   const theme = useTheme();
   const [advancedOpt, setAdvancedOpt] = useState<boolean>(false);
-  const [sendTo, setSendTo] = useState('');
   const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
 
   function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
-    setSendTo((event.target as HTMLInputElement).value);
     setCampaignFilter((prevState) => {
       return {
         ...prevState,
@@ -133,7 +131,7 @@ export const SendCampaignTime = () => {
           <RadioGroup
             aria-labelledby='demo-controlled-radio-buttons-group'
             name='controlled-radio-buttons-group'
-            value={sendTo}
+            value={campaignFilter.sendType}
             onChange={handleIncDecRadioChange}
             sx={{
               display: 'flex',
@@ -183,7 +181,7 @@ export const SendCampaignTime = () => {
             >
               Schedule the campaign to send at a later date and time
             </Body2>
-            {sendTo === 'later' ? (
+            {campaignFilter.sendType === 'later' ? (
               <Box sx={{ display: 'flex', flexDirection: 'column' }}>
                 <Box
                   ml={4}
@@ -205,7 +203,7 @@ export const SendCampaignTime = () => {
                   </Body2>
                   <Select
                     sx={{ marginLeft: '2rem', border: 'none' }}
-                    value={campaignFilter.schedule.date}
+                    value={campaignFilter?.schedule?.date}
                     onChange={(value) => handleDayChange(value)}
                   >
                     {days.map((i) => (
@@ -234,7 +232,7 @@ export const SendCampaignTime = () => {
                   </Body2>
                   <Select
                     sx={{ marginLeft: '2rem', border: 'none' }}
-                    value={'10:00 PM'}
+                    value={campaignFilter?.schedule?.time}
                     onChange={(value) => handleTimeChange(value)}
                   >
                     {timeArray.map((i) => (
