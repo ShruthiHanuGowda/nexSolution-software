@@ -1,20 +1,34 @@
-import { useState } from 'react'
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { useTheme } from '@mui/system';
 import {
   Grid
 } from '@flyksoft/design/components';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
+import { useTheme } from '@mui/system';
+import { getAdvancedSettingResult, updatesignatureOptions } from 'apis/settings/advanceSetting/advanceSettingApi';
+import { FC, useEffect, useState } from 'react';
+import { QueryObserverResult, RefetchOptions, RefetchQueryFilters } from 'react-query';
 
-export const SignatureOption = () => {
+interface SignatureOptionProps {
+  data: getAdvancedSettingResult["signatureOptions"],
+  advanceSettingRefetch: <TPageData>(options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>
+}
+export const SignatureOption: FC<SignatureOptionProps> = ({ data, advanceSettingRefetch }) => {
   const theme = useTheme();
   const [askForSignature, setAskForSignature] = useState<boolean>(false);
+  useEffect(() => {
+    if (data) {
+      setAskForSignature(data.isActive);
+    }
+  }, [data])
 
+  const updateSignature = async (data: boolean) => {
+    await updatesignatureOptions(!data)
+    await advanceSettingRefetch()
+  }
   return (
     <Grid
       item
-      p={2}
+      p={'32px'}
       mb={2}
       lg={11}
       sx={{
@@ -52,11 +66,16 @@ export const SignatureOption = () => {
             }}
             control={
               <Switch
-                defaultChecked={true}
+
                 sx={{ mr: 2 }}
                 size='medium'
                 checked={askForSignature}
-                onChange={() => setAskForSignature(!askForSignature)}
+                onChange={() => {
+                  setAskForSignature((prev => {
+                    updateSignature(!prev)
+                    return !prev
+                  }))
+                }}
               />
             }
             label='Ask customers for a signature'

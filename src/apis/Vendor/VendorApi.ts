@@ -29,7 +29,7 @@ export const useGetVendors = () => {
 
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    'vendors',
+    ['vendors', branchId],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
@@ -197,6 +197,7 @@ export const useDeleteVendor = () => {
 };
 
 const fetchVendorProducts = async (
+  branchId: string,
   vendorId: string,
   query: string,
   page: string,
@@ -207,6 +208,7 @@ const fetchVendorProducts = async (
     {
       headers: {
         token: token,
+        branchId,
       },
     }
   );
@@ -221,14 +223,17 @@ export const useGetVendorProducts = (
   query: string
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['vendorProducts', vendorId, page, query],
+    ['vendorProducts', vendorId, page, query, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
       return fetchVendorProducts(
+        branchId!,
         vendorId,
         query,
         page,
@@ -241,10 +246,15 @@ export const useGetVendorProducts = (
   );
 };
 
-const fetchVendorCategories = async (vendorId: string, token: string) => {
+const fetchVendorCategories = async (
+  branchId: string,
+  vendorId: string,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/vendor/${vendorId}/categories`, {
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -254,14 +264,20 @@ const fetchVendorCategories = async (vendorId: string, token: string) => {
 };
 export const useGetVendorCategories = (vendorId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['vendorCategories', vendorId],
+    ['vendorCategories', vendorId, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchVendorCategories(vendorId, loginResponse?.accessToken);
+      return fetchVendorCategories(
+        branchId!,
+        vendorId,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!vendorId && !!loginResponse?.accessToken,
@@ -269,10 +285,15 @@ export const useGetVendorCategories = (vendorId: string) => {
   );
 };
 
-const fetchVendorBrands = async (vendorId: string, token: string) => {
+const fetchVendorBrands = async (
+  branchId: string,
+  vendorId: string,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/vendor/${vendorId}/brands`, {
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -282,14 +303,16 @@ const fetchVendorBrands = async (vendorId: string, token: string) => {
 };
 export const useGetVendorBrands = (vendorId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['vendorBrands', vendorId],
+    ['vendorBrands', vendorId, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchVendorBrands(vendorId, loginResponse?.accessToken);
+      return fetchVendorBrands(branchId!, vendorId, loginResponse?.accessToken);
     },
     {
       enabled: !!vendorId && !!loginResponse?.accessToken,

@@ -22,7 +22,7 @@ import {
   useSearchBackBarProduct,
   useUpdateBackBar,
 } from 'apis/settings/backbar/useBackBar';
-import dayjs from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
 import { useEffect, useState } from 'react';
 import SearchProductEmployee from '../PaymentCheckoutBackBarSearchEmployee';
 import SearchProductBackbar from '../PaymentCheckoutBackBarSearchProduct';
@@ -54,7 +54,7 @@ const PaymentCheckoutNewBackbar = ({
   const details = useBackBarDetails();
   const updateFunction = useUpdateBackBar();
   const [addNewProduct, setAddNewProduct] = useState(false);
-  const [date, setDate] = useState('');
+  const [date, setDate] = useState<Dayjs | null>(null);
   const [BackbarNumber, setBackbarNumber] = useState('');
   const [backbarData, setBackbarData] = useState<
     {
@@ -129,7 +129,7 @@ const PaymentCheckoutNewBackbar = ({
 
     // Insert the converted items into the state
     setBackbarData((prevData) => [...prevData, ...convertedItems]);
-    setDate(editdata.date);
+    setDate(dayjs(editdata.date));
     setBackbarNumber(editdata.backbarNumber);
   };
   useEffect(() => {
@@ -175,7 +175,7 @@ const PaymentCheckoutNewBackbar = ({
             sx={{ color: '#808080', fontWeight: '500' }}
             mb={2}
           >
-            Date Order : {editItemID && dayjs(date).format('MMMM D, YYYY')}
+            Date Order
           </Typography>
           <Typography
             variant='body1'
@@ -222,7 +222,8 @@ const PaymentCheckoutNewBackbar = ({
                 },
               }}
               name={'startDate'}
-              // value={dayjs(date).format('MMMM D, YYYY')}
+              value={dayjs(date)}
+
               format='MMMM D, YYYY'
               // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
               // defaultValue={'June 20, 2024'}
@@ -428,7 +429,7 @@ const PaymentCheckoutNewBackbar = ({
                 try {
                   await updateFunction.mutateAsync({
                     id: editItemID,
-                    date: date,
+                    date: String(date),
                     items: backbarData.map((item) => {
                       return {
                         ...item,
@@ -460,7 +461,7 @@ const PaymentCheckoutNewBackbar = ({
               onClick={async () => {
                 try {
                   await handleCreateBackBar({
-                    date: date,
+                    date: String(date),
                     items: backbarData.map((item) => {
                       return {
                         ...item,

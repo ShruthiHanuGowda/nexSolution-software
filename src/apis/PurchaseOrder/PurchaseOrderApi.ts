@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import {
@@ -10,6 +11,7 @@ import {
 } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder';
 
 const fetchPurchaseOrders = async (
+  branchId: string,
   vendorId: string,
   poNumber: number,
   status: string,
@@ -30,6 +32,7 @@ const fetchPurchaseOrders = async (
   const response = await fetch(url, {
     headers: {
       token: token,
+      branchId,
     },
     method: 'GET',
   });
@@ -49,13 +52,24 @@ export const useGetPurchaseOrders = (
   endDate: string
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['purchaseOrders', vendorId, poNumber, status, startDate, endDate],
+    [
+      'purchaseOrders',
+      vendorId,
+      poNumber,
+      status,
+      startDate,
+      endDate,
+      branchId,
+    ],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
       return fetchPurchaseOrders(
+        branchId!,
         vendorId,
         poNumber,
         status,
@@ -70,10 +84,15 @@ export const useGetPurchaseOrders = (
   );
 };
 
-const fetchPurchaseOrderDetails = async (id: string, token: string) => {
+const fetchPurchaseOrderDetails = async (
+  branchId: string,
+  id: string,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/purchaseOrder/${id}/details`, {
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -83,14 +102,17 @@ const fetchPurchaseOrderDetails = async (id: string, token: string) => {
 };
 export const useGePurchaseOrderDetails = (purchaseOrderId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['purchaseOrderDetails', purchaseOrderId],
+    ['purchaseOrderDetails', purchaseOrderId, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
       return fetchPurchaseOrderDetails(
+        branchId!,
         purchaseOrderId,
         loginResponse?.accessToken
       );
@@ -101,11 +123,16 @@ export const useGePurchaseOrderDetails = (purchaseOrderId: string) => {
   );
 };
 
-const createPurchaseOrder = async (purchaseOrder: any, token: string) => {
+const createPurchaseOrder = async (
+  branchId: string,
+  purchaseOrder: any,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/purchaseOrder`, {
     method: 'POST',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(purchaseOrder),
@@ -121,12 +148,18 @@ export const useCreatePurchaseOrder = () => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const setPurchaseOrder = useSetAtom(purchaseOrderAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useMutation(
     (purchaseOrder: any) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return createPurchaseOrder(purchaseOrder, loginResponse.accessToken);
+      return createPurchaseOrder(
+        branchId!,
+        purchaseOrder,
+        loginResponse.accessToken
+      );
     },
     {
       onSuccess: () => {
@@ -138,11 +171,16 @@ export const useCreatePurchaseOrder = () => {
   );
 };
 
-const deletePurchaseOrder = async (id: string, token: string) => {
+const deletePurchaseOrder = async (
+  branchId: string,
+  id: string,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/purchaseOrder/${id}`, {
     method: 'DELETE',
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -154,13 +192,14 @@ const deletePurchaseOrder = async (id: string, token: string) => {
 export const useDeletePurchaseOrder = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (id: string) => {
       if (!loginResponse?.accessToken || !id) {
         throw new Error('Access token is not available');
       }
-      return deletePurchaseOrder(id, loginResponse?.accessToken);
+      return deletePurchaseOrder(branchId!, id, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {
@@ -171,6 +210,7 @@ export const useDeletePurchaseOrder = () => {
 };
 
 const updatePurchaseOrderReceive = async (
+  branchId: string,
   id: string,
   receive: any,
   token: string
@@ -179,6 +219,7 @@ const updatePurchaseOrderReceive = async (
     method: 'PATCH',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
@@ -195,6 +236,7 @@ export const usePurchaseOrderReceive = (id: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (receive) => {
@@ -202,6 +244,7 @@ export const usePurchaseOrderReceive = (id: string) => {
         throw new Error('Access token is not available');
       }
       return updatePurchaseOrderReceive(
+        branchId!,
         id,
         receive,
         loginResponse?.accessToken
@@ -217,11 +260,16 @@ export const usePurchaseOrderReceive = (id: string) => {
   );
 };
 
-const fetchPurchaseReorder = async (id: string, token: string) => {
+const fetchPurchaseReorder = async (
+  branchId: string,
+  id: string,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/purchaseOrder/${id}/reorder`, {
     method: 'POST',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
   });
@@ -234,13 +282,14 @@ const fetchPurchaseReorder = async (id: string, token: string) => {
 export const usePurchaseReorder = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (id: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchPurchaseReorder(id, loginResponse?.accessToken);
+      return fetchPurchaseReorder(branchId!, id, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {
@@ -251,6 +300,7 @@ export const usePurchaseReorder = () => {
 };
 
 const fetchPurchaseChangeStatus = async (
+  branchId: string,
   id: string,
   status: string,
   token: string
@@ -261,6 +311,7 @@ const fetchPurchaseChangeStatus = async (
       method: 'PATCH',
       headers: {
         token: token,
+        branchId,
         'Content-Type': 'application/json',
       },
     }
@@ -274,13 +325,19 @@ const fetchPurchaseChangeStatus = async (
 export const usePurchaseChangeStatus = (id: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (status: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchPurchaseChangeStatus(id, status, loginResponse?.accessToken);
+      return fetchPurchaseChangeStatus(
+        branchId!,
+        id,
+        status,
+        loginResponse?.accessToken
+      );
     },
     {
       onSuccess: () => {

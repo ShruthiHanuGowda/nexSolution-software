@@ -1,6 +1,6 @@
+import { useMutation, useQuery } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
-import { useMutation, useQuery } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -79,7 +79,7 @@ export const useGetResourceGroupItems = (resourceGroupId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['resourceGroupItems', resourceGroupId],
+    ['resourceGroupItems', resourceGroupId, branchId],
     () => {
       if (!loginResponse?.accessToken || !resourceGroupId) {
         throw new Error('Access token is not available');

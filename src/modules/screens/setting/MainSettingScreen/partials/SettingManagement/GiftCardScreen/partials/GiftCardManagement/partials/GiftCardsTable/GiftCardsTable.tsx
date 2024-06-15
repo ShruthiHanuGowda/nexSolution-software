@@ -28,12 +28,6 @@ export const GiftCardsTable = () => {
           <TableOverview refech={!newTimeDrawerOpen} />
         </Box>
 
-        <NewGiftCardDrawer
-          open={newTimeDrawerOpen || giftCardEditing.showModal}
-          onClose={() => { setNewTimeDrawerOpen(false); setgiftCardEditing({ ...giftCardEditing, showModal: false }) }}
-          Editing={giftCardEditing}
-
-        />
       </Box>
     </>
   );

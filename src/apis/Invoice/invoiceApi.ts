@@ -1,15 +1,21 @@
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { finalCheckoutAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/FinalCheckoutDrawer';
 import { paymentDrawerAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/PaymentDrawer';
-const fetchInvoiceDetail = async (id: string, token: string) => {
+const fetchInvoiceDetail = async (
+  branchId: string,
+  id: string,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/invoice/${id}/details`, {
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -20,14 +26,16 @@ const fetchInvoiceDetail = async (id: string, token: string) => {
 
 export const useGetInvoiceDetail = (id: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['invoiceDetail', id],
+    ['invoiceDetail', id, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchInvoiceDetail(id, loginResponse?.accessToken);
+      return fetchInvoiceDetail(branchId!, id, loginResponse?.accessToken);
     },
     {
       enabled: !!id && !!loginResponse?.accessToken,
@@ -36,6 +44,7 @@ export const useGetInvoiceDetail = (id: string) => {
 };
 
 const updateInvoiceCustomer = async (
+  branchId: string,
   invoiceId: string,
   customer: any,
   token: string
@@ -44,6 +53,7 @@ const updateInvoiceCustomer = async (
     method: 'PATCH',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(customer),
@@ -57,6 +67,7 @@ const updateInvoiceCustomer = async (
 export const useUpdateInvoiceCustomer = (invoiceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (customer: any) => {
@@ -64,6 +75,7 @@ export const useUpdateInvoiceCustomer = (invoiceId: string) => {
         throw new Error('Access token is not available');
       }
       return updateInvoiceCustomer(
+        branchId!,
         invoiceId,
         customer,
         loginResponse?.accessToken
@@ -78,6 +90,7 @@ export const useUpdateInvoiceCustomer = (invoiceId: string) => {
 };
 
 const updateInvoicePriceItem = async (
+  branchId: string,
   invoiceId: string,
   type: string,
   itemID: string,
@@ -90,6 +103,7 @@ const updateInvoicePriceItem = async (
       method: 'PATCH',
       headers: {
         token: token,
+        branchId,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(price),
@@ -108,6 +122,7 @@ export const useUpdateInvoicePriceItem = (
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (price: any) => {
@@ -115,6 +130,7 @@ export const useUpdateInvoicePriceItem = (
         throw new Error('Access token is not available');
       }
       return updateInvoicePriceItem(
+        branchId!,
         invoiceId,
         type,
         itemID,
@@ -132,6 +148,7 @@ export const useUpdateInvoicePriceItem = (
 };
 
 const deleteInvoiceItem = async (
+  branchId: string,
   invoiceId: string,
   type: string,
   itemId: string,
@@ -143,6 +160,7 @@ const deleteInvoiceItem = async (
       method: 'DELETE',
       headers: {
         token: token,
+        branchId,
       },
     }
   );
@@ -155,6 +173,7 @@ const deleteInvoiceItem = async (
 export const useDeleteInvoiceItem = (invoiceId: string, type: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (itemId: string) => {
@@ -162,6 +181,7 @@ export const useDeleteInvoiceItem = (invoiceId: string, type: string) => {
         throw new Error('Access token is not available');
       }
       return deleteInvoiceItem(
+        branchId!,
         invoiceId,
         type,
         itemId,
@@ -177,6 +197,7 @@ export const useDeleteInvoiceItem = (invoiceId: string, type: string) => {
 };
 
 const addInvoiceService = async (
+  branchId: string,
   invoiceId: string,
   serviceID: string,
   token: string
@@ -185,6 +206,7 @@ const addInvoiceService = async (
     method: 'POST',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
@@ -201,6 +223,7 @@ export const useAddInvoiceService = (invoiceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (serviceID: string) => {
@@ -208,6 +231,7 @@ export const useAddInvoiceService = (invoiceId: string) => {
         throw new Error('Access token is not available');
       }
       return addInvoiceService(
+        branchId!,
         invoiceId,
         serviceID,
         loginResponse?.accessToken
@@ -230,6 +254,7 @@ export const useAddInvoiceService = (invoiceId: string) => {
 };
 
 const addInvoiceProduct = async (
+  branchId: string,
   invoiceId: string,
   productId: string,
   token: string
@@ -238,6 +263,7 @@ const addInvoiceProduct = async (
     method: 'POST',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
@@ -253,6 +279,7 @@ const addInvoiceProduct = async (
 export const useAddInvoiceProduct = (invoiceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (productId: string) => {
@@ -260,6 +287,7 @@ export const useAddInvoiceProduct = (invoiceId: string) => {
         throw new Error('Access token is not available');
       }
       return addInvoiceProduct(
+        branchId!,
         invoiceId,
         productId,
         loginResponse?.accessToken
@@ -274,6 +302,7 @@ export const useAddInvoiceProduct = (invoiceId: string) => {
 };
 
 const updateInvoiceProductPriceItem = async (
+  branchId: string,
   invoiceId: string,
   type: string,
   itemID: string,
@@ -286,6 +315,7 @@ const updateInvoiceProductPriceItem = async (
       method: 'PATCH',
       headers: {
         token: token,
+        branchId,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(price),
@@ -304,6 +334,7 @@ export const useUpdateInvoiceProductPriceItem = (
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (price: any) => {
@@ -311,6 +342,7 @@ export const useUpdateInvoiceProductPriceItem = (
         throw new Error('Access token is not available');
       }
       return updateInvoiceProductPriceItem(
+        branchId!,
         invoiceId,
         type,
         itemID,
@@ -327,6 +359,7 @@ export const useUpdateInvoiceProductPriceItem = (
 };
 
 const addInvoiceMembership = async (
+  branchId: string,
   invoiceId: string,
   membershipId: string,
   token: string
@@ -337,6 +370,7 @@ const addInvoiceMembership = async (
       method: 'POST',
       headers: {
         token: token,
+        branchId,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -353,6 +387,7 @@ const addInvoiceMembership = async (
 export const useAddInvoiceMembership = (invoiceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (membershipId: string) => {
@@ -360,6 +395,7 @@ export const useAddInvoiceMembership = (invoiceId: string) => {
         throw new Error('Access token is not available');
       }
       return addInvoiceMembership(
+        branchId!,
         invoiceId,
         membershipId,
         loginResponse?.accessToken
@@ -374,6 +410,7 @@ export const useAddInvoiceMembership = (invoiceId: string) => {
 };
 
 const changeInvoiceEmployee = async (
+  branchId: string,
   invoiceId: string,
   type: string,
   itemId: string,
@@ -386,6 +423,7 @@ const changeInvoiceEmployee = async (
       method: 'PATCH',
       headers: {
         token: token,
+        branchId,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -406,6 +444,7 @@ export const useUpdateInvoiceEmployee = (
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (employeeId: string) => {
@@ -413,6 +452,7 @@ export const useUpdateInvoiceEmployee = (
         throw new Error('Access token is not available');
       }
       return changeInvoiceEmployee(
+        branchId!,
         invoiceId,
         type,
         itemId,
@@ -430,10 +470,11 @@ export const useUpdateInvoiceEmployee = (
   );
 };
 
-const fetchPayInformation = async (token: string) => {
+const fetchPayInformation = async (branchId: string, token: string) => {
   const response = await fetch(`${BASE_URL}/invoice/payInformation`, {
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -444,14 +485,16 @@ const fetchPayInformation = async (token: string) => {
 
 export const useGetPayInformation = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    'payInformation',
+    ['payInformation', branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchPayInformation(loginResponse?.accessToken);
+      return fetchPayInformation(branchId!, loginResponse?.accessToken);
     },
     {
       enabled: !!loginResponse?.accessToken,
@@ -460,6 +503,7 @@ export const useGetPayInformation = () => {
 };
 
 const updateInvoicePay = async (
+  branchId: string,
   invoiceId: string,
   payInfo: any,
   token: string
@@ -468,6 +512,7 @@ const updateInvoicePay = async (
     method: 'POST',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(payInfo),
@@ -483,13 +528,19 @@ export const usePostInvoicePay = (invoiceId: string) => {
   const queryClient = useQueryClient();
   const [paymentDrawer, setPaymentDrawer] = useAtom(paymentDrawerAtom);
   const setFinalCheckout = useSetAtom(finalCheckoutAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (payInfo: any) => {
       if (!loginResponse?.accessToken || !invoiceId) {
         throw new Error('Access token is not available');
       }
-      return updateInvoicePay(invoiceId, payInfo, loginResponse?.accessToken);
+      return updateInvoicePay(
+        branchId!,
+        invoiceId,
+        payInfo,
+        loginResponse?.accessToken
+      );
     },
     {
       onSuccess: () => {
@@ -504,6 +555,7 @@ export const usePostInvoicePay = (invoiceId: string) => {
 };
 
 const addInvoicePackage = async (
+  branchId: string,
   invoiceId: string,
   packageId: string,
   token: string
@@ -512,6 +564,7 @@ const addInvoicePackage = async (
     method: 'POST',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
@@ -527,6 +580,7 @@ const addInvoicePackage = async (
 export const useAddInvoicePackage = (invoiceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (packageId: string) => {
@@ -534,6 +588,7 @@ export const useAddInvoicePackage = (invoiceId: string) => {
         throw new Error('Access token is not available');
       }
       return addInvoicePackage(
+        branchId!,
         invoiceId,
         packageId,
         loginResponse?.accessToken
@@ -547,11 +602,12 @@ export const useAddInvoicePackage = (invoiceId: string) => {
   );
 };
 
-const createInvoice = async (token: string) => {
+const createInvoice = async (branchId: string, token: string) => {
   const response = await fetch(`${BASE_URL}/invoice`, {
     method: 'POST',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
   });
@@ -563,13 +619,14 @@ const createInvoice = async (token: string) => {
 
 export const useCreateInvoice = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return createInvoice(loginResponse?.accessToken);
+      return createInvoice(branchId!, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {},
@@ -578,6 +635,7 @@ export const useCreateInvoice = () => {
 };
 
 const applyInvoicePackageDiscount = async (
+  branchId: string,
   invoiceId: string,
   type: string,
   itemId: string,
@@ -590,6 +648,7 @@ const applyInvoicePackageDiscount = async (
       method: 'PATCH',
       headers: {
         token: token,
+        branchId,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -611,6 +670,7 @@ export const useApplyInvoicePackageDiscount = (
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (packageId: string) => {
@@ -618,6 +678,7 @@ export const useApplyInvoicePackageDiscount = (
         throw new Error('Access token is not available');
       }
       return applyInvoicePackageDiscount(
+        branchId!,
         invoiceId,
         type,
         itemId,
@@ -642,6 +703,7 @@ export const useApplyInvoicePackageDiscount = (
 };
 
 const clearInvoiceDiscount = async (
+  branchId: string,
   invoiceId: string,
   type: string,
   itemId: string,
@@ -653,6 +715,7 @@ const clearInvoiceDiscount = async (
       method: 'PATCH',
       headers: {
         token: token,
+        branchId,
         'Content-Type': 'application/json',
       },
     }
@@ -670,6 +733,7 @@ export const useClearInvoiceDiscount = (
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     () => {
@@ -677,6 +741,7 @@ export const useClearInvoiceDiscount = (
         throw new Error('Access token is not available');
       }
       return clearInvoiceDiscount(
+        branchId!,
         invoiceId,
         type,
         itemId,
@@ -692,6 +757,7 @@ export const useClearInvoiceDiscount = (
 };
 
 const applyInvoiceMembershipDiscount = async (
+  branchId: string,
   invoiceId: string,
   type: string,
   itemId: string,
@@ -704,6 +770,7 @@ const applyInvoiceMembershipDiscount = async (
       method: 'PATCH',
       headers: {
         token: token,
+        branchId,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -725,6 +792,7 @@ export const useApplyInvoiceMembershipDiscount = (
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (membershipId: string) => {
@@ -732,6 +800,7 @@ export const useApplyInvoiceMembershipDiscount = (
         throw new Error('Access token is not available');
       }
       return applyInvoiceMembershipDiscount(
+        branchId!,
         invoiceId,
         type,
         itemId,
@@ -756,6 +825,7 @@ export const useApplyInvoiceMembershipDiscount = (
 };
 
 const applyInvoiceDiscount = async (
+  branchId: string,
   invoiceId: string,
   type: string,
   itemId: string,
@@ -768,6 +838,7 @@ const applyInvoiceDiscount = async (
       method: 'PATCH',
       headers: {
         token: token,
+        branchId,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -789,6 +860,7 @@ export const useApplyInvoiceDiscount = (
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (discountId: string) => {
@@ -796,6 +868,7 @@ export const useApplyInvoiceDiscount = (
         throw new Error('Access token is not available');
       }
       return applyInvoiceDiscount(
+        branchId!,
         invoiceId,
         type,
         itemId,
@@ -820,6 +893,7 @@ export const useApplyInvoiceDiscount = (
 };
 
 const applyInvoiceDailyDiscount = async (
+  branchId: string,
   invoiceId: string,
   type: string,
   itemId: string,
@@ -832,6 +906,7 @@ const applyInvoiceDailyDiscount = async (
       method: 'PATCH',
       headers: {
         token: token,
+        branchId,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -853,6 +928,7 @@ export const useApplyInvoiceDailyDiscount = (
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (discountId: string) => {
@@ -860,6 +936,7 @@ export const useApplyInvoiceDailyDiscount = (
         throw new Error('Access token is not available');
       }
       return applyInvoiceDailyDiscount(
+        branchId!,
         invoiceId,
         type,
         itemId,
@@ -884,6 +961,7 @@ export const useApplyInvoiceDailyDiscount = (
 };
 
 const applyInvoiceNote = async (
+  branchId: string,
   invoiceId: string,
   note: string,
   token: string
@@ -892,6 +970,7 @@ const applyInvoiceNote = async (
     method: 'PATCH',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
@@ -908,13 +987,19 @@ export const useApplyInvoiceNote = (invoiceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (note: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return applyInvoiceNote(invoiceId, note, loginResponse?.accessToken);
+      return applyInvoiceNote(
+        branchId!,
+        invoiceId,
+        note,
+        loginResponse?.accessToken
+      );
     },
     {
       onSuccess: () => {
@@ -937,11 +1022,12 @@ export const useApplyInvoiceNote = (invoiceId: string) => {
   );
 };
 
-const fetchInvoices = async (filter: any, token: string) => {
+const fetchInvoices = async (branchId: string, filter: any, token: string) => {
   const response = await fetch(`${BASE_URL}/invoices`, {
     method: 'POST',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(filter),
@@ -954,13 +1040,15 @@ const fetchInvoices = async (filter: any, token: string) => {
 
 export const useGetInvoices = (filter: any) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['allInvoices', filter],
+    ['allInvoices', filter, branchId],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchInvoices(filter, loginResponse?.accessToken);
+      return fetchInvoices(branchId!, filter, loginResponse?.accessToken);
     },
     {
       enabled: !!loginResponse?.accessToken,
@@ -971,6 +1059,7 @@ export interface ErrorResponse {
   error: string;
 }
 const applyInvoiceRefund = async (
+  branchId: string,
   invoiceId: string,
   refund: string,
   token: string
@@ -979,6 +1068,7 @@ const applyInvoiceRefund = async (
     method: 'POST',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(refund),
@@ -994,13 +1084,19 @@ export const useApplyInvoiceRefund = (invoiceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (refund: any) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return applyInvoiceRefund(invoiceId, refund, loginResponse?.accessToken);
+      return applyInvoiceRefund(
+        branchId!,
+        invoiceId,
+        refund,
+        loginResponse?.accessToken
+      );
     },
     {
       onSuccess: () => {

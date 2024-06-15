@@ -265,7 +265,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 ))}
               </Select> */}
               <Body2 fontSize={12}>
-                This promotion will be active starting{' '}
+                This promotion will be active starting
                 {dayjs(formik.values.startDate).format('MMMM D, YYYY')}
               </Body2>
             </Grid>
@@ -291,9 +291,9 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 // value={formik.values.endDate}
                 defaultValue={formik.values.endDate}
                 onChange={formik.handleChange}
-                // value={dayjs(formik.values.endDate).format('MMMM D, YYYY')}
-                // onChange={formik.handleChange}
-                // renderInput={(params) => <TextField {...params} />}
+              // value={dayjs(formik.values.endDate).format('MMMM D, YYYY')}
+              // onChange={formik.handleChange}
+              // renderInput={(params) => <TextField {...params} />}
               />
               {/* <Select
                 // onChange={(value) => {
