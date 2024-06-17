@@ -1,7 +1,7 @@
-import { useNavigate, useParams } from 'react-router-dom';
 import { Theme } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useGetServiceDetailsQuery } from 'apis/Service/serviceApis';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import {
   Body1,
@@ -17,13 +17,14 @@ export const ServiceDetails = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const { data: serviceDetail } = useGetServiceDetailsQuery(id!);
+  console.log('serviceDetails:  ', serviceDetail);
 
   const categoryData = [
     { title: 'Service Code', description: serviceDetail?.code },
     { title: 'Service Name', description: serviceDetail?.name },
     { title: 'Category Name', description: serviceDetail?.category.name },
     { title: 'Duration', description: serviceDetail?.duration },
-    { title: 'Price', description: serviceDetail?.price },
+    { title: 'Price', description: serviceDetail?.price[0]?.price },
     { title: 'Vat', description: serviceDetail?.vat?.amount },
     { title: 'Loyalty Point', description: serviceDetail?.loyaltyPoint },
   ];

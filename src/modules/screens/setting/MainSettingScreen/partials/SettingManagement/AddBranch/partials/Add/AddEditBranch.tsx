@@ -12,7 +12,7 @@ import { useTheme } from '@mui/system';
 import {
   useAddBranch,
   useEditBranch,
-  useGetBranch,
+  useGetBranchID
 } from 'apis/settings/Business/branch';
 import { useVerifyEmail, useVerifyMobile } from 'apis/settings/branchApis';
 import { Formik, FormikProps } from 'formik';
@@ -45,8 +45,8 @@ export const AddEditBranch = () => {
   const { addBranch, isLoading: addBranchLoading } = useAddBranch();
   const { editBranch, isLoading: editBranchLoading } = useEditBranch();
   const isInEditMode = !!searchParams.get('id');
-  const { branch } = useGetBranch(searchParams.get('id') as string);
-
+  const { branch } = useGetBranchID(searchParams.get('id') as string);
+  console.log('branch111111', branch, searchParams.get('id') as string)
   const handleSendMobileCode = async (formik: FormikProps<TBranch>) => {
     try {
       await requestMobileVerifyCode(formik.values.phone!);

@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
   Paper,
   Table,
@@ -10,14 +8,7 @@ import {
   TableRow,
 } from '@flyksoft/design';
 
-const rows = [
-  {
-    Date: 'March 28, 2024',
-    Send: '100 persons',
-    Visit: '55 persons',
-  },
-];
-export const Recipients = () => {
+export const Recipients = ({ recipients }) => {
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -34,7 +25,6 @@ export const Recipients = () => {
           <TableRow>
             <TableCell>Date</TableCell>
             <TableCell>Send</TableCell>
-            <TableCell>Visit</TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -56,14 +46,10 @@ export const Recipients = () => {
             },
           }}
         >
-          {rows.map((row) => (
-            <TableRow
-              sx={{ cursor: 'pointer' }}
-              key={row.Date}
-            >
-              <TableCell scope='row'>{row.Date}</TableCell>
-              <TableCell>{row.Send}</TableCell>
-              <TableCell>{row.Visit}</TableCell>
+          {recipients?.map((rcpt: { date: string; count: number }, index) => (
+            <TableRow sx={{ cursor: 'pointer' }} key={index}>
+              <TableCell scope='row'>{rcpt.date}</TableCell>
+              <TableCell>{rcpt.count} Person</TableCell>
             </TableRow>
           ))}
         </TableBody>

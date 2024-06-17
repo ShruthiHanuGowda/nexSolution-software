@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
@@ -7,11 +8,11 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { TService } from 'types/TService';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import {
   Service,
   Time,
 } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService';
-import { optionServiceAtom } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddOptionGroup';
 
 export interface ServiceResponse {
   code: string;
@@ -45,7 +46,8 @@ const createService = async (
     body: JSON.stringify(newService),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
 };
@@ -85,13 +87,14 @@ const deleteService = async (branchId: string, id: string, token: string) => {
 };
 
 const fetchServiceDetails = async (
+  branchId: string,
   serviceId: string,
   token: string
 ): Promise<ServiceResponse> => {
   const response = await fetch(`${BASE_URL}/service/${serviceId}/details`, {
     headers: {
       token: token,
-      branchId: '1',
+      branchId: branchId,
     },
   });
   if (!response.ok) {
@@ -100,10 +103,15 @@ const fetchServiceDetails = async (
   return response.json() as Promise<ServiceResponse>;
 };
 
-export const fetchServiceEmployees = async (id: string, token: string) => {
+export const fetchServiceEmployees = async (
+  branchId: string,
+  id: string,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/service/${id}/employees`, {
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -112,6 +120,7 @@ export const fetchServiceEmployees = async (id: string, token: string) => {
   return response.json();
 };
 export const fetchServiceEmployeesQuery = async (
+  branchId: string,
   id: string,
   token: string,
   query: string
@@ -121,6 +130,7 @@ export const fetchServiceEmployeesQuery = async (
     {
       headers: {
         token: token,
+        branchId,
       },
     }
   );
@@ -212,13 +222,13 @@ const updateCustomizationOption = async (
   return response.json();
 };
 
-const fetchServiceOnlineBooking = async (serviceId, token) => {
+const fetchServiceOnlineBooking = async (branchId, serviceId, token) => {
   const response = await fetch(
     `${BASE_URL}/service/${serviceId}/onlineBooking`,
     {
       headers: {
         token: token,
-        branchId: '1',
+        branchId: branchId,
       },
     }
   );
@@ -230,9 +240,18 @@ const fetchServiceOnlineBooking = async (serviceId, token) => {
 
 export const useGetServicesQuery = (query: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['services', query],
-    () => axios.get(`${BASE_URL}/search/service/${query}`).then((x) => x.data),
+    ['services', query, branchId],
+    () =>
+      axios
+        .get(`${BASE_URL}/search/service/${query}`, {
+          headers: {
+            branchId: branchId,
+          },
+        })
+        .then((x) => x.data),
     {
       enabled: !!loginResponse?.accessToken,
     }
@@ -240,22 +259,38 @@ export const useGetServicesQuery = (query: string) => {
 };
 
 export const useGetAllServices = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   const { data, isLoading } = useQuery<{
     enableProcessingAndFinishingTime: boolean;
     enableBufferTime: boolean;
     results: TService[];
-  }>(['services'], () =>
-    axios.get(`${BASE_URL}/services/`).then((x) => x.data)
+  }>(['services', branchId], () =>
+    axios
+      .get(`${BASE_URL}/services/`, {
+        headers: {
+          branchId: branchId,
+        },
+      })
+      .then((x) => x.data)
   );
   return { data, isLoading };
 };
 export const useGetAllServicesQuery = (query: string) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   const { data, isLoading } = useQuery<{
     enableProcessingAndFinishingTime: boolean;
     enableBufferTime: boolean;
     results: TService[];
-  }>(['servicesQuery', query], () =>
-    axios.get(`${BASE_URL}/services?query=${query}`).then((x) => x.data)
+  }>(['servicesQuery', query, branchId], () =>
+    axios
+      .get(`${BASE_URL}/services?query=${query}`, {
+        headers: {
+          branchId: branchId,
+        },
+      })
+      .then((x) => x.data)
   );
   return { data, isLoading };
 };
@@ -264,6 +299,7 @@ export const useCreateServiceMutation = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
   const navigate = useNavigate();
   return useMutation(
     (newService: Service) => {
@@ -277,6 +313,19 @@ export const useCreateServiceMutation = () => {
         queryClient.refetchQueries('services');
         queryClient.refetchQueries('servicesQuery');
         navigate('../');
+        setAlert({
+          open: true,
+          message: 'Service successfully added!',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
@@ -336,14 +385,20 @@ export const useDeleteServiceMutation = () => {
 
 export const useGetServiceDetailsQuery = (serviceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery<ServiceResponse>(
-    ['serviceDetails', serviceId],
+    ['serviceDetails', serviceId, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchServiceDetails(serviceId, loginResponse?.accessToken);
+      return fetchServiceDetails(
+        branchId!,
+        serviceId,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!serviceId && !!loginResponse?.accessToken,
@@ -356,13 +411,16 @@ export const useGetServicesEmployeeQuery = (
   query: string
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['serviceEmployees', serviceId, query],
+    ['serviceEmployees', serviceId, query, branchId],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
       return fetchServiceEmployeesQuery(
+        branchId!,
         serviceId,
         loginResponse?.accessToken,
         query
@@ -376,13 +434,19 @@ export const useGetServicesEmployeeQuery = (
 
 export const useGetServiceEmployees = (serviceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['serviceEmployees', serviceId],
+    ['serviceEmployees', serviceId, branchId],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchServiceEmployees(serviceId, loginResponse?.accessToken);
+      return fetchServiceEmployees(
+        branchId!,
+        serviceId,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!serviceId && !!loginResponse?.accessToken,
@@ -417,19 +481,20 @@ export const useUpdateEmployeesService = () => {
   return mutation.mutate;
 };
 
-export const useGetServicesOnlineBookingQuery = (branchId: string) => {
+export const useGetServicesOnlineBookingQuery = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery(['serviceOnlineBooking', serviceId], () =>
-    fetchServiceOnlineBooking(serviceId, loginResponse?.accessToken)
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useQuery(['serviceOnlineBooking', serviceId, branchId], () =>
+    fetchServiceOnlineBooking(branchId!, serviceId, loginResponse?.accessToken)
   );
 };
 
 export const useGetServicesCustomization = (serviceId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
-  const setNewOptionService = useSetAtom(optionServiceAtom);
   return useQuery(
-    ['serviceCustomization', serviceId],
+    ['serviceCustomization', serviceId, branchId],
     () => {
       if (!loginResponse?.accessToken || !serviceId) {
         throw new Error('Access token is not available');
@@ -450,7 +515,6 @@ export const useUpdateCustomizationOption = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
 
   const mutation = useMutation(
     ({ serviceId, updatedOption }) => {
@@ -466,8 +530,6 @@ export const useUpdateCustomizationOption = () => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('serviceCustomization');
-        // queryClient.refetchQueries('services');
-        // navigate(-1);
       },
     }
   );
@@ -479,7 +541,7 @@ export const useGetEmployeesSearch = (query: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['searchEmployees', query],
+    ['searchEmployees', query, branchId],
     () => {
       if (!loginResponse?.accessToken || !query) {
         throw new Error('Access token is not available');
@@ -496,7 +558,7 @@ export const useGetSearchServiceQuery = (query: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['searchService', query],
+    ['searchService', query, branchId],
     () =>
       axios
         .get(`${BASE_URL}/search/service/${query}`, {

@@ -11,7 +11,7 @@ interface NewCampaignProps {
   formik: FormikProps<CampaignFormValues>;
 }
 
-export const NewCampaign: React.FC<NewCampaignProps> = ({ formik }) => {
+export const NewCampaign: React.FC<NewCampaignProps> = ({ formik, edit }) => {
   const theme = useTheme();
   const [advancedOpt, setAdvancedOpt] = useState<boolean>(false);
 
@@ -36,7 +36,7 @@ export const NewCampaign: React.FC<NewCampaignProps> = ({ formik }) => {
       >
         <Grid container justifyContent='space-between' alignItems='center'>
           <Body2 fontWeight={600} fontSize={20}>
-            New Campaign
+            {edit ? formik.values.name : 'New Campaign'}
           </Body2>
         </Grid>
         <Grid mt={3} container direction='column'>

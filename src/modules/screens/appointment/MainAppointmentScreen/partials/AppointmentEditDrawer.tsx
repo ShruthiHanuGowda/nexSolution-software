@@ -1,12 +1,13 @@
+import { useEffect, useState } from 'react';
 import {
   Autocomplete,
   Avatar,
   Button,
   ListSubheader,
   Paper,
+  styled,
   TextField,
   Typography,
-  styled,
 } from '@mui/material';
 import { DatePicker, TimePicker } from '@mui/x-date-pickers';
 import {
@@ -19,11 +20,11 @@ import dayjs from 'dayjs';
 import {
   addMinutes,
   convertTimeToTimePicker,
+  convertToDateString,
   formatDate,
   get24HourTimeFromISOString,
 } from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { useEffect, useState } from 'react';
 
 import {
   Body2,
@@ -164,7 +165,7 @@ export const AppointmentEditDrawer = () => {
     updateAppointment.mutate(
       {
         ...appointmentEditInfo,
-        date: new Date(formatDate(date)).toISOString(),
+        date: convertToDateString(date),
         customer: appointmentEditInfo?.customer?.id,
       },
       {

@@ -1,15 +1,21 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
-const createAppointment = async (appointment: any, token: string) => {
+const createAppointment = async (
+  branchId: string,
+  appointment: any,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/appointment`, {
     method: 'POST',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(appointment),
@@ -22,12 +28,18 @@ const createAppointment = async (appointment: any, token: string) => {
 export const useCreateAppointment = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useMutation(
     (appointment: any) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return createAppointment(appointment, loginResponse?.accessToken);
+      return createAppointment(
+        branchId,
+        appointment,
+        loginResponse?.accessToken
+      );
     },
     {
       onSuccess: () => {
@@ -41,6 +53,7 @@ export const useCreateAppointment = () => {
 };
 
 const fetchAppointments = async (
+  branchId,
   employeeIds,
   resourceIds,
   employeeCategoryIds,
@@ -52,6 +65,7 @@ const fetchAppointments = async (
     method: 'POST',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
@@ -76,6 +90,8 @@ export const useGetAppointments = (
   endDate
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
     [
       'appointments',
@@ -84,12 +100,14 @@ export const useGetAppointments = (
       employeeCategoryIds,
       startDate,
       endDate,
+      branchId,
     ],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
       return fetchAppointments(
+        branchId,
         employeeIds,
         resourceIds,
         employeeCategoryIds,
@@ -105,6 +123,7 @@ export const useGetAppointments = (
 };
 
 const fetchAppointmentDetails = async (
+  branchId: string,
   appointmentId: string,
   token: string
 ) => {
@@ -113,6 +132,7 @@ const fetchAppointmentDetails = async (
     {
       headers: {
         token: token,
+        branchId,
       },
     }
   );
@@ -123,14 +143,20 @@ const fetchAppointmentDetails = async (
 };
 export const useGetAppointmentDetails = (appointmentId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['appointmentDetails', appointmentId],
+    ['appointmentDetails', appointmentId, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchAppointmentDetails(appointmentId, loginResponse?.accessToken);
+      return fetchAppointmentDetails(
+        branchId!,
+        appointmentId,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!appointmentId && !!loginResponse?.accessToken,
@@ -139,6 +165,7 @@ export const useGetAppointmentDetails = (appointmentId: string) => {
 };
 
 const deleteAppointment = async (
+  branchId: string,
   id: string,
   cancelType: string,
   isRepeating: string,
@@ -151,6 +178,7 @@ const deleteAppointment = async (
       method: 'DELETE',
       headers: {
         token: token,
+        branchId,
       },
     }
   );
@@ -167,6 +195,7 @@ export const useDeleteAppointment = (
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (id: string) => {
@@ -174,6 +203,7 @@ export const useDeleteAppointment = (
         throw new Error('Access token is not available');
       }
       return deleteAppointment(
+        branchId!,
         id,
         cancelType,
         isRepeating,
@@ -190,6 +220,7 @@ export const useDeleteAppointment = (
 };
 
 const updateAppointmentStatus = async (
+  branchId: string,
   status: string,
   appointmentId: string,
   token: string
@@ -200,6 +231,7 @@ const updateAppointmentStatus = async (
       method: 'PATCH',
       headers: {
         token: token,
+        branchId,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -216,6 +248,7 @@ const updateAppointmentStatus = async (
 export const useAppointmentStatusUpdate = (appointmentId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (status: string) => {
@@ -223,6 +256,7 @@ export const useAppointmentStatusUpdate = (appointmentId: string) => {
         throw new Error('Access token is not available');
       }
       return updateAppointmentStatus(
+        branchId!,
         status,
         appointmentId,
         loginResponse?.accessToken
@@ -237,11 +271,16 @@ export const useAppointmentStatusUpdate = (appointmentId: string) => {
   );
 };
 
-const updateAppointment = async (appointment: any, token: string) => {
+const updateAppointment = async (
+  branchId: string,
+  appointment: any,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/appointment`, {
     method: 'PUT',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(appointment),
@@ -255,13 +294,18 @@ const updateAppointment = async (appointment: any, token: string) => {
 export const useUpdateAppointment = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (appointment: any) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return updateAppointment(appointment, loginResponse?.accessToken);
+      return updateAppointment(
+        branchId!,
+        appointment,
+        loginResponse?.accessToken
+      );
     },
     {
       onSuccess: () => {
@@ -273,6 +317,7 @@ export const useUpdateAppointment = () => {
 };
 
 const updateAppointmentPosition = async (
+  branchId,
   appointmentId: string,
   newPositionInfo: any,
   token: string
@@ -283,6 +328,7 @@ const updateAppointmentPosition = async (
       method: 'PUT',
       headers: {
         token: token,
+        branchId,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(newPositionInfo),
@@ -297,6 +343,7 @@ export const useUpdateAppointmentPosition = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     ({
@@ -310,6 +357,7 @@ export const useUpdateAppointmentPosition = () => {
         throw new Error('Access token is not available');
       }
       return updateAppointmentPosition(
+        branchId,
         appointmentId,
         newPositionInfo,
         loginResponse?.accessToken
@@ -332,6 +380,7 @@ export const useUpdateAppointmentPosition = () => {
 };
 
 const addRepeatingAppointment = async (
+  branchId: string,
   appointmentId: string,
   repeatAppointment: any,
   token: string
@@ -342,6 +391,7 @@ const addRepeatingAppointment = async (
       method: 'POST',
       headers: {
         token: token,
+        branchId,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(repeatAppointment),
@@ -355,12 +405,15 @@ const addRepeatingAppointment = async (
 export const useAddRepeatingAppointment = (appointmentId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useMutation(
     (repeatAppointment: any) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
       return addRepeatingAppointment(
+        branchId!,
         appointmentId,
         repeatAppointment,
         loginResponse?.accessToken

@@ -1305,7 +1305,7 @@ export const ROUTES = {
       title: 'Setting',
     },
   },
-  
+
   SETTING_PAYMENT_CHECKOUT_INVOICES: {
     main: {
       icon: <SettingHomeSvg />,
@@ -1331,7 +1331,6 @@ export const ROUTES = {
       title: 'Setting',
     },
   },
-
 
   SETTING_PAYMENT_CHECKOUT_ADVANCED_SETTING: {
     main: {
@@ -1360,6 +1359,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MARKETING_EMAIL_AND_TEXT_MARKETING_CAMPAIGN_EDIT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/campaign/:id',
+      href: accessRoutes('/setting/marketing/campaign/:id'),
+      title: 'Setting',
+    },
+  },
+
   SETTING_MARKETING_CONTENT: {
     main: {
       icon: <SettingHomeSvg />,
@@ -1374,6 +1382,15 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/marketing/text-content',
       href: accessRoutes('/setting/marketing/text-content'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MARKETING_TEXT_CONTENT_EDIT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/text-content/edit/:id',
+      href: accessRoutes('/setting/marketing/text-content/edit/:id'),
       title: 'Setting',
     },
   },
@@ -2686,7 +2703,7 @@ export const router = createBrowserRouter(
               ),
               element: <PaymentCheckoutInvoices />,
             },
-            
+
             {
               path: defineRoutes(
                 ROUTES.SETTING_PAYMENT_CHECKOUT_BACKBAR.main.path
@@ -2708,7 +2725,14 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MARKETING_EMAIL_AND_TEXT_MARKETING_CAMPAIGN.main
                   .path
               ),
-              element: <EmailAndTextMarketing />,
+              element: <EmailAndTextMarketing edit={false} />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_EMAIL_AND_TEXT_MARKETING_CAMPAIGN_EDIT
+                  .main.path
+              ),
+              element: <EmailAndTextMarketing edit={true} />,
             },
             {
               path: defineRoutes(ROUTES.SETTING_MARKETING_CONTENT.main.path),
@@ -2718,7 +2742,13 @@ export const router = createBrowserRouter(
               path: defineRoutes(
                 ROUTES.SETTING_MARKETING_TEXT_CONTENT.main.path
               ),
-              element: <TextContent />,
+              element: <TextContent edit={false} />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_TEXT_CONTENT_EDIT.main.path
+              ),
+              element: <TextContent edit={true} />,
             },
             {
               path: defineRoutes(

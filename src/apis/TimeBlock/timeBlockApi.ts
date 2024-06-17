@@ -1,14 +1,20 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
-const addTimeblock = async (timeblock: any, token: string) => {
+const addTimeblock = async (
+  branchId: string,
+  timeblock: any,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/timeBlock`, {
     method: 'POST',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(timeblock),
@@ -22,13 +28,14 @@ const addTimeblock = async (timeblock: any, token: string) => {
 export const useAddTimeblock = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (timeblock: any) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return addTimeblock(timeblock, loginResponse?.accessToken);
+      return addTimeblock(branchId!, timeblock, loginResponse?.accessToken);
     },
     {
       onSuccess: () => {
@@ -38,10 +45,15 @@ export const useAddTimeblock = () => {
   );
 };
 
-const fetchTimeblockDetail = async (id: string, token: string) => {
+const fetchTimeblockDetail = async (
+  branchId: string,
+  id: string,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/timeBlock/${id}/details`, {
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -52,14 +64,16 @@ const fetchTimeblockDetail = async (id: string, token: string) => {
 
 export const useGetTimeblockDetail = (id: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['timeBlockDetail', id],
+    ['timeBlockDetail', id, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchTimeblockDetail(id, loginResponse?.accessToken);
+      return fetchTimeblockDetail(branchId!, id, loginResponse?.accessToken);
     },
     {
       enabled: !!id && !!loginResponse?.accessToken,
@@ -68,6 +82,7 @@ export const useGetTimeblockDetail = (id: string) => {
 };
 
 const deleteTimeblock = async (
+  branchId: string,
   id: string,
   isRepeating: boolean,
   cancelRepeatingType: string,
@@ -81,6 +96,7 @@ const deleteTimeblock = async (
     method: 'DELETE',
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -92,6 +108,7 @@ const deleteTimeblock = async (
 export const useDeleteTimeblock = (id: string, isRepeating: boolean) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (cancelRepeatingType: string) => {
@@ -99,6 +116,7 @@ export const useDeleteTimeblock = (id: string, isRepeating: boolean) => {
         throw new Error('Access token is not available');
       }
       return deleteTimeblock(
+        branchId!,
         id,
         isRepeating,
         cancelRepeatingType,
@@ -113,11 +131,17 @@ export const useDeleteTimeblock = (id: string, isRepeating: boolean) => {
   );
 };
 
-const updateTimeblock = async (id: string, timeblock: any, token: string) => {
+const updateTimeblock = async (
+  branchId: string,
+  id: string,
+  timeblock: any,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/timeBlock/${id}/repeat`, {
     method: 'PATCH',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(timeblock),
@@ -131,13 +155,19 @@ const updateTimeblock = async (id: string, timeblock: any, token: string) => {
 export const useUpdateTimeblock = (id: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (timeblock: any) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return updateTimeblock(id, timeblock, loginResponse?.accessToken);
+      return updateTimeblock(
+        branchId!,
+        id,
+        timeblock,
+        loginResponse?.accessToken
+      );
     },
     {
       onSuccess: () => {

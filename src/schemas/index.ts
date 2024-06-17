@@ -401,7 +401,7 @@ export const campaignSchema = yup.object().shape({
     )
     .notRequired(),
   schedule: yup.object().shape({
-    date: yup.boolean().notRequired(),
-    time: yup.number().notRequired(),
+    date: yup.string().notRequired(),
+    time: yup.string().notRequired(),
   }),
 });

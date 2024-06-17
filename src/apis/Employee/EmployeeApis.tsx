@@ -30,25 +30,32 @@ const fetchEmployees = async (
   return response.json();
 };
 export const useGetEmployees = (query?: string, archived?: boolean) => {
-  const selectebranchId = useAtomValue(selectedBranchIdAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery<TPaginatedAPIResult<TEmployee>>({
-    queryKey: ['employees', archived, query],
+    queryKey: ['employees', archived, query, branchId],
     queryFn: () =>
       axios
         .get(
           `${BASE_URL}/employees?showArchived=${archived}&page=1&itemCount=100`,
           {
             params: { query: query || undefined },
+            headers: { branchId: branchId },
           }
         )
         .then((x) => x.data),
   });
 };
 
-const fetchEmployeeDetails = async (employeeId: string, token: string) => {
+const fetchEmployeeDetails = async (
+  branchId: string,
+  employeeId: string,
+  token: string
+) => {
   const response = await fetch(`${BASE_URL}/employee/${employeeId}/details`, {
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -58,14 +65,20 @@ const fetchEmployeeDetails = async (employeeId: string, token: string) => {
 };
 export const useGetEmployeeDetails = (employeeId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['employeeDetails', employeeId],
+    ['employeeDetails', employeeId, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchEmployeeDetails(employeeId, loginResponse?.accessToken);
+      return fetchEmployeeDetails(
+        branchId!,
+        employeeId,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!employeeId && !!loginResponse?.accessToken,
@@ -73,12 +86,17 @@ export const useGetEmployeeDetails = (employeeId: string) => {
   );
 };
 
-const fetchEmployeeServices = async (employeeId: string, token: string) => {
+const fetchEmployeeServices = async (
+  branchId: string,
+  employeeId: string,
+  token: string
+) => {
   const response = await fetch(
     `${BASE_URL}/employee/${employeeId}/servicesInformation`,
     {
       headers: {
         token: token,
+        branchId,
       },
     }
   );
@@ -89,14 +107,20 @@ const fetchEmployeeServices = async (employeeId: string, token: string) => {
 };
 export const useGetEmployeeServices = (employeeId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['employeeServices', employeeId],
+    ['employeeServices', employeeId, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchEmployeeServices(employeeId, loginResponse?.accessToken);
+      return fetchEmployeeServices(
+        branchId!,
+        employeeId,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!employeeId && !!loginResponse?.accessToken,
@@ -105,12 +129,14 @@ export const useGetEmployeeServices = (employeeId: string) => {
 };
 
 const fetchEmployeeLocations = async (
+  branchId: string,
   employeeId: string | undefined,
   token: string
 ) => {
   const response = await fetch(`${BASE_URL}/employee/${employeeId}/locations`, {
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -121,14 +147,20 @@ const fetchEmployeeLocations = async (
 
 export const useGetEmployeeLocation = (employeeId: string | undefined) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['employeeLocations', employeeId],
+    ['employeeLocations', employeeId, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchEmployeeLocations(employeeId, loginResponse?.accessToken);
+      return fetchEmployeeLocations(
+        branchId!,
+        employeeId,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!employeeId && !!loginResponse?.accessToken,
@@ -137,6 +169,7 @@ export const useGetEmployeeLocation = (employeeId: string | undefined) => {
 };
 
 const fetchEmployeePermissions = async (
+  branchId: string,
   employeeId: string | undefined,
   token: string
 ) => {
@@ -145,6 +178,7 @@ const fetchEmployeePermissions = async (
     {
       headers: {
         token: token,
+        branchId,
       },
     }
   );
@@ -156,14 +190,20 @@ const fetchEmployeePermissions = async (
 
 export const useGetEmployeePermissions = (employeeId: string | undefined) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['employeePermissions', employeeId],
+    ['employeePermissions', employeeId, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchEmployeePermissions(employeeId, loginResponse?.accessToken);
+      return fetchEmployeePermissions(
+        branchId!,
+        employeeId,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!employeeId && !!loginResponse?.accessToken,
@@ -172,6 +212,7 @@ export const useGetEmployeePermissions = (employeeId: string | undefined) => {
 };
 
 const fetchEmployeeNotification = async (
+  branchId: string,
   employeeId: string | undefined,
   token: string
 ) => {
@@ -180,6 +221,7 @@ const fetchEmployeeNotification = async (
     {
       headers: {
         token: token,
+        branchId,
       },
     }
   );
@@ -191,14 +233,20 @@ const fetchEmployeeNotification = async (
 
 export const useGetEmployeeNotification = (employeeId: string | undefined) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['employeeNotification', employeeId],
+    ['employeeNotification', employeeId, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchEmployeeNotification(employeeId, loginResponse?.accessToken);
+      return fetchEmployeeNotification(
+        branchId!,
+        employeeId,
+        loginResponse?.accessToken
+      );
     },
     {
       enabled: !!employeeId && !!loginResponse?.accessToken,
@@ -216,6 +264,7 @@ const updateEmployeeLocationStatus = async (
     method: 'PATCH',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
@@ -254,6 +303,7 @@ export const useEmployeeLocationStatus = (employeeId: string) => {
 };
 
 const updateEmployeeNotificationOptions = async (
+  branchId: string,
   employeeId: string,
   notifications: INotificationOptions,
   token: string
@@ -264,6 +314,7 @@ const updateEmployeeNotificationOptions = async (
       method: 'PATCH',
       headers: {
         token: token,
+        branchId,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(notifications),
@@ -278,14 +329,15 @@ const updateEmployeeNotificationOptions = async (
 export const useEmployeeNotificationOptions = (employeeId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     ({ notification }) => {
-      console.log('notification: ', notification);
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
       return updateEmployeeNotificationOptions(
+        branchId!,
         employeeId,
         notification,
         loginResponse?.accessToken
@@ -303,15 +355,20 @@ export const useGetUpdateEmployeePermissions = (employeeId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   const {
     mutateAsync: updateEmployeePermissions,
     isLoading,
     isSuccess,
   } = useMutation({
-    mutationKey: ['employee-permissions'],
+    mutationKey: ['employee-permissions', branchId],
     mutationFn: (permissions) =>
-      axios.put(`${BASE_URL}/employee/${employeeId}/permissions`, permissions),
+      axios.put(`${BASE_URL}/employee/${employeeId}/permissions`, permissions, {
+        headers: {
+          branchId: branchId,
+        },
+      }),
     onSuccess: () => {
       setAlert({
         open: true,
@@ -336,21 +393,28 @@ export const useGetUpdateEmployeePermissions = (employeeId: string) => {
 export const useAddEmployee = () => {
   const setAlert = useSetAtom(alertAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   const {
     mutateAsync: addEmployee,
     isLoading,
     isError,
     isSuccess,
   } = useMutation({
-    mutationKey: ['add-employee'],
-    mutationFn: (employee: any) => axios.post(`${BASE_URL}/employee`, employee),
+    mutationKey: ['add-employee', branchId],
+    mutationFn: (employee: any) =>
+      axios.post(`${BASE_URL}/employee`, employee, {
+        headers: {
+          branchId: branchId,
+        },
+      }),
     onSuccess: () => {
       setAlert({
         open: true,
         message: 'employee successfully added!',
         severity: 'success',
       });
-      queryClient.invalidateQueries(['employees']);
+      queryClient.invalidateQueries(['employees', branchId]);
     },
     onError: (e: unknown) => {
       if (isAxiosError(e)) {
@@ -368,9 +432,16 @@ export const useAddEmployee = () => {
 export const useEditEmployee = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   const { mutateAsync: editEmployee, isLoading } = useMutation({
-    mutationKey: ['update-employee'],
-    mutationFn: (body: any) => axios.put(`${BASE_URL}/employee`, body),
+    mutationKey: ['update-employee', branchId],
+    mutationFn: (body: any) =>
+      axios.put(`${BASE_URL}/employee`, body, {
+        headers: {
+          branchId: branchId,
+        },
+      }),
     onSuccess: () => {
       queryClient.refetchQueries(['employees']);
       queryClient.refetchQueries(['employee']);
@@ -395,15 +466,21 @@ export const useEditEmployee = () => {
 
 export const useGetEmployee = (employeeId: string) => {
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   const {
     data: employeeDetails,
     isLoading,
     isError,
   } = useQuery({
-    queryKey: ['employee', employeeId],
+    queryKey: ['employee', employeeId, branchId],
     queryFn: () =>
       axios
-        .get(`${BASE_URL}/employee/${employeeId}/details`)
+        .get(`${BASE_URL}/employee/${employeeId}/details`, {
+          headers: {
+            branchId: branchId,
+          },
+        })
         .then((x) => x.data),
     onError: (e) => {
       if (isAxiosError(e)) {
@@ -419,6 +496,7 @@ export const useGetEmployee = (employeeId: string) => {
 };
 
 const fetchEmployeesServiceQuery = async (
+  branchId: string,
   employeeId: string,
   query: string,
   token: string
@@ -429,6 +507,7 @@ const fetchEmployeesServiceQuery = async (
       headers: {
         token: token,
         query: query,
+        branchId,
       },
     }
   );
@@ -444,12 +523,13 @@ export const useGetEmployeesServiceSearch = (
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['searchEmployeesService', query, employeeId],
+    ['searchEmployeesService', query, employeeId, branchId],
     () => {
       if (!loginResponse?.accessToken || !query) {
         throw new Error('Access token is not available');
       }
       return fetchEmployeesServiceQuery(
+        branchId!,
         employeeId,
         query,
         loginResponse?.accessToken
@@ -464,12 +544,21 @@ export const useGetEmployeesServiceSearch = (
 export const useHandleArchiveEmployee = (archive: boolean) => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const { mutateAsync: handleArchiveEmployee, isLoading } = useMutation({
-    mutationKey: ['archie-employee'],
+    mutationKey: ['archie-employee', branchId],
     mutationFn: (id: string) =>
-      axios.patch(`${BASE_URL}/employee/${id}/archive`, {
-        isArchived: archive,
-      }),
+      axios.patch(
+        `${BASE_URL}/employee/${id}/archive`,
+        {
+          isArchived: archive,
+        },
+        {
+          headers: {
+            branchId: branchId,
+          },
+        }
+      ),
     onSuccess: () => {
       queryClient.refetchQueries(['employees']);
       queryClient.refetchQueries(['employee']);
@@ -499,6 +588,8 @@ export const useGetWorkingHours = (
 ) => {
   const setAlert = useSetAtom(alertAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   const {
     data: employeeHours,
     isLoading,
@@ -508,7 +599,12 @@ export const useGetWorkingHours = (
     queryFn: () =>
       axios
         .get(
-          `${BASE_URL}/employee/${employeeId}/workingHours?startDate=${startDate}&endDate=${endDate}`
+          `${BASE_URL}/employee/${employeeId}/workingHours?startDate=${startDate}&endDate=${endDate}`,
+          {
+            headers: {
+              branchId: branchId,
+            },
+          }
         )
         .then((x) => x.data),
     onError: (e) => {
@@ -529,15 +625,21 @@ export const useGetWorkingHours = (
 
 export const useGetWorkingHoursForDate = (employeeId: string, date: string) => {
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   const {
     data: allShiftsForDate,
     isLoading,
     isError,
   } = useQuery({
-    queryKey: ['workingHoursForDate', date, employeeId],
+    queryKey: ['workingHoursForDate', date, employeeId, branchId],
     queryFn: () =>
       axios
-        .get(`${BASE_URL}/employee/${employeeId}/workingHour/${date}`)
+        .get(`${BASE_URL}/employee/${employeeId}/workingHour/${date}`, {
+          headers: {
+            branchId: branchId,
+          },
+        })
         .then((x) => x.data),
     onError: (e) => {
       if (isAxiosError(e)) {
@@ -555,13 +657,20 @@ export const useGetWorkingHoursForDate = (employeeId: string, date: string) => {
 export const useCreateWorkingHours = (id: string, date: string) => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   const {
     mutateAsync: handleCreateWorkingHours,
     isLoading,
     isSuccess,
   } = useMutation({
-    mutationKey: ['create-workinghours'],
-    mutationFn: (body) => axios.post(`${BASE_URL}/employee/workingHours`, body),
+    mutationKey: ['create-workinghours', branchId],
+    mutationFn: (body) =>
+      axios.post(`${BASE_URL}/employee/workingHours`, body, {
+        headers: {
+          branchId: branchId,
+        },
+      }),
     onSuccess: () => {
       queryClient.invalidateQueries(['workingHours', date, id]);
       queryClient.refetchQueries(['workingHours']);

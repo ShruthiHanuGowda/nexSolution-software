@@ -2,7 +2,10 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
-import { useCreateCampaign } from 'apis/settings/Marketing/Marketing';
+import {
+  useCreateCampaign,
+  useEditCampaign,
+} from 'apis/settings/Marketing/Marketing';
 import { useAtom } from 'jotai';
 
 import { Box, Button, Grid } from '@flyksoft/design/components';
@@ -13,7 +16,6 @@ import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
 
 import { CampaignInfo } from './partials/CampaignInfo/CampaignInfo';
 import { SendCampaignTime } from './partials/SendCampaignTime/SendCampaignTime';
-
 export const CampaignMarketingSetting = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
@@ -24,25 +26,33 @@ export const CampaignMarketingSetting = () => {
     isLoading: createCampaignLoading,
     isSuccess,
   } = useCreateCampaign();
-
+  const {
+    handleEditCampaign,
+    isLoading: editIsLoading,
+    isSuccess: editIsSuccess,
+  } = useEditCampaign(campaignFilter.id);
   const handleSave = () => {
     const sendFinalCampaignObject = {
       ...campaignFilter,
       filter: {
         ...campaignFilter.filter,
-        onDate: campaignFilter.filter.onDate.startDate
-          ? campaignFilter.filter.onDate
+        onDate: campaignFilter?.filter?.onDate?.startDate
+          ? campaignFilter?.filter?.onDate
           : null,
-        profileCreatedOn: campaignFilter.filter.profileCreatedOn.startDate
-          ? campaignFilter.filter.profileCreatedOn
+        profileCreatedOn: campaignFilter.filter?.profileCreatedOn?.startDate
+          ? campaignFilter?.filter?.profileCreatedOn
           : null,
-        hadFirstAppointmentOn: campaignFilter.filter.hadFirstAppointmentOn
-          .startDate
-          ? campaignFilter.filter.hadFirstAppointmentOn
+        hadFirstAppointmentOn: campaignFilter?.filter?.hadFirstAppointmentOn
+          ?.startDate
+          ? campaignFilter?.filter?.hadFirstAppointmentOn
           : null,
       },
     };
-    handleCreateCampaign(sendFinalCampaignObject);
+    if (campaignFilter?.edit) {
+      handleEditCampaign(sendFinalCampaignObject);
+    } else {
+      handleCreateCampaign(sendFinalCampaignObject);
+    }
   };
 
   useEffect(() => {
@@ -50,6 +60,12 @@ export const CampaignMarketingSetting = () => {
       navigate(ROUTES.SETTING_MARKETING_CAMPAIGN_TABLE.main.href);
     }
   }, [isSuccess]);
+
+  useEffect(() => {
+    if (editIsSuccess) {
+      navigate(`${ROUTES.SETTING_MARKETING_CAMPAIGN_TABLE.main.href}`);
+    }
+  }, [editIsSuccess]);
 
   return (
     <>
@@ -99,10 +115,10 @@ export const CampaignMarketingSetting = () => {
                 <Button
                   sx={{ borderRadius: '10px !important', px: 4 }}
                   variant='contained'
-                  disabled={createCampaignLoading}
+                  disabled={createCampaignLoading || editIsLoading}
                   onClick={() => handleSave()}
                 >
-                  Save
+                  {campaignFilter?.edit ? 'Edit' : 'Save'}
                 </Button>
               </Box>
             </Grid>

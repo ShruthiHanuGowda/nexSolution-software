@@ -1,11 +1,6 @@
-import react from 'react';
 import {
-  Button,
-  Box,
-  Grid,
   Body2
 } from '@flyksoft/design/components';
-import SurveyPhoto from '../../../../../../../../../../../../../public/SurveyPhoto.jpg';
 
 interface IPhotoProps {
   src: string;
@@ -14,21 +9,13 @@ interface IPhotoProps {
 
 export const Photo: React.FC<IPhotoProps> = (props) => {
   return (
-    <Grid
-      item
-      lg={2}
-      sx={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        flexDirection: 'column',
-      }}>
+    <>
       <img
         src={props.src}
         style={{
           width: '100%',
           height: '100%',
-          objectFit: "containe"
+          objectFit: "cover"
         }}
       />
       <Body2 onClick={() => props.handleDelete(props.src)} sx={{
@@ -39,6 +26,7 @@ export const Photo: React.FC<IPhotoProps> = (props) => {
       }}>
         Remove
       </Body2>
-    </Grid>
+    </>
+
   )
 } 

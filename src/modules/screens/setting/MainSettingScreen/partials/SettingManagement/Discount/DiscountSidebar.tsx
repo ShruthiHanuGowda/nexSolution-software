@@ -1,7 +1,8 @@
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { useLocation, useNavigate } from 'react-router-dom';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { ROUTES } from '@flyksoft/routes/router';
 
 export const DiscountSidebar = () => {
@@ -13,7 +14,10 @@ export const DiscountSidebar = () => {
       url: ROUTES.SETTING_DISCOUNT_TABLE.main.href,
     },
     { title: 'Daily Deals', url: ROUTES.SETTING_DAILY_DEALS_TABLE.main.href },
-    { title: 'Point Setting', url: ROUTES.SETTING_DISCOUNT_POINT_SETTING.main.href },
+    {
+      title: 'Point Setting',
+      url: ROUTES.SETTING_DISCOUNT_POINT_SETTING.main.href,
+    },
   ];
 
   const isActive = (path) => {

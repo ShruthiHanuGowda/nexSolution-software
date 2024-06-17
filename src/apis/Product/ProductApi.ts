@@ -1,7 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -61,6 +61,7 @@ export const useCreateProduct = () => {
 };
 
 const fetchProducts = async (
+  branchId: string,
   vendorId: string,
   categoryId: string,
   sortBy: string,
@@ -72,6 +73,7 @@ const fetchProducts = async (
     {
       headers: {
         token: token,
+        branchId,
       },
     }
   );
@@ -87,14 +89,17 @@ export const useGetProducts = (
   query: string
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
   return useQuery(
-    ['products', vendorId, categoryId, sortBy, query],
+    ['products', vendorId, categoryId, sortBy, query, branchId],
 
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
       return fetchProducts(
+        branchId!,
         vendorId,
         categoryId,
         sortBy,
@@ -274,6 +279,7 @@ export const useDeleteProduct = () => {
 };
 
 const deleteProductImage = async (
+  branchId: string,
   productId: string,
   image: any,
   token: string
@@ -282,6 +288,7 @@ const deleteProductImage = async (
     method: 'DELETE',
     headers: {
       token: token,
+      branchId,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(image),
@@ -295,13 +302,19 @@ const deleteProductImage = async (
 export const useDeleteProductImage = (productId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
     (image: any) => {
       if (!loginResponse?.accessToken || !productId) {
         throw new Error('Access token is not available');
       }
-      return deleteProductImage(productId, image, loginResponse?.accessToken);
+      return deleteProductImage(
+        branchId!,
+        productId,
+        image,
+        loginResponse?.accessToken
+      );
     },
     {
       onSuccess: () => {
@@ -311,10 +324,11 @@ export const useDeleteProductImage = (productId: string) => {
   );
 };
 
-const fetchBusinessDetails = async (token: string) => {
+const fetchBusinessDetails = async (branchId: string, token: string) => {
   const response = await fetch(`${BASE_URL}/business`, {
     headers: {
       token: token,
+      branchId,
     },
   });
   if (!response.ok) {
@@ -323,6 +337,7 @@ const fetchBusinessDetails = async (token: string) => {
   return response.json();
 };
 export const useGetBusinessDetails = () => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     'businessDetail',
@@ -331,7 +346,7 @@ export const useGetBusinessDetails = () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchBusinessDetails(loginResponse?.accessToken);
+      return fetchBusinessDetails(branchId!, loginResponse?.accessToken);
     },
     {
       enabled: !!loginResponse?.accessToken,

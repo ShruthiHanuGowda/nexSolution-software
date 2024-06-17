@@ -21,7 +21,21 @@ export const CampaignTable = ({
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const [campaignInfoOpen, setCampaignInfoOpen] = useState<boolean>(false);
   const [type, setType] = useState<string>('email');
+  const [campaignId, setCampaignId] = useState('');
   const navigate = useNavigate();
+  const handleCampaignNavigationBasedOnStatus = (
+    id: string,
+    status: string
+  ) => {
+    if (status === 'draft') {
+      navigate(
+        `${ROUTES.SETTING_MARKETING_EMAIL_AND_TEXT_MARKETING_CAMPAIGN.main.href}/${id}`
+      );
+    } else {
+      setCampaignInfoOpen(true);
+      setCampaignId(id);
+    }
+  };
   return (
     <>
       <Box>
@@ -31,10 +45,9 @@ export const CampaignTable = ({
         />
         <Box sx={{ flex: 1 }}>
           <TableOverview
-            onClickDetail={(type) => {
-              setCampaignInfoOpen(true);
-              setType(type);
-            }}
+            onClickDetail={(id: string, status: string) =>
+              handleCampaignNavigationBasedOnStatus(id, status)
+            }
             rows={rows}
           />
         </Box>
@@ -81,6 +94,7 @@ export const CampaignTable = ({
         open={campaignInfoOpen}
         onClose={() => setCampaignInfoOpen(false)}
         type={type}
+        campaignId={campaignId}
       />
     </>
   );

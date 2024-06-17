@@ -10,6 +10,7 @@ import { MenuItem } from '@flyksoft/design';
 export const HeaderSearch = () => {
   const { branches } = useGetBranches();
   const [selectedBranch, setSelectedBranch] = useAtom(selectedBranchAtom);
+  // const setSelectedItems = useSetAtom(selectedEmployeeItemsAtom);
 
   useEffect(() => {
     if (!selectedBranch && branches && branches.length > 0) {
@@ -21,11 +22,12 @@ export const HeaderSearch = () => {
       <Select
         IconComponent={ArrowDropDownIcon}
         value={selectedBranch?.id ?? ''}
-        onChange={(e) =>
+        onChange={(e) => {
           setSelectedBranch(
             branches?.find((branch) => branch.id === e.target.value)
-          )
-        }
+          );
+          // setSelectedItems([]);
+        }}
         sx={{
           borderRadius: (theme) => theme.spacing(3.3),
           height: '45px',

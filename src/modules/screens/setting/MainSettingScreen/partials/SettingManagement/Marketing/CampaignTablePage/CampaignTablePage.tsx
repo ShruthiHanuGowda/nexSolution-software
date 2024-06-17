@@ -14,10 +14,8 @@ export const MarketingCampaignTablePage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
-  console.log('query: ', query);
   const theme = useTheme();
   const { data, isLoading } = useGetCampaigns(page, query);
-  console.log('data: ', data);
   return (
     <>
       <Grid
