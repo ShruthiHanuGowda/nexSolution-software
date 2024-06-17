@@ -71,7 +71,7 @@ export const ProductListOverview = () => {
                   formData.append("file", file);
 
                   try {
-                    alert('hello')
+           
                     await importProductApi(formData)
                     setAlert({
                       open: true,
