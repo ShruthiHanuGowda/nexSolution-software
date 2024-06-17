@@ -6,6 +6,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import axios from 'axios';
 
 const createProduct = async (
   branchId: string,
@@ -336,4 +337,22 @@ export const useGetBusinessDetails = () => {
       enabled: !!loginResponse?.accessToken,
     }
   );
+};
+
+export const exportProductApi = async (): Promise<any> => {
+  const response = await axios.get(`${BASE_URL}/export/product`);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+};
+
+export const importProductApi = async (file: FormData): Promise<any> => {
+  const response = await axios.post(`${BASE_URL}/import/product`, file, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
 };

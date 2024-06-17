@@ -70,7 +70,10 @@ export const useGetPurchaseOrders = (
   );
 };
 
-const fetchPurchaseOrderDetails = async (id: string, token: string) => {
+const fetchPurchaseOrderDetails = async (
+  id: string,
+  token: string
+): Promise<any> => {
   const response = await fetch(`${BASE_URL}/purchaseOrder/${id}/details`, {
     headers: {
       token: token,
@@ -83,7 +86,7 @@ const fetchPurchaseOrderDetails = async (id: string, token: string) => {
 };
 export const useGePurchaseOrderDetails = (purchaseOrderId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery(
+  return useQuery<any>(
     ['purchaseOrderDetails', purchaseOrderId],
 
     () => {

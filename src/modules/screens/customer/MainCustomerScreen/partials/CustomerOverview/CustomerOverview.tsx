@@ -1,7 +1,7 @@
-import { useNavigate } from 'react-router-dom';
 import { Pagination, useMediaQuery, useTheme } from '@mui/material';
-import { useDeleteCustomerMutation } from 'apis/Customer/customerApi';
-import { useAtom } from 'jotai';
+import { exportCustomerApi, importCustomerApi, useDeleteCustomerMutation } from 'apis/Customer/customerApi';
+import { useAtom, useSetAtom } from 'jotai';
+import { useNavigate } from 'react-router-dom';
 
 import { Box, H5, Hidden, IconButton } from '@flyksoft/design';
 import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
@@ -11,6 +11,8 @@ import { ROUTES } from '@flyksoft/routes/router';
 
 import { customerQuerySearch } from '../TableSearchAndFilter/partials';
 
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { useRef } from 'react';
 import {
   CustomerOverviewTable,
   CustomerOverviewTableMobile,
@@ -21,7 +23,8 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const navigate = useNavigate();
-
+  const hiddenFileInput = useRef<HTMLInputElement>(null);
+  const setAlert = useSetAtom(alertAtom);
   const [selectedDeleteCustomer, setSelectedDeleteCustomer] = useAtom(
     selectDeleteCustomerAtom
   );
@@ -34,12 +37,28 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
     deleteCustomer.mutate(selectedDeleteCustomer.id!);
     setSelectedDeleteCustomer(null);
   };
+
+
+
+  const DownloadHandler = async () => {
+    try {
+      await exportCustomerApi()
+    } catch (e: any) {
+
+      setAlert({
+        open: true,
+        message: `${e.response.data.error ? e.response.data.error : '  download excell  unsuccessfully!'}`,
+        severity: 'error',
+      });
+    }
+  }
   if (!customers) {
     return <Loading />;
   }
 
   return (
     <>
+
       <GetPermissionModal
         open={selectedDeleteCustomer?.id}
         onClose={() => setSelectedDeleteCustomer(null)}
@@ -77,10 +96,47 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
               gap: 2,
             }}
           >
-            <IconButton>
+
+
+
+
+            <IconButton onClick={() => {
+              hiddenFileInput?.current?.click();
+            }}>
               <UploadSvg />
+              <input
+                id='fileInput'
+                style={{
+                  display: 'none',
+                }}
+                ref={hiddenFileInput}
+                type='file'
+                onChange={async (e) => {
+                  if (e.target.files) {
+                    const file = e.target.files[0];
+                    const formData = new FormData();
+                    formData.append("file", file);
+                    try {
+
+                      await importCustomerApi(formData)
+                      setAlert({
+                        open: true,
+                        message: 'upload excell successfuly!',
+                        severity: 'success',
+                      });
+                    } catch (e: any) {
+
+                      setAlert({
+                        open: true,
+                        message: `${e.response.data.error ? e.response.data.error : '  upload excell  unsuccessfully!'}`,
+                        severity: 'error',
+                      });
+                    }
+                  }
+                }}
+              />
             </IconButton>
-            <IconButton>
+            <IconButton onClick={() => { DownloadHandler() }}>
               <DownloadSvg />
             </IconButton>
           </Box>

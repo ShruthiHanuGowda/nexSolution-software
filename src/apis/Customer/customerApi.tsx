@@ -1,8 +1,8 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { CustomerResponse } from 'types/Customer/customer';
 
@@ -167,7 +167,7 @@ export const useGetFilteredCustomer = () => {
       );
     },
     {
-      onSuccess: () => {},
+      onSuccess: () => { },
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
@@ -357,7 +357,7 @@ export const useGetFilteredHistoryAppointment = (customerId: string) => {
       );
     },
     {
-      onSuccess: () => {},
+      onSuccess: () => { },
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
@@ -406,7 +406,7 @@ export const useGetFilteredHistoryProduct = (customerId: string) => {
       );
     },
     {
-      onSuccess: () => {},
+      onSuccess: () => { },
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
@@ -1023,3 +1023,22 @@ export const useGetSearchCustomers = (query: string) => {
     }
   );
 };
+
+
+export const exportCustomerApi = async (): Promise<any> => {
+  const response = await axios.get(`${BASE_URL}/export/customer`);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+};
+
+
+export const importCustomerApi = async (file: FormData): Promise<any> => {
+  const response = await axios.post(`${BASE_URL}/import/customer`, file, { headers: { "Content-Type": 'multipart/form-data' } });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+};
+
