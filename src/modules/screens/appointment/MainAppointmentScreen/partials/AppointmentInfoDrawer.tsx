@@ -245,6 +245,7 @@ export const AppointmentInfoDrawer = () => {
                       justifyContent: 'center',
                       alignItems: 'center',
                       fontSize: '12px',
+                      cursor: 'pointer',
                     }}
                     onClick={handleCheckInClick}
                   >

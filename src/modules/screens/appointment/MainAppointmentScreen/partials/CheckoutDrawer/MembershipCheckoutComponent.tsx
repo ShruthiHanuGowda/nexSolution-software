@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import {
-  Autocomplete,
   Box,
   Collapse,
   Divider,
   List,
   ListItemButton,
-  styled,
   Typography,
 } from '@mui/material';
 import { useDeleteInvoiceItem } from 'apis/Invoice/invoiceApi';
@@ -18,7 +16,6 @@ import { ArrowRight, TrashSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 const MembershipCheckoutComponent = ({ membership, invoiceId }) => {
-  console.log('membershipp', membership);
   const [open, setOpen] = useState(false);
   const setAlert = useSetAtom(alertAtom);
 
@@ -120,53 +117,3 @@ const MembershipCheckoutComponent = ({ membership, invoiceId }) => {
   );
 };
 export default MembershipCheckoutComponent;
-
-const StyledAutocomplete = styled(Autocomplete)({
-  pl: { lg: 5, xs: 4 },
-  alignContent: 'center',
-  '&.MuiAutocomplete-root': {
-    width: 'max-content',
-    minWidth: '210px',
-    paddingLeft: 0,
-  },
-  '& .MuiTypography-root': {
-    fontSize: '14px',
-    fontWeight: 600,
-  },
-
-  '& .MuiInputBase-root': {
-    border: 'unset !important',
-    borderRadius: 0,
-    height: 'unset',
-    padding: '5px',
-  },
-  '& .MuiInputBase-root:hover': {
-    border: 0,
-  },
-  '& .MuiInputBase-input': {
-    textAlign: 'center',
-    padding: '0px !important',
-    border: 'unset',
-  },
-  '& .MuiInputBase-root:focus-within': {
-    border: 0,
-  },
-  '& .MuiInput-root::before': {
-    borderBottom: 'unset',
-  },
-  '& .MuiInput-root:hover::before': {
-    borderBottom: 'unset',
-  },
-  '& .MuiAutocomplete-input': {
-    fontSize: '14px',
-    fontWeight: 500,
-    height: 'unset',
-  },
-  '.MuiAutocomplete-popupIndicator': {
-    border: 'unset !important',
-    boxShadow: 'unset !important',
-  },
-  '& .MuiAutocomplete-clearIndicator': {
-    display: 'none',
-  },
-});

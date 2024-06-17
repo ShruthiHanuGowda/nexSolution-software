@@ -25,10 +25,12 @@ import { ArrowRight, TrashSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import { ApplyItemtoServiceModal } from './ApplyItemtoServiceModal';
+import { ApplyUsePointModal } from './ApplyUsePointModal';
 import { ChangePriceModal } from './ChangePriceModal';
 
 const ServiceCheckoutComponent = ({ service, invoiceId }) => {
   const [open, setOpen] = useState(false);
+  const [openUsePointModal, setUsePointModal] = useState(false);
   const [openPriceModal, setOpenPriceModal] = useState(false);
   const [selectedItem, setSelectedItem] = useState([]);
   const [showPackageModal, setShowPackageModal] = useState(false);
@@ -124,6 +126,13 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
         selectedItem={selectedItem}
         discountType={selectedDiscountType}
         itemType='service'
+      />
+      <ApplyUsePointModal
+        open={openUsePointModal}
+        onClose={() => setUsePointModal(false)}
+        invoiceId={invoiceId}
+        serviceId={service?.id}
+        usePoint={service?.usePoints}
       />
       <Box sx={{ display: 'flex', flexDirection: 'column', mt: 1 }}>
         <List
@@ -351,6 +360,16 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
                 }}
               >
                 Apply a daily deal({service?.dailydeal?.length} available)
+              </Typography>
+            )}
+            {service?.usePoints?.id && (
+              <Typography
+                sx={{ fontSize: '14px', fontWeight: '600', color: '#5546A0' }}
+                onClick={() => {
+                  setUsePointModal(true);
+                }}
+              >
+                Apply a use point
               </Typography>
             )}
           </Box>

@@ -1119,3 +1119,68 @@ export const useApplyInvoiceRefund = (invoiceId: string) => {
     }
   );
 };
+
+const applyInvoiceUsePointService = async (
+  branchId: string,
+  invoiceId: string,
+  itemId: string,
+  pointId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/invoice/${invoiceId}/service/${itemId}/applyPoint`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        branchId,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        usePoint: pointId,
+      }),
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useApplyInvoiceUsePointService = (
+  invoiceId: string,
+  itemId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useMutation(
+    (pointId: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return applyInvoiceUsePointService(
+        branchId!,
+        invoiceId,
+        itemId,
+        pointId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};
