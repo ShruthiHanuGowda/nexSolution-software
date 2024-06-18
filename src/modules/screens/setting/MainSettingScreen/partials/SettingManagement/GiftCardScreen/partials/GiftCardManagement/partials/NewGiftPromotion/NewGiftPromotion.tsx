@@ -36,7 +36,7 @@ const StyledDatePicker = styled(DatePicker)({
 });
 interface NewGiftPromotionProps {
   EditData?: getAllGiftCardsPromoteResponse['results'][0];
-  onClose?: () => void;
+  onClose: () => void;
 }
 export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
   EditData,
@@ -67,13 +67,15 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
 
     onSubmit: async (values) => {
       if (EditData) {
+      
         await UpdateGiftCardPromote(values);
         onClose();
       } else {
+        
         handleCreateNewGiftCardPromotion(values);
         onClose();
       }
-      console.log({ values });
+      // console.log({ values });
     },
 
     // validationSchema: customerSchema,
@@ -91,6 +93,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
     }
   }, [EditData]);
 
+ 
   if (isLoading) {
     return <Loading />;
   }
@@ -247,9 +250,10 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 }}
                 name={'startDate'}
                 // value={formik.values.startDate}
-                defaultValue={formik.values.startDate}
-                onChange={formik.handleChange}
-              />
+                format='YYYY-MM-DD'
+                // defaultValue={formik.values.startDate}
+                onChange={(e:any)=>{formik.setFieldValue('startDate',dayjs(e).format('YYYY-MM-DD'))}}
+              />  
               {/* <Select
                 // onChange={(value) => {
                 //   setStartDate(value);
@@ -288,9 +292,12 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                   },
                 }}
                 name={'endDate'}
+                format='YYYY-MM-DD'
                 // value={formik.values.endDate}
-                defaultValue={formik.values.endDate}
-                onChange={formik.handleChange}
+                // defaultValue={formik.values.endDate}
+                // onChange={formik.handleChange}
+                onChange={(e:any)=>{formik.setFieldValue('endDate',dayjs(e).format('YYYY-MM-DD'))}}
+
               // value={dayjs(formik.values.endDate).format('MMMM D, YYYY')}
               // onChange={formik.handleChange}
               // renderInput={(params) => <TextField {...params} />}
