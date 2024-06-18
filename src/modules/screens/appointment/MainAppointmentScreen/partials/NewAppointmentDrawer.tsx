@@ -3,26 +3,28 @@ import { styled, TextField, Typography } from '@mui/material';
 import { DatePicker, TimePicker } from '@mui/x-date-pickers';
 import { useCreateAppointment } from 'apis/Appointment/AppointmentApi';
 import dayjs from 'dayjs';
-import { convertTimeToTimePicker, convertToDateString } from 'helpers/date';
+import {
+  convertTimeToTimePicker,
+  convertToDateString,
+  get24HourTimeFromISOString,
+} from 'helpers/date';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
-import { CloseSvg } from '@flyksoft/icons/svg';
+import { useEmployeeWorkingHoursSelection } from '@flyksoft/hooks/useIsInWorkingHours';
+import { CloseSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
 
-import {
-  appintmentTimeAtom,
-  appointmentAtom,
-  newAppintmentTimeAtom,
-} from '../MainAppointmentScreen';
+import { appintmentTimeAtom, appointmentAtom } from '../MainAppointmentScreen';
 
 import SearchShowCustomerAppointment from './NewAppointmentDrawer/SearchShowCustomerAppointment';
 import AddNewCustomer from './WaitListDrawer/NewEntryWaitlist/AddNewCustomer';
-import { appointmentInfoDrawerAtom } from './AppointmentInfoDrawer';
 import AppointmentServices from './AppointmentServices';
+import { ExistAppointmentNotifyModal } from './ExistAppointmentNotifyModal';
 import { timeBlockDrawerAtom } from './TimeBlockDrawer';
 
 type TimeBlockDrawerProps = {
   onClose: () => void;
+  appointments: any;
 };
 
 export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
@@ -40,24 +42,20 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const time = `${hours}:${minutes}`;
   const initialTime = convertTimeToTimePicker(time);
   const [startTime, setStartTime] = useState(initialTime);
-  const setAppointmentInfoDrawer = useSetAtom(appointmentInfoDrawerAtom);
-  const setAppointmentModal = useSetAtom(newAppintmentTimeAtom);
   const handleBook = () => {
-    createAppointment.mutate(
-      {
-        ...appointmentInfo,
-        customer: appointmentInfo.customer.id,
-        date: convertToDateString(date),
-      },
-      {
-        onSuccess: (data) => {
-          setAppointmentModal(false);
-          setAppointmentInfoDrawer(data.id);
-          setAppointmentInfo({});
-        },
-      }
-    );
+    createAppointment.mutate({
+      ...appointmentInfo,
+      customer: appointmentInfo.customer.id,
+      date: convertToDateString(date),
+    });
   };
+  const isInWorkingHours = useEmployeeWorkingHoursSelection(
+    convertToDateString(date),
+    get24HourTimeFromISOString(startTime),
+    props?.appointments,
+    selectedAppintmentTime?.employee
+  );
+  console.log('isInWorkingHours', isInWorkingHours, selectedAppintmentTime);
   useEffect(() => {
     const date1 = new Date(selectedAppintmentTime?.time?.start);
     const hours = date1.getHours().toString().padStart(2, '0'); // get hours and pad with 0 if necessary
@@ -67,184 +65,208 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
     setStartTime(initialTime);
   }, [selectedAppintmentTime]);
   return (
-    <Box
-      sx={{
-        borderLeft: (theme) => `1px solid ${theme.palette.grey[400]}`,
-        borderBottom: (theme) => `1px solid ${theme.palette.grey[400]}`,
-        boxShadow: (theme) => theme.shadows[9],
-        backgroundColor: (theme) => theme.palette.background.paper,
-        height: 'calc(100vh - 120px)',
-        overflow: 'auto',
-        position: 'absolute',
-        top: 110,
-        right: 22,
-        zIndex: 100,
-        width: 390,
-        display: 'flex',
-        flexDirection: 'column',
-        borderRadius: '0 25px 25px 0',
-      }}
-    >
-      <Box sx={{ flex: 1 }}>
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, p: 3 }}>
+    <>
+      <ExistAppointmentNotifyModal date={convertToDateString(date)} />
+
+      <Box
+        sx={{
+          borderLeft: (theme) => `1px solid ${theme.palette.grey[400]}`,
+          borderBottom: (theme) => `1px solid ${theme.palette.grey[400]}`,
+          boxShadow: (theme) => theme.shadows[9],
+          backgroundColor: (theme) => theme.palette.background.paper,
+          height: 'calc(100vh - 120px)',
+          overflow: 'auto',
+          position: 'absolute',
+          top: 110,
+          right: 22,
+          zIndex: 100,
+          width: 390,
+          display: 'flex',
+          flexDirection: 'column',
+          borderRadius: '0 25px 25px 0',
+        }}
+      >
+        <Box sx={{ flex: 1 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, p: 3 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center' }}>
+              <CloseSvg
+                sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
+                onClick={() => {
+                  setAppointmentInfo({});
+                  props.onClose();
+                }}
+              />
+              <H5>New Appointment</H5>
+            </Box>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Typography fontSize={14} fontWeight={400} color='#808080'>
+                or
+              </Typography>
+              <Typography
+                fontSize={14}
+                fontWeight={500}
+                sx={{ textDecoration: 'underline' }}
+                onClick={() => {
+                  props.onClose();
+                  setTimeBlockDrawer(selectedAppintmentTime?.employee);
+                }}
+              >
+                Create time block
+              </Typography>
+            </Box>
+          </Box>
+          <Divider />
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            <CloseSvg
-              sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1,
+                width: '187px',
+                height: '48px',
+                borderRight: '1px solid #E0E0E0',
+                px: 3,
+              }}
+            >
+              <Typography fontSize={14} fontWeight={400} color='#808080'>
+                on
+              </Typography>
+              <StyledDatePicker
+                sx={{
+                  '& .MuiInputBase-root input': {
+                    padding: '11px 14px',
+                  },
+                }}
+                value={date}
+                onChange={(date) => {
+                  setDate(date);
+                }}
+                renderInput={(params) => <TextField {...params} />}
+              />
+            </Box>
+
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1,
+                px: 3,
+                width: '187px',
+              }}
+            >
+              <Typography fontSize={14} fontWeight={400} color='#808080'>
+                at
+              </Typography>
+              <TimePicker
+                sx={{
+                  '& .MuiInputBase-input': {
+                    padding: '0px !important',
+                  },
+                  '& .MuiButtonBase-root': {
+                    border: 'none !important',
+                    boxShadow: 'unset',
+                  },
+                  '& .MuiInputBase-root': {
+                    border: 'none !important',
+                    flexShrink: 0,
+                    width: '130px',
+                  },
+                }}
+                value={startTime}
+                onChange={(newValue) => {
+                  setStartTime(newValue);
+                }}
+              />
+            </Box>
+          </Box>
+          <Divider />
+
+          {showAddCustomer ? (
+            <AddNewCustomer onClose={() => setShowAddCustomer(false)} />
+          ) : (
+            <SearchShowCustomerAppointment
+              customer={customer}
+              setCustomer={setCustomer}
+              setShowAddCustomer={setShowAddCustomer}
+            />
+          )}
+
+          <AppointmentServices startTime={startTime} />
+
+          <TextField
+            sx={{
+              mt: '40px',
+              px: { lg: 3, xs: 4 },
+              '& .MuiInputBase-input::placeholder': {
+                fontSize: '14px',
+                fontWeight: '500 !important',
+              },
+            }}
+            size='small'
+            variant='outlined'
+            placeholder='Add an appointment note'
+            value={note}
+            onChange={(e) => {
+              setNote(e.target.value);
+              setAppointmentInfo((prevFilter) => ({
+                ...prevFilter,
+                note: e.target.value,
+              }));
+            }}
+          />
+        </Box>
+
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            gap: 2,
+            py: 4,
+            width: '100%',
+            backgroundColor: 'white',
+            position: 'sticky',
+            bottom: 0,
+            p: 3,
+          }}
+        >
+          {!isInWorkingHours && (
+            <Box sx={{ display: 'flex', gap: 1 }}>
+              <OutlineWarningSvg />
+              <Typography
+                fontSize={15}
+                fontWeight={500}
+                sx={{ color: '#D50000' }}
+                onClick={() => {
+                  props.onClose();
+                  setTimeBlockDrawer(selectedAppintmentTime?.employee);
+                }}
+              >
+                Appointment is outside working hours.
+              </Typography>
+            </Box>
+          )}
+          <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2 }}>
+            <Button
               onClick={() => {
                 setAppointmentInfo({});
                 props.onClose();
               }}
-            />
-            <H5>New Appointment</H5>
-          </Box>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <Typography fontSize={14} fontWeight={400} color='#808080'>
-              or
-            </Typography>
-            <Typography
-              fontSize={14}
-              fontWeight={500}
-              sx={{ textDecoration: 'underline' }}
-              onClick={() => {
-                props.onClose();
-                setTimeBlockDrawer(selectedAppintmentTime?.employee);
-              }}
+              variant='outlined'
             >
-              Create time block
-            </Typography>
+              Cancel
+            </Button>
+            <Button
+              sx={{ borderRadius: '10px !important', px: 4 }}
+              variant='contained'
+              onClick={handleBook}
+            >
+              Book
+            </Button>
           </Box>
         </Box>
-        <Divider />
-        <Box sx={{ display: 'flex', alignItems: 'center' }}>
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 1,
-              width: '187px',
-              height: '48px',
-              borderRight: '1px solid #E0E0E0',
-              px: 3,
-            }}
-          >
-            <Typography fontSize={14} fontWeight={400} color='#808080'>
-              on
-            </Typography>
-            <StyledDatePicker
-              sx={{
-                '& .MuiInputBase-root input': {
-                  padding: '11px 14px',
-                },
-              }}
-              value={date}
-              onChange={(date) => {
-                setDate(date);
-              }}
-              renderInput={(params) => <TextField {...params} />}
-            />
-          </Box>
-
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 1,
-              px: 3,
-              width: '187px',
-            }}
-          >
-            <Typography fontSize={14} fontWeight={400} color='#808080'>
-              at
-            </Typography>
-            <TimePicker
-              sx={{
-                '& .MuiInputBase-input': {
-                  padding: '0px !important',
-                },
-                '& .MuiButtonBase-root': {
-                  border: 'none !important',
-                  boxShadow: 'unset',
-                },
-                '& .MuiInputBase-root': {
-                  border: 'none !important',
-                  flexShrink: 0,
-                  width: '130px',
-                },
-              }}
-              value={startTime}
-              onChange={(newValue) => {
-                setStartTime(newValue);
-              }}
-            />
-          </Box>
-        </Box>
-        <Divider />
-
-        {showAddCustomer ? (
-          <AddNewCustomer onClose={() => setShowAddCustomer(false)} />
-        ) : (
-          <SearchShowCustomerAppointment
-            customer={customer}
-            setCustomer={setCustomer}
-            setShowAddCustomer={setShowAddCustomer}
-          />
-        )}
-
-        <AppointmentServices startTime={startTime} />
-
-        <TextField
-          sx={{
-            mt: '40px',
-            px: { lg: 3, xs: 4 },
-            '& .MuiInputBase-input::placeholder': {
-              fontSize: '14px',
-              fontWeight: '500 !important',
-            },
-          }}
-          size='small'
-          variant='outlined'
-          placeholder='Add an appointment note'
-          value={note}
-          onChange={(e) => {
-            setNote(e.target.value);
-            setAppointmentInfo((prevFilter) => ({
-              ...prevFilter,
-              note: e.target.value,
-            }));
-          }}
-        />
       </Box>
-
-      <Box
-        sx={{
-          display: 'flex',
-          justifyContent: 'center',
-          gap: 2,
-          py: 4,
-          width: '100%',
-          backgroundColor: 'white',
-          position: 'sticky',
-          bottom: 0,
-        }}
-      >
-        <Button
-          onClick={() => {
-            setAppointmentInfo({});
-            props.onClose();
-          }}
-          variant='outlined'
-        >
-          Cancel
-        </Button>
-        <Button
-          sx={{ borderRadius: '10px !important', px: 4 }}
-          variant='contained'
-          onClick={handleBook}
-        >
-          Book
-        </Button>
-      </Box>
-    </Box>
+    </>
   );
 };
 

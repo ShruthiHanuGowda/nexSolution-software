@@ -324,6 +324,7 @@ const MainAppointmentScreen = () => {
           const workingStart = new Date(
             `${workingDate.toISOString().split('T')[0]}T${time.startAt}`
           );
+          console.log('workingStart', workingStart);
           const workingEnd = new Date(
             `${workingDate.toISOString().split('T')[0]}T${time.endAt}`
           );
@@ -1103,7 +1104,10 @@ const MainAppointmentScreen = () => {
       </Box>
 
       {appointmentModal && (
-        <NewAppointmentDrawer onClose={() => setAppointmentModal(false)} />
+        <NewAppointmentDrawer
+          onClose={() => setAppointmentModal(false)}
+          appointments={appointments}
+        />
       )}
 
       {timeBlockBox && (
@@ -1138,6 +1142,7 @@ const MainAppointmentScreen = () => {
           handleSelectAppointment();
         }}
       />
+      {/* <ExistAppointmentNotifyModal /> */}
     </>
   );
 };

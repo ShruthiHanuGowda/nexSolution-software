@@ -1,10 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
-import { useAtomValue, useSetAtom } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import {
+  appointmentAtom,
+  newAppintmentTimeAtom,
+} from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
+import { appointmentInfoDrawerAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/AppointmentInfoDrawer';
+import { ExistAppointmentNotifyModalAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/ExistAppointmentNotifyModal';
 
 const createAppointment = async (
   branchId: string,
@@ -21,8 +27,7 @@ const createAppointment = async (
     body: JSON.stringify(appointment),
   });
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
-    throw new Error(errorResponse.error); // Throw the error message from the server
+    throw new Error(response.status.toString());
   }
   return response.json();
 };
@@ -30,6 +35,10 @@ export const useCreateAppointment = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const branchId = useAtomValue(selectedBranchIdAtom);
+  const [openModal, setOpenModal] = useAtom(ExistAppointmentNotifyModalAtom);
+  const setAppointmentInfoDrawer = useSetAtom(appointmentInfoDrawerAtom);
+  const setAppointmentModal = useSetAtom(newAppintmentTimeAtom);
+  const setAppointmentInfo = useSetAtom(appointmentAtom);
 
   return useMutation(
     (appointment: any) => {
@@ -43,11 +52,18 @@ export const useCreateAppointment = () => {
       );
     },
     {
-      onSuccess: () => {
+      onSuccess: (data) => {
         queryClient.refetchQueries('appointments');
+        setAppointmentModal(false);
+        setAppointmentInfoDrawer(data.id);
+        setAppointmentInfo({});
       },
       onError: (error) => {
-        console.error('errrr2', error);
+        if (error.message === '412') {
+          console.log('hiiii');
+          setOpenModal(true);
+        }
+        console.error('errrr2', error, error.status, error.message);
       },
     }
   );

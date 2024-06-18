@@ -22,12 +22,6 @@ export const SingleCheckoutDrawer = () => {
   // const { data: appointmentDetails } = useGetAppointmentDetails(checkoutDrawer);
 
   const { data: invoiceDetails } = useGetInvoiceDetail(singleCheckoutDrawer);
-  console.log(
-    'singleCheckoutDrawer',
-    singleCheckoutDrawer,
-    invoiceDetails,
-    invoiceDetails?.products?.length === 0
-  );
 
   return (
     <Box
