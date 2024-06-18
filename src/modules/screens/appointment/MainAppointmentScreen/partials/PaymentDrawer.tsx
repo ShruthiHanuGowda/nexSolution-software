@@ -175,40 +175,11 @@ export const PaymentDrawer = () => {
             </Box>
             {invoicePay?.tipButtons?.length > 0 && (
               <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                <Box sx={{ display: 'flex', gap: 2 }}>
-                  <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                    Tip
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontSize: '14px',
-                      fontWeight: '500',
-                      color: '#C0C0C0',
-                    }}
-                  >
-                    10%
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontSize: '14px',
-                      fontWeight: '500',
-                      color: '#C0C0C0',
-                    }}
-                  >
-                    20%
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontSize: '14px',
-                      fontWeight: '500',
-                      color: '#C0C0C0',
-                    }}
-                  >
-                    22%
-                  </Typography>
-                </Box>
                 <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  --
+                  Tip
+                </Typography>
+                <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                  {invoiceDetails?.tipTotal}
                 </Typography>
               </Box>
             )}

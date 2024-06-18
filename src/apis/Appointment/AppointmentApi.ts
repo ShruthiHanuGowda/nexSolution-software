@@ -1,10 +1,10 @@
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 const createAppointment = async (
   branchId: string,
@@ -21,7 +21,8 @@ const createAppointment = async (
     body: JSON.stringify(appointment),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
 };

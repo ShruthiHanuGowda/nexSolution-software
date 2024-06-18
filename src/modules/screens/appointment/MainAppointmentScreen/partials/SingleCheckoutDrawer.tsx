@@ -19,10 +19,15 @@ export const SingleCheckoutDrawer = () => {
     singleCheckoutDrawerAtom
   );
   const setPaymentDrawer = useSetAtom(paymentDrawerAtom);
-
   // const { data: appointmentDetails } = useGetAppointmentDetails(checkoutDrawer);
 
   const { data: invoiceDetails } = useGetInvoiceDetail(singleCheckoutDrawer);
+  console.log(
+    'singleCheckoutDrawer',
+    singleCheckoutDrawer,
+    invoiceDetails,
+    invoiceDetails?.products?.length === 0
+  );
 
   return (
     <Box
@@ -95,6 +100,10 @@ export const SingleCheckoutDrawer = () => {
               setPaymentDrawer(singleCheckoutDrawer);
               setSingleCheckoutDrawer('');
             }}
+            disabled={
+              invoiceDetails?.services?.length === 0 &&
+              invoiceDetails?.products?.length === 0
+            }
           >
             Checkout
           </Button>

@@ -6,6 +6,7 @@ import {
   CircularProgress,
   Collapse,
   Divider,
+  Input,
   List,
   ListItemButton,
   styled,
@@ -13,6 +14,7 @@ import {
   Typography,
 } from '@mui/material';
 import {
+  useAddInvoiceServiceTip,
   useClearInvoiceDiscount,
   useDeleteInvoiceItem,
   useUpdateInvoiceEmployee,
@@ -29,13 +31,15 @@ import { ApplyUsePointModal } from './ApplyUsePointModal';
 import { ChangePriceModal } from './ChangePriceModal';
 
 const ServiceCheckoutComponent = ({ service, invoiceId }) => {
+  const [tip, setTip] = useState(service?.tip);
   const [open, setOpen] = useState(false);
   const [openUsePointModal, setUsePointModal] = useState(false);
   const [openPriceModal, setOpenPriceModal] = useState(false);
   const [selectedItem, setSelectedItem] = useState([]);
   const [showPackageModal, setShowPackageModal] = useState(false);
   const [selectedDiscountType, setSelectedDiscountType] = useState('');
-
+  const updateInvoiceTip = useAddInvoiceServiceTip(invoiceId, service?.id);
+  console.log('service', service);
   const setAlert = useSetAtom(alertAtom);
   const [selectedEmployee, setSelectedEmployee] = useState(
     service?.employee?.id
@@ -75,6 +79,10 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
         });
       },
     });
+  };
+
+  const handleTip = (tipValue: string) => {
+    updateInvoiceTip.mutate(tipValue);
   };
 
   const handleClearDiscount = () => {
@@ -221,14 +229,11 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
           </Collapse>
         </List>
         <Box
-          sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center', pl: 8 }}
+          sx={{ display: 'flex', gap: 1, mb: 1, alignItems: 'center', pl: 8 }}
         >
           <Typography sx={{ fontSize: '12px', color: '#808080' }}>
             with
           </Typography>
-          {/* <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-            {service?.employee?.firstName} {service?.employee?.lastName}
-          </Typography> */}
           {isLoading ? (
             <CircularProgress
               sx={{
@@ -269,6 +274,34 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
               )}
             />
           )}
+        </Box>
+        <Box
+          sx={{ display: 'flex', gap: 1, mb: 3, alignItems: 'center', pl: 8 }}
+        >
+          <Typography sx={{ fontSize: '12px', color: '#808080', mr: 2 }}>
+            tip
+          </Typography>
+
+          <Input
+            type='number'
+            inputProps={{
+              min: 0,
+            }}
+            sx={{
+              width: '100px',
+              textAlign: 'center',
+
+              input: {
+                width: '100px',
+                textAlign: 'center',
+              },
+            }}
+            value={tip}
+            onChange={(e) => {
+              setTip(e.target.value);
+              handleTip(e.target.value);
+            }}
+          />
         </Box>
         {service?.redemption ? (
           <Typography
