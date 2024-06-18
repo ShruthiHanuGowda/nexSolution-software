@@ -10,6 +10,7 @@ import { useSetAtom } from 'jotai';
 import { useRef } from 'react';
 import { ProductListOverviewTableMobile } from './partials/ProductListOverviewMobile/ProductListOverviewMobile';
 import { ProductListOverviewTable } from './partials/ProductListOverviewTable/ProductListOverviewTable';
+import { downloadCSV } from 'helpers/downloadCSV';
 export const ProductListOverview = () => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
@@ -23,7 +24,10 @@ export const ProductListOverview = () => {
 
   const DownloadHandler = async () => {
     try {
-      await exportProductApi()
+      
+      const url=await exportProductApi();
+    
+      downloadCSV(url.file,"ProductsListExport")
     } catch (e: any) {
       setAlert({
         open: true,
@@ -73,6 +77,7 @@ export const ProductListOverview = () => {
                   try {
            
                     await importProductApi(formData)
+                    
                     setAlert({
                       open: true,
                       message: 'upload excell successfuly!',
