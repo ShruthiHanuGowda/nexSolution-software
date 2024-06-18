@@ -12,6 +12,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { customerQuerySearch } from '../TableSearchAndFilter/partials';
 
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { downloadCSV } from 'helpers/downloadCSV';
 import { useRef } from 'react';
 import {
   CustomerOverviewTable,
@@ -42,7 +43,9 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
 
   const DownloadHandler = async () => {
     try {
-      await exportCustomerApi()
+      const url=await exportCustomerApi();
+    
+      downloadCSV(url.file,"CustomerListExport")
     } catch (e: any) {
 
       setAlert({

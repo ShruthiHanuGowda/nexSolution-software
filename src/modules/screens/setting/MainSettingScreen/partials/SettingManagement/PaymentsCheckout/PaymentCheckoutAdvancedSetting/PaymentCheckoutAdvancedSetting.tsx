@@ -6,14 +6,13 @@ import { useTheme } from '@mui/system';
 import { useGetAdvancedSetting } from 'apis/settings/advanceSetting/useAdvanceSettingApi.ts';
 import { useEffect } from 'react';
 import { PaymentCheckoutSidebar } from '../PaymentCheckoutSidebar/PaymentCheckoutSidebar.tsx';
+import { CheckPaymentsCalculator } from './partials/CheckCalculator/CheckCalculator.tsx';
 import { CheckPayments } from './partials/CheckPayments/CheckPayments.tsx';
 import { CustomPaymentMethod } from './partials/CustomePaymentMethod/CustomPaymentMethod.tsx';
 import { EmployeeAssignment } from './partials/EmployeeAssignment/EmployeeAssignment.tsx';
 import { SignatureOption } from './partials/SignatureOption/SignatureOption.tsx';
-import { TipButtons } from './partials/TipButtons/TipButtons.tsx';
 import { TipOptions } from './partials/TipOptions/TipOptions.tsx';
 import { VatService } from './partials/vatService/vatService.tsx';
-import { CheckPaymentsCalculator } from './partials/CheckCalculator/CheckCalculator.tsx';
 
 export const PaymentCheckoutAdvancedSetting = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -67,7 +66,7 @@ export const PaymentCheckoutAdvancedSetting = () => {
           {advanceSetting &&
             <>
               <CustomPaymentMethod data={advanceSetting?.paymentMethods} advanceSettingRefetch={advanceSettingRefetch} />
-              <TipButtons data={advanceSetting?.tipButtons} advanceSettingRefetch={advanceSettingRefetch} />
+              {/* <TipButtons data={advanceSetting?.tipButtons} advanceSettingRefetch={advanceSettingRefetch} /> */}
               <TipOptions data={advanceSetting?.tipOptions} advanceSettingRefetch={advanceSettingRefetch} />
               <VatService />
               <SignatureOption data={advanceSetting?.signatureOptions} advanceSettingRefetch={advanceSettingRefetch} />
