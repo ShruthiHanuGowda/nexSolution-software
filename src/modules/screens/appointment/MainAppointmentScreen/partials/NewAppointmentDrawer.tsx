@@ -195,7 +195,8 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
 
           <TextField
             sx={{
-              mt: '40px',
+              // mt: '40px',
+              mt: 2,
               px: { lg: 3, xs: 4 },
               '& .MuiInputBase-input::placeholder': {
                 fontSize: '14px',
