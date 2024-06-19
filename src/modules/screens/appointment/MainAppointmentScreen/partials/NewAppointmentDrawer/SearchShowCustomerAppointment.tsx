@@ -41,7 +41,7 @@ const SearchShowCustomerAppointment = ({
   });
   console.log('appointmentInfo', appointmentInfo);
   return (
-    <Box sx={{ pt: 1, mb: '40px' }}>
+    <Box sx={{ pt: 1 }}>
       {!appointmentInfo?.customer?.label ? (
         <Autocomplete
           disablePortal
