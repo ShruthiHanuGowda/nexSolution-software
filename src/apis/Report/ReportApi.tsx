@@ -1,9 +1,10 @@
-import { useMutation, useQueryClient } from 'react-query';
 import axios, { isAxiosError } from 'axios';
 import { useSetAtom } from 'jotai';
+import { useMutation, useQueryClient } from 'react-query';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { TBranchUpload } from 'types/business';
 
 export const useAddBranch = () => {
   const queryClient = useQueryClient();
@@ -30,3 +31,164 @@ export const useAddBranch = () => {
     isLoading,
   };
 };
+
+
+
+export interface salesReportApiRequest {
+  startDate: string,
+  endDate?: string,
+  employees: string[],
+  includeInactiveEmployees: boolean
+}
+
+export interface salesReportApiResponse {
+  employees: {
+    id: string,
+    name: string,
+    serviceCount: number,
+    serviceSales: number,
+    productCount: number,
+    productSales: number
+  }[],
+  subTotal: number,
+  grandTotal: number,
+  vatTotal: number,
+  currencyType: string,
+  cash: number,
+  creditCard: number,
+  giftRedemption: number,
+  productSales: number,
+  serviceSales: number,
+  membershipSales: number,
+  packageSales: number,
+  giftCardSales: number,
+  pointsDiscount: number,
+  membershipDiscount: number,
+  totalDiscount: number,
+  dailydealDiscount: number,
+  packageDiscount: number
+}
+
+export const salesReportApi = async (query: salesReportApiRequest): Promise<salesReportApiResponse> => {
+  const response = await axios.post(`${BASE_URL}/salesReport`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+
+export interface serviceSalesReportRequest {
+  startDate: string,
+  endDate?: string,
+
+}
+
+export interface serviceSalesReportResponse {
+  results: {
+    code: string,
+    customer: string,
+    service: string,
+    date: string,
+    time: string,
+    amount: number
+  }[],
+  total: number,
+  currencyType: string,
+  cash: number,
+  creditCard: number,
+  giftRedemption: number
+}
+
+export const serviceSalesReportApi = async (query: serviceSalesReportRequest): Promise<serviceSalesReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/serviceSalesReport`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+
+export interface productSalesReportRequest {
+  startDate: string,
+  endDate?: string,
+
+}
+
+export interface productSalesReportResponse {
+  results: {
+    barcode: string,
+    customer: string,
+    product: string,
+    date: string,
+    brand: string,
+    quantity: number,
+    amount: number
+  }[],
+  total: number,
+  currencyType: string
+}
+
+export const productSalesReportApi = async (query: productSalesReportRequest): Promise<productSalesReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/productSalesReport`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+
+export interface productInventoryReportRequest {
+  date: string
+
+}
+
+export interface productInventoryReportResponse {
+  results: {
+    category: string,
+    stock: number,
+    costValue: number,
+    retailValue: number,
+    products: {
+      product: string,
+      stock: number,
+      costValue: number,
+      retailValue: number
+    }[]
+  }[]
+}
+
+export const productInventoryReportApi = async (query: productInventoryReportRequest): Promise<productInventoryReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/productInventoryReport`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+export interface backbarReportRequest {
+  startDate: string,
+  endDate?: string,
+
+}
+
+export interface backbarReportResponse {
+  results: {
+    barcode: string,
+    productName: string,
+    categoryName: number,
+    brandName: string,
+    quantity: number,
+    businessCost: number,
+    total: number
+  }[]
+}
+
+export const backbarReportApi = async (query: backbarReportRequest): Promise<backbarReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/backbarReport`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+

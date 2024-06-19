@@ -1,6 +1,7 @@
 import { Body2, InputText } from '@flyksoft/design/components';
 import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
 import {
+  Box,
   Button,
   Grid,
   Paper,
@@ -22,7 +23,7 @@ import {
   useSearchBackBarProduct,
   useUpdateBackBar,
 } from 'apis/settings/backbar/useBackBar';
-import dayjs, { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import SearchProductEmployee from '../PaymentCheckoutBackBarSearchEmployee';
 import SearchProductBackbar from '../PaymentCheckoutBackBarSearchProduct';
@@ -54,7 +55,7 @@ const PaymentCheckoutNewBackbar = ({
   const details = useBackBarDetails();
   const updateFunction = useUpdateBackBar();
   const [addNewProduct, setAddNewProduct] = useState(false);
-  const [date, setDate] = useState<Dayjs | null>(null);
+  const [date, setDate] = useState<string | null>(null);
   const [BackbarNumber, setBackbarNumber] = useState('');
   const [backbarData, setBackbarData] = useState<
     {
@@ -129,7 +130,7 @@ const PaymentCheckoutNewBackbar = ({
 
     // Insert the converted items into the state
     setBackbarData((prevData) => [...prevData, ...convertedItems]);
-    setDate(dayjs(editdata.date));
+    setDate(String(dayjs(editdata.date)));
     setBackbarNumber(editdata.backbarNumber);
   };
   useEffect(() => {
@@ -224,12 +225,12 @@ const PaymentCheckoutNewBackbar = ({
               name={'startDate'}
               value={dayjs(date)}
 
-              format='MMMM D, YYYY'
+              format=' YYYY / MM / DD'
               // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
               // defaultValue={'June 20, 2024'}
 
               // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
-              onChange={(e: any) => setDate(e)}
+              onChange={(e: any) => { setDate(dayjs(e).format('YYYY-MM-DD')) }}
             />
           </Typography>
         </Grid>
@@ -309,6 +310,7 @@ const PaymentCheckoutNewBackbar = ({
                           <TableCell>{item?.barcode}</TableCell>
                           <TableCell>
                             <SearchProductEmployee
+
                               setEmploye={(e: any) => {
                                 updateEmployee(index, e);
                               }}
@@ -321,7 +323,19 @@ const PaymentCheckoutNewBackbar = ({
                               size='small'
                               placeholder='QTY'
                               type='number'
-                              sx={{ width: 'auto', maxWidth: '100px' }}
+                              sx={{
+                                width: 'auto', maxWidth: '60px',
+                                '& .MuiInputBase-input': {
+                                  '&::-webkit-inner-spin-button': {
+                                    appearance: 'none',
+                                  },
+                                  '&::-webkit-outer-spin-button': {
+                                    appearance: 'none',
+                                  },
+                                  appearance: 'none'
+                                },
+                                appearance: "none"
+                              }}
                               value={item.QTY}
                               onChange={(e: any) => {
                                 updateQTY(index, e.target.value);
@@ -343,41 +357,43 @@ const PaymentCheckoutNewBackbar = ({
               <TableFooter>
                 <TableRow>
                   <TableCell colSpan={6} onClick={() => setAddNewProduct(true)}>
-                    {addNewProduct ? (
-                      <>
-                        <SearchProductBackbar
-                          setBackbarData={(newItem: {
-                            barcode: string;
-                            businessCost: number;
-                            category: string;
-                            currencyType: string;
-                            id: string;
-                            name: string;
-                            employee?: string;
-                            QTY?: number;
-                          }) => {
-                            setBackbarData((prevData) => [
-                              ...prevData,
-                              newItem,
-                            ]);
-                            setAddNewProduct(false);
+                    <Box width={'30%'}>
+                      {addNewProduct ? (
+                        <>
+                          <SearchProductBackbar
+                            setBackbarData={(newItem: {
+                              barcode: string;
+                              businessCost: number;
+                              category: string;
+                              currencyType: string;
+                              id: string;
+                              name: string;
+                              employee?: string;
+                              QTY?: number;
+                            }) => {
+                              setBackbarData((prevData) => [
+                                ...prevData,
+                                newItem,
+                              ]);
+                              setAddNewProduct(false);
+                            }}
+                          />
+                        </>
+                      ) : (
+                        <Typography
+                          sx={{
+                            color: (theme) => theme.palette.primary.main,
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            position: 'relative',
+                            zIndex: 1,
                           }}
-                        />
-                      </>
-                    ) : (
-                      <Typography
-                        sx={{
-                          color: (theme) => theme.palette.primary.main,
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          position: 'relative',
-                          zIndex: 1,
-                        }}
-                      >
-                        <AddSquare sx={{ marginRight: 1 }} /> Add Product
-                      </Typography>
-                    )}
+                        >
+                          <AddSquare sx={{ marginRight: 1 }} /> Add Product
+                        </Typography>
+                      )}
+                    </Box>
                   </TableCell>
                 </TableRow>
               </TableFooter>

@@ -1,23 +1,32 @@
-import { FunctionComponent, useEffect, useRef, useState } from 'react';
 import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/system';
+import {
+  Dispatch,
+  FunctionComponent,
+  SetStateAction,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import { Body2, Box, Button, Grid } from '@flyksoft/design';
 import { Select } from '@flyksoft/design/components';
 
+import dayjs from 'dayjs';
 import { DateMenu } from '../../../SalesReport/partials/Filter/DateMenu';
-interface Props {}
 
-export const Filter: FunctionComponent<Props> = (props) => {
+interface FilterProps {
+  filterValue: Dispatch<SetStateAction<any>>;
+}
+
+export const Filter: FunctionComponent<FilterProps> = (props) => {
   const theme = useTheme();
-  const [date, setDate] = useState('Today(Apr 3, 2024)');
+  const [date, setDate] = useState(String(dayjs(new Date()).format('LL')));
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
   const [showFilter, setShowFilter] = useState(false);
   const boxRef = useRef();
-  useEffect(() => {
-    if (date === 'Custom Time Period') {
-      setShowFilter(true);
-    }
-  }, [date]);
+
 
   return (
     <Grid
@@ -28,14 +37,14 @@ export const Filter: FunctionComponent<Props> = (props) => {
         borderRadius: (theme) => theme.spacing(2.5),
         border: (theme) => `2px solid ${theme.palette.grey[200]}`,
         backgroundColor: (theme) => theme.palette.background.paper,
-        width: 'fit-content',
+        width: '100%',
       }}
       direction='row'
       mt={4}
       mb={2}
       gap={2}
     >
-      <Grid lg={4} sx={{ minWidth: '250px' }}>
+      <Grid lg={4}>
         <Box ref={boxRef}>
           <Body2
             sx={{
@@ -48,36 +57,52 @@ export const Filter: FunctionComponent<Props> = (props) => {
             Date
           </Body2>
           <Select
-            onChange={(value) => {
+            onChange={(value: any) => {
               setDate(value);
             }}
-            value={date}
+            value={dayjs(date).format('LL')}
             fullWidth
-            defaultValue={'Today(Apr 3, 2024)'}
           >
             {[
-              { value: 'Today(Apr 3, 2024)', lable: 'Today(Apr 3, 2024)' },
               {
-                value: 'Yesterday(Apr 2, 2024)',
-                lable: 'Yesterday(Apr 2, 2024)',
+                value: `${dayjs(new Date()).format('LL')}`,
+                lable: `Today(${dayjs(new Date()).format('LL')})`,
               },
+
+              {
+                value: `${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('LL')}`,
+                lable: `Yesterday(${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('LL')})`,
+              },
+
               {
                 value: 'Custom Time Period',
                 lable: 'Custom Time Period',
               },
             ].map((i) => (
-              <MenuItem value={i.value}>{i.lable}</MenuItem>
+              <MenuItem
+                value={i.value}
+                onClick={() => {
+                  i.value === 'Custom Time Period' && setShowFilter(true);
+                }}
+              >
+                {i.lable}
+              </MenuItem>
             ))}
           </Select>
-          {date === 'Custom Time Period' && showFilter && (
+          {showFilter && (
             <DateMenu
               handleClose={() => setShowFilter(false)}
               boxRef={boxRef}
-              menueId='service sales menue'
+              menueId='my secondary id'
+              startDate={startDate}
+              handleStartDate={(val) => setStartDate(val)}
+              endData={endDate}
+              handleEndData={(val) => setEndDate(val)}
             />
           )}
         </Box>
       </Grid>
+
       <Grid lg={2.5}>
         <Body2
           sx={{
@@ -86,18 +111,18 @@ export const Filter: FunctionComponent<Props> = (props) => {
         >
           &nbsp;
         </Body2>
-        <Button variant='contained' size='small'>
-          Generate
-        </Button>
-      </Grid>
-      <Grid lg={0.5}>
-        <Body2
-          sx={{
-            marginBottom: '.5rem',
+        <Button
+          variant='contained'
+          size='small'
+          onClick={() => {
+            props.filterValue({
+              startDate: date === 'Custom Time Period' ? startDate : date,
+              endDate: date === 'Custom Time Period' ? endDate : null,
+            });
           }}
         >
-          &nbsp;
-        </Body2>
+          Generate
+        </Button>
       </Grid>
     </Grid>
   );

@@ -8,11 +8,15 @@ import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
 import { BackbarReportTable } from './partials/BackbarReportTable/BackbarReportTable';
+import { useState } from 'react';
 
 export const BackbarReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-
+  const [filterValue, setFilerVAlue] = useState<{
+    startDate: string,
+    endDate: string,
+  }>();
   return (
     <>
       <Grid
@@ -36,9 +40,10 @@ export const BackbarReport = () => {
               display: 'flex',
               flexDirection: 'row',
               justifyContent: 'space-between',
+              alignItems: 'center'
             }}
           >
-            <Body2 fontWeight={600} fontSize={20}>
+            <Body2 fontWeight={600} fontSize={20} sx={{ mt: '8px' }}>
               Backbar Report
             </Body2>
             <Box
@@ -68,7 +73,7 @@ export const BackbarReport = () => {
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter />
+          <Filter filterValue={setFilerVAlue} />
         </Grid>
         <Grid lg={12} item>
           <BackbarReportTable />

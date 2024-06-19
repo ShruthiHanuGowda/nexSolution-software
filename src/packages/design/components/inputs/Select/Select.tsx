@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { Box, Chip, InputLabel, Select as MuiSelect } from '@mui/material';
 import type { ForwardRefRenderFunction } from 'react';
 import { forwardRef, useEffect, useState } from 'react';
-import { Box, InputLabel, Select as MuiSelect } from '@mui/material';
 
 import type { SelectComponentProps } from './types';
 const SelectComponent: ForwardRefRenderFunction<
@@ -39,24 +39,49 @@ const SelectComponent: ForwardRefRenderFunction<
         value={value}
         label={value ? '' : label}
         onChange={(event) => setValue(event.target.value)}
-        renderValue={(selected) => (
-          <Box
-            sx={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              // background: (theme) => theme.palette.background.paper,
-              position: 'relative',
-              zIndex: 2,
-            }}
-          >
-            {selected ?? placeholder}
-          </Box>
-        )}
+        renderValue={(selected) => {
+          console.log({ selected })
+          return (
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'start',
+                gap: 1,
+                alignItems: 'center',
+                // background: (theme) => theme.palette.background.paper,
+                position: 'relative',
+                zIndex: 2,
+              }}
+            >
+
+
+              {
+                selected ?
+                  props.multiple ?
+                    selected && selected.map((item: any) => (
+                      <Chip
+                        label={item}
+                        variant='filled'
+                        sx={{
+                          bgcolor: (theme) => theme.palette.grey['300'],
+                          '& .MuiChip-label ': {
+                            padding: '2px 6px',
+
+                          }
+
+                        }}
+                      />
+                    )) : (
+                      <> {selected}</>
+                    )
+                  : placeholder}
+            </Box>
+          )
+        }}
       >
         {children}
-      </MuiSelect>
-    </Box>
+      </MuiSelect >
+    </Box >
   );
 };
 

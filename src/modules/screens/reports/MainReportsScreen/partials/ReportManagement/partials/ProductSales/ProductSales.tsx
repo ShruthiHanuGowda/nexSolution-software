@@ -8,12 +8,16 @@ import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
+import { useState } from 'react';
 import { ProductSalesTable } from './partials/ProductSalesTable/ProductSalesTable';
 
 export const ProductSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-
+  const [filterValue, setFilerVAlue] = useState<{
+    startDate: string,
+    endDate: string,
+  }>();
   return (
     <>
       <Grid
@@ -37,9 +41,10 @@ export const ProductSales = () => {
               display: 'flex',
               flexDirection: 'row',
               justifyContent: 'space-between',
+              alignItems: 'center'
             }}
           >
-            <Body2 fontWeight={600} fontSize={20}>
+            <Body2 fontWeight={600} fontSize={20} sx={{ mt: '8px' }}>
               Product Sales
             </Body2>
             <Box
@@ -69,7 +74,7 @@ export const ProductSales = () => {
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter />
+          <Filter filterValue={setFilerVAlue} />
         </Grid>
         <Grid lg={12} item>
           <DataDisplay />

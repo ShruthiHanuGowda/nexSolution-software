@@ -60,11 +60,13 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
               padding: '11px 14px',
               borderColor: (theme) => theme.palette.grey['200'],
               fontSize: '14px',
-              '& .MuiButtonBase-root': {
-                margin: 1,
-                padding: '5px',
-              }
             },
+            '& .MuiButtonBase-root': {
+              margin: '-14px',
+              padding: '5px',
+              border: 'none',
+              boxShadow: 'none'
+            }
           }}
           name={'startDate'}
           // value={dayjs(date).format('MMMM D, YYYY')}
@@ -73,7 +75,7 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
           // defaultValue={'June 20, 2024'}
 
           // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
-          onChange={(e: any) => setQueryBackbar({ ...quaryBackbar, endDate: dayjs(e).format('DD/MM/YYYY') })}
+          onChange={(e: any) => { setQueryBackbar({ ...quaryBackbar, endDate: dayjs(e).format('DD-MM-YYYY') }) }}
         />
       </Typography >
       <Button
