@@ -451,7 +451,7 @@ export const AppointmentInfoDrawer = () => {
                   p: 2,
                 }}
               >
-                This is a note.
+                {appointmentDetails?.note}
               </Typography>
             </Box>
             <Typography
