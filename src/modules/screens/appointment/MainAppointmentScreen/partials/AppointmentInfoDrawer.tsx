@@ -436,24 +436,26 @@ export const AppointmentInfoDrawer = () => {
             ))}
           </Box>
           <Box sx={{ display: 'flex', gap: 2, flexDirection: 'column', p: 3 }}>
-            <Box
-              sx={{
-                border: '1px solid #E0E0E0',
-                backgroundColor: '#F7F7F9',
-                borderRadius: '10px',
-              }}
-            >
-              <Typography
+            {appointmentDetails?.note && (
+              <Box
                 sx={{
-                  fontSize: '14px',
-                  fontWeight: '500',
-                  color: '#000000',
-                  p: 2,
+                  border: '1px solid #E0E0E0',
+                  backgroundColor: '#F7F7F9',
+                  borderRadius: '10px',
                 }}
               >
-                {appointmentDetails?.note}
-              </Typography>
-            </Box>
+                <Typography
+                  sx={{
+                    fontSize: '14px',
+                    fontWeight: '500',
+                    color: '#000000',
+                    p: 2,
+                  }}
+                >
+                  {appointmentDetails?.note}
+                </Typography>
+              </Box>
+            )}
             <Typography
               sx={{ fontSize: '14px', fontWeight: '500', color: '#808080' }}
             >
