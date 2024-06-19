@@ -67,11 +67,11 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
 
     onSubmit: async (values) => {
       if (EditData) {
-      
+
         await UpdateGiftCardPromote(values);
         onClose();
       } else {
-        
+
         handleCreateNewGiftCardPromotion(values);
         onClose();
       }
@@ -93,7 +93,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
     }
   }, [EditData]);
 
- 
+
   if (isLoading) {
     return <Loading />;
   }
@@ -252,8 +252,8 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 // value={formik.values.startDate}
                 format='YYYY-MM-DD'
                 // defaultValue={formik.values.startDate}
-                onChange={(e:any)=>{formik.setFieldValue('startDate',dayjs(e).format('YYYY-MM-DD'))}}
-              />  
+                onChange={(e: any) => { formik.setFieldValue('startDate', dayjs(e).format('YYYY-MM-DD')) }}
+              />
               {/* <Select
                 // onChange={(value) => {
                 //   setStartDate(value);
@@ -296,7 +296,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 // value={formik.values.endDate}
                 // defaultValue={formik.values.endDate}
                 // onChange={formik.handleChange}
-                onChange={(e:any)=>{formik.setFieldValue('endDate',dayjs(e).format('YYYY-MM-DD'))}}
+                onChange={(e: any) => { formik.setFieldValue('endDate', dayjs(e).format('YYYY-MM-DD')) }}
 
               // value={dayjs(formik.values.endDate).format('MMMM D, YYYY')}
               // onChange={formik.handleChange}

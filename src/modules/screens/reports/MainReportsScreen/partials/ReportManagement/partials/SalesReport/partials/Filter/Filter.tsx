@@ -1,49 +1,37 @@
-import { FunctionComponent, useEffect, useRef, useState } from 'react';
-import { SelectChangeEvent } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
 import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/system';
 import { useGetEmployees } from 'apis/Employee/EmployeeApis';
+import { Dispatch, FunctionComponent, SetStateAction, useEffect, useRef, useState } from 'react';
 
 import { Body2, Box, Button, Grid, IconButton } from '@flyksoft/design';
 import { Select } from '@flyksoft/design/components';
 import { FilterSvg } from '@flyksoft/icons/svg';
 
+import dayjs from 'dayjs';
 import { DateMenu } from './DateMenu';
 interface Props {
   showDrawer: () => void;
+  filterValue: Dispatch<SetStateAction<any>>
 }
-const EMPLOYEES = [
-  'Saniya-V',
-  'Maria-Ela',
-  'Tini-Mose',
-  'Tina-Sam',
-  'Pooya-Dehghan',
-];
+
 
 export const Filter: FunctionComponent<Props> = (props) => {
   const theme = useTheme();
-  const [info, setInfo] = useState(['All Employees']);
-  const [date, setDate] = useState('Today(Apr 3, 2024)');
+  const [info, setInfo] = useState<string[]>([]);
+  const [date, setDate] = useState(String(dayjs(new Date()).format('LL')));
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [showFilter, setShowFilter] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
   const { data: employees, isLoading, isError } = useGetEmployees('', false);
   const boxRef = useRef();
-  const handleChangeEmployee = (event: SelectChangeEvent<string>) => {
-    const value = event;
-    const myVal = value.filter((val) => val !== 'All Employees');
-    setInfo((prevState) =>
-      typeof value === 'string' ? myVal.split(',') : myVal
-    );
+  const handleChangeEmployee = (event: string[]) => {
+    setInfo(event)
   };
-  useEffect(() => {
-    if (date === 'Custom Time Period') {
-      setShowFilter(true);
-    }
-  }, [date]);
+
+
 
   return (
     <Grid
@@ -74,27 +62,26 @@ export const Filter: FunctionComponent<Props> = (props) => {
             Date
           </Body2>
           <Select
-            onChange={(value) => {
+            onChange={(value: any) => {
               setDate(value);
             }}
             value={date}
             fullWidth
           >
             {[
-              { value: 'Today(Apr 3, 2024)', lable: 'Today(Apr 3, 2024)' },
-              {
-                value: 'Yesterday(Apr 2, 2024)',
-                lable: 'Yesterday(Apr 2, 2024)',
-              },
+              { value: `${dayjs(new Date()).format('LL')}`, lable: `Today(${dayjs(new Date()).format('LL')})` },
+
+              { value: `${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('LL')}`, lable: `Yesterday(${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('LL')})` },
+
               {
                 value: 'Custom Time Period',
                 lable: 'Custom Time Period',
               },
             ].map((i) => (
-              <MenuItem value={i.value}>{i.lable}</MenuItem>
+              <MenuItem value={i.value} onClick={() => { i.value === 'Custom Time Period' && setShowFilter(true); }}>{i.lable}</MenuItem>
             ))}
           </Select>
-          {date === 'Custom Time Period' && showFilter && (
+          {showFilter && (
             <DateMenu
               handleClose={() => setShowFilter(false)}
               boxRef={boxRef}
@@ -122,9 +109,11 @@ export const Filter: FunctionComponent<Props> = (props) => {
           value={info}
           defaultValue='Select markup tools'
           fullWidth
-          onChange={handleChangeEmployee}
+          onChange={(e: any) => handleChangeEmployee(e)}
           name='branch'
           multiple
+          placeholder='select Employee'
+
         >
           {employees?.results?.map((employee) => (
             <MenuItem key={employee.id} value={employee.name} sx={{ py: 0 }}>
@@ -142,7 +131,14 @@ export const Filter: FunctionComponent<Props> = (props) => {
         >
           &nbsp;
         </Body2>
-        <Button variant='contained' size='small'>
+        <Button variant='contained' size='small'
+          onClick={() => {
+            props.filterValue({
+              employee: info,
+              startDate: date === 'Custom Time Period' ? startDate : date,
+              endDate: date === 'Custom Time Period' ? endDate : null,
+            })
+          }}>
           Generate
         </Button>
       </Grid>

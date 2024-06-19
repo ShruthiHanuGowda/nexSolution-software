@@ -9,11 +9,15 @@ import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
 import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductInventoryTable';
+import { useState } from 'react';
 
 export const ProductInventory = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-
+  const [filterValue, setFilerVAlue] = useState<{
+    startDate: string,
+    endDate: string,
+  }>();
   return (
     <>
       <Grid
@@ -37,9 +41,10 @@ export const ProductInventory = () => {
               display: 'flex',
               flexDirection: 'row',
               justifyContent: 'space-between',
+              alignItems: 'center'
             }}
           >
-            <Body2 fontWeight={600} fontSize={20}>
+            <Body2 fontWeight={600} fontSize={20} sx={{ mt: '8px' }}>
               Product Inventory
             </Body2>
             <Box
@@ -69,7 +74,7 @@ export const ProductInventory = () => {
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter />
+          <Filter filterValue={setFilerVAlue} />
         </Grid>
         <Grid lg={12} item>
           <ProductInvetoryTable />

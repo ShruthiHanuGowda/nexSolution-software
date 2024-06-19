@@ -1,6 +1,6 @@
-import { useState } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
+import { useEffect, useState } from 'react';
 
 import { Box, Grid, Hidden, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -13,11 +13,22 @@ import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
 import { SalesReportTableMobile } from './partials/SalesReportTableMobile/SalesReportTableMobile';
 
+
+
 export const SalesReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [showDrawer, setShowDrawer] = useState(false);
+  const [filterValue, setFilerVAlue] = useState<{
+    startDate: string,
+    endDate: string,
+    employees: string[],
+    includeInactiveEmployees: boolean
+  }>();
 
+  useEffect(() => {
+    console.log({ filterValue })
+  }, [filterValue])
   return (
     <>
       <Grid
@@ -41,6 +52,8 @@ export const SalesReport = () => {
               display: 'flex',
               flexDirection: 'row',
               justifyContent: 'space-between',
+              alignItems: 'center',
+              justifyItems: 'flex-end',
             }}
           >
             <Body2 fontWeight={600} fontSize={20}>
@@ -50,12 +63,13 @@ export const SalesReport = () => {
               sx={{
                 display: 'flex',
                 gap: 2,
+
               }}
             >
-              <IconButton>
+              <IconButton sx={{ width: '40px', height: '40px' }}>
                 <FlashDiskSvg />
               </IconButton>
-              <IconButton>
+              <IconButton sx={{ width: '40px', height: '40px' }}>
                 <DownloadSvg />
               </IconButton>
             </Box>
@@ -66,16 +80,20 @@ export const SalesReport = () => {
             fontWeight={600}
             sx={{
               color: '#808080',
+              mt: '8px'
             }}
           >
             Shows the service and product totals by day, week or month.
           </Body2>
         </Grid>
         <Grid lg={12} xs={12} item>
-          <Filter showDrawer={() => setShowDrawer(true)} />
+          <Filter showDrawer={() => setShowDrawer(true)} filterValue={setFilerVAlue} />
+
         </Grid>
         <Grid lg={12} xs={12} item>
           <DataDisplay />
+
+
         </Grid>
         <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
           <Hidden lgDown>

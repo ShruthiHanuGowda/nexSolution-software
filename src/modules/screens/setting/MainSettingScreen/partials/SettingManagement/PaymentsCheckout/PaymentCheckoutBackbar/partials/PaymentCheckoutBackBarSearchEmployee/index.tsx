@@ -39,7 +39,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
                 options={ProductList ? ProductList : []}
                 sx={{
                     px: { lg: 0, xs: 0 },
-
+                    // width: '100px',
                     '& .MuiInputBase-input': {
                         fontWeight: '500 !important',
                         fontSize: '14px',
@@ -61,6 +61,9 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
                         defaultValue={'inputSearch'}
                         placeholder='Search employee...'
                         sx={{
+                            '& .MuiInputBase-root': {
+                                paddingRight: '0!important',
+                            },
                             '& .MuiAutocomplete-endAdornment': {
                                 display: 'none',
                             },
