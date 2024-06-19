@@ -383,6 +383,7 @@ export const useUpdateAppointmentPosition = () => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('appointments');
+        queryClient.invalidateQueries('appointmentDetails');
       },
       onError: (error) => {
         console.error('errrr2', error);
