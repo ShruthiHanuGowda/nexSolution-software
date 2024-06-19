@@ -7,34 +7,32 @@ import { atom, useAtom } from 'jotai';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { discountSchema } from 'schemas';
 
 import {
   Body2,
   Button,
-  InputText,
-  MenuItem,
-  Select,
+  InputText
 } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
 import StyledDatePicker from '@flyksoft/modules/Components/StyledDatePicker/StyledDatePicker';
 import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
 import { ROUTES } from '@flyksoft/routes/router';
+import { discountSchema } from 'schemas';
 
 export const discountAtom = atom({
   name: '',
   description: '',
   startDate: '',
-  startTime: '',
+  startTime: null,
   expires: {
     isActive: false,
-    date: '',
-    time: '',
+    date: null,
+    time: null,
   },
   promotionalCode: {
     isActive: false,
-    code: '',
+    code: null,
   },
   totalNumberOfUse: {
     isActive: false,
@@ -104,6 +102,7 @@ export const AddDiscount = ({ edit }) => {
   }, [expDateHour, expDateMinute, expDateSesh]);
 
   const onSubmit = (values, actions) => {
+    console.log('hello', values)
     setDiscountInfo({ ...values, edit: !!edit });
     navigate(ROUTES.SETTING_DISCOUNT_ADD_TABLE.main.href);
   };
@@ -140,7 +139,11 @@ export const AddDiscount = ({ edit }) => {
       setValues(discountDetail);
     }
   }, [edit, discountDetail]);
-  console.log('startDateSesh: ', startDateSesh)
+
+
+  // console.log('startDateSesh: ', startDateSesh)
+
+
   const {
     values,
     errors,
@@ -157,15 +160,14 @@ export const AddDiscount = ({ edit }) => {
       name: '',
       description: '',
       startDate: '',
-      startTime: '',
       expires: {
         isActive: false,
-        date: '',
-        time: '',
+        date: null,
+        time: null,
       },
       promotionalCode: {
         isActive: false,
-        code: '',
+        code: null,
       },
       totalNumberOfUse: {
         isActive: false,
@@ -179,7 +181,7 @@ export const AddDiscount = ({ edit }) => {
       products: [],
     },
     validationSchema: discountSchema,
-    onSubmit,
+    onSubmit
   });
 
   return (
@@ -273,7 +275,7 @@ export const AddDiscount = ({ edit }) => {
               justifyContent={'space-between'}
               direction={'row'}
             >
-              <Grid item lg={5}>
+              <Grid item lg={12}>
                 <Body2
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
@@ -287,6 +289,12 @@ export const AddDiscount = ({ edit }) => {
                 <StyledDatePicker
                   value={dayjs(values.startDate)}
                   id='startDate'
+                  sx={{
+                    '& .MuiButtonBase-root': {
+                      border: 'none',
+                      boxShadow: 'none'
+                    }
+                  }}
                   onChange={(date) => {
                     if (date && dayjs(date).isValid()) {
                       setFieldValue(
@@ -301,7 +309,7 @@ export const AddDiscount = ({ edit }) => {
                   <ErrorTitle>{errors.startDate}</ErrorTitle>
                 )}
               </Grid>
-              <Grid item lg={3.5}>
+              {/* <Grid item lg={3.5}>
                 <Body2
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
@@ -346,7 +354,7 @@ export const AddDiscount = ({ edit }) => {
                 {errors.startTime && touched.startTime && (
                   <ErrorTitle>{errors.startTime}</ErrorTitle>
                 )}
-              </Grid>
+              </Grid> 
               <Grid item lg={3}>
                 <Body2
                   sx={{
@@ -359,7 +367,7 @@ export const AddDiscount = ({ edit }) => {
                 </Body2>
                 <Select
                   onChange={(value) => {
-                    setStartDateSesh(value);
+                    set142(value);
                   }}
                   fullWidth
                   value={startDateSesh}
@@ -372,7 +380,7 @@ export const AddDiscount = ({ edit }) => {
                     <MenuItem value={i.value}>{i.lable}</MenuItem>
                   ))}
                 </Select>
-              </Grid>
+              </Grid>*/}
             </Grid>
             <Grid item mt={4}>
               <SwitchWithSubtitle
@@ -394,8 +402,9 @@ export const AddDiscount = ({ edit }) => {
                   justifyContent={'flex-start'}
                   direction={'row'}
                   ml={8}
+                  width={'auto'}
                 >
-                  <Grid ml={1} item lg={3.5}>
+                  <Grid ml={1} item lg={12} >
                     <Body2
                       sx={{
                         color: (theme: any) => theme.palette.text.primary,
@@ -408,6 +417,12 @@ export const AddDiscount = ({ edit }) => {
                     </Body2>
                     <StyledDatePicker
                       value={dayjs(values.expires.date)}
+                      sx={{
+                        '& .MuiButtonBase-root': {
+                          border: 'none',
+                          boxShadow: 'none'
+                        }
+                      }}
                       id='endExptDate'
                       onChange={(date) => {
                         if (date && dayjs(date).isValid()) {
@@ -424,7 +439,7 @@ export const AddDiscount = ({ edit }) => {
                       <ErrorTitle>{errors.startDate}</ErrorTitle>
                     )}
                   </Grid>
-                  <Grid ml={1} item lg={3.5}>
+                  {/* <Grid ml={1} item lg={3.5}>
                     <Body2
                       sx={{
                         color: (theme: any) => theme.palette.text.primary,
@@ -498,7 +513,7 @@ export const AddDiscount = ({ edit }) => {
                         <MenuItem value={i.value}>{i.lable}</MenuItem>
                       ))}
                     </Select>
-                  </Grid>
+                  </Grid> */}
                 </Grid>
               )}
             </Grid>
@@ -622,6 +637,7 @@ export const AddDiscount = ({ edit }) => {
             sx={{ borderRadius: '10px !important', px: 4 }}
             variant='contained'
             type='submit'
+
             disabled={getDetailIsLoading && edit}
           >
             Next

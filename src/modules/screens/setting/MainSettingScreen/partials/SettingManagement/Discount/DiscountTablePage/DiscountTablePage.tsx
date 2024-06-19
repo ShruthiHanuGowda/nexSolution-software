@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
@@ -7,6 +5,8 @@ import {
   useDuplicateDiscount,
   useGetDiscounts,
 } from 'apis/settings/Discount/discount';
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
 
 import { Body2, Box, Grid } from '@flyksoft/design/components';
 import { FlashDiskSvg, UploadSvg } from '@flyksoft/icons/svg';
@@ -75,7 +75,7 @@ export const DiscountTablePage = () => {
             <DiscountSidebar />
           </Grid>
         )}
-        <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
+        <Grid item xl={9.5} lg={9} md={9} sm={12} xs={12}>
           <Grid
             container
             direction={'row'}
@@ -89,7 +89,7 @@ export const DiscountTablePage = () => {
               </Body2>
             </Grid>
             <Grid item>
-              <Box mr={2} sx={{ display: 'flex', flexDirection: 'row' }}>
+              <Box mr={4} sx={{ display: 'flex', flexDirection: 'row' }}>
                 <Box
                   p={1}
                   sx={{

@@ -128,8 +128,15 @@ export const ServiceTable: React.FC<IServiceTableProps> = (props) => {
                   sx={{
                     '&.MuiTextField-root': { width: '6rem' },
                     '& input': {
-                      padding: '0rem !important',
-                      paddingTop: '.5rem !important',
+                      padding: '8px !important',
+
+                      appearance: 'none'
+                    },
+                    '& input::-webkit-outer-spin-button': {
+                      appearance: 'none'
+                    },
+                    '& input::-webkit-inner-spin-button': {
+                      appearance: 'none'
                     },
                   }}
                   onChange={(e) =>
@@ -139,14 +146,21 @@ export const ServiceTable: React.FC<IServiceTableProps> = (props) => {
                 />{' '}
               </TableCell>
               <TableCell>
-                {' '}
+
                 <TextField
                   type='number'
                   sx={{
                     '&.MuiTextField-root': { width: '6rem' },
                     '& input': {
-                      padding: '0rem !important',
-                      paddingTop: '.5rem !important',
+                      padding: '8px !important',
+                      // paddingTop: '.5rem !important',
+                      appearance: 'none'
+                    },
+                    '& input::-webkit-outer-spin-button': {
+                      appearance: 'none'
+                    },
+                    '& input::-webkit-inner-spin-button': {
+                      appearance: 'none'
                     },
                   }}
                   onChange={(e) =>
