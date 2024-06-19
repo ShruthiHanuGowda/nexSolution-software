@@ -1,7 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { IDiscount } from 'types/Setting/Discount/Discount';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -89,7 +89,7 @@ const fetchDiscountDetail = async (discountID: string, token: string) => {
 export const useGetDiscountDetails = (discountID: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['discount-details'],
+    ['discount-details',discountID],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');

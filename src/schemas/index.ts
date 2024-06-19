@@ -288,7 +288,7 @@ export const discountSchema = yup.object().shape({
   name: yup.string().required('discount is required'),
   description: yup.string().required('description is required'),
   startDate: yup.string().required('startDate is required'),
-  startTime: yup.string().required('startTime is required'),
+  // startTime: yup.string().required('startTime is required'),
 });
 
 export const dailyDealsSchema = yup.object().shape({

@@ -34,7 +34,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
             <Autocomplete
                 disablePortal
                 value={selectOption}
-                defaultValue={{ name: selectedEmploy, id: 'sds' }}
+                defaultValue={selectedEmploy ? { name: selectedEmploy, id: 'sds' } : undefined}
                 id='combo-box-demo'
                 options={ProductList ? ProductList : []}
                 sx={{
