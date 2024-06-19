@@ -208,7 +208,7 @@ export const PaymentDrawer = () => {
                       Credit Card
                     </Typography>
                     <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                      {paymentInfo.creditCard}
+                      {parseFloat(paymentInfo.creditCard).toFixed(2)}
                     </Typography>
                   </Box>
                 )}
@@ -220,7 +220,7 @@ export const PaymentDrawer = () => {
                       Cash
                     </Typography>
                     <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                      {paymentInfo.cash}
+                      {parseFloat(paymentInfo.cash).toFixed(2)}
                     </Typography>
                   </Box>
                 )}
@@ -244,7 +244,7 @@ export const PaymentDrawer = () => {
                       Remaining Balance
                     </Typography>
                     <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                      {remainingBalance}
+                      {parseFloat(remainingBalance).toFixed(2)}
                     </Typography>
                   </Box>
                 )}

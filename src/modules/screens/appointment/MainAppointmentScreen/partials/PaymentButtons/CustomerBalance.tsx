@@ -7,10 +7,10 @@ const CustomerBalance = ({ onCancel, remainingBalance, handlePostInfo }) => {
         Balance Payment
       </Typography>
       <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-        Current balance: AED {remainingBalance}
+        Current balance: AED {parseFloat(remainingBalance).toFixed(2)}
       </Typography>
       <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-        Pay AED {remainingBalance} with your balance?
+        Pay AED {parseFloat(remainingBalance).toFixed(2)} with your balance?
       </Typography>
 
       <Grid marginTop={2} container justifyContent='end' gap={2}>
