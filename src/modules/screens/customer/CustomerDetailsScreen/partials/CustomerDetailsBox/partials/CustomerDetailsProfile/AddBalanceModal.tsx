@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   Button,
   Dialog,
@@ -14,6 +13,7 @@ import {
 import { useTheme } from '@mui/material/styles';
 import { useGetCustomerBalance } from 'apis/Customer/customerApi';
 import { atom, useAtom } from 'jotai';
+import { useState } from 'react';
 
 import { Body2, InputText } from '@flyksoft/design/components';
 import { Balance } from '@flyksoft/modules/screens/customer/types';
@@ -161,7 +161,7 @@ const AddBalanceModal = ({
               fullWidth
             >
               {[
-                { value: 'payable', label: 'payable' },
+                { value: 'payable', label: 'pay advance' },
                 { value: 'receiveable', label: 'receiveable' },
               ].map((i) => (
                 <MenuItem value={i.value}>{i.label}</MenuItem>

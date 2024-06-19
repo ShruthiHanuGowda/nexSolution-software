@@ -16,6 +16,7 @@ import {
   Divider,
   FormControlLabel,
   H5,
+  Paper,
   Switch,
 } from '@flyksoft/design/components';
 type FilterDrawerProps = {
@@ -51,7 +52,7 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
   const [selectedItems, setSelectedItems] = useAtom(selectedEmployeeItemsAtom);
   const [selectedSourceItems, setSelectedSourseItems] = useState([]);
   const [agenda, setAgenda] = useAtom(agendaFilterAtom);
-
+  const [open, setOpen] = useState(false);
   const [appointmentFilter, setAppointmentFilter] = useAtom(appointmentsFilter);
 
   const [selectedCatItems, setSelectedCatItems] = useAtom(
@@ -78,6 +79,20 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
       id: resource.id,
     })) || [];
 
+  const handleSelectAll = (event) => {
+    event.stopPropagation();
+    event.preventDefault();
+    setSelectedItems(employeesList);
+    setOpen(true); // Ensure the dropdown stays open
+  };
+
+  const handleClear = (event) => {
+    event.stopPropagation();
+    event.preventDefault();
+    setSelectedItems([]);
+    setOpen(true); // Ensure the dropdown stays open
+  };
+
   return (
     <Box
       sx={{
@@ -101,68 +116,102 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
         <H5 sx={{ p: 3 }}>Filter</H5>
         <Divider />
       </Box>
-      <Autocomplete
-        value={selectedItems}
-        sx={{
-          p: 3,
-          '&.MuiAutocomplete-root': {
-            height: 'unset',
-          },
-        }}
-        multiple
-        id='checkboxes-tags-demo'
-        options={employeesList}
-        disableCloseOnSelect
-        getOptionLabel={(option) => option.label}
-        onChange={(event, value) => {
-          const lastSelectedItem = value[value.length - 1];
-          const isAlreadySelected = selectedItems.some(
-            (item) => item.id === lastSelectedItem.id
-          );
-
-          if (isAlreadySelected) {
-            // If the item is already selected, deselect it
-            setSelectedItems((prevSelectedItems) =>
-              prevSelectedItems.filter(
-                (item) => item.id !== lastSelectedItem.id
-              )
+      <Box sx={{ width: '100%' }}>
+        <Autocomplete
+          value={selectedItems}
+          sx={{
+            p: 3,
+            '& .MuiAutocomplete-endAdornment': {
+              height: 'unset',
+            },
+            '&.MuiAutocomplete-root': {
+              height: 'unset',
+              width: '100%', // Ensure autocomplete takes full width of its container
+            },
+          }}
+          multiple
+          id='checkboxes-tags-demo'
+          options={employeesList}
+          disableCloseOnSelect
+          getOptionLabel={(option) => option.label}
+          onChange={(event, value) => {
+            const lastSelectedItem = value[value.length - 1];
+            const isAlreadySelected = selectedItems.some(
+              (item) => item.id === lastSelectedItem.id
             );
-          } else {
-            // If the item is not selected, select it
-            setSelectedItems((prevSelectedItems) => [
-              ...prevSelectedItems,
-              lastSelectedItem,
-            ]);
-          }
-        }}
-        renderOption={(props, option, { selected }) => (
-          <li {...props} style={{ backgroundColor: '#F7F7F9' }}>
-            <Checkbox
-              icon={icon}
-              checkedIcon={checkedIcon}
-              style={{ marginRight: 8 }}
-              checked={selectedItems.some((item) => item.id === option.id)}
+
+            if (isAlreadySelected) {
+              setSelectedItems((prevSelectedItems) =>
+                prevSelectedItems.filter(
+                  (item) => item.id !== lastSelectedItem.id
+                )
+              );
+            } else {
+              setSelectedItems((prevSelectedItems) => [
+                ...prevSelectedItems,
+                lastSelectedItem,
+              ]);
+            }
+          }}
+          open={open}
+          onOpen={() => setOpen(true)}
+          onClose={() => setOpen(false)}
+          renderOption={(props, option, { selected }) => (
+            <li {...props} style={{ backgroundColor: '#F7F7F9' }}>
+              <Checkbox
+                icon={icon}
+                checkedIcon={checkedIcon}
+                style={{ marginRight: 8 }}
+                checked={selectedItems.some((item) => item.id === option.id)}
+              />
+              {option.label}
+            </li>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              placeholder='Employee'
+              sx={{
+                backgroundColor: '#F7F7F9',
+                width: '100%', // Ensure input takes full width of its container
+              }}
             />
-            {option.label}
-          </li>
-        )}
-        renderInput={(params) => (
-          <TextField
-            {...params}
-            placeholder='Employee'
-            sx={{
-              backgroundColor: '#F7F7F9',
-            }}
-          />
-        )}
-        renderTags={() => null}
-      />
+          )}
+          renderTags={() => null}
+          PaperComponent={({ children }) => (
+            <Paper style={{ width: '100%' }}>
+              <ul style={{ padding: 0, margin: 0 }}>
+                <Box
+                  sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    backgroundColor: '#F7F7F9',
+                  }}
+                >
+                  <Button size='small' onMouseDown={handleSelectAll}>
+                    Select All
+                  </Button>
+                  <Button size='small' onMouseDown={handleClear}>
+                    Clear
+                  </Button>
+                </Box>
+                <Box sx={{ marginTop: '-10px' }}>{children}</Box>
+              </ul>
+            </Paper>
+          )}
+          disableClearable
+          onBlur={(event) => event.stopPropagation()}
+        />
+      </Box>
       <Autocomplete
         value={selectedCatItems}
         sx={{
           p: 3,
           pt: 1,
           '&.MuiAutocomplete-root': {
+            height: 'unset',
+          },
+          '& .MuiAutocomplete-endAdornment': {
             height: 'unset',
           },
         }}
@@ -220,6 +269,9 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
           p: 3,
           pt: 1,
           '&.MuiAutocomplete-root': {
+            height: 'unset',
+          },
+          '& .MuiAutocomplete-endAdornment': {
             height: 'unset',
           },
         }}
