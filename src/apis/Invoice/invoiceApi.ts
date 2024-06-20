@@ -518,7 +518,8 @@ const updateInvoicePay = async (
     body: JSON.stringify(payInfo),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
 };
@@ -529,6 +530,7 @@ export const usePostInvoicePay = (invoiceId: string) => {
   const [paymentDrawer, setPaymentDrawer] = useAtom(paymentDrawerAtom);
   const setFinalCheckout = useSetAtom(finalCheckoutAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
+  const setAlert = useSetAtom(alertAtom);
 
   return useMutation(
     (payInfo: any) => {
@@ -549,6 +551,14 @@ export const usePostInvoicePay = (invoiceId: string) => {
         queryClient.refetchQueries('invoiceDetail');
         queryClient.refetchQueries('appointments');
         queryClient.refetchQueries('appointmentDetails');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
@@ -1238,6 +1248,72 @@ export const useAddInvoiceServiceTip = (invoiceId: string, itemId: string) => {
         setAlert({
           open: true,
           message: 'Invoice Tip updated',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};
+
+const addGiftCardToInvoice = async (
+  branchId: string,
+  invoiceId: string,
+  giftId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/invoice/${invoiceId}/addGiftCertificate`,
+    {
+      method: 'POST',
+      headers: {
+        token: token,
+        branchId,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        code: giftId,
+      }),
+    }
+  );
+  if (!response.ok) {
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
+  }
+  return response.json();
+};
+
+export const useAddGiftCardToInvoice = (invoiceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useMutation(
+    (giftId: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return addGiftCardToInvoice(
+        branchId!,
+        invoiceId,
+        giftId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+        setAlert({
+          open: true,
+          message: 'Gift card created',
           severity: 'success',
         });
       },

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Button, Typography } from '@mui/material';
 import {
   useGetInvoiceDetail,
@@ -5,7 +6,6 @@ import {
   usePostInvoicePay,
 } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
-import { useEffect, useState } from 'react';
 
 import { Box, Divider, H5, InputText } from '@flyksoft/design/components';
 import { ArrowLeft } from '@flyksoft/icons/svg';
@@ -43,7 +43,6 @@ export const PaymentDrawer = () => {
 
   const { data: invoicePay } = useGetPayInformation();
   const updatePayInfo = usePostInvoicePay(paymentDrawer);
-  console.log('paymentInfo1', paymentInfo, remainingBalance);
   const filterNonEmptyValues = (obj) => {
     const newObj = {};
     for (const key in obj) {
@@ -173,7 +172,7 @@ export const PaymentDrawer = () => {
                 {invoiceDetails?.vatTotal}
               </Typography>
             </Box>
-            {invoicePay?.tipButtons?.length > 0 && (
+            {invoiceDetails?.tipTotal && (
               <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                   Tip
@@ -196,62 +195,62 @@ export const PaymentDrawer = () => {
           {(paymentInfo.creditCard ||
             paymentInfo.cash ||
             paymentInfo.usedPoints.discount !== 0) && (
-              <>
-                <Box
-                  sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}
-                >
-                  {paymentInfo.creditCard && (
-                    <Box
-                      sx={{ display: 'flex', justifyContent: 'space-between' }}
-                    >
-                      <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                        Credit Card
-                      </Typography>
-                      <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                        {parseFloat(paymentInfo.creditCard).toFixed(2)}
-                      </Typography>
-                    </Box>
-                  )}
-                  {paymentInfo.cash && (
-                    <Box
-                      sx={{ display: 'flex', justifyContent: 'space-between' }}
-                    >
-                      <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                        Cash
-                      </Typography>
-                      <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                        {parseFloat(paymentInfo.cash).toFixed(2)}
-                      </Typography>
-                    </Box>
-                  )}
-                  {paymentInfo.usedPoints.discount !== 0 && (
-                    <Box
-                      sx={{ display: 'flex', justifyContent: 'space-between' }}
-                    >
-                      <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                        Use point discount
-                      </Typography>
-                      <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                        {paymentInfo.usedPoints.discount}
-                      </Typography>
-                    </Box>
-                  )}
-                  {remainingBalance && (
-                    <Box
-                      sx={{ display: 'flex', justifyContent: 'space-between' }}
-                    >
-                      <Typography sx={{ fontSize: '16px', fontWeight: '600' }}>
-                        Remaining Balance
-                      </Typography>
-                      <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                        {parseFloat(remainingBalance).toFixed(2)}
-                      </Typography>
-                    </Box>
-                  )}
-                </Box>
-                <Divider />
-              </>
-            )}
+            <>
+              <Box
+                sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}
+              >
+                {paymentInfo.creditCard && (
+                  <Box
+                    sx={{ display: 'flex', justifyContent: 'space-between' }}
+                  >
+                    <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                      Credit Card
+                    </Typography>
+                    <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                      {parseFloat(paymentInfo.creditCard).toFixed(2)}
+                    </Typography>
+                  </Box>
+                )}
+                {paymentInfo.cash && (
+                  <Box
+                    sx={{ display: 'flex', justifyContent: 'space-between' }}
+                  >
+                    <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                      Cash
+                    </Typography>
+                    <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                      {parseFloat(paymentInfo.cash).toFixed(2)}
+                    </Typography>
+                  </Box>
+                )}
+                {paymentInfo.usedPoints.discount !== 0 && (
+                  <Box
+                    sx={{ display: 'flex', justifyContent: 'space-between' }}
+                  >
+                    <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                      Use point discount
+                    </Typography>
+                    <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                      {paymentInfo.usedPoints.discount}
+                    </Typography>
+                  </Box>
+                )}
+                {remainingBalance && (
+                  <Box
+                    sx={{ display: 'flex', justifyContent: 'space-between' }}
+                  >
+                    <Typography sx={{ fontSize: '16px', fontWeight: '600' }}>
+                      Remaining Balance
+                    </Typography>
+                    <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                      {parseFloat(remainingBalance).toFixed(2)}
+                    </Typography>
+                  </Box>
+                )}
+              </Box>
+              <Divider />
+            </>
+          )}
           <Box>
             {!(userPoint || customerBalance) && (
               <Box
@@ -317,7 +316,7 @@ export const PaymentDrawer = () => {
                   <Button
                     sx={{ width: '160px' }}
                     variant='contained'
-                  // onClick={() => onSelfClick()}
+                    // onClick={() => onSelfClick()}
                   >
                     Self Checkout
                   </Button>
@@ -379,7 +378,7 @@ export const PaymentDrawer = () => {
                   <Button
                     sx={{ width: '160px' }}
                     variant='contained'
-                  // onClick={() => onGiftClick()}
+                    // onClick={() => onGiftClick()}
                   >
                     Gift Card
                   </Button>

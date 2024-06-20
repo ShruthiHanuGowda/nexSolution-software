@@ -103,6 +103,10 @@ export const TimeBlockDrawer = () => {
                     border: 'none !important',
                     boxShadow: 'unset',
                   },
+                  '& .MuiSvgIcon-root': {
+                    width: '20px',
+                    height: '20px',
+                  },
                   '& .MuiInputBase-root': {
                     border: 'none !important',
                   },

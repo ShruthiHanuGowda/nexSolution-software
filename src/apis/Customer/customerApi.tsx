@@ -1,12 +1,13 @@
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { ErrorResponse, useLocation, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { CustomerResponse } from 'types/Customer/customer';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { appointmentAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 import {
   customerAppointmentHistoryFilter,
@@ -29,7 +30,8 @@ const createCustomer = async (
     body: JSON.stringify(newCustomer),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
 };
@@ -95,6 +97,7 @@ export const useCreateCustomer = () => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const location = useLocation();
+  const setAlert = useSetAtom(alertAtom);
 
   return useMutation(
     (newService: any) => {
@@ -109,6 +112,14 @@ export const useCreateCustomer = () => {
         if (location.pathname.includes('/create')) {
           navigate('/en/customer');
         }
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
@@ -164,7 +175,8 @@ const updateCustomer = async (
     body: JSON.stringify(updatedCustomer),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
 };
@@ -186,7 +198,7 @@ export const useGetFilteredCustomer = () => {
       );
     },
     {
-      onSuccess: () => { },
+      onSuccess: () => {},
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
@@ -199,6 +211,7 @@ export const useUpdateCustomerMutation = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const setAlert = useSetAtom(alertAtom);
 
   const mutation = useMutation(
     (updatedCustomer: any) => {
@@ -216,6 +229,14 @@ export const useUpdateCustomerMutation = () => {
         queryClient.refetchQueries('filteredCustomers');
         queryClient.refetchQueries('customerDetails');
         navigate(-1);
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
@@ -374,7 +395,7 @@ export const useGetFilteredHistoryAppointment = (customerId: string) => {
       );
     },
     {
-      onSuccess: () => { },
+      onSuccess: () => {},
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
@@ -423,7 +444,7 @@ export const useGetFilteredHistoryProduct = (customerId: string) => {
       );
     },
     {
-      onSuccess: () => { },
+      onSuccess: () => {},
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
@@ -1058,7 +1079,6 @@ export const useGetSearchCustomers = (query: string) => {
   );
 };
 
-
 export const exportCustomerApi = async (): Promise<any> => {
   const response = await axios.get(`${BASE_URL}/export/customer`);
   if (response.status !== 200) {
@@ -1067,12 +1087,12 @@ export const exportCustomerApi = async (): Promise<any> => {
   return response.data;
 };
 
-
 export const importCustomerApi = async (file: FormData): Promise<any> => {
-  const response = await axios.post(`${BASE_URL}/import/customer`, file, { headers: { "Content-Type": 'multipart/form-data' } });
+  const response = await axios.post(`${BASE_URL}/import/customer`, file, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
   return response.data;
 };
-

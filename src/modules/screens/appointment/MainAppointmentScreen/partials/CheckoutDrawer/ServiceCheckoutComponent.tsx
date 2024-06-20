@@ -178,7 +178,14 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
                 </Body2>
               </Box>
               {open ? (
-                <TrashSvg fill='#808080' onClick={() => handleDelete()} />
+                <TrashSvg
+                  fill='#808080'
+                  onClick={() => handleDelete()}
+                  sx={{
+                    width: '20px',
+                    height: '20px',
+                  }}
+                />
               ) : (
                 <Typography fontSize={14} fontWeight={500} color='#101010'>
                   {service.actualPrice !== service.discountedPrice ? (
@@ -373,7 +380,12 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
             )}
             {service?.discountD?.length > 0 && (
               <Typography
-                sx={{ fontSize: '14px', fontWeight: '600', color: '#5546A0' }}
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  color: '#5546A0',
+                  cursor: 'pointer',
+                }}
                 onClick={() => {
                   setSelectedItem(service?.discountD);
                   setSelectedDiscountType('discountCode');
@@ -385,7 +397,12 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
             )}
             {service?.dailydeal?.length > 0 && (
               <Typography
-                sx={{ fontSize: '14px', fontWeight: '600', color: '#5546A0' }}
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  color: '#5546A0',
+                  cursor: 'pointer',
+                }}
                 onClick={() => {
                   setSelectedItem(service?.dailydeal);
                   setSelectedDiscountType('dailyDeal');
@@ -397,7 +414,12 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
             )}
             {service?.usePoints?.id && (
               <Typography
-                sx={{ fontSize: '14px', fontWeight: '600', color: '#5546A0' }}
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  color: '#5546A0',
+                  cursor: 'pointer',
+                }}
                 onClick={() => {
                   setUsePointModal(true);
                 }}

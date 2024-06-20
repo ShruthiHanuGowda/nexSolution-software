@@ -1,10 +1,15 @@
 import { useState } from 'react';
 import { Box, Button, Typography } from '@mui/material';
+import { useAddGiftCardToInvoice } from 'apis/Invoice/invoiceApi';
 
 import { InputText } from '@flyksoft/design/components';
 
-const AddGiftCard = ({ onClose }) => {
+const AddGiftCard = ({ onClose, invoiceId }) => {
   const [giftNumber, setGiftNumber] = useState();
+  const createGiftCart = useAddGiftCardToInvoice(invoiceId);
+  const handleAdd = () => {
+    createGiftCart.mutate(giftNumber);
+  };
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', p: 3, gap: 1 }}>
       <Typography
@@ -47,7 +52,7 @@ const AddGiftCard = ({ onClose }) => {
         <Button
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
-          //   onClick={handleBook}
+          onClick={handleAdd}
         >
           Add
         </Button>

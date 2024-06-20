@@ -59,7 +59,14 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
           <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
             {service.label}
           </Body2>
-          <TrashSvg fill='#808080' onClick={() => deleteService(index)} />
+          <TrashSvg
+            fill='#808080'
+            onClick={() => deleteService(index)}
+            sx={{
+              width: '20px',
+              height: '20px',
+            }}
+          />
         </Box>
         <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
           <Body2 sx={{ fontSize: '12px', color: '#808080' }}>with</Body2>
@@ -112,6 +119,10 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
                 '& .MuiButtonBase-root': {
                   border: 'none !important',
                   boxShadow: 'unset',
+                },
+                '& .MuiSvgIcon-root': {
+                  width: '20px',
+                  height: '20px',
                 },
                 '& .MuiInputBase-root': {
                   border: 'none !important',

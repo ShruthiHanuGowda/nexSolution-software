@@ -9,8 +9,8 @@ export const customerSchema = yup.object().shape({
   birthday: yup.string(),
   email: yup.string().email(),
   phone: yup.string().required(),
-  gender: yup.string().required(),
-  country: yup.string().required(),
+  gender: yup.string(),
+  country: yup.string(),
   address: yup.string(),
   reminderByEmail: yup.boolean().required(),
   reminderBySms: yup.boolean().required(),
@@ -105,9 +105,9 @@ export const ServiceSchema = yup.object().shape({
 export const vendorSchema = yup.object().shape({
   firstName: yup.string().required(),
   lastName: yup.string().required(),
-  email: yup.string().email().required(),
+  email: yup.string().email(),
   phone: yup.string().required(),
-  address: yup.string().required(),
+  address: yup.string(),
   website: yup.number(),
   vatNumber: yup.number(),
 });

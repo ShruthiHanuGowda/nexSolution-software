@@ -37,6 +37,10 @@ const SelectedServices: FunctionComponent<Props> = ({ item }) => {
               <TrashSvg
                 style={{ width: 14, height: 14 }}
                 onClick={() => deleteServiceOption(service.id)}
+                sx={{
+                  width: '20px',
+                  height: '20px',
+                }}
               />
             </Stack>
           </Stack>

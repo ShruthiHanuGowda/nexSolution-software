@@ -232,12 +232,21 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
                 <TrashSvg
                   fill='#808080'
                   onClick={() => setShowCustomerAutocomplete(true)}
+                  sx={{
+                    width: '20px',
+                    height: '20px',
+                  }}
                 />
               </Box>
             </Box>
             {invoiceDetails?.customer?.email && (
               <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                <MessageSvg />
+                <MessageSvg
+                  sx={{
+                    width: '16px',
+                    height: '16px',
+                  }}
+                />
                 <Body2
                   sx={{
                     fontSize: '14px',
@@ -250,7 +259,12 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
             )}
             {invoiceDetails?.customer?.phone?.number && (
               <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                <CallSvg />
+                <CallSvg
+                  sx={{
+                    width: '16px',
+                    height: '16px',
+                  }}
+                />
                 <Body2
                   sx={{
                     fontSize: '14px',

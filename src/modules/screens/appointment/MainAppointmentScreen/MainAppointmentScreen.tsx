@@ -753,7 +753,7 @@ const MainAppointmentScreen = () => {
 
   const getWorkingHoursForDay = (dayOfWeek, workingHours) => {
     const adjustedDayOfWeek = (dayOfWeek + 6) % 7;
-    const dayHours = workingHours.find(
+    const dayHours = workingHours?.find(
       (hours) => hours.weekDay === adjustedDayOfWeek
     );
     if (dayHours && dayHours.isOpen) {

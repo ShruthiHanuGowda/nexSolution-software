@@ -339,7 +339,12 @@ export const AppointmentInfoDrawer = () => {
               </Box>
               {appointmentDetails?.customer?.email && (
                 <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                  <MessageSvg />
+                  <MessageSvg
+                    sx={{
+                      width: '16px',
+                      height: '16px',
+                    }}
+                  />
                   <Body2
                     sx={{
                       fontSize: '14px',
@@ -352,7 +357,12 @@ export const AppointmentInfoDrawer = () => {
               )}
               {appointmentDetails?.customer?.phone?.number && (
                 <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                  <CallSvg />
+                  <CallSvg
+                    sx={{
+                      width: '16px',
+                      height: '16px',
+                    }}
+                  />
                   <Body2
                     sx={{
                       fontSize: '14px',

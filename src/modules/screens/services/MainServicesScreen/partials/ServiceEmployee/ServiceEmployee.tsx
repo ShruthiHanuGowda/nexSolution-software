@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Input, useTheme } from '@mui/material';
+import { Input, Typography, useTheme } from '@mui/material';
+import { useEnableAllEmployeesService } from 'apis/Employee/EmployeeApis';
 import {
   useGetServiceEmployees,
   useUpdateEmployeesService,
@@ -24,6 +25,7 @@ export const ServiceEmployee = () => {
 
   const [durations, setDurations] = useState({});
   const [prices, setPrices] = useState({});
+  const enableAllService = useEnableAllEmployeesService(id);
 
   const toggleActiveService = (employeeId: string, newOption) => {
     const newService = {
@@ -113,6 +115,22 @@ export const ServiceEmployee = () => {
       direction='column'
       spacing={2}
     >
+      <Box>
+        <Typography
+          fontWeight={600}
+          sx={{
+            display: 'flex',
+            justifyContent: 'end',
+            mb: 2,
+            color: (theme) => theme.palette.primary.main,
+            cursor: 'pointer',
+          }}
+          fontSize={{ lg: 16, xs: 14 }}
+          onClick={() => enableAllService.mutate()}
+        >
+          Select all
+        </Typography>
+      </Box>
       {servicesEmployee?.results?.map((employee) => (
         <Grid
           container

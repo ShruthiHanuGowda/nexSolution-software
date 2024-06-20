@@ -168,6 +168,10 @@ const SearchShowCustomerAppointment = ({
                   </Body2>
                 </Box>
                 <TrashSvg
+                  sx={{
+                    width: '20px',
+                    height: '20px',
+                  }}
                   fill='#808080'
                   onClick={() =>
                     setAppointmentInfo({
@@ -221,7 +225,12 @@ const SearchShowCustomerAppointment = ({
               <>
                 {appointmentInfo?.customer?.email && (
                   <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                    <MessageSvg />
+                    <MessageSvg
+                      sx={{
+                        width: '16px',
+                        height: '16px',
+                      }}
+                    />
                     <Body2
                       sx={{
                         fontSize: '14px',
@@ -234,7 +243,12 @@ const SearchShowCustomerAppointment = ({
                 )}
                 {appointmentInfo?.customer?.phone && (
                   <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                    <CallSvg />
+                    <CallSvg
+                      sx={{
+                        width: '16px',
+                        height: '16px',
+                      }}
+                    />
                     <Body2
                       sx={{
                         fontSize: '14px',

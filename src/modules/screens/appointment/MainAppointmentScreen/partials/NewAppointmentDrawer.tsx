@@ -136,6 +136,10 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
                   '& .MuiInputBase-root input': {
                     padding: '11px 14px',
                   },
+                  '& .MuiSvgIcon-root': {
+                    width: '20px',
+                    height: '20px',
+                  },
                 }}
                 value={date}
                 onChange={(date) => {
@@ -165,6 +169,10 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
                   '& .MuiButtonBase-root': {
                     border: 'none !important',
                     boxShadow: 'unset',
+                  },
+                  '& .MuiSvgIcon-root': {
+                    width: '20px',
+                    height: '20px',
                   },
                   '& .MuiInputBase-root': {
                     border: 'none !important',

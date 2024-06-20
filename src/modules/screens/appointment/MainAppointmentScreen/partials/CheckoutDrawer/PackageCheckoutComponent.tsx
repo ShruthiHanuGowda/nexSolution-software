@@ -73,7 +73,14 @@ const PackageCheckoutComponent = ({ packageItem, invoiceId }) => {
               </Body2>
             </Box>
             {open ? (
-              <TrashSvg fill='#808080' onClick={() => handleDelete()} />
+              <TrashSvg
+                fill='#808080'
+                onClick={() => handleDelete()}
+                sx={{
+                  width: '20px',
+                  height: '20px',
+                }}
+              />
             ) : (
               <Typography fontSize={14} fontWeight={500} color='#101010'>
                 AED {packageItem.discountedPrice}

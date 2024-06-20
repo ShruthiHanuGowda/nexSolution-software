@@ -1,10 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useNavigate } from 'react-router-dom';
+import { ErrorResponse, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
-import { useAtomValue } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 const fetchVendors = async (accessToken: string, branchId: string) => {
   const token = accessToken;
@@ -53,7 +54,8 @@ const createVendor = async (branchId: string, vendor: any, token: string) => {
     body: JSON.stringify(vendor),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
 };
@@ -61,6 +63,7 @@ export const useCreateVendor = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
   const navigate = useNavigate();
   return useMutation(
     (vendor: any) => {
@@ -76,6 +79,11 @@ export const useCreateVendor = () => {
       },
       onError: (error) => {
         console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
@@ -134,7 +142,8 @@ const updateVendor = async (
     body: JSON.stringify(newVendor),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
 };
@@ -144,6 +153,7 @@ export const useUpdateVendor = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const setAlert = useSetAtom(alertAtom);
 
   return useMutation(
     (newVendor) => {
@@ -157,6 +167,14 @@ export const useUpdateVendor = () => {
         queryClient.refetchQueries('vendors');
         queryClient.invalidateQueries('vendorDetails');
         navigate('../add-product');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );

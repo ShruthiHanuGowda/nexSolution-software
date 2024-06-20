@@ -240,6 +240,10 @@ export const AppointmentEditDrawer = () => {
                   '& .MuiInputBase-root input': {
                     padding: '11px 14px',
                   },
+                  '& .MuiSvgIcon-root': {
+                    width: '20px',
+                    height: '20px',
+                  },
                 }}
                 value={date}
                 onChange={(date) => {
@@ -269,6 +273,10 @@ export const AppointmentEditDrawer = () => {
                   '& .MuiButtonBase-root': {
                     border: 'none !important',
                     boxShadow: 'unset',
+                  },
+                  '& .MuiSvgIcon-root': {
+                    width: '20px',
+                    height: '20px',
                   },
                   '& .MuiInputBase-root': {
                     border: 'none !important',
@@ -406,6 +414,10 @@ export const AppointmentEditDrawer = () => {
                         </Body2>
                       </Box>
                       <TrashSvg
+                        sx={{
+                          width: '20px',
+                          height: '20px',
+                        }}
                         fill='#808080'
                         onClick={() =>
                           setAppointmentEditInfo({
@@ -420,7 +432,12 @@ export const AppointmentEditDrawer = () => {
                     </Box>
                   </Box>
                   <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                    <MessageSvg />
+                    <MessageSvg
+                      sx={{
+                        width: '16px',
+                        height: '16px',
+                      }}
+                    />
                     <Body2
                       sx={{
                         fontSize: '14px',
@@ -431,7 +448,12 @@ export const AppointmentEditDrawer = () => {
                     </Body2>
                   </Box>
                   <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                    <CallSvg />
+                    <CallSvg
+                      sx={{
+                        width: '16px',
+                        height: '16px',
+                      }}
+                    />
                     <Body2
                       sx={{
                         fontSize: '14px',

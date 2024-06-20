@@ -154,6 +154,10 @@ export const WaitListInfoDrawer = (props: WaitListInfoProps) => {
                 </Body2>
               </Box>
               {/* <TrashSvg
+                          sx={{
+              width: '20px',
+              height: '20px',
+            }}
               fill='#808080'
               onClick={
                 () => {
@@ -168,7 +172,12 @@ export const WaitListInfoDrawer = (props: WaitListInfoProps) => {
             </Box>
           </Box>
           <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-            <MessageSvg />
+            <MessageSvg
+              sx={{
+                width: '16px',
+                height: '16px',
+              }}
+            />
             <Body2
               sx={{
                 fontSize: '14px',
@@ -179,7 +188,12 @@ export const WaitListInfoDrawer = (props: WaitListInfoProps) => {
             </Body2>
           </Box>
           <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-            <CallSvg />
+            <CallSvg
+              sx={{
+                width: '16px',
+                height: '16px',
+              }}
+            />
             <Body2
               sx={{
                 fontSize: '14px',

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
@@ -691,4 +692,68 @@ export const useCreateWorkingHours = (id: string, date: string) => {
     },
   });
   return { handleCreateWorkingHours, isLoading, isSuccess };
+};
+
+const enableAllEmployeesService = async (
+  branchId: string,
+  serviceId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/enableAll/service/${serviceId}/employees`,
+    {
+      method: 'PUT',
+      headers: {
+        token: token,
+        branchId,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        status: true,
+      }),
+    }
+  );
+  if (!response.ok) {
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
+  }
+  return response.json();
+};
+
+export const useEnableAllEmployeesService = (serviceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const setAlert = useSetAtom(alertAtom);
+
+  return useMutation(
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return enableAllEmployeesService(
+        branchId!,
+        serviceId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('serviceEmployees');
+        setAlert({
+          open: true,
+          message: 'Service employees updated!',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
 };

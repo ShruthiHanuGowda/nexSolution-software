@@ -166,6 +166,10 @@ export const RequestedTimes = () => {
                 fill='#808080'
                 onClick={() => deleteRequestDate(index)}
                 sx={{ width: '20px', height: '20px', mt: 1 }}
+                sx={{
+                  width: '20px',
+                  height: '20px',
+                }}
               />
             </Box>
             {requestedDates?.length - 1 !== index && (

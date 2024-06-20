@@ -1,10 +1,14 @@
 import { Grid, useMediaQuery } from '@mui/material';
-import { useAtom, useAtomValue } from 'jotai';
+import { useAtomValue } from 'jotai';
 
 import {
   finalCheckoutAtom,
   FinalCheckoutDrawer,
 } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/FinalCheckoutDrawer';
+import {
+  PaymentDrawer,
+  paymentDrawerAtom,
+} from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/PaymentDrawer';
 import {
   SingleCheckoutDrawer,
   singleCheckoutDrawerAtom,
@@ -20,7 +24,9 @@ import Page from './partials/Page';
 
 const PaymentCheckoutInvoices = () => {
   const openFilter = useAtomValue(filterInvoicesDrawerAtom);
-  const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
+  const finalCheckout = useAtomValue(finalCheckoutAtom);
+  const paymentDrawer = useAtomValue(paymentDrawerAtom);
+
   const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
 
   const matches = useMediaQuery('(min-width:900px)');
@@ -55,6 +61,7 @@ const PaymentCheckoutInvoices = () => {
       {openFilter && <FilterInvoicesDrawer />}
       {finalCheckout && <FinalCheckoutDrawer />}
       {singleCheckoutDrawer && <SingleCheckoutDrawer />}
+      {paymentDrawer && <PaymentDrawer />}
     </>
   );
 };
