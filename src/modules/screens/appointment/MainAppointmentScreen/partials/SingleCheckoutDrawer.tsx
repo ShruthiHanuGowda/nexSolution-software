@@ -96,7 +96,10 @@ export const SingleCheckoutDrawer = () => {
             }}
             disabled={
               invoiceDetails?.services?.length === 0 &&
-              invoiceDetails?.products?.length === 0
+              invoiceDetails?.products?.length === 0 &&
+              invoiceDetails?.memberships?.length === 0 &&
+              invoiceDetails?.giftCertificates?.length === 0 &&
+              invoiceDetails?.packages?.length === 0
             }
           >
             Checkout

@@ -81,7 +81,7 @@ const AddMemberships = ({ onClose, invoiceId }) => {
             {...params}
             value={packageQuery}
             onChange={(e) => setPackageQuery(e.target.value)}
-            placeholder='Search package...'
+            placeholder='Search memberships...'
             sx={{
               '& .MuiAutocomplete-endAdornment': {
                 display: 'none',

@@ -8,7 +8,12 @@ const AddGiftCard = ({ onClose, invoiceId }) => {
   const [giftNumber, setGiftNumber] = useState();
   const createGiftCart = useAddGiftCardToInvoice(invoiceId);
   const handleAdd = () => {
-    createGiftCart.mutate(giftNumber);
+    createGiftCart.mutate(giftNumber, {
+      onSuccess: () => {
+        onClose();
+      },
+    });
+    onClose();
   };
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', p: 3, gap: 1 }}>

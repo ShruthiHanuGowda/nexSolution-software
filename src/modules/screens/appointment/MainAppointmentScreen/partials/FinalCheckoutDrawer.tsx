@@ -326,6 +326,14 @@ export const FinalCheckoutDrawer = () => {
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+              <Typography fontSize={16} fontWeight={500}>
+                Tip
+              </Typography>
+              <Typography fontSize={16} fontWeight={500}>
+                {invoiceDetails?.currencyType} {invoiceDetails?.tipTotal}
+              </Typography>
+            </Box>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
               <Typography fontSize={16} fontWeight={600}>
                 Total
               </Typography>
@@ -334,32 +342,39 @@ export const FinalCheckoutDrawer = () => {
               </Typography>
             </Box>
           </Box>
-          <Divider />
           {(invoiceDetails?.cash > 0 || invoiceDetails?.creditCard > 0) && (
-            <Box
-              sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}
-            >
-              {invoiceDetails?.cash > 0 && (
-                <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography fontSize={14} fontWeight={500}>
-                    Cash
-                  </Typography>
-                  <Typography fontSize={16} fontWeight={500}>
-                    {invoiceDetails?.currencyType} {invoiceDetails?.cash}
-                  </Typography>
-                </Box>
-              )}
-              {invoiceDetails?.creditCard > 0 && (
-                <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography fontSize={14} fontWeight={500}>
-                    Credit Card
-                  </Typography>
-                  <Typography fontSize={16} fontWeight={500}>
-                    {invoiceDetails?.currencyType} {invoiceDetails?.creditCard}
-                  </Typography>
-                </Box>
-              )}
-            </Box>
+            <>
+              <Divider />
+              <Box
+                sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}
+              >
+                {invoiceDetails?.cash > 0 && (
+                  <Box
+                    sx={{ display: 'flex', justifyContent: 'space-between' }}
+                  >
+                    <Typography fontSize={14} fontWeight={500}>
+                      Cash
+                    </Typography>
+                    <Typography fontSize={16} fontWeight={500}>
+                      {invoiceDetails?.currencyType} {invoiceDetails?.cash}
+                    </Typography>
+                  </Box>
+                )}
+                {invoiceDetails?.creditCard > 0 && (
+                  <Box
+                    sx={{ display: 'flex', justifyContent: 'space-between' }}
+                  >
+                    <Typography fontSize={14} fontWeight={500}>
+                      Credit Card
+                    </Typography>
+                    <Typography fontSize={16} fontWeight={500}>
+                      {invoiceDetails?.currencyType}{' '}
+                      {invoiceDetails?.creditCard}
+                    </Typography>
+                  </Box>
+                )}
+              </Box>
+            </>
           )}
         </Box>
         <Divider sx={{ mt: 3 }} />

@@ -570,6 +570,7 @@ export const useGetCustomerBalance = (customerId: string) => {
       onSuccess: () => {
         queryClient.refetchQueries('customerSummary');
         queryClient.refetchQueries('balanceHistory');
+        queryClient.invalidateQueries('invoiceDetail');
       },
     }
   );

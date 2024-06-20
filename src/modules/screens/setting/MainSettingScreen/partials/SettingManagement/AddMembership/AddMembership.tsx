@@ -195,6 +195,25 @@ export const AddMemberShip = () => {
                   }}
                 />
               </Grid>
+              <Grid item mb={2} mr={30}>
+                <Body2
+                  sx={{
+                    color: (theme) => theme.palette.text.primary,
+                    fontWeight: 600,
+                  }}
+                  mb={2}
+                >
+                  Price
+                </Body2>
+                <FormikInputText
+                  name='price'
+                  placeholder='e.g. 20'
+                  type='number'
+                  inputProps={{
+                    min: 0,
+                  }}
+                />
+              </Grid>
               <Grid item mb={2}>
                 <TableMembership />
               </Grid>

@@ -287,6 +287,7 @@ export const PaymentDrawer = () => {
             ) : customerBalance ? (
               <CustomerBalance
                 balance={invoiceDetails?.customer?.balance}
+                remainingBalance={remainingBalance}
                 onCancel={() => setCustomerBalance(false)}
                 handlePostInfo={handlePostInfo}
               />

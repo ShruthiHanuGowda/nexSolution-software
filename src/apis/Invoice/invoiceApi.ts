@@ -551,6 +551,10 @@ export const usePostInvoicePay = (invoiceId: string) => {
         queryClient.refetchQueries('invoiceDetail');
         queryClient.refetchQueries('appointments');
         queryClient.refetchQueries('appointmentDetails');
+        queryClient.invalidateQueries('allInvoices');
+        queryClient.invalidateQueries('memberships');
+        queryClient.invalidateQueries('customerPackages');
+        queryClient.invalidateQueries('customerCards');
       },
       onError: (error) => {
         console.error('errrr2', error);
@@ -1314,6 +1318,146 @@ export const useAddGiftCardToInvoice = (invoiceId: string) => {
         setAlert({
           open: true,
           message: 'Gift card created',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};
+
+const changeInvoiceGiftValuePrice = async (
+  branchId: string,
+  invoiceId: string,
+  giftId: string,
+  priceValue: any,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/invoice/${invoiceId}/giftCertificate/${giftId}/changePriceAndValue`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        branchId,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(priceValue),
+    }
+  );
+  if (!response.ok) {
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
+  }
+  return response.json();
+};
+
+export const useChangeInvoiceGiftValuePrice = (
+  invoiceId: string,
+  giftId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useMutation(
+    (priceValue: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return changeInvoiceGiftValuePrice(
+        branchId!,
+        invoiceId,
+        giftId,
+        priceValue,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+        setAlert({
+          open: true,
+          message: 'Gift card updated',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};
+
+const changeInvoiceGiftCustomer = async (
+  branchId: string,
+  invoiceId: string,
+  giftId: string,
+  customerId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/invoice/${invoiceId}/giftCertificate/${giftId}/changeCustomer`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        branchId,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        customer: customerId,
+      }),
+    }
+  );
+  if (!response.ok) {
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
+  }
+  return response.json();
+};
+
+export const useChangeInvoiceGiftCustomer = (
+  invoiceId: string,
+  giftId: string
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useMutation(
+    (customerId: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return changeInvoiceGiftCustomer(
+        branchId!,
+        invoiceId,
+        giftId,
+        customerId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+        setAlert({
+          open: true,
+          message: 'Gift card customer updated',
           severity: 'success',
         });
       },

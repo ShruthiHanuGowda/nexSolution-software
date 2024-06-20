@@ -56,7 +56,6 @@ const Page = () => {
   const [selectedEmployeeItems, setSelectedEmployeeItems] = useAtom(
     filterInvoicesEmployeesAtom
   );
-  console.log('wwwwww', status, startDate, endDate, amount, paymentMethod);
   const hasFilter =
     status ||
     paymentMethod ||
@@ -193,6 +192,7 @@ const Page = () => {
             <TableRow>
               <TableCell>Sale</TableCell>
               <TableCell>Date</TableCell>
+              <TableCell>Due Date</TableCell>
               <TableCell>Customer</TableCell>
               <TableCell>Status</TableCell>
               <TableCell>Total</TableCell>
@@ -228,9 +228,10 @@ const Page = () => {
                   {row.invoiceNumber ? row.invoiceNumber : 'N/A'}
                 </TableCell>
                 <TableCell>{row.date ? row.date : 'N/A'}</TableCell>
+                <TableCell>{row.dueDate ? row.dueDate : 'N/A'}</TableCell>
                 <TableCell>{row.customer ? row.customer : 'N/A'}</TableCell>
                 <TableCell>{row.status ? row.status : 'N/A'}</TableCell>
-                <TableCell>{row.total ? row.total : 'N/A'}</TableCell>
+                <TableCell>{row.total}</TableCell>
               </TableRow>
             ))}
           </TableBody>

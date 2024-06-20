@@ -1,6 +1,7 @@
 import { Box } from '@mui/material';
 import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
 
+import GiftCertificate from './GiftCertificate';
 import MembershipCheckoutComponent from './MembershipCheckoutComponent';
 import PackageCheckoutComponent from './PackageCheckoutComponent';
 import ProductCheckoutComponent from './ProductCheckoutComponent';
@@ -47,6 +48,12 @@ const CheckoutDetails = ({ invoiceId }) => {
           />
         );
       })}
+      {invoiceDetails?.giftCertificates?.map((giftCertificate) => (
+        <GiftCertificate
+          invoiceId={invoiceId}
+          giftCertificate={giftCertificate}
+        />
+      ))}
     </Box>
   );
 };

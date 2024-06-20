@@ -1,3 +1,5 @@
+import { formatDate } from 'helpers/date';
+
 import { Body1, Body2, Box, Divider } from '@flyksoft/design/components';
 
 export const TimeLineCompleted = ({ timeLine }) => {
@@ -21,7 +23,8 @@ export const TimeLineCompleted = ({ timeLine }) => {
           fontSize: { lg: 14, xs: 10 },
         }}
       >
-        {timeLine?.date} . Sale ({timeLine?.status})
+        {timeLine?.date ? formatDate(timeLine?.date) : 'N/A'} . Sale (
+        {timeLine?.status})
       </Body2>
 
       <Box>
@@ -61,7 +64,7 @@ export const TimeLineCompleted = ({ timeLine }) => {
             color: (theme) => theme.palette.text.primary,
           }}
         >
-          Membership: {timeLine?.date}
+          Membership: {timeLine?.date ? formatDate(timeLine?.date) : 'N/A'}
         </Body1>
       </Box>
       <Divider />

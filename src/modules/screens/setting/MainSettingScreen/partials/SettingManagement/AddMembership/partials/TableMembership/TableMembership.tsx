@@ -13,7 +13,7 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import FormikInputText from '@flyksoft/design/components/formik/FormikInputText';
-import { AddSquare } from '@flyksoft/icons/svg';
+import { AddSquare, TrashSvg } from '@flyksoft/icons/svg';
 
 import AddNewItem from './AddNewItem';
 import SelectedServices from './SelectedServices';
@@ -37,9 +37,9 @@ export const TableMembership = () => {
           <TableRow>
             <TableCell>Service Group</TableCell>
             <TableCell>&nbsp;</TableCell>
-            <TableCell>Discount Price</TableCell>
-            <TableCell>Qty</TableCell>
-            <TableCell>Group Price</TableCell>
+            <TableCell>Discount</TableCell>
+            <TableCell>Visit</TableCell>
+            <TableCell></TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -84,12 +84,17 @@ export const TableMembership = () => {
                   </TableCell>
                   <TableCell></TableCell>
                   <TableCell>
-                    <Box display='flex' sx={{ mt: 1 }} flexDirection='column'>
-                      <Body2 fontSize={14} fontWeight={500}>
-                        AED 00.00
-                      </Body2>
-                      <Body2 sx={{ color: '#808080' }}>Per service</Body2>
-                    </Box>
+                    <FormikInputText
+                      inputProps={{
+                        style: {
+                          padding: '.3rem',
+                          height: '30px',
+                        },
+                      }}
+                      type='number'
+                      name={`items[${itemIndex}].discount`}
+                      sx={{ width: '100px' }}
+                    />
                   </TableCell>
                   <TableCell>
                     <FormikInputText
@@ -105,16 +110,16 @@ export const TableMembership = () => {
                     />
                   </TableCell>
                   <TableCell>
-                    <FormikInputText
-                      inputProps={{
-                        style: {
-                          padding: '.3rem',
-                          height: '30px',
-                        },
+                    <TrashSvg
+                      onClick={(event) => {
+                        event.stopPropagation(); // Prevent triggering other click events
+
+                        // Remove the entire group item
+                        const updatedItems = formik.values.items.filter(
+                          (groupItem) => groupItem.id !== item.id
+                        );
+                        formik.setFieldValue('items', updatedItems);
                       }}
-                      type='number'
-                      name={`items[${itemIndex}].price`}
-                      sx={{ width: '100px' }}
                     />
                   </TableCell>
                 </TableRow>

@@ -192,13 +192,10 @@ export const Membership = () => {
                         Service Group
                       </TableCell>
                       <TableCell sx={{ fontWeight: 600 }} align='left'>
-                        Price
+                        Discount
                       </TableCell>
                       <TableCell sx={{ fontWeight: 600 }} align='center'>
                         Visit
-                      </TableCell>
-                      <TableCell sx={{ fontWeight: 600 }} align='right'>
-                        Group Price
                       </TableCell>
                     </TableRow>
                   </TableHead>
@@ -259,14 +256,9 @@ export const Membership = () => {
                         </TableCell>
                         <TableCell align='left'>
                           AED&nbsp;
-                          {(membership.serviceDiscount.discount ?? 0).toFixed(
-                            2
-                          )}
+                          {item?.discount}
                         </TableCell>
                         <TableCell align='center'>1</TableCell>
-                        <TableCell align='right'>
-                          AED {item.price.toFixed(2)}
-                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
