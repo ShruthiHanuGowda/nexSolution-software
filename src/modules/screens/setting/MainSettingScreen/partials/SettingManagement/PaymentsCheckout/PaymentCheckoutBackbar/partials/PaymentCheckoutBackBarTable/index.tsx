@@ -69,13 +69,13 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
             }
           }}
           name={'startDate'}
-          // value={dayjs(date).format('MMMM D, YYYY')}
-          format="MMMM D, YYYY"
+          // value={dayjs(date).format('DD-MM-YYYY')}
+          format="DD-MM-YYYY"
           // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
           // defaultValue={'June 20, 2024'}
 
           // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
-          onChange={(e: any) => { setQueryBackbar({ ...quaryBackbar, endDate: dayjs(e).format('DD-MM-YYYY') }) }}
+          onChange={(e: any) => { setQueryBackbar({ ...quaryBackbar, startDate: dayjs(e).format('DD-MM-YYYY'), endDate: dayjs(e).format('DD-MM-YYYY') }) }}
         />
       </Typography >
       <Button
@@ -83,11 +83,11 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
           borderRadius: (theme) => theme.spacing(1.5),
           p: '0 !important' as any,
           fontSize: '14px !important',
-          position: 'absolute',
-          width: '35px',
-          height: '35px',
-          bottom: '0',
-          right: '35px'
+          position: 'fixed',
+          width: '50px',
+          height: '50px',
+          bottom: '30px',
+          right: '70px'
         }}
         variant='contained'
         size='small'
@@ -170,7 +170,7 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
                     onClick={() => { }}
                   >
                     <TableCell># {item.backbarNumber}</TableCell>
-                    <TableCell>{dayjs(item.date).format('MMMM D, YYYY')}</TableCell>
+                    <TableCell>{dayjs(item.date).format('DD-MM-YYYY')}</TableCell>
                     <TableCell>{item.quantity}</TableCell>
                     <TableCell>{item.total}</TableCell>
                     <TableCell sx={{ textAlign: 'right' }}>

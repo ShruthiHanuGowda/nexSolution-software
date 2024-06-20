@@ -46,6 +46,7 @@ export const Page = () => {
       subtotalText: '',
       grandtotalText: '',
       enableShowEmployee: false,
+      enableAutoPrint: false,
       enableHideQuantity: false,
       enableHideVat: false,
       enableHideChange: false,
@@ -116,14 +117,14 @@ export const Page = () => {
   useEffect(() => {
     if (data) {
       data.image && setImagesurl(data.image);
-      console.log("==========>", data, data.image?.split('/'))
+      // console.log("==========>", data, data.image?.split('/'))
       formik.setValues({ ...data, image: data.image?.split('/')[data.image?.split('/').length - 1] });
     }
   }, [data]);
 
-  useEffect(() => {
-    console.log(formik.values);
-  }, [formik.values]);
+  // useEffect(() => {
+  //   console.log(formik.values);
+  // }, [formik.values]);
 
   return (
     <>
@@ -449,6 +450,29 @@ export const Page = () => {
               label='Show Employee'
             />
           </Grid>
+
+          <Grid item>
+            <FormControlLabel
+              name='enableAutoPrint'
+              sx={{
+                marginTop: ' .5rem',
+                '& .MuiTypography-root': {
+                  fontSize: '14px',
+                  fontWeight: 500,
+                },
+              }}
+              control={
+                <Switch
+                  sx={{ mr: 2 }}
+                  size='medium'
+                  checked={formik.values.enableAutoPrint}
+                  onChange={formik.handleChange}
+                />
+              }
+              label='enableAutoPrint'
+            />
+          </Grid>
+
           <Grid item>
             <FormControlLabel
               name='enableHideQuantity'

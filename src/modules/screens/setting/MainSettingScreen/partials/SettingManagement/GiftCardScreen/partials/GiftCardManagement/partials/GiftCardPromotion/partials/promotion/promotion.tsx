@@ -88,7 +88,7 @@ export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
         <Grid item display={'flex'} gap={4} flexWrap={'wrap'}>
           {data &&
             data.map((item) => {
-              console.log({ item });
+              // console.log({ item });
               return (
                 <>
                   <Grid
@@ -195,7 +195,7 @@ export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
                         Start Date
                       </Body2>
                       <Body2 mt={1} fontSize={15}>
-                        {item.startDate && dayjs(item.startDate).format('MMMM D, YYYY')}
+                        {item.startDate && dayjs(item.startDate).format('DD-MM-YYYY')}
                       </Body2>
                     </Grid>
                     <Grid item mt={3}>
@@ -209,7 +209,7 @@ export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
                         End Date
                       </Body2>
                       <Body2 mt={1} fontSize={15}>
-                        {item.endDate && dayjs(item.endDate).format('MMMM D, YYYY')}
+                        {item.endDate && dayjs(item.endDate).format('DD-MM-YYYY')}
                       </Body2>
                     </Grid>
                   </Grid>

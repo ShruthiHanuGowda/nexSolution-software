@@ -1,6 +1,6 @@
+import { useMediaQuery, useTheme } from '@mui/material';
 import React from 'react';
 import { useNavigate } from 'react-router';
-import { useMediaQuery, useTheme } from '@mui/material';
 
 import { Box, Pagination } from '@flyksoft/design';
 import { AddBottomButton } from '@flyksoft/modules/Components';
@@ -57,7 +57,11 @@ export const SharedTable: React.FC<ISharedTableProps> = (props) => {
             shape='rounded'
           />
           <Box></Box>
-          <Box mr={2}>
+          <Box mr={2} sx={{
+            position: 'fixed',
+            right: '55px',
+            bottom: '35px'
+          }}>
             <AddBottomButton onclick={() => navigate(props.addRoute)} />
           </Box>
         </Box>
