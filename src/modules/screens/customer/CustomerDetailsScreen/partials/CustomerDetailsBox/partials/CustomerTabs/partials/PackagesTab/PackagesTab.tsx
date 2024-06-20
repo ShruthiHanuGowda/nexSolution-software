@@ -149,6 +149,22 @@ export const PackagesTab = () => {
                   >
                     QUANTITY
                   </TableCell>
+                  <TableCell
+                    sx={{
+                      borderBottom: 'none',
+                      color: (theme) => theme.palette.text.secondary,
+                    }}
+                  >
+                    INITIAL QUANTITY
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      borderBottom: 'none',
+                      color: (theme) => theme.palette.text.secondary,
+                    }}
+                  >
+                    USED QUANTITY
+                  </TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -169,6 +185,12 @@ export const PackagesTab = () => {
                     </TableCell>
                     <TableCell style={{ borderBottom: 'none' }}>
                       {service?.quantity}
+                    </TableCell>
+                    <TableCell style={{ borderBottom: 'none' }}>
+                      {service?.initialQuantity}
+                    </TableCell>
+                    <TableCell style={{ borderBottom: 'none' }}>
+                      {service?.usedQuantity}
                     </TableCell>
                   </TableRow>
                 ))}
