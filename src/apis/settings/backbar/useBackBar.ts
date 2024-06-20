@@ -150,10 +150,15 @@ export const useAllBackBar = (data: allBackbarProps, options?: any) => {
   return result;
 };
 
-export const useSearchBackBarProduct = (query: string, options?: any) => {
+export const useSearchBackBarProduct = (
+  query: string,
+  page?: number,
+  itemCount?: number,
+  options?: any
+) => {
   const result = useQuery<searchBackBarProductResult>(
-    ['setting', 'backBar', 'products', query],
-    async () => await searchBackBarProduct(query),
+    ['setting', 'backBar', 'products', query, page, itemCount],
+    async () => await searchBackBarProduct(query, page, itemCount),
     options
   );
   return result;

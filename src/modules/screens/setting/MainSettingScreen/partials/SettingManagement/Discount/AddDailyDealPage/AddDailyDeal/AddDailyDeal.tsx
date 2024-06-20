@@ -323,7 +323,7 @@ export const AddDailyDeal = ({ edit }) => {
                     if (date && dayjs(date).isValid()) {
                       setFieldValue(
                         'startDate',
-                        dayjs(date).format('YYYY-MM-DD')
+                        dayjs(date).format('DD-MM-YYYY')
                       );
                     }
                   }}
@@ -333,7 +333,7 @@ export const AddDailyDeal = ({ edit }) => {
                   <ErrorTitle>{errors.startDate}</ErrorTitle>
                 )}
               </Grid>
-              <Grid item lg={3.5}>
+              {/* <Grid item lg={3.5}>
                 <Body2
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
@@ -403,7 +403,7 @@ export const AddDailyDeal = ({ edit }) => {
                     <MenuItem value={i.value}>{i.lable}</MenuItem>
                   ))}
                 </Select>
-              </Grid>
+              </Grid> */}
             </Grid>
             <Grid item mt={2} lg={3}>
               <Body2
@@ -482,7 +482,7 @@ export const AddDailyDeal = ({ edit }) => {
                         if (date && dayjs(date).isValid()) {
                           setFieldValue('expires', {
                             isActive: values.expires.isActive,
-                            date: dayjs(date).format('YYYY-MM-DD'),
+                            date: dayjs(date).format('DD-MM-YYYY'),
                             time: values.expires.time,
                           });
                         }
@@ -493,7 +493,7 @@ export const AddDailyDeal = ({ edit }) => {
                       <ErrorTitle>{errors.startDate}</ErrorTitle>
                     )}
                   </Grid>
-                  <Grid ml={1} item lg={3.5}>
+                  {/* <Grid ml={1} item lg={3.5}>
                     <Body2
                       sx={{
                         color: (theme: any) => theme.palette.text.primary,
@@ -567,7 +567,7 @@ export const AddDailyDeal = ({ edit }) => {
                         <MenuItem value={i.value}>{i.lable}</MenuItem>
                       ))}
                     </Select>
-                  </Grid>
+                  </Grid> */}
                 </Grid>
               )}
             </Grid>

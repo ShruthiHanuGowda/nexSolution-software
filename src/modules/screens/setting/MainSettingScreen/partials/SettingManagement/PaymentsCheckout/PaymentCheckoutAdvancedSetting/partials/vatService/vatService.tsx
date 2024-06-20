@@ -47,9 +47,9 @@ export const VatService: FC<VatServiceProps> = () => {
     }
   }, [getVATList]);
 
-  useEffect(() => {
-    console.log({ VatList });
-  }, [VatList]);
+  // useEffect(() => {
+  //   console.log({ VatList });
+  // }, [VatList]);
   return (
     <Grid
       item
@@ -92,7 +92,7 @@ export const VatService: FC<VatServiceProps> = () => {
               }}
               mb={1}
             >
-              Tip(%)
+              Vat(%)
             </Body2>
             <Grid container mt={2}>
               {VatList &&
@@ -181,7 +181,7 @@ export const VatService: FC<VatServiceProps> = () => {
       ) : (
         <Grid mt={3} item>
           <Body2 fontWeight={600} fontSize={16} sx={{ color: '#808080' }}>
-            Tip(%)
+            Vat(%)
           </Body2>
           {VatList &&
             VatList.map((vatItem) => {

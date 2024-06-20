@@ -111,31 +111,48 @@ export const detailsBackBar = async (
 };
 
 export interface searchBackBarProductResult {
-  results: [
-    {
-      id: string;
-      name: string;
-      products: {
-        id: string;
-        name: string;
-        barcode: string;
-        businessCost: number;
-        currencyType: string;
-      }[];
-    },
-  ];
+  results: {
+    barcode: string;
+    brand: string;
+    businessCost: number;
+    categoryName: string;
+    currencyType: string;
+    id: string;
+    name: string;
+    quantity: number;
+    vat: number;
+    checked?: boolean;
+  }[];
+  currentPage: number;
+  lastPage: number;
+  maxItemsCount: number;
 }
 
 export const searchBackBarProduct = async (
-  query: string
+  query: string,
+  page?: number,
+  itemCount?: number
 ): Promise<searchBackBarProductResult> => {
-  const response = await axios.get(
-    `${BASE_URL}/search/backbarProducts/${query}`
-  );
+  const response = await axios.get(`${BASE_URL}/search/backbarProducts/`, {
+    params: {
+      page,
+      query,
+      itemCount,
+    },
+  });
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
-  return response.data;
+  const data = {
+    ...response.data,
+    results: response.data.results.map((result: any) => ({
+      ...result,
+      checked: false,
+    })),
+  };
+
+  // console.log({ data });
+  return data;
 };
 
 export interface searchBackBarEmploeeProps {

@@ -25,8 +25,9 @@ import {
 } from 'apis/settings/backbar/useBackBar';
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
+import { AddMultipleProductModal } from '../../AddMultipleProducts/AddMultipleProducts';
 import SearchProductEmployee from '../PaymentCheckoutBackBarSearchEmployee';
-import SearchProductBackbar from '../PaymentCheckoutBackBarSearchProduct';
+// import SearchProductBackbar from '../PaymentCheckoutBackBarSearchProduct';
 
 const StyledDatePicker = styled(DatePicker)({
   flexShrink: 0,
@@ -109,10 +110,13 @@ const PaymentCheckoutNewBackbar = ({
     });
   };
   useEffect(() => {
-    console.log(backbarData)
+    // console.log(backbarData);
+    let totalTemp = 0;
     backbarData.map((item) => {
-      if (item.QTY) setTotal(Total + item.businessCost * item.QTY);
+      if (item.QTY)
+        totalTemp = totalTemp + item.businessCost * item.QTY
     });
+    setTotal(totalTemp);
   }, [backbarData]);
 
   const getEditDate = async () => {
@@ -186,7 +190,7 @@ const PaymentCheckoutNewBackbar = ({
               color: '#808080',
               fontWeight: '400',
               borderBottom: '1px solid #808080',
-              width: '120px'
+              width: '120px',
             }}
           >
             <StyledDatePicker
@@ -200,7 +204,7 @@ const PaymentCheckoutNewBackbar = ({
                 },
                 '& .MuiInputBase-root input': {
                   padding: '11px 0px',
-                  fontSize: '13px'
+                  fontSize: '13px',
                 },
                 '& .MuiButtonBase-root': {
                   position: 'absolute',
@@ -224,13 +228,14 @@ const PaymentCheckoutNewBackbar = ({
               }}
               name={'startDate'}
               value={dayjs(date)}
-
               format=' YYYY / MM / DD'
               // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
               // defaultValue={'June 20, 2024'}
 
               // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
-              onChange={(e: any) => { setDate(dayjs(e).format('YYYY-MM-DD')) }}
+              onChange={(e: any) => {
+                setDate(dayjs(e).format('YYYY-MM-DD'));
+              }}
             />
           </Typography>
         </Grid>
@@ -243,6 +248,7 @@ const PaymentCheckoutNewBackbar = ({
                   width: '100%',
                   '& th': {
                     fontSize: '14px',
+                    px: '5px',
                     fontWeight: 600,
                     color: (theme) => theme.palette.text.primary,
                   },
@@ -276,11 +282,13 @@ const PaymentCheckoutNewBackbar = ({
                     '& td': {
                       fontSize: '16px',
                       fontWeight: '600',
+                      px: '5px'
                     },
                   },
                   '& th': {
                     fontSize: '16px',
                     fontWeight: '500',
+
                     color: (theme) => theme.palette.common.black,
                   },
                   borderRadius: '0',
@@ -299,7 +307,7 @@ const PaymentCheckoutNewBackbar = ({
                             <DeleteSvg
                               sx={{ width: '16px', height: '16px', ml: '6px' }}
                               onClick={() => {
-                                setBackbarData(prevData => {
+                                setBackbarData((prevData) => {
                                   const newData = [...prevData];
                                   newData.splice(index, 1);
                                   return newData;
@@ -308,9 +316,8 @@ const PaymentCheckoutNewBackbar = ({
                             />
                           </TableCell>
                           <TableCell>{item?.barcode}</TableCell>
-                          <TableCell>
+                          <TableCell sx={{ minWidth: "120px" }}>
                             <SearchProductEmployee
-
                               setEmploye={(e: any) => {
                                 updateEmployee(index, e);
                               }}
@@ -324,7 +331,8 @@ const PaymentCheckoutNewBackbar = ({
                               placeholder='QTY'
                               type='number'
                               sx={{
-                                width: 'auto', maxWidth: '60px',
+                                width: 'auto',
+                                maxWidth: '60px',
                                 '& .MuiInputBase-input': {
                                   '&::-webkit-inner-spin-button': {
                                     appearance: 'none',
@@ -332,9 +340,9 @@ const PaymentCheckoutNewBackbar = ({
                                   '&::-webkit-outer-spin-button': {
                                     appearance: 'none',
                                   },
-                                  appearance: 'none'
+                                  appearance: 'none',
                                 },
-                                appearance: "none"
+                                appearance: 'none',
                               }}
                               value={item.QTY}
                               onChange={(e: any) => {
@@ -356,43 +364,25 @@ const PaymentCheckoutNewBackbar = ({
               </TableBody>
               <TableFooter>
                 <TableRow>
-                  <TableCell colSpan={6} onClick={() => setAddNewProduct(true)}>
+                  <TableCell
+                    colSpan={6}
+                    onClick={() => {
+                      setAddNewProduct(true);
+                    }}
+                  >
                     <Box width={'30%'}>
-                      {addNewProduct ? (
-                        <>
-                          <SearchProductBackbar
-                            setBackbarData={(newItem: {
-                              barcode: string;
-                              businessCost: number;
-                              category: string;
-                              currencyType: string;
-                              id: string;
-                              name: string;
-                              employee?: string;
-                              QTY?: number;
-                            }) => {
-                              setBackbarData((prevData) => [
-                                ...prevData,
-                                newItem,
-                              ]);
-                              setAddNewProduct(false);
-                            }}
-                          />
-                        </>
-                      ) : (
-                        <Typography
-                          sx={{
-                            color: (theme) => theme.palette.primary.main,
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            position: 'relative',
-                            zIndex: 1,
-                          }}
-                        >
-                          <AddSquare sx={{ marginRight: 1 }} /> Add Product
-                        </Typography>
-                      )}
+                      <Typography
+                        sx={{
+                          color: (theme) => theme.palette.primary.main,
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          position: 'relative',
+                          zIndex: 1,
+                        }}
+                      >
+                        <AddSquare sx={{ marginRight: 1 }} /> Add Product
+                      </Typography>
                     </Box>
                   </TableCell>
                 </TableRow>
@@ -413,18 +403,15 @@ const PaymentCheckoutNewBackbar = ({
               mt: 4,
             }}
           >
-            Total:{' '}
-            {backbarData.length > 0 &&
+            Total: {backbarData.length > 0 &&
               backbarData[0].currencyType &&
-              backbarData[0]?.currencyType}{' '}
-            {Total}
+              backbarData[0]?.currencyType} {Total}
           </Typography>
         </Grid>
         <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'end' }}>
           <Button
             sx={{
               width: '120px',
-
             }}
             onClick={() =>
               editItemID ? editItemDialog() : setNewBackBar(false)
@@ -462,7 +449,7 @@ const PaymentCheckoutNewBackbar = ({
                 }
               }}
             >
-              Edit
+              save
             </Button>
           ) : (
             <Button
@@ -472,7 +459,6 @@ const PaymentCheckoutNewBackbar = ({
                 ml: 2,
                 borderRadius: '10px',
                 width: '120px',
-
               }}
               onClick={async () => {
                 try {
@@ -499,6 +485,40 @@ const PaymentCheckoutNewBackbar = ({
           )}
         </Grid>
       </Grid>
+      {addNewProduct && (
+        <>
+          <AddMultipleProductModal
+            open={addNewProduct}
+            onClose={() => {
+              setAddNewProduct(false);
+            }}
+            setData={(data: any) => setBackbarData((prev) => {
+              const dataresult = [...prev, ...data];
+              return dataresult.filter((item, index, self) =>
+                index === self.findIndex((t) => t.id === item.id)
+              )
+            })}
+          />
+          {/* <SearchProductBackbar
+                            setBackbarData={(newItem: {
+                              barcode: string;
+                              businessCost: number;
+                              category: string;
+                              currencyType: string;
+                              id: string;
+                              name: string;
+                              employee?: string;
+                              QTY?: number;
+                            }) => {
+                              setBackbarData((prevData) => [
+                                ...prevData,
+                                newItem,
+                              ]);
+                              setAddNewProduct(false);
+                            }}
+                          /> */}
+        </>
+      )}
     </>
   );
 };

@@ -19,6 +19,7 @@ export interface receiptDetilasProps {
   enableShowEmployee: boolean;
   enableHideQuantity: boolean;
   enableHideVat: boolean;
+  enableAutoPrint:boolean;
   enableHideChange: boolean;
   enableHidePaymentMethod: boolean;
   image?: string;

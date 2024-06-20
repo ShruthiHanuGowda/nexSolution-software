@@ -102,7 +102,7 @@ export const AddDiscount = ({ edit }) => {
   }, [expDateHour, expDateMinute, expDateSesh]);
 
   const onSubmit = (values, actions) => {
-    console.log('hello', values)
+    // console.log('hello', values)
     setDiscountInfo({ ...values, edit: !!edit });
     navigate(ROUTES.SETTING_DISCOUNT_ADD_TABLE.main.href);
   };
@@ -120,7 +120,7 @@ export const AddDiscount = ({ edit }) => {
       );
       const startTimeSplited = startTime.split(' ');
       const timeSplited = startTimeSplited[0].split(':');
-      console.log('startTimeSplited[1].trim(): ', startTimeSplited[1].trim())
+      // console.log('startTimeSplited[1].trim(): ', startTimeSplited[1].trim())
       setStartDateSesh(startTimeSplited[1].trim());
 
       setStartDateHour(parseInt(timeSplited[0]));
@@ -275,7 +275,7 @@ export const AddDiscount = ({ edit }) => {
               justifyContent={'space-between'}
               direction={'row'}
             >
-              <Grid item lg={12}>
+              <Grid item >
                 <Body2
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
@@ -299,7 +299,7 @@ export const AddDiscount = ({ edit }) => {
                     if (date && dayjs(date).isValid()) {
                       setFieldValue(
                         'startDate',
-                        dayjs(date).format('YYYY-MM-DD')
+                        dayjs(date).format('DD-MM-YYYY')
                       );
                     }
                   }}
@@ -404,7 +404,7 @@ export const AddDiscount = ({ edit }) => {
                   ml={8}
                   width={'auto'}
                 >
-                  <Grid ml={1} item lg={12} >
+                  <Grid ml={1} item  >
                     <Body2
                       sx={{
                         color: (theme: any) => theme.palette.text.primary,
@@ -428,7 +428,7 @@ export const AddDiscount = ({ edit }) => {
                         if (date && dayjs(date).isValid()) {
                           setFieldValue('expires', {
                             isActive: values.expires.isActive,
-                            date: dayjs(date).format('YYYY-MM-DD'),
+                            date: dayjs(date).format('DD-MM-YYYY'),
                             time: values.expires.time,
                           });
                         }
