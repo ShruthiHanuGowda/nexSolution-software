@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Input, Typography, useTheme } from '@mui/material';
-import { useEnableAllEmployeesService } from 'apis/Employee/EmployeeApis';
+import { useEnableAllServiceEmployees } from 'apis/Employee/EmployeeApis';
 import {
   useGetServiceEmployees,
   useUpdateEmployeesService,
@@ -25,7 +25,7 @@ export const ServiceEmployee = () => {
 
   const [durations, setDurations] = useState({});
   const [prices, setPrices] = useState({});
-  const enableAllService = useEnableAllEmployeesService(id);
+  const enableAllService = useEnableAllServiceEmployees(id);
 
   const toggleActiveService = (employeeId: string, newOption) => {
     const newService = {

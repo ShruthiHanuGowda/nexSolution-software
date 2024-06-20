@@ -694,7 +694,7 @@ export const useCreateWorkingHours = (id: string, date: string) => {
   return { handleCreateWorkingHours, isLoading, isSuccess };
 };
 
-const enableAllEmployeesService = async (
+const enableAllServiceEmployees = async (
   branchId: string,
   serviceId: string,
   token: string
@@ -720,7 +720,71 @@ const enableAllEmployeesService = async (
   return response.json();
 };
 
-export const useEnableAllEmployeesService = (serviceId: string) => {
+export const useEnableAllServiceEmployees = (serviceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const setAlert = useSetAtom(alertAtom);
+
+  return useMutation(
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return enableAllServiceEmployees(
+        branchId!,
+        serviceId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('serviceEmployees');
+        setAlert({
+          open: true,
+          message: 'Service employees updated!',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};
+
+const enableAllEmployeesService = async (
+  branchId: string,
+  employeeId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/enableAll/employee/${employeeId}/services`,
+    {
+      method: 'PUT',
+      headers: {
+        token: token,
+        branchId,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        status: true,
+      }),
+    }
+  );
+  if (!response.ok) {
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
+  }
+  return response.json();
+};
+
+export const useEnableAllEmployeesService = (employeeId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -733,16 +797,16 @@ export const useEnableAllEmployeesService = (serviceId: string) => {
       }
       return enableAllEmployeesService(
         branchId!,
-        serviceId,
+        employeeId,
         loginResponse?.accessToken
       );
     },
     {
       onSuccess: () => {
-        queryClient.refetchQueries('serviceEmployees');
+        queryClient.refetchQueries('employeeServices');
         setAlert({
           open: true,
-          message: 'Service employees updated!',
+          message: 'Employee services updated!',
           severity: 'success',
         });
       },

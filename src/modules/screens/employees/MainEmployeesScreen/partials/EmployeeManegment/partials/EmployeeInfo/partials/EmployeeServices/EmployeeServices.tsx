@@ -1,19 +1,22 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useGetEmployeeServices } from 'apis/Employee/EmployeeApis';
-import { useUpdateEmployeesService } from 'apis/Service/serviceApis';
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { Typography } from '@mui/material';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import {
+  useEnableAllEmployeesService,
+  useGetEmployeeServices,
+} from 'apis/Employee/EmployeeApis';
+import { useUpdateEmployeesService } from 'apis/Service/serviceApis';
 
 import {
-    Body1,
-    Body2,
-    Box,
-    FormControlLabel,
-    Grid,
-    Input,
-    Switch,
+  Body1,
+  Body2,
+  Box,
+  FormControlLabel,
+  Grid,
+  Input,
+  Switch,
 } from '@flyksoft/design';
-
 
 export const EmployeeServices = () => {
   const matches = useMediaQuery('(max-width:450px)');
@@ -24,6 +27,7 @@ export const EmployeeServices = () => {
   const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
   const [durations, setDurations] = useState({});
   const [prices, setPrices] = useState({});
+  const enableAllService = useEnableAllEmployeesService(id);
   const toggleAdditionalOptionsVisibility = (serviceId) => {
     setVisibleAdditionalOptions((prevState) => {
       if (prevState.includes(serviceId)) {
@@ -84,6 +88,22 @@ export const EmployeeServices = () => {
   };
   return (
     <>
+      <Box>
+        <Typography
+          fontWeight={600}
+          sx={{
+            display: 'flex',
+            justifyContent: 'end',
+            mr: 3,
+            color: (theme) => theme.palette.primary.main,
+            cursor: 'pointer',
+          }}
+          fontSize={{ lg: 16, xs: 14 }}
+          onClick={() => enableAllService.mutate()}
+        >
+          Select all
+        </Typography>
+      </Box>
       {employeeServices?.results?.map((cat) => (
         <>
           <Box
