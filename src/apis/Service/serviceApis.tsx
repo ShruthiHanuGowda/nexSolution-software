@@ -574,3 +574,23 @@ export const useGetSearchServiceQuery = (query: string) => {
     }
   );
 };
+
+
+
+export const exportServicetApi = async (): Promise<any> => {
+  const response = await axios.get(`${BASE_URL}/export/service`);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+};
+
+export const importServiceApi = async (file: FormData): Promise<any> => {
+  const response = await axios.post(`${BASE_URL}/import/service`, file, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+};

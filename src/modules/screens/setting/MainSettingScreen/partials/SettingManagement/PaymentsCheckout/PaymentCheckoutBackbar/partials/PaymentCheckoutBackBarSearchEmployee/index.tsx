@@ -11,30 +11,39 @@ import { useEffect, useState } from 'react';
 
 const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
     const [inputSearch, setInputSearch] = useState<string>('');
-    const [selectOption, setSelectOption] = useState<any>();
-    const { data: products } = useSearchBackBarEmploee(String(inputSearch));
+    const [selectOption, setSelectOption] = useState<any>({});
+    const { data: products, isLoading, refetch } = useSearchBackBarEmploee(String(inputSearch));
     const ProductList = products?.results?.flatMap((product) => {
         return { ...product };
     });
 
     useEffect(() => {
         if (selectOption) setEmploye(selectOption.id);
+        console.log({ selectOption })
+
     }, [selectOption]);
 
     useEffect(() => {
         if (selectedEmploy && ProductList) {
-            // alert(selectedEmploy)
-            setSelectOption({ name: selectedEmploy });
-            setInputSearch(selectedEmploy);
+            // alert("selectedEmploy")
+
+            setSelectOption(products?.results[0]);
             // console.log(ProductList.find((item: any) => item.name === selectedEmploy)?.name, selectOption)
         }
     }, [ProductList]);
+    useEffect(() => {
+        if (selectedEmploy) {
+            setInputSearch(selectedEmploy);
+        }
+    }, [])
+
     return (
         <Box>
             <Autocomplete
                 disablePortal
                 value={selectOption}
-                defaultValue={selectedEmploy ? { name: selectedEmploy, id: 'sds' } : undefined}
+                // isOptionEqualToValue={ }
+                defaultValue={selectedEmploy ? { name: selectOption?.name, id: selectOption?.id } : undefined}
                 id='combo-box-demo'
                 options={ProductList ? ProductList : []}
                 sx={{
@@ -50,6 +59,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
                     },
                 }}
                 onChange={(event, newdata: any) => {
+                    console.log({ newdata })
                     setSelectOption(newdata);
                 }}
                 renderInput={(params) => (
@@ -109,7 +119,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
                     </Box>
                 }
             />
-        </Box>
+        </Box >
     );
 };
 
