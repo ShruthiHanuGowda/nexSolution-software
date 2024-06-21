@@ -11,6 +11,7 @@ export const PaymentCheckoutBackBar = () => {
   const theme = useTheme();
   const [newBackBar, setNewBackBar] = useState(false);
 
+
   useEffect(() => {
     setNewBackBar(false)
   }, [])

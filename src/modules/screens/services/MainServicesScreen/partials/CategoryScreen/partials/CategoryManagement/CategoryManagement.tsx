@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { useLocation } from 'react-router';
-import { Link, useParams } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import {
   useDeleteCategoryMutation,
   useGetCategoryDetailsQuery,
 } from 'apis/Category/categoryApi';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { useRef, useState } from 'react';
+import { useLocation } from 'react-router';
+import { Link, useParams } from 'react-router-dom';
 
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import {
@@ -23,53 +23,94 @@ import {
 import { DeleteSvg, ExportSvg, ImportSvg } from '@flyksoft/icons/svg/common';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common copy/MoreDotsSvg';
 
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { exportServicetApi, importServiceApi } from 'apis/Service/serviceApis';
+import { downloadCSV } from 'helpers/downloadCSV';
+import { useSetAtom } from 'jotai';
 import AlertModal from '../../../../../../../Components/Share/AlertModal';
 
 const SideTabs = ['Details', 'Advanced'];
-const MenuItems = [
-  {
-    svg: (
-      <ImportSvg
-        style={{
-          width: '20px',
-          height: '20px',
-          marginRight: '10px',
-        }}
-      />
-    ),
-    subtitle: 'Import',
-  },
-  {
-    svg: (
-      <ExportSvg
-        style={{
-          width: '20px',
-          height: '20px',
-          marginRight: '10px',
-        }}
-      />
-    ),
-    subtitle: 'Export',
-  },
-  {
-    svg: (
-      <DeleteSvg
-        style={{
-          width: '20px',
-          height: '20px',
-          marginRight: '10px',
-        }}
-      />
-    ),
-    subtitle: 'Delete',
-  },
-];
+
 export const CategoryManagement = (props: any) => {
   const { id } = useParams();
   const location = useLocation();
   const deleteCategoryMutation = useDeleteCategoryMutation();
   const { data: categoryDetail } = useGetCategoryDetailsQuery(id!);
   const [openModal, setOpenModal] = useState(false);
+  const setAlert = useSetAtom(alertAtom);
+  const hiddenFileInput = useRef<HTMLInputElement>(null);
+  const MenuItems = [
+    {
+      svg: (
+        <>
+          <ImportSvg
+            style={{
+              width: '20px',
+              height: '20px',
+              marginRight: '10px',
+            }}
+          />
+          <input
+            id='fileInput'
+            style={{
+              display: 'none',
+            }}
+            ref={hiddenFileInput}
+            type='file'
+            onChange={async (e) => {
+              if (e.target.files) {
+                const file = e.target.files[0];
+                const formData = new FormData();
+                formData.append("file", file);
+
+                try {
+
+                  await importServiceApi(formData)
+
+                  setAlert({
+                    open: true,
+                    message: 'upload excell successfuly!',
+                    severity: 'success',
+                  });
+                } catch (e: any) {
+                  setAlert({
+                    open: true,
+                    message: `${e.response.data.error ? e.response.data.error : '  upload excell  unsuccessfully!'}`,
+                    severity: 'error',
+                  });
+                }
+              }
+            }}
+          />
+        </>
+      ),
+      subtitle: 'Import',
+    },
+    {
+      svg: (
+        <ExportSvg
+          style={{
+            width: '20px',
+            height: '20px',
+            marginRight: '10px',
+          }}
+        />
+      ),
+      subtitle: 'Export',
+    },
+    {
+      svg: (
+        <DeleteSvg
+          style={{
+            width: '20px',
+            height: '20px',
+            marginRight: '10px',
+          }}
+        />
+      ),
+      subtitle: 'Delete',
+    },
+  ];
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
@@ -77,6 +118,22 @@ export const CategoryManagement = (props: any) => {
   const handleDelete = () => {
     deleteCategoryMutation.mutate(id!);
   };
+
+
+  const DownloadHandler = async () => {
+    try {
+
+      const url = await exportServicetApi();
+
+      downloadCSV(url.file, "ServiceListExport")
+    } catch (e: any) {
+      setAlert({
+        open: true,
+        message: `${e.response.data.error ? e.response.data.error : '  download excell  unsuccessfully!'}`,
+        severity: 'error',
+      });
+    }
+  }
   return (
     <>
       <AlertModal
@@ -142,6 +199,12 @@ export const CategoryManagement = (props: any) => {
                       <MenuItem
                         sx={{ gap: 1, py: 1 }}
                         onClick={() => {
+                          if (item.subtitle === 'Export') {
+                            DownloadHandler()
+                          }
+                          if (item.subtitle === 'Import') {
+                            hiddenFileInput?.current?.click();
+                          }
                           if (item.subtitle === 'delete') {
                             // handleDelete();
                             setOpenModal(true);

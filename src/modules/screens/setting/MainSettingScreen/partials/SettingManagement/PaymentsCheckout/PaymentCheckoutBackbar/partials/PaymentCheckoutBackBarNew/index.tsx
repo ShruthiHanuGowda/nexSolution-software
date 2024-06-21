@@ -128,13 +128,13 @@ const PaymentCheckoutNewBackbar = ({
       currencyType: editdata.currencyType,
       id: item.product.id,
       name: item.product.name,
-      employee: item.employee.name,
+      employee: item.employee.id,
       QTY: item.quantity,
     }));
 
     // Insert the converted items into the state
     setBackbarData((prevData) => [...prevData, ...convertedItems]);
-    setDate(String(dayjs(editdata.date)));
+    setDate(String(dayjs(editdata.date).format('DD-MM-YYYY')));
     setBackbarNumber(editdata.backbarNumber);
   };
   useEffect(() => {

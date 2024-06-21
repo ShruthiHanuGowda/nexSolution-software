@@ -42,6 +42,12 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
   useEffect(() => {
     refetch()
   }, [])
+
+  useEffect(() => {
+    if (!canEdit.showDialog) {
+      refetch()
+    }
+  }, [canEdit.showDialog])
   if (canEdit.showDialog) {
     return <PaymentCheckoutNewBackbar editItemID={canEdit.data.id} editItemDialog={() => { setCanEdit({ showDialog: false }) }}></PaymentCheckoutNewBackbar>
   }
