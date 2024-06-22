@@ -99,7 +99,6 @@ export const AddService = () => {
 
   const updateServiceMutation = useUpdateServiceMutation();
   const [alert, setAlert] = useAtom(alertAtom);
-
   useEffect(() => {
     if (serviceDetail) {
       // Set Formik values based on serviceDetail
@@ -117,9 +116,16 @@ export const AddService = () => {
         bufferTime: serviceDetail?.bufferTime,
         serviceAtHome: serviceDetail?.serviceAtHome,
       });
+      setProccesingTime(serviceDetail?.processingTime?.isActive);
     }
   }, [serviceDetail]);
   const isInEditMode = location.pathname.includes('/edit');
+
+  useEffect(() => {
+    if (branches?.length === 1) {
+      setFieldValue('branches', [branches[0].id]);
+    }
+  }, [branches]);
 
   const containerStyles = {
     m: isInEditMode ? 0 : { sm: 2, md: 2, lg: 5 },
@@ -199,6 +205,12 @@ export const AddService = () => {
     validationSchema: ServiceSchema,
     onSubmit,
   });
+  console.log(
+    'values.processingTime.isActive',
+    values.processingTime.isActive,
+    values,
+    proccesingTime
+  );
 
   return (
     <>
@@ -604,29 +616,41 @@ export const AddService = () => {
               >
                 Branch
               </Body2>
-              <Select
-                id='branches'
-                multiple
-                onBlur={handleBlur}
-                value={values.branches || []}
-                onChange={(e) => {
-                  setFieldValue('branches', e.target.value);
-                }}
-                renderValue={(selected) =>
-                  branches
-                    .filter((branch) => selected.includes(branch?.id))
-                    .map((branch) => branch.name)
-                    .join(', ')
-                }
-                fullWidth
-              >
-                {branches?.map((cat: { name: string; id: string }) => (
-                  <MenuItem id={cat.id} value={cat.id}>
-                    <Checkbox checked={values.branches.indexOf(cat.id) > -1} />
-                    <ListItemText primary={cat.name} />
-                  </MenuItem>
-                ))}
-              </Select>
+              {branches?.length === 1 ? (
+                <InputText
+                  size='small'
+                  name='branches'
+                  id='branches'
+                  value={branches[0]?.name}
+                  onBlur={handleBlur}
+                />
+              ) : (
+                <Select
+                  id='branches'
+                  multiple
+                  onBlur={handleBlur}
+                  value={values.branches || []}
+                  onChange={(e) => {
+                    setFieldValue('branches', e.target.value);
+                  }}
+                  renderValue={(selected) =>
+                    branches
+                      .filter((branch) => selected.includes(branch?.id))
+                      .map((branch) => branch.name)
+                      .join(', ')
+                  }
+                  fullWidth
+                >
+                  {branches?.map((cat: { name: string; id: string }) => (
+                    <MenuItem id={cat.id} value={cat.id}>
+                      <Checkbox
+                        checked={values.branches.indexOf(cat.id) > -1}
+                      />
+                      <ListItemText primary={cat.name} />
+                    </MenuItem>
+                  ))}
+                </Select>
+              )}
               {errors.branches && touched.branches && (
                 <ErrorTitle>{errors.branches}</ErrorTitle>
               )}

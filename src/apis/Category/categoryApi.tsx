@@ -197,6 +197,7 @@ export const useDeleteCategoryMutation = () => {
       onSuccess: () => {
         queryClient.refetchQueries('services');
         queryClient.refetchQueries('categories');
+        queryClient.refetchQueries('servicesQuery');
         if (location.pathname.includes('services/category/')) {
           navigate('/en/services');
         }

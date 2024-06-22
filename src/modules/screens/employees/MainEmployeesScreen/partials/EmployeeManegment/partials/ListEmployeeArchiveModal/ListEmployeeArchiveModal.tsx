@@ -44,6 +44,7 @@ export const ListEmployeeArchiveModal: React.FunctionComponent<
               left: '50%',
               transform: 'translate(-50%, -50%)',
               width: { lg: 600, md: 450, xs: 300 },
+              height: '500px',
               bgcolor: 'background.paper',
               boxShadow: 24,
               p: { lg: 4, md: 2 },
