@@ -12,6 +12,10 @@ import { Filter } from './partials/Filter/Filter';
 import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
 import { SalesReportTableMobile } from './partials/SalesReportTableMobile/SalesReportTableMobile';
+import { usesalesReport } from 'apis/Report/useReport';
+import { salesReportApiRequest, salesReportApiResponse } from 'apis/Report/ReportApi';
+import dayjs from 'dayjs';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 
 
@@ -19,16 +23,9 @@ export const SalesReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [showDrawer, setShowDrawer] = useState(false);
-  const [filterValue, setFilerVAlue] = useState<{
-    startDate: string,
-    endDate: string,
-    employees: string[],
-    includeInactiveEmployees: boolean
-  }>();
+  const [filterValue, setFilerVAlue] = useState<salesReportApiRequest>({ startDate: dayjs(new Date()).format('DD-MM-YYYY'), employees: ['65cc9f3beb2348638dd594d6'], includeInactiveEmployees: false });
+  const { data, isLoading } = usesalesReport(filterValue)
 
-  useEffect(() => {
-    console.log({ filterValue })
-  }, [filterValue])
   return (
     <>
       <Grid
@@ -86,30 +83,31 @@ export const SalesReport = () => {
             Shows the service and product totals by day, week or month.
           </Body2>
         </Grid>
-        <Grid lg={12} xs={12} item>
-          <Filter showDrawer={() => setShowDrawer(true)} filterValue={setFilerVAlue} />
+        <Grid lg={12} xs={12} item>z
+          <Filter showDrawer={() => setShowDrawer(true)} setFilerVAlue={setFilerVAlue} filterValue={filterValue} />
 
         </Grid>
         <Grid lg={12} xs={12} item>
-          <DataDisplay />
+          {!isLoading ? (data && <DataDisplay datashow={data} />) : <Loading></Loading>}
 
 
         </Grid>
         <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
           <Hidden lgDown>
             <Box sx={{ flex: 1 }}>
-              <SalesReportTable />
+              {!isLoading ? (data && <SalesReportTable data={data} />) : <Loading></Loading>}
             </Box>
           </Hidden>
-          <Hidden lgUp>
-            <SalesReportTableMobile />
-          </Hidden>
+          {/* <Hidden lgUp>
+            {!isLoading && data ? <SalesReportTableMobile data={data} /> : <Loading></Loading>}
+          </Hidden> */}
         </Grid>
         <Grid lg={12} xs={12} item>
-          <AllServiceCards />
+          {!isLoading ? (data && <AllServiceCards data={data} />) : <Loading></Loading>}
+
         </Grid>
       </Grid>
-      <FilterDrawer open={showDrawer} onClose={() => setShowDrawer(false)} />
+      <FilterDrawer open={showDrawer} onClose={() => setShowDrawer(false)} setFilerVAlue={setFilerVAlue} filterValue={filterValue} />
     </>
   );
 };

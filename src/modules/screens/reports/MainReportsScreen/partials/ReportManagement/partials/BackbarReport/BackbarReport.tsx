@@ -7,16 +7,22 @@ import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { backbarReportRequest } from 'apis/Report/ReportApi';
+import { useBackbarReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
+import { useEffect, useState } from 'react';
 import { BackbarReportTable } from './partials/BackbarReportTable/BackbarReportTable';
-import { useState } from 'react';
 
 export const BackbarReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-  const [filterValue, setFilerVAlue] = useState<{
-    startDate: string,
-    endDate: string,
-  }>();
+  const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({ startDate: dayjs(new Date()).format('DD-MM-YYYY') });
+  const { data, isLoading } = useBackbarReport(filterValue);
+
+  // useEffect(() => {
+  //   console.log({ filterValue })
+  // }, [filterValue])
   return (
     <>
       <Grid
@@ -76,7 +82,7 @@ export const BackbarReport = () => {
           <Filter filterValue={setFilerVAlue} />
         </Grid>
         <Grid lg={12} item>
-          <BackbarReportTable />
+          {data && !isLoading ? <BackbarReportTable data={data} /> : <Loading></Loading>}
         </Grid>
       </Grid>
     </>

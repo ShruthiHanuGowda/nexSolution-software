@@ -1,33 +1,44 @@
 import MenuItem from '@mui/material/MenuItem';
-import { useTheme } from '@mui/system';
+import { styled, useTheme } from '@mui/system';
 import {
   Dispatch,
   FunctionComponent,
   SetStateAction,
-  useEffect,
   useRef,
-  useState,
+  useState
 } from 'react';
 
 import { Body2, Box, Button, Grid } from '@flyksoft/design';
 import { Select } from '@flyksoft/design/components';
 
+import { DatePicker } from '@mui/x-date-pickers';
 import dayjs from 'dayjs';
 import { DateMenu } from '../../../SalesReport/partials/Filter/DateMenu';
 
 interface FilterProps {
   filterValue: Dispatch<SetStateAction<any>>;
+  singleDate?: boolean
 }
+const StyledDatePicker = styled(DatePicker)({
+  '& .MuiInputBase-root input': {
+    padding: '8px',
+  },
+  '& .MuiButtonBase-root': {
+    padding: '4px',
+    border: 'none',
+    boxShadow: 'none'
+  }
+});
 
 export const Filter: FunctionComponent<FilterProps> = (props) => {
   const theme = useTheme();
-  const [date, setDate] = useState(String(dayjs(new Date()).format('LL')));
+  const [date, setDate] = useState(String(dayjs(new Date())));
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [showFilter, setShowFilter] = useState(false);
   const boxRef = useRef();
 
-
+  // alert(date)
   return (
     <Grid
       container
@@ -38,6 +49,7 @@ export const Filter: FunctionComponent<FilterProps> = (props) => {
         border: (theme) => `2px solid ${theme.palette.grey[200]}`,
         backgroundColor: (theme) => theme.palette.background.paper,
         width: '100%',
+
       }}
       direction='row'
       mt={4}
@@ -56,50 +68,72 @@ export const Filter: FunctionComponent<FilterProps> = (props) => {
           >
             Date
           </Body2>
-          <Select
-            onChange={(value: any) => {
-              setDate(value);
-            }}
-            value={dayjs(date).format('LL')}
-            fullWidth
-          >
-            {[
-              {
-                value: `${dayjs(new Date()).format('LL')}`,
-                lable: `Today(${dayjs(new Date()).format('LL')})`,
-              },
 
-              {
-                value: `${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('LL')}`,
-                lable: `Yesterday(${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('LL')})`,
-              },
-
-              {
-                value: 'Custom Time Period',
-                lable: 'Custom Time Period',
-              },
-            ].map((i) => (
-              <MenuItem
-                value={i.value}
-                onClick={() => {
-                  i.value === 'Custom Time Period' && setShowFilter(true);
+          {props.singleDate ?
+            <>
+              <StyledDatePicker
+                value={dayjs(date)}
+                format='DD-MM-YYYY'
+                onChange={(dateSelect: any) => {
+                  if (dateSelect && dayjs(dateSelect).isValid()) {
+                    setDate(String(dayjs(dateSelect).format('DD-MM-YYYY')));
+                  }
                 }}
+              />
+            </> :
+            <>
+              <Select
+                onChange={(value: any) => {
+                  setDate(value);
+                }}
+                value={dayjs(date).format('DD-MM-YYYY')}
+                fullWidth
               >
-                {i.lable}
-              </MenuItem>
-            ))}
-          </Select>
-          {showFilter && (
-            <DateMenu
-              handleClose={() => setShowFilter(false)}
-              boxRef={boxRef}
-              menueId='my secondary id'
-              startDate={startDate}
-              handleStartDate={(val) => setStartDate(val)}
-              endData={endDate}
-              handleEndData={(val) => setEndDate(val)}
-            />
-          )}
+                {[
+                  {
+                    value: `${dayjs(new Date()).format('DD-MM-YYYY')}`,
+                    lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})`,
+                    selectd: true,
+                  },
+
+                  {
+                    value: `${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('DD-MM-YYYY')}`,
+                    lable: `Yesterday(${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('DD-MM-YYYY')})`,
+                    selectd: false,
+
+                  },
+
+                  {
+                    value: 'Custom Time Period',
+                    lable: 'Custom Time Period',
+                    selectd: false,
+
+                  },
+                ].map((i) => (
+                  <MenuItem
+                    value={i.value}
+                    selected={i.selectd}
+                    onClick={() => {
+                      i.value === 'Custom Time Period' && setShowFilter(true);
+                    }}
+                  >
+                    {i.lable}
+                  </MenuItem>
+                ))}
+              </Select>
+              {showFilter && (
+                <DateMenu
+                  handleClose={() => setShowFilter(false)}
+                  boxRef={boxRef}
+                  menueId='my secondary id'
+                  startDate={startDate}
+                  handleStartDate={(val) => setStartDate(val)}
+                  endData={endDate}
+                  handleEndData={(val) => setEndDate(val)}
+                />
+              )}
+            </>
+          }
         </Box>
       </Grid>
 
@@ -115,10 +149,17 @@ export const Filter: FunctionComponent<FilterProps> = (props) => {
           variant='contained'
           size='small'
           onClick={() => {
-            props.filterValue({
-              startDate: date === 'Custom Time Period' ? startDate : date,
-              endDate: date === 'Custom Time Period' ? endDate : null,
-            });
+            if (props.singleDate) {
+              props.filterValue({
+                date: date
+              });
+            } else {
+              props.filterValue({
+                startDate: date === 'Custom Time Period' ? startDate : date,
+                endDate: date === 'Custom Time Period' ? endDate : null,
+              });
+            }
+
           }}
         >
           Generate

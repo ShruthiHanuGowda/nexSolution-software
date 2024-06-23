@@ -7,6 +7,8 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { productSalesReportResponse } from 'apis/Report/ReportApi';
+import { FC } from 'react';
 
 const ROWS = [
   {
@@ -20,10 +22,26 @@ const ROWS = [
   },
 ];
 
-export const ProductSalesTable = () => {
+interface ProductSalesTableProps {
+  data: productSalesReportResponse
+}
+
+export const ProductSalesTable: FC<ProductSalesTableProps> = ({ data }) => {
   return (
-    <TableContainer component={Paper}>
-      <Table aria-label='simple table'>
+    <TableContainer component={Paper} sx={{
+      // padding: '2%',
+      maxHeight: '350px',
+      overflow: 'auto',
+      mb: '16px',
+      bgcolor: 'transparent'
+
+    }}>
+      <Table aria-label='simple table' sx={{
+        textAlign: "center",
+        position: "relative",
+        borderCollapse: "separated",
+        width: "100%",
+      }}>
         <TableHead
           sx={{
             '& th': {
@@ -31,6 +49,10 @@ export const ProductSalesTable = () => {
               fontSize: '14px',
               fontWeight: 600,
               color: (theme) => theme.palette.text.primary,
+              top: '0px',
+              position: 'sticky',
+              background: 'white',
+              boxShadow: ' 0px 5px 13px -3px rgba(0,0,0,0.75)'
             },
           }}
         >
@@ -46,7 +68,7 @@ export const ProductSalesTable = () => {
         </TableHead>
         <TableBody
           sx={{
-            backgroundColor: (theme) => theme.palette.common.white,
+            // backgroundColor: (theme) => theme.palette.common.white,
             '& tr': {
               '& td': {
                 fontSize: '13px',
@@ -58,37 +80,49 @@ export const ProductSalesTable = () => {
               color: (theme) => theme.palette.common.black,
             },
             borderRadius: '0',
-            '& tr:nth-of-type(odd)': {
+            '& tr:nth-of-type(even)': {
               backgroundColor: (theme) => theme.palette.common.white,
             },
           }}
         >
-          {ROWS.map((row) => (
-            <TableRow sx={{ cursor: 'pointer' }} key={row.Barcode}>
-              <TableCell scope='row'>{row.Barcode}</TableCell>
-              <TableCell scope='row'>{row.Date}</TableCell>
-              <TableCell scope='row'>{row.Customer}</TableCell>
-              <TableCell scope='row'>{row.Product_Name}</TableCell>
-              <TableCell>{row.Brand}</TableCell>
-              <TableCell>{row.Qty}</TableCell>
-              <TableCell scope='row'>{row.Amount}</TableCell>
-            </TableRow>
-          ))}
-          <TableRow
-            sx={{ cursor: 'pointer', borderRadius: '0px' }}
-            key={'row.Employee'}
-          >
-            <TableCell
-              sx={{
-                fontSize: '14px !important',
-                fontWeight: 600,
-              }}
-              colSpan={7}
-              scope='row'
+          {data.results.length > 0 ? <>
+
+
+            {data.results.map((row) => (
+              <TableRow sx={{ cursor: 'pointer' }} key={row.barcode}>
+                <TableCell scope='row'>{row.barcode}</TableCell>
+                <TableCell scope='row'>{row.date}</TableCell>
+                <TableCell scope='row'>{row.customer}</TableCell>
+                <TableCell scope='row'>{row.product}</TableCell>
+                <TableCell>{row.brand}</TableCell>
+                <TableCell>{row.quantity}</TableCell>
+                <TableCell scope='row'>{row.amount}</TableCell>
+              </TableRow>
+            ))
+
+            }
+            <TableRow
+              sx={{ cursor: 'pointer', borderRadius: '0px' }}
+              key={'row.Employee'}
             >
-              Total : AED 00.00
-            </TableCell>
-          </TableRow>
+              <TableCell
+                sx={{
+                  fontSize: '14px !important',
+                  fontWeight: 600,
+                }}
+                colSpan={7}
+                scope='row'
+              >
+                Total : {data.currencyType} {data.total}
+              </TableCell>
+            </TableRow>
+          </> :
+            <TableRow sx={{ cursor: 'pointer' }} key={"no pro"}>
+              <TableCell scope='row' colSpan={8} sx={{ border: 'none' }}>No product has been sale in the selected period.</TableCell>
+            </TableRow>}
+
+
+
         </TableBody>
       </Table>
     </TableContainer>

@@ -7,6 +7,8 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { backbarReportResponse } from 'apis/Report/ReportApi';
+import { FC } from 'react';
 
 const ROWS = [
   {
@@ -20,17 +22,39 @@ const ROWS = [
   },
 ];
 
-export const BackbarReportTable = () => {
+interface BackbarReportTableProps {
+  data: backbarReportResponse
+}
+export const BackbarReportTable: FC<BackbarReportTableProps> = ({ data }) => {
+
   return (
-    <TableContainer component={Paper}>
-      <Table aria-label='simple table'>
+    <TableContainer component={Paper}
+      sx={{
+        // padding: '2%',
+        maxHeight: '500px',
+        overflow: 'auto',
+        mb: '16px',
+        bgcolor: 'transparent'
+
+      }}>
+      <Table aria-label='simple table' sx={{
+        textAlign: "center",
+        position: "relative",
+        borderCollapse: "separated",
+        width: "100%",
+      }}>
         <TableHead
           sx={{
+
             '& th': {
               backgroundColor: (theme) => theme.palette.grey[100],
               fontSize: '14px',
               fontWeight: 600,
               color: (theme) => theme.palette.text.primary,
+              top: '0px',
+              position: 'sticky',
+              background: 'white',
+              boxShadow: ' 0px 5px 13px -3px rgba(0,0,0,0.75)'
             },
           }}
         >
@@ -46,7 +70,7 @@ export const BackbarReportTable = () => {
         </TableHead>
         <TableBody
           sx={{
-            backgroundColor: (theme) => theme.palette.common.white,
+            // backgroundColor: (theme) => theme.palette.common.white,
             '& tr': {
               '& td': {
                 fontSize: '13px',
@@ -58,24 +82,24 @@ export const BackbarReportTable = () => {
               color: (theme) => theme.palette.common.black,
             },
             borderRadius: '0',
-            '& tr:nth-of-type(odd)': {
+            '& tr:nth-of-type(even)': {
               backgroundColor: (theme) => theme.palette.common.white,
             },
           }}
         >
-          {ROWS.map((row) => (
-            <TableRow sx={{ cursor: 'pointer' }} key={row.Barcode}>
-              <TableCell scope='row'>{row.Barcode}</TableCell>
-              <TableCell scope='row'>{row.Product_Name}</TableCell>
-              <TableCell scope='row'>{row.Category}</TableCell>
-              <TableCell scope='row'>{row.Brand}</TableCell>
-              <TableCell>{row.Qty}</TableCell>
-              <TableCell>{row.Business_Cost}</TableCell>
-              <TableCell>{row.Total}</TableCell>
+          {data && data.results.length > 0 ? data.results.map((row) => (
+            <TableRow sx={{ cursor: 'pointer' }} key={row.barcode}>
+              <TableCell scope='row'>{row.barcode}</TableCell>
+              <TableCell scope='row'>{row.productName}</TableCell>
+              <TableCell scope='row'>{row.categoryName}</TableCell>
+              <TableCell scope='row'>{row.brandName}</TableCell>
+              <TableCell>{row.quantity}</TableCell>
+              <TableCell>{row.businessCost}</TableCell>
+              <TableCell>{row.total}</TableCell>
             </TableRow>
-          ))}
+          )) : <TableRow sx={{ cursor: 'pointer', bgcolor: 'transparent' }} key={"No products"}><TableCell sx={{ border: 'none' }}>No products</TableCell></TableRow>}
         </TableBody>
       </Table>
-    </TableContainer>
+    </TableContainer >
   );
 };

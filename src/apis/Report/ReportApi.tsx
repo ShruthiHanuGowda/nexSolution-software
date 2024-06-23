@@ -36,7 +36,7 @@ export const useAddBranch = () => {
 
 export interface salesReportApiRequest {
   startDate: string,
-  endDate?: string,
+  endDate?: string | null,
   employees: string[],
   includeInactiveEmployees: boolean
 }
@@ -96,7 +96,7 @@ export interface serviceSalesReportResponse {
   total: number,
   currencyType: string,
   cash: number,
-  creditCard: number,
+  creditcard: number,
   giftRedemption: number
 }
 

@@ -13,14 +13,16 @@ import dayjs from 'dayjs';
 import { DateMenu } from './DateMenu';
 interface Props {
   showDrawer: () => void;
-  filterValue: Dispatch<SetStateAction<any>>
+  setFilerVAlue: Dispatch<SetStateAction<salesReportApiRequest>>
+  filterValue: salesReportApiRequest
 }
 
 
 export const Filter: FunctionComponent<Props> = (props) => {
   const theme = useTheme();
   const [info, setInfo] = useState<string[]>([]);
-  const [date, setDate] = useState(String(dayjs(new Date()).format('LL')));
+  const [infoName, setInfoName] = useState<string[]>([]);
+  const [date, setDate] = useState(String(dayjs(new Date()).format('DD-MM-YYYY')));
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [showFilter, setShowFilter] = useState(false);
@@ -28,10 +30,21 @@ export const Filter: FunctionComponent<Props> = (props) => {
   const { data: employees, isLoading, isError } = useGetEmployees('', false);
   const boxRef = useRef();
   const handleChangeEmployee = (event: string[]) => {
+    console.log(event)
     setInfo(event)
+    let name: any[] = []
+    event.map(id => {
+      name = [...name, employees?.results.find(item => item.name = id)?.id]
+    })
+    setInfoName(name)
   };
 
+  useEffect(() => {
 
+    console.log(info, infoName)
+  }, [
+    info, infoName
+  ])
 
   return (
     <Grid
@@ -69,9 +82,9 @@ export const Filter: FunctionComponent<Props> = (props) => {
             fullWidth
           >
             {[
-              { value: `${dayjs(new Date()).format('LL')}`, lable: `Today(${dayjs(new Date()).format('LL')})` },
+              { value: `${dayjs(new Date()).format('DD-MM-YYYY')}`, lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})` },
 
-              { value: `${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('LL')}`, lable: `Yesterday(${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('LL')})` },
+              { value: `${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('DD-MM-YYYY')}`, lable: `Yesterday(${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('DD-MM-YYYY')})` },
 
               {
                 value: 'Custom Time Period',
@@ -133,8 +146,9 @@ export const Filter: FunctionComponent<Props> = (props) => {
         </Body2>
         <Button variant='contained' size='small'
           onClick={() => {
-            props.filterValue({
-              employee: info,
+            props.setFilerVAlue({
+              ...props.filterValue,
+              employee: infoName,
               startDate: date === 'Custom Time Period' ? startDate : date,
               endDate: date === 'Custom Time Period' ? endDate : null,
             })

@@ -9,22 +9,8 @@ import {
   TableRow,
 } from '@flyksoft/design';
 
-const ROWS = [
-  {
-    Product: 'Gold Lust Shampoo',
-    Stock: '45',
-    Cost_Value: '995.00',
-    Retail_Value: '1550.00',
-  },
-  {
-    Product: 'Bright Blonde Conditioner',
-    Stock: '25',
-    Cost_Value: '885.00',
-    Retail_Value: '9900.99',
-  },
-];
 
-export const ProductTable = () => {
+export const ProductTable = ({ data }: any) => {
   return (
     <Box>
       <TableContainer component={Paper}>
@@ -67,12 +53,12 @@ export const ProductTable = () => {
               },
             }}
           >
-            {ROWS.map((row) => (
+            {data.map((row: any) => (
               <TableRow sx={{ cursor: 'pointer' }} key={row.Product}>
-                <TableCell scope='row'>{row.Product}</TableCell>
-                <TableCell scope='row'>{row.Stock}</TableCell>
-                <TableCell scope='row'>{row.Cost_Value}</TableCell>
-                <TableCell scope='row'>{row.Retail_Value}</TableCell>
+                <TableCell scope='row'>{row.product}</TableCell>
+                <TableCell scope='row'>{row.stock}</TableCell>
+                <TableCell scope='row'>{row.costValue}</TableCell>
+                <TableCell scope='row'>{row.retailValue}</TableCell>
               </TableRow>
             ))}
           </TableBody>

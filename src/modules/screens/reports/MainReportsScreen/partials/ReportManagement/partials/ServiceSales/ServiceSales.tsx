@@ -5,19 +5,22 @@ import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 
-import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
+// import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
 
 import { useState } from 'react';
 import { Filter } from './partials/Filter/Filter';
 import { ServiceSalesTable } from './partials/ServiceSalesTable/ServiceSalesTable';
+import { useserviceSalesReport } from 'apis/Report/useReport';
+import { serviceSalesReportRequest } from 'apis/Report/ReportApi';
+import dayjs from 'dayjs';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { DataDisplay } from './partials/DataDisplay/DataDisplay';
 
 export const ServiceSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-  const [filterValue, setFilerVAlue] = useState<{
-    startDate: string,
-    endDate: string,
-  }>();
+  const [filterValue, setFilerVAlue] = useState<serviceSalesReportRequest>({ startDate: dayjs(new Date()).format('DD-MM-YYYY') });
+  const { data, isLoading } = useserviceSalesReport(filterValue)
   return (
     <>
       <Grid
@@ -78,10 +81,10 @@ export const ServiceSales = () => {
           <Filter filterValue={setFilerVAlue} />
         </Grid>
         <Grid lg={12} item>
-          <DataDisplay />
+          {!isLoading && data ? <DataDisplay datashow={data} /> : <Loading></Loading>}
         </Grid>
         <Grid lg={12} item>
-          <ServiceSalesTable />
+          {!isLoading && data ? <ServiceSalesTable data={data} /> : <Loading></Loading>}
         </Grid>
       </Grid>
     </>

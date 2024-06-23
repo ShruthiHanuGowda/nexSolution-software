@@ -5,19 +5,20 @@ import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 
-import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
-import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductInventoryTable';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { productInventoryReportRequest } from 'apis/Report/ReportApi';
+import { useProductInventoryReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
 import { useState } from 'react';
+import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductInventoryTable';
 
 export const ProductInventory = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-  const [filterValue, setFilerVAlue] = useState<{
-    startDate: string,
-    endDate: string,
-  }>();
+  const [filterValue, setFilerVAlue] = useState<productInventoryReportRequest>({ date: dayjs(new Date()).format('DD-MM-YYYY') });
+  const { data, isLoading } = useProductInventoryReport(filterValue)
   return (
     <>
       <Grid
@@ -74,10 +75,10 @@ export const ProductInventory = () => {
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter filterValue={setFilerVAlue} />
+          <Filter filterValue={setFilerVAlue} singleDate={true} />
         </Grid>
         <Grid lg={12} item>
-          <ProductInvetoryTable />
+          {!isLoading && data ? <ProductInvetoryTable data={data} /> : <Loading></Loading>}
         </Grid>
       </Grid>
     </>
