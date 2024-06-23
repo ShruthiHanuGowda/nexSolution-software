@@ -3,7 +3,7 @@ import { useTheme } from '@mui/system';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
+import { DownloadSvg } from '@flyksoft/icons/svg';
 
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
@@ -17,8 +17,13 @@ import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductIn
 export const ProductInventory = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-  const [filterValue, setFilerVAlue] = useState<productInventoryReportRequest>({ date: dayjs(new Date()).format('DD-MM-YYYY') });
+  const [filterValue, setFilerVAlue] = useState<productInventoryReportRequest>({ date: dayjs(new Date()).format('YYYY-MM-DD') });
   const { data, isLoading } = useProductInventoryReport(filterValue)
+
+  const DownloadProductInventory = () => {
+    setFilerVAlue({ ...filterValue, export: true });
+    console.log("data export", data);
+  }
   return (
     <>
       <Grid
@@ -54,10 +59,10 @@ export const ProductInventory = () => {
                 gap: 2,
               }}
             >
-              <IconButton>
+              {/* <IconButton>
                 <FlashDiskSvg />
-              </IconButton>
-              <IconButton>
+              </IconButton> */}
+              <IconButton onClick={DownloadProductInventory}>
                 <DownloadSvg />
               </IconButton>
             </Box>

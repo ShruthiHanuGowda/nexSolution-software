@@ -18,8 +18,13 @@ import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 export const ProductSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-  const [filterValue, setFilerVAlue] = useState<productSalesReportRequest>({ startDate: dayjs(new Date()).format('DD-MM-YYYY') });
+  const [filterValue, setFilerVAlue] = useState<productSalesReportRequest>({ startDate: dayjs(new Date()).format('YYYY-MM-DD') });
   const { data, isLoading } = useproductSalesReport(filterValue)
+
+  const DownloadProductSales = () => {
+    setFilerVAlue({ ...filterValue, export: true });
+    console.log("data export", data);
+  }
   return (
     <>
       <Grid
@@ -55,10 +60,10 @@ export const ProductSales = () => {
                 gap: 2,
               }}
             >
-              <IconButton>
+              {/* <IconButton>
                 <FlashDiskSvg />
-              </IconButton>
-              <IconButton>
+              </IconButton> */}
+              <IconButton onClick={DownloadProductSales}>
                 <DownloadSvg />
               </IconButton>
             </Box>

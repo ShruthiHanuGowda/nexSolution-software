@@ -39,6 +39,7 @@ export interface salesReportApiRequest {
   endDate?: string | null,
   employees: string[],
   includeInactiveEmployees: boolean
+  export?: boolean
 }
 
 export interface salesReportApiResponse {
@@ -70,7 +71,11 @@ export interface salesReportApiResponse {
 }
 
 export const salesReportApi = async (query: salesReportApiRequest): Promise<salesReportApiResponse> => {
-  const response = await axios.post(`${BASE_URL}/salesReport`, query);
+  const response = await axios.post(`${BASE_URL}/salesReport`, {
+    ...query, startDate: (query.startDate),
+    endDate: query.endDate ? (query.endDate) : null,
+    export: query.export && false
+  });
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
@@ -81,6 +86,7 @@ export const salesReportApi = async (query: salesReportApiRequest): Promise<sale
 export interface serviceSalesReportRequest {
   startDate: string,
   endDate?: string,
+  export?: boolean
 
 }
 
@@ -112,6 +118,7 @@ export const serviceSalesReportApi = async (query: serviceSalesReportRequest): P
 export interface productSalesReportRequest {
   startDate: string,
   endDate?: string,
+  export?: boolean
 
 }
 
@@ -140,6 +147,7 @@ export const productSalesReportApi = async (query: productSalesReportRequest): P
 
 export interface productInventoryReportRequest {
   date: string
+  export?: boolean
 
 }
 
@@ -169,6 +177,7 @@ export const productInventoryReportApi = async (query: productInventoryReportReq
 export interface backbarReportRequest {
   startDate: string,
   endDate?: string,
+  export?: boolean
 
 }
 

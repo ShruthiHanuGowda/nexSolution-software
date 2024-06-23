@@ -17,9 +17,13 @@ import { BackbarReportTable } from './partials/BackbarReportTable/BackbarReportT
 export const BackbarReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-  const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({ startDate: dayjs(new Date()).format('DD-MM-YYYY') });
+  const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({ startDate: dayjs(new Date()).format('YYYY-MM-DD') });
   const { data, isLoading } = useBackbarReport(filterValue);
 
+  const DownloadBackbarReport = () => {
+    setFilerVAlue({ ...filterValue, export: true });
+    console.log("data export", data);
+  }
   // useEffect(() => {
   //   console.log({ filterValue })
   // }, [filterValue])
@@ -58,10 +62,10 @@ export const BackbarReport = () => {
                 gap: 2,
               }}
             >
-              <IconButton>
+              {/* <IconButton>
                 <FlashDiskSvg />
-              </IconButton>
-              <IconButton>
+              </IconButton> */}
+              <IconButton onClick={DownloadBackbarReport}>
                 <DownloadSvg />
               </IconButton>
             </Box>

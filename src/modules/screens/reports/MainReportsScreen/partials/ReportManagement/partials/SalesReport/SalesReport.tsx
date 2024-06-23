@@ -1,21 +1,20 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import { Box, Grid, Hidden, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
+import { DownloadSvg } from '@flyksoft/icons/svg';
 
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { salesReportApiRequest } from 'apis/Report/ReportApi';
+import { usesalesReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
 import { AllServiceCards } from './partials/AllServiceCards/AllServiceCards';
 import { DataDisplay } from './partials/DataDisplay/DataDisplay';
 import { Filter } from './partials/Filter/Filter';
 import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
-import { SalesReportTableMobile } from './partials/SalesReportTableMobile/SalesReportTableMobile';
-import { usesalesReport } from 'apis/Report/useReport';
-import { salesReportApiRequest, salesReportApiResponse } from 'apis/Report/ReportApi';
-import dayjs from 'dayjs';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 
 
@@ -23,9 +22,13 @@ export const SalesReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [showDrawer, setShowDrawer] = useState(false);
-  const [filterValue, setFilerVAlue] = useState<salesReportApiRequest>({ startDate: dayjs(new Date()).format('DD-MM-YYYY'), employees: ['65cc9f3beb2348638dd594d6'], includeInactiveEmployees: false });
-  const { data, isLoading } = usesalesReport(filterValue)
+  const [filterValue, setFilerVAlue] = useState<salesReportApiRequest>({ startDate: dayjs(new Date()).format('YYYY-MM-DD'), employees: [''], includeInactiveEmployees: false });
+  const { data, isLoading, refetch } = usesalesReport(filterValue)
 
+  const DownloadSaledReport = () => {
+    setFilerVAlue({ ...filterValue, export: true });
+    console.log("data export", data);
+  }
   return (
     <>
       <Grid
@@ -63,10 +66,10 @@ export const SalesReport = () => {
 
               }}
             >
-              <IconButton sx={{ width: '40px', height: '40px' }}>
+              {/* <IconButton sx={{ width: '40px', height: '40px' }}>
                 <FlashDiskSvg />
-              </IconButton>
-              <IconButton sx={{ width: '40px', height: '40px' }}>
+              </IconButton> */}
+              <IconButton sx={{ width: '40px', height: '40px' }} onClick={DownloadSaledReport}>
                 <DownloadSvg />
               </IconButton>
             </Box>
@@ -83,7 +86,7 @@ export const SalesReport = () => {
             Shows the service and product totals by day, week or month.
           </Body2>
         </Grid>
-        <Grid lg={12} xs={12} item>z
+        <Grid lg={12} xs={12} item>
           <Filter showDrawer={() => setShowDrawer(true)} setFilerVAlue={setFilerVAlue} filterValue={filterValue} />
 
         </Grid>

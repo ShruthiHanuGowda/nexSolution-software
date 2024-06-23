@@ -76,7 +76,7 @@ export const Filter: FunctionComponent<FilterProps> = (props) => {
                 format='DD-MM-YYYY'
                 onChange={(dateSelect: any) => {
                   if (dateSelect && dayjs(dateSelect).isValid()) {
-                    setDate(String(dayjs(dateSelect).format('DD-MM-YYYY')));
+                    setDate(String(dayjs(dateSelect).format('YYYY-MM-DD')));
                   }
                 }}
               />
@@ -91,13 +91,13 @@ export const Filter: FunctionComponent<FilterProps> = (props) => {
               >
                 {[
                   {
-                    value: `${dayjs(new Date()).format('DD-MM-YYYY')}`,
+                    value: `${dayjs(new Date()).format('YYYY-MM-DD')}`,
                     lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})`,
                     selectd: true,
                   },
 
                   {
-                    value: `${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('DD-MM-YYYY')}`,
+                    value: `${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('YYYY-MM-DD')}`,
                     lable: `Yesterday(${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('DD-MM-YYYY')})`,
                     selectd: false,
 

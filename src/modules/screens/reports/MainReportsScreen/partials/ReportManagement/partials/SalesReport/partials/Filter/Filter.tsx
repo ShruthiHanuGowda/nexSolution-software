@@ -9,6 +9,7 @@ import { Body2, Box, Button, Grid, IconButton } from '@flyksoft/design';
 import { Select } from '@flyksoft/design/components';
 import { FilterSvg } from '@flyksoft/icons/svg';
 
+import { salesReportApiRequest } from 'apis/Report/ReportApi';
 import dayjs from 'dayjs';
 import { DateMenu } from './DateMenu';
 interface Props {
@@ -22,7 +23,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
   const theme = useTheme();
   const [info, setInfo] = useState<string[]>([]);
   const [infoName, setInfoName] = useState<string[]>([]);
-  const [date, setDate] = useState(String(dayjs(new Date()).format('DD-MM-YYYY')));
+  const [date, setDate] = useState(String(dayjs(new Date()).format('YYYY-MM-DD')));
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [showFilter, setShowFilter] = useState(false);
@@ -82,9 +83,9 @@ export const Filter: FunctionComponent<Props> = (props) => {
             fullWidth
           >
             {[
-              { value: `${dayjs(new Date()).format('DD-MM-YYYY')}`, lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})` },
+              { value: `${dayjs(new Date()).format('YYYY-MM-DD')}`, lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})` },
 
-              { value: `${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('DD-MM-YYYY')}`, lable: `Yesterday(${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('DD-MM-YYYY')})` },
+              { value: `${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('YYYY-MM-DD')}`, lable: `Yesterday(${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('DD-MM-YYYY')})` },
 
               {
                 value: 'Custom Time Period',

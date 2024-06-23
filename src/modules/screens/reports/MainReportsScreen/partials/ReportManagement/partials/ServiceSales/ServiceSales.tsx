@@ -3,24 +3,30 @@ import { useTheme } from '@mui/system';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
+import { DownloadSvg } from '@flyksoft/icons/svg';
 
 // import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
 
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { serviceSalesReportRequest } from 'apis/Report/ReportApi';
+import { useserviceSalesReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
 import { useState } from 'react';
+import { DataDisplay } from './partials/DataDisplay/DataDisplay';
 import { Filter } from './partials/Filter/Filter';
 import { ServiceSalesTable } from './partials/ServiceSalesTable/ServiceSalesTable';
-import { useserviceSalesReport } from 'apis/Report/useReport';
-import { serviceSalesReportRequest } from 'apis/Report/ReportApi';
-import dayjs from 'dayjs';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { DataDisplay } from './partials/DataDisplay/DataDisplay';
 
 export const ServiceSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-  const [filterValue, setFilerVAlue] = useState<serviceSalesReportRequest>({ startDate: dayjs(new Date()).format('DD-MM-YYYY') });
+  const [filterValue, setFilerVAlue] = useState<serviceSalesReportRequest>({
+    startDate: dayjs(new Date()).format('YYYY-MM-DD')
+  });
   const { data, isLoading } = useserviceSalesReport(filterValue)
+  const DownloadServicesSales = () => {
+    setFilerVAlue({ ...filterValue, export: true });
+    console.log("data export", data);
+  }
   return (
     <>
       <Grid
@@ -57,10 +63,10 @@ export const ServiceSales = () => {
                 gap: 2,
               }}
             >
-              <IconButton>
+              {/* <IconButton>
                 <FlashDiskSvg />
-              </IconButton>
-              <IconButton>
+              </IconButton> */}
+              <IconButton onClick={DownloadServicesSales}>
                 <DownloadSvg />
               </IconButton>
             </Box>

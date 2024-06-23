@@ -30,7 +30,7 @@ export const ProductSalesTable: FC<ProductSalesTableProps> = ({ data }) => {
   return (
     <TableContainer component={Paper} sx={{
       // padding: '2%',
-      maxHeight: '350px',
+      maxHeight: '500px',
       overflow: 'auto',
       mb: '16px',
       bgcolor: 'transparent'
