@@ -10,14 +10,21 @@ import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
 import { useState } from 'react';
 import { ProductSalesTable } from './partials/ProductSalesTable/ProductSalesTable';
+import { useproductSalesReport } from 'apis/Report/useReport';
+import { productSalesReportRequest } from 'apis/Report/ReportApi';
+import dayjs, { Dayjs } from 'dayjs';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 export const ProductSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-  const [filterValue, setFilerVAlue] = useState<{
-    startDate: string,
-    endDate: string,
-  }>();
+  const [filterValue, setFilerVAlue] = useState<productSalesReportRequest>({ startDate: dayjs(new Date()).format('YYYY-MM-DD') });
+  const { data, isLoading } = useproductSalesReport(filterValue)
+
+  const DownloadProductSales = () => {
+    setFilerVAlue({ ...filterValue, export: true });
+    console.log("data export", data);
+  }
   return (
     <>
       <Grid
@@ -53,10 +60,10 @@ export const ProductSales = () => {
                 gap: 2,
               }}
             >
-              <IconButton>
+              {/* <IconButton>
                 <FlashDiskSvg />
-              </IconButton>
-              <IconButton>
+              </IconButton> */}
+              <IconButton onClick={DownloadProductSales}>
                 <DownloadSvg />
               </IconButton>
             </Box>
@@ -76,11 +83,11 @@ export const ProductSales = () => {
         <Grid lg={12} item>
           <Filter filterValue={setFilerVAlue} />
         </Grid>
-        <Grid lg={12} item>
+        {/* <Grid lg={12} item>
           <DataDisplay />
-        </Grid>
+        </Grid> */}
         <Grid lg={12} item>
-          <ProductSalesTable />
+          {!isLoading && data ? <ProductSalesTable data={data} /> : <Loading></Loading>}
         </Grid>
       </Grid>
     </>

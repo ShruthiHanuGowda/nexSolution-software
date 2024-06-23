@@ -1,8 +1,8 @@
-import React from 'react';
 import { styled } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import { DatePicker } from '@mui/x-date-pickers';
 import dayjs from 'dayjs';
+import React from 'react';
 
 import { Body2, FormControl, Grid } from '@flyksoft/design';
 
@@ -35,6 +35,7 @@ export const DateMenu: React.FC<IMenuGroupedProps> = (props) => {
               <StyledDatePicker
                 value={dayjs(props.startDate)}
                 id='start date picker'
+                format='YYYY-MM-DD'
                 onChange={(date) => {
                   if (date && dayjs(date).isValid()) {
                     props.handleStartDate(dayjs(date).format('YYYY-MM-DD'));
@@ -49,6 +50,7 @@ export const DateMenu: React.FC<IMenuGroupedProps> = (props) => {
               <StyledDatePicker
                 value={dayjs(props.endData)}
                 id='end date picker'
+                format='YYYY-MM-DD'
                 onChange={(date) => {
                   if (date && dayjs(date).isValid()) {
                     props.handleEndData(dayjs(date).format('YYYY-MM-DD'));

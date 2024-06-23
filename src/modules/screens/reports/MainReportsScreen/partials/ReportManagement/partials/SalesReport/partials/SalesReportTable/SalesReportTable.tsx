@@ -8,6 +8,8 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { ShowContainedSvg } from '@flyksoft/icons/svg/common/ShowContained';
+import { salesReportApiResponse } from 'apis/Report/ReportApi';
+import { FC } from 'react';
 const ROWS = [
   {
     Employee: 'Saniya-V',
@@ -35,10 +37,28 @@ const ROWS = [
   },
 ];
 
-export const SalesReportTable = () => {
+
+interface SalesReportTableProps {
+  data: salesReportApiResponse
+}
+export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
   return (
-    <TableContainer component={Paper}>
-      <Table aria-label='simple table'>
+    <TableContainer component={Paper}
+      sx={{
+        // padding: '2%',
+        maxHeight: '250px',
+        overflow: 'auto',
+        mb: '16px',
+        bgcolor: 'transparent'
+
+      }}>
+      <Table aria-label='simple table'
+        sx={{
+          textAlign: "center",
+          position: "relative",
+          borderCollapse: "separated",
+          width: "100%",
+        }}>
         <TableHead
           sx={{
             '& th': {
@@ -46,6 +66,10 @@ export const SalesReportTable = () => {
               fontSize: '14px',
               fontWeight: 600,
               color: (theme) => theme.palette.text.primary,
+              top: '0px',
+              position: 'sticky',
+              background: 'white',
+              boxShadow: ' 0px 5px 13px -3px rgba(0,0,0,0.75)'
             },
           }}
         >
@@ -60,7 +84,7 @@ export const SalesReportTable = () => {
         </TableHead>
         <TableBody
           sx={{
-            backgroundColor: (theme) => theme.palette.grey[100],
+            // backgroundColor: (theme) => theme.palette.grey[100],
             '& tr': {
               '& td': {
                 fontSize: '13px',
@@ -72,45 +96,59 @@ export const SalesReportTable = () => {
               color: (theme) => theme.palette.common.black,
             },
             borderRadius: '0',
-            '& tr:nth-of-type(odd)': {
+            '& tr:nth-of-type(even)': {
               backgroundColor: (theme) => theme.palette.common.white,
             },
           }}
         >
-          {ROWS.map((row) => (
-            <TableRow sx={{ cursor: 'pointer' }} key={row.Employee}>
-              <TableCell scope='row'>{row.Employee}</TableCell>
-              <TableCell scope='row'>{row.Services}</TableCell>
-              <TableCell>{row.Service_Sales}</TableCell>
-              <TableCell>{row.Products}</TableCell>
-              <TableCell>{row.Product_Sales}</TableCell>
-              <TableCell>{row.Total}</TableCell>
+          {data.employees.length > 0 ?
+
+
+
+            <>
+              {data.employees.map((row) => (
+                <TableRow sx={{ cursor: 'pointer' }} key={row.name}>
+                  <TableCell scope='row'>{row.name}</TableCell>
+                  <TableCell scope='row'>{row.productCount}</TableCell>
+                  <TableCell>{row.serviceSales}</TableCell>
+                  <TableCell>{row.productCount}</TableCell>
+                  <TableCell>{row.productSales}</TableCell>
+                  <TableCell>{row.serviceSales + row.productSales}</TableCell>
+                </TableRow>
+              ))}
+              <TableRow sx={{ cursor: 'pointer' }} key={'row.Employee'}>
+                <TableCell
+                  sx={{ fontSize: '14px !important', fontWeight: 600 }}
+                  colSpan={2}
+                  scope='row'
+                >
+                  Sub Total : {data.currencyType}  {data.subTotal}
+                </TableCell>
+                <TableCell
+                  sx={{ fontSize: '14px !important', fontWeight: 600 }}
+                  colSpan={2}
+                >
+                  Vat Total :  {data.currencyType}  {data.vatTotal}
+                </TableCell>
+                <TableCell
+                  sx={{ fontSize: '14px !important', fontWeight: 600 }}
+                  colSpan={1}
+                >
+                  Grand Total :  {data.currencyType}  {data.grandTotal}
+                </TableCell>
+                <TableCell>
+                  <ShowContainedSvg style={{ width: '20px', height: '20px' }} />
+                </TableCell>
+              </TableRow>
+            </>
+
+            : <TableRow>
+              <TableCell>
+                No sales for the selected period.
+              </TableCell>
             </TableRow>
-          ))}
-          <TableRow sx={{ cursor: 'pointer' }} key={'row.Employee'}>
-            <TableCell
-              sx={{ fontSize: '14px !important', fontWeight: 600 }}
-              colSpan={2}
-              scope='row'
-            >
-              Sub Total : AED 275.00
-            </TableCell>
-            <TableCell
-              sx={{ fontSize: '14px !important', fontWeight: 600 }}
-              colSpan={2}
-            >
-              Vat Total : AED 275.00
-            </TableCell>
-            <TableCell
-              sx={{ fontSize: '14px !important', fontWeight: 600 }}
-              colSpan={1}
-            >
-              Grand Total : AED 275.00
-            </TableCell>
-            <TableCell>
-              <ShowContainedSvg style={{ width: '20px', height: '20px' }} />
-            </TableCell>
-          </TableRow>
+
+          }
         </TableBody>
       </Table>
     </TableContainer>

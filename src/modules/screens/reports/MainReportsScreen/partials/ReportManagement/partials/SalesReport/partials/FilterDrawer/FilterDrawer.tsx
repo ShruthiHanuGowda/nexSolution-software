@@ -1,12 +1,15 @@
-import { FunctionComponent, useState } from 'react';
+import { Dispatch, FunctionComponent, SetStateAction, useState } from 'react';
 
 import { Box, ButtonBase, Drawer, Subtitle2 } from '@flyksoft/design';
 import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
 import { CloseSvg } from '@flyksoft/icons/svg';
+import { salesReportApiRequest } from 'apis/Report/ReportApi';
 
 export const FilterDrawer: FunctionComponent<{
   open: boolean;
   onClose: () => void;
+  setFilerVAlue: Dispatch<SetStateAction<salesReportApiRequest>>
+  filterValue: salesReportApiRequest
 }> = (props) => {
   const [inactive, setInactive] = useState();
 
@@ -46,11 +49,11 @@ export const FilterDrawer: FunctionComponent<{
           }}
           control={
             <Switch
-              defaultChecked={true}
+              defaultChecked={props.filterValue.includeInactiveEmployees}
               sx={{ mr: 2 }}
               size='medium'
-              checked={inactive}
-              onChange={() => setInactive(!inactive)}
+              checked={props.filterValue.includeInactiveEmployees}
+              onChange={() => props.setFilerVAlue({ ...props.filterValue, includeInactiveEmployees: !props.filterValue.includeInactiveEmployees })}
             />
           }
           label='Include inactive employees'

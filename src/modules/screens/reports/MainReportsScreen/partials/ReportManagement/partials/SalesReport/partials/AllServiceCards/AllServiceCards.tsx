@@ -1,39 +1,44 @@
 import { Grid } from '@flyksoft/design';
 
+import { salesReportApiResponse } from 'apis/Report/ReportApi';
+import { FC } from 'react';
 import { Cards } from '../Cards/Cards';
 
-const CARDS_SERVICES = [
-  {
-    title: 'Service Sales',
-    price: 'AED 230.00',
-  },
-  {
-    title: 'Product Sales',
-    price: 'AED 45.00',
-  },
-  {
-    title: 'Membership Sales',
-    price: 'AED 10.00',
-  },
-  {
-    title: 'Gift Card Sales',
-    price: 'AED 50.00',
-  },
-  {
-    title: 'Certificate Redemption',
-    price: 'AED 15.00',
-  },
-  {
-    title: 'Membership Discounts',
-    price: 'AED 5.00',
-  },
-  {
-    title: 'Package Discounts',
-    price: 'AED 45.00',
-  },
-];
 
-export const AllServiceCards = () => {
+interface AllServiceCardsProps {
+  data: salesReportApiResponse
+}
+export const AllServiceCards: FC<AllServiceCardsProps> = ({ data }) => {
+  const CARDS_SERVICES = [
+    {
+      title: 'Service Sales',
+      price: data.serviceSales,
+    },
+    {
+      title: 'Product Sales',
+      price: data.productSales,
+    },
+    {
+      title: 'Membership Sales',
+      price: data.membershipSales,
+    },
+    {
+      title: 'Gift Card Sales',
+      price: data.giftCardSales,
+    },
+    {
+      title: 'Certificate Redemption',
+      price: data.giftRedemption,
+    },
+    {
+      title: 'Membership Discounts',
+      price: data.membershipDiscount,
+    },
+    {
+      title: 'Package Discounts',
+      price: data.packageDiscount,
+    },
+  ];
   return (
     <Grid
       my={3}
@@ -43,7 +48,7 @@ export const AllServiceCards = () => {
       container
     >
       {CARDS_SERVICES.map((card) => {
-        return <Cards title={card.title} price={card.price} />;
+        return <Cards title={card.title} price={String(data.currencyType + ' ' + card.price)} />;
       })}
     </Grid>
   );

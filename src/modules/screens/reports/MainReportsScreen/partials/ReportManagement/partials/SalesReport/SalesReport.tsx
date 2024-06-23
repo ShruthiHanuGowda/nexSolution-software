@@ -1,17 +1,20 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import { Box, Grid, Hidden, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
+import { DownloadSvg } from '@flyksoft/icons/svg';
 
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { salesReportApiRequest } from 'apis/Report/ReportApi';
+import { usesalesReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
 import { AllServiceCards } from './partials/AllServiceCards/AllServiceCards';
 import { DataDisplay } from './partials/DataDisplay/DataDisplay';
 import { Filter } from './partials/Filter/Filter';
 import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
-import { SalesReportTableMobile } from './partials/SalesReportTableMobile/SalesReportTableMobile';
 
 
 
@@ -19,16 +22,13 @@ export const SalesReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [showDrawer, setShowDrawer] = useState(false);
-  const [filterValue, setFilerVAlue] = useState<{
-    startDate: string,
-    endDate: string,
-    employees: string[],
-    includeInactiveEmployees: boolean
-  }>();
+  const [filterValue, setFilerVAlue] = useState<salesReportApiRequest>({ startDate: dayjs(new Date()).format('YYYY-MM-DD'), employees: [''], includeInactiveEmployees: false });
+  const { data, isLoading, refetch } = usesalesReport(filterValue)
 
-  useEffect(() => {
-    console.log({ filterValue })
-  }, [filterValue])
+  const DownloadSaledReport = () => {
+    setFilerVAlue({ ...filterValue, export: true });
+    console.log("data export", data);
+  }
   return (
     <>
       <Grid
@@ -66,10 +66,10 @@ export const SalesReport = () => {
 
               }}
             >
-              <IconButton sx={{ width: '40px', height: '40px' }}>
+              {/* <IconButton sx={{ width: '40px', height: '40px' }}>
                 <FlashDiskSvg />
-              </IconButton>
-              <IconButton sx={{ width: '40px', height: '40px' }}>
+              </IconButton> */}
+              <IconButton sx={{ width: '40px', height: '40px' }} onClick={DownloadSaledReport}>
                 <DownloadSvg />
               </IconButton>
             </Box>
@@ -87,29 +87,30 @@ export const SalesReport = () => {
           </Body2>
         </Grid>
         <Grid lg={12} xs={12} item>
-          <Filter showDrawer={() => setShowDrawer(true)} filterValue={setFilerVAlue} />
+          <Filter showDrawer={() => setShowDrawer(true)} setFilerVAlue={setFilerVAlue} filterValue={filterValue} />
 
         </Grid>
         <Grid lg={12} xs={12} item>
-          <DataDisplay />
+          {!isLoading ? (data && <DataDisplay datashow={data} />) : <Loading></Loading>}
 
 
         </Grid>
         <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
           <Hidden lgDown>
             <Box sx={{ flex: 1 }}>
-              <SalesReportTable />
+              {!isLoading ? (data && <SalesReportTable data={data} />) : <Loading></Loading>}
             </Box>
           </Hidden>
-          <Hidden lgUp>
-            <SalesReportTableMobile />
-          </Hidden>
+          {/* <Hidden lgUp>
+            {!isLoading && data ? <SalesReportTableMobile data={data} /> : <Loading></Loading>}
+          </Hidden> */}
         </Grid>
         <Grid lg={12} xs={12} item>
-          <AllServiceCards />
+          {!isLoading ? (data && <AllServiceCards data={data} />) : <Loading></Loading>}
+
         </Grid>
       </Grid>
-      <FilterDrawer open={showDrawer} onClose={() => setShowDrawer(false)} />
+      <FilterDrawer open={showDrawer} onClose={() => setShowDrawer(false)} setFilerVAlue={setFilerVAlue} filterValue={filterValue} />
     </>
   );
 };

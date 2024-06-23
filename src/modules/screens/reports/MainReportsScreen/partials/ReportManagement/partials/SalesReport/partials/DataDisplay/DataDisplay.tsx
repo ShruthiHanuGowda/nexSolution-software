@@ -4,13 +4,23 @@ import { FunctionComponent } from 'react';
 
 import { Body2, Box, Grid, Hidden } from '@flyksoft/design';
 import CustomePieChart from '@flyksoft/modules/Components/PieChart/PieChart';
+import { PieChart } from '@mui/x-charts/PieChart';
+import { salesReportApiResponse, serviceSalesReportResponse } from 'apis/Report/ReportApi';
+interface Props { }
 
-interface Props {}
 
-export const DataDisplay: FunctionComponent<Props> = (props) => {
+interface DataDisplayProps {
+  datashow: salesReportApiResponse
+}
+export const DataDisplay: FunctionComponent<DataDisplayProps> = ({ datashow }) => {
   const theme = useTheme();
   const matches = useMediaQuery('(min-width:670px)');
+  const data = [
+    { label: 'chash', value: datashow.cash },
+    { label: 'giftRedemption', value: datashow.giftRedemption },
+    { label: 'creditCard', value: datashow.creditCard },
 
+  ];
   return (
     <Grid
       container
@@ -23,16 +33,34 @@ export const DataDisplay: FunctionComponent<Props> = (props) => {
       }}
       mb={2}
       gap={2}
-      direction={matches? 'row': 'column'}
+      direction={matches ? 'row' : 'column'}
     >
-      <Grid item xs={3}>
-        <CustomePieChart />
+      <Grid item xs={2}>
+        <Box >
+
+          <PieChart
+            series={[
+              {
+                paddingAngle: 2,
+                innerRadius: 30,
+                outerRadius: 40,
+                data
+              },
+            ]}
+            colors={['#5546A0', '#FFC05B', '#EB5F8C']}
+            margin={{ right: 5 }}
+            width={100}
+            height={100}
+            legend={{ hidden: true }}
+          />
+
+        </Box>
       </Grid>
-      <Grid xs={8} item container direction={'row'}>
+      <Grid xs={9} item container direction={'row'}>
         <Grid
           my={1}
           item
-          lg={4}
+          lg={3}
           xs={12}
           sx={{
             alignContent: 'center',
@@ -47,7 +75,7 @@ export const DataDisplay: FunctionComponent<Props> = (props) => {
             Total
             <Hidden lgUp>
               <Body2 fontSize={{ lg: 24, xs: 16 }} fontWeight={600}>
-                AED 0.00
+                {datashow.currencyType} {datashow.cash}
               </Body2>
             </Hidden>
           </Body2>
@@ -80,7 +108,7 @@ export const DataDisplay: FunctionComponent<Props> = (props) => {
             Cash
           </Body2>
           <Body2 mx={0.5} fontWeight={600} fontSize={{ lg: 20, xs: 14 }}>
-            AED 0.00
+            {datashow.currencyType} {datashow.cash}
           </Body2>
         </Grid>
         <Grid
@@ -108,10 +136,10 @@ export const DataDisplay: FunctionComponent<Props> = (props) => {
             sx={{ color: '#808080' }}
             fontSize={{ lg: 14, xs: 10 }}
           >
-            Cheque
+            credit Card
           </Body2>
           <Body2 mx={0.5} fontWeight={600} fontSize={{ lg: 20, xs: 14 }}>
-            AED 0.00
+            {datashow.currencyType} {datashow.creditCard}
           </Body2>
         </Grid>
         <Hidden lgDown>
@@ -121,11 +149,11 @@ export const DataDisplay: FunctionComponent<Props> = (props) => {
               alignContent: 'center',
               justifyContent: matches ? '' : 'center',
             }}
-            lg={4}
+            lg={3}
             xs={12}
           >
             <Body2 fontSize={{ lg: 24, xs: 16 }} fontWeight={600}>
-              AED 0.00
+              {datashow.currencyType} {datashow.creditCard}
             </Body2>
           </Grid>
         </Hidden>
@@ -154,10 +182,10 @@ export const DataDisplay: FunctionComponent<Props> = (props) => {
             sx={{ color: '#808080' }}
             fontSize={{ lg: 14, xs: 10 }}
           >
-            Credit card
+            gift Redemption
           </Body2>
           <Body2 mx={0.5} fontWeight={600} fontSize={{ lg: 20, xs: 14 }}>
-            AED 0.00
+            {datashow.currencyType} {datashow.giftRedemption}
           </Body2>
         </Grid>
       </Grid>
