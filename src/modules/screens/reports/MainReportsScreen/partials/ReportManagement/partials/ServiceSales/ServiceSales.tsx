@@ -8,13 +8,14 @@ import { DownloadSvg } from '@flyksoft/icons/svg';
 // import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
 
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { serviceSalesReportRequest } from 'apis/Report/ReportApi';
+import { serviceSalesReportDownloadApi, serviceSalesReportRequest } from 'apis/Report/ReportApi';
 import { useserviceSalesReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 import { DataDisplay } from './partials/DataDisplay/DataDisplay';
 import { Filter } from './partials/Filter/Filter';
 import { ServiceSalesTable } from './partials/ServiceSalesTable/ServiceSalesTable';
+import { downloadPDF } from 'helpers/downloadCSV';
 
 export const ServiceSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -23,9 +24,9 @@ export const ServiceSales = () => {
     startDate: dayjs(new Date()).format('YYYY-MM-DD')
   });
   const { data, isLoading } = useserviceSalesReport(filterValue)
-  const DownloadServicesSales = () => {
-    setFilerVAlue({ ...filterValue, export: true });
-    console.log("data export", data);
+  const DownloadServicesSales = async () => {
+    const url = await serviceSalesReportDownloadApi(filterValue)
+    url.file && downloadPDF(url.file, "ServiceSales")
   }
   return (
     <>

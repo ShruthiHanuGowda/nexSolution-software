@@ -49,10 +49,12 @@ export const useserviceSalesReport = (data: serviceSalesReportRequest, options?:
 
 
 export const usesalesReport = (data: salesReportApiRequest, options?: any) => {
+    console.log({ options }, data.employees.length)
     const result = useQuery<salesReportApiResponse>(
         ['reports', 'salesReport', data],
         async () => await salesReportApi(data),
         options
+
     );
     return result;
 };

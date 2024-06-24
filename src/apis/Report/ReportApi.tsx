@@ -47,9 +47,10 @@ export interface salesReportApiResponse {
     id: string,
     name: string,
     serviceCount: number,
-    serviceSales: number,
+    serviceSales: string,
     productCount: number,
-    productSales: number
+    productSales: string
+    total: string
   }[],
   subTotal: number,
   grandTotal: number,
@@ -82,6 +83,20 @@ export const salesReportApi = async (query: salesReportApiRequest): Promise<sale
   return response.data;
 }
 
+export const salesReportDownloadApi = async (query: salesReportApiRequest): Promise<
+  {
+    file: string
+  }> => {
+  const response = await axios.post(`${BASE_URL}/salesReport/export`, {
+    ...query, startDate: (query.startDate),
+    endDate: query.endDate ? (query.endDate) : null,
+    export: true
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
 
 export interface serviceSalesReportRequest {
   startDate: string,
@@ -108,6 +123,14 @@ export interface serviceSalesReportResponse {
 
 export const serviceSalesReportApi = async (query: serviceSalesReportRequest): Promise<serviceSalesReportResponse> => {
   const response = await axios.post(`${BASE_URL}/serviceSalesReport`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+export const serviceSalesReportDownloadApi = async (query: serviceSalesReportRequest): Promise<{ file: string }> => {
+  const response = await axios.post(`${BASE_URL}/serviceSalesReport/export`, { ...query, export: true });
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
@@ -144,6 +167,14 @@ export const productSalesReportApi = async (query: productSalesReportRequest): P
   return response.data;
 }
 
+export const productSalesReportDownloadApi = async (query: productSalesReportRequest): Promise<{ file: string }> => {
+  const response = await axios.post(`${BASE_URL}/productSalesReport/export`, { ...query, export: true });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
 
 export interface productInventoryReportRequest {
   date: string
@@ -168,6 +199,14 @@ export interface productInventoryReportResponse {
 
 export const productInventoryReportApi = async (query: productInventoryReportRequest): Promise<productInventoryReportResponse> => {
   const response = await axios.post(`${BASE_URL}/productInventoryReport`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+export const productInventoryReportDownloadApi = async (query: productInventoryReportRequest): Promise<{ file: string }> => {
+  const response = await axios.post(`${BASE_URL}/productInventoryReport/export`, { ...query, export: true });
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
@@ -200,4 +239,14 @@ export const backbarReportApi = async (query: backbarReportRequest): Promise<bac
   }
   return response.data;
 }
+
+export const backbarReportDownloadApi = async (query: backbarReportRequest): Promise<{ file: string }> => {
+  const response = await axios.post(`${BASE_URL}/backbarReport/export`, { ...query, export: true });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+
 

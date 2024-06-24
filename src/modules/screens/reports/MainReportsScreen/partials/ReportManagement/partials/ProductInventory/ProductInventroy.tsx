@@ -8,9 +8,10 @@ import { DownloadSvg } from '@flyksoft/icons/svg';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { productInventoryReportRequest } from 'apis/Report/ReportApi';
+import { productInventoryReportDownloadApi, productInventoryReportRequest } from 'apis/Report/ReportApi';
 import { useProductInventoryReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
 import { useState } from 'react';
 import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductInventoryTable';
 
@@ -20,9 +21,9 @@ export const ProductInventory = () => {
   const [filterValue, setFilerVAlue] = useState<productInventoryReportRequest>({ date: dayjs(new Date()).format('YYYY-MM-DD') });
   const { data, isLoading } = useProductInventoryReport(filterValue)
 
-  const DownloadProductInventory = () => {
-    setFilerVAlue({ ...filterValue, export: true });
-    console.log("data export", data);
+  const DownloadProductInventory = async () => {
+    const url = await productInventoryReportDownloadApi(filterValue)
+    url.file && downloadPDF(url.file, "ProductInventoryReport")
   }
   return (
     <>
