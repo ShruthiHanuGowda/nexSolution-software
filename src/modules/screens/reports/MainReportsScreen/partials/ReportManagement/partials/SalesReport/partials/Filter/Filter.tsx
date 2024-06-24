@@ -149,7 +149,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
           onClick={() => {
             props.setFilerVAlue({
               ...props.filterValue,
-              employee: infoName,
+              employees: infoName,
               startDate: date === 'Custom Time Period' ? startDate : date,
               endDate: date === 'Custom Time Period' ? endDate : null,
             })
