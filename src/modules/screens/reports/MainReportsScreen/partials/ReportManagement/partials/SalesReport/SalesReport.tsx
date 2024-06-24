@@ -7,7 +7,7 @@ import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import { DownloadSvg } from '@flyksoft/icons/svg';
 
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { salesReportApiRequest } from 'apis/Report/ReportApi';
+import { salesReportApiRequest, salesReportDownloadApi } from 'apis/Report/ReportApi';
 import { usesalesReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { AllServiceCards } from './partials/AllServiceCards/AllServiceCards';
@@ -15,6 +15,7 @@ import { DataDisplay } from './partials/DataDisplay/DataDisplay';
 import { Filter } from './partials/Filter/Filter';
 import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
+import { downloadPDF } from 'helpers/downloadCSV';
 
 
 
@@ -22,12 +23,12 @@ export const SalesReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [showDrawer, setShowDrawer] = useState(false);
-  const [filterValue, setFilerVAlue] = useState<salesReportApiRequest>({ startDate: dayjs(new Date()).format('YYYY-MM-DD'), employees: [''], includeInactiveEmployees: false });
-  const { data, isLoading, refetch } = usesalesReport(filterValue)
+  const [filterValue, setFilerVAlue] = useState<salesReportApiRequest>({ startDate: dayjs(new Date()).format('YYYY-MM-DD'), employees: [], includeInactiveEmployees: false });
+  const { data, isLoading, refetch } = usesalesReport(filterValue, { enabled: filterValue.employees.length > 0 })
 
-  const DownloadSaledReport = () => {
-    setFilerVAlue({ ...filterValue, export: true });
-    console.log("data export", data);
+  const DownloadSaledReport = async () => {
+    const url = await salesReportDownloadApi(filterValue)
+    url.file && downloadPDF(url.file, "SalesReport")
   }
   return (
     <>

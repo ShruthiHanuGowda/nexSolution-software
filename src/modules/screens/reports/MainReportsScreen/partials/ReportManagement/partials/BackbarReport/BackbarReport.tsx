@@ -8,11 +8,12 @@ import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { backbarReportRequest } from 'apis/Report/ReportApi';
+import { backbarReportDownloadApi, backbarReportRequest } from 'apis/Report/ReportApi';
 import { useBackbarReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import { BackbarReportTable } from './partials/BackbarReportTable/BackbarReportTable';
+import { downloadCSV, downloadPDF } from 'helpers/downloadCSV';
 
 export const BackbarReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -20,9 +21,9 @@ export const BackbarReport = () => {
   const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({ startDate: dayjs(new Date()).format('YYYY-MM-DD') });
   const { data, isLoading } = useBackbarReport(filterValue);
 
-  const DownloadBackbarReport = () => {
-    setFilerVAlue({ ...filterValue, export: true });
-    console.log("data export", data);
+  const DownloadBackbarReport = async () => {
+    const url = await backbarReportDownloadApi(filterValue)
+    url.file && downloadPDF(url.file, "BackbarReport")
   }
   // useEffect(() => {
   //   console.log({ filterValue })

@@ -3,17 +3,17 @@ import { useTheme } from '@mui/system';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
+import { DownloadSvg } from '@flyksoft/icons/svg';
 
-import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { productSalesReportDownloadApi, productSalesReportRequest } from 'apis/Report/ReportApi';
+import { useproductSalesReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
 import { useState } from 'react';
 import { ProductSalesTable } from './partials/ProductSalesTable/ProductSalesTable';
-import { useproductSalesReport } from 'apis/Report/useReport';
-import { productSalesReportRequest } from 'apis/Report/ReportApi';
-import dayjs, { Dayjs } from 'dayjs';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 export const ProductSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -21,9 +21,9 @@ export const ProductSales = () => {
   const [filterValue, setFilerVAlue] = useState<productSalesReportRequest>({ startDate: dayjs(new Date()).format('YYYY-MM-DD') });
   const { data, isLoading } = useproductSalesReport(filterValue)
 
-  const DownloadProductSales = () => {
-    setFilerVAlue({ ...filterValue, export: true });
-    console.log("data export", data);
+  const DownloadProductSales = async () => {
+    const url = await productSalesReportDownloadApi(filterValue)
+    url.file && downloadPDF(url.file, "ProductSalesReports")
   }
   return (
     <>

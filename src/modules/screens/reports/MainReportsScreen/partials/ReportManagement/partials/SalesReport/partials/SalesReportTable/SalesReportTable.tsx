@@ -109,11 +109,11 @@ export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
               {data.employees.map((row) => (
                 <TableRow sx={{ cursor: 'pointer' }} key={row.name}>
                   <TableCell scope='row'>{row.name}</TableCell>
-                  <TableCell scope='row'>{row.productCount}</TableCell>
+                  <TableCell scope='row'>{row.serviceCount}</TableCell>
                   <TableCell>{row.serviceSales}</TableCell>
                   <TableCell>{row.productCount}</TableCell>
                   <TableCell>{row.productSales}</TableCell>
-                  <TableCell>{row.serviceSales + row.productSales}</TableCell>
+                  <TableCell>{row.total}</TableCell>
                 </TableRow>
               ))}
               <TableRow sx={{ cursor: 'pointer' }} key={'row.Employee'}>
