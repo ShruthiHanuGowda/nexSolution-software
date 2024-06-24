@@ -10,7 +10,12 @@ const ButtonComponent: ForwardRefRenderFunction<
   ButtonProps
 > = ({ children, ...restProps }, ref) => {
   return (
-    <LoadingButton loadingIndicator={<DotLoader />} ref={ref} {...restProps}>
+    <LoadingButton
+      sx={{ borderRadius: '4px !important' }}
+      loadingIndicator={<DotLoader />}
+      ref={ref}
+      {...restProps}
+    >
       {children}
     </LoadingButton>
   );

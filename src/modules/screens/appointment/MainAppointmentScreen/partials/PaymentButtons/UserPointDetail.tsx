@@ -35,7 +35,7 @@ const UserPointDetail = ({ onCancel, invoiceDetails }) => {
           points.
         </Typography>
       ))} */}
-      <Grid item mt={3}>
+      <Grid item mt={1}>
         <Body2
           sx={{
             color: (theme) => theme.palette.text.primary,

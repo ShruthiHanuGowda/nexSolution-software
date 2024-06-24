@@ -39,7 +39,6 @@ const SearchShowCustomerAppointment = ({
     matchFrom: 'any',
     stringify: (option) => `${option.label} ${option.phone}`,
   });
-  console.log('appointmentInfo', appointmentInfo);
   return (
     <Box sx={{ pt: 1 }}>
       {!appointmentInfo?.customer?.label ? (
@@ -139,7 +138,16 @@ const SearchShowCustomerAppointment = ({
         />
       ) : (
         <>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 3,
+              px: 3,
+              pb: 2,
+              pt: 1,
+            }}
+          >
             <Box
               sx={{
                 display: 'flex',

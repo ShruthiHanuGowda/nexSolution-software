@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Box, Button, Grid, Typography } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
+
+import { Button } from '@flyksoft/design/components';
 
 import { WarningBalanceModal } from './WarningBalanceModal';
 
@@ -33,7 +35,6 @@ const CustomerBalance = ({
 
         <Grid marginTop={2} container justifyContent='end' gap={2}>
           <Button
-            mr={1}
             sx={{ width: 126 }}
             variant='outlined'
             onClick={() => {
@@ -46,7 +47,7 @@ const CustomerBalance = ({
             sx={{ width: 126 }}
             variant='contained'
             onClick={() => {
-              if (balance < 0) {
+              if (balance < 0 || balance < remainingBalance) {
                 setOpen(true);
               } else {
                 onCancel();

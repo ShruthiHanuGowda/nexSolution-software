@@ -188,7 +188,8 @@ export const FinalCheckoutDrawer = () => {
                 sx={{
                   display: 'flex',
                   gap: 1,
-                  p: 3,
+                  py: 2,
+                  px: 3,
                   alignItems: 'center',
                 }}
               >
@@ -213,7 +214,8 @@ export const FinalCheckoutDrawer = () => {
               display: 'flex',
               alignItems: 'center',
               width: '100%',
-              p: 3,
+              py: 2,
+              px: 3,
             }}
           >
             <Avatar
@@ -265,7 +267,15 @@ export const FinalCheckoutDrawer = () => {
           </Box>
           <Divider />
 
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 3,
+              py: 2,
+              px: 3,
+            }}
+          >
             {invoiceDetails?.services.map((item) => (
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -310,34 +320,34 @@ export const FinalCheckoutDrawer = () => {
           <Divider />
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography fontSize={16} fontWeight={500}>
+              <Typography fontSize={14} fontWeight={500}>
                 Subtotal
               </Typography>
-              <Typography fontSize={16} fontWeight={500}>
+              <Typography fontSize={14} fontWeight={500}>
                 {invoiceDetails?.currencyType} {invoiceDetails?.subTotal}
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography fontSize={16} fontWeight={500}>
+              <Typography fontSize={14} fontWeight={500}>
                 Vat
               </Typography>
-              <Typography fontSize={16} fontWeight={500}>
+              <Typography fontSize={14} fontWeight={500}>
                 {invoiceDetails?.currencyType} {invoiceDetails?.vatTotal}
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography fontSize={16} fontWeight={500}>
+              <Typography fontSize={14} fontWeight={500}>
                 Tip
               </Typography>
-              <Typography fontSize={16} fontWeight={500}>
+              <Typography fontSize={14} fontWeight={500}>
                 {invoiceDetails?.currencyType} {invoiceDetails?.tipTotal}
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography fontSize={16} fontWeight={600}>
+              <Typography fontSize={14} fontWeight={600}>
                 Total
               </Typography>
-              <Typography fontSize={16} fontWeight={600}>
+              <Typography fontSize={14} fontWeight={600}>
                 {invoiceDetails?.currencyType} {invoiceDetails?.grandTotal}
               </Typography>
             </Box>
@@ -355,7 +365,7 @@ export const FinalCheckoutDrawer = () => {
                     <Typography fontSize={14} fontWeight={500}>
                       Cash
                     </Typography>
-                    <Typography fontSize={16} fontWeight={500}>
+                    <Typography fontSize={14} fontWeight={500}>
                       {invoiceDetails?.currencyType} {invoiceDetails?.cash}
                     </Typography>
                   </Box>
@@ -367,7 +377,7 @@ export const FinalCheckoutDrawer = () => {
                     <Typography fontSize={14} fontWeight={500}>
                       Credit Card
                     </Typography>
-                    <Typography fontSize={16} fontWeight={500}>
+                    <Typography fontSize={14} fontWeight={500}>
                       {invoiceDetails?.currencyType}{' '}
                       {invoiceDetails?.creditCard}
                     </Typography>

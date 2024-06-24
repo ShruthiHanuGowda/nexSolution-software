@@ -148,7 +148,7 @@ export const MuiButton: Components['MuiButton'] = {
       style: ({ theme }: StylePropsType<ButtonProps>) => ({
         color: `${theme.palette.primary.main} !important`,
         border: `1px solid ${theme.palette.primary.main} !important`,
-        borderRadius: '10px !important',
+        borderRadius: '4px !important',
       }),
     },
     {

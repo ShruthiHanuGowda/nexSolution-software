@@ -60,7 +60,7 @@ export const WarningBalanceModal = ({ open, onClose, onConfirm }) => {
             fontSize={24}
             fontWeight={600}
           >
-            Warning: Negative Balance
+            Warning: Insufficient Balance
           </Typography>
           <Body1
             sx={{
@@ -70,9 +70,9 @@ export const WarningBalanceModal = ({ open, onClose, onConfirm }) => {
               textAlign: 'center',
             }}
           >
-            We noticed that your current balance is negative. Are you sure you
-            want to proceed with the payment? This may result in additional fees
-            or charges.
+            We noticed that your current balance is insufficient. Are you sure
+            you want to proceed with the payment? This may result in additional
+            fees or charges.
           </Body1>
           <Box
             sx={{
@@ -102,7 +102,7 @@ export const WarningBalanceModal = ({ open, onClose, onConfirm }) => {
               </Button>
               <Button
                 ml={2}
-                sx={{ borderRadius: '10px !important', width: '155px' }}
+                sx={{ width: '155px' }}
                 variant='contained'
                 onClick={() => {
                   onConfirm();

@@ -50,8 +50,8 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
 
   return (
     <Box key={index}>
-      <Box sx={{ p: 3, display: 'flex', flexDirection: 'column' }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 4 }}>
+      <Box sx={{ py: 2, px: 3, display: 'flex', flexDirection: 'column' }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 3 }}>
           <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
             {service.label}
           </Body2>
@@ -125,6 +125,8 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
                 width: '125px',
                 '& .MuiInputBase-input': {
                   padding: '0px !important',
+                  fontSize: '14px',
+                  fontWeight: '500',
                 },
                 '& .MuiButtonBase-root': {
                   border: 'none !important',
@@ -139,14 +141,6 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
                 },
               }}
               value={startTime}
-              // onChange={(newValue) => {
-              //   setStartTime(newValue);
-              //   const selectedService = services.find(
-              //     (item) => item.service === service.service
-              //   );
-
-              //   selectedService.startAt = get24HourTimeFromISOString(newValue);
-              // }}
               onChange={(newValue) => {
                 setStartTime(newValue);
                 // Directly update the service at the given index
@@ -155,74 +149,10 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
                 setServices([...services]);
               }}
             />
-            {/* <StyledFormControl variant='standard'>
-              <Select
-                MenuProps={{
-                  PaperProps: {
-                    style: {
-                      maxHeight: '400px',
-                    },
-                  },
-                }}
-                value={startTime}
-                placeholder='Select time'
-                onChange={(e) => {
-                  setStartTime(e.target.value);
-                  const selectedService = services.find(
-                    (item) => item.service === service.service
-                  );
-
-                  selectedService.startAt = e.target.value;
-                }}
-              >
-                {valueOptions.map((option, i) => (
-                  <MenuItem key={option} value={option}>
-                    {option}
-                  </MenuItem>
-                ))}
-              </Select>
-            </StyledFormControl> */}
           </Box>
           <Box sx={{ display: 'flex', gap: 1 }}>
             <Body2 sx={{ fontSize: '12px', color: '#808080' }}>for</Body2>
             <Body2>{service?.duration}</Body2>
-
-            {/* <InputText
-              type='number'
-              inputProps={{ min: 0 }}
-              value={duration}
-              onChange={(e) => {
-                setDuration(e.target.value);
-                const selectedService = services.find(
-                  (item) => item.service === service.service
-                );
-
-                selectedService.duration = e.target.value;
-              }}
-              placeholder='Duration'
-              sx={{
-                '& .MuiInputBase-root': {
-                  border: 0,
-                  borderBottom: '1px #949494 solid',
-                  borderRadius: 0,
-                },
-                '& .MuiInputBase-root:hover': {
-                  border: 0,
-                  borderBottom: '1px black solid',
-                },
-                '& .MuiInputBase-input': {
-                  textAlign: 'center',
-                  padding: '0px !important',
-                  border: 'unset',
-                  fontSize: '14px',
-                  fontWeight: 500,
-                },
-                '& .MuiInputBase-root:focus-within': {
-                  border: 0,
-                  borderBottom: '1px black solid',
-                },
-              }}
-            /> */}
           </Box>
         </Box>
       </Box>

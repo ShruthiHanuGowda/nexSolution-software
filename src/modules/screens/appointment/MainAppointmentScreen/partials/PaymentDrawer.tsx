@@ -2,16 +2,17 @@ import { useEffect, useState } from 'react';
 import { Button, Typography } from '@mui/material';
 import {
   useGetInvoiceDetail,
-  useGetPayInformation,
   usePostInvoicePay,
 } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
 
 import { Box, Divider, H5, InputText } from '@flyksoft/design/components';
 import { ArrowLeft } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import CustomerBalance from './PaymentButtons/CustomerBalance';
+import GiftCardDetail from './PaymentButtons/GiftCardDetail';
 import UserPointDetail from './PaymentButtons/UserPointDetail';
 
 export const initialPaymentInfo = {
@@ -31,17 +32,19 @@ export const paymentDrawerAtom = atom('');
 export const paymentAtom = atom(initialPaymentInfo);
 export const PaymentDrawer = () => {
   const [userPoint, setUserPoint] = useState(false);
+  const [giftCart, setGiftCart] = useState(false);
   const [customerBalance, setCustomerBalance] = useState(false);
   const [remainingBalance, setRemainingBalance] = useState('');
   const [paymentDrawer, setPaymentDrawer] = useAtom(paymentDrawerAtom);
   const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
   const setAlert = useSetAtom(alertAtom);
+  const { data: invoiceDetails, isLoading } =
+    useGetInvoiceDetail(paymentDrawer);
 
-  const { data: invoiceDetails } = useGetInvoiceDetail(paymentDrawer);
+  const [amountValue, setAmountValue] = useState(
+    parseFloat(invoiceDetails?.grandTotal).toFixed(2)
+  );
 
-  const [amountValue, setAmountValue] = useState(invoiceDetails?.grandTotal);
-
-  const { data: invoicePay } = useGetPayInformation();
   const updatePayInfo = usePostInvoicePay(paymentDrawer);
   const filterNonEmptyValues = (obj) => {
     const newObj = {};
@@ -78,22 +81,16 @@ export const PaymentDrawer = () => {
 
   useEffect(() => {
     if (paymentInfo.total) {
-      console.log(
-        'Number(paymentInfo?.usedPoints?.discount)',
-        Number(paymentInfo?.usedPoints?.discount)
-      );
       setRemainingBalance(
-        (
-          Number(paymentInfo.total) -
+        Number(paymentInfo.total) -
           (Number(paymentInfo.cash) +
             Number(paymentInfo.creditCard) +
             Number(paymentInfo?.usedPoints?.discount) +
             Number(paymentInfo.giftCard))
-        ).toString()
       );
     }
     if (
-      (paymentInfo.total && remainingBalance === '0') ||
+      (paymentInfo.total && remainingBalance === 0) ||
       invoiceDetails?.grandTotal === 0
     ) {
       handlePostInfo();
@@ -102,10 +99,10 @@ export const PaymentDrawer = () => {
 
   useEffect(() => {
     if (remainingBalance) {
-      setAmountValue(remainingBalance);
+      setAmountValue(parseFloat(remainingBalance).toFixed(2));
     }
   }, [remainingBalance]);
-
+  if (isLoading) return <Loading />;
   return (
     <Box
       sx={{
@@ -147,14 +144,15 @@ export const PaymentDrawer = () => {
               display: 'flex',
               flexDirection: 'column',
               gap: 3,
-              p: 3,
+              px: 3,
+              py: 2,
             }}
           >
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+              <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                 Subtotal
               </Typography>
-              <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+              <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                 {invoiceDetails?.subTotal}
               </Typography>
             </Box>
@@ -183,10 +181,10 @@ export const PaymentDrawer = () => {
               </Box>
             )}
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+              <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
                 Total
               </Typography>
-              <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+              <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
                 {invoiceDetails?.grandTotal}
               </Typography>
             </Box>
@@ -194,6 +192,7 @@ export const PaymentDrawer = () => {
           <Divider />
           {(paymentInfo.creditCard ||
             paymentInfo.cash ||
+            paymentInfo.giftCard ||
             paymentInfo.usedPoints.discount !== 0) && (
             <>
               <Box
@@ -203,10 +202,10 @@ export const PaymentDrawer = () => {
                   <Box
                     sx={{ display: 'flex', justifyContent: 'space-between' }}
                   >
-                    <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                       Credit Card
                     </Typography>
-                    <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                       {parseFloat(paymentInfo.creditCard).toFixed(2)}
                     </Typography>
                   </Box>
@@ -215,10 +214,10 @@ export const PaymentDrawer = () => {
                   <Box
                     sx={{ display: 'flex', justifyContent: 'space-between' }}
                   >
-                    <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                       Cash
                     </Typography>
-                    <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                       {parseFloat(paymentInfo.cash).toFixed(2)}
                     </Typography>
                   </Box>
@@ -227,11 +226,23 @@ export const PaymentDrawer = () => {
                   <Box
                     sx={{ display: 'flex', justifyContent: 'space-between' }}
                   >
-                    <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                       Use point discount
                     </Typography>
-                    <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                       {paymentInfo.usedPoints.discount}
+                    </Typography>
+                  </Box>
+                )}
+                {paymentInfo.giftCard && (
+                  <Box
+                    sx={{ display: 'flex', justifyContent: 'space-between' }}
+                  >
+                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                      Gift cart
+                    </Typography>
+                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                      {paymentInfo.giftCard}
                     </Typography>
                   </Box>
                 )}
@@ -239,10 +250,10 @@ export const PaymentDrawer = () => {
                   <Box
                     sx={{ display: 'flex', justifyContent: 'space-between' }}
                   >
-                    <Typography sx={{ fontSize: '16px', fontWeight: '600' }}>
+                    <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
                       Remaining Balance
                     </Typography>
-                    <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
+                    <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
                       {parseFloat(remainingBalance).toFixed(2)}
                     </Typography>
                   </Box>
@@ -252,7 +263,7 @@ export const PaymentDrawer = () => {
             </>
           )}
           <Box>
-            {!(userPoint || customerBalance) && (
+            {!(userPoint || customerBalance || giftCart) && (
               <Box
                 sx={{
                   display: 'flex',
@@ -265,17 +276,28 @@ export const PaymentDrawer = () => {
                   Amount to charge
                 </Typography>
                 <InputText
-                  value={amountValue}
-                  onChange={(e) => setAmountValue(e.target.value)}
+                  type='number'
                   sx={{
                     width: '108px',
+                    fontSize: '16px',
+                    fontWeight: '500',
                     '& .MuiInputBase-root': {
                       width: '108px',
                       height: '30px',
                     },
-                    fontSize: '16px',
-                    fontWeight: '500',
+                    '& .MuiInputBase-input': {
+                      '&::-webkit-inner-spin-button': {
+                        appearance: 'none',
+                      },
+                      '&::-webkit-outer-spin-button': {
+                        appearance: 'none',
+                      },
+                      appearance: 'none',
+                    },
+                    appearance: 'none',
                   }}
+                  value={amountValue}
+                  onChange={(e) => setAmountValue(e.target.value)}
                 />
               </Box>
             )}
@@ -290,6 +312,11 @@ export const PaymentDrawer = () => {
                 remainingBalance={remainingBalance}
                 onCancel={() => setCustomerBalance(false)}
                 handlePostInfo={handlePostInfo}
+              />
+            ) : giftCart ? (
+              <GiftCardDetail
+                onCancel={() => setGiftCart(false)}
+                customerId={invoiceDetails?.customer?.id}
               />
             ) : (
               <Box
@@ -379,7 +406,7 @@ export const PaymentDrawer = () => {
                   <Button
                     sx={{ width: '160px' }}
                     variant='contained'
-                    // onClick={() => onGiftClick()}
+                    onClick={() => setGiftCart(true)}
                   >
                     Gift Card
                   </Button>

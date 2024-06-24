@@ -29,7 +29,7 @@ export const ChangeProductPriceModal = ({
   const [price, setPrice] = useState(product?.price);
   const [quantity, setQuantity] = useState(product?.quantity);
 
-  //   const [discount, setDiscount] = useState(Number(product?.discount));
+  const [discount, setDiscount] = useState(Number(product?.discount));
   const setAlert = useSetAtom(alertAtom);
 
   const updateQuantityProduct = useUpdateInvoiceProductPriceItem(
@@ -61,7 +61,7 @@ export const ChangeProductPriceModal = ({
     );
     updatePriceProduct.mutate(
       {
-        discount: 0,
+        discount: discount,
         price: price,
       },
       {
@@ -191,7 +191,7 @@ export const ChangeProductPriceModal = ({
                 onChange={(e) => setPrice(e.target.value)}
               />
             </Box>
-            {/* <Box
+            <Box
               sx={{
                 display: 'flex',
                 gap: 4,
@@ -216,7 +216,7 @@ export const ChangeProductPriceModal = ({
                 value={discount}
                 onChange={(e) => setDiscount(e.target.value)}
               />
-            </Box> */}
+            </Box>
             <Divider sx={{ my: 3 }} />
             <Box
               sx={{
@@ -251,7 +251,7 @@ export const ChangeProductPriceModal = ({
               </Button>
               <Button
                 ml={2}
-                sx={{ borderRadius: '10px !important', width: '155px' }}
+                sx={{ width: '155px' }}
                 variant='contained'
                 onClick={handleApply}
               >

@@ -170,32 +170,36 @@ export const AppointmentInfoDrawer = () => {
                   <MenuItem onClick={() => setOpenNotifModal(true)}>
                     Resend Notifications
                   </MenuItem>
-                  <MenuItem onClick={() => handleStatus('confirmed')}>
-                    <Box
-                      sx={{
-                        mr: 1,
-                        width: '14px',
-                        height: '14px',
-                        borderRadius: '50%',
-                        backgroundColor: '#E0DDEE',
-                        border: '1px solid #5546A0',
-                      }}
-                    />
-                    Confirmed
-                  </MenuItem>
-                  <MenuItem onClick={() => handleStatus('inService')}>
-                    <Box
-                      sx={{
-                        mr: 1,
-                        width: '14px',
-                        height: '14px',
-                        borderRadius: '50%',
-                        backgroundColor: '#FCDFE9',
-                        border: '1px solid #EB5F8C',
-                      }}
-                    />
-                    In Service
-                  </MenuItem>
+                  {appointmentDetails?.status !== 'completed' && (
+                    <>
+                      <MenuItem onClick={() => handleStatus('confirmed')}>
+                        <Box
+                          sx={{
+                            mr: 1,
+                            width: '14px',
+                            height: '14px',
+                            borderRadius: '50%',
+                            backgroundColor: '#E0DDEE',
+                            border: '1px solid #5546A0',
+                          }}
+                        />
+                        Confirmed
+                      </MenuItem>
+                      <MenuItem onClick={() => handleStatus('inService')}>
+                        <Box
+                          sx={{
+                            mr: 1,
+                            width: '14px',
+                            height: '14px',
+                            borderRadius: '50%',
+                            backgroundColor: '#FCDFE9',
+                            border: '1px solid #EB5F8C',
+                          }}
+                        />
+                        In Service
+                      </MenuItem>
+                    </>
+                  )}
                 </Menu>
                 <EditSvg
                   onClick={() => {
@@ -207,7 +211,7 @@ export const AppointmentInfoDrawer = () => {
             </Box>
             <Divider />
             {appointmentDetails?.status && (
-              <Box sx={{ p: 3 }}>
+              <Box sx={{ py: 2, px: 3 }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                     <Box
@@ -398,7 +402,7 @@ export const AppointmentInfoDrawer = () => {
                     <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
                       {item?.service?.name}
                     </Typography>
-                    <Typography sx={{ fontSize: '12px', fontWeight: '600' }}>
+                    <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
                       AED {item?.price}
                     </Typography>
                   </Box>
@@ -435,7 +439,7 @@ export const AppointmentInfoDrawer = () => {
                       <Typography sx={{ fontSize: '12px', color: '#808080' }}>
                         for
                       </Typography>
-                      <Typography>
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                         {calculateDuration(item?.startAt, item?.endAt)}
                       </Typography>
                     </Box>

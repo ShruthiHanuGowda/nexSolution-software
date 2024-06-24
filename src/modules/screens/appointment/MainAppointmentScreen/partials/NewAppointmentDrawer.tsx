@@ -265,11 +265,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
             >
               Cancel
             </Button>
-            <Button
-              sx={{ borderRadius: '10px !important', px: 4 }}
-              variant='contained'
-              onClick={handleBook}
-            >
+            <Button sx={{ px: 4 }} variant='contained' onClick={handleBook}>
               Book
             </Button>
           </Box>
