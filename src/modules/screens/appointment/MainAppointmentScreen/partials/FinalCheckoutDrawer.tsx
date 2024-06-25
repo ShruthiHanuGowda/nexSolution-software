@@ -134,16 +134,36 @@ export const FinalCheckoutDrawer = () => {
                   },
                 }}
               >
-                <MenuItem onClick={() => setOpenSaleNoteModal(true)}>
+                <MenuItem
+                  onClick={() => {
+                    setOpenSaleNoteModal(true);
+                    handleClose();
+                  }}
+                >
                   Add Notes
                 </MenuItem>
-                <MenuItem onClick={() => setOpenRefundModal(true)}>
+                <MenuItem
+                  onClick={() => {
+                    setOpenRefundModal(true);
+                    handleClose();
+                  }}
+                >
                   Refund
                 </MenuItem>
-                <MenuItem onClick={() => setOpenPrintModal(true)}>
+                <MenuItem
+                  onClick={() => {
+                    setOpenPrintModal(true);
+                    handleClose();
+                  }}
+                >
                   Print Receipt
                 </MenuItem>
-                <MenuItem onClick={() => setSendReceiptModal(true)}>
+                <MenuItem
+                  onClick={() => {
+                    setSendReceiptModal(true);
+                    handleClose();
+                  }}
+                >
                   Send Receipt
                 </MenuItem>
               </StyledMenu>

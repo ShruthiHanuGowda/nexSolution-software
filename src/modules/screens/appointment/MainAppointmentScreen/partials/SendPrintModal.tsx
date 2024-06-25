@@ -245,6 +245,38 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                   </Typography>
                 </Box>
                 <Box sx={{ display: 'flex', gap: 3 }}>
+                  {invoiceDetails?.paymentHistory?.length > 0 && (
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 1,
+                      }}
+                    >
+                      {invoiceDetails?.paymentHistory?.map?.((item) => (
+                        <Box
+                          sx={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                          }}
+                        >
+                          <Typography fontSize={10} fontWeight={400}>
+                            {item?.method === 'creditCard'
+                              ? 'Credit Card'
+                              : item?.method === 'cash'
+                                ? 'Cash'
+                                : item?.method === 'giftcard'
+                                  ? 'Gift Card'
+                                  : item?.method}
+                            :
+                          </Typography>
+                          <Typography fontSize={14} fontWeight={500}>
+                            {invoiceDetails?.currencyType} {item?.amount}
+                          </Typography>
+                        </Box>
+                      ))}
+                    </Box>
+                  )}
                   <Box
                     sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}
                   >

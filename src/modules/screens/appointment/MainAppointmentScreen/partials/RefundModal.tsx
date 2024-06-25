@@ -537,7 +537,6 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
               </Button>
               <Button
                 ml={2}
-                sx={{ borderRadius: '10px !important' }}
                 variant='contained'
                 onClick={handleCreate}
                 disabled={services.length + products.length === 0}

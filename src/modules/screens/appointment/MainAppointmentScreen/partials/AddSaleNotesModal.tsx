@@ -123,7 +123,7 @@ export const AddSaleNotesModal = ({ open, onClose, invoiceId, note }) => {
               </Button>
               <Button
                 ml={2}
-                sx={{ borderRadius: '10px !important', width: '155px' }}
+                sx={{ width: '155px' }}
                 variant='contained'
                 onClick={() => {
                   handleApply();
