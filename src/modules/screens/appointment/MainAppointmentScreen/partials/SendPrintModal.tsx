@@ -127,10 +127,11 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
               <Box
                 sx={{
                   display: 'flex',
-                  justifyContent: 'space-around',
+                  justifyContent: 'space-between',
                   borderRadius: '10px',
                   backgroundColor: '#EEEDF6',
                   py: 1,
+                  px: 2,
                 }}
               >
                 <Box sx={{ display: 'flex', flexDirection: 'column' }}>
@@ -187,8 +188,10 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                     backgroundColor: (theme) => theme.palette.grey[100],
                     '& tr': {
                       '& td': {
-                        fontSize: '14px',
-                        fontWeight: '400',
+                        fontSize: '12px',
+                        fontWeight: '600',
+                        color: '#808080',
+                        py: '19px',
                       },
                     },
                     '& th': {
@@ -203,25 +206,141 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                   }}
                 >
                   {invoiceDetails?.services?.map((row) => (
-                    <TableRow sx={{ cursor: 'pointer' }} key={row?.service?.id}>
-                      <TableCell>{row?.service?.name}</TableCell>
-                      <TableCell>{row.quantity}</TableCell>
+                    <TableRow key={row?.service?.id}>
+                      <TableCell
+                        sx={{
+                          color: '#101010 !important',
+                          fontSize: '14px !important',
+                          fontWeight: '600 !important',
+                        }}
+                      >
+                        {row?.service?.name}
+                      </TableCell>
+                      <TableCell sx={{ color: '#808080' }}>
+                        {row.quantity}
+                      </TableCell>
                       <TableCell align='right'>{row.tip}</TableCell>
                       <TableCell align='right'>{row.actualPrice}</TableCell>
-                      <TableCell align='right'>{row.vat}</TableCell>
-                      <TableCell align='right'>{row.discountedPrice}</TableCell>
+                      <TableCell align='right'>{row.vatAmount}</TableCell>
+                      <TableCell
+                        align='right'
+                        sx={{
+                          color: '#101010 !important',
+                        }}
+                      >
+                        {row.discountedPrice}
+                      </TableCell>
                     </TableRow>
                   ))}
                   {invoiceDetails?.products?.map((row) => (
-                    <TableRow sx={{ cursor: 'pointer' }} key={row?.service?.id}>
-                      <TableCell>{row?.product?.name}</TableCell>
+                    <TableRow sx={{ cursor: 'pointer' }} key={row?.product?.id}>
+                      <TableCell
+                        sx={{
+                          color: '#101010 !important',
+                          fontSize: '14px !important',
+                          fontWeight: '600 !important',
+                        }}
+                      >
+                        {row?.product?.name}
+                      </TableCell>
                       <TableCell>{row.quantity}</TableCell>
                       <TableCell align='right'>
-                        {row.tip ? row.tip : 0}
+                        {row.tip ? row.tip : '-'}
                       </TableCell>
                       <TableCell align='right'>{row.actualPrice}</TableCell>
-                      <TableCell align='right'>{row.vat}</TableCell>
-                      <TableCell align='right'>{row.discountedPrice}</TableCell>
+                      <TableCell align='right'>{row.vatAmount}</TableCell>
+                      <TableCell
+                        align='right'
+                        sx={{
+                          color: '#101010 !important',
+                        }}
+                      >
+                        {row.discountedPrice}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                  {invoiceDetails?.packages?.map((row) => (
+                    <TableRow sx={{ cursor: 'pointer' }} key={row?.package?.id}>
+                      <TableCell
+                        sx={{
+                          color: '#101010 !important',
+                          fontSize: '14px !important',
+                          fontWeight: '600 !important',
+                        }}
+                      >
+                        {row?.package?.name}
+                      </TableCell>
+                      <TableCell>{row.quantity}</TableCell>
+                      <TableCell align='right'>
+                        {row.tip ? row.tip : '-'}
+                      </TableCell>
+                      <TableCell align='right'>{row.actualPrice}</TableCell>
+                      <TableCell align='right'>{row.vatAmount}</TableCell>
+                      <TableCell
+                        align='right'
+                        sx={{
+                          color: '#101010 !important',
+                        }}
+                      >
+                        {row.discountedPrice}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                  {invoiceDetails?.memberships?.map((row) => (
+                    <TableRow
+                      sx={{ cursor: 'pointer' }}
+                      key={row?.membership?.id}
+                    >
+                      <TableCell
+                        sx={{
+                          color: '#101010 !important',
+                          fontSize: '14px !important',
+                          fontWeight: '600 !important',
+                        }}
+                      >
+                        {row?.membership?.name}
+                      </TableCell>
+                      <TableCell>{row.quantity}</TableCell>
+                      <TableCell align='right'>
+                        {row.tip ? row.tip : '-'}
+                      </TableCell>
+                      <TableCell align='right'>{row.actualPrice}</TableCell>
+                      <TableCell align='right'>{row.vatAmount}</TableCell>
+                      <TableCell
+                        align='right'
+                        sx={{
+                          color: '#101010 !important',
+                        }}
+                      >
+                        {row.discountedPrice}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                  {invoiceDetails?.giftCertificates?.map((row) => (
+                    <TableRow sx={{ cursor: 'pointer' }} key={row?.code}>
+                      <TableCell
+                        sx={{
+                          color: '#101010 !important',
+                          fontSize: '14px !important',
+                          fontWeight: '600 !important',
+                        }}
+                      >
+                        Gift Card #{row?.code}
+                      </TableCell>
+                      <TableCell>{1}</TableCell>
+                      <TableCell align='right'>
+                        {row.tip ? row.tip : '-'}
+                      </TableCell>
+                      <TableCell align='right'>{row.price}</TableCell>
+                      <TableCell align='right'>{row.vatAmount}</TableCell>
+                      <TableCell
+                        align='right'
+                        sx={{
+                          color: '#101010 !important',
+                        }}
+                      >
+                        {row.discountedPrice}
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -229,38 +348,32 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
               <Box
                 sx={{
                   display: 'flex',
+                  flexDirection: 'column',
                   justifyContent: 'space-between',
                   borderRadius: '10px',
                   backgroundColor: '#F7F7F9',
-                  alignItems: 'center',
                   p: 2,
                 }}
               >
-                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                  <Typography fontSize={12} fontWeight={400} color='#808080'>
-                    Flyksoft
-                  </Typography>
-                  <Typography fontSize={12} fontWeight={600}>
-                    www.flyksoft.com
-                  </Typography>
-                </Box>
-                <Box sx={{ display: 'flex', gap: 3 }}>
+                <Box
+                  sx={{ display: 'flex', flexDirection: 'column', gap: '4px' }}
+                >
                   {invoiceDetails?.paymentHistory?.length > 0 && (
                     <Box
                       sx={{
                         display: 'flex',
                         flexDirection: 'column',
-                        gap: 1,
+                        gap: '4px',
                       }}
                     >
                       {invoiceDetails?.paymentHistory?.map?.((item) => (
                         <Box
                           sx={{
                             display: 'flex',
-                            flexDirection: 'column',
+                            justifyContent: 'space-between',
                           }}
                         >
-                          <Typography fontSize={10} fontWeight={400}>
+                          <Typography fontSize={14} fontWeight={400}>
                             {item?.method === 'creditCard'
                               ? 'Credit Card'
                               : item?.method === 'cash'
@@ -270,57 +383,75 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                                   : item?.method}
                             :
                           </Typography>
-                          <Typography fontSize={14} fontWeight={500}>
+                          <Typography fontSize={14} fontWeight={600}>
                             {invoiceDetails?.currencyType} {item?.amount}
                           </Typography>
                         </Box>
                       ))}
                     </Box>
                   )}
+
                   <Box
-                    sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}
+                    sx={{ display: 'flex', justifyContent: 'space-between' }}
                   >
-                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                      <Typography fontSize={10} fontWeight={400}>
-                        Tip Total:
-                      </Typography>
-                      <Typography fontSize={14} fontWeight={500}>
-                        {invoiceDetails?.currencyType}{' '}
-                        {invoiceDetails?.tipTotal}
-                      </Typography>
-                    </Box>
-                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                      <Typography fontSize={10} fontWeight={400}>
-                        Vat Total:
-                      </Typography>
-                      <Typography fontSize={14} fontWeight={500}>
-                        {invoiceDetails?.currencyType}{' '}
-                        {invoiceDetails?.vatTotal}
-                      </Typography>
-                    </Box>
+                    <Typography fontSize={14} fontWeight={400}>
+                      Tip Total:
+                    </Typography>
+                    <Typography fontSize={14} fontWeight={600}>
+                      {invoiceDetails?.currencyType} {invoiceDetails?.tipTotal}
+                    </Typography>
                   </Box>
                   <Box
-                    sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}
+                    sx={{ display: 'flex', justifyContent: 'space-between' }}
                   >
-                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                      <Typography fontSize={10} fontWeight={400}>
-                        Sub Total:
-                      </Typography>
-                      <Typography fontSize={14} fontWeight={500}>
-                        {invoiceDetails?.currencyType}{' '}
-                        {invoiceDetails?.subTotal}
-                      </Typography>
-                    </Box>
-                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                      <Typography fontSize={10} fontWeight={500}>
-                        Total Amount:
-                      </Typography>
-                      <Typography fontSize={16} fontWeight={600}>
-                        {invoiceDetails?.currencyType}{' '}
-                        {invoiceDetails?.grandTotal}
-                      </Typography>
-                    </Box>
+                    <Typography fontSize={14} fontWeight={400}>
+                      Vat Total:
+                    </Typography>
+                    <Typography fontSize={14} fontWeight={600}>
+                      {invoiceDetails?.currencyType} {invoiceDetails?.vatTotal}
+                    </Typography>
                   </Box>
+
+                  <Box
+                    sx={{ display: 'flex', justifyContent: 'space-between' }}
+                  >
+                    <Typography fontSize={14} fontWeight={400}>
+                      Sub Total:
+                    </Typography>
+                    <Typography fontSize={14} fontWeight={600}>
+                      {invoiceDetails?.currencyType} {invoiceDetails?.subTotal}
+                    </Typography>
+                  </Box>
+                  <Box
+                    sx={{ display: 'flex', justifyContent: 'space-between' }}
+                  >
+                    <Typography fontSize={14} fontWeight={400}>
+                      Total Amount:
+                    </Typography>
+                    <Typography fontSize={16} fontWeight={600}>
+                      {invoiceDetails?.currencyType}{' '}
+                      {invoiceDetails?.grandTotal}
+                    </Typography>
+                  </Box>
+                </Box>
+                <Box
+                  sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                  }}
+                >
+                  <Box sx={{ display: 'flex', flexDirection: 'column', mt: 3 }}>
+                    <Typography fontSize={12} fontWeight={400} color='#101010'>
+                      Flyksoft
+                    </Typography>
+                    <Typography fontSize={12} fontWeight={400} color='#808080'>
+                      www.flyksoft.com
+                    </Typography>
+                  </Box>
+                  <Typography fontSize={12} fontWeight={600}>
+                    Logo
+                  </Typography>
                 </Box>
               </Box>
             </TableContainer>
