@@ -38,6 +38,23 @@ export const AllServiceCards: FC<AllServiceCardsProps> = ({ data }) => {
       title: 'Package Discounts',
       price: data.packageDiscount,
     },
+    {
+      title: 'Package Sales',
+      price: data.packageSales,
+    },
+    {
+      title: 'Discount',
+      price: data.totalDiscount,
+    },
+    {
+      title: 'Daily Deals',
+      price: data.dailydealDiscount,
+    },
+    {
+      title: ' Points Discounts',
+      price: data.pointsDiscount,
+    },
+
   ];
   return (
     <Grid

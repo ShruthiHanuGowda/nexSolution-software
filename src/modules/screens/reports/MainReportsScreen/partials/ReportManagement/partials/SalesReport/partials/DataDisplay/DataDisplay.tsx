@@ -3,9 +3,8 @@ import { useTheme } from '@mui/system';
 import { FunctionComponent } from 'react';
 
 import { Body2, Box, Grid, Hidden } from '@flyksoft/design';
-import CustomePieChart from '@flyksoft/modules/Components/PieChart/PieChart';
 import { PieChart } from '@mui/x-charts/PieChart';
-import { salesReportApiResponse, serviceSalesReportResponse } from 'apis/Report/ReportApi';
+import { salesReportApiResponse } from 'apis/Report/ReportApi';
 interface Props { }
 
 
@@ -75,7 +74,7 @@ export const DataDisplay: FunctionComponent<DataDisplayProps> = ({ datashow }) =
             Total
             <Hidden lgUp>
               <Body2 fontSize={{ lg: 24, xs: 16 }} fontWeight={600}>
-                {datashow.currencyType} {datashow.cash}
+                {datashow.currencyType} {datashow.paymentTotal}
               </Body2>
             </Hidden>
           </Body2>
@@ -153,7 +152,7 @@ export const DataDisplay: FunctionComponent<DataDisplayProps> = ({ datashow }) =
             xs={12}
           >
             <Body2 fontSize={{ lg: 24, xs: 16 }} fontWeight={600}>
-              {datashow.currencyType} {datashow.creditCard}
+              {datashow.currencyType} {datashow.paymentTotal}
             </Body2>
           </Grid>
         </Hidden>

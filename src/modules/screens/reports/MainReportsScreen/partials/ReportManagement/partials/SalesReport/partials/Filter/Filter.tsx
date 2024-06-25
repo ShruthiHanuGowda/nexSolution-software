@@ -31,18 +31,19 @@ export const Filter: FunctionComponent<Props> = (props) => {
   const { data: employees, isLoading, isError } = useGetEmployees('', false);
   const boxRef = useRef();
   const handleChangeEmployee = (event: string[]) => {
-    console.log(event)
+    console.log({ event })
     setInfo(event)
     let name: any[] = []
     event.map(id => {
-      name = [...name, employees?.results.find(item => item.name = id)?.id]
+      console.log("dddddd:", id, employees?.results, employees?.results.find(item => item.name === id));
+      name = [...name, employees?.results.find(item => item.name === id)?.id]
     })
     setInfoName(name)
   };
 
   useEffect(() => {
 
-    console.log(info, infoName)
+    console.log("inja", info, infoName)
   }, [
     info, infoName
   ])
@@ -122,8 +123,8 @@ export const Filter: FunctionComponent<Props> = (props) => {
         <Select
           value={info}
           defaultValue='Select markup tools'
-          fullWidth
-          onChange={(e: any) => handleChangeEmployee(e)}
+          sx={{ width: '80%' }}
+          onChange={(e: any) => { handleChangeEmployee(e) }}
           name='branch'
           multiple
           placeholder='select Employee'
