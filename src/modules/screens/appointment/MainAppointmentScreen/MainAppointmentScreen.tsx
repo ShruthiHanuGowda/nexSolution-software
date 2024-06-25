@@ -1199,7 +1199,8 @@ const StyleWrapper = styled(Box)`
     border-radius: 0 !important;
     width: unset !important;
   }
-  .fc-col-header-cell-cushion {
+  .fc-col-header-cell-cushion,
+  .fc-timegrid-slot-label-cushion {
     font-family: 'Inter', 'Quicksand';
     font-weight: 500;
   }

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
@@ -303,7 +304,8 @@ const updateAppointment = async (
     body: JSON.stringify(appointment),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
 };
@@ -312,6 +314,7 @@ export const useUpdateAppointment = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const branchId = useAtomValue(selectedBranchIdAtom);
+  const setAlert = useSetAtom(alertAtom);
 
   return useMutation(
     (appointment: any) => {
@@ -328,6 +331,14 @@ export const useUpdateAppointment = () => {
       onSuccess: () => {
         queryClient.refetchQueries('appointmentDetails');
         queryClient.refetchQueries('appointments');
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );

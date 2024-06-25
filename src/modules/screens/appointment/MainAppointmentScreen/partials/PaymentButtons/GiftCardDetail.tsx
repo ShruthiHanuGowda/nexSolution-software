@@ -55,7 +55,7 @@ const GiftCardDetail = ({ onCancel, customerId }) => {
             },
           }}
           options={giftsList}
-          onChange={(event, newValue) => setGiftCart(newValue.label)}
+          onChange={(event, newValue) => setGiftCart(newValue)}
           renderOption={(props, option) => (
             <Box
               component='li'
@@ -117,7 +117,10 @@ const GiftCardDetail = ({ onCancel, customerId }) => {
             onClick={() => {
               setPaymentInfo({
                 ...paymentInfo,
-                giftCard: giftCart,
+                giftCard: {
+                  id: giftCart.id,
+                  balance: giftCart.label,
+                },
               });
               onCancel();
             }}

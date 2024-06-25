@@ -18,7 +18,10 @@ import UserPointDetail from './PaymentButtons/UserPointDetail';
 export const initialPaymentInfo = {
   amountToCharge: '',
   creditCard: '',
-  giftCard: '',
+  giftCard: {
+    id: '',
+    balance: '',
+  },
   cash: '',
   selfPayment: '',
   usedPoints: {
@@ -47,14 +50,21 @@ export const PaymentDrawer = () => {
 
   const updatePayInfo = usePostInvoicePay(paymentDrawer);
   const filterNonEmptyValues = (obj) => {
-    const newObj = {};
-    for (const key in obj) {
-      if (obj[key] !== '') {
-        newObj[key] = obj[key];
+    const newObj = { ...obj };
+    if (!newObj.giftCard.id) {
+      delete newObj.giftCard;
+    }
+    if (!newObj.usedPoints.points) {
+      delete newObj.usedPoints;
+    }
+    for (const key in newObj) {
+      if (newObj[key] === '') {
+        delete newObj[key];
       }
     }
     return newObj;
   };
+
   const handlePostInfo = () => {
     // Filter out non-empty values from paymentInfo
     const filteredPaymentInfo = filterNonEmptyValues(paymentInfo);
@@ -86,7 +96,7 @@ export const PaymentDrawer = () => {
           (Number(paymentInfo.cash) +
             Number(paymentInfo.creditCard) +
             Number(paymentInfo?.usedPoints?.discount) +
-            Number(paymentInfo.giftCard))
+            Number(paymentInfo.giftCard.balance))
       );
     }
     if (
@@ -192,7 +202,7 @@ export const PaymentDrawer = () => {
           <Divider />
           {(paymentInfo.creditCard ||
             paymentInfo.cash ||
-            paymentInfo.giftCard ||
+            paymentInfo.giftCard.balance ||
             paymentInfo.usedPoints.discount !== 0) && (
             <>
               <Box
@@ -234,7 +244,7 @@ export const PaymentDrawer = () => {
                     </Typography>
                   </Box>
                 )}
-                {paymentInfo.giftCard && (
+                {paymentInfo.giftCard.balance && (
                   <Box
                     sx={{ display: 'flex', justifyContent: 'space-between' }}
                   >
@@ -242,11 +252,11 @@ export const PaymentDrawer = () => {
                       Gift cart
                     </Typography>
                     <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                      {paymentInfo.giftCard}
+                      {paymentInfo.giftCard.balance}
                     </Typography>
                   </Box>
                 )}
-                {remainingBalance && (
+                {parseFloat(remainingBalance).toFixed(2) && (
                   <Box
                     sx={{ display: 'flex', justifyContent: 'space-between' }}
                   >
@@ -367,7 +377,8 @@ export const PaymentDrawer = () => {
                           Number(paymentInfo.total) -
                           (Number(paymentInfo.cash) +
                             Number(amountValue) +
-                            Number(paymentInfo.giftCard))
+                            Number(paymentInfo?.usedPoints?.discount) +
+                            Number(paymentInfo.giftCard.balance))
                         ).toString()
                       );
                     }}
@@ -393,7 +404,8 @@ export const PaymentDrawer = () => {
                           Number(paymentInfo.total) -
                           (Number(amountValue) +
                             Number(paymentInfo.creditCard) +
-                            Number(paymentInfo.giftCard))
+                            Number(paymentInfo?.usedPoints?.discount) +
+                            Number(paymentInfo.giftCard.balance))
                         ).toString()
                       );
                     }}
@@ -402,7 +414,7 @@ export const PaymentDrawer = () => {
                   </Button>
                 )}
 
-                {!paymentInfo.giftCard && (
+                {!paymentInfo.giftCard.balance && (
                   <Button
                     sx={{ width: '160px' }}
                     variant='contained'
