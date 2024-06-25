@@ -1,4 +1,8 @@
 import { FunctionComponent } from 'react';
+import {
+  useAcceptAppointment,
+  useRejectAppointment,
+} from 'apis/Appointment/AppointmentApi';
 
 import {
   Avatar,
@@ -15,6 +19,8 @@ import { HeaderNotificationDrawerListProps } from './HeaderNotificationDrawerLis
 export const HeaderNotificationDrawerList: FunctionComponent<
   HeaderNotificationDrawerListProps
 > = (props) => {
+  const accept = useAcceptAppointment(props.id);
+  const reject = useRejectAppointment(props.id);
   return (
     <>
       <ListItem
@@ -70,10 +76,24 @@ export const HeaderNotificationDrawerList: FunctionComponent<
             </Box>
             {!props.hideAction && (
               <Box sx={{ alignSelf: 'center', display: 'flex', gap: 2, pt: 2 }}>
-                <Button size='small' variant='contained' color='error'>
+                <Button
+                  size='small'
+                  variant='contained'
+                  color='error'
+                  onClick={() => {
+                    reject.mutate();
+                  }}
+                >
                   Reject
                 </Button>
-                <Button size='small' variant='contained' color='success'>
+                <Button
+                  size='small'
+                  variant='contained'
+                  color='success'
+                  onClick={() => {
+                    accept.mutate();
+                  }}
+                >
                   Accept
                 </Button>
               </Box>

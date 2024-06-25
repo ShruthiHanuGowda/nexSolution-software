@@ -366,7 +366,6 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             fontWeight: 500,
                             border: 'none',
                             p: 0,
-                            pl: 3,
                           }}
                         >
                           {item.price}

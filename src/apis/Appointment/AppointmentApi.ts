@@ -458,3 +458,155 @@ export const useAddRepeatingAppointment = (appointmentId: string) => {
     }
   );
 };
+
+const fetchNotifications = async (branchId: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/notification`, {
+    headers: {
+      token: token,
+      branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetNotifications = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useQuery(
+    ['notifications', branchId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchNotifications(branchId!, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const acceptAppointment = async (
+  branchId: string,
+  appointmentId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/acceptAppointment`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      id: appointmentId,
+    }),
+  });
+  if (!response.ok) {
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
+  }
+  return response.json();
+};
+export const useAcceptAppointment = (appointmentId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const setAlert = useSetAtom(alertAtom);
+
+  return useMutation(
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return acceptAppointment(
+        branchId!,
+        appointmentId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('notifications');
+        queryClient.refetchQueries('appointments');
+        setAlert({
+          open: true,
+          message: 'Appointment accepted!',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};
+
+const rejectAppointment = async (
+  branchId: string,
+  appointmentId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/rejectAppointment`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      id: appointmentId,
+    }),
+  });
+  if (!response.ok) {
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
+  }
+  return response.json();
+};
+export const useRejectAppointment = (appointmentId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const setAlert = useSetAtom(alertAtom);
+
+  return useMutation(
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return rejectAppointment(
+        branchId!,
+        appointmentId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('notifications');
+        setAlert({
+          open: true,
+          message: 'Appointment rejected!',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};

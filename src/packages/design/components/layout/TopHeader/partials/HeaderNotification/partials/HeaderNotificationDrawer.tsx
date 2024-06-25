@@ -1,4 +1,5 @@
 import { FunctionComponent } from 'react';
+import { useGetNotifications } from 'apis/Appointment/AppointmentApi';
 
 import { Box, ButtonBase, Drawer, List, Subtitle2 } from '@flyksoft/design';
 import { CloseSvg } from '@flyksoft/icons/svg';
@@ -9,6 +10,7 @@ import { HeaderNotificationDrawerList } from './HeaderNotificationDrawerList';
 export const HeaderNotificationDrawer: FunctionComponent<
   HeaderNotificationDrawerProps
 > = (props) => {
+  const { data: notifications } = useGetNotifications();
   const list = () => (
     <Box sx={{ width: { lg: '500px', xs: '100%' } }} role='presentation'>
       <Box
@@ -25,25 +27,15 @@ export const HeaderNotificationDrawer: FunctionComponent<
         <Subtitle2>Notification</Subtitle2>
       </Box>
       <List>
-        <HeaderNotificationDrawerList
-          title='Nastern Dehghan recorded a rate for Guy.'
-          code={9871543679}
-          time='5 minutes ago'
-          src=''
-          hideAction
-        />
-        <HeaderNotificationDrawerList
-          title='Nastern Dehghan booked  on November 28.'
-          code={9871543679}
-          time='5 minutes ago'
-          src=''
-        />
-        <HeaderNotificationDrawerList
-          title='Nastern Dehghan recorded a rate for Guy.'
-          code={9871543679}
-          time='5 minutes ago'
-          src=''
-        />
+        {notifications?.appointments?.map((item) => (
+          <HeaderNotificationDrawerList
+            title={`${item?.customer?.name} booked ${item?.services[0]?.service}`}
+            code={item?.customer?.phone}
+            time='5 minutes ago'
+            id={item?.id}
+            src=''
+          />
+        ))}
       </List>
     </Box>
   );
