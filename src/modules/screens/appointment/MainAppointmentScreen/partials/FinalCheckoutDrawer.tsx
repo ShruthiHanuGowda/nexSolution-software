@@ -302,8 +302,23 @@ export const FinalCheckoutDrawer = () => {
                   <Typography fontSize={14} fontWeight={600}>
                     {item?.service?.name}
                   </Typography>
-                  <Typography fontSize={12} fontWeight={500}>
-                    {invoiceDetails?.currencyType} {item?.discountedPrice}
+                  <Typography fontSize={14} fontWeight={500}>
+                    {/* {invoiceDetails?.currencyType} {item?.discountedPrice} */}
+                    {item.actualPrice !== item.discountedPrice ? (
+                      <>
+                        <span
+                          style={{
+                            textDecoration: 'line-through',
+                            marginRight: '8px',
+                          }}
+                        >
+                          AED {item.actualPrice}
+                        </span>
+                        AED {Number(item.discountedPrice).toFixed(2)}
+                      </>
+                    ) : (
+                      `AED ${Number(item.discountedPrice).toFixed(2)}`
+                    )}
                   </Typography>
                 </Box>
                 <Box sx={{ display: 'flex', gap: 1 }}>

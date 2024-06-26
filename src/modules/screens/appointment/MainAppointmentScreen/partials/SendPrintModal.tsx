@@ -163,188 +163,204 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                   </Typography>
                 </Box>
               </Box>
-              <Table aria-label='simple table'>
-                <TableHead
-                  sx={{
-                    '& th': {
-                      // backgroundColor: '#EEEDF6',
-                      fontSize: '12px',
-                      fontWeight: 500,
-                      color: '#808080',
-                    },
-                  }}
-                >
-                  <TableRow>
-                    <TableCell>Description</TableCell>
-                    <TableCell>QTY</TableCell>
-                    <TableCell align='right'>Tip</TableCell>
-                    <TableCell align='right'>Price</TableCell>
-                    <TableCell align='right'>Vat</TableCell>
-                    <TableCell align='right'>Total</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody
-                  sx={{
-                    backgroundColor: (theme) => theme.palette.grey[100],
-                    '& tr': {
-                      '& td': {
+              <div style={{ overflow: 'auto', maxHeight: '290px' }}>
+                <Table aria-label='simple table'>
+                  <TableHead
+                    sx={{
+                      '& th': {
+                        // backgroundColor: '#EEEDF6',
                         fontSize: '12px',
-                        fontWeight: '600',
+                        fontWeight: 500,
                         color: '#808080',
-                        py: '19px',
                       },
-                    },
-                    '& th': {
-                      fontSize: '16px',
-                      fontWeight: '500',
-                      color: (theme) => theme.palette.common.black,
-                    },
-                    borderRadius: '0',
-                    '& tr:nth-of-type(even)': {
-                      backgroundColor: (theme) => theme.palette.common.white,
-                    },
-                  }}
-                >
-                  {invoiceDetails?.services?.map((row) => (
-                    <TableRow key={row?.service?.id}>
-                      <TableCell
-                        sx={{
-                          color: '#101010 !important',
-                          fontSize: '14px !important',
-                          fontWeight: '600 !important',
-                        }}
-                      >
-                        {row?.service?.name}
-                      </TableCell>
-                      <TableCell sx={{ color: '#808080' }}>
-                        {row.quantity}
-                      </TableCell>
-                      <TableCell align='right'>{row.tip}</TableCell>
-                      <TableCell align='right'>{row.actualPrice}</TableCell>
-                      <TableCell align='right'>{row.vatAmount}</TableCell>
-                      <TableCell
-                        align='right'
-                        sx={{
-                          color: '#101010 !important',
-                        }}
-                      >
-                        {row.discountedPrice}
-                      </TableCell>
+                    }}
+                  >
+                    <TableRow>
+                      <TableCell>Description</TableCell>
+                      <TableCell>QTY</TableCell>
+                      <TableCell align='right'>Tip</TableCell>
+                      <TableCell align='right'>Price</TableCell>
+                      <TableCell align='right'>Discount</TableCell>
+                      <TableCell align='right'>Vat</TableCell>
+                      <TableCell align='right'>Total</TableCell>
                     </TableRow>
-                  ))}
-                  {invoiceDetails?.products?.map((row) => (
-                    <TableRow sx={{ cursor: 'pointer' }} key={row?.product?.id}>
-                      <TableCell
-                        sx={{
-                          color: '#101010 !important',
-                          fontSize: '14px !important',
-                          fontWeight: '600 !important',
-                        }}
+                  </TableHead>
+                  <TableBody
+                    sx={{
+                      backgroundColor: (theme) => theme.palette.grey[100],
+                      '& tr': {
+                        '& td': {
+                          fontSize: '12px',
+                          fontWeight: '600',
+                          color: '#808080',
+                          py: '19px',
+                        },
+                      },
+                      '& th': {
+                        fontSize: '16px',
+                        fontWeight: '500',
+                        color: (theme) => theme.palette.common.black,
+                      },
+                      borderRadius: '0',
+                      '& tr:nth-of-type(even)': {
+                        backgroundColor: (theme) => theme.palette.common.white,
+                      },
+                    }}
+                  >
+                    {invoiceDetails?.services?.map((row) => (
+                      <TableRow key={row?.service?.id}>
+                        <TableCell
+                          sx={{
+                            color: '#101010 !important',
+                            fontSize: '14px !important',
+                            fontWeight: '600 !important',
+                          }}
+                        >
+                          {row?.service?.name}
+                        </TableCell>
+                        <TableCell sx={{ color: '#808080' }}>
+                          {row.quantity}
+                        </TableCell>
+                        <TableCell align='right'>{row.tip}</TableCell>
+                        <TableCell align='right'>{row.actualPrice}</TableCell>
+                        <TableCell align='center'>{row.discount}</TableCell>
+                        <TableCell align='right'>{row.vatAmount}</TableCell>
+                        <TableCell
+                          align='right'
+                          sx={{
+                            color: '#101010 !important',
+                          }}
+                        >
+                          {row.discountedPrice}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                    {invoiceDetails?.products?.map((row) => (
+                      <TableRow
+                        sx={{ cursor: 'pointer' }}
+                        key={row?.product?.id}
                       >
-                        {row?.product?.name}
-                      </TableCell>
-                      <TableCell>{row.quantity}</TableCell>
-                      <TableCell align='right'>
-                        {row.tip ? row.tip : '-'}
-                      </TableCell>
-                      <TableCell align='right'>{row.actualPrice}</TableCell>
-                      <TableCell align='right'>{row.vatAmount}</TableCell>
-                      <TableCell
-                        align='right'
-                        sx={{
-                          color: '#101010 !important',
-                        }}
+                        <TableCell
+                          sx={{
+                            color: '#101010 !important',
+                            fontSize: '14px !important',
+                            fontWeight: '600 !important',
+                          }}
+                        >
+                          {row?.product?.name}
+                        </TableCell>
+                        <TableCell>{row.quantity}</TableCell>
+                        <TableCell align='right'>
+                          {row.tip ? row.tip : '-'}
+                        </TableCell>
+                        <TableCell align='right'>{row.actualPrice}</TableCell>
+                        <TableCell align='center'>{row.discount}</TableCell>
+                        <TableCell align='right'>{row.vatAmount}</TableCell>
+                        <TableCell
+                          align='right'
+                          sx={{
+                            color: '#101010 !important',
+                          }}
+                        >
+                          {row.discountedPrice}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                    {invoiceDetails?.packages?.map((row) => (
+                      <TableRow
+                        sx={{ cursor: 'pointer' }}
+                        key={row?.package?.id}
                       >
-                        {row.discountedPrice}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                  {invoiceDetails?.packages?.map((row) => (
-                    <TableRow sx={{ cursor: 'pointer' }} key={row?.package?.id}>
-                      <TableCell
-                        sx={{
-                          color: '#101010 !important',
-                          fontSize: '14px !important',
-                          fontWeight: '600 !important',
-                        }}
+                        <TableCell
+                          sx={{
+                            color: '#101010 !important',
+                            fontSize: '14px !important',
+                            fontWeight: '600 !important',
+                          }}
+                        >
+                          {row?.package?.name}
+                        </TableCell>
+                        <TableCell>{row.quantity}</TableCell>
+                        <TableCell align='right'>
+                          {row.tip ? row.tip : '-'}
+                        </TableCell>
+                        <TableCell align='right'>{row.actualPrice}</TableCell>
+                        <TableCell align='center'>{row.discount}</TableCell>
+                        <TableCell align='right'>{row.vatAmount}</TableCell>
+                        <TableCell
+                          align='right'
+                          sx={{
+                            color: '#101010 !important',
+                          }}
+                        >
+                          {row.discountedPrice}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                    {invoiceDetails?.memberships?.map((row) => (
+                      <TableRow
+                        sx={{ cursor: 'pointer' }}
+                        key={row?.membership?.id}
                       >
-                        {row?.package?.name}
-                      </TableCell>
-                      <TableCell>{row.quantity}</TableCell>
-                      <TableCell align='right'>
-                        {row.tip ? row.tip : '-'}
-                      </TableCell>
-                      <TableCell align='right'>{row.actualPrice}</TableCell>
-                      <TableCell align='right'>{row.vatAmount}</TableCell>
-                      <TableCell
-                        align='right'
-                        sx={{
-                          color: '#101010 !important',
-                        }}
-                      >
-                        {row.discountedPrice}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                  {invoiceDetails?.memberships?.map((row) => (
-                    <TableRow
-                      sx={{ cursor: 'pointer' }}
-                      key={row?.membership?.id}
-                    >
-                      <TableCell
-                        sx={{
-                          color: '#101010 !important',
-                          fontSize: '14px !important',
-                          fontWeight: '600 !important',
-                        }}
-                      >
-                        {row?.membership?.name}
-                      </TableCell>
-                      <TableCell>{row.quantity}</TableCell>
-                      <TableCell align='right'>
-                        {row.tip ? row.tip : '-'}
-                      </TableCell>
-                      <TableCell align='right'>{row.actualPrice}</TableCell>
-                      <TableCell align='right'>{row.vatAmount}</TableCell>
-                      <TableCell
-                        align='right'
-                        sx={{
-                          color: '#101010 !important',
-                        }}
-                      >
-                        {row.discountedPrice}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                  {invoiceDetails?.giftCertificates?.map((row) => (
-                    <TableRow sx={{ cursor: 'pointer' }} key={row?.code}>
-                      <TableCell
-                        sx={{
-                          color: '#101010 !important',
-                          fontSize: '14px !important',
-                          fontWeight: '600 !important',
-                        }}
-                      >
-                        Gift Card #{row?.code}
-                      </TableCell>
-                      <TableCell>{1}</TableCell>
-                      <TableCell align='right'>
-                        {row.tip ? row.tip : '-'}
-                      </TableCell>
-                      <TableCell align='right'>{row.price}</TableCell>
-                      <TableCell align='right'>{row.vatAmount}</TableCell>
-                      <TableCell
-                        align='right'
-                        sx={{
-                          color: '#101010 !important',
-                        }}
-                      >
-                        {row.discountedPrice}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                        <TableCell
+                          sx={{
+                            color: '#101010 !important',
+                            fontSize: '14px !important',
+                            fontWeight: '600 !important',
+                          }}
+                        >
+                          {row?.membership?.name}
+                        </TableCell>
+                        <TableCell>{row.quantity}</TableCell>
+                        <TableCell align='right'>
+                          {row.tip ? row.tip : '-'}
+                        </TableCell>
+                        <TableCell align='right'>{row.actualPrice}</TableCell>
+                        <TableCell align='center'>{row.discount}</TableCell>
+                        <TableCell align='right'>{row.vatAmount}</TableCell>
+                        <TableCell
+                          align='right'
+                          sx={{
+                            color: '#101010 !important',
+                          }}
+                        >
+                          {row.discountedPrice}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                    {invoiceDetails?.giftCertificates?.map((row) => (
+                      <TableRow sx={{ cursor: 'pointer' }} key={row?.code}>
+                        <TableCell
+                          sx={{
+                            color: '#101010 !important',
+                            fontSize: '14px !important',
+                            fontWeight: '600 !important',
+                          }}
+                        >
+                          Gift Card #{row?.code}
+                        </TableCell>
+                        <TableCell>{1}</TableCell>
+                        <TableCell align='right'>
+                          {row.tip ? row.tip : '-'}
+                        </TableCell>
+                        <TableCell align='right'>{row.price}</TableCell>
+                        <TableCell align='center'>
+                          {row.discount ? row.discount : '-'}
+                        </TableCell>
+                        <TableCell align='right'>{row.vatAmount}</TableCell>
+                        <TableCell
+                          align='right'
+                          sx={{
+                            color: '#101010 !important',
+                          }}
+                        >
+                          {row.discountedPrice}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
               <Box
                 sx={{
                   display: 'flex',
@@ -358,7 +374,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                 <Box
                   sx={{ display: 'flex', flexDirection: 'column', gap: '4px' }}
                 >
-                  {invoiceDetails?.paymentHistory?.length > 0 && (
+                  {/* {invoiceDetails?.paymentHistory?.length > 0 && (
                     <Box
                       sx={{
                         display: 'flex',
@@ -389,7 +405,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                         </Box>
                       ))}
                     </Box>
-                  )}
+                  )} */}
 
                   <Box
                     sx={{ display: 'flex', justifyContent: 'space-between' }}

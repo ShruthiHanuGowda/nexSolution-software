@@ -38,7 +38,10 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
   const [selectedItem, setSelectedItem] = useState([]);
   const [showPackageModal, setShowPackageModal] = useState(false);
   const [selectedDiscountType, setSelectedDiscountType] = useState('');
-  const updateInvoiceTip = useAddInvoiceServiceTip(invoiceId, service?.id);
+  const { mutate: updateInvoiceTip, isLoadingTip } = useAddInvoiceServiceTip(
+    invoiceId,
+    service?.id
+  );
   const setAlert = useSetAtom(alertAtom);
   const [selectedEmployee, setSelectedEmployee] = useState(
     service?.employee?.id

@@ -249,7 +249,7 @@ export const PaymentDrawer = () => {
                     sx={{ display: 'flex', justifyContent: 'space-between' }}
                   >
                     <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                      Gift cart
+                      Gift card
                     </Typography>
                     <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                       {paymentInfo.giftCard.balance}

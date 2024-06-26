@@ -68,10 +68,10 @@ export const EmployeeChangePassModal: React.FC<IEmployeeChangePassModal> = (
             sx={{
               fontSize: { lg: 28, xs: 15 },
               fontWeight: 600,
-              pb: { lg: 3, xs: 0 },
+              pb: { lg: 1, xs: 0 },
             }}
           >
-            Change Password
+            Set / Change Password
           </H4>
           <Body1
             sx={{
@@ -80,17 +80,16 @@ export const EmployeeChangePassModal: React.FC<IEmployeeChangePassModal> = (
               fontSize: { xs: 13 },
             }}
           >
-            Enter the new password for Guy.
+            Enter the new password
           </Body1>
           <Box
             sx={{
               display: 'grid',
               gap: 3,
               width: { lg: '60%', xs: '90%' },
-              mt: 5,
+              mt: 3,
             }}
           >
-            {/* <InputText size='small' label='Email' type='email' /> */}
             <InputText
               size='small'
               label='Password'

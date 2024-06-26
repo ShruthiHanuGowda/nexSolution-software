@@ -824,8 +824,8 @@ export const useEnableAllEmployeesService = (employeeId: string) => {
 
 const updateEmployeePassword = async (
   employeeId: string,
-  branchId: string,
   password: boolean,
+  branchId: string,
   token: string
 ) => {
   const response = await fetch(`${BASE_URL}/employee/${employeeId}/password`, {

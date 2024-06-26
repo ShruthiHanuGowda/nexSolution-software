@@ -40,7 +40,7 @@ const GiftCertificate = ({ invoiceId, giftCertificate }) => {
       onSuccess: () => {
         setAlert({
           open: true,
-          message: 'Gift cart successfully deleted!',
+          message: 'Gift card successfully deleted!',
           severity: 'success',
         });
       },
