@@ -1,18 +1,21 @@
-import React from 'react';
-import Backdrop from '@mui/material/Backdrop';
-import Fade from '@mui/material/Fade';
-import { Box, Modal, Grid } from '@flyksoft/design/components/importer';
+import { Body2, InputText } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import { Box, Grid, Modal } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { CloseSvg } from '@flyksoft/icons/svg';
-import { InputText } from '@flyksoft/design/components';
-import { Body2 } from '@flyksoft/design/components';
+import Backdrop from '@mui/material/Backdrop';
+import Fade from '@mui/material/Fade';
+import { emailPreviewApi, textPreviewApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
+import { useAtom, useSetAtom } from 'jotai';
+import React, { useState } from 'react';
+import { sendText } from '../../AppointmentBooked';
 
 interface MyComponentProps {
   open: boolean;
   onClick: () => void;
   onCancel: () => void;
   onClose: () => void;
+  type: string
 }
 
 export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = ({
@@ -20,7 +23,11 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
   onClose,
   onClick,
   onCancel,
+  type
 }) => {
+  const [sendTextDrawer, setSendTextDrawer] = useAtom(sendText);
+  const [data, setData] = useState('')
+
   return (
     <div>
       <Modal
@@ -71,7 +78,7 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
               fontSize={20}
               fontWeight={600}
             >
-              Send example email
+              Send example  {type === 'email' ? ' Email' : 'text'}
             </Typography>
             <Typography
               mt={1}
@@ -81,13 +88,14 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
               fontSize={16}
               fontWeight={600}
             >
-              Enter an email address below
+              Enter   {type === 'email' ? 'an Email Address' : 'a phone number'} below
             </Typography>
             <Grid sx={{ width: '100%' }}>
               <Body2 mb={2} fontWeight={500} fontSize={13}>
-                Email Address
+
+                {type === 'email' ? ' Email Address' : 'phone number'}
               </Body2>
-              <InputText placeholder='test@gmail.com' size='small' />
+              <InputText placeholder={`  ${type === 'email' ? ' text@site.com' : ''}`} size='small' value={data} onChange={(e) => setData(e.target.value)} />
             </Grid>
             <Grid
               mt={4}
@@ -97,14 +105,28 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
                 mr={1}
                 sx={{ px: 6 }}
                 variant='outlined'
-                onClick={() => onCancelation()}
+                onClick={() => onClose()}
               >
                 Cancel
               </Button>
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => onPermission()}
+                onClick={async () => {
+                  if (type === 'email') {
+                    try {
+                      await emailPreviewApi({ field: sendTextDrawer.feild, emails: data, message: null })
+                    } catch (error) {
+
+                    }
+                  } else {
+                    try {
+                      await textPreviewApi({ field: sendTextDrawer.feild, message: null, phone: { prefix: '', number: data } })
+                    } catch (error) {
+
+                    }
+                  }
+                }}
               >
                 Send example
               </Button>

@@ -60,7 +60,7 @@ export const AllServiceCards: FC<AllServiceCardsProps> = ({ data }) => {
     <Grid
       my={3}
       gap={1}
-      justifyContent={'space-around'}
+      justifyContent={'space-between'}
       sx={{ width: '100%' }}
       container
     >

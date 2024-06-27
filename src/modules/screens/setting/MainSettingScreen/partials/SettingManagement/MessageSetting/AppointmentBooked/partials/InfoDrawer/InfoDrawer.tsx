@@ -1,4 +1,3 @@
-import { useState, FunctionComponent } from 'react';
 import {
   Body2,
   Box,
@@ -6,20 +5,31 @@ import {
   Drawer,
   Subtitle2,
 } from '@flyksoft/design';
-import { CloseSvg } from '@flyksoft/icons/svg';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
+import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { EditSvg } from '@flyksoft/icons/svg';
+import { CloseSvg, EditSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { appointmentBookedResponse } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
+import { useMSABSendForAllBookingsEmailOptions } from 'apis/settings/messageSetting/Appointment Booked/UseAppointmentBooked';
+import { useSetAtom } from 'jotai';
+import { FunctionComponent, useEffect, useState } from 'react';
+import { sendText } from '../../AppointmentBooked';
 import { Customization } from './Customization';
 import { Info } from './info';
 
-export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void }> = (
+export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void, data: appointmentBookedResponse["sendForAllBookingsEmail"] }> = (
   props
 ) => {
-  const [sendForAppointment, setSendForAppointment] = useState(false);
-  const [sendForBooked, setSendForBooked] = useState(false);
+  // const [sendForAppointment, setSendForAppointment] = useState(false);
+  // const [sendForBooked, setSendForBooked] = useState(false);
   const [customize, setCustomize] = useState(false);
+  const [textMessage, setTextMessage] = useState(props.data.message === null ? '' : props.data.message)
+  const { mutateAsync: updatebooking, isLoading } = useMSABSendForAllBookingsEmailOptions()
+  const setAlert = useSetAtom(alertAtom);
+  const sendTexthandler = useSetAtom(sendText);
+
+  useEffect(() => { console.log({ textMessage }) }, [textMessage])
   const list = () => (
     <Box
       sx={{
@@ -57,11 +67,10 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void 
           control={
             <Switch
               disabled
-              defaultChecked={true}
               sx={{ mr: 2 }}
               size='medium'
-              checked={sendForAppointment}
-              onChange={() => setSendForAppointment(!sendForAppointment)}
+              checked={props.data.enableSendForAppointmentBookedOnline}
+              onChange={() => alert("not handler")}
             />
           }
           label='Send for appointments booked online (always required)'
@@ -79,8 +88,8 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void 
               defaultChecked={true}
               sx={{ mr: 2 }}
               size='medium'
-              checked={sendForBooked}
-              onChange={() => setSendForBooked(!sendForBooked)}
+              checked={props.data.enableSendForAppointmensBookedByStaff}
+              onChange={() => updatebooking({ enableSendForAppointmentsBookedByStaff: !props.data.enableSendForAppointmensBookedByStaff })}
             />
           }
           label='Send for appointments booked by a employee member'
@@ -114,17 +123,25 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void 
           onClick={() => setCustomize(true)}
         >
           Customize
-        </Button> : <Box>&nbsp;</Box>}
-        <Body2 fontSize={16} fontWeight={600} sx={{
+        </Button> :
+
+          <Box>&nbsp;</Box>}
+        <Body2 fontSize={16} fontWeight={600} onClick={() => sendTexthandler({ type: 'email', open: true, feild: '' })} sx={{
           color: '#5546A0',
           borderBottom: '1px solid #5546A0',
           cursor: 'pointer'
-        }}>
+        }}
+
+        //
+        >
+
           Send a test
+
+
         </Body2>
       </Box>
       {
-        customize ? <Customization /> : <Info />
+        customize ? <Customization textMessage={textMessage} setTextMessage={setTextMessage} onClose={() => { props.onClose(); setCustomize(false) }} /> : <Info textMessage={textMessage} />
       }
     </Box >
   );
@@ -142,7 +159,11 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void 
           open={props.open}
           onClose={props.onClose}
         >
-          {list()}
+          {isLoading ?
+            <Loading></Loading>
+            :
+            list()
+          }
         </Drawer>
       </div>
     </>

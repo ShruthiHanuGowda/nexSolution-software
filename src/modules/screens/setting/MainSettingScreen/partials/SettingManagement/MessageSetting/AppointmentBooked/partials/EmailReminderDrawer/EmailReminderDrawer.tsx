@@ -1,4 +1,3 @@
-import { useState, FunctionComponent } from 'react';
 import {
   Body2,
   Box,
@@ -6,16 +5,17 @@ import {
   Drawer,
   Subtitle2,
 } from '@flyksoft/design';
-import { CloseSvg } from '@flyksoft/icons/svg';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { EditSvg } from '@flyksoft/icons/svg';
+import { CloseSvg, EditSvg } from '@flyksoft/icons/svg';
+import { FunctionComponent, useState } from 'react';
 import { Customization } from './Customization';
 import { Info } from './info';
 
-export const EmailReminderDrawer: FunctionComponent<{ open: boolean, onClose: () => void }> = (
+export const EmailReminderDrawer: FunctionComponent<{ open: boolean, onClose: () => void, feild: string, data: { category?: number | undefined; message?: string | undefined; }; }> = (
   props
 ) => {
   const [customize, setCustomize] = useState(false);
+  const [textMessage, setTextMessage] = useState(props.data.message)
   const list = () => (
     <Box
       sx={{
@@ -81,7 +81,7 @@ export const EmailReminderDrawer: FunctionComponent<{ open: boolean, onClose: ()
         </Body2>
       </Box>
       {
-        customize ? <Customization /> : <Info />
+        customize ? <Customization setTextMessage={setTextMessage} textMessage={textMessage} onClose={props.onClose} feild={props.feild} /> : <Info textMessage={textMessage} />
       }
     </Box >
   );

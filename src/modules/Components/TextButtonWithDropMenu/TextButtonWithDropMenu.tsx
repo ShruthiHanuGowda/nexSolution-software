@@ -1,9 +1,9 @@
-import React from 'react';
 import {
-  Box,
   Body2,
+  Box,
 } from '@flyksoft/design/components';
 import { DropMenue } from '@flyksoft/modules/Components';
+import React from 'react';
 
 interface IDropMenue {
   lable: string;
@@ -36,7 +36,7 @@ export const TextButtonWithDropMenu: React.FC<ITextButtonWithDropMenu> = (props)
         </Body2>
       </Box>
       <Box mt={-1} ml={1}>
-        <DropMenue info={props} items={props.items} />
+        <DropMenue info={props} items={props.items} verticalMenueSvg={false} />
       </Box>
     </Box>
   )

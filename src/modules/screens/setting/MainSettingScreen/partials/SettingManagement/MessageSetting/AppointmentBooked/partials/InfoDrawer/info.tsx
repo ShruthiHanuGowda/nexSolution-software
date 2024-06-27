@@ -2,8 +2,9 @@ import {
   Body2,
   Box,
 } from '@flyksoft/design';
+import { FC } from 'react';
 
-export const Info = () => {
+export const Info: FC<{ textMessage: string | undefined }> = ({ textMessage }) => {
   return (
     <Box mt={4} sx={{
       borderTop: '10px solid #E0DDEE !important',
@@ -55,6 +56,11 @@ export const Info = () => {
             at 4:30 PM
           </Body2>
         </Box>
+        {textMessage &&
+          <Body2 mt={2} dangerouslySetInnerHTML={{ __html: textMessage }}>
+
+          </Body2>}
+
         <Body2 mt={3} fontWeight={600} fontSize={15}>
           Cancellation policy:
         </Body2>

@@ -1,9 +1,11 @@
-import { Message } from '@flyksoft/modules/Components/Message/Message';
 import {
   Box,
 } from '@flyksoft/design';
+import { Message } from '@flyksoft/modules/Components/Message/Message';
 
-export const Text = () => {
+import { FC } from 'react';
+
+export const Text: FC<{ textMessage: string | undefined }> = ({ textMessage }) => {
   return (
     <Box mt={3} sx={{
       border: '1px solid #C0C0C0',
@@ -11,7 +13,9 @@ export const Text = () => {
       textAlign: 'end',
       minHeight: '300px'
     }} p={10} pt={3} pl={5}>
-      <Message text={"You're all set! You have an appointment at test today, March 16 at 10:45 AM. Click here to reschedule or cancel: https://flyksoft.com/vr549"} />
+      <Message
+        text={`You re all set! You have an appointment at test today, March 16 at 10:45 AM <br/><br/> ${textMessage && textMessage + '<br/> <br/> '} Click here to reschedule or cancel: https://flyksoft.com/vr549`}
+      />
     </Box>
   )
 }
