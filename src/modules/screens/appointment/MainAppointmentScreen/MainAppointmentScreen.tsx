@@ -17,6 +17,7 @@ import {
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, Box, openLeftSidebarAtom } from '@flyksoft/design';
+import { languageAtom } from '@flyksoft/design/components/layout/TopHeader/partials';
 import { AwardSvg, EditSvg } from '@flyksoft/icons/svg';
 import { RepeateSvg } from '@flyksoft/icons/svg/common/RepeateSvg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
@@ -109,6 +110,7 @@ export const newAppintmentTimeAtom = atom(false);
 
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
+  const lang = useAtomValue(languageAtom);
   const [openMoveModal, setOpenMoveModal] = useState({
     open: false,
     appointmentId: '',
@@ -116,8 +118,8 @@ const MainAppointmentScreen = () => {
     date: '',
     startAt: '',
   });
-  const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
-  const [openLeftSidebar, setOpenLeftSidebar] = useAtom(openLeftSidebarAtom);
+  const setAppointmentInfo = useSetAtom(appointmentAtom);
+  const openLeftSidebar = useAtomValue(openLeftSidebarAtom);
 
   const [openWorkingHourModal, setOpenWorkingHourModal] = useState(false);
   const setPaymentInfo = useSetAtom(paymentAtom);
@@ -159,7 +161,7 @@ const MainAppointmentScreen = () => {
   const [selectedDate, setSelectedDate] = useState(
     dayjs(new Date().toLocaleDateString())
   );
-  const [timeInfo, setTimeInfo] = useAtom(appintmentTimeAtom);
+  const setTimeInfo = useSetAtom(appintmentTimeAtom);
   const [employees, setEmployees] = useState();
 
   const { data: searchEmployee } = useGetEmployeesSearch(' ');
@@ -324,7 +326,6 @@ const MainAppointmentScreen = () => {
           const workingStart = new Date(
             `${workingDate.toISOString().split('T')[0]}T${time.startAt}`
           );
-          console.log('workingStart', workingStart);
           const workingEnd = new Date(
             `${workingDate.toISOString().split('T')[0]}T${time.endAt}`
           );
@@ -984,7 +985,15 @@ const MainAppointmentScreen = () => {
               return (
                 <div
                   style={{ width: '100vw' }}
-                  className={index !== 0 ? 'hide-axis' : ''}
+                  className={
+                    lang === 'ar'
+                      ? index === appointments?.results?.length - 1
+                        ? ''
+                        : 'hide-axis'
+                      : index !== 0
+                        ? 'hide-axis'
+                        : ''
+                  }
                   key={item.employee.id}
                   data-employee-id={item.employee.id}
                 >

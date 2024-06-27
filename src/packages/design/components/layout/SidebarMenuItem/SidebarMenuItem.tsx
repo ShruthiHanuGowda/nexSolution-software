@@ -36,7 +36,7 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
                   location.pathname === '/en/'
                 )
                   return 'active-link';
-                return isActive && props.title !== 'Dashboard'
+                return isActive && props.title !== t('Dashboard')
                   ? 'active-link'
                   : '';
               }
@@ -44,7 +44,10 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
         }
         to={props.href ?? '#'}
         onClick={() => {
-          if (props.title === 'Appointment' || props.title === 'Settings') {
+          if (
+            props.title === t('Appointment') ||
+            props.title === t('Settings')
+          ) {
             setFinalCheckout('');
             setSingleCheckoutDrawer('');
           }

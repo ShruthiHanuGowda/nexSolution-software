@@ -6,16 +6,16 @@ import backend from 'i18next-http-backend';
 
 import { App } from '@flyksoft/app';
 
-import global_ar from '../dist/locales/ar/translation.json';
-import global_en from '../dist/locales/en/translation.json';
-import global_fa from '../dist/locales/fa/translation.json';
+import global_ar from '../public/locales/ar/translation.json';
+import global_en from '../public/locales/en/translation.json';
+import global_fa from '../public/locales/fa/translation.json';
 
 i18next
   .use(backend)
   .use(languageDetector)
   .use(initReactI18next)
   .init({
-    lng: localStorage.getItem('lang') || 'ar', // Use stored language or 'en' as default
+    lng: localStorage.getItem('lang') || 'en', // Use stored language or 'en' as default
     keySeparator: false,
     fallbackLng: 'en',
     resources: {
