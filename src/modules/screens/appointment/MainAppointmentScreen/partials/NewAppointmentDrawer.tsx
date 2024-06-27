@@ -55,7 +55,6 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
     props?.appointments,
     selectedAppintmentTime?.employee
   );
-  console.log('isInWorkingHours', isInWorkingHours, selectedAppintmentTime);
   useEffect(() => {
     const date1 = new Date(selectedAppintmentTime?.time?.start);
     const hours = date1.getHours().toString().padStart(2, '0'); // get hours and pad with 0 if necessary

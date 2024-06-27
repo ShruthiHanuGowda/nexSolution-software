@@ -6,6 +6,8 @@ import { theme as designTheme } from '@flyksoft/design';
 import { languageAtom } from '@flyksoft/design/components/layout/TopHeader/partials';
 import { mergeObject } from '@flyksoft/helpers/objectHelpers';
 
+import { RtlProvider } from '../RtlProvider/RtlProvider';
+
 import type { ThemeProviderProps } from './types';
 
 export const ThemeProvider: FC<ThemeProviderProps> = ({ children, theme }) => {
@@ -21,10 +23,10 @@ export const ThemeProvider: FC<ThemeProviderProps> = ({ children, theme }) => {
   }, [direction]);
 
   return (
-    // <RtlProvider direction={direction}>
-    <MuiThemeProvider theme={finalTheme}>
-      <div dir={direction}>{children}</div>
-    </MuiThemeProvider>
-    // </RtlProvider>
+    <RtlProvider direction={direction}>
+      <MuiThemeProvider theme={finalTheme}>
+        <div dir={direction}>{children}</div>
+      </MuiThemeProvider>
+    </RtlProvider>
   );
 };

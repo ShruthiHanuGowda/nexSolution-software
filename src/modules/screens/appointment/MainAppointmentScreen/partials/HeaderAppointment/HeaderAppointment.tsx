@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { TextField } from '@mui/material';
 import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
@@ -9,6 +10,7 @@ import { useCreateInvoice } from 'apis/Invoice/invoiceApi';
 import { useAtomValue, useSetAtom } from 'jotai';
 
 import { Body1, Body2, Box, ButtonBase, IconButton } from '@flyksoft/design';
+import { languageAtom } from '@flyksoft/design/components/layout/TopHeader/partials';
 import { AddSvg, ArrowLeft, ArrowRight, FilterSvg } from '@flyksoft/icons/svg';
 import { DocumentSvg } from '@flyksoft/icons/svg/common/DocumentSvg';
 
@@ -31,6 +33,7 @@ const StyledToggleButtonGroup = styled(ToggleButtonGroup)(({ theme }) => ({
     },
   },
 }));
+
 export const HeaderAppointment = ({
   handleViewChange,
   handleTodayClick,
@@ -41,6 +44,7 @@ export const HeaderAppointment = ({
   selectedDate,
   setSelectedDate,
 }) => {
+  const { t } = useTranslation();
   const [alignment, setAlignment] = React.useState('left');
   const createInvoice = useCreateInvoice();
   const setSingleCheckoutDrawer = useSetAtom(singleCheckoutDrawerAtom);
@@ -51,6 +55,7 @@ export const HeaderAppointment = ({
     setAlignment(newAlignment);
   };
   const agenda = useAtomValue(agendaFilterAtom);
+  const lang = useAtomValue(languageAtom);
 
   return (
     <Box
@@ -71,13 +76,13 @@ export const HeaderAppointment = ({
     >
       <Box sx={{ display: 'flex', gap: 1 }}>
         <Body1 onClick={handleTodayClick} sx={{ cursor: 'pointer' }}>
-          Today
+          {t('Today')}
         </Body1>
         <ButtonBase onClick={handlePrevClick}>
-          <ArrowLeft />
+          {lang === 'ar' ? <ArrowRight /> : <ArrowLeft />}
         </ButtonBase>
         <ButtonBase onClick={handleNextClick}>
-          <ArrowRight />
+          {lang === 'ar' ? <ArrowLeft /> : <ArrowRight />}
         </ButtonBase>
         {/* <Body1>{currentDate}</Body1> */}
         <StyledDatePicker
@@ -124,21 +129,21 @@ export const HeaderAppointment = ({
                 aria-label='left aligned'
                 onClick={() => handleViewChange('timeGridDay')}
               >
-                <Body2 sx={{ px: 3 }}>Day</Body2>
+                <Body2 sx={{ px: 3 }}>{t('Day')}</Body2>
               </ToggleButton>
               <ToggleButton
                 value='center'
                 aria-label='centered'
                 onClick={() => handleViewChange('timeGridWeek')}
               >
-                <Body2 sx={{ px: 3 }}>Week</Body2>
+                <Body2 sx={{ px: 3 }}>{t('Week')}</Body2>
               </ToggleButton>
               <ToggleButton
                 value='right'
                 aria-label='right aligned'
                 onClick={() => handleViewChange('dayGridMonth')}
               >
-                <Body2 sx={{ px: 3 }}>Month</Body2>
+                <Body2 sx={{ px: 3 }}>{t('Month')}</Body2>
               </ToggleButton>
             </StyledToggleButtonGroup>
           </Paper>
@@ -191,7 +196,7 @@ export const HeaderAppointment = ({
           }}
         >
           <DocumentSvg />
-          Waitist
+          {t('Waitist')}
         </IconButton>
         <IconButton
           onClick={() => onFilterClick()}

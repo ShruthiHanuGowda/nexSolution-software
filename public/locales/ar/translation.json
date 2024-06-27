@@ -7,5 +7,22 @@
   "Products": "المنتجات",
   "Employees": "الموظفين",
   "Reports": "التقارير",
-  "Settings": "إعدادات"
+  "Settings": "إعدادات",
+  "Today": "اليوم",
+  "Day": "يوم",
+  "Week": "أسبوع",
+  "Month": "شهر",
+  "Waitist": "منتظر",
+  "Cancel": "إلغاء",
+  "Apply": "ينشط",
+  "Agenda": "جدول أعمال",
+  "Filter": "تصفية",
+  "Select All": "اختر الكل",
+  "Clear": "مسح",
+  "Resources": "موارد",
+  "Category": "فئة",
+  "Employee": "موظف",
+  "Direct Checkout": "الدفع المباشر",
+  "Checkout": "الدفع",
+  "Subtotal": "المجموع"
 }

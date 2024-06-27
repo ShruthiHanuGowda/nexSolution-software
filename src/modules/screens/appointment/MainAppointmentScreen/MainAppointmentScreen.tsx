@@ -927,6 +927,7 @@ const MainAppointmentScreen = () => {
           {appointmentFilter?.employeeIds?.length === 0 ? (
             <div style={{ width: '100vw' }}>
               <FullCalendar
+                locale={lang === 'ar' ? 'ar' : 'en'}
                 plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
                 editable={true}
                 droppable={true}
@@ -998,6 +999,7 @@ const MainAppointmentScreen = () => {
                   data-employee-id={item.employee.id}
                 >
                   <FullCalendar
+                    locale={lang === 'ar' ? 'ar' : 'en'}
                     data-employee-id={item.employee.id}
                     key={currentView}
                     ref={calendarRefs[index]}
@@ -1074,7 +1076,7 @@ const MainAppointmentScreen = () => {
                         const date = args.date;
                         const options = { weekday: 'short', day: 'numeric' };
                         const dateString = new Intl.DateTimeFormat(
-                          'en-US',
+                          lang,
                           options
                         ).format(date);
                         const [weekday, day] = dateString.split(' ');
@@ -1096,7 +1098,7 @@ const MainAppointmentScreen = () => {
                         const date = args.date;
                         const options = { weekday: 'long' };
                         const dateString = new Intl.DateTimeFormat(
-                          'en-US',
+                          lang,
                           options
                         ).format(date);
                         return dateString;
