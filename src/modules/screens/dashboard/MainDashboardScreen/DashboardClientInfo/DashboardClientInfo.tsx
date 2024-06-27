@@ -1,15 +1,18 @@
+import { useTranslation } from 'react-i18next';
+
 import { Grid, useTheme } from '@flyksoft/design';
 
 import { DashboardClientInfoCard } from './partials';
 
 export const DashboardClientInfo = () => {
   const theme = useTheme();
+  const { t } = useTranslation();
 
   return (
     <Grid container spacing={2.5}>
       <Grid item lg={4} xs={12}>
         <DashboardClientInfoCard
-          title='Appointment Booked'
+          title={t('Appointment Booked')}
           statistics={[20, 50]}
           chartData={[
             {
@@ -27,7 +30,7 @@ export const DashboardClientInfo = () => {
       </Grid>
       <Grid item lg={4} xs={12}>
         <DashboardClientInfoCard
-          title='Online Clients'
+          title={t('Online Clients')}
           statistics={[10, 105]}
           chartData={[
             {
@@ -45,7 +48,7 @@ export const DashboardClientInfo = () => {
       </Grid>
       <Grid item lg={4} xs={12}>
         <DashboardClientInfoCard
-          title='New Clients'
+          title={t('New Clients')}
           statistics={[5, 100]}
           chartData={[
             {

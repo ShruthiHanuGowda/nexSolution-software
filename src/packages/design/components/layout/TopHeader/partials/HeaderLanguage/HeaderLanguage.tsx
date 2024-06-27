@@ -1,19 +1,28 @@
-import { useRecoilState } from 'recoil';
+import { useEffect } from 'react';
+import i18next from 'i18next';
+import { useAtom } from 'jotai';
+import { atomWithStorage } from 'jotai/utils';
 
 import { Avatar, Box, H5 } from '@flyksoft/design';
-import { languageAtom } from '@flyksoft/system/store';
 
+export const languageAtom = atomWithStorage('lang', 'en');
 export const HeaderLanguage = () => {
-  const [language, setLanguage] = useRecoilState(languageAtom);
+  const [language, setLanguage] = useAtom(languageAtom);
+
+  useEffect(() => {
+    i18next.changeLanguage(language);
+  }, [language]);
+
   return (
     <>
       <Box
-        onClick={() =>
+        onClick={() => {
           setLanguage((prev) => {
-            if (prev === 'en') return 'ar';
-            return 'en';
-          })
-        }
+            const newLang = prev === 'en' ? 'ar' : 'en';
+            i18next.changeLanguage(newLang);
+            return newLang;
+          });
+        }}
         sx={{
           display: 'flex',
           gap: 3,

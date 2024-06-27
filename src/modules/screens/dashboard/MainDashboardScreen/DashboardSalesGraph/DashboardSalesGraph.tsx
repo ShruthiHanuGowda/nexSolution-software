@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { Select } from '@mui/material';
 import { LineChart } from '@mui/x-charts';
@@ -18,6 +19,8 @@ const xData = [
   'Nov,12 ',
 ];
 export const DashboardSalesGraph = () => {
+  const { t } = useTranslation();
+
   return (
     <Box
       sx={{
@@ -35,7 +38,7 @@ export const DashboardSalesGraph = () => {
           pb: 2,
         }}
       >
-        Sales Graph
+        {t('Sales Graph')}
       </H5>
       <Box
         sx={{
