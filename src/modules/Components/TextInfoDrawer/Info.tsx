@@ -1,11 +1,12 @@
-import React from 'react'
 import {
   Box,
 } from '@flyksoft/design';
 import { Message } from '@flyksoft/modules/Components/Message/Message';
+import React from 'react';
 
 interface IInfoProps {
   message: string;
+  textMessage: string | undefined;
 }
 
 export const Info: React.FC<IInfoProps> = (props) => {
@@ -16,7 +17,7 @@ export const Info: React.FC<IInfoProps> = (props) => {
       textAlign: 'end',
       minHeight: '300px'
     }} p={10} pt={3} pl={5}>
-      <Message text={props.message} />
+      <Message text={props.message + props.textMessage} />
     </Box>
   )
 }

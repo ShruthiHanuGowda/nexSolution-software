@@ -1,25 +1,24 @@
-import { useState, useRef } from 'react';
-import { useTheme } from '@mui/system';
 import {
-  Box,
-  Grid,
   Body2,
-  FormControlLabel,
-  Radio,
+  Box,
+  Grid
 } from '@flyksoft/design/components';
-import { MessageIconSvg, MessageCloudIconSvg } from '@flyksoft/icons/svg';
+import { AddSquare, MessageCloudIconSvg, MessageIconSvg } from '@flyksoft/icons/svg';
+import { DropMenue, GetPermissionModal } from '@flyksoft/modules/Components';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
-import { AddSquare } from '@flyksoft/icons/svg';
-import { DropMenue } from '@flyksoft/modules/Components';
-import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
-import { MenuGrouped } from '@flyksoft/modules/Components/MenuGrouped/MenuGrouped';
-import RadioGroup from '@mui/material/RadioGroup';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { useTheme } from '@mui/system';
+import { appointmentBookedResponse, deleteMessageSettingssetInternalEmailsApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
+import { useSetAtom } from 'jotai';
+import { useRef, useState } from 'react';
 
 interface ISendProps {
   TextMessageClick: () => void;
   EmailMessageClick: () => void;
-  InternalClick: () => void;
+  internalDrawerOnlineBooking: () => void;
+  internalDraweremployeeBooking: () => void;
+  AppointmentBookedData: appointmentBookedResponse
 }
 
 interface ISendOption {
@@ -33,15 +32,46 @@ export const Send: React.FC<ISendProps> = (props) => {
   const theme = useTheme();
   const [permModalOpen, setPermModalOpen] = useState(false);
   const [sendForOnlineBooking, setSendForOnlineBooking] = useState(false);
-  const [sendForEmployee, setSendForEmployee] = useState(false);
+  const [sendForEmployee, setSendForEmployee] = useState(true);
   const [sendForEmployeeText, setSendForEmployeeText] = useState(false);
   const [appointmentStat, setAppointmentStat] = useState('');
-  const DropMenueItems = [
-    {
-      lable: 'Delete',
-      onClick: () => setPermModalOpen(true),
-    },
-  ];
+  const [deletefields, setDeletefields] = useState('')
+  const setAlert = useSetAtom(alertAtom);
+  const DropMenueItems = {
+
+    allBookingemail: [
+      {
+        lable: 'Delete',
+        onClick: () => { setDeletefields(''), setPermModalOpen(true) },
+        icon: <></>
+
+      },
+    ],
+    allBookingText: [
+      {
+        lable: 'Delete',
+        onClick: () => { setDeletefields('appointmentBooked.sendForAllBookingsText'), setPermModalOpen(true) },
+        icon: <></>
+
+      },
+    ],
+    onlinebookingOnly: [
+      {
+        lable: 'Delete',
+        onClick: () => { setDeletefields('appointmentBooked.sendForOnlineBookingsOnly'), setPermModalOpen(true) },
+        icon: <></>
+
+      },
+    ],
+    staffBookingOnly: [
+      {
+        lable: 'Delete',
+        onClick: () => { setDeletefields('appointmentBooked.sendForStaffMadeBookingsOnly'), setPermModalOpen(true) },
+        icon: <></>
+
+      },
+    ]
+  }
 
 
   const [showFilter, setShowFilter] = useState(false);
@@ -65,11 +95,11 @@ export const Send: React.FC<ISendProps> = (props) => {
     },
   ]);
 
-  const sendOptionClickHandler = (value: string) => {
-    const sendOptionItem = sendOption.find((item) => item.value === value);
-    setSendOption((prevState) => prevState.filter((val) => val.value !== value));
-    setChosenOptions((prevState) => ([...prevState, sendOptionItem]));
-  };
+  // const sendOptionClickHandler = (value: string) => {
+  //   const sendOptionItem = sendOption.find((item) => item.value === value);
+  //   setSendOption((prevState) => prevState.filter((val) => val.value !== value));
+  //   setChosenOptions((prevState) => ([...prevState, sendOptionItem]));
+  // };
 
   const sendOptionDeleteHandler = (value: string) => {
     const sendOptionItem = chosenOptions.find((item) => item.value === value)
@@ -77,12 +107,39 @@ export const Send: React.FC<ISendProps> = (props) => {
     setSendOption((prevState) => [...prevState, sendOptionItem]);
   };
 
-  const DropMenueItemsOption = [
-    {
-      lable: 'Delete',
-      onClick: (value) => sendOptionDeleteHandler(value.text),
-    },
-  ];
+  const DropMenueItemsOption = {
+    allBookingemail: [
+      {
+        lable: 'Delete',
+        onClick: (value: any) => { setDeletefields(''), sendOptionDeleteHandler(value.text) },
+        icon: ''
+
+      },
+    ],
+    allBookingText: [
+      {
+        lable: 'Delete',
+        onClick: (value: any) => { setDeletefields('appointmentBooked.sendForAllBookingsText'), sendOptionDeleteHandler(value.text) },
+        icon: ''
+      },
+    ],
+    onlinebookingOnly: [
+      {
+        lable: 'Delete',
+        onClick: (value: any) => { setDeletefields('appointmentBooked.sendForOnlineBookingsOnly'), sendOptionDeleteHandler(value.text) },
+
+        icon: ''
+      },
+    ],
+    staffBookingOnly: [
+      {
+        lable: 'Delete',
+        onClick: (value: any) => { setDeletefields('appointmentBooked.sendForStaffMadeBookingsOnly'), sendOptionDeleteHandler(value.text) },
+
+        icon: ''
+      },
+    ]
+  };
 
   function handleStatChange(event: React.ChangeEvent<HTMLInputElement>) {
     setAppointmentStat((event.target as HTMLInputElement).value);
@@ -101,7 +158,7 @@ export const Send: React.FC<ISendProps> = (props) => {
       flexDirection: 'column'
     }}
       p={3}>
-      <Grid item>
+      {/* <Grid item>
         <Body2 fontWeight={500} fontSize={16}>
           Set appointment status to:
         </Body2>
@@ -140,10 +197,12 @@ export const Send: React.FC<ISendProps> = (props) => {
           </Body2>
         </RadioGroup>
 
-      </Grid>
+      </Grid> */}
       <Body2 fontWeight={500} fontSize={16}>
         Send for all bookings:
       </Body2>
+
+
       <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <Box mt={3} sx={{
           borderRadius: (theme: any) => theme.spacing(2.5),
@@ -163,6 +222,8 @@ export const Send: React.FC<ISendProps> = (props) => {
           &nbsp;
         </Box>
       </Box>
+
+
       <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <Box sx={{
           borderRadius: (theme: any) => theme.spacing(2.5),
@@ -179,28 +240,43 @@ export const Send: React.FC<ISendProps> = (props) => {
           </Body2>
         </Box>
         <Box mt={-1} ml={1}>
-          <DropMenue items={DropMenueItems} />
+          <DropMenue items={DropMenueItems.allBookingText} verticalMenueSvg={false} />
         </Box>
       </Box>
+
       <Body2 fontWeight={500}>
         Send for online bookings only:
       </Body2>
       <Box mt={2}>
         {
-          sendForOnlineBooking ?
+          props.AppointmentBookedData.sendForOnlineBookingsOnly && props.AppointmentBookedData.sendForOnlineBookingsOnly.length > 0 || sendForOnlineBooking ?
             <TextButtonWithDropMenu
-              items={DropMenueItems}
-              onClick={() => props.InternalClick()}
+              items={DropMenueItems.onlinebookingOnly}
+              onClick={() => props.internalDrawerOnlineBooking()}
               Icon={<MessageIconSvg />}
               text={'Internal notification to specific email address'}
             /> :
             <ClickText ClickIcon={<AddSquare />} text='Add message' onClick={() => setSendForOnlineBooking(true)} />
         }
       </Box>
+
+
       <Body2 mt={3}>
         Send for employee-made bookings only:
       </Body2>
-      <Box mt={2} ref={boxRef}>
+      <Box mt={2}>
+        {
+          props.AppointmentBookedData.sendForStaffMadeBookingsOnly && props.AppointmentBookedData.sendForStaffMadeBookingsOnly.length > 0 || sendForOnlineBooking ?
+            <TextButtonWithDropMenu
+              items={DropMenueItems.staffBookingOnly}
+              onClick={() => props.internalDraweremployeeBooking()}
+              Icon={<MessageIconSvg />}
+              text={'Internal notification to specific email address'}
+            /> :
+            <ClickText ClickIcon={<AddSquare />} text='Add message' onClick={() => setSendForOnlineBooking(true)} />
+        }
+      </Box>
+      {/* <Box mt={2} ref={boxRef}>
         <Box mt={2}>
           {chosenOptions.map((chosen) => (
             <TextButtonWithDropMenu
@@ -228,13 +304,26 @@ export const Send: React.FC<ISendProps> = (props) => {
             items={sendOption}
           />
           : null}
-      </Box>
+      </Box> */}
+
       <GetPermissionModal
-        onCancelation={() => setPermModalOpen(false)}
+        onCancelation={() => { setPermModalOpen(false) }}
         onClose={() => setPermModalOpen(false)}
         permButtonText='Confirm'
         title='Remove Message?'
-        onPermission={() => setPermModalOpen(false)}
+        onPermission={async () => {
+          try {
+            await deleteMessageSettingssetInternalEmailsApi(deletefields);
+            setPermModalOpen(false)
+            setAlert({
+              open: true,
+              message: `Delete successfully`,
+              severity: 'success',
+            });
+          } catch (error) {
+
+          }
+        }}
         open={permModalOpen}
         subtitle='Are you sure you want to remove this message?'
       />

@@ -1,14 +1,16 @@
-import React, { useState } from 'react';
 import {
   Body2,
   Box,
 } from '@flyksoft/design';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { WYSEditor } from '@flyksoft/modules/Components';
 import {
   Tab,
   Tabs,
 } from '@flyksoft/design/components';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { WYSEditor } from '@flyksoft/modules/Components';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { useSetAtom } from 'jotai';
+import React, { Dispatch, SetStateAction, useState } from 'react';
 import { Message } from '../Message/Message';
 
 function CustomTabPanel(props: any) {
@@ -27,11 +29,15 @@ function CustomTabPanel(props: any) {
 }
 
 interface ICustomizationProps {
-  message: string;
+  message: string; setTextMessage: Dispatch<SetStateAction<string | undefined>>; textMessage: string | undefined;
+  onClose: () => void;
+  feild: any
 }
 
 export const Customization: React.FC<ICustomizationProps> = (props) => {
   const [value, setValue] = useState(0);
+  const setAlert = useSetAtom(alertAtom);
+
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -72,13 +78,13 @@ export const Customization: React.FC<ICustomizationProps> = (props) => {
           <Body2 mt={3} mb={2} sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
             Additional Text
           </Body2>
-          <WYSEditor />
+          <WYSEditor placeholder={undefined} onChange={props.setTextMessage} value={props.textMessage} />
         </Box>
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
         <Box m={2}>
           <Message
-            text={props.message}
+            text={props.message + props.textMessage}
           />
         </Box>
       </CustomTabPanel>
@@ -94,14 +100,30 @@ export const Customization: React.FC<ICustomizationProps> = (props) => {
         <Button
           sx={{ px: 5 }}
           variant='outlined'
-          onClick={() => { }}
+          onClick={() => props.onClose()}
         >
           Cancel
         </Button>
         <Button
           sx={{ borderRadius: '10px !important', px: 6 }}
           variant='contained'
-          onClick={() => { }}
+          onClick={async () => {
+
+            try {
+              // await UpdateMessageSettingsTextPartsApi({ field: "props.feild", message: String(props.message) })
+              alert("no handler")
+              setAlert({
+                open: true,
+
+                message: `save successfully!`,
+                severity: 'success',
+              });
+            } catch (error) {
+
+            }
+
+
+          }}
         >
           Save
         </Button>

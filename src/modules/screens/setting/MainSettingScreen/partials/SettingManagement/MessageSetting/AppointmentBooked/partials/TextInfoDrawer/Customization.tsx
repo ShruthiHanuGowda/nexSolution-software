@@ -1,16 +1,21 @@
-import { useState } from 'react';
 import {
   Body2,
   Box,
+  Typography,
 } from '@flyksoft/design';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { Typography } from '@flyksoft/design';
 import {
   InputText,
   Tab,
   Tabs,
 } from '@flyksoft/design/components';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { Message } from '@flyksoft/modules/Components/Message/Message';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { ROUTES } from '@flyksoft/routes/router';
+import { UpdateMessageSettingsTextPartsApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
+import { useSetAtom } from 'jotai';
+import { Dispatch, FC, SetStateAction, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 function CustomTabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -26,8 +31,10 @@ function CustomTabPanel(props: any) {
     </div>
   );
 }
-export const Customization = () => {
+export const Customization: FC<{ textMessage: string | undefined; setTextMessage: Dispatch<SetStateAction<(string | undefined)>>; onClose: () => void }> = ({ textMessage, setTextMessage, onClose }) => {
   const [value, setValue] = useState(0);
+  const Navigate = useNavigate()
+  const setAlert = useSetAtom(alertAtom);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -72,20 +79,21 @@ export const Customization = () => {
             </span>
             <span style={{
               color: '#5546A0', width: 'fit-content', borderBottom: '1px solid #5546A0', marginLeft: '3px'
-            }}>
+            }}
+              onClick={() => Navigate(ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_CANCELLED.main.href)}>
               Cancelation Setting
             </span>
           </Typography>
           <Body2 mt={3} mb={2} sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
             Additional Text
           </Body2>
-          <InputText multiline rows={4} placeholder="Enter additional text (html)" />
+          <InputText multiline rows={4} value={textMessage} onChange={(e) => setTextMessage(e.target.value)} placeholder="Enter additional text (html)" />
         </Box>
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
         <Box m={2}>
           <Message
-            text='You re all set! You have an appointment at test today, March 16 at 10:45 AM Click here to reschedule or cancel: https://flyksoft.com/vr549'
+            text={`You re all set! You have an appointment at test today, March 16 at 10:45 AM <br/><br/> ${textMessage && textMessage + '<br/> <br/> '} Click here to reschedule or cancel: https://flyksoft.com/vr549`}
           />
         </Box>
       </CustomTabPanel>
@@ -103,14 +111,30 @@ export const Customization = () => {
         <Button
           sx={{ px: 5 }}
           variant='outlined'
-          onClick={() => { }}
+          onClick={() => { onClose() }}
         >
           Cancel
         </Button>
         <Button
           sx={{ borderRadius: '10px !important', px: 6 }}
           variant='contained'
-          onClick={() => { }}
+          onClick={async () => {
+
+            try {
+              await UpdateMessageSettingsTextPartsApi({ field: "appointmentBooked.sendForAllBookingsText", message: String(textMessage) })
+
+              setAlert({
+                open: true,
+
+                message: `save successfully!`,
+                severity: 'success',
+              });
+            } catch (error) {
+
+            }
+
+
+          }}
         >
           Save
         </Button>

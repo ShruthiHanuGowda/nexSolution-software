@@ -24,6 +24,8 @@ const Authentication: React.FC<WrapperProps> = ({ children }) => {
     axios.interceptors.response.use(
       (response) => response,
       (error) => {
+        // alert("ss")
+
         if (error.response.status === 401) {
           localStorage.removeItem('loginData');
           window.location.href = 'en/auth/login';

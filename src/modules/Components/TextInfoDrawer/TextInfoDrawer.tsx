@@ -11,19 +11,26 @@ import { Info } from './Info';
 import { Customization } from './Customization';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg';
+import { useSetAtom } from 'jotai';
+import { sendText } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentBooked/AppointmentBooked';
 
 interface ITextInfoDrawerProps {
   open: boolean;
   onClose: () => void;
   title: string;
   message: string;
-  configElements: React.ReactNode
+  configElements?: React.ReactNode;
+  data: { category?: number | undefined; includeFormRequest?: boolean; message?: string | undefined; };
+  feild: string
 }
 
 export const TextInfoDrawer: FunctionComponent<ITextInfoDrawerProps> = (
   props
 ) => {
   const [customize, setCustomize] = useState(false);
+  const [textMessage, setTextMessage] = useState(props.data.message);
+  const sendTexthandler = useSetAtom(sendText);
+
   const list = () => (
     <Box
       sx={{
@@ -83,11 +90,12 @@ export const TextInfoDrawer: FunctionComponent<ITextInfoDrawerProps> = (
           color: '#5546A0',
           borderBottom: '1px solid #5546A0',
           cursor: 'pointer'
-        }}>
+        }}
+          onClick={() => sendTexthandler({ type: 'email', open: true, feild: })}>
           Send a test
         </Body2>
       </Box>
-      {customize ? <Customization message={props.message} /> : <Info message={props.message} />}
+      {customize ? <Customization message={props.message} setTextMessage={setTextMessage} textMessage={textMessage} onClose={props.onClose} feild={props.feild} /> : <Info message={props.message} textMessage={textMessage} />}
     </Box>
   );
   return (

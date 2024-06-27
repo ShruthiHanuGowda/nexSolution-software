@@ -1,16 +1,21 @@
-import { useState } from 'react';
 import {
   Body2,
   Box,
+  Typography,
 } from '@flyksoft/design';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { EditSvg } from '@flyksoft/icons/svg';
-import { WYSEditor } from '@flyksoft/modules/Components';
-import { Typography } from '@flyksoft/design';
 import {
   Tab,
   Tabs,
 } from '@flyksoft/design/components';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { WYSEditor } from '@flyksoft/modules/Components';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { ROUTES } from '@flyksoft/routes/router';
+import { UpdateMessageSettingsEmailPartsApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
+import { useSetAtom } from 'jotai';
+import { Dispatch, FC, SetStateAction, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Info } from './info';
 
 function CustomTabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -26,11 +31,15 @@ function CustomTabPanel(props: any) {
     </div>
   );
 }
-export const Customization = () => {
+export const Customization: FC<{ setTextMessage: Dispatch<SetStateAction<string | undefined>>; textMessage: string | undefined; onClose: () => void; feild: any }> = ({ setTextMessage, textMessage, onClose, feild }) => {
   const [value, setValue] = useState(0);
+  const Navigate = useNavigate()
+  const setAlert = useSetAtom(alertAtom);
+
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
+
   function a11yProps(index: number) {
     return {
       id: `simple-tab-${index}`,
@@ -75,20 +84,23 @@ export const Customization = () => {
             <span style={{
               color: '#5546A0', width: 'fit-content', borderBottom: '1px solid #5546A0', marginLeft: '3px',
               cursor: 'pointer'
-            }}>
+
+            }}
+              onClick={() => Navigate(ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_CANCELLED.main.href)}>
               Cancelation Setting
             </span>
           </Typography>
           <Body2 mt={3} mb={2} sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
             Additional Text
           </Body2>
-          <WYSEditor />
+          <WYSEditor onChange={setTextMessage} value={textMessage} placeholder={undefined} />
         </Box>
       </CustomTabPanel>
-      <CustomTabPanel value={value} index={1}>
-        <div>sdf</div>
+      <CustomTabPanel value={value} index={1} >
+        <Info textMessage={textMessage} />
       </CustomTabPanel>
       <Box
+        mt={2}
         sx={{
           display: 'flex',
           gap: 2,
@@ -100,14 +112,26 @@ export const Customization = () => {
         <Button
           sx={{ px: 5 }}
           variant='outlined'
-          onClick={() => { }}
+          onClick={() => { onClose() }}
         >
           Cancel
         </Button>
         <Button
           sx={{ borderRadius: '10px !important', px: 6 }}
           variant='contained'
-          onClick={() => { }}
+          onClick={async () => {
+            try {
+              await UpdateMessageSettingsEmailPartsApi({ field: feild, message: String(textMessage) });
+              setAlert({
+                open: true,
+
+                message: `Save successfully!`,
+                severity: 'success',
+              });
+            } catch (error) {
+
+            }
+          }}
         >
           Save
         </Button>

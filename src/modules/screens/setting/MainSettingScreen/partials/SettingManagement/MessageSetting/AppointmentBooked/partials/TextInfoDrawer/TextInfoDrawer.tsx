@@ -1,26 +1,28 @@
-import { useState, FunctionComponent } from 'react';
-import {
-  Body2,
-  Box,
-  ButtonBase,
-  Drawer,
-  Subtitle2,
-} from '@flyksoft/design';
-import { CloseSvg } from '@flyksoft/icons/svg';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
+import { Body2, Box, ButtonBase, Drawer, Subtitle2 } from '@flyksoft/design';
+import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { EditSvg } from '@flyksoft/icons/svg';
-import { Text } from './Text';
+import { CloseSvg, EditSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { appointmentBookedResponse } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
+import { useMSABSendForAllBookingsTextOptions } from 'apis/settings/messageSetting/Appointment Booked/UseAppointmentBooked';
+import { FunctionComponent, useState } from 'react';
 import { Customization } from './Customization';
+import { Text } from './Text';
 
-export const TextInfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void }> = (
-  props
-) => {
-  const [sendForAppointment, setSendForAppointment] = useState(false);
-  const [sendForBooked, setSendForBooked] = useState(false);
-  const [includeFormRequest, setIncludeFormRequest] = useState(false);
+export const TextInfoDrawer: FunctionComponent<{
+  open: boolean;
+  onClose: () => void;
+  data: appointmentBookedResponse['sendForAllBookingsText'];
+}> = (props) => {
+  // const [sendForAppointment, setSendForAppointment] = useState(false);
+  // const [sendForBooked, setSendForBooked] = useState(false);
+  // const [includeFormRequest, setIncludeFormRequest] = useState(false);
   const [customize, setCustomize] = useState(false);
+  const [textMessage, setTextMessage] = useState(props.data.message === null ? '' : props.data.message)
+  const { mutateAsync: updateTextOptions, isLoading } =
+    useMSABSendForAllBookingsTextOptions();
+
+
   const list = () => (
     <Box
       sx={{
@@ -57,11 +59,11 @@ export const TextInfoDrawer: FunctionComponent<{ open: boolean, onClose: () => v
           }}
           control={
             <Switch
-              defaultChecked={true}
+              disabled
               sx={{ mr: 2 }}
               size='medium'
-              checked={sendForAppointment}
-              onChange={() => setSendForAppointment(!sendForAppointment)}
+              checked={props.data.enableSendForAppointmentBookedOnline}
+              onChange={() => alert('no handler')}
             />
           }
           label='Send for appointments booked online (always required)'
@@ -76,11 +78,17 @@ export const TextInfoDrawer: FunctionComponent<{ open: boolean, onClose: () => v
           }}
           control={
             <Switch
-              defaultChecked={true}
               sx={{ mr: 2 }}
               size='medium'
-              checked={sendForBooked}
-              onChange={() => setSendForBooked(!sendForBooked)}
+              checked={props.data.enableSendForAppointmentsBookedByStaff}
+              onChange={() => {
+                updateTextOptions({
+                  enableIncludeFormRequests:
+                    props.data.enableIncludeFormRequests,
+                  enableSendForAppointmentsBookedByStaff:
+                    !props.data.enableSendForAppointmentsBookedByStaff,
+                });
+              }}
             />
           }
           label='Send for appointments booked by a employee member'
@@ -95,15 +103,22 @@ export const TextInfoDrawer: FunctionComponent<{ open: boolean, onClose: () => v
           }}
           control={
             <Switch
-              defaultChecked={true}
               sx={{ mr: 2 }}
               size='medium'
-              checked={includeFormRequest}
-              onChange={() => setIncludeFormRequest(!includeFormRequest)}
+              checked={props.data.enableIncludeFormRequests}
+              onChange={() => {
+                updateTextOptions({
+                  enableIncludeFormRequests:
+                    !props.data.enableIncludeFormRequests,
+                  enableSendForAppointmentsBookedByStaff:
+                    props.data.enableSendForAppointmentsBookedByStaff,
+                });
+              }}
             />
           }
           label='Include form requests'
         />
+
       </Box>
       <Box
         sx={{
@@ -114,38 +129,47 @@ export const TextInfoDrawer: FunctionComponent<{ open: boolean, onClose: () => v
         }}
         mt={4}
       >
-        {!customize ? <Button
+        {!customize ? (
+          <Button
+            sx={{
+              borderRadius: (theme) => theme.spacing(1.5),
+              backgroundColor: (theme: any) => theme.palette.background.paper,
+              border: (theme: any) =>
+                `1px solid ${theme.palette.grey[400]} !important`,
+              color: 'black !important',
+              p: 0.3,
+              py: 0.5,
+              pl: 2,
+              pr: 2,
+              fontSize: '16px !important',
+            }}
+            variant='outlined'
+            size='small'
+            startIcon={<EditSvg />}
+            onClick={() => setCustomize(true)}
+          >
+            Customize
+          </Button>
+        ) : (
+          <Box>&nbsp;</Box>
+        )}
+        <Body2
+          fontSize={16}
+          fontWeight={600}
           sx={{
-            borderRadius: (theme) => theme.spacing(1.5),
-            backgroundColor: (theme: any) => theme.palette.background.paper,
-            border: (theme: any) =>
-              `1px solid ${theme.palette.grey[400]} !important`,
-            color: 'black !important',
-            p: 0.3,
-            py: .5,
-            pl: 2,
-            pr: 2,
-            fontSize: '16px !important',
+            color: '#5546A0',
+            borderBottom: '1px solid #5546A0',
           }}
-          variant='outlined'
-          size='small'
-          startIcon={<EditSvg />}
-          onClick={() => setCustomize(true)}
+          onClick={() => { alert('no handler') }}
         >
-          Customize
-        </Button> : <Box>&nbsp;</Box>}
-        <Body2 fontSize={16} fontWeight={600} sx={{
-          color: '#5546A0',
-          borderBottom: '1px solid #5546A0'
-        }}>
           Send a test
         </Body2>
       </Box>
-      {
-        !customize ? <Text /> : <Customization />
-      }
+      {!customize ? <Text textMessage={textMessage} /> : <Customization textMessage={textMessage} setTextMessage={setTextMessage} onClose={() => { props.onClose(); setCustomize(false) }} />}
     </Box>
   );
+
+
   return (
     <>
       <div>
@@ -160,7 +184,11 @@ export const TextInfoDrawer: FunctionComponent<{ open: boolean, onClose: () => v
           open={props.open}
           onClose={props.onClose}
         >
-          {list()}
+          {isLoading ?
+            <Loading></Loading>
+            :
+            list()
+          }
         </Drawer>
       </div>
     </>

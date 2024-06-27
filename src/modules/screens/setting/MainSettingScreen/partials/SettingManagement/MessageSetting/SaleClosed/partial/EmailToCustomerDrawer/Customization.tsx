@@ -12,6 +12,8 @@ import {
   Tabs,
 } from '@flyksoft/design/components';
 import { Message } from '@flyksoft/modules/Components/Message/Message';
+import { ROUTES } from '@flyksoft/routes/router';
+import { useNavigate } from 'react-router-dom';
 
 function CustomTabPanel(props: any) {
   const { children, value, index, ...other } = props;
@@ -29,6 +31,7 @@ function CustomTabPanel(props: any) {
 }
 export const Customization = () => {
   const [value, setValue] = useState(0);
+  const Navigate = useNavigate()
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -73,14 +76,14 @@ export const Customization = () => {
             </span>
             <span style={{
               color: '#5546A0', width: 'fit-content', borderBottom: '1px solid #5546A0', marginLeft: '3px'
-            }}>
+            }} onClick={() => Navigate(ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_CANCELLED.main.href)}>
               Cancelation Setting
             </span>
           </Typography>
           <Body2 mt={3} mb={2} sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
             Additional Text
           </Body2>
-          <WYSEditor />
+          <WYSEditor placeholder={undefined} onChange={() => { }} value={undefined} />
         </Box>
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>

@@ -3,8 +3,9 @@ import {
   Box,
   Button,
 } from '@flyksoft/design';
+import { FC } from 'react';
 
-export const Info = () => {
+export const Info: FC<{ textMessage: string | undefined; }> = ({ textMessage }) => {
   return (
     <Box mt={4} sx={{
       borderTop: '10px solid #E0DDEE !important',
@@ -73,6 +74,13 @@ export const Info = () => {
             Confirm appointment
           </Button>
         </Box>
+        {textMessage &&
+          <Box my={4} >
+            <Body2 mb={2} fontSize={15} dangerouslySetInnerHTML={{ __html: textMessage }}>
+
+            </Body2>
+          </Box>
+        }
         <Body2 mt={3} fontWeight={600} fontSize={15}>
           Cancellation policy:
         </Body2>
