@@ -91,7 +91,7 @@ export const TextInfoDrawer: FunctionComponent<ITextInfoDrawerProps> = (
           borderBottom: '1px solid #5546A0',
           cursor: 'pointer'
         }}
-          onClick={() => sendTexthandler({ type: 'email', open: true, feild: })}>
+          onClick={() => sendTexthandler({ type: 'email', open: true, feild: '' })}>
           Send a test
         </Body2>
       </Box>
