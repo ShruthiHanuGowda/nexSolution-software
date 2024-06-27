@@ -21,8 +21,9 @@ const SHADOW_MODE = {
   custom: darkShadow,
 } as const;
 
-export const theme = ({ mode }: ThemeProps) => {
+export const theme = ({ mode, direction = 'ltr' }: ThemeProps) => {
   return createTheme({
+    direction,
     palette: PALETTE_MODE[mode ?? 'light'],
     components,
     typography,

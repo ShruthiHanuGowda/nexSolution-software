@@ -1,4 +1,5 @@
 import { FunctionComponent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useSetAtom } from 'jotai';
 
@@ -17,7 +18,7 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
   const Tag = props.href ? NavLink : ButtonBase;
   const setFinalCheckout = useSetAtom(finalCheckoutAtom);
   const setSingleCheckoutDrawer = useSetAtom(singleCheckoutDrawerAtom);
-
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -30,7 +31,10 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
         className={
           props.href
             ? ({ isActive }) => {
-                if (props.title === 'Dashboard' && location.pathname === '/en/')
+                if (
+                  props.title === t('Dashboard') &&
+                  location.pathname === '/en/'
+                )
                   return 'active-link';
                 return isActive && props.title !== 'Dashboard'
                   ? 'active-link'
