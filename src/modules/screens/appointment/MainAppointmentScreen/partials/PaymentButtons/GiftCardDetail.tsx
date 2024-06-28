@@ -18,7 +18,8 @@ const GiftCardDetail = ({ onCancel, customerId }) => {
   const [query, setQuery] = useState('');
   const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
   const [giftCart, setGiftCart] = useState('');
-
+  const [amount, setAmount] = useState();
+  // const { data: customerGifts } = useGetCustomerGifts(customerId, query);
   const { data: customerGifts } = useGetCustomerGifts(customerId, query);
 
   const giftsList =
@@ -55,7 +56,10 @@ const GiftCardDetail = ({ onCancel, customerId }) => {
             },
           }}
           options={giftsList}
-          onChange={(event, newValue) => setGiftCart(newValue)}
+          onChange={(event, newValue) => {
+            setGiftCart(newValue);
+            setAmount(newValue.label);
+          }}
           renderOption={(props, option) => (
             <Box
               component='li'
@@ -88,7 +92,7 @@ const GiftCardDetail = ({ onCancel, customerId }) => {
               onChange={(e) => {
                 setQuery(e.target.value);
               }}
-              placeholder='Search customer...'
+              placeholder='Search gift cards...'
               sx={{
                 '& .MuiAutocomplete-endAdornment': {
                   display: 'none',
@@ -98,7 +102,28 @@ const GiftCardDetail = ({ onCancel, customerId }) => {
           )}
         />
       </Box>
-
+      {giftCart && (
+        <Grid item lg={5.8} mb={3}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 500,
+            }}
+            mb={1}
+          >
+            Amount to charge
+          </Body2>
+          <InputText
+            size='small'
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            type='number'
+            inputProps={{
+              min: 0,
+            }}
+          />
+        </Grid>
+      )}
       <Grid marginTop={2} container justifyContent='end' gap={2}>
         <Button
           mr={1}
@@ -119,7 +144,7 @@ const GiftCardDetail = ({ onCancel, customerId }) => {
                 ...paymentInfo,
                 giftCard: {
                   id: giftCart.id,
-                  balance: giftCart.label,
+                  balance: amount,
                 },
               });
               onCancel();

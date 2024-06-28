@@ -14,6 +14,7 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import CustomerBalance from './PaymentButtons/CustomerBalance';
 import GiftCardDetail from './PaymentButtons/GiftCardDetail';
 import UserPointDetail from './PaymentButtons/UserPointDetail';
+import { WarningRemainingModal } from './PaymentButtons/WarningRemainingModal';
 
 export const initialPaymentInfo = {
   amountToCharge: '',
@@ -34,6 +35,7 @@ export const initialPaymentInfo = {
 export const paymentDrawerAtom = atom('');
 export const paymentAtom = atom(initialPaymentInfo);
 export const PaymentDrawer = () => {
+  const [openWarning, setOpenWarning] = useState(false);
   const [userPoint, setUserPoint] = useState(false);
   const [giftCart, setGiftCart] = useState(false);
   const [customerBalance, setCustomerBalance] = useState(false);
@@ -104,6 +106,15 @@ export const PaymentDrawer = () => {
       invoiceDetails?.grandTotal === 0
     ) {
       handlePostInfo();
+      return;
+    }
+    if (
+      (paymentInfo.total &&
+        typeof remainingBalance === 'number' &&
+        remainingBalance <= 0) ||
+      invoiceDetails?.grandTotal === 0
+    ) {
+      setOpenWarning(true);
     }
   }, [paymentInfo, remainingBalance]);
 
@@ -114,327 +125,345 @@ export const PaymentDrawer = () => {
   }, [remainingBalance]);
   if (isLoading) return <Loading />;
   return (
-    <Box
-      sx={{
-        borderLeft: (theme) => `1px solid ${theme.palette.grey[400]}`,
-        borderBottom: (theme) => `1px solid ${theme.palette.grey[400]}`,
-        boxShadow: (theme) => theme.shadows[9],
-        backgroundColor: (theme) => theme.palette.background.paper,
-        height: 'calc(100vh - 120px)',
-        overflow: 'auto',
-        position: 'absolute',
-        top: 110,
-        right: 22,
-        zIndex: 100,
-        width: 390,
-        display: 'flex',
-        flexDirection: 'column',
-        borderRadius: '0 25px 25px 0',
-      }}
-    >
-      <Box sx={{ flex: 1 }}>
-        <Box sx={{ display: 'flex', p: 3, alignItems: 'center' }}>
-          <ArrowLeft
-            sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
-            onClick={() => {
-              setPaymentDrawer('');
-            }}
-          />
-          <H5>Payment</H5>
-        </Box>
-        <Divider />
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-          }}
-        >
+    <>
+      <WarningRemainingModal
+        open={openWarning}
+        onClose={() => setOpenWarning(false)}
+        onConfirm={() => {
+          setOpenWarning(false);
+          handlePostInfo();
+        }}
+      />
+      <Box
+        sx={{
+          borderLeft: (theme) => `1px solid ${theme.palette.grey[400]}`,
+          borderBottom: (theme) => `1px solid ${theme.palette.grey[400]}`,
+          boxShadow: (theme) => theme.shadows[9],
+          backgroundColor: (theme) => theme.palette.background.paper,
+          height: 'calc(100vh - 120px)',
+          overflow: 'auto',
+          position: 'absolute',
+          top: 110,
+          right: 22,
+          zIndex: 100,
+          width: 390,
+          display: 'flex',
+          flexDirection: 'column',
+          borderRadius: '0 25px 25px 0',
+        }}
+      >
+        <Box sx={{ flex: 1 }}>
+          <Box sx={{ display: 'flex', p: 3, alignItems: 'center' }}>
+            <ArrowLeft
+              sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
+              onClick={() => {
+                setPaymentDrawer('');
+              }}
+            />
+            <H5>Payment</H5>
+          </Box>
+          <Divider />
           <Box
             sx={{
               display: 'flex',
               flexDirection: 'column',
-              gap: 3,
-              px: 3,
-              py: 2,
             }}
           >
-            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                Subtotal
-              </Typography>
-              <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                {invoiceDetails?.subTotal}
-              </Typography>
-            </Box>
             <Box
               sx={{
                 display: 'flex',
-                gap: 2,
-                justifyContent: 'space-between',
+                flexDirection: 'column',
+                gap: 3,
+                px: 3,
+                py: 2,
               }}
             >
-              <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                Vat
-              </Typography>
-              <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                {invoiceDetails?.vatTotal}
-              </Typography>
-            </Box>
-            {invoiceDetails?.tipTotal && (
               <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  Tip
+                  Subtotal
                 </Typography>
                 <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  {invoiceDetails?.tipTotal}
+                  {invoiceDetails?.subTotal}
                 </Typography>
               </Box>
-            )}
-            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
-                Total
-              </Typography>
-              <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
-                {invoiceDetails?.grandTotal}
-              </Typography>
-            </Box>
-          </Box>
-          <Divider />
-          {(paymentInfo.creditCard ||
-            paymentInfo.cash ||
-            paymentInfo.giftCard.balance ||
-            paymentInfo.usedPoints.discount !== 0) && (
-            <>
-              <Box
-                sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}
-              >
-                {paymentInfo.creditCard && (
-                  <Box
-                    sx={{ display: 'flex', justifyContent: 'space-between' }}
-                  >
-                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                      Credit Card
-                    </Typography>
-                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                      {parseFloat(paymentInfo.creditCard).toFixed(2)}
-                    </Typography>
-                  </Box>
-                )}
-                {paymentInfo.cash && (
-                  <Box
-                    sx={{ display: 'flex', justifyContent: 'space-between' }}
-                  >
-                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                      Cash
-                    </Typography>
-                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                      {parseFloat(paymentInfo.cash).toFixed(2)}
-                    </Typography>
-                  </Box>
-                )}
-                {paymentInfo.usedPoints.discount !== 0 && (
-                  <Box
-                    sx={{ display: 'flex', justifyContent: 'space-between' }}
-                  >
-                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                      Use point discount
-                    </Typography>
-                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                      {paymentInfo.usedPoints.discount}
-                    </Typography>
-                  </Box>
-                )}
-                {paymentInfo.giftCard.balance && (
-                  <Box
-                    sx={{ display: 'flex', justifyContent: 'space-between' }}
-                  >
-                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                      Gift card
-                    </Typography>
-                    <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                      {paymentInfo.giftCard.balance}
-                    </Typography>
-                  </Box>
-                )}
-                {parseFloat(remainingBalance).toFixed(2) && (
-                  <Box
-                    sx={{ display: 'flex', justifyContent: 'space-between' }}
-                  >
-                    <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
-                      Remaining Balance
-                    </Typography>
-                    <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
-                      {parseFloat(remainingBalance).toFixed(2)}
-                    </Typography>
-                  </Box>
-                )}
-              </Box>
-              <Divider />
-            </>
-          )}
-          <Box>
-            {!(userPoint || customerBalance || giftCart) && (
               <Box
                 sx={{
                   display: 'flex',
+                  gap: 2,
                   justifyContent: 'space-between',
-                  p: 3,
-                  alignItems: 'center',
                 }}
               >
                 <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  Amount to charge
+                  Vat
                 </Typography>
-                <InputText
-                  type='number'
+                <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                  {invoiceDetails?.vatTotal}
+                </Typography>
+              </Box>
+              {invoiceDetails?.tipTotal && (
+                <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                    Tip
+                  </Typography>
+                  <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                    {invoiceDetails?.tipTotal}
+                  </Typography>
+                </Box>
+              )}
+              <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
+                  Total
+                </Typography>
+                <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
+                  {invoiceDetails?.grandTotal}
+                </Typography>
+              </Box>
+            </Box>
+            <Divider />
+            {(paymentInfo.creditCard ||
+              paymentInfo.cash ||
+              paymentInfo.giftCard.balance ||
+              paymentInfo.usedPoints.discount !== 0) && (
+              <>
+                <Box
                   sx={{
-                    width: '108px',
-                    fontSize: '16px',
-                    fontWeight: '500',
-                    '& .MuiInputBase-root': {
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 3,
+                    p: 3,
+                  }}
+                >
+                  {paymentInfo.creditCard && (
+                    <Box
+                      sx={{ display: 'flex', justifyContent: 'space-between' }}
+                    >
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        Credit Card
+                      </Typography>
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        {parseFloat(paymentInfo.creditCard).toFixed(2)}
+                      </Typography>
+                    </Box>
+                  )}
+                  {paymentInfo.cash && (
+                    <Box
+                      sx={{ display: 'flex', justifyContent: 'space-between' }}
+                    >
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        Cash
+                      </Typography>
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        {parseFloat(paymentInfo.cash).toFixed(2)}
+                      </Typography>
+                    </Box>
+                  )}
+                  {paymentInfo.usedPoints.discount !== 0 && (
+                    <Box
+                      sx={{ display: 'flex', justifyContent: 'space-between' }}
+                    >
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        Use point discount
+                      </Typography>
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        {paymentInfo.usedPoints.discount}
+                      </Typography>
+                    </Box>
+                  )}
+                  {paymentInfo.giftCard.balance && (
+                    <Box
+                      sx={{ display: 'flex', justifyContent: 'space-between' }}
+                    >
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        Gift card
+                      </Typography>
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        {paymentInfo.giftCard.balance}
+                      </Typography>
+                    </Box>
+                  )}
+                  {parseFloat(remainingBalance).toFixed(2) && (
+                    <Box
+                      sx={{ display: 'flex', justifyContent: 'space-between' }}
+                    >
+                      <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
+                        {typeof remainingBalance === 'number' &&
+                        remainingBalance <= 0
+                          ? 'Change'
+                          : 'Remaining Balance'}
+                      </Typography>
+                      <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
+                        {parseFloat(remainingBalance).toFixed(2)}
+                      </Typography>
+                    </Box>
+                  )}
+                </Box>
+                <Divider />
+              </>
+            )}
+            <Box>
+              {!(userPoint || customerBalance || giftCart) && (
+                <Box
+                  sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    p: 3,
+                    alignItems: 'center',
+                  }}
+                >
+                  <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                    Amount to charge
+                  </Typography>
+                  <InputText
+                    type='number'
+                    sx={{
                       width: '108px',
-                      height: '30px',
-                    },
-                    '& .MuiInputBase-input': {
-                      '&::-webkit-inner-spin-button': {
-                        appearance: 'none',
+                      fontSize: '16px',
+                      fontWeight: '500',
+                      '& .MuiInputBase-root': {
+                        width: '108px',
+                        height: '30px',
                       },
-                      '&::-webkit-outer-spin-button': {
+                      '& .MuiInputBase-input': {
+                        '&::-webkit-inner-spin-button': {
+                          appearance: 'none',
+                        },
+                        '&::-webkit-outer-spin-button': {
+                          appearance: 'none',
+                        },
                         appearance: 'none',
                       },
                       appearance: 'none',
-                    },
-                    appearance: 'none',
-                  }}
-                  value={amountValue}
-                  onChange={(e) => setAmountValue(e.target.value)}
+                    }}
+                    value={amountValue}
+                    onChange={(e) => setAmountValue(e.target.value)}
+                  />
+                </Box>
+              )}
+              {userPoint ? (
+                <UserPointDetail
+                  invoiceDetails={invoiceDetails}
+                  onCancel={() => setUserPoint(false)}
                 />
-              </Box>
-            )}
-            {userPoint ? (
-              <UserPointDetail
-                invoiceDetails={invoiceDetails}
-                onCancel={() => setUserPoint(false)}
-              />
-            ) : customerBalance ? (
-              <CustomerBalance
-                balance={invoiceDetails?.customer?.balance}
-                remainingBalance={remainingBalance}
-                onCancel={() => setCustomerBalance(false)}
-                handlePostInfo={handlePostInfo}
-              />
-            ) : giftCart ? (
-              <GiftCardDetail
-                onCancel={() => setGiftCart(false)}
-                customerId={invoiceDetails?.customer?.id}
-              />
-            ) : (
-              <Box
-                sx={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: 1,
-                  p: 3,
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}
-              >
-                {!paymentInfo.usedPoints.points && (
-                  <Button
-                    sx={{
-                      width: '160px',
-                    }}
-                    variant='contained'
-                    onClick={() => setUserPoint(true)}
-                  >
-                    Use Point
-                  </Button>
-                )}
-                {!paymentInfo.selfPayment && (
-                  <Button
-                    sx={{ width: '160px' }}
-                    variant='contained'
-                    // onClick={() => onSelfClick()}
-                  >
-                    Self Checkout
-                  </Button>
-                )}
-                {!paymentInfo.creditCard && (
-                  <Button
-                    sx={{ width: '160px' }}
-                    variant='contained'
-                    onClick={() => {
-                      setPaymentInfo({
-                        ...paymentInfo,
-                        creditCard: amountValue,
-                        paymentMethods: [
-                          ...paymentInfo.paymentMethods,
-                          { method: 'creditCard', amount: amountValue },
-                        ],
-                      });
-                      setAmountValue(
-                        (
-                          Number(paymentInfo.total) -
-                          (Number(paymentInfo.cash) +
-                            Number(amountValue) +
-                            Number(paymentInfo?.usedPoints?.discount) +
-                            Number(paymentInfo.giftCard.balance))
-                        ).toString()
-                      );
-                    }}
-                  >
-                    Credit Card
-                  </Button>
-                )}
-                {!paymentInfo.cash && (
-                  <Button
-                    sx={{ width: '160px' }}
-                    variant='contained'
-                    onClick={() => {
-                      setPaymentInfo({
-                        ...paymentInfo,
-                        cash: amountValue,
-                        paymentMethods: [
-                          ...paymentInfo.paymentMethods,
-                          { method: 'cash', amount: amountValue },
-                        ],
-                      });
-                      setAmountValue(
-                        (
-                          Number(paymentInfo.total) -
-                          (Number(amountValue) +
-                            Number(paymentInfo.creditCard) +
-                            Number(paymentInfo?.usedPoints?.discount) +
-                            Number(paymentInfo.giftCard.balance))
-                        ).toString()
-                      );
-                    }}
-                  >
-                    Cash
-                  </Button>
-                )}
-
-                {!paymentInfo.giftCard.balance && (
-                  <Button
-                    sx={{ width: '160px' }}
-                    variant='contained'
-                    onClick={() => setGiftCart(true)}
-                  >
-                    Gift Card
-                  </Button>
-                )}
-                <Button
-                  sx={{ width: '160px', paddingInline: '10px' }}
-                  variant='contained'
-                  onClick={() => setCustomerBalance(true)}
+              ) : customerBalance ? (
+                <CustomerBalance
+                  balance={invoiceDetails?.customer?.balance}
+                  remainingBalance={remainingBalance}
+                  onCancel={() => setCustomerBalance(false)}
+                  handlePostInfo={handlePostInfo}
+                />
+              ) : giftCart ? (
+                <GiftCardDetail
+                  onCancel={() => setGiftCart(false)}
+                  customerId={invoiceDetails?.customer?.id}
+                />
+              ) : (
+                <Box
+                  sx={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: 1,
+                    p: 3,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}
                 >
-                  Customer Balance
-                </Button>
-              </Box>
-            )}
+                  {!paymentInfo.usedPoints.points && (
+                    <Button
+                      sx={{
+                        width: '160px',
+                      }}
+                      variant='contained'
+                      onClick={() => setUserPoint(true)}
+                    >
+                      Use Point
+                    </Button>
+                  )}
+                  {!paymentInfo.selfPayment && (
+                    <Button
+                      sx={{ width: '160px' }}
+                      variant='contained'
+                      // onClick={() => onSelfClick()}
+                    >
+                      Self Checkout
+                    </Button>
+                  )}
+                  {!paymentInfo.creditCard && (
+                    <Button
+                      sx={{ width: '160px' }}
+                      variant='contained'
+                      onClick={() => {
+                        setPaymentInfo({
+                          ...paymentInfo,
+                          creditCard: amountValue,
+                          paymentMethods: [
+                            ...paymentInfo.paymentMethods,
+                            { method: 'creditCard', amount: amountValue },
+                          ],
+                        });
+                        setAmountValue(
+                          (
+                            Number(paymentInfo.total) -
+                            (Number(paymentInfo.cash) +
+                              Number(amountValue) +
+                              Number(paymentInfo?.usedPoints?.discount) +
+                              Number(paymentInfo.giftCard.balance))
+                          ).toString()
+                        );
+                      }}
+                    >
+                      Credit Card
+                    </Button>
+                  )}
+                  {!paymentInfo.cash && (
+                    <Button
+                      sx={{ width: '160px' }}
+                      variant='contained'
+                      onClick={() => {
+                        setPaymentInfo({
+                          ...paymentInfo,
+                          cash: amountValue,
+                          paymentMethods: [
+                            ...paymentInfo.paymentMethods,
+                            { method: 'cash', amount: amountValue },
+                          ],
+                        });
+                        setAmountValue(
+                          (
+                            Number(paymentInfo.total) -
+                            (Number(amountValue) +
+                              Number(paymentInfo.creditCard) +
+                              Number(paymentInfo?.usedPoints?.discount) +
+                              Number(paymentInfo.giftCard.balance))
+                          ).toString()
+                        );
+                      }}
+                    >
+                      Cash
+                    </Button>
+                  )}
+
+                  {!paymentInfo.giftCard.balance && (
+                    <Button
+                      sx={{ width: '160px' }}
+                      variant='contained'
+                      onClick={() => setGiftCart(true)}
+                    >
+                      Gift Card
+                    </Button>
+                  )}
+                  <Button
+                    sx={{ width: '160px', paddingInline: '10px' }}
+                    variant='contained'
+                    onClick={() => setCustomerBalance(true)}
+                  >
+                    Customer Balance
+                  </Button>
+                </Box>
+              )}
+            </Box>
           </Box>
         </Box>
       </Box>
-    </Box>
+    </>
   );
 };

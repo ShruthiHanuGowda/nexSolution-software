@@ -1,11 +1,11 @@
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { useTheme } from '@emotion/react';
 import { useMediaQuery } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
 import { useGetVendorProducts } from 'apis/Vendor/VendorApi';
 import { useAtom } from 'jotai';
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
 
 import {
   Box,
@@ -38,10 +38,12 @@ export const AddMultipleProductModal: React.FunctionComponent<
   const [query, setQuery] = useState('');
   const { data: vendorProducts } = useGetVendorProducts(id, page, query);
 
-  const [productList, setProductList] = useState<any[]>(vendorProducts?.results?.map((result: any) => ({
-    ...result,
-    checked: false,
-  })));
+  const [productList, setProductList] = useState<any[]>(
+    vendorProducts?.results?.map((result: any) => ({
+      ...result,
+      checked: false,
+    }))
+  );
 
   const [productSelected, setProductSelected] = useState<any[]>([]);
 
@@ -49,24 +51,20 @@ export const AddMultipleProductModal: React.FunctionComponent<
 
   useEffect(() => {
     if (vendorProducts) {
-
-
-
-      setProductList([...productSelected, ...vendorProducts?.results?.map((result: any) => ({
-        ...result,
-        checked: false,
-      }))]);
+      setProductList([
+        ...productSelected,
+        ...vendorProducts?.results?.map((result: any) => ({
+          ...result,
+          checked: false,
+        })),
+      ]);
     }
   }, [vendorProducts]);
 
-
   useEffect(() => {
-    const seleced = productList && productList.filter((item: any) => item.checked)
-    console.log({ seleced })
-    setProductSelected(seleced)
-  }, [productList])
-
-
+    const selected = productList?.filter((item: any) => item.checked) || [];
+    setProductSelected(selected);
+  }, [productList]);
 
   const handleCreate = () => {
     const newProductList = productList?.filter((item) => item.checked) || [];
@@ -214,12 +212,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
               >
                 Cancel
               </Button>
-              <Button
-                ml={2}
-                sx={{ borderRadius: '10px !important' }}
-                variant='contained'
-                onClick={handleCreate}
-              >
+              <Button ml={2} variant='contained' onClick={handleCreate}>
                 Create
               </Button>
             </Grid>

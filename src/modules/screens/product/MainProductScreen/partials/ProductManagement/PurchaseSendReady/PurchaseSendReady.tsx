@@ -295,7 +295,7 @@ export const PurchaseSendReady = () => {
           Cancel
         </Button>
         <Button
-          sx={{ borderRadius: '10px !important', px: 5 }}
+          sx={{ px: 5 }}
           variant='contained'
           // type='submit'
           onClick={() => {

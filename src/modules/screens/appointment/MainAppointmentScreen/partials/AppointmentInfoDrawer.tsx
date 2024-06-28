@@ -5,7 +5,11 @@ import {
   useAppointmentStatusUpdate,
   useGetAppointmentDetails,
 } from 'apis/Appointment/AppointmentApi';
-import { calculateDuration, formatDate } from 'helpers/date';
+import {
+  calculateDuration,
+  convertTo12HourFormat,
+  formatDate,
+} from 'helpers/date';
 import { atom, useAtom, useSetAtom } from 'jotai';
 
 import { Body2, Box, Divider, H5 } from '@flyksoft/design/components';
@@ -142,10 +146,9 @@ export const AppointmentInfoDrawer = () => {
                 />
                 <H5>Appointment</H5>
               </Box>
-              <Box sx={{ display: 'flex', alignItems: 'center' }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <IconButton
                   sx={{
-                    mr: 2,
                     '&.MuiButtonBase-root': {
                       border: 'unset',
                       boxShadow: 'unset',
@@ -201,12 +204,14 @@ export const AppointmentInfoDrawer = () => {
                     </>
                   )}
                 </Menu>
-                <EditSvg
-                  onClick={() => {
-                    setAppointmentEditDrawer(appointmentDetails?.id);
-                    setAppointmentInfoDrawer('');
-                  }}
-                />
+                {appointmentDetails?.status !== 'completed' && (
+                  <EditSvg
+                    onClick={() => {
+                      setAppointmentEditDrawer(appointmentDetails?.id);
+                      setAppointmentInfoDrawer('');
+                    }}
+                  />
+                )}
               </Box>
             </Box>
             <Divider />
@@ -432,7 +437,7 @@ export const AppointmentInfoDrawer = () => {
                           color: '#101010',
                         }}
                       >
-                        {item.startAt}
+                        {convertTo12HourFormat(item.startAt)}
                       </Typography>
                     </Box>
                     <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>

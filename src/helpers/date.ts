@@ -102,3 +102,22 @@ export function calcDifferentHoursHeight(slotMinTime, slotMaxTime) {
   const height = diffHours * 96 + 27;
   return height;
 }
+
+export function convertTo12HourFormat(time) {
+  // Create a new Date object and set the time
+  const date = new Date();
+  const [hours, minutes] = time.split(':');
+  date.setHours(hours);
+  date.setMinutes(minutes);
+
+  // Get the hours and minutes in 12-hour format
+  const hours12 = date.getHours() % 12 || 12;
+  const period = date.getHours() >= 12 ? 'PM' : 'AM';
+
+  // Pad the hours and minutes with leading zeros if necessary
+  const paddedHours = hours12.toString().padStart(2, '0');
+  const paddedMinutes = date.getMinutes().toString().padStart(2, '0');
+
+  // Return the time string in "hh:mm AM/PM" format
+  return `${paddedHours}:${paddedMinutes} ${period}`;
+}

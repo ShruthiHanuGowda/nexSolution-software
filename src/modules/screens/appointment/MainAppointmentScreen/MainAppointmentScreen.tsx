@@ -779,7 +779,6 @@ const MainAppointmentScreen = () => {
   const createBusinessHoursEvents = (employee) => {
     return (employee?.workingHours || []).flatMap((wh) => {
       const workingDate = new Date(wh.date).toISOString().split('T')[0]; // YYYY-MM-DD
-
       return (wh.times || []).map((time) => {
         return {
           groupId: 'testGroupId',
