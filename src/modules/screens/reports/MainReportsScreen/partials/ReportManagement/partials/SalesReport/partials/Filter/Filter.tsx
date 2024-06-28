@@ -43,9 +43,9 @@ export const Filter: FunctionComponent<Props> = (props) => {
 
   useEffect(() => {
 
-    console.log("inja", info, infoName)
+    console.log("inja", date)
   }, [
-    info, infoName
+    date
   ])
 
   return (
@@ -76,7 +76,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
           >
             Date
           </Body2>
-          <Select
+          {date && <Select
             onChange={(value: any) => {
               setDate(value);
             }}
@@ -89,13 +89,13 @@ export const Filter: FunctionComponent<Props> = (props) => {
               { value: `${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('YYYY-MM-DD')}`, lable: `Yesterday(${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('DD-MM-YYYY')})` },
 
               {
-                value: 'Custom Time Period',
+                value: `Custom Time : ${(startDate !== '' && endDate !== '') ? String(dayjs(startDate).format('YYYY-MM-DD') + ' to ' + dayjs(endDate).format('YYYY-MM-DD')) : 'Custom Time Period'}`,
                 lable: 'Custom Time Period',
               },
             ].map((i) => (
-              <MenuItem value={i.value} onClick={() => { i.value === 'Custom Time Period' && setShowFilter(true); }}>{i.lable}</MenuItem>
+              <MenuItem value={i.value} onClick={() => { i.value.startsWith('Custom Time') && setShowFilter(true); }}>{i.lable}</MenuItem>
             ))}
-          </Select>
+          </Select>}
           {showFilter && (
             <DateMenu
               handleClose={() => setShowFilter(false)}

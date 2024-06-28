@@ -28,30 +28,40 @@ export interface appointmentBookedResponse {
     email?: string;
   }[];
   firstReminderText: {
-    category?: number;
+    category: null | number;
     includeFormRequest: boolean;
     message?: string;
   };
   secondReminderText: {
-    category?: number;
+    category: null | number;
     includeFormRequest: boolean;
     message?: string;
   };
   firstReminderEmail: {
-    category?: number;
+    category: null | number;
     message?: string;
   };
   secondReminderEmail: {
-    category?: number;
+    category: null | number;
     message?: string;
   };
   confirmationEmail: {
-    category?: number;
+    category: null | number;
     message?: string;
   };
   confirmationText: {
-    category?: number;
+    category: null | number;
     message?: string;
+  };
+  extraData: {
+    branchName: string;
+    cancellationPolicy: {
+      emailAndOnline: string;
+      textMessage: string;
+    };
+    customerName: string;
+    serviceName: string;
+    employeeName: string;
   };
 }
 
@@ -129,14 +139,15 @@ export const MSABDeleteReminderToGroupApi = async (
 };
 
 export interface MSABMoveReminderToGroupRequest {
-  feild:
+  field:
     | 'firstReminderText'
     | 'secondReminderText'
     | 'firstReminderEmail'
     | 'secondReminderEmail'
     | 'confirmationText'
-    | 'confirmationEmail';
-  category: 0 | 1 | 2 | 3;
+    | 'confirmationEmail'
+    | string;
+  category: 0 | 1 | 2 | 3 | string;
 }
 export const MSABMoveReminderToGroupApi = async (
   data: MSABMoveReminderToGroupRequest
@@ -152,7 +163,7 @@ export const MSABMoveReminderToGroupApi = async (
 };
 
 export interface MSABAddReminderToGroupRequest {
-  feild:
+  field:
     | 'firstReminderText'
     | 'secondReminderText'
     | 'firstReminderEmail'
@@ -209,29 +220,28 @@ export interface emailPreviewApiRequest {
   emails: string;
   field:
     | 'saleClosedEmail'
-    | 'appointmentBooked.emailToCustomerWithAppointmentInfo'
-    | 'appointmentBooked.internalEmailForOnlineBookings'
-    | 'appointmentBooked.internalEmailForStaffBookings'
-    | 'appointmentBooked.emailReminder'
-    | 'appointmentBooked.emailConfirmation'
+    | 'appointmentBooked.sendForAllBookingsEmail'
+    | 'appointmentBooked.sendForOnlineBookingsOnly'
+    | 'appointmentBooked.sendForStaffMadeBookingsOnly'
+    | 'appointmentBooked.firstReminderEmail'
+    | 'appointmentBooked.secondReminderEmail'
+    | 'appointmentBooked.confirmationEmail'
     | 'appointmentCanceled.sendForAllCancellationsEmail'
-    | 'appointmentCanceled.internalEmailForCustomerSelfCancellation'
+    | 'appointmentCanceled.sendWhenCustomersCancel'
     | 'formSubmitted.internalEmailNotification'
     | 'waitlistEntries.clientWasAddedEmail'
-    | 'waitlistEntries.internalEmailForNewEntry'
+    | 'waitlistEntries.newOpening'
     | 'checkInProcess.priorToAppointmentTimeEmail'
     | 'checkInProcess.memberPressesNotifyEmail'
     | 'saleClosed.thanksEmail'
-    | 'giftcards.sendPurchasedOnline.emailWithReceiptToBuyer'
-    | 'giftcards.sendPurchasedOnline.emailWithGiftCardDetailsToRecipient'
+    | 'giftcards.sendPurchasedOnline.emailWithReceipt'
+    | 'giftcards.sendPurchasedOnline.emailWithGiftCardDetails'
     | 'giftcards.sendPurchasedOnline.specificEmailAddress'
     | 'giftcards.sendGiftCardByStaffMember'
     | 'memberships.wasStartedEmail'
     | 'memberships.beforeRenewalEmail'
     | 'memberships.renewalWasSuccessfulEmail'
     | 'memberships.wasCanceledEmail';
-
-  message: string | null;
 }
 export const emailPreviewApi = async (
   data: emailPreviewApiRequest
@@ -256,9 +266,10 @@ export interface textPreviewApiRequest {
     | 'appointmentCanceled.sendForAllCancellationsText'
     | 'waitlistEntries.clientWasAddedText'
     | 'checkInProcess.priorToAppointmentTimeText'
+    | 'checkInProcess.customerCheckThemSelfInWaitingToServiceProvider'
+    | 'checkInProcess.customerCheckThemSelfInWaitingToSpecificPhone'
     | 'checkInProcess.memberPressesNotifyText'
-    | 'checkInProcess.priorToAppointmentTimeText';
-  message: string | null;
+    | 'checkInProcess.clientIsCheckedIn';
 }
 export const textPreviewApi = async (
   data: textPreviewApiRequest
@@ -277,7 +288,10 @@ export interface UpdateMessageSettingsTextPartsRequest {
     | 'waitlistEntries.clientWasAddedText'
     | 'checkInProcess.priorToAppointmentTimeText'
     | 'checkInProcess.memberPressesNotifyText'
-    | 'checkInProcess.priorToAppointmentTimeText';
+    | 'checkInProcess.priorToAppointmentTimeText'
+    | 'appoinetmentBooked.confirmationText'
+    | 'appoinetmentBooked.secondReminderText'
+    | 'appointmentBooked.firstReminderText';
   message: string;
 }
 export const UpdateMessageSettingsTextPartsApi = async (

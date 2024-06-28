@@ -8,7 +8,9 @@ import {
   lightShadow,
   typography,
 } from './partials';
+
 import { ThemeProps } from './types';
+
 const PALETTE_MODE = {
   light: lightPalette,
   dark: darkPalette,

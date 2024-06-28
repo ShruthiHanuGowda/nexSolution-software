@@ -9,6 +9,7 @@ import {
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { WYSEditor } from '@flyksoft/modules/Components';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { UpdateMessageSettingsTextPartsApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
 import { useSetAtom } from 'jotai';
 import React, { Dispatch, SetStateAction, useState } from 'react';
 import { Message } from '../Message/Message';
@@ -29,7 +30,9 @@ function CustomTabPanel(props: any) {
 }
 
 interface ICustomizationProps {
-  message: string; setTextMessage: Dispatch<SetStateAction<string | undefined>>; textMessage: string | undefined;
+  message: string;
+  setTextMessage: Dispatch<SetStateAction<string | undefined>>;
+  textMessage: string | undefined;
   onClose: () => void;
   feild: any
 }
@@ -110,7 +113,7 @@ export const Customization: React.FC<ICustomizationProps> = (props) => {
           onClick={async () => {
 
             try {
-              // await UpdateMessageSettingsTextPartsApi({ field: "props.feild", message: String(props.message) })
+              await UpdateMessageSettingsTextPartsApi({ field: props.feild, message: String(props.textMessage) })
               alert("no handler")
               setAlert({
                 open: true,

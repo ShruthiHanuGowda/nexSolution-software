@@ -10,11 +10,15 @@ import { CloseSvg, EditSvg } from '@flyksoft/icons/svg';
 import { FunctionComponent, useState } from 'react';
 import { Customization } from './Customization';
 import { Info } from './info';
+import { useSetAtom } from 'jotai';
+import { sendText } from '../../AppointmentBooked';
 
-export const EmailConfirmationDrawer: FunctionComponent<{ open: boolean, onClose: () => void, data: { category?: number | undefined; message?: string | undefined; }; }> = (
+export const EmailConfirmationDrawer: FunctionComponent<{ open: boolean, onClose: () => void, data: { category: number | null; message?: string | undefined; }; }> = (
   props
 ) => {
   const [customize, setCustomize] = useState(false);
+  const sendTexthandler = useSetAtom(sendText);
+
   const [textMessage, setTextMessage] = useState(props.data.message)
   const list = () => (
     <Box
@@ -76,7 +80,10 @@ export const EmailConfirmationDrawer: FunctionComponent<{ open: boolean, onClose
           color: '#5546A0',
           borderBottom: '1px solid #5546A0',
           cursor: 'pointer'
-        }}>
+
+        }}
+          onClick={() => sendTexthandler({ type: 'email', open: true, field: 'appointmentBooked.emailConfirmation' })}
+        >
           Send a test
         </Body2>
       </Box>

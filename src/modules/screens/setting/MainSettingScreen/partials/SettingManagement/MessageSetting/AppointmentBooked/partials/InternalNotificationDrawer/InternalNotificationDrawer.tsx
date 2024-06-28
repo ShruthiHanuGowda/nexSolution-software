@@ -15,6 +15,7 @@ import { UpdateMessageSettingssetInternalEmailsApi } from 'apis/settings/message
 import { useFormik } from 'formik';
 import { useSetAtom } from 'jotai';
 import { FunctionComponent, useState } from 'react';
+import { sendText } from '../../AppointmentBooked';
 
 export const InternalNotificationDrawer: FunctionComponent<{
   open: boolean, onClose: () => void, field: any, data: {
@@ -29,6 +30,8 @@ export const InternalNotificationDrawer: FunctionComponent<{
 ) => {
     const [editEmail, setEditEmail] = useState(false);
     const setAlert = useSetAtom(alertAtom);
+    const sendTexthandler = useSetAtom(sendText);
+
     const formik = useFormik({
       initialValues: { data: props.data },
       onSubmit: async (values) => {
@@ -95,10 +98,10 @@ export const InternalNotificationDrawer: FunctionComponent<{
                     return <>
                       <Body2 mt={2}>
                         <Body2 mt={1} fontSize={'12px'}>
-                          Branch: {item.branch.name}
+                          {item.branch.name}
                         </Body2>
                         <Body2 fontSize={'12px'}>
-                          Email: {item.email && item.email || 'none'}
+                          {item.email && item.email || 'none'}
                         </Body2>
                       </Body2>
                     </>
@@ -119,10 +122,10 @@ export const InternalNotificationDrawer: FunctionComponent<{
                   formik.values.data.map((item, index) => (
                     <Body2 mt={2} key={item.branch.id}>
                       <Body2 mt={3} fontSize={'12px'}>
-                        Branch: {item.branch.name}
+                        {item.branch.name}
                       </Body2>
                       <Body2 fontSize={'12px'} display={'flex'} alignItems={'center'} gap={2}>
-                        Email:{' '}
+
                         <InputText
                           name={`data[${index}].email`}
                           value={formik.values.data[index].email || ''}
@@ -172,7 +175,8 @@ export const InternalNotificationDrawer: FunctionComponent<{
             color: '#5546A0',
             borderBottom: '1px solid #5546A0'
           }}
-            onClick={() => alert('no handler')}>
+            onClick={() => sendTexthandler({ type: 'email', open: true, field: props.field })}
+          >
             Send a test
           </Body2>
         </Box>

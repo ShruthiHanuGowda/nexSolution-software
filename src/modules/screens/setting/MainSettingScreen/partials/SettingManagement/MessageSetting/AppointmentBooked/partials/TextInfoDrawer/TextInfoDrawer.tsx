@@ -5,7 +5,9 @@ import { CloseSvg, EditSvg } from '@flyksoft/icons/svg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { appointmentBookedResponse } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
 import { useMSABSendForAllBookingsTextOptions } from 'apis/settings/messageSetting/Appointment Booked/UseAppointmentBooked';
+import { useSetAtom } from 'jotai';
 import { FunctionComponent, useState } from 'react';
+import { sendText } from '../../AppointmentBooked';
 import { Customization } from './Customization';
 import { Text } from './Text';
 
@@ -18,6 +20,7 @@ export const TextInfoDrawer: FunctionComponent<{
   // const [sendForBooked, setSendForBooked] = useState(false);
   // const [includeFormRequest, setIncludeFormRequest] = useState(false);
   const [customize, setCustomize] = useState(false);
+  const sendTexthandler = useSetAtom(sendText);
   const [textMessage, setTextMessage] = useState(props.data.message === null ? '' : props.data.message)
   const { mutateAsync: updateTextOptions, isLoading } =
     useMSABSendForAllBookingsTextOptions();
@@ -160,7 +163,8 @@ export const TextInfoDrawer: FunctionComponent<{
             color: '#5546A0',
             borderBottom: '1px solid #5546A0',
           }}
-          onClick={() => { alert('no handler') }}
+          onClick={() => sendTexthandler({ type: 'text', open: true, field: 'appointmentBooked.sendForAllBookings' })}
+
         >
           Send a test
         </Body2>
