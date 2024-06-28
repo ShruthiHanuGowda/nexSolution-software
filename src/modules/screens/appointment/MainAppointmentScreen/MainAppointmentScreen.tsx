@@ -779,6 +779,20 @@ const MainAppointmentScreen = () => {
   const createBusinessHoursEvents = (employee) => {
     return (employee?.workingHours || []).flatMap((wh) => {
       const workingDate = new Date(wh.date).toISOString().split('T')[0]; // YYYY-MM-DD
+      console.log('workingDate', employee);
+      // If isNotWorking is true, return an event for each hour of the day
+      if (wh.isNotWorking) {
+        return Array.from({ length: 24 }, (_, i) => ({
+          groupId: 'testGroupId',
+          start: `00:00:00`,
+          end: `00:00:00`,
+          display: 'inverse-background',
+          color: '#B0B0B0',
+          extendedProps: {
+            workingHour: false,
+          },
+        }));
+      }
       return (wh.times || []).map((time) => {
         return {
           groupId: 'testGroupId',
