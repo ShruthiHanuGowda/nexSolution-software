@@ -4,11 +4,11 @@ import {
   Select
 } from '@flyksoft/design/components';
 import { Dispatch, FC, SetStateAction } from 'react';
-export const When: FC<{ categorySelect: string; setcategorySelect: Dispatch<SetStateAction<string>>; }> = ({ setcategorySelect, categorySelect }) => {
+export const When: FC<{ categorySelect: string; setcategorySelect: Dispatch<SetStateAction<string>>; rest?: any }> = ({ setcategorySelect, categorySelect, rest }) => {
 
 
   return (
-    <Grid item p={2} sx={{ width: '715px' }}>
+    <Grid item p={2} sx={{ width: '715px', ...rest }}>
       <Select
         defaultValue='Same day as appointment (~3 hours before)'
         fullWidth

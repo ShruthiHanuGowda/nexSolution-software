@@ -145,8 +145,9 @@ export interface MSABMoveReminderToGroupRequest {
     | 'firstReminderEmail'
     | 'secondReminderEmail'
     | 'confirmationText'
-    | 'confirmationEmail';
-  category: 0 | 1 | 2 | 3;
+    | 'confirmationEmail'
+    | string;
+  category: 0 | 1 | 2 | 3 | string;
 }
 export const MSABMoveReminderToGroupApi = async (
   data: MSABMoveReminderToGroupRequest
@@ -287,7 +288,10 @@ export interface UpdateMessageSettingsTextPartsRequest {
     | 'waitlistEntries.clientWasAddedText'
     | 'checkInProcess.priorToAppointmentTimeText'
     | 'checkInProcess.memberPressesNotifyText'
-    | 'checkInProcess.priorToAppointmentTimeText';
+    | 'checkInProcess.priorToAppointmentTimeText'
+    | 'appoinetmentBooked.confirmationText'
+    | 'appoinetmentBooked.secondReminderText'
+    | 'appointmentBooked.firstReminderText';
   message: string;
 }
 export const UpdateMessageSettingsTextPartsApi = async (

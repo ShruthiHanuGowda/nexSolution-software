@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
 import JoditEditor from 'jodit-react';
+import { useMemo, useState } from 'react';
 
 export const WYSEditor = ({ placeholder, onChange, value }) => {
   const [content, setContent] = useState('');
@@ -18,8 +18,8 @@ export const WYSEditor = ({ placeholder, onChange, value }) => {
       'right',
       'justify',
       '|',
-      'link',
-      'image',
+      // 'link',
+      // 'image',
     ],
     uploader: { insertImageAsBase64URI: true },
     removeButtons: ['brush', 'file'],

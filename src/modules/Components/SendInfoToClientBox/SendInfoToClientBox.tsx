@@ -1,14 +1,14 @@
-import { useState, useRef } from 'react';
-import { useTheme } from '@mui/system';
 import {
+  Body2,
   Box,
   Grid,
-  Body2,
 } from '@flyksoft/design/components';
-import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { AddSquare } from '@flyksoft/icons/svg';
-import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
+import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { MenuGrouped } from '@flyksoft/modules/Components/MenuGrouped/MenuGrouped';
+import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
+import { useTheme } from '@mui/system';
+import { useRef, useState } from 'react';
 
 interface ISendOption {
   value: string;
@@ -23,6 +23,7 @@ interface ISendKind {
   sendOption: ISendOption[];
   sendOptionClickHandler: (value: string) => void;
   sendOptionDeleteHandler: (value: string) => void;
+  sendOptionReminderMoveHandler: (value: string) => void;
   chosenOptions: ISendOption[];
 }
 
@@ -31,13 +32,19 @@ export const SendInfoToClientBox: React.FC<ISendKind> = (props) => {
 
   const [showFilter, setShowFilter] = useState(false);
   const boxRef = useRef(null);
-
+  const [move, setmove] = useState({})
   const DropMenueItems = [
     {
       lable: 'Delete',
       onClick: (value) => props.sendOptionDeleteHandler(value.text),
     },
+    {
+      lable: 'Move',
+      onClick: (value) => props.sendOptionReminderMoveHandler(value.text),
+    },
   ];
+
+
   return (
     <Grid ref={boxRef} mt={2} item sx={{
       borderRadius: (theme: any) => theme.spacing(2.5),

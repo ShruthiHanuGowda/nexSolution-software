@@ -11,6 +11,7 @@ import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { WYSEditor } from '@flyksoft/modules/Components';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { ROUTES } from '@flyksoft/routes/index';
+import { UpdateMessageSettingsEmailPartsApi, UpdateMessageSettingsTextPartsApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
 import { useSetAtom } from 'jotai';
 import { Dispatch, FC, SetStateAction, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -120,8 +121,8 @@ export const Customization: FC<{ textMessage: string | undefined; setTextMessage
           onClick={async () => {
 
             try {
-              // await UpdateMessageSettingsTextPartsApi({ field: "appointmentBooked.", message: String(textMessage) })
-              alert("no handler")
+              await UpdateMessageSettingsEmailPartsApi({ field: "appoinetmentBooked.confirmationEmail", message: String(props.textMessage) })
+              // alert("no handler")
               setAlert({
                 open: true,
 

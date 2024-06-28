@@ -90,11 +90,12 @@ export const TextInfoDrawer: FunctionComponent<ITextInfoDrawerProps> = (
           borderBottom: '1px solid #5546A0',
           cursor: 'pointer'
         }}
-          onClick={() => sendTexthandler({ type: 'email', open: true, field: '' })}>
+          onClick={() => sendTexthandler({ type: 'text', open: true, field: props.field === "secondReminderText" ? "appoinetmentBooked.secondReminderText" : props.field === "confirmationText" ? "appoinetmentBooked.confirmationText" : "appointmentBooked.firstReminderText" })}>
           Send a test
         </Body2>
       </Box>
-      {customize ? <Customization message={props.message} setTextMessage={setTextMessage} textMessage={textMessage} onClose={props.onClose} feild={props.field} /> : <Info message={props.message} textMessage={textMessage} />}
+      {customize ? <Customization message={props.message} setTextMessage={setTextMessage} textMessage={textMessage} onClose={props.onClose}
+        feild={props.field === "secondReminderText" ? "appoinetmentBooked.secondReminderText" : props.field === "confirmationText" ? "appoinetmentBooked.confirmationText" : "appointmentBooked.firstReminderText"} /> : <Info message={props.message} textMessage={textMessage} />}
     </Box>
   );
   return (

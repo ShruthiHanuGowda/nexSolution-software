@@ -6,16 +6,16 @@ import {
   Modal,
   Switch
 } from '@flyksoft/design/components';
-import { MessageCloudIconSvg, MessageIconSvg } from '@flyksoft/icons/svg';
+import { CloseSvg, MessageCloudIconSvg, MessageIconSvg } from '@flyksoft/icons/svg';
 import { SendInfoToClientBox } from '@flyksoft/modules/Components/SendInfoToClientBox/SendInfoToClientBox';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { TextInfoDrawer as TextInfodrawerGeneral } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
 import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import { Typography } from '@mui/material';
+import { Backdrop, Button, Fade, Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
-import { MSABAddReminderToGroupApi, MSABDeleteReminderToGroupApi, MSABTextReminderOptionsApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
+import { MSABAddReminderToGroupApi, MSABDeleteReminderToGroupApi, MSABMoveReminderToGroupApi, MSABTextReminderOptionsApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
 import { useMessageSettingsAppointmentBooked } from 'apis/settings/messageSetting/Appointment Booked/UseAppointmentBooked';
 import { atom, useAtom, useSetAtom } from 'jotai';
 import { useEffect, useState } from 'react';
@@ -59,6 +59,7 @@ export const AppointmentBookedPage = () => {
   const setAlert = useSetAtom(alertAtom);
   const [sendTextDrawer, setSendTextDrawer] = useAtom(sendText);
   const [categorySelect, setcategorySelect] = useState('0')
+  const [moveCategory, setmoveCategory] = useState({ category: '0', show: false, value: '' })
   const [chosenReminderOptions, setChosenReminderOptions] = useState<ISendOption[]>([
 
   ]);
@@ -180,6 +181,29 @@ export const AppointmentBookedPage = () => {
 
   };
 
+  const sendOptionReminderMoveHandler = async (value: string) => {
+    console.log(value)
+
+    setmoveCategory({ ...moveCategory, show: true, value: value })// const sendOptionItem = chosenReminderOptions.find((item) => item.value === value)
+
+    // try {
+    //   sendOptionItem && await MSABDeleteReminderToGroupApi(sendOptionItem?.field)
+    //   setChosenReminderOptions((prevState) => prevState.filter((val) => val.value !== sendOptionItem?.value));
+    //   setSendOptionReminder((prevState: any) => [...prevState, sendOptionItem]);
+    //   // await setChosenReminderOptions([])
+
+    //   setAlert({
+    //     open: true,
+    //     message: `${String(sendOptionItem?.field)} remove successfully!'}`,
+    //     severity: 'success',
+    //   });
+    //   // AppointmentBookedDataRefetch();
+    // } catch (error) {
+
+    // }
+
+  };
+
   useEffect(() => {
 
     if (AppointmentBookedData && !isFetching) {
@@ -218,6 +242,8 @@ export const AppointmentBookedPage = () => {
 
   if (isLoading)
     return <Loading />
+
+
   return (
     <>
       <Grid
@@ -298,6 +324,8 @@ export const AppointmentBookedPage = () => {
                 sendOption={sendOptionReminder}
                 sendOptionClickHandler={(e) => sendOptionReminderClickHandler(e, categorySelect, true)}
                 sendOptionDeleteHandler={(value) => sendOptionReminderDeleteHandler(value)}
+                sendOptionReminderMoveHandler={(value) => sendOptionReminderMoveHandler(value)}
+
                 chosenOptions={chosenReminderOptions.filter(item => String(item.category) === String(categorySelect))}
                 value='filterValue'
                 disabled={false}
@@ -446,12 +474,13 @@ export const AppointmentBookedPage = () => {
                 textConfirmDrawer && AppointmentBookedData.confirmationText && <TextInfodrawerGeneral
                   open={textConfirmDrawer}
                   data={AppointmentBookedData.confirmationText}
+
                   message='Please confirm your appointment at test: Monday, March 18 at 11:34 PM.
          Click to Confirm:
          https://mangomint.co/POPvts'
                   title="Text message to customer to request confirmation"
                   onClose={() => { setTextConfirmDrawer(false); AppointmentBookedDataRefetch() }}
-                  field={"confirm"}
+                  field={"confirmationText"}
                 />
               }
             </>
@@ -480,6 +509,107 @@ export const AppointmentBookedPage = () => {
 
         />
       </Grid>
+
+
+      {
+        <Modal
+          aria-labelledby='transition-modal-title'
+          aria-describedby='transition-modal-description'
+          open={moveCategory.show}
+          // onClose={() => onClose()}
+          closeAfterTransition
+          slots={{ backdrop: Backdrop }}
+          slotProps={{
+            backdrop: {
+              timeout: 500,
+            },
+          }}
+        >
+          <Fade in={moveCategory.show}>
+            <Box
+              sx={{
+                position: 'absolute' as 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                width: 600,
+                bgcolor: 'background.paper',
+                boxShadow: 24,
+                p: 4,
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                flexDirection: 'column',
+                borderRadius: (theme: any) => theme.spacing(2.5),
+                border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+              }}
+            >
+              <Grid
+                sx={{ position: 'absolute', top: '1rem', right: '1rem' }}
+              // onClick={() => onClose()}
+              >
+                <CloseSvg
+                  style={{ width: '30px', height: '30px', cursor: 'pointer' }}
+                />
+              </Grid>
+              <Typography
+                mt={1}
+                id='transition-modal-title'
+                variant='h6'
+                component='h2'
+                fontSize={20}
+                fontWeight={600}
+              >
+                select category
+              </Typography>
+              <Typography
+                mt={1}
+                mb={2}
+                id='transition-modal-description'
+                sx={{ mt: 2, color: '#808080' }}
+                fontSize={16}
+                fontWeight={600}
+              >
+
+              </Typography>
+              <Grid sx={{ width: '80%' }}>
+
+                <When rest={{ width: '100%' }} categorySelect={categorySelect} setcategorySelect={setcategorySelect} />
+
+              </Grid>
+              <Grid
+                mt={4}
+                sx={{ width: '80%', display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}
+              >
+                <Button
+
+                  sx={{ px: 6, mt: 1 }}
+                  variant='outlined'
+                  onClick={() => setmoveCategory({ ...moveCategory, show: false })}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  sx={{ borderRadius: '10px !important', px: 4 }}
+                  variant='contained'
+                  onClick={async () => {
+                    try {
+                      await MSABMoveReminderToGroupApi({ category: categorySelect, field: String(chosenReminderOptions.find(item => item.value === moveCategory.value)?.field) });
+                      setmoveCategory({ ...moveCategory, show: false });
+                      window.location.reload();
+                    } catch (error) {
+
+                    }
+                  }}
+
+                >
+                  Move
+                </Button>
+              </Grid>
+            </Box>
+          </Fade>
+        </Modal>
+      }
 
 
 
