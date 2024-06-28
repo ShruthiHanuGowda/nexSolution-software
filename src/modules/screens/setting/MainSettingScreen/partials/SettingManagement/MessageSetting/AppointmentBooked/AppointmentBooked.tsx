@@ -8,16 +8,17 @@ import {
 } from '@flyksoft/design/components';
 import { MessageCloudIconSvg, MessageIconSvg } from '@flyksoft/icons/svg';
 import { SendInfoToClientBox } from '@flyksoft/modules/Components/SendInfoToClientBox/SendInfoToClientBox';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { TextInfoDrawer as TextInfodrawerGeneral } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
 import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
-import { MSABDeleteReminderToGroupApi, MSABTextReminderOptionsApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
+import { MSABAddReminderToGroupApi, MSABDeleteReminderToGroupApi, MSABTextReminderOptionsApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
 import { useMessageSettingsAppointmentBooked } from 'apis/settings/messageSetting/Appointment Booked/UseAppointmentBooked';
 import { atom, useAtom, useSetAtom } from 'jotai';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ISendOption } from 'types/ISendOption';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { EmailConfirmationDrawer } from './partials/EmailConfirmationDrawer/EmailConfirmationDrawer';
@@ -33,12 +34,12 @@ import { When } from './partials/When/When';
 export const sendText = atom<{
   open: boolean;
   type: string;
-  feild: any
+  field: any
 
 }>({
   open: false,
   type: '',
-  feild: ''
+  field: ''
 
 });
 
@@ -57,76 +58,100 @@ export const AppointmentBookedPage = () => {
   const [textReminder, setTextReminder] = useState({ show: false, number: 1 });
   const setAlert = useSetAtom(alertAtom);
   const [sendTextDrawer, setSendTextDrawer] = useAtom(sendText);
-
-  const { data: AppointmentBookedData, refetch: AppointmentBookedDataRefetch } = useMessageSettingsAppointmentBooked()
-  const handleClose = () => {
-    setOpen(false);
-  };
-
+  const [categorySelect, setcategorySelect] = useState('0')
   const [chosenReminderOptions, setChosenReminderOptions] = useState<ISendOption[]>([
 
   ]);
   const [sendOptionReminder, setSendOptionReminder] = useState<ISendOption[]>([
     {
       value: 'First Email reminder to customer',
-      feild: 'firstReminderEmail',
+      field: 'firstReminderEmail',
       disabled: false,
       onClick: () => setEmailReminder({ nubmer: 1, show: true }),
       Icon: <MessageIconSvg />,
+      category: null,
     },
     {
       value: 'First Text message reminder to customer',
-      feild: 'firstReminderText',
+      field: 'firstReminderText',
       disabled: false,
       onClick: () => setTextReminder({ number: 1, show: true }),
       Icon: <MessageCloudIconSvg />,
+      category: null,
+
     },
     {
       value: 'Second Email reminder to customer',
-      feild: 'secondReminderEmail',
+      field: 'secondReminderEmail',
       disabled: false,
       onClick: () => setEmailReminder({ nubmer: 2, show: true }),
       Icon: <MessageIconSvg />,
+      category: null,
+
     },
     {
       value: 'Second Text message reminder to customer',
-      feild: 'secondReminderText',
+      field: 'secondReminderText',
       disabled: false,
       onClick: () => setTextReminder({ number: 2, show: true }),
       Icon: <MessageCloudIconSvg />,
+      category: null,
+
     },
     {
       value: 'Email to customer to request confirmation',
-      feild: 'confirmationEmail',
+      field: 'confirmationEmail',
       disabled: false,
       onClick: () => setEmailConfirmDrawer(true),
       Icon: <MessageIconSvg />,
+      category: null,
+
     },
     {
       value: 'Text message to customer to request confirmation',
-      feild: 'confirmationText',
+      field: 'confirmationText',
       disabled: false,
       onClick: () => setTextConfirmDrawer(true),
       Icon: <MessageCloudIconSvg />,
+      category: null,
+
     },
   ]);
 
-  const sendOptionReminderClickHandler = async (value: string) => {
+  const { data: AppointmentBookedData, isLoading, isFetching, isFetched, refetch: AppointmentBookedDataRefetch } = useMessageSettingsAppointmentBooked()
 
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+
+
+  const sendOptionReminderClickHandler = async (value: string, category: any, isNew: boolean = false) => {
     // if (chosenReminderOptions.length >= 2) {
     //   setOpen(true);
     //   return;
     // }
     const sendOptionItem = sendOptionReminder.find((item) => item.value === value);
+
     try {
-      // sendOptionItem && await MSABAddReminderToGroupApi({ feild: sendOptionItem.feild, category: 0 })
-      setSendOptionReminder((prevState) => prevState.filter((val) => val.value !== value));
-      setChosenReminderOptions((prevState: any) => ([...prevState, sendOptionItem]));
-      setAlert({
-        open: true,
-        message: `${String(sendOptionItem?.feild)} add successfully!'}`,
-        severity: 'success',
-      });
+      if (isNew) {
+        sendOptionItem && await MSABAddReminderToGroupApi({ field: sendOptionItem.field, category: category })
+        setSendOptionReminder((prevState) => prevState.filter((val) => val.value !== value));
+        if (!chosenReminderOptions.find(item => item.field === sendOptionItem?.field))
+          sendOptionItem && setChosenReminderOptions((prevState: any) => ([...prevState, { ...sendOptionItem, category: category }]));
+
+        setAlert({
+          open: true,
+          message: `${String(sendOptionItem?.field)} add successfully!'}`,
+          severity: 'success',
+        });
+      } else {
+        setSendOptionReminder((prevState) => prevState.filter((val) => val.value !== value));
+        if (!chosenReminderOptions.find(item => item.field === sendOptionItem?.field))
+          sendOptionItem && setChosenReminderOptions((prevState: any) => ([...prevState, { ...sendOptionItem, category: category }]));
+      }
+
     } catch (error) {
 
     }
@@ -138,21 +163,61 @@ export const AppointmentBookedPage = () => {
     const sendOptionItem = chosenReminderOptions.find((item) => item.value === value)
 
     try {
-      sendOptionItem && await MSABDeleteReminderToGroupApi(sendOptionItem?.feild)
+      sendOptionItem && await MSABDeleteReminderToGroupApi(sendOptionItem?.field)
       setChosenReminderOptions((prevState) => prevState.filter((val) => val.value !== sendOptionItem?.value));
       setSendOptionReminder((prevState: any) => [...prevState, sendOptionItem]);
+      // await setChosenReminderOptions([])
+
       setAlert({
         open: true,
-        message: `${String(sendOptionItem?.feild)} remove successfully!'}`,
+        message: `${String(sendOptionItem?.field)} remove successfully!'}`,
         severity: 'success',
       });
+      // AppointmentBookedDataRefetch();
     } catch (error) {
 
     }
 
   };
 
+  useEffect(() => {
 
+    if (AppointmentBookedData && !isFetching) {
+
+      if ((AppointmentBookedData?.firstReminderEmail.category) !== null && (AppointmentBookedData?.firstReminderEmail.category) >= 0) {
+        sendOptionReminderClickHandler('First Email reminder to customer', AppointmentBookedData.firstReminderEmail.category, false)
+      }
+      if ((AppointmentBookedData?.firstReminderText.category) !== null && (AppointmentBookedData?.firstReminderText.category) >= 0) {
+        sendOptionReminderClickHandler('First Text message reminder to customer', (AppointmentBookedData?.firstReminderText.category))
+      }
+      if ((AppointmentBookedData?.secondReminderEmail.category) !== null && (AppointmentBookedData?.secondReminderEmail.category) >= 0) {
+        sendOptionReminderClickHandler('Second Email reminder to customer', AppointmentBookedData?.secondReminderEmail.category)
+      }
+      if ((AppointmentBookedData?.secondReminderText.category) !== null && (AppointmentBookedData?.secondReminderText.category) >= 0) {
+        sendOptionReminderClickHandler('Second Text message reminder to customer', AppointmentBookedData?.secondReminderText.category)
+      }
+      if ((AppointmentBookedData?.confirmationEmail.category) !== null && (AppointmentBookedData?.confirmationEmail.category) >= 0) {
+        sendOptionReminderClickHandler('Email to customer to request confirmation', AppointmentBookedData?.confirmationEmail.category)
+      }
+      if ((AppointmentBookedData?.confirmationText.category) !== null && (AppointmentBookedData?.confirmationText.category) >= 0) {
+        sendOptionReminderClickHandler('Text message to customer to request confirmation', AppointmentBookedData?.confirmationText.category)
+
+      }
+    }
+
+  }, [
+    AppointmentBookedData, isFetching])
+  useEffect(() => {
+    console.log(chosenReminderOptions && chosenReminderOptions.filter(item => { String(item.category) === String(categorySelect) }), sendOptionReminder)
+  }, [categorySelect])
+
+  useEffect(() => {
+    console.log(chosenReminderOptions, chosenReminderOptions.filter(item => String(item.category) === String(categorySelect)))
+
+  }, [chosenReminderOptions, categorySelect])
+
+  if (isLoading)
+    return <Loading />
   return (
     <>
       <Grid
@@ -227,15 +292,17 @@ export const AppointmentBookedPage = () => {
             <Body2 mt={3} ml={2} fontSize={13} fontWeight={500}>
               When
             </Body2>
-            <When />
-            <SendInfoToClientBox
-              sendOption={sendOptionReminder}
-              sendOptionClickHandler={sendOptionReminderClickHandler}
-              sendOptionDeleteHandler={(value) => sendOptionReminderDeleteHandler(value)}
-              chosenOptions={chosenReminderOptions}
-              value='filterValue'
-              disabled={false}
-            />
+            <When categorySelect={categorySelect} setcategorySelect={setcategorySelect} />
+            {categorySelect && <>
+              <SendInfoToClientBox
+                sendOption={sendOptionReminder}
+                sendOptionClickHandler={(e) => sendOptionReminderClickHandler(e, categorySelect, true)}
+                sendOptionDeleteHandler={(value) => sendOptionReminderDeleteHandler(value)}
+                chosenOptions={chosenReminderOptions.filter(item => String(item.category) === String(categorySelect))}
+                value='filterValue'
+                disabled={false}
+              />
+            </>}
             <Typography mt={3}>
               To manage messages related to check-in go to
               <span style={{
@@ -291,13 +358,13 @@ export const AppointmentBookedPage = () => {
               {emailReminder.nubmer === 1 &&
                 <EmailReminderDrawer
                   data={AppointmentBookedData.firstReminderEmail}
-                  feild={'appointmentBooked.firstReminderEmail'}
+                  field={'appointmentBooked.firstReminderEmail'}
                   open={emailReminder.show}
                   onClose={() => { setEmailReminder({ ...emailReminder, show: false }); AppointmentBookedDataRefetch() }}
                 />}
               {emailReminder.nubmer === 2 &&
                 <EmailReminderDrawer
-                  feild={'appointmentBooked.secondReminderEmail'}
+                  field={'appointmentBooked.secondReminderEmail'}
                   data={AppointmentBookedData.secondReminderEmail}
                   open={emailReminder.show}
                   onClose={() => { setEmailReminder({ ...emailReminder, show: false }); AppointmentBookedDataRefetch() }}
@@ -309,7 +376,7 @@ export const AppointmentBookedPage = () => {
                 textReminder.number === 1 &&
                 <TextInfodrawerGeneral
                   open={textReminder.show}
-                  feild={"firstReminderText"}
+                  field={"firstReminderText"}
                   data={AppointmentBookedData.firstReminderText}
                   message={`Reminder: Your appointment at test is tomorrow, March 19 at 10:24 AM.Address: Qatar, Sheikh Mohammed bin Rashid Blvd, Dubai.Click here to reschedule or cancel: https://flyksoft.com/hki361`}
                   title="Text message reminder to customer"
@@ -340,7 +407,7 @@ export const AppointmentBookedPage = () => {
                 textReminder.number === 2 &&
                 <TextInfodrawerGeneral
                   data={AppointmentBookedData.secondReminderText}
-                  feild={"secondReminderText"}
+                  field={"secondReminderText"}
                   open={textReminder.show}
                   message='Reminder: Your appointment at test is tomorrow, March 19 at 10:24 AM.Address: Qatar, Sheikh Mohammed bin Rashid Blvd, Dubai.Click here to reschedule or cancel: https://flyksoft.com/hki361'
                   title="Text message reminder to customer"
@@ -384,7 +451,7 @@ export const AppointmentBookedPage = () => {
          https://mangomint.co/POPvts'
                   title="Text message to customer to request confirmation"
                   onClose={() => { setTextConfirmDrawer(false); AppointmentBookedDataRefetch() }}
-                  feild={"confirm"}
+                  field={"confirm"}
                 />
               }
             </>

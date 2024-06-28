@@ -2,7 +2,7 @@ import React from 'react';
 
 export interface ISendOption {
   value: string;
-  feild: | 'firstReminderText'
+  field: | 'firstReminderText'
   | 'secondReminderText'
   | 'firstReminderEmail'
   | 'secondReminderEmail'
@@ -11,4 +11,6 @@ export interface ISendOption {
   disabled: boolean;
   onClick: () => void;
   Icon: React.ReactNode;
+  category: null | number,
+
 }

@@ -6,7 +6,8 @@ import { CloseSvg } from '@flyksoft/icons/svg';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
 import { emailPreviewApi, textPreviewApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
-import { useAtom, useSetAtom } from 'jotai';
+import { useAtom } from 'jotai';
+import { MuiTelInput } from 'mui-tel-input';
 import React, { useState } from 'react';
 import { sendText } from '../../AppointmentBooked';
 
@@ -27,6 +28,10 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
 }) => {
   const [sendTextDrawer, setSendTextDrawer] = useAtom(sendText);
   const [data, setData] = useState('')
+  const [phoneNumber, setphoneNumber] = useState({
+    prefix: '',
+    number: ''
+  })
 
   return (
     <div>
@@ -95,15 +100,52 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
 
                 {type === 'email' ? ' Email Address' : 'phone number'}
               </Body2>
-              <InputText placeholder={`  ${type === 'email' ? ' text@site.com' : ''}`} size='small' value={data} onChange={(e) => setData(e.target.value)} />
+
+              {type === 'email' ? <InputText placeholder={`  ${type === 'email' ? ' text@site.com' : ''}`} size='small' value={data} onChange={(e) => setData(e.target.value)} />
+                :
+                <MuiTelInput
+                  defaultCountry='AE'
+                  sx={{
+                    '& .MuiButtonBase-root': {
+                      border: 'none',
+                      backgroundColor: 'inherit',
+                      borderRadius: 0,
+                      '&:hover': {
+                        backgroundColor: 'transparent',
+                      },
+                    },
+                  }}
+                  size='small'
+                  // label='phone Number'
+                  value={phoneNumber.prefix + phoneNumber.number}
+                  // name='phone'
+                  // id='phone'
+                  onChange={(value) => {
+                    let parts = value.split(' ', 2);
+                    let result;
+                    if (parts.length > 1) {
+                      let firstPart = parts[0];
+                      let secondPart = value.substring(value.indexOf(' ') + 1);
+                      result = [firstPart, secondPart];
+                    } else {
+                      result = [value, ''];
+                    }
+                    console.log(result)
+                    setphoneNumber({ prefix: result[0], number: result[1] })
+                  }
+
+                  }
+                  // onBlur={formikNewCustomer.handleBlur}
+                  placeholder='Enter Phone Number'
+                />}
             </Grid>
             <Grid
               mt={4}
               sx={{ width: '80%', display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}
             >
               <Button
-                mr={1}
-                sx={{ px: 6 }}
+
+                sx={{ px: 6, mt: 1 }}
                 variant='outlined'
                 onClick={() => onClose()}
               >
@@ -115,13 +157,13 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
                 onClick={async () => {
                   if (type === 'email') {
                     try {
-                      await emailPreviewApi({ field: sendTextDrawer.feild, emails: data, message: null })
+                      await emailPreviewApi({ field: sendTextDrawer.field, emails: data })
                     } catch (error) {
 
                     }
                   } else {
                     try {
-                      await textPreviewApi({ field: sendTextDrawer.feild, message: null, phone: { prefix: '', number: data } })
+                      await textPreviewApi({ field: sendTextDrawer.field, phone: { prefix: phoneNumber.prefix, number: phoneNumber.prefix } })
                     } catch (error) {
 
                     }

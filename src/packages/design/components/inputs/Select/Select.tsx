@@ -40,7 +40,7 @@ const SelectComponent: ForwardRefRenderFunction<
         label={value ? '' : label}
         onChange={(event) => setValue(event.target.value)}
         renderValue={(selected) => {
-          console.log({ selected })
+          // console.log({ selected })
           return (
             <Box
               sx={{

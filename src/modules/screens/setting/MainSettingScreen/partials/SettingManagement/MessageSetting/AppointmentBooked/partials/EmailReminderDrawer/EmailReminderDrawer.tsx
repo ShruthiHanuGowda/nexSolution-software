@@ -7,15 +7,19 @@ import {
 } from '@flyksoft/design';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { CloseSvg, EditSvg } from '@flyksoft/icons/svg';
+import { useSetAtom } from 'jotai';
 import { FunctionComponent, useState } from 'react';
+import { sendText } from '../../AppointmentBooked';
 import { Customization } from './Customization';
 import { Info } from './info';
 
-export const EmailReminderDrawer: FunctionComponent<{ open: boolean, onClose: () => void, feild: string, data: { category?: number | undefined; message?: string | undefined; }; }> = (
+export const EmailReminderDrawer: FunctionComponent<{ open: boolean, onClose: () => void, field: string, data: { category: number | null; message?: string | undefined; }; }> = (
   props
 ) => {
   const [customize, setCustomize] = useState(false);
   const [textMessage, setTextMessage] = useState(props.data.message)
+  const sendTexthandler = useSetAtom(sendText);
+
   const list = () => (
     <Box
       sx={{
@@ -76,12 +80,15 @@ export const EmailReminderDrawer: FunctionComponent<{ open: boolean, onClose: ()
           color: '#5546A0',
           borderBottom: '1px solid #5546A0',
           cursor: 'pointer'
-        }}>
+
+        }}
+          onClick={() => sendTexthandler({ type: 'email', open: true, field: props.field })}
+        >
           Send a test
         </Body2>
       </Box>
       {
-        customize ? <Customization setTextMessage={setTextMessage} textMessage={textMessage} onClose={props.onClose} feild={props.feild} /> : <Info textMessage={textMessage} />
+        customize ? <Customization setTextMessage={setTextMessage} textMessage={textMessage} onClose={props.onClose} feild={props.field} /> : <Info textMessage={textMessage} />
       }
     </Box >
   );

@@ -1,4 +1,3 @@
-import { useState, FunctionComponent } from 'react';
 import {
   Body2,
   Box,
@@ -6,13 +5,13 @@ import {
   Drawer,
   Subtitle2,
 } from '@flyksoft/design';
-import { CloseSvg } from '@flyksoft/icons/svg';
-import { Info } from './Info';
-import { Customization } from './Customization';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { EditSvg } from '@flyksoft/icons/svg';
-import { useSetAtom } from 'jotai';
+import { CloseSvg, EditSvg } from '@flyksoft/icons/svg';
 import { sendText } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/AppointmentBooked/AppointmentBooked';
+import { useSetAtom } from 'jotai';
+import { FunctionComponent, useState } from 'react';
+import { Customization } from './Customization';
+import { Info } from './Info';
 
 interface ITextInfoDrawerProps {
   open: boolean;
@@ -20,8 +19,8 @@ interface ITextInfoDrawerProps {
   title: string;
   message: string;
   configElements?: React.ReactNode;
-  data: { category?: number | undefined; includeFormRequest?: boolean; message?: string | undefined; };
-  feild: string
+  data: { category: number | null; includeFormRequest?: boolean; message?: string | undefined; };
+  field: string
 }
 
 export const TextInfoDrawer: FunctionComponent<ITextInfoDrawerProps> = (
@@ -91,11 +90,11 @@ export const TextInfoDrawer: FunctionComponent<ITextInfoDrawerProps> = (
           borderBottom: '1px solid #5546A0',
           cursor: 'pointer'
         }}
-          onClick={() => sendTexthandler({ type: 'email', open: true, feild: '' })}>
+          onClick={() => sendTexthandler({ type: 'email', open: true, field: '' })}>
           Send a test
         </Body2>
       </Box>
-      {customize ? <Customization message={props.message} setTextMessage={setTextMessage} textMessage={textMessage} onClose={props.onClose} feild={props.feild} /> : <Info message={props.message} textMessage={textMessage} />}
+      {customize ? <Customization message={props.message} setTextMessage={setTextMessage} textMessage={textMessage} onClose={props.onClose} feild={props.field} /> : <Info message={props.message} textMessage={textMessage} />}
     </Box>
   );
   return (

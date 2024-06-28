@@ -11,7 +11,7 @@ import { FunctionComponent, useState } from 'react';
 import { Customization } from './Customization';
 import { Info } from './info';
 
-export const EmailConfirmationDrawer: FunctionComponent<{ open: boolean, onClose: () => void, data: { category?: number | undefined; message?: string | undefined; }; }> = (
+export const EmailConfirmationDrawer: FunctionComponent<{ open: boolean, onClose: () => void, data: { category: number | null; message?: string | undefined; }; }> = (
   props
 ) => {
   const [customize, setCustomize] = useState(false);
