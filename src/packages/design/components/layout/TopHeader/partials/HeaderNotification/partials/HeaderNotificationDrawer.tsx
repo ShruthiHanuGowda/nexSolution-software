@@ -31,7 +31,7 @@ export const HeaderNotificationDrawer: FunctionComponent<
           <HeaderNotificationDrawerList
             title={`${item?.customer?.name} booked ${item?.services[0]?.service}`}
             code={item?.customer?.phone}
-            time='5 minutes ago'
+            time={item?.createdAt}
             id={item?.id}
             src=''
           />

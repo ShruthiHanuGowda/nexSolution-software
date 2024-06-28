@@ -779,7 +779,6 @@ const MainAppointmentScreen = () => {
   const createBusinessHoursEvents = (employee) => {
     return (employee?.workingHours || []).flatMap((wh) => {
       const workingDate = new Date(wh.date).toISOString().split('T')[0]; // YYYY-MM-DD
-      console.log('workingDate', employee);
       // If isNotWorking is true, return an event for each hour of the day
       if (wh.isNotWorking) {
         return Array.from({ length: 24 }, (_, i) => ({
@@ -817,8 +816,9 @@ const MainAppointmentScreen = () => {
         id: service.id + service.service + service.startAt,
         start: service.date + 'T' + service.startAt,
         end: service.date + 'T' + service.endAt,
-        backgroundColor:
-          service.status === 'confirmed'
+        backgroundColor: service.isOnline
+          ? '#FFC05B'
+          : service.status === 'confirmed'
             ? '#E0DDEE'
             : service.status === 'inService'
               ? '#FCE1EB'
