@@ -3,6 +3,7 @@ import { useReactToPrint } from 'react-to-print';
 import { Button } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
+import { styled } from '@mui/system';
 import { formatDate, get24HourTimeFromISOString } from 'helpers/date';
 
 import {
@@ -45,8 +46,8 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
         <Box
           ref={printAreaRef}
           sx={{
-            position: 'absolute' as const,
-            top: '36%',
+            position: 'absolute',
+            top: '50%',
             left: '50%',
             transform: 'translate(-50%, -50%)',
             width: 607,
@@ -58,15 +59,21 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
             alignItems: 'center',
             flexDirection: 'column',
             zIndex: '100',
-            borderRadius: (theme: any) => theme.spacing(2.5),
-            border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+            borderRadius: (theme) => theme.spacing(2.5),
+            border: (theme) => `2px solid ${theme.palette.grey[200]}`,
+            '@media print': {
+              marginTop: '16px',
+              top: '0',
+              left: '50%', // Center horizontally
+              transform: 'translateX(-50%)', // Adjust for the width of the element
+            },
           }}
         >
           <Grid
             sx={{ position: 'absolute', top: '1rem', right: '1rem' }}
             onClick={() => onClose()}
           >
-            <CloseSvg
+            <StyledCloseSvg
               style={{ width: '30px', height: '30px', cursor: 'pointer' }}
             />
           </Grid>
@@ -539,15 +546,27 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
               </TableContainer>
             </Box>
           </Box>
-          <Button
+          <StyledButton
             sx={{ borderRadius: '10px !important', px: 6, mt: 2 }}
             variant='contained'
             onClick={handlePrint}
           >
             Print Receipt
-          </Button>
+          </StyledButton>
         </Box>
       </Fade>
     </Modal>
   );
 };
+
+const StyledButton = styled(Button)`
+  @media print {
+    display: none;
+  }
+`;
+
+const StyledCloseSvg = styled(CloseSvg)`
+  @media print {
+    display: none;
+  }
+`;
