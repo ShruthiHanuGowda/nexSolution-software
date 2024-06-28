@@ -11,8 +11,9 @@ import {
 import { useGetBranches } from 'apis/settings/Business/branch';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useFormik } from 'formik';
-import { atom, useAtom } from 'jotai';
+import { atom, useAtom, useAtomValue } from 'jotai';
 import { ServiceSchema } from 'schemas';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import {
   Body2,
@@ -82,6 +83,7 @@ export const AddService = () => {
   const [imageURLs, setImageURLs] = useState<string[]>([]);
   const [showServicePriceHome, setShowServicePriceHome] = useState(false);
   const [proccesingTime, setProccesingTime] = useState<boolean>(false);
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   const [bufferTime, setBufferingTime] = useState<boolean>(false);
 
@@ -119,7 +121,15 @@ export const AddService = () => {
       setProccesingTime(serviceDetail?.processingTime?.isActive);
     }
   }, [serviceDetail]);
+
   const isInEditMode = location.pathname.includes('/edit');
+
+  useEffect(() => {
+    // If there is a branchId, set it as the default selected value
+    if (branchId) {
+      setFieldValue('branches', [branchId]);
+    }
+  }, [branchId]);
 
   useEffect(() => {
     if (branches?.length === 1) {
@@ -205,12 +215,6 @@ export const AddService = () => {
     validationSchema: ServiceSchema,
     onSubmit,
   });
-  console.log(
-    'values.processingTime.isActive',
-    values.processingTime.isActive,
-    values,
-    proccesingTime
-  );
 
   return (
     <>
@@ -559,8 +563,11 @@ export const AddService = () => {
                 id='vat'
                 onBlur={handleBlur}
                 value={
-                  vats?.results?.find((vat) => vat.id === values.vat)?.amount ||
-                  'Select an option'
+                  vats?.results?.find((vat) => vat.id === values.vat)
+                    ?.amount !== 0
+                    ? vats?.results?.find((vat) => vat.id === values.vat)
+                        ?.amount
+                    : 'Select an option'
                 }
                 onChange={(e) => {
                   const selectedVatAmount = e.target.value;
@@ -635,9 +642,11 @@ export const AddService = () => {
                   }}
                   renderValue={(selected) =>
                     branches
-                      .filter((branch) => selected.includes(branch?.id))
-                      .map((branch) => branch.name)
-                      .join(', ')
+                      ? branches
+                          .filter((branch) => selected.includes(branch?.id))
+                          .map((branch) => branch.name)
+                          .join(', ')
+                      : ''
                   }
                   fullWidth
                 >
@@ -670,7 +679,7 @@ export const AddService = () => {
                 label='Service at home'
               />
             </Grid>
-            {showServicePriceHome && (
+            {/* {showServicePriceHome && (
               <Grid item mb={2} lg={4}>
                 <Body2
                   sx={{
@@ -695,7 +704,7 @@ export const AddService = () => {
                   }}
                 />
               </Grid>
-            )}
+            )} */}
             <Grid mt={3}>
               <TextImageUploader
                 setImage={(url: string) => setImageURLs(url)}
@@ -720,7 +729,7 @@ export const AddService = () => {
                 Cancel
               </Button>
               <Button
-                sx={{ borderRadius: '10px !important', px: 4 }}
+                sx={{ px: 4 }}
                 variant='contained'
                 disabled={isSubmitting}
                 type='submit'

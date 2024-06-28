@@ -817,7 +817,7 @@ const MainAppointmentScreen = () => {
         start: service.date + 'T' + service.startAt,
         end: service.date + 'T' + service.endAt,
         backgroundColor: service.isOnline
-          ? '#FFC05B'
+          ? '#D4EEF9'
           : service.status === 'confirmed'
             ? '#E0DDEE'
             : service.status === 'inService'
@@ -825,8 +825,9 @@ const MainAppointmentScreen = () => {
               : service.status === 'completed'
                 ? '#D0E3DE'
                 : '#E9E8EA',
-        borderColor:
-          service.status === 'confirmed'
+        borderColor: service.isOnline
+          ? '#29ABE2'
+          : service.status === 'confirmed'
             ? '#5546A0'
             : service.status === 'inService'
               ? '#EB5F8C'
