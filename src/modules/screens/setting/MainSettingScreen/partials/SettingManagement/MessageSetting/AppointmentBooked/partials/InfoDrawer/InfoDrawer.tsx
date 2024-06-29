@@ -29,7 +29,7 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void,
   const setAlert = useSetAtom(alertAtom);
   const sendTexthandler = useSetAtom(sendText);
 
-  useEffect(() => { console.log({ textMessage }) }, [textMessage])
+  // useEffect(() => { console.log(props.data) }, [props.data])
   const list = () => (
     <Box
       sx={{
@@ -85,15 +85,16 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void,
           }}
           control={
             <Switch
-              defaultChecked={true}
+              defaultChecked={props.data.enableSendForAppointmentsBookedByStaff}
               sx={{ mr: 2 }}
               size='medium'
-              checked={props.data.enableSendForAppointmensBookedByStaff}
-              onChange={() => updatebooking({ enableSendForAppointmentsBookedByStaff: !props.data.enableSendForAppointmensBookedByStaff })}
+              checked={props.data.enableSendForAppointmentsBookedByStaff}
+              onChange={() => { updatebooking({ enableSendForAppointmentsBookedByStaff: !props.data.enableSendForAppointmentsBookedByStaff }) }}
             />
           }
-          label='Send for appointments booked by a employee member'
+          label='Send for appointments booked by a employee member '
         />
+
       </Box>
       <Box
         sx={{

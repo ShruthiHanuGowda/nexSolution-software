@@ -10,7 +10,7 @@ export interface appointmentBookedResponse {
   };
   sendForAllBookingsEmail: {
     enableSendForAppointmentBookedOnline: boolean;
-    enableSendForAppointmensBookedByStaff: boolean;
+    enableSendForAppointmentsBookedByStaff: boolean;
     message?: string;
   };
   sendForOnlineBookingsOnly: {
@@ -310,9 +310,9 @@ export const UpdateMessageSettingsTextPartsApi = async (
 export const DeleteMessageSettingsTextPartsApi = async (
   field: string
 ): Promise<any> => {
-  const response = await axios.delete(`${BASE_URL}/messageSettings/textParts`, {
-    params: field,
-  });
+  const response = await axios.delete(
+    `${BASE_URL}/messageSettings/textParts?field=${field}`
+  );
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
@@ -357,9 +357,10 @@ export const UpdateMessageSettingsEmailPartsApi = async (
 export const DeleteMessageSettingsEmailPartsApi = async (
   field: string
 ): Promise<any> => {
+  console.log({ field });
   const response = await axios.delete(
-    `${BASE_URL}/messageSettings/emailParts`,
-    { params: field }
+    `${BASE_URL}/messageSettings/emailParts?field=${field}`
+    // { params: field }
   );
   if (response.status !== 200) {
     throw new Error(response.statusText);
