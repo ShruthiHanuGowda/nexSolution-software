@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { useReactToPrint } from 'react-to-print';
 import { Button } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
 import { styled } from '@mui/system';
+import { useGetReceiptOptions } from 'apis/settings/receipt/receiptApi';
 import { formatDate, get24HourTimeFromISOString } from 'helpers/date';
 
 import {
@@ -24,8 +25,21 @@ import { CloseSvg } from '@flyksoft/icons/svg';
 export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
   const printAreaRef = useRef<HTMLDivElement>(null);
   const handlePrint = useReactToPrint({ content: () => printAreaRef.current });
-  const [email, setEmail] = useState('');
-  const handleApply = () => {};
+  const { data: receiptOptions } = useGetReceiptOptions();
+
+  useLayoutEffect(() => {
+    if (open && receiptOptions?.enableAutoPrint) {
+      const timer = setTimeout(() => {
+        if (printAreaRef.current) {
+          handlePrint();
+          onClose();
+        }
+      }, 500); // Adjust the delay as necessary
+
+      return () => clearTimeout(timer); // Clear the timeout if the effect re-runs
+    }
+  }, [open, receiptOptions, handlePrint]);
+
   return (
     <Modal
       aria-labelledby='transition-modal-title'
@@ -154,18 +168,24 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                       #{invoiceDetails?.invoiceNumber}
                     </Typography>
                   </Box>
-                  <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                    <Typography fontSize={12} fontWeight={400} color='#808080'>
-                      Payment Method:
-                    </Typography>
-                    <Typography fontSize={12} fontWeight={600}>
-                      {invoiceDetails?.paymentMethods?.map((item) => (
-                        <span style={{ marginRight: '4px' }}>
-                          {item?.method}
-                        </span>
-                      ))}
-                    </Typography>
-                  </Box>
+                  {!receiptOptions?.enableHidePaymentMethod && (
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                      <Typography
+                        fontSize={12}
+                        fontWeight={400}
+                        color='#808080'
+                      >
+                        Payment Method:
+                      </Typography>
+                      <Typography fontSize={12} fontWeight={600}>
+                        {invoiceDetails?.paymentMethods?.map((item) => (
+                          <span style={{ marginRight: '4px' }}>
+                            {item?.method}
+                          </span>
+                        ))}
+                      </Typography>
+                    </Box>
+                  )}
                   <Box sx={{ display: 'flex', flexDirection: 'column' }}>
                     <Typography fontSize={12} fontWeight={400} color='#808080'>
                       Time:
@@ -191,10 +211,22 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                     >
                       <TableRow>
                         <TableCell>Description</TableCell>
-                        <TableCell>QTY</TableCell>
+                        {!receiptOptions?.enableHideQuantity && (
+                          <TableCell>QTY</TableCell>
+                        )}
                         <TableCell align='right'>Price</TableCell>
-                        <TableCell align='right'>Discount</TableCell>
-                        <TableCell align='right'>Vat</TableCell>
+                        <TableCell align='right'>
+                          {receiptOptions?.discountText
+                            ? receiptOptions?.discountText
+                            : 'Discount'}
+                        </TableCell>
+                        {!receiptOptions?.enableHideVat && (
+                          <TableCell align='right'>
+                            {receiptOptions?.vatText
+                              ? receiptOptions?.vatText
+                              : 'Vat'}
+                          </TableCell>
+                        )}
                         <TableCell align='right'>Tip</TableCell>
                         <TableCell align='right'>Total</TableCell>
                       </TableRow>
@@ -233,14 +265,18 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                           >
                             {row?.service?.name}
                           </TableCell>
-                          <TableCell sx={{ color: '#808080' }}>
-                            {row.quantity}
-                          </TableCell>
+                          {!receiptOptions?.enableHideQuantity && (
+                            <TableCell sx={{ color: '#808080' }}>
+                              {row.quantity}
+                            </TableCell>
+                          )}
                           <TableCell align='right'>{row.actualPrice}</TableCell>
                           <TableCell align='center'>
                             {row.actualPrice - row.discountedPrice}
                           </TableCell>
-                          <TableCell align='right'>{row.vatAmount}</TableCell>
+                          {!receiptOptions?.enableHideVat && (
+                            <TableCell align='right'>{row.vatAmount}</TableCell>
+                          )}
                           <TableCell align='right'>{row.tip}</TableCell>
                           <TableCell
                             align='right'
@@ -266,12 +302,16 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                           >
                             {row?.product?.name}
                           </TableCell>
-                          <TableCell>{row.quantity}</TableCell>
+                          {!receiptOptions?.enableHideQuantity && (
+                            <TableCell>{row.quantity}</TableCell>
+                          )}
                           <TableCell align='right'>{row.actualPrice}</TableCell>
                           <TableCell align='center'>
                             {row.actualPrice - row.discountedPrice}
                           </TableCell>
-                          <TableCell align='right'>{row.vatAmount}</TableCell>
+                          {!receiptOptions?.enableHideVat && (
+                            <TableCell align='right'>{row.vatAmount}</TableCell>
+                          )}
                           <TableCell align='right'>
                             {row.tip ? row.tip : '-'}
                           </TableCell>
@@ -299,12 +339,16 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                           >
                             {row?.package?.name}
                           </TableCell>
-                          <TableCell>{row.quantity}</TableCell>
+                          {!receiptOptions?.enableHideQuantity && (
+                            <TableCell>{row.quantity}</TableCell>
+                          )}
                           <TableCell align='right'>{row.actualPrice}</TableCell>
                           <TableCell align='center'>
                             {row.actualPrice - row.discountedPrice}
                           </TableCell>
-                          <TableCell align='right'>{row.vatAmount}</TableCell>
+                          {!receiptOptions?.enableHideVat && (
+                            <TableCell align='right'>{row.vatAmount}</TableCell>
+                          )}
                           <TableCell align='right'>
                             {row.tip ? row.tip : '-'}
                           </TableCell>
@@ -332,12 +376,16 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                           >
                             {row?.membership?.name}
                           </TableCell>
-                          <TableCell>{row.quantity}</TableCell>
+                          {!receiptOptions?.enableHideQuantity && (
+                            <TableCell>{row.quantity}</TableCell>
+                          )}
                           <TableCell align='right'>{row.actualPrice}</TableCell>
                           <TableCell align='center'>
                             {row.actualPrice - row.discountedPrice}
                           </TableCell>
-                          <TableCell align='right'>{row.vatAmount}</TableCell>
+                          {!receiptOptions?.enableHideVat && (
+                            <TableCell align='right'>{row.vatAmount}</TableCell>
+                          )}
                           <TableCell align='right'>
                             {row.tip ? row.tip : '-'}
                           </TableCell>
@@ -362,12 +410,16 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                           >
                             Gift Card #{row?.code}
                           </TableCell>
-                          <TableCell>{1}</TableCell>
+                          {!receiptOptions?.enableHideQuantity && (
+                            <TableCell>{1}</TableCell>
+                          )}
                           <TableCell align='right'>{row.price}</TableCell>
                           <TableCell align='center'>
                             {row.actualPrice - row.discountedPrice}
                           </TableCell>
-                          <TableCell align='right'>{row.vatAmount}</TableCell>
+                          {!receiptOptions?.enableHideVat && (
+                            <TableCell align='right'>{row.vatAmount}</TableCell>
+                          )}
                           <TableCell align='right'>
                             {row.tip ? row.tip : '-'}
                           </TableCell>
@@ -438,7 +490,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                       sx={{ display: 'flex', justifyContent: 'space-between' }}
                     >
                       <Typography fontSize={14} fontWeight={400}>
-                        Sub Total:
+                        {receiptOptions?.subtotalText}:
                       </Typography>
                       <Typography fontSize={14} fontWeight={600}>
                         {invoiceDetails?.currencyType}{' '}
@@ -472,7 +524,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                       sx={{ display: 'flex', justifyContent: 'space-between' }}
                     >
                       <Typography fontSize={14} fontWeight={400}>
-                        Total Amount:
+                        {receiptOptions?.grandtotalText}:
                       </Typography>
                       <Typography fontSize={16} fontWeight={600}>
                         {invoiceDetails?.currencyType}{' '}
@@ -518,29 +570,33 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
+                      mt: 3,
                     }}
                   >
-                    <Box
-                      sx={{ display: 'flex', flexDirection: 'column', mt: 3 }}
-                    >
-                      <Typography
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                      {/* <Typography
                         fontSize={12}
                         fontWeight={400}
                         color='#101010'
                       >
                         Flyksoft
-                      </Typography>
+                      </Typography> */}
                       <Typography
                         fontSize={12}
                         fontWeight={400}
                         color='#808080'
                       >
-                        www.flyksoft.com
+                        {/* www.flyksoft.com */}
+                        {receiptOptions?.footer}
                       </Typography>
                     </Box>
-                    <Typography fontSize={12} fontWeight={600}>
-                      Logo
-                    </Typography>
+                    {receiptOptions?.image ? (
+                      <img src={receiptOptions?.image} alt='logo' height={60} />
+                    ) : (
+                      <Typography fontSize={12} fontWeight={600}>
+                        Logo
+                      </Typography>
+                    )}
                   </Box>
                 </Box>
               </TableContainer>

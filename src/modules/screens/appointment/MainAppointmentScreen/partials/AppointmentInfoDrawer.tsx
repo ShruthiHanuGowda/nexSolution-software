@@ -246,14 +246,14 @@ export const AppointmentInfoDrawer = () => {
                   <Box
                     sx={{
                       borderRadius: '14px',
-                      width: '82px',
-                      height: '28px',
+                      width: '88px',
+                      height: '30px',
                       border: '1px solid #808080',
                       color: '#808080',
                       display: 'flex',
                       justifyContent: 'center',
                       alignItems: 'center',
-                      fontSize: '12px',
+                      fontSize: '14px',
                       cursor: 'pointer',
                     }}
                     onClick={handleCheckInClick}
