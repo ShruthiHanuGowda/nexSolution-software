@@ -9,7 +9,7 @@ import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { useTheme } from '@mui/system';
-import { appointmentBookedResponse, deleteMessageSettingssetInternalEmailsApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
+import { DeleteMessageSettingsEmailPartsApi, DeleteMessageSettingsTextPartsApi, appointmentBookedResponse } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
 import { useSetAtom } from 'jotai';
 import { useRef, useState } from 'react';
 
@@ -35,14 +35,14 @@ export const Send: React.FC<ISendProps> = (props) => {
   const [sendForEmployee, setSendForEmployee] = useState(true);
   const [sendForEmployeeText, setSendForEmployeeText] = useState(false);
   const [appointmentStat, setAppointmentStat] = useState('');
-  const [deletefields, setDeletefields] = useState('')
+  const [deletefields, setDeletefields] = useState({ filed: '', type: 'email' })
   const setAlert = useSetAtom(alertAtom);
   const DropMenueItems = {
 
     allBookingemail: [
       {
         lable: 'Delete',
-        onClick: () => { setDeletefields(''), setPermModalOpen(true) },
+        onClick: () => { setDeletefields({ type: '', filed: '' }), setPermModalOpen(true) },
         icon: <></>
 
       },
@@ -50,7 +50,7 @@ export const Send: React.FC<ISendProps> = (props) => {
     allBookingText: [
       {
         lable: 'Delete',
-        onClick: () => { setDeletefields('appointmentBooked.sendForAllBookingsText'), setPermModalOpen(true) },
+        onClick: () => { setDeletefields({ type: 'text', filed: 'appointmentBooked.sendForAllBookingsText' }), setPermModalOpen(true) },
         icon: <></>
 
       },
@@ -58,7 +58,7 @@ export const Send: React.FC<ISendProps> = (props) => {
     onlinebookingOnly: [
       {
         lable: 'Delete',
-        onClick: () => { setDeletefields('appointmentBooked.sendForOnlineBookingsOnly'), setPermModalOpen(true) },
+        onClick: () => { setDeletefields({ type: 'email', filed: 'appointmentBooked.sendForOnlineBookingsOnly' }), setPermModalOpen(true) },
         icon: <></>
 
       },
@@ -66,7 +66,7 @@ export const Send: React.FC<ISendProps> = (props) => {
     staffBookingOnly: [
       {
         lable: 'Delete',
-        onClick: () => { setDeletefields('appointmentBooked.sendForStaffMadeBookingsOnly'), setPermModalOpen(true) },
+        onClick: () => { setDeletefields({ type: 'email', filed: 'appointmentBooked.sendForStaffMadeBookingsOnly' }), setPermModalOpen(true) },
         icon: <></>
 
       },
@@ -107,39 +107,39 @@ export const Send: React.FC<ISendProps> = (props) => {
     setSendOption((prevState) => [...prevState, sendOptionItem]);
   };
 
-  const DropMenueItemsOption = {
-    allBookingemail: [
-      {
-        lable: 'Delete',
-        onClick: (value: any) => { setDeletefields(''), sendOptionDeleteHandler(value.text) },
-        icon: ''
+  // const DropMenueItemsOption = {
+  //   allBookingemail: [
+  //     {
+  //       lable: 'Delete',
+  //       onClick: (value: any) => { setDeletefields(''), sendOptionDeleteHandler(value.text) },
+  //       icon: ''
 
-      },
-    ],
-    allBookingText: [
-      {
-        lable: 'Delete',
-        onClick: (value: any) => { setDeletefields('appointmentBooked.sendForAllBookingsText'), sendOptionDeleteHandler(value.text) },
-        icon: ''
-      },
-    ],
-    onlinebookingOnly: [
-      {
-        lable: 'Delete',
-        onClick: (value: any) => { setDeletefields('appointmentBooked.sendForOnlineBookingsOnly'), sendOptionDeleteHandler(value.text) },
+  //     },
+  //   ],
+  //   allBookingText: [
+  //     {
+  //       lable: 'Delete',
+  //       onClick: (value: any) => { setDeletefields('appointmentBooked.sendForAllBookingsText'), sendOptionDeleteHandler(value.text) },
+  //       icon: ''
+  //     },
+  //   ],
+  //   onlinebookingOnly: [
+  //     {
+  //       lable: 'Delete',
+  //       onClick: (value: any) => { setDeletefields('appointmentBooked.sendForOnlineBookingsOnly'), sendOptionDeleteHandler(value.text) },
 
-        icon: ''
-      },
-    ],
-    staffBookingOnly: [
-      {
-        lable: 'Delete',
-        onClick: (value: any) => { setDeletefields('appointmentBooked.sendForStaffMadeBookingsOnly'), sendOptionDeleteHandler(value.text) },
+  //       icon: ''
+  //     },
+  //   ],
+  //   staffBookingOnly: [
+  //     {
+  //       lable: 'Delete',
+  //       onClick: (value: any) => { setDeletefields('appointmentBooked.sendForStaffMadeBookingsOnly'), sendOptionDeleteHandler(value.text) },
 
-        icon: ''
-      },
-    ]
-  };
+  //       icon: ''
+  //     },
+  //   ]
+  // };
 
   function handleStatChange(event: React.ChangeEvent<HTMLInputElement>) {
     setAppointmentStat((event.target as HTMLInputElement).value);
@@ -312,8 +312,16 @@ export const Send: React.FC<ISendProps> = (props) => {
         permButtonText='Confirm'
         title='Remove Message?'
         onPermission={async () => {
+
           try {
-            await deleteMessageSettingssetInternalEmailsApi(deletefields);
+            if (deletefields.type === 'email') {
+              await DeleteMessageSettingsEmailPartsApi(deletefields.filed)
+
+            }
+            else {
+
+              await DeleteMessageSettingsTextPartsApi(deletefields.filed);
+            }
             setPermModalOpen(false)
             setAlert({
               open: true,
