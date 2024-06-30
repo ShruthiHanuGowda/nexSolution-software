@@ -23,7 +23,7 @@ export const useLoginMutation = () => {
   const setLoginResponse = useSetAtom(loginResponseAtom);
   return useMutation<LoginResponse, Error, LoginData>(
     async (loginData) => {
-      const response = await fetch('https://newadmin.flyksoft.com/login', {
+      const response = await fetch(`${import.meta.env.VITE_BASE_URL}/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -16,6 +16,7 @@ import { DataDisplay } from './partials/DataDisplay/DataDisplay';
 import { Filter } from './partials/Filter/Filter';
 import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
+import { SummeryTableReports } from './partials/summeryTable/summeryTable';
 
 
 
@@ -91,25 +92,33 @@ export const SalesReport = () => {
           <Filter showDrawer={() => setShowDrawer(true)} setFilerVAlue={setFilerVAlue} filterValue={filterValue} />
 
         </Grid>
-        <Grid lg={12} xs={12} item>
+        {/* <Grid lg={12} xs={12} item>
           {!isLoading ? (data && <DataDisplay datashow={data} />) : <Loading></Loading>}
 
 
-        </Grid>
+        </Grid> */}
         <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
-          <Hidden lgDown>
-            <Box sx={{ flex: 1 }}>
-              {!isLoading ? (data && <SalesReportTable data={data} />) : <Loading></Loading>}
-            </Box>
-          </Hidden>
-          {/* <Hidden lgUp>
-            {!isLoading && data ? <SalesReportTableMobile data={data} /> : <Loading></Loading>}
-          </Hidden> */}
-        </Grid>
-        <Grid lg={12} xs={12} item>
-          {!isLoading ? (data && <AllServiceCards data={data} />) : <Loading></Loading>}
+          {/* <Hidden lgDown> */}
+          <Box sx={{ flex: 1 }}>
+            {!isLoading ? (data && <SalesReportTable data={data} />) : <Loading></Loading>}
+          </Box>
+          {/* </Hidden> */}
 
         </Grid>
+
+        <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+          {/* <Hidden lgDown> */}
+          <Box sx={{ flex: 1 }}>
+            {!isLoading ? (data && < SummeryTableReports data={data} filterValue={filterValue} />) : <Loading></Loading>}
+          </Box>
+          {/* </Hidden> */}
+
+        </Grid>
+
+        {/* <Grid lg={12} xs={12} item>
+          {!isLoading ? (data && <AllServiceCards data={data} />) : <Loading></Loading>}
+
+        </Grid> */}
       </Grid>
       <FilterDrawer open={showDrawer} onClose={() => setShowDrawer(false)} setFilerVAlue={setFilerVAlue} filterValue={filterValue} />
     </>

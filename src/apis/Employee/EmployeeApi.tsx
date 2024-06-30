@@ -8,7 +8,7 @@ type Employee = {
   id: string;
 };
 const baseQuery = fetchBaseQuery({
-  baseUrl: 'https://newadmin.flyksoft.com',
+  baseUrl: import.meta.env.VITE_BASE_URL,
   prepareHeaders: (headers, { getState }) => {
     const user = (getState() as RootState).login.user;
     headers.set('token', user.accessToken);
@@ -39,7 +39,7 @@ const baseQuery = fetchBaseQuery({
 export const employeesApi = createApi({
   reducerPath: 'employeesApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://newadmin.flyksoft.com',
+    baseUrl: import.meta.env.VITE_BASE_URL,
     prepareHeaders: (headers, { getState }) => {
       const user = (getState() as RootState).login.user;
       headers.set('token', user.accessToken);

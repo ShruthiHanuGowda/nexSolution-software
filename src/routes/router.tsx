@@ -2880,6 +2880,6 @@ export const router = createBrowserRouter(
     },
   ],
   {
-    basename: '/.website_85dc0ab0',
+    basename: '/v1',
   }
 );

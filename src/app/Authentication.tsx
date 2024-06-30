@@ -39,7 +39,7 @@ const Authentication: React.FC<WrapperProps> = ({ children }) => {
     const storedLoginData = localStorage.getItem('loginData');
     if (
       !storedLoginData &&
-      window.location.pathname !== '/.website_85dc0ab0/en/auth/login'
+      window.location.pathname !== '/v1/en/auth/login'
     ) {
       window.location.href = 'en/auth/login';
     } else {

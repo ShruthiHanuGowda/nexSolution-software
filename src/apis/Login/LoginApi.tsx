@@ -9,7 +9,7 @@ type Login = {
 export const loginApi = createApi({
   reducerPath: 'loginApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://newadmin.flyksoft.com',
+    baseUrl: import.meta.env.VITE_BASE_URL,
   }),
   endpoints: (builder) => ({
     login: builder.mutation<Login, Partial<Login>>({
