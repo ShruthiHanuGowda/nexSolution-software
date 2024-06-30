@@ -9,7 +9,7 @@ type Service = {
 export const servicesApi = createApi({
   reducerPath: 'servicesApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://newadmin.flyksoft.com',
+    baseUrl: import.meta.env.VITE_BASE_URL,
     prepareHeaders: (headers, { getState }) => {
       const user = (getState() as RootState).login.user;
       headers.set('token', user.accessToken);

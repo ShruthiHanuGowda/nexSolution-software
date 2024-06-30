@@ -13,7 +13,7 @@ import {
   TableHead,
   TableRow,
   Typography,
-  styled,
+  styled
 } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { detailsBackBar } from 'apis/settings/backbar/backBarApi';
@@ -56,7 +56,7 @@ const PaymentCheckoutNewBackbar = ({
   const details = useBackBarDetails();
   const updateFunction = useUpdateBackBar();
   const [addNewProduct, setAddNewProduct] = useState(false);
-  const [date, setDate] = useState<string | null>(null);
+  const [date, setDate] = useState<string | number | Date | dayjs.Dayjs | null | undefined>(dayjs(new Date()));
   const [BackbarNumber, setBackbarNumber] = useState('');
   const [backbarData, setBackbarData] = useState<
     {
@@ -134,7 +134,7 @@ const PaymentCheckoutNewBackbar = ({
 
     // Insert the converted items into the state
     setBackbarData((prevData) => [...prevData, ...convertedItems]);
-    setDate(String(dayjs(editdata.date).format('DD-MM-YYYY')));
+    setDate((dayjs(editdata.date).format('DD-MM-YYYY')));
     setBackbarNumber(editdata.backbarNumber);
   };
   useEffect(() => {
@@ -228,15 +228,37 @@ const PaymentCheckoutNewBackbar = ({
               }}
               name={'startDate'}
               value={dayjs(date)}
-              format=' YYYY / MM / DD'
+
+              format='YYYY / MM / DD'
+
+
               // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
-              // defaultValue={'June 20, 2024'}
+              defaultValue={dayjs().add(1, 'day')}
 
               // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
               onChange={(e: any) => {
                 setDate(dayjs(e).format('YYYY-MM-DD'));
               }}
+            // renderInput={(params) => <TextField defaultValue={dayjs(date)} {...params} />}
+
             />
+            {/* <StyledDatePicker
+              sx={{
+                '& .MuiInputBase-root input': {
+                  padding: '11px 14px',
+                },
+                '& .MuiSvgIcon-root': {
+                  width: '20px',
+                  height: '20px',
+                },
+              }}
+              value={date}
+              onChange={(date: any) => {
+                setDate(date);
+              }}
+              renderInput={(params) => <TextField {...params} />}
+            /> */}
+            {/* {date} */}
           </Typography>
         </Grid>
 

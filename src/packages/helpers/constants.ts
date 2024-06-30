@@ -1,4 +1,4 @@
-export const BASE_URL = 'https://newadmin.flyksoft.com';
+export const BASE_URL = import.meta.env.VITE_BASE_URL;
 export const valueOptions = [
   '00:00',
   '00:15',
