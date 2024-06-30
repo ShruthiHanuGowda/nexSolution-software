@@ -46,7 +46,7 @@ export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
     <TableContainer component={Paper}
       sx={{
         // padding: '2%',
-        maxHeight: '250px',
+        maxHeight: '450px',
         overflow: 'auto',
         mb: '16px',
         bgcolor: 'transparent'
@@ -116,7 +116,7 @@ export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
                   <TableCell>{row.total}</TableCell>
                 </TableRow>
               ))}
-              <TableRow sx={{ cursor: 'pointer' }} key={'row.Employee'}>
+              {/* <TableRow sx={{ cursor: 'pointer' }} key={'row.Employee'}>
                 <TableCell
                   sx={{ fontSize: '14px !important', fontWeight: 600 }}
                   colSpan={2}
@@ -139,7 +139,7 @@ export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
                 <TableCell>
                   <ShowContainedSvg style={{ width: '20px', height: '20px' }} />
                 </TableCell>
-              </TableRow>
+              </TableRow> */}
             </>
 
             : <TableRow>

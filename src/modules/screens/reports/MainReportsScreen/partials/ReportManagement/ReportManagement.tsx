@@ -33,7 +33,7 @@ export const ReportManegement = (props: { outlet: ReactNode }) => {
           sx={{
             background: (theme) => theme.palette.background.paper,
             display: isEmployeeInfo && matches ? 'none' : '',
-            maxHeight: '50rem',
+            maxHeight: 'auto',
             overflow: 'scroll',
             border: '0',
           }}
