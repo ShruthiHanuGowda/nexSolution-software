@@ -203,7 +203,7 @@ const MainAppointmentScreen = () => {
       handleViewChange('timeGridDay');
     }
   }, [agenda]);
-
+  console.log('selectedEmployeeItems', selectedEmployeeItems, employees);
   useEffect(() => {
     if (searchEmployee) {
       setAppointmentFilter((prevFilter) => ({
@@ -217,6 +217,12 @@ const MainAppointmentScreen = () => {
       }));
     }
   }, [searchEmployee]);
+  useEffect(() => {
+    if (appointments?.results?.length > 0 && selectedEmployeeItems) {
+      const newEmployees = appointments?.results?.map((item) => item?.employee);
+      setEmployees(newEmployees);
+    }
+  }, [appointments, selectedEmployeeItems]);
 
   useEffect(() => {
     setCalendarRefs((refs) =>
@@ -905,10 +911,12 @@ const MainAppointmentScreen = () => {
             top: 117,
             zIndex: 100,
             backgroundColor: '#f7f7f9',
+            paddingLeft: '34px',
+            paddingRight: '34px',
           }}
         >
           {employees?.map((item) => (
-            <Box
+            <AvatarsWrapper
               sx={{
                 display: 'flex',
                 alignItems: 'center',
@@ -916,6 +924,7 @@ const MainAppointmentScreen = () => {
                 mb: 2,
               }}
               id='sticky-avatar'
+              employeeIdsLength={employees?.length}
             >
               <Avatar
                 sx={{
@@ -929,16 +938,16 @@ const MainAppointmentScreen = () => {
               <Body2 sx={{ fontSize: '16px', fontWeight: 500 }}>
                 {item?.name}
               </Body2>
-            </Box>
+            </AvatarsWrapper>
           ))}
         </Box>
         <StyleWrapper
-          employeeIdsLength={appointmentFilter?.employeeIds?.length}
+          employeeIdsLength={employees?.length}
           style={{
             display: 'flex',
           }}
         >
-          {appointmentFilter?.employeeIds?.length === 0 ? (
+          {appointments?.results?.length === 0 ? (
             <div style={{ width: '100vw' }}>
               <FullCalendar
                 locale={lang === 'ar' ? 'ar' : 'en'}
@@ -998,8 +1007,8 @@ const MainAppointmentScreen = () => {
                 item.employee
               );
               return (
-                <div
-                  style={{ width: '100vw' }}
+                <StyledBox
+                  // style={{ width: '100vw' }}
                   className={
                     lang === 'ar'
                       ? index === appointments?.results?.length - 1
@@ -1009,6 +1018,8 @@ const MainAppointmentScreen = () => {
                         ? 'hide-axis'
                         : ''
                   }
+                  index={index}
+                  employeeIdsLength={employees?.length}
                   key={item.employee.id}
                   data-employee-id={item.employee.id}
                 >
@@ -1121,7 +1132,7 @@ const MainAppointmentScreen = () => {
                       }
                     }}
                   />
-                </div>
+                </StyledBox>
               );
             })
           )}
@@ -1174,6 +1185,22 @@ const MainAppointmentScreen = () => {
 
 export default MainAppointmentScreen;
 
+const AvatarsWrapper = styled(Box)`
+  p {
+    font-size: ${(props) => (props.employeeIdsLength > 10 ? '14px' : '16px')};
+    font-weight: 500;
+  }
+`;
+
+const StyledBox = styled(Box)`
+  width: ${(props) => `calc((100vw - 50px) / ${props.employeeIdsLength})`};
+
+  &:first-child {
+    width: ${(props) =>
+      `calc(((100vw - 50px) / ${props.employeeIdsLength}) + 60px)`};
+  }
+`;
+
 const StyleWrapper = styled(Box)`
   .fc-timeGridWeek-view .fc-event {
     ${(props) =>
@@ -1185,6 +1212,9 @@ const StyleWrapper = styled(Box)`
   }
   .fc-timeGridWeek .fc-day {
     border-right: 1px solid #e0e0e0;
+  }
+  .fc .fc-timegrid-slot-label {
+    width: 50px;
   }
 
   .hide-axis .fc-timegrid-slot-label {
