@@ -1,11 +1,15 @@
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import { Select } from '@mui/material';
+import { Select, Typography } from '@mui/material';
 import { LineChart } from '@mui/x-charts';
 
-import { Box, H5, MenuItem, Subtitle3 } from '@flyksoft/design';
+import { Body2, Box, H5, MenuItem, Subtitle3 } from '@flyksoft/design';
 import { ArrowLeft, ArrowRight } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { DateMenu } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesReport/partials/Filter/DateMenu';
+import { useDashBoardsalesGraph } from 'apis/Dashboard/useDashboard';
+import dayjs from 'dayjs';
+import { useEffect, useRef, useState } from 'react';
 
-const data = [700, 200, 300, 900, 600, 650, 300, 0, 0];
+const data12 = [700, 200, 300, 900, 600, 650, 300, 0, 0];
 const xData = [
   'Nov,5 ',
   'Nov,6 ',
@@ -18,6 +22,17 @@ const xData = [
   'Nov,12 ',
 ];
 export const DashboardSalesGraph = () => {
+  const datePicker = useRef<HTMLDivElement | null>(null)
+  const [showFilter, setShowFilter] = useState(false);
+  const boxRef = useRef();
+  const [date, setDate] = useState<{ startDate: string, endDate: string }>({ startDate: dayjs(new Date()).format('YYYY-MM-DD'), endDate: '' })
+  const { data, isLoading, refetch } = useDashBoardsalesGraph(date.startDate, date.endDate)
+  const [YDate, setYdate] = useState<string[]>([])
+  useEffect(() => {
+
+    refetch()
+  }, [date.startDate])
+  if (isLoading) { <Loading></Loading> }
   return (
     <Box
       sx={{
@@ -45,33 +60,63 @@ export const DashboardSalesGraph = () => {
           pb: 3,
         }}
       >
-        <Select
-          IconComponent={ArrowDropDownIcon}
-          defaultValue={'Week'}
-          sx={{
-            borderRadius: (theme) => theme.spacing(1),
-            height: '32px',
-            width: '98px !important',
-            boxShadow: (theme) => theme.shadows[11],
-            backgroundColor: (theme) => theme.palette.grey[50],
-          }}
-        >
-          {[
-            {
-              value: 'Week',
-              label: 'Week',
-            },
-            {
-              value: 'Week',
-              label: 'Week',
-            },
-          ].map((option) => (
-            <MenuItem key={option.value} value={option.value}>
-              {option.label}
-            </MenuItem>
-          ))}
-        </Select>
+        <Box position={"relative"} >
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+              fontSize: 13,
+            }}
+            mb={1}
 
+          >
+            Date
+          </Body2 >
+          <Select
+            onChange={(value: any) => {
+              setDate({ endDate: '', startDate: value.target.value });
+
+            }}
+            ref={datePicker}
+            value={date.startDate + date.endDate}
+            fullWidth
+            sx={{ minWidth: '300px' }}
+            ref={boxRef}
+
+          >
+            <MenuItem sx={{ display: 'none' }} value={date.startDate + date.endDate} >{`${String(dayjs(date.startDate).format('YYYY-MM-DD')) + String(date.endDate !== '' ? ' to ' + dayjs(date.endDate).format('YYYY-MM-DD') : '')}`}</MenuItem>
+            {[
+
+              { value: `${dayjs(new Date()).format('YYYY-MM-DD')}`, lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})` },
+
+              { value: `${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('YYYY-MM-DD')}`, lable: `Yesterday(${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('DD-MM-YYYY')})` },
+
+              {
+                // value: `${(startDate !== '' && endDate !== '') ? 'Custom Time : ' + String(dayjs(startDate).format('YYYY-MM-DD') + ' to ' + dayjs(endDate).format('YYYY-MM-DD')) : 'Custom Time Period'}`,
+                lable: 'Custom Time Period',
+                value: 'Custom Time Period',
+              },
+
+            ].map((i) => (
+              <MenuItem value={i.value} onClick={() => { i.value.startsWith('Custom Time') && setShowFilter(true); }}>{i.lable}</MenuItem>
+            ))}
+          </Select>
+          <Typography variant="caption" color="initial" >
+            {/* {date.startsWith('Custom Time') && 'Custom Time : ' + String(dayjs(startDate).format('YYYY-MM-DD') + ' to ' + dayjs(endDate).format('YYYY-MM-DD'))} */}
+
+          </Typography>
+          {showFilter && (
+            <DateMenu
+              handleClose={() => { setShowFilter(false), refetch() }}
+              boxRef={boxRef}
+              menueId='my secondary id'
+              startDate={date.startDate}
+              handleStartDate={(val) => { console.log(val), setDate({ ...date, startDate: val }) }}
+              endData={date.endDate}
+              handleEndData={(val) => setDate({ ...date, endDate: val })}
+            />
+          )}
+        </Box>
         <Box
           sx={{
             display: 'flex',
@@ -79,20 +124,20 @@ export const DashboardSalesGraph = () => {
             gap: 1,
           }}
         >
-          <Subtitle3 sx={{ fontFamily: 'Quicksand' }}>Appointment: 5</Subtitle3>
+          <Subtitle3 sx={{ fontFamily: 'Quicksand' }}>Appointment: {data?.appointmentCount}</Subtitle3>
           <Subtitle3 sx={{ fontFamily: 'Quicksand' }}>
-            Appointment Value: 137.9 AED
+            Appointment Value: {data?.totalValue} {data?.currencyType}
           </Subtitle3>
         </Box>
       </Box>
 
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, pb: 4 }}>
-        <ArrowLeft />
-        <Subtitle3>5 Nov- 11 Nov 2023</Subtitle3>
-        <ArrowRight />
+        {date.endDate && <ArrowLeft />}
+        <Subtitle3>{dayjs(date.startDate).format("ll")} {date.endDate && ' - ' + dayjs(date.endDate).format('ll')}</Subtitle3>
+        {date.endDate && <ArrowRight />}
       </Box>
 
-      <LineChart
+      {data && data?.results.length > 0 && <LineChart
         sx={{
           '& .MuiAreaElement-series-dash-chart': {
             fill: "url('#myGradient')",
@@ -108,11 +153,11 @@ export const DashboardSalesGraph = () => {
             strokeWidth: ' 3px',
           },
         }}
-        yAxis={[{ data }]}
-        xAxis={[{ data: xData, scaleType: 'point' }]}
+        yAxis={[{ data: data?.results.map(item => item.price) }]}
+        xAxis={[{ data: data?.results.map(item => item.date), scaleType: 'point' }]}
         series={[
           {
-            data,
+            data: data?.results.map(item => item.price),
             showMark: false,
             area: true,
             curve: 'linear',
@@ -128,7 +173,7 @@ export const DashboardSalesGraph = () => {
             <stop offset='1' stop-color='#FB90B0' stopOpacity='0' />
           </linearGradient>
         </defs>
-      </LineChart>
+      </LineChart>}
     </Box>
   );
 };

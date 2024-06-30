@@ -34,6 +34,7 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
   })
   const [canDelete, setCanDelete] = useState({ showDialog: false, id: '' })
   const [canEdit, setCanEdit] = useState<{ showDialog: boolean, data?: any }>({ showDialog: false })
+  const [canView, setcanView] = useState<{ showDialog: boolean, data?: any }>({ showDialog: false })
 
   const { data, refetch } = useAllBackBar(quaryBackbar)
 
@@ -47,7 +48,13 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
     if (!canEdit.showDialog) {
       refetch()
     }
+
   }, [canEdit.showDialog])
+
+
+  if (canView.showDialog) {
+    return <PaymentCheckoutNewBackbar viewMode={true} editItemID={canView.data.id} editItemDialog={() => { setcanView({ showDialog: false }) }}></PaymentCheckoutNewBackbar>
+  }
   if (canEdit.showDialog) {
     return <PaymentCheckoutNewBackbar editItemID={canEdit.data.id} editItemDialog={() => { setCanEdit({ showDialog: false }) }}></PaymentCheckoutNewBackbar>
   }
@@ -187,7 +194,7 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
                             lable: 'View',
                             icon: <ShowSvg sx={{ width: '15px', height: '15px', mr: '16px' }} />,
                             onClick: () => {
-                              setCanEdit({ data: item, showDialog: true });
+                              setcanView({ data: item, showDialog: true });
                             },
                           },
                           {

@@ -84,7 +84,7 @@ export const DashboardTodoList = () => {
           title='Cleaning the massage room'
           status='done'
         />
-        <TodoListCard
+        {/* <TodoListCard
           day={7}
           month='Nov'
           title='Interview with a new employee'
@@ -117,7 +117,7 @@ export const DashboardTodoList = () => {
           month='Nov'
           title='Cleaning the massage room'
           status='Upcoming'
-        />
+        /> */}
       </Box>
     </Box>
   );
