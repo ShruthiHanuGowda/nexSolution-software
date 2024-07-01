@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import Visibility from '@mui/icons-material/Visibility';
+import { FC, useState } from 'react';
 
 import {
   ButtonBase,
@@ -15,6 +15,8 @@ import {
 } from '@flyksoft/design';
 import { EmptyStarSvg, FillStarSvg } from '@flyksoft/icons/index';
 
+import { DashBoardTopEmployeesResult } from 'apis/Dashboard/DashboardApi';
+import dayjs from 'dayjs';
 import { BestEmployeeMoreDetailsDrawer } from './partials';
 
 const rows = [
@@ -56,9 +58,9 @@ const rows = [
   },
 ];
 
-export const DashboardBestEmployeesTable = () => {
+export const DashboardBestEmployeesTable: FC<{ data: DashBoardTopEmployeesResult }> = ({ data }) => {
   const [openEmployeeMoreDetailsDrawer, setOpenEmployeeMoreDetailsDrawer] =
-    useState<boolean>(false);
+    useState<{ showDetails: boolean, data?: DashBoardTopEmployeesResult["results"][0] }>({ showDetails: false });
   return (
     <TableContainer sx={{ borderRadius: '0' }} component={Paper}>
       <Table
@@ -88,10 +90,10 @@ export const DashboardBestEmployeesTable = () => {
         >
           <TableRow>
             <TableCell>Service User</TableCell>
-            <TableCell>Hired Date</TableCell>
-            <TableCell>Hours of Work</TableCell>
-            <TableCell>Services Done</TableCell>
-            <TableCell>Rate</TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>Hired Date</TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>Hours of Work</TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>Services Done</TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>Rate</TableCell>
             <TableCell>Details</TableCell>
           </TableRow>
         </TableHead>
@@ -105,19 +107,19 @@ export const DashboardBestEmployeesTable = () => {
             },
           }}
         >
-          {rows.map((row) => (
+          {data.results.map((row) => (
             <TableRow
               key={row.id}
               sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
             >
-              <TableCell scope='row'>{row.serviceUser}</TableCell>
-              <TableCell>{row.hiredDate}</TableCell>
-              <TableCell>{row.hoursOfWork}</TableCell>
-              <TableCell>{row.servicesDone}</TableCell>
-              <TableCell>
+              <TableCell scope='row'>{row.name}</TableCell>
+              <TableCell sx={{ textAlign: 'center' }}>{dayjs(row.createdAt).format("DD-MM-YYYY")}</TableCell>
+              <TableCell sx={{ textAlign: 'center' }}>{row.hoursOfWork}</TableCell>
+              <TableCell sx={{ textAlign: 'center' }}>{row.servicesDone}</TableCell>
+              <TableCell sx={{ textAlign: 'center' }}>
                 <Rating
                   name='simple-controlled'
-                  value={row.Rate}
+                  value={5}
                   icon={<FillStarSvg fontSize='inherit' />}
                   emptyIcon={<EmptyStarSvg fontSize='inherit' />}
                   precision={0.5}
@@ -126,7 +128,7 @@ export const DashboardBestEmployeesTable = () => {
               </TableCell>
               <TableCell>
                 <ButtonBase
-                  onClick={() => setOpenEmployeeMoreDetailsDrawer(true)}
+                  onClick={() => setOpenEmployeeMoreDetailsDrawer({ data: row, showDetails: true })}
                   sx={{
                     display: 'flex',
                     alignItems: 'center',
@@ -143,8 +145,9 @@ export const DashboardBestEmployeesTable = () => {
                   </Caption>
                 </ButtonBase>
                 <BestEmployeeMoreDetailsDrawer
-                  open={openEmployeeMoreDetailsDrawer}
-                  onClose={() => setOpenEmployeeMoreDetailsDrawer(false)}
+                  open={openEmployeeMoreDetailsDrawer.showDetails}
+                  onClose={() => setOpenEmployeeMoreDetailsDrawer({ showDetails: false })}
+                  data={openEmployeeMoreDetailsDrawer.data}
                 />
               </TableCell>
             </TableRow>

@@ -1,10 +1,21 @@
 import { Body2, Box, H5, Hidden, Overline, Subtitle3 } from '@flyksoft/design';
 import { ArrowLeft, ArrowRight } from '@flyksoft/icons/index';
 
-import { DashboardBestEmployeesTable } from './partials/DashboardBestEmployeesTable';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { useDashBoardTopEmployees } from 'apis/Dashboard/useDashboard';
+import dayjs from 'dayjs';
+import { useState } from 'react';
 import { DshboardBestEmployeesTabelMobile } from './partials';
+import { DashboardBestEmployeesTable } from './partials/DashboardBestEmployeesTable';
 
 export const DashboardBestEmployees = () => {
+  const [query, setQuery] = useState<{ startDate: string, endDate?: string, page?: number, itemCount?: number }>({ startDate: dayjs(new Date()).format('YYYY-MM-DD'), endDate: dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('YYYY-MM-DD'), page: 1, itemCount: 6 })
+  const { data, isLoading } = useDashBoardTopEmployees(query.startDate, query.endDate, query.page, query.itemCount)
+
+
+  if (isLoading) {
+    return <Loading></Loading>
+  }
   return (
     <Box
       sx={{
@@ -34,17 +45,17 @@ export const DashboardBestEmployees = () => {
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <ArrowLeft />
           <Hidden lgDown>
-            <Subtitle3>5 Nov- 11 Nov 2023</Subtitle3>
+            <Subtitle3>{dayjs(query.startDate).format('ll')} - {dayjs(query.endDate).format('ll')} </Subtitle3>
           </Hidden>
           <Hidden lgUp>
-            <Overline>5 Nov- 11 Nov 2023</Overline>
+            <Overline>{dayjs(query.startDate).format('ll')} - {dayjs(query.endDate).format('ll')} </Overline>
           </Hidden>
 
           <ArrowRight />
         </Box>
       </Box>
       <Hidden lgDown>
-        <DashboardBestEmployeesTable />
+        {data && <DashboardBestEmployeesTable data={data} />}
       </Hidden>
       <Hidden lgUp>
         <Box

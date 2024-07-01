@@ -49,6 +49,7 @@ const PaymentCheckoutNewBackbar = ({
   setNewBackBar,
   editItemID,
   editItemDialog,
+  viewMode
 }: any) => {
   const [queryProduct, setQueryProduct] = useState('');
   const { data } = useSearchBackBarProduct(queryProduct);
@@ -67,6 +68,7 @@ const PaymentCheckoutNewBackbar = ({
       id: string;
       name: string;
       employee?: string;
+      employeeName?: string;
       QTY?: number;
     }[]
   >([]);
@@ -129,6 +131,7 @@ const PaymentCheckoutNewBackbar = ({
       id: item.product.id,
       name: item.product.name,
       employee: item.employee.id,
+      employeeName: item.employee.name,
       QTY: item.quantity,
     }));
 
@@ -206,6 +209,10 @@ const PaymentCheckoutNewBackbar = ({
                   padding: '11px 0px',
                   fontSize: '13px',
                 },
+                '& .Mui-disabled': {
+                  color: 'black',
+                  WebkitTextFillColor: 'black'
+                },
                 '& .MuiButtonBase-root': {
                   position: 'absolute',
                   left: 0,
@@ -226,6 +233,7 @@ const PaymentCheckoutNewBackbar = ({
                   display: 'none',
                 },
               }}
+              disabled={viewMode}
               name={'startDate'}
               value={dayjs(date)}
 
@@ -326,7 +334,7 @@ const PaymentCheckoutNewBackbar = ({
                         <TableRow key={`index${index}`}>
                           <TableCell>
                             {item?.name}{' '}
-                            <DeleteSvg
+                            {!viewMode && <DeleteSvg
                               sx={{ width: '16px', height: '16px', ml: '6px' }}
                               onClick={() => {
                                 setBackbarData((prevData) => {
@@ -335,42 +343,44 @@ const PaymentCheckoutNewBackbar = ({
                                   return newData;
                                 });
                               }}
-                            />
+                            />}
                           </TableCell>
                           <TableCell>{item?.barcode}</TableCell>
                           <TableCell sx={{ minWidth: "120px" }}>
-                            <SearchProductEmployee
-                              setEmploye={(e: any) => {
-                                updateEmployee(index, e);
-                              }}
-                              selectedEmploy={editItemID && item.employee}
-                            />
+                            {viewMode ? <>{item.employeeName}</> :
+                              <SearchProductEmployee
+                                setEmploye={(e: any) => {
+                                  updateEmployee(index, e);
+                                }}
+                                selectedEmploy={editItemID && item.employee}
+                              />}
                           </TableCell>
                           <TableCell>
-                            <InputText
-                              name='QTY'
-                              size='small'
-                              placeholder='QTY'
-                              type='number'
-                              sx={{
-                                width: 'auto',
-                                maxWidth: '60px',
-                                '& .MuiInputBase-input': {
-                                  '&::-webkit-inner-spin-button': {
-                                    appearance: 'none',
-                                  },
-                                  '&::-webkit-outer-spin-button': {
+                            {viewMode ? <>{item.QTY}</> :
+                              <InputText
+                                name='QTY'
+                                size='small'
+                                placeholder='QTY'
+                                type='number'
+                                sx={{
+                                  width: 'auto',
+                                  maxWidth: '60px',
+                                  '& .MuiInputBase-input': {
+                                    '&::-webkit-inner-spin-button': {
+                                      appearance: 'none',
+                                    },
+                                    '&::-webkit-outer-spin-button': {
+                                      appearance: 'none',
+                                    },
                                     appearance: 'none',
                                   },
                                   appearance: 'none',
-                                },
-                                appearance: 'none',
-                              }}
-                              value={item.QTY}
-                              onChange={(e: any) => {
-                                updateQTY(index, e.target.value);
-                              }}
-                            />
+                                }}
+                                value={item.QTY}
+                                onChange={(e: any) => {
+                                  updateQTY(index, e.target.value);
+                                }}
+                              />}
                           </TableCell>
                           <TableCell>
                             {item.currencyType} {item?.businessCost}
@@ -384,7 +394,7 @@ const PaymentCheckoutNewBackbar = ({
                     }
                   })}
               </TableBody>
-              <TableFooter>
+              {!viewMode && <TableFooter>
                 <TableRow>
                   <TableCell
                     colSpan={6}
@@ -408,7 +418,7 @@ const PaymentCheckoutNewBackbar = ({
                     </Box>
                   </TableCell>
                 </TableRow>
-              </TableFooter>
+              </TableFooter>}
             </Table>
           </TableContainer>
         </Grid>
@@ -441,7 +451,7 @@ const PaymentCheckoutNewBackbar = ({
           >
             cancel
           </Button>
-          {editItemID ? (
+          {viewMode ? <></> : (editItemID ? (
             <Button
               variant='contained'
               sx={{
@@ -504,7 +514,7 @@ const PaymentCheckoutNewBackbar = ({
             >
               Save
             </Button>
-          )}
+          ))}
         </Grid>
       </Grid>
       {addNewProduct && (

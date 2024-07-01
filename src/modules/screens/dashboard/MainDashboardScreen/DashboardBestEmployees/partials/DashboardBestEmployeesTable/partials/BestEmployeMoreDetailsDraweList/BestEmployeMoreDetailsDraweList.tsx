@@ -13,8 +13,8 @@ export const BestEmployeMoreDetailsDraweList: FunctionComponent<
           display: 'flex',
           width: '100%',
           gap: { lg: 4, xs: 3.2 },
-          px: { lg: 5.5, xs: 3 },
-          pb: { lg: 5, xs: 3.3 },
+          px: { lg: 4, xs: 3 },
+          pb: { lg: 2, xs: 2.3 },
         }}
         key='test'
         disablePadding

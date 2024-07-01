@@ -1,36 +1,37 @@
-import { FunctionComponent, useRef } from 'react';
+import { FunctionComponent } from 'react';
 
 import {
   Avatar,
   Body2,
   Box,
   Button,
-  ButtonBase,
   Drawer,
   H4,
   List,
-  Rating,
-  Subtitle2,
+  Rating
 } from '@flyksoft/design';
 import {
   BagSvg,
   CalenderSvg,
   ClockSvg,
-  CloseSvg,
   EditSvg,
   EmptyStarSvg,
   FillStarSvg,
   LocationSvg,
   MessageSvg,
-  PhoneSvg,
+  PhoneSvg
 } from '@flyksoft/icons/svg';
 
-import { BestEmployeeMoreDetailsDrawerProps } from './BestEmployeeMoreDetailsDrawer.type';
+import dayjs from 'dayjs';
 import { BestEmployeMoreDetailsDraweList } from './BestEmployeMoreDetailsDraweList';
+import { BestEmployeeMoreDetailsDrawerProps } from './BestEmployeeMoreDetailsDrawer.type';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '@flyksoft/routes/router';
 
 export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
   BestEmployeeMoreDetailsDrawerProps
 > = (props) => {
+  const navigate = useNavigate();
   const list = () => (
     <Box sx={{ width: { lg: '500px', xs: '100%' } }} role='presentation'>
       <Box
@@ -44,7 +45,7 @@ export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
           },
         }}
       >
-        <Box
+        {/* <Box
           sx={{
             display: 'flex',
             gap: 3,
@@ -54,7 +55,7 @@ export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
             <CloseSvg />
           </ButtonBase>
           <Subtitle2>View</Subtitle2>
-        </Box>
+        </Box> */}
         <Box
           sx={{
             display: 'flex',
@@ -75,6 +76,7 @@ export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
               },
             }}
             alt='Remy Sharp'
+            src={props.data?.image}
           />
           <Button
             sx={{
@@ -87,6 +89,7 @@ export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
             }}
             variant='outlined'
             startIcon={<EditSvg />}
+            onClick={() => navigate(ROUTES.EMPLOYEES_INFO.main.href + '/' + props.data?.id)}
           >
             Edit
           </Button>
@@ -99,7 +102,7 @@ export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
             fontWeight: 600,
           }}
         >
-          Guy Webb
+          {props.data?.name}
         </H4>
         <Body2
           sx={{
@@ -108,42 +111,42 @@ export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
             color: (theme) => theme.palette.text.secondary,
           }}
         >
-          Service Employee
+          Service Employee(static)
         </Body2>
       </Box>
       <List>
         <BestEmployeMoreDetailsDraweList
-          title='11 Nov 2023'
+          title={dayjs(props.data?.createdAt).format("LL")}
           icon={<CalenderSvg />}
         />
         <BestEmployeMoreDetailsDraweList
-          title='17 h 25 min'
+          title={dayjs(props.data?.hoursOfWork).format('hh:mm')}
           icon={<ClockSvg />}
         />
 
         <BestEmployeMoreDetailsDraweList
-          title='10 services'
+          title={props.data?.servicesDone}
           icon={<BagSvg />}
         />
 
         <BestEmployeMoreDetailsDraweList
-          title='jcooper@gmail.com'
+          title={props.data?.email}
           icon={<MessageSvg />}
         />
 
-        <BestEmployeMoreDetailsDraweList
-          title='980809809809'
+        {props.data?.phone.prefix && props.data?.phone.number && <BestEmployeMoreDetailsDraweList
+          title={String(props.data?.phone.prefix) + ' ' + String(props.data?.phone.number)}
           icon={<PhoneSvg />}
-        />
+        />}
         <BestEmployeMoreDetailsDraweList
-          title='Dubai, Sheikh Mohammed bin Rashid Blvd'
+          title={'Dubai, Sheikh Mohammed bin Rashid Blvd (static)'}
           icon={<LocationSvg />}
         />
         <BestEmployeMoreDetailsDraweList
           title={
             <Rating
               name='simple-controlled'
-              value={3}
+              value={5}
               icon={<FillStarSvg fontSize='inherit' />}
               emptyIcon={<EmptyStarSvg fontSize='inherit' />}
               precision={0.5}
@@ -163,11 +166,16 @@ export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
   );
   return (
     <>
-      <div>
-        <Drawer anchor='right' open={props.open} onClose={props.onClose}>
-          {list()}
-        </Drawer>
-      </div>
+
+      <Drawer anchor='right' open={props.open} onClose={props.onClose} sx={{
+        '& .MuiModal-backdrop': {
+          opacity: ".5 !important"
+        }
+      }}>
+        {list()}
+
+      </Drawer>
+
     </>
   );
 };
