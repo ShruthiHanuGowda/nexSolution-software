@@ -498,6 +498,8 @@ export const useGetPayInformation = () => {
     },
     {
       enabled: !!loginResponse?.accessToken,
+      staleTime: 0,
+      cacheTime: 0,
     }
   );
 };
