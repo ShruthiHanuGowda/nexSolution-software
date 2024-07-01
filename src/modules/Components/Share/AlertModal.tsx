@@ -50,7 +50,7 @@ export default function AlertModal(props: AlertModalProps) {
         <DialogContentText
           textAlign={'center'}
           fontSize={'16px'}
-          px={'114px'}
+          px={'80px'}
           mb={'36px'}
           sx={{
             color: (theme) => theme.palette.text.secondary,
@@ -77,7 +77,7 @@ export default function AlertModal(props: AlertModalProps) {
           autoFocus
           variant='contained'
           color='primary'
-          sx={{ borderRadius: "10px", px: '40px' }}
+          sx={{ borderRadius: "5px", px: '40px' }}
         >
           {submitText}
         </Button>

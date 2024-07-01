@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ButtonBase, Menu } from '@mui/material';
 import MenuItem from '@mui/material/MenuItem';
 import {
+  purchaseOrderSupplierReceiptNumberApi,
   useDeletePurchaseOrder,
   useGePurchaseOrderDetails,
   usePurchaseChangeStatus,
@@ -10,6 +9,8 @@ import {
 } from 'apis/PurchaseOrder/PurchaseOrderApi';
 import { formatDate } from 'helpers/date';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { Subtitle3 } from '@flyksoft/design';
 import {
@@ -49,6 +50,7 @@ export const ProductPurchaseCheckout = () => {
   const deletePurchaseOrder = useDeletePurchaseOrder();
   const purchaseOrderReceive = usePurchaseOrderReceive(id);
   const changeStatus = usePurchaseChangeStatus(id);
+  const [SupplierReceiptNumber, setSupplierReceiptNumber] = useState({ showModal: false, value: '' })
   useEffect(() => {
     // Map purchaseOrdersDetails.products to an array of objects containing id and receivedQuantity
     const initialReceivedQuantity =
@@ -73,6 +75,23 @@ export const ProductPurchaseCheckout = () => {
 
   return (
     <>
+      <AlertModal
+        body={'Are you sure to save Supplier Receipt Number?'}
+        title={'Supplier Receipt Number'}
+        submitText={'save'}
+        cancelText={'cancel'}
+        onSubmit={async () => {
+          try {
+            await purchaseOrderSupplierReceiptNumberApi(String(id), SupplierReceiptNumber.value);
+            setSupplierReceiptNumber({ ...SupplierReceiptNumber, showModal: false })
+          } catch (error) {
+
+          }
+        }}
+        onCancel={() => setSupplierReceiptNumber({ ...SupplierReceiptNumber, showModal: false })}
+        isOpen={SupplierReceiptNumber.showModal}
+        onClose={() => setSupplierReceiptNumber({ ...SupplierReceiptNumber, showModal: false })}
+      ></AlertModal >
       <Grid
         container
         mr={25}
@@ -100,6 +119,37 @@ export const ProductPurchaseCheckout = () => {
                 {formatDate(purchaseOrdersDetails?.orderDate)}
               </Body2>
             </Grid>
+          </Box>
+          <Box>
+            {/* <Body2>Supplier Receipt Number</Body2> */}
+            <InputText
+              value={SupplierReceiptNumber.value}
+              onChange={(e) => setSupplierReceiptNumber({ ...SupplierReceiptNumber, value: e.target.value })}
+              size='tiny'
+              sx={{
+                width: '368px',
+                mr: 1,
+                '& .MuiInputBase-root': {
+                  borderRadius: (theme) => theme.spacing(1),
+                  backgroundColor: (theme) => theme.palette.background.paper,
+                  boxShadow: (theme) => theme.shadows[11],
+                  '& input ': {
+                    padding: '8px 16px',
+                  },
+                },
+              }}
+              placeholder='Supplier Receipt Number'
+
+            />
+            <Button
+              sx={{ borderRadius: '5px !important', px: 5 }}
+              variant='contained'
+              onClick={() => {
+                setSupplierReceiptNumber({ ...SupplierReceiptNumber, showModal: true })
+              }}
+            >
+              Save
+            </Button>
           </Box>
           <ButtonBase onClick={(event) => event.stopPropagation()}>
             <PopupState variant='popover' popupId='demo-popup-menu'>
@@ -352,7 +402,7 @@ export const ProductPurchaseCheckout = () => {
           View all PO
         </Button>
         <Button
-          sx={{ borderRadius: '10px !important', px: 5 }}
+          sx={{ borderRadius: '5px !important', px: 5 }}
           variant='contained'
           onClick={() => {
             // purchaseOrderReceive.mutate(receivedQuantity);
@@ -365,7 +415,7 @@ export const ProductPurchaseCheckout = () => {
           }}
         >
           {location.pathname.includes('purchase-received') ||
-          location.pathname.includes('purchase-checkout')
+            location.pathname.includes('purchase-checkout')
             ? 'Received PO'
             : 'Send PO'}
         </Button>

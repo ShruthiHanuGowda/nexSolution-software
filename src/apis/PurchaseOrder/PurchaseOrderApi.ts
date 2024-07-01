@@ -9,6 +9,8 @@ import {
   initialPurchaseOrder,
   purchaseOrderAtom,
 } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder';
+import axios from 'axios';
+import dayjs from 'dayjs';
 
 const fetchPurchaseOrders = async (
   branchId: string,
@@ -22,7 +24,7 @@ const fetchPurchaseOrders = async (
   const token = accessToken;
 
   // Construct the base URL
-  let url = `${BASE_URL}/PurchaseOrders?${vendorId&&'vendor='+vendorId+'&'}${poNumber&&'po='+poNumber+'&'}${startDate&&'startDate='+startDate+'&'}${endDate&&'endDate='+endDate+'&'}`;
+  let url = `${BASE_URL}/PurchaseOrders?${vendorId && 'vendor=' + vendorId + '&'}${poNumber && 'po=' + poNumber + '&'}${startDate && 'startDate=' + startDate + '&'}${endDate && 'endDate=' + endDate + '&'}`;
 
   // Conditionally append the status parameter to the URL
   if (status !== '') {
@@ -128,6 +130,7 @@ const createPurchaseOrder = async (
   purchaseOrder: any,
   token: string
 ) => {
+  const validpurchaseOrder = { ...purchaseOrder, orderDate: dayjs(purchaseOrder.orderDate).format('YYYY-MM-DD') }
   const response = await fetch(`${BASE_URL}/purchaseOrder`, {
     method: 'POST',
     headers: {
@@ -135,7 +138,7 @@ const createPurchaseOrder = async (
       branchId,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(purchaseOrder),
+    body: JSON.stringify(validpurchaseOrder),
   });
   if (!response.ok) {
     throw new Error('Network response was not ok');
@@ -298,6 +301,20 @@ export const usePurchaseReorder = () => {
     }
   );
 };
+
+
+export const purchaseOrderSupplierReceiptNumberApi = async (id: string, supplierReceiptNumber: string): Promise<any> => {
+  const response = await axios.patch(`${BASE_URL}/purchaseOrder/${id}/supplierReceiptNumber`, { supplierReceiptNumber });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+
+
+
+
 
 const fetchPurchaseChangeStatus = async (
   branchId: string,
