@@ -118,7 +118,7 @@ export const AddProduct = () => {
   const { data: brands } = useGetBrands();
 
   const { data: vendors } = useGetVendors();
-  const { data: vats } = useGetVatsQuery();
+  const { data: vats, isLoading: isVatLoading } = useGetVatsQuery();
   const { branches } = useGetBranches();
   const { data: categories } = useFetchCategoriesQuery('product');
 
@@ -832,29 +832,34 @@ export const AddProduct = () => {
           >
             Vat
           </Body2>
-          <Select
-            fullWidth
-            id='vat'
-            onBlur={handleBlur}
-            value={
-              vats?.results?.find((vat) => vat.id === values.vat)?.amount !== 0
-                ? vats?.results?.find((vat) => vat.id === values.vat)?.amount
-                : 'Select an option'
-            }
-            onChange={(e) => {
-              const selectedVatAmount = e.target.value;
-              const selectedVat = vats?.results?.find(
-                (vat) => vat.amount === selectedVatAmount
-              );
-              setFieldValue('vat', selectedVat?.id as string);
-            }}
-          >
-            {vats?.results?.map((vat) => (
-              <MenuItem key={vat.id} value={vat.amount}>
-                {vat.amount}
-              </MenuItem>
-            ))}
-          </Select>
+          {isVatLoading ? (
+            <div>Loading...</div>
+          ) : (
+            <Select
+              fullWidth
+              id='vat'
+              onBlur={handleBlur}
+              value={
+                vats?.results?.find((vat) => vat.id === values.vat)?.amount !==
+                0
+                  ? vats?.results?.find((vat) => vat.id === values.vat)?.amount
+                  : 'Select an option'
+              }
+              onChange={(e) => {
+                const selectedVatAmount = e.target.value;
+                const selectedVat = vats?.results?.find(
+                  (vat) => vat.amount === selectedVatAmount
+                );
+                setFieldValue('vat', selectedVat?.id as string);
+              }}
+            >
+              {vats?.results?.map((vat) => (
+                <MenuItem key={vat.id} value={vat.amount}>
+                  {vat.amount}
+                </MenuItem>
+              ))}
+            </Select>
+          )}
           {errors.vat && touched.vat && <ErrorTitle>{errors.vat}</ErrorTitle>}
         </Grid>
         <Grid item mb={2}>

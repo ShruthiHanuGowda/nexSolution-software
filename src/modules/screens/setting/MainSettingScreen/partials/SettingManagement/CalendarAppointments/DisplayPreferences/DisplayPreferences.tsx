@@ -7,6 +7,7 @@ import { Grid } from '@flyksoft/design/components/importer';
 
 import { CalendarAppointmentSidebar } from '../CalendarAppointmentSidebar/CalendarAppointmentSidebar';
 
+import { EmployeesOrder } from './partials/EmployeesOrder';
 import { StartOfWeek } from './partials/StartOfWeek/StartOfWeek';
 import { Visiblity } from './partials/Visibility/Visiblity';
 import { VisiblityHours } from './partials/VisibleHours/VisibleHours';
@@ -52,6 +53,10 @@ export const DisplayPreferences = () => {
           <VisiblityHours
             isLoading={displayPerferencesLoading}
             visibleHours={displayPreferences?.visibleHours}
+          />
+          <EmployeesOrder
+            startOfWeek={displayPreferences?.startOfWeek}
+            isLoading={displayPerferencesLoading}
           />
           <StartOfWeek
             startOfWeek={displayPreferences?.startOfWeek}
