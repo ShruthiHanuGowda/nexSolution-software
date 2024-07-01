@@ -22,7 +22,7 @@ const fetchPurchaseOrders = async (
   const token = accessToken;
 
   // Construct the base URL
-  let url = `${BASE_URL}/PurchaseOrders?vendor=${vendorId}&po=${poNumber}&startDate=${startDate}&endDate=${endDate}`;
+  let url = `${BASE_URL}/PurchaseOrders?${vendorId&&'vendor='+vendorId+'&'}${poNumber&&'po='+poNumber+'&'}${startDate&&'startDate='+startDate+'&'}${endDate&&'endDate='+endDate+'&'}`;
 
   // Conditionally append the status parameter to the URL
   if (status !== '') {

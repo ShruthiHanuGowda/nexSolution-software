@@ -3,7 +3,6 @@ import { Select } from '@mui/material';
 
 import { Box, Divider, MenuItem, Subtitle2 } from '@flyksoft/design';
 
-import { TodoListCard } from './TodoListCard';
 
 export const DashboardTodoList = () => {
   return (
@@ -78,12 +77,12 @@ export const DashboardTodoList = () => {
           pt: 2.4,
         }}
       >
-        <TodoListCard
+        {/* <TodoListCard
           day={5}
           month='Nov'
           title='Cleaning the massage room'
           status='done'
-        />
+        /> */}
         {/* <TodoListCard
           day={7}
           month='Nov'

@@ -59,8 +59,8 @@ export const SharedTable: React.FC<ISharedTableProps> = (props) => {
           <Box></Box>
           <Box mr={2} sx={{
             position: 'fixed',
-            right: '55px',
-            bottom: '35px'
+            right: '5px',
+            bottom: '20px'
           }}>
             <AddBottomButton onclick={() => navigate(props.addRoute)} />
           </Box>
