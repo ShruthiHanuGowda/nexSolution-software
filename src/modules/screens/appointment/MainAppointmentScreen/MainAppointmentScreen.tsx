@@ -432,8 +432,15 @@ const MainAppointmentScreen = () => {
               <Body2
                 sx={{ fontWeight: 400, fontSize: '10px', color: '#494454' }}
               >
-                {startTime.toLocaleTimeString()} -{' '}
-                {endTime.toLocaleTimeString()}
+                {startTime.toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}{' '}
+                -{' '}
+                {endTime.toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}
               </Body2>
             </Box>
           </Box>
@@ -1008,7 +1015,6 @@ const MainAppointmentScreen = () => {
               );
               return (
                 <StyledBox
-                  // style={{ width: '100vw' }}
                   className={
                     lang === 'ar'
                       ? index === appointments?.results?.length - 1
