@@ -172,7 +172,7 @@ export const ApplyItemtoServiceModal = ({
                   {item?.itemName} (
                   {discountType === 'discountCode'
                     ? `${item?.discount}%`
-                    : `${item?.visit} remaining`}
+                    : `Available: ${item?.visit} ${' '} Used: ${item?.initialVisit - item?.visit}`}
                   )
                 </Typography>
                 <Box sx={{ display: 'flex' }}>
