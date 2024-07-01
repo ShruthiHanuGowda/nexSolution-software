@@ -1,7 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { Typography } from '@mui/material';
+import { useEmployeePassword } from 'apis/Employee/EmployeeApis';
 
-import { Body1, Box, Button, H4, InputText } from '@flyksoft/design/components';
-import { ButtonBase } from '@flyksoft/design/components';
+import {
+  Body1,
+  Box,
+  Button,
+  ButtonBase,
+  H4,
+  InputText,
+} from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 interface IEmployeeChangePassModal {
@@ -11,6 +20,21 @@ interface IEmployeeChangePassModal {
 export const EmployeeChangePassModal: React.FC<IEmployeeChangePassModal> = (
   props
 ) => {
+  const [passwordValue, setPasswordValue] = useState();
+  const [passwordRetypeValue, setPasswordRetypeValue] = useState();
+  const [error, setError] = useState(false);
+  const { id } = useParams();
+
+  const updatePass = useEmployeePassword(id);
+  const handleConfirm = () => {
+    if (passwordValue === passwordRetypeValue) {
+      updatePass.mutate(passwordValue);
+      setError(false);
+      props.onClose();
+    } else {
+      setError(true);
+    }
+  };
   return (
     <>
       <Box
@@ -44,10 +68,10 @@ export const EmployeeChangePassModal: React.FC<IEmployeeChangePassModal> = (
             sx={{
               fontSize: { lg: 28, xs: 15 },
               fontWeight: 600,
-              pb: { lg: 3, xs: 0 },
+              pb: { lg: 1, xs: 0 },
             }}
           >
-            Change Password
+            Set / Change Password
           </H4>
           <Body1
             sx={{
@@ -56,20 +80,36 @@ export const EmployeeChangePassModal: React.FC<IEmployeeChangePassModal> = (
               fontSize: { xs: 13 },
             }}
           >
-            Enter the new password for Guy.
+            Enter the new password
           </Body1>
           <Box
             sx={{
               display: 'grid',
               gap: 3,
               width: { lg: '60%', xs: '90%' },
-              mt: 5,
+              mt: 3,
             }}
           >
-            <InputText size='small' label='Email' type='email' />
-            <InputText size='small' label='Password' type='password' />
-            <InputText size='small' label='Re-Type Password' type='password' />
+            <InputText
+              size='small'
+              label='Password'
+              type='password'
+              value={passwordValue}
+              onChange={(e) => setPasswordValue(e.target.value)}
+            />
+            <InputText
+              size='small'
+              label='Re-Type Password'
+              type='password'
+              value={passwordRetypeValue}
+              onChange={(e) => setPasswordRetypeValue(e.target.value)}
+            />
           </Box>
+          {error && (
+            <Typography color='red' sx={{ mt: 3, fontSize: '14px' }}>
+              The password and the re-typed password do not match
+            </Typography>
+          )}
 
           <Box
             sx={{
@@ -86,8 +126,10 @@ export const EmployeeChangePassModal: React.FC<IEmployeeChangePassModal> = (
               Cancel
             </Button>
             <Button
-              sx={{ borderRadius: '10px !important', px: 4 }}
+              sx={{ px: 4 }}
               variant='contained'
+              onClick={handleConfirm}
+              disabled={!(passwordValue && passwordRetypeValue)}
             >
               Confirm
             </Button>

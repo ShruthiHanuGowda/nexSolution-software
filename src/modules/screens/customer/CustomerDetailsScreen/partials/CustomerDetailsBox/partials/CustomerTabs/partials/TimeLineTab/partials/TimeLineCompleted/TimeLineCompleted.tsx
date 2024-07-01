@@ -57,15 +57,17 @@ export const TimeLineCompleted = ({ timeLine }) => {
             </Body1>
           </Box>
         ))}
-        <Body1
-          sx={{
-            fontSize: { lg: '16px', xs: '8px' },
-            fontWight: { lg: 500, xs: 400 },
-            color: (theme) => theme.palette.text.primary,
-          }}
-        >
-          Membership: {timeLine?.date ? formatDate(timeLine?.date) : 'N/A'}
-        </Body1>
+        {timeLine?.date && (
+          <Body1
+            sx={{
+              fontSize: { lg: '16px', xs: '8px' },
+              fontWight: { lg: 500, xs: 400 },
+              color: (theme) => theme.palette.text.primary,
+            }}
+          >
+            Date: {timeLine?.date ? formatDate(timeLine?.date) : 'N/A'}
+          </Body1>
+        )}
       </Box>
       <Divider />
 
@@ -95,34 +97,36 @@ export const TimeLineCompleted = ({ timeLine }) => {
         </Body1>
       </Box>
 
-      <Divider />
-      <Box
-        sx={{
-          display: 'flex',
-          justifyContent: 'space-between',
-        }}
-      >
-        <Body1
-          sx={{
-            fontSize: { lg: '16px', xs: '10px' },
-            color: (theme) => theme.palette.text.primary,
-            fontWeight: 600,
-          }}
-        >
-          Credit Card
-        </Body1>
-        {timeLine?.creditCard && (
-          <Body1
+      {timeLine?.creditCard && (
+        <>
+          <Divider />
+          <Box
             sx={{
-              fontSize: { lg: '16px', xs: '8px' },
-              color: (theme) => theme.palette.text.primary,
-              fontWeight: 500,
+              display: 'flex',
+              justifyContent: 'space-between',
             }}
           >
-            {timeLine?.currencyType} {timeLine?.creditCard}
-          </Body1>
-        )}
-      </Box>
+            <Body1
+              sx={{
+                fontSize: { lg: '16px', xs: '10px' },
+                color: (theme) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+            >
+              Credit Card
+            </Body1>
+            <Body1
+              sx={{
+                fontSize: { lg: '16px', xs: '8px' },
+                color: (theme) => theme.palette.text.primary,
+                fontWeight: 500,
+              }}
+            >
+              {timeLine?.currencyType} {timeLine?.creditCard}
+            </Body1>
+          </Box>
+        </>
+      )}
     </Box>
   );
 };

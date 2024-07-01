@@ -72,6 +72,8 @@
     "react-to-print": "^2.15.1",
     "recoil": "^0.7.7",
     "sort-by": "^1.2.0",
+    "stylis": "^4.3.2",
+    "stylis-plugin-rtl": "^2.1.1",
     "use-query-params": "^2.2.1",
     "yup": "^1.4.0",
     "zod": "^3.22.4"

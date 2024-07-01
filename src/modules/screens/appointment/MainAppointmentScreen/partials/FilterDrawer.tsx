@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import Autocomplete from '@mui/material/Autocomplete';
@@ -39,8 +40,8 @@ export const appointmentsFilter = atom<AppointmentFilter>({
   employeeIds: [],
   resourceIds: [],
   employeeCategoryIds: [],
-  startDate: '2024-04-01',
-  endDate: '2024-06-30',
+  startDate: '2024-05-01',
+  endDate: '2024-07-30',
 });
 export const selectedEmployeeItemsAtom = atomWithStorage('selectedItems', []);
 export const selectedCategoriesItemsAtom = atomWithStorage(
@@ -48,6 +49,7 @@ export const selectedCategoriesItemsAtom = atomWithStorage(
   []
 );
 export const FilterDrawer = (props: FilterDrawerProps) => {
+  const { t } = useTranslation();
   const setEmployees = useSetAtom(selectedEmployeeAppointmentsAtom);
   const [selectedItems, setSelectedItems] = useAtom(selectedEmployeeItemsAtom);
   const [selectedSourceItems, setSelectedSourseItems] = useState([]);
@@ -113,7 +115,7 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
       }}
     >
       <Box>
-        <H5 sx={{ p: 3 }}>Filter</H5>
+        <H5 sx={{ p: 3 }}>{t('Filter')}</H5>
         <Divider />
       </Box>
       <Box sx={{ width: '100%' }}>
@@ -170,7 +172,7 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
           renderInput={(params) => (
             <TextField
               {...params}
-              placeholder='Employee'
+              placeholder={t('Employee')}
               sx={{
                 backgroundColor: '#F7F7F9',
                 width: '100%', // Ensure input takes full width of its container
@@ -189,10 +191,10 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
                   }}
                 >
                   <Button size='small' onMouseDown={handleSelectAll}>
-                    Select All
+                    {t('Select All')}
                   </Button>
                   <Button size='small' onMouseDown={handleClear}>
-                    Clear
+                    {t('Clear')}
                   </Button>
                 </Box>
                 <Box sx={{ marginTop: '-10px' }}>{children}</Box>
@@ -255,7 +257,7 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
         renderInput={(params) => (
           <TextField
             {...params}
-            placeholder='Category'
+            placeholder={t('Category')}
             sx={{
               backgroundColor: '#F7F7F9',
             }}
@@ -317,7 +319,7 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
         renderInput={(params) => (
           <TextField
             {...params}
-            placeholder='Resources'
+            placeholder={t('Resources')}
             sx={{
               backgroundColor: '#F7F7F9',
             }}
@@ -342,7 +344,7 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
             onChange={() => setAgenda(!agenda)}
           />
         }
-        label='Agenda'
+        label={t('Agenda')}
       />
       <Box
         sx={{
@@ -354,10 +356,10 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
         }}
       >
         <Button onClick={() => props.onClose()} variant='outlined'>
-          Cancel
+          {t('Cancel')}
         </Button>
         <Button
-          sx={{ borderRadius: '10px !important', px: 4 }}
+          sx={{ px: 4 }}
           variant='contained'
           onClick={() => {
             setEmployees(selectedItems);
@@ -370,7 +372,7 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
             props.onClose();
           }}
         >
-          Apply
+          {t('Apply')}
         </Button>
       </Box>
     </Box>

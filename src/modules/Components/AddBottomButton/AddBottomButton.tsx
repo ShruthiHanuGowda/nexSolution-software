@@ -11,6 +11,9 @@ export const AddBottomButton: React.FC<AddBottomButtonProps> = (props) => {
   return (
     <Box
       sx={{
+        position: 'absolute',
+        bottom: '18px',
+        right: '70px',
         display: 'flex',
         justifyContent: 'end',
         backgroundColor: (theme) => theme.palette.primary.main,

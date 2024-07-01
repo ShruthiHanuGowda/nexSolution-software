@@ -8,6 +8,7 @@ import {
   usePurchaseChangeStatus,
   usePurchaseOrderReceive,
 } from 'apis/PurchaseOrder/PurchaseOrderApi';
+import { formatDate } from 'helpers/date';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import { Subtitle3 } from '@flyksoft/design';
@@ -96,7 +97,7 @@ export const ProductPurchaseCheckout = () => {
             </Grid>
             <Grid item>
               <Body2 ml={2} fontSize={16} fontWeight={500}>
-                {purchaseOrdersDetails?.orderDate}
+                {formatDate(purchaseOrdersDetails?.orderDate)}
               </Body2>
             </Grid>
           </Box>

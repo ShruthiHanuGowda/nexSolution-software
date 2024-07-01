@@ -135,7 +135,7 @@ export const NewPurchaseOrder = () => {
           Cancel
         </Button>
         <Button
-          sx={{ borderRadius: '10px !important', px: 4, width: '115.36px' }}
+          sx={{ px: 4, width: '115.36px' }}
           variant='contained'
           onClick={() => {
             setPurchaseOrder({

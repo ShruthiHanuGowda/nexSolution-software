@@ -821,3 +821,66 @@ export const useEnableAllEmployeesService = (employeeId: string) => {
     }
   );
 };
+
+const updateEmployeePassword = async (
+  employeeId: string,
+  password: boolean,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/employee/${employeeId}/password`, {
+    method: 'PATCH',
+    headers: {
+      token: token,
+      branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      password: password,
+    }),
+  });
+  if (!response.ok) {
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
+  }
+  return response.json();
+};
+
+export const useEmployeePassword = (employeeId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const setAlert = useSetAtom(alertAtom);
+
+  return useMutation(
+    (password: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateEmployeePassword(
+        employeeId,
+        password,
+        branchId!,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('employeeDetails');
+        setAlert({
+          open: true,
+          message: 'Employee password updated!',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};

@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import { Grid, useTheme } from '@flyksoft/design';
 
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';

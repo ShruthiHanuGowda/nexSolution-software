@@ -575,8 +575,6 @@ export const useGetSearchServiceQuery = (query: string) => {
   );
 };
 
-
-
 export const exportServicetApi = async (): Promise<any> => {
   const response = await axios.get(`${BASE_URL}/export/service`);
   if (response.status !== 200) {
@@ -593,4 +591,88 @@ export const importServiceApi = async (file: FormData): Promise<any> => {
     throw new Error(response.statusText);
   }
   return response.data;
+};
+
+export const fetchServiceLocations = async (
+  branchId: string,
+  id: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/service/${id}/locations`, {
+    headers: {
+      token: token,
+      branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetServiceLocations = (serviceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useQuery(
+    ['serviceLocations', serviceId, branchId],
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchServiceLocations(
+        branchId!,
+        serviceId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!serviceId && !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const updateServiceLocation = async (
+  serviceId: string,
+  location: any,
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/service/${serviceId}/location`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      token: token,
+      branchId: branchId,
+    },
+    body: JSON.stringify(location),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useUpdateServiceLocation = (serviceId: string) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    (location: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateServiceLocation(
+        serviceId,
+        location,
+        branchId!,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('serviceLocations');
+      },
+    }
+  );
 };

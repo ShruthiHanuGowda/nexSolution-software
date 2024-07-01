@@ -4,4 +4,5 @@ export type HeaderNotificationDrawerListProps = {
   time: string;
   src: string;
   hideAction?: boolean;
+  id?: string;
 };

@@ -2,8 +2,8 @@ import { useSetAtom } from 'jotai';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
-import { employeePermissionsAtom } from '../..';
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { employeePermissionsAtom } from '../..';
 type PermissionCashDrawerProps = {
   perms: {
     bookAndChangeOwnAppointments: boolean;
@@ -39,7 +39,6 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
         <SwitchChangerLongType
           onChange={() => {
             setEmployeePermission((prevState) => {
-              console.log('prevState: ', prevState);
               return {
                 ...prevState,
                 bookAndOtherPeoplesAppointments:
