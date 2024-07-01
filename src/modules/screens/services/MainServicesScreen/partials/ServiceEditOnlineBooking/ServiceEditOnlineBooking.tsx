@@ -198,11 +198,7 @@ export const ServiceEditOnlineBooking = () => {
         <Button variant='outlined' onClick={() => navigate(-1)}>
           Cancel
         </Button>
-        <Button
-          sx={{ borderRadius: '10px !important', px: 4 }}
-          variant='contained'
-          onClick={handleEdit}
-        >
+        <Button sx={{ px: 4 }} variant='contained' onClick={handleEdit}>
           Create
         </Button>
       </Box>

@@ -89,7 +89,9 @@ export const AddEmployee = (props) => {
         },
         userType: values.userType.toLowerCase(),
       });
+      props.onCancel();
     }
+    props.onCancel();
   };
   useEffect(() => {
     if (isSuccess) {
@@ -436,7 +438,7 @@ export const AddEmployee = (props) => {
               Cancel
             </Button>
             <Button
-              sx={{ borderRadius: '10px !important', px: 3 }}
+              sx={{ px: 3 }}
               variant='contained'
               type='submit'
               disabled={isSubmitting}
