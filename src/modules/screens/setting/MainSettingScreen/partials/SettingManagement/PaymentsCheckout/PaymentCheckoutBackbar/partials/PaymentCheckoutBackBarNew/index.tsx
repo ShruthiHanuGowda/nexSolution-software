@@ -352,7 +352,7 @@ const PaymentCheckoutNewBackbar = ({
                                 setEmploye={(e: any) => {
                                   updateEmployee(index, e);
                                 }}
-                                selectedEmploy={editItemID && item.employee}
+                                selectedEmploy={editItemID ? item.employee : {}}
                               />}
                           </TableCell>
                           <TableCell>

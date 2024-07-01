@@ -13,9 +13,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
     const [inputSearch, setInputSearch] = useState<string>('');
     const [selectOption, setSelectOption] = useState<any>({});
     const { data: products, isLoading, refetch } = useSearchBackBarEmploee(String(inputSearch));
-    const ProductList = products?.results?.flatMap((product) => {
-        return { ...product };
-    });
+    const [ProductList, setProductList] = useState<any[]>()
 
     useEffect(() => {
         if (selectOption) setEmploye(selectOption.id);
@@ -24,11 +22,19 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
     }, [selectOption]);
 
     useEffect(() => {
+        if (products) {
+            // setProductList((prev) =>  {return ...products?.results?.flatMap((product) => {return { ...product }})})
+            const temp = products?.results?.flatMap((product) => { return { ...product } })
+            setProductList([...temp])
+        }
+    }, [products])
+    useEffect(() => {
+
         if (selectedEmploy && ProductList) {
             // alert("selectedEmploy")
 
             setSelectOption(products?.results[0]);
-            // console.log(ProductList.find((item: any) => item.name === selectedEmploy)?.name, selectOption)
+            console.log(products?.results[0])
         }
     }, [ProductList]);
     useEffect(() => {
@@ -43,7 +49,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
                 disablePortal
                 value={selectOption}
                 // isOptionEqualToValue={ }
-                defaultValue={selectedEmploy ? { name: selectOption?.name, id: selectOption?.id } : undefined}
+                defaultValue={selectedEmploy ? { name: selectOption?.name, id: selectOption?.id } : ""}
                 id='combo-box-demo'
                 options={ProductList ? ProductList : []}
                 sx={{
