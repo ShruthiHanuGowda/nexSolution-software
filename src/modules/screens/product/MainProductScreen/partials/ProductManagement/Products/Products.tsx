@@ -1,8 +1,8 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@mui/system';
 import { formatDate } from 'helpers/date';
 import { useAtom } from 'jotai';
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 import {
   Body1,
@@ -191,11 +191,7 @@ export const Products = () => {
           >
             Cancel
           </Button>
-          <Button
-            sx={{ borderRadius: '10px !important', px: 5 }}
-            variant='contained'
-            onClick={handleNextClick}
-          >
+          <Button sx={{ px: 5 }} variant='contained' onClick={handleNextClick}>
             Next
           </Button>
         </Box>

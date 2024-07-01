@@ -54,11 +54,7 @@ const AddGiftCard = ({ onClose, invoiceId }) => {
         <Button onClick={() => onClose()} variant='outlined'>
           Cancel
         </Button>
-        <Button
-          sx={{ borderRadius: '10px !important', px: 4 }}
-          variant='contained'
-          onClick={handleAdd}
-        >
+        <Button sx={{ px: 4 }} variant='contained' onClick={handleAdd}>
           Add
         </Button>
       </Box>

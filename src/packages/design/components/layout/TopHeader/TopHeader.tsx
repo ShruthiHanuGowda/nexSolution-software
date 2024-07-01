@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
 import { styled } from '@mui/material';
 import { useAtom } from 'jotai';
@@ -16,6 +17,7 @@ import {
 } from './partials';
 
 export const TopHeader = () => {
+  const { t } = useTranslation();
   const [headerTitle, setHeaderTitle] = useAtom(headerTitleAtom);
   const location = useLocation();
   const pathWithoutId = location.pathname.replace(
@@ -70,7 +72,7 @@ export const TopHeader = () => {
           >
             <StyledLink to={headerTitle.titlePath}>
               <Subtitle2 sx={{ fontWeight: '700', pl: 7 }}>
-                {headerTitle.title}
+                {t(headerTitle.title)}
               </Subtitle2>
             </StyledLink>
             {headerTitle.subTitle && (

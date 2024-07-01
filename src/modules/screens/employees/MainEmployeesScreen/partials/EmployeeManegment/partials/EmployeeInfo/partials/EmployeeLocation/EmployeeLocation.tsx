@@ -17,6 +17,7 @@ export const EmployeeLocation = () => {
           label={loc.name}
           id={loc.id}
           isActive={loc.isActive}
+          locationCounts={locations?.results?.length}
         />
       ))}
     </>

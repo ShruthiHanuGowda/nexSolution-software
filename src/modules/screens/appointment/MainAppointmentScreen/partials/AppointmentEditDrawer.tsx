@@ -79,7 +79,6 @@ export const AppointmentEditDrawer = () => {
   const isoDate = new Date(appointmentDetails?.date).toISOString();
   const [date, setDate] = useState(dayjs(isoDate));
   const [startTime, setStartTime] = useState(initialTime);
-  console.log('date', date, formatDate(date));
 
   const { data: searchService } = useGetEmployeesServiceSearch(
     serviceQuery,
@@ -111,7 +110,6 @@ export const AppointmentEditDrawer = () => {
     const newService = { ...service, startAt };
     setServices([...services, newService]);
   };
-  console.log('appointmentEditInfo', appointmentEditInfo);
   const customersList =
     customers?.results?.map((customer) => ({
       label: customer.name,
@@ -375,7 +373,8 @@ export const AppointmentEditDrawer = () => {
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 3,
-                    p: 3,
+                    px: 3,
+                    py: 2,
                   }}
                 >
                   <Box
@@ -648,11 +647,7 @@ export const AppointmentEditDrawer = () => {
         >
           Cancel
         </Button>
-        <Button
-          sx={{ borderRadius: '10px !important', px: 4 }}
-          variant='contained'
-          onClick={handleSave}
-        >
+        <Button sx={{ px: 4 }} variant='contained' onClick={handleSave}>
           Save
         </Button>
       </Box>

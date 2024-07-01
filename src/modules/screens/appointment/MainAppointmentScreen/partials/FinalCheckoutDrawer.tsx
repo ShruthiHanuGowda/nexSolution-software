@@ -134,17 +134,37 @@ export const FinalCheckoutDrawer = () => {
                   },
                 }}
               >
-                <MenuItem onClick={() => setOpenSaleNoteModal(true)}>
+                <MenuItem
+                  onClick={() => {
+                    setOpenSaleNoteModal(true);
+                    handleClose();
+                  }}
+                >
                   Add Notes
                 </MenuItem>
-                <MenuItem onClick={() => setOpenRefundModal(true)}>
+                <MenuItem
+                  onClick={() => {
+                    setOpenRefundModal(true);
+                    handleClose();
+                  }}
+                >
                   Refund
                 </MenuItem>
-                <MenuItem onClick={() => setOpenPrintModal(true)}>
-                  Print Receipt(Preview)
+                <MenuItem
+                  onClick={() => {
+                    setOpenPrintModal(true);
+                    handleClose();
+                  }}
+                >
+                  Print Receipt
                 </MenuItem>
-                <MenuItem onClick={() => setSendReceiptModal(true)}>
-                  Send Receipt(Preview)
+                <MenuItem
+                  onClick={() => {
+                    setSendReceiptModal(true);
+                    handleClose();
+                  }}
+                >
+                  Send Receipt
                 </MenuItem>
               </StyledMenu>
             </Box>
@@ -188,7 +208,8 @@ export const FinalCheckoutDrawer = () => {
                 sx={{
                   display: 'flex',
                   gap: 1,
-                  p: 3,
+                  py: 2,
+                  px: 3,
                   alignItems: 'center',
                 }}
               >
@@ -213,7 +234,8 @@ export const FinalCheckoutDrawer = () => {
               display: 'flex',
               alignItems: 'center',
               width: '100%',
-              p: 3,
+              py: 2,
+              px: 3,
             }}
           >
             <Avatar
@@ -265,15 +287,38 @@ export const FinalCheckoutDrawer = () => {
           </Box>
           <Divider />
 
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 3,
+              py: 2,
+              px: 3,
+            }}
+          >
             {invoiceDetails?.services.map((item) => (
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                   <Typography fontSize={14} fontWeight={600}>
                     {item?.service?.name}
                   </Typography>
-                  <Typography fontSize={12} fontWeight={500}>
-                    {item?.discountedPrice}
+                  <Typography fontSize={14} fontWeight={500}>
+                    {/* {invoiceDetails?.currencyType} {item?.discountedPrice} */}
+                    {item.actualPrice !== item.discountedPrice ? (
+                      <>
+                        <span
+                          style={{
+                            textDecoration: 'line-through',
+                            marginRight: '8px',
+                          }}
+                        >
+                          AED {item.actualPrice}
+                        </span>
+                        AED {Number(item.discountedPrice).toFixed(2)}
+                      </>
+                    ) : (
+                      `AED ${Number(item.discountedPrice).toFixed(2)}`
+                    )}
                   </Typography>
                 </Box>
                 <Box sx={{ display: 'flex', gap: 1 }}>
@@ -293,7 +338,74 @@ export const FinalCheckoutDrawer = () => {
                     {item?.product?.name}
                   </Typography>
                   <Typography fontSize={12} fontWeight={500}>
-                    {item?.price}
+                    {invoiceDetails?.currencyType} {item?.price}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', gap: 1 }}>
+                  <Typography fontSize={12} fontWeight={400} color='#808080'>
+                    sold by
+                  </Typography>
+                  <Typography fontSize={14} fontWeight={500}>
+                    {item?.employee?.firstName} {item?.employee?.lastName}
+                  </Typography>
+                </Box>
+              </Box>
+            ))}
+            {invoiceDetails?.giftCertificates?.map((item) => (
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                    <Typography
+                      sx={{
+                        fontSize: '14px',
+                        fontWeight: '600',
+                      }}
+                    >
+                      Gift Card #{item?.code}
+                    </Typography>
+                  </Box>
+                  <Typography fontSize={12} fontWeight={500}>
+                    {invoiceDetails?.currencyType} {item?.price}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', gap: 1 }}>
+                  <Typography fontSize={12} fontWeight={400} color='#808080'>
+                    customer
+                  </Typography>
+                  <Typography fontSize={14} fontWeight={500}>
+                    {item?.customer?.firstName} {item?.customer?.lastName}
+                  </Typography>
+                </Box>
+              </Box>
+            ))}
+            {invoiceDetails?.packages.map((item) => (
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <Typography fontSize={14} fontWeight={600}>
+                    {item?.package?.name}
+                  </Typography>
+                  <Typography fontSize={12} fontWeight={500}>
+                    {invoiceDetails?.currencyType} {item?.price}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', gap: 1 }}>
+                  <Typography fontSize={12} fontWeight={400} color='#808080'>
+                    sold by
+                  </Typography>
+                  <Typography fontSize={14} fontWeight={500}>
+                    {item?.employee?.firstName} {item?.employee?.lastName}
+                  </Typography>
+                </Box>
+              </Box>
+            ))}
+            {invoiceDetails?.memberships.map((item) => (
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <Typography fontSize={14} fontWeight={600}>
+                    {item?.membership?.name}
+                  </Typography>
+                  <Typography fontSize={12} fontWeight={500}>
+                    {invoiceDetails?.currencyType} {item?.price}
                   </Typography>
                 </Box>
                 <Box sx={{ display: 'flex', gap: 1 }}>
@@ -308,76 +420,84 @@ export const FinalCheckoutDrawer = () => {
             ))}
           </Box>
           <Divider />
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 2,
+              py: 2,
+              px: 3,
+            }}
+          >
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography fontSize={16} fontWeight={500}>
+              <Typography fontSize={14} fontWeight={500}>
                 Subtotal
               </Typography>
-              <Typography fontSize={16} fontWeight={500}>
+              <Typography fontSize={14} fontWeight={500}>
                 {invoiceDetails?.currencyType} {invoiceDetails?.subTotal}
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography fontSize={16} fontWeight={500}>
+              <Typography fontSize={14} fontWeight={500}>
                 Vat
               </Typography>
-              <Typography fontSize={16} fontWeight={500}>
+              <Typography fontSize={14} fontWeight={500}>
                 {invoiceDetails?.currencyType} {invoiceDetails?.vatTotal}
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography fontSize={16} fontWeight={500}>
+              <Typography fontSize={14} fontWeight={500}>
                 Tip
               </Typography>
-              <Typography fontSize={16} fontWeight={500}>
+              <Typography fontSize={14} fontWeight={500}>
                 {invoiceDetails?.currencyType} {invoiceDetails?.tipTotal}
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography fontSize={16} fontWeight={600}>
+              <Typography fontSize={14} fontWeight={600}>
                 Total
               </Typography>
-              <Typography fontSize={16} fontWeight={600}>
+              <Typography fontSize={14} fontWeight={600}>
                 {invoiceDetails?.currencyType} {invoiceDetails?.grandTotal}
               </Typography>
             </Box>
           </Box>
-          {(invoiceDetails?.cash > 0 || invoiceDetails?.creditCard > 0) && (
+
+          {invoiceDetails?.paymentHistory?.length > 0 && (
             <>
               <Divider />
               <Box
-                sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 2,
+                  px: 3,
+                  py: 2,
+                }}
               >
-                {invoiceDetails?.cash > 0 && (
+                {invoiceDetails?.paymentHistory?.map?.((item) => (
                   <Box
                     sx={{ display: 'flex', justifyContent: 'space-between' }}
                   >
                     <Typography fontSize={14} fontWeight={500}>
-                      Cash
+                      {item?.method === 'creditCard'
+                        ? 'Credit Card'
+                        : item?.method === 'cash'
+                          ? 'Cash'
+                          : item?.method === 'giftcard'
+                            ? 'Gift Card'
+                            : item?.method}
                     </Typography>
-                    <Typography fontSize={16} fontWeight={500}>
-                      {invoiceDetails?.currencyType} {invoiceDetails?.cash}
-                    </Typography>
-                  </Box>
-                )}
-                {invoiceDetails?.creditCard > 0 && (
-                  <Box
-                    sx={{ display: 'flex', justifyContent: 'space-between' }}
-                  >
                     <Typography fontSize={14} fontWeight={500}>
-                      Credit Card
-                    </Typography>
-                    <Typography fontSize={16} fontWeight={500}>
-                      {invoiceDetails?.currencyType}{' '}
-                      {invoiceDetails?.creditCard}
+                      {invoiceDetails?.currencyType} {item?.amount}
                     </Typography>
                   </Box>
-                )}
+                ))}
               </Box>
             </>
           )}
         </Box>
-        <Divider sx={{ mt: 3 }} />
+        <Divider />
         <Box sx={{ display: 'flex', gap: 2, flexDirection: 'column', p: 3 }}>
           <Typography
             sx={{ fontSize: '14px', fontWeight: '500', color: '#808080' }}

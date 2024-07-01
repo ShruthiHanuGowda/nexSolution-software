@@ -50,7 +50,7 @@ export const DashboardSalesGraph = () => {
           pb: 2,
         }}
       >
-        Sales Graph
+        {t('Sales Graph')}
       </H5>
       <Box
         sx={{

@@ -305,8 +305,8 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                           <CheckCheckBoxMUI
                             sx={{
                               '& .MuiSvgIcon-root': {
-                                width: '12px',
-                                height: '12px',
+                                width: '16px',
+                                height: '16px',
                               },
                             }}
                             onChange={() => checkBoxHandler(item.id, index)}
@@ -366,7 +366,6 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                             fontWeight: 500,
                             border: 'none',
                             p: 0,
-                            pl: 3,
                           }}
                         >
                           {item.price}
@@ -460,8 +459,8 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
                     <CheckCheckBoxMUI
                       sx={{
                         '& .MuiSvgIcon-root': {
-                          width: '12px',
-                          height: '12px',
+                          width: '16px',
+                          height: '16px',
                         },
                       }}
                       value={returnToStock}
@@ -537,7 +536,6 @@ export const RefundModal: React.FunctionComponent<MyComponentProps> = ({
               </Button>
               <Button
                 ml={2}
-                sx={{ borderRadius: '10px !important' }}
                 variant='contained'
                 onClick={handleCreate}
                 disabled={services.length + products.length === 0}

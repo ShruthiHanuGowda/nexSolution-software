@@ -1,14 +1,14 @@
 import { useEffect } from 'react';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { Select } from '@mui/material';
-import { useGetBranches } from 'apis/settings/Business/branch';
+import { useGetBranchesList } from 'apis/settings/Business/branch';
 import { useAtom } from 'jotai';
 import { selectedBranchAtom } from 'store/jotai/branch';
 
 import { MenuItem } from '@flyksoft/design';
 
 export const HeaderSearch = () => {
-  const { branches } = useGetBranches();
+  const { branches } = useGetBranchesList();
   const [selectedBranch, setSelectedBranch] = useAtom(selectedBranchAtom);
   // const setSelectedItems = useSetAtom(selectedEmployeeItemsAtom);
 

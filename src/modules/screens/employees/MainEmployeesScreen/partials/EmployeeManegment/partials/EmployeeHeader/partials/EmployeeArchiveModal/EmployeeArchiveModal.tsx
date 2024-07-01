@@ -110,7 +110,10 @@ export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
               disabled={isLoading}
-              onClick={() => employeeArchiveHandler(props.employeeId)}
+              onClick={() => {
+                employeeArchiveHandler(props.employeeId);
+                props.onclose();
+              }}
             >
               {props.archive ? 'Archive' : 'UnArchive'}
             </Button>

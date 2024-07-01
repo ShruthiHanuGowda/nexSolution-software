@@ -1,11 +1,25 @@
 import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
+import { useParams } from 'react-router-dom';
 import { useTheme } from '@mui/system';
-import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
+import {
+  useGetServiceLocations,
+  useUpdateServiceLocation,
+} from 'apis/Service/serviceApis';
+
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design/components/importer';
 
 export const ServiceLocation = () => {
   const theme = useTheme();
+  const { id } = useParams();
+
+  const { data: locations } = useGetServiceLocations(id);
+  const updateLocation = useUpdateServiceLocation(id);
+
   const [serviceLocations, setServiceLocations] = useState([
     {
       id: 1,
@@ -46,7 +60,7 @@ export const ServiceLocation = () => {
       direction='column'
       spacing={2}
     >
-      {serviceLocations.map((location) => (
+      {locations?.results?.map((location) => (
         <Grid
           container
           direction='column'
@@ -65,12 +79,18 @@ export const ServiceLocation = () => {
                   fontSize: '16px',
                   fontWeight: 600,
                 },
-                color: location.selected ? '#101010' : '#808080',
+                color: location.isActive ? '#101010' : '#808080',
               }}
               control={
                 <Switch
-                  checked={location.selected}
-                  onChange={() => handleLocationSelection(location.id)}
+                  checked={location.isActive}
+                  onChange={() =>
+                    updateLocation.mutate({
+                      branch: location.id,
+                      isActive: true,
+                      price: location.price,
+                    })
+                  }
                   name={location.name}
                 />
               }
@@ -86,7 +106,7 @@ export const ServiceLocation = () => {
               justifyContent: 'space-between',
             }}
           >
-            <Body2 sx={{ color: location.selected ? '#101010' : '#808080' }}>
+            <Body2 sx={{ color: location.isActive ? '#101010' : '#808080' }}>
               Price
             </Body2>
             <Body2
@@ -95,10 +115,10 @@ export const ServiceLocation = () => {
               fontSize={16}
               sx={{
                 borderBottom: (theme) => `2px solid ${theme.palette.grey[300]}`,
-                color: location.selected ? '#101010' : '#808080',
+                color: location.isActive ? '#101010' : '#808080',
               }}
             >
-              {location.price}
+              {location.currencyType} {location.price}
             </Body2>
           </Grid>
         </Grid>

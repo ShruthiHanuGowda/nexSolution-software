@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Typography } from '@mui/material';
 import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
@@ -15,6 +16,7 @@ import { paymentDrawerAtom } from './PaymentDrawer';
 export const singleCheckoutDrawerAtom = atom('');
 
 export const SingleCheckoutDrawer = () => {
+  const { t } = useTranslation();
   const [singleCheckoutDrawer, setSingleCheckoutDrawer] = useAtom(
     singleCheckoutDrawerAtom
   );
@@ -50,7 +52,7 @@ export const SingleCheckoutDrawer = () => {
               setSingleCheckoutDrawer('');
             }}
           />
-          <H5>Direct Checkout</H5>
+          <H5>{t('Direct Checkout')}</H5>
         </Box>
         <Divider />
 
@@ -65,7 +67,7 @@ export const SingleCheckoutDrawer = () => {
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, p: 3 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
           <Typography fontSize={14} fontWeight={600}>
-            Subtotal
+            {t('Subtotal')}
           </Typography>
           <Typography fontSize={14} fontWeight={600}>
             {invoiceDetails?.currencyType} {invoiceDetails?.subTotal}
@@ -102,7 +104,7 @@ export const SingleCheckoutDrawer = () => {
               invoiceDetails?.packages?.length === 0
             }
           >
-            Checkout
+            {t('Checkout')}
           </Button>
         </Box>
       </Box>

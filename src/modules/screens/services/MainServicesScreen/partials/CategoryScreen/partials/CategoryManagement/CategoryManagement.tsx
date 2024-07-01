@@ -1,12 +1,15 @@
+import { useRef, useState } from 'react';
+import { useLocation } from 'react-router';
+import { Link, useParams } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import {
   useDeleteCategoryMutation,
   useGetCategoryDetailsQuery,
 } from 'apis/Category/categoryApi';
+import { exportServicetApi, importServiceApi } from 'apis/Service/serviceApis';
+import { downloadCSV } from 'helpers/downloadCSV';
+import { useSetAtom } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
-import { useRef, useState } from 'react';
-import { useLocation } from 'react-router';
-import { Link, useParams } from 'react-router-dom';
 
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import {
@@ -22,11 +25,8 @@ import {
 } from '@flyksoft/design/components/importer';
 import { DeleteSvg, ExportSvg, ImportSvg } from '@flyksoft/icons/svg/common';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common copy/MoreDotsSvg';
-
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import { exportServicetApi, importServiceApi } from 'apis/Service/serviceApis';
-import { downloadCSV } from 'helpers/downloadCSV';
-import { useSetAtom } from 'jotai';
+
 import AlertModal from '../../../../../../../Components/Share/AlertModal';
 
 const SideTabs = ['Details', 'Advanced'];
@@ -61,11 +61,10 @@ export const CategoryManagement = (props: any) => {
               if (e.target.files) {
                 const file = e.target.files[0];
                 const formData = new FormData();
-                formData.append("file", file);
+                formData.append('file', file);
 
                 try {
-
-                  await importServiceApi(formData)
+                  await importServiceApi(formData);
 
                   setAlert({
                     open: true,
@@ -119,13 +118,11 @@ export const CategoryManagement = (props: any) => {
     deleteCategoryMutation.mutate(id!);
   };
 
-
   const DownloadHandler = async () => {
     try {
-
       const url = await exportServicetApi();
 
-      downloadCSV(url.file, "ServiceListExport")
+      downloadCSV(url.file, 'ServiceListExport');
     } catch (e: any) {
       setAlert({
         open: true,
@@ -133,7 +130,7 @@ export const CategoryManagement = (props: any) => {
         severity: 'error',
       });
     }
-  }
+  };
   return (
     <>
       <AlertModal
@@ -200,12 +197,12 @@ export const CategoryManagement = (props: any) => {
                         sx={{ gap: 1, py: 1 }}
                         onClick={() => {
                           if (item.subtitle === 'Export') {
-                            DownloadHandler()
+                            DownloadHandler();
                           }
                           if (item.subtitle === 'Import') {
                             hiddenFileInput?.current?.click();
                           }
-                          if (item.subtitle === 'delete') {
+                          if (item.subtitle === 'Delete') {
                             // handleDelete();
                             setOpenModal(true);
                           } else console.log('item clicked');

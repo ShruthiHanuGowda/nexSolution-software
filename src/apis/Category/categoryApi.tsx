@@ -197,6 +197,7 @@ export const useDeleteCategoryMutation = () => {
       onSuccess: () => {
         queryClient.refetchQueries('services');
         queryClient.refetchQueries('categories');
+        queryClient.refetchQueries('servicesQuery');
         if (location.pathname.includes('services/category/')) {
           navigate('/en/services');
         }
@@ -223,6 +224,49 @@ export const useGetCategoryDetailsQuery = (serviceId: string) => {
     },
     {
       enabled: !!serviceId,
+    }
+  );
+};
+
+const fetchCustomerGifts = async (
+  branchId: string,
+  customerId: string,
+  query: string,
+  token: string
+): Promise<CategoryResponse> => {
+  const response = await fetch(
+    `${BASE_URL}/customer/${customerId}/giftCertificate/${query}`,
+    {
+      headers: {
+        token: token,
+        branchId: branchId,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json() as Promise<CategoryResponse>;
+};
+export const useGetCustomerGifts = (customerId: string, query: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useQuery<CategoryResponse>(
+    ['customerGifts', customerId, branchId, query],
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchCustomerGifts(
+        branchId!,
+        customerId,
+        query,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!customerId,
     }
   );
 };

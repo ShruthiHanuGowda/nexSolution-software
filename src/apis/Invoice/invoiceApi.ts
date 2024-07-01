@@ -548,9 +548,9 @@ export const usePostInvoicePay = (invoiceId: string) => {
       onSuccess: () => {
         setFinalCheckout(paymentDrawer);
         setPaymentDrawer('');
-        queryClient.refetchQueries('invoiceDetail');
+        queryClient.invalidateQueries('invoiceDetail');
         queryClient.refetchQueries('appointments');
-        queryClient.refetchQueries('appointmentDetails');
+        queryClient.invalidateQueries('appointmentDetails');
         queryClient.invalidateQueries('allInvoices');
         queryClient.invalidateQueries('memberships');
         queryClient.invalidateQueries('customerPackages');

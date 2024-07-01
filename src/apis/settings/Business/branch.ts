@@ -1,6 +1,6 @@
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import axios, { isAxiosError } from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { TBranch, TBranchUpload } from 'types/business';
 
@@ -12,6 +12,15 @@ export const useGetBranches = () => {
     queryKey: ['branches'],
     queryFn: () =>
       axios.get(`${BASE_URL}/branches`).then((x) => x.data.results),
+  });
+
+  return { branches, isLoading };
+};
+export const useGetBranchesList = () => {
+  const { data: branches, isLoading } = useQuery<TBranch[]>({
+    queryKey: ['branchesList'],
+    queryFn: () =>
+      axios.get(`${BASE_URL}/branches/list`).then((x) => x.data.results),
   });
 
   return { branches, isLoading };

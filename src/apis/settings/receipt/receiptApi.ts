@@ -1,5 +1,10 @@
-import { BASE_URL } from '@flyksoft/helpers/constants';
+import { useQuery } from 'react-query';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
+import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
+
+import { BASE_URL } from '@flyksoft/helpers/constants';
 
 export interface receiptDetilasProps {
   margin: {
@@ -19,7 +24,7 @@ export interface receiptDetilasProps {
   enableShowEmployee: boolean;
   enableHideQuantity: boolean;
   enableHideVat: boolean;
-  enableAutoPrint:boolean;
+  enableAutoPrint: boolean;
   enableHideChange: boolean;
   enableHidePaymentMethod: boolean;
   image?: string;
@@ -65,3 +70,34 @@ export const deleteReceiptDetialsImage =
     }
     return response.data;
   };
+
+const fetchReceiptOptions = async (branchId: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/business/receiptOptions`, {
+    headers: {
+      token: token,
+      branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetReceiptOptions = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useQuery(
+    ['receiptOptions', branchId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchReceiptOptions(branchId!, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};

@@ -1,4 +1,5 @@
 import { FunctionComponent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Box,
@@ -10,6 +11,7 @@ import { TurnOffSvg } from '@flyksoft/icons';
 export const LeftSidebarFooter: FunctionComponent<LeftSidebarFooterProps> = (
   props
 ) => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -22,7 +24,7 @@ export const LeftSidebarFooter: FunctionComponent<LeftSidebarFooterProps> = (
     >
       <LeftSidebarMenuItem
         icon={<TurnOffSvg sx={{ height: '16px' }} fontSize='small' />}
-        title='Logout'
+        title={t('Log out')}
         openLeftSidebar={props.openLeftSidebar}
       />
     </Box>

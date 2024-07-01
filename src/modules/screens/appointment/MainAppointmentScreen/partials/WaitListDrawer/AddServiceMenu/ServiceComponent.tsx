@@ -54,8 +54,8 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
 
   return (
     <Box key={index}>
-      <Box sx={{ p: 3, display: 'flex', flexDirection: 'column' }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 4 }}>
+      <Box sx={{ py: 2, px: 3, display: 'flex', flexDirection: 'column' }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 3 }}>
           <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
             {service.label}
           </Body2>
@@ -115,6 +115,8 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
                 width: '125px',
                 '& .MuiInputBase-input': {
                   padding: '0px !important',
+                  fontSize: '14px',
+                  fontWeight: '500',
                 },
                 '& .MuiButtonBase-root': {
                   border: 'none !important',
@@ -142,7 +144,9 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
           </Box>
           <Box sx={{ display: 'flex', gap: 1 }}>
             <Body2 sx={{ fontSize: '12px', color: '#808080' }}>for</Body2>
-            <Body2>{service?.duration}</Body2>
+            <Body2 sx={{ fontSize: '14px', fontWeight: '500' }}>
+              {service?.duration}
+            </Body2>
           </Box>
         </Box>
       </Box>

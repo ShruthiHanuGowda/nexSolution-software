@@ -17,6 +17,7 @@ import {
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import { Body2, Box, openLeftSidebarAtom } from '@flyksoft/design';
+import { languageAtom } from '@flyksoft/design/components/layout/TopHeader/partials';
 import { AwardSvg, EditSvg } from '@flyksoft/icons/svg';
 import { RepeateSvg } from '@flyksoft/icons/svg/common/RepeateSvg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
@@ -109,6 +110,7 @@ export const newAppintmentTimeAtom = atom(false);
 
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
+  const lang = useAtomValue(languageAtom);
   const [openMoveModal, setOpenMoveModal] = useState({
     open: false,
     appointmentId: '',
@@ -116,8 +118,8 @@ const MainAppointmentScreen = () => {
     date: '',
     startAt: '',
   });
-  const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
-  const [openLeftSidebar, setOpenLeftSidebar] = useAtom(openLeftSidebarAtom);
+  const setAppointmentInfo = useSetAtom(appointmentAtom);
+  const openLeftSidebar = useAtomValue(openLeftSidebarAtom);
 
   const [openWorkingHourModal, setOpenWorkingHourModal] = useState(false);
   const setPaymentInfo = useSetAtom(paymentAtom);
@@ -159,7 +161,7 @@ const MainAppointmentScreen = () => {
   const [selectedDate, setSelectedDate] = useState(
     dayjs(new Date().toLocaleDateString())
   );
-  const [timeInfo, setTimeInfo] = useAtom(appintmentTimeAtom);
+  const setTimeInfo = useSetAtom(appintmentTimeAtom);
   const [employees, setEmployees] = useState();
 
   const { data: searchEmployee } = useGetEmployeesSearch(' ');
@@ -201,7 +203,7 @@ const MainAppointmentScreen = () => {
       handleViewChange('timeGridDay');
     }
   }, [agenda]);
-
+  console.log('selectedEmployeeItems', selectedEmployeeItems, employees);
   useEffect(() => {
     if (searchEmployee) {
       setAppointmentFilter((prevFilter) => ({
@@ -215,6 +217,12 @@ const MainAppointmentScreen = () => {
       }));
     }
   }, [searchEmployee]);
+  useEffect(() => {
+    if (appointments?.results?.length > 0 && selectedEmployeeItems) {
+      const newEmployees = appointments?.results?.map((item) => item?.employee);
+      setEmployees(newEmployees);
+    }
+  }, [appointments, selectedEmployeeItems]);
 
   useEffect(() => {
     setCalendarRefs((refs) =>
@@ -324,7 +332,6 @@ const MainAppointmentScreen = () => {
           const workingStart = new Date(
             `${workingDate.toISOString().split('T')[0]}T${time.startAt}`
           );
-          console.log('workingStart', workingStart);
           const workingEnd = new Date(
             `${workingDate.toISOString().split('T')[0]}T${time.endAt}`
           );
@@ -425,8 +432,15 @@ const MainAppointmentScreen = () => {
               <Body2
                 sx={{ fontWeight: 400, fontSize: '10px', color: '#494454' }}
               >
-                {startTime.toLocaleTimeString()} -{' '}
-                {endTime.toLocaleTimeString()}
+                {startTime.toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}{' '}
+                -{' '}
+                {endTime.toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}
               </Body2>
             </Box>
           </Box>
@@ -778,7 +792,19 @@ const MainAppointmentScreen = () => {
   const createBusinessHoursEvents = (employee) => {
     return (employee?.workingHours || []).flatMap((wh) => {
       const workingDate = new Date(wh.date).toISOString().split('T')[0]; // YYYY-MM-DD
-
+      // If isNotWorking is true, return an event for each hour of the day
+      if (wh.isNotWorking) {
+        return Array.from({ length: 24 }, (_, i) => ({
+          groupId: 'testGroupId',
+          start: `00:00:00`,
+          end: `00:00:00`,
+          display: 'inverse-background',
+          color: '#B0B0B0',
+          extendedProps: {
+            workingHour: false,
+          },
+        }));
+      }
       return (wh.times || []).map((time) => {
         return {
           groupId: 'testGroupId',
@@ -803,16 +829,18 @@ const MainAppointmentScreen = () => {
         id: service.id + service.service + service.startAt,
         start: service.date + 'T' + service.startAt,
         end: service.date + 'T' + service.endAt,
-        backgroundColor:
-          service.status === 'confirmed'
+        backgroundColor: service.isOnline
+          ? '#D4EEF9'
+          : service.status === 'confirmed'
             ? '#E0DDEE'
             : service.status === 'inService'
               ? '#FCE1EB'
               : service.status === 'completed'
                 ? '#D0E3DE'
                 : '#E9E8EA',
-        borderColor:
-          service.status === 'confirmed'
+        borderColor: service.isOnline
+          ? '#29ABE2'
+          : service.status === 'confirmed'
             ? '#5546A0'
             : service.status === 'inService'
               ? '#EB5F8C'
@@ -890,10 +918,12 @@ const MainAppointmentScreen = () => {
             top: 117,
             zIndex: 100,
             backgroundColor: '#f7f7f9',
+            paddingLeft: '34px',
+            paddingRight: '34px',
           }}
         >
           {employees?.map((item) => (
-            <Box
+            <AvatarsWrapper
               sx={{
                 display: 'flex',
                 alignItems: 'center',
@@ -901,6 +931,7 @@ const MainAppointmentScreen = () => {
                 mb: 2,
               }}
               id='sticky-avatar'
+              employeeIdsLength={employees?.length}
             >
               <Avatar
                 sx={{
@@ -914,18 +945,19 @@ const MainAppointmentScreen = () => {
               <Body2 sx={{ fontSize: '16px', fontWeight: 500 }}>
                 {item?.name}
               </Body2>
-            </Box>
+            </AvatarsWrapper>
           ))}
         </Box>
         <StyleWrapper
-          employeeIdsLength={appointmentFilter?.employeeIds?.length}
+          employeeIdsLength={employees?.length}
           style={{
             display: 'flex',
           }}
         >
-          {appointmentFilter?.employeeIds?.length === 0 ? (
+          {appointments?.results?.length === 0 ? (
             <div style={{ width: '100vw' }}>
               <FullCalendar
+                locale={lang === 'ar' ? 'ar' : 'en'}
                 plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
                 editable={true}
                 droppable={true}
@@ -982,13 +1014,23 @@ const MainAppointmentScreen = () => {
                 item.employee
               );
               return (
-                <div
-                  style={{ width: '100vw' }}
-                  className={index !== 0 ? 'hide-axis' : ''}
+                <StyledBox
+                  className={
+                    lang === 'ar'
+                      ? index === appointments?.results?.length - 1
+                        ? ''
+                        : 'hide-axis'
+                      : index !== 0
+                        ? 'hide-axis'
+                        : ''
+                  }
+                  index={index}
+                  employeeIdsLength={employees?.length}
                   key={item.employee.id}
                   data-employee-id={item.employee.id}
                 >
                   <FullCalendar
+                    locale={lang === 'ar' ? 'ar' : 'en'}
                     data-employee-id={item.employee.id}
                     key={currentView}
                     ref={calendarRefs[index]}
@@ -1065,7 +1107,7 @@ const MainAppointmentScreen = () => {
                         const date = args.date;
                         const options = { weekday: 'short', day: 'numeric' };
                         const dateString = new Intl.DateTimeFormat(
-                          'en-US',
+                          lang,
                           options
                         ).format(date);
                         const [weekday, day] = dateString.split(' ');
@@ -1087,7 +1129,7 @@ const MainAppointmentScreen = () => {
                         const date = args.date;
                         const options = { weekday: 'long' };
                         const dateString = new Intl.DateTimeFormat(
-                          'en-US',
+                          lang,
                           options
                         ).format(date);
                         return dateString;
@@ -1096,7 +1138,7 @@ const MainAppointmentScreen = () => {
                       }
                     }}
                   />
-                </div>
+                </StyledBox>
               );
             })
           )}
@@ -1149,6 +1191,22 @@ const MainAppointmentScreen = () => {
 
 export default MainAppointmentScreen;
 
+const AvatarsWrapper = styled(Box)`
+  p {
+    font-size: ${(props) => (props.employeeIdsLength > 10 ? '14px' : '16px')};
+    font-weight: 500;
+  }
+`;
+
+const StyledBox = styled(Box)`
+  width: ${(props) => `calc((100vw - 50px) / ${props.employeeIdsLength})`};
+
+  &:first-child {
+    width: ${(props) =>
+      `calc(((100vw - 50px) / ${props.employeeIdsLength}) + 60px)`};
+  }
+`;
+
 const StyleWrapper = styled(Box)`
   .fc-timeGridWeek-view .fc-event {
     ${(props) =>
@@ -1160,6 +1218,9 @@ const StyleWrapper = styled(Box)`
   }
   .fc-timeGridWeek .fc-day {
     border-right: 1px solid #e0e0e0;
+  }
+  .fc .fc-timegrid-slot-label {
+    width: 50px;
   }
 
   .hide-axis .fc-timegrid-slot-label {
@@ -1199,7 +1260,8 @@ const StyleWrapper = styled(Box)`
     border-radius: 0 !important;
     width: unset !important;
   }
-  .fc-col-header-cell-cushion {
+  .fc-col-header-cell-cushion,
+  .fc-timegrid-slot-label-cushion {
     font-family: 'Inter', 'Quicksand';
     font-weight: 500;
   }

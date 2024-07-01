@@ -294,13 +294,28 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
               min: 0,
             }}
             sx={{
-              width: '100px',
+              width: '108px',
+              fontSize: '14px',
+              fontWeight: '500',
               textAlign: 'center',
-
               input: {
                 width: '100px',
                 textAlign: 'center',
               },
+              '& .MuiInputBase-root': {
+                width: '108px',
+                height: '30px',
+              },
+              '& .MuiInputBase-input': {
+                '&::-webkit-inner-spin-button': {
+                  appearance: 'none',
+                },
+                '&::-webkit-outer-spin-button': {
+                  appearance: 'none',
+                },
+                appearance: 'none',
+              },
+              appearance: 'none',
             }}
             value={tip}
             onChange={(e) => {

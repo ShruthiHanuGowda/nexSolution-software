@@ -242,9 +242,9 @@ export const EmployeePermissions = () => {
     isLoading: permissionsUpdateLoading,
     isSuccess: permissionsUpdateSuccess,
   } = useGetUpdateEmployeePermissions(id);
-  useEffect(() => {
-    updateEmployeePermissions(employeePermission);
-  }, [employeePermission]);
+  // useEffect(() => {
+  //   updateEmployeePermissions(employeePermission);
+  // }, [employeePermission]);
   return (
     <>
       {isLoading ? (

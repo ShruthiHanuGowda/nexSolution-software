@@ -18,7 +18,6 @@ import {
 import { useUploadImages } from 'apis/File/fileApi';
 import {
   useCreateProduct,
-  useDeleteProductImage,
   useGetProductDetails,
   useGetUpdateProduct,
 } from 'apis/Product/ProductApi';
@@ -29,6 +28,7 @@ import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { productSchema } from 'schemas';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { Body2, Box, InputText, MenuItem } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
@@ -125,7 +125,7 @@ export const AddProduct = () => {
   const deleteBrand = useDeleteBrand();
   const deleteCategoryMutation = useDeleteCategoryMutation();
   const deleteVendor = useDeleteVendor();
-  const deleteProductImage = useDeleteProductImage(id!);
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   const updateProduct = useGetUpdateProduct();
 
@@ -176,6 +176,13 @@ export const AddProduct = () => {
       setEditImages(productDetail?.images);
     }
   }, [productDetail]);
+
+  useEffect(() => {
+    // If there is a branchId, set it as the default selected value
+    if (branchId) {
+      setFieldValue('branches', [branchId]);
+    }
+  }, [branchId]);
 
   const onSubmit = async (values, actions) => {
     if (isEditMode) {
@@ -732,9 +739,11 @@ export const AddProduct = () => {
             }}
             renderValue={(selected) =>
               branches
-                .filter((branch) => selected.includes(branch?.id))
-                .map((branch) => branch.name)
-                .join(', ')
+                ? branches
+                    .filter((branch) => selected.includes(branch?.id))
+                    .map((branch) => branch.name)
+                    .join(', ')
+                : ''
             }
             fullWidth
           >
@@ -824,13 +833,13 @@ export const AddProduct = () => {
             Vat
           </Body2>
           <Select
-            // defaultValue='Select an option'
             fullWidth
             id='vat'
             onBlur={handleBlur}
             value={
-              vats?.results.find((vat) => vat.id === values.vat)?.amount ||
-              'Select an option'
+              vats?.results?.find((vat) => vat.id === values.vat)?.amount !== 0
+                ? vats?.results?.find((vat) => vat.id === values.vat)?.amount
+                : 'Select an option'
             }
             onChange={(e) => {
               const selectedVatAmount = e.target.value;
@@ -1137,7 +1146,7 @@ export const AddProduct = () => {
             />
           ) : (
             <Button
-              sx={{ borderRadius: '10px !important', px: 3 }}
+              sx={{ px: 3 }}
               variant='contained'
               disabled={isSubmitting}
               type='submit'
