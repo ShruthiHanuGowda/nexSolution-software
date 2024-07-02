@@ -31,7 +31,7 @@ export const BackbarReportTable: FC<BackbarReportTableProps> = ({ data }) => {
     <TableContainer component={Paper}
       sx={{
         // padding: '2%',
-        maxHeight: '500px',
+        // maxHeight: '500px',
         overflow: 'auto',
         mb: '16px',
         bgcolor: 'transparent'

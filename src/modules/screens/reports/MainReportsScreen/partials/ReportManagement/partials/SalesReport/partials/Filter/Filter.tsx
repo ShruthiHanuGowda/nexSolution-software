@@ -1,23 +1,19 @@
-import {
-  Dispatch,
-  FunctionComponent,
-  SetStateAction,
-  useRef,
-  useState,
-} from 'react';
+
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
-import MenuItem from '@mui/material/MenuItem';
-import Typography from '@mui/material/Typography';
+
 import { useTheme } from '@mui/system';
 import { useGetEmployees } from 'apis/Employee/EmployeeApis';
-import { salesReportApiRequest } from 'apis/Report/ReportApi';
-import dayjs from 'dayjs';
+import { Dispatch, FunctionComponent, SetStateAction, useRef, useState } from 'react';
 
-import { Body2, Box, Button, Grid, IconButton } from '@flyksoft/design';
-import { Select } from '@flyksoft/design/components';
+
+import { Body2, Box, Button, Grid, IconButton, MenuItem, Select } from '@flyksoft/design';
+
 import { FilterSvg } from '@flyksoft/icons/svg';
 
+import { Select as Select2 } from '@mui/material';
+import { salesReportApiRequest } from 'apis/Report/ReportApi';
+import dayjs from 'dayjs';
 import { DateMenu } from './DateMenu';
 interface Props {
   showDrawer: () => void;
@@ -29,11 +25,9 @@ export const Filter: FunctionComponent<Props> = (props) => {
   const theme = useTheme();
   const [info, setInfo] = useState<string[]>([]);
   const [infoName, setInfoName] = useState<string[]>([]);
-  const [date, setDate] = useState(
-    String(dayjs(new Date()).format('YYYY-MM-DD'))
-  );
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+  const [date, setDate] = useState<{ startDate: string, endDate: string | null }>({ startDate: String(dayjs(new Date()).format('YYYY-MM-DD')), endDate: null });
+  // const [startDate, setStartDate] = useState(String(dayjs(new Date()).format('YYYY-MM-DD')));
+  // const [endDate, setEndDate] = useState('');
   const [showFilter, setShowFilter] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
   const { data: employees, isLoading, isError } = useGetEmployees('', false);
@@ -50,6 +44,10 @@ export const Filter: FunctionComponent<Props> = (props) => {
     });
     setInfoName(name);
   };
+
+  // useEffect(() => {
+  //   console.log({ date })
+  // }, [date])
 
   return (
     <Grid
@@ -79,19 +77,28 @@ export const Filter: FunctionComponent<Props> = (props) => {
           >
             Date
           </Body2>
-          <Select
+
+
+
+          <Select2
             onChange={(value: any) => {
-              setDate(value);
+              // alert(value)
+              setDate({ startDate: value.target.value, endDate: null })
+
             }}
             ref={datePicker}
-            value={date}
+            value={`${date.startDate}${date.endDate && date.endDate}`}
             fullWidth
+            sx={{ minWidth: '300px' }}
+
+
           >
+            {/* */}
+            <MenuItem sx={{ display: 'none' }} value={date.startDate + date.endDate} >{`${String(dayjs(date.startDate).format('YYYY-MM-DD')) + String(date.endDate ? ' to ' + dayjs(date.endDate).format('YYYY-MM-DD') : '')}`}</MenuItem>
+
             {[
-              {
-                value: `${dayjs(new Date()).format('YYYY-MM-DD')}`,
-                lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})`,
-              },
+
+              { value: `${String(dayjs(new Date()).format('YYYY-MM-DD'))}`, lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})` },
 
               {
                 value: `${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('YYYY-MM-DD')}`,
@@ -103,6 +110,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
                 lable: 'Custom Time Period',
                 value: 'Custom Time Period',
               },
+
             ].map((i) => (
               <MenuItem
                 value={i.value}
@@ -113,16 +121,9 @@ export const Filter: FunctionComponent<Props> = (props) => {
                 {i.lable}
               </MenuItem>
             ))}
-          </Select>
-          <Typography variant='caption' color='initial'>
-            {date.startsWith('Custom Time') &&
-              'Custom Time : ' +
-                String(
-                  dayjs(startDate).format('YYYY-MM-DD') +
-                    ' to ' +
-                    dayjs(endDate).format('YYYY-MM-DD')
-                )}
-          </Typography>
+
+          </Select2>
+
           {showFilter && (
             <DateMenu
               handleClose={() => {
@@ -130,12 +131,17 @@ export const Filter: FunctionComponent<Props> = (props) => {
               }}
               boxRef={boxRef}
               menueId='my secondary id'
-              startDate={startDate}
-              handleStartDate={(val) => setStartDate(val)}
-              endData={endDate}
-              handleEndData={(val) => setEndDate(val)}
+              startDate={date.startDate}
+              handleStartDate={(val) => { console.log(val), setDate({ ...date, startDate: val }) }}
+              endData={date.endDate ? date.endDate : ''}
+              handleEndData={(val) => { console.log(val); setDate({ ...date, endDate: val }) }}
             />
           )}
+
+
+
+
+
         </Box>
       </Grid>
       <Grid lg={4}>
@@ -183,11 +189,10 @@ export const Filter: FunctionComponent<Props> = (props) => {
             props.setFilerVAlue({
               ...props.filterValue,
               employees: infoName,
-              startDate: date.startsWith('Custom Time') ? startDate : date,
-              endDate: date.startsWith('Custom Time') ? endDate : null,
-            });
-          }}
-        >
+              startDate: date.startDate,
+              endDate: date.endDate,
+            })
+          }}>
           Generate
         </Button>
       </Grid>

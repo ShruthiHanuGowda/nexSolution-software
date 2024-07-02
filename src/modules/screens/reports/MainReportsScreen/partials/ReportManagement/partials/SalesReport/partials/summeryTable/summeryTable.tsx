@@ -1,8 +1,8 @@
-import { FC, useState } from 'react';
 import {
   salesReportApiRequest,
   salesReportApiResponse,
 } from 'apis/Report/ReportApi';
+import { FC, useState } from 'react';
 
 import {
   Paper,
@@ -234,32 +234,24 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
               <TableCell></TableCell>
             </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={'Sub Total'}>
-              <TableCell scope='row' colSpan={3}>
-                {' '}
-                Sub Total :{data.currencyType} {data.subTotal}{' '}
-              </TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={"Sub Total"}>
+              <TableCell scope='row' colSpan={3} sx={{ fontSize: "16px", fontWeight: "bold" }}>   Sub Total : {data.currencyType} {data.subTotal} </TableCell>
+
             </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={'Vat Total'}>
-              <TableCell scope='row' colSpan={3}>
-                {' '}
-                Vat Total :{data.currencyType} {data.vatTotal}{' '}
-              </TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={"Vat Total"}>
+              <TableCell scope='row' colSpan={3} sx={{ fontSize: "16px", fontWeight: "bold" }}>   Vat Total : {data.currencyType} {data.vatTotal} </TableCell>
+
             </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={'Total Tips'}>
-              <TableCell scope='row' colSpan={3}>
-                {' '}
-                Total Tips :{data.currencyType} {data.tipTotal}
-              </TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={"Total Tips"}>
+              <TableCell scope='row' colSpan={3} sx={{ fontSize: "16px", fontWeight: "bold" }}>   Total Tips : {data.currencyType} {data.tipTotal}</TableCell>
+
             </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={'Grand Total '}>
-              <TableCell scope='row' colSpan={3}>
-                {' '}
-                Grand Total :{data.currencyType} {data.grandTotal}
-              </TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={"Grand Total "}>
+              <TableCell scope='row' colSpan={3} sx={{ fontSize: "16px", fontWeight: "bold" }}>  Grand Total : {data.currencyType} {data.grandTotal}</TableCell>
+
             </TableRow>
           </TableBody>
         </Table>
@@ -269,7 +261,7 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
         sx={{
           // padding: '2%',
           mt: 7,
-          maxHeight: '250px',
+          maxHeight: 'auto',
           overflow: 'auto',
           mb: '16px',
           bgcolor: 'transparent',
@@ -324,15 +316,34 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
               },
             }}
           >
-            <TableRow sx={{ cursor: 'pointer' }} key={'Cash'}>
-              <TableCell scope='row'>{'Cash'}</TableCell>
-              <TableCell scope='row'>{data.cash}</TableCell>
+
+
+
+            {data.paymentMethods.map(item => (
+              <TableRow sx={{ cursor: 'pointer' }} key={item.method}>
+                <TableCell scope='row' sx={{ fontSize: "16px", fontWeight: "bold" }}>{item.method}</TableCell>
+                <TableCell scope='row' sx={{ fontSize: "16px", fontWeight: "bold" }}>{item.amount}</TableCell>
+
+              </TableRow>
+            ))}
+
+            {/* <TableRow sx={{ cursor: 'pointer' }} key={"Cash"}>
+              <TableCell scope='row' sx={{ fontSize: "16px", fontWeight: "bold" }}>{"Cash"}</TableCell>
+              <TableCell scope='row' sx={{ fontSize: "16px", fontWeight: "bold" }}>{data.cash}</TableCell>
+
             </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={'Credit Card'}>
-              <TableCell scope='row'>{'Credit Card'}</TableCell>
-              <TableCell scope='row'>{data.creditCard}</TableCell>
-            </TableRow>
+            <TableRow sx={{ cursor: 'pointer' }} key={"Credit Card"}>
+              <TableCell scope='row' sx={{ fontSize: "16px", fontWeight: "bold" }}>{"Credit Card"}</TableCell>
+              <TableCell scope='row' sx={{ fontSize: "16px", fontWeight: "bold" }}>{data.creditCard}</TableCell>
+
+            </TableRow> */}
+
+
+
+
+
+
           </TableBody>
         </Table>
       </TableContainer>

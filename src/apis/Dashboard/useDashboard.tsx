@@ -12,7 +12,7 @@ export const usedailyInformation = (options?: any) => {
 
 
 
-export const useDashBoardsalesGraph = (startDate: string, endDate?: string, options?: any) => {
+export const useDashBoardsalesGraph = (startDate: string, endDate?: string | null, options?: any) => {
     const result = useQuery<DashBoardsalesGraphResult>(
         ['dashboad', 'DashBoardsalesGraph'],
         async () => await DashBoardsalesGraphApi(startDate, endDate),
