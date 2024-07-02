@@ -32,6 +32,7 @@ export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({
       setPaymentButton(data);
     }
   }, [data]);
+  console.log('paymentButton', paymentButton);
   return (
     <Grid
       item
@@ -62,6 +63,20 @@ export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({
           additional payment types like Venmo or PayPal with reports. Separate
           each by a comma.
         </Body2>
+        {!editMode && (
+          <>
+            <Body2
+              fontSize={16}
+              fontWeight={600}
+              sx={{ color: '#808080', mt: 3 }}
+            >
+              Additional payment buttons
+            </Body2>
+            <Body2 mt={1} fontSize={15} fontWeight={500}>
+              {paymentButton}
+            </Body2>
+          </>
+        )}
       </Grid>
       {editMode ? (
         <Grid container direction='column'>
