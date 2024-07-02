@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Button, Typography } from '@mui/material';
 import {
   useGetInvoiceDetail,
@@ -6,6 +5,7 @@ import {
   usePostInvoicePay,
 } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
+import { useEffect, useState } from 'react';
 
 import { Box, Divider, H5, InputText } from '@flyksoft/design/components';
 import { ArrowLeft } from '@flyksoft/icons/svg';
@@ -14,6 +14,7 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import CustomerBalance from './PaymentButtons/CustomerBalance';
 import GiftCardDetail from './PaymentButtons/GiftCardDetail';
+import SelfDetail from './PaymentButtons/SelfDetail';
 import UserPointDetail from './PaymentButtons/UserPointDetail';
 import { WarningRemainingModal } from './PaymentButtons/WarningRemainingModal';
 
@@ -37,7 +38,7 @@ export const paymentDrawerAtom = atom('');
 export const paymentAtom = atom(initialPaymentInfo);
 export const PaymentDrawer = () => {
   const [paymentMethods, setPaymentMethods] = useState([]);
-
+  const [openSelf, setOpenSelf] = useState(false);
   const [openWarning, setOpenWarning] = useState(false);
   const [userPoint, setUserPoint] = useState(false);
   const [giftCart, setGiftCart] = useState(false);
@@ -403,6 +404,11 @@ export const PaymentDrawer = () => {
                   onCancel={() => setGiftCart(false)}
                   customerId={invoiceDetails?.customer?.id}
                 />
+              ) : openSelf ? (
+                <SelfDetail
+                  onCancel={() => setOpenSelf(false)}
+                  invoiceId={invoiceDetails?.id}
+                />
               ) : (
                 <Box
                   sx={{
@@ -429,7 +435,7 @@ export const PaymentDrawer = () => {
                     <Button
                       sx={{ width: '160px' }}
                       variant='contained'
-                      // onClick={() => onSelfClick()}
+                      onClick={() => setOpenSelf(true)}
                     >
                       Self Checkout
                     </Button>

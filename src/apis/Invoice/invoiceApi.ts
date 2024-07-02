@@ -1474,3 +1474,66 @@ export const useChangeInvoiceGiftCustomer = (
     }
   );
 };
+
+const sendSelfInvoice = async (
+  branchId: string,
+  invoiceId: string,
+  phone: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/invoice/${invoiceId}/paymentLink`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      phone: phone,
+    }),
+  });
+  if (!response.ok) {
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
+  }
+  return response.json();
+};
+
+export const useSendInvoice = (invoiceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useMutation(
+    (phone: string) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return sendSelfInvoice(
+        branchId!,
+        invoiceId,
+        phone,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('invoiceDetail');
+        setAlert({
+          open: true,
+          message: 'Self checkout sent successfully',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};

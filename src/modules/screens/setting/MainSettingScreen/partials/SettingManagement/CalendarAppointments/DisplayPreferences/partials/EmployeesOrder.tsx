@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { DragDropContext, Draggable, Droppable } from 'react-beautiful-dnd';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
+import { useUpdateLineUp } from 'apis/settings/advanceSetting/useAdvanceSettingApi';
+import { useGetBranchDisplayPreferencesQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
 
 import { Button } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -14,11 +16,16 @@ interface IStartOfWeek {
 }
 
 export const EmployeesOrder: React.FC<IStartOfWeek> = (props) => {
-  const getItems = (count) =>
-    Array.from({ length: count }, (v, k) => k).map((k) => ({
-      id: `item-${k}`,
-      content: `Employee ${k}`,
-    }));
+  const { data: preferencesData } = useGetBranchDisplayPreferencesQuery();
+
+  const getEmployeesOrders = () =>
+    preferencesData?.employeeLineUp
+      ?.sort((a, b) => a.order - b.order)
+      .map((item) => ({
+        id: item?.id,
+        name: item?.name,
+        order: item?.order,
+      }));
 
   const reorder = (list, startIndex, endIndex) => {
     const result = Array.from(list);
@@ -47,8 +54,28 @@ export const EmployeesOrder: React.FC<IStartOfWeek> = (props) => {
 
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
-  const [items, setItems] = useState(getItems(5));
+  const [items, setItems] = useState(getEmployeesOrders());
 
+  const updateEmployees = useUpdateLineUp();
+
+  const handleOnSave = () => {
+    const updatedEmployees = items.map((item, index) => ({
+      id: item.id,
+      order: index + 1,
+    }));
+
+    updateEmployees.mutateAsync(updatedEmployees);
+    setEditMode(false);
+  };
+
+  console.log('getEmployeesOrders', getEmployeesOrders());
+  console.log('items', items);
+
+  useEffect(() => {
+    if (preferencesData) {
+      setItems(getEmployeesOrders());
+    }
+  }, [preferencesData]);
   const onDragEnd = (result) => {
     // dropped outside the list
     if (!result.destination) {
@@ -111,7 +138,7 @@ export const EmployeesOrder: React.FC<IStartOfWeek> = (props) => {
                     ref={provided.innerRef}
                     style={getListStyle(snapshot.isDraggingOver)}
                   >
-                    {items.map((item, index) => (
+                    {items?.map((item, index) => (
                       <Draggable
                         key={item.id}
                         draggableId={item.id}
@@ -134,7 +161,7 @@ export const EmployeesOrder: React.FC<IStartOfWeek> = (props) => {
                                 alignItems: 'center',
                               }}
                             >
-                              {item.content}
+                              {item.name}
                               <SwapSvg />
                             </Box>
                           </div>
@@ -150,14 +177,16 @@ export const EmployeesOrder: React.FC<IStartOfWeek> = (props) => {
               <Button variant='outlined' onClick={() => setEditMode(false)}>
                 Cancel
               </Button>
-              <Button sx={{ px: 4 }} variant='contained'>
+              <Button sx={{ px: 4 }} variant='contained' onClick={handleOnSave}>
                 Save
               </Button>
             </Box>
           </Grid>
         ) : (
           <Body2 mt={1} fontSize={15} fontWeight={500}>
-            {items.map((item) => item.content).join(', ')}
+            {preferencesData?.employeeLineUp
+              ?.map((item) => item.name)
+              .join(', ')}
           </Body2>
         )}
       </Grid>
