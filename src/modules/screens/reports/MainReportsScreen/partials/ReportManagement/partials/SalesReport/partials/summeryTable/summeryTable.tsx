@@ -1,3 +1,9 @@
+import { FC, useState } from 'react';
+import {
+  salesReportApiRequest,
+  salesReportApiResponse,
+} from 'apis/Report/ReportApi';
+
 import {
   Paper,
   Table,
@@ -5,41 +11,45 @@ import {
   TableCell,
   TableContainer,
   TableHead,
-  TableRow
+  TableRow,
 } from '@flyksoft/design';
 import { OutlineWarningSvg } from '@flyksoft/icons/svg';
-import { salesReportApiRequest, salesReportApiResponse } from 'apis/Report/ReportApi';
-import { FC, useState } from 'react';
+
 import SummeryModalGiftcertificate from './summeryModal/SummeryModalGiftcertificate';
 import SummeryModalMembership from './summeryModal/SummeryModalMembership';
 import SummeryModalPackage from './summeryModal/SummeryModalPackage';
 import SummeryModalProduct from './summeryModal/SummeryModalProduct';
 import SummeryModalService from './summeryModal/SummeryModalService';
 
-
-
 interface SummeryTableReportsProps {
-  data: salesReportApiResponse
+  data: salesReportApiResponse;
   filterValue: salesReportApiRequest;
-
 }
-export const SummeryTableReports: FC<SummeryTableReportsProps> = ({ data, filterValue }) => {
-  const [modal, setModal] = useState<{
+export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
+  data,
+  filterValue,
+}) => {
+  const [modal, setModal] = useState<
+    {
+      type: string;
+      configModal: {
+        showModal: boolean;
+        modalTitle: string;
+      };
+    }[]
+  >([]);
+
+  const updateOrAddModal = (
     type: string,
-    configModal: {
-      showModal: boolean,
-      modalTitle: string,
+    newConfig: {
+      showModal: boolean;
+      modalTitle: string;
     }
-  }[]>([])
-
-
-
-  const updateOrAddModal = (type: string, newConfig: {
-    showModal: boolean,
-    modalTitle: string,
-  }) => {
+  ) => {
     setModal((prevModals: any) => {
-      const modalIndex = prevModals.findIndex((modalItem: { type: string; }) => modalItem.type === type);
+      const modalIndex = prevModals.findIndex(
+        (modalItem: { type: string }) => modalItem.type === type
+      );
       if (modalIndex !== -1) {
         // If the modal exists, update it
         return prevModals.map((modalItem: any, index: any) =>
@@ -53,8 +63,8 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({ data, filter
           ...prevModals,
           {
             type,
-            configModal: newConfig
-          }
+            configModal: newConfig,
+          },
         ];
       }
     });
@@ -62,7 +72,8 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({ data, filter
 
   return (
     <>
-      <TableContainer component={Paper}
+      <TableContainer
+        component={Paper}
         sx={{
           // padding: '2%',
           // maxHeight: '250px',
@@ -71,16 +82,18 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({ data, filter
           mb: '16px',
           bgcolor: 'transparent',
           border: '1px solid',
-          borderColor: theme => theme.palette.grey['300']
-
-        }}>
-        <Table aria-label='simple table'
+          borderColor: (theme) => theme.palette.grey['300'],
+        }}
+      >
+        <Table
+          aria-label='simple table'
           sx={{
-            textAlign: "center",
-            position: "relative",
-            borderCollapse: "separated",
-            width: "100%",
-          }}>
+            textAlign: 'center',
+            position: 'relative',
+            borderCollapse: 'separated',
+            width: '100%',
+          }}
+        >
           <TableHead
             sx={{
               '& th': {
@@ -91,7 +104,7 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({ data, filter
                 top: '0px',
                 position: 'sticky',
                 background: 'white',
-                boxShadow: ' 0px 5px 13px -3px rgba(0,0,0,0.75)'
+                boxShadow: ' 0px 5px 13px -3px rgba(0,0,0,0.75)',
               },
             }}
           >
@@ -120,97 +133,139 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({ data, filter
               },
             }}
           >
-
-
-
-
-
-            <TableRow sx={{ cursor: 'pointer' }} key={"Services"}>
-              <TableCell scope='row'>{"Services"}</TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Services'}>
+              <TableCell scope='row'>{'Services'}</TableCell>
               <TableCell scope='row'>{data.serviceSales}</TableCell>
-              <TableCell onClick={() => updateOrAddModal("Services", { modalTitle: 'Services', showModal: true })}><OutlineWarningSvg /></TableCell>
+              <TableCell
+                onClick={() =>
+                  updateOrAddModal('Services', {
+                    modalTitle: 'Services',
+                    showModal: true,
+                  })
+                }
+              >
+                <OutlineWarningSvg />
+              </TableCell>
             </TableRow>
-            <TableRow sx={{ cursor: 'pointer' }} key={"Products"}>
-              <TableCell scope='row'>{"Products"}</TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Products'}>
+              <TableCell scope='row'>{'Products'}</TableCell>
               <TableCell scope='row'>{data.productSales}</TableCell>
-              <TableCell onClick={() => updateOrAddModal("Products", { modalTitle: 'Products', showModal: true })}><OutlineWarningSvg /></TableCell>
+              <TableCell
+                onClick={() =>
+                  updateOrAddModal('Products', {
+                    modalTitle: 'Products',
+                    showModal: true,
+                  })
+                }
+              >
+                <OutlineWarningSvg />
+              </TableCell>
             </TableRow>
-            <TableRow sx={{ cursor: 'pointer' }} key={"Gift Card Sales"}>
-              <TableCell scope='row'>{"Gift Card Sales"}</TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Gift Card Sales'}>
+              <TableCell scope='row'>{'Gift Card Sales'}</TableCell>
               <TableCell scope='row'>{data.giftCardSales}</TableCell>
-              <TableCell onClick={() => updateOrAddModal("Gift Card Sales", { modalTitle: 'Gift Card Sales', showModal: true })}><OutlineWarningSvg /></TableCell>
+              <TableCell
+                onClick={() =>
+                  updateOrAddModal('Gift Card Sales', {
+                    modalTitle: 'Gift Card Sales',
+                    showModal: true,
+                  })
+                }
+              >
+                <OutlineWarningSvg />
+              </TableCell>
             </TableRow>
-            <TableRow sx={{ cursor: 'pointer' }} key={"Membership Sales"}>
-              <TableCell scope='row'>{"Membership Sales"}</TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Membership Sales'}>
+              <TableCell scope='row'>{'Membership Sales'}</TableCell>
               <TableCell scope='row'>{data.membershipSales}</TableCell>
-              <TableCell onClick={() => updateOrAddModal("Membership Sales", { modalTitle: 'Membership Sales', showModal: true })}><OutlineWarningSvg /></TableCell>
+              <TableCell
+                onClick={() =>
+                  updateOrAddModal('Membership Sales', {
+                    modalTitle: 'Membership Sales',
+                    showModal: true,
+                  })
+                }
+              >
+                <OutlineWarningSvg />
+              </TableCell>
             </TableRow>
-            <TableRow sx={{ cursor: 'pointer' }} key={"Packages Sales"}>
-              <TableCell scope='row'>{"Packages Sales"}</TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Packages Sales'}>
+              <TableCell scope='row'>{'Packages Sales'}</TableCell>
               <TableCell scope='row'>{data.packageSales}</TableCell>
-              <TableCell onClick={() => updateOrAddModal("Packages Sales", { modalTitle: 'Packages Sales', showModal: true })}><OutlineWarningSvg /></TableCell>
+              <TableCell
+                onClick={() =>
+                  updateOrAddModal('Packages Sales', {
+                    modalTitle: 'Packages Sales',
+                    showModal: true,
+                  })
+                }
+              >
+                <OutlineWarningSvg />
+              </TableCell>
             </TableRow>
-            <TableRow sx={{ cursor: 'pointer' }} key={"Membership Discounts"}>
-              <TableCell scope='row'>{"Membership Discounts"}</TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Membership Discounts'}>
+              <TableCell scope='row'>{'Membership Discounts'}</TableCell>
               <TableCell scope='row'>{data.membershipDiscount}</TableCell>
               <TableCell></TableCell>
             </TableRow>
-            <TableRow sx={{ cursor: 'pointer' }} key={"Package Discounts"}>
-              <TableCell scope='row'>{"Package Discounts"}</TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Package Discounts'}>
+              <TableCell scope='row'>{'Package Discounts'}</TableCell>
               <TableCell scope='row'>{data.packageDiscount}</TableCell>
               <TableCell></TableCell>
             </TableRow>
-            <TableRow sx={{ cursor: 'pointer' }} key={"Gift Card Redemption"}>
-              <TableCell scope='row'>{"Gift Card Redemption"}</TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Gift Card Redemption'}>
+              <TableCell scope='row'>{'Gift Card Redemption'}</TableCell>
               <TableCell scope='row'>{data.giftRedemption}</TableCell>
               <TableCell></TableCell>
             </TableRow>
-            <TableRow sx={{ cursor: 'pointer' }} key={"Discount"}>
-              <TableCell scope='row'>{"Discount"}</TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Discount'}>
+              <TableCell scope='row'>{'Discount'}</TableCell>
               <TableCell scope='row'>{data.totalDiscount}</TableCell>
               <TableCell></TableCell>
             </TableRow>
-            <TableRow sx={{ cursor: 'pointer' }} key={"Daily Deal Discount"}>
-              <TableCell scope='row'>{"Daily Deal Discount"}</TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Daily Deal Discount'}>
+              <TableCell scope='row'>{'Daily Deal Discount'}</TableCell>
               <TableCell scope='row'>{data.dailydealDiscount}</TableCell>
               <TableCell></TableCell>
             </TableRow>
-            <TableRow sx={{ cursor: 'pointer' }} key={"Points Discount"}>
-              <TableCell scope='row'>{"Points Discount"}</TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Points Discount'}>
+              <TableCell scope='row'>{'Points Discount'}</TableCell>
               <TableCell scope='row'>{data.pointsDiscount}</TableCell>
               <TableCell></TableCell>
             </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={"Sub Total"}>
-              <TableCell scope='row' colSpan={3}>   Sub Total :{data.currencyType} {data.subTotal} </TableCell>
-
+            <TableRow sx={{ cursor: 'pointer' }} key={'Sub Total'}>
+              <TableCell scope='row' colSpan={3}>
+                {' '}
+                Sub Total :{data.currencyType} {data.subTotal}{' '}
+              </TableCell>
             </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={"Vat Total"}>
-              <TableCell scope='row' colSpan={3}>   Vat Total :{data.currencyType} {data.vatTotal} </TableCell>
-
+            <TableRow sx={{ cursor: 'pointer' }} key={'Vat Total'}>
+              <TableCell scope='row' colSpan={3}>
+                {' '}
+                Vat Total :{data.currencyType} {data.vatTotal}{' '}
+              </TableCell>
             </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={"Total Tips"}>
-              <TableCell scope='row' colSpan={3}>   Total Tips :{data.currencyType} {data.tipTotal}</TableCell>
-
+            <TableRow sx={{ cursor: 'pointer' }} key={'Total Tips'}>
+              <TableCell scope='row' colSpan={3}>
+                {' '}
+                Total Tips :{data.currencyType} {data.tipTotal}
+              </TableCell>
             </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={"Grand Total "}>
-              <TableCell scope='row' colSpan={3}>  Grand Total :{data.currencyType} {data.grandTotal}</TableCell>
-
+            <TableRow sx={{ cursor: 'pointer' }} key={'Grand Total '}>
+              <TableCell scope='row' colSpan={3}>
+                {' '}
+                Grand Total :{data.currencyType} {data.grandTotal}
+              </TableCell>
             </TableRow>
-
-
-
-
-
-
-
           </TableBody>
         </Table>
       </TableContainer>
-      <TableContainer component={Paper}
+      <TableContainer
+        component={Paper}
         sx={{
           // padding: '2%',
           mt: 7,
@@ -219,16 +274,18 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({ data, filter
           mb: '16px',
           bgcolor: 'transparent',
           border: '1px solid',
-          borderColor: theme => theme.palette.grey['300']
-
-        }}>
-        <Table aria-label='simple table'
+          borderColor: (theme) => theme.palette.grey['300'],
+        }}
+      >
+        <Table
+          aria-label='simple table'
           sx={{
-            textAlign: "center",
-            position: "relative",
-            borderCollapse: "separated",
-            width: "100%",
-          }}>
+            textAlign: 'center',
+            position: 'relative',
+            borderCollapse: 'separated',
+            width: '100%',
+          }}
+        >
           <TableHead
             sx={{
               '& th': {
@@ -239,14 +296,13 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({ data, filter
                 top: '0px',
                 position: 'sticky',
                 background: 'white',
-                boxShadow: ' 0px 5px 13px -3px rgba(0,0,0,0.75)'
+                boxShadow: ' 0px 5px 13px -3px rgba(0,0,0,0.75)',
               },
             }}
           >
             <TableRow>
               <TableCell>Type Of Payment</TableCell>
               <TableCell>Total</TableCell>
-
             </TableRow>
           </TableHead>
           <TableBody
@@ -268,54 +324,88 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({ data, filter
               },
             }}
           >
-
-
-
-
-
-            <TableRow sx={{ cursor: 'pointer' }} key={"Cash"}>
-              <TableCell scope='row'>{"Cash"}</TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Cash'}>
+              <TableCell scope='row'>{'Cash'}</TableCell>
               <TableCell scope='row'>{data.cash}</TableCell>
-
             </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={"Credit Card"}>
-              <TableCell scope='row'>{"Credit Card"}</TableCell>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Credit Card'}>
+              <TableCell scope='row'>{'Credit Card'}</TableCell>
               <TableCell scope='row'>{data.creditCard}</TableCell>
-
             </TableRow>
-
-
-
-
-
-
           </TableBody>
         </Table>
       </TableContainer>
 
       {modal.length > 0 &&
-        modal.map(item => {
-          console.log({ item })
-          if (item.type === "Services") {
-            return <SummeryModalService open={item.configModal.showModal} onClose={() => updateOrAddModal("Services", { modalTitle: 'Services', showModal: false })} filterValue={filterValue}></SummeryModalService>
+        modal.map((item) => {
+          if (item.type === 'Services') {
+            return (
+              <SummeryModalService
+                open={item.configModal.showModal}
+                onClose={() =>
+                  updateOrAddModal('Services', {
+                    modalTitle: 'Services',
+                    showModal: false,
+                  })
+                }
+                filterValue={filterValue}
+              ></SummeryModalService>
+            );
+          } else if (item.type === 'Products') {
+            return (
+              <SummeryModalProduct
+                open={item.configModal.showModal}
+                onClose={() =>
+                  updateOrAddModal('Products', {
+                    modalTitle: 'Products',
+                    showModal: false,
+                  })
+                }
+                filterValue={filterValue}
+              ></SummeryModalProduct>
+            );
+          } else if (item.type === 'Packages Sales') {
+            return (
+              <SummeryModalPackage
+                open={item.configModal.showModal}
+                onClose={() =>
+                  updateOrAddModal('Packages Sales', {
+                    modalTitle: 'Packages Sales',
+                    showModal: false,
+                  })
+                }
+                filterValue={filterValue}
+              ></SummeryModalPackage>
+            );
+          } else if (item.type === 'Membership Sales') {
+            return (
+              <SummeryModalMembership
+                open={item.configModal.showModal}
+                onClose={() =>
+                  updateOrAddModal('Membership Sales', {
+                    modalTitle: 'Membership Sales',
+                    showModal: false,
+                  })
+                }
+                filterValue={filterValue}
+              ></SummeryModalMembership>
+            );
+          } else if (item.type === 'Gift Card Sales') {
+            return (
+              <SummeryModalGiftcertificate
+                open={item.configModal.showModal}
+                onClose={() =>
+                  updateOrAddModal('Gift Card Sales', {
+                    modalTitle: 'Gift Card Sales',
+                    showModal: false,
+                  })
+                }
+                filterValue={filterValue}
+              ></SummeryModalGiftcertificate>
+            );
           }
-          else if (item.type === "Products") {
-            return <SummeryModalProduct open={item.configModal.showModal} onClose={() => updateOrAddModal("Products", { modalTitle: 'Products', showModal: false })} filterValue={filterValue}></SummeryModalProduct>
-
-          } else if (item.type === "Packages Sales") {
-            return <SummeryModalPackage open={item.configModal.showModal} onClose={() => updateOrAddModal("Packages Sales", { modalTitle: 'Packages Sales', showModal: false })} filterValue={filterValue}></SummeryModalPackage>
-
-          } else if (item.type === "Membership Sales") {
-            return <SummeryModalMembership open={item.configModal.showModal} onClose={() => updateOrAddModal("Membership Sales", { modalTitle: 'Membership Sales', showModal: false })} filterValue={filterValue}></SummeryModalMembership>
-
-          } else if (item.type === "Gift Card Sales") {
-            return <SummeryModalGiftcertificate open={item.configModal.showModal} onClose={() => updateOrAddModal("Gift Card Sales", { modalTitle: 'Gift Card Sales', showModal: false })} filterValue={filterValue}></SummeryModalGiftcertificate>
-          }
-        })
-      }
-
-
+        })}
     </>
   );
 };

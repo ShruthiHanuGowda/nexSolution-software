@@ -203,7 +203,6 @@ const MainAppointmentScreen = () => {
       handleViewChange('timeGridDay');
     }
   }, [agenda]);
-  console.log('selectedEmployeeItems', selectedEmployeeItems, employees);
   useEffect(() => {
     if (searchEmployee) {
       setAppointmentFilter((prevFilter) => ({

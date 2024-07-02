@@ -61,7 +61,6 @@ export const useCreateAppointment = () => {
       },
       onError: (error) => {
         if (error.message === '412') {
-          console.log('hiiii');
           setOpenModal(true);
         }
         console.error('errrr2', error, error.status, error.message);

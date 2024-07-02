@@ -10,7 +10,6 @@ const UserPointDetail = ({ onCancel, invoiceDetails }) => {
   const [point, setPoint] = useState();
   const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
 
-  console.log('point', point, paymentInfo);
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, p: 3 }}>
       <Box

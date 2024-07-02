@@ -162,7 +162,6 @@ export const employeesApi = createApi({
     }),
     updateNotificationOptionsEmployee: builder.mutation<void, number>({
       query: ({ id, notificationOptions }) => {
-        console.log('notificationOptinnos: ', notificationOptions);
         return {
           url: `/employee/${id}/notificationOptions`,
           method: 'PATCH',
