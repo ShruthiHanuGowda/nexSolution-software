@@ -27,8 +27,8 @@ const StyledDatePicker = styled(DatePicker)({
 
 const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
   const [quaryBackbar, setQueryBackbar] = useState<allBackbarProps>({
-    startDate: '',
-    endDate: '',
+    startDate: null,
+    endDate: null,
     page: 1,
     itemCount: 15,
   })
