@@ -28,6 +28,7 @@ export const customerShortcutSchema = yup.object().shape({
 export const employeeSchema = yup.object().shape({
   firstName: yup.string().required(),
   lastName: yup.string().required(),
+  displayName: yup.string(),
   birthday: yup.string(),
   email: yup.string().email().required(),
   gender: yup.string(),
