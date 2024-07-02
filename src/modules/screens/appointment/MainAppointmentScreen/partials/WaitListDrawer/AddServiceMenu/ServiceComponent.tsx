@@ -132,7 +132,6 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
               }}
               value={startTime}
               onChange={(newValue) => {
-                console.log('newValue', get24HourTimeFromISOString(newValue));
                 setStartTime(newValue);
                 const selectedService = services.find(
                   (item) => item.service === service.service

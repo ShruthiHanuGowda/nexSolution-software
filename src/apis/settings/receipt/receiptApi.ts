@@ -98,6 +98,8 @@ export const useGetReceiptOptions = () => {
     },
     {
       enabled: !!loginResponse?.accessToken,
+      staleTime: 0,
+      cacheTime: 0,
     }
   );
 };

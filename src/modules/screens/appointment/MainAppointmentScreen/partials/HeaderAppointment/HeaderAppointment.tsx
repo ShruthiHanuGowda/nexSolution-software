@@ -156,7 +156,6 @@ export const HeaderAppointment = ({
               {},
               {
                 onSuccess: (data) => {
-                  console.log('data', data);
                   setSingleCheckoutDrawer(data.id);
                 },
               }

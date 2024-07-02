@@ -83,6 +83,34 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
             },
           }}
         >
+          <Box
+            sx={{
+              borderTopLeftRadius: '20px',
+              borderTopRightRadius: '20px',
+              width: '491px',
+              px: 4,
+              py: 4,
+              backgroundColor: '#F7F7F9',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
+            {receiptOptions?.image ? (
+              <img src={receiptOptions?.image} alt='logo' height={60} />
+            ) : (
+              <Typography fontSize={12} fontWeight={600}>
+                Logo
+              </Typography>
+            )}
+            <Typography
+              fontSize={12}
+              fontWeight={400}
+              sx={{ whiteSpace: 'pre' }}
+            >
+              {receiptOptions?.header}
+            </Typography>
+          </Box>
           <Grid
             sx={{ position: 'absolute', top: '1rem', right: '1rem' }}
             onClick={() => onClose()}
@@ -109,7 +137,6 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                   borderRadius: '20px',
                   color: '#fff',
                   p: 3,
-                  mt: 4,
                 }}
               >
                 <Box sx={{ display: 'flex', flexDirection: 'column' }}>
@@ -574,29 +601,21 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                     }}
                   >
                     <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                      {/* <Typography
-                        fontSize={12}
-                        fontWeight={400}
-                        color='#101010'
-                      >
-                        Flyksoft
-                      </Typography> */}
                       <Typography
                         fontSize={12}
                         fontWeight={400}
-                        color='#808080'
+                        sx={{ whiteSpace: 'pre' }}
                       >
-                        {/* www.flyksoft.com */}
                         {receiptOptions?.footer}
                       </Typography>
                     </Box>
-                    {receiptOptions?.image ? (
+                    {/* {receiptOptions?.image ? (
                       <img src={receiptOptions?.image} alt='logo' height={60} />
                     ) : (
                       <Typography fontSize={12} fontWeight={600}>
                         Logo
                       </Typography>
-                    )}
+                    )} */}
                   </Box>
                 </Box>
               </TableContainer>

@@ -203,7 +203,6 @@ const MainAppointmentScreen = () => {
       handleViewChange('timeGridDay');
     }
   }, [agenda]);
-  console.log('selectedEmployeeItems', selectedEmployeeItems, employees);
   useEffect(() => {
     if (searchEmployee) {
       setAppointmentFilter((prevFilter) => ({
@@ -324,10 +323,15 @@ const MainAppointmentScreen = () => {
 
     for (const wh of workingHours) {
       const workingDate = new Date(wh.date);
+
       if (
         workingDate.toISOString().split('T')[0] ===
         selectedStart.toISOString().split('T')[0]
       ) {
+        if (wh.isNotWorking) {
+          isInWorkingHours = false;
+          break;
+        }
         for (const time of wh.times) {
           const workingStart = new Date(
             `${workingDate.toISOString().split('T')[0]}T${time.startAt}`

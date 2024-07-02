@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
 import { Button, Typography } from '@mui/material';
 import {
   useGetInvoiceDetail,
+  useGetPayInformation,
   usePostInvoicePay,
 } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
+import { useEffect, useState } from 'react';
 
 import { Box, Divider, H5, InputText } from '@flyksoft/design/components';
 import { ArrowLeft } from '@flyksoft/icons/svg';
@@ -13,6 +14,7 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import CustomerBalance from './PaymentButtons/CustomerBalance';
 import GiftCardDetail from './PaymentButtons/GiftCardDetail';
+import SelfDetail from './PaymentButtons/SelfDetail';
 import UserPointDetail from './PaymentButtons/UserPointDetail';
 import { WarningRemainingModal } from './PaymentButtons/WarningRemainingModal';
 
@@ -35,6 +37,8 @@ export const initialPaymentInfo = {
 export const paymentDrawerAtom = atom('');
 export const paymentAtom = atom(initialPaymentInfo);
 export const PaymentDrawer = () => {
+  const [paymentMethods, setPaymentMethods] = useState([]);
+  const [openSelf, setOpenSelf] = useState(false);
   const [openWarning, setOpenWarning] = useState(false);
   const [userPoint, setUserPoint] = useState(false);
   const [giftCart, setGiftCart] = useState(false);
@@ -45,6 +49,8 @@ export const PaymentDrawer = () => {
   const setAlert = useSetAtom(alertAtom);
   const { data: invoiceDetails, isLoading } =
     useGetInvoiceDetail(paymentDrawer);
+
+  const { data: payInformation } = useGetPayInformation();
 
   const [amountValue, setAmountValue] = useState(
     parseFloat(invoiceDetails?.grandTotal).toFixed(2)
@@ -81,6 +87,13 @@ export const PaymentDrawer = () => {
       },
     });
   };
+  console.log(
+    'paymentInfo',
+    paymentInfo,
+    remainingBalance,
+    parseFloat(remainingBalance).toFixed(2)
+  );
+
   useEffect(() => {
     if (invoiceDetails) {
       setPaymentInfo({
@@ -92,13 +105,35 @@ export const PaymentDrawer = () => {
   }, [invoiceDetails]);
 
   useEffect(() => {
+    if (payInformation) {
+      setPaymentMethods(
+        payInformation?.payemntMethods?.map((item) => ({
+          method: item,
+          value: 0,
+        }))
+      );
+    }
+  }, [payInformation]);
+
+  useEffect(() => {
     if (paymentInfo.total) {
+      // Calculate the sum of the amounts in paymentInfo.paymentMethods
+      const sumOfAmounts = paymentInfo.paymentMethods.reduce(
+        (sum, method) => sum + Number(method.amount),
+        0
+      );
+      console.log(
+        'sumOfAmounts',
+        sumOfAmounts,
+        Number(paymentInfo.total),
+        Number(paymentInfo?.usedPoints?.discount) +
+          Number(paymentInfo.giftCard.balance)
+      );
       setRemainingBalance(
         Number(paymentInfo.total) -
-          (Number(paymentInfo.cash) +
-            Number(paymentInfo.creditCard) +
-            Number(paymentInfo?.usedPoints?.discount) +
-            Number(paymentInfo.giftCard.balance))
+          (sumOfAmounts +
+            (Number(paymentInfo?.usedPoints?.discount) +
+              Number(paymentInfo.giftCard.balance)))
       );
     }
     if (
@@ -123,7 +158,9 @@ export const PaymentDrawer = () => {
       setAmountValue(parseFloat(remainingBalance).toFixed(2));
     }
   }, [remainingBalance]);
+
   if (isLoading) return <Loading />;
+
   return (
     <>
       <WarningRemainingModal
@@ -220,8 +257,7 @@ export const PaymentDrawer = () => {
               </Box>
             </Box>
             <Divider />
-            {(paymentInfo.creditCard ||
-              paymentInfo.cash ||
+            {(paymentInfo?.paymentMethods?.length > 0 ||
               paymentInfo.giftCard.balance ||
               paymentInfo.usedPoints.discount !== 0) && (
               <>
@@ -233,7 +269,19 @@ export const PaymentDrawer = () => {
                     p: 3,
                   }}
                 >
-                  {paymentInfo.creditCard && (
+                  {paymentInfo?.paymentMethods?.map((item) => (
+                    <Box
+                      sx={{ display: 'flex', justifyContent: 'space-between' }}
+                    >
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        {item?.method}
+                      </Typography>
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        {parseFloat(item?.amount).toFixed(2)}
+                      </Typography>
+                    </Box>
+                  ))}
+                  {/* {paymentInfo.creditCard && (
                     <Box
                       sx={{ display: 'flex', justifyContent: 'space-between' }}
                     >
@@ -256,7 +304,7 @@ export const PaymentDrawer = () => {
                         {parseFloat(paymentInfo.cash).toFixed(2)}
                       </Typography>
                     </Box>
-                  )}
+                  )} */}
                   {paymentInfo.usedPoints.discount !== 0 && (
                     <Box
                       sx={{ display: 'flex', justifyContent: 'space-between' }}
@@ -356,6 +404,11 @@ export const PaymentDrawer = () => {
                   onCancel={() => setGiftCart(false)}
                   customerId={invoiceDetails?.customer?.id}
                 />
+              ) : openSelf ? (
+                <SelfDetail
+                  onCancel={() => setOpenSelf(false)}
+                  invoiceId={invoiceDetails?.id}
+                />
               ) : (
                 <Box
                   sx={{
@@ -382,11 +435,47 @@ export const PaymentDrawer = () => {
                     <Button
                       sx={{ width: '160px' }}
                       variant='contained'
-                      // onClick={() => onSelfClick()}
+                      onClick={() => setOpenSelf(true)}
                     >
                       Self Checkout
                     </Button>
                   )}
+                  {paymentMethods?.map((item) => (
+                    <Button
+                      sx={{ width: '160px' }}
+                      variant='contained'
+                      onClick={() => {
+                        setPaymentMethods(
+                          paymentMethods.filter((method) => method !== item)
+                        );
+                        setPaymentInfo({
+                          ...paymentInfo,
+                          [item.method]: amountValue,
+                          paymentMethods: [
+                            ...paymentInfo.paymentMethods,
+                            { method: item.method, amount: amountValue },
+                          ],
+                        });
+                        // Calculate the sum of the amounts in paymentInfo.paymentMethods
+                        const sumOfAmounts = paymentInfo.paymentMethods.reduce(
+                          (sum, method) => sum + Number(method.amount),
+                          0
+                        );
+
+                        setAmountValue(
+                          (
+                            Number(paymentInfo.total) -
+                            (sumOfAmounts +
+                              (Number(amountValue) +
+                                Number(paymentInfo?.usedPoints?.discount) +
+                                Number(paymentInfo.giftCard.balance)))
+                          ).toString()
+                        );
+                      }}
+                    >
+                      {item.method}
+                    </Button>
+                  ))}
                   {!paymentInfo.creditCard && (
                     <Button
                       sx={{ width: '160px' }}
@@ -400,13 +489,18 @@ export const PaymentDrawer = () => {
                             { method: 'creditCard', amount: amountValue },
                           ],
                         });
+                        // Calculate the sum of the amounts in paymentInfo.paymentMethods
+                        const sumOfAmounts = paymentInfo.paymentMethods.reduce(
+                          (sum, method) => sum + Number(method.amount),
+                          0
+                        );
                         setAmountValue(
                           (
                             Number(paymentInfo.total) -
-                            (Number(paymentInfo.cash) +
-                              Number(amountValue) +
-                              Number(paymentInfo?.usedPoints?.discount) +
-                              Number(paymentInfo.giftCard.balance))
+                            (sumOfAmounts +
+                              (Number(amountValue) +
+                                Number(paymentInfo?.usedPoints?.discount) +
+                                Number(paymentInfo.giftCard.balance)))
                           ).toString()
                         );
                       }}
@@ -427,13 +521,18 @@ export const PaymentDrawer = () => {
                             { method: 'cash', amount: amountValue },
                           ],
                         });
+                        // Calculate the sum of the amounts in paymentInfo.paymentMethods
+                        const sumOfAmounts = paymentInfo.paymentMethods.reduce(
+                          (sum, method) => sum + Number(method.amount),
+                          0
+                        );
                         setAmountValue(
                           (
                             Number(paymentInfo.total) -
-                            (Number(amountValue) +
-                              Number(paymentInfo.creditCard) +
-                              Number(paymentInfo?.usedPoints?.discount) +
-                              Number(paymentInfo.giftCard.balance))
+                            (sumOfAmounts +
+                              (Number(amountValue) +
+                                Number(paymentInfo?.usedPoints?.discount) +
+                                Number(paymentInfo.giftCard.balance)))
                           ).toString()
                         );
                       }}

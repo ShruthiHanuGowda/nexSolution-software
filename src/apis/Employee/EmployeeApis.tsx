@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useNavigate } from 'react-router-dom';
 import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
@@ -10,6 +11,7 @@ import { TEmployee } from 'types/Employee/common';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { ROUTES } from '@flyksoft/routes/router';
 
 const fetchEmployees = async (
   //   query: string,
@@ -395,6 +397,7 @@ export const useAddEmployee = () => {
   const setAlert = useSetAtom(alertAtom);
   const queryClient = useQueryClient();
   const branchId = useAtomValue(selectedBranchIdAtom);
+  const navigate = useNavigate();
 
   const {
     mutateAsync: addEmployee,
@@ -415,7 +418,8 @@ export const useAddEmployee = () => {
         message: 'employee successfully added!',
         severity: 'success',
       });
-      queryClient.invalidateQueries(['employees', branchId]);
+      queryClient.invalidateQueries(['employees', 'appointments', branchId]);
+      navigate(ROUTES.EMPLOYEES.main.href);
     },
     onError: (e: unknown) => {
       if (isAxiosError(e)) {
@@ -445,6 +449,7 @@ export const useEditEmployee = () => {
       }),
     onSuccess: () => {
       queryClient.refetchQueries(['employees']);
+      queryClient.invalidateQueries(['appointments']);
       queryClient.refetchQueries(['employee']);
       setAlert({
         open: true,

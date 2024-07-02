@@ -236,7 +236,6 @@ export const EmployeePermissions = () => {
       }
     }
   }, [permissions]);
-  console.log('employeePermission: ', employeePermission);
   const {
     updateEmployeePermissions,
     isLoading: permissionsUpdateLoading,

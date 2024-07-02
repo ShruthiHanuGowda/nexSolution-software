@@ -53,7 +53,7 @@ export const useGetOnlineBooking = (serviceId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    'onlineBooking',
+    ['onlineBooking', serviceId],
     () => {
       if (!loginResponse?.accessToken || !serviceId) {
         throw new Error('Access token is not available');

@@ -1,14 +1,20 @@
-import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import { useSetAtom } from 'jotai';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { ErrorResponse } from 'react-router-dom';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
+import { useAtomValue, useSetAtom } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
+
+import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+
 import {
-  VAtResult,
   createVAT,
   deleteVAT,
+  getadvancedSetting,
   getAdvancedSettingResult,
   getVATList,
-  getadvancedSetting,
   updateVAT,
+  VAtResult,
 } from './advanceSettingApi';
 
 export const useGetAdvancedSetting = (options?: any) => {
@@ -120,4 +126,57 @@ export const useUpdateVAT = () => {
     },
   });
   return { isLoading, isSuccess, mutateAsync };
+};
+
+const updateLineUp = async (branchId: string, lineUp: any, token: string) => {
+  const response = await fetch(`${BASE_URL}/employees/lineUp`, {
+    method: 'PATCH',
+    headers: {
+      token: token,
+      branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      lineUp: lineUp,
+    }),
+  });
+  if (!response.ok) {
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
+  }
+  return response.json();
+};
+
+export const useUpdateLineUp = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const setAlert = useSetAtom(alertAtom);
+
+  return useMutation(
+    (lineUp: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateLineUp(branchId!, lineUp, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('display-preferences');
+        setAlert({
+          open: true,
+          message: 'Employees reorder successfully updated!',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
 };

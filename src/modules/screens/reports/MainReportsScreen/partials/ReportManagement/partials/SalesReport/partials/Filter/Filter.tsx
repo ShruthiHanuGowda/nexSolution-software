@@ -1,3 +1,4 @@
+
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
 
@@ -16,10 +17,9 @@ import dayjs from 'dayjs';
 import { DateMenu } from './DateMenu';
 interface Props {
   showDrawer: () => void;
-  setFilerVAlue: Dispatch<SetStateAction<salesReportApiRequest>>
-  filterValue: salesReportApiRequest
+  setFilerVAlue: Dispatch<SetStateAction<salesReportApiRequest>>;
+  filterValue: salesReportApiRequest;
 }
-
 
 export const Filter: FunctionComponent<Props> = (props) => {
   const theme = useTheme();
@@ -32,17 +32,17 @@ export const Filter: FunctionComponent<Props> = (props) => {
   const [showDrawer, setShowDrawer] = useState(false);
   const { data: employees, isLoading, isError } = useGetEmployees('', false);
   const boxRef = useRef();
-  const [changeDate, setChangedate] = useState(false)
-  const datePicker = useRef<HTMLDivElement | null>(null)
+  const [changeDate, setChangedate] = useState(false);
+  const datePicker = useRef<HTMLDivElement | null>(null);
   const handleChangeEmployee = (event: string[]) => {
-    console.log({ event })
-    setInfo(event)
-    let name: any[] = []
-    event.map(id => {
+    console.log({ event });
+    setInfo(event);
+    let name: any[] = [];
+    event.map((id) => {
       // console.log("dddddd:", id, employees?.results, employees?.results.find(item => item.name === id));
-      name = [...name, employees?.results.find(item => item.name === id)?.id]
-    })
-    setInfoName(name)
+      name = [...name, employees?.results.find((item) => item.name === id)?.id];
+    });
+    setInfoName(name);
   };
 
   // useEffect(() => {
@@ -100,7 +100,10 @@ export const Filter: FunctionComponent<Props> = (props) => {
 
               { value: `${String(dayjs(new Date()).format('YYYY-MM-DD'))}`, lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})` },
 
-              { value: `${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('YYYY-MM-DD')}`, lable: `Yesterday(${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('DD-MM-YYYY')})` },
+              {
+                value: `${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('YYYY-MM-DD')}`,
+                lable: `Yesterday(${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('DD-MM-YYYY')})`,
+              },
 
               {
                 // value: `${(startDate !== '' && endDate !== '') ? 'Custom Time : ' + String(dayjs(startDate).format('YYYY-MM-DD') + ' to ' + dayjs(endDate).format('YYYY-MM-DD')) : 'Custom Time Period'}`,
@@ -109,14 +112,23 @@ export const Filter: FunctionComponent<Props> = (props) => {
               },
 
             ].map((i) => (
-              <MenuItem value={i.value} onClick={() => { i.value.startsWith('Custom Time') && setShowFilter(true); }}>{i.lable}</MenuItem>
+              <MenuItem
+                value={i.value}
+                onClick={() => {
+                  i.value.startsWith('Custom Time') && setShowFilter(true);
+                }}
+              >
+                {i.lable}
+              </MenuItem>
             ))}
 
           </Select2>
 
           {showFilter && (
             <DateMenu
-              handleClose={() => { setShowFilter(false) }}
+              handleClose={() => {
+                setShowFilter(false);
+              }}
               boxRef={boxRef}
               menueId='my secondary id'
               startDate={date.startDate}
@@ -147,11 +159,12 @@ export const Filter: FunctionComponent<Props> = (props) => {
           value={info}
           defaultValue='Select markup tools'
           sx={{ width: '80%' }}
-          onChange={(e: any) => { handleChangeEmployee(e) }}
+          onChange={(e: any) => {
+            handleChangeEmployee(e);
+          }}
           name='branch'
           multiple
           placeholder='select Employee'
-
         >
           {employees?.results?.map((employee) => (
             <MenuItem key={employee.id} value={employee.name} sx={{ py: 0 }}>
@@ -169,7 +182,9 @@ export const Filter: FunctionComponent<Props> = (props) => {
         >
           &nbsp;
         </Body2>
-        <Button variant='contained' size='small'
+        <Button
+          variant='contained'
+          size='small'
           onClick={() => {
             props.setFilerVAlue({
               ...props.filterValue,

@@ -170,9 +170,10 @@ export const ApplyItemtoServiceModal = ({
               <Box sx={{ display: 'flex', flexDirection: 'column', gag: 1 }}>
                 <Typography sx={{ fontSize: '16px', fontWeight: 500 }}>
                   {item?.itemName} (
-                  {discountType === 'discountCode'
+                  {discountType === 'discountCode' ||
+                  discountType === 'dailyDeal'
                     ? `${item?.discount}%`
-                    : `${item?.visit} remaining`}
+                    : `Available: ${item?.visit} ${' '} Used: ${item?.initialVisit - item?.visit}`}
                   )
                 </Typography>
                 <Box sx={{ display: 'flex' }}>

@@ -406,7 +406,7 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
                   setShowPackageModal(true);
                 }}
               >
-                Apply a discount code({service?.discountD?.length} available)
+                Apply a discount code
               </Typography>
             )}
             {service?.dailydeal?.length > 0 && (
@@ -423,7 +423,7 @@ const ServiceCheckoutComponent = ({ service, invoiceId }) => {
                   setShowPackageModal(true);
                 }}
               >
-                Apply a daily deal({service?.dailydeal?.length} available)
+                Apply a daily deal
               </Typography>
             )}
             {service?.usePoints?.id && (

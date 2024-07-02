@@ -1,5 +1,6 @@
-import { BASE_URL } from '@flyksoft/helpers/constants';
 import axios from 'axios';
+
+import { BASE_URL } from '@flyksoft/helpers/constants';
 
 export interface appointmentBookedResponse {
   sendForAllBookingsText: {
@@ -357,7 +358,6 @@ export const UpdateMessageSettingsEmailPartsApi = async (
 export const DeleteMessageSettingsEmailPartsApi = async (
   field: string
 ): Promise<any> => {
-  console.log({ field });
   const response = await axios.delete(
     `${BASE_URL}/messageSettings/emailParts?field=${field}`
     // { params: field }
@@ -395,7 +395,6 @@ export const UpdateMessageSettingssetInternalEmailsApi = async (
 export const deleteMessageSettingssetInternalEmailsApi = async (
   field: string
 ): Promise<any> => {
-  console.log('inja', field);
   const response = await axios.delete(
     `${BASE_URL}/messageSettings/setInternalEmails?field=${field}`
   );

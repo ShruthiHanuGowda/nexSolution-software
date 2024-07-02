@@ -36,7 +36,6 @@ export const PurchaseSendReady = () => {
   const createPurchaseOrder = useCreatePurchaseOrder();
   const { data: businessData } = useGetBusinessDetails();
 
-  console.log('purchaseOrder', purchaseOrder);
   const onSubmit = async (values, actions) => {
     setPurchaseOrder({
       ...purchaseOrder,

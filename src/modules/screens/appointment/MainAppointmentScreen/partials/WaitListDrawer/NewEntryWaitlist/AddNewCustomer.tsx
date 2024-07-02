@@ -31,7 +31,6 @@ const AddNewCustomer = ({ onClose }) => {
       // allowOnlineBooking: false,
     },
     onSubmit: async (values) => {
-      console.log('values', values);
       try {
         await createCustomer.mutate({
           ...values,

@@ -93,7 +93,7 @@ export const AddService = () => {
 
   const { data: categories } = useFetchCategoriesQuery('service');
 
-  const { data: vats } = useGetVatsQuery();
+  const { data: vats, isLoading: isVatLoading } = useGetVatsQuery();
 
   const { branches } = useGetBranches();
 
@@ -216,6 +216,13 @@ export const AddService = () => {
     onSubmit,
   });
 
+  console.log(
+    'serviceDetail?.vat?.id,',
+    values,
+    vats?.results?.find((vat) => vat.id === values.vat)?.amount !== 0
+      ? vats?.results?.find((vat) => vat.id === values.vat)?.amount
+      : 'Select an option'
+  );
   return (
     <>
       <Grid {...containerStyles} direction='column'>
@@ -557,33 +564,36 @@ export const AddService = () => {
               >
                 Vat
               </Body2>
-              <Select
-                // defaultValue='Select an option'
-                fullWidth
-                id='vat'
-                onBlur={handleBlur}
-                value={
-                  vats?.results?.find((vat) => vat.id === values.vat)
-                    ?.amount !== 0
-                    ? vats?.results?.find((vat) => vat.id === values.vat)
-                        ?.amount
-                    : 'Select an option'
-                }
-                onChange={(e) => {
-                  const selectedVatAmount = e.target.value;
-                  const selectedVat = vats?.results?.find(
-                    (vat) => vat.amount === selectedVatAmount
-                  );
-                  setFieldValue('vat', selectedVat?.id as string);
-                }}
-                renderValue={(selected) => selected}
-              >
-                {vats?.results?.map((vat) => (
-                  <MenuItem key={vat.id} value={vat.amount}>
-                    {vat.amount}
-                  </MenuItem>
-                ))}
-              </Select>
+              {isVatLoading ? (
+                <div>Loading...</div>
+              ) : (
+                <Select
+                  fullWidth
+                  id='vat'
+                  onBlur={handleBlur}
+                  value={
+                    vats?.results?.find((vat) => vat.id === values.vat)
+                      ?.amount !== 0
+                      ? vats?.results?.find((vat) => vat.id === values.vat)
+                          ?.amount
+                      : 'Select an option'
+                  }
+                  onChange={(e) => {
+                    const selectedVatAmount = e.target.value;
+                    const selectedVat = vats?.results?.find(
+                      (vat) => vat.amount === selectedVatAmount
+                    );
+                    setFieldValue('vat', selectedVat?.id as string);
+                  }}
+                  renderValue={(selected) => selected}
+                >
+                  {vats?.results?.map((vat) => (
+                    <MenuItem key={vat.id} value={vat.amount}>
+                      {vat.amount}
+                    </MenuItem>
+                  ))}
+                </Select>
+              )}
               {errors.vat && touched.vat && (
                 <ErrorTitle>{errors.vat}</ErrorTitle>
               )}

@@ -17,10 +17,10 @@ export const CustomerDetailsProfile = () => {
   >(300);
   const { id } = useParams();
   const { data: customerSummary, isLoading } = useGetCustomerSummary(id!);
-  const customerSinceDate = new Date(customerSummary?.customerSince);
-  const lastVisitDate = new Date(customerSummary?.lastVisit);
-  const customerSince = customerSinceDate.toLocaleString();
-  const lastVisit = lastVisitDate.toLocaleString();
+  // const customerSinceDate = new Date(customerSummary?.customerSince);
+  // const lastVisitDate = new Date(customerSummary?.lastVisit);
+  const customerSince = customerSummary?.customerSince;
+  const lastVisit = customerSummary?.lastVisit;
   const [showBalance, setShowBalance] = useState(false);
 
   if (isLoading) {

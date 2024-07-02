@@ -1,21 +1,29 @@
+import { FC, useEffect, useState } from 'react';
 import {
-  Box,
-  Button,
-  Grid,
-  InputText
-} from '@flyksoft/design/components';
+  QueryObserverResult,
+  RefetchOptions,
+  RefetchQueryFilters,
+} from 'react-query';
+import { useTheme } from '@mui/system';
+import {
+  getAdvancedSettingResult,
+  updatePeymentMethod,
+} from 'apis/settings/advanceSetting/advanceSettingApi';
+
+import { Box, Button, Grid, InputText } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
-import { useTheme } from '@mui/system';
-import { getAdvancedSettingResult, updatePeymentMethod } from 'apis/settings/advanceSetting/advanceSettingApi';
-import { FC, useEffect, useState } from 'react';
-import { QueryObserverResult, RefetchOptions, RefetchQueryFilters } from 'react-query';
 
 interface CustomPaymentMethodProps {
-  data: getAdvancedSettingResult["paymentMethods"],
-  advanceSettingRefetch: <TPageData>(options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>
+  data: getAdvancedSettingResult['paymentMethods'];
+  advanceSettingRefetch: <TPageData>(
+    options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined
+  ) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>;
 }
-export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({ data, advanceSettingRefetch }) => {
+export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({
+  data,
+  advanceSettingRefetch,
+}) => {
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [paymentButton, setPaymentButton] = useState<string>('');
@@ -23,7 +31,8 @@ export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({ data, advanc
     if (data) {
       setPaymentButton(data);
     }
-  }, [data])
+  }, [data]);
+  console.log('paymentButton', paymentButton);
   return (
     <Grid
       item
@@ -50,13 +59,27 @@ export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({ data, advanc
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          Add custom payment buttons to the checkout in order to track additional
-          payment types like Venmo or PayPal with reports. Separate each by a
-          comma.
+          Add custom payment buttons to the checkout in order to track
+          additional payment types like Venmo or PayPal with reports. Separate
+          each by a comma.
         </Body2>
+        {!editMode && (
+          <>
+            <Body2
+              fontSize={16}
+              fontWeight={600}
+              sx={{ color: '#808080', mt: 3 }}
+            >
+              Additional payment buttons
+            </Body2>
+            <Body2 mt={1} fontSize={15} fontWeight={500}>
+              {paymentButton}
+            </Body2>
+          </>
+        )}
       </Grid>
-      {editMode ?
-        <Grid container direction="column">
+      {editMode ? (
+        <Grid container direction='column'>
           <Grid item mt={3}>
             <Body2
               sx={{
@@ -79,18 +102,19 @@ export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({ data, advanc
               Cancel
             </Button>
             <Button
-              sx={{ borderRadius: '10px !important', px: 4 }}
+              sx={{ px: 4 }}
               variant='contained'
-              onClick={async () => { await updatePeymentMethod(paymentButton); advanceSettingRefetch(); setEditMode(false) }}
+              onClick={async () => {
+                await updatePeymentMethod(paymentButton);
+                advanceSettingRefetch();
+                setEditMode(false);
+              }}
             >
               Save
             </Button>
           </Box>
         </Grid>
-        :
-        null
-      }
-
-    </Grid >
-  )
-} 
+      ) : null}
+    </Grid>
+  );
+};

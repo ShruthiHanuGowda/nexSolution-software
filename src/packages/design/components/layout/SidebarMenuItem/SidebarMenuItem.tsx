@@ -44,6 +44,10 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
         }
         to={props.href ?? '#'}
         onClick={() => {
+          if (props.title === t('Log out')) {
+            localStorage.removeItem('loginData');
+            window.location.reload();
+          }
           if (
             props.title === t('Appointment') ||
             props.title === t('Settings')

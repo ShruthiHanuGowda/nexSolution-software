@@ -1,8 +1,18 @@
+import { useState } from 'react';
 import { Box, Button, Grid, Typography } from '@mui/material';
+import { useSendInvoice } from 'apis/Invoice/invoiceApi';
 
 import { InputText } from '@flyksoft/design/components';
 
-const SelfDetail = ({ onCancel }) => {
+const SelfDetail = ({ onCancel, invoiceId }) => {
+  const updateSelf = useSendInvoice(invoiceId);
+  const [phone, setPhone] = useState('');
+
+  const handleSend = () => {
+    updateSelf.mutateAsync(phone);
+    onCancel();
+  };
+
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, p: 3 }}>
       <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
@@ -18,6 +28,8 @@ const SelfDetail = ({ onCancel }) => {
           Phone Number
         </Typography>
         <InputText
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
           sx={{
             '& .MuiInputBase-root': {
               height: '40px',
@@ -35,7 +47,7 @@ const SelfDetail = ({ onCancel }) => {
         >
           Cancel
         </Button>
-        <Button sx={{ width: 126 }} variant='contained'>
+        <Button sx={{ width: 126 }} variant='contained' onClick={handleSend}>
           Send
         </Button>
       </Grid>

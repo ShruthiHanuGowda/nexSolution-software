@@ -89,7 +89,9 @@ export const AddEmployee = (props) => {
         },
         userType: values.userType.toLowerCase(),
       });
+      props.onCancel();
     }
+    props.onCancel();
   };
   useEffect(() => {
     if (isSuccess) {
@@ -111,6 +113,7 @@ export const AddEmployee = (props) => {
     initialValues: {
       firstName: '',
       lastName: '',
+      displayName: '',
       email: '',
       prefixnumber: '',
       userType: 'Normal',
@@ -203,6 +206,28 @@ export const AddEmployee = (props) => {
             />
             {errors.lastName && touched.lastName && (
               <ErrorTitle>{errors.lastName}</ErrorTitle>
+            )}
+          </Grid>
+          <Grid item>
+            <Body2
+              sx={{
+                color: (theme: any) => theme.palette.text.primary,
+                fontWeight: 600,
+              }}
+              mb={1}
+            >
+              Display name
+            </Body2>
+            <InputText
+              size='small'
+              placeholder='Enter display name'
+              value={values.displayName}
+              id='displayName'
+              onChange={handleChange}
+              onBlur={handleBlur}
+            />
+            {errors.displayName && touched.displayName && (
+              <ErrorTitle>{errors.displayName}</ErrorTitle>
             )}
           </Grid>
           <Grid item mb={2}>
@@ -436,7 +461,7 @@ export const AddEmployee = (props) => {
               Cancel
             </Button>
             <Button
-              sx={{ borderRadius: '10px !important', px: 3 }}
+              sx={{ px: 3 }}
               variant='contained'
               type='submit'
               disabled={isSubmitting}

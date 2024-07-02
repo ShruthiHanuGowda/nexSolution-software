@@ -82,10 +82,6 @@ export const EmployeeExclude = (props: any) => {
                 options={employeesList}
                 sx={{ width: 300 }}
                 onChange={(event, newValue) => {
-                  console.log(
-                    'excludedEmployees vvvv',
-                    excludedEmployees?.map((em) => em.id)
-                  );
                   setNewOption((prevOption) => ({
                     ...prevOption,
                     options: prevOption.options.map((option, index) =>
