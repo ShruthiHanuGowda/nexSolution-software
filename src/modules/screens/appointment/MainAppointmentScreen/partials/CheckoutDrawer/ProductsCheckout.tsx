@@ -1,9 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Autocomplete, ListSubheader, Paper, Typography } from '@mui/material';
-import {
-  useAddInvoiceProduct,
-  useGetInvoiceDetail,
-} from 'apis/Invoice/invoiceApi';
+import { useAddInvoiceProduct } from 'apis/Invoice/invoiceApi';
 import { useGetProducts } from 'apis/Product/ProductApi';
 import { useSetAtom } from 'jotai';
 
@@ -12,31 +9,37 @@ import { AddSquare } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 const ProductsCheckout = ({ invoiceId }) => {
-  const [productQuery, setProductQuery] = useState('');
+  const [productList, setProductList] = useState([]);
+  const [showAutocomplete, setShowAutocomplete] = useState(false);
+  const [inputValue, setInputValue] = useState('');
   const setAlert = useSetAtom(alertAtom);
 
-  const [showAutocomplete, setShowAutocomplete] = useState(false);
-
-  const { data: searchProducts, isLoading } = useGetProducts(
+  // Fetch all products initially
+  const { data: allProducts, isLoading } = useGetProducts(
     '',
     '',
     'category',
-    productQuery
+    ' '
   );
-  const { data: invoiceDetails } = useGetInvoiceDetail(invoiceId);
+
+  useEffect(() => {
+    if (allProducts?.results) {
+      const products = allProducts.results.map((item) => ({
+        category: item.category,
+        label: item.name,
+        id: item.id,
+        price: item.price,
+        brand: item.brand,
+        barcode: item.barcode, // make sure to include the barcode
+      }));
+      setProductList(products);
+    }
+  }, [allProducts]);
 
   const addInvoiceProduct = useAddInvoiceProduct(invoiceId);
 
-  const productList =
-    searchProducts?.results?.map((item) => ({
-      category: item.category,
-      label: item.name,
-      id: item.id,
-      price: item.price,
-      brand: item.brand,
-    })) || [];
-
   const handleAddProduct = (productId) => {
+    if (!productId) return;
     addInvoiceProduct.mutate(productId, {
       onSuccess: () => {
         setAlert({
@@ -51,15 +54,6 @@ const ProductsCheckout = ({ invoiceId }) => {
 
   return (
     <Box>
-      {/* {invoiceDetails?.products.map((product, index) => {
-        return (
-          <ProductCheckoutComponent
-            key={index}
-            product={product}
-            invoiceId={invoiceId}
-          />
-        );
-      })} */}
       {showAutocomplete ? (
         <Autocomplete
           PaperComponent={({ children }) => (
@@ -70,12 +64,20 @@ const ProductsCheckout = ({ invoiceId }) => {
             </Paper>
           )}
           disablePortal
-          id='combo-box-demo'
           options={productList.sort(
             (a, b) => -b.category.localeCompare(a.category)
           )}
           groupBy={(option) => option.category}
-          getOptionLabel={(option) => option.label}
+          getOptionLabel={(option) => option.label} // This will display the name
+          filterOptions={(options, state) =>
+            options.filter(
+              (option) =>
+                option.label
+                  .toLowerCase()
+                  .includes(state.inputValue.toLowerCase()) ||
+                option?.barcode?.includes(state.inputValue)
+            )
+          } // Filter based on label or barcode
           renderOption={(props, option) => (
             <li {...props}>
               <Box
@@ -140,12 +142,14 @@ const ProductsCheckout = ({ invoiceId }) => {
           onChange={(event, newValue) => {
             handleAddProduct(newValue?.id);
           }}
+          inputValue={inputValue}
+          onInputChange={(event, newInputValue) => {
+            setInputValue(newInputValue);
+          }}
           renderInput={(params) => (
             <InputText
               {...params}
-              value={productQuery}
-              onChange={(e) => setProductQuery(e.target.value)}
-              placeholder='Search product...'
+              placeholder='Search product by name or barcode...'
               sx={{
                 '& .MuiAutocomplete-endAdornment': {
                   display: 'none',
@@ -168,7 +172,7 @@ const ProductsCheckout = ({ invoiceId }) => {
             display='flex'
             sx={{
               ml: 1,
-              color: (theme: any) => theme.palette.primary.main,
+              color: (theme) => theme.palette.primary.main,
               cursor: 'pointer',
             }}
           >
