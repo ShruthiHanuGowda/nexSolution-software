@@ -57,7 +57,7 @@ const PaymentCheckoutNewBackbar = ({
   const details = useBackBarDetails();
   const updateFunction = useUpdateBackBar();
   const [addNewProduct, setAddNewProduct] = useState(false);
-  const [date, setDate] = useState<string | number | Date | dayjs.Dayjs | null | undefined>(dayjs(new Date()));
+  const [date, setDate] = useState<string | number | Date | dayjs.Dayjs | null | undefined>(dayjs(new Date()).format("YYYY-MM-DD"));
   const [BackbarNumber, setBackbarNumber] = useState('');
   const [backbarData, setBackbarData] = useState<
     {
@@ -457,14 +457,14 @@ const PaymentCheckoutNewBackbar = ({
               sx={{
                 bgcolor: (theme) => theme.palette.primary.main,
                 ml: 2,
-                borderRadius: '10px',
+                borderRadius: '5px',
                 width: '120px',
               }}
               onClick={async () => {
                 try {
                   await updateFunction.mutateAsync({
                     id: editItemID,
-                    date: String(date),
+                    date: String(dayjs(date).format('YYYY-MM-DD')),
                     items: backbarData.map((item) => {
                       return {
                         ...item,
@@ -489,7 +489,7 @@ const PaymentCheckoutNewBackbar = ({
               sx={{
                 bgcolor: (theme) => theme.palette.primary.main,
                 ml: 2,
-                borderRadius: '10px',
+                borderRadius: '5px',
                 width: '120px',
               }}
               onClick={async () => {

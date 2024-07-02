@@ -14,8 +14,8 @@ export interface allBackbarResult {
   }[];
 }
 export interface allBackbarProps {
-  startDate: string;
-  endDate: string;
+  startDate: string | null;
+  endDate: string | null;
   page: number;
   itemCount: number;
 }

@@ -73,7 +73,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
       setItemCount(undefined)
       setPage(1)
     } else {
-      setItemCount(2)
+      setItemCount(5)
     }
 
   }, [query])
@@ -182,120 +182,122 @@ export const AddMultipleProductModal: React.FunctionComponent<
             </Grid>
             <Grid item lg={12} mt={2}>
               <Box>
-                {isLoading ? <Loading></Loading> :
-                  <TableContainer component={Paper}>
-                    <Table sx={{ border: 'none' }}>
-                      <TableHead>
-                        <TableRow>
-                          <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                            #
+
+                <TableContainer component={Paper}>
+                  <Table sx={{ border: 'none' }}>
+                    <TableHead>
+                      <TableRow>
+                        <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+                          #
+                        </TableCell>
+                        <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+                          Product Name
+                        </TableCell>
+                        <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+                          Category
+                        </TableCell>
+                        <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+                          Brand
+                        </TableCell>
+                        <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+                          Business Cost
+                        </TableCell>
+                        <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+                          QTY
+                        </TableCell>
+
+                        <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+                          Vat
+                        </TableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody sx={{ height: '100px', overflow: "auto", textAlign: 'center' }}>
+                      {productList && productList?.map((info) => (
+                        <TableRow sx={{ border: 'none' }} key={info.id + info.name}>
+                          <TableCell
+                            sx={{
+                              fontSize: 13,
+                              fontWeight: 500,
+                              border: 'none',
+                              p: 0,
+                            }}
+                          >
+                            <CheckBox
+                              onChange={() => updateCheckedStatus(info.id)}
+                              checked={info.checked}
+                            />
                           </TableCell>
-                          <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                            Product Name
+                          <TableCell
+                            sx={{
+                              fontSize: 13,
+                              fontWeight: 500,
+                              border: 'none',
+                              p: 0,
+                            }}
+                          >
+                            {info.name}
                           </TableCell>
-                          <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                            Category
+                          <TableCell
+                            sx={{
+                              fontSize: 13,
+                              fontWeight: 500,
+                              border: 'none',
+                              p: 0,
+                            }}
+                          >
+                            {info.categoryName}
+
                           </TableCell>
-                          <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                            Brand
+                          <TableCell
+                            sx={{
+                              fontSize: 13,
+                              fontWeight: 500,
+                              border: 'none',
+                              p: 0,
+                            }}
+                          >
+                            {info.brand}
+
                           </TableCell>
-                          <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                            Business Cost
+                          <TableCell
+                            sx={{
+                              fontSize: 13,
+                              fontWeight: 500,
+                              border: 'none',
+                              p: 0,
+                              pl: 3,
+                            }}
+                          >
+                            {info.businessCost}
                           </TableCell>
-                          <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                            QTY
+                          <TableCell
+                            sx={{
+                              fontSize: 13,
+                              fontWeight: 500,
+                              border: 'none',
+                              p: 0,
+                            }}
+                          >
+                            {info.quantity}
+
                           </TableCell>
 
-                          <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                            Vat
+                          <TableCell
+                            sx={{
+                              fontSize: 13,
+                              fontWeight: 500,
+                              border: 'none',
+                              p: 0,
+                            }}
+                          >
+                            {info.vat}
+
                           </TableCell>
                         </TableRow>
-                      </TableHead>
-                      <TableBody sx={{ height: '100px', overflow: "auto" }}>
-                        {productList && productList?.map((info) => (
-                          <TableRow sx={{ border: 'none' }} key={info.id + info.name}>
-                            <TableCell
-                              sx={{
-                                fontSize: 13,
-                                fontWeight: 500,
-                                border: 'none',
-                                p: 0,
-                              }}
-                            >
-                              <CheckBox
-                                onChange={() => updateCheckedStatus(info.id)}
-                                checked={info.checked}
-                              />
-                            </TableCell>
-                            <TableCell
-                              sx={{
-                                fontSize: 13,
-                                fontWeight: 500,
-                                border: 'none',
-                                p: 0,
-                              }}
-                            >
-                              {info.name}
-                            </TableCell>
-                            <TableCell
-                              sx={{
-                                fontSize: 13,
-                                fontWeight: 500,
-                                border: 'none',
-                                p: 0,
-                              }}
-                            >
-                              {info.categoryName}
+                      ))}
 
-                            </TableCell>
-                            <TableCell
-                              sx={{
-                                fontSize: 13,
-                                fontWeight: 500,
-                                border: 'none',
-                                p: 0,
-                              }}
-                            >
-                              {info.brand}
-
-                            </TableCell>
-                            <TableCell
-                              sx={{
-                                fontSize: 13,
-                                fontWeight: 500,
-                                border: 'none',
-                                p: 0,
-                                pl: 3,
-                              }}
-                            >
-                              {info.businessCost}
-                            </TableCell>
-                            <TableCell
-                              sx={{
-                                fontSize: 13,
-                                fontWeight: 500,
-                                border: 'none',
-                                p: 0,
-                              }}
-                            >
-                              {info.quantity}
-
-                            </TableCell>
-
-                            <TableCell
-                              sx={{
-                                fontSize: 13,
-                                fontWeight: 500,
-                                border: 'none',
-                                p: 0,
-                              }}
-                            >
-                              {info.vat}
-
-                            </TableCell>
-                          </TableRow>
-                        ))}
-                        {BackBarProduct && itemCount && BackBarProduct?.lastPage > page && (BackBarProduct.maxItemsCount / itemCount) > page && <TableRow sx={{ border: 'none' }} key={"moreLoad"}>
+                      {isLoading ? <TableRow sx={{ border: 'none' }} key={"moreLoad"}> <TableCell colSpan={7} onClick={() => { setPage(page + 1); setItemCount(5) }} sx={{ textAlign: 'center', border: 'none' }}><Loading></Loading></TableCell></TableRow> :
+                        BackBarProduct && itemCount && BackBarProduct?.lastPage > page && (BackBarProduct.maxItemsCount / itemCount) > page && <TableRow sx={{ border: 'none' }} key={"moreLoad"}>
                           <TableCell colSpan={7} onClick={() => { setPage(page + 1); setItemCount(5) }} sx={{ textAlign: 'center', border: 'none' }}>
                             <Button
 
@@ -306,9 +308,9 @@ export const AddMultipleProductModal: React.FunctionComponent<
                           </TableCell>
 
                         </TableRow>}
-                      </TableBody>
-                    </Table>
-                  </TableContainer>}
+                    </TableBody>
+                  </Table>
+                </TableContainer>
               </Box>
             </Grid>
 
@@ -332,7 +334,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
                 Cancel
               </Button>
               <Button
-                sx={{ borderRadius: '10px !important' }}
+                sx={{ borderRadius: '5px !important' }}
                 variant='contained'
                 onClick={() => { setData(productListSelected), onClose() }}
               >

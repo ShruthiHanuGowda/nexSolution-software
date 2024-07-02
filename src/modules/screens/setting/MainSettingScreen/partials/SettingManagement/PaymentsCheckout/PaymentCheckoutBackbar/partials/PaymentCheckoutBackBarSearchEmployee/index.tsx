@@ -11,7 +11,7 @@ import { useEffect, useState } from 'react';
 
 const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
     const [inputSearch, setInputSearch] = useState<string>('');
-    const [selectOption, setSelectOption] = useState<any>({});
+    const [selectOption, setSelectOption] = useState<any>();
     const { data: products, isLoading, refetch } = useSearchBackBarEmploee(String(inputSearch));
     const [ProductList, setProductList] = useState<any[]>()
 
@@ -74,7 +74,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
                         onChange={(e) => {
                             setInputSearch(e.target.value);
                         }}
-                        defaultValue={'inputSearch'}
+                        // defaultValue={'inputSearch'}
                         placeholder='Search employee...'
                         sx={{
                             '& .MuiInputBase-root': {
@@ -86,7 +86,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
                         }}
                     />
                 )}
-                getOptionLabel={(option) => option.name}
+                getOptionLabel={(option) => option.name ? option.name : selectedEmploy ? selectOption?.name : ''}
                 renderOption={(props, option) => {
                     return (
                         <li {...props}>

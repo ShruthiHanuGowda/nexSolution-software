@@ -83,7 +83,7 @@ export const ProductPurchaseCheckout = () => {
         onSubmit={async () => {
           try {
             await purchaseOrderSupplierReceiptNumberApi(String(id), SupplierReceiptNumber.value);
-            setSupplierReceiptNumber({ ...SupplierReceiptNumber, showModal: false })
+            setSupplierReceiptNumber({ value: '', showModal: false })
           } catch (error) {
 
           }
