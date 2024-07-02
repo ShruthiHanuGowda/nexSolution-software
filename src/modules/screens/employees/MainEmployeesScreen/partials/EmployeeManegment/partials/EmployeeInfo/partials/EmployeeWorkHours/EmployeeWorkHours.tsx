@@ -12,8 +12,8 @@ export const EmployeeWorkHours = () => {
   const [filterDays, setFilterDays] = useState(new Date());
   const { employeeHours, isLoading, isError } = useGetWorkingHours(
     id,
-    moment(filterDays).toDate().toISOString(),
-    moment(filterDays).add(7, 'days').toDate().toISOString()
+    moment(filterDays).format('YYYY-MM-DD'),
+    moment(filterDays).add(7, 'days').format('YYYY-MM-DD')
   );
   const getAfterSevenDays = () => {
     const newFilterDays = moment(filterDays).add(7, 'days').toDate();
