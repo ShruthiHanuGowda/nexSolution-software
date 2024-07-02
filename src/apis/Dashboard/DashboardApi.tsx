@@ -40,7 +40,7 @@ export interface DashBoardsalesGraphResult {
 
 }
 
-export const DashBoardsalesGraphApi = async (startDate: string, endDate?: string): Promise<DashBoardsalesGraphResult> => {
+export const DashBoardsalesGraphApi = async (startDate: string, endDate?: string | null): Promise<DashBoardsalesGraphResult> => {
   const response = await axios.get(`${BASE_URL}/salesGraph`, { params: { startDate, endDate } });
   if (response.status !== 200) {
     throw new Error(response.statusText);

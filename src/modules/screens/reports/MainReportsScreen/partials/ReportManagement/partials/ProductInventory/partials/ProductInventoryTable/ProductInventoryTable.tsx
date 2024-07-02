@@ -93,7 +93,7 @@ export const ProductInvetoryTable: FC<ProductInvetoryTableProps> = ({ data }) =>
     <TableContainer component={Paper}
       sx={{
         // padding: '2%',
-        maxHeight: '500px',
+        maxHeight: '700px',
         overflow: 'auto',
         mb: '16px',
         bgcolor: 'transparent'

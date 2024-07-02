@@ -11,11 +11,10 @@ import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { serviceSalesReportDownloadApi, serviceSalesReportRequest } from 'apis/Report/ReportApi';
 import { useserviceSalesReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
 import { useState } from 'react';
-import { DataDisplay } from './partials/DataDisplay/DataDisplay';
 import { Filter } from './partials/Filter/Filter';
 import { ServiceSalesTable } from './partials/ServiceSalesTable/ServiceSalesTable';
-import { downloadPDF } from 'helpers/downloadCSV';
 
 export const ServiceSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -87,9 +86,9 @@ export const ServiceSales = () => {
         <Grid lg={12} item>
           <Filter filterValue={setFilerVAlue} />
         </Grid>
-        <Grid lg={12} item>
+        {/* <Grid lg={12} item>
           {!isLoading && data ? <DataDisplay datashow={data} /> : <Loading></Loading>}
-        </Grid>
+        </Grid> */}
         <Grid lg={12} item>
           {!isLoading && data ? <ServiceSalesTable data={data} /> : <Loading></Loading>}
         </Grid>

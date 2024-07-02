@@ -2,7 +2,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { useState } from 'react';
 
-import { Box, Grid, Hidden, IconButton } from '@flyksoft/design';
+import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg } from '@flyksoft/icons/svg';
 
@@ -11,8 +11,6 @@ import { salesReportApiRequest, salesReportDownloadApi } from 'apis/Report/Repor
 import { usesalesReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
-import { AllServiceCards } from './partials/AllServiceCards/AllServiceCards';
-import { DataDisplay } from './partials/DataDisplay/DataDisplay';
 import { Filter } from './partials/Filter/Filter';
 import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
@@ -97,23 +95,25 @@ export const SalesReport = () => {
 
 
         </Grid> */}
-        <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
-          {/* <Hidden lgDown> */}
-          <Box sx={{ flex: 1 }}>
-            {!isLoading ? (data && <SalesReportTable data={data} />) : <Loading></Loading>}
-          </Box>
-          {/* </Hidden> */}
+        {isLoading ? <Grid lg={12} xs={12} sx={{ width: '100%' }} item><Loading></Loading></Grid> : <>
+          <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+            {/* <Hidden lgDown> */}
+            <Box sx={{ flex: 1 }}>
+              {(data && <SalesReportTable data={data} />)}
+            </Box>
+            {/* </Hidden> */}
 
-        </Grid>
+          </Grid>
 
-        <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
-          {/* <Hidden lgDown> */}
-          <Box sx={{ flex: 1 }}>
-            {!isLoading ? (data && < SummeryTableReports data={data} filterValue={filterValue} />) : <Loading></Loading>}
-          </Box>
-          {/* </Hidden> */}
+          <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+            {/* <Hidden lgDown> */}
+            <Box sx={{ flex: 1 }}>
+              {(data && < SummeryTableReports data={data} filterValue={filterValue} />)}
+            </Box>
+            {/* </Hidden> */}
 
-        </Grid>
+          </Grid>
+        </>}
 
         {/* <Grid lg={12} xs={12} item>
           {!isLoading ? (data && <AllServiceCards data={data} />) : <Loading></Loading>}

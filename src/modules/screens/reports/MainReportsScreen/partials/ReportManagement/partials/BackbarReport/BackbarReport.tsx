@@ -3,7 +3,7 @@ import { useTheme } from '@mui/system';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
+import { DownloadSvg } from '@flyksoft/icons/svg';
 
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
@@ -11,9 +11,9 @@ import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { backbarReportDownloadApi, backbarReportRequest } from 'apis/Report/ReportApi';
 import { useBackbarReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
-import { useEffect, useState } from 'react';
+import { downloadPDF } from 'helpers/downloadCSV';
+import { useState } from 'react';
 import { BackbarReportTable } from './partials/BackbarReportTable/BackbarReportTable';
-import { downloadCSV, downloadPDF } from 'helpers/downloadCSV';
 
 export const BackbarReport = () => {
   const matches = useMediaQuery('(min-width:900px)');

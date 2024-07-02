@@ -70,7 +70,9 @@ export interface salesReportApiResponse {
   totalDiscount: number,
   dailydealDiscount: number,
   packageDiscount: number,
-  paymentTotal: string
+  paymentTotal: string,
+  paymentMethods: { amount: string, method: string }[]
+
 }
 
 export const salesReportApi = async (query: salesReportApiRequest): Promise<salesReportApiResponse> => {
