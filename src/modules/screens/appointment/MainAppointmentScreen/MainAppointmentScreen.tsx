@@ -165,8 +165,8 @@ const MainAppointmentScreen = () => {
     dayjs(new Date().toLocaleDateString())
   );
   const setTimeInfo = useSetAtom(appintmentTimeAtom);
-  const [employees, setEmployees] = useState();
-
+  const [employees, setEmployees] = useState([]);
+  console.log('employees', employees);
   const { data: searchEmployee } = useGetEmployeesSearch(' ');
 
   const { data: appointments, isLoading } = useGetAppointments(
@@ -229,11 +229,11 @@ const MainAppointmentScreen = () => {
 
   useEffect(() => {
     setCalendarRefs((refs) =>
-      Array(appointmentFilter?.employeeIds.length)
+      Array(employees?.length)
         .fill()
         .map((_, i) => refs[i] || createRef())
     );
-  }, [appointmentFilter?.employeeIds]);
+  }, [employees]);
 
   useEffect(() => {
     calendarRefs.forEach((ref) => {
