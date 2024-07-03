@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Box, Chip, InputLabel, Select as MuiSelect } from '@mui/material';
+import { Box, Chip, InputLabel, Select as MuiSelect, Typography } from '@mui/material';
 import type { ForwardRefRenderFunction } from 'react';
 import { forwardRef, useEffect, useState } from 'react';
 
@@ -20,6 +20,7 @@ const SelectComponent: ForwardRefRenderFunction<
   useEffect(() => {
     onChange && value && onChange(value);
   }, [value]);
+
   return (
     <Box>
       {label && showLabel && (
@@ -33,14 +34,16 @@ const SelectComponent: ForwardRefRenderFunction<
           {label}
         </InputLabel>
       )}
+     { value.length===0&&<Typography variant="body2" color="initial" sx={{position:'absolute' ,mt:"10px",ml:"10pxçç"}}>{placeholder}</Typography>}
       <MuiSelect
         {...restProps}
         ref={ref}
         value={value}
-        label={value ? '' : label}
+        label={value ?'' : label}
+       
         onChange={(event) => setValue(event.target.value)}
         renderValue={(selected) => {
-          // console.log({ selected })
+       
           return (
             <Box
               sx={{
@@ -53,6 +56,7 @@ const SelectComponent: ForwardRefRenderFunction<
                 zIndex: 2,
               }}
             >
+          
 
 
               {
@@ -74,7 +78,7 @@ const SelectComponent: ForwardRefRenderFunction<
                     )) : (
                       <> {selected}</>
                     )
-                  : placeholder}
+                  : <>{placeholder}</>}
             </Box>
           )
         }}

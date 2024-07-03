@@ -4,7 +4,7 @@ import ListItemText from '@mui/material/ListItemText';
 
 import { useTheme } from '@mui/system';
 import { useGetEmployees } from 'apis/Employee/EmployeeApis';
-import { Dispatch, FunctionComponent, SetStateAction, useRef, useState } from 'react';
+import { Dispatch, FunctionComponent, SetStateAction, useEffect, useRef, useState } from 'react';
 
 
 import { Body2, Box, Button, Grid, IconButton, MenuItem, Select } from '@flyksoft/design';
@@ -45,9 +45,9 @@ export const Filter: FunctionComponent<Props> = (props) => {
     setInfoName(name);
   };
 
-  // useEffect(() => {
-  //   console.log({ date })
-  // }, [date])
+  useEffect(() => {
+    console.log({ info })
+  }, [info])
 
   return (
     <Grid
@@ -165,10 +165,17 @@ export const Filter: FunctionComponent<Props> = (props) => {
           name='branch'
           multiple
           placeholder='select Employee'
+          // label='select Employee'
+          showLabel
         >
-          {employees?.results?.map((employee) => (
+          {/* <MenuItem key={''} value={''} sx={{ py: 0 }} selected >
+              <Checkbox  />
+              <ListItemText primary={"select Employee"} />
+            </MenuItem> */}
+         
+          {employees&&employees?.results.length>0 && employees?.results?.map((employee) => (
             <MenuItem key={employee.id} value={employee.name} sx={{ py: 0 }}>
-              <Checkbox checked={info.indexOf(employee.name) > -1} />
+              <Checkbox checked={info&&info.indexOf(employee.name) > -1} />
               <ListItemText primary={employee.name} />
             </MenuItem>
           ))}
