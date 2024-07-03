@@ -80,6 +80,12 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
               top: '0',
               left: '50%', // Center horizontally
               transform: 'translateX(-50%)', // Adjust for the width of the element
+              '& #wrapper1': {
+                maxHeight: 'unset !important',
+              },
+              '& #wrapper2': {
+                maxHeight: 'unset !important',
+              },
             },
           }}
         >
@@ -144,8 +150,9 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                     INVOICE TO:
                   </Typography>
                   <Typography fontSize={14} fontWeight={600}>
-                    {invoiceDetails?.customer?.firstName}{' '}
-                    {invoiceDetails?.customer?.lastName}
+                    {!invoiceDetails?.customer
+                      ? 'Walk in'
+                      : `${invoiceDetails?.customer?.firstName} ${invoiceDetails?.customer?.lastName}`}
                   </Typography>
                   <Typography fontSize={10} fontWeight={400}>
                     {invoiceDetails?.customer?.phone?.prefix}{' '}
@@ -224,7 +231,10 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                     </Typography>
                   </Box>
                 </Box>
-                <div style={{ overflow: 'auto', maxHeight: '290px' }}>
+                <div
+                  id='wrapper1'
+                  style={{ overflow: 'auto', maxHeight: '220px' }}
+                >
                   <Table aria-label='simple table'>
                     <TableHead
                       sx={{
@@ -463,24 +473,20 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                     </TableBody>
                   </Table>
                 </div>
-                <Box
-                  sx={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    borderRadius: '10px',
-                    backgroundColor: '#F7F7F9',
-                    p: 2,
-                  }}
+                <div
+                  id='wrapper2'
+                  style={{ overflow: 'auto', maxHeight: '250px' }}
                 >
                   <Box
                     sx={{
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: '4px',
+                      justifyContent: 'space-between',
+                      borderRadius: '10px',
+                      backgroundColor: '#F7F7F9',
+                      p: 2,
                     }}
                   >
-                    {/* {invoiceDetails?.paymentHistory?.length > 0 && (
                     <Box
                       sx={{
                         display: 'flex',
@@ -488,136 +494,124 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                         gap: '4px',
                       }}
                     >
-                      {invoiceDetails?.paymentHistory?.map?.((item) => (
-                        <Box
-                          sx={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                          }}
-                        >
-                          <Typography fontSize={14} fontWeight={400}>
-                            {item?.method === 'creditCard'
-                              ? 'Credit Card'
-                              : item?.method === 'cash'
-                                ? 'Cash'
-                                : item?.method === 'giftcard'
-                                  ? 'Gift Card'
-                                  : item?.method}
-                            :
-                          </Typography>
-                          <Typography fontSize={14} fontWeight={600}>
-                            {invoiceDetails?.currencyType} {item?.amount}
-                          </Typography>
-                        </Box>
-                      ))}
-                    </Box>
-                  )} */}
-
-                    <Box
-                      sx={{ display: 'flex', justifyContent: 'space-between' }}
-                    >
-                      <Typography fontSize={14} fontWeight={400}>
-                        {receiptOptions?.subtotalText}:
-                      </Typography>
-                      <Typography fontSize={14} fontWeight={600}>
-                        {invoiceDetails?.currencyType}{' '}
-                        {invoiceDetails?.subTotal}
-                      </Typography>
-                    </Box>
-                    <Box
-                      sx={{ display: 'flex', justifyContent: 'space-between' }}
-                    >
-                      <Typography fontSize={14} fontWeight={400}>
-                        Vat Total:
-                      </Typography>
-                      <Typography fontSize={14} fontWeight={600}>
-                        {invoiceDetails?.currencyType}{' '}
-                        {invoiceDetails?.vatTotal}
-                      </Typography>
-                    </Box>
-                    <Box
-                      sx={{ display: 'flex', justifyContent: 'space-between' }}
-                    >
-                      <Typography fontSize={14} fontWeight={400}>
-                        Tip Total:
-                      </Typography>
-                      <Typography fontSize={14} fontWeight={600}>
-                        {invoiceDetails?.currencyType}{' '}
-                        {invoiceDetails?.tipTotal}
-                      </Typography>
-                    </Box>
-
-                    <Box
-                      sx={{ display: 'flex', justifyContent: 'space-between' }}
-                    >
-                      <Typography fontSize={14} fontWeight={400}>
-                        {receiptOptions?.grandtotalText}:
-                      </Typography>
-                      <Typography fontSize={16} fontWeight={600}>
-                        {invoiceDetails?.currencyType}{' '}
-                        {invoiceDetails?.grandTotal}
-                      </Typography>
-                    </Box>
-                    {invoiceDetails?.paymentHistory?.length > 0 && (
                       <Box
                         sx={{
                           display: 'flex',
-                          flexDirection: 'column',
-                          gap: '4px',
-                          mt: 2,
+                          justifyContent: 'space-between',
                         }}
                       >
-                        {invoiceDetails?.paymentHistory?.map?.((item) => (
-                          <Box
-                            sx={{
-                              display: 'flex',
-                              justifyContent: 'space-between',
-                            }}
-                          >
-                            <Typography fontSize={14} fontWeight={400}>
-                              {item?.method === 'creditCard'
-                                ? 'Credit Card'
-                                : item?.method === 'cash'
-                                  ? 'Cash'
-                                  : item?.method === 'giftcard'
-                                    ? 'Gift Card'
-                                    : item?.method}
-                              :
-                            </Typography>
-                            <Typography fontSize={14} fontWeight={600}>
-                              {invoiceDetails?.currencyType} {item?.amount}
-                            </Typography>
-                          </Box>
-                        ))}
+                        <Typography fontSize={14} fontWeight={400}>
+                          {receiptOptions?.subtotalText}:
+                        </Typography>
+                        <Typography fontSize={14} fontWeight={600}>
+                          {invoiceDetails?.currencyType}{' '}
+                          {invoiceDetails?.subTotal}
+                        </Typography>
                       </Box>
-                    )}
-                  </Box>
-                  <Box
-                    sx={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      mt: 3,
-                    }}
-                  >
-                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                      <Typography
-                        fontSize={12}
-                        fontWeight={400}
-                        sx={{ whiteSpace: 'pre' }}
+                      <Box
+                        sx={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                        }}
                       >
-                        {receiptOptions?.footer}
-                      </Typography>
+                        <Typography fontSize={14} fontWeight={400}>
+                          Vat Total:
+                        </Typography>
+                        <Typography fontSize={14} fontWeight={600}>
+                          {invoiceDetails?.currencyType}{' '}
+                          {invoiceDetails?.vatTotal}
+                        </Typography>
+                      </Box>
+                      <Box
+                        sx={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                        }}
+                      >
+                        <Typography fontSize={14} fontWeight={400}>
+                          Tip Total:
+                        </Typography>
+                        <Typography fontSize={14} fontWeight={600}>
+                          {invoiceDetails?.currencyType}{' '}
+                          {invoiceDetails?.tipTotal}
+                        </Typography>
+                      </Box>
+
+                      <Box
+                        sx={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                        }}
+                      >
+                        <Typography fontSize={14} fontWeight={400}>
+                          {receiptOptions?.grandtotalText}:
+                        </Typography>
+                        <Typography fontSize={16} fontWeight={600}>
+                          {invoiceDetails?.currencyType}{' '}
+                          {invoiceDetails?.grandTotal}
+                        </Typography>
+                      </Box>
+                      {invoiceDetails?.paymentHistory?.length > 0 && (
+                        <Box
+                          sx={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '4px',
+                            mt: 2,
+                          }}
+                        >
+                          {invoiceDetails?.paymentHistory?.map?.((item) => (
+                            <Box
+                              sx={{
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                              }}
+                            >
+                              <Typography fontSize={14} fontWeight={400}>
+                                {item?.method === 'creditCard'
+                                  ? 'Credit Card'
+                                  : item?.method === 'cash'
+                                    ? 'Cash'
+                                    : item?.method === 'giftcard'
+                                      ? 'Gift Card'
+                                      : item?.method}
+                                :
+                              </Typography>
+                              <Typography fontSize={14} fontWeight={600}>
+                                {invoiceDetails?.currencyType} {item?.amount}
+                              </Typography>
+                            </Box>
+                          ))}
+                        </Box>
+                      )}
                     </Box>
-                    {/* {receiptOptions?.image ? (
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        mt: 3,
+                      }}
+                    >
+                      <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                        <Typography
+                          fontSize={12}
+                          fontWeight={400}
+                          sx={{ whiteSpace: 'pre' }}
+                        >
+                          {receiptOptions?.footer}
+                        </Typography>
+                      </Box>
+                      {/* {receiptOptions?.image ? (
                       <img src={receiptOptions?.image} alt='logo' height={60} />
                     ) : (
                       <Typography fontSize={12} fontWeight={600}>
                         Logo
                       </Typography>
                     )} */}
+                    </Box>
                   </Box>
-                </Box>
+                </div>
               </TableContainer>
             </Box>
           </Box>

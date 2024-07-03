@@ -167,7 +167,7 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
               ) : (
                 <Typography fontSize={14} fontWeight={500} color='#101010'>
                   {/* AED {product?.discountedPrice * product?.quantity} */}
-                  {product.actualPrice !== product.price ? (
+                  {product.actualPrice !== product.discountedPrice ? (
                     <>
                       <span
                         style={{
@@ -175,7 +175,7 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
                           marginRight: '8px',
                         }}
                       >
-                        AED
+                        AED{' '}
                         {Number(
                           product?.actualPrice * product?.quantity
                         ).toFixed(2)}
@@ -358,7 +358,7 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
                   setShowPackageModal(true);
                 }}
               >
-                Apply a discount({product?.discountD?.length} available)
+                Apply a discount
               </Typography>
             )}
             {product?.dailydeal?.length > 0 && (
@@ -375,7 +375,7 @@ const ProductCheckoutComponent = ({ product, invoiceId }) => {
                   setShowPackageModal(true);
                 }}
               >
-                Apply a daily deal({product?.dailydeal?.length} available)
+                Apply a daily deal
               </Typography>
             )}
           </Box>

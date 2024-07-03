@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useReactToPrint } from 'react-to-print';
 import { ButtonBase, Menu } from '@mui/material';
 import MenuItem from '@mui/material/MenuItem';
 import {
@@ -54,6 +55,9 @@ export const ProductPurchaseCheckout = () => {
     showModal: false,
     value: '',
   });
+
+  const printAreaRef = useRef<HTMLDivElement>(null);
+  const handlePrint = useReactToPrint({ content: () => printAreaRef.current });
   useEffect(() => {
     // Map purchaseOrdersDetails.products to an array of objects containing id and receivedQuantity
     const initialReceivedQuantity =
@@ -66,15 +70,6 @@ export const ProductPurchaseCheckout = () => {
 
   const navigate = useNavigate();
   const location = useLocation();
-  // const downloadPageAsPdf = () => {
-  //   const input = document.body;
-  //   html2canvas(input).then((canvas) => {
-  //     const imgData = canvas.toDataURL('image/png');
-  //     const pdf = new jsPDF();
-  //     pdf.addImage(imgData, 'PNG', 0, 0);
-  //     pdf.save('download.pdf');
-  //   });
-  // };
 
   return (
     <>
@@ -107,6 +102,7 @@ export const ProductPurchaseCheckout = () => {
         }
       ></AlertModal>
       <Grid
+        ref={printAreaRef}
         container
         mr={25}
         p={2}
@@ -117,6 +113,14 @@ export const ProductPurchaseCheckout = () => {
           backgroundColor: (theme: any) => theme.palette.background.paper,
           width: 'auto',
           maxWidth: '100% !important',
+          '@media print': {
+            '& #supplier': {
+              display: 'none',
+            },
+            '& #moreButton': {
+              display: 'none',
+            },
+          },
         }}
         direction='column'
         m={2}
@@ -134,7 +138,7 @@ export const ProductPurchaseCheckout = () => {
               </Body2>
             </Grid>
           </Box>
-          <Box>
+          <Box id='supplier'>
             {/* <Body2>Supplier Receipt Number</Body2> */}
             <InputText
               value={SupplierReceiptNumber.value}
@@ -178,6 +182,7 @@ export const ProductPurchaseCheckout = () => {
                 <>
                   <ButtonBase
                     {...bindTrigger(popupState)}
+                    id='moreButton'
                     sx={{
                       display: 'flex',
                       alignItems: 'center',
@@ -234,12 +239,9 @@ export const ProductPurchaseCheckout = () => {
                       <DeleteSvg style={{ width: 15, height: 15 }} />
                       <Subtitle3>Delete</Subtitle3>
                     </MenuItem>
-                    <MenuItem
-                      sx={{ gap: 1, py: 1 }}
-                      onClick={() => window.print()}
-                    >
+                    <MenuItem sx={{ gap: 1, py: 1 }} onClick={handlePrint}>
                       <DownloadSvg style={{ width: 15, height: 15 }} />
-                      <Subtitle3>Download</Subtitle3>
+                      <Subtitle3>Print</Subtitle3>
                     </MenuItem>
                   </Menu>
                 </>
