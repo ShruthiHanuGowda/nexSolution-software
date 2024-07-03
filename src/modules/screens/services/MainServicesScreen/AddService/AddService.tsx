@@ -101,6 +101,9 @@ export const AddService = () => {
 
   const updateServiceMutation = useUpdateServiceMutation();
   const [alert, setAlert] = useAtom(alertAtom);
+
+  const [selectedVat, setSelectedVat] = useState('');
+
   useEffect(() => {
     if (serviceDetail) {
       // Set Formik values based on serviceDetail
@@ -179,6 +182,7 @@ export const AddService = () => {
     });
     setImageURLs(newImagesUrls);
   };
+
   const {
     values,
     errors,
@@ -216,13 +220,12 @@ export const AddService = () => {
     onSubmit,
   });
 
-  console.log(
-    'serviceDetail?.vat?.id,',
-    values,
-    vats?.results?.find((vat) => vat.id === values.vat)?.amount !== 0
-      ? vats?.results?.find((vat) => vat.id === values.vat)?.amount
-      : 'Select an option'
-  );
+  useEffect(() => {
+    // Update selectedVat when vats data changes
+    const vat = vats?.results?.find((vat) => vat.id === values.vat);
+    setSelectedVat(vat?.amount || 'Select an option');
+  }, [vats, values.vat]);
+
   return (
     <>
       <Grid {...containerStyles} direction='column'>
@@ -564,36 +567,27 @@ export const AddService = () => {
               >
                 Vat
               </Body2>
-              {isVatLoading ? (
-                <div>Loading...</div>
-              ) : (
-                <Select
-                  fullWidth
-                  id='vat'
-                  onBlur={handleBlur}
-                  value={
-                    vats?.results?.find((vat) => vat.id === values.vat)
-                      ?.amount !== 0
-                      ? vats?.results?.find((vat) => vat.id === values.vat)
-                          ?.amount
-                      : 'Select an option'
-                  }
-                  onChange={(e) => {
-                    const selectedVatAmount = e.target.value;
-                    const selectedVat = vats?.results?.find(
-                      (vat) => vat.amount === selectedVatAmount
-                    );
-                    setFieldValue('vat', selectedVat?.id as string);
-                  }}
-                  renderValue={(selected) => selected}
-                >
-                  {vats?.results?.map((vat) => (
-                    <MenuItem key={vat.id} value={vat.amount}>
-                      {vat.amount}
-                    </MenuItem>
-                  ))}
-                </Select>
-              )}
+
+              <Select
+                fullWidth
+                id='vat'
+                onBlur={handleBlur}
+                value={selectedVat}
+                onChange={(e) => {
+                  const selectedVatAmount = e.target.value;
+                  const selectedVat = vats?.results?.find(
+                    (vat) => vat.amount === selectedVatAmount
+                  );
+                  setFieldValue('vat', selectedVat?.id as string);
+                }}
+                renderValue={(selected) => selected}
+              >
+                {vats?.results?.map((vat) => (
+                  <MenuItem key={vat.id} value={vat.amount}>
+                    {vat.amount}
+                  </MenuItem>
+                ))}
+              </Select>
               {errors.vat && touched.vat && (
                 <ErrorTitle>{errors.vat}</ErrorTitle>
               )}
