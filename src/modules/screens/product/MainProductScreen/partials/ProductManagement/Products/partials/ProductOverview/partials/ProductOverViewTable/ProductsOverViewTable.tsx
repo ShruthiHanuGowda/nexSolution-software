@@ -54,9 +54,9 @@ export const ProductOverviewTable = () => {
 
     setPurchaseOrder({
       ...purchaseOrder,
-      subTotal: totalSub,
-      totalVat: totalVat,
-      totalPrice: totalPrice,
+      subTotal: Math.floor(totalSub * 100) / 100,
+      totalVat: Math.floor(totalVat * 100) / 100,
+      totalPrice: Math.floor(totalPrice * 100) / 100,
     });
   }, [purchaseOrder?.products]);
 
@@ -153,12 +153,11 @@ export const ProductOverviewTable = () => {
                   prices[index] * quantity[index] * (row.vat / 100)
               )
                 ? 0
-                : Number(
-                    (
-                      prices[index] * quantity[index] +
-                      prices[index] * quantity[index] * (row.vat / 100)
-                    ).toFixed(2)
-                  );
+                : Math.floor(
+                    (prices[index] * quantity[index] +
+                      prices[index] * quantity[index] * (row.vat / 100)) *
+                      100
+                  ) / 100;
               return (
                 <TableRow
                   key={row.id}
@@ -203,15 +202,15 @@ export const ProductOverviewTable = () => {
                         newQuantities[index] = Number(e.target.value);
 
                         // Calculate the VAT and subtotal with the new quantity
-                        let vatAmount =
+                        const vatAmount =
                           prices[index] *
                           newQuantities[index] *
                           (row.vat / 100);
-                        let subtotal = prices[index] * newQuantities[index];
+                        const subtotal = prices[index] * newQuantities[index];
 
                         // Format vatAmount and subtotal to two decimal places
-                        vatAmount = Number(vatAmount.toFixed(2));
-                        subtotal = Number(subtotal.toFixed(2));
+                        // vatAmount = Number(vatAmount.toFixed(2));
+                        // subtotal = Number(subtotal.toFixed(2));
 
                         setQuantity(newQuantities);
 
@@ -223,9 +222,7 @@ export const ProductOverviewTable = () => {
                                   ...product,
                                   vatAmount,
                                   subtotal,
-                                  total: Number(
-                                    (vatAmount + subtotal).toFixed(2)
-                                  ),
+                                  total: vatAmount + subtotal,
                                   quantity: newQuantities[index],
                                 }
                               : product
@@ -256,13 +253,13 @@ export const ProductOverviewTable = () => {
                         newPrices[index] = Number(e.target.value);
 
                         // Calculate the VAT and subtotal with the new price
-                        let vatAmount =
+                        const vatAmount =
                           newPrices[index] * quantity[index] * (row.vat / 100);
-                        let subtotal = newPrices[index] * quantity[index];
+                        const subtotal = newPrices[index] * quantity[index];
 
                         // Format vatAmount and subtotal to two decimal places
-                        vatAmount = Number(vatAmount.toFixed(2));
-                        subtotal = Number(subtotal.toFixed(2));
+                        // vatAmount = Number(vatAmount.toFixed(2));
+                        // subtotal = Number(subtotal.toFixed(2));
 
                         setPrices(newPrices);
 
@@ -274,9 +271,7 @@ export const ProductOverviewTable = () => {
                                   ...product,
                                   vatAmount,
                                   subtotal,
-                                  total: Number(
-                                    (vatAmount + subtotal).toFixed(2)
-                                  ),
+                                  total: vatAmount + subtotal,
                                   price: newPrices[index],
                                 }
                               : product
