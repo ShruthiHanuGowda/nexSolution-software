@@ -70,7 +70,6 @@ const UploadImages: FunctionComponent<Props> = ({
       formik.setFieldValue(name, undefined);
     }
   };
-  console.log('fieldValue', fieldValue);
   return (
     <Stack direction='column'>
       <Grid item mt={4} sx={{ display: 'flex', justifyContent: 'row' }}>

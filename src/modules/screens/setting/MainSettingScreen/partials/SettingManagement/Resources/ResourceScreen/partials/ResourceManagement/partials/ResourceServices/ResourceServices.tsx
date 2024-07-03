@@ -14,7 +14,6 @@ export const ResourceServices = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { resourceServices, isLoading, isSuccess } = useGetResourceService(id);
-  console.log('resourceServices: ', resourceServices);
 
   return (
     <Grid container lg={8}>
