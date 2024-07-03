@@ -1,16 +1,18 @@
-import { loginResponseAtom } from 'apis/Login/AuthApi';
-import { useAtomValue, useSetAtom } from 'jotai';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
+import axios from 'axios';
+import dayjs from 'dayjs';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import {
   initialPurchaseOrder,
   purchaseOrderAtom,
 } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder';
-import axios from 'axios';
-import dayjs from 'dayjs';
 
 const fetchPurchaseOrders = async (
   branchId: string,
@@ -130,7 +132,10 @@ const createPurchaseOrder = async (
   purchaseOrder: any,
   token: string
 ) => {
-  const validpurchaseOrder = { ...purchaseOrder, orderDate: dayjs(purchaseOrder.orderDate).format('YYYY-MM-DD') }
+  const validpurchaseOrder = {
+    ...purchaseOrder,
+    orderDate: dayjs(purchaseOrder.orderDate).format('YYYY-MM-DD'),
+  };
   const response = await fetch(`${BASE_URL}/purchaseOrder`, {
     method: 'POST',
     headers: {
@@ -141,7 +146,8 @@ const createPurchaseOrder = async (
     body: JSON.stringify(validpurchaseOrder),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
 };
@@ -152,6 +158,7 @@ export const useCreatePurchaseOrder = () => {
   const navigate = useNavigate();
   const setPurchaseOrder = useSetAtom(purchaseOrderAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
+  const setAlert = useSetAtom(alertAtom);
 
   return useMutation(
     (purchaseOrder: any) => {
@@ -169,6 +176,19 @@ export const useCreatePurchaseOrder = () => {
         queryClient.refetchQueries('purchaseOrders');
         navigate('/en/product/purchase-order');
         setPurchaseOrder(initialPurchaseOrder);
+        setAlert({
+          open: true,
+          message: 'Purchase order successfully created!',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
@@ -302,19 +322,19 @@ export const usePurchaseReorder = () => {
   );
 };
 
-
-export const purchaseOrderSupplierReceiptNumberApi = async (id: string, supplierReceiptNumber: string): Promise<any> => {
-  const response = await axios.patch(`${BASE_URL}/purchaseOrder/${id}/supplierReceiptNumber`, { supplierReceiptNumber });
+export const purchaseOrderSupplierReceiptNumberApi = async (
+  id: string,
+  supplierReceiptNumber: string
+): Promise<any> => {
+  const response = await axios.patch(
+    `${BASE_URL}/purchaseOrder/${id}/supplierReceiptNumber`,
+    { supplierReceiptNumber }
+  );
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
   return response.data;
-}
-
-
-
-
-
+};
 
 const fetchPurchaseChangeStatus = async (
   branchId: string,
