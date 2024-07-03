@@ -54,9 +54,9 @@ export const ProductOverviewTable = () => {
 
     setPurchaseOrder({
       ...purchaseOrder,
-      subTotal: Math.floor(totalSub * 100) / 100,
-      totalVat: Math.floor(totalVat * 100) / 100,
-      totalPrice: Math.floor(totalPrice * 100) / 100,
+      subTotal: (Math.floor(totalSub * 100) / 100).toFixed(2),
+      totalVat: (Math.floor(totalVat * 100) / 100).toFixed(2),
+      totalPrice: (Math.floor(totalPrice * 100) / 100).toFixed(2),
     });
   }, [purchaseOrder?.products]);
 
@@ -153,11 +153,13 @@ export const ProductOverviewTable = () => {
                   prices[index] * quantity[index] * (row.vat / 100)
               )
                 ? 0
-                : Math.floor(
-                    (prices[index] * quantity[index] +
-                      prices[index] * quantity[index] * (row.vat / 100)) *
-                      100
-                  ) / 100;
+                : (
+                    Math.floor(
+                      (prices[index] * quantity[index] +
+                        prices[index] * quantity[index] * (row.vat / 100)) *
+                        100
+                    ) / 100
+                  ).toFixed(2);
               return (
                 <TableRow
                   key={row.id}
