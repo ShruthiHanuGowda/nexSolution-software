@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useTheme } from '@mui/system';
 import { useGePurchaseOrderDetails } from 'apis/PurchaseOrder/PurchaseOrderApi';
 import { formatDate, getCurrentDate } from 'helpers/date';
@@ -26,22 +26,29 @@ export const ReorderProducts = () => {
   const [addSingleProd, setAddSingleProd] = useState<boolean>(false);
   const [priceModal, setPriceModal] = useState(false);
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
-  const { pathname } = useLocation();
   const { id } = useParams();
   const { data: purchaseOrderDetails } = useGePurchaseOrderDetails(id);
 
-  console.log('pathname', pathname);
   useEffect(() => {
     if (purchaseOrderDetails) {
+      // Map through the products and set the total of each product to 0
+      const productsWithTotalZero = purchaseOrderDetails?.products?.map(
+        (product) => ({
+          ...product,
+          total: 0,
+        })
+      );
+
       setPurchaseOrder({
         ...purchaseOrder,
         vendor: purchaseOrderDetails?.vendor,
         recipientAddress: purchaseOrderDetails?.recipientAddress,
-        products: purchaseOrderDetails?.products,
+        products: productsWithTotalZero,
         orderDate: getCurrentDate(),
       });
     }
   }, [purchaseOrderDetails]);
+
   const handleNextClick = () => {
     const invalidProductExists =
       purchaseOrder?.products?.some(
@@ -202,11 +209,7 @@ export const ReorderProducts = () => {
           >
             Cancel
           </Button>
-          <Button
-            sx={{ borderRadius: '10px !important', px: 5 }}
-            variant='contained'
-            onClick={handleNextClick}
-          >
+          <Button sx={{ px: 5 }} variant='contained' onClick={handleNextClick}>
             Next
           </Button>
         </Box>

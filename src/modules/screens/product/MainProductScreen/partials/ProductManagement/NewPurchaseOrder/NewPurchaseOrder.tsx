@@ -54,9 +54,9 @@ export const initialPurchaseOrder = {
   orderDate: null,
   products: null,
   status: 'close',
-  totalPrice: null,
-  totalVat: null,
-  subTotal: null,
+  totalPrice: 0,
+  totalVat: 0,
+  subTotal: 0,
   totalReceivedPrice: 0,
 };
 

@@ -32,35 +32,31 @@ export const ProductOverviewTable = () => {
   });
   const { data: vendorDetails } = useGetVendorDetails(id);
   useEffect(() => {
-    let totalSum = purchaseOrder?.products?.reduce(
-      (sum, product) => sum + (product?.total || 0),
-      0
-    );
-    let totalVat = purchaseOrder?.products?.reduce(
-      (sum, product) => sum + (product?.vatAmount || 0),
-      0
-    );
-    let totalSub = purchaseOrder?.products?.reduce(
-      (sum, product) => sum + (product?.subtotal || 0),
-      0
-    );
+    const products = purchaseOrder?.products;
+    let totalPrice = 0;
+    let totalVat = 0;
+    let totalSub = 0;
 
-    // Format totalSum, totalVat, and totalSub to two decimal places
-    totalSum = isNaN(Number(totalSum?.toFixed(2)))
-      ? 0
-      : Number(totalSum?.toFixed(2));
-    totalVat = isNaN(Number(totalVat?.toFixed(2)))
-      ? 0
-      : Number(totalVat?.toFixed(2));
-    totalSub = isNaN(Number(totalSub?.toFixed(2)))
-      ? 0
-      : Number(totalSub?.toFixed(2));
+    if (products) {
+      totalPrice = products.reduce(
+        (sum, product) => sum + (product?.total || 0),
+        0
+      );
+      totalVat = products.reduce(
+        (sum, product) => sum + (product?.vatAmount || 0),
+        0
+      );
+      totalSub = products.reduce(
+        (sum, product) => sum + (product?.subtotal || 0),
+        0
+      );
+    }
 
     setPurchaseOrder({
       ...purchaseOrder,
       subTotal: totalSub,
       totalVat: totalVat,
-      totalPrice: totalSum,
+      totalPrice: totalPrice,
     });
   }, [purchaseOrder?.products]);
 
@@ -76,6 +72,7 @@ export const ProductOverviewTable = () => {
       });
     }
   }, [vendorDetails]);
+
   const handleDeleteItem = () => {
     const updatedProducts = purchaseOrder.products.filter(
       (product) => product.id !== selectedItem.id
