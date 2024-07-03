@@ -1,5 +1,6 @@
 /* eslint-disable no-unsafe-optional-chaining */
 import { createRef, useEffect, useState } from 'react';
+import { useInView } from 'react-intersection-observer';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import listPlugin from '@fullcalendar/list';
@@ -78,7 +79,6 @@ import { WaitListInfoDrawer } from './partials/WaitListDrawer/WaitListInfoDrawer
 import { WorkingHourNotifyModal } from './partials/WorkingHourNotifyModal';
 import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
-
 // import 'tippy.js/dist/tippy.css'; // optional for styling
 
 export type TimeBoxType = {
@@ -110,6 +110,9 @@ export const newAppintmentTimeAtom = atom(false);
 
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
+  const [ref, inView] = useInView({
+    threshold: 0,
+  });
   const lang = useAtomValue(languageAtom);
   const [openMoveModal, setOpenMoveModal] = useState({
     open: false,
@@ -173,6 +176,7 @@ const MainAppointmentScreen = () => {
     appointmentFilter.startDate,
     appointmentFilter.endDate
   );
+
   useEffect(() => {
     // Add a delay before calling updateSize
     const timer = setTimeout(() => {
@@ -914,7 +918,7 @@ const MainAppointmentScreen = () => {
         />
         <Box
           sx={{
-            display: 'flex',
+            display: inView ? 'none' : 'flex',
             width: '100%',
             justifyContent: 'space-around',
             pt: 1,
@@ -923,7 +927,6 @@ const MainAppointmentScreen = () => {
             zIndex: 100,
             backgroundColor: '#f7f7f9',
             paddingLeft: '34px',
-            paddingRight: '34px',
           }}
         >
           {employees?.map((item) => (
@@ -1033,6 +1036,35 @@ const MainAppointmentScreen = () => {
                   key={item.employee.id}
                   data-employee-id={item.employee.id}
                 >
+                  <Box
+                    ref={ref}
+                    id='avatarWrapper'
+                    sx={{ display: 'flex', justifyContent: 'center' }}
+                  >
+                    <AvatarsWrapper
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        mb: 2,
+                      }}
+                      id='sticky-avatar'
+                      employeeIdsLength={employees?.length}
+                    >
+                      <Avatar
+                        sx={{
+                          width: 36,
+                          height: 36,
+                          mr: 1,
+                        }}
+                        alt='customer'
+                        src={item?.employee?.image}
+                      />
+                      <Body2 sx={{ fontSize: '16px', fontWeight: 500 }}>
+                        {item?.employee?.name}
+                      </Body2>
+                    </AvatarsWrapper>
+                  </Box>
                   <FullCalendar
                     locale={lang === 'ar' ? 'ar' : 'en'}
                     data-employee-id={item.employee.id}
@@ -1188,7 +1220,6 @@ const MainAppointmentScreen = () => {
           handleSelectAppointment();
         }}
       />
-      {/* <ExistAppointmentNotifyModal /> */}
     </>
   );
 };
