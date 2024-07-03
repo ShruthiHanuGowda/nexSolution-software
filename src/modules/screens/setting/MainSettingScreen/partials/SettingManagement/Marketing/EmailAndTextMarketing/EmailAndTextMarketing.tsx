@@ -194,7 +194,6 @@ export const EmailAndTextMarketing = ({ edit }) => {
     onSubmit,
   });
 
-  console.log('erros: ', formik.errors);
   return (
     <>
       <form onSubmit={formik.handleSubmit} autoComplete='off'>

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Button, Typography } from '@mui/material';
 import {
   useGetInvoiceDetail,
@@ -5,7 +6,6 @@ import {
   usePostInvoicePay,
 } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
-import { useEffect, useState } from 'react';
 
 import { Box, Divider, H5, InputText } from '@flyksoft/design/components';
 import { ArrowLeft } from '@flyksoft/icons/svg';
@@ -87,12 +87,6 @@ export const PaymentDrawer = () => {
       },
     });
   };
-  console.log(
-    'paymentInfo',
-    paymentInfo,
-    remainingBalance,
-    parseFloat(remainingBalance).toFixed(2)
-  );
 
   useEffect(() => {
     if (invoiceDetails) {
@@ -122,13 +116,7 @@ export const PaymentDrawer = () => {
         (sum, method) => sum + Number(method.amount),
         0
       );
-      console.log(
-        'sumOfAmounts',
-        sumOfAmounts,
-        Number(paymentInfo.total),
-        Number(paymentInfo?.usedPoints?.discount) +
-          Number(paymentInfo.giftCard.balance)
-      );
+
       setRemainingBalance(
         Number(paymentInfo.total) -
           (sumOfAmounts +
