@@ -163,7 +163,7 @@ export const ProductListFilterDrawer: FunctionComponent<
         >
           <Button variant='outlined'>Cancel</Button>
           <Button
-            sx={{ borderRadius: '10px !important', px: 4 }}
+            sx={{ px: 4 }}
             variant='contained'
             onClick={() => {
               setProductFilter({

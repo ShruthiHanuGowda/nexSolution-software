@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ButtonBase, Menu } from '@mui/material';
 import MenuItem from '@mui/material/MenuItem';
 import {
@@ -9,8 +11,6 @@ import {
 } from 'apis/PurchaseOrder/PurchaseOrderApi';
 import { formatDate } from 'helpers/date';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { Subtitle3 } from '@flyksoft/design';
 import {
@@ -50,7 +50,10 @@ export const ProductPurchaseCheckout = () => {
   const deletePurchaseOrder = useDeletePurchaseOrder();
   const purchaseOrderReceive = usePurchaseOrderReceive(id);
   const changeStatus = usePurchaseChangeStatus(id);
-  const [SupplierReceiptNumber, setSupplierReceiptNumber] = useState({ showModal: false, value: '' })
+  const [SupplierReceiptNumber, setSupplierReceiptNumber] = useState({
+    showModal: false,
+    value: '',
+  });
   useEffect(() => {
     // Map purchaseOrdersDetails.products to an array of objects containing id and receivedQuantity
     const initialReceivedQuantity =
@@ -82,16 +85,27 @@ export const ProductPurchaseCheckout = () => {
         cancelText={'cancel'}
         onSubmit={async () => {
           try {
-            await purchaseOrderSupplierReceiptNumberApi(String(id), SupplierReceiptNumber.value);
-            setSupplierReceiptNumber({ value: '', showModal: false })
-          } catch (error) {
-
-          }
+            await purchaseOrderSupplierReceiptNumberApi(
+              String(id),
+              SupplierReceiptNumber.value
+            );
+            setSupplierReceiptNumber({ value: '', showModal: false });
+          } catch (error) {}
         }}
-        onCancel={() => setSupplierReceiptNumber({ ...SupplierReceiptNumber, showModal: false })}
+        onCancel={() =>
+          setSupplierReceiptNumber({
+            ...SupplierReceiptNumber,
+            showModal: false,
+          })
+        }
         isOpen={SupplierReceiptNumber.showModal}
-        onClose={() => setSupplierReceiptNumber({ ...SupplierReceiptNumber, showModal: false })}
-      ></AlertModal >
+        onClose={() =>
+          setSupplierReceiptNumber({
+            ...SupplierReceiptNumber,
+            showModal: false,
+          })
+        }
+      ></AlertModal>
       <Grid
         container
         mr={25}
@@ -124,7 +138,12 @@ export const ProductPurchaseCheckout = () => {
             {/* <Body2>Supplier Receipt Number</Body2> */}
             <InputText
               value={SupplierReceiptNumber.value}
-              onChange={(e) => setSupplierReceiptNumber({ ...SupplierReceiptNumber, value: e.target.value })}
+              onChange={(e) =>
+                setSupplierReceiptNumber({
+                  ...SupplierReceiptNumber,
+                  value: e.target.value,
+                })
+              }
               size='tiny'
               sx={{
                 width: '368px',
@@ -139,13 +158,15 @@ export const ProductPurchaseCheckout = () => {
                 },
               }}
               placeholder='Supplier Receipt Number'
-
             />
             <Button
               sx={{ borderRadius: '5px !important', px: 5 }}
               variant='contained'
               onClick={() => {
-                setSupplierReceiptNumber({ ...SupplierReceiptNumber, showModal: true })
+                setSupplierReceiptNumber({
+                  ...SupplierReceiptNumber,
+                  showModal: true,
+                });
               }}
             >
               Save
@@ -414,9 +435,10 @@ export const ProductPurchaseCheckout = () => {
             }
           }}
         >
-          {location.pathname.includes('purchase-received') ||
-            location.pathname.includes('purchase-checkout')
-            ? 'Received PO'
+          {location.pathname.includes('purchase-received')
+            ? // ||
+              // location.pathname.includes('purchase-checkout')
+              'Received PO'
             : 'Send PO'}
         </Button>
       </Box>
