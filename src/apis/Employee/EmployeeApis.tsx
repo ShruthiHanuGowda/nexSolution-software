@@ -601,7 +601,7 @@ export const useGetWorkingHours = (
     isLoading,
     isError,
   } = useQuery({
-    queryKey: ['workingHours', startDate, endDate],
+    queryKey: ['workingHours', startDate, endDate, employeeId],
     queryFn: () =>
       axios
         .get(

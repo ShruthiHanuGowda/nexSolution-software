@@ -1,7 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Box, Chip, InputLabel, Select as MuiSelect, Typography } from '@mui/material';
 import type { ForwardRefRenderFunction } from 'react';
 import { forwardRef, useEffect, useState } from 'react';
+import {
+  Box,
+  Chip,
+  InputLabel,
+  Select as MuiSelect,
+  Typography,
+} from '@mui/material';
 
 import type { SelectComponentProps } from './types';
 const SelectComponent: ForwardRefRenderFunction<
@@ -34,16 +40,22 @@ const SelectComponent: ForwardRefRenderFunction<
           {label}
         </InputLabel>
       )}
-     { value.length===0&&<Typography variant="body2" color="initial" sx={{position:'absolute' ,mt:"10px",ml:"10pxçç"}}>{placeholder}</Typography>}
+      {value?.length === 0 && (
+        <Typography
+          variant='body2'
+          color='initial'
+          sx={{ position: 'absolute', mt: '10px', ml: '10pxçç' }}
+        >
+          {placeholder}
+        </Typography>
+      )}
       <MuiSelect
         {...restProps}
         ref={ref}
         value={value}
-        label={value ?'' : label}
-       
+        label={value ? '' : label}
         onChange={(event) => setValue(event.target.value)}
         renderValue={(selected) => {
-       
           return (
             <Box
               sx={{
@@ -56,36 +68,34 @@ const SelectComponent: ForwardRefRenderFunction<
                 zIndex: 2,
               }}
             >
-          
-
-
-              {
-                selected ?
-                  props.multiple ?
-                    selected && selected.map((item: any) => (
-                      <Chip
-                        label={item}
-                        variant='filled'
-                        sx={{
-                          bgcolor: (theme) => theme.palette.grey['300'],
-                          '& .MuiChip-label ': {
-                            padding: '2px 6px',
-
-                          }
-
-                        }}
-                      />
-                    )) : (
-                      <> {selected}</>
-                    )
-                  : <>{placeholder}</>}
+              {selected ? (
+                props.multiple ? (
+                  selected &&
+                  selected.map((item: any) => (
+                    <Chip
+                      label={item}
+                      variant='filled'
+                      sx={{
+                        bgcolor: (theme) => theme.palette.grey['300'],
+                        '& .MuiChip-label ': {
+                          padding: '2px 6px',
+                        },
+                      }}
+                    />
+                  ))
+                ) : (
+                  <> {selected}</>
+                )
+              ) : (
+                <>{placeholder}</>
+              )}
             </Box>
-          )
+          );
         }}
       >
         {children}
-      </MuiSelect >
-    </Box >
+      </MuiSelect>
+    </Box>
   );
 };
 

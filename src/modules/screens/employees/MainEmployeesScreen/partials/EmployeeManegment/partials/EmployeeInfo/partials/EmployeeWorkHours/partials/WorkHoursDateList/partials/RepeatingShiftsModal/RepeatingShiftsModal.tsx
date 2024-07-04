@@ -1,3 +1,12 @@
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import {
+  useCreateWorkingHours,
+  useGetWorkingHoursForDate,
+} from 'apis/Employee/EmployeeApis';
+import moment from 'moment';
+
 import {
   Body1,
   Box,
@@ -9,14 +18,7 @@ import {
 import { FormControlLabel, Switch } from '@flyksoft/design/components';
 import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
 import { NotScheduleSelect } from '@flyksoft/modules/Components/RepeatingShiftsModal/partials/NotScheduleSelect/NotScheduleSelect';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import {
-  useCreateWorkingHours,
-  useGetWorkingHoursForDate,
-} from 'apis/Employee/EmployeeApis';
-import moment from 'moment';
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
+
 import { Shift } from './partials/shift/shift';
 
 type ShiftItem = {
@@ -67,7 +69,6 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
       setNotWorking(true);
     }
   }, [props?.reason]);
-
 
   useEffect(() => {
     if (allShiftsForDate) {
@@ -346,7 +347,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               Cancel
             </Button>
             <Button
-              sx={{ borderRadius: '10px !important', px: 6 }}
+              sx={{ px: 6 }}
               variant='contained'
               disabled={isLoading || isCreateLoading}
               onClick={() => submit()}
