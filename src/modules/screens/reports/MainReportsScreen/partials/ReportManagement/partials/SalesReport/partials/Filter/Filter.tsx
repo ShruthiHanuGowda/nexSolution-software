@@ -134,7 +134,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
               startDate={date.startDate}
               handleStartDate={(val) => { console.log(val), setDate({ ...date, startDate: val }) }}
               endData={date.endDate ? date.endDate : ''}
-              handleEndData={(val) => { console.log(val); setDate({ ...date, endDate: val }) }}
+              handleEndData={(val) => { console.log(val); setDate({ ...date, endDate: val });setShowFilter(false); }}
             />
           )}
 
