@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useGetSearchServiceQuery } from 'apis/Service/serviceApis';
 import { useAtom } from 'jotai';
 
@@ -22,6 +23,8 @@ const AddServiceMenu = () => {
   const [waitlistFilter, setWaitlistFilter] = useAtom(waitlistFilterAtom);
 
   const { data: searchService } = useGetSearchServiceQuery(serviceQuery);
+
+  const { t } = useTranslation();
 
   const serviceList =
     searchService?.results
@@ -91,7 +94,7 @@ const AddServiceMenu = () => {
               {...params}
               value={serviceQuery}
               onChange={(e) => setServiceQuery(e.target.value)}
-              placeholder='Search service...'
+              placeholder={t('Search service')}
               sx={{
                 '& .MuiAutocomplete-endAdornment': {
                   display: 'none',
@@ -119,7 +122,7 @@ const AddServiceMenu = () => {
                 cursor: 'pointer',
               }}
             >
-              Add Service
+              {t('Add Service')}
             </Body2>
           </Box>
         )

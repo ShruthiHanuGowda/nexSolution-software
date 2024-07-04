@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Button, Typography } from '@mui/material';
 import { useAddGiftCardToInvoice } from 'apis/Invoice/invoiceApi';
 
@@ -7,6 +8,9 @@ import { InputText } from '@flyksoft/design/components';
 const AddGiftCard = ({ onClose, invoiceId }) => {
   const [giftNumber, setGiftNumber] = useState();
   const createGiftCart = useAddGiftCardToInvoice(invoiceId);
+
+  const { t } = useTranslation();
+
   const handleAdd = () => {
     createGiftCart.mutate(giftNumber, {
       onSuccess: () => {
@@ -23,7 +27,7 @@ const AddGiftCard = ({ onClose, invoiceId }) => {
           fontWeight: 600,
         }}
       >
-        Gift Card
+        {t('Gift Card')}
       </Typography>
       <InputText
         sx={{
@@ -35,7 +39,7 @@ const AddGiftCard = ({ onClose, invoiceId }) => {
             fontSize: '14px',
           },
         }}
-        placeholder='Enter the gift card number'
+        placeholder={t('Enter the gift card number')}
         value={giftNumber}
         onChange={(e) => setGiftNumber(e.target.value)}
       />

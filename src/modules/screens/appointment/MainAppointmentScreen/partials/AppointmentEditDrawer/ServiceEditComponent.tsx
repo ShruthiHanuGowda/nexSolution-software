@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Autocomplete,
   CircularProgress,
@@ -13,7 +14,7 @@ import {
 } from 'helpers/date';
 import { useAtomValue } from 'jotai';
 
-import { Body2, Box, Divider, FormControl } from '@flyksoft/design/components';
+import { Body2, Box, Divider } from '@flyksoft/design/components';
 import { TrashSvg } from '@flyksoft/icons/svg';
 
 import { appintmentTimeAtom } from '../../MainAppointmentScreen';
@@ -24,6 +25,8 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
 
   const initialTime = convertTimeToTimePicker(service?.startAt);
   const [startTime, setStartTime] = useState(initialTime);
+
+  const { t } = useTranslation();
 
   const { data: servicesEmployee, isLoading } = useGetServicesEmployeeQuery(
     service.service,
@@ -65,7 +68,7 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
           />
         </Box>
         <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
-          <Body2 sx={{ fontSize: '12px', color: '#808080' }}>with</Body2>
+          <Body2 sx={{ fontSize: '12px', color: '#808080' }}>{t('with')}</Body2>
           {isLoading ? (
             <CircularProgress
               sx={{
@@ -119,7 +122,9 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
         </Box>
         <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
           <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-            <Body2 sx={{ fontSize: '12px', color: '#808080', mr: 1 }}>at</Body2>
+            <Body2 sx={{ fontSize: '12px', color: '#808080', mr: 1 }}>
+              {t('at')}
+            </Body2>
             <TimePicker
               sx={{
                 width: '125px',
@@ -151,7 +156,9 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
             />
           </Box>
           <Box sx={{ display: 'flex', gap: 1 }}>
-            <Body2 sx={{ fontSize: '12px', color: '#808080' }}>for</Body2>
+            <Body2 sx={{ fontSize: '12px', color: '#808080' }}>
+              {t('for')}
+            </Body2>
             <Body2>{service?.duration}</Body2>
           </Box>
         </Box>
@@ -161,29 +168,6 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
   );
 };
 export default ServiceEditComponent;
-
-const StyledFormControl = styled(FormControl)({
-  mr: 4,
-  minWidth: 120,
-  '& .MuiInputBase-root': {
-    border: 'unset',
-  },
-  '& .MuiInputBase-root:hover': {
-    border: 'unset',
-  },
-  '& .MuiSelect-root:hover': {
-    border: 'unset',
-  },
-  '& .MuiInput-input:focus': {
-    backgroundColor: 'unset',
-  },
-  '& .MuiInput-underline:before': {
-    borderBottom: 'unset',
-  },
-  '& .MuiInput-underline:hover:before': {
-    borderBottom: 'unset',
-  },
-});
 
 const StyledAutocomplete = styled(Autocomplete)({
   pl: { lg: 5, xs: 4 },

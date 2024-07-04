@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Box, Button, Grid } from '@mui/material';
 import { useCreateCustomerShortCut } from 'apis/Customer/customerApi';
 import { useFormik } from 'formik';
@@ -12,6 +13,7 @@ import { appointmentAtom } from '../../../MainAppointmentScreen';
 const AddNewCustomer = ({ onClose }) => {
   const createCustomer = useCreateCustomerShortCut();
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
+  const { t } = useTranslation();
 
   const formik = useFormik({
     initialValues: {
@@ -64,14 +66,14 @@ const AddNewCustomer = ({ onClose }) => {
             fontWeight={500}
             sx={{ color: '#808080' }}
           >
-            First Name
+            {t('First Name')}
           </Body2>
           <InputText
             name='firstName'
             value={formik.values.firstName}
             onChange={formik.handleChange}
             size='small'
-            placeholder='Enter first name'
+            placeholder={t('Enter first name')}
             error={!!formik.errors.firstName && !!formik.touched.firstName}
             helperText={
               formik.errors.firstName && formik.touched.firstName
@@ -87,14 +89,14 @@ const AddNewCustomer = ({ onClose }) => {
             fontWeight={500}
             sx={{ color: '#808080' }}
           >
-            Last Name
+            {t('Last Name')}
           </Body2>
           <InputText
             name='lastName'
             value={formik.values.lastName}
             onChange={formik.handleChange}
             size='small'
-            placeholder='Enter last name'
+            placeholder={t('Enter last name')}
             error={!!formik.errors.lastName && !!formik.touched.lastName}
             helperText={
               formik.errors.lastName && formik.touched.lastName
@@ -140,14 +142,14 @@ const AddNewCustomer = ({ onClose }) => {
             fontWeight={500}
             sx={{ color: '#808080' }}
           >
-            Email
+            {t('Email')}
           </Body2>
           <InputText
             name='email'
             value={formik.values.email}
             onChange={formik.handleChange}
             size='small'
-            placeholder='Enter email'
+            placeholder={t('Enter email')}
             error={!!formik.errors.email && !!formik.touched.email}
             helperText={
               formik.errors.email && formik.touched.email
@@ -175,7 +177,7 @@ const AddNewCustomer = ({ onClose }) => {
             },
           }}
           size='small'
-          label='Phone Number'
+          label={t('Phone Number')}
           value={formik.values.phone}
           onChange={(value) => formik.setFieldValue('phone', value)}
           error={!!formik.errors.phone && !!formik.touched.phone}
@@ -185,53 +187,12 @@ const AddNewCustomer = ({ onClose }) => {
               : ''
           }
         />
-        {/* <Box
-          sx={{
-            mt: 3,
-            lg: 12,
-            '& label': {
-              color: (theme) => theme.palette.text.primary,
-            },
-          }}
-        >
-          <Body2
-            sx={{
-              fontSize: '14px',
-              color: '#808080',
-              fontWeight: '500',
-              mb: 1,
-            }}
-          >
-            Country
-          </Body2>
-
-          <Select
-            name='country'
-            fullWidth
-            value={formik.values.country}
-            onChange={formik.handleChange}
-            error={!!formik.errors.country && !!formik.touched.country}
-          >
-            {countries.map((i) => (
-              <MenuItem value={i.code}>{i.label}</MenuItem>
-            ))}
-          </Select>
-          {formik.errors.country && formik.touched.country ? (
-            <FormHelperText sx={{ color: '#D50000' }}>
-              {formik.errors.country}
-            </FormHelperText>
-          ) : null}
-        </Box> */}
         <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, mt: 3 }}>
           <Button variant='outlined' onClick={() => onClose()}>
-            Cancel
+            {t('Cancel')}
           </Button>
-          <Button
-            sx={{ borderRadius: '10px !important', px: 3 }}
-            variant='contained'
-            type='submit'
-          >
-            Create
+          <Button sx={{ px: 3 }} variant='contained' type='submit'>
+            {t('Create')}
           </Button>
         </Box>
       </Box>

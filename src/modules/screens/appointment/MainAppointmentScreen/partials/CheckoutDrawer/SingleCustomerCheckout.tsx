@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Autocomplete, Avatar, createFilterOptions } from '@mui/material';
 import { useGetSearchCustomers } from 'apis/Customer/customerApi';
 import {
@@ -20,6 +21,8 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
   const [showAddCustomer, setShowAddCustomer] = useState(true);
   const [showAddNewCustomer, setShowAddNewCustomer] = useState(false);
   const [searchCustomerPhrase, setSearchCustomerPhrase] = useState(' ');
+
+  const { t } = useTranslation();
 
   const setAlert = useSetAtom(alertAtom);
 
@@ -82,7 +85,7 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
             cursor: 'pointer',
           }}
         >
-          Add Customer
+          {t('Add Customer')}
         </Body2>
       </Box>
     );
@@ -149,7 +152,7 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
               onChange={(e) => {
                 setSearchCustomerPhrase(e.target.value);
               }}
-              placeholder='Search customer...'
+              placeholder={t('Search customer')}
               sx={{
                 '& .MuiAutocomplete-endAdornment': {
                   display: 'none',
@@ -174,7 +177,7 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
                   cursor: 'pointer',
                 }}
               >
-                Add Customer
+                {t('Add Customer')}
               </Body2>
             </Box>
           }
@@ -225,7 +228,7 @@ const SingleCustomerCheckout = ({ invoiceId }) => {
                     </Body2>
                   ) : (
                     <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
-                      Walk in
+                      {t('Walk in')}
                     </Body2>
                   )}
                 </Box>

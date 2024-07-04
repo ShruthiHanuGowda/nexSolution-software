@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Avatar } from '@mui/material';
 import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
 import { useAtom } from 'jotai';
@@ -19,6 +20,8 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
   const [customer, setCustomer] = useState();
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
   const [waitlistFilter, setWaitlistFilter] = useAtom(waitlistFilterAtom);
+
+  const { t } = useTranslation();
 
   const { data: customers } = useGetFilteredCustomer();
 
@@ -94,7 +97,7 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
                     query: e.target.value,
                   });
                 }}
-                placeholder='Search customer...'
+                placeholder={t('Search customer')}
                 sx={{
                   '& .MuiAutocomplete-endAdornment': {
                     display: 'none',
@@ -122,7 +125,7 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
                 cursor: 'pointer',
               }}
             >
-              Add New Customer
+              {t('Add New Customer')}
             </Body2>
           </Box>
         </>
@@ -168,15 +171,6 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
                   <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
                     {customer?.label}
                   </Body2>
-                  {/* <Body2
-                        sx={{
-                          fontSize: '12px',
-                          fontWeight: '500',
-                          color: '#808080',
-                        }}
-                      >
-                        New Customer
-                      </Body2> */}
                 </Box>
                 <TrashSvg
                   sx={{
@@ -184,22 +178,13 @@ const SearchandShowCustomer = ({ setShowAddCustomer }) => {
                     height: '20px',
                   }}
                   fill='#808080'
-                  onClick={
-                    () => {
-                      setCustomer(null);
-                      setWaitlistFilter({
-                        ...waitlistFilter,
-                        customer: '',
-                      });
-                    }
-                    // setAppointmentInfo({
-                    //   ...appointmentInfo,
-                    //   customer: {
-                    //     label: '',
-                    //     id: '',
-                    //   },
-                    // })
-                  }
+                  onClick={() => {
+                    setCustomer(null);
+                    setWaitlistFilter({
+                      ...waitlistFilter,
+                      customer: '',
+                    });
+                  }}
                 />
               </Box>
             </Box>

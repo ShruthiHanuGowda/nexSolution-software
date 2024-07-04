@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { TextField } from '@mui/material';
 
 import { Divider } from '@flyksoft/design/components';
@@ -10,6 +11,7 @@ import AddServiceMenu from './AddServiceMenu';
 
 const NewEntryWaitlist = () => {
   const [note, setNote] = useState('');
+  const { t } = useTranslation();
 
   const [showAddCustomer, setShowAddCustomer] = useState(false);
 
@@ -41,7 +43,7 @@ const NewEntryWaitlist = () => {
         size='small'
         variant='outlined'
         value={note}
-        placeholder='Add note'
+        placeholder={t('Add note')}
         onChange={(e) => {
           setNote(e.target.value);
           setWaitlistFilter((prevFilter) => ({

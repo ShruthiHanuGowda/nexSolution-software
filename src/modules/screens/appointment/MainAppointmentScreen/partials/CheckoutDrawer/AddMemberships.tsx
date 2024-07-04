@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Autocomplete, Box } from '@mui/material';
 import { useAddInvoiceMembership } from 'apis/Invoice/invoiceApi';
 import { useGetAllMemberships } from 'apis/settings/membershipApis';
@@ -12,6 +13,8 @@ const AddMemberships = ({ onClose, invoiceId }) => {
   const { memberships } = useGetAllMemberships();
   const addInvoiceMembership = useAddInvoiceMembership(invoiceId);
   const setAlert = useSetAtom(alertAtom);
+
+  const { t } = useTranslation();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -81,7 +84,7 @@ const AddMemberships = ({ onClose, invoiceId }) => {
             {...params}
             value={packageQuery}
             onChange={(e) => setPackageQuery(e.target.value)}
-            placeholder='Search memberships...'
+            placeholder={t('Search memberships')}
             sx={{
               '& .MuiAutocomplete-endAdornment': {
                 display: 'none',

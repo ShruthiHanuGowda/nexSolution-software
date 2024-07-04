@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Checkbox,
   FormControl,
@@ -19,6 +20,8 @@ import { TimeSvg } from '@flyksoft/icons/svg/common/TimeSvg';
 import { waitlistFilterAtom } from '../../WaitListDrawer';
 
 export const RequestedTimes = () => {
+  const { t } = useTranslation();
+
   const [waitlistFilter, setWaitlistFilter] = useAtom(waitlistFilterAtom);
 
   const [requestedDates, setRequestedDates] = useState([
@@ -27,7 +30,6 @@ export const RequestedTimes = () => {
       times: null,
     },
   ]);
-  console.log('requestedDates', requestedDates, waitlistFilter);
   const addRequestedDate = () => {
     // Add a new date object to the requestedDates array
     setRequestedDates([...requestedDates, { date: null, times: null }]);
@@ -130,7 +132,7 @@ export const RequestedTimes = () => {
                         }
                         labelId='demo-simple-select-standard-label'
                         id='demo-simple-select-standard'
-                        placeholder='Select time'
+                        placeholder={t('Select time')}
                         onChange={(e) => {
                           const newValues = e.target.value.filter(
                             (value) => value !== 'Select time'
@@ -174,7 +176,7 @@ export const RequestedTimes = () => {
             </Box>
             {requestedDates?.length - 1 !== index && (
               <Body2 fontSize={14} color='#808080' sx={{ py: 2 }}>
-                Or
+                {t('Or')}
               </Body2>
             )}
           </Box>
@@ -191,37 +193,10 @@ export const RequestedTimes = () => {
                 pt: 1,
               }}
             >
-              Add alternative date
+              {t('Add alternative date')}
             </Body2>
           </Box>
         )}
-        {/* {requestedDates?.length === 0 && (
-          <FormControlLabel
-            sx={{
-              alignContent: 'center',
-              '&.MuiFormControlLabel-root': {
-                color: '#5546A0',
-              },
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 600,
-              },
-            }}
-            control={
-              <Switch
-                size='medium'
-                checked={waitlistFilter.soonAsPossible}
-                onChange={() =>
-                  setWaitlistFilter((prevFilter) => ({
-                    ...prevFilter,
-                    soonAsPossible: !prevFilter.soonAsPossible,
-                  }))
-                }
-              />
-            }
-            label='as soon as possible'
-          />
-        )} */}
         <Body2
           display='flex'
           sx={{
@@ -230,7 +205,7 @@ export const RequestedTimes = () => {
             pt: 1,
           }}
         >
-          or as soon as possible
+          {t('or as soon as possible')}
         </Body2>
       </Box>
     </Box>

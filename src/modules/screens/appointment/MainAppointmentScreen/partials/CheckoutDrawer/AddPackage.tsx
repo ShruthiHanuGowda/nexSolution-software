@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Autocomplete, Box } from '@mui/material';
 import { useAddInvoicePackage } from 'apis/Invoice/invoiceApi';
 import { usePackages } from 'apis/Packages/packagesApi';
@@ -7,29 +8,9 @@ import { useSetAtom } from 'jotai';
 import { InputText } from '@flyksoft/design/components';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
-const PACKAGES = [
-  {
-    id: 1,
-    name: 'Package1',
-    price: 100,
-  },
-  {
-    id: 2,
-    name: 'Package2',
-    price: 200,
-  },
-  {
-    id: 3,
-    name: 'Package3',
-    price: 50,
-  },
-  {
-    id: 4,
-    name: 'Package4',
-    price: 80,
-  },
-];
 const AddPackage = ({ onClose, invoiceId }) => {
+  const { t } = useTranslation();
+
   const autocompleteRef = useRef();
   const setAlert = useSetAtom(alertAtom);
 
@@ -52,14 +33,6 @@ const AddPackage = ({ onClose, invoiceId }) => {
   }, [onclose]);
 
   const [packageQuery, setPackageQuery] = useState('');
-
-  // const { data: searchPackages } = useSearchPackages(packageQuery);
-
-  // const packageList =
-  //   searchPackages?.results?.map((item) => ({
-  //     label: item.name,
-  //     id: item.id,
-  //   })) || [];
 
   const tempPackageList =
     packages?.results?.map((item) => ({
@@ -107,8 +80,6 @@ const AddPackage = ({ onClose, invoiceId }) => {
         onChange={(event, newValue) => {
           if (newValue) {
             handleAddPackage(newValue.id);
-            // setShowAutocomplete(false);
-            // addService(newValue);
           }
         }}
         renderInput={(params) => (
@@ -116,7 +87,7 @@ const AddPackage = ({ onClose, invoiceId }) => {
             {...params}
             value={packageQuery}
             onChange={(e) => setPackageQuery(e.target.value)}
-            placeholder='Search package...'
+            placeholder={t('Search package')}
             sx={{
               '& .MuiAutocomplete-endAdornment': {
                 display: 'none',

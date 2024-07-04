@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Button, Typography } from '@mui/material';
 import { useGetWaitlists } from 'apis/Waitlist/waitlistApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
@@ -35,6 +36,7 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
   const setSelectedWaitlist = useSetAtom(selectedWaitlistAtom);
 
   const { data: waitlists } = useGetWaitlists();
+  const { t } = useTranslation();
 
   return (
     // <ClickAwayListener onClickAway={() => props.onClose()}>
@@ -62,7 +64,7 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
             sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
             onClick={() => props.onClose()}
           />
-          <H5>Waitlist</H5>
+          <H5>{t('Waitlist')}</H5>
         </Box>
         <Divider />
         {/* {!showFilters && (
@@ -108,10 +110,10 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
                 }}
               >
                 <Typography fontSize={20} fontWeight={600} sx={{ mb: 4 }}>
-                  No entries found
+                  {t('No entries found')}
                 </Typography>
                 <Typography fontSize={16} fontWeight={500} sx={{ mb: 6 }}>
-                  Add a new entry or change selected filters
+                  {t('Add a new entry or change selected filters')}
                 </Typography>
                 <Button
                   variant='outlined'
@@ -124,14 +126,14 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
                     setShowEntry(true);
                   }}
                 >
-                  New Entry
+                  {t('New Entry')}
                 </Button>
               </Box>
             ) : (
               <>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                   <Body2 sx={{ fontSize: '14px', fontWeight: 500, mb: 1 }}>
-                    Entries ({waitlists?.results?.length})
+                    {t('Entries')} ({waitlists?.results?.length})
                   </Body2>
                   <Body2
                     sx={{ fontSize: '14px', fontWeight: 500, mb: 1 }}
@@ -140,7 +142,7 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
                       setShowEntry(true);
                     }}
                   >
-                    New Entry
+                    {t('New Entry')}
                   </Body2>
                 </Box>
                 {waitlists?.results?.map((waitlist) => {
@@ -184,7 +186,7 @@ export const WaitListDrawer = (props: WaitListDrawerProps) => {
                             WebkitBoxOrient: 'vertical',
                           }}
                         >
-                          {waitlist?.serviceCount} service with{' '}
+                          {waitlist?.serviceCount} {t('service with')}{' '}
                           {waitlist?.employees.join(', ')}
                         </Body2>
                       </Box>

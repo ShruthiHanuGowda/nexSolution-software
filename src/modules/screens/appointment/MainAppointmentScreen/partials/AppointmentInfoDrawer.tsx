@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Avatar, IconButton, Menu, MenuItem, Typography } from '@mui/material';
 import {
@@ -35,6 +36,7 @@ import { RepeatingAppointmentModal } from './RepeatingAppointmentModal';
 
 export const appointmentInfoDrawerAtom = atom('');
 export const AppointmentInfoDrawer = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
   const [openRepeatingModal, setOpenRepeatingModal] = useState(false);
@@ -144,7 +146,7 @@ export const AppointmentInfoDrawer = () => {
                     setAppointmentInfoDrawer('');
                   }}
                 />
-                <H5>Appointment</H5>
+                <H5>{t('Appointment')}</H5>
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <IconButton
@@ -165,13 +167,13 @@ export const AppointmentInfoDrawer = () => {
                   onClose={handleClose}
                 >
                   <MenuItem onClick={() => setOpenDeleteModal(true)}>
-                    Cancel / Void
+                    {t('Cancel / Void')}
                   </MenuItem>
                   <MenuItem onClick={() => setOpenRepeatingModal(true)}>
-                    Make Repeating
+                    {t('Make Repeating')}
                   </MenuItem>
                   <MenuItem onClick={() => setOpenNotifModal(true)}>
-                    Resend Notifications
+                    {t('Resend Notifications')}
                   </MenuItem>
                   {appointmentDetails?.status !== 'completed' && (
                     <>
@@ -186,7 +188,7 @@ export const AppointmentInfoDrawer = () => {
                             border: '1px solid #5546A0',
                           }}
                         />
-                        Confirmed
+                        {t('Confirmed')}
                       </MenuItem>
                       <MenuItem onClick={() => handleStatus('inService')}>
                         <Box
@@ -199,7 +201,7 @@ export const AppointmentInfoDrawer = () => {
                             border: '1px solid #EB5F8C',
                           }}
                         />
-                        In Service
+                        {t('In Service')}
                       </MenuItem>
                     </>
                   )}
@@ -239,8 +241,10 @@ export const AppointmentInfoDrawer = () => {
                       }}
                     />
                     <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
-                      {appointmentDetails?.status?.charAt(0)?.toUpperCase() +
-                        appointmentDetails?.status?.slice(1)}
+                      {t(
+                        appointmentDetails?.status?.charAt(0)?.toUpperCase() +
+                          appointmentDetails?.status?.slice(1)
+                      )}
                     </Typography>
                   </Box>
                   <Box
@@ -259,10 +263,10 @@ export const AppointmentInfoDrawer = () => {
                     onClick={handleCheckInClick}
                   >
                     {appointmentDetails?.status === 'inService'
-                      ? 'CheckOut'
+                      ? t('CheckOut')
                       : appointmentDetails?.status === 'completed'
-                        ? 'View Sale'
-                        : 'Check-In'}
+                        ? t('View Sale')
+                        : t('Check-In')}
                   </Box>
                   <Menu
                     anchorEl={checkInAnchorEl}
@@ -285,7 +289,7 @@ export const AppointmentInfoDrawer = () => {
                         handleCheckInClose();
                       }}
                     >
-                      In Service
+                      {t('In Service')}
                     </MenuItem>
                   </Menu>
                 </Box>
@@ -340,7 +344,7 @@ export const AppointmentInfoDrawer = () => {
                   >
                     <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
                       {!appointmentDetails?.customer
-                        ? 'Walk in'
+                        ? t('Walk in')
                         : `${appointmentDetails?.customer?.firstName} ${appointmentDetails?.customer?.lastName}`}
                     </Body2>
                   </Box>
@@ -413,7 +417,7 @@ export const AppointmentInfoDrawer = () => {
                   </Box>
                   <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
                     <Typography sx={{ fontSize: '12px', color: '#808080' }}>
-                      with
+                      {t('with')}
                     </Typography>
                     <Typography
                       sx={{
@@ -428,7 +432,7 @@ export const AppointmentInfoDrawer = () => {
                   <Box sx={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                     <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
                       <Typography sx={{ fontSize: '12px', color: '#808080' }}>
-                        at
+                        {t('at')}
                       </Typography>
                       <Typography
                         sx={{
@@ -442,7 +446,7 @@ export const AppointmentInfoDrawer = () => {
                     </Box>
                     <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
                       <Typography sx={{ fontSize: '12px', color: '#808080' }}>
-                        for
+                        {t('for')}
                       </Typography>
                       <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                         {calculateDuration(item?.startAt, item?.endAt)}
@@ -478,18 +482,18 @@ export const AppointmentInfoDrawer = () => {
             <Typography
               sx={{ fontSize: '14px', fontWeight: '500', color: '#808080' }}
             >
-              Booking Details
+              {t('Booking Details')}
             </Typography>
             <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
               <ClockSvg sx={{ width: '16px', height: '16px' }} />
               <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
-                Booked on {formatDate(appointmentDetails?.createdAt)}
+                {t('Booked on')} {formatDate(appointmentDetails?.createdAt)}
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
               <PersonSvg sx={{ width: '16px', height: '16px' }} />
               <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
-                Booked by {appointmentDetails?.addedBy?.firstName}
+                {t('Booked by')} {appointmentDetails?.addedBy?.firstName}
                 {appointmentDetails?.addedBy?.lastName}
               </Typography>
             </Box>

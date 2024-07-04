@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useCreateWaitlist } from 'apis/Waitlist/waitlistApi';
 import { useAtomValue, useSetAtom } from 'jotai';
 
@@ -17,6 +18,7 @@ export const NewWaitListEntryDrawer = () => {
   const setWaitListModal = useSetAtom(waitlistDrawerModalAtom);
   const waitlistFilter = useAtomValue(waitlistFilterAtom);
   const setAlert = useSetAtom(alertAtom);
+  const { t } = useTranslation();
 
   const createWaitlist = useCreateWaitlist();
 
@@ -68,7 +70,7 @@ export const NewWaitListEntryDrawer = () => {
               setWaitListModal(true);
             }}
           />
-          <H5>New Waitlist Entry</H5>
+          <H5>{t('New Waitlist Entry')}</H5>
         </Box>
         <Divider />
 
@@ -94,14 +96,10 @@ export const NewWaitListEntryDrawer = () => {
           }}
           variant='outlined'
         >
-          Cancel
+          {t('Cancel')}
         </Button>
-        <Button
-          sx={{ borderRadius: '10px !important', px: 4 }}
-          variant='contained'
-          onClick={handleBook}
-        >
-          Book
+        <Button sx={{ px: 4 }} variant='contained' onClick={handleBook}>
+          {t('Book')}
         </Button>
       </Box>
     </Box>

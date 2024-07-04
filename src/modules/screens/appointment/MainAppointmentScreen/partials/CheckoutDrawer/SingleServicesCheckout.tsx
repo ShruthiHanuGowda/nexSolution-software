@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Autocomplete, ListSubheader, Paper, Typography } from '@mui/material';
 import { useAddInvoiceService } from 'apis/Invoice/invoiceApi';
 import { useGetServicesQuery } from 'apis/Service/serviceApis';
@@ -13,6 +14,8 @@ const SingleServicesCheckout = ({ invoiceId }) => {
 
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const setAlert = useSetAtom(alertAtom);
+
+  const { t } = useTranslation();
 
   const { data: searchService } = useGetServicesQuery(serviceQuery);
 
@@ -136,7 +139,7 @@ const SingleServicesCheckout = ({ invoiceId }) => {
               {...params}
               value={serviceQuery}
               onChange={(e) => setServiceQuery(e.target.value)}
-              placeholder='Search service...'
+              placeholder={t('Search service')}
               sx={{
                 '& .MuiAutocomplete-endAdornment': {
                   display: 'none',
@@ -163,7 +166,7 @@ const SingleServicesCheckout = ({ invoiceId }) => {
               cursor: 'pointer',
             }}
           >
-            Add Service
+            {t('Add Service')}
           </Body2>
         </Box>
       )}

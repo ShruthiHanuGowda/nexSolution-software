@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Autocomplete,
   Avatar,
@@ -53,6 +54,8 @@ import { appointmentInfoDrawerAtom } from './AppointmentInfoDrawer';
 export const appointmentEditDrawerAtom = atom('');
 export const appointmentEditInfoAtom = atom('');
 export const AppointmentEditDrawer = () => {
+  const { t } = useTranslation();
+
   const [services, setServices] = useState([]);
 
   const [appointmentEditDrawer, setAppointmentEditDrawer] = useAtom(
@@ -214,7 +217,7 @@ export const AppointmentEditDrawer = () => {
                   setAppointmentEditDrawer('');
                 }}
               />
-              <H5>Appointment</H5>
+              <H5>{t('Appointment')}</H5>
             </Box>
           </Box>
           <Divider />
@@ -231,7 +234,7 @@ export const AppointmentEditDrawer = () => {
               }}
             >
               <Typography fontSize={14} fontWeight={400} color='#808080'>
-                on
+                {t('on')}
               </Typography>
               <StyledDatePicker
                 sx={{
@@ -261,7 +264,7 @@ export const AppointmentEditDrawer = () => {
               }}
             >
               <Typography fontSize={14} fontWeight={400} color='#808080'>
-                at
+                {t('at')}
               </Typography>
               <TimePicker
                 sx={{
@@ -576,7 +579,7 @@ export const AppointmentEditDrawer = () => {
                     {...params}
                     value={serviceQuery}
                     onChange={(e) => setServiceQuery(e.target.value)}
-                    placeholder='Search service...'
+                    placeholder={t('Search service')}
                     sx={{
                       '& .MuiAutocomplete-endAdornment': {
                         display: 'none',
@@ -603,7 +606,7 @@ export const AppointmentEditDrawer = () => {
                     cursor: 'pointer',
                   }}
                 >
-                  Add Service
+                  {t('Add Service')}
                 </Body2>
               </Box>
             )}
@@ -613,18 +616,18 @@ export const AppointmentEditDrawer = () => {
           <Typography
             sx={{ fontSize: '14px', fontWeight: '500', color: '#808080' }}
           >
-            Booking Details
+            {t('Booking Details')}
           </Typography>
           <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
             <ClockSvg sx={{ width: '16px', height: '16px' }} />
             <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
-              Booked on {formatDate(appointmentDetails?.createdAt)}
+              {t('Booked on')} {formatDate(appointmentDetails?.createdAt)}
             </Typography>
           </Box>
           <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
             <PersonSvg sx={{ width: '16px', height: '16px' }} />
             <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
-              Booked by -
+              {t('Booked by')} -
             </Typography>
           </Box>
         </Box>
@@ -649,10 +652,10 @@ export const AppointmentEditDrawer = () => {
           }}
           variant='outlined'
         >
-          Cancel
+          {t('Cancel')}
         </Button>
         <Button sx={{ px: 4 }} variant='contained' onClick={handleSave}>
-          Save
+          {t('Save')}
         </Button>
       </Box>
     </Box>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import {
   Avatar,
@@ -30,6 +31,8 @@ export const FinalCheckoutDrawer = () => {
   const [openRefundModal, setOpenRefundModal] = useState(false);
   const [openPrintModal, setOpenPrintModal] = useState(false);
   const { data: invoiceDetails } = useGetInvoiceDetail(finalCheckout);
+
+  const { t } = useTranslation();
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -223,7 +226,7 @@ export const FinalCheckoutDrawer = () => {
                   }}
                 />
                 <Typography fontSize={16} fontWeight={500}>
-                  Completed
+                  {t('Completed')}
                 </Typography>
               </Box>
               <Divider />
@@ -267,7 +270,7 @@ export const FinalCheckoutDrawer = () => {
                   </Typography>
                 ) : (
                   <Typography sx={{ fontSize: '16px', fontWeight: '600' }}>
-                    Walk in
+                    {t('Walk in')}
                   </Typography>
                 )}
                 {invoiceDetails?.customer?.customerSince && (
@@ -278,7 +281,7 @@ export const FinalCheckoutDrawer = () => {
                       color: '#808080',
                     }}
                   >
-                    Customer since{' '}
+                    {t('Customer since')}{' '}
                     {formatDateToMonth(invoiceDetails?.customer?.customerSince)}
                   </Typography>
                 )}

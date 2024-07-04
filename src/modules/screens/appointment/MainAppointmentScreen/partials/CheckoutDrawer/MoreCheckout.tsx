@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box, Menu, MenuItem, Typography } from '@mui/material';
 
 import { AddSquare } from '@flyksoft/icons/svg';
@@ -12,6 +13,8 @@ const MoreCheckout = ({ invoiceId }) => {
   const [showAddGift, setShowAddGift] = useState(false);
   const [showAddPackage, setShowAddPackage] = useState(false);
   const [showAddMemberships, setShowAddMemberships] = useState(false);
+
+  const { t } = useTranslation();
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -65,7 +68,7 @@ const MoreCheckout = ({ invoiceId }) => {
                 cursor: 'pointer',
               }}
             >
-              More
+              {t('More')}
             </Typography>
           </Box>
           <Menu
@@ -93,7 +96,7 @@ const MoreCheckout = ({ invoiceId }) => {
                     cursor: 'pointer',
                   }}
                 >
-                  Add gift card
+                  {t('Add gift card')}
                 </Typography>
               </Box>
             </MenuItem>
@@ -116,7 +119,7 @@ const MoreCheckout = ({ invoiceId }) => {
                     cursor: 'pointer',
                   }}
                 >
-                  Add package
+                  {t('Add package')}
                 </Typography>
               </Box>
             </MenuItem>
@@ -139,7 +142,7 @@ const MoreCheckout = ({ invoiceId }) => {
                     cursor: 'pointer',
                   }}
                 >
-                  Add memberships
+                  {t('Add memberships')}
                 </Typography>
               </Box>
             </MenuItem>

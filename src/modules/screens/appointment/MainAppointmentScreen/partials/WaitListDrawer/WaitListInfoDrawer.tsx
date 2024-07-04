@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Avatar, Divider, IconButton, Menu, MenuItem } from '@mui/material';
 import { CalendarIcon, ClockIcon } from '@mui/x-date-pickers';
 import {
@@ -25,6 +26,7 @@ export const WaitListInfoDrawer = (props: WaitListInfoProps) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const setAlert = useSetAtom(alertAtom);
   const setWaitListModal = useSetAtom(waitlistDrawerModalAtom);
+  const { t } = useTranslation();
 
   const deleteWaitlist = useDeleteWaitlist();
   const handleClick = (event) => {
@@ -85,7 +87,7 @@ export const WaitListInfoDrawer = (props: WaitListInfoProps) => {
                 props.onClose();
               }}
             />
-            <H5>Waitlist Entry</H5>
+            <H5>{t('Waitlist Entry')}</H5>
           </Box>
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
             <IconButton
@@ -106,7 +108,7 @@ export const WaitListInfoDrawer = (props: WaitListInfoProps) => {
               open={Boolean(anchorEl)}
               onClose={handleClose}
             >
-              <MenuItem onClick={handleRemove}>Remove</MenuItem>
+              <MenuItem onClick={handleRemove}>{t('Remove')}</MenuItem>
             </Menu>
             <EditSvg />
           </Box>
@@ -244,7 +246,9 @@ export const WaitListInfoDrawer = (props: WaitListInfoProps) => {
               <Box
                 sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}
               >
-                <Body2 sx={{ fontSize: '12px', color: '#808080' }}>with</Body2>
+                <Body2 sx={{ fontSize: '12px', color: '#808080' }}>
+                  {t('with')}
+                </Body2>
                 <Body2
                   sx={{ fontSize: '14px', fontWeight: '500', color: '#101010' }}
                 >
@@ -255,30 +259,14 @@ export const WaitListInfoDrawer = (props: WaitListInfoProps) => {
             <Divider />
           </>
         ))}
-        {/* <Box sx={{ display: 'flex', flexDirection: 'column', p: 3, gap: 2 }}>
-          <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
-            {waitlistDetails?.services[0]?.service?.name}
-          </Body2>
-          <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
-            <Body2 sx={{ fontSize: '12px', color: '#808080' }}>with</Body2>
-            <Body2
-              sx={{ fontSize: '14px', fontWeight: '500', color: '#101010' }}
-            >
-              {waitlistDetails?.services[0]?.employee?.name}
-            </Body2>
-          </Box>
-        </Box> */}
         <Divider />
       </Box>
       <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>
         <Button onClick={() => props.onClose()} variant='outlined'>
-          Cancel
+          {t('Cancel')}
         </Button>
-        <Button
-          sx={{ borderRadius: '10px !important', px: 4 }}
-          variant='contained'
-        >
-          Book
+        <Button sx={{ px: 4 }} variant='contained'>
+          {t('Book')}
         </Button>
       </Box>
     </Box>

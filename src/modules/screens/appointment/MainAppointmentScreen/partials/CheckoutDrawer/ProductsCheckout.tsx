@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Autocomplete, ListSubheader, Paper, Typography } from '@mui/material';
 import { useAddInvoiceProduct } from 'apis/Invoice/invoiceApi';
 import { useGetProducts } from 'apis/Product/ProductApi';
@@ -13,6 +14,7 @@ const ProductsCheckout = ({ invoiceId }) => {
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const [inputValue, setInputValue] = useState('');
   const setAlert = useSetAtom(alertAtom);
+  const { t } = useTranslation();
 
   // Fetch all products initially
   const { data: allProducts, isLoading } = useGetProducts(
@@ -149,7 +151,7 @@ const ProductsCheckout = ({ invoiceId }) => {
           renderInput={(params) => (
             <InputText
               {...params}
-              placeholder='Search product by name or barcode...'
+              placeholder={t('Search product by name or barcode')}
               sx={{
                 '& .MuiAutocomplete-endAdornment': {
                   display: 'none',
@@ -176,7 +178,7 @@ const ProductsCheckout = ({ invoiceId }) => {
               cursor: 'pointer',
             }}
           >
-            Add Product
+            {t('Add Product')}
           </Body2>
         </Box>
       )}
