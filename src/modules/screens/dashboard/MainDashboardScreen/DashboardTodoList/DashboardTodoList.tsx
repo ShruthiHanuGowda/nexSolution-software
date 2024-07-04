@@ -1,10 +1,11 @@
+import { useTranslation } from 'react-i18next';
 import ArrowDownIcon from '@mui/icons-material/ArrowDropDown';
 import { Select } from '@mui/material';
 
 import { Box, Divider, MenuItem, Subtitle2 } from '@flyksoft/design';
 
-
 export const DashboardTodoList = () => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -29,7 +30,7 @@ export const DashboardTodoList = () => {
         }}
       >
         <Subtitle2 sx={{ color: (theme) => theme.palette.primary.main }}>
-          To-Do-List
+          {t('To-Do-List')}
         </Subtitle2>
         <Select
           IconComponent={ArrowDownIcon}
@@ -49,11 +50,11 @@ export const DashboardTodoList = () => {
           {[
             {
               value: 'Month',
-              label: 'Month',
+              label: t('Month'),
             },
             {
               value: 'Week',
-              label: 'Week',
+              label: t('Week'),
             },
           ].map((option) => (
             <MenuItem key={option.value} value={option.value}>

@@ -430,40 +430,44 @@ export const AppointmentEditDrawer = () => {
                       />
                     </Box>
                   </Box>
-                  <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                    <MessageSvg
-                      sx={{
-                        width: '16px',
-                        height: '16px',
-                      }}
-                    />
-                    <Body2
-                      sx={{
-                        fontSize: '14px',
-                        fontWeight: '500',
-                      }}
-                    >
-                      {appointmentEditInfo?.customer?.email}
-                    </Body2>
-                  </Box>
-                  <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                    <CallSvg
-                      sx={{
-                        width: '16px',
-                        height: '16px',
-                      }}
-                    />
-                    <Body2
-                      sx={{
-                        fontSize: '14px',
-                        fontWeight: '500',
-                      }}
-                    >
-                      {appointmentEditInfo?.customer?.phone?.prefix
-                        ? `${appointmentEditInfo?.customer?.phone?.prefix} ${appointmentEditInfo?.customer?.phone?.number}`
-                        : appointmentEditInfo?.customer?.phone}
-                    </Body2>
-                  </Box>
+                  {appointmentEditInfo?.customer?.email && (
+                    <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                      <MessageSvg
+                        sx={{
+                          width: '16px',
+                          height: '16px',
+                        }}
+                      />
+                      <Body2
+                        sx={{
+                          fontSize: '14px',
+                          fontWeight: '500',
+                        }}
+                      >
+                        {appointmentEditInfo?.customer?.email}
+                      </Body2>
+                    </Box>
+                  )}
+                  {appointmentEditInfo?.customer?.phone?.number && (
+                    <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                      <CallSvg
+                        sx={{
+                          width: '16px',
+                          height: '16px',
+                        }}
+                      />
+                      <Body2
+                        sx={{
+                          fontSize: '14px',
+                          fontWeight: '500',
+                        }}
+                      >
+                        {appointmentEditInfo?.customer?.phone?.prefix
+                          ? `${appointmentEditInfo?.customer?.phone?.prefix} ${appointmentEditInfo?.customer?.phone?.number}`
+                          : appointmentEditInfo?.customer?.phone}
+                      </Body2>
+                    </Box>
+                  )}
                 </Box>
                 <Divider />
               </>

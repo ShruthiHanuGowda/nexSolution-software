@@ -24,5 +24,20 @@
   "Employee": "موظف",
   "Direct Checkout": "الدفع المباشر",
   "Checkout": "الدفع",
-  "Subtotal": "المجموع"
+  "Subtotal": "المجموع",
+  "Appointment Booked": "تحديد ميعاد",
+  "Online Clients": "العملاء عبر الإنترنت",
+  "New Clients": "العملاء الجدد",
+  "To-Do-List": "عمل قائمة",
+  "Sales Graph": "الرسم البياني للمبيعات",
+  "Date": "تاريخ",
+  "Appointment Value": "قيمة الموعد",
+  "The Best Employees": "أفضل الموظفين",
+  "Service User": "اسم المستخدم للخدمة",
+  "Hired Date": "تاريخ التوظيف",
+  "Hours of Work": "ساعات العمل",
+  "Services Done": "الخدمات المقدمة",
+  "Rate": "الأجر",
+  "Details": "تفاصيل",
+  "View": "عرض"
 }

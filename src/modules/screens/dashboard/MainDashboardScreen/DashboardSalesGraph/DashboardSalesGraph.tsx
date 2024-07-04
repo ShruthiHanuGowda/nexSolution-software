@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Select, Typography } from '@mui/material';
 import { LineChart } from '@mui/x-charts';
 import { useDashBoardsalesGraph } from 'apis/Dashboard/useDashboard';
@@ -25,9 +26,17 @@ export const DashboardSalesGraph = () => {
   const datePicker = useRef<HTMLDivElement | null>(null);
   const [showFilter, setShowFilter] = useState(false);
   // const boxRef = useRef();
-  const [date, setDate] = useState<{ startDate: string, endDate: string | null }>({ startDate: dayjs(new Date()).format('YYYY-MM-DD'), endDate: null })
-  const { data, isLoading, refetch } = useDashBoardsalesGraph(date.startDate, date.endDate)
-  const [YDate, setYdate] = useState<string[]>([])
+  const [date, setDate] = useState<{
+    startDate: string;
+    endDate: string | null;
+  }>({ startDate: dayjs(new Date()).format('YYYY-MM-DD'), endDate: null });
+  const { data, isLoading, refetch } = useDashBoardsalesGraph(
+    date.startDate,
+    date.endDate
+  );
+
+  const { t } = useTranslation();
+
   useEffect(() => {
     refetch();
   }, [date.startDate]);
@@ -51,7 +60,7 @@ export const DashboardSalesGraph = () => {
           pb: 2,
         }}
       >
-        Sales Graph
+        {t('Sales Graph')}
       </H5>
       <Box
         sx={{
@@ -70,7 +79,7 @@ export const DashboardSalesGraph = () => {
             }}
             mb={1}
           >
-            Date
+            {t('Date')}
           </Body2>
           <Select
             onChange={(value: any) => {
@@ -80,10 +89,12 @@ export const DashboardSalesGraph = () => {
             value={`${date.startDate}${date.endDate && date.endDate}`}
             fullWidth
             sx={{ minWidth: '300px' }}
-          // ref={boxRef}
-
+            // ref={boxRef}
           >
-            <MenuItem sx={{ display: 'none' }} value={date.startDate + date.endDate} >{`${String(dayjs(date.startDate).format('YYYY-MM-DD')) + String(date.endDate ? ' to ' + dayjs(date.endDate).format('YYYY-MM-DD') : '')}`}</MenuItem>
+            <MenuItem
+              sx={{ display: 'none' }}
+              value={date.startDate + date.endDate}
+            >{`${String(dayjs(date.startDate).format('YYYY-MM-DD')) + String(date.endDate ? ' to ' + dayjs(date.endDate).format('YYYY-MM-DD') : '')}`}</MenuItem>
 
             {[
               {
@@ -91,9 +102,15 @@ export const DashboardSalesGraph = () => {
                 lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})`,
               },
 
-              { value: `${String(dayjs(new Date()).format('YYYY-MM-DD'))}`, lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})` },
+              {
+                value: `${String(dayjs(new Date()).format('YYYY-MM-DD'))}`,
+                lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})`,
+              },
 
-              { value: `${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('YYYY-MM-DD')}`, lable: `Yesterday(${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('DD-MM-YYYY')})` },
+              {
+                value: `${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('YYYY-MM-DD')}`,
+                lable: `Yesterday(${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('DD-MM-YYYY')})`,
+              },
 
               {
                 // value: `${(startDate !== '' && endDate !== '') ? 'Custom Time : ' + String(dayjs(startDate).format('YYYY-MM-DD') + ' to ' + dayjs(endDate).format('YYYY-MM-DD')) : 'Custom Time Period'}`,
@@ -110,20 +127,26 @@ export const DashboardSalesGraph = () => {
                 {i.lable}
               </MenuItem>
             ))}
-
           </Select>
           <Typography variant='caption' color='initial'>
             {/* {date.startsWith('Custom Time') && 'Custom Time : ' + String(dayjs(startDate).format('YYYY-MM-DD') + ' to ' + dayjs(endDate).format('YYYY-MM-DD'))} */}
           </Typography>
           {showFilter && (
             <DateMenu
-              handleClose={() => { setShowFilter(false), refetch() }}
+              handleClose={() => {
+                setShowFilter(false), refetch();
+              }}
               boxRef={datePicker}
               menueId='my secondary id'
               startDate={date.startDate}
-              handleStartDate={(val) => { console.log(val), setDate({ ...date, startDate: val }) }}
+              handleStartDate={(val) => {
+                console.log(val), setDate({ ...date, startDate: val });
+              }}
               endData={date.endDate ? date.endDate : ''}
-              handleEndData={(val) => { console.log(val); setDate({ ...date, endDate: val }) }}
+              handleEndData={(val) => {
+                console.log(val);
+                setDate({ ...date, endDate: val });
+              }}
             />
           )}
         </Box>
@@ -135,10 +158,10 @@ export const DashboardSalesGraph = () => {
           }}
         >
           <Subtitle3 sx={{ fontFamily: 'Quicksand' }}>
-            Appointment: {data?.appointmentCount}
+            {t('Appointment')}: {data?.appointmentCount}
           </Subtitle3>
           <Subtitle3 sx={{ fontFamily: 'Quicksand' }}>
-            Appointment Value: {data?.totalValue} {data?.currencyType}
+            {t('Appointment Value')}: {data?.totalValue} {data?.currencyType}
           </Subtitle3>
         </Box>
       </Box>
