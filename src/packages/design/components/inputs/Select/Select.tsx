@@ -1,6 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { ForwardRefRenderFunction } from 'react';
-import { forwardRef, useEffect, useState } from 'react';
 import {
   Box,
   Chip,
@@ -8,6 +6,8 @@ import {
   Select as MuiSelect,
   Typography,
 } from '@mui/material';
+import type { ForwardRefRenderFunction } from 'react';
+import { forwardRef, useEffect, useState } from 'react';
 
 import type { SelectComponentProps } from './types';
 const SelectComponent: ForwardRefRenderFunction<
@@ -28,7 +28,7 @@ const SelectComponent: ForwardRefRenderFunction<
   }, [value]);
 
   return (
-    <Box>
+    <Box position={'relative'}>
       {label && showLabel && (
         <InputLabel
           sx={{
@@ -44,7 +44,7 @@ const SelectComponent: ForwardRefRenderFunction<
         <Typography
           variant='body2'
           color='initial'
-          sx={{ position: 'absolute', mt: '10px', ml: '10pxçç' }}
+          sx={{ position: 'absolute', mt: '10px', ml: '10px' }}
         >
           {placeholder}
         </Typography>
