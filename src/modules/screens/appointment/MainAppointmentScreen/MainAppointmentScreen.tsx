@@ -112,6 +112,7 @@ export const newAppintmentTimeAtom = atom(false);
 const MainAppointmentScreen = () => {
   const [ref, inView] = useInView({
     threshold: 0,
+    rootMargin: '-230px',
   });
   const lang = useAtomValue(languageAtom);
   const [openMoveModal, setOpenMoveModal] = useState({
@@ -166,7 +167,6 @@ const MainAppointmentScreen = () => {
   );
   const setTimeInfo = useSetAtom(appintmentTimeAtom);
   const [employees, setEmployees] = useState([]);
-  console.log('employees', employees);
   const { data: searchEmployee } = useGetEmployeesSearch(' ');
 
   const { data: appointments, isLoading } = useGetAppointments(
@@ -1036,6 +1036,7 @@ const MainAppointmentScreen = () => {
                   key={item.employee.id}
                   data-employee-id={item.employee.id}
                 >
+                  {/* <Box sx={{ pt: '200px', mt: '-200px' }} ref={ref}></Box> */}
                   <Box
                     ref={ref}
                     id='avatarWrapper'
