@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAtom } from 'jotai';
 
 import { Box, IconButton, InputText } from '@flyksoft/design';
@@ -10,6 +11,7 @@ export const TableSearchAndFilter = () => {
   const [openTableFilterDrawer, setOpenTableFilterDrawer] =
     useState<boolean>(false);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
+  const { t } = useTranslation();
 
   return (
     <>
@@ -40,7 +42,7 @@ export const TableSearchAndFilter = () => {
               },
             },
           }}
-          placeholder='Search by name or phone number'
+          placeholder={t('Search by name or phone number')}
           InputProps={{
             endAdornment: <SearchSvg />,
           }}

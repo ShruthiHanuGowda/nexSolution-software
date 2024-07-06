@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { LoadingButton } from '@mui/lab';
 import {
@@ -73,6 +74,8 @@ export const addVendorModalAtom = atom(false);
 export const deleteVendorModalAtom = atom(false);
 
 export const AddProduct = () => {
+  const { t } = useTranslation();
+
   const [images, setImages] = useState<{ file: File; url: string }[]>([]);
   const [editImages, setEditImages] = useState<{ file: File; url: string }[]>(
     []
@@ -97,8 +100,7 @@ export const AddProduct = () => {
   const [manageVendorModal, setManageVendorModal] = useAtom(
     manageVendorModalAtom
   );
-  // const [editVendorModal, setEditVendorModal] = useAtom(editVendorModalAtom);
-  // const [addVendorModal, setAddVendorModal] = useAtom(addVendorModalAtom);
+
   const [deleteVendorModal, setDeleteVendorModal] = useAtom(
     deleteVendorModalAtom
   );
@@ -399,7 +401,7 @@ export const AddProduct = () => {
             }}
             mb={2}
           >
-            New Product
+            {t('New Product')}
           </Body2>
           <Grid item mb={2}>
             <Body2
@@ -409,11 +411,11 @@ export const AddProduct = () => {
               }}
               mb={2}
             >
-              Barcode
+              {t('Barcode')}
             </Body2>
             <InputText
               size='small'
-              placeholder='Enter the barcode'
+              placeholder={t('Enter the barcode')}
               value={values.barcode}
               id='barcode'
               onChange={handleChange}
@@ -431,11 +433,11 @@ export const AddProduct = () => {
               }}
               mb={2}
             >
-              Product Name
+              {t('Product Name')}
             </Body2>
             <InputText
               size='small'
-              placeholder='Enter product name'
+              placeholder={t('Enter product name')}
               value={values.name}
               id='name'
               onChange={handleChange}
@@ -454,11 +456,11 @@ export const AddProduct = () => {
             }}
             mb={2}
           >
-            Description
+            {t('Description')}
           </Body2>
           <InputText
             size='small'
-            placeholder='Enter the description'
+            placeholder={t('Enter the description')}
             value={values.description}
             id='description'
             onChange={handleChange}
@@ -476,16 +478,15 @@ export const AddProduct = () => {
             }}
             mb={1}
           >
-            Brand Name
+            {t('Brand Name')}
           </Body2>
           <Select
-            // defaultValue='Select an option'
             fullWidth
             id='brand'
             onBlur={handleBlur}
             value={
               brands?.results?.find((brand) => brand.id === values.brand)
-                ?.name || 'Select an option'
+                ?.name || t('Select an option')
             }
             renderValue={(selected) => selected}
             onChange={(e) => {
@@ -506,10 +507,6 @@ export const AddProduct = () => {
             <ErrorTitle>{errors.brand}</ErrorTitle>
           )}
           <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
-            {/* <AddSquare
-              style={{ cursor: 'pointer' }}
-              onClick={() => navigate(ROUTES.PRODUCT_ADD_ADD_BRAND.main.href)}
-            />{' '} */}
             <Body2
               alignItems='center'
               justifyContent='center'
@@ -521,7 +518,7 @@ export const AddProduct = () => {
               }}
               onClick={() => setManageBrandModal(true)}
             >
-              Manage Brand
+              {t('Manage Brand')}
             </Body2>
           </Box>
         </Grid>
@@ -533,15 +530,14 @@ export const AddProduct = () => {
             }}
             mb={1}
           >
-            Category Name
+            {t('Category Name')}
           </Body2>
           <Select
-            // defaultValue='Select an option'
             fullWidth
             value={
               categories?.data?.results.find(
                 (cat) => cat.id === values.category
-              )?.name || 'Select an option'
+              )?.name || t('Select an option')
             }
             id='category'
             onChange={(e) => {
@@ -577,7 +573,7 @@ export const AddProduct = () => {
               }}
               onClick={() => setManageCategoryModal(true)}
             >
-              Manage Category
+              {t('Manage Category')}
             </Body2>
           </Box>
         </Grid>
@@ -590,11 +586,11 @@ export const AddProduct = () => {
               }}
               mb={1}
             >
-              Purchase cost
+              {t('Purchase cost')}
             </Body2>
             <InputText
               size='small'
-              placeholder='e.g. AED 30.00'
+              placeholder={t('e.g. AED 30.00')}
               value={values.businessCost}
               id='businessCost'
               onChange={handleChange}
@@ -616,11 +612,11 @@ export const AddProduct = () => {
               }}
               mb={1}
             >
-              Retail price
+              {t('Retail price')}
             </Body2>
             <InputText
               size='small'
-              placeholder='e.g. AED 30.00'
+              placeholder={t('e.g. AED 30.00')}
               value={values.price}
               id='price'
               onChange={handleChange}
@@ -644,11 +640,11 @@ export const AddProduct = () => {
               }}
               mb={1}
             >
-              Quantity
+              {t('Quantity')}
             </Body2>
             <InputText
               size='small'
-              placeholder='Enter the desired quantity on hand'
+              placeholder={t('Enter the desired quantity on hand')}
               value={values.quantity}
               id='quantity'
               onChange={handleChange}
@@ -670,11 +666,11 @@ export const AddProduct = () => {
               }}
               mb={1}
             >
-              Reorder Level
+              {t('Reorder Level')}
             </Body2>
             <InputText
               size='small'
-              placeholder='Enter the number'
+              placeholder={t('Enter the number')}
               value={values.orderLevel}
               id='orderLevel'
               onChange={handleChange}
@@ -689,43 +685,6 @@ export const AddProduct = () => {
             )}
           </Grid>
         </Grid>
-        {/* <Grid item mb={2}>
-          <Body2
-            sx={{
-              color: (theme: any) => theme.palette.text.primary,
-              fontWeight: 600,
-            }}
-            mb={1}
-          >
-            Branch
-          </Body2>
-          <Select
-            // defaultValue='Select an option'
-            fullWidth
-            id='branches'
-            onBlur={handleBlur}
-            value={
-              branches?.find((branch) => branch.id === values.branches?.[0])
-                ?.name || 'Select an option'
-            }
-            onChange={(e) => {
-              const selectedBranchName = e.target.value;
-              const selectedBranch = branches?.find(
-                (branch) => branch.name === selectedBranchName
-              );
-              setFieldValue('branches', [selectedBranch?.id as string]);
-            }}
-          >
-            {branches?.map((cat: { name: string; id: string }) => (
-              <MenuItem id={cat.id} value={cat.name}>
-                {cat.name}
-              </MenuItem>
-            ))}
-          </Select>
-          {errors.branches && touched.branches && (
-            <ErrorTitle>{errors.branches}</ErrorTitle>
-          )}
-        </Grid> */}
         <Grid item mb={2}>
           <Body2
             sx={{
@@ -734,7 +693,7 @@ export const AddProduct = () => {
             }}
             mb={1}
           >
-            Branch
+            {t('Branch')}
           </Body2>
           <Select
             id='branches'
@@ -773,16 +732,15 @@ export const AddProduct = () => {
             }}
             mb={1}
           >
-            Storage
+            {t('Storage')}
           </Body2>
           <Select
-            // defaultValue='Select an option'
             fullWidth
             id='storage'
             onBlur={handleBlur}
             value={
               branches?.find((branch) => branch.id === values.storage)?.name ||
-              'Select an option'
+              t('Select an option')
             }
             onChange={(e) => {
               const selectedBranchName = e.target.value;
@@ -811,11 +769,11 @@ export const AddProduct = () => {
             }}
             mb={2}
           >
-            Points
+            {t('Points')}
           </Body2>
           <InputText
             size='small'
-            placeholder='e.g. 10'
+            placeholder={t('e.g. 10')}
             value={values.points}
             id='points'
             onChange={handleChange}
@@ -837,7 +795,7 @@ export const AddProduct = () => {
             }}
             mb={1}
           >
-            Vat
+            {t('Vat')}
           </Body2>
 
           <Select
@@ -869,16 +827,15 @@ export const AddProduct = () => {
             }}
             mb={1}
           >
-            Vendor
+            {t('Vendor')}
           </Body2>
           <Select
-            // defaultValue='Select an option'
             fullWidth
             id='vendor'
             onBlur={handleBlur}
             value={
               vendors?.results.find((vendor) => vendor.id === values.vendor)
-                ?.name || 'Select an option'
+                ?.name || t('Select an option')
             }
             onChange={(e) => {
               const selectedVendorName = e.target.value;
@@ -912,7 +869,7 @@ export const AddProduct = () => {
                 setManageVendorModal(true);
               }}
             >
-              Manage Vendor
+              {t('Manage Vendor')}
             </Body2>
           </Box>
         </Grid>
@@ -924,7 +881,7 @@ export const AddProduct = () => {
             }}
             mb={1}
           >
-            Purchase date
+            {t('Purchase date')}
           </Body2>
           <StyledDatePicker
             value={dayjs(values.purchaseDate)}
@@ -955,7 +912,7 @@ export const AddProduct = () => {
                 }
               />
             }
-            label='Track Inventory'
+            label={t('Track Inventory')}
           />
         </Grid>
 
@@ -970,7 +927,7 @@ export const AddProduct = () => {
                 }
               />
             }
-            label='Backbar product'
+            label={t('Backbar product')}
           />
         </Grid>
         <Grid item mb={2}>
@@ -984,7 +941,7 @@ export const AddProduct = () => {
                 }
               />
             }
-            label='Retail product'
+            label={t('Retail product')}
           />
         </Grid>
         <Grid item mb={2}>
@@ -998,7 +955,7 @@ export const AddProduct = () => {
                 }
               />
             }
-            label='Sell product online'
+            label={t('Sell product online')}
           />
         </Grid>
         <Grid item mb={2}>
@@ -1015,7 +972,7 @@ export const AddProduct = () => {
                 }
               />
             }
-            label='Calculate Commission for Sales'
+            label={t('Calculate Commission for Sales')}
           />
         </Grid>
         <Grid item mb={2}>
@@ -1032,7 +989,7 @@ export const AddProduct = () => {
                 }
               />
             }
-            label='Assign an employee to sale'
+            label={t('Assign an employee to sale')}
           />
         </Grid>
         <Grid item mb={2}>
@@ -1049,7 +1006,7 @@ export const AddProduct = () => {
                 }
               />
             }
-            label='Consider as sales revenue in reports'
+            label={t('Consider as sales revenue in reports')}
           />
         </Grid>
         <Grid item mb={2}>
@@ -1066,11 +1023,11 @@ export const AddProduct = () => {
                 }
               />
             }
-            label='Automatically add to all new sales'
+            label={t('Automatically add to all new sales')}
           />
         </Grid>
         <Grid item mb={2}>
-          <Body2 mb={4}>Photos</Body2>
+          <Body2 mb={4}>{t('Photos')}</Body2>
           <Typography
             sx={{
               color: (theme) => theme.palette.primary.main,
@@ -1090,7 +1047,7 @@ export const AddProduct = () => {
                 cursor: 'pointer',
               }}
             />
-            Upload image(s)
+            {t('Upload image(s)')}
             <input
               id='fileInput'
               style={{
@@ -1132,7 +1089,7 @@ export const AddProduct = () => {
         </Grid>
         <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
           <Button variant='outlined' onClick={() => navigate('/en/product')}>
-            Cancel
+            {t('Cancel')}
           </Button>
           {uploadImages?.isLoading ? (
             <LoadingButton
@@ -1155,7 +1112,7 @@ export const AddProduct = () => {
               disabled={isSubmitting}
               type='submit'
             >
-              {isEditMode ? 'Save' : 'Create'}
+              {isEditMode ? t('Save') : t('Create')}
             </Button>
           )}
         </Box>

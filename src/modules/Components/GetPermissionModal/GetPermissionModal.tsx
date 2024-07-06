@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
 
@@ -28,6 +29,7 @@ export const GetPermissionModal: React.FunctionComponent<MyComponentProps> = ({
   disabled,
   permButtonText = 'save',
 }) => {
+  const { t } = useTranslation();
   return (
     <div>
       <Modal
@@ -103,10 +105,10 @@ export const GetPermissionModal: React.FunctionComponent<MyComponentProps> = ({
                 variant='outlined'
                 onClick={() => onCancelation()}
               >
-                Cancel
+                {t('Cancel')}
               </Button>
               <Button
-                sx={{ borderRadius: '10px !important', px: 6 }}
+                sx={{ px: 6 }}
                 variant='contained'
                 disabled={disabled}
                 onClick={() => onPermission()}

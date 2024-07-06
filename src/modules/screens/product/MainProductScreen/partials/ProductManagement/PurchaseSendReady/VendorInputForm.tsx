@@ -1,20 +1,22 @@
+import { useTranslation } from 'react-i18next';
 import { Grid, styled } from '@mui/material';
 
 import { Body2, InputText } from '@flyksoft/design/components';
 
 const VendorInputForm = ({ values, errors, touched, setFieldValue }) => {
+  const { t } = useTranslation();
   return (
     <>
       {' '}
       <Grid item lg={12} mt={3}>
         <Body2 mb={1} fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-          Vendor
+          {t('Vendor')}
         </Body2>
         <InputText
           value={values.vendorName}
           onChange={(e) => setFieldValue('vendorName', e.target.value)}
           size='small'
-          placeholder='Enter first name'
+          placeholder={t('Enter first name')}
         />
         {errors.vendorName && touched.vendorName && (
           <ErrorTitle>{errors.vendorName}</ErrorTitle>
@@ -22,13 +24,13 @@ const VendorInputForm = ({ values, errors, touched, setFieldValue }) => {
       </Grid>
       <Grid item lg={12} mt={3}>
         <Body2 mb={1} fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-          Address
+          {t('Address')}
         </Body2>
         <InputText
           value={values.vendorAddress}
           onChange={(e) => setFieldValue('vendorAddress', e.target.value)}
           size='small'
-          placeholder='Enter Address'
+          placeholder={t('Enter Address')}
         />
         {errors.vendorAddress && touched.vendorAddress && (
           <ErrorTitle>{errors.vendorAddress}</ErrorTitle>
@@ -36,13 +38,13 @@ const VendorInputForm = ({ values, errors, touched, setFieldValue }) => {
       </Grid>
       <Grid item lg={12} mt={3}>
         <Body2 mb={1} fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-          Email
+          {t('Email')}
         </Body2>
         <InputText
           value={values.vendorEmail}
           onChange={(e) => setFieldValue('vendorEmail', e.target.value)}
           size='small'
-          placeholder='Enter Email'
+          placeholder={t('Enter the email')}
         />
         {errors.vendorEmail && touched.vendorEmail && (
           <ErrorTitle>{errors.vendorEmail}</ErrorTitle>
@@ -50,13 +52,13 @@ const VendorInputForm = ({ values, errors, touched, setFieldValue }) => {
       </Grid>
       <Grid item lg={12} mt={3}>
         <Body2 mb={1} fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-          Phone Number
+          {t('Phone Number')}
         </Body2>
         <InputText
           value={values.vendorPhone}
           onChange={(e) => setFieldValue('vendorPhone', e.target.value)}
           size='small'
-          placeholder='Enter Phone Number'
+          placeholder={t('Enter Phone Number')}
         />
         {errors.vendorPhone && touched.vendorPhone && (
           <ErrorTitle>{errors.vendorPhone}</ErrorTitle>

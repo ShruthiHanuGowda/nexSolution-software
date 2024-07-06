@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@mui/system';
 import { formatDate } from 'helpers/date';
@@ -24,6 +25,7 @@ import { ProductOverview } from './partials/ProductOverview/ProductOverview';
 export const Products = () => {
   const theme = useTheme();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [getPerm, setGetPerm] = useState<boolean>(false);
   const [addSingleProd, setAddSingleProd] = useState<boolean>(false);
   const [priceModal, setPriceModal] = useState(false);
@@ -66,12 +68,12 @@ export const Products = () => {
           sx={{ display: 'flex', justifyContent: 'space-between' }}
         >
           <Body1 fontSize={20} fontWeight={600}>
-            Purchase Order
+            {t('Purchase Order')}
           </Body1>
         </Grid>
         <Grid Item mb={2}>
           <Body1 fontSize={20} fontWeight={500}>
-            PO #1
+            {t('PO #1')}
           </Body1>
         </Grid>
         <Grid mb={2} Item sx={{ display: 'flex', justifyContent: 'row' }}>
@@ -84,7 +86,7 @@ export const Products = () => {
               height: '20px',
             }}
           ></Grid>
-          <Grid>Open</Grid>
+          <Grid>{t('Open')}</Grid>
         </Grid>
         <Grid
           Item
@@ -98,7 +100,7 @@ export const Products = () => {
               fontWeight={500}
               sx={{ color: '#808080' }}
             >
-              Vendor
+              {t('Vendor')}
             </Body2>
             <Body1 fontSize={15} fontWeight={500}>
               {purchaseOrder?.vendor?.name}
@@ -111,7 +113,7 @@ export const Products = () => {
               fontWeight={500}
               sx={{ color: '#808080' }}
             >
-              Date Order
+              {t('Date Order')}
             </Body2>
             <Body1 fontSize={15} fontWeight={500}>
               {formatDate(purchaseOrder?.orderDate)}
@@ -149,7 +151,7 @@ export const Products = () => {
               }}
               onClick={() => setAddSingleProd(true)}
             >
-              Add Product
+              {t('Add Product')}
             </Body2>
           </Box>
           {addSingleProd && <AddSingleProduct />}
@@ -165,12 +167,14 @@ export const Products = () => {
           }}
         >
           <Body1 mb={2} fontWeight={500}>
-            Sub Total: AED {purchaseOrder?.subTotal}
+            {t('Sub Total')}: AED {purchaseOrder?.subTotal}
           </Body1>
           <Body1 mb={2} fontWeight={500}>
-            Vat: AED {purchaseOrder?.totalVat}
+            {t('Vat')}: AED {purchaseOrder?.totalVat}
           </Body1>
-          <Body1 fontWeight={600}>Total: AED {purchaseOrder?.totalPrice}</Body1>
+          <Body1 fontWeight={600}>
+            {t('Total')}: AED {purchaseOrder?.totalPrice}
+          </Body1>
         </Grid>
         <Box
           sx={{
@@ -189,10 +193,10 @@ export const Products = () => {
               navigate(-1);
             }}
           >
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button sx={{ px: 5 }} variant='contained' onClick={handleNextClick}>
-            Next
+            {t('Next')}
           </Button>
         </Box>
         <AddMultipleProductModal

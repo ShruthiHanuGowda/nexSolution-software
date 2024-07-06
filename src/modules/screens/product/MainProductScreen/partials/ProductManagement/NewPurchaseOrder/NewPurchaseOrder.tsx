@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
@@ -64,7 +65,7 @@ export const purchaseOrderAtom = atom<PurchaseOrder>(initialPurchaseOrder);
 export const NewPurchaseOrder = () => {
   const navigate = useNavigate();
   const theme = useTheme();
-
+  const { t } = useTranslation();
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
   const [selectedVendor, setSelectedVendor] = useState(purchaseOrder?.vendor);
   const [error, setError] = useState('');
@@ -93,7 +94,7 @@ export const NewPurchaseOrder = () => {
       direction='column'
     >
       <Body1 fontWeight={600} fontSize={18} m={1} mb={3}>
-        New purchase order
+        {t('New purchase order')}
       </Body1>
       <Divider mb={2} />
       <Grid item mb={2} mt={2}>
@@ -104,7 +105,7 @@ export const NewPurchaseOrder = () => {
           }}
           mb={1}
         >
-          Vendor
+          {t('Vendor')}
         </Body2>
         <Select
           value={
@@ -132,7 +133,7 @@ export const NewPurchaseOrder = () => {
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
         <Button variant='outlined' onClick={() => navigate('/en/product')}>
-          Cancel
+          {t('Cancel')}
         </Button>
         <Button
           sx={{ px: 4, width: '115.36px' }}
@@ -159,7 +160,7 @@ export const NewPurchaseOrder = () => {
           }}
           loading={isLoading}
         >
-          {isLoading ? '' : 'Create'}
+          {isLoading ? '' : t('Create')}
         </Button>
       </Box>
     </Grid>

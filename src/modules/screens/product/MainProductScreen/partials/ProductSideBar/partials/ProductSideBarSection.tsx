@@ -1,11 +1,11 @@
 import React, { ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import Collapse from '@mui/material/Collapse';
 
 import { Button } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Box } from '@flyksoft/design/components/importer';
+import { Box, Grid } from '@flyksoft/design/components/importer';
 import { AddSvg } from '@flyksoft/icons/svg';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { ROUTES } from '@flyksoft/routes/router';
@@ -31,6 +31,7 @@ export const ProductSideBarSection: React.FC<ISideSections> = ({ sbEl }) => {
   const { name, link, Icon, buttonText, subSection = [] } = sbEl;
   const navigate = useNavigate();
   const [open, setOpen] = useState<boolean>(true);
+  const { t } = useTranslation();
   const MenuItemChildren = true ? (
     <Collapse in={open} timeout='auto' unmountOnExit>
       <Grid container alignItems='center' justifyContent='center'>
@@ -68,7 +69,7 @@ export const ProductSideBarSection: React.FC<ISideSections> = ({ sbEl }) => {
           }}
           onClick={() => navigate(ROUTES.PRODUCT_NEW_PURCHASE.main.href)}
         >
-          Add purchase order
+          {t('Add purchase order')}
         </Body2>
       </Box>
       {subSection.map((subSEC, index) => (

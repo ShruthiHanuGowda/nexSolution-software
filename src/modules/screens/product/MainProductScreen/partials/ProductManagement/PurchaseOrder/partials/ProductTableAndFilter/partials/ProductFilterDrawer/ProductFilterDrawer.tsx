@@ -1,4 +1,5 @@
 import { FunctionComponent, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Select, styled, TextField, Typography } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useGetVendors } from 'apis/Vendor/VendorApi';
@@ -33,6 +34,7 @@ export const purchaseOrdersFilterAtom = atom<{
 export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
   props
 ) => {
+  const { t } = useTranslation();
   const [selectedVendor, setSelectedVendor] = useState<{
     id: string;
     name: string;
@@ -91,7 +93,7 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
         <ButtonBase onClick={props.onClose}>
           <CloseSvg />
         </ButtonBase>
-        <Subtitle2>Filter</Subtitle2>
+        <Subtitle2>{t('Filter')}</Subtitle2>
       </Box>
       <Box
         sx={{
@@ -102,14 +104,14 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
         }}
       >
         <Grid item mb={1}>
-          <Title sx={{ mb: 1 }}>Vendor</Title>
+          <Title sx={{ mb: 1 }}>{t('Vendor')}</Title>
           <Select
             fullWidth
             id='vendor'
             value={
               vendors?.results.find(
                 (vendor) => vendor.id === selectedVendor?.id
-              )?.name || 'Select an option'
+              )?.name || t('Select an option')
             }
             onChange={(e) => {
               const selectedVendorName = e.target.value;
@@ -128,27 +130,27 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
           </Select>
         </Grid>
         <Grid item mb={1}>
-          <Title sx={{ mb: 1 }}>Status</Title>
+          <Title sx={{ mb: 1 }}>{t('Status')}</Title>
           <Select
-            value={selectedStatus || 'Select an option'}
+            value={selectedStatus || t('Select an option')}
             onChange={(e) => setSelectedStatus(e.target.value)}
             fullWidth
             renderValue={(selected) => selected}
           >
             {[
-              { value: 'open', lable: 'open' },
-              { value: 'close', lable: 'close' },
-              { value: 'received', lable: 'received' },
+              { value: 'open', lable: t('open') },
+              { value: 'close', lable: t('close') },
+              { value: 'received', lable: t('received') },
             ].map((i) => (
               <MenuItem value={i.value}>{i.lable}</MenuItem>
             ))}
           </Select>
         </Grid>
         <Box sx={{ display: 'grid' }}>
-          <Title>Date</Title>
+          <Title>{t('Date')}</Title>
 
           <Box>
-            <SubTitle>start</SubTitle>
+            <SubTitle>{t('start')}</SubTitle>
             <StyledDatePicker
               sx={{
                 '& .MuiInputBase-root input': {
@@ -166,7 +168,7 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
             />
           </Box>
           <Box>
-            <SubTitle>end</SubTitle>
+            <SubTitle>{t('end')}</SubTitle>
             <StyledDatePicker
               value={productDate?.end}
               onChange={(date) => {
@@ -189,13 +191,9 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
             mt: 'auto',
           }}
         >
-          <Button variant='outlined'>Cancel</Button>
-          <Button
-            sx={{ borderRadius: '10px !important', px: 4 }}
-            variant='contained'
-            onClick={handleApply}
-          >
-            Apply
+          <Button variant='outlined'>{t('Cancel')}</Button>
+          <Button sx={{ px: 4 }} variant='contained' onClick={handleApply}>
+            {t('Apply')}
           </Button>
         </Box>
       </Box>

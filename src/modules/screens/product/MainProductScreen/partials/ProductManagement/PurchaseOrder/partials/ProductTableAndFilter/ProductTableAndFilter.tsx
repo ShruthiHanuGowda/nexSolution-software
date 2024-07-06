@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import { useAtom } from 'jotai';
 
@@ -17,6 +18,7 @@ export const ProductTableAndFilter = () => {
   const [purchaseOrdersFilter, setPurchaseOrdersFilter] = useAtom(
     purchaseOrdersFilterAtom
   );
+  const { t } = useTranslation();
   const hasFilter =
     purchaseOrdersFilter.vendorId ||
     purchaseOrdersFilter.poNumber ||
@@ -57,7 +59,7 @@ export const ProductTableAndFilter = () => {
                 },
               },
             }}
-            placeholder='Search by PO'
+            placeholder={t('Search by PO')}
             InputProps={{
               endAdornment: <SearchSvg />,
             }}
@@ -93,7 +95,7 @@ export const ProductTableAndFilter = () => {
                 })
               }
             >
-              Clear Filters
+              {t('Clear Filters')}
             </Button>
           )}
         </Box>

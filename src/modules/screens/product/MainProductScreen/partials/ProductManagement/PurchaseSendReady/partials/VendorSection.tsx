@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/system';
 import { useFormik } from 'formik';
 import { atom, useAtom, useSetAtom } from 'jotai';
@@ -18,7 +19,7 @@ const VendorSection = () => {
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
   const [editMode, setEditMode] = useState(false);
   const setVendorError = useSetAtom(purchaseVendorErrorAtom);
-
+  const { t } = useTranslation();
   const onSubmit = async (values, actions) => {
     setPurchaseOrder({
       ...purchaseOrder,
@@ -86,7 +87,7 @@ const VendorSection = () => {
           }}
         >
           <Body2 fontWeight={600} fontSize={16}>
-            Where do you want to send purchase order?
+            {t('Where do you want to send purchase order?')}
           </Body2>
           {!editMode && (
             <Button
@@ -107,7 +108,7 @@ const VendorSection = () => {
               startIcon={<EditSvg />}
               onClick={() => setEditMode(!editMode)}
             >
-              Edit
+              {t('Edit')}
             </Button>
           )}
         </Grid>
@@ -140,7 +141,7 @@ const VendorSection = () => {
               variant='outlined'
               color='secondary'
             >
-              Cancel
+              {t('Cancel')}
             </Button>
             <Button
               sx={{ width: '117px' }}
@@ -162,7 +163,7 @@ const VendorSection = () => {
               color='primary'
               type='submit'
             >
-              save
+              {t('Save')}
             </Button>
           </Box>
         )}

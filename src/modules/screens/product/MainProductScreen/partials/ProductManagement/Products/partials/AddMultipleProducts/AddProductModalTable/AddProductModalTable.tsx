@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import {
   Paper,
   Table,
@@ -12,6 +13,7 @@ import { Box } from '@flyksoft/design/components/importer';
 import { CheckBox } from '@flyksoft/design/components/inputs/CheckBox/CheckBox';
 
 export const AddProductModalTable = ({ productList, setProductList }) => {
+  const { t } = useTranslation();
   const checkBoxHandler = (id: number) => {
     setProductList((productList) => {
       return productList.map((item) => {
@@ -36,23 +38,23 @@ export const AddProductModalTable = ({ productList, setProductList }) => {
                 #
               </TableCell>
               <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                Product Name
+                {t('Product Name')}
               </TableCell>
               <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                Category
+                {t('Category')}
               </TableCell>
               <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                Brand
+                {t('Brand')}
               </TableCell>
               <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                Business Cost
+                {t('Business Cost')}
               </TableCell>
               <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                QTY
+                {t('QTY')}
               </TableCell>
 
               <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
-                Vat
+                {t('Vat')}
               </TableCell>
             </TableRow>
           </TableHead>

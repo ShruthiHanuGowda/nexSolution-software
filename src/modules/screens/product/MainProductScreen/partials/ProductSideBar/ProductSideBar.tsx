@@ -1,23 +1,29 @@
-import { ProductSideBarSection } from './partials/ProductSideBarSection';
-import { ArrowUp } from '@flyksoft/icons';
-import { Grid } from '@flyksoft/design/components/importer';
+import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate } from 'react-router-dom';
+
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Grid } from '@flyksoft/design/components/importer';
+import { ArrowUp } from '@flyksoft/icons';
 import { ROUTES } from '@flyksoft/routes/router';
 
-const sideBarArray = [
-  {
-    Icon: <ArrowUp />,
-    name: 'Product',
-    link: 'add-product',
-    buttonText: 'Add Product',
-  },
-];
+import { ProductSideBarSection } from './partials/ProductSideBarSection';
+
 const ProductSideBar = () => {
   const location = useLocation();
+  const { t } = useTranslation();
+
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
+
+  const sideBarArray = [
+    {
+      Icon: <ArrowUp />,
+      name: 'Product',
+      link: 'add-product',
+      buttonText: t('Add Product'),
+    },
+  ];
   const navigate = useNavigate();
   return (
     <Grid
@@ -51,7 +57,7 @@ const ProductSideBar = () => {
         }}
         onClick={() => navigate(ROUTES.PRODUCT_PRODUCTS.main.href)}
       >
-        Products
+        {t('Products')}
       </Body2>
       <Body2
         ml={4.5}
@@ -67,7 +73,7 @@ const ProductSideBar = () => {
         }}
         onClick={() => navigate(ROUTES.PRODUCT_PURCHASE_ORDER.main.href)}
       >
-        Purchase Orders
+        {t('Purchase Orders')}
       </Body2>
     </Grid>
   );

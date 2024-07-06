@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useReactToPrint } from 'react-to-print';
 import { ButtonBase, Menu } from '@mui/material';
@@ -44,7 +45,7 @@ export const ProductPurchaseCheckout = () => {
   const { id } = useParams();
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const [receiveModal, setReceiveModal] = useState<boolean>(false);
-
+  const { t } = useTranslation();
   const { data: purchaseOrdersDetails } = useGePurchaseOrderDetails(id);
 
   const [receivedQuantity, setReceivedQuantity] = useState([]);
@@ -161,7 +162,7 @@ export const ProductPurchaseCheckout = () => {
                   },
                 },
               }}
-              placeholder='Supplier Receipt Number'
+              placeholder={t('Supplier Receipt Number')}
             />
             <Button
               sx={{ borderRadius: '5px !important', px: 5 }}
@@ -173,7 +174,7 @@ export const ProductPurchaseCheckout = () => {
                 });
               }}
             >
-              Save
+              {t('Save')}
             </Button>
           </Box>
           <ButtonBase onClick={(event) => event.stopPropagation()}>
@@ -229,7 +230,7 @@ export const ProductPurchaseCheckout = () => {
                             mr: 1,
                           }}
                         ></Grid>
-                        <Subtitle3>Close</Subtitle3>
+                        <Subtitle3>{t('Close')}</Subtitle3>
                       </Grid>
                     </MenuItem>
                     <MenuItem
@@ -237,11 +238,11 @@ export const ProductPurchaseCheckout = () => {
                       onClick={() => setDeleteModal(true)}
                     >
                       <DeleteSvg style={{ width: 15, height: 15 }} />
-                      <Subtitle3>Delete</Subtitle3>
+                      <Subtitle3>{t('Delete')}</Subtitle3>
                     </MenuItem>
                     <MenuItem sx={{ gap: 1, py: 1 }} onClick={handlePrint}>
                       <DownloadSvg style={{ width: 15, height: 15 }} />
-                      <Subtitle3>Print</Subtitle3>
+                      <Subtitle3>{t('Print')}</Subtitle3>
                     </MenuItem>
                   </Menu>
                 </>
@@ -262,7 +263,7 @@ export const ProductPurchaseCheckout = () => {
               fontWeight={500}
               sx={{ color: '#808080' }}
             >
-              Vendor
+              {t('Vendor')}
             </Body2>
             <Body1 mb={2} fontSize={15} fontWeight={500}>
               {purchaseOrdersDetails?.vendor?.name}
@@ -284,7 +285,7 @@ export const ProductPurchaseCheckout = () => {
               fontWeight={500}
               sx={{ color: '#808080' }}
             >
-              Ship to
+              {t('Ship to')}
             </Body2>
             <Body1 mb={2} fontSize={15} fontWeight={500}>
               {purchaseOrdersDetails?.recipientAddress?.name}
@@ -306,29 +307,29 @@ export const ProductPurchaseCheckout = () => {
               <TableHead>
                 <TableRow>
                   <TableCell sx={{ fontWeight: 600 }} align='center'>
-                    Barcode
+                    {t('Barcode')}
                   </TableCell>
 
                   <TableCell sx={{ fontWeight: 600 }} align='center'>
-                    Brand
+                    {t('Brand')}
                   </TableCell>
                   <TableCell sx={{ fontWeight: 600 }} align='center'>
-                    Product Name
+                    {t('Product Name')}
                   </TableCell>
                   <TableCell sx={{ fontWeight: 600 }} align='center'>
-                    Order QTY
+                    {t('Order QTY')}
                   </TableCell>
                   <TableCell sx={{ fontWeight: 600 }} align='center'>
-                    Received
+                    {t('Received')}
                   </TableCell>
                   <TableCell sx={{ fontWeight: 600 }} align='center'>
-                    Price
+                    {t('Price')}
                   </TableCell>
                   <TableCell sx={{ fontWeight: 600 }} align='center'>
-                    Vat&nbsp;
+                    {t('Vat')}&nbsp;
                   </TableCell>
                   <TableCell sx={{ fontWeight: 600 }} align='center'>
-                    Total&nbsp;
+                    {t('Total')}&nbsp;
                   </TableCell>
                 </TableRow>
               </TableHead>
@@ -393,15 +394,15 @@ export const ProductPurchaseCheckout = () => {
           sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end' }}
         >
           <Body2>
-            Sub Total: {purchaseOrdersDetails?.currencyType}{' '}
+            {t('Sub Total')}: {purchaseOrdersDetails?.currencyType}{' '}
             {purchaseOrdersDetails?.subTotal}
           </Body2>
           <Body2 mt={2}>
-            Vat: {purchaseOrdersDetails?.currencyType}{' '}
+            {t('Vat')}: {purchaseOrdersDetails?.currencyType}{' '}
             {purchaseOrdersDetails?.totalVat}
           </Body2>
           <Body2 mt={2} fontWeight={600}>
-            Total: {purchaseOrdersDetails?.currencyType}{' '}
+            {t('Total')}: {purchaseOrdersDetails?.currencyType}{' '}
             {purchaseOrdersDetails?.totalPrice}
           </Body2>
         </Grid>
@@ -422,7 +423,7 @@ export const ProductPurchaseCheckout = () => {
           sx={{ px: 4 }}
           onClick={() => navigate(ROUTES.PRODUCT_PURCHASE_ORDER.main.href)}
         >
-          View all PO
+          {t('View all PO')}
         </Button>
         <Button
           sx={{ borderRadius: '5px !important', px: 5 }}
@@ -440,8 +441,8 @@ export const ProductPurchaseCheckout = () => {
           {location.pathname.includes('purchase-received')
             ? // ||
               // location.pathname.includes('purchase-checkout')
-              'Received PO'
-            : 'Send PO'}
+              t('Received PO')
+            : t('Send PO')}
         </Button>
       </Box>
       <ProductPurchaseCheckoutModal
@@ -468,13 +469,15 @@ export const ProductPurchaseCheckout = () => {
         }}
         onCancelation={() => setDeleteModal(false)}
         onClose={() => setDeleteModal(false)}
-        title={`Delete Purchase Order PO#${purchaseOrdersDetails?.number}`}
-        subtitle='Are you sure you want to delete this purchase order?'
-        permButtonText='confirm'
+        title={`${t('Delete Purchase Order PO#')}${purchaseOrdersDetails?.number}`}
+        subtitle={t('Are you sure you want to delete this purchase order?')}
+        permButtonText={t('confirm')}
       />
 
       <AlertModal
-        body='Confirm to update received quantities? This action is irreversible.'
+        body={t(
+          'Confirm to update received quantities? This action is irreversible.'
+        )}
         title={`Receive Item`}
         isOpen={receiveModal}
         onClose={() => setReceiveModal(false)}
@@ -482,8 +485,8 @@ export const ProductPurchaseCheckout = () => {
         onSubmit={() => {
           purchaseOrderReceive.mutate(receivedQuantity);
         }}
-        cancelText='Cancel'
-        submitText='Submit'
+        cancelText={t('Cancel')}
+        submitText={t('Submit')}
       />
     </>
   );

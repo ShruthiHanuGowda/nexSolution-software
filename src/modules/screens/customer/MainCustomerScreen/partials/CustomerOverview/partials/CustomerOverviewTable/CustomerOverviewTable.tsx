@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
@@ -24,6 +25,7 @@ export const selectDeleteCustomerAtom = atom<boolean>(false);
 export const CustomerOverviewTable = ({ customers }) => {
   const navigate = useNavigate();
   const setDeleteCustomer = useSetAtom(selectDeleteCustomerAtom);
+  const { t } = useTranslation();
 
   return (
     <TableContainer component={Paper}>
@@ -39,10 +41,10 @@ export const CustomerOverviewTable = ({ customers }) => {
           }}
         >
           <TableRow>
-            <TableCell>ID</TableCell>
-            <TableCell>Name</TableCell>
-            <TableCell>Phone Number</TableCell>
-            <TableCell>Email</TableCell>
+            <TableCell>{t('ID')}</TableCell>
+            <TableCell>{t('Name')}</TableCell>
+            <TableCell>{t('Phone Number')} </TableCell>
+            <TableCell>{t('Email')}</TableCell>
             <TableCell></TableCell>
           </TableRow>
         </TableHead>
@@ -116,7 +118,7 @@ export const CustomerOverviewTable = ({ customers }) => {
                           }}
                         >
                           <EditFillSvg />
-                          <Body2>Edit</Body2>
+                          <Body2>{t('Edit')}</Body2>
                         </MenuItem>
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
@@ -126,7 +128,7 @@ export const CustomerOverviewTable = ({ customers }) => {
                           }}
                         >
                           <DeleteSvg />
-                          <Body2>Delete</Body2>
+                          <Body2>{t('Delete')}</Body2>
                         </MenuItem>
                       </Menu>
                     </>

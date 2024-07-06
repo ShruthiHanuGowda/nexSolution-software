@@ -1,4 +1,5 @@
 import { FunctionComponent, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Grid, Select, styled, Typography } from '@mui/material';
 import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
 import { useGetVendors } from 'apis/Vendor/VendorApi';
@@ -50,6 +51,7 @@ export const ProductListFilterDrawer: FunctionComponent<
 
   const { data: vendors } = useGetVendors();
   const { data: categories } = useFetchCategoriesQuery('product');
+  const { t } = useTranslation();
   const list = () => (
     <Box
       sx={{
@@ -70,7 +72,7 @@ export const ProductListFilterDrawer: FunctionComponent<
         <ButtonBase onClick={props.onClose}>
           <CloseSvg />
         </ButtonBase>
-        <Subtitle2>Filter</Subtitle2>
+        <Subtitle2>{t('Filter')}</Subtitle2>
       </Box>
       <Box
         sx={{
@@ -81,13 +83,13 @@ export const ProductListFilterDrawer: FunctionComponent<
         }}
       >
         <Grid item mb={1}>
-          <Title sx={{ mb: 1 }}>Category Name</Title>
+          <Title sx={{ mb: 1 }}>{t('Category Name')}</Title>
           <Select
             fullWidth
             value={
               categories?.data?.results.find(
                 (cat) => cat.id === selectedCat?.id
-              )?.name || 'Select an option'
+              )?.name || t('Select an option')
             }
             id='category'
             onChange={(e) => {
@@ -109,15 +111,14 @@ export const ProductListFilterDrawer: FunctionComponent<
           </Select>
         </Grid>
         <Grid item mb={1}>
-          <Title sx={{ mb: 1 }}>Vendor</Title>
+          <Title sx={{ mb: 1 }}>{t('Vendor')}</Title>
           <Select
-            // defaultValue='Select an option'
             fullWidth
             id='vendor'
             value={
               vendors?.results.find(
                 (vendor) => vendor.id === selectedVendor?.id
-              )?.name || 'Select an option'
+              )?.name || t('Select an option')
             }
             onChange={(e) => {
               const selectedVendorName = e.target.value;
@@ -136,17 +137,17 @@ export const ProductListFilterDrawer: FunctionComponent<
           </Select>
         </Grid>
         <Grid item mb={2}>
-          <Title sx={{ mb: 1 }}>Sort by</Title>
+          <Title sx={{ mb: 1 }}>{t('Sort by')}</Title>
           <Select
-            value={selectedSort || 'Select an option'}
-            placeholder='category'
+            value={selectedSort || t('Select an option')}
+            placeholder={t('category')}
             fullWidth
             renderValue={(selected) => selected}
             onChange={(e) => setSelectedSort(e.target.value)}
           >
             {[
-              { value: 'category', label: 'category' },
-              { value: 'brand', label: 'brand' },
+              { value: 'category', label: t('category') },
+              { value: 'brand', label: t('brand') },
             ].map((i) => (
               <MenuItem value={i.value}>{i.label}</MenuItem>
             ))}
@@ -161,7 +162,7 @@ export const ProductListFilterDrawer: FunctionComponent<
             mt: 'auto',
           }}
         >
-          <Button variant='outlined'>Cancel</Button>
+          <Button variant='outlined'>{t('Cancel')}</Button>
           <Button
             sx={{ px: 4 }}
             variant='contained'
@@ -175,7 +176,7 @@ export const ProductListFilterDrawer: FunctionComponent<
               props.onClose();
             }}
           >
-            Apply
+            {t('Apply')}
           </Button>
         </Box>
       </Box>

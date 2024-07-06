@@ -1,19 +1,24 @@
-import { Pagination, useMediaQuery, useTheme } from '@mui/material';
-import { exportCustomerApi, importCustomerApi, useDeleteCustomerMutation } from 'apis/Customer/customerApi';
-import { useAtom, useSetAtom } from 'jotai';
+import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { Pagination, useMediaQuery, useTheme } from '@mui/material';
+import {
+  exportCustomerApi,
+  importCustomerApi,
+  useDeleteCustomerMutation,
+} from 'apis/Customer/customerApi';
+import { downloadCSV } from 'helpers/downloadCSV';
+import { useAtom, useSetAtom } from 'jotai';
 
 import { Box, H5, Hidden, IconButton } from '@flyksoft/design';
 import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import { customerQuerySearch } from '../TableSearchAndFilter/partials';
 
-import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import { downloadCSV } from 'helpers/downloadCSV';
-import { useRef } from 'react';
 import {
   CustomerOverviewTable,
   CustomerOverviewTableMobile,
@@ -29,7 +34,7 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
   const [selectedDeleteCustomer, setSelectedDeleteCustomer] = useAtom(
     selectDeleteCustomerAtom
   );
-
+  const { t } = useTranslation();
   const deleteCustomer = useDeleteCustomerMutation();
 
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
@@ -39,37 +44,35 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
     setSelectedDeleteCustomer(null);
   };
 
-
-
   const DownloadHandler = async () => {
     try {
-      const url=await exportCustomerApi();
-    
-      downloadCSV(url.file,"CustomerListExport")
-    } catch (e: any) {
+      const url = await exportCustomerApi();
 
+      downloadCSV(url.file, 'CustomerListExport');
+    } catch (e: any) {
       setAlert({
         open: true,
         message: `${e.response.data.error ? e.response.data.error : '  download excell  unsuccessfully!'}`,
         severity: 'error',
       });
     }
-  }
+  };
   if (!customers) {
     return <Loading />;
   }
 
   return (
     <>
-
       <GetPermissionModal
         open={selectedDeleteCustomer?.id}
         onClose={() => setSelectedDeleteCustomer(null)}
         onCancelation={() => setSelectedDeleteCustomer(null)}
         onPermission={handleDelete}
-        title={`Delete Customer ${selectedDeleteCustomer?.name}`}
-        subtitle='This action cannot be undone. Are you sure you want to proceed?'
-        permButtonText='Delete'
+        title={`${t('Delete Customer')} ${selectedDeleteCustomer?.name}`}
+        subtitle={t(
+          'This action cannot be undone. Are you sure you want to proceed?'
+        )}
+        permButtonText={t('Delete')}
       />
       <Box
         sx={{
@@ -92,20 +95,18 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
             pb: { lg: 2.5, xs: 1.5 },
           }}
         >
-          <H5 sx={{ fontWeight: 600 }}>Overview</H5>
+          <H5 sx={{ fontWeight: 600 }}>{t('Overview')}</H5>
           <Box
             sx={{
               display: 'flex',
               gap: 2,
             }}
           >
-
-
-
-
-            <IconButton onClick={() => {
-              hiddenFileInput?.current?.click();
-            }}>
+            <IconButton
+              onClick={() => {
+                hiddenFileInput?.current?.click();
+              }}
+            >
               <UploadSvg />
               <input
                 id='fileInput'
@@ -118,17 +119,15 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
                   if (e.target.files) {
                     const file = e.target.files[0];
                     const formData = new FormData();
-                    formData.append("file", file);
+                    formData.append('file', file);
                     try {
-
-                      await importCustomerApi(formData)
+                      await importCustomerApi(formData);
                       setAlert({
                         open: true,
                         message: 'upload excell successfuly!',
                         severity: 'success',
                       });
                     } catch (e: any) {
-
                       setAlert({
                         open: true,
                         message: `${e.response.data.error ? e.response.data.error : '  upload excell  unsuccessfully!'}`,
@@ -139,7 +138,11 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
                 }}
               />
             </IconButton>
-            <IconButton onClick={() => { DownloadHandler() }}>
+            <IconButton
+              onClick={() => {
+                DownloadHandler();
+              }}
+            >
               <DownloadSvg />
             </IconButton>
           </Box>

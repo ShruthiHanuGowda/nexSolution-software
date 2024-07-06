@@ -1,14 +1,16 @@
+import { useTranslation } from 'react-i18next';
 import { Grid } from '@mui/material';
 
 import { Body1, Body2 } from '@flyksoft/design/components';
 
 const VendorInfo = ({ purchaseOrder }) => {
+  const { t } = useTranslation();
   return (
     <>
       {' '}
       <Grid item lg={12} mt={3}>
         <Body2 mb={1} fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-          Vendor
+          {t('Vendor')}
         </Body2>
         <Body1 fontSize={15} fontWeight={500}>
           {purchaseOrder?.vendor?.name}
@@ -16,7 +18,7 @@ const VendorInfo = ({ purchaseOrder }) => {
       </Grid>
       <Grid item lg={12} mt={3}>
         <Body2 mb={1} fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-          Address
+          {t('Address')}
         </Body2>
         <Body1 fontSize={15} fontWeight={500}>
           {purchaseOrder?.vendor?.address}
@@ -24,7 +26,7 @@ const VendorInfo = ({ purchaseOrder }) => {
       </Grid>
       <Grid item lg={12} mt={3}>
         <Body2 mb={1} fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-          Date
+          {t('Date')}
         </Body2>
         <Body1 fontSize={15} fontWeight={500}>
           {purchaseOrder?.orderDate}
@@ -32,7 +34,7 @@ const VendorInfo = ({ purchaseOrder }) => {
       </Grid>
       <Grid item lg={12} mt={3}>
         <Body2 mb={1} fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-          Email
+          {t('Email')}
         </Body2>
         <Body1 fontSize={15} fontWeight={500}>
           {purchaseOrder?.vendor?.email}
@@ -40,7 +42,7 @@ const VendorInfo = ({ purchaseOrder }) => {
       </Grid>
       <Grid item lg={12} mt={3}>
         <Body2 mb={1} fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-          Phone Number
+          {t('Phone Number')}
         </Body2>
         <Body1 fontSize={15} fontWeight={500}>
           {purchaseOrder?.vendor?.phone}

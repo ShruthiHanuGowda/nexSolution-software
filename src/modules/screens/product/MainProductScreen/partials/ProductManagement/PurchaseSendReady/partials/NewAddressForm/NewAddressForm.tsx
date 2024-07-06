@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { styled } from '@mui/material';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -5,6 +6,7 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 
 export const NewAddressForm = ({ values, setFieldValue, touched, errors }) => {
+  const { t } = useTranslation();
   return (
     <>
       <Grid item mt={2}>
@@ -15,7 +17,7 @@ export const NewAddressForm = ({ values, setFieldValue, touched, errors }) => {
           }}
           mb={1}
         >
-          Name
+          {t('Name')}
         </Body2>
         <InputText
           value={values.recipientName}
@@ -35,7 +37,7 @@ export const NewAddressForm = ({ values, setFieldValue, touched, errors }) => {
           }}
           mb={1}
         >
-          Address
+          {t('Address')}
         </Body2>
         <InputText
           value={values.recipientAddress}
@@ -55,7 +57,7 @@ export const NewAddressForm = ({ values, setFieldValue, touched, errors }) => {
           }}
           mb={1}
         >
-          Email
+          {t('Email')}
         </Body2>
         <InputText
           value={values.recipientEmail}
@@ -75,7 +77,7 @@ export const NewAddressForm = ({ values, setFieldValue, touched, errors }) => {
           }}
           mb={1}
         >
-          Phone Number
+          {t('Phone Number')}
         </Body2>
         <InputText
           value={values.recipientPhone}

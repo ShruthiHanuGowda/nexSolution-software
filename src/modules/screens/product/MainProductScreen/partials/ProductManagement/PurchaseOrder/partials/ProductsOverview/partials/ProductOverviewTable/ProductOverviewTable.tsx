@@ -1,5 +1,10 @@
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { useReactToPrint } from 'react-to-print';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import { Box } from '@mui/system';
 import {
   useDeletePurchaseOrder,
   useGePurchaseOrderDetails,
@@ -9,8 +14,6 @@ import {
 import { formatDate } from 'helpers/date';
 import { useAtomValue } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
-import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 import {
   Body2,
@@ -27,12 +30,13 @@ import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
-import { Box } from '@mui/system';
-import { useReactToPrint } from 'react-to-print';
+
 import { purchaseOrdersFilterAtom } from '../../../ProductTableAndFilter/partials';
+
 import ProductOverViewPrinting from './ProductOverViewPrinting';
 
 export const ProductOverviewTable = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [pageLoading, setPageLoading] = useState(false);
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
@@ -52,37 +56,40 @@ export const ProductOverviewTable = () => {
   const deletePurchasePrder = useDeletePurchaseOrder();
   const componentRefPrint = useRef(null);
   const [componentRefPrintid, setcomponentRefPrintid] = useState();
-  const { data: purchaseOrdersDetails, refetch: purchaseOrdersDetailsrefetch } = useGePurchaseOrderDetails(componentRefPrintid ? componentRefPrintid : '');
+  const { data: purchaseOrdersDetails, refetch: purchaseOrdersDetailsrefetch } =
+    useGePurchaseOrderDetails(componentRefPrintid ? componentRefPrintid : '');
   const handlePrint = useReactToPrint({
     content: () => componentRefPrint.current,
-    documentTitle: "Print This Document",
-    onBeforePrint: () => { console.log("before printing...", componentRefPrintid), setPageLoading(true) },
-    onAfterPrint: () => { console.log("after printing..."); setcomponentRefPrintid(undefined), setPageLoading(false) },
+    documentTitle: 'Print This Document',
+    onBeforePrint: () => {
+      console.log('before printing...', componentRefPrintid),
+        setPageLoading(true);
+    },
+    onAfterPrint: () => {
+      console.log('after printing...');
+      setcomponentRefPrintid(undefined), setPageLoading(false);
+    },
     removeAfterPrint: true,
   });
   const readyPrint = async () => {
-
-
-    handlePrint()
-
-  }
+    handlePrint();
+  };
   useEffect(() => {
     if (purchaseOrdersDetails) {
-      readyPrint()
+      readyPrint();
     }
-  }, [purchaseOrdersDetails])
+  }, [purchaseOrdersDetails]);
   useEffect(() => {
     if (componentRefPrintid) {
-      purchaseOrdersDetailsrefetch()
+      purchaseOrdersDetailsrefetch();
     }
-  }, [componentRefPrintid])
+  }, [componentRefPrintid]);
   if (isLoading || pageLoading) {
     return <Loading />;
   }
 
   return (
     <>
-
       <TableContainer component={Paper}>
         <Table aria-label='simple table'>
           <TableHead
@@ -96,12 +103,12 @@ export const ProductOverviewTable = () => {
             }}
           >
             <TableRow>
-              <TableCell>PO</TableCell>
-              <TableCell>Date</TableCell>
-              <TableCell>Vendor</TableCell>
-              <TableCell>Status</TableCell>
-              <TableCell>Received</TableCell>
-              <TableCell>Total</TableCell>
+              <TableCell>{t('PO')}</TableCell>
+              <TableCell>{t('Date')}</TableCell>
+              <TableCell>{t('Vendor')}</TableCell>
+              <TableCell>{t('Status')}</TableCell>
+              <TableCell>{t('Received')}</TableCell>
+              <TableCell>{t('Total')}</TableCell>
               <TableCell>&nbsp;</TableCell>
             </TableRow>
           </TableHead>
@@ -176,7 +183,7 @@ export const ProductOverviewTable = () => {
                               );
                             }}
                           >
-                            <Body2>View</Body2>
+                            <Body2>{t('View')}</Body2>
                           </MenuItem>
                           <MenuItem
                             sx={{ gap: 1, py: 1 }}
@@ -187,16 +194,15 @@ export const ProductOverviewTable = () => {
                               );
                             }}
                           >
-                            <Body2>Received</Body2>
+                            <Body2>{t('Received')}</Body2>
                           </MenuItem>
                           <MenuItem
                             sx={{ gap: 1, py: 1 }}
                             onClick={() => {
-                              setcomponentRefPrintid(row.id)
-
+                              setcomponentRefPrintid(row.id);
                             }}
                           >
-                            <Body2>Print</Body2>
+                            <Body2>{t('Print')}</Body2>
                           </MenuItem>
                           <MenuItem
                             sx={{ gap: 1, py: 1 }}
@@ -204,7 +210,7 @@ export const ProductOverviewTable = () => {
                               setEmailModal(true);
                             }}
                           >
-                            <Body2>Email</Body2>
+                            <Body2>{t('Email')}</Body2>
                           </MenuItem>
                           <MenuItem
                             sx={{ gap: 1, py: 1 }}
@@ -216,7 +222,7 @@ export const ProductOverviewTable = () => {
                               );
                             }}
                           >
-                            <Body2>Reorder</Body2>
+                            <Body2>{t('Reorder')}</Body2>
                           </MenuItem>
                           <MenuItem
                             sx={{ gap: 1, py: 1 }}
@@ -226,7 +232,7 @@ export const ProductOverviewTable = () => {
                               setSelectedPurchase(row?.id);
                             }}
                           >
-                            <Body2>Delete</Body2>
+                            <Body2>{t('Delete')}</Body2>
                           </MenuItem>
                         </Menu>
                       </>
@@ -271,7 +277,14 @@ export const ProductOverviewTable = () => {
           permButtonText='Send'
         />
       </TableContainer>
-      <Box style={{ display: "none" }}>{<ProductOverViewPrinting ref={componentRefPrint} data={purchaseOrdersDetails} />}</Box>
+      <Box style={{ display: 'none' }}>
+        {
+          <ProductOverViewPrinting
+            ref={componentRefPrint}
+            data={purchaseOrdersDetails}
+          />
+        }
+      </Box>
     </>
   );
 };

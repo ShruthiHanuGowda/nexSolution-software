@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { styled } from '@mui/material';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useGetBusinessDetails } from 'apis/Product/ProductApi';
@@ -27,7 +28,7 @@ export const PurchaseSendReady = () => {
   const [address, setAddress] = useState<string>('businessAddress');
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
   const VendorError = useAtomValue(purchaseVendorErrorAtom);
-
+  const { t } = useTranslation();
   const [sendModal, setSendModal] = useState(false);
 
   function handleAddressChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -86,7 +87,7 @@ export const PurchaseSendReady = () => {
       !purchaseOrder?.vendor?.phone ||
       !purchaseOrder?.vendor.address
     ) {
-      return <ErrorTitle>Please Fill Vendor Form</ErrorTitle>;
+      return <ErrorTitle>{t('Please Fill Vendor Form')}</ErrorTitle>;
     }
   };
   const handleRecipientError = () => {
@@ -145,7 +146,7 @@ export const PurchaseSendReady = () => {
           >
             <Grid item lg={12}>
               <Body2 fontSize={16} fontWeight={600}>
-                Where should the order ship to?
+                {t('Where should the order ship to?')}
               </Body2>
             </Grid>
             <Grid item lg={12} mt={2}>
@@ -167,14 +168,14 @@ export const PurchaseSendReady = () => {
                 <FormControlLabel
                   value={'businessAddress'}
                   control={<Radio />}
-                  label='Business Address'
+                  label={t('Business Address')}
                   onChange={handleAddressChange}
                 />
 
                 <FormControlLabel
                   value={'newAddress'}
                   control={<Radio />}
-                  label='New Address'
+                  label={t('New Address')}
                   onChange={handleAddressChange}
                 />
               </RadioGroup>
@@ -188,7 +189,7 @@ export const PurchaseSendReady = () => {
                     fontWeight={600}
                     sx={{ color: '#808080' }}
                   >
-                    Name
+                    {t('Name')}
                   </Body2>
                   <Body1 fontSize={15} fontWeight={500}>
                     {businessData?.name}
@@ -201,7 +202,7 @@ export const PurchaseSendReady = () => {
                     fontWeight={600}
                     sx={{ color: '#808080' }}
                   >
-                    Address
+                    {t('Address')}
                   </Body2>
                   <Body1 fontSize={15} fontWeight={500}>
                     {businessData?.address}
@@ -214,7 +215,7 @@ export const PurchaseSendReady = () => {
                     fontWeight={600}
                     sx={{ color: '#808080' }}
                   >
-                    Email
+                    {t('Email')}
                   </Body2>
                   <Body1 fontSize={15} fontWeight={500}>
                     {businessData?.email}
@@ -227,7 +228,7 @@ export const PurchaseSendReady = () => {
                     fontWeight={600}
                     sx={{ color: '#808080' }}
                   >
-                    Phone Number
+                    {t('Phone Number')}
                   </Body2>
                   <Body1 fontSize={15} fontWeight={500}>
                     {businessData?.phone}
@@ -257,18 +258,12 @@ export const PurchaseSendReady = () => {
                 mb={2}
                 ml={2}
               >
-                {/* <Button
-                  variant='outlined'
-                  sx={{ px: 4, mr: '1rem !important' }}
-                >
-                  Cancel
-                </Button> */}
                 <Button
                   sx={{ borderRadius: '10px !important', px: 5 }}
                   variant='contained'
                   type='submit'
                 >
-                  Save
+                  {t('Save')}
                 </Button>
               </Grid>
             )}
@@ -291,7 +286,7 @@ export const PurchaseSendReady = () => {
         ml={2}
       >
         <Button variant='outlined' sx={{ px: 4, mr: '1rem !important' }}>
-          Cancel
+          {t('Cancel')}
         </Button>
         <Button
           sx={{ px: 5 }}
@@ -305,18 +300,20 @@ export const PurchaseSendReady = () => {
             (errors && Object.keys(errors).length > 0)
           }
         >
-          Next
+          {t('Next')}
         </Button>
       </Grid>
       <AlertModal
-        body='You are about to create a new Purchase Order. Please review all the details carefully. Do you wish to proceed?'
-        title={` Confirm Purchase Order Creation`}
+        body={t(
+          'You are about to create a new Purchase Order. Please review all the details carefully. Do you wish to proceed?'
+        )}
+        title={t('Confirm Purchase Order Creation')}
         isOpen={sendModal}
         onClose={() => setSendModal(false)}
         onCancel={() => setSendModal(false)}
         onSubmit={() => handleNext()}
-        cancelText='Cancel'
-        submitText='Confirm'
+        cancelText={t('Cancel')}
+        submitText={t('Confirm')}
       />
     </>
   );

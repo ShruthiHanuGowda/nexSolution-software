@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
@@ -30,7 +31,7 @@ import { productQuerySearch } from '../../../ProductListTableAndFilter/partials'
 export const ProductListOverviewTable = () => {
   const [selectedProduct, setSelectedProduct] = useState('');
   const navigate = useNavigate();
-
+  const { t } = useTranslation();
   const productFilter = useAtomValue(productQuerySearch);
 
   const { data: products, isLoading } = useGetProducts(
@@ -68,12 +69,12 @@ export const ProductListOverviewTable = () => {
             }}
           >
             <TableRow>
-              <TableCell>ID</TableCell>
-              <TableCell>Name</TableCell>
-              <TableCell>Brand</TableCell>
-              <TableCell>Category</TableCell>
-              <TableCell>Price</TableCell>
-              <TableCell>QTY</TableCell>
+              <TableCell>{t('ID')}</TableCell>
+              <TableCell>{t('Name')}</TableCell>
+              <TableCell>{t('Brand')}</TableCell>
+              <TableCell>{t('Category')}</TableCell>
+              <TableCell>{t('Price')}</TableCell>
+              <TableCell>{t('QTY')}</TableCell>
               <TableCell>&nbsp;</TableCell>
             </TableRow>
           </TableHead>
@@ -146,21 +147,21 @@ export const ProductListOverviewTable = () => {
                             }}
                           >
                             <RefreshSvg style={{ width: 15, height: 15 }} />
-                            <Body2>Delete</Body2>
+                            <Body2>{t('Delete')}</Body2>
                           </MenuItem>
                           <MenuItem
                             sx={{ gap: 1, py: 1 }}
                             onClick={popupState.close}
                           >
                             <ImportSvg style={{ width: 15, height: 15 }} />
-                            <Body2>Import</Body2>
+                            <Body2>{t('Import')}</Body2>
                           </MenuItem>
                           <MenuItem
                             sx={{ gap: 1, py: 1 }}
                             onClick={popupState.close}
                           >
                             <ExportSvg style={{ width: 15, height: 15 }} />
-                            <Body2>Export</Body2>
+                            <Body2>{t('Export')}</Body2>
                           </MenuItem>
                         </Menu>
                       </>

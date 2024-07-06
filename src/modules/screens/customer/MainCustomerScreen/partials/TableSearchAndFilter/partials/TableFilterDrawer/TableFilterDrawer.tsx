@@ -1,4 +1,5 @@
 import { FunctionComponent, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Autocomplete, styled, TextField, Typography } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import {
@@ -60,6 +61,7 @@ export const customerQuerySearch = atom<CustomerQuery>(initialCustomerQuery);
 export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
   props
 ) => {
+  const { t } = useTranslation();
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
 
   const [firstAppointmentDate, setFirstAppointmentDate] = useState();
@@ -118,14 +120,14 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
         <ButtonBase onClick={props.onClose}>
           <CloseSvg />
         </ButtonBase>
-        <Subtitle2>Filter</Subtitle2>
+        <Subtitle2>{t('Filter')}</Subtitle2>
       </Box>
       <Box sx={{ display: 'grid', gap: 3 }}>
         <Box sx={{ display: 'grid' }}>
-          <Title>Had first appointment</Title>
+          <Title>{t('Had first appointment')}</Title>
 
           <Box>
-            <SubTitle>start</SubTitle>
+            <SubTitle>{t('start')}</SubTitle>
             <StyledDatePicker
               sx={{
                 '& .MuiInputBase-root input': {
@@ -143,7 +145,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
             />
           </Box>
           <Box>
-            <SubTitle>end</SubTitle>
+            <SubTitle>{t('end')}</SubTitle>
             <StyledDatePicker
               value={firstAppointmentDate?.end}
               onChange={(date) => {
@@ -161,10 +163,10 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
         </Box>
 
         <Box sx={{ display: 'grid' }}>
-          <Title>Had appointment</Title>
+          <Title>{t('Had appointment')}</Title>
 
           <Box>
-            <SubTitle>start</SubTitle>
+            <SubTitle>{t('start')}</SubTitle>
             <StyledDatePicker
               sx={{
                 '& .MuiInputBase-root input': {
@@ -182,7 +184,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
             />
           </Box>
           <Box>
-            <SubTitle>end</SubTitle>
+            <SubTitle>{t('end')}</SubTitle>
             <StyledDatePicker
               value={appointmentDate?.end}
               onChange={(date) => {
@@ -197,10 +199,10 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
         </Box>
 
         <Box sx={{ display: 'grid' }}>
-          <Title>Future appointment</Title>
+          <Title>{t('Future appointment')}</Title>
 
           <Box>
-            <SubTitle>start</SubTitle>
+            <SubTitle>{t('start')}</SubTitle>
             <StyledDatePicker
               sx={{
                 '& .MuiInputBase-root input': {
@@ -218,7 +220,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
             />
           </Box>
           <Box>
-            <SubTitle>end</SubTitle>
+            <SubTitle>{t('end')}</SubTitle>
             <StyledDatePicker
               value={futureAppointmentDate?.end}
               onChange={(date) => {
@@ -250,7 +252,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
                 }
               />
             }
-            label='Last appointment'
+            label={t('Last appointment')}
           />
           {activeLastAppointment && (
             <Box
@@ -263,7 +265,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
                 gap: 1,
               }}
             >
-              <Body2>More than</Body2>
+              <Body2>{t('More than')}</Body2>
               <InputText
                 sx={{
                   width: '40px',
@@ -282,7 +284,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
                   min: 0,
                 }}
               />
-              <Body2>days ago</Body2>
+              <Body2>{t('days ago')}</Body2>
             </Box>
           )}
         </Box>
@@ -302,7 +304,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
                 onChange={() => setActiveHadAppointment(!activeHadAppointment)}
               />
             }
-            label='Had appointment with '
+            label={t('Had appointment with')}
           />
           <Autocomplete
             disablePortal
@@ -336,7 +338,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
                   setEmployeeQuery(e.target.value);
                   setHadAppointmentWith(e.target.value);
                 }}
-                placeholder='Search employee...'
+                placeholder={t('Search employee')}
                 sx={{
                   '& .MuiAutocomplete-endAdornment': {
                     display: 'none',
@@ -389,7 +391,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
                 {...params}
                 value={serviceQuery}
                 onChange={(e) => setServiceQuery(e.target.value)}
-                placeholder='Search service...'
+                placeholder={t('Search service')}
                 sx={{
                   '& .MuiAutocomplete-endAdornment': {
                     display: 'none',
@@ -401,14 +403,10 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>
           <Button variant='outlined' onClick={props.onClose}>
-            Cancel
+            {t('Cancel')}
           </Button>
-          <Button
-            sx={{ borderRadius: '10px !important', px: 4 }}
-            variant='contained'
-            onClick={handleDone}
-          >
-            Done
+          <Button sx={{ px: 4 }} variant='contained' onClick={handleDone}>
+            {t('Done')}
           </Button>
         </Box>
       </Box>

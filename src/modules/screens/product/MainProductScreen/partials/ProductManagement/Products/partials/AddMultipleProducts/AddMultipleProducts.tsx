@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { useTheme } from '@emotion/react';
 import { useMediaQuery } from '@mui/material';
@@ -31,6 +32,7 @@ interface MyComponentProps {
 export const AddMultipleProductModal: React.FunctionComponent<
   MyComponentProps
 > = ({ open, onClose }) => {
+  const { t } = useTranslation();
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
   const { id } = useParams();
   const theme = useTheme();
@@ -139,7 +141,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
             fontSize={20}
             fontWeight={600}
           >
-            Add Product
+            {t('Add Product')}
           </Typography>
           <Grid mt={2} container justifyContent='space-around'>
             <Grid
@@ -166,7 +168,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
                     },
                   },
                 }}
-                placeholder='Search by name, category or brand '
+                placeholder={t('Search by name, category or brand')}
                 InputProps={{
                   endAdornment: <SearchSvg />,
                 }}
@@ -210,10 +212,10 @@ export const AddMultipleProductModal: React.FunctionComponent<
                 variant='outlined'
                 onClick={() => onClose()}
               >
-                Cancel
+                {t('Cancel')}
               </Button>
               <Button ml={2} variant='contained' onClick={handleCreate}>
-                Create
+                {t('Create')}
               </Button>
             </Grid>
           </Grid>

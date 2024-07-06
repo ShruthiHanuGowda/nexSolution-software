@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Select, styled } from '@mui/material';
 import {
@@ -29,6 +30,7 @@ export const AddCustomerFormBox = () => {
 
   const { id } = useParams();
   const isEditMode = location?.pathname.includes('edit');
+  const { t } = useTranslation();
 
   const { data: customerDetail, isLoading } = useGetCustomerDetails(id!);
   const createCustomer = useCreateCustomer();
@@ -129,7 +131,7 @@ export const AddCustomerFormBox = () => {
             color: (theme) => theme.palette.text.secondary,
           }}
         >
-          Personal
+          {t('Personal')}
         </Body2>
         <Box
           sx={{
@@ -141,7 +143,7 @@ export const AddCustomerFormBox = () => {
         >
           <InputText
             lableStart
-            label='First Name'
+            label={t('First Name')}
             size='small'
             value={values.firstName}
             id='firstName'
@@ -153,7 +155,7 @@ export const AddCustomerFormBox = () => {
           )}
           <InputText
             lableStart
-            label='Last Name'
+            label={t('Last Name')}
             size='small'
             value={values.lastName}
             id='lastName'
@@ -165,12 +167,12 @@ export const AddCustomerFormBox = () => {
           )}
 
           <Body2 sx={{ color: (theme) => theme.palette.text.primary }}>
-            Date Of Birth
+            {t('Date Of Birth')}
           </Body2>
           <Box sx={{ display: 'flex', gap: { lg: 2, xs: 1.3 } }}>
             <Box sx={{ flex: 1 }}>
               <InputText
-                label='Day'
+                label={t('Day')}
                 size='small'
                 value={values.day}
                 id='day'
@@ -183,7 +185,7 @@ export const AddCustomerFormBox = () => {
             </Box>
             <Box sx={{ flex: 1 }}>
               <InputText
-                label='Month'
+                label={t('Month')}
                 size='small'
                 value={values.month}
                 id='month'
@@ -196,7 +198,7 @@ export const AddCustomerFormBox = () => {
             </Box>
             <Box sx={{ flex: 1 }}>
               <InputText
-                label='Year'
+                label={t('Year')}
                 size='small'
                 value={values.year}
                 id='year'
@@ -210,7 +212,7 @@ export const AddCustomerFormBox = () => {
           </Box>
           <InputText
             type='email'
-            label='Email'
+            label={t('Email')}
             size='small'
             value={values.email}
             id='email'
@@ -231,7 +233,7 @@ export const AddCustomerFormBox = () => {
               },
             }}
             size='small'
-            label='phone Number'
+            label={t('Phone Number')}
             value={values.phone}
             id='phone'
             onChange={(value) => setFieldValue('phone', value)}
@@ -255,7 +257,7 @@ export const AddCustomerFormBox = () => {
                 mb: 1,
               }}
             >
-              Gender
+              {t('Gender')}
             </Typography>
             <Select
               fullWidth
@@ -265,9 +267,9 @@ export const AddCustomerFormBox = () => {
               onBlur={handleBlur}
             >
               {[
-                { value: 'male', label: 'male' },
-                { value: 'female', label: 'female' },
-                { value: 'nonBinary', label: 'nonBinary' },
+                { value: 'male', label: t('male') },
+                { value: 'female', label: t('female') },
+                { value: 'nonBinary', label: t('nonBinary') },
               ].map((i) => (
                 <MenuItem value={i.value}>{i.label}</MenuItem>
               ))}
@@ -284,7 +286,7 @@ export const AddCustomerFormBox = () => {
               pt: 2,
             }}
           >
-            Address
+            {t('Address')}
           </Body2>
           <Box
             sx={{
@@ -301,7 +303,7 @@ export const AddCustomerFormBox = () => {
                 mb: 1,
               }}
             >
-              Country
+              {t('Country')}
             </Typography>
             <Select
               fullWidth
@@ -321,7 +323,7 @@ export const AddCustomerFormBox = () => {
             )}
           </Box>
           <InputText
-            label='address'
+            label={t('Address')}
             size='small'
             value={values.address}
             id='address'
@@ -335,7 +337,7 @@ export const AddCustomerFormBox = () => {
               pt: 1,
             }}
           >
-            Appointment Notifications
+            {t('Appointment Notifications')}
           </Body2>
           <Body2
             sx={{
@@ -344,7 +346,7 @@ export const AddCustomerFormBox = () => {
               pt: 2,
             }}
           >
-            Appointment Reminders by
+            {t('Appointment Reminders by')}
           </Body2>
           <Box sx={{ display: 'grid' }}>
             <FormControlLabel
@@ -363,7 +365,7 @@ export const AddCustomerFormBox = () => {
                   }
                 />
               }
-              label='Email'
+              label={t('Email')}
             />
             <FormControlLabel
               sx={{
@@ -381,7 +383,7 @@ export const AddCustomerFormBox = () => {
                   }
                 />
               }
-              label='SMS'
+              label={t('SMS')}
               id='reminderBySms'
             />
             <FormControlLabel
@@ -403,7 +405,7 @@ export const AddCustomerFormBox = () => {
                   }
                 />
               }
-              label='whatsApp'
+              label={t('whatsApp')}
               id='reminderByWhatsapp'
             />
           </Box>
@@ -415,7 +417,7 @@ export const AddCustomerFormBox = () => {
               pt: 1,
             }}
           >
-            Online Booking
+            {t('Online Booking')}
           </Body2>
           <Body2
             sx={{
@@ -424,7 +426,7 @@ export const AddCustomerFormBox = () => {
               pt: 2,
             }}
           >
-            Online Booking
+            {t('Online Booking')}
           </Body2>
           <Box sx={{ display: 'grid' }}>
             <FormControlLabel
@@ -446,22 +448,22 @@ export const AddCustomerFormBox = () => {
                   }
                 />
               }
-              label='Allow'
+              label={t('Allow')}
               id='allowOnlineBooking'
             />
           </Box>
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
           <Button variant='outlined' onClick={() => navigate('/en/customer')}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button
-            sx={{ borderRadius: '10px !important', px: 3 }}
+            sx={{ px: 3 }}
             variant='contained'
             disabled={isSubmitting}
             type='submit'
           >
-            {isEditMode ? 'Save' : 'Create'}
+            {isEditMode ? t('Save') : t('Create')}
           </Button>
         </Box>
       </Box>

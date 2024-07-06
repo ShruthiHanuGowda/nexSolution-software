@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import { useAtom } from 'jotai';
 
@@ -16,7 +17,7 @@ export const ProductListTableAndFilter = () => {
   const [productFilter, setProductFilter] = useAtom(productQuerySearch);
   const hasFilterProduct =
     productFilter.vendor || productFilter.category || productFilter.query;
-
+  const { t } = useTranslation();
   return (
     <>
       <Box
@@ -48,7 +49,7 @@ export const ProductListTableAndFilter = () => {
                 },
               },
             }}
-            placeholder='Search by name or phone number'
+            placeholder={t('Search by name or phone number')}
             InputProps={{
               endAdornment: <SearchSvg />,
             }}
@@ -83,7 +84,7 @@ export const ProductListTableAndFilter = () => {
                 })
               }
             >
-              Clear Filters
+              {t('Clear Filters')}
             </Button>
           )}
         </Box>
