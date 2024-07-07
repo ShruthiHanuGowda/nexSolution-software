@@ -1,13 +1,26 @@
-
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
 
 import { useTheme } from '@mui/system';
 import { useGetEmployees } from 'apis/Employee/EmployeeApis';
-import { Dispatch, FunctionComponent, SetStateAction, useEffect, useRef, useState } from 'react';
+import {
+  Dispatch,
+  FunctionComponent,
+  SetStateAction,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
-
-import { Body2, Box, Button, Grid, IconButton, MenuItem, Select } from '@flyksoft/design';
+import {
+  Body2,
+  Box,
+  Button,
+  Grid,
+  IconButton,
+  MenuItem,
+  Select,
+} from '@flyksoft/design';
 
 import { FilterSvg } from '@flyksoft/icons/svg';
 
@@ -25,7 +38,13 @@ export const Filter: FunctionComponent<Props> = (props) => {
   const theme = useTheme();
   const [info, setInfo] = useState<string[]>([]);
   const [infoName, setInfoName] = useState<string[]>([]);
-  const [date, setDate] = useState<{ startDate: string, endDate: string | null }>({ startDate: String(dayjs(new Date()).format('YYYY-MM-DD')), endDate: null });
+  const [date, setDate] = useState<{
+    startDate: string;
+    endDate: string | null;
+  }>({
+    startDate: String(dayjs(new Date()).format('YYYY-MM-DD')),
+    endDate: null,
+  });
   // const [startDate, setStartDate] = useState(String(dayjs(new Date()).format('YYYY-MM-DD')));
   // const [endDate, setEndDate] = useState('');
   const [showFilter, setShowFilter] = useState(false);
@@ -46,8 +65,8 @@ export const Filter: FunctionComponent<Props> = (props) => {
   };
 
   useEffect(() => {
-    console.log({ info })
-  }, [info])
+    console.log({ info });
+  }, [info]);
 
   return (
     <Grid
@@ -78,27 +97,27 @@ export const Filter: FunctionComponent<Props> = (props) => {
             Date
           </Body2>
 
-
-
           <Select2
             onChange={(value: any) => {
               // alert(value)
-              setDate({ startDate: value.target.value, endDate: null })
-
+              setDate({ startDate: value.target.value, endDate: null });
             }}
             ref={datePicker}
             value={`${date.startDate}${date.endDate && date.endDate}`}
             fullWidth
             sx={{ minWidth: '300px' }}
-
-
           >
             {/* */}
-            <MenuItem sx={{ display: 'none' }} value={date.startDate + date.endDate} >{`${String(dayjs(date.startDate).format('YYYY-MM-DD')) + String(date.endDate ? ' to ' + dayjs(date.endDate).format('YYYY-MM-DD') : '')}`}</MenuItem>
+            <MenuItem
+              sx={{ display: 'none' }}
+              value={date.startDate + date.endDate}
+            >{`${String(dayjs(date.startDate).format('YYYY-MM-DD')) + String(date.endDate ? ' to ' + dayjs(date.endDate).format('YYYY-MM-DD') : '')}`}</MenuItem>
 
             {[
-
-              { value: `${String(dayjs(new Date()).format('YYYY-MM-DD'))}`, lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})` },
+              {
+                value: `${String(dayjs(new Date()).format('YYYY-MM-DD'))}`,
+                lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})`,
+              },
 
               {
                 value: `${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('YYYY-MM-DD')}`,
@@ -110,7 +129,6 @@ export const Filter: FunctionComponent<Props> = (props) => {
                 lable: 'Custom Time Period',
                 value: 'Custom Time Period',
               },
-
             ].map((i) => (
               <MenuItem
                 value={i.value}
@@ -121,7 +139,6 @@ export const Filter: FunctionComponent<Props> = (props) => {
                 {i.lable}
               </MenuItem>
             ))}
-
           </Select2>
 
           {showFilter && (
@@ -132,16 +149,17 @@ export const Filter: FunctionComponent<Props> = (props) => {
               boxRef={boxRef}
               menueId='my secondary id'
               startDate={date.startDate}
-              handleStartDate={(val) => { console.log(val), setDate({ ...date, startDate: val }) }}
+              handleStartDate={(val) => {
+                console.log(val), setDate({ ...date, startDate: val });
+              }}
               endData={date.endDate ? date.endDate : ''}
-              handleEndData={(val) => { console.log(val); setDate({ ...date, endDate: val });setShowFilter(false); }}
+              handleEndData={(val) => {
+                console.log(val);
+                setDate({ ...date, endDate: val });
+                setShowFilter(false);
+              }}
             />
           )}
-
-
-
-
-
         </Box>
       </Grid>
       <Grid lg={4}>
@@ -157,28 +175,49 @@ export const Filter: FunctionComponent<Props> = (props) => {
         </Body2>
         <Select
           value={info}
-          defaultValue='Select markup tools'
+          // defaultValue='Select markup tools'
           sx={{ width: '80%' }}
           onChange={(e: any) => {
-            handleChangeEmployee(e);
+            console.log(e[e.length - 1]);
+            if (e[e.length - 1] !== 'selectAll') handleChangeEmployee(e);
           }}
           name='branch'
           multiple
           placeholder='select Employee'
           // label='select Employee'
           showLabel
+          totalselect={employees?.results.length}
         >
           {/* <MenuItem key={''} value={''} sx={{ py: 0 }} selected >
               <Checkbox  />
               <ListItemText primary={"select Employee"} />
             </MenuItem> */}
-         
-          {employees&&employees?.results.length>0 && employees?.results?.map((employee) => (
-            <MenuItem key={employee.id} value={employee.name} sx={{ py: 0 }}>
-              <Checkbox checked={info&&info.indexOf(employee.name) > -1} />
-              <ListItemText primary={employee.name} />
-            </MenuItem>
-          ))}
+          <MenuItem key={'select all'} value={'selectAll'} sx={{ py: 0 }}>
+            <Button
+              variant='text'
+              size='small'
+              onClick={(e) => {
+                // e.stopPropagation();
+                // e.preventDefault();
+                employees &&
+                  handleChangeEmployee(
+                    employees?.results.map((item) => item.name)
+                  );
+              }}
+            >
+              <ListItemText
+                primary={`${employees && info.length >= employees?.results.length ? 'clear select all' : 'select all'}`}
+              />
+            </Button>
+          </MenuItem>
+          {employees &&
+            employees?.results.length > 0 &&
+            employees?.results?.map((employee) => (
+              <MenuItem key={employee.id} value={employee.name} sx={{ py: 0 }}>
+                <Checkbox checked={info && info.indexOf(employee.name) > -1} />
+                <ListItemText primary={employee.name} />
+              </MenuItem>
+            ))}
         </Select>
       </Grid>
       <Grid lg={2.5}>
@@ -198,8 +237,9 @@ export const Filter: FunctionComponent<Props> = (props) => {
               employees: infoName,
               startDate: date.startDate,
               endDate: date.endDate,
-            })
-          }}>
+            });
+          }}
+        >
           Generate
         </Button>
       </Grid>
