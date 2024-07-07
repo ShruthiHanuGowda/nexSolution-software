@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useTheme } from '@mui/system';
@@ -34,6 +35,7 @@ export const AddResourceRequirement = () => {
   }
 
   const theme = useTheme();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams();
   const { data: resourcesGroups } = useGetResourcesGroups();
@@ -72,13 +74,14 @@ export const AddResourceRequirement = () => {
     >
       <Grid item>
         <Body2 fontWeight={600} fontSize={20} mt={2}>
-          Add required resources
+          {t('Add required resources')}
         </Body2>
       </Grid>
       <Grid>
         <Body2 fontWeight={500} sx={{ color: '#808080' }} fontSize={15} mt={3}>
-          If this service requires resources, add them here. Start by selecting
-          the group and limit it further to specific resources if needed.
+          {t(
+            'If this service requires resources, add them here. Start by selecting the group and limit it further to specific resources if needed.'
+          )}
         </Body2>
       </Grid>
       <Grid item>
@@ -92,7 +95,7 @@ export const AddResourceRequirement = () => {
           mb={1}
           mt={2}
         >
-          Resource Group
+          {t('Resource Group')}
         </Body2>
         <Select
           onChange={(value) => {
@@ -125,7 +128,7 @@ export const AddResourceRequirement = () => {
             mb={2}
             mt={2}
           >
-            Which resources can be used for this service?
+            {t('Which resources can be used for this service?')}
           </Body2>
           <RadioGroup
             aria-labelledby='demo-controlled-radio-buttons-group'
@@ -152,7 +155,7 @@ export const AddResourceRequirement = () => {
               }}
               value={'all'}
               control={<Radio />}
-              label='All resources'
+              label={t('All resources')}
             />
             <Body2
               sx={{
@@ -162,7 +165,7 @@ export const AddResourceRequirement = () => {
               }}
               ml={5}
             >
-              All resources of this group can be used for this service.
+              {t('All resources of this group can be used for this service.')}
             </Body2>
             <FormControlLabel
               value={'repeating'}
@@ -174,7 +177,7 @@ export const AddResourceRequirement = () => {
                 marginLeft: '8px',
               }}
               control={<Radio />}
-              label='Repeating this time block'
+              label={t('Repeating this time block')}
             />
             <Body2
               sx={{
@@ -184,7 +187,7 @@ export const AddResourceRequirement = () => {
               }}
               ml={5}
             >
-              Select the resources that can be used for this service.
+              {t('Select the resources that can be used for this service.')}
             </Body2>
           </RadioGroup>
           {resourceType === 'repeating' &&
@@ -220,14 +223,10 @@ export const AddResourceRequirement = () => {
             ))}
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
             <Button variant='outlined' onClick={() => navigate(-1)}>
-              Cancel
+              {t('Cancel')}
             </Button>
-            <Button
-              sx={{ borderRadius: '10px !important', px: 4 }}
-              variant='contained'
-              onClick={handleSubmit}
-            >
-              Create
+            <Button sx={{ px: 4 }} variant='contained' onClick={handleSubmit}>
+              {t('Create')}
             </Button>
           </Box>
         </Grid>

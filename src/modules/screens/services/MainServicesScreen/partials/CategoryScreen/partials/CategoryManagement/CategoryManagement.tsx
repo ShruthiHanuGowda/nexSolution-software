@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 import { Link, useParams } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
@@ -29,9 +30,9 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import AlertModal from '../../../../../../../Components/Share/AlertModal';
 
-const SideTabs = ['Details', 'Advanced'];
-
 export const CategoryManagement = (props: any) => {
+  const { t } = useTranslation();
+  const SideTabs = [t('Details'), t('Advanced')];
   const { id } = useParams();
   const location = useLocation();
   const deleteCategoryMutation = useDeleteCategoryMutation();
@@ -83,7 +84,7 @@ export const CategoryManagement = (props: any) => {
           />
         </>
       ),
-      subtitle: 'Import',
+      subtitle: t('Import'),
     },
     {
       svg: (
@@ -95,7 +96,7 @@ export const CategoryManagement = (props: any) => {
           }}
         />
       ),
-      subtitle: 'Export',
+      subtitle: t('Export'),
     },
     {
       svg: (
@@ -107,7 +108,7 @@ export const CategoryManagement = (props: any) => {
           }}
         />
       ),
-      subtitle: 'Delete',
+      subtitle: t('Delete'),
     },
   ];
   const isActive = (path) => {
@@ -141,7 +142,7 @@ export const CategoryManagement = (props: any) => {
         onCancel={() => setOpenModal(false)}
         onSubmit={handleDelete}
         cancelText='Cancel'
-        submitText='Delete'
+        submitText={t('Delete')}
       />
       <Grid container p={5} direction='column'>
         <Grid container justifyContent='space-between'>
@@ -196,13 +197,13 @@ export const CategoryManagement = (props: any) => {
                       <MenuItem
                         sx={{ gap: 1, py: 1 }}
                         onClick={() => {
-                          if (item.subtitle === 'Export') {
+                          if (item.subtitle === t('Export')) {
                             DownloadHandler();
                           }
-                          if (item.subtitle === 'Import') {
+                          if (item.subtitle === t('Import')) {
                             hiddenFileInput?.current?.click();
                           }
-                          if (item.subtitle === 'Delete') {
+                          if (item.subtitle === t('Delete')) {
                             // handleDelete();
                             setOpenModal(true);
                           } else console.log('item clicked');

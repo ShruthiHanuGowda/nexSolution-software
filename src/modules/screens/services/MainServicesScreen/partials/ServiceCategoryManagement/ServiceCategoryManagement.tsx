@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import {
@@ -34,6 +35,7 @@ const SideTabs = [
 ];
 
 export const ServiceCategoryManagement = (props: any) => {
+  const { t } = useTranslation();
   const location = useLocation();
   const { id } = useParams();
   const { data: serviceDetail } = useGetServiceDetailsQuery(id!);
@@ -49,14 +51,16 @@ export const ServiceCategoryManagement = (props: any) => {
   return (
     <>
       <AlertModal
-        body='Are you sure you want to delete this service? Please note that this action is irreversible. Once the service is deleted, all data associated with it will be permanently removed and cannot be recovered.'
-        title={`Delete Servie ${serviceDetail?.name}`}
+        body={t(
+          'Are you sure you want to delete this service? Please note that this action is irreversible. Once the service is deleted, all data associated with it will be permanently removed and cannot be recovered.'
+        )}
+        title={`${t('Delete Service')} ${serviceDetail?.name}`}
         isOpen={openModal}
         onClose={() => setOpenModal(false)}
         onCancel={() => setOpenModal(false)}
         onSubmit={handleDelete}
-        cancelText='Cancel'
-        submitText='Delete'
+        cancelText={t('Cancel')}
+        submitText={t('Delete')}
       />
       <Grid container p={5} direction='column'>
         <Grid container justifyContent='space-between'>
@@ -118,7 +122,7 @@ export const ServiceCategoryManagement = (props: any) => {
                           marginRight: '5px',
                         }}
                       />
-                      <Subtitle3 fontSize={14}>Delete</Subtitle3>
+                      <Subtitle3 fontSize={14}>{t('Delete')}</Subtitle3>
                     </MenuItem>
                   </Menu>
                 </>
@@ -152,7 +156,7 @@ export const ServiceCategoryManagement = (props: any) => {
                               : 'normal',
                           }}
                         >
-                          {tab}
+                          {t(tab)}
                         </Typography>
                       </Link>
                     </Grid>

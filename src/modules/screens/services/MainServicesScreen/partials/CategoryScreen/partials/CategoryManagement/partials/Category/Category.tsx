@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTheme } from '@mui/system';
 import { useGetCategoryDetailsQuery } from 'apis/Category/categoryApi';
@@ -12,7 +13,7 @@ import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 
 export const Category = () => {
   const theme = useTheme();
-
+  const { t } = useTranslation();
   const { id } = useParams();
 
   const { data: categoryDetail } = useGetCategoryDetailsQuery(id);
@@ -37,7 +38,7 @@ export const Category = () => {
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Details
+          {t('Details')}
         </Body2>
         <Button
           sx={{
@@ -57,7 +58,7 @@ export const Category = () => {
           startIcon={<EditSvg />}
           onClick={() => navigate('edit')}
         >
-          Edit
+          {t('Edit')}
         </Button>
       </Grid>
       <Grid item mt={2.5}>
@@ -68,7 +69,7 @@ export const Category = () => {
           fontSize={16}
           mb={0.5}
         >
-          Category Name
+          {t('Category Name')}
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
           {categoryDetail?.name}
@@ -82,10 +83,10 @@ export const Category = () => {
           fontSize={16}
           mb={0.5}
         >
-          Category Type
+          {t('Category Type')}
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
-          {categoryDetail?.type}
+          {t(`${categoryDetail?.type}`)}
         </Body2>
       </Grid>
     </Grid>

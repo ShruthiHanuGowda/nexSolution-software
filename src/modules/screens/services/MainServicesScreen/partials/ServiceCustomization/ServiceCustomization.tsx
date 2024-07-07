@@ -1,13 +1,15 @@
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Grid } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
-import { Box } from '@flyksoft/design/components/importer';
-import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { useTheme } from '@mui/system';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 
 export const ServiceCustomization = () => {
   const theme = useTheme();
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <Grid
@@ -24,8 +26,9 @@ export const ServiceCustomization = () => {
       spacing={2}
     >
       <Body2 fontWeight={600} fontSize={15} sx={{ lineHeight: '25px' }} mb={2}>
-        Create flexible customizations and enhancements for your services.
-        Adjust pricing, duration, and more for a personalized experience.
+        {t(
+          'Create flexible customizations and enhancements for your services. Adjust pricing, duration, and more for a personalized experience.'
+        )}
       </Body2>
       <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
         <AddSquare
@@ -45,7 +48,7 @@ export const ServiceCustomization = () => {
           }}
           onClick={() => navigate('add')}
         >
-          Add Option Group
+          {t('Add Option Group')}
         </Body2>
       </Box>
     </Grid>

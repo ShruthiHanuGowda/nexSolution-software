@@ -1,13 +1,14 @@
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Grid } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
-import { Box } from '@flyksoft/design/components/importer';
-import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { useTheme } from '@mui/system';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 export const ServiceResources = () => {
   const theme = useTheme();
   const navigate = useNavigate();
-
+  const { t } = useTranslation();
   return (
     <Grid
       container
@@ -23,8 +24,9 @@ export const ServiceResources = () => {
       spacing={2}
     >
       <Body2 fontWeight={500} fontSize={15} sx={{ lineHeight: '25px' }} mb={2}>
-        If this service requires resources. You can add resource requirements
-        here.
+        {t(
+          'If this service requires resources. You can add resource requirements here.'
+        )}
       </Body2>
       <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
         <AddSquare
@@ -44,7 +46,7 @@ export const ServiceResources = () => {
           }}
           onClick={() => navigate('req')}
         >
-          Add resource requirment
+          Add resource requirement
         </Body2>
       </Box>
     </Grid>

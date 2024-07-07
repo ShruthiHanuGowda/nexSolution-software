@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@mui/system';
 import { useCreateCategoryMutation } from 'apis/Category/categoryApi';
@@ -17,7 +18,7 @@ export const AddCategory = () => {
   const navigate = useNavigate();
   const createCategoryMutation = useCreateCategoryMutation();
   const error = createCategoryMutation.error;
-
+  const { t } = useTranslation();
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -47,7 +48,7 @@ export const AddCategory = () => {
       direction='column'
     >
       <Body1 fontWeight={900} fontSize={20} m={1} mb={3}>
-        New Category
+        {t('New Category')}
       </Body1>
       <Divider mb={2} />
       <Grid item mb={2} mt={2}>
@@ -58,25 +59,21 @@ export const AddCategory = () => {
           }}
           mb={1}
         >
-          Category Name
+          {t('Category Name')}
         </Body2>
         <InputText
           size='small'
-          placeholder='e.g. Haricut'
+          placeholder={t('e.g. Long Cut')}
           value={catName}
           onChange={(e) => setCatName(e.target.value)}
         />
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
         <Button variant='outlined' onClick={() => navigate('/en/services')}>
-          Cancel
+          {t('Cancel')}
         </Button>
-        <Button
-          sx={{ borderRadius: '10px !important', px: 4 }}
-          variant='contained'
-          onClick={handleSubmit}
-        >
-          Create
+        <Button sx={{ px: 4 }} variant='contained' onClick={handleSubmit}>
+          {t('Create')}
         </Button>
       </Box>
       {error && <p>{error}</p>}

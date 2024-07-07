@@ -1,4 +1,6 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 
@@ -9,7 +11,7 @@ interface ITextImageUploader {
 export const TextImageUploader: React.FC<ITextImageUploader> = (props) => {
   const [images, setImages] = useState<File[]>([]);
   const hiddenFileInput = useRef(null);
-
+  const { t } = useTranslation();
   useEffect(() => {
     if (images.length < 1) return;
     const newImageUrls: any[] = [];
@@ -23,7 +25,7 @@ export const TextImageUploader: React.FC<ITextImageUploader> = (props) => {
 
   function onImageChange(e: any) {
     setImages([...images, ...e.target.files]);
-  };
+  }
 
   return (
     <Typography
@@ -45,7 +47,7 @@ export const TextImageUploader: React.FC<ITextImageUploader> = (props) => {
           cursor: 'pointer',
         }}
       />
-      Upload image(s)
+      {t('Upload image(s)')}
       <input
         id='fileInput'
         style={{
@@ -56,5 +58,5 @@ export const TextImageUploader: React.FC<ITextImageUploader> = (props) => {
         onChange={onImageChange}
       />
     </Typography>
-  )
-}
+  );
+};

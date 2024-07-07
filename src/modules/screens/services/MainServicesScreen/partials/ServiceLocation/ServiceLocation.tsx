@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { useTheme } from '@mui/system';
 import {
@@ -16,7 +17,7 @@ import {
 export const ServiceLocation = () => {
   const theme = useTheme();
   const { id } = useParams();
-
+  const { t } = useTranslation();
   const { data: locations } = useGetServiceLocations(id);
   const updateLocation = useUpdateServiceLocation(id);
 
@@ -107,7 +108,7 @@ export const ServiceLocation = () => {
             }}
           >
             <Body2 sx={{ color: location.isActive ? '#101010' : '#808080' }}>
-              Price
+              {t('Price')}
             </Body2>
             <Body2
               pl={4}

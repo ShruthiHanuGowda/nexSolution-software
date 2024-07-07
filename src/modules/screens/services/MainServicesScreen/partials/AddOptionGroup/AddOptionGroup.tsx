@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { yupResolver } from '@hookform/resolvers/yup';
 import RadioGroup from '@mui/material/RadioGroup';
@@ -143,7 +144,7 @@ export const AddOptionGroup = () => {
   const { id } = useParams();
   const { data: serviceCustomization } = useGetServicesCustomization(id!);
   const updateCustomizationMutation = useUpdateCustomizationOption();
-
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [newOption, setNewOption] = useAtom(optionServiceAtom);
   const [radioValue, setRadioValue] = useState(
@@ -244,7 +245,7 @@ export const AddOptionGroup = () => {
       <form autoComplete='off' noValidate onSubmit={handleSubmit(onSubmit)}>
         <Grid item>
           <Body2 fontSize={20} fontWeight={600} mt={3}>
-            New Option Group
+            {t('New Option Group')}
           </Body2>
         </Grid>
         <Grid item mt={4}>
@@ -255,7 +256,7 @@ export const AddOptionGroup = () => {
             }}
             mb={1}
           >
-            Prompt for customers
+            {t('Prompt for customers')}
           </Body2>
           <Controller
             name='customerPrompt'
@@ -264,7 +265,7 @@ export const AddOptionGroup = () => {
               <InputText
                 {...field}
                 size='small'
-                placeholder='e.g. Choose your add-ons'
+                placeholder={t('e.g. Choose your add-ons')}
                 value={newOption?.customerPrompt}
                 onChange={(e) => {
                   setNewOption({
@@ -286,7 +287,7 @@ export const AddOptionGroup = () => {
             mb={1}
             mt={1}
           >
-            This prompt will be visible to customers in online booking
+            {t('This prompt will be visible to customers in online booking')}
           </Body2>
         </Grid>
         <Grid item mt={4}>
@@ -297,7 +298,7 @@ export const AddOptionGroup = () => {
             }}
             mb={1}
           >
-            Group Name
+            {t('Group Name')}
           </Body2>
           <Controller
             name='name'
@@ -306,7 +307,7 @@ export const AddOptionGroup = () => {
               <InputText
                 {...field}
                 size='small'
-                placeholder='e.g. Add-ons'
+                placeholder={t('e.g. Add-ons')}
                 value={newOption?.name}
                 onChange={(e) => {
                   setNewOption({ ...newOption, name: e.target.value });
@@ -326,7 +327,7 @@ export const AddOptionGroup = () => {
             }}
             mb={1}
           >
-            Available options
+            {t('Available options')}
           </Body2>
           <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
             <AddSquare
@@ -346,7 +347,7 @@ export const AddOptionGroup = () => {
               }}
               onClick={() => setOptionDrawer(true)}
             >
-              Add Option
+              {t('Add Option')}
             </Body2>
           </Box>
         </Grid>
@@ -360,7 +361,7 @@ export const AddOptionGroup = () => {
             mt={3}
             fontSize={14}
           >
-            Is this option group required or optional?
+            {t('Is this option group required or optional?')}
           </Body2>
         </Grid>
         <Grid item sx={{ ml: '10px' }}>
@@ -373,12 +374,13 @@ export const AddOptionGroup = () => {
             <FormControlLabel
               value={'required'}
               control={<Radio />}
-              label='Required'
+              label={t('Required')}
               // onChange={handleRadioChange}
             />
             <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
-              Choosing an option for this group will be required in online
-              booking and when booking an appointment through the calendar.
+              {t(
+                'Choosing an option for this group will be required in online booking and when booking an appointment through the calendar.'
+              )}
             </Body2>
             {newOption?.required?.isActive ? (
               <Grid container mt={2} justifyContent={'space-between'}>
@@ -390,7 +392,7 @@ export const AddOptionGroup = () => {
                     }}
                     mb={1}
                   >
-                    Select at least
+                    {t('Select at least')}
                   </Body2>
                   <InputText
                     size='small'
@@ -415,7 +417,7 @@ export const AddOptionGroup = () => {
                     }}
                     mb={1}
                   >
-                    Select at most
+                    {t('Select at most')}
                   </Body2>
                   <InputText
                     size='small'
@@ -439,7 +441,7 @@ export const AddOptionGroup = () => {
                     mb={1}
                     mt={1}
                   >
-                    Leave blank fo no limit
+                    {t('Leave blank fo no limit')}
                   </Body2>
                 </Grid>
               </Grid>
@@ -447,12 +449,13 @@ export const AddOptionGroup = () => {
             <FormControlLabel
               value={'optional'}
               control={<Radio />}
-              label='Optional'
+              label={t('Optional')}
               // onChange={handleRadioChange}
             />
             <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
-              An appointment can be booked without making a selection for this
-              group.
+              {t(
+                'An appointment can be booked without making a selection for this group.'
+              )}
             </Body2>
             {newOption?.optional?.isActive ? (
               <Grid container mt={2} justifyContent={'space-between'}>
@@ -464,7 +467,7 @@ export const AddOptionGroup = () => {
                     }}
                     mb={1}
                   >
-                    Select at most
+                    {t('Select at most')}
                   </Body2>
                   <InputText
                     size='small'
@@ -488,7 +491,7 @@ export const AddOptionGroup = () => {
                     mb={1}
                     mt={1}
                   >
-                    Leave blank fo no limit
+                    {t('Leave blank fo no limit')}
                   </Body2>
                 </Grid>
               </Grid>
@@ -507,7 +510,7 @@ export const AddOptionGroup = () => {
               mb={1}
               onClick={() => setAdvanceShow(!advanceShow)}
             >
-              Advance Options
+              {t('Advance Options')}
             </Body2>
           </Grid>
         ) : null}
@@ -533,7 +536,7 @@ export const AddOptionGroup = () => {
                     name='Show option prices in online booking'
                   />
                 }
-                label={'Show option prices in online booking'}
+                label={t('Show option prices in online booking')}
               />
               <Body2
                 ml={6}
@@ -565,7 +568,7 @@ export const AddOptionGroup = () => {
                     name='Show as base prices in online booking'
                   />
                 }
-                label={'Show option prices in online booking'}
+                label={t('Show option prices in online booking')}
               />
               <Body2
                 ml={6}
@@ -573,9 +576,9 @@ export const AddOptionGroup = () => {
                 fontWeight={500}
                 sx={{ color: '#808080' }}
               >
-                The combined price for the service + option will be displayed
-                (e.g. AED 80.00). only applies when this is the first option
-                group for a service.
+                {t(
+                  'The combined price for the service + option will be displayed (e.g. AED 80.00). only applies when this is the first option group for a service.'
+                )}
               </Body2>
             </Grid>
             <Grid item lg={12} mb={4}>
@@ -598,7 +601,7 @@ export const AddOptionGroup = () => {
                     name='Show duration changes in online booking'
                   />
                 }
-                label={'Show duration changes in online booking'}
+                label={t('Show duration changes in online booking')}
               />
               <Body2
                 ml={6}
@@ -606,8 +609,9 @@ export const AddOptionGroup = () => {
                 fontWeight={500}
                 sx={{ color: '#808080' }}
               >
-                Duration changes (e.g. 10 min) will be shown next to the option
-                names.
+                {t(
+                  'Duration changes (e.g. 10 min) will be shown next to the option names.'
+                )}
               </Body2>
             </Grid>
             <Grid item lg={12} mb={4}>
@@ -630,7 +634,7 @@ export const AddOptionGroup = () => {
                     name='Internal only'
                   />
                 }
-                label={'Internal only'}
+                label={t('Internal only')}
               />
               <Body2
                 ml={6}
@@ -638,9 +642,9 @@ export const AddOptionGroup = () => {
                 fontWeight={500}
                 sx={{ color: '#808080' }}
               >
-                when enabled, this group will not be visible to customers in
-                online booking and other places. It will only be visible to
-                employees.
+                {t(
+                  'when enabled, this group will not be visible to customers in online booking and other places. It will only be visible to employees.'
+                )}
               </Body2>
             </Grid>
             <Grid item lg={12} mb={4}>
@@ -663,7 +667,7 @@ export const AddOptionGroup = () => {
                     name='show icon on calendar when selected'
                   />
                 }
-                label={'show icon on calendar when selected'}
+                label={t('show icon on calendar when selected')}
               />
               <Body2
                 ml={6}
@@ -671,23 +675,24 @@ export const AddOptionGroup = () => {
                 fontWeight={500}
                 sx={{ color: '#808080' }}
               >
-                when enable, a icon will be shown on the calendar if an option
-                from this group has been selected.
+                {t(
+                  'when enable, a icon will be shown on the calendar if an option from this group has been selected.'
+                )}
               </Body2>
             </Grid>
           </Grid>
         ) : null}
         <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
           <Button variant='outlined' onClick={() => navigate(-1)}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button
-            sx={{ borderRadius: '10px !important', px: 4 }}
+            sx={{ px: 4 }}
             variant='contained'
             type='submit'
             // onClick={handleSubmit}
           >
-            Create
+            {t('Create')}
           </Button>
         </Box>
         <NewOptionDrawer

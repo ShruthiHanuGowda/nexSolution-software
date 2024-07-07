@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 import { useNavigate } from 'react-router-dom';
 import { Theme } from '@mui/material';
@@ -15,7 +16,7 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 
 export const EditCategory = () => {
   const [catName, setCatName] = useState('');
-
+  const { t } = useTranslation();
   const theme = useTheme();
 
   const { id } = useParams();
@@ -61,7 +62,7 @@ export const EditCategory = () => {
           p={2}
           mb={2}
         >
-          Details
+          {t('Details')}
         </Body2>
       </Grid>
       <Grid item ml={2}>
@@ -72,7 +73,7 @@ export const EditCategory = () => {
           }}
           mb={1}
         >
-          Category Name
+          {t('Category Name')}
         </Body2>
         <InputText
           size='small'
@@ -82,14 +83,10 @@ export const EditCategory = () => {
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
         <Button variant='outlined' onClick={() => navigate(-1)}>
-          Cancel
+          {t('Cancel')}
         </Button>
-        <Button
-          sx={{ borderRadius: '10px !important', px: 4 }}
-          variant='contained'
-          onClick={handleClick}
-        >
-          Save
+        <Button sx={{ px: 4 }} variant='contained' onClick={handleClick}>
+          {t('Save')}
         </Button>
       </Box>
     </Grid>

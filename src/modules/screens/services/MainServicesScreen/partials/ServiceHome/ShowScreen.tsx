@@ -1,11 +1,15 @@
+import { useTranslation } from 'react-i18next';
+
 import { Body1, Body2 } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
 export const ServiceHome = () => {
+  const { t } = useTranslation();
+
   return (
     <Grid container p={4}>
       <Grid item lg={12}>
         <Body1 fontSize={24} fontWeight={600} sx={{ color: '#101010' }}>
-          Manage Your Services
+          {t('Manage Your Services')}
         </Body1>
       </Grid>
       <Grid item lg={12} mt={3}>
@@ -14,8 +18,9 @@ export const ServiceHome = () => {
           fontWeight={500}
           sx={{ color: '#808080', maxWidth: '500px', lineHeight: '30px' }}
         >
-          You can create new service categories and services or change the
-          details (e.g. price, duration) of existing services.
+          {t(
+            'You can create new service categories and services or change the details (e.g. price, duration) of existing services.'
+          )}
         </Body2>
       </Grid>
 

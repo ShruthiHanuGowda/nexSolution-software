@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Input, Typography, useTheme } from '@mui/material';
 import { useEnableAllServiceEmployees } from 'apis/Employee/EmployeeApis';
@@ -18,6 +19,7 @@ import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 
 export const ServiceEmployee = () => {
   const { id } = useParams();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: servicesEmployee } = useGetServiceEmployees(id!);
   const theme = useTheme();
@@ -128,7 +130,7 @@ export const ServiceEmployee = () => {
           fontSize={{ lg: 16, xs: 14 }}
           onClick={() => enableAllService.mutate()}
         >
-          Select all
+          {t('Select all')}
         </Typography>
       </Box>
       {servicesEmployee?.results?.map((employee) => (
@@ -170,7 +172,7 @@ export const ServiceEmployee = () => {
           <Grid container justifyContent='space-between' direction='row' mb={4}>
             <Grid item ml={6}>
               <Body2 fontSize={16} fontWeight={500}>
-                Duration
+                {t('Duration')}
               </Body2>
             </Grid>
             <Grid item>
@@ -207,7 +209,7 @@ export const ServiceEmployee = () => {
           <Grid container justifyContent='space-between' mb={4}>
             <Grid item ml={6}>
               <Body2 fontSize={16} fontWeight={500}>
-                Price
+                {t('Price')}
               </Body2>
             </Grid>
             <Grid item>
@@ -250,7 +252,7 @@ export const ServiceEmployee = () => {
                   toggleAdditionalOptionsVisibility(employee.employee.id);
                 }}
               >
-                Additional Option
+                {t('Additional Option')}
               </Body2>
             </Grid>
           ) : null}
@@ -268,7 +270,7 @@ export const ServiceEmployee = () => {
                 ml={6}
               >
                 <Body2 fontSize={15} fontWeight={500}>
-                  Enable in online booking
+                  {t('Enable in online booking')}
                 </Body2>
                 <FormControlLabel
                   sx={{
@@ -303,14 +305,14 @@ export const ServiceEmployee = () => {
                 ml={6}
               >
                 <Body2 fontSize={15} fontWeigh={500}>
-                  Online booking
+                  {t('Online booking')}
                 </Body2>
                 <Body2
                   fontWeigh={600}
                   fontSize={14}
                   sx={{ color: '#5546A0', cursor: 'pointer' }}
                 >
-                  Direct link
+                  {t('Direct link')}
                 </Body2>
               </Grid>
             </Grid>
@@ -335,7 +337,7 @@ export const ServiceEmployee = () => {
           }}
           onClick={() => navigate('/en/employees/add')}
         >
-          Add New Employee
+          {t('Add New Employee')}
         </Body2>
       </Box>
     </Grid>

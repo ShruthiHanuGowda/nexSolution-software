@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useGetAllServicesQuery } from 'apis/Service/serviceApis';
 
@@ -12,7 +13,7 @@ const SideBarSectionsArray = () => {
   const [query, setQuery] = useState('');
   const { data } = useGetAllServicesQuery(query);
   const navigate = useNavigate();
-
+  const { t } = useTranslation();
   return (
     <Grid item>
       <Grid container alignItems='center' justifyContent='center'>
@@ -31,7 +32,7 @@ const SideBarSectionsArray = () => {
           startIcon={<AddSvg />}
           onClick={() => navigate('add-service')}
         >
-          Add Service
+          {t('Add Service')}
         </Button>
         <InputText
           value={query}
@@ -49,7 +50,7 @@ const SideBarSectionsArray = () => {
             },
             marginBottom: '24px',
           }}
-          placeholder='Search service'
+          placeholder={t('Search service')}
           InputProps={{
             endAdornment: <SearchSvg />,
           }}

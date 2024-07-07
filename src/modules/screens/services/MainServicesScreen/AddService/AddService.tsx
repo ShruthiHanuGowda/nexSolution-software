@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Checkbox, ListItemText, Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
@@ -84,7 +85,7 @@ export const AddService = () => {
   const [showServicePriceHome, setShowServicePriceHome] = useState(false);
   const [proccesingTime, setProccesingTime] = useState<boolean>(false);
   const branchId = useAtomValue(selectedBranchIdAtom);
-
+  const { t } = useTranslation();
   const [bufferTime, setBufferingTime] = useState<boolean>(false);
 
   const { id } = useParams();
@@ -239,7 +240,7 @@ export const AddService = () => {
               }}
               mb={2}
             >
-              New Service
+              {t('New Service')}
             </Body2>
             <Grid item mb={2}>
               <Body2
@@ -249,11 +250,11 @@ export const AddService = () => {
                 }}
                 mb={1}
               >
-                Service Code
+                {t('Service Code')}
               </Body2>
               <InputText
                 size='small'
-                placeholder='Enter your service id'
+                placeholder={t('Enter your service id')}
                 id='code'
                 value={values.code}
                 onChange={handleChange}
@@ -271,11 +272,11 @@ export const AddService = () => {
                 }}
                 mb={1}
               >
-                Service Name
+                {t('Service Name')}
               </Body2>
               <InputText
                 size='small'
-                placeholder='e.g. Long Cut'
+                placeholder={t('e.g. Long Cut')}
                 name='name'
                 id='name'
                 value={values.name}
@@ -294,11 +295,11 @@ export const AddService = () => {
                 }}
                 mb={1}
               >
-                Description
+                {t('Description')}
               </Body2>
               <InputText
                 size='small'
-                placeholder='Enter your description'
+                placeholder={t('Enter your description')}
                 name='description'
                 id='description'
                 value={values.description}
@@ -317,7 +318,7 @@ export const AddService = () => {
                 }}
                 mb={1}
               >
-                Category Name
+                {t('Category Name')}
               </Body2>
               <Select
                 // defaultValue='Select an option'
@@ -325,7 +326,7 @@ export const AddService = () => {
                 value={
                   categories?.data?.results?.find(
                     (cat) => cat.id === values.category
-                  )?.name || 'Select an option'
+                  )?.name || t('Select an option')
                 }
                 id='category'
                 onChange={(e) => {
@@ -362,7 +363,7 @@ export const AddService = () => {
                   }}
                   onClick={() => navigate(ROUTES.CATEGORY_ADD.main.href)}
                 >
-                  Add Category
+                  {t('Add Category')}
                 </Body2>
               </Box>
               {errors.category && touched.category && (
@@ -377,11 +378,11 @@ export const AddService = () => {
                 }}
                 mb={1}
               >
-                Duration
+                {t('Duration')}
               </Body2>
               <InputText
                 size='small'
-                placeholder='Enter Duration in min'
+                placeholder={t('Enter Duration in min')}
                 name='duration'
                 id='duration'
                 value={values.duration}
@@ -404,11 +405,11 @@ export const AddService = () => {
                 }}
                 mb={1}
               >
-                Price
+                {t('Price')}
               </Body2>
               <InputText
                 size='small'
-                placeholder='AED 35.00'
+                placeholder={t('AED 35.00')}
                 name='price'
                 value={values.price}
                 id='price'
@@ -438,7 +439,7 @@ export const AddService = () => {
                     }}
                   />
                 }
-                label='Has processing time'
+                label={t('Has processing time')}
               />
             </Grid>
             {proccesingTime ? (
@@ -451,11 +452,11 @@ export const AddService = () => {
                     }}
                     mb={1}
                   >
-                    Processing time
+                    {t('Processing time')}
                   </Body2>
                   <InputText
                     size='small'
-                    placeholder='Enter Processing Time in min'
+                    placeholder={t('Enter Processing Time in min')}
                     name='processingTime'
                     id='processingTime'
                     value={values.processingTime.start}
@@ -474,11 +475,11 @@ export const AddService = () => {
                     }}
                     mb={1}
                   >
-                    Finish time
+                    {t('Finish time')}
                   </Body2>
                   <InputText
                     size='small'
-                    placeholder='Enter Processing Time in min'
+                    placeholder={t('Enter Processing Time in min')}
                     name='processingTime'
                     id='processingTime'
                     value={values.processingTime.end}
@@ -505,7 +506,7 @@ export const AddService = () => {
                     }}
                   />
                 }
-                label='Has buffer time'
+                label={t('Has buffer time')}
               />
             </Grid>
             {bufferTime ? (
@@ -518,11 +519,11 @@ export const AddService = () => {
                     }}
                     mb={1}
                   >
-                    Before buffer time
+                    {t('Before buffer time')}
                   </Body2>
                   <InputText
                     size='small'
-                    placeholder='Enter Buffer Time in min'
+                    placeholder={t('Enter Buffer Time in min')}
                     name='bufferTime'
                     id='bufferTime'
                     value={values.bufferTime.start}
@@ -541,11 +542,11 @@ export const AddService = () => {
                     }}
                     mb={1}
                   >
-                    After buffer time
+                    {t('After buffer time')}
                   </Body2>
                   <InputText
                     size='small'
-                    placeholder='Enter Buffer Time in min'
+                    placeholder={t('Enter Buffer Time in min')}
                     name='bufferTime'
                     id='bufferTime'
                     value={values.bufferTime.end}
@@ -565,7 +566,7 @@ export const AddService = () => {
                 }}
                 mb={1}
               >
-                Vat
+                {t('Vat')}
               </Body2>
 
               <Select
@@ -600,11 +601,11 @@ export const AddService = () => {
                 }}
                 mb={1}
               >
-                loyalty points
+                {t('loyalty points')}
               </Body2>
               <InputText
                 size='small'
-                placeholder='e.g. 10'
+                placeholder={t('e.g. 10')}
                 name='loyaltyPoint'
                 id='loyaltyPoint'
                 value={values.loyaltyPoint}
@@ -625,7 +626,7 @@ export const AddService = () => {
                 }}
                 mb={1}
               >
-                Branch
+                {t('Branch')}
               </Body2>
               {branches?.length === 1 ? (
                 <InputText
@@ -680,7 +681,7 @@ export const AddService = () => {
                     }}
                   />
                 }
-                label='Service at home'
+                label={t('Service at home')}
               />
             </Grid>
             {/* {showServicePriceHome && (
@@ -730,7 +731,7 @@ export const AddService = () => {
                   }
                 }}
               >
-                Cancel
+                {t('Cancel')}
               </Button>
               <Button
                 sx={{ px: 4 }}
@@ -738,7 +739,7 @@ export const AddService = () => {
                 disabled={isSubmitting}
                 type='submit'
               >
-                {isInEditMode ? 'Save' : 'Create'}
+                {isInEditMode ? t('Save') : t('Create')}
               </Button>
             </Box>
           </Grid>

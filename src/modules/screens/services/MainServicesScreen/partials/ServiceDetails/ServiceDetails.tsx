@@ -1,7 +1,8 @@
+import { useTranslation } from 'react-i18next';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Theme } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useGetServiceDetailsQuery } from 'apis/Service/serviceApis';
-import { useNavigate, useParams } from 'react-router-dom';
 
 import {
   Body1,
@@ -17,16 +18,16 @@ export const ServiceDetails = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const { data: serviceDetail } = useGetServiceDetailsQuery(id!);
-  console.log('serviceDetails:  ', serviceDetail);
+  const { t } = useTranslation();
 
   const categoryData = [
-    { title: 'Service Code', description: serviceDetail?.code },
-    { title: 'Service Name', description: serviceDetail?.name },
-    { title: 'Category Name', description: serviceDetail?.category.name },
-    { title: 'Duration', description: serviceDetail?.duration },
-    { title: 'Price', description: serviceDetail?.price[0]?.price },
-    { title: 'Vat', description: serviceDetail?.vat?.amount },
-    { title: 'Loyalty Point', description: serviceDetail?.loyaltyPoint },
+    { title: t('Service Code'), description: serviceDetail?.code },
+    { title: t('Service Name'), description: serviceDetail?.name },
+    { title: t('Category Name'), description: serviceDetail?.category.name },
+    { title: t('Duration'), description: serviceDetail?.duration },
+    { title: t('Price'), description: serviceDetail?.price[0]?.price },
+    { title: t('Vat'), description: serviceDetail?.vat?.amount },
+    { title: t('Loyalty Point'), description: serviceDetail?.loyaltyPoint },
   ];
   return (
     <Grid
@@ -46,7 +47,7 @@ export const ServiceDetails = () => {
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Details
+          {t('Details')}
         </Body2>
         <Button
           sx={{
@@ -66,7 +67,7 @@ export const ServiceDetails = () => {
           startIcon={<EditSvg />}
           onClick={() => navigate('edit')}
         >
-          Edit
+          {t('Edit')}
         </Button>
       </Grid>
       {categoryData.map((data) => (
