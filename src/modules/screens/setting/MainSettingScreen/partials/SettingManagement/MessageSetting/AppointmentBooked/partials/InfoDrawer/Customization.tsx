@@ -1,12 +1,5 @@
-import {
-  Body2,
-  Box,
-  Typography,
-} from '@flyksoft/design';
-import {
-  Tab,
-  Tabs,
-} from '@flyksoft/design/components';
+import { Body2, Box, Typography } from '@flyksoft/design';
+import { Tab, Tabs } from '@flyksoft/design/components';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { WYSEditor } from '@flyksoft/modules/Components';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
@@ -32,9 +25,13 @@ function CustomTabPanel(props: any) {
     </div>
   );
 }
-export const Customization: FC<{ textMessage: string | undefined; setTextMessage: Dispatch<SetStateAction<(string | undefined)>>; onClose: () => void }> = ({ textMessage, setTextMessage, onClose }) => {
+export const Customization: FC<{
+  textMessage: string | undefined;
+  setTextMessage: Dispatch<SetStateAction<string | undefined>>;
+  onClose: () => void;
+}> = ({ textMessage, setTextMessage, onClose }) => {
   const [value, setValue] = useState(0);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const setAlert = useSetAtom(alertAtom);
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
@@ -46,13 +43,17 @@ export const Customization: FC<{ textMessage: string | undefined; setTextMessage
     };
   }
   return (
-    <Box mt={4} sx={{
-      borderTop: '10px solid #E0DDEE !important',
-      border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
-      borderRadius: (theme: any) => theme.spacing(1.5),
-      boxShadow: (theme: any) => theme.shadows[11],
-      backgroundColor: 'white',
-    }} p={2}>
+    <Box
+      mt={4}
+      sx={{
+        borderTop: '10px solid #E0DDEE !important',
+        border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
+        borderRadius: (theme: any) => theme.spacing(1.5),
+        boxShadow: (theme: any) => theme.shadows[11],
+        backgroundColor: 'white',
+      }}
+      p={2}
+    >
       <Tabs
         sx={{
           width: { lg: '240px', xs: '100%' },
@@ -80,19 +81,37 @@ export const Customization: FC<{ textMessage: string | undefined; setTextMessage
             <span style={{ fontSize: 15, fontWeight: 400 }}>
               If you'd like to customize the cancellation policy, go to the
             </span>
-            <span style={{
-              color: '#5546A0', width: 'fit-content', borderBottom: '1px solid #5546A0', marginLeft: '3px',
-              cursor: 'pointer'
-            }}
-              onClick={() => navigate(ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_CANCELLED.main.href)}
+            <span
+              style={{
+                color: '#5546A0',
+                width: 'fit-content',
+                borderBottom: '1px solid #5546A0',
+                marginLeft: '3px',
+                cursor: 'pointer',
+              }}
+              onClick={() =>
+                navigate(
+                  ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_CANCELLED.main.href
+                )
+              }
             >
-              Cancelation Setting
+              Cancellation Setting
             </span>
           </Typography>
-          <Body2 mt={3} mb={2} sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
+          <Body2
+            mt={3}
+            mb={2}
+            sx={{ color: '#808080' }}
+            fontWeight={500}
+            fontSize={14}
+          >
             Additional Text
           </Body2>
-          <WYSEditor placeholder={undefined} onChange={setTextMessage} value={String(textMessage)} />
+          <WYSEditor
+            placeholder={undefined}
+            onChange={setTextMessage}
+            value={String(textMessage)}
+          />
         </Box>
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
@@ -104,14 +123,16 @@ export const Customization: FC<{ textMessage: string | undefined; setTextMessage
           gap: 2,
           pt: 0,
           justifyContent: 'flex-end',
-          mt: 3
+          mt: 3,
         }}
-        textAlign={"start"}
+        textAlign={'start'}
       >
         <Button
           sx={{ px: 5 }}
           variant='outlined'
-          onClick={() => { onClose() }}
+          onClick={() => {
+            onClose();
+          }}
         >
           Cancel
         </Button>
@@ -120,22 +141,22 @@ export const Customization: FC<{ textMessage: string | undefined; setTextMessage
           variant='contained'
           onClick={async () => {
             try {
-              await UpdateMessageSettingsEmailPartsApi({ field: "appointmentBooked.sendForAllBookingsEmail", message: String(textMessage) });
+              await UpdateMessageSettingsEmailPartsApi({
+                field: 'appointmentBooked.sendForAllBookingsEmail',
+                message: String(textMessage),
+              });
               setAlert({
                 open: true,
 
                 message: `Save successfully!`,
                 severity: 'success',
               });
-            } catch (error) {
-
-            }
+            } catch (error) {}
           }}
         >
           Save
         </Button>
       </Box>
     </Box>
-
-  )
-}
+  );
+};

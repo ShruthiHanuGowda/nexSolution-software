@@ -80,7 +80,7 @@ export const ReportSideBar = () => {
       disabled: false,
     },
     {
-      title: 'Memberships Cancelation',
+      title: 'Memberships Cancellation',
       url: ROUTES.REPORTS_MEMBERSHIP_CANCELLATION.main.href,
       disabled: false,
     },

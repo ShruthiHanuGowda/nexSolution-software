@@ -105,7 +105,7 @@ const CancelModal = ({
             mb: 3,
           }}
         >
-          Please select the cancelation date.
+          Please select the cancellation date.
         </Subtitle3>
         <FormControl sx={{ pt: 3 }}>
           <RadioGroup

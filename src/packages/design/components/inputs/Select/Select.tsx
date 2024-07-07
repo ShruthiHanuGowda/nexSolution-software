@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   Box,
-  Chip,
   InputLabel,
   Select as MuiSelect,
   Typography,
@@ -10,9 +9,13 @@ import type { ForwardRefRenderFunction } from 'react';
 import { forwardRef, useEffect, useState } from 'react';
 
 import type { SelectComponentProps } from './types';
+
+interface customSelectComponentProps extends SelectComponentProps {
+  totalselect: any;
+}
 const SelectComponent: ForwardRefRenderFunction<
   HTMLDivElement,
-  SelectComponentProps
+  customSelectComponentProps
 > = (props, ref) => {
   const {
     children,
@@ -20,6 +23,7 @@ const SelectComponent: ForwardRefRenderFunction<
     placeholder,
     onChange,
     showLabel = true,
+    totalselect,
     ...restProps
   } = props;
   const [value, setValue] = useState<any>(props.value);
@@ -56,40 +60,48 @@ const SelectComponent: ForwardRefRenderFunction<
         label={value ? '' : label}
         onChange={(event) => setValue(event.target.value)}
         renderValue={(selected) => {
+          console.log({ selected }, value, totalselect);
+          if (
+            selected.length >= totalselect ||
+            selected[selected.length - 1] === 'selectAll'
+          ) {
+            return <>all employee selected</>;
+          }
           return (
-            <Box
-              sx={{
-                display: 'flex',
-                justifyContent: 'start',
-                gap: 1,
-                alignItems: 'center',
-                // background: (theme) => theme.palette.background.paper,
-                position: 'relative',
-                zIndex: 2,
-              }}
-            >
-              {selected ? (
-                props.multiple ? (
-                  selected &&
-                  selected.map((item: any) => (
-                    <Chip
-                      label={item}
-                      variant='filled'
-                      sx={{
-                        bgcolor: (theme) => theme.palette.grey['300'],
-                        '& .MuiChip-label ': {
-                          padding: '2px 6px',
-                        },
-                      }}
-                    />
-                  ))
-                ) : (
-                  <> {selected}</>
-                )
-              ) : (
-                <>{placeholder}</>
-              )}
-            </Box>
+            <>{selected.length} employee selected</>
+            // <Box
+            //   sx={{
+            //     display: 'flex',
+            //     justifyContent: 'start',
+            //     gap: 1,
+            //     alignItems: 'center',
+            //     // background: (theme) => theme.palette.background.paper,
+            //     position: 'relative',
+            //     zIndex: 2,
+            //   }}
+            // >
+            //   {selected ? (
+            //     props.multiple ? (
+            //       selected &&
+            //       selected.map((item: any) => (
+            //         <Chip
+            //           label={item}
+            //           variant='filled'
+            //           sx={{
+            //             bgcolor: (theme) => theme.palette.grey['300'],
+            //             '& .MuiChip-label ': {
+            //               padding: '2px 6px',
+            //             },
+            //           }}
+            //         />
+            //       ))
+            //     ) : (
+            //       <> {selected}</>
+            //     )
+            //   ) : (
+            //     <>{placeholder}</>
+            //   )}
+            // </Box>
           );
         }}
       >

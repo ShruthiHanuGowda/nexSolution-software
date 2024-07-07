@@ -236,7 +236,7 @@ export const CustomerDetailsProfile = () => {
                 color: (theme) => theme.palette.text.secondary,
               }}
             >
-              Cancelation
+              cancellation
             </Body2>
             <Body1
               sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}

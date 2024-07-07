@@ -69,7 +69,7 @@ export const Self: React.FC<ISelfProps> = (props) => {
     >
       <Grid mt={2} container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Allow self-cancelations
+          Allow self-cancellations
         </Body2>
         {!editMode && <EditButton onClick={() => setEditMode(true)} />}
       </Grid>
@@ -100,7 +100,7 @@ export const Self: React.FC<ISelfProps> = (props) => {
                 fontSize: '14px',
               }}
             >
-              Allow self-cancelations
+              Allow self-cancellations
             </FormLabel>
             <Select
               fullWidth

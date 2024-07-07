@@ -91,7 +91,7 @@ export const Policy: React.FC<IPolicyProps> = (props) => {
             {editMode ? (
               <Grid item mt={3}>
                 <Body2 fontWeight={500} fontSize={14} sx={{ color: '#808080' }}>
-                  Cancelation policy for emails and online booking
+                  cancellation policy for emails and online booking
                 </Body2>
                 <Grid item my={2}>
                   <WYSEditor
@@ -105,11 +105,11 @@ export const Policy: React.FC<IPolicyProps> = (props) => {
                   fontSize={14}
                   sx={{ color: '#808080' }}
                 >
-                  Cancelation policy for text message
+                  cancellation policy for text message
                 </Body2>
                 <InputText
                   size='small'
-                  placeholder='Enter cancelation policy'
+                  placeholder='Enter cancellation policy'
                   multiline
                   rows={3}
                   value={cancellationPolicy}
