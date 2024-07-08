@@ -112,7 +112,7 @@ export const newAppintmentTimeAtom = atom(false);
 const MainAppointmentScreen = () => {
   const [ref, inView] = useInView({
     threshold: 0,
-    rootMargin: '-230px',
+    rootMargin: '-170px',
   });
   const lang = useAtomValue(languageAtom);
   const [openMoveModal, setOpenMoveModal] = useState({
