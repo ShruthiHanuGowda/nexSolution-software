@@ -112,7 +112,7 @@ export const newAppintmentTimeAtom = atom(false);
 const MainAppointmentScreen = () => {
   const [ref, inView] = useInView({
     threshold: 0,
-    rootMargin: '-170px',
+    // rootMargin: '-170px',
   });
   const lang = useAtomValue(languageAtom);
   const [openMoveModal, setOpenMoveModal] = useState({
@@ -1036,7 +1036,6 @@ const MainAppointmentScreen = () => {
                   key={item.employee.id}
                   data-employee-id={item.employee.id}
                 >
-                  {/* <Box sx={{ pt: '200px', mt: '-200px' }} ref={ref}></Box> */}
                   <Box
                     ref={ref}
                     id='avatarWrapper'
@@ -1086,11 +1085,6 @@ const MainAppointmentScreen = () => {
                       handleEventReceive(info, item.employee.id)
                     }
                     eventDidMount={eventDidMount}
-                    // eventDidMount={function (info) {
-                    //   tippy(info.el, {
-                    //     content: info.event.title,
-                    //   });
-                    // }}
                     dayMaxEvents={true}
                     headerToolbar={false}
                     height='100%'
