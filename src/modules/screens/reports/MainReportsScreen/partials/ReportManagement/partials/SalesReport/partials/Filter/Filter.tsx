@@ -206,7 +206,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
               }}
             >
               <ListItemText
-                primary={`${employees && info.length >= employees?.results.length ? 'clear select all' : 'select all'}`}
+                primary={`${employees && info.length >= employees?.results.length ? 'Clear Select All' : 'Select All'}`}
               />
             </Button>
           </MenuItem>
