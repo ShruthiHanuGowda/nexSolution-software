@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import {
   Paper,
   Table,
@@ -19,6 +21,8 @@ const ROWS = [
 ];
 
 export const BusinessInteligenceSalesTable = () => {
+  const { t } = useTranslation();
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -33,11 +37,17 @@ export const BusinessInteligenceSalesTable = () => {
           }}
         >
           <TableRow>
-            <TableCell>Employee</TableCell>
-            <TableCell align='left'>#Sales</TableCell>
-            <TableCell align='center'>Avg Product Total Per Sale</TableCell>
-            <TableCell align='center'>Avg Service Total Per Sale</TableCell>
-            <TableCell align='center'>Avg # of Products Per Sale</TableCell>
+            <TableCell>{t('Employee')}</TableCell>
+            <TableCell align='left'>{t('Sales')}</TableCell>
+            <TableCell align='center'>
+              {t('Avg Product Total Per Sale')}
+            </TableCell>
+            <TableCell align='center'>
+              {t('Avg Service Total Per Sale')}
+            </TableCell>
+            <TableCell align='center'>
+              {t('Avg of Products Per Sale')}
+            </TableCell>
           </TableRow>
         </TableHead>
         <TableBody

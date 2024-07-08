@@ -1,8 +1,9 @@
+import { FC, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   salesReportApiRequest,
   salesReportApiResponse,
 } from 'apis/Report/ReportApi';
-import { FC, useState } from 'react';
 
 import {
   Paper,
@@ -38,7 +39,7 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
       };
     }[]
   >([]);
-
+  const { t } = useTranslation();
   const updateOrAddModal = (
     type: string,
     newConfig: {
@@ -109,8 +110,8 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
             }}
           >
             <TableRow>
-              <TableCell>Summery</TableCell>
-              <TableCell>Net</TableCell>
+              <TableCell>{t('Summery')}</TableCell>
+              <TableCell>{t('Net')}</TableCell>
               <TableCell></TableCell>
             </TableRow>
           </TableHead>
@@ -134,7 +135,7 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
             }}
           >
             <TableRow sx={{ cursor: 'pointer' }} key={'Services'}>
-              <TableCell scope='row'>{'Services'}</TableCell>
+              <TableCell scope='row'>{t('Services')}</TableCell>
               <TableCell scope='row'>{data.serviceSales}</TableCell>
               <TableCell
                 onClick={() =>
@@ -148,7 +149,7 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
               </TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Products'}>
-              <TableCell scope='row'>{'Products'}</TableCell>
+              <TableCell scope='row'>{t('Products')}</TableCell>
               <TableCell scope='row'>{data.productSales}</TableCell>
               <TableCell
                 onClick={() =>
@@ -162,7 +163,7 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
               </TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Gift Card Sales'}>
-              <TableCell scope='row'>{'Gift Card Sales'}</TableCell>
+              <TableCell scope='row'>{t('Gift Card Sales')}</TableCell>
               <TableCell scope='row'>{data.giftCardSales}</TableCell>
               <TableCell
                 onClick={() =>
@@ -176,7 +177,7 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
               </TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Membership Sales'}>
-              <TableCell scope='row'>{'Membership Sales'}</TableCell>
+              <TableCell scope='row'>{t('Membership Sales')}</TableCell>
               <TableCell scope='row'>{data.membershipSales}</TableCell>
               <TableCell
                 onClick={() =>
@@ -190,7 +191,7 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
               </TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Packages Sales'}>
-              <TableCell scope='row'>{'Packages Sales'}</TableCell>
+              <TableCell scope='row'>{t('Packages Sales')}</TableCell>
               <TableCell scope='row'>{data.packageSales}</TableCell>
               <TableCell
                 onClick={() =>
@@ -204,54 +205,78 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
               </TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Membership Discounts'}>
-              <TableCell scope='row'>{'Membership Discounts'}</TableCell>
+              <TableCell scope='row'>{t('Membership Discounts')}</TableCell>
               <TableCell scope='row'>{data.membershipDiscount}</TableCell>
               <TableCell></TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Package Discounts'}>
-              <TableCell scope='row'>{'Package Discounts'}</TableCell>
+              <TableCell scope='row'>{t('Package Discounts')}</TableCell>
               <TableCell scope='row'>{data.packageDiscount}</TableCell>
               <TableCell></TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Gift Card Redemption'}>
-              <TableCell scope='row'>{'Gift Card Redemption'}</TableCell>
+              <TableCell scope='row'>{t('Gift Card Redemption')}</TableCell>
               <TableCell scope='row'>{data.giftRedemption}</TableCell>
               <TableCell></TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Discount'}>
-              <TableCell scope='row'>{'Discount'}</TableCell>
+              <TableCell scope='row'>{t('Discount')}</TableCell>
               <TableCell scope='row'>{data.totalDiscount}</TableCell>
               <TableCell></TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Daily Deal Discount'}>
-              <TableCell scope='row'>{'Daily Deal Discount'}</TableCell>
+              <TableCell scope='row'>{t('Daily Deal Discount')}</TableCell>
               <TableCell scope='row'>{data.dailydealDiscount}</TableCell>
               <TableCell></TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Points Discount'}>
-              <TableCell scope='row'>{'Points Discount'}</TableCell>
+              <TableCell scope='row'>{t('Points Discount')}</TableCell>
               <TableCell scope='row'>{data.pointsDiscount}</TableCell>
               <TableCell></TableCell>
             </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={"Sub Total"}>
-              <TableCell scope='row' colSpan={3} sx={{ fontSize: "16px", fontWeight: "bold" }}>   Sub Total : {data.currencyType} {data.subTotal} </TableCell>
-
+            <TableRow sx={{ cursor: 'pointer' }} key={'Sub Total'}>
+              <TableCell
+                scope='row'
+                colSpan={3}
+                sx={{ fontSize: '16px', fontWeight: 'bold' }}
+              >
+                {' '}
+                {t('Sub Total')} : {data.currencyType} {data.subTotal}{' '}
+              </TableCell>
             </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={"Vat Total"}>
-              <TableCell scope='row' colSpan={3} sx={{ fontSize: "16px", fontWeight: "bold" }}>   Vat Total : {data.currencyType} {data.vatTotal} </TableCell>
-
+            <TableRow sx={{ cursor: 'pointer' }} key={'Vat Total'}>
+              <TableCell
+                scope='row'
+                colSpan={3}
+                sx={{ fontSize: '16px', fontWeight: 'bold' }}
+              >
+                {' '}
+                {t('Vat Total')} : {data.currencyType} {data.vatTotal}{' '}
+              </TableCell>
             </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={"Total Tips"}>
-              <TableCell scope='row' colSpan={3} sx={{ fontSize: "16px", fontWeight: "bold" }}>   Total Tips : {data.currencyType} {data.tipTotal}</TableCell>
-
+            <TableRow sx={{ cursor: 'pointer' }} key={'Total Tips'}>
+              <TableCell
+                scope='row'
+                colSpan={3}
+                sx={{ fontSize: '16px', fontWeight: 'bold' }}
+              >
+                {' '}
+                {t('Total Tips')} : {data.currencyType} {data.tipTotal}
+              </TableCell>
             </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={"Grand Total "}>
-              <TableCell scope='row' colSpan={3} sx={{ fontSize: "16px", fontWeight: "bold" }}>  Grand Total : {data.currencyType} {data.grandTotal}</TableCell>
-
+            <TableRow sx={{ cursor: 'pointer' }} key={'Grand Total '}>
+              <TableCell
+                scope='row'
+                colSpan={3}
+                sx={{ fontSize: '16px', fontWeight: 'bold' }}
+              >
+                {' '}
+                {t('Grand Total')} : {data.currencyType} {data.grandTotal}
+              </TableCell>
             </TableRow>
           </TableBody>
         </Table>
@@ -293,8 +318,8 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
             }}
           >
             <TableRow>
-              <TableCell>Type Of Payment</TableCell>
-              <TableCell>Total</TableCell>
+              <TableCell>{t('Type Of Payment')}</TableCell>
+              <TableCell>{t('Total')}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody
@@ -316,14 +341,20 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
               },
             }}
           >
-
-
-
-            {data.paymentMethods.map(item => (
+            {data.paymentMethods.map((item) => (
               <TableRow sx={{ cursor: 'pointer' }} key={item.method}>
-                <TableCell scope='row' sx={{ fontSize: "16px", fontWeight: "bold" }}>{item.method}</TableCell>
-                <TableCell scope='row' sx={{ fontSize: "16px", fontWeight: "bold" }}>{item.amount}</TableCell>
-
+                <TableCell
+                  scope='row'
+                  sx={{ fontSize: '16px', fontWeight: 'bold' }}
+                >
+                  {item.method}
+                </TableCell>
+                <TableCell
+                  scope='row'
+                  sx={{ fontSize: '16px', fontWeight: 'bold' }}
+                >
+                  {item.amount}
+                </TableCell>
               </TableRow>
             ))}
 
@@ -338,12 +369,6 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
               <TableCell scope='row' sx={{ fontSize: "16px", fontWeight: "bold" }}>{data.creditCard}</TableCell>
 
             </TableRow> */}
-
-
-
-
-
-
           </TableBody>
         </Table>
       </TableContainer>

@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import {
   Paper,
   Table,
@@ -18,6 +20,8 @@ const ROWS = [
 ];
 
 export const BusinessInteligenceForcastTable = () => {
+  const { t } = useTranslation();
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -32,10 +36,10 @@ export const BusinessInteligenceForcastTable = () => {
           }}
         >
           <TableRow>
-            <TableCell>Date</TableCell>
-            <TableCell align='left'>Appointments</TableCell>
-            <TableCell align='center'>Hours Booked%</TableCell>
-            <TableCell align='center'>Projected Amount</TableCell>
+            <TableCell>{t('Date')}</TableCell>
+            <TableCell align='left'>{t('Appointments')}</TableCell>
+            <TableCell align='center'>{t('Hours Booked')}</TableCell>
+            <TableCell align='center'>{t('Projected Amount')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody

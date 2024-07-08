@@ -1,32 +1,34 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
+import {
+  serviceSalesReportDownloadApi,
+  serviceSalesReportRequest,
+} from 'apis/Report/ReportApi';
+import { useserviceSalesReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg } from '@flyksoft/icons/svg';
-
 // import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
-
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { serviceSalesReportDownloadApi, serviceSalesReportRequest } from 'apis/Report/ReportApi';
-import { useserviceSalesReport } from 'apis/Report/useReport';
-import dayjs from 'dayjs';
-import { downloadPDF } from 'helpers/downloadCSV';
-import { useState } from 'react';
+
 import { Filter } from './partials/Filter/Filter';
 import { ServiceSalesTable } from './partials/ServiceSalesTable/ServiceSalesTable';
 
 export const ServiceSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
+  const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<serviceSalesReportRequest>({
-    startDate: dayjs(new Date()).format('YYYY-MM-DD')
+    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });
-  const { data, isLoading } = useserviceSalesReport(filterValue)
+  const { data, isLoading } = useserviceSalesReport(filterValue);
   const DownloadServicesSales = async () => {
-    const url = await serviceSalesReportDownloadApi(filterValue)
-    url.file && downloadPDF(url.file, "ServiceSales")
-  }
+    const url = await serviceSalesReportDownloadApi(filterValue);
+    url.file && downloadPDF(url.file, 'ServiceSales');
+  };
   return (
     <>
       <Grid
@@ -50,12 +52,11 @@ export const ServiceSales = () => {
               display: 'flex',
               flexDirection: 'row',
               justifyContent: 'space-between',
-              alignItems: 'center'
+              alignItems: 'center',
             }}
-
           >
             <Body2 fontWeight={600} fontSize={20} sx={{ mt: '8px' }}>
-              Service Sales
+              {t('Service Sales')}
             </Body2>
             <Box
               sx={{
@@ -80,7 +81,7 @@ export const ServiceSales = () => {
               color: '#808080',
             }}
           >
-            Shows the quantities and sales totals of services.
+            {t('Shows the quantities and sales totals of services.')}
           </Body2>
         </Grid>
         <Grid lg={12} item>
@@ -90,7 +91,11 @@ export const ServiceSales = () => {
           {!isLoading && data ? <DataDisplay datashow={data} /> : <Loading></Loading>}
         </Grid> */}
         <Grid lg={12} item>
-          {!isLoading && data ? <ServiceSalesTable data={data} /> : <Loading></Loading>}
+          {!isLoading && data ? (
+            <ServiceSalesTable data={data} />
+          ) : (
+            <Loading></Loading>
+          )}
         </Grid>
       </Grid>
     </>

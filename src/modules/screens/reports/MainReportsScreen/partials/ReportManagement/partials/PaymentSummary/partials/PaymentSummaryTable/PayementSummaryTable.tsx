@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import {
   Paper,
   Table,
@@ -8,20 +10,20 @@ import {
   TableRow,
 } from '@flyksoft/design';
 
-const ROWS = [
-  {
-    Payment_Method: 'Cash',
-    Payments: '5',
-    Amount: '285.00',
-  },
-  {
-    Payment_Method: 'Credit card',
-    Payments: '15',
-    Amount: '1230.00',
-  },
-];
-
 export const PaymentSummaryTable = () => {
+  const { t } = useTranslation();
+  const ROWS = [
+    {
+      Payment_Method: t('Cash'),
+      Payments: '5',
+      Amount: '285.00',
+    },
+    {
+      Payment_Method: t('Credit card'),
+      Payments: '15',
+      Amount: '1230.00',
+    },
+  ];
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -36,9 +38,9 @@ export const PaymentSummaryTable = () => {
           }}
         >
           <TableRow>
-            <TableCell>Payment Method</TableCell>
-            <TableCell align='left'>Payments#</TableCell>
-            <TableCell align='center'>Amount</TableCell>
+            <TableCell>{t('Payment Method')}</TableCell>
+            <TableCell align='left'>{t('Payments')}</TableCell>
+            <TableCell align='center'>{t('Amount')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody

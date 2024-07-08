@@ -1,24 +1,23 @@
-
-import { styled, useTheme } from '@mui/system';
 import {
   Dispatch,
   FunctionComponent,
   SetStateAction,
   useRef,
-  useState
+  useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MenuItem, Select } from '@mui/material';
+import { styled } from '@mui/system';
+import { DatePicker } from '@mui/x-date-pickers';
+import dayjs from 'dayjs';
 
 import { Body2, Box, Button, Grid } from '@flyksoft/design';
 
-
-import { MenuItem, Select } from '@mui/material';
-import { DatePicker } from '@mui/x-date-pickers';
-import dayjs from 'dayjs';
 import { DateMenu } from '../../../SalesReport/partials/Filter/DateMenu';
 
 interface FilterProps {
   filterValue: Dispatch<SetStateAction<any>>;
-  singleDate?: boolean
+  singleDate?: boolean;
 }
 const StyledDatePicker = styled(DatePicker)({
   '& .MuiInputBase-root input': {
@@ -27,19 +26,24 @@ const StyledDatePicker = styled(DatePicker)({
   '& .MuiButtonBase-root': {
     padding: '4px',
     border: 'none',
-    boxShadow: 'none'
-  }
+    boxShadow: 'none',
+  },
 });
 
 export const Filter: FunctionComponent<FilterProps> = (props) => {
-  const theme = useTheme();
-  const [date, setDate] = useState<{ startDate: string, endDate: string | null }>({ startDate: String(dayjs(new Date()).format('YYYY-MM-DD')), endDate: null });
+  const [date, setDate] = useState<{
+    startDate: string;
+    endDate: string | null;
+  }>({
+    startDate: String(dayjs(new Date()).format('YYYY-MM-DD')),
+    endDate: null,
+  });
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [showFilter, setShowFilter] = useState(false);
   const boxRef = useRef();
-  const datePicker = useRef<HTMLDivElement | null>(null)
-
+  const datePicker = useRef<HTMLDivElement | null>(null);
+  const { t } = useTranslation();
   // alert(date)
   return (
     <Grid
@@ -51,7 +55,6 @@ export const Filter: FunctionComponent<FilterProps> = (props) => {
         border: (theme) => `2px solid ${theme.palette.grey[200]}`,
         backgroundColor: (theme) => theme.palette.background.paper,
         width: '100%',
-
       }}
       direction='row'
       mt={4}
@@ -68,72 +71,89 @@ export const Filter: FunctionComponent<FilterProps> = (props) => {
             }}
             mb={1}
           >
-            Date
+            {t('Date')}
           </Body2>
 
-          {props.singleDate ?
+          {props.singleDate ? (
             <>
               <StyledDatePicker
                 value={dayjs(date.startDate)}
                 format='DD-MM-YYYY'
                 onChange={(dateSelect: any) => {
                   if (dateSelect && dayjs(dateSelect).isValid()) {
-                    setDate({ startDate: String(dayjs(dateSelect).format('YYYY-MM-DD')), endDate: null });
+                    setDate({
+                      startDate: String(dayjs(dateSelect).format('YYYY-MM-DD')),
+                      endDate: null,
+                    });
                   }
                 }}
               />
-            </> :
+            </>
+          ) : (
             <>
-
-
-
               <Select
                 onChange={(value: any) => {
                   // alert(value)
-                  setDate({ startDate: value.target.value, endDate: null })
-
+                  setDate({ startDate: value.target.value, endDate: null });
                 }}
                 ref={datePicker}
                 value={`${date.startDate}${date.endDate && date.endDate}`}
                 fullWidth
                 sx={{ minWidth: '300px' }}
-
-
               >
                 {/* */}
-                <MenuItem sx={{ display: 'none' }} value={date.startDate + date.endDate} >{`${String(dayjs(date.startDate).format('YYYY-MM-DD')) + String(date.endDate ? ' to ' + dayjs(date.endDate).format('YYYY-MM-DD') : '')}`}</MenuItem>
+                <MenuItem
+                  sx={{ display: 'none' }}
+                  value={date.startDate + date.endDate}
+                >{`${String(dayjs(date.startDate).format('YYYY-MM-DD')) + String(date.endDate ? ' to ' + dayjs(date.endDate).format('YYYY-MM-DD') : '')}`}</MenuItem>
 
                 {[
+                  {
+                    value: `${String(dayjs(new Date()).format('YYYY-MM-DD'))}`,
+                    lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})`,
+                  },
 
-                  { value: `${String(dayjs(new Date()).format('YYYY-MM-DD'))}`, lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})` },
-
-                  { value: `${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('YYYY-MM-DD')}`, lable: `Yesterday(${dayjs(new Date().getTime() - (24 * 60 * 60 * 1000)).format('DD-MM-YYYY')})` },
+                  {
+                    value: `${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('YYYY-MM-DD')}`,
+                    lable: `Yesterday(${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('DD-MM-YYYY')})`,
+                  },
 
                   {
                     // value: `${(startDate !== '' && endDate !== '') ? 'Custom Time : ' + String(dayjs(startDate).format('YYYY-MM-DD') + ' to ' + dayjs(endDate).format('YYYY-MM-DD')) : 'Custom Time Period'}`,
                     lable: 'Custom Time Period',
                     value: 'Custom Time Period',
                   },
-
                 ].map((i) => (
-                  <MenuItem value={i.value} onClick={() => { i.value.startsWith('Custom Time') && setShowFilter(true); }}>{i.lable}</MenuItem>
+                  <MenuItem
+                    value={i.value}
+                    onClick={() => {
+                      i.value.startsWith('Custom Time') && setShowFilter(true);
+                    }}
+                  >
+                    {i.lable}
+                  </MenuItem>
                 ))}
-
               </Select>
 
               {showFilter && (
                 <DateMenu
-                  handleClose={() => { setShowFilter(false) }}
+                  handleClose={() => {
+                    setShowFilter(false);
+                  }}
                   boxRef={boxRef}
                   menueId='my secondary id'
                   startDate={date.startDate}
-                  handleStartDate={(val) => { console.log(val), setDate({ ...date, startDate: val }) }}
+                  handleStartDate={(val) => {
+                    console.log(val), setDate({ ...date, startDate: val });
+                  }}
                   endData={date.endDate ? date.endDate : ''}
-                  handleEndData={(val) => { console.log(val); setDate({ ...date, endDate: val }) ; setShowFilter(false)}}
+                  handleEndData={(val) => {
+                    console.log(val);
+                    setDate({ ...date, endDate: val });
+                    setShowFilter(false);
+                  }}
                 />
               )}
-
-
 
               {/* <Select
                 onChange={(value: any) => {
@@ -186,7 +206,7 @@ export const Filter: FunctionComponent<FilterProps> = (props) => {
                 />
               )} */}
             </>
-          }
+          )}
         </Box>
       </Grid>
 
@@ -204,18 +224,17 @@ export const Filter: FunctionComponent<FilterProps> = (props) => {
           onClick={() => {
             if (props.singleDate) {
               props.filterValue({
-                date: date.startDate
+                date: date.startDate,
               });
             } else {
               props.filterValue({
                 startDate: date.startDate,
-                endDate: date.endDate
+                endDate: date.endDate,
               });
             }
-
           }}
         >
-          Generate
+          {t('Generate')}
         </Button>
       </Grid>
     </Grid>

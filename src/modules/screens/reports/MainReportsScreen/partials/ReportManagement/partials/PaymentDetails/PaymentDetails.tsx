@@ -1,5 +1,5 @@
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -11,7 +11,7 @@ import { PaymentDetailsTable } from './partials/PaymentDetailsTable/PaymentDetai
 
 export const PaymentDetails = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
+  const { t } = useTranslation();
 
   return (
     <>
@@ -39,7 +39,7 @@ export const PaymentDetails = () => {
             }}
           >
             <Body2 fontWeight={600} fontSize={20}>
-              Payment Details
+              {t('Payment Details')}
             </Body2>
             <Box
               sx={{
@@ -64,8 +64,9 @@ export const PaymentDetails = () => {
               color: '#808080',
             }}
           >
-            Shows the payment details, such as payment amount and payment
-            method, for each sale.
+            {t(
+              'Shows the payment details, such as payment amount and payment method, for each sale.'
+            )}
           </Body2>
         </Grid>
         <Grid lg={12} item>

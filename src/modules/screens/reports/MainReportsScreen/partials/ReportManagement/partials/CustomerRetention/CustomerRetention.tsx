@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 
@@ -16,6 +17,7 @@ import { CustomerRetentionTable } from './partials/CustomerRetentionTable/Custom
 export const CustomerRetention = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
+  const { t } = useTranslation();
 
   return (
     <>
@@ -43,7 +45,7 @@ export const CustomerRetention = () => {
             }}
           >
             <Body2 fontWeight={600} fontSize={20}>
-              Customer Retention
+              {t('Customer Retention')}
             </Body2>
             <Box
               sx={{
@@ -68,8 +70,9 @@ export const CustomerRetention = () => {
               color: '#808080',
             }}
           >
-            Shows how many customers from an initial time period visited again,
-            within either 90 days or 180 days.
+            {t(
+              'Shows how many customers from an initial time period visited again, within either 90 days or 180 days.'
+            )}
           </Body2>
         </Grid>
         <Grid lg={12} item>
@@ -85,9 +88,9 @@ export const CustomerRetention = () => {
           >
             <OutlineWarningSvg />
             <Body2 sx={{ color: '#D50000', fontWeight: '500' }}>
-              Note: The 90-day client retention window for the selected time
-              period extends into the future, so the retention statistics may
-              change.
+              {t(
+                'Note: The 90-day client retention window for the selected time period extends into the future, so the retention statistics may change.'
+              )}
             </Body2>
           </Box>
         </Grid>

@@ -1,3 +1,7 @@
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
+import { backbarReportResponse } from 'apis/Report/ReportApi';
+
 import {
   Paper,
   Table,
@@ -7,8 +11,6 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { backbarReportResponse } from 'apis/Report/ReportApi';
-import { FC } from 'react';
 
 const ROWS = [
   {
@@ -23,29 +25,33 @@ const ROWS = [
 ];
 
 interface BackbarReportTableProps {
-  data: backbarReportResponse
+  data: backbarReportResponse;
 }
 export const BackbarReportTable: FC<BackbarReportTableProps> = ({ data }) => {
+  const { t } = useTranslation();
 
   return (
-    <TableContainer component={Paper}
+    <TableContainer
+      component={Paper}
       sx={{
         // padding: '2%',
         // maxHeight: '500px',
         overflow: 'auto',
         mb: '16px',
-        bgcolor: 'transparent'
-
-      }}>
-      <Table aria-label='simple table' sx={{
-        textAlign: "center",
-        position: "relative",
-        borderCollapse: "separated",
-        width: "100%",
-      }}>
+        bgcolor: 'transparent',
+      }}
+    >
+      <Table
+        aria-label='simple table'
+        sx={{
+          textAlign: 'center',
+          position: 'relative',
+          borderCollapse: 'separated',
+          width: '100%',
+        }}
+      >
         <TableHead
           sx={{
-
             '& th': {
               backgroundColor: (theme) => theme.palette.grey[100],
               fontSize: '14px',
@@ -54,18 +60,18 @@ export const BackbarReportTable: FC<BackbarReportTableProps> = ({ data }) => {
               top: '0px',
               position: 'sticky',
               background: 'white',
-              boxShadow: ' 0px 5px 13px -3px rgba(0,0,0,0.75)'
+              boxShadow: ' 0px 5px 13px -3px rgba(0,0,0,0.75)',
             },
           }}
         >
           <TableRow>
-            <TableCell>Barcode</TableCell>
-            <TableCell>Product Name</TableCell>
-            <TableCell>Category</TableCell>
-            <TableCell>Brand</TableCell>
-            <TableCell>Qty</TableCell>
-            <TableCell>Business Cost</TableCell>
-            <TableCell>Total</TableCell>
+            <TableCell>{t('Barcode')}</TableCell>
+            <TableCell>{t('Product Name')}</TableCell>
+            <TableCell>{t('Category')}</TableCell>
+            <TableCell>{t('Brand')}</TableCell>
+            <TableCell>{t('Qty')}</TableCell>
+            <TableCell>{t('Business Cost')}</TableCell>
+            <TableCell>{t('Total')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -87,19 +93,28 @@ export const BackbarReportTable: FC<BackbarReportTableProps> = ({ data }) => {
             },
           }}
         >
-          {data && data.results.length > 0 ? data.results.map((row) => (
-            <TableRow sx={{ cursor: 'pointer' }} key={row.barcode}>
-              <TableCell scope='row'>{row.barcode}</TableCell>
-              <TableCell scope='row'>{row.productName}</TableCell>
-              <TableCell scope='row'>{row.categoryName}</TableCell>
-              <TableCell scope='row'>{row.brandName}</TableCell>
-              <TableCell>{row.quantity}</TableCell>
-              <TableCell>{row.businessCost}</TableCell>
-              <TableCell>{row.total}</TableCell>
+          {data && data.results.length > 0 ? (
+            data.results.map((row) => (
+              <TableRow sx={{ cursor: 'pointer' }} key={row.barcode}>
+                <TableCell scope='row'>{row.barcode}</TableCell>
+                <TableCell scope='row'>{row.productName}</TableCell>
+                <TableCell scope='row'>{row.categoryName}</TableCell>
+                <TableCell scope='row'>{row.brandName}</TableCell>
+                <TableCell>{row.quantity}</TableCell>
+                <TableCell>{row.businessCost}</TableCell>
+                <TableCell>{row.total}</TableCell>
+              </TableRow>
+            ))
+          ) : (
+            <TableRow
+              sx={{ cursor: 'pointer', bgcolor: 'transparent' }}
+              key={'No products'}
+            >
+              <TableCell sx={{ border: 'none' }}>{t('No products')}</TableCell>
             </TableRow>
-          )) : <TableRow sx={{ cursor: 'pointer', bgcolor: 'transparent' }} key={"No products"}><TableCell sx={{ border: 'none' }}>No products</TableCell></TableRow>}
+          )}
         </TableBody>
       </Table>
-    </TableContainer >
+    </TableContainer>
   );
 };

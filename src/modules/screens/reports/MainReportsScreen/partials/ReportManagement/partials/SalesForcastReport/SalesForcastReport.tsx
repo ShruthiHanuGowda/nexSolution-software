@@ -1,5 +1,5 @@
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -11,7 +11,7 @@ import { SalesForcastReportTable } from './partials/SalesForcastReportTable/Sale
 
 export const SalesForcastReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
+  const { t } = useTranslation();
 
   return (
     <>
@@ -39,7 +39,7 @@ export const SalesForcastReport = () => {
             }}
           >
             <Body2 fontWeight={600} fontSize={20}>
-              Sales Forecast Report
+              {t('Sales Forecast Report')}
             </Body2>
             <Box
               sx={{
@@ -64,7 +64,7 @@ export const SalesForcastReport = () => {
               color: '#808080',
             }}
           >
-            Shows
+            {t('Shows')}
           </Body2>
         </Grid>
         <Grid lg={12} item>

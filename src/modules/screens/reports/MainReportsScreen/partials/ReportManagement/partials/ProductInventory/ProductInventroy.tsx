@@ -1,30 +1,35 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
+import {
+  productInventoryReportDownloadApi,
+  productInventoryReportRequest,
+} from 'apis/Report/ReportApi';
+import { useProductInventoryReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { productInventoryReportDownloadApi, productInventoryReportRequest } from 'apis/Report/ReportApi';
-import { useProductInventoryReport } from 'apis/Report/useReport';
-import dayjs from 'dayjs';
-import { downloadPDF } from 'helpers/downloadCSV';
-import { useState } from 'react';
 import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductInventoryTable';
 
 export const ProductInventory = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
-  const [filterValue, setFilerVAlue] = useState<productInventoryReportRequest>({ date: dayjs(new Date()).format('YYYY-MM-DD') });
-  const { data, isLoading } = useProductInventoryReport(filterValue)
+  const { t } = useTranslation();
+  const [filterValue, setFilerVAlue] = useState<productInventoryReportRequest>({
+    date: dayjs(new Date()).format('YYYY-MM-DD'),
+  });
+  const { data, isLoading } = useProductInventoryReport(filterValue);
 
   const DownloadProductInventory = async () => {
-    const url = await productInventoryReportDownloadApi(filterValue)
-    url.file && downloadPDF(url.file, "ProductInventoryReport")
-  }
+    const url = await productInventoryReportDownloadApi(filterValue);
+    url.file && downloadPDF(url.file, 'ProductInventoryReport');
+  };
   return (
     <>
       <Grid
@@ -48,11 +53,11 @@ export const ProductInventory = () => {
               display: 'flex',
               flexDirection: 'row',
               justifyContent: 'space-between',
-              alignItems: 'center'
+              alignItems: 'center',
             }}
           >
             <Body2 fontWeight={600} fontSize={20} sx={{ mt: '8px' }}>
-              Product Inventory
+              {t('Product Inventory')}
             </Body2>
             <Box
               sx={{
@@ -77,14 +82,18 @@ export const ProductInventory = () => {
               color: '#808080',
             }}
           >
-            Shows the stock of products at the end of the selected day.
+            {t('Shows the stock of products at the end of the selected day.')}
           </Body2>
         </Grid>
         <Grid lg={12} item>
           <Filter filterValue={setFilerVAlue} singleDate={true} />
         </Grid>
         <Grid lg={12} item>
-          {!isLoading && data ? <ProductInvetoryTable data={data} /> : <Loading></Loading>}
+          {!isLoading && data ? (
+            <ProductInvetoryTable data={data} />
+          ) : (
+            <Loading></Loading>
+          )}
         </Grid>
       </Grid>
     </>

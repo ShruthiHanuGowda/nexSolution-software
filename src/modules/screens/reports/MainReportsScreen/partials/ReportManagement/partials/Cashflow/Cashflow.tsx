@@ -1,5 +1,5 @@
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -11,7 +11,7 @@ import { CashflowTable } from './partials/CashflowTable/CashflowTable';
 
 export const Cashflow = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
+  const { t } = useTranslation();
 
   return (
     <>
@@ -39,7 +39,7 @@ export const Cashflow = () => {
             }}
           >
             <Body2 fontWeight={600} fontSize={20}>
-              Cashflow
+              {t('Cashflow')}
             </Body2>
             <Box
               sx={{
@@ -64,9 +64,9 @@ export const Cashflow = () => {
               color: '#808080',
             }}
           >
-            Shows gross and net totals for cashflow. Includes all
-            cash-equivalent forms of payment and ignores non-cash payments like
-            gift cards, packages, etc.
+            {t(
+              'Shows gross and net totals for cashflow. Includes all cash-equivalent forms of payment and ignores non-cash payments like gift cards, packages, etc.'
+            )}
           </Body2>
         </Grid>
         <Grid lg={12} item>

@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import {
   Paper,
   Table,
@@ -21,6 +23,8 @@ const ROWS = [
 ];
 
 export const RefundTable = () => {
+  const { t } = useTranslation();
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -35,13 +39,13 @@ export const RefundTable = () => {
           }}
         >
           <TableRow>
-            <TableCell>Date</TableCell>
-            <TableCell align='left'>Service/Product</TableCell>
-            <TableCell align='center'>Qty</TableCell>
-            <TableCell align='center'>Customer</TableCell>
-            <TableCell align='center'>Employee</TableCell>
-            <TableCell align='center'>Amount Paid</TableCell>
-            <TableCell align='center'>Refund</TableCell>
+            <TableCell>{t('Date')}</TableCell>
+            <TableCell align='left'>{t('Service/Product')}</TableCell>
+            <TableCell align='center'>{t('Qty')}</TableCell>
+            <TableCell align='center'>{t('Customer')}</TableCell>
+            <TableCell align='center'>{t('Employee')}</TableCell>
+            <TableCell align='center'>{t('Amount Paid')}</TableCell>
+            <TableCell align='center'>{t('Refund')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody

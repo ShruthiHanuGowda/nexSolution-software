@@ -1,8 +1,3 @@
-import Checkbox from '@mui/material/Checkbox';
-import ListItemText from '@mui/material/ListItemText';
-
-import { useTheme } from '@mui/system';
-import { useGetEmployees } from 'apis/Employee/EmployeeApis';
 import {
   Dispatch,
   FunctionComponent,
@@ -11,6 +6,14 @@ import {
   useRef,
   useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Select as Select2 } from '@mui/material';
+import Checkbox from '@mui/material/Checkbox';
+import ListItemText from '@mui/material/ListItemText';
+import { useTheme } from '@mui/system';
+import { useGetEmployees } from 'apis/Employee/EmployeeApis';
+import { salesReportApiRequest } from 'apis/Report/ReportApi';
+import dayjs from 'dayjs';
 
 import {
   Body2,
@@ -21,12 +24,8 @@ import {
   MenuItem,
   Select,
 } from '@flyksoft/design';
-
 import { FilterSvg } from '@flyksoft/icons/svg';
 
-import { Select as Select2 } from '@mui/material';
-import { salesReportApiRequest } from 'apis/Report/ReportApi';
-import dayjs from 'dayjs';
 import { DateMenu } from './DateMenu';
 interface Props {
   showDrawer: () => void;
@@ -51,7 +50,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
   const [showDrawer, setShowDrawer] = useState(false);
   const { data: employees, isLoading, isError } = useGetEmployees('', false);
   const boxRef = useRef();
-  const [changeDate, setChangedate] = useState(false);
+  const { t } = useTranslation();
   const datePicker = useRef<HTMLDivElement | null>(null);
   const handleChangeEmployee = (event: string[]) => {
     console.log({ event });
@@ -94,7 +93,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
             }}
             mb={1}
           >
-            Date
+            {t('Date')}
           </Body2>
 
           <Select2
@@ -107,7 +106,6 @@ export const Filter: FunctionComponent<Props> = (props) => {
             fullWidth
             sx={{ minWidth: '300px' }}
           >
-            {/* */}
             <MenuItem
               sx={{ display: 'none' }}
               value={date.startDate + date.endDate}
@@ -171,7 +169,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
           }}
           mb={1}
         >
-          Employee
+          {t('Employee')}
         </Body2>
         <Select
           value={info}
@@ -240,7 +238,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
             });
           }}
         >
-          Generate
+          {t('Generate')}
         </Button>
       </Grid>
       <Grid lg={0.5}>

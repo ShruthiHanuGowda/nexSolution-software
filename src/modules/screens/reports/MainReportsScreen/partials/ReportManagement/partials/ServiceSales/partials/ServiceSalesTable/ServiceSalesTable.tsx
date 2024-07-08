@@ -1,3 +1,7 @@
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
+import { serviceSalesReportResponse } from 'apis/Report/ReportApi';
+
 import {
   Paper,
   Table,
@@ -7,8 +11,6 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { serviceSalesReportResponse } from 'apis/Report/ReportApi';
-import { FC } from 'react';
 const ROWS = [
   {
     Service_ID: '12-59',
@@ -20,28 +22,31 @@ const ROWS = [
   },
 ];
 
-
 interface ServiceSalesTableProps {
-  data: serviceSalesReportResponse
+  data: serviceSalesReportResponse;
 }
 export const ServiceSalesTable: FC<ServiceSalesTableProps> = ({ data }) => {
+  const { t } = useTranslation();
   return (
-    <TableContainer component={Paper}
+    <TableContainer
+      component={Paper}
       sx={{
         // padding: '2%',
         maxHeight: 'auto',
         overflow: 'auto',
         mb: '16px',
-        bgcolor: 'transparent'
-
+        bgcolor: 'transparent',
       }}
     >
-      <Table aria-label='simple table' sx={{
-        textAlign: "center",
-        position: "relative",
-        borderCollapse: "separated",
-        width: "100%",
-      }}>
+      <Table
+        aria-label='simple table'
+        sx={{
+          textAlign: 'center',
+          position: 'relative',
+          borderCollapse: 'separated',
+          width: '100%',
+        }}
+      >
         <TableHead
           sx={{
             '& th': {
@@ -52,17 +57,17 @@ export const ServiceSalesTable: FC<ServiceSalesTableProps> = ({ data }) => {
               top: '0px',
               position: 'sticky',
               background: 'white',
-              boxShadow: ' 0px 5px 13px -3px rgba(0,0,0,0.75)'
+              boxShadow: ' 0px 5px 13px -3px rgba(0,0,0,0.75)',
             },
           }}
         >
           <TableRow>
-            <TableCell>Service ID</TableCell>
-            <TableCell>Customer</TableCell>
-            <TableCell>Service Name</TableCell>
-            <TableCell>Date Closed</TableCell>
-            <TableCell>Time Closed</TableCell>
-            <TableCell>Amount</TableCell>
+            <TableCell>{t('Service ID')}</TableCell>
+            <TableCell>{t('Customer')}</TableCell>
+            <TableCell>{t('Service Name')}</TableCell>
+            <TableCell>{t('Date Closed')}</TableCell>
+            <TableCell>{t('Time Closed')}</TableCell>
+            <TableCell>{t('Amount')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -100,7 +105,7 @@ export const ServiceSalesTable: FC<ServiceSalesTableProps> = ({ data }) => {
               colSpan={6}
               scope='row'
             >
-              Total : {data.currencyType} {data.total}
+              {t('Total')} : {data.currencyType} {data.total}
             </TableCell>
           </TableRow>
         </TableBody>

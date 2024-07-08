@@ -1,30 +1,35 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
+import {
+  productSalesReportDownloadApi,
+  productSalesReportRequest,
+} from 'apis/Report/ReportApi';
+import { useproductSalesReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { productSalesReportDownloadApi, productSalesReportRequest } from 'apis/Report/ReportApi';
-import { useproductSalesReport } from 'apis/Report/useReport';
-import dayjs from 'dayjs';
-import { downloadPDF } from 'helpers/downloadCSV';
-import { useState } from 'react';
 import { ProductSalesTable } from './partials/ProductSalesTable/ProductSalesTable';
 
 export const ProductSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
-  const [filterValue, setFilerVAlue] = useState<productSalesReportRequest>({ startDate: dayjs(new Date()).format('YYYY-MM-DD') });
-  const { data, isLoading } = useproductSalesReport(filterValue)
+  const { t } = useTranslation();
+  const [filterValue, setFilerVAlue] = useState<productSalesReportRequest>({
+    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+  });
+  const { data, isLoading } = useproductSalesReport(filterValue);
 
   const DownloadProductSales = async () => {
-    const url = await productSalesReportDownloadApi(filterValue)
-    url.file && downloadPDF(url.file, "ProductSalesReports")
-  }
+    const url = await productSalesReportDownloadApi(filterValue);
+    url.file && downloadPDF(url.file, 'ProductSalesReports');
+  };
   return (
     <>
       <Grid
@@ -48,11 +53,11 @@ export const ProductSales = () => {
               display: 'flex',
               flexDirection: 'row',
               justifyContent: 'space-between',
-              alignItems: 'center'
+              alignItems: 'center',
             }}
           >
             <Body2 fontWeight={600} fontSize={20} sx={{ mt: '8px' }}>
-              Product Sales
+              {t('Product Sales')}
             </Body2>
             <Box
               sx={{
@@ -77,7 +82,7 @@ export const ProductSales = () => {
               color: '#808080',
             }}
           >
-            Shows the quantities and sales totals of products.
+            {t('Shows the quantities and sales totals of products.')}
           </Body2>
         </Grid>
         <Grid lg={12} item>
@@ -87,7 +92,11 @@ export const ProductSales = () => {
           <DataDisplay />
         </Grid> */}
         <Grid lg={12} item>
-          {!isLoading && data ? <ProductSalesTable data={data} /> : <Loading></Loading>}
+          {!isLoading && data ? (
+            <ProductSalesTable data={data} />
+          ) : (
+            <Loading></Loading>
+          )}
         </Grid>
       </Grid>
     </>

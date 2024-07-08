@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import {
   Paper,
   Table,
@@ -21,6 +23,8 @@ const ROWS = [
 ];
 
 export const AppointmentCancellationTable = () => {
+  const { t } = useTranslation();
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -35,13 +39,13 @@ export const AppointmentCancellationTable = () => {
           }}
         >
           <TableRow>
-            <TableCell>Date</TableCell>
-            <TableCell>Customer</TableCell>
-            <TableCell>Phone Number</TableCell>
-            <TableCell>employee(s)</TableCell>
-            <TableCell>Type</TableCell>
-            <TableCell>Canceled On</TableCell>
-            <TableCell>Next appointment</TableCell>
+            <TableCell>{t('Date')}</TableCell>
+            <TableCell>{t('Customer')}</TableCell>
+            <TableCell>{t('Phone Number')}</TableCell>
+            <TableCell>{t('employee(s)')}</TableCell>
+            <TableCell>{t('Type')}</TableCell>
+            <TableCell>{t('Canceled On')}</TableCell>
+            <TableCell>{t('Next appointment')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody

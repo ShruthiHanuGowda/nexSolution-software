@@ -1,3 +1,7 @@
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
+import { salesReportApiResponse } from 'apis/Report/ReportApi';
+
 import {
   Paper,
   Table,
@@ -7,9 +11,6 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { ShowContainedSvg } from '@flyksoft/icons/svg/common/ShowContained';
-import { salesReportApiResponse } from 'apis/Report/ReportApi';
-import { FC } from 'react';
 const ROWS = [
   {
     Employee: 'Saniya-V',
@@ -37,28 +38,31 @@ const ROWS = [
   },
 ];
 
-
 interface SalesReportTableProps {
-  data: salesReportApiResponse
+  data: salesReportApiResponse;
 }
 export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
+  const { t } = useTranslation();
   return (
-    <TableContainer component={Paper}
+    <TableContainer
+      component={Paper}
       sx={{
         // padding: '2%',
         maxHeight: '450px',
         overflow: 'auto',
         mb: '16px',
-        bgcolor: 'transparent'
-
-      }}>
-      <Table aria-label='simple table'
+        bgcolor: 'transparent',
+      }}
+    >
+      <Table
+        aria-label='simple table'
         sx={{
-          textAlign: "center",
-          position: "relative",
-          borderCollapse: "separated",
-          width: "100%",
-        }}>
+          textAlign: 'center',
+          position: 'relative',
+          borderCollapse: 'separated',
+          width: '100%',
+        }}
+      >
         <TableHead
           sx={{
             '& th': {
@@ -69,17 +73,17 @@ export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
               top: '0px',
               position: 'sticky',
               background: 'white',
-              boxShadow: ' 0px 5px 13px -3px rgba(0,0,0,0.75)'
+              boxShadow: ' 0px 5px 13px -3px rgba(0,0,0,0.75)',
             },
           }}
         >
           <TableRow>
-            <TableCell>Employee</TableCell>
-            <TableCell>Services</TableCell>
-            <TableCell>Service Sales</TableCell>
-            <TableCell>Products</TableCell>
-            <TableCell>Product Sales</TableCell>
-            <TableCell>Total</TableCell>
+            <TableCell>{t('Employee')}</TableCell>
+            <TableCell>{t('Services')}</TableCell>
+            <TableCell>{t('Service Sales')}</TableCell>
+            <TableCell>{t('Products')}</TableCell>
+            <TableCell>{t('Product Sales')}</TableCell>
+            <TableCell>{t('Total')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -101,10 +105,7 @@ export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
             },
           }}
         >
-          {data.employees.length > 0 ?
-
-
-
+          {data.employees.length > 0 ? (
             <>
               {data.employees.map((row) => (
                 <TableRow sx={{ cursor: 'pointer' }} key={row.name}>
@@ -141,14 +142,11 @@ export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
                 </TableCell>
               </TableRow> */}
             </>
-
-            : <TableRow>
-              <TableCell>
-                No sales for the selected period.
-              </TableCell>
+          ) : (
+            <TableRow>
+              <TableCell>{t('No sales for the selected period.')}</TableCell>
             </TableRow>
-
-          }
+          )}
         </TableBody>
       </Table>
     </TableContainer>

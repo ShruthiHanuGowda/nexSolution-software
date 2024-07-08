@@ -1,30 +1,36 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
+import {
+  backbarReportDownloadApi,
+  backbarReportRequest,
+} from 'apis/Report/ReportApi';
+import { useBackbarReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { backbarReportDownloadApi, backbarReportRequest } from 'apis/Report/ReportApi';
-import { useBackbarReport } from 'apis/Report/useReport';
-import dayjs from 'dayjs';
-import { downloadPDF } from 'helpers/downloadCSV';
-import { useState } from 'react';
 import { BackbarReportTable } from './partials/BackbarReportTable/BackbarReportTable';
 
 export const BackbarReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
-  const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({ startDate: dayjs(new Date()).format('YYYY-MM-DD') });
+  const { t } = useTranslation();
+
+  const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({
+    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+  });
   const { data, isLoading } = useBackbarReport(filterValue);
 
   const DownloadBackbarReport = async () => {
-    const url = await backbarReportDownloadApi(filterValue)
-    url.file && downloadPDF(url.file, "BackbarReport")
-  }
+    const url = await backbarReportDownloadApi(filterValue);
+    url.file && downloadPDF(url.file, 'BackbarReport');
+  };
   // useEffect(() => {
   //   console.log({ filterValue })
   // }, [filterValue])
@@ -51,11 +57,11 @@ export const BackbarReport = () => {
               display: 'flex',
               flexDirection: 'row',
               justifyContent: 'space-between',
-              alignItems: 'center'
+              alignItems: 'center',
             }}
           >
             <Body2 fontWeight={600} fontSize={20} sx={{ mt: '8px' }}>
-              Backbar Report
+              {t('Backbar Report')}
             </Body2>
             <Box
               sx={{
@@ -80,14 +86,18 @@ export const BackbarReport = () => {
               color: '#808080',
             }}
           >
-            Shows
+            {t('Shows')}
           </Body2>
         </Grid>
         <Grid lg={12} item>
           <Filter filterValue={setFilerVAlue} />
         </Grid>
         <Grid lg={12} item>
-          {data && !isLoading ? <BackbarReportTable data={data} /> : <Loading></Loading>}
+          {data && !isLoading ? (
+            <BackbarReportTable data={data} />
+          ) : (
+            <Loading></Loading>
+          )}
         </Grid>
       </Grid>
     </>

@@ -1,5 +1,5 @@
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -11,7 +11,7 @@ import { RefundTable } from './partials/RefundTable/RefundTable';
 
 export const Refund = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
+  const { t } = useTranslation();
 
   return (
     <>
@@ -39,7 +39,7 @@ export const Refund = () => {
             }}
           >
             <Body2 fontWeight={600} fontSize={20}>
-              Refund
+              {t('Refund')}
             </Body2>
             <Box
               sx={{
@@ -64,8 +64,9 @@ export const Refund = () => {
               color: '#808080',
             }}
           >
-            Indicates products or services that have been returned by the
-            customer for any reason.
+            {t(
+              'Indicates products or services that have been returned by the customer for any reason.'
+            )}
           </Body2>
         </Grid>
         <Grid lg={12} item>

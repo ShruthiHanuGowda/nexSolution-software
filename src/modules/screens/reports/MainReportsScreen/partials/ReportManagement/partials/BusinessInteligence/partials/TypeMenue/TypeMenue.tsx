@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 
@@ -12,6 +13,8 @@ interface IMenuGroupedProps {
 
 export const TypeMenu: React.FC<IMenuGroupedProps> = (props) => {
   const [type, setType] = useState('');
+  const { t } = useTranslation();
+
   return (
     <div>
       <FormControl sx={{ width: '100%', padding: 1 }}>
@@ -30,7 +33,7 @@ export const TypeMenu: React.FC<IMenuGroupedProps> = (props) => {
             }}
             disabled={false}
           >
-            Appointments (All Clients)
+            {t('Appointments (All Clients)')}
           </MenuItem>{' '}
           <MenuItem
             onClick={() => {
@@ -38,7 +41,7 @@ export const TypeMenu: React.FC<IMenuGroupedProps> = (props) => {
             }}
             disabled={false}
           >
-            Appointments (New Clients)
+            {t('Appointments (New Clients)')}
           </MenuItem>
         </Menu>
       </FormControl>

@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import {
   Paper,
   Table,
@@ -20,6 +22,7 @@ const ROWS = [
 ];
 
 export const SalesForcastReportTable = () => {
+  const { t } = useTranslation();
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -34,12 +37,12 @@ export const SalesForcastReportTable = () => {
           }}
         >
           <TableRow>
-            <TableCell>Day of Week</TableCell>
-            <TableCell>Number of Items</TableCell>
-            <TableCell>With tax</TableCell>
-            <TableCell>No tax</TableCell>
-            <TableCell>Maximum tax</TableCell>
-            <TableCell>Minimum tax</TableCell>
+            <TableCell>{t('Day of Week')}</TableCell>
+            <TableCell>{t('Number of Items')}</TableCell>
+            <TableCell>{t('With tax')}</TableCell>
+            <TableCell>{t('No tax')}</TableCell>
+            <TableCell>{t('Maximum tax')}</TableCell>
+            <TableCell>{t('Minimum tax')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody

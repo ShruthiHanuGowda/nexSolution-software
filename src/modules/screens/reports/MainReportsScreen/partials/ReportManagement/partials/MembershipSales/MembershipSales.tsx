@@ -1,18 +1,17 @@
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 
-import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
 import { MembershipSalesTable } from './partials/MembershipSalesTable/MembershipSalesTable';
 
 export const MembershipSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
+  const { t } = useTranslation();
 
   return (
     <>
@@ -40,7 +39,7 @@ export const MembershipSales = () => {
             }}
           >
             <Body2 fontWeight={600} fontSize={20}>
-              Memberships Sales
+              {t('Memberships Sales')}
             </Body2>
             <Box
               sx={{
@@ -65,7 +64,7 @@ export const MembershipSales = () => {
               color: '#808080',
             }}
           >
-            Shows the quantities and sales totals of memberships.
+            {t('Shows the quantities and sales totals of memberships.')}
           </Body2>
         </Grid>
         <Grid lg={12} item>

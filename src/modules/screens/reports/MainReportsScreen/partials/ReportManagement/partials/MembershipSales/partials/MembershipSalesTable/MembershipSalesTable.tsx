@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import {
   Paper,
   Table,
@@ -19,6 +21,7 @@ const ROWS = [
 ];
 
 export const MembershipSalesTable = () => {
+  const { t } = useTranslation();
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -33,11 +36,11 @@ export const MembershipSalesTable = () => {
           }}
         >
           <TableRow>
-            <TableCell>Purchase Date</TableCell>
-            <TableCell align='center'>Membership Name</TableCell>
-            <TableCell align='center'>Customer</TableCell>
-            <TableCell align='center'>Price</TableCell>
-            <TableCell align='center'>Expires On</TableCell>
+            <TableCell>{t('Purchase Date')}</TableCell>
+            <TableCell align='center'>{t('Membership Name')}</TableCell>
+            <TableCell align='center'>{t('Customer')}</TableCell>
+            <TableCell align='center'>{t('Price')}</TableCell>
+            <TableCell align='center'>{t('Expires On')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody

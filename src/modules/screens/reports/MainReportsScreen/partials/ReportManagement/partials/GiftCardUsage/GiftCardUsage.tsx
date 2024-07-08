@@ -1,17 +1,16 @@
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 
-import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
 import { GiftCardUsageTable } from './partials/GiftCardUsageTable/GiftCardUsageTable';
 export const GiftCardUsage = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
+  const { t } = useTranslation();
 
   return (
     <>
@@ -39,7 +38,7 @@ export const GiftCardUsage = () => {
             }}
           >
             <Body2 fontWeight={600} fontSize={20}>
-              Gift Card Usage
+              {t('Gift Card Usage')}
             </Body2>
             <Box
               sx={{
@@ -64,7 +63,7 @@ export const GiftCardUsage = () => {
               color: '#808080',
             }}
           >
-            Shows the details of gift cards usages.
+            {t('Shows the details of gift cards usages.')}
           </Body2>
         </Grid>
         <Grid lg={12} item>

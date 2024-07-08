@@ -1,17 +1,18 @@
-import { Dispatch, FunctionComponent, SetStateAction, useState } from 'react';
+import { Dispatch, FunctionComponent, SetStateAction } from 'react';
+import { useTranslation } from 'react-i18next';
+import { salesReportApiRequest } from 'apis/Report/ReportApi';
 
 import { Box, ButtonBase, Drawer, Subtitle2 } from '@flyksoft/design';
 import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
 import { CloseSvg } from '@flyksoft/icons/svg';
-import { salesReportApiRequest } from 'apis/Report/ReportApi';
 
 export const FilterDrawer: FunctionComponent<{
   open: boolean;
   onClose: () => void;
-  setFilerVAlue: Dispatch<SetStateAction<salesReportApiRequest>>
-  filterValue: salesReportApiRequest
+  setFilerVAlue: Dispatch<SetStateAction<salesReportApiRequest>>;
+  filterValue: salesReportApiRequest;
 }> = (props) => {
-  const [inactive, setInactive] = useState();
+  const { t } = useTranslation();
 
   const list = () => (
     <Box
@@ -35,7 +36,7 @@ export const FilterDrawer: FunctionComponent<{
           <ButtonBase onClick={props.onClose}>
             <CloseSvg />
           </ButtonBase>
-          <Subtitle2>Filter</Subtitle2>
+          <Subtitle2>{t('Filter')}</Subtitle2>
         </Box>
       </Box>
       <Box>
@@ -53,10 +54,16 @@ export const FilterDrawer: FunctionComponent<{
               sx={{ mr: 2 }}
               size='medium'
               checked={props.filterValue.includeInactiveEmployees}
-              onChange={() => props.setFilerVAlue({ ...props.filterValue, includeInactiveEmployees: !props.filterValue.includeInactiveEmployees })}
+              onChange={() =>
+                props.setFilerVAlue({
+                  ...props.filterValue,
+                  includeInactiveEmployees:
+                    !props.filterValue.includeInactiveEmployees,
+                })
+              }
             />
           }
-          label='Include inactive employees'
+          label={t('Include inactive employees')}
         />
       </Box>
     </Box>

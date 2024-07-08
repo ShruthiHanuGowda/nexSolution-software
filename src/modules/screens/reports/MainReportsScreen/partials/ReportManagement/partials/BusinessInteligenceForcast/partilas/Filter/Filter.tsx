@@ -1,9 +1,9 @@
 import { FunctionComponent, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SelectChangeEvent } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
 import MenuItem from '@mui/material/MenuItem';
-import { useTheme } from '@mui/system';
 
 import { Body2, Box, Button, Grid } from '@flyksoft/design';
 import { Select } from '@flyksoft/design/components';
@@ -19,7 +19,8 @@ const EMPLOYEES = [
 ];
 
 export const Filter: FunctionComponent<Props> = (props) => {
-  const theme = useTheme();
+  const { t } = useTranslation();
+
   const [date, setDate] = useState('Today(Apr 3, 2024)');
   const [info, setInfo] = useState(['All Employee']);
   const [showFilter, setShowFilter] = useState(false);
@@ -62,7 +63,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
             }}
             mb={1}
           >
-            Date
+            {t('Date')}
           </Body2>
           <Select
             onChange={(value) => {
@@ -104,7 +105,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
           }}
           mb={1}
         >
-          Employee
+          {t('Employee')}
         </Body2>
         <Select
           value={info}
@@ -131,7 +132,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
           &nbsp;
         </Body2>
         <Button variant='contained' size='small'>
-          Generate
+          {t('Generate')}
         </Button>
       </Grid>
       <Grid lg={0.5}>

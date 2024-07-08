@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Paper,
@@ -11,6 +12,8 @@ import {
 } from '@flyksoft/design';
 
 export const CashflowTable = () => {
+  const { t } = useTranslation();
+
   const [rows, setRows] = useState([
     {
       Date: 'Apr 13, 2024',
@@ -40,10 +43,10 @@ export const CashflowTable = () => {
           }}
         >
           <TableRow>
-            <TableCell>Date</TableCell>
-            <TableCell>Incoming Cashflow</TableCell>
-            <TableCell>Employee Tips</TableCell>
-            <TableCell>Net Cashflow</TableCell>
+            <TableCell>{t('Date')}</TableCell>
+            <TableCell>{t('Incoming Cashflow')}</TableCell>
+            <TableCell>{t('Employee Tips')}</TableCell>
+            <TableCell>{t('Net Cashflow')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody

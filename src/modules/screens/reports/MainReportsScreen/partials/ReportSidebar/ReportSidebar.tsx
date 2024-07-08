@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -8,164 +9,165 @@ import { ROUTES } from '@flyksoft/routes/router';
 export const ReportSideBar = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const SideBarItem = [
     {
-      title: 'Sale',
+      title: t('Sale'),
       url: 'ROUTES.SETTING_BUSSINES_DETAILS.main.href',
       disabled: true,
     },
     {
-      title: 'Sales report',
+      title: t('Sales report'),
       url: ROUTES.REPORTS_SALES_REPORT.main.href,
       disabled: false,
     },
     {
-      title: 'Service Sales',
+      title: t('Service Sales'),
       url: ROUTES.REPORTS_SERVICE_SALES.main.href,
       disabled: false,
     },
     {
-      title: 'Product Sales',
+      title: t('Product Sales'),
       url: ROUTES.REPORTS_PRODUCT_SALES.main.href,
       disabled: false,
     },
     {
-      title: 'Sales Forecast Report',
+      title: t('Sales Forecast Report'),
       url: ROUTES.REPORTS_SALES_FORCAST_REPORT.main.href,
       disabled: false,
     },
     {
-      title: 'Employee',
+      title: t('Employee'),
       url: 'ROUTES.SETTING_BRANCHES.main.href',
       disabled: true,
     },
     {
-      title: 'Employee Sales Report',
+      title: t('Employee Sales Report'),
       url: ROUTES.REPORTS_EMPLOYEE_SALES_REPORT.main.href,
       disabled: false,
     },
     {
-      title: 'Booking & Rebooking Report',
+      title: t('Booking & Rebooking Report'),
       url: ROUTES.REPORTS_BOOKING_REBOOKING_REPORT.main.href,
       disabled: false,
     },
     {
-      title: 'Days Off',
+      title: t('Days Off'),
       url: ROUTES.REPORTS_DAYS_OFF.main.href,
       disabled: false,
     },
     {
-      title: 'Gift card',
+      title: t('Gift card'),
       url: ROUTES.SETTING_TODO_LIST.main.href,
       disabled: true,
     },
     {
-      title: 'Gift Cards Sales',
+      title: t('Gift Cards Sales'),
       url: ROUTES.REPORTS_GIFT_CARD_SALES.main.href,
       disabled: false,
     },
     {
-      title: 'Gift Cards Usage',
+      title: t('Gift Cards Usage'),
       url: ROUTES.REPORTS_GIFT_CARD_USAGE.main.href,
       disabled: false,
     },
     {
-      title: 'Membership',
+      title: t('Membership'),
       url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
       disabled: true,
     },
     {
-      title: 'Memberships Sales',
+      title: t('Memberships Sales'),
       url: ROUTES.REPORTS_MEMBERSHIP_SALES.main.href,
       disabled: false,
     },
     {
-      title: 'Memberships Cancellation',
+      title: t('Memberships Cancellation'),
       url: ROUTES.REPORTS_MEMBERSHIP_CANCELLATION.main.href,
       disabled: false,
     },
     {
-      title: 'Package',
+      title: t('Package'),
       url: ROUTES.SETTING_ADVANCED_SETTING.main.href,
       disabled: true,
     },
     {
-      title: 'Packages Summery',
+      title: t('Packages Summery'),
       url: ROUTES.REPORTS_PACKAGE_SUMMARY.main.href,
       disabled: false,
     },
     {
-      title: 'Packages Sales',
+      title: t('Packages Sales'),
       url: ROUTES.REPORTS_PACKAGE_SALES.main.href,
       disabled: false,
     },
     {
-      title: 'Payment',
+      title: t('Payment'),
       url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
       disabled: true,
     },
     {
-      title: 'Payment Summery',
+      title: t('Payment Summery'),
       url: ROUTES.REPORTS_PAYMENT_SUMMARY.main.href,
       disabled: false,
     },
     {
-      title: 'Payment Details',
+      title: t('Payment Details'),
       url: ROUTES.REPORTS_PAYMENT_DETAILS.main.href,
       disabled: false,
     },
     {
-      title: 'Refund',
+      title: t('Refund'),
       url: ROUTES.REPORTS_REFUND.main.href,
       disabled: false,
     },
     {
-      title: 'Inventory',
+      title: t('Inventory'),
       url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
       disabled: true,
     },
     {
-      title: 'Product Inventory',
+      title: t('Product Inventory'),
       url: ROUTES.REPORTS_PRODUCT_INVENTORY.main.href,
       disabled: false,
     },
     {
-      title: 'Backbar Report',
+      title: t('Backbar Report'),
       url: ROUTES.REPORTS_BACKBAR_REPORT.main.href,
       disabled: false,
     },
     {
-      title: 'Business',
+      title: t('Business'),
       url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
       disabled: true,
     },
     {
-      title: 'Cashflow',
+      title: t('Cashflow'),
       url: ROUTES.REPORTS_CASH_FLOW.main.href,
       disabled: false,
     },
     {
-      title: 'Business Intelligence: Appointments',
+      title: t('Business Intelligence: Appointments'),
       url: ROUTES.REPORTS_BUSINESS_INTELIGENCE.main.href,
       disabled: false,
     },
     {
-      title: 'Business Intelligence: Sales',
+      title: t('Business Intelligence: Sales'),
       url: ROUTES.REPORTS_BUSINESS_INTELIGENCE_SALES.main.href,
       disabled: false,
     },
     {
-      title: 'Business Intelligence: Forecast',
+      title: t('Business Intelligence: Forecast'),
       url: ROUTES.REPORTS_BUSINESS_INTELIGENCE_FORCAST.main.href,
       disabled: false,
     },
     {
-      title: 'Customer Retention',
+      title: t('Customer Retention'),
       url: ROUTES.REPORTS_CUSTOMER_RETENTION.main.href,
       disabled: false,
     },
     {
-      title: 'Appointment Cancellations',
+      title: t('Appointment Cancellations'),
       url: ROUTES.REPORTS_APPOINTMENT_CANCELLATION.main.href,
       disabled: false,
     },

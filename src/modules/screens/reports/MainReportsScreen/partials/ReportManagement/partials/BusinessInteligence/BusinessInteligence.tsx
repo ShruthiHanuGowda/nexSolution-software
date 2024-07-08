@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 
@@ -14,6 +15,8 @@ export const BusinessInteligence = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [showDrawer, setShowDrawer] = useState(false);
+  const { t } = useTranslation();
+
   return (
     <>
       <Grid
@@ -40,7 +43,7 @@ export const BusinessInteligence = () => {
             }}
           >
             <Body2 fontWeight={600} fontSize={20}>
-              Business Intelligence: Appointments
+              {t('Business Intelligence: Appointments')}
             </Body2>
             <Box
               sx={{
@@ -65,9 +68,9 @@ export const BusinessInteligence = () => {
               color: '#808080',
             }}
           >
-            Provides insights into appointment metrics, such as booked
-            percentage (productivity), pre-bookings, walk-ins and employee
-            requests.
+            {t(
+              'Provides insights into appointment metrics, such as booked percentage (productivity), pre-bookings, walk-ins and employee requests.'
+            )}
           </Body2>
         </Grid>
         <Grid lg={12} item>

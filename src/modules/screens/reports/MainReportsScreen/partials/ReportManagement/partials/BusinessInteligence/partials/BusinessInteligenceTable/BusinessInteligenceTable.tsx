@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Box,
@@ -14,6 +15,8 @@ import {
 import { TypeMenu } from '../TypeMenue/TypeMenue';
 export const BusinessInteligenceTable = () => {
   const boxRef = useRef();
+  const { t } = useTranslation();
+
   const [rows, setRows] = useState([
     {
       Employee: 'Saniya-V',
@@ -57,9 +60,9 @@ export const BusinessInteligenceTable = () => {
             }}
           >
             <TableCell colSpan={2}></TableCell>
-            <TableCell colSpan={3}>Hours</TableCell>
+            <TableCell colSpan={3}>{t('Hours')}</TableCell>
             <TableCell onClick={() => setShowTypeMenue(true)} colSpan={7}>
-              Appointments (All Clients){' '}
+              {t('Appointments (All Clients)')}{' '}
             </TableCell>
             <Box ref={boxRef}>
               {showTypeMenue && (
@@ -86,12 +89,12 @@ export const BusinessInteligenceTable = () => {
             }}
           >
             <TableCell colSpan={2}></TableCell>
-            <TableCell colSpan={1}>Avail.</TableCell>
-            <TableCell colSpan={2}>Booked</TableCell>
-            <TableCell colSpan={1}>Total</TableCell>
-            <TableCell colSpan={2}>Requested</TableCell>
-            <TableCell colSpan={2}>Walk-ins</TableCell>
-            <TableCell colSpan={2}>Prebookings</TableCell>
+            <TableCell colSpan={1}>{t('Avail')}.</TableCell>
+            <TableCell colSpan={2}>{t('Booked')}</TableCell>
+            <TableCell colSpan={1}>{t('Total')}</TableCell>
+            <TableCell colSpan={2}>{t('Requested')}</TableCell>
+            <TableCell colSpan={2}>{t('Walk-ins')}</TableCell>
+            <TableCell colSpan={2}>{t('Prebookings')}</TableCell>
           </TableRow>
           <TableRow
             sx={{
@@ -105,7 +108,7 @@ export const BusinessInteligenceTable = () => {
               },
             }}
           >
-            <TableCell colSpan={2}>Employee</TableCell>
+            <TableCell colSpan={2}>{t('Employee')}</TableCell>
             <TableCell colSpan={1}>#</TableCell>
             <TableCell colSpan={1}>#</TableCell>
             <TableCell colSpan={1}>%</TableCell>

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 
@@ -12,6 +13,7 @@ import { BusinessInteligenceSalesTable } from './partials/BusinessInteligenceSal
 export const BusinessInteligenceSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
+  const { t } = useTranslation();
 
   return (
     <>
@@ -39,7 +41,7 @@ export const BusinessInteligenceSales = () => {
             }}
           >
             <Body2 fontWeight={600} fontSize={20}>
-              Business Intelligence: Sales
+              {t('Business Intelligence: Sales')}
             </Body2>
             <Box
               sx={{
@@ -64,8 +66,9 @@ export const BusinessInteligenceSales = () => {
               color: '#808080',
             }}
           >
-            Provides insights into sales metrics, such as average product total
-            per sale by each employee member.
+            {t(
+              'Provides insights into sales metrics, such as average product total per sale by each employee member.'
+            )}
           </Body2>
         </Grid>
         <Grid lg={12} item>
