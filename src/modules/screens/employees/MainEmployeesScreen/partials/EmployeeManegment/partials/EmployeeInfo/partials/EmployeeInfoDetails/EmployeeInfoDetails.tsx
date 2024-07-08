@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Button, useTheme } from '@mui/material';
+import { useTranslation } from 'react-i18next';
+import { Button } from '@mui/material';
 
 import { Box, List, Subtitle1 } from '@flyksoft/design/components';
 import { EditSvg } from '@flyksoft/icons/svg';
@@ -35,7 +36,7 @@ export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
   employeeDetails,
   employeeId,
 }) => {
-  const theme = useTheme();
+  const { t } = useTranslation();
   const [editMode, setEditMode] = useState(false);
   return (
     <>
@@ -58,7 +59,7 @@ export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
               alignItems: 'center',
             }}
           >
-            <Subtitle1>Details</Subtitle1>
+            <Subtitle1>{t('Details')}</Subtitle1>
             <Button
               onClick={() => setEditMode(true)}
               sx={{
@@ -67,7 +68,7 @@ export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
               }}
               startIcon={<EditSvg />}
             >
-              Edit
+              {t('Edit')}
             </Button>
           </Box>
           <List
@@ -83,19 +84,19 @@ export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
             }}
           >
             <EmployeeInfoUserDetails
-              title='Email'
+              title={t('Email')}
               desc={employeeDetails.email}
             />
             <EmployeeInfoUserDetails
-              title='User Type'
+              title={t('User Type')}
               desc={employeeDetails.userType}
             />
             <EmployeeInfoUserDetails
-              title='Is service provider'
+              title={t('Is service provider')}
               desc={employeeDetails.isServiceProvider ? 'true' : 'false'}
             />
             <EmployeeInfoUserDetails
-              title='Online booking direct link'
+              title={t('Online booking direct link')}
               desc={employeeDetails.directLink}
             />
           </List>

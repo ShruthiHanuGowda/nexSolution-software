@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
@@ -12,6 +13,7 @@ type PermissionMembershipProps = {
 export const PermissionMembership: React.FC<PermissionMembershipProps> = (
   props
 ) => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -25,7 +27,7 @@ export const PermissionMembership: React.FC<PermissionMembershipProps> = (
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Membership</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Membership')}</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
@@ -39,11 +41,11 @@ export const PermissionMembership: React.FC<PermissionMembershipProps> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can manage memberships
+                {t('Can manage memberships')}
               </Body1>
             </>
           }
-          subTitle='Start, change, and cancel client memberships.'
+          subTitle={t('Start, change, and cancel client memberships.')}
         />
         <SwitchChangerLongType
           checked={props.perms.manageMemberships}
@@ -56,11 +58,13 @@ export const PermissionMembership: React.FC<PermissionMembershipProps> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can manage membership setups
+                {t('Can manage membership setups')}
               </Body1>
             </>
           }
-          subTitle='Create and modify memberships setup via the settings screen.'
+          subTitle={t(
+            'Create and modify memberships setup via the settings screen.'
+          )}
         />
       </Box>
     </Box>

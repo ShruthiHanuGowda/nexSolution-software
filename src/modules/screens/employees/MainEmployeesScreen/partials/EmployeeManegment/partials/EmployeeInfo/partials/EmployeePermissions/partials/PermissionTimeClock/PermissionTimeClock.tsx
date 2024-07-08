@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
@@ -12,6 +13,7 @@ type PermissionTimeClockProps = {
 export const PermissionTimeClock: React.FC<PermissionTimeClockProps> = (
   props
 ) => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -25,7 +27,7 @@ export const PermissionTimeClock: React.FC<PermissionTimeClockProps> = (
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Time Clock</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Time Clock')}</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
@@ -39,15 +41,13 @@ export const PermissionTimeClock: React.FC<PermissionTimeClockProps> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can view time clock screen
+                {t('Can view time clock screen')}
               </Body1>
             </>
           }
-          subTitle='   Grants access to the time clock screen. Allows clocking in my
-                any device where this user is logged in. Note that this
-                permission is not requited to clock in staff can still clock in
-                using their pin underanother user account where the time clock
-                screen is visible.'
+          subTitle={t(
+            'Grants access to the time clock screen. Allows clocking in on any device where this user is logged in. Note that this permission is not required to clock in; staff can still clock in using their pin under another user account where the time clock screen is visible.'
+          )}
         />
 
         <SwitchChangerLongType
@@ -61,11 +61,13 @@ export const PermissionTimeClock: React.FC<PermissionTimeClockProps> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can manage membership setups
+                {t('Can manage membership setups')}
               </Body1>
             </>
           }
-          subTitle='Create and modify memberships setup via the settings screen.'
+          subTitle={t(
+            'Create and modify memberships setup via the settings screen.'
+          )}
         />
       </Box>
     </Box>

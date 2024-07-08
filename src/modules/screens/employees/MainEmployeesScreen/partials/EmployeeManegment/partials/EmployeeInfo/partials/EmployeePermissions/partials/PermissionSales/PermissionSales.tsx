@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
@@ -16,6 +17,7 @@ type PermissionSalseType = {
 };
 
 export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -29,7 +31,7 @@ export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Sales</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Sales')}</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
@@ -43,12 +45,13 @@ export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can view individual sales on calendar
+                {t('Can view individual sales on calendar')}
               </Body1>
             </>
           }
-          subTitle=' Turn off this setting if you don’t want to collect credit cards
-                for services booked with this employee online.'
+          subTitle={t(
+            'Turn off this setting if you don’t want to collect credit cards for services booked with this employee online.'
+          )}
         />
         <SwitchChangerLongType
           onChange={() => {
@@ -60,11 +63,14 @@ export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
           checked={props.perms.viewAllSales}
           label={
             <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can view all sales </Body1>
+              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                {t('Can view all sales')}{' '}
+              </Body1>
             </>
           }
-          subTitle='Viewing only. Grants access to the sales screen, does not allow
-                modifying of sales'
+          subTitle={t(
+            'Viewing only. Grants access to the sales screen, does not allow modifying of sales'
+          )}
         />
         <SwitchChangerLongType
           onChange={() => {
@@ -78,12 +84,13 @@ export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can start a checkout and modify sales
+                {t('Can start a checkout and modify sales')}
               </Body1>
             </>
           }
-          subTitle=' Take payments, reopen closed sales, make change to services and
-                products in a sale, etc.'
+          subTitle={t(
+            'Take payments, reopen closed sales, make change to services and products in a sale, etc.'
+          )}
         />
         <SwitchChangerLongType
           onChange={() => {
@@ -96,13 +103,13 @@ export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can sell non-retail products
+                {t('Can sell non-retail products')}
               </Body1>
             </>
           }
-          subTitle=' Add products from “non-retail” categories during checkout. Can
-                be helpful for tracking internal product usage (professional-use
-                items).'
+          subTitle={t(
+            'Add products from “non-retail” categories during checkout. Can be helpful for tracking internal product usage (professional-use items).'
+          )}
         />
         <SwitchChangerLongType
           onChange={() => {
@@ -115,11 +122,13 @@ export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can create and change own time blocks
+                {t('Can create and change own time blocks')}
               </Body1>
             </>
           }
-          subTitle='Add, change, and remove time blocks on other people’s calendar.'
+          subTitle={t(
+            'Add, change, and remove time blocks on other people’s calendar.'
+          )}
         />
         <SwitchChangerLongType
           onChange={() => {
@@ -131,10 +140,14 @@ export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
           checked={props.perms.refundPayments}
           label={
             <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can refund payments</Body1>
+              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                {t('Can refund payments')}
+              </Body1>
             </>
           }
-          subTitle='Applies only to credit cards collected via Flyksoft Pay.'
+          subTitle={t(
+            'Applies only to credit cards collected via Flyksoft Pay.'
+          )}
         />
       </Box>
     </Box>

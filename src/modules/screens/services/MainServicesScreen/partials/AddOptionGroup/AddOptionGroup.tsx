@@ -544,8 +544,9 @@ export const AddOptionGroup = () => {
                 fontWeight={500}
                 sx={{ color: '#808080' }}
               >
-                Option price changes (e.g. AED 20.00) will be shown next to the
-                option names.
+                {t(
+                  'Option price changes (e.g. AED 20.00) will be shown next to the option names.'
+                )}
               </Body2>
             </Grid>
             <Grid item lg={12} mb={4}>

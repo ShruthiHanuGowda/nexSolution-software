@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTheme } from '@mui/system';
 import {
@@ -19,8 +20,6 @@ import {
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 
-import { OnlineBooking } from '../ServiceOnlineBooking';
-
 export const ServiceEditOnlineBooking = () => {
   const theme = useTheme();
 
@@ -32,8 +31,7 @@ export const ServiceEditOnlineBooking = () => {
 
   const updateOnlineBooking = useUpdateOnlineBooking();
 
-  const [newOnlineBooking, setNewOnlineBooking] =
-    useState<OnlineBooking | null>(null);
+  const { t } = useTranslation();
 
   const [availableInOnlineBooking, setAvailableInOnlineBooking] =
     useState<boolean>(false);
@@ -102,7 +100,7 @@ export const ServiceEditOnlineBooking = () => {
       direction='column'
     >
       <Grid container justifyContent='space-between' alignItems='center'>
-        <Body2>Online Booking</Body2>
+        <Body2>{t('Online Booking')}</Body2>
       </Grid>
       <Grid item mt={2.5}>
         <FormControlLabel
@@ -119,7 +117,7 @@ export const ServiceEditOnlineBooking = () => {
               name='Available in online booking'
             />
           }
-          label={'Available in online booking'}
+          label={t('Available in online booking')}
         />
       </Grid>
       <Grid item mt={3}>
@@ -130,7 +128,7 @@ export const ServiceEditOnlineBooking = () => {
           fontSize={16}
           mb={0.5}
         >
-          Description
+          {t('Description')}
         </Body1>
         <InputText
           value={description}
@@ -155,7 +153,7 @@ export const ServiceEditOnlineBooking = () => {
               name='Require home address '
             />
           }
-          label={'Require home address '}
+          label={t('Require home address')}
         />
       </Grid>
       <Grid item mt={3}>
@@ -173,7 +171,7 @@ export const ServiceEditOnlineBooking = () => {
               name='Require a credit card'
             />
           }
-          label={'Require a credit card'}
+          label={t('Require a credit card')}
         />
       </Grid>
       <Grid item mt={3}>
@@ -191,15 +189,15 @@ export const ServiceEditOnlineBooking = () => {
               name='Require payment at the time of booking'
             />
           }
-          label={'Require payment at the time of booking'}
+          label={t('Require payment at the time of booking')}
         />
       </Grid>
       <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
         <Button variant='outlined' onClick={() => navigate(-1)}>
-          Cancel
+          {t('Cancel')}
         </Button>
         <Button sx={{ px: 4 }} variant='contained' onClick={handleEdit}>
-          Create
+          {t('Create')}
         </Button>
       </Box>
     </Grid>

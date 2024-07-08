@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { Button, Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
@@ -65,7 +66,7 @@ export const AddEmployee = (props) => {
 
     setDeleteCategoryModal(false);
   };
-
+  const { t } = useTranslation();
   const { data: categories } = useFetchCategoriesQuery('employee');
   const { addEmployee, isLoading, isError, isSuccess } = useAddEmployee();
   const onSubmit = async (values, actions) => {
@@ -156,7 +157,7 @@ export const AddEmployee = (props) => {
           px: { lg: 7, xs: 3 },
         }}
       >
-        <Subtitle2>{props.edit ? 'Details' : ' New Employee'}</Subtitle2>
+        <Subtitle2>{props.edit ? t('Details') : t('New Employee')}</Subtitle2>
         <Box
           sx={{
             pt: 3,
@@ -172,11 +173,11 @@ export const AddEmployee = (props) => {
               }}
               mb={1}
             >
-              First name
+              {t('First name')}
             </Body2>
             <InputText
               size='small'
-              placeholder={'Enter first name'}
+              placeholder={t('Enter first name')}
               value={values.firstName}
               id='firstName'
               onChange={handleChange}
@@ -194,11 +195,11 @@ export const AddEmployee = (props) => {
               }}
               mb={1}
             >
-              Last name
+              {t('Last name')}
             </Body2>
             <InputText
               size='small'
-              placeholder='Enter last name'
+              placeholder={t('Enter last name')}
               value={values.lastName}
               id='lastName'
               onChange={handleChange}
@@ -216,11 +217,11 @@ export const AddEmployee = (props) => {
               }}
               mb={1}
             >
-              Display name
+              {t('Display name')}
             </Body2>
             <InputText
               size='small'
-              placeholder='Enter display name'
+              placeholder={t('Enter display name')}
               value={values.displayName}
               id='displayName'
               onChange={handleChange}
@@ -238,7 +239,7 @@ export const AddEmployee = (props) => {
               }}
               mb={1}
             >
-              Birthday
+              {t('Birthday')}
             </Body2>
             <StyledDatePicker
               value={dayjs(values.birthday)}
@@ -262,11 +263,11 @@ export const AddEmployee = (props) => {
               }}
               mb={1}
             >
-              Email
+              {t('Email')}
             </Body2>
             <InputText
               size='small'
-              placeholder='me@example.com'
+              placeholder={t('me@example.com')}
               value={values.email}
               id='email'
               onChange={handleChange}
@@ -290,7 +291,7 @@ export const AddEmployee = (props) => {
               },
             }}
             size='small'
-            label='Phone Number'
+            label={t('Phone Number')}
             value={values.prefixnumber}
             id='prefixnumber'
             onChange={(value) => setFieldValue('prefixnumber', value)}
@@ -301,7 +302,7 @@ export const AddEmployee = (props) => {
           )}
           <Grid item>
             <Body2 mb={1} fontSize={14} sx={{ color: '#101010' }}>
-              Category
+              {t('Category')}
             </Body2>
             <Select
               fullWidth
@@ -318,13 +319,13 @@ export const AddEmployee = (props) => {
               mt={1}
               sx={{ color: '#5546A0', cursor: 'pointer' }}
             >
-              Manage Category
+              {t('Manage Category')}
             </Body2>
           </Grid>
 
           <Grid item>
             <Body2 mb={1} fontSize={14} sx={{ color: '#101010' }}>
-              User Type
+              {t('User Type')}
             </Body2>
             <Select
               defaultValue='Normal'
@@ -345,7 +346,7 @@ export const AddEmployee = (props) => {
 
           <InputText
             size='small'
-            label='Time clock pin'
+            label={t('Time clock pin')}
             value={values.timeClockPin}
             id='timeClockPin'
             onChange={handleChange}
@@ -371,7 +372,7 @@ export const AddEmployee = (props) => {
                 }
               />
             }
-            label='Is service provider'
+            label={t('Is service provider')}
           />
 
           <FormControlLabel
@@ -394,7 +395,7 @@ export const AddEmployee = (props) => {
                 }}
               />
             }
-            label='Enable in online booking'
+            label={t('Enable in online booking')}
           />
 
           <FormControlLabel
@@ -414,15 +415,15 @@ export const AddEmployee = (props) => {
                 }}
               />
             }
-            label='Require a credit card in online booking'
+            label={t('Require a credit card in online booking')}
           />
           <ButtonBase sx={{ justifyContent: 'start' }}>
             <Body1 sx={{ color: (theme) => theme.palette.primary.main }}>
-              Additional options
+              {t('Additional Option')}
             </Body1>
           </ButtonBase>
           <Body2 mb={-2} fontSize={14} sx={{ color: '#101010' }}>
-            Gender
+            {t('Gender')}
           </Body2>
           <Select
             fullWidth
@@ -431,8 +432,8 @@ export const AddEmployee = (props) => {
             onChange={(e) => setFieldValue('gender', e.target.value)}
           >
             {[
-              { value: 'male', lable: 'male' },
-              { value: 'female', lable: 'female' },
+              { value: 'male', lable: t('male') },
+              { value: 'female', lable: t('female') },
             ].map((i) => (
               <MenuItem value={i.value}>{i.lable}</MenuItem>
             ))}
@@ -443,8 +444,9 @@ export const AddEmployee = (props) => {
               fontWeight: 500,
             }}
           >
-            Turn off this setting if you don’t want to collect credit cards for
-            services booked with this employee online.
+            {t(
+              'Turn off this setting if you don’t want to collect credit cards for services booked with this employee online.'
+            )}
           </Body2>
           <Box
             sx={{
@@ -458,7 +460,7 @@ export const AddEmployee = (props) => {
               variant='outlined'
               onClick={() => navigate(ROUTES.EMPLOYEES.main.href)}
             >
-              Cancel
+              {t('Cancel')}
             </Button>
             <Button
               sx={{ px: 3 }}
@@ -466,7 +468,7 @@ export const AddEmployee = (props) => {
               type='submit'
               disabled={isSubmitting}
             >
-              {props?.edit ? 'Save' : 'Create'}
+              {props?.edit ? t('Save') : t('Create')}
             </Button>
           </Box>
         </Box>

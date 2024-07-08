@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTheme } from '@mui/system';
 import { useGetOnlineBooking } from 'apis/OnlineBooking/onlineBookingApi';
@@ -28,7 +29,7 @@ export const ServiceOnlineBooking = () => {
   const { data: onlineBooking } = useGetOnlineBooking(id!);
   const [newOnlineBooking, setNewOnlineBooking] =
     useState<OnlineBooking | null>(null);
-
+  const { t } = useTranslation();
   useEffect(() => {
     if (onlineBooking) {
       setNewOnlineBooking({
@@ -60,7 +61,7 @@ export const ServiceOnlineBooking = () => {
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Online Booking
+          {t('Online Booking')}
         </Body2>
         <Button
           sx={{
@@ -80,7 +81,7 @@ export const ServiceOnlineBooking = () => {
           startIcon={<EditSvg />}
           onClick={() => navigate('edit')}
         >
-          Edit
+          {t('Edit')}
         </Button>
       </Grid>
       <Grid item mt={2.5}>
@@ -92,7 +93,7 @@ export const ServiceOnlineBooking = () => {
           mb={0.5}
           fontWeight={600}
         >
-          Available in online booking
+          {t('Available in online booking')}
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
           {newOnlineBooking?.enableOnlineBooking ? 'Yes' : 'No'}
@@ -107,7 +108,7 @@ export const ServiceOnlineBooking = () => {
           mb={0.5}
           fontWeight={600}
         >
-          Direct Link
+          {t('Direct Link')}
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
           {`${BASE_URL}/${newOnlineBooking?.directLink}`}
@@ -122,7 +123,7 @@ export const ServiceOnlineBooking = () => {
           mb={0.5}
           fontWeight={600}
         >
-          Require home address
+          {t('Require home address')}
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
           {newOnlineBooking?.requireHomeAddress ? 'Yes' : 'No'}
@@ -137,7 +138,7 @@ export const ServiceOnlineBooking = () => {
           mb={0.5}
           fontWeight={600}
         >
-          Require a credit card
+          {t('Require a credit card')}
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
           {newOnlineBooking?.requireACreditCard ? 'Yes' : 'No'}
@@ -152,7 +153,7 @@ export const ServiceOnlineBooking = () => {
           mb={0.5}
           fontWeight={600}
         >
-          Require payment at the time of booking
+          {t('Require payment at the time of booking')}
         </Body1>
         <Body2 fontSize={15} fontWeight={500}>
           {newOnlineBooking?.requirePaymentAtBooking ? 'Yes' : 'No'}

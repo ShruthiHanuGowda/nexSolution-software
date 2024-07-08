@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
@@ -10,6 +11,7 @@ type PermissionClientType = {
 };
 
 export const PermissionClient: React.FC<PermissionClientType> = (props) => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -22,7 +24,7 @@ export const PermissionClient: React.FC<PermissionClientType> = (props) => {
         p: { lg: 4, xs: 2 },
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Cilent</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Client')}</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
@@ -36,14 +38,13 @@ export const PermissionClient: React.FC<PermissionClientType> = (props) => {
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can access client’s contact details{' '}
+                {t('Can access client’s contact details')}{' '}
               </Body1>
             </>
           }
-          subTitle='
-           Disable this permission to hide any client contact details (i.e.
-                phone number, email address) from this epmloyee.
-          '
+          subTitle={t(
+            'Disable this permission to hide any client contact details (i.e. phone number, email address) from this employee.'
+          )}
         />
       </Box>
     </Box>

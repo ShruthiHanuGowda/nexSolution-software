@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 import {
@@ -12,6 +13,7 @@ import {
 
 export const Hourly = (props: any) => {
   const matches = useMediaQuery('(max-width:450px)');
+  const { t } = useTranslation();
 
   const [dispatchCompleted, setDispatchCompleted] = useState(false);
   const [hourlyVal, setHourlyVal] = useState('');
@@ -62,14 +64,14 @@ export const Hourly = (props: any) => {
         }
         label={
           <>
-            <Body1 sx={{ mb: 1, fontWeight: 600 }}>Hourly</Body1>
+            <Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Hourly')}</Body1>
             <Body2
               sx={{
                 color: (theme) => theme.palette.text.secondary,
                 fontSize: matches ? '10px !important' : '15px !important',
               }}
             >
-              Compensation is calculated using a flat rate per hour
+              {t('Compensation is calculated using a flat rate per hour')}
             </Body2>
           </>
         }
@@ -85,7 +87,7 @@ export const Hourly = (props: any) => {
           }}
         >
           <Body2 mt={2} fontSize={{ lg: 16, xs: 10 }}>
-            Amount per hour
+            {t('Amount per hour')}
           </Body2>
           <Box
             sx={{

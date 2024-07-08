@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
@@ -15,6 +16,7 @@ type PermissionEmailMarketingType = {
 export const PermissionEmailMarketing: React.FC<
   PermissionEmailMarketingType
 > = (props) => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -28,7 +30,9 @@ export const PermissionEmailMarketing: React.FC<
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Email marketing</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>
+        {t('Email marketing')}
+      </Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
@@ -41,10 +45,12 @@ export const PermissionEmailMarketing: React.FC<
           checked={props.perms.canEditCampaign}
           label={
             <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can edit campaigns</Body1>
+              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                {t('Can edit campaigns')}
+              </Body1>
             </>
           }
-          subTitle='Create and modify email campaigns.'
+          subTitle={t('Create and modify email campaigns.')}
         />
         <SwitchChangerLongType
           onChange={() => {
@@ -56,10 +62,14 @@ export const PermissionEmailMarketing: React.FC<
           checked={props.perms.canSendCampaign}
           label={
             <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can send campaigns</Body1>
+              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                {t('Can send campaigns')}
+              </Body1>
             </>
           }
-          subTitle='Send email marketing campaigns or schedule them for sending.'
+          subTitle={t(
+            'Send email marketing campaigns or schedule them for sending.'
+          )}
         />
       </Box>
     </Box>

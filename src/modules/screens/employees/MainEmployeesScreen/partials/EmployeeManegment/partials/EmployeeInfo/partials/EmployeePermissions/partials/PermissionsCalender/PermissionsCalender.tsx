@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useSetAtom } from 'jotai';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
@@ -20,7 +21,7 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
   props
 ) => {
   const setEmployeePermission = useSetAtom(employeePermissionsAtom);
-
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -33,7 +34,7 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
         p: { lg: 4, xs: 2 },
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Calendar</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Calendar')}</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
@@ -50,13 +51,13 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can change status of appointments
+                {t('Can change status of appointments')}
               </Body1>
             </>
           }
-          subTitle='
-          Confirm/unconfirm appointments. check in customers, etc. Does
-                not allow cancelling of appointment.'
+          subTitle={t(
+            'Confirm/unconfirm appointments. check in customers, etc. Does not allow cancelling of appointment.'
+          )}
         />
         <SwitchChangerLongType
           onChange={() => {
@@ -70,11 +71,13 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can book and change own appointments
+                {t('Can book and change own appointments')}
               </Body1>
             </>
           }
-          subTitle='Book, change, and cancel appointments on their own calendar.'
+          subTitle={t(
+            'Book, change, and cancel appointments on their own calendar.'
+          )}
         />
         <SwitchChangerLongType
           onChange={() => {
@@ -87,12 +90,13 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can view other people’s Calendar
+                {t('Can view other people’s Calendar')}
               </Body1>
             </>
           }
-          subTitle='Viewing only. Does not allow Changing appointments or time
-                blocks on other people’s calendar.'
+          subTitle={t(
+            'Viewing only. Does not allow Changing appointments or time blocks on other people’s calendar.'
+          )}
         />
         <SwitchChangerLongType
           onChange={() => {
@@ -106,12 +110,13 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can book and other people’s appointments
+                {t('Can book and other people’s appointments')}
               </Body1>
             </>
           }
-          subTitle='  Book, change, and cancel appointments where another employee is
-                assigned.'
+          subTitle={t(
+            'Book, change, and cancel appointments where another employee is assigned.'
+          )}
         />
 
         <SwitchChangerLongType
@@ -126,11 +131,13 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can book and other people’s appointments
+                {t('Can book and other people’s appointments')}
               </Body1>
             </>
           }
-          subTitle='Book, change, and cancel appointments where another employee is assigned.'
+          subTitle={t(
+            'Book, change, and cancel appointments where another employee is assigned.'
+          )}
         />
 
         <SwitchChangerLongType
@@ -145,11 +152,13 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can create and change own time blocks
+                {t('Can create and change own time blocks')}
               </Body1>
             </>
           }
-          subTitle='Add, change, and remove time blocks on other own calendar.'
+          subTitle={t(
+            'Add, change, and remove time blocks on other own calendar.'
+          )}
         />
 
         <SwitchChangerLongType
@@ -164,11 +173,13 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can create and change People’s time blocks
+                {t('Can create and change People’s time blocks')}
               </Body1>
             </>
           }
-          subTitle='Add, change, and remove time blocks on other people’s calendar.'
+          subTitle={t(
+            'Add, change, and remove time blocks on other people’s calendar.'
+          )}
         />
 
         <SwitchChangerLongType
@@ -181,10 +192,12 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
           checked={props.perms.manageWaitlist}
           label={
             <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can manage waitlist</Body1>
+              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                {t('Can manage waitlist')}
+              </Body1>
             </>
           }
-          subTitle=' Add, change, and remove waitlist entries.'
+          subTitle={t('Add, change, and remove waitlist entries.')}
         />
       </Box>
     </Box>

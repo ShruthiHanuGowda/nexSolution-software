@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 import {
   useEmployeeNotificationOptions,
@@ -12,6 +13,7 @@ import { SwitchChanger } from '../SwitchChanger/SwitchChanger';
 
 export const EmployeeNotification = () => {
   const { id } = useParams();
+  const { t } = useTranslation();
   const {
     data: notifications,
     isError,
@@ -37,7 +39,7 @@ export const EmployeeNotification = () => {
   return (
     <>
       {isLoading ? (
-        <div>loading</div>
+        <div>{t('loading')}</div>
       ) : (
         <Box
           sx={{
@@ -50,7 +52,9 @@ export const EmployeeNotification = () => {
             p: { lg: 4, xs: 2 },
           }}
         >
-          <Subtitle2 fontSize={{ lg: 20, xs: 14 }}>Send SMS when:</Subtitle2>
+          <Subtitle2 fontSize={{ lg: 20, xs: 14 }}>
+            {t('Send SMS when')}:
+          </Subtitle2>
           <Box sx={{ pt: 3, display: 'grid', gap: 1, mb: { lg: 5, xs: 2 } }}>
             <SwitchChanger
               checked={notif.enableSMSForOnline}
@@ -66,7 +70,7 @@ export const EmployeeNotification = () => {
                   },
                 });
               }}
-              label='Online booking are created, changed, or removed'
+              label={t('Online booking are created, changed, or removed')}
             />
             <SwitchChanger
               checked={notif.enableSMSForOther}
@@ -82,11 +86,13 @@ export const EmployeeNotification = () => {
                   },
                 });
               }}
-              label='Other booking are created, changed, or removed'
+              label={t('Other booking are created, changed, or removed')}
             />
           </Box>
 
-          <Subtitle2 fontSize={{ lg: 20, xs: 14 }}>Send Email when:</Subtitle2>
+          <Subtitle2 fontSize={{ lg: 20, xs: 14 }}>
+            {t('Send Email when')}:
+          </Subtitle2>
           <Box sx={{ pt: 3, display: 'grid', gap: 1, mb: { lg: 5, xs: 2 } }}>
             <SwitchChanger
               checked={notif.enableEmailForOnline}
@@ -107,7 +113,7 @@ export const EmployeeNotification = () => {
           </Box>
 
           <Subtitle2 fontSize={{ lg: 20, xs: 14 }}>
-            Send mobile app notification when:
+            {t('Send mobile app notification when')}:
           </Subtitle2>
           <Box sx={{ pt: 3, display: 'grid', gap: 1, mb: { lg: 5, xs: 2 } }}>
             <SwitchChanger
@@ -126,7 +132,7 @@ export const EmployeeNotification = () => {
                   },
                 });
               }}
-              label='New message is received'
+              label={t('New message is received')}
             />
           </Box>
         </Box>

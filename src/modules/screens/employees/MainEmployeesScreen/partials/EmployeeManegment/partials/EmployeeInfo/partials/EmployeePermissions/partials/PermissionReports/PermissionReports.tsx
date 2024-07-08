@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
@@ -8,6 +10,7 @@ type PermissionReportsType = {
 };
 
 export const PermissionReports: React.FC<PermissionReportsType> = (props) => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -20,7 +23,7 @@ export const PermissionReports: React.FC<PermissionReportsType> = (props) => {
         p: { lg: 4, xs: 2 },
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Reports</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Reports')}</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
@@ -33,11 +36,11 @@ export const PermissionReports: React.FC<PermissionReportsType> = (props) => {
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can access company reports
+                {t('Can access company reports')}
               </Body1>
             </>
           }
-          subTitle='Grants access to all available reports'
+          subTitle={t('Grants access to all available reports')}
           checked={props.perms.accessCompanyReports}
         />
       </Box>

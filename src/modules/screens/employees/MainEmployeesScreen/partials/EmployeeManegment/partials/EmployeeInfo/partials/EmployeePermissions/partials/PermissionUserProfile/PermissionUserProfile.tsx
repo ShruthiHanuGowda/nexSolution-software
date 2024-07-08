@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
@@ -15,6 +16,7 @@ type PermissionUserProfileType = {
 export const PermissionUserProfile: React.FC<PermissionUserProfileType> = (
   props
 ) => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -28,7 +30,7 @@ export const PermissionUserProfile: React.FC<PermissionUserProfileType> = (
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>User Profile</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('User Profile')}</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
@@ -42,12 +44,13 @@ export const PermissionUserProfile: React.FC<PermissionUserProfileType> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can change own work schedule
+                {t('Can change own work schedule')}
               </Body1>
             </>
           }
-          subTitle=' Set modify and override work schedule via their User Profile
-                menu.'
+          subTitle={t(
+            'Set modify and override work schedule via their User Profile menu.'
+          )}
         />
         <SwitchChangerLongType
           onChange={() => {
@@ -61,12 +64,13 @@ export const PermissionUserProfile: React.FC<PermissionUserProfileType> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can change own service assignments
+                {t('Can change own service assignments')}
               </Body1>
             </>
           }
-          subTitle='Assign/unassign themselves to services via their User Profile
-                menu. Grants of their own default service prices and durations.'
+          subTitle={t(
+            'Assign/unassign themselves to services via their User Profile menu. Grants of their own default service prices and durations.'
+          )}
         />
 
         <SwitchChangerLongType
@@ -80,12 +84,13 @@ export const PermissionUserProfile: React.FC<PermissionUserProfileType> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can view own daily/weekly totals
+                {t('Can view own daily/weekly totals')}
               </Body1>
             </>
           }
-          subTitle=' Grants access to Daily Totals and Weekly Totals(i.e. number of
-                services, service tips, etc) from the mobile app menu.'
+          subTitle={t(
+            'Grants access to Daily Totals and Weekly Totals (i.e. number of services, service tips, etc) from the mobile app menu.'
+          )}
         />
       </Box>
     </Box>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
@@ -18,6 +19,7 @@ export const EmployeeList = () => {
   const [showArchiveModal, setShowArchiveModal] = useState(false);
   const { data: employees } = useGetEmployees('', false);
   const navigate = useNavigate();
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -38,7 +40,7 @@ export const EmployeeList = () => {
           startIcon={<AddSvg />}
           onClick={() => navigate(ROUTES.EMPLOYEES_ADD.main.href)}
         >
-          Add Employee
+          {t('Add Employee')}
         </Button>
       </Hidden>
       <Box sx={{ display: 'grid', gap: 2.5, mt: { lg: 4, xs: 0 } }}>
@@ -86,7 +88,7 @@ export const EmployeeList = () => {
           size='medium'
           onClick={() => setShowArchiveModal(true)}
         >
-          Show Archived Employees
+          {t('Show Archived Employees')}
         </Button>
         {matches ? (
           <AddBottomButton

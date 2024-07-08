@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
@@ -11,6 +12,7 @@ type PermissionCashDrawerProps = {
 export const PermissionCashDrawer: React.FC<PermissionCashDrawerProps> = (
   props
 ) => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -24,7 +26,7 @@ export const PermissionCashDrawer: React.FC<PermissionCashDrawerProps> = (
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Cash Drawer</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Cash Drawer')}</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
@@ -38,13 +40,13 @@ export const PermissionCashDrawer: React.FC<PermissionCashDrawerProps> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can manage cash drawer
+                {t('Can manage cash drawer')}
               </Body1>
             </>
           }
-          subTitle='
-           Grants accepts to the cash drawer screen. perform counts and add
-                manual pay-ins and pay-outs.'
+          subTitle={t(
+            'Grants access to the cash drawer screen. Perform counts and add manual pay-ins and pay-outs.'
+          )}
         />
       </Box>
     </Box>

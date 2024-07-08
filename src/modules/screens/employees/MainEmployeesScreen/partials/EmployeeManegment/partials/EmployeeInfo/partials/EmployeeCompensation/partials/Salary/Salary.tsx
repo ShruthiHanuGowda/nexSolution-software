@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 import {
@@ -14,6 +15,8 @@ export const Salary = (props: any) => {
   const matches = useMediaQuery('(max-width:450px)');
   const [dispatchCompleted, setDispatchCompleted] = useState(false);
   const [amount, setAmount] = useState('');
+  const { t } = useTranslation();
+
   useEffect(() => {
     if (dispatchCompleted) {
       props.submit();
@@ -59,9 +62,9 @@ export const Salary = (props: any) => {
         }
         label={
           <>
-            <Body1 sx={{ mb: 1, fontWeight: 600 }}>Salary</Body1>
+            <Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Salary')}</Body1>
             <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
-              Compensation is calculated using time intervals
+              {t('Compensation is calculated using time intervals')}
             </Body2>
           </>
         }
@@ -77,7 +80,7 @@ export const Salary = (props: any) => {
           }}
         >
           <Body2 mt={2} fontSize={{ lg: 16, xs: 10 }}>
-            Amount per month
+            {t('Amount per month')}
           </Body2>
           <Box
             sx={{

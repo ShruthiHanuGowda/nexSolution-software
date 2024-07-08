@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Controller } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { useGetServicesCustomization } from 'apis/Service/serviceApis';
 import { useAtom } from 'jotai';
@@ -35,7 +36,7 @@ export const NewOptionDrawer = (props: any) => {
   const [someEmployee, setSomeEmployee] = useState<boolean>(false);
   const [advanceOption, setAdvanceOption] = useState<boolean>(false);
   const { control, errors, clearErrors, handleSubmit, onSubmit, reset } = props;
-
+  const { t } = useTranslation();
   const { id } = useParams();
   const { data: serviceCustomization } = useGetServicesCustomization(id!);
   useEffect(() => {
@@ -80,7 +81,7 @@ export const NewOptionDrawer = (props: any) => {
           <ButtonBase onClick={props.onClose}>
             <CloseSvg />
           </ButtonBase>
-          <Subtitle2 fontSize={20}>New Option</Subtitle2>
+          <Subtitle2 fontSize={20}>{t('New Option')}</Subtitle2>
         </Box>
         <Grid container direction='column' mt={4}>
           <Grid item mb={2}>
@@ -91,7 +92,7 @@ export const NewOptionDrawer = (props: any) => {
               }}
               mb={1}
             >
-              Option Name
+              {t('Option Name')}
             </Body2>
             <Controller
               name='optionName'
@@ -100,7 +101,7 @@ export const NewOptionDrawer = (props: any) => {
                 <InputText
                   {...field}
                   size='small'
-                  placeholder='Enter option name'
+                  placeholder={t('Enter option name')}
                   value={newOption?.options?.[0]?.name}
                   onChange={(e) => {
                     setNewOption({
@@ -127,7 +128,7 @@ export const NewOptionDrawer = (props: any) => {
               }}
               mb={1}
             >
-              Description
+              {t('Description')}
             </Body2>
             <Controller
               name='optionDesc'
@@ -136,7 +137,7 @@ export const NewOptionDrawer = (props: any) => {
                 <InputText
                   {...field}
                   size='small'
-                  placeholder='Enter your description'
+                  placeholder={t('Enter your description')}
                   value={newOption?.options?.[0]?.description}
                   onChange={(e) => {
                     setNewOption({
@@ -162,7 +163,9 @@ export const NewOptionDrawer = (props: any) => {
               mb={1}
               mt={1}
             >
-              This description will be visible to customers in online booking
+              {t(
+                'This description will be visible to customers in online booking'
+              )}
             </Body2>
           </Grid>
           <Grid item mt={1}>
@@ -180,7 +183,7 @@ export const NewOptionDrawer = (props: any) => {
                   name='This option changes the service duration'
                 />
               }
-              label={'This option changes the service duration'}
+              label={t('This option changes the service duration')}
             />
             <ServiceDuration serviceDuration={serviceDuration} />
           </Grid>
@@ -199,7 +202,7 @@ export const NewOptionDrawer = (props: any) => {
                   name='This option changes the service price'
                 />
               }
-              label={'This option changes the service price'}
+              label={t('This option changes the service price')}
             />
             <ServicePrice servicePrice={servicePrice} />
           </Grid>
@@ -218,7 +221,7 @@ export const NewOptionDrawer = (props: any) => {
                   name='This option adds a resource requirement'
                 />
               }
-              label={'This option adds a resource requirement'}
+              label={t('This option adds a resource requirement')}
             />
             <ResourceRequirements resourceReq={resourceReq} />
           </Grid>
@@ -237,7 +240,7 @@ export const NewOptionDrawer = (props: any) => {
                   name='Exclude some employees'
                 />
               }
-              label={'Exclude some employees'}
+              label={t('Exclude some employees')}
             />
             <EmployeeExclude someEmployee={someEmployee} />
           </Grid>
@@ -255,7 +258,7 @@ export const NewOptionDrawer = (props: any) => {
           ml={4}
           onClick={() => setAdvanceOption(true)}
         >
-          Advance Options
+          {t('Advance Options')}
         </Body2>
       )}
       {advanceOption && (
@@ -287,7 +290,7 @@ export const NewOptionDrawer = (props: any) => {
                 name='This option has a commission deduction'
               />
             }
-            label={'This option has a commission deduction'}
+            label={t('This option has a commission deduction')}
           />
         </Grid>
       )}
@@ -309,15 +312,15 @@ export const NewOptionDrawer = (props: any) => {
             }}
           >
             <Button variant='outlined' onClick={() => props.onClose()}>
-              Cancel
+              {t('Cancel')}
             </Button>
             <Button
-              sx={{ borderRadius: '10px !important', px: 4 }}
+              sx={{ px: 4 }}
               variant='contained'
               type='submit'
               onClick={handleSubmit(onSubmit)}
             >
-              Create
+              {t('Create')}
             </Button>
           </Box>
         </Drawer>

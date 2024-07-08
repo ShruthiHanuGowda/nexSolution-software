@@ -1,4 +1,5 @@
 import { React } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
@@ -14,6 +15,7 @@ type PermissionFormType = {
 };
 
 export const PermissionForm: React.FC<PermissionFormType> = (props) => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -27,7 +29,7 @@ export const PermissionForm: React.FC<PermissionFormType> = (props) => {
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Form</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Form')}</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
@@ -42,13 +44,13 @@ export const PermissionForm: React.FC<PermissionFormType> = (props) => {
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can view individual form submissions
+                {t('Can view individual form submissions')}
               </Body1>
             </>
           }
-          subTitle=' View form submissions attached to appointments that are visible
-                to this person. Does not grant access to the Form Submission
-                screen.'
+          subTitle={t(
+            'View form submissions attached to appointments that are visible to this person. Does not grant access to the Form Submission screen.'
+          )}
         />
         <SwitchChangerLongType
           checked={props.perms.viewAllFormSubmissions}
@@ -61,11 +63,11 @@ export const PermissionForm: React.FC<PermissionFormType> = (props) => {
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can view all form submissions
+                {t('Can view all form submissions')}
               </Body1>
             </>
           }
-          subTitle='Grants access to the Form Submission screen.'
+          subTitle={t('Grants access to the Form Submission screen.')}
         />
         <SwitchChangerLongType
           checked={props.perms.manageFormTemplates}
@@ -78,13 +80,13 @@ export const PermissionForm: React.FC<PermissionFormType> = (props) => {
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can manage form templates
+                {t('Can manage form templates')}
               </Body1>
             </>
           }
-          subTitle='
-           Create and modify form templates via the Setting screen.
-          '
+          subTitle={t(
+            'Create and modify form templates via the Setting screen.'
+          )}
         />
       </Box>
     </Box>

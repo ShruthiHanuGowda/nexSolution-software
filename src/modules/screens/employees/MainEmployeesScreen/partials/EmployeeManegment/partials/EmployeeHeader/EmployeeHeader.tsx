@@ -1,4 +1,5 @@
 import React, { FunctionComponent, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 import { Avatar, ButtonBase, Divider, Hidden, Modal } from '@mui/material';
 import Menu from '@mui/material/Menu';
@@ -28,7 +29,7 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   const [archiveEmployeeOpen, setArchiveEmployeeOpen] = React.useState(false);
   const handleOpenArchiveModal = () => setArchiveEmployeeOpen(true);
   const handleCloseArchiveModal = () => setArchiveEmployeeOpen(false);
-
+  const { t } = useTranslation();
   const handleOpenChangePassModal = () => setChangePasswordOpen(true);
   const handleCloseChangePassModal = () => setChangePasswordOpen(false);
   const [imageFile, setImageFile] = React.useState(null);
@@ -147,14 +148,14 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
                     onClick={handleOpenArchiveModal}
                   >
                     <ArchiveSvg />
-                    <Subtitle3>Archive</Subtitle3>
+                    <Subtitle3>{t('Archive')}</Subtitle3>
                   </MenuItem>
                   <MenuItem
                     sx={{ gap: 1, py: 1 }}
                     onClick={handleOpenChangePassModal}
                   >
                     <PasswordSvg />
-                    <Subtitle3>Change password</Subtitle3>
+                    <Subtitle3>{t('Change password')}</Subtitle3>
                   </MenuItem>
                 </Menu>
               </>

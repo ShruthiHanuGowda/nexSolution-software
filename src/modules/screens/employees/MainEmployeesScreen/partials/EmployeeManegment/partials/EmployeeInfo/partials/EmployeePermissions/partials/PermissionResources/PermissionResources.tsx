@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
@@ -11,6 +12,7 @@ type PermissionResourcesType = {
 export const PermissionResources: React.FC<PermissionResourcesType> = (
   props
 ) => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -24,7 +26,7 @@ export const PermissionResources: React.FC<PermissionResourcesType> = (
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Resources</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Resources')}</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
@@ -38,12 +40,13 @@ export const PermissionResources: React.FC<PermissionResourcesType> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can manage resources
+                {t('Can manage resources')}
               </Body1>
             </>
           }
-          subTitle='Create and modify resources and resource group via the settings
-                screen.'
+          subTitle={t(
+            'Create and modify resources and resource group via the settings screen.'
+          )}
         />
         <SwitchChangerLongType
           onChange={() => {
@@ -56,12 +59,13 @@ export const PermissionResources: React.FC<PermissionResourcesType> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can view resources on calendar
+                {t('Can view resources on calendar')}
               </Body1>
             </>
           }
-          subTitle=' View resources such as rooms or chairs as separate columns on
-                the calendar.'
+          subTitle={t(
+            'View resources such as rooms or chairs as separate columns on the calendar.'
+          )}
         />
       </Box>
     </Box>

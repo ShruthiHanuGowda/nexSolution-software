@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
@@ -14,6 +15,7 @@ type PermisssionMessageType = {
 };
 
 export const PermissionMessage: React.FC<PermisssionMessageType> = (props) => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -26,7 +28,7 @@ export const PermissionMessage: React.FC<PermisssionMessageType> = (props) => {
         p: { lg: 4, xs: 2 },
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Message</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Message')}</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
@@ -41,12 +43,13 @@ export const PermissionMessage: React.FC<PermisssionMessageType> = (props) => {
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can view individual sales on calendar
+                {t('Can view individual sales on calendar')}
               </Body1>
             </>
           }
-          subTitle='Turn off this setting if you don’t want to collect credit cards
-                for services booked with this employee online.'
+          subTitle={t(
+            'Turn off this setting if you don’t want to collect credit cards for services booked with this employee online.'
+          )}
         />
         <SwitchChangerLongType
           checked={props.perms.viewAllConversations}
@@ -59,12 +62,13 @@ export const PermissionMessage: React.FC<PermisssionMessageType> = (props) => {
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can view all conversations
+                {t('Can view all conversations')}
               </Body1>
             </>
           }
-          subTitle='Viewing only. Grants access to the message screen, does not
-                allow sending messages.'
+          subTitle={t(
+            'Viewing only. Grants access to the message screen, does not allow sending messages.'
+          )}
         />
         <SwitchChangerLongType
           checked={props.perms.sendMessages}
@@ -76,11 +80,14 @@ export const PermissionMessage: React.FC<PermisssionMessageType> = (props) => {
           }}
           label={
             <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can send messages</Body1>
+              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                {t('Can send messages')}
+              </Body1>
             </>
           }
-          subTitle='Send message to clients in the conversations that are visible to
-                this person.'
+          subTitle={t(
+            'Send message to clients in the conversations that are visible to this person.'
+          )}
         />
       </Box>
     </Box>

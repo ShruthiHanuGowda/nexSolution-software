@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
-import { useGetEmployeeDetailsQuery } from 'apis/Employee';
 import { useGetEmployee } from 'apis/Employee/EmployeeApis';
 import { useSetAtom } from 'jotai';
 import moment from 'moment';
@@ -54,7 +54,7 @@ function a11yProps(index: number) {
 export const EmployeeInfo = () => {
   const setHeaderTitle = useSetAtom(headerTitleAtom);
   const { id } = useParams();
-
+  const { t } = useTranslation();
   useEffect(() => {
     setHeaderTitle({
       title: 'Employees',
@@ -92,7 +92,7 @@ export const EmployeeInfo = () => {
                 name={
                   employeeDetails?.firstName + ' ' + employeeDetails?.lastName
                 }
-                time={`Employee since ${moment(employeeDetails?.employeeSince).format(' Do MMMM YYYY')}`}
+                time={`${t('Employee since')} ${moment(employeeDetails?.employeeSince).format(' Do MMMM YYYY')}`}
                 employeeId={employeeDetails?.id}
                 image={employeeDetails?.image || ''}
               />

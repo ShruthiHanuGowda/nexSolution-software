@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 
@@ -13,6 +14,7 @@ interface ISwitchChangerProps {
 export const SwitchChanger: React.FC<ISwitchChangerProps> = (props) => {
   const matches = useMediaQuery('(max-width:450px)');
   const theme = useTheme();
+  const { t } = useTranslation();
   return (
     <FormControlLabel
       sx={{
@@ -40,7 +42,7 @@ export const SwitchChanger: React.FC<ISwitchChangerProps> = (props) => {
           size='medium'
         />
       }
-      label={props.label}
+      label={t(props.label)}
     />
   );
 };

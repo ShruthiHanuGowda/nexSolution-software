@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 import {
@@ -14,6 +15,7 @@ export const ProductCommission = (props: any) => {
   const matches = useMediaQuery('(max-width:450px)');
   const [dispatchCompleted, setDispatchCompleted] = useState(false);
   const [commission, setCommission] = useState('');
+  const { t } = useTranslation();
   useEffect(() => {
     if (dispatchCompleted) {
       props.submit();
@@ -59,14 +61,16 @@ export const ProductCommission = (props: any) => {
         }
         label={
           <>
-            <Body1 sx={{ mb: 1, fontWeight: 600 }}>Product Commission</Body1>
+            <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+              {t('Product Commission')}
+            </Body1>
             <Body2
               sx={{
                 color: (theme) => theme.palette.text.secondary,
                 fontSize: matches ? '10px !important' : '15px !important',
               }}
             >
-              Compensation is calculated as a percentage of product sales
+              {t('Compensation is calculated as a percentage of product sales')}
             </Body2>
           </>
         }
@@ -82,7 +86,7 @@ export const ProductCommission = (props: any) => {
           }}
         >
           <Body2 mt={2} fontSize={{ lg: 16, xs: 10 }}>
-            Default Percentage
+            {t('Default Percentage')}
           </Body2>
           <Box
             sx={{

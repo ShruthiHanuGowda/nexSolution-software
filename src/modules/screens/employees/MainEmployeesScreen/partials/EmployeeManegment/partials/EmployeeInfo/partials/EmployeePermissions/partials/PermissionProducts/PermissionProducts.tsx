@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
@@ -10,6 +11,7 @@ type PermissionProductType = {
 };
 
 export const PermissionProducts: React.FC<PermissionProductType> = (props) => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -22,7 +24,7 @@ export const PermissionProducts: React.FC<PermissionProductType> = (props) => {
         p: { lg: 4, xs: 2 },
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Products</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Products')}</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
@@ -35,11 +37,14 @@ export const PermissionProducts: React.FC<PermissionProductType> = (props) => {
           }}
           label={
             <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>Can manage products</Body1>
+              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                {t('Can manage products')}
+              </Body1>
             </>
           }
-          subTitle=' Create, change, delete products. Allows manual inventory
-                changes. Not required to add products during checkout.'
+          subTitle={t(
+            'Create, change, delete products. Allows manual inventory changes. Not required to add products during checkout.'
+          )}
         />
         <SwitchChangerLongType
           checked={props.perms.managePurchaseOrders}
@@ -52,11 +57,11 @@ export const PermissionProducts: React.FC<PermissionProductType> = (props) => {
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can manage purchase orders
+                {t('Can manage purchase orders')}
               </Body1>
             </>
           }
-          subTitle=' Create, edit, and receive purchase orders.'
+          subTitle={t('Create, edit, and receive purchase orders.')}
         />
       </Box>
     </Box>

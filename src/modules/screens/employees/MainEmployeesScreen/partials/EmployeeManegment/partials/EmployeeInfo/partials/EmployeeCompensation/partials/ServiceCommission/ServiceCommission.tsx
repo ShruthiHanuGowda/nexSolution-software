@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import RadioGroup from '@mui/material/RadioGroup';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
@@ -20,6 +21,7 @@ export const ServiceCommission = (props: any) => {
   const [typeKind, setTypeKind] = useState('');
   const [basicServiceDefaultPercentage, setBasicServiceDefaultPercentage] =
     useState<number>(0);
+  const { t } = useTranslation();
   useEffect(() => {
     if (dispatchCompleted) {
       props.submit();
@@ -81,7 +83,7 @@ export const ServiceCommission = (props: any) => {
               size='medium'
             />
           }
-          label='Service Commission'
+          label={t('Service Commission')}
         />
         <Body2
           sx={{
@@ -90,7 +92,7 @@ export const ServiceCommission = (props: any) => {
           }}
           fontSize={matches ? '10px' : '16px'}
         >
-          Compensation is calculated as a percentage of service sales
+          {t('Compensation is calculated as a percentage of service sales')}
         </Body2>
 
         <RadioGroup
@@ -113,7 +115,7 @@ export const ServiceCommission = (props: any) => {
           <FormControlLabel
             value='Basic'
             control={<Radio />}
-            label='Basic service commission'
+            label={t('Basic service commission')}
             sx={{
               '& .MuiTypography-root': {
                 fontSize: matches ? '13px' : '16px',
@@ -129,7 +131,7 @@ export const ServiceCommission = (props: any) => {
               fontSize: matches ? '12px' : '14px',
             }}
           >
-            A flat percentage of total sales
+            {t('A flat percentage of total sales')}
           </Body2>
           {commisionKind === 'Basic' ? (
             <Box
@@ -143,7 +145,7 @@ export const ServiceCommission = (props: any) => {
               }}
             >
               <Body2 fontSize={{ lg: '15px', xs: '10px' }}>
-                Default Percentage
+                {t('Default Percentage')}
               </Body2>
               <InputText
                 sx={{
@@ -172,7 +174,7 @@ export const ServiceCommission = (props: any) => {
           <FormControlLabel
             value='Sliding'
             control={<Radio />}
-            label='Sliding scale service commission'
+            label={t('Sliding scale service commission')}
             sx={{
               '& .MuiTypography-root': {
                 fontSize: matches ? '13px' : '16px',
@@ -188,7 +190,7 @@ export const ServiceCommission = (props: any) => {
               fontSize: matches ? '12px' : '14px',
             }}
           >
-            Percentage depends on amount sold
+            {t('Percentage depends on amount sold')}
           </Body2>
         </RadioGroup>
         {commisionKind === 'Sliding' && (
@@ -199,7 +201,7 @@ export const ServiceCommission = (props: any) => {
         {commisionKind === 'Sliding' && (
           <Box ml={{ lg: 8, xs: 0 }} mt={{ lg: 4, xs: 2 }}>
             <Body2 fontSize={14} fontWeight={500} sx={{ color: '#808080' }}>
-              Type
+              {t('Type')}
             </Body2>
             <RadioGroup
               aria-labelledby='demo-controlled-radio-buttons-group'
@@ -235,7 +237,7 @@ export const ServiceCommission = (props: any) => {
                 sx={{ color: (theme) => theme.palette.text.secondary }}
                 fontSize={{ lg: 14, xs: 10 }}
               >
-                Rate of highest tier reached applies to total sales
+                {t('Rate of highest tier reached applies to total sales')}
               </Body2>
 
               <FormControlLabel
@@ -256,7 +258,7 @@ export const ServiceCommission = (props: any) => {
                 sx={{ color: (theme) => theme.palette.text.secondary }}
                 fontSize={{ lg: 14, xs: 10 }}
               >
-                Percentages only apply to their respective tier
+                {t('Percentages only apply to their respective tier')}
               </Body2>
             </RadioGroup>
           </Box>

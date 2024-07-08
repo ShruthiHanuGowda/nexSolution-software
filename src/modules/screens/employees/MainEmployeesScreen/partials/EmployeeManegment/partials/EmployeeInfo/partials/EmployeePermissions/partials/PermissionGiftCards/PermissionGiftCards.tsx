@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
@@ -12,6 +13,7 @@ type PermissionGiftCardsType = {
 export const PermissionGiftCards: React.FC<PermissionGiftCardsType> = (
   props
 ) => {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -25,7 +27,7 @@ export const PermissionGiftCards: React.FC<PermissionGiftCardsType> = (
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>Gift Cards</Subtitle2>
+      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Gift Cards')}</Subtitle2>
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
@@ -39,12 +41,13 @@ export const PermissionGiftCards: React.FC<PermissionGiftCardsType> = (
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                Can manage gift cards
+                {t('Can manage gift cards')}
               </Body1>
             </>
           }
-          subTitle=' manually create, adjust and delete gift cards. Not required to
-                sell or redeem gift cards during checkout.'
+          subTitle={t(
+            'manually create, adjust and delete gift cards. Not required to sell or redeem gift cards during checkout.'
+          )}
         />
       </Box>
     </Box>
