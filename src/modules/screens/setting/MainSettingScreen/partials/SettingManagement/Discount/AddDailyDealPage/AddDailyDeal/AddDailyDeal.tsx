@@ -72,6 +72,7 @@ export const AddDailyDeal = ({ edit }) => {
     useGetDailyDealDetails(id);
   const uploadImages = useUploadImages();
   const onSubmit = (values, actions) => {
+    alert('ss');
     setDailyDealInfo({ ...values, edit: !!edit });
     navigate(ROUTES.SETTING_DAILY_DEALS_ADD_TABLE.main.href);
   };
@@ -151,7 +152,6 @@ export const AddDailyDeal = ({ edit }) => {
     }
   }, [edit]);
 
-
   useEffect(() => {
     if (dailyDealDetail && edit) {
       const startTime = moment(dailyDealDetail?.startTime, 'HH:mm:ss').format(
@@ -176,10 +176,13 @@ export const AddDailyDeal = ({ edit }) => {
       setExpDateHour(parseInt(expSplited[0]));
       setExpDateMinute(parseInt(expSplited[1]));
       setImages(dailyDealDetail?.image);
-      setValues({ ...dailyDealDetail, branch: dailyDealDetail?.branch?.id, image: dailyDealDetail?.image?.url });
+      setValues({
+        ...dailyDealDetail,
+        branch: dailyDealDetail?.branch?.id,
+        image: dailyDealDetail?.image?.url,
+      });
     }
   }, [edit, dailyDealDetail]);
-
 
   useEffect(() => {
     if (uploadImages?.data?.results.length) {
@@ -193,25 +196,20 @@ export const AddDailyDeal = ({ edit }) => {
   function onImageChange(e: any) {
     let targetFile = e.target.files[0];
     if (images.url) {
-      return
+      return;
     }
     const newImages = {
       file: targetFile,
       url: URL.createObjectURL(targetFile),
-    }
+    };
 
     setImages(newImages);
-    uploadImages.mutate([
-      newImages.file
-    ]);
+    uploadImages.mutate([newImages.file]);
   }
 
   const handlePictureDelete = (url: string) => {
     setImages({});
-    setFieldValue(
-      'image',
-      ''
-    );
+    setFieldValue('image', '');
   };
 
   return (
@@ -685,7 +683,7 @@ export const AddDailyDeal = ({ edit }) => {
                   ref={hiddenFileInput}
                   type='file'
                   onChange={onImageChange}
-                  accept="image/*"
+                  accept='image/*'
                   multiple={false}
                 />
               </Typography>
@@ -702,8 +700,14 @@ export const AddDailyDeal = ({ edit }) => {
                     <Loading />
                   </Box>
                 ) : (
-                  images.url &&
-                  <ImageFile item={images.url} handleDelete={() => { handlePictureDelete(images.url) }} />
+                  images.url && (
+                    <ImageFile
+                      item={images.url}
+                      handleDelete={() => {
+                        handlePictureDelete(images.url);
+                      }}
+                    />
+                  )
                 )}
               </Grid>
               {errors.image && touched.image && (
@@ -717,7 +721,7 @@ export const AddDailyDeal = ({ edit }) => {
             Cancel
           </Button>
           <Button
-            sx={{ borderRadius: '10px !important', px: 4 }}
+            sx={{ borderRadius: '5px !important', px: 4 }}
             variant='contained'
             type='submit'
             disabled={uploadImages?.isLoading}
