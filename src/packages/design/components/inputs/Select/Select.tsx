@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   Box,
+  Chip,
   InputLabel,
   Select as MuiSelect,
   Typography,
@@ -68,40 +69,40 @@ const SelectComponent: ForwardRefRenderFunction<
             return <>all employee selected</>;
           }
           return (
-            <>{selected.length} employee selected</>
-            // <Box
-            //   sx={{
-            //     display: 'flex',
-            //     justifyContent: 'start',
-            //     gap: 1,
-            //     alignItems: 'center',
-            //     // background: (theme) => theme.palette.background.paper,
-            //     position: 'relative',
-            //     zIndex: 2,
-            //   }}
-            // >
-            //   {selected ? (
-            //     props.multiple ? (
-            //       selected &&
-            //       selected.map((item: any) => (
-            //         <Chip
-            //           label={item}
-            //           variant='filled'
-            //           sx={{
-            //             bgcolor: (theme) => theme.palette.grey['300'],
-            //             '& .MuiChip-label ': {
-            //               padding: '2px 6px',
-            //             },
-            //           }}
-            //         />
-            //       ))
-            //     ) : (
-            //       <> {selected}</>
-            //     )
-            //   ) : (
-            //     <>{placeholder}</>
-            //   )}
-            // </Box>
+            // <>{selected.length} employee selected</>
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'start',
+                gap: 1,
+                alignItems: 'center',
+                // background: (theme) => theme.palette.background.paper,
+                position: 'relative',
+                zIndex: 2,
+              }}
+            >
+              {selected ? (
+                props.multiple ? (
+                  selected &&
+                  selected.map((item: any) => (
+                    <Chip
+                      label={item}
+                      variant='filled'
+                      sx={{
+                        bgcolor: (theme) => theme.palette.grey['300'],
+                        '& .MuiChip-label ': {
+                          padding: '2px 6px',
+                        },
+                      }}
+                    />
+                  ))
+                ) : (
+                  <> {selected}</>
+                )
+              ) : (
+                <>{placeholder}</>
+              )}
+            </Box>
           );
         }}
       >

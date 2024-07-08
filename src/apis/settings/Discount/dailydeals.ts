@@ -7,6 +7,7 @@ import { IDailyDeals } from 'types/Setting/Discount/DailyDeals';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import dayjs from 'dayjs';
 
 export const useAddDailyDeals = () => {
   const queryClient = useQueryClient();
@@ -17,7 +18,14 @@ export const useAddDailyDeals = () => {
     isSuccess,
   } = useMutation({
     mutationFn: (dailyDeals: IDailyDeals) =>
-    axios.post(`${BASE_URL}/dailyDeals`, dailyDeals),
+      {
+      // console.log({dailyDeals});
+      // const dailyDealTemp={...dailyDeals,startDate:dayjs(dailyDeals.startDate).format("YYYY-MM-DD"),expires:{...dailyDeals.expires,date:dayjs(dailyDeals.expires.date).format("YYYY-MM-DD")} }
+
+      // const dailyDealstemp={...dailyDeals,dailyDeals.}
+    return axios.post(`${BASE_URL}/dailyDeals`, dailyDeals);
+        
+      },
     onSuccess: () => {
       queryClient.invalidateQueries(['daily-deals']);
       setAlert({
@@ -183,8 +191,12 @@ export const useEditDailyDeals = () => {
     isSuccess,
   } = useMutation({
     mutationKey: ['update-daily-deals'],
-    mutationFn: (dailyDeal: any) =>
-      axios.put(`${BASE_URL}/dailyDeals`, dailyDeal),
+    mutationFn: (dailyDeal: any) =>{
+      const dailyDealTemp={...dailyDeal,startDate:dayjs(dailyDeal.startDate).format("YYYY-MM-DD"),expires:{...dailyDeal.expires,date:dayjs(dailyDeal.expires.date).format("YYYY-MM-DD")} }
+      // console.log("dailyDealTemp",{dailyDealTemp})
+      return axios.put(`${BASE_URL}/dailyDeals`, dailyDealTemp)
+
+    },
     onSuccess: () => {
       queryClient.invalidateQueries(['daily-deals']);
       queryClient.invalidateQueries(['daily-deals-details']);
