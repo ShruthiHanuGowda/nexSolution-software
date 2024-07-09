@@ -918,7 +918,8 @@ const MainAppointmentScreen = () => {
         />
         <Box
           sx={{
-            display: inView ? 'none' : 'flex',
+            // display: inView ? 'none' : 'flex',
+            display: 'flex',
             width: '100%',
             justifyContent: 'space-around',
             pt: 1,
@@ -1036,7 +1037,7 @@ const MainAppointmentScreen = () => {
                   key={item.employee.id}
                   data-employee-id={item.employee.id}
                 >
-                  <Box
+                  {/* <Box
                     ref={ref}
                     id='avatarWrapper'
                     sx={{ display: 'flex', justifyContent: 'center' }}
@@ -1064,7 +1065,7 @@ const MainAppointmentScreen = () => {
                         {item?.employee?.name}
                       </Body2>
                     </AvatarsWrapper>
-                  </Box>
+                  </Box> */}
                   <FullCalendar
                     locale={lang === 'ar' ? 'ar' : 'en'}
                     data-employee-id={item.employee.id}
