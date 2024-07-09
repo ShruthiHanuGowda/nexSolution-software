@@ -1,3 +1,14 @@
+import { FC, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useTheme } from '@mui/system';
+import { VAtResult } from 'apis/settings/advanceSetting/advanceSettingApi';
+import {
+  useCreateVAT,
+  useDeleteVAT,
+  useGetVATList,
+  useUpdateVAT,
+} from 'apis/settings/advanceSetting/useAdvanceSettingApi';
+
 import {
   Box,
   Button,
@@ -9,17 +20,8 @@ import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import { AddSquare, TrashSvg } from '@flyksoft/icons/svg';
 import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { useTheme } from '@mui/system';
-import { VAtResult } from 'apis/settings/advanceSetting/advanceSettingApi';
-import {
-  useCreateVAT,
-  useDeleteVAT,
-  useGetVATList,
-  useUpdateVAT,
-} from 'apis/settings/advanceSetting/useAdvanceSettingApi';
-import { FC, useEffect, useState } from 'react';
 
-interface VatServiceProps { }
+interface VatServiceProps {}
 export const VatService: FC<VatServiceProps> = () => {
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
@@ -30,7 +32,7 @@ export const VatService: FC<VatServiceProps> = () => {
   const deleteVAT = useDeleteVAT();
   const createVAT = useCreateVAT();
   const updateVAT = useUpdateVAT();
-
+  const { t } = useTranslation();
   const updateVatAmountAtIndex = (index: number, newAmount: number) => {
     setVatList((prevVatList) => {
       const newVatList = [...prevVatList]; // Create a copy of the current state
@@ -70,14 +72,15 @@ export const VatService: FC<VatServiceProps> = () => {
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Vat for services & products
+          {t('Vat for services & products')}
         </Body2>
         {!editMode && <EditButton onClick={() => setEditMode(true)} />}
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          Select the vat percentage to be applied to the final price of services
-          and products, separated by a comma.
+          {t(
+            'Select the vat percentage to be applied to the final price of services and products, separated by a comma.'
+          )}
         </Body2>
       </Grid>
       {isLoading ? (
@@ -92,7 +95,7 @@ export const VatService: FC<VatServiceProps> = () => {
               }}
               mb={1}
             >
-              Vat(%)
+              {t('Vat')}(%)
             </Body2>
             <Grid container mt={2}>
               {VatList &&
@@ -114,7 +117,7 @@ export const VatService: FC<VatServiceProps> = () => {
                         key={`VatList[${index}]`}
                         type='number'
                         sx={{
-                          borderColor: (theme) => theme.palette.grey['300']
+                          borderColor: (theme) => theme.palette.grey['300'],
                         }}
                         onChange={(e) => {
                           if (vat.id !== '') {
@@ -159,29 +162,29 @@ export const VatService: FC<VatServiceProps> = () => {
               }}
             >
               <AddSquare sx={{ cursor: 'pointer', width: '15px', mr: '8px' }} />
-              Add tier
+              {t('Add tier')}
             </Typography>
           </Grid>
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
             <Button variant='outlined' onClick={() => setEditMode(false)}>
-              Cancel
+              {t('Cancel')}
             </Button>
             <Button
-              sx={{ borderRadius: '10px !important', px: 4 }}
+              sx={{ px: 4 }}
               variant='contained'
               onClick={async () => {
                 createVAT.mutateAsync(VatList[VatList.length - 1].amount);
                 setEditMode(false);
               }}
             >
-              Save
+              {t('Save')}
             </Button>
           </Box>
         </Grid>
       ) : (
         <Grid mt={3} item>
           <Body2 fontWeight={600} fontSize={16} sx={{ color: '#808080' }}>
-            Vat(%)
+            {t('Vat')}(%)
           </Body2>
           {VatList &&
             VatList.map((vatItem) => {

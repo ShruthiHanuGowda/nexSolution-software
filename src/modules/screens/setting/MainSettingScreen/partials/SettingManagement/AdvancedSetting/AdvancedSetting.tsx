@@ -1,16 +1,18 @@
 import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import {
-  Body2,
-  Body1,
-} from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
-import { useTheme } from '@mui/system';
-import { Box } from '@flyksoft/design/components/importer';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/system';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  Box,
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design/components/importer';
+
+import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
 
 export const AdvancedSetting = () => {
   const matches = useMediaQuery('(min-width:900px)');
@@ -18,6 +20,7 @@ export const AdvancedSetting = () => {
   const navigate = useNavigate();
   const [enableOwnerShip, setEnableOwnerShip] = useState(false);
   const [en, setEn] = useState(false);
+  const { t } = useTranslation();
   return (
     <>
       <Grid
@@ -45,13 +48,14 @@ export const AdvancedSetting = () => {
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}>
           <Grid item mt={4}>
             <Body2 fontWeight={600} fontSize={20}>
-              Advanced Settings
+              {t('Advanced Settings')}
             </Body2>
           </Grid>
           <Grid item mt={2}>
             <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-              Manage advanced settings like customer ownership for booth renter
-              business structures where customer lists are kept separate.
+              {t(
+                'Manage advanced settings like customer ownership for booth renter business structures where customer lists are kept separate.'
+              )}
             </Body2>
           </Grid>
           <Grid item>
@@ -75,19 +79,18 @@ export const AdvancedSetting = () => {
               <Grid container direction='column'>
                 <Grid item>
                   <Body2 mb={4} fontSize={20} fontWeight={600}>
-                    Ownership
+                    {t('Ownership')}
                   </Body2>
                 </Grid>
                 <Grid item mb={2}>
                   <Body2 fontSize={16} fontWeight={600}>
-                    Enable ownership
+                    {t('Enable ownership')}
                   </Body2>
                 </Grid>
                 <Body2 fontWeight={500} fontSize={14} sx={{ color: '#808080' }}>
-                  When enabled, a employee can be assigned as the “owner” of
-                  customers. This setting allows employees to only have access
-                  to their own customers and information and will make it
-                  possible to hide other providers’ customer.
+                  {t(
+                    'When enabled, a employee can be assigned as the “owner” of customers. This setting allows employees to only have access to their own customers and information and will make it possible to hide other providers’ customer.'
+                  )}
                 </Body2>
                 <Box
                   mt={2}
@@ -120,7 +123,7 @@ export const AdvancedSetting = () => {
                   <>
                     <Grid item mb={2} mt={4}>
                       <Body2 fontSize={16} fontWeight={600}>
-                        Online booking ownership assignment
+                        {t('Online booking ownership assignment')}
                       </Body2>
                     </Grid>
                     <Body2
@@ -128,10 +131,9 @@ export const AdvancedSetting = () => {
                       fontSize={14}
                       sx={{ color: '#808080' }}
                     >
-                      When enabled, the selected service provider will be
-                      assigned as the owner of new customers that book through
-                      online booking. This ownership assignment will only apply
-                      to newly created customers.
+                      {t(
+                        'When enabled, a employee can be assigned as the “owner” of customers. This setting allows employees to only have access to their own customers and information and will make it possible to hide other providers’ customer.'
+                      )}
                     </Body2>
                     <Box
                       mt={2}
@@ -157,7 +159,7 @@ export const AdvancedSetting = () => {
                             onChange={() => setEn(!en)}
                           />
                         }
-                        label='Enable ownership'
+                        label={t('Enable ownership')}
                       />
                     </Box>
                   </>

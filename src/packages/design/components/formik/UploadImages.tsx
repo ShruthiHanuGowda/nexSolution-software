@@ -1,4 +1,5 @@
 import { ChangeEvent, FunctionComponent, useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Grid, Stack } from '@mui/material';
 import { useUploadImages } from 'apis/File/fileApi';
 import { useFormikContext } from 'formik';
@@ -24,6 +25,7 @@ const UploadImages: FunctionComponent<Props> = ({
   multiple,
   title = 'Upload image(s)',
 }) => {
+  const { t } = useTranslation();
   const { mutateAsync: uploadFile, isLoading: uploadingFiles } =
     useUploadImages();
   const formik = useFormikContext();
@@ -86,7 +88,7 @@ const UploadImages: FunctionComponent<Props> = ({
           onClick={handleSelectImage}
           sx={{ color: '#5546A0', cursor: 'pointer' }}
         >
-          {title}
+          {t(title)}
         </Body2>
         <input
           disabled={uploadingFiles}

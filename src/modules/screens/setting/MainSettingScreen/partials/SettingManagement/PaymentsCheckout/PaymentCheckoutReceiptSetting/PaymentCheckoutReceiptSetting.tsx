@@ -1,18 +1,18 @@
-import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { PaymentCheckoutSidebar } from '../PaymentCheckoutSidebar/PaymentCheckoutSidebar.tsx'
 import { useTheme } from '@mui/system';
-import { Policy } from './partials/Policy/Policy';
-import { Self } from './partials/Selft/Selft';
-import { Late } from './partials/Late/Late';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+
+import { PaymentCheckoutSidebar } from '../PaymentCheckoutSidebar/PaymentCheckoutSidebar.tsx';
+
 import { Page } from './partials/page/page.tsx';
 
 export const PaymentCheckoutReceiptSetting = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-
+  const { t } = useTranslation();
   return (
     <>
       <Grid
@@ -40,7 +40,7 @@ export const PaymentCheckoutReceiptSetting = () => {
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2} mb={5}>
           <Grid item mt={4}>
             <Body2 fontWeight={600} fontSize={20}>
-              Receipt Setting
+              {t('Receipt Setting')}
             </Body2>
           </Grid>
           <Page />

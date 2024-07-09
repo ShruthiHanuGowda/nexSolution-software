@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import moment from 'moment';
 
 import {
@@ -15,6 +16,7 @@ interface ITableOverviewProps {
 }
 
 export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
+  const { t } = useTranslation();
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -29,9 +31,9 @@ export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
           }}
         >
           <TableRow>
-            <TableCell>Campaign</TableCell>
-            <TableCell>Status</TableCell>
-            <TableCell align='center'>Delivered</TableCell>
+            <TableCell>{t('Campaign')}</TableCell>
+            <TableCell>{t('Status')}</TableCell>
+            <TableCell align='center'>{t('Delivered')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody

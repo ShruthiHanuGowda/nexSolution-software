@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Stack, Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -23,7 +24,7 @@ export const ToDoList = () => {
   const [date, setDate] = useState(moment());
   const navigate = useNavigate();
   const { todos, isLoading } = useGetToDos(date);
-
+  const { t } = useTranslation();
   return (
     <>
       <Grid
@@ -51,12 +52,12 @@ export const ToDoList = () => {
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}>
           <Grid item mt={4}>
             <Body2 fontWeight={600} fontSize={20}>
-              To-Do-list
+              {t('To-Do-list')}
             </Body2>
           </Grid>
           <Grid item mt={2}>
             <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-              Manage your daily to-do list, appointments or new hires.
+              {t('Manage your daily to-do list, appointments or new hires.')}
             </Body2>
           </Grid>
           <Grid item mt={4}>
@@ -76,7 +77,7 @@ export const ToDoList = () => {
               startIcon={<AddSvg />}
               onClick={() => navigate(ROUTES.SETTING_ADD_TODO_LIST.main.href)}
             >
-              Add To-Do-List
+              {t('Add To-Do-List')}
             </Button>
           </Grid>
           <Grid item mb={2}>
@@ -110,9 +111,9 @@ export const ToDoList = () => {
             ))}
             {!isLoading && !todos?.results?.length && (
               <Typography fontSize='18px' fontWeight={600}>
-                {
+                {t(
                   'There are no to-do lists or reminders. Add a daily salon to-do list.'
-                }
+                )}
               </Typography>
             )}
           </Stack>

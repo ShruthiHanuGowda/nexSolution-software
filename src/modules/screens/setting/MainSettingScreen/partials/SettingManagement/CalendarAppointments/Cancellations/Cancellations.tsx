@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { useGetCancellationOptionsQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
@@ -21,7 +22,7 @@ export const Cancellations = () => {
     isSuccess,
   } = useGetCancellationOptionsQuery();
 
-  console.log('cancelationPolicies:  ', cancelationPolicies);
+  const { t } = useTranslation();
 
   return (
     <>
@@ -50,7 +51,7 @@ export const Cancellations = () => {
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2} mb={5}>
           <Grid item mt={4}>
             <Body2 fontWeight={600} fontSize={20}>
-              Cancellations
+              {t('Cancellations')}
             </Body2>
           </Grid>
           <Policy isLoading={isLoading} poilcy={cancelationPolicies?.policy} />

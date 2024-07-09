@@ -1,4 +1,5 @@
 import { FunctionComponent, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import { TextField, Typography } from '@mui/material';
 import { useGetEmployees } from 'apis/Employee/EmployeeApis';
@@ -44,8 +45,11 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
 
   const { addTimeClock, addTimeClockLoading } = useAddTimeClock();
   const selectedBranch = useAtomValue(selectedBranchAtom);
-  const { data: employees, isLoading: employeesLoading } = useGetEmployees('' , false);
-
+  const { data: employees, isLoading: employeesLoading } = useGetEmployees(
+    '',
+    false
+  );
+  const { t } = useTranslation();
   const handleClose = () => {
     searchParams.delete('id');
     setSearchParams(searchParams);
@@ -118,7 +122,7 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
             <ButtonBase onClick={handleClose}>
               <CloseSvg />
             </ButtonBase>
-            <Subtitle2>New Time Card</Subtitle2>
+            <Subtitle2>{t('New Time Card')}</Subtitle2>
           </Box>
           <Box sx={{ display: 'grid', gap: 4 }}>
             <Box>
@@ -130,7 +134,7 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
                 fontSize={14}
                 fontWeight={600}
               >
-                Employee
+                {t('Employee')}
               </Body2>
               <Autocomplete
                 disablePortal
@@ -186,7 +190,7 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
                   fontSize: 13,
                 }}
               >
-                Date
+                {t('Date')}
               </Body2>
               <FormikInputText name='date' type='date' />
             </Box>
@@ -199,7 +203,7 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
                   fontSize: 13,
                 }}
               >
-                Clock-In
+                {t('Clock-In')}
               </Body2>
               <FormikInputText name='clockIn' type='time' />
 
@@ -211,7 +215,7 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
                 }}
                 mt={2}
               >
-                Clock-Out
+                {t('Clock-Out')}
               </Body2>
               <FormikInputText name='clockOut' type='time' />
             </Box>
@@ -230,7 +234,7 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
                 }}
                 mb={1}
               >
-                Note
+                {t('Note')}
               </Body2>
               <FormikInputText name='note' />
             </Box>
@@ -239,15 +243,15 @@ export const NewTimeDrawer: FunctionComponent<Props> = (props) => {
               sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}
             >
               <Button variant='outlined' onClick={handleClose}>
-                Cancel
+                {t('Cancel')}
               </Button>
               <Button
                 disabled={addTimeClockLoading || editTimeClockLoading}
-                sx={{ borderRadius: '10px !important', px: 4 }}
+                sx={{ px: 4 }}
                 variant='contained'
                 type='submit'
               >
-                {isEditMode ? 'Save' : 'Add'}
+                {isEditMode ? t('Save') : t('Add')}
               </Button>
             </Box>
           </Box>

@@ -1,13 +1,17 @@
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { CalendarAppointmentSidebar } from '../CalendarAppointmentSidebar/CalendarAppointmentSidebar';
 import { useTheme } from '@mui/system';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+
+import { CalendarAppointmentSidebar } from '../CalendarAppointmentSidebar/CalendarAppointmentSidebar';
+
 import { SetEmployee } from './partials/SetEmployee/SetEmployee';
 export const QuickTools = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-
+  const { t } = useTranslation();
   return (
     <>
       <Grid
@@ -35,7 +39,7 @@ export const QuickTools = () => {
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2} mb={5}>
           <Grid item mt={4}>
             <Body2 fontWeight={600} fontSize={20}>
-              Quick Tools
+              {t('Quick Tools')}
             </Body2>
           </Grid>
           <SetEmployee />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useEditBusinessVisibilityCanceledAppointments } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
@@ -25,6 +26,7 @@ interface IVisibility {
 }
 
 export const Visiblity: React.FC<IVisibility> = (props) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [collectionType, setCollectionType] = useState<CollTypes>({
@@ -71,15 +73,15 @@ export const Visiblity: React.FC<IVisibility> = (props) => {
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Visibility of Canceled Appointments
+          {t('Visibility of Canceled Appointments')}
         </Body2>
         {!editMode && <EditButton onClick={() => setEditMode(true)} />}
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          Usually when appointments are canceled, they are no longer visible on
-          the calendar. Select the types of cancellations you would still like
-          to see as "Canceled" on the calendar.
+          {t(
+            'Usually when appointments are canceled, they are no longer visible on the calendar. Select the types of cancellations you would still like to see as Canceled on the calendar.'
+          )}
         </Body2>
       </Grid>
       {editMode ? (
@@ -106,7 +108,7 @@ export const Visiblity: React.FC<IVisibility> = (props) => {
                 }
               />
             }
-            label='Normal Cancellation'
+            label={t('Normal Cancellation')}
           />
           <FormControlLabel
             sx={{
@@ -130,7 +132,7 @@ export const Visiblity: React.FC<IVisibility> = (props) => {
                 }
               />
             }
-            label='Late Cancellation'
+            label={t('Late Cancellation')}
           />
           <FormControlLabel
             sx={{
@@ -154,19 +156,19 @@ export const Visiblity: React.FC<IVisibility> = (props) => {
                 }
               />
             }
-            label='No Show'
+            label={t('No Show')}
           />
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
             <Button variant='outlined' onClick={() => setEditMode(false)}>
-              Cancel
+              {t('Cancel')}
             </Button>
             <Button
-              sx={{ borderRadius: '10px !important', px: 4 }}
+              sx={{ px: 4 }}
               variant='contained'
               disabled={isLoading || props?.isLoading}
               onClick={() => submitHandleBVCA()}
             >
-              Save
+              {t('Save')}
             </Button>
           </Box>
         </Grid>
@@ -178,12 +180,12 @@ export const Visiblity: React.FC<IVisibility> = (props) => {
             <>
               <Grid item mt={2}>
                 <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-                  Visible on calendar
+                  {t('Visible on calendar')}
                 </Body2>
                 <Body2 mt={1} fontSize={15} fontWeight={500}>
-                  {collectionType.late ? 'Late Cancellation , ' : ''}
-                  {collectionType.noShow ? 'No Show , ' : ''}
-                  {collectionType.normal ? 'Normal Cancellation' : ''}
+                  {collectionType.late ? t('Late Cancellation , ') : ''}
+                  {collectionType.noShow ? t('No Show , ') : ''}
+                  {collectionType.normal ? t('Normal Cancellation') : ''}
                 </Body2>
               </Grid>
             </>

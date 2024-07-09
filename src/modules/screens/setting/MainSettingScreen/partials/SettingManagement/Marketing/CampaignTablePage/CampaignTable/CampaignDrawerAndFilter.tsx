@@ -1,8 +1,11 @@
+import { useTranslation } from 'react-i18next';
+
 import { Box } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { SearchSvg } from '@flyksoft/icons/svg';
 
 export const CampaignDrawerAndFilter = ({ query, handleSetQuery }) => {
+  const { t } = useTranslation();
   return (
     <>
       <Box
@@ -34,7 +37,7 @@ export const CampaignDrawerAndFilter = ({ query, handleSetQuery }) => {
             onChange={(e) => {
               handleSetQuery(e.target.value);
             }}
-            placeholder='Search by name or phone number'
+            placeholder={t('Search by name or phone number')}
             InputProps={{
               endAdornment: <SearchSvg />,
             }}

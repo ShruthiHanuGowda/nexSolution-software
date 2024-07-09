@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
@@ -27,6 +28,7 @@ export const AddToDo = () => {
   const { editToDo } = useEditToDO();
   const { addToDo } = useAddToDO();
   const matches = useMediaQuery('(min-width:900px)');
+  const { t } = useTranslation();
   return (
     <Formik<TTodo>
       initialValues={todo || DEFAULT_TODO}
@@ -86,7 +88,7 @@ export const AddToDo = () => {
             >
               <Grid item>
                 <Body2 fontSize={20} fontWeight={500}>
-                  New List
+                  {t('New List')}
                 </Body2>
               </Grid>
               <Grid item mt={4}>
@@ -97,12 +99,12 @@ export const AddToDo = () => {
                   }}
                   mb={1}
                 >
-                  List Name
+                  {t('List Name')}
                 </Body2>
                 <FormikInputText
                   name='name'
                   size='small'
-                  placeholder='Cleaning the massage room'
+                  placeholder={t('Cleaning the massage room')}
                 />
               </Grid>
               <Grid item mt={2}>
@@ -113,7 +115,7 @@ export const AddToDo = () => {
                   }}
                   mb={1}
                 >
-                  Date
+                  {t('Date')}
                 </Body2>
                 <FormikInputText
                   type='date'
@@ -130,13 +132,13 @@ export const AddToDo = () => {
                   }}
                   mb={1}
                 >
-                  Status
+                  {t('Status')}
                 </Body2>
                 <FormikSelect name='status' defaultValue='Done' fullWidth>
                   {[
-                    { value: 'upcoming', lable: 'Upcoming' },
-                    { value: 'tomorrow', lable: 'Tomorrow' },
-                    { value: 'done', lable: 'Done' },
+                    { value: 'upcoming', lable: t('Upcoming') },
+                    { value: 'tomorrow', lable: t('Tomorrow') },
+                    { value: 'done', lable: t('Done') },
                   ].map((i) => (
                     <MenuItem value={i.value}>{i.lable}</MenuItem>
                   ))}
@@ -149,10 +151,10 @@ export const AddToDo = () => {
                   }}
                   my={2}
                 >
-                  Description
+                  {t('Description')}
                 </Body2>
                 <FormikInputText
-                  placeholder='Enter your description.'
+                  placeholder={t('Enter your description')}
                   multiline
                   rows={3}
                   name='description'
@@ -162,15 +164,15 @@ export const AddToDo = () => {
                 sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
               >
                 <Link to={ROUTES.SETTING_TODO_LIST.main.href}>
-                  <Button variant='outlined'>Cancel</Button>
+                  <Button variant='outlined'>{t('Cancel')}</Button>
                 </Link>
                 <Button
                   type='submit'
                   disabled={props.isSubmitting}
-                  sx={{ borderRadius: '10px !important', px: 4 }}
+                  sx={{ px: 4 }}
                   variant='contained'
                 >
-                  Save
+                  {t('Save')}
                 </Button>
               </Box>
             </Grid>

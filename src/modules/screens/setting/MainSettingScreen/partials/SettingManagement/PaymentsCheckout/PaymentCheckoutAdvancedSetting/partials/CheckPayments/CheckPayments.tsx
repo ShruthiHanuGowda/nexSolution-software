@@ -1,32 +1,44 @@
+import { FC, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
-  Grid
-} from '@flyksoft/design/components';
+  QueryObserverResult,
+  RefetchOptions,
+  RefetchQueryFilters,
+} from 'react-query';
+import { useTheme } from '@mui/system';
+import {
+  getAdvancedSettingResult,
+  updatescheckPayments,
+} from 'apis/settings/advanceSetting/advanceSettingApi';
+
+import { Grid } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
-import { getAdvancedSettingResult, updatescheckPayments } from 'apis/settings/advanceSetting/advanceSettingApi';
-import { FC, useEffect, useState } from 'react';
-import { QueryObserverResult, RefetchOptions, RefetchQueryFilters } from 'react-query';
-
 
 interface CheckPaymentsProps {
-  data: getAdvancedSettingResult["checkPayments"],
-  advanceSettingRefetch: <TPageData>(options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>
+  data: getAdvancedSettingResult['checkPayments'];
+  advanceSettingRefetch: <TPageData>(
+    options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined
+  ) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>;
 }
 
-export const CheckPayments: FC<CheckPaymentsProps> = ({ data, advanceSettingRefetch }) => {
+export const CheckPayments: FC<CheckPaymentsProps> = ({
+  data,
+  advanceSettingRefetch,
+}) => {
   const theme = useTheme();
   const [checkPayments, setCheckPayments] = useState<boolean>(false);
+  const { t } = useTranslation();
   useEffect(() => {
     if (data) {
       setCheckPayments(data.isActive);
     }
-  }, [data])
+  }, [data]);
 
   const updateCheckPayments = async (data: boolean) => {
-    await updatescheckPayments(!data)
-    await advanceSettingRefetch()
-  }
+    await updatescheckPayments(!data);
+    await advanceSettingRefetch();
+  };
   return (
     <Grid
       item
@@ -47,16 +59,17 @@ export const CheckPayments: FC<CheckPaymentsProps> = ({ data, advanceSettingRefe
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Check Payments
+          {t('Check Payments')}
         </Body2>
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          Enable the toggle below to accept checks as payment and add a "Check"
-          payment button to the checkout.
+          {t(
+            'Enable the toggle below to accept checks as payment and add a Check payment button to the checkout.'
+          )}
         </Body2>
       </Grid>
-      <Grid container direction="column">
+      <Grid container direction='column'>
         <Grid item mt={3}>
           <FormControlLabel
             sx={{
@@ -68,20 +81,21 @@ export const CheckPayments: FC<CheckPaymentsProps> = ({ data, advanceSettingRefe
             }}
             control={
               <Switch
-
                 sx={{ mr: 2 }}
                 size='medium'
                 checked={checkPayments}
-                onChange={() => setCheckPayments((prev => {
-                  updateCheckPayments(!prev);
-                  return !prev
-                }))}
+                onChange={() =>
+                  setCheckPayments((prev) => {
+                    updateCheckPayments(!prev);
+                    return !prev;
+                  })
+                }
               />
             }
-            label='Enable check payments'
+            label={t('Enable check payments')}
           />
         </Grid>
       </Grid>
     </Grid>
-  )
-} 
+  );
+};

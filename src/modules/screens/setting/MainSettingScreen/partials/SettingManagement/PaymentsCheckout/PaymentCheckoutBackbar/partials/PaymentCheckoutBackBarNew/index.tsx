@@ -1,10 +1,11 @@
-import { Body2, InputText } from '@flyksoft/design/components';
-import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Button,
   Grid,
   Paper,
+  styled,
   Table,
   TableBody,
   TableCell,
@@ -13,7 +14,6 @@ import {
   TableHead,
   TableRow,
   Typography,
-  styled
 } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { detailsBackBar } from 'apis/settings/backbar/backBarApi';
@@ -24,7 +24,10 @@ import {
   useUpdateBackBar,
 } from 'apis/settings/backbar/useBackBar';
 import dayjs from 'dayjs';
-import { useEffect, useState } from 'react';
+
+import { Body2, InputText } from '@flyksoft/design/components';
+import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
+
 import { AddMultipleProductModal } from '../../AddMultipleProducts/AddMultipleProducts';
 import SearchProductEmployee from '../PaymentCheckoutBackBarSearchEmployee';
 // import SearchProductBackbar from '../PaymentCheckoutBackBarSearchProduct';
@@ -49,15 +52,18 @@ const PaymentCheckoutNewBackbar = ({
   setNewBackBar,
   editItemID,
   editItemDialog,
-  viewMode
+  viewMode,
 }: any) => {
+  const { t } = useTranslation();
   const [queryProduct, setQueryProduct] = useState('');
   const { data } = useSearchBackBarProduct(queryProduct);
   const { handleCreateBackBar, isLoading } = useCreateBackBar();
   const details = useBackBarDetails();
   const updateFunction = useUpdateBackBar();
   const [addNewProduct, setAddNewProduct] = useState(false);
-  const [date, setDate] = useState<string | number | Date | dayjs.Dayjs | null | undefined>(dayjs(new Date()).format("YYYY-MM-DD"));
+  const [date, setDate] = useState<
+    string | number | Date | dayjs.Dayjs | null | undefined
+  >(dayjs(new Date()).format('YYYY-MM-DD'));
   const [BackbarNumber, setBackbarNumber] = useState('');
   const [backbarData, setBackbarData] = useState<
     {
@@ -115,8 +121,7 @@ const PaymentCheckoutNewBackbar = ({
     // console.log(backbarData);
     let totalTemp = 0;
     backbarData.map((item) => {
-      if (item.QTY)
-        totalTemp = totalTemp + item.businessCost * item.QTY
+      if (item.QTY) totalTemp = totalTemp + item.businessCost * item.QTY;
     });
     setTotal(totalTemp);
   }, [backbarData]);
@@ -137,7 +142,7 @@ const PaymentCheckoutNewBackbar = ({
 
     // Insert the converted items into the state
     setBackbarData((prevData) => [...prevData, ...convertedItems]);
-    setDate((dayjs(editdata.date).format('DD-MM-YYYY')));
+    setDate(dayjs(editdata.date).format('DD-MM-YYYY'));
     setBackbarNumber(editdata.backbarNumber);
   };
   useEffect(() => {
@@ -159,11 +164,11 @@ const PaymentCheckoutNewBackbar = ({
       >
         <Grid item mb={'40px'} mt={4} xs={12}>
           <Body2 fontWeight={600} fontSize={20}>
-            Backbar
+            {t('Backbar')}
           </Body2>
           {editItemID && (
             <Body2 fontWeight={600} fontSize={20} mt={'32px'}>
-              Backbar # {editItemID && BackbarNumber && BackbarNumber}
+              {t('Backbar')} # {editItemID && BackbarNumber && BackbarNumber}
             </Body2>
           )}
 
@@ -183,7 +188,7 @@ const PaymentCheckoutNewBackbar = ({
             sx={{ color: '#808080', fontWeight: '500' }}
             mb={2}
           >
-            Date Order
+            {t('Date Order')}
           </Typography>
           <Typography
             variant='body1'
@@ -211,7 +216,7 @@ const PaymentCheckoutNewBackbar = ({
                 },
                 '& .Mui-disabled': {
                   color: 'black',
-                  WebkitTextFillColor: 'black'
+                  WebkitTextFillColor: 'black',
                 },
                 '& .MuiButtonBase-root': {
                   position: 'absolute',
@@ -236,19 +241,14 @@ const PaymentCheckoutNewBackbar = ({
               disabled={viewMode}
               name={'startDate'}
               value={dayjs(date)}
-
               format='YYYY / MM / DD'
-
-
               // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
               defaultValue={dayjs().add(1, 'day')}
-
               // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
               onChange={(e: any) => {
                 setDate(dayjs(e).format('YYYY-MM-DD'));
               }}
-            // renderInput={(params) => <TextField defaultValue={dayjs(date)} {...params} />}
-
+              // renderInput={(params) => <TextField defaultValue={dayjs(date)} {...params} />}
             />
             {/* <StyledDatePicker
               sx={{
@@ -286,22 +286,22 @@ const PaymentCheckoutNewBackbar = ({
               >
                 <TableRow>
                   <TableCell sx={{ fontSize: '14px', fontWeight: '600' }}>
-                    Product
+                    {t('Product')}
                   </TableCell>
                   <TableCell sx={{ fontSize: '14px', fontWeight: '600' }}>
-                    Barcode
+                    {t('Barcode')}
                   </TableCell>
                   <TableCell sx={{ fontSize: '14px', fontWeight: '600' }}>
-                    Employee
+                    {t('Employee')}
                   </TableCell>
                   <TableCell sx={{ fontSize: '14px', fontWeight: '600' }}>
-                    QTY
+                    {t('QTY')}
                   </TableCell>
                   <TableCell sx={{ fontSize: '14px', fontWeight: '600' }}>
-                    Business Cost
+                    {t('Business Cost')}
                   </TableCell>
                   <TableCell sx={{ fontSize: '14px', fontWeight: '600' }}>
-                    Total
+                    {t('Total')}
                   </TableCell>
                 </TableRow>
               </TableHead>
@@ -312,7 +312,7 @@ const PaymentCheckoutNewBackbar = ({
                     '& td': {
                       fontSize: '16px',
                       fontWeight: '600',
-                      px: '5px'
+                      px: '5px',
                     },
                   },
                   '& th': {
@@ -334,29 +334,40 @@ const PaymentCheckoutNewBackbar = ({
                         <TableRow key={`index${index}`}>
                           <TableCell>
                             {item?.name}{' '}
-                            {!viewMode && <DeleteSvg
-                              sx={{ width: '16px', height: '16px', ml: '6px' }}
-                              onClick={() => {
-                                setBackbarData((prevData) => {
-                                  const newData = [...prevData];
-                                  newData.splice(index, 1);
-                                  return newData;
-                                });
-                              }}
-                            />}
+                            {!viewMode && (
+                              <DeleteSvg
+                                sx={{
+                                  width: '16px',
+                                  height: '16px',
+                                  ml: '6px',
+                                }}
+                                onClick={() => {
+                                  setBackbarData((prevData) => {
+                                    const newData = [...prevData];
+                                    newData.splice(index, 1);
+                                    return newData;
+                                  });
+                                }}
+                              />
+                            )}
                           </TableCell>
                           <TableCell>{item?.barcode}</TableCell>
-                          <TableCell sx={{ minWidth: "120px" }}>
-                            {viewMode ? <>{item.employeeName}</> :
+                          <TableCell sx={{ minWidth: '120px' }}>
+                            {viewMode ? (
+                              <>{item.employeeName}</>
+                            ) : (
                               <SearchProductEmployee
                                 setEmploye={(e: any) => {
                                   updateEmployee(index, e);
                                 }}
                                 selectedEmploy={editItemID ? item.employee : {}}
-                              />}
+                              />
+                            )}
                           </TableCell>
                           <TableCell>
-                            {viewMode ? <>{item.QTY}</> :
+                            {viewMode ? (
+                              <>{item.QTY}</>
+                            ) : (
                               <InputText
                                 name='QTY'
                                 size='small'
@@ -380,7 +391,8 @@ const PaymentCheckoutNewBackbar = ({
                                 onChange={(e: any) => {
                                   updateQTY(index, e.target.value);
                                 }}
-                              />}
+                              />
+                            )}
                           </TableCell>
                           <TableCell>
                             {item.currencyType} {item?.businessCost}
@@ -394,31 +406,34 @@ const PaymentCheckoutNewBackbar = ({
                     }
                   })}
               </TableBody>
-              {!viewMode && <TableFooter>
-                <TableRow>
-                  <TableCell
-                    colSpan={6}
-                    onClick={() => {
-                      setAddNewProduct(true);
-                    }}
-                  >
-                    <Box width={'30%'}>
-                      <Typography
-                        sx={{
-                          color: (theme) => theme.palette.primary.main,
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          position: 'relative',
-                          zIndex: 1,
-                        }}
-                      >
-                        <AddSquare sx={{ marginRight: 1 }} /> Add Product
-                      </Typography>
-                    </Box>
-                  </TableCell>
-                </TableRow>
-              </TableFooter>}
+              {!viewMode && (
+                <TableFooter>
+                  <TableRow>
+                    <TableCell
+                      colSpan={6}
+                      onClick={() => {
+                        setAddNewProduct(true);
+                      }}
+                    >
+                      <Box width={'30%'}>
+                        <Typography
+                          sx={{
+                            color: (theme) => theme.palette.primary.main,
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            position: 'relative',
+                            zIndex: 1,
+                          }}
+                        >
+                          <AddSquare sx={{ marginRight: 1 }} />{' '}
+                          {t('Add Product')}
+                        </Typography>
+                      </Box>
+                    </TableCell>
+                  </TableRow>
+                </TableFooter>
+              )}
             </Table>
           </TableContainer>
         </Grid>
@@ -435,9 +450,11 @@ const PaymentCheckoutNewBackbar = ({
               mt: 4,
             }}
           >
-            Total: {backbarData.length > 0 &&
+            {t('Total')}:{' '}
+            {backbarData.length > 0 &&
               backbarData[0].currencyType &&
-              backbarData[0]?.currencyType} {Total}
+              backbarData[0]?.currencyType}{' '}
+            {Total}
           </Typography>
         </Grid>
         <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'end' }}>
@@ -449,9 +466,11 @@ const PaymentCheckoutNewBackbar = ({
               editItemID ? editItemDialog() : setNewBackBar(false)
             }
           >
-            cancel
+            {t('Cancel')}
           </Button>
-          {viewMode ? <></> : (editItemID ? (
+          {viewMode ? (
+            <></>
+          ) : editItemID ? (
             <Button
               variant='contained'
               sx={{
@@ -481,7 +500,7 @@ const PaymentCheckoutNewBackbar = ({
                 }
               }}
             >
-              save
+              {t('save')}
             </Button>
           ) : (
             <Button
@@ -512,9 +531,9 @@ const PaymentCheckoutNewBackbar = ({
                 }
               }}
             >
-              Save
+              {t('Save')}
             </Button>
-          ))}
+          )}
         </Grid>
       </Grid>
       {addNewProduct && (
@@ -524,12 +543,15 @@ const PaymentCheckoutNewBackbar = ({
             onClose={() => {
               setAddNewProduct(false);
             }}
-            setData={(data: any) => setBackbarData((prev) => {
-              const dataresult = [...prev, ...data];
-              return dataresult.filter((item, index, self) =>
-                index === self.findIndex((t) => t.id === item.id)
-              )
-            })}
+            setData={(data: any) =>
+              setBackbarData((prev) => {
+                const dataresult = [...prev, ...data];
+                return dataresult.filter(
+                  (item, index, self) =>
+                    index === self.findIndex((t) => t.id === item.id)
+                );
+              })
+            }
           />
           {/* <SearchProductBackbar
                             setBackbarData={(newItem: {

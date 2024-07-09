@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import {
   Box,
@@ -40,6 +41,7 @@ export const TimeClockTable = () => {
   >();
   const { timeClocks, isLoading, page, setPage, lastPage } =
     useGetPaginatedTimeClocks();
+  const { t } = useTranslation();
   return (
     <>
       <Box
@@ -69,12 +71,12 @@ export const TimeClockTable = () => {
                 }}
               >
                 <TableRow>
-                  <TableCell>Date</TableCell>
-                  <TableCell>Employee</TableCell>
-                  <TableCell>Location</TableCell>
-                  <TableCell>Clock-in</TableCell>
-                  <TableCell>Clock-Out</TableCell>
-                  <TableCell>Paid Hours</TableCell>
+                  <TableCell>{t('Date')}</TableCell>
+                  <TableCell>{t('Employee')}</TableCell>
+                  <TableCell>{t('Location')}</TableCell>
+                  <TableCell>{t('Clock-in')}</TableCell>
+                  <TableCell>{t('Clock-Out')}</TableCell>
+                  <TableCell>{t('Paid Hours')}</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody
@@ -113,7 +115,7 @@ export const TimeClockTable = () => {
             </Table>{' '}
             {!isLoading && !timeClocks?.results?.length && (
               <Typography sx={{ width: '100%', textAlign: 'center' }}>
-                There aren't any data with current filters
+                {t("There aren't any data with current filters")}
               </Typography>
             )}
             {!!lastPage && (
@@ -150,18 +152,22 @@ export const TimeClockTable = () => {
               onPermission={() => setDeleteModal(false)}
               onCancelation={() => setDeleteModal(false)}
               onClose={() => setDeleteModal(false)}
-              title='Delete Purchase Order'
-              subtitle='Are you sure you want to delete this purchase order?'
-              permButtonText='confirm'
+              title={t('Delete Purchase Order')}
+              subtitle={t(
+                'Are you sure you want to delete this purchase order?'
+              )}
+              permButtonText={t('confirm')}
             />
             <GetPermissionModal
               open={reorderModal}
               onPermission={() => setReorderModal(false)}
               onCancelation={() => setReorderModal(false)}
               onClose={() => setReorderModal(false)}
-              title='Reorder Purchase Order'
-              subtitle='Are you sure you want to reorder this purchase order?'
-              permButtonText='Reorder'
+              title={t('Reorder Purchase Order')}
+              subtitle={t(
+                'Are you sure you want to reorder this purchase order?'
+              )}
+              permButtonText={t('Reorder')}
             />
             <AppointmentDrawer
               onEdit={(id) => {

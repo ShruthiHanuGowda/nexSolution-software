@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { TExpensesInList } from 'types/expens';
 
 import {
@@ -31,56 +32,59 @@ interface Props {
 }
 
 export const ExpensesTable = forwardRef<HTMLDivElement, Props>(
-  ({ expenses, isLoading, openDrawer }, ref) => (
-    <TableContainer ref={ref} component={Paper}>
-      <Table aria-label='simple table'>
-        <TableHead
-          sx={{
-            '& th': {
-              backgroundColor: (theme) => theme.palette.grey[100],
-              fontSize: '14px',
-              fontWeight: 600,
-              color: (theme) => theme.palette.text.primary,
-            },
-          }}
-        >
-          <TableRow>
-            {TABLE_HEADERS.map((item) => (
-              <TableCell>{item}</TableCell>
-            ))}
-            <TableCell></TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody
-          sx={{
-            backgroundColor: (theme) => theme.palette.grey[100],
-            '& tr': {
-              '& td': {
-                fontSize: '13px',
+  ({ expenses, isLoading, openDrawer }, ref) => {
+    const { t } = useTranslation();
+    return (
+      <TableContainer ref={ref} component={Paper}>
+        <Table aria-label='simple table'>
+          <TableHead
+            sx={{
+              '& th': {
+                backgroundColor: (theme) => theme.palette.grey[100],
+                fontSize: '14px',
+                fontWeight: 600,
+                color: (theme) => theme.palette.text.primary,
               },
-            },
-            '& th': {
-              fontSize: '16px',
-              fontWeight: '500',
-              color: (theme) => theme.palette.common.black,
-            },
-            borderRadius: '0',
-            '& tr:nth-of-type(odd)': {
-              backgroundColor: (theme) => theme.palette.common.white,
-            },
-          }}
-        >
-          {isLoading &&
-            new Array(8).fill(1).map((_, i) => <ExpenseSkeleton key={i} />)}
-          {expenses?.map((item) => (
-            <ExpenseItem
-              key={item.id}
-              expense={item}
-              openDrawer={() => openDrawer(item)}
-            />
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
-  )
+            }}
+          >
+            <TableRow>
+              {TABLE_HEADERS.map((item) => (
+                <TableCell>{t(item)}</TableCell>
+              ))}
+              <TableCell></TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody
+            sx={{
+              backgroundColor: (theme) => theme.palette.grey[100],
+              '& tr': {
+                '& td': {
+                  fontSize: '13px',
+                },
+              },
+              '& th': {
+                fontSize: '16px',
+                fontWeight: '500',
+                color: (theme) => theme.palette.common.black,
+              },
+              borderRadius: '0',
+              '& tr:nth-of-type(odd)': {
+                backgroundColor: (theme) => theme.palette.common.white,
+              },
+            }}
+          >
+            {isLoading &&
+              new Array(8).fill(1).map((_, i) => <ExpenseSkeleton key={i} />)}
+            {expenses?.map((item) => (
+              <ExpenseItem
+                key={item.id}
+                expense={item}
+                openDrawer={() => openDrawer(item)}
+              />
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+    );
+  }
 );

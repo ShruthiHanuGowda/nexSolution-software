@@ -1,3 +1,6 @@
+import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Checkbox,
   FormControlLabel,
@@ -9,17 +12,15 @@ import {
   Typography,
 } from '@mui/material';
 import { useTheme } from '@mui/system';
+import { useVerifyEmail, useVerifyMobile } from 'apis/settings/branchApis';
 import {
   useAddBranch,
   useEditBranch,
-  useGetBranchID
+  useGetBranchID,
 } from 'apis/settings/Business/branch';
-import { useVerifyEmail, useVerifyMobile } from 'apis/settings/branchApis';
 import { Formik, FormikProps } from 'formik';
 import { joinPhonePrefixAndNumber } from 'helpers/phone';
 import { MuiTelInput } from 'mui-tel-input';
-import { useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { branchUploadSchema } from 'schemas';
 import { DEFAULT_BRANCH, TBranch } from 'types/business';
 
@@ -46,7 +47,7 @@ export const AddEditBranch = () => {
   const { editBranch, isLoading: editBranchLoading } = useEditBranch();
   const isInEditMode = !!searchParams.get('id');
   const { branch } = useGetBranchID(searchParams.get('id') as string);
-  console.log('branch111111', branch, searchParams.get('id') as string)
+  const { t } = useTranslation();
   const handleSendMobileCode = async (formik: FormikProps<TBranch>) => {
     try {
       await requestMobileVerifyCode(formik.values.phone!);
@@ -130,7 +131,7 @@ export const AddEditBranch = () => {
               mb={4}
               mt={2}
             >
-              {isInEditMode ? 'Edit Branch' : 'New Branch'}
+              {isInEditMode ? t('Edit Branch') : t('New Branch')}
             </Body2>
             <Grid item mb={2}>
               <Body2
@@ -141,11 +142,11 @@ export const AddEditBranch = () => {
                 }}
                 mb={1}
               >
-                Branch Name
+                {t('Branch Name')}
               </Body2>
               <FormikInputText
                 name='name'
-                placeholder='Beautiful Minds Salon'
+                placeholder={t('Beautiful Minds Salon')}
               />
             </Grid>
             <Grid item mb={2}>
@@ -157,9 +158,9 @@ export const AddEditBranch = () => {
                 }}
                 mb={1}
               >
-                Address
+                {t('Address')}
               </Body2>
-              <FormikInputText name='address' placeholder='Address' />
+              <FormikInputText name='address' placeholder={t('Address')} />
             </Grid>
             <Grid item mb={2}>
               <Body2
@@ -170,9 +171,9 @@ export const AddEditBranch = () => {
                 }}
                 mb={1}
               >
-                City
+                {t('City')}
               </Body2>
-              <FormikInputText name='city' placeholder='City' />
+              <FormikInputText name='city' placeholder={t('City')} />
             </Grid>
             <Grid item mb={2}>
               <Grid container sx={{ justifyContent: 'space-between' }}>
@@ -185,9 +186,9 @@ export const AddEditBranch = () => {
                     }}
                     mb={1}
                   >
-                    State
+                    {t('State')}
                   </Body2>
-                  <FormikInputText name='state' placeholder='State' />
+                  <FormikInputText name='state' placeholder={t('State')} />
                 </Grid>
                 <Grid item lg={5}>
                   <Body2
@@ -198,9 +199,9 @@ export const AddEditBranch = () => {
                     }}
                     mb={1}
                   >
-                    Zip Code
+                    {t('Zip Code')}
                   </Body2>
-                  <FormikInputText name='zipcode' placeholder='Zip Code' />
+                  <FormikInputText name='zipcode' placeholder={t('Zip Code')} />
                 </Grid>
               </Grid>
             </Grid>
@@ -213,10 +214,14 @@ export const AddEditBranch = () => {
                 }}
                 mb={1}
               >
-                Branch Type
+                {t('Branch Type')}
               </Body2>
 
-              <FormikSelect name='tags' multiple placeholder='Select Category'>
+              <FormikSelect
+                name='tags'
+                multiple
+                placeholder={t('Select Category')}
+              >
                 {[
                   'haircutAndStyling',
                   'facialsAndSkincare',
@@ -255,13 +260,13 @@ export const AddEditBranch = () => {
                 }}
                 mb={1}
               >
-                Gender
+                {t('Gender')}
               </Body2>
               <FormikSelect name='gender' fullWidth placeholder='Select gender'>
                 {[
-                  { value: 'female', lable: 'For Female' },
-                  { value: 'male', lable: 'For Male' },
-                  { value: 'unisex', lable: 'Unisex' },
+                  { value: 'female', lable: t('For Female') },
+                  { value: 'male', lable: t('For Male') },
+                  { value: 'unisex', lable: t('Unisex') },
                 ].map((i) => (
                   <MenuItem value={i.value}>{i.lable}</MenuItem>
                 ))}
@@ -284,16 +289,16 @@ export const AddEditBranch = () => {
                 }}
                 mb={1}
               >
-                Description
+                {t('Description')}
               </Body2>
               <FormikInputText
                 name='description'
-                placeholder='Enter description'
+                placeholder={t('Enter description')}
               />
             </Grid>
             <Grid item mt={4} mb={4}>
               <Body2 fontSize={16} fontWeight={600}>
-                Contact Details
+                {t('Contact Details')}
               </Body2>
             </Grid>
             <Grid item mb={3}>
@@ -305,7 +310,7 @@ export const AddEditBranch = () => {
                 }}
                 mb={1}
               >
-                Email
+                {t('Email')}
               </Body2>
               <FormikInputText
                 name='email'
@@ -321,7 +326,7 @@ export const AddEditBranch = () => {
                 }}
                 mb={1}
               >
-                Phone Number
+                {t('Phone Number')}
               </Body2>
               <MuiTelInput
                 defaultCountry='AE'
@@ -351,7 +356,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item mb={4} mt={4}>
               <Body2 fontSize={16} fontWeight={600}>
-                Tax
+                {t('Tax')}
               </Body2>
             </Grid>
             <Grid item mb={2}>
@@ -359,12 +364,12 @@ export const AddEditBranch = () => {
                 <FormControlLabel
                   control={<Radio />}
                   value='including'
-                  label='Including'
+                  label={t('Including')}
                 />
                 <FormControlLabel
                   value='excluding'
                   control={<Radio />}
-                  label='Excluding'
+                  label={t('Excluding')}
                 />
               </RadioGroup>
               {props.errors.vatType && (
@@ -381,7 +386,7 @@ export const AddEditBranch = () => {
               <>
                 <Grid item mb={4} mt={4}>
                   <Body2 fontSize={16} fontWeight={600}>
-                    Verification
+                    {t('Verification')}
                   </Body2>
                 </Grid>
                 {props.values.email && (
@@ -394,12 +399,12 @@ export const AddEditBranch = () => {
                       }}
                       mb={1}
                     >
-                      Enter the 6-digit code we sent to{' '}
+                      {t('Enter the 6-digit code we sent to')}{' '}
                       <b>{props.values.email}</b>
                     </Body2>
                     <FormikInputText
                       name='emailCode'
-                      placeholder='Verification code'
+                      placeholder={t('Verification code')}
                     />
                     <Box
                       component='button'
@@ -414,8 +419,8 @@ export const AddEditBranch = () => {
                     >
                       <Body2 fontSize={11} fontWeight={500}>
                         {emailVerificationSent
-                          ? 'Verification sent'
-                          : 'Send a new code'}
+                          ? t('Verification sent')
+                          : t('Send a new code')}
                       </Body2>
                     </Box>
                   </Grid>
@@ -435,7 +440,7 @@ export const AddEditBranch = () => {
                     </Body2>
                     <FormikInputText
                       name='mobileCode'
-                      placeholder='Verification code'
+                      placeholder={t('Verification code')}
                     />
                     <Box
                       component='button'
@@ -450,8 +455,8 @@ export const AddEditBranch = () => {
                     >
                       <Body2 fontSize={11} fontWeight={500}>
                         {mobileVerificationSent
-                          ? 'Verification sent'
-                          : 'Send a new code'}
+                          ? t('Verification sent')
+                          : t('Send a new code')}
                       </Body2>
                     </Box>
                   </Grid>
@@ -460,29 +465,29 @@ export const AddEditBranch = () => {
             )}
             <Grid item>
               <Body2 fontSize={16} fontWeight={600}>
-                Photos
+                {t('Photos')}
               </Body2>
             </Grid>
             <UploadImages name='images' multiple />
 
             <Grid item>
               <Body2 fontSize={16} fontWeight={600}>
-                Profile
+                {t('Profile')}
               </Body2>
             </Grid>
             <UploadImages name='profile' title='Upload image' />
 
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
               <Link to={ROUTES.SETTING_BRANCHES.main.href} replace>
-                <Button variant='outlined'>Cancel</Button>
+                <Button variant='outlined'>{t('Cancel')}</Button>
               </Link>
               <Button
                 disabled={editBranchLoading || addBranchLoading}
-                sx={{ borderRadius: '10px !important', px: 4 }}
+                sx={{ px: 4 }}
                 variant='contained'
                 type='submit'
               >
-                {isInEditMode ? 'Save' : 'Create'}
+                {isInEditMode ? t('Save') : t('Create')}
               </Button>
             </Box>
           </Grid>

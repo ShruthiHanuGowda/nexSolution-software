@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FormLabel, Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useEditBusinessLateCancellation } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
@@ -29,7 +30,7 @@ export const Late: React.FC<ILateProps> = (props) => {
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [selfCancelation, setSelfCancelation] = useState<number>();
-
+  const { t } = useTranslation();
   const { handleEditBusinessLateCancellation, isLoading, isSuccess } =
     useEditBusinessLateCancellation();
 
@@ -70,15 +71,15 @@ export const Late: React.FC<ILateProps> = (props) => {
     >
       <Grid mt={2} container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Late Cancellations
+          {t('Late Cancellations')}
         </Body2>
         {!editMode && <EditButton onClick={() => setEditMode(true)} />}
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          Set the time after which the cancellation type will default to "Late
-          Cancellation" when employees cancel an appointment. Changing this does
-          not have any other effects.
+          {t(
+            'Set the time after which the cancellation type will default to Late Cancellation when employees cancel an appointment. Changing this does not have any other effects.'
+          )}
         </Body2>
       </Grid>
       <Grid
@@ -100,7 +101,7 @@ export const Late: React.FC<ILateProps> = (props) => {
                 fontSize: '14px',
               }}
             >
-              Increments
+              {t('Increments')}
             </FormLabel>
             <Select
               fullWidth
@@ -117,15 +118,15 @@ export const Late: React.FC<ILateProps> = (props) => {
                 sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
               >
                 <Button variant='outlined' onClick={() => setEditMode(false)}>
-                  Cancel
+                  {t('Cancel')}
                 </Button>
                 <Button
-                  sx={{ borderRadius: '10px !important', px: 4 }}
+                  sx={{ px: 4 }}
                   variant='contained'
                   onClick={submitEditBusinessLateCancellation}
                   disabled={isLoading || props.isLoading}
                 >
-                  Save
+                  {t('Save')}
                 </Button>
               </Box>
             </Grid>
@@ -137,10 +138,10 @@ export const Late: React.FC<ILateProps> = (props) => {
             ) : (
               <Grid item mt={2}>
                 <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-                  Late Cancellation
+                  {t('Late Cancellation')}
                 </Body2>
                 <Body2 mt={1} fontSize={15} fontWeight={500}>
-                  {`within ${props.late} hours of the appointment`}
+                  {`${t('within')} ${props.late} ${t('hours of the appointment')}`}
                 </Body2>
               </Grid>
             )}

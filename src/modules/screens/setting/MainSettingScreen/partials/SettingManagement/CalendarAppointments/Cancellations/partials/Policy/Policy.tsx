@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useEditBusinessCancellationPolicy } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
@@ -15,6 +16,7 @@ interface IPolicyProps {
 }
 
 export const Policy: React.FC<IPolicyProps> = (props) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [cancellationPolicy, setCancellationPolicy] = useState<string>('');
@@ -72,7 +74,7 @@ export const Policy: React.FC<IPolicyProps> = (props) => {
               }}
             >
               <Body2 fontWeight={600} fontSize={20} mt={2}>
-                Cancellation Policy
+                {t('Cancellation Policy')}
               </Body2>
               {!editMode && <EditButton onClick={() => setEditMode(true)} />}
             </Grid>
@@ -83,15 +85,15 @@ export const Policy: React.FC<IPolicyProps> = (props) => {
                 fontSize={15}
                 mt={3}
               >
-                Enter the text that you would like to be included as your
-                cancellation policy in various emails, text messages, and other
-                places like online -booking.
+                {t(
+                  'Enter the text that you would like to be included as your cancellation policy in various emails, text messages, and other places like online -booking.'
+                )}
               </Body2>
             </Grid>
             {editMode ? (
               <Grid item mt={3}>
                 <Body2 fontWeight={500} fontSize={14} sx={{ color: '#808080' }}>
-                  cancellation policy for emails and online booking
+                  {t('cancellation policy for emails and online booking')}
                 </Body2>
                 <Grid item my={2}>
                   <WYSEditor
@@ -105,7 +107,7 @@ export const Policy: React.FC<IPolicyProps> = (props) => {
                   fontSize={14}
                   sx={{ color: '#808080' }}
                 >
-                  cancellation policy for text message
+                  {t('cancellation policy for text message')}
                 </Body2>
                 <InputText
                   size='small'
@@ -116,21 +118,21 @@ export const Policy: React.FC<IPolicyProps> = (props) => {
                   onChange={(e) => setCancellationPolicy(e.target.value)}
                 />
                 <Body2 mt={1}>
-                  {cancellationPolicy.length} / 250 Character
+                  {cancellationPolicy.length} / 250 {t('Character')}
                 </Body2>
                 <Box
                   sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
                 >
                   <Button variant='outlined' onClick={() => setEditMode(false)}>
-                    Cancel
+                    {t('Cancel')}
                   </Button>
                   <Button
-                    sx={{ borderRadius: '10px !important', px: 4 }}
+                    sx={{ px: 4 }}
                     variant='contained'
                     disabled={isLoading || props.isLoading}
                     onClick={() => submitEditBusinessCancellationPolicy()}
                   >
-                    Save
+                    {t('Save')}
                   </Button>
                 </Box>
               </Grid>
@@ -151,7 +153,7 @@ export const Policy: React.FC<IPolicyProps> = (props) => {
                         p={2}
                       >
                         <Body2 fontSize={14} fontWeight={600}>
-                          For emails & online booking
+                          {t('For emails & online booking')}
                         </Body2>
                       </Box>
                       <Box
@@ -184,7 +186,7 @@ export const Policy: React.FC<IPolicyProps> = (props) => {
                         p={2}
                       >
                         <Body2 fontSize={14} fontWeight={600}>
-                          For text messages
+                          {t('For text messages')}
                         </Body2>
                       </Box>
                       <Box

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { DragDropContext, Draggable, Droppable } from 'react-beautiful-dnd';
+import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useUpdateLineUp } from 'apis/settings/advanceSetting/useAdvanceSettingApi';
@@ -51,7 +52,7 @@ export const EmployeesOrder: React.FC<IStartOfWeek> = (props) => {
     background: isDraggingOver ? '#E0E0E0' : 'white',
     padding: grid,
   });
-
+  const { t } = useTranslation();
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [items, setItems] = useState(getEmployeesOrders());
@@ -67,9 +68,6 @@ export const EmployeesOrder: React.FC<IStartOfWeek> = (props) => {
     updateEmployees.mutateAsync(updatedEmployees);
     setEditMode(false);
   };
-
-  console.log('getEmployeesOrders', getEmployeesOrders());
-  console.log('items', items);
 
   useEffect(() => {
     if (preferencesData) {
@@ -110,14 +108,15 @@ export const EmployeesOrder: React.FC<IStartOfWeek> = (props) => {
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Website employee lineup
+          {t('Website employee lineup')}
         </Body2>
         {!editMode && <EditButton onClick={() => setEditMode(true)} />}
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          This is the order of employees that will appear on your flyksoft
-          webpage under the employee tab.
+          {t(
+            'This is the order of employees that will appear on your flyksoft webpage under the employee tab.'
+          )}
         </Body2>
       </Grid>
       <Grid item mt={2}>
@@ -125,7 +124,7 @@ export const EmployeesOrder: React.FC<IStartOfWeek> = (props) => {
           <Skeleton />
         ) : (
           <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-            Employee display order
+            {t('Employee display order')}
           </Body2>
         )}
         {editMode ? (
@@ -175,10 +174,10 @@ export const EmployeesOrder: React.FC<IStartOfWeek> = (props) => {
             </DragDropContext>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
               <Button variant='outlined' onClick={() => setEditMode(false)}>
-                Cancel
+                {t('Cancel')}
               </Button>
               <Button sx={{ px: 4 }} variant='contained' onClick={handleOnSave}>
-                Save
+                {t('Save')}
               </Button>
             </Box>
           </Grid>

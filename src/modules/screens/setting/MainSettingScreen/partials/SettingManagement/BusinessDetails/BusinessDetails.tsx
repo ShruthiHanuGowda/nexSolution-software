@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -12,6 +13,8 @@ import { EditBusinessDetails } from './partials/EditBusinessDetails/EditBusiness
 export const BusinessDetails = () => {
   const [editMode, setEditMode] = useState(false);
   const matches = useMediaQuery('(min-width:900px)');
+  const { t } = useTranslation();
+
   return (
     <>
       <Grid
@@ -39,12 +42,12 @@ export const BusinessDetails = () => {
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}>
           <Grid item mt={4}>
             <Body2 fontWeight={600} fontSize={20}>
-              Business Details
+              {t('Business Details')}
             </Body2>
           </Grid>
           <Grid item mt={2}>
             <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-              Edit business name, website, country, and currency.
+              {t('Edit business name, website, country, and currency.')}
             </Body2>
           </Grid>
           {!editMode ? (

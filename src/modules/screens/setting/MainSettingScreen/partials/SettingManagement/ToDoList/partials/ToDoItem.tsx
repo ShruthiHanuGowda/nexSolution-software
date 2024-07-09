@@ -1,4 +1,5 @@
 import { FunctionComponent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@mui/material';
 import { useDeleteToDo } from 'apis/settings/todoApis';
@@ -18,16 +19,16 @@ const ToDoItem: FunctionComponent<Props> = ({ item }) => {
   const theme = useTheme();
   const navigate = useNavigate();
   const { deleteToDo } = useDeleteToDo();
-
+  const { t } = useTranslation();
   const DropMenueItems = [
     {
-      lable: 'Edit',
+      lable: t('Edit'),
       icon: <EditSvg />,
       onClick: () =>
         navigate(`${ROUTES.SETTING_ADD_TODO_LIST.main.href}?id=${item.id}`),
     },
     {
-      lable: 'Delete',
+      lable: t('Delete'),
       icon: <DeleteSvg />,
       onClick: () => deleteToDo(item.id),
     },

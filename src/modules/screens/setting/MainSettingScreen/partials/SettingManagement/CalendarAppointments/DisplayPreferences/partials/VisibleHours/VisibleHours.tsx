@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { FormLabel, Skeleton, Switch } from '@mui/material';
 import { useTheme } from '@mui/system';
@@ -65,6 +66,7 @@ interface IVisibleHoursProps {
 }
 
 export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [visibleHoursList, setVisibleHoursList] = useState<IVisibleHour[]>([]);
@@ -106,7 +108,7 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
       });
     });
   };
-  
+
   const handleStartAtChange = (value: string, weekDay: number) => {
     setVisibleHoursList((prevState) => {
       return prevState.map((hour) => {
@@ -156,15 +158,15 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Visible Hours
+          {t('Visible Hours')}
         </Body2>
         {!editMode && <EditButton onClick={() => setEditMode(true)} />}
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          Select the hours that are visible on the calendar. These hours are
-          usually different from business hours and only determine when your
-          calendar starts and ends.
+          {t(
+            'Select the hours that are visible on the calendar. These hours are usually different from business hours and only determine when your calendar starts and ends.'
+          )}
         </Body2>
       </Grid>
       {editMode ? (
@@ -197,7 +199,7 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
                   direction={'row'}
                 >
                   <Body2 fontSize={16} fontWeight={600}>
-                    Open
+                    {t('Open')}
                   </Body2>
                   <Switch
                     checked={vHour.isOpen}
@@ -240,7 +242,7 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
                     </Select>
                   </Grid>
                   <Grid lg={0.5}>
-                    <Body2>to</Body2>
+                    <Body2>{t('to')}</Body2>
                   </Grid>
                   <Grid lg={5.5}>
                     <FormLabel
@@ -291,21 +293,21 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
                 )
               }
             >
-              Set Special Hours
+              {t('Set Special Hours')}
             </Body2>
           </Grid>
           <Grid>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
               <Button variant='outlined' onClick={() => setEditMode(false)}>
-                Cancel
+                {t('Cancel')}
               </Button>
               <Button
-                sx={{ borderRadius: '10px !important', px: 4 }}
+                sx={{ px: 4 }}
                 variant='contained'
                 disabled={isLoading || props.isLoading}
                 onClick={() => submitHandleVisibleHours()}
               >
-                Save
+                {t('Save')}
               </Button>
             </Box>
           </Grid>
@@ -313,7 +315,7 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
       ) : (
         <Grid item mt={2}>
           <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-            Visible Hours
+            {t('Visible Hours')}
           </Body2>
           {!props.isLoading ? (
             props?.visibleHours?.map((vHour) => {
@@ -340,7 +342,7 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
                     >
                       {vHour.isOpen
                         ? `${moment(vHour.startAt, 'HH:mm:ss').format('hh:mm A')} - ${moment(vHour.endAt, 'HH:mm:ss').format('hh:mm A')}`
-                        : 'Close'}
+                        : t('Close')}
                     </Body2>
                   </Grid>
                 </Grid>

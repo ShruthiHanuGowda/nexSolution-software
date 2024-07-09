@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useEditBusinessBufferTime } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
@@ -15,6 +16,8 @@ interface IBufferTime {
 }
 
 export const BufferTime: React.FC<IBufferTime> = (props) => {
+  const { t } = useTranslation();
+
   const theme = useTheme();
   const [enableBuffer, setEnableBuffer] = useState<boolean>(false);
   const [showBufferTime, setShowBufferTime] = useState<boolean>(false);
@@ -55,15 +58,14 @@ export const BufferTime: React.FC<IBufferTime> = (props) => {
     >
       <Grid mt={2} container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Buffer Time
+          {t('Buffer Time')}
         </Body2>
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          When enabled, additional buffer time can be added before or after
-          services. This is useful for preparation or cleanup time and allows
-          you to block the service provider for a longer period of time without
-          changing the duration of the service itself.
+          {t(
+            'When enabled, additional buffer time can be added before or after services. This is useful for preparation or cleanup time and allows you to block the service provider for a longer period of time without changing the duration of the service itself.'
+          )}
         </Body2>
       </Grid>
       <Grid
@@ -96,7 +98,7 @@ export const BufferTime: React.FC<IBufferTime> = (props) => {
                 disabled={isLoading}
               />
             }
-            label='Enable buffer time'
+            label={t('Enable buffer time')}
           />
         )}
         {enableBuffer && (
@@ -118,7 +120,7 @@ export const BufferTime: React.FC<IBufferTime> = (props) => {
                 disabled={isLoading}
               />
             }
-            label='Show buffer time on the calendar'
+            label={t('Show buffer time on the calendar')}
           />
         )}
       </Grid>

@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ButtonBase } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
@@ -20,9 +21,10 @@ interface DropMenueType {
 
 export const DropMenue: React.FC<DropMenueType> = (props) => {
   const { verticalMenueSvg = true } = props;
+  const { t } = useTranslation();
   return (
     <ButtonBase onClick={(event) => event.stopPropagation()}>
-      <PopupState variant='popover' popupId='demo-popup-menu' >
+      <PopupState variant='popover' popupId='demo-popup-menu'>
         {(popupState) => (
           <>
             <ButtonBase
@@ -40,7 +42,6 @@ export const DropMenue: React.FC<DropMenueType> = (props) => {
               )}
             </ButtonBase>
             <Menu
-
               slotProps={{
                 paper: {
                   sx: {
@@ -58,8 +59,12 @@ export const DropMenue: React.FC<DropMenueType> = (props) => {
                   onClick={() => item.onClick(props.info)}
                 >
                   {item.icon}
-                  <Subtitle3 fontSize={14} fontFamily={'inherit'} fontWeight={500}>
-                    {item.lable}
+                  <Subtitle3
+                    fontSize={14}
+                    fontFamily={'inherit'}
+                    fontWeight={500}
+                  >
+                    {t(item.lable)}
                   </Subtitle3>
                 </MenuItem>
               ))}

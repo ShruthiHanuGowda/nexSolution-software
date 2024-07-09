@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useTheme } from '@mui/system';
 import { FormikProps } from 'formik';
@@ -16,6 +17,7 @@ interface NewCampaignProps {
 }
 export const DeliveryMethod: React.FC<NewCampaignProps> = ({ formik }) => {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
   function handleIncDecRadioChange(event: React.ChangeEvent<HTMLInputElement>) {
     formik.setFieldValue('deliveryMethod', event.target.value);
@@ -46,7 +48,7 @@ export const DeliveryMethod: React.FC<NewCampaignProps> = ({ formik }) => {
       >
         <Grid container justifyContent='space-between' alignItems='center'>
           <Body2 fontWeight={500} fontSize={14}>
-            Select Delivery Method
+            {t('Select Delivery Method')}
           </Body2>
         </Grid>
         <Grid item mt={2}>
@@ -68,7 +70,7 @@ export const DeliveryMethod: React.FC<NewCampaignProps> = ({ formik }) => {
             <FormControlLabel
               value={'email'}
               control={<Radio />}
-              label='Email'
+              label={t('Email')}
             />
             <FormControlLabel
               value={'text'}
@@ -82,7 +84,7 @@ export const DeliveryMethod: React.FC<NewCampaignProps> = ({ formik }) => {
                   marginLeft: 1,
                 },
               }}
-              label='Text'
+              label={t('Text')}
             />
             <FormControlLabel
               value={'whatsApp'}
@@ -96,7 +98,7 @@ export const DeliveryMethod: React.FC<NewCampaignProps> = ({ formik }) => {
                   marginLeft: 1,
                 },
               }}
-              label='WhatsApp'
+              label={t('WhatsApp')}
             />
           </RadioGroup>
         </Grid>

@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useReactToPrint } from 'react-to-print';
 import { Stack, useMediaQuery, useTheme } from '@mui/material';
@@ -32,6 +33,7 @@ export const Expenses = () => {
 
   const navigate = useNavigate();
   const theme = useTheme();
+  const { t } = useTranslation();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const [selectedExpense, setSelectedExpense] = useState<
     TExpensesInList | undefined
@@ -94,7 +96,7 @@ export const Expenses = () => {
                     },
                   },
                 }}
-                placeholder='Search by name or phone number'
+                placeholder={t('Search by name or phone number')}
                 InputProps={{
                   endAdornment: <SearchSvg />,
                 }}

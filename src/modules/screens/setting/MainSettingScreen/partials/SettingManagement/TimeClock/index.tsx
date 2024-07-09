@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 import { Body2 } from '@flyksoft/design/components';
@@ -24,7 +25,7 @@ type TimeClockProps =
 
 export const TimeClock = () => {
   const [step, setStep] = useState<TimeClockProps>({ type: 'pin' });
-
+  const { t } = useTranslation();
   return (
     <Grid
       container
@@ -99,7 +100,7 @@ export const TimeClock = () => {
               }}
               mt={2}
             >
-              Manage Time Cards
+              {t('Manage Time Cards')}
             </Body2>
           </Link>
         </Box>

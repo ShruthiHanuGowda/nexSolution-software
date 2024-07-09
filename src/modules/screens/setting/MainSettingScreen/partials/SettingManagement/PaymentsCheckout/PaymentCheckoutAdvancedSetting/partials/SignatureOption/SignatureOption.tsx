@@ -1,30 +1,43 @@
+import { FC, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
-  Grid
-} from '@flyksoft/design/components';
+  QueryObserverResult,
+  RefetchOptions,
+  RefetchQueryFilters,
+} from 'react-query';
+import { useTheme } from '@mui/system';
+import {
+  getAdvancedSettingResult,
+  updatesignatureOptions,
+} from 'apis/settings/advanceSetting/advanceSettingApi';
+
+import { Grid } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
-import { getAdvancedSettingResult, updatesignatureOptions } from 'apis/settings/advanceSetting/advanceSettingApi';
-import { FC, useEffect, useState } from 'react';
-import { QueryObserverResult, RefetchOptions, RefetchQueryFilters } from 'react-query';
 
 interface SignatureOptionProps {
-  data: getAdvancedSettingResult["signatureOptions"],
-  advanceSettingRefetch: <TPageData>(options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>
+  data: getAdvancedSettingResult['signatureOptions'];
+  advanceSettingRefetch: <TPageData>(
+    options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined
+  ) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>;
 }
-export const SignatureOption: FC<SignatureOptionProps> = ({ data, advanceSettingRefetch }) => {
+export const SignatureOption: FC<SignatureOptionProps> = ({
+  data,
+  advanceSettingRefetch,
+}) => {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [askForSignature, setAskForSignature] = useState<boolean>(false);
   useEffect(() => {
     if (data) {
       setAskForSignature(data.isActive);
     }
-  }, [data])
+  }, [data]);
 
   const updateSignature = async (data: boolean) => {
-    await updatesignatureOptions(!data)
-    await advanceSettingRefetch()
-  }
+    await updatesignatureOptions(!data);
+    await advanceSettingRefetch();
+  };
   return (
     <Grid
       item
@@ -45,16 +58,17 @@ export const SignatureOption: FC<SignatureOptionProps> = ({ data, advanceSetting
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Signature Options
+          {t('Signature Options')}
         </Body2>
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          When enabled, customers will be asked for a signature during check out
-          at a front desk display.
+          {t(
+            'When enabled, customers will be asked for a signature during check out at a front desk display.'
+          )}
         </Body2>
       </Grid>
-      <Grid container direction="column">
+      <Grid container direction='column'>
         <Grid item mt={3}>
           <FormControlLabel
             sx={{
@@ -66,22 +80,21 @@ export const SignatureOption: FC<SignatureOptionProps> = ({ data, advanceSetting
             }}
             control={
               <Switch
-
                 sx={{ mr: 2 }}
                 size='medium'
                 checked={askForSignature}
                 onChange={() => {
-                  setAskForSignature((prev => {
-                    updateSignature(!prev)
-                    return !prev
-                  }))
+                  setAskForSignature((prev) => {
+                    updateSignature(!prev);
+                    return !prev;
+                  });
                 }}
               />
             }
-            label='Ask customers for a signature'
+            label={t('Ask customers for a signature')}
           />
         </Grid>
       </Grid>
     </Grid>
-  )
-} 
+  );
+};

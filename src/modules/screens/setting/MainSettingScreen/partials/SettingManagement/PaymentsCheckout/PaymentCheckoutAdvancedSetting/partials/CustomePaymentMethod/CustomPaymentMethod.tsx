@@ -1,4 +1,5 @@
 import { FC, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   QueryObserverResult,
   RefetchOptions,
@@ -24,6 +25,7 @@ export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({
   data,
   advanceSettingRefetch,
 }) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [paymentButton, setPaymentButton] = useState<string>('');
@@ -32,7 +34,7 @@ export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({
       setPaymentButton(data);
     }
   }, [data]);
-  console.log('paymentButton', paymentButton);
+
   return (
     <Grid
       item
@@ -53,15 +55,15 @@ export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Custom Payment Methods
+          {t('Custom Payment Methods')}
         </Body2>
         {!editMode && <EditButton onClick={() => setEditMode(true)} />}
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          Add custom payment buttons to the checkout in order to track
-          additional payment types like Venmo or PayPal with reports. Separate
-          each by a comma.
+          {t(
+            'Add custom payment buttons to the checkout in order to track additional payment types like Venmo or PayPal with reports. Separate each by a comma.'
+          )}
         </Body2>
         {!editMode && (
           <>
@@ -70,7 +72,7 @@ export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({
               fontWeight={600}
               sx={{ color: '#808080', mt: 3 }}
             >
-              Additional payment buttons
+              {t('Additional payment buttons')}
             </Body2>
             <Body2 mt={1} fontSize={15} fontWeight={500}>
               {paymentButton}
@@ -88,7 +90,7 @@ export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({
               }}
               mb={1}
             >
-              Additional payment buttons
+              {t('Additional payment buttons')}
             </Body2>
             <InputText
               value={paymentButton}
@@ -99,7 +101,7 @@ export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({
           </Grid>
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
             <Button variant='outlined' onClick={() => setEditMode(false)}>
-              Cancel
+              {t('Cancel')}
             </Button>
             <Button
               sx={{ px: 4 }}
@@ -110,7 +112,7 @@ export const CustomPaymentMethod: FC<CustomPaymentMethodProps> = ({
                 setEditMode(false);
               }}
             >
-              Save
+              {t('Save')}
             </Button>
           </Box>
         </Grid>

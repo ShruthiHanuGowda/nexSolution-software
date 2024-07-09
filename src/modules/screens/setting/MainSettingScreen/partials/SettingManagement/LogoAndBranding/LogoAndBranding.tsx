@@ -1,4 +1,5 @@
 import { ChangeEvent, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { useUploadImages } from 'apis/File/fileApi';
@@ -19,7 +20,7 @@ import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideB
 export const LogoAndBranding = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-
+  const { t } = useTranslation();
   const { businessImages } = useGetBusinessImages();
   const { editBusinessProfile } = useEditBusinessProfile();
   const { editBusinessCover } = useEditBusinessCover();
@@ -82,12 +83,12 @@ export const LogoAndBranding = () => {
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}>
           <Grid item mt={4}>
             <Body2 fontWeight={600} fontSize={20}>
-              Logo & Branding
+              {t('Logo & Branding')}
             </Body2>
           </Grid>
           <Grid item mt={2}>
             <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-              Customize your client page with your logo, and cover image.
+              {t('Customize your client page with your logo, and cover image.')}
             </Body2>
           </Grid>
           <Grid item>
@@ -111,18 +112,18 @@ export const LogoAndBranding = () => {
               <Grid container direction='column'>
                 <Grid item>
                   <Body2 mb={4} fontSize={20} fontWeight={600}>
-                    Logo & Cover Image
+                    {t('Logo & Cover Image')}
                   </Body2>
                 </Grid>
                 <Grid item mb={2}>
                   <Body2 fontSize={16} fontWeight={600}>
-                    Logo
+                    {t('Logo')}
                   </Body2>
                 </Grid>
                 <Body2 fontWeight={500} fontSize={14} sx={{ color: '#808080' }}>
-                  This is a unique phone number assigned to your business and
-                  will be used for all automated messages as well as Two-Way
-                  Texting.
+                  {t(
+                    'This is a unique phone number assigned to your business and will be used for all automated messages as well as Two-Way Texting.'
+                  )}
                 </Body2>
                 <Grid
                   item
@@ -142,7 +143,7 @@ export const LogoAndBranding = () => {
                     onClick={handleSelectLogo}
                     sx={{ color: '#5546A0', cursor: 'pointer' }}
                   >
-                    Upload logo
+                    {t('Upload logo')}
                   </Body2>
                   <input
                     disabled={uploadingFiles}
@@ -165,7 +166,7 @@ export const LogoAndBranding = () => {
                 </Grid>
                 <Grid item mb={2} mt={4}>
                   <Body2 fontSize={16} fontWeight={600}>
-                    Cover Image
+                    {t('Cover Image')}
                   </Body2>
                 </Grid>
                 <Grid item mt={1}>
@@ -174,9 +175,9 @@ export const LogoAndBranding = () => {
                     fontSize={14}
                     sx={{ color: '#808080' }}
                   >
-                    This is a unique phone number assigned to your business and
-                    will be used for all automated messages as well as Two-Way
-                    Texting.
+                    {t(
+                      'This is a unique phone number assigned to your business and will be used for all automated messages as well as Two-Way Texting.'
+                    )}
                   </Body2>
                 </Grid>
                 <Grid item>
@@ -198,7 +199,7 @@ export const LogoAndBranding = () => {
                       onClick={handleSelectCover}
                       sx={{ color: '#5546A0', cursor: 'pointer' }}
                     >
-                      Upload cover image
+                      {t('Upload cover image')}
                     </Body2>
                     <input
                       disabled={uploadingFiles}

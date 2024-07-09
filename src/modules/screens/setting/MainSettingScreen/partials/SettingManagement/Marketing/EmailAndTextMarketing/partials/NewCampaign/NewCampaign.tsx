@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '@mui/system';
 import { FormikProps } from 'formik';
 import { CampaignFormValues } from 'types/Campaign/Campaign';
@@ -14,7 +15,7 @@ interface NewCampaignProps {
 export const NewCampaign: React.FC<NewCampaignProps> = ({ formik, edit }) => {
   const theme = useTheme();
   const [advancedOpt, setAdvancedOpt] = useState<boolean>(false);
-
+  const { t } = useTranslation();
   return (
     <>
       <Grid
@@ -36,7 +37,7 @@ export const NewCampaign: React.FC<NewCampaignProps> = ({ formik, edit }) => {
       >
         <Grid container justifyContent='space-between' alignItems='center'>
           <Body2 fontWeight={600} fontSize={20}>
-            {edit ? formik.values.name : 'New Campaign'}
+            {edit ? formik.values.name : t('New Campaign')}
           </Body2>
         </Grid>
         <Grid mt={3} container direction='column'>
@@ -47,11 +48,11 @@ export const NewCampaign: React.FC<NewCampaignProps> = ({ formik, edit }) => {
             }}
             mb={1}
           >
-            Campaign Name
+            {t('Campaign Name')}
           </Body2>
           <InputText
             size='small'
-            placeholder='Enter campaign name'
+            placeholder={t('Enter campaign name')}
             value={formik.values.name}
             id='name'
             onChange={formik.handleChange}
@@ -69,11 +70,11 @@ export const NewCampaign: React.FC<NewCampaignProps> = ({ formik, edit }) => {
             }}
             mb={1}
           >
-            Subject line
+            {t('Subject line')}
           </Body2>
           <InputText
             size='small'
-            placeholder='Enter a subject line'
+            placeholder={t('Enter a subject line')}
             value={formik.values.subject}
             id='subject'
             onChange={formik.handleChange}
@@ -94,7 +95,7 @@ export const NewCampaign: React.FC<NewCampaignProps> = ({ formik, edit }) => {
                 cursort: 'pointer',
               }}
             >
-              Advanced Option
+              {t('Advanced Option')}
             </Body2>
           ) : (
             <>
@@ -105,11 +106,11 @@ export const NewCampaign: React.FC<NewCampaignProps> = ({ formik, edit }) => {
                 }}
                 mb={1}
               >
-                Preview Text
+                {t('Preview Text')}
               </Body2>
               <InputText
                 size='small'
-                placeholder='Enter a preview text'
+                placeholder={t('Enter a preview text')}
                 value={formik.values.preview}
                 id='preview'
                 onChange={formik.handleChange}
@@ -125,8 +126,9 @@ export const NewCampaign: React.FC<NewCampaignProps> = ({ formik, edit }) => {
                 }}
                 mt={1}
               >
-                The text will appear in the email preview after the subject
-                line.
+                {t(
+                  'The text will appear in the email preview after the subject line.'
+                )}
               </Body2>
             </>
           )}

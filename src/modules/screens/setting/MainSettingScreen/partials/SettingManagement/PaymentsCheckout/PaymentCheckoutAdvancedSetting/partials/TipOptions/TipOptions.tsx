@@ -1,41 +1,54 @@
+import { FC, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
-  Grid
-} from '@flyksoft/design/components';
+  QueryObserverResult,
+  RefetchOptions,
+  RefetchQueryFilters,
+} from 'react-query';
+import { useTheme } from '@mui/system';
+import {
+  getAdvancedSettingResult,
+  updatetipOptions,
+} from 'apis/settings/advanceSetting/advanceSettingApi';
+
+import { Grid } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { useTheme } from '@mui/system';
-import { getAdvancedSettingResult, updatetipOptions } from 'apis/settings/advanceSetting/advanceSettingApi';
-import { FC, useEffect, useState } from 'react';
-import { QueryObserverResult, RefetchOptions, RefetchQueryFilters } from 'react-query';
 
 interface TipOptionsProps {
-  data: getAdvancedSettingResult["tipOptions"],
-  advanceSettingRefetch: <TPageData>(options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>
-
-
+  data: getAdvancedSettingResult['tipOptions'];
+  advanceSettingRefetch: <TPageData>(
+    options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined
+  ) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>;
 }
-export const TipOptions: FC<TipOptionsProps> = ({ data, advanceSettingRefetch }) => {
+export const TipOptions: FC<TipOptionsProps> = ({
+  data,
+  advanceSettingRefetch,
+}) => {
   const theme = useTheme();
-  const [editMode, setEditMode] = useState<boolean>(false);
+  const { t } = useTranslation();
   const [askForTip, setAskForTip] = useState<boolean>(false);
   const [askForTipOnProduct, setAskForTipOnProduct] = useState<boolean>(false);
   const [loading, setLoading] = useState(false);
   useEffect(() => {
     if (data) {
       setAskForTip(data.isActive);
-      setAskForTipOnProduct(data.onlyContainProducts)
+      setAskForTipOnProduct(data.onlyContainProducts);
     }
-  }, [data])
+  }, [data]);
 
-
-
-  const updateDate = async (askForTiptemp: boolean, askForTipOnProducttemp: boolean) => {
-    await updatetipOptions({ isActive: askForTiptemp, onlyContainProducts: askForTipOnProducttemp });
-    await advanceSettingRefetch()
-    setLoading(false)
-  }
-
+  const updateDate = async (
+    askForTiptemp: boolean,
+    askForTipOnProducttemp: boolean
+  ) => {
+    await updatetipOptions({
+      isActive: askForTiptemp,
+      onlyContainProducts: askForTipOnProducttemp,
+    });
+    await advanceSettingRefetch();
+    setLoading(false);
+  };
 
   return (
     <Grid
@@ -57,20 +70,21 @@ export const TipOptions: FC<TipOptionsProps> = ({ data, advanceSettingRefetch })
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Tip Options
+          {t('Tip Options')}
         </Body2>
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          When enabled, Customers will be asked for a tip during self check out and
-          when checking out at a front desk display.
+          {t(
+            'When enabled, Customers will be asked for a tip during self check out and when checking out at a front desk display.'
+          )}
         </Body2>
       </Grid>
-      {loading
-        ? <Loading /> :
+      {loading ? (
+        <Loading />
+      ) : (
         <>
-
-          <Grid container direction="column">
+          <Grid container direction='column'>
             <Grid item mt={3}>
               <FormControlLabel
                 sx={{
@@ -82,20 +96,19 @@ export const TipOptions: FC<TipOptionsProps> = ({ data, advanceSettingRefetch })
                 }}
                 control={
                   <Switch
-
                     sx={{ mr: 2 }}
                     size='medium'
                     checked={askForTip}
                     onChange={() => {
                       setAskForTip((prev) => {
-                        setLoading(true)
-                        updateDate(!prev, askForTipOnProduct)
-                        return !prev
-                      })
+                        setLoading(true);
+                        updateDate(!prev, askForTipOnProduct);
+                        return !prev;
+                      });
                     }}
                   />
                 }
-                label='Ask customers for tip'
+                label={t('Ask customers for tip')}
               />
             </Grid>
             <Grid item mt={1}>
@@ -109,26 +122,26 @@ export const TipOptions: FC<TipOptionsProps> = ({ data, advanceSettingRefetch })
                 }}
                 control={
                   <Switch
-
                     sx={{ mr: 2 }}
                     size='medium'
                     checked={askForTipOnProduct}
                     onChange={() => {
                       setAskForTipOnProduct((prev) => {
-                        setLoading(true)
-                        updateDate(askForTip, !prev)
-                        return !prev
-                      })
+                        setLoading(true);
+                        updateDate(askForTip, !prev);
+                        return !prev;
+                      });
                     }}
-
                   />
                 }
-                label='Ask Customers for tip on sales that only contain products'
+                label={t(
+                  'Ask Customers for tip on sales that only contain products'
+                )}
               />
             </Grid>
           </Grid>
         </>
-      }
+      )}
     </Grid>
-  )
-} 
+  );
+};

@@ -1,16 +1,31 @@
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+  Button,
+  Paper,
+  styled,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+} from '@mui/material';
+import { DatePicker } from '@mui/x-date-pickers';
+import { allBackbarProps } from 'apis/settings/backbar/backBarApi';
+import {
+  useAllBackBar,
+  useDeleteBackBar,
+} from 'apis/settings/backbar/useBackBar';
+import dayjs from 'dayjs';
+
 import { AddSvg, DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
+import { ShowSvg } from '@flyksoft/icons/svg/common/ShowSvg';
 import { DropMenue } from '@flyksoft/modules/Components';
 import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 
-import { ShowSvg } from '@flyksoft/icons/svg/common/ShowSvg';
-import { Button, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography, styled } from '@mui/material';
-import { DatePicker } from '@mui/x-date-pickers';
-import { allBackbarProps } from 'apis/settings/backbar/backBarApi';
-import { useAllBackBar, useDeleteBackBar } from 'apis/settings/backbar/useBackBar';
-import dayjs from 'dayjs';
-import { useEffect, useState } from 'react';
 import PaymentCheckoutNewBackbar from '../PaymentCheckoutBackBarNew';
-
 
 const StyledDatePicker = styled(DatePicker)({
   flexShrink: 0,
@@ -31,37 +46,65 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
     endDate: null,
     page: 1,
     itemCount: 15,
-  })
-  const [canDelete, setCanDelete] = useState({ showDialog: false, id: '' })
-  const [canEdit, setCanEdit] = useState<{ showDialog: boolean, data?: any }>({ showDialog: false })
-  const [canView, setcanView] = useState<{ showDialog: boolean, data?: any }>({ showDialog: false })
+  });
+  const [canDelete, setCanDelete] = useState({ showDialog: false, id: '' });
+  const [canEdit, setCanEdit] = useState<{ showDialog: boolean; data?: any }>({
+    showDialog: false,
+  });
+  const [canView, setcanView] = useState<{ showDialog: boolean; data?: any }>({
+    showDialog: false,
+  });
+  const { t } = useTranslation();
+  const { data, refetch } = useAllBackBar(quaryBackbar);
 
-  const { data, refetch } = useAllBackBar(quaryBackbar)
-
-  const deleteFunction = useDeleteBackBar()
+  const deleteFunction = useDeleteBackBar();
 
   useEffect(() => {
-    refetch()
-  }, [])
+    refetch();
+  }, []);
 
   useEffect(() => {
     if (!canEdit.showDialog) {
-      refetch()
+      refetch();
     }
-
-  }, [canEdit.showDialog])
-
+  }, [canEdit.showDialog]);
 
   if (canView.showDialog) {
-    return <PaymentCheckoutNewBackbar viewMode={true} editItemID={canView.data.id} editItemDialog={() => { setcanView({ showDialog: false }) }}></PaymentCheckoutNewBackbar>
+    return (
+      <PaymentCheckoutNewBackbar
+        viewMode={true}
+        editItemID={canView.data.id}
+        editItemDialog={() => {
+          setcanView({ showDialog: false });
+        }}
+      ></PaymentCheckoutNewBackbar>
+    );
   }
   if (canEdit.showDialog) {
-    return <PaymentCheckoutNewBackbar editItemID={canEdit.data.id} editItemDialog={() => { setCanEdit({ showDialog: false }) }}></PaymentCheckoutNewBackbar>
+    return (
+      <PaymentCheckoutNewBackbar
+        editItemID={canEdit.data.id}
+        editItemDialog={() => {
+          setCanEdit({ showDialog: false });
+        }}
+      ></PaymentCheckoutNewBackbar>
+    );
   }
   return (
     <>
-      <Typography variant="body1" color="initial" fontSize={13} sx={{ color: '#808080', fontWeight: '500', display: "inline-block", ml: "32px", mb: "32px" }} >
-        Date
+      <Typography
+        variant='body1'
+        color='initial'
+        fontSize={13}
+        sx={{
+          color: '#808080',
+          fontWeight: '500',
+          display: 'inline-block',
+          ml: '32px',
+          mb: '32px',
+        }}
+      >
+        {t('Date')}
         <StyledDatePicker
           sx={{
             width: '100%',
@@ -78,19 +121,25 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
               margin: '-14px',
               padding: '5px',
               border: 'none',
-              boxShadow: 'none'
-            }
+              boxShadow: 'none',
+            },
           }}
           name={'startDate'}
           // value={dayjs(date).format('DD-MM-YYYY')}
-          format="DD-MM-YYYY"
+          format='DD-MM-YYYY'
           // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
           // defaultValue={'June 20, 2024'}
 
           // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
-          onChange={(e: any) => { setQueryBackbar({ ...quaryBackbar, startDate: dayjs(e).format('DD-MM-YYYY'), endDate: dayjs(e).format('DD-MM-YYYY') }) }}
+          onChange={(e: any) => {
+            setQueryBackbar({
+              ...quaryBackbar,
+              startDate: dayjs(e).format('DD-MM-YYYY'),
+              endDate: dayjs(e).format('DD-MM-YYYY'),
+            });
+          }}
         />
-      </Typography >
+      </Typography>
       <Button
         sx={{
           borderRadius: (theme) => theme.spacing(1.5),
@@ -100,20 +149,18 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
           width: '50px',
           height: '50px',
           bottom: '30px',
-          right: '70px'
+          right: '70px',
         }}
         variant='contained'
         size='small'
         fullWidth
         onClick={() => {
-          setNewBackBar(true)
+          setNewBackBar(true);
         }}
-
       >
         <AddSvg />
       </Button>
-      {
-        canDelete.showDialog &&
+      {canDelete.showDialog && (
         <AlertModal
           body={'Are you sure to delete this Backbar?'}
           title={'Delete BackBar'}
@@ -128,9 +175,9 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
           isOpen={canDelete.showDialog}
           onClose={() => setCanDelete({ showDialog: false, id: '' })}
         ></AlertModal>
-      }
+      )}
 
-      <TableContainer component={Paper} sx={{ width: "100%" }}>
+      <TableContainer component={Paper} sx={{ width: '100%' }}>
         <Table aria-label='simple table'>
           <TableHead
             sx={{
@@ -144,10 +191,10 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
             }}
           >
             <TableRow>
-              <TableCell>Backbar#</TableCell>
-              <TableCell>Date</TableCell>
-              <TableCell>Qty</TableCell>
-              <TableCell>Total</TableCell>
+              <TableCell>{t('Backbar')}</TableCell>
+              <TableCell>{t('Date')}</TableCell>
+              <TableCell>{t('Qty')}</TableCell>
+              <TableCell>{t('Total')}</TableCell>
               <TableCell></TableCell>
             </TableRow>
           </TableHead>
@@ -170,20 +217,21 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
               },
             }}
           >
-            {data && data.results.length <= 0 ?
-              <TableRow
-                key={"index0"}>
-                <TableCell colSpan={4} sx={{ textAlign: 'center' }}>no Data</TableCell>
+            {data && data.results.length <= 0 ? (
+              <TableRow key={'index0'}>
+                <TableCell colSpan={4} sx={{ textAlign: 'center' }}>
+                  no Data
+                </TableCell>
               </TableRow>
-              :
-              data && data.results.map((item) => {
+            ) : (
+              data &&
+              data.results.map((item) => {
                 return (
-                  <TableRow
-                    key={item.id}
-                    onClick={() => { }}
-                  >
+                  <TableRow key={item.id} onClick={() => {}}>
                     <TableCell># {item.backbarNumber}</TableCell>
-                    <TableCell>{dayjs(item.date).format('DD-MM-YYYY')}</TableCell>
+                    <TableCell>
+                      {dayjs(item.date).format('DD-MM-YYYY')}
+                    </TableCell>
                     <TableCell>{item.quantity}</TableCell>
                     <TableCell>{item.total}</TableCell>
                     <TableCell sx={{ textAlign: 'right' }}>
@@ -192,42 +240,61 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
                         items={[
                           {
                             lable: 'View',
-                            icon: <ShowSvg sx={{ width: '15px', height: '15px', mr: '16px' }} />,
+                            icon: (
+                              <ShowSvg
+                                sx={{
+                                  width: '15px',
+                                  height: '15px',
+                                  mr: '16px',
+                                }}
+                              />
+                            ),
                             onClick: () => {
                               setcanView({ data: item, showDialog: true });
                             },
                           },
                           {
                             lable: 'Edit',
-                            icon: <EditSvg sx={{ width: '15px', height: '15px', mr: '16px' }} />,
+                            icon: (
+                              <EditSvg
+                                sx={{
+                                  width: '15px',
+                                  height: '15px',
+                                  mr: '16px',
+                                }}
+                              />
+                            ),
                             onClick: () => {
                               setCanEdit({ data: item, showDialog: true });
                             },
                           },
                           {
-
                             lable: 'Delete',
-                            icon: <DeleteSvg sx={{ width: '15px', height: '15px', mr: '16px' }} />,
+                            icon: (
+                              <DeleteSvg
+                                sx={{
+                                  width: '15px',
+                                  height: '15px',
+                                  mr: '16px',
+                                }}
+                              />
+                            ),
                             onClick: async () => {
                               setCanDelete({ showDialog: true, id: item.id });
                             },
                           },
-
                         ]}
-                      /></TableCell>
-
+                      />
+                    </TableCell>
                   </TableRow>
                 );
               })
-            }
-
-
+            )}
           </TableBody>
         </Table>
       </TableContainer>
     </>
+  );
+};
 
-  )
-}
-
-export default PaymentCheckoutBackBarTable
+export default PaymentCheckoutBackBarTable;

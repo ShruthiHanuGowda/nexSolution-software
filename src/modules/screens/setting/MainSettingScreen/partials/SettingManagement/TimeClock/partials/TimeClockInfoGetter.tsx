@@ -1,4 +1,5 @@
 import { FunctionComponent, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useGetTimeClockCheckPin } from 'apis/settings/timeClockApis';
 
 import { Body2, Button, InputText } from '@flyksoft/design/components';
@@ -13,7 +14,7 @@ export const TimeClockInfoGetter: FunctionComponent<Props> = ({
 }) => {
   const { checkPin, error, isLoading, isError } = useGetTimeClockCheckPin();
   const [pin, setPin] = useState('');
-
+  const { t } = useTranslation();
   const handleCheckPin = async () => {
     const pinCheckResponse = await checkPin(pin);
     if (pinCheckResponse) {
@@ -44,7 +45,7 @@ export const TimeClockInfoGetter: FunctionComponent<Props> = ({
       onClick={() => console.log()}
     >
       <Body2 p={2} fontSize={20} fontWeight={600}>
-        Clock In/ Clock Out
+        {t('Clock In/ Clock Out')}
       </Body2>
       <Box
         sx={{
@@ -58,7 +59,7 @@ export const TimeClockInfoGetter: FunctionComponent<Props> = ({
         <InputText
           sx={{ margin: '1rem 5rem', marginBottom: '2rem' }}
           size='small'
-          placeholder='Enter your pin'
+          placeholder={t('Enter your pin')}
           value={pin}
           error={isError}
           type='number'
@@ -81,7 +82,7 @@ export const TimeClockInfoGetter: FunctionComponent<Props> = ({
           disabled={isLoading}
           onClick={handleCheckPin}
         >
-          Next
+          {t('Next')}
         </Button>
       </Box>
     </Grid>

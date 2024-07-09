@@ -1,9 +1,11 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '@mui/system';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
 export const MatchCustomer = () => {
+  const { t } = useTranslation();
   const theme = useTheme();
   function handleIncDecRadioChange(
     event: React.ChangeEvent<HTMLInputElement>
@@ -27,7 +29,7 @@ export const MatchCustomer = () => {
       >
         <Grid container justifyContent='space-between' alignItems='center'>
           <Body2 fontWeight={500} fontSize={14}>
-            No customers match your filters right now.
+            {t('No customers match your filters right now.')}
           </Body2>
         </Grid>
         <Grid item>
@@ -38,7 +40,7 @@ export const MatchCustomer = () => {
             fontWeight={500}
             fontSize={14}
           >
-            Only customers eligible for marketing emails are included.
+            {t('Only customers eligible for marketing emails are included.')}
           </Body2>
         </Grid>
       </Grid>

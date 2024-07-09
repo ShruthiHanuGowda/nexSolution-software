@@ -1,18 +1,21 @@
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
+import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { ROUTES } from '@flyksoft/routes/router';
 
-export const MarketingSidebar = () => { 
+export const MarketingSidebar = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const SideBarItem = [
     {
-      title: 'Email & Text Marketing',
+      title: t('Email & Text Marketing'),
       url: ROUTES.SETTING_MARKETING_HOME.main.href,
     },
-    { title: 'Photos', url: ROUTES.SETTING_MARKETING_PHOTOS_HOME.main.href },
+    { title: t('Photos'), url: ROUTES.SETTING_MARKETING_PHOTOS_HOME.main.href },
   ];
 
   const isActive = (path) => {

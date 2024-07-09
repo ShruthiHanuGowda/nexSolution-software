@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAtom } from 'jotai';
 import { timeClockTableFiltersAtom } from 'store/jotai/timeClock';
 
@@ -12,7 +13,7 @@ export const TimeDrawerAndFilter = () => {
   const [openTableFilterDrawer, setOpenTableFilterDrawer] =
     useState<boolean>(false);
   const [filters, setFilters] = useAtom(timeClockTableFiltersAtom);
-
+  const { t } = useTranslation();
   return (
     <>
       <Box
@@ -42,7 +43,7 @@ export const TimeDrawerAndFilter = () => {
                 },
               },
             }}
-            placeholder='Search by name or phone number'
+            placeholder={t('Search by name or phone number')}
             InputProps={{
               endAdornment: <SearchSvg />,
             }}

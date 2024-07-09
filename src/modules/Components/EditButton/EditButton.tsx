@@ -1,7 +1,10 @@
+import { useTranslation } from 'react-i18next';
+
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg';
 
 export const EditButton = (props: { onClick: () => void }) => {
+  const { t } = useTranslation();
   return (
     <Button
       sx={{
@@ -22,7 +25,7 @@ export const EditButton = (props: { onClick: () => void }) => {
       startIcon={<EditSvg width={18} height={18} />}
       onClick={props.onClick}
     >
-      Edit
+      {t('Edit')}
     </Button>
   );
 };

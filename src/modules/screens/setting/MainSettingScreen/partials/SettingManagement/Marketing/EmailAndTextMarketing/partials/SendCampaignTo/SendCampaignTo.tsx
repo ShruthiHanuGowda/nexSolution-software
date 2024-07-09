@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useTheme } from '@mui/system';
 import { useGetServicesQuery } from 'apis';
@@ -66,7 +67,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
   const [withServiceSelected, setWithServiceSelected] = useState<IOption[]>([]);
   const [withServiceInCategorySelected, setWithServiceInCategorySelected] =
     useState<ProductMember[]>([]);
-
+  const { t } = useTranslation();
   const [atLocationSelected, setAtLocationSelected] = useState<any[]>([]);
   const [onDate, setOnDate] = useState('');
   const [lastAppointment, setLastAppointment] = useState(0);
@@ -761,7 +762,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
       >
         <Grid container justifyContent='space-between' alignItems='center'>
           <Body2 fontWeight={500} fontSize={14}>
-            Send campaign to
+            {t('Send campaign to')}
           </Body2>
         </Grid>
         <Grid item mt={2}>
@@ -783,7 +784,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
             <FormControlLabel
               value={'all'}
               control={<Radio />}
-              label='All customers'
+              label={t('All customers')}
             />
             <Body2
               ml={4.5}
@@ -794,7 +795,9 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                 color: '#808080',
               }}
             >
-              Send campaign to all customers subscribed to your mailing list
+              {t(
+                'Send campaign to all customers subscribed to your mailing list'
+              )}
             </Body2>
             <FormControlLabel
               control={<Radio />}
@@ -804,7 +807,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                   fontWeight: 500,
                 },
               }}
-              label='only certain customer based on filters'
+              label={t('only certain customer based on filters')}
             />
             <Body2
               ml={4.5}
@@ -815,13 +818,15 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
                 color: '#808080',
               }}
             >
-              Send campaign to customers that match specific filter criteria
+              {t(
+                'Send campaign to customers that match specific filter criteria'
+              )}
             </Body2>
           </RadioGroup>
         </Grid>
         {campaignFilter.customerType === 'filter' ? (
           <Grid ml={2} item mt={2}>
-            <Body2 mb={2}>Filters:</Body2>
+            <Body2 mb={2}>{t('Filters')}:</Body2>
             {withServiceProviderSelected.length ? (
               <FilterItem
                 property='With service provider'
@@ -967,7 +972,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
             <ClickText
               onClick={() => setShowFilter(!showFilter)}
               ClickIcon={<AddSquare />}
-              text='Add filter'
+              text={t('Add filter')}
             />
             <Box ref={boxRef} sx={{ width: '500px' }} mt={3}>
               {showFilter && (

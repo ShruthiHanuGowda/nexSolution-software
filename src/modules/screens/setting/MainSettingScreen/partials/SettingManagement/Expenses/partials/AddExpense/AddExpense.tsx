@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
@@ -25,6 +26,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { BusinessSetupSideBar } from '../../../BusinessSetupSideBar/BusinessSetupSideBar';
 
 export const AddExpense = () => {
+  const { t } = useTranslation();
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
 
@@ -34,7 +36,7 @@ export const AddExpense = () => {
 
   const { data: vatTypes } = useGetVatsQuery();
   const { expensesPaymentMethods } = useGetExpensesPaymentMethods();
-  const { data: employees } = useGetEmployees('' , false);
+  const { data: employees } = useGetEmployees('', false);
 
   const { editExpense } = useEditExpense();
   const { addExpense } = useAddExpense();
@@ -116,7 +118,7 @@ export const AddExpense = () => {
               >
                 <Grid item>
                   <Body2 fontSize={20} fontWeight={500}>
-                    New Expenses
+                    {t('New Expenses')}
                   </Body2>
                 </Grid>
                 <Grid item mt={4}>
@@ -127,11 +129,11 @@ export const AddExpense = () => {
                     }}
                     mb={1}
                   >
-                    Date
+                    {t('Date')}
                   </Body2>
                   <FormikInputText
                     name='date'
-                    placeholder='Select the date'
+                    placeholder={t('Select the date')}
                     type='date'
                   />
                 </Grid>
@@ -143,9 +145,12 @@ export const AddExpense = () => {
                     }}
                     mb={1}
                   >
-                    Name
+                    {t('Name')}
                   </Body2>
-                  <FormikInputText name='name' placeholder='Enter the name' />
+                  <FormikInputText
+                    name='name'
+                    placeholder={t('Enter the name')}
+                  />
                 </Grid>
                 <Grid item mt={2}>
                   <Body2
@@ -155,7 +160,7 @@ export const AddExpense = () => {
                     }}
                     mb={1}
                   >
-                    Expenses type
+                    {t('Expenses type')}
                   </Body2>
                   <FormikInputText
                     name='type'
@@ -171,7 +176,7 @@ export const AddExpense = () => {
                     }}
                     mb={1}
                   >
-                    Employee
+                    {t('Employee')}
                   </Body2>
                   <FormikSelect name='employee' fullWidth>
                     {employees?.results?.map((i) => (
@@ -189,7 +194,7 @@ export const AddExpense = () => {
                     }}
                     mb={1}
                   >
-                    Payment method
+                    {t('Payment method')}
                   </Body2>
                   <FormikSelect name='paymentMethod' fullWidth>
                     {expensesPaymentMethods?.results?.map((i) => (
@@ -207,7 +212,7 @@ export const AddExpense = () => {
                     }}
                     mb={1}
                   >
-                    Vat
+                    {t('Vat')}
                   </Body2>
                   <FormikSelect name='vat' fullWidth>
                     {vatTypes?.results?.map((i) => (
@@ -222,12 +227,12 @@ export const AddExpense = () => {
                     }}
                     mt={2}
                   >
-                    Amount
+                    {t('Amount')}
                   </Body2>
                   <FormikInputText
                     name='amount'
                     type='number'
-                    placeholder='Cash payment out of the cash drawer.'
+                    placeholder={t('Cash payment out of the cash drawer.')}
                   />
                 </Grid>
                 <Box
@@ -237,15 +242,15 @@ export const AddExpense = () => {
                     variant='outlined'
                     onClick={() => navigate(ROUTES.SETTING_EXPENSES.main.href)}
                   >
-                    Cancel
+                    {t('Cancel')}
                   </Button>
                   <Button
                     type='submit'
                     disabled={props.isSubmitting}
-                    sx={{ borderRadius: '10px !important', px: 4 }}
+                    sx={{ px: 4 }}
                     variant='contained'
                   >
-                    Save
+                    {t('Save')}
                   </Button>
                 </Box>
               </Grid>

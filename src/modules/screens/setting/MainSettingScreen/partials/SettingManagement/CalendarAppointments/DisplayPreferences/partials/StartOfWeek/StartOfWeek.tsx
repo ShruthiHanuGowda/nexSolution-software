@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { Skeleton } from '@mui/material';
 import RadioGroup from '@mui/material/RadioGroup';
@@ -24,7 +25,7 @@ export const StartOfWeek: React.FC<IStartOfWeek> = (props) => {
   const [editMode, setEditMode] = useState<boolean>(false);
   const [startWeek, setStartWeek] = useState<string>('');
   const navigate = useNavigate();
-
+  const { t } = useTranslation();
   function handleAddressChange(event: React.ChangeEvent<HTMLInputElement>) {
     setStartWeek((event.target as HTMLInputElement).value);
   }
@@ -63,14 +64,15 @@ export const StartOfWeek: React.FC<IStartOfWeek> = (props) => {
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Start of the Week
+          {t('Start of the Week')}
         </Body2>
         {!editMode && <EditButton onClick={() => setEditMode(true)} />}
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          Specify whether the business week starts on Sunday or Monday. The
-          selected week start day will also be used for reporting purposes.
+          {t(
+            'Specify whether the business week starts on Sunday or Monday. The selected week start day will also be used for reporting purposes.'
+          )}
         </Body2>
       </Grid>
       <Grid item mt={2}>
@@ -78,7 +80,7 @@ export const StartOfWeek: React.FC<IStartOfWeek> = (props) => {
           <Skeleton />
         ) : (
           <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-            Week starts on
+            {t('Week starts on')}
           </Body2>
         )}
         {editMode ? (
@@ -114,15 +116,15 @@ export const StartOfWeek: React.FC<IStartOfWeek> = (props) => {
             </RadioGroup>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
               <Button variant='outlined' onClick={() => setEditMode(false)}>
-                Cancel
+                {t('Cancel')}
               </Button>
               <Button
-                sx={{ borderRadius: '10px !important', px: 4 }}
+                sx={{ px: 4 }}
                 variant='contained'
                 onClick={() => submitEditStartWeek()}
                 disabled={isLoading}
               >
-                Save
+                {t('Save')}
               </Button>
             </Box>
           </Grid>

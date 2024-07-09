@@ -1,27 +1,30 @@
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
+import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
+
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { ROUTES } from '@flyksoft/routes/router';
 
 export const CalendarAppointmentSidebar = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const SideBarItem = [
     {
-      title: 'Display Preferences',
+      title: t('Display Preferences'),
       url: ROUTES.SETTING_CALENDAR_APPOINTMENT_DISPLAY_PREFERENCES.main.href,
     },
     {
-      title: 'Scheduling Options',
+      title: t('Scheduling Options'),
       url: ROUTES.SETTING_CALENDAR_APPOINTMENT_SCHEDULING_OPTIONS.main.href,
     },
     {
-      title: 'Cancellations',
+      title: t('Cancellations'),
       url: ROUTES.SETTING_CALENDAR_APPOINTMENT_CANCELLATIONS.main.href,
     },
     {
-      title: 'Quick Tools',
+      title: t('Quick Tools'),
       url: ROUTES.SETTING_CALENDAR_APPOINTMENT_QUICK_TOOLS.main.href,
     },
   ];

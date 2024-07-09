@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FormLabel, Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useEditBusinessCalendarTimeSize } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
@@ -24,6 +25,7 @@ interface IAppointmentIncreament {
 export const AppointmentIncreament: React.FC<IAppointmentIncreament> = (
   props
 ) => {
+  const { t } = useTranslation();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [increament, setIncreament] = useState<number>();
   const theme = useTheme();
@@ -59,14 +61,15 @@ export const AppointmentIncreament: React.FC<IAppointmentIncreament> = (
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Appointment Increments
+          {t('Appointment Increments')}
         </Body2>
         {!editMode && <EditButton onClick={() => setEditMode(true)} />}
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          Select the increments at which appointments can be booked and service
-          durations set.
+          {t(
+            'Select the increments at which appointments can be booked and service durations set.'
+          )}
         </Body2>
       </Grid>
       {editMode ? (
@@ -79,7 +82,7 @@ export const AppointmentIncreament: React.FC<IAppointmentIncreament> = (
               fontSize: '14px',
             }}
           >
-            Increments
+            {t('Increments')}
           </FormLabel>
           <Select
             fullWidth
@@ -94,15 +97,15 @@ export const AppointmentIncreament: React.FC<IAppointmentIncreament> = (
           <Grid>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
               <Button variant='outlined' onClick={() => setEditMode(false)}>
-                Cancel
+                {t('Cancel')}
               </Button>
               <Button
-                sx={{ borderRadius: '10px !important', px: 4 }}
+                sx={{ px: 4 }}
                 variant='contained'
                 disabled={isLoading || props.isLoading}
                 onClick={submitEditBusinessCalendarTimeSize}
               >
-                Save
+                {t('Save')}
               </Button>
             </Box>
           </Grid>
@@ -114,10 +117,10 @@ export const AppointmentIncreament: React.FC<IAppointmentIncreament> = (
           ) : (
             <Grid item mt={2}>
               <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-                Increament
+                {t('Increament')}
               </Body2>
               <Body2 mt={1} fontSize={15} fontWeight={500}>
-                {props.calendarTimeSize} minutes
+                {props.calendarTimeSize} {t('minutes')}
               </Body2>
             </Grid>
           )}

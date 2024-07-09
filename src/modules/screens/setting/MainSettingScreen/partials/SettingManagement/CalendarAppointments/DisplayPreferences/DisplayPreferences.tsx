@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { useGetBranchDisplayPreferencesQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
@@ -19,7 +20,7 @@ export const DisplayPreferences = () => {
     isLoading: displayPerferencesLoading,
     isError,
   } = useGetBranchDisplayPreferencesQuery();
-  console.log('displayPreferences: ', displayPreferences);
+  const { t } = useTranslation();
   return (
     <>
       <Grid
@@ -47,7 +48,7 @@ export const DisplayPreferences = () => {
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}>
           <Grid item mt={4}>
             <Body2 fontWeight={600} fontSize={20}>
-              Display Preferences
+              {t('Display Preferences')}
             </Body2>
           </Grid>
           <VisiblityHours

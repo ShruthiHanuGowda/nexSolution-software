@@ -1,6 +1,9 @@
-import { useState } from 'react'
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+
 import {
+  Modal,
   Paper,
   Table,
   TableBody,
@@ -9,11 +12,9 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { ROUTES } from '@flyksoft/routes/router';
 import { AddSquare } from '@flyksoft/icons/svg';
+
 import { AddPayAdjustmentModal } from '../AddPayAdjustmentModal/AddPayAdjustmentModal';
-import { Modal } from '@flyksoft/design';
-import { FilterDrawer } from '../FilterDrawer/FilterDrawer';
 
 const TABLE_HEADERS = [
   'Name',
@@ -41,11 +42,11 @@ const TABLE_ROWS = [
     ServiceSales: '0.00',
     ServiceComp: '0.00',
     Products: '0',
-    ProductSales: "0.00",
+    ProductSales: '0.00',
     ProductsComp: '0.00',
     Tips: '0.00',
     PayAdjustments: '0.00',
-    Total: "0.00",
+    Total: '0.00',
   },
   {
     Name: 'Saniya-V',
@@ -56,18 +57,18 @@ const TABLE_ROWS = [
     ServiceSales: '250.00',
     ServiceComp: '20',
     Products: '1',
-    ProductSales: "250.00",
+    ProductSales: '250.00',
     ProductsComp: '250.00',
     Tips: '17.00',
     PayAdjustments: '00.00',
-    Total: "268.00",
+    Total: '268.00',
   },
 ];
-
 
 export const TableSimple = () => {
   const [addPayAdjustmentOpen, setAddPayAdjustmentOpen] = useState(false);
   const navigate = useNavigate();
+  const { t } = useTranslation();
   return (
     <>
       <TableContainer component={Paper}>
@@ -80,13 +81,12 @@ export const TableSimple = () => {
                 fontWeight: 600,
                 color: (theme) => theme.palette.text.primary,
                 border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
-
               },
             }}
           >
             <TableRow>
               {TABLE_HEADERS.map((item) => (
-                <TableCell>{item}</TableCell>
+                <TableCell>{t(item)}</TableCell>
               ))}
             </TableRow>
           </TableHead>
@@ -116,7 +116,8 @@ export const TableSimple = () => {
                 sx={{
                   '& td': {
                     fontWeight: '600',
-                    border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
+                    border: (theme: any) =>
+                      `2px solid ${theme.palette.grey[300]}`,
                   },
                 }}
                 key={index}
@@ -132,19 +133,24 @@ export const TableSimple = () => {
                 <TableCell>{row.ProductSales}</TableCell>
                 <TableCell>{row.ProductsComp}</TableCell>
                 <TableCell>{row.Tips}</TableCell>
-                <TableCell sx={{ cursor: 'pointer' }} onClick={() => setAddPayAdjustmentOpen(true)}><AddSquare style={{ width: 15, height: 15 }} /> {row.PayAdjustments}</TableCell>
+                <TableCell
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() => setAddPayAdjustmentOpen(true)}
+                >
+                  <AddSquare style={{ width: 15, height: 15 }} />{' '}
+                  {row.PayAdjustments}
+                </TableCell>
                 <TableCell>{row.Total}</TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
       </TableContainer>
-      <Modal 
-        open={addPayAdjustmentOpen} 
-        onClose={() => setAddPayAdjustmentOpen(false)}>
-        <AddPayAdjustmentModal
-          onClose={() => setAddPayAdjustmentOpen(false)}
-        />
+      <Modal
+        open={addPayAdjustmentOpen}
+        onClose={() => setAddPayAdjustmentOpen(false)}
+      >
+        <AddPayAdjustmentModal onClose={() => setAddPayAdjustmentOpen(false)} />
       </Modal>
     </>
   );

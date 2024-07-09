@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useEditBusinessProcessingAndFinishingTime } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
@@ -15,6 +16,8 @@ interface IPFTime {
 }
 
 export const PFTime: React.FC<IPFTime> = (props) => {
+  const { t } = useTranslation();
+
   const theme = useTheme();
   const [enableProcessing, setEnableProcessing] = useState<boolean>(false);
 
@@ -52,15 +55,14 @@ export const PFTime: React.FC<IPFTime> = (props) => {
     >
       <Grid mt={2} container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Processing & Finishing Time
+          {t('Processing & Finishing Time')}
         </Body2>
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          Processing time is typically used in hair salons for color processing.
-          It represents time where the client is occupied but the service
-          provider can be booked for other services at the same time. It is
-          usually followed by "Finishing Time" at the end of the service.
+          {t(
+            'Processing time is typically used in hair salons for color processing. It represents time where the client is occupied but the service provider can be booked for other services at the same time. It is usually followed by Finishing Time at the end of the service.'
+          )}
         </Body2>
       </Grid>
       <Grid
@@ -93,7 +95,7 @@ export const PFTime: React.FC<IPFTime> = (props) => {
                 disabled={isLoading}
               />
             }
-            label='Enable processing and finishing time'
+            label={t('Enable processing and finishing time')}
           />
         )}
       </Grid>

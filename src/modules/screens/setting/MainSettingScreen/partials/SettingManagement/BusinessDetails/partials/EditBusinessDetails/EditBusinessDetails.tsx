@@ -1,4 +1,5 @@
 import { FunctionComponent, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '@mui/system';
 import { useBusinessDetails } from 'apis/settings/Business/business';
 import { useFormik } from 'formik';
@@ -22,6 +23,7 @@ interface Props {
 export const EditBusinessDetails: FunctionComponent<Props> = ({
   setEditMode,
 }) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const {
     businessDetails,
@@ -71,7 +73,7 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Details
+          {t('Details')}
         </Body2>
       </Grid>
       <Grid item mt={3}>
@@ -82,7 +84,7 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           }}
           mb={1}
         >
-          Service Name
+          {t('Service Name')}
         </Body2>
         <InputText
           disabled={changeBusinessDetailsLoading}
@@ -105,7 +107,7 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           }}
           mb={1}
         >
-          Business Email
+          {t('Business Email')}
         </Body2>
         <InputText
           disabled={changeBusinessDetailsLoading}
@@ -114,7 +116,7 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           value={formik.values.email}
           onChange={formik.handleChange}
           size='small'
-          placeholder='Email'
+          placeholder={t('Email')}
           error={!!formik.errors.email && !!formik.touched.email}
           helperText={
             formik.errors.email && formik.touched.email
@@ -131,7 +133,7 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           }}
           mb={1}
         >
-          Website
+          {t('Website')}
         </Body2>
         <InputText
           disabled={changeBusinessDetailsLoading}
@@ -156,7 +158,7 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           }}
           mb={1}
         >
-          Country
+          {t('Country')}
         </Body2>
         <Select
           name='country'
@@ -180,7 +182,7 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           }}
           mb={1}
         >
-          Currency
+          {t('Currency')}
         </Body2>
         <Select
           name='currencyType'
@@ -204,15 +206,15 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           variant='outlined'
           onClick={() => setEditMode(false)}
         >
-          Cancel
+          {t('Cancel')}
         </Button>
         <Button
           disabled={changeBusinessDetailsLoading || !formik.dirty}
           type='submit'
-          sx={{ borderRadius: '10px !important', px: 4 }}
+          sx={{ px: 4 }}
           variant='contained'
         >
-          Save
+          {t('Save')}
         </Button>
       </Box>
     </Grid>

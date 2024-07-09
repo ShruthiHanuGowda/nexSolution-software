@@ -1,12 +1,19 @@
+import { FC, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
-  Grid
-} from '@flyksoft/design/components';
+  QueryObserverResult,
+  RefetchOptions,
+  RefetchQueryFilters,
+} from 'react-query';
+import { useTheme } from '@mui/system';
+import {
+  getAdvancedSettingResult,
+  updateemployeeAssignments,
+} from 'apis/settings/advanceSetting/advanceSettingApi';
+
+import { Grid } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
-import { getAdvancedSettingResult, updateemployeeAssignments } from 'apis/settings/advanceSetting/advanceSettingApi';
-import { FC, useEffect, useState } from 'react';
-import { QueryObserverResult, RefetchOptions, RefetchQueryFilters } from 'react-query';
 
 interface IEmployeeAssigns {
   name: string;
@@ -19,14 +26,18 @@ interface IConvertedData {
   packages: boolean;
 }
 interface EmployeeAssignmentProps {
-  data: getAdvancedSettingResult["employeeAssignments"],
-  advanceSettingRefetch: <TPageData>(options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>
+  data: getAdvancedSettingResult['employeeAssignments'];
+  advanceSettingRefetch: <TPageData>(
+    options?: (RefetchOptions & RefetchQueryFilters<TPageData>) | undefined
+  ) => Promise<QueryObserverResult<getAdvancedSettingResult, unknown>>;
 }
 
-
-export const EmployeeAssignment: FC<EmployeeAssignmentProps> = ({ data, advanceSettingRefetch }) => {
+export const EmployeeAssignment: FC<EmployeeAssignmentProps> = ({
+  data,
+  advanceSettingRefetch,
+}) => {
   const theme = useTheme();
-
+  const { t } = useTranslation();
   const [employeeAssigns, setEmployeeAssigns] = useState<IEmployeeAssigns[]>([
     { name: 'Services', enabled: false },
     { name: 'Products', enabled: false },
@@ -36,13 +47,14 @@ export const EmployeeAssignment: FC<EmployeeAssignmentProps> = ({ data, advanceS
 
   useEffect(() => {
     if (data) {
-      setEmployeeAssigns([{ name: 'Services', enabled: data.services },
-      { name: 'Products', enabled: data.products },
-      { name: 'GiftCards', enabled: data.giftCards },
-      { name: 'Packages', enabled: data.packages },])
+      setEmployeeAssigns([
+        { name: 'Services', enabled: data.services },
+        { name: 'Products', enabled: data.products },
+        { name: 'GiftCards', enabled: data.giftCards },
+        { name: 'Packages', enabled: data.packages },
+      ]);
     }
-  }, [data])
-
+  }, [data]);
 
   const convertData = (): IConvertedData => {
     const initialData: IConvertedData = {
@@ -79,7 +91,12 @@ export const EmployeeAssignment: FC<EmployeeAssignmentProps> = ({ data, advanceS
       return true;
     }
 
-    if (typeof obj1 !== 'object' || obj1 === null || typeof obj2 !== 'object' || obj2 === null) {
+    if (
+      typeof obj1 !== 'object' ||
+      obj1 === null ||
+      typeof obj2 !== 'object' ||
+      obj2 === null
+    ) {
       return false;
     }
 
@@ -99,21 +116,17 @@ export const EmployeeAssignment: FC<EmployeeAssignmentProps> = ({ data, advanceS
     return true;
   };
 
-
-
   const updateEmployeeAssignmentFunction = async () => {
-    const requestData = await convertData()
+    const requestData = await convertData();
     if (deepEqual(requestData, data)) {
-      await updateemployeeAssignments(requestData)
-      await advanceSettingRefetch()
+      await updateemployeeAssignments(requestData);
+      await advanceSettingRefetch();
     }
-
-  }
-
+  };
 
   useEffect(() => {
-    updateEmployeeAssignmentFunction()
-  }, [employeeAssigns])
+    updateEmployeeAssignmentFunction();
+  }, [employeeAssigns]);
 
   return (
     <Grid
@@ -135,57 +148,58 @@ export const EmployeeAssignment: FC<EmployeeAssignmentProps> = ({ data, advanceS
     >
       <Grid container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Require Employee Assignments
+          {t('Require Employee Assignments')}
         </Body2>
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          This setting makes employee assignments mandatory for certain types of
-          sale items on every checkout. It can be helpful to reduce potential mistakes.
+          {t(
+            'This setting makes employee assignments mandatory for certain types of sale items on every checkout. It can be helpful to reduce potential mistakes.'
+          )}
         </Body2>
       </Grid>
       <Grid item>
         <Body2 mt={3} sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          Require Employee Assignments for:
+          {t('Require Employee Assignments for')}:
         </Body2>
       </Grid>
-      <Grid container direction="column">
-        {
-          employeeAssigns.map((emp) => {
-            return (
-              <Grid item mt={3}>
-                <FormControlLabel
-                  sx={{
-                    marginTop: ' .5rem',
-                    '& .MuiTypography-root': {
-                      fontSize: '14px',
-                      fontWeight: 500,
-                    },
-                  }}
-                  control={
-                    <Switch
-                      defaultChecked={true}
-                      sx={{ mr: 2 }}
-                      size='medium'
-                      checked={emp.enabled}
-                      onChange={() => setEmployeeAssigns((prevState) => {
+      <Grid container direction='column'>
+        {employeeAssigns.map((emp) => {
+          return (
+            <Grid item mt={3}>
+              <FormControlLabel
+                sx={{
+                  marginTop: ' .5rem',
+                  '& .MuiTypography-root': {
+                    fontSize: '14px',
+                    fontWeight: 500,
+                  },
+                }}
+                control={
+                  <Switch
+                    defaultChecked={true}
+                    sx={{ mr: 2 }}
+                    size='medium'
+                    checked={emp.enabled}
+                    onChange={() =>
+                      setEmployeeAssigns((prevState) => {
                         return prevState.map((pre) => {
                           if (pre.name === emp.name) {
-                            return { ...pre, enabled: !pre.enabled }
+                            return { ...pre, enabled: !pre.enabled };
                           } else {
-                            return pre
+                            return pre;
                           }
-                        })
-                      })}
-                    />
-                  }
-                  label={emp.name}
-                />
-              </Grid>
-            )
-          })
-        }
+                        });
+                      })
+                    }
+                  />
+                }
+                label={t(emp.name)}
+              />
+            </Grid>
+          );
+        })}
       </Grid>
     </Grid>
-  )
-} 
+  );
+};

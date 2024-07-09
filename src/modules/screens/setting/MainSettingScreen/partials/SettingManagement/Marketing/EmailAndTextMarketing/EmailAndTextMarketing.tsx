@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { useParams } from 'react-router-dom';
 import { Skeleton } from '@mui/material';
@@ -193,7 +194,7 @@ export const EmailAndTextMarketing = ({ edit }) => {
     validationSchema: campaignSchema,
     onSubmit,
   });
-
+  const { t } = useTranslation();
   return (
     <>
       <form onSubmit={formik.handleSubmit} autoComplete='off'>
@@ -255,14 +256,10 @@ export const EmailAndTextMarketing = ({ edit }) => {
                     }}
                   >
                     <Button variant='outlined' onClick={() => navigate(-1)}>
-                      Cancel
+                      {t('Cancel')}
                     </Button>
-                    <Button
-                      sx={{ borderRadius: '10px !important', px: 4 }}
-                      variant='contained'
-                      type='submit'
-                    >
-                      Next
+                    <Button sx={{ px: 4 }} variant='contained' type='submit'>
+                      {t('Next')}
                     </Button>
                   </Box>
                 </Grid>

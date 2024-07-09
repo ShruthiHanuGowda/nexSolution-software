@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FormLabel, Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useEditBusinessSelfCancellation } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
@@ -28,6 +29,7 @@ interface ISelfProps {
 
 export const Self: React.FC<ISelfProps> = (props) => {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [editMode, setEditMode] = useState<boolean>(false);
   const [selfCancelation, setSelfCancelation] = useState<number>();
 
@@ -69,16 +71,15 @@ export const Self: React.FC<ISelfProps> = (props) => {
     >
       <Grid mt={2} container justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
-          Allow self-cancellations
+          {t('Allow self-cancellations')}
         </Body2>
         {!editMode && <EditButton onClick={() => setEditMode(true)} />}
       </Grid>
       <Grid item mt={2}>
         <Body2 sx={{ color: '#808080' }} fontWeight={500} fontSize={14}>
-          Allow customers to cancel their appointment themselves using a link in
-          automated emails and text messages. Self-cancellations are allowed up
-          to the selected number of hours before the appointment time. After
-          that time they will be prompted to call the business instead.
+          {t(
+            'Allow customers to cancel their appointment themselves using a link in automated emails and text messages. Self-cancellations are allowed up to the selected number of hours before the appointment time. After that time they will be prompted to call the business instead.'
+          )}
         </Body2>
       </Grid>
       <Grid
@@ -100,7 +101,7 @@ export const Self: React.FC<ISelfProps> = (props) => {
                 fontSize: '14px',
               }}
             >
-              Allow self-cancellations
+              {t('Allow self-cancellations')}
             </FormLabel>
             <Select
               fullWidth
@@ -117,15 +118,15 @@ export const Self: React.FC<ISelfProps> = (props) => {
                 sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
               >
                 <Button variant='outlined' onClick={() => setEditMode(false)}>
-                  Cancel
+                  {t('Cancel')}
                 </Button>
                 <Button
-                  sx={{ borderRadius: '10px !important', px: 4 }}
+                  sx={{ px: 4 }}
                   variant='contained'
                   disabled={isLoading}
                   onClick={submitBusinessSelfCancellation}
                 >
-                  Save
+                  {t('Save')}
                 </Button>
               </Box>
             </Grid>
@@ -137,10 +138,10 @@ export const Self: React.FC<ISelfProps> = (props) => {
             ) : (
               <Grid item mt={2}>
                 <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-                  Week starts on
+                  {t('Week starts on')}
                 </Body2>
                 <Body2 mt={1} fontSize={15} fontWeight={500}>
-                  {`Only within ${props.self} hours of booking online`}
+                  {`${t('Only within')} ${props.self} ${t('hours of booking online')}`}
                 </Body2>
               </Grid>
             )}

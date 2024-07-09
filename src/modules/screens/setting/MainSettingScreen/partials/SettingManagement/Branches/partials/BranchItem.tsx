@@ -1,4 +1,5 @@
 import { Fragment, FunctionComponent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useTheme } from '@mui/material';
 import { useToggleBranchActivation } from 'apis/settings/Business/branch';
@@ -23,7 +24,7 @@ interface Props {
 const BranchItem: FunctionComponent<Props> = ({ branch }) => {
   const theme = useTheme();
   const { toggleBranchActivation, isLoading } = useToggleBranchActivation();
-
+  const { t } = useTranslation();
   const handleToggleActivation = async () => {
     toggleBranchActivation({ branchID: branch.id, isActive: !branch.isActive });
   };
@@ -88,17 +89,17 @@ const BranchItem: FunctionComponent<Props> = ({ branch }) => {
                 size='small'
                 startIcon={<EditSvg />}
               >
-                Edit
+                {t('Edit')}
               </Button>
             </Link>
           )}
         </Grid>
         {branch.isActive && (
           <Fragment>
-            <BranchDataRow title='Address' value={branch.address} />
-            <BranchDataRow title='Email' value={branch.email} />
+            <BranchDataRow title={t('Address')} value={branch.address} />
+            <BranchDataRow title={t('Email')} value={branch.email} />
             <BranchDataRow
-              title='Phone Number'
+              title={t('Phone Number')}
               value={joinPhonePrefixAndNumber(branch.phone)}
             />
           </Fragment>

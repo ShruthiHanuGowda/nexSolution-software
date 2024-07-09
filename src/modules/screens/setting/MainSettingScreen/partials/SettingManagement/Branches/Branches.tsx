@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useGetBranches } from 'apis/settings/Business/branch';
@@ -16,6 +17,7 @@ export const Branches = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const { branches, isLoading } = useGetBranches();
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <>
@@ -44,12 +46,14 @@ export const Branches = () => {
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}>
           <Grid item mt={4}>
             <Body2 fontWeight={600} fontSize={20}>
-              Branches
+              {t('Branches')}
             </Body2>
           </Grid>
           <Grid item mt={2}>
             <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-              Manage your business locations, contact information and tax rates.
+              {t(
+                'Manage your business locations, contact information and tax rates.'
+              )}
             </Body2>
           </Grid>
           {isLoading &&
@@ -74,7 +78,7 @@ export const Branches = () => {
                 }}
                 onClick={() => navigate(ROUTES.SETTING_ADD_BRANCHES.main.href)}
               >
-                Add Branch
+                {t('Add Branch')}
               </Body2>
             </Box>
           </Grid>
