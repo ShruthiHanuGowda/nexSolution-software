@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { usedailyInformation } from 'apis/Dashboard/useDashboard';
+import { useGetDailyInformation } from 'apis/Dashboard/DashboardApi';
 
 import { Grid, useTheme } from '@flyksoft/design';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
@@ -8,7 +8,7 @@ import { DashboardClientInfoCard } from './partials';
 
 export const DashboardClientInfo = () => {
   const theme = useTheme();
-  const { data, isLoading } = usedailyInformation();
+  const { data, isLoading } = useGetDailyInformation();
   const { t } = useTranslation();
 
   if (isLoading) {
