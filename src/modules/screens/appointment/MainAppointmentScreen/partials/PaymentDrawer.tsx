@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button, Typography } from '@mui/material';
 import {
   useGetInvoiceDetail,
@@ -37,6 +38,7 @@ export const initialPaymentInfo = {
 export const paymentDrawerAtom = atom('');
 export const paymentAtom = atom(initialPaymentInfo);
 export const PaymentDrawer = () => {
+  const { t } = useTranslation();
   const [paymentMethods, setPaymentMethods] = useState([]);
   const [openSelf, setOpenSelf] = useState(false);
   const [openWarning, setOpenWarning] = useState(false);
@@ -185,7 +187,7 @@ export const PaymentDrawer = () => {
                 setPaymentDrawer('');
               }}
             />
-            <H5>Payment</H5>
+            <H5>{t('Payment')}</H5>
           </Box>
           <Divider />
           <Box
@@ -205,7 +207,7 @@ export const PaymentDrawer = () => {
             >
               <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  Subtotal
+                  {t('Subtotal')}
                 </Typography>
                 <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                   {invoiceDetails?.subTotal}
@@ -219,7 +221,7 @@ export const PaymentDrawer = () => {
                 }}
               >
                 <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  Vat
+                  {t('Vat')}
                 </Typography>
                 <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                   {invoiceDetails?.vatTotal}
@@ -228,7 +230,7 @@ export const PaymentDrawer = () => {
               {invoiceDetails?.tipTotal && (
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                   <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                    Tip
+                    {t('Tip')}
                   </Typography>
                   <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                     {invoiceDetails?.tipTotal}
@@ -237,7 +239,7 @@ export const PaymentDrawer = () => {
               )}
               <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
-                  Total
+                  {t('Total')}
                 </Typography>
                 <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
                   {invoiceDetails?.grandTotal}
@@ -298,7 +300,7 @@ export const PaymentDrawer = () => {
                       sx={{ display: 'flex', justifyContent: 'space-between' }}
                     >
                       <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                        Use point discount
+                        {t('Use point discount')}
                       </Typography>
                       <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                         {paymentInfo.usedPoints.discount}
@@ -310,7 +312,7 @@ export const PaymentDrawer = () => {
                       sx={{ display: 'flex', justifyContent: 'space-between' }}
                     >
                       <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                        Gift card
+                        {t('Gift card')}
                       </Typography>
                       <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
                         {paymentInfo.giftCard.balance}
@@ -347,7 +349,7 @@ export const PaymentDrawer = () => {
                   }}
                 >
                   <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                    Amount to charge
+                    {t('Amount to charge')}
                   </Typography>
                   <InputText
                     type='number'
@@ -416,7 +418,7 @@ export const PaymentDrawer = () => {
                       variant='contained'
                       onClick={() => setUserPoint(true)}
                     >
-                      Use Point
+                      {t('Use Point')}
                     </Button>
                   )}
                   {!paymentInfo.selfPayment && (
@@ -425,7 +427,7 @@ export const PaymentDrawer = () => {
                       variant='contained'
                       onClick={() => setOpenSelf(true)}
                     >
-                      Self Checkout
+                      {t('Self Checkout')}
                     </Button>
                   )}
                   {paymentMethods?.map((item) => (
@@ -493,7 +495,7 @@ export const PaymentDrawer = () => {
                         );
                       }}
                     >
-                      Credit Card
+                      {t('Credit Card')}
                     </Button>
                   )}
                   {!paymentInfo.cash && (
@@ -525,7 +527,7 @@ export const PaymentDrawer = () => {
                         );
                       }}
                     >
-                      Cash
+                      {t('Cash')}
                     </Button>
                   )}
 
@@ -535,7 +537,7 @@ export const PaymentDrawer = () => {
                       variant='contained'
                       onClick={() => setGiftCart(true)}
                     >
-                      Gift Card
+                      {t('Gift Card')}
                     </Button>
                   )}
                   <Button
@@ -543,7 +545,7 @@ export const PaymentDrawer = () => {
                     variant='contained'
                     onClick={() => setCustomerBalance(true)}
                   >
-                    Customer Balance
+                    {t('Customer Balance')}
                   </Button>
                 </Box>
               )}
