@@ -111,7 +111,8 @@ export const FinalCheckoutDrawer = () => {
                 }}
               />
               <H5>
-                Sale #{invoiceDetails?.invoiceNumber} ({invoiceDetails?.status})
+                {t('Sale')} #{invoiceDetails?.invoiceNumber} (
+                {invoiceDetails?.status})
               </H5>
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
@@ -143,7 +144,7 @@ export const FinalCheckoutDrawer = () => {
                     handleClose();
                   }}
                 >
-                  Add Notes
+                  {t('Add Notes')}
                 </MenuItem>
                 <MenuItem
                   onClick={() => {
@@ -151,7 +152,7 @@ export const FinalCheckoutDrawer = () => {
                     handleClose();
                   }}
                 >
-                  Refund
+                  {t('Refund')}
                 </MenuItem>
                 <MenuItem
                   onClick={() => {
@@ -159,7 +160,7 @@ export const FinalCheckoutDrawer = () => {
                     handleClose();
                   }}
                 >
-                  Print Receipt
+                  {t('Print Receipt')}
                 </MenuItem>
                 <MenuItem
                   onClick={() => {
@@ -167,7 +168,7 @@ export const FinalCheckoutDrawer = () => {
                     handleClose();
                   }}
                 >
-                  Send Receipt
+                  {t('Send Receipt')}
                 </MenuItem>
               </StyledMenu>
             </Box>
@@ -184,7 +185,7 @@ export const FinalCheckoutDrawer = () => {
                 }}
               >
                 <Typography fontSize={14} fontWeight={600}>
-                  Notes
+                  {t('Notes')}
                 </Typography>
                 <Box
                   sx={{
@@ -315,18 +316,18 @@ export const FinalCheckoutDrawer = () => {
                             marginRight: '8px',
                           }}
                         >
-                          AED {item.actualPrice}
+                          {t('AED')} {item.actualPrice}
                         </span>
-                        AED {Number(item.discountedPrice).toFixed(2)}
+                        {t('AED')} {Number(item.discountedPrice).toFixed(2)}
                       </>
                     ) : (
-                      `AED ${Number(item.discountedPrice).toFixed(2)}`
+                      `${t('AED')} ${Number(item.discountedPrice).toFixed(2)}`
                     )}
                   </Typography>
                 </Box>
                 <Box sx={{ display: 'flex', gap: 1 }}>
                   <Typography fontSize={12} fontWeight={400} color='#808080'>
-                    with
+                    {t('with')}
                   </Typography>
                   <Typography fontSize={14} fontWeight={500}>
                     {item?.employee?.firstName} {item?.employee?.lastName}
@@ -346,7 +347,7 @@ export const FinalCheckoutDrawer = () => {
                 </Box>
                 <Box sx={{ display: 'flex', gap: 1 }}>
                   <Typography fontSize={12} fontWeight={400} color='#808080'>
-                    sold by
+                    {t('sold by')}
                   </Typography>
                   <Typography fontSize={14} fontWeight={500}>
                     {item?.employee?.firstName} {item?.employee?.lastName}
@@ -364,7 +365,7 @@ export const FinalCheckoutDrawer = () => {
                         fontWeight: '600',
                       }}
                     >
-                      Gift Card #{item?.code}
+                      {t('Gift Card')} #{item?.code}
                     </Typography>
                   </Box>
                   <Typography fontSize={12} fontWeight={500}>
@@ -373,7 +374,7 @@ export const FinalCheckoutDrawer = () => {
                 </Box>
                 <Box sx={{ display: 'flex', gap: 1 }}>
                   <Typography fontSize={12} fontWeight={400} color='#808080'>
-                    customer
+                    {t('customer')}
                   </Typography>
                   <Typography fontSize={14} fontWeight={500}>
                     {item?.customer?.firstName} {item?.customer?.lastName}
@@ -393,7 +394,7 @@ export const FinalCheckoutDrawer = () => {
                 </Box>
                 <Box sx={{ display: 'flex', gap: 1 }}>
                   <Typography fontSize={12} fontWeight={400} color='#808080'>
-                    sold by
+                    {t('sold by')}
                   </Typography>
                   <Typography fontSize={14} fontWeight={500}>
                     {item?.employee?.firstName} {item?.employee?.lastName}
@@ -413,7 +414,7 @@ export const FinalCheckoutDrawer = () => {
                 </Box>
                 <Box sx={{ display: 'flex', gap: 1 }}>
                   <Typography fontSize={12} fontWeight={400} color='#808080'>
-                    sold by
+                    {t('sold by')}
                   </Typography>
                   <Typography fontSize={14} fontWeight={500}>
                     {item?.employee?.firstName} {item?.employee?.lastName}
@@ -434,7 +435,7 @@ export const FinalCheckoutDrawer = () => {
           >
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
               <Typography fontSize={14} fontWeight={500}>
-                Subtotal
+                {t('Subtotal')}
               </Typography>
               <Typography fontSize={14} fontWeight={500}>
                 {invoiceDetails?.currencyType} {invoiceDetails?.subTotal}
@@ -442,7 +443,7 @@ export const FinalCheckoutDrawer = () => {
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
               <Typography fontSize={14} fontWeight={500}>
-                Vat
+                {t('Vat')}
               </Typography>
               <Typography fontSize={14} fontWeight={500}>
                 {invoiceDetails?.currencyType} {invoiceDetails?.vatTotal}
@@ -450,7 +451,7 @@ export const FinalCheckoutDrawer = () => {
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
               <Typography fontSize={14} fontWeight={500}>
-                Tip
+                {t('Tip')}
               </Typography>
               <Typography fontSize={14} fontWeight={500}>
                 {invoiceDetails?.currencyType} {invoiceDetails?.tipTotal}
@@ -458,7 +459,7 @@ export const FinalCheckoutDrawer = () => {
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
               <Typography fontSize={14} fontWeight={600}>
-                Total
+                {t('Total')}
               </Typography>
               <Typography fontSize={14} fontWeight={600}>
                 {invoiceDetails?.currencyType} {invoiceDetails?.grandTotal}
@@ -505,13 +506,13 @@ export const FinalCheckoutDrawer = () => {
           <Typography
             sx={{ fontSize: '14px', fontWeight: '500', color: '#808080' }}
           >
-            Sale Details
+            {t('Sale Details')}
           </Typography>
 
           <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
             <PersonSvg sx={{ width: '16px', height: '16px' }} />
             <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
-              Created by {invoiceDetails?.addedBy?.firstName}{' '}
+              {t('Created by')} {invoiceDetails?.addedBy?.firstName}{' '}
               {invoiceDetails?.addedBy?.lastName} on{' '}
               {formatDateToMonth(invoiceDetails?.addedBy?.createdAt)}
             </Typography>
@@ -520,8 +521,8 @@ export const FinalCheckoutDrawer = () => {
             <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
               <PersonSvg sx={{ width: '16px', height: '16px' }} />
               <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
-                Last Updated by {invoiceDetails?.updatedBy?.firstName}{' '}
-                {invoiceDetails?.updatedBy?.lastName} on{' '}
+                {t('Last Updated by')} {invoiceDetails?.updatedBy?.firstName}{' '}
+                {invoiceDetails?.updatedBy?.lastName} {t('on')}{' '}
                 {formatDateToMonth(invoiceDetails?.updatedBy?.updatedAt)}
               </Typography>
             </Box>

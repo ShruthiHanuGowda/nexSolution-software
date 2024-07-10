@@ -210,7 +210,7 @@ export const PaymentDrawer = () => {
                   {t('Subtotal')}
                 </Typography>
                 <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  {invoiceDetails?.subTotal}
+                  {t(invoiceDetails?.currencyType)} {invoiceDetails?.subTotal}
                 </Typography>
               </Box>
               <Box
@@ -224,7 +224,7 @@ export const PaymentDrawer = () => {
                   {t('Vat')}
                 </Typography>
                 <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  {invoiceDetails?.vatTotal}
+                  {t(invoiceDetails?.currencyType)} {invoiceDetails?.vatTotal}
                 </Typography>
               </Box>
               {invoiceDetails?.tipTotal && (
@@ -233,7 +233,7 @@ export const PaymentDrawer = () => {
                     {t('Tip')}
                   </Typography>
                   <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                    {invoiceDetails?.tipTotal}
+                    {t(invoiceDetails?.currencyType)} {invoiceDetails?.tipTotal}
                   </Typography>
                 </Box>
               )}
@@ -242,7 +242,7 @@ export const PaymentDrawer = () => {
                   {t('Total')}
                 </Typography>
                 <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
-                  {invoiceDetails?.grandTotal}
+                  {t(invoiceDetails?.currencyType)} {invoiceDetails?.grandTotal}
                 </Typography>
               </Box>
             </Box>
