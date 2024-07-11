@@ -1,7 +1,8 @@
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
+import dayjs from 'dayjs';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { IDiscount } from 'types/Setting/Discount/Discount';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -15,13 +16,19 @@ export const useAddDiscount = () => {
     isLoading,
     isSuccess,
   } = useMutation({
-    mutationFn: (discount: IDiscount) =>{
+    mutationFn: (discount: IDiscount) => {
       // alert("ss")
-// console.log(discount,discount.expires?.date,dayjs(discount.expires?.date).locale());
-// const discountTemp={...discount,startDate:dayjs(discount.startDate).format("YYYY-MM-DD"),expires:{...discount.expires,date:dayjs(discount.expires?.date).format('YYYY-MM-DD')}}
-      return axios.post(`${BASE_URL}/discount`, discount)
-  
-
+      const discountTemp = {
+        ...discount,
+        startDate: dayjs(discount.startDate).format('YYYY-MM-DD'),
+        expires: {
+          ...discount.expires,
+          date: discount.expires?.date
+            ? dayjs(discount.expires?.date).format('YYYY-MM-DD')
+            : discount.expires?.date,
+        },
+      };
+      return axios.post(`${BASE_URL}/discount`, discountTemp);
     },
     onSuccess: () => {
       queryClient.invalidateQueries(['discounts']);
@@ -80,7 +87,10 @@ export const useGetDiscounts = (page: number) => {
   );
 };
 
-const fetchDiscountDetail = async (discountID: string, token: string) => {
+const fetchDiscountDetail = async (
+  discountID: string,
+  token: string
+): Promise<{}> => {
   const response = await fetch(`${BASE_URL}/discount/${discountID}/details`, {
     headers: {
       token: token,
@@ -95,7 +105,7 @@ const fetchDiscountDetail = async (discountID: string, token: string) => {
 export const useGetDiscountDetails = (discountID: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['discount-details',discountID],
+    ['discount-details', discountID],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
@@ -117,8 +127,23 @@ export const useEditDiscount = () => {
     isSuccess,
   } = useMutation({
     mutationKey: ['update-discount'],
-    mutationFn: (discount: IDiscount) =>
-      axios.put(`${BASE_URL}/discount`, discount),
+    mutationFn: (discount: IDiscount) => {
+      const discountTemp = {
+        ...discount,
+        startDate: discount.startDate
+          ? dayjs(String(discount.startDate)).format('YYYY-MM-DD')
+          : discount.startDate,
+        expires: {
+          ...discount.expires,
+          date:
+            discount.expires?.date !== ''
+              ? dayjs(String(discount.expires?.date)).format('YYYY-MM-DD')
+              : null,
+        },
+      };
+      alert(dayjs(discount.startDate));
+      return axios.put(`${BASE_URL}/discount`, discountTemp);
+    },
     onSuccess: () => {
       queryClient.invalidateQueries(['discounts']);
       queryClient.invalidateQueries(['discount-details']);
