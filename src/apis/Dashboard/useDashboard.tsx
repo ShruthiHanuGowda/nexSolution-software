@@ -1,5 +1,5 @@
 import { useQuery } from "react-query";
-import { DashBoardTopEmployeesApi, DashBoardTopEmployeesResult, DashBoarddailyInformationApi, DashBoardsalesGraphApi, DashBoardsalesGraphResult, dailyInformationApiResult } from "./DashboardApi";
+import { DashBoardTodoListApi, DashBoardTodoListApiResult, DashBoardTopEmployeesApi, DashBoardTopEmployeesResult, DashBoarddailyInformationApi, DashBoardsalesGraphApi, DashBoardsalesGraphResult, dailyInformationApiResult } from "./DashboardApi";
 
 export const usedailyInformation = (options?: any) => {
     const result = useQuery<dailyInformationApiResult>(
@@ -26,6 +26,15 @@ export const useDashBoardTopEmployees = (startDate: string, endDate?: string, pa
     const result = useQuery<DashBoardTopEmployeesResult>(
         ['dashboad', 'DashBoardTopEmployees'],
         async () => await DashBoardTopEmployeesApi(startDate, endDate, page, itemCount),
+        options
+    );
+    return result;
+};
+
+export const useDashBoardTodoList = (startDate: string, endDate?: string, page?: number, itemCount?: number, options?: any) => {
+    const result = useQuery<DashBoardTodoListApiResult>(
+        ['dashboad', 'todolist'],
+        async () => await DashBoardTodoListApi(startDate, endDate, page, itemCount),
         options
     );
     return result;
