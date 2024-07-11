@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { IconButton, Menu, MenuItem, styled, Typography } from '@mui/material';
 import { useGetAppointmentDetails } from 'apis/Appointment/AppointmentApi';
 import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
@@ -27,7 +28,7 @@ export const CheckoutDrawer = () => {
   const [openSendReceiptModal, setSendReceiptModal] = useState(false);
   const [openPrintModal, setOpenPrintModal] = useState(false);
   const { data: appointmentDetails } = useGetAppointmentDetails(checkoutDrawer);
-
+  const { t } = useTranslation();
   const { data: invoiceDetails } = useGetInvoiceDetail(
     appointmentDetails?.invoice
   );
@@ -98,7 +99,7 @@ export const CheckoutDrawer = () => {
                   setCheckoutDrawer('');
                 }}
               />
-              <H5>Checkout</H5>
+              <H5>{t('Checkout')}</H5>
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
               <IconButton
@@ -124,13 +125,13 @@ export const CheckoutDrawer = () => {
                 }}
               >
                 <MenuItem onClick={() => setOpenSaleNoteModal(true)}>
-                  Add Notes
+                  {t('Add Notes')}
                 </MenuItem>
                 <MenuItem onClick={() => setOpenPrintModal(true)}>
-                  Print Receipt(Preview)
+                  {t('Print Receipt(Preview)')}
                 </MenuItem>
                 <MenuItem onClick={() => setSendReceiptModal(true)}>
-                  Send Receipt(Preview)
+                  {t('Send Receipt(Preview)')}
                 </MenuItem>
               </StyledMenu>
             </Box>
@@ -147,7 +148,7 @@ export const CheckoutDrawer = () => {
                 }}
               >
                 <Typography fontSize={14} fontWeight={600}>
-                  Notes
+                  {t('Notes')}
                 </Typography>
                 <Box
                   sx={{
@@ -190,7 +191,7 @@ export const CheckoutDrawer = () => {
         >
           <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
             <Typography fontSize={14} fontWeight={600}>
-              Subtotal
+              {t('Subtotal')}
             </Typography>
             <Typography fontSize={14} fontWeight={600}>
               {invoiceDetails?.currencyType} {invoiceDetails?.subTotal}
@@ -220,7 +221,7 @@ export const CheckoutDrawer = () => {
                 setCheckoutDrawer('');
               }}
             >
-              Checkout
+              {t('Checkout')}
             </Button>
           </Box>
         </Box>

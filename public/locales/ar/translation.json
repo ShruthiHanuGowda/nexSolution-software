@@ -766,5 +766,13 @@
   "Only customers eligible for marketing emails are included.": "يتم تضمين العملاء الذين يحق لهم تلقي رسائل البريد الإلكتروني التسويقية فقط.",
   "No customers match your filters right now.": "لا يتوافق أي عميل مع مرشحاتك في الوقت الحالي.",
   "Enter campaign name": "أدخل اسم الحملة",
-  "Enter a subject line": "أدخل سطر الموضوع"
+  "Enter a subject line": "أدخل سطر الموضوع",
+  "AED": "درهم",
+  "Amount to charge": "مبلغ الشحن",
+  "Tip": "البقشيش",
+  "Customer Balance": "رصيد العميل",
+  "Credit Card": "بطاقة ائتمان",
+  "Self Checkout": "الدفع الذاتي",
+  "Use Point": "استخدام النقاط",
+  "Reopen": "إعادة فتح"
 }

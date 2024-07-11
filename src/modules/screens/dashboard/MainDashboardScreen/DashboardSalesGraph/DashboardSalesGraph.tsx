@@ -1,9 +1,9 @@
-import { Select, Typography } from '@mui/material';
-import { LineChart } from '@mui/x-charts';
-import { useDashBoardsalesGraph } from 'apis/Dashboard/useDashboard';
-import dayjs from 'dayjs';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Select, Typography } from '@mui/material';
+import { LineChart } from '@mui/x-charts';
+import { useGetSaleInfo } from 'apis/Dashboard/DashboardApi';
+import dayjs from 'dayjs';
 
 import { Body2, Box, H5, MenuItem, Subtitle3 } from '@flyksoft/design';
 import { ArrowLeft, ArrowRight } from '@flyksoft/icons/svg';
@@ -30,7 +30,7 @@ export const DashboardSalesGraph = () => {
     startDate: string;
     endDate: string | null;
   }>({ startDate: dayjs(new Date()).format('YYYY-MM-DD'), endDate: null });
-  const { data, isLoading, refetch } = useDashBoardsalesGraph(
+  const { data, isLoading, refetch } = useGetSaleInfo(
     date.startDate,
     date.endDate
   );
@@ -97,8 +97,6 @@ export const DashboardSalesGraph = () => {
             >{`${String(dayjs(date.startDate).format('YYYY-MM-DD')) + String(date.endDate ? ' to ' + dayjs(date.endDate).format('YYYY-MM-DD') : '')}`}</MenuItem>
 
             {[
-             
-
               {
                 value: `${String(dayjs(new Date()).format('YYYY-MM-DD'))}`,
                 lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})`,
@@ -154,10 +152,10 @@ export const DashboardSalesGraph = () => {
             gap: 1,
           }}
         >
-          <Subtitle3 sx={{ fontFamily: "inter" }}>
+          <Subtitle3 sx={{ fontFamily: 'inter' }}>
             {t('Appointment')}: {data?.appointmentCount}
           </Subtitle3>
-          <Subtitle3 sx={{ fontFamily:  "inter" }}>
+          <Subtitle3 sx={{ fontFamily: 'inter' }}>
             {t('Appointment Value')}: {data?.totalValue} {data?.currencyType}
           </Subtitle3>
         </Box>

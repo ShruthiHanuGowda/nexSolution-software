@@ -183,13 +183,13 @@ export const PackagesTab = () => {
                     <TableCell style={{ borderBottom: 'none' }}>
                       {item?.currencyType} {service?.groupPrice}
                     </TableCell>
-                    <TableCell style={{ borderBottom: 'none' }}>
+                    <TableCell align='center' style={{ borderBottom: 'none' }}>
                       {service?.quantity}
                     </TableCell>
-                    <TableCell style={{ borderBottom: 'none' }}>
+                    <TableCell align='center' style={{ borderBottom: 'none' }}>
                       {service?.initialQuantity}
                     </TableCell>
-                    <TableCell style={{ borderBottom: 'none' }}>
+                    <TableCell align='center' style={{ borderBottom: 'none' }}>
                       {service?.usedQuantity}
                     </TableCell>
                   </TableRow>

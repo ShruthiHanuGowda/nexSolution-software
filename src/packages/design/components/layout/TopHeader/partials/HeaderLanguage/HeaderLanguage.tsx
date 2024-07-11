@@ -3,7 +3,10 @@ import i18next from 'i18next';
 import { useAtom } from 'jotai';
 import { atomWithStorage } from 'jotai/utils';
 
-import { Avatar, Box, H5 } from '@flyksoft/design';
+import { Box, H5 } from '@flyksoft/design';
+
+import use from '../../../../../../../../public/america-5381699.svg';
+import uae from '../../../../../../../../public/uae-5342435_640.png';
 
 export const languageAtom = atomWithStorage('lang', 'en');
 export const HeaderLanguage = () => {
@@ -37,7 +40,12 @@ export const HeaderLanguage = () => {
           backgroundColor: (theme) => theme.palette.grey[100],
         }}
       >
-        <Avatar sx={{ width: 35, height: 35 }} />
+        {/* <Avatar sx={{ width: 35, height: 35 }} /> */}
+        {language === 'en' ? (
+          <img src={use} alt='usa' style={{ width: 35, height: 35 }} />
+        ) : (
+          <img src={uae} alt='uae' style={{ width: 35, height: 35 }} />
+        )}
         <H5 sx={{ fontWeight: '600' }}>{language === 'en' ? 'EN' : 'AR'}</H5>
       </Box>
     </>

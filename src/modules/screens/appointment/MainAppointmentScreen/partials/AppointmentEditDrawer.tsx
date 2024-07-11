@@ -106,13 +106,20 @@ export const AppointmentEditDrawer = () => {
   const addService = (service) => {
     // Calculate the startAt for the new service
     const lastService = services[services.length - 1];
-    const startAt = lastService
-      ? addMinutes(lastService.startAt, lastService.duration)
-      : get24HourTimeFromISOString(timeInfo?.time?.startStr);
+    let startAt;
+
+    if (lastService) {
+      startAt = addMinutes(lastService.startAt, lastService.duration);
+    } else {
+      // Use startTime directly instead of getting it again
+      startAt = get24HourTimeFromISOString(startTime);
+    }
+
     // Add the new service with the calculated startAt
     const newService = { ...service, startAt };
     setServices([...services, newService]);
   };
+
   const customersList =
     customers?.results?.map((customer) => ({
       label: customer.name,

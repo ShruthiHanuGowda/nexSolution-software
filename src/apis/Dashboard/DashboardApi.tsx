@@ -1,81 +1,90 @@
+import { useQuery } from 'react-query';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
+import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 
-
-
 export interface dailyInformationApiResult {
-
   appointmentsCompleted: {
-    total: number,
-    completed: number
-  },
+    total: number;
+    completed: number;
+  };
   onlineCustomers: {
-    total: number,
-    online: number
-  },
+    total: number;
+    online: number;
+  };
   newCustomers: {
-    total: number,
-    new: number
-  }
-
+    total: number;
+    new: number;
+  };
 }
-export const DashBoarddailyInformationApi = async (): Promise<dailyInformationApiResult> => {
-  const response = await axios.get(`${BASE_URL}/dailyInformation`);
-  if (response.status !== 200) {
-    throw new Error(response.statusText);
-  }
-  return response.data;
-}
+export const DashBoarddailyInformationApi =
+  async (): Promise<dailyInformationApiResult> => {
+    const response = await axios.get(`${BASE_URL}/dailyInformation`);
+    if (response.status !== 200) {
+      throw new Error(response.statusText);
+    }
+    return response.data;
+  };
 
 export interface DashBoardsalesGraphResult {
-
-  appointmentCount: number,
-  totalValue: number,
-  currencyType: string,
+  appointmentCount: number;
+  totalValue: number;
+  currencyType: string;
   results: {
-    date: string,
-    price: number
-  }[]
-
+    date: string;
+    price: number;
+  }[];
 }
 
-export const DashBoardsalesGraphApi = async (startDate: string, endDate?: string | null): Promise<DashBoardsalesGraphResult> => {
-  const response = await axios.get(`${BASE_URL}/salesGraph`, { params: { startDate, endDate } });
+export const DashBoardsalesGraphApi = async (
+  startDate: string,
+  endDate?: string | null
+): Promise<DashBoardsalesGraphResult> => {
+  const response = await axios.get(`${BASE_URL}/salesGraph`, {
+    params: { startDate, endDate },
+  });
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
   return response.data;
-}
-
-
-
+};
 
 export interface DashBoardTopEmployeesResult {
-  maxItemsCount: number,
-  currentPage: number,
-  lastPage: number,
+  maxItemsCount: number;
+  currentPage: number;
+  lastPage: number;
   results: {
-    id: string,
-    name: string,
-    image: string,
-    createdAt: string,
-    hoursOfWork: number,
-    servicesDone: number,
+    id: string;
+    name: string;
+    image: string;
+    createdAt: string;
+    hoursOfWork: number;
+    servicesDone: number;
     phone: {
-      prefix: string,
-      number: string
-    },
-    email: string
-  }[]
+      prefix: string;
+      number: string;
+    };
+    email: string;
+  }[];
 }
-export const DashBoardTopEmployeesApi = async (startDate: string, endDate?: string, page?: number, itemCount?: number): Promise<DashBoardTopEmployeesResult> => {
-  const response = await axios.get(`${BASE_URL}/topEmployees`, { params: { startDate, endDate, page, itemCount } });
+export const DashBoardTopEmployeesApi = async (
+  startDate: string,
+  endDate?: string,
+  page?: number,
+  itemCount?: number
+): Promise<DashBoardTopEmployeesResult> => {
+  const response = await axios.get(`${BASE_URL}/topEmployees`, {
+    params: { startDate, endDate, page, itemCount },
+  });
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
   return response.data;
-}
+};
+
 
 export interface DashBoardTodoListApiResult{
   
@@ -101,3 +110,130 @@ export const DashBoardTodoListApi = async (startDate: string, endDate?: string,p
 }
 
 
+const fetchDailyInformation = async (branchId: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/dailyInformation`, {
+    headers: {
+      token: token,
+      branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetDailyInformation = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useQuery(
+    ['dailyInformation', branchId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchDailyInformation(branchId!, loginResponse?.accessToken);
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const fetchSaleInfo = async (
+  branchId: string,
+  startDate: string,
+  endDate: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/salesGraph?startDate=${startDate}`,
+    {
+      headers: {
+        token: token,
+        branchId,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetSaleInfo = (startDate: string, endDate: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useQuery(
+    ['saleInformation', branchId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchSaleInfo(
+        branchId!,
+        startDate,
+        endDate,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const fetchTopEmployees = async (
+  branchId: string,
+  startDate: string,
+  endDate: string,
+  page: number,
+  itemCount: number,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/topEmployees?startDate=${startDate}&endDate=${endDate}&page=${page}&itemCount=${itemCount}`,
+    {
+      headers: {
+        token: token,
+        branchId,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetTopEmployees = (
+  startDate: string,
+  endDate: string,
+  page: number,
+  itemCount: number
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useQuery(
+    ['topEmployees', branchId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchTopEmployees(
+        branchId!,
+        startDate,
+        endDate,
+        page,
+        itemCount,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};

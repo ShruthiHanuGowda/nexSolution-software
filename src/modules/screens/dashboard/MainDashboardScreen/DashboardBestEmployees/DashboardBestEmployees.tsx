@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useDashBoardTopEmployees } from 'apis/Dashboard/useDashboard';
+import { useGetTopEmployees } from 'apis/Dashboard/DashboardApi';
 import dayjs from 'dayjs';
 
 import { Body2, Box, H5, Hidden, Overline, Subtitle3 } from '@flyksoft/design';
@@ -24,7 +24,7 @@ export const DashboardBestEmployees = () => {
     page: 1,
     itemCount: 6,
   });
-  const { data, isLoading } = useDashBoardTopEmployees(
+  const { data, isLoading } = useGetTopEmployees(
     query.startDate,
     query.endDate,
     query.page,

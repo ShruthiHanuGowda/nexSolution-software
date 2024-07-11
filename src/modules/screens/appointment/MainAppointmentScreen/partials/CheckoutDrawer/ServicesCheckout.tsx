@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Autocomplete, ListSubheader, Paper, Typography } from '@mui/material';
 import { useGetEmployeesServiceSearch } from 'apis/Employee/EmployeeApis';
 import { useAddInvoiceService } from 'apis/Invoice/invoiceApi';
@@ -13,7 +14,7 @@ import { appintmentTimeAtom } from '../../MainAppointmentScreen';
 const ServicesCheckout = ({ invoiceId }) => {
   const [serviceQuery, setServiceQuery] = useState(' ');
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
-
+  const { t } = useTranslation();
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const setAlert = useSetAtom(alertAtom);
 
@@ -104,7 +105,7 @@ const ServicesCheckout = ({ invoiceId }) => {
                   {option.label}
                 </Typography>
                 <Typography sx={{ fontSize: '12px', fontWeight: '600' }}>
-                  AED {option.price}
+                  {t('AED')} {option.price}
                 </Typography>
               </Box>
             </li>
@@ -169,7 +170,7 @@ const ServicesCheckout = ({ invoiceId }) => {
               cursor: 'pointer',
             }}
           >
-            Add Service
+            {t('Add Service')}
           </Body2>
         </Box>
       )}
