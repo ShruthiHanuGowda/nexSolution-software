@@ -52,6 +52,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
                 defaultValue={selectedEmploy ? { name: selectOption?.name, id: selectOption?.id } : ""}
                 id='combo-box-demo'
                 options={ProductList ? ProductList : []}
+                
                 sx={{
                     px: { lg: 0, xs: 0 },
                     // width: '100px',
@@ -86,7 +87,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
                         }}
                     />
                 )}
-                getOptionLabel={(option) => option.name ? option.name : selectedEmploy ? selectOption?.name : ''}
+                getOptionLabel={(option) =>{console.log("=====<",!!option.name,!!Object.keys(selectedEmploy),selectOption);return( option.name ? option.name : selectedEmploy ? selectOption?.name?selectOption?.name:'select emploee' : '')}}
                 renderOption={(props, option) => {
                     return (
                         <li {...props}>

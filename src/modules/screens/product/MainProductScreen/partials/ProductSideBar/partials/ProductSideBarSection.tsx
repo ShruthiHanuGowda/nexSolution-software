@@ -11,6 +11,8 @@ import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import { ProductSideBarSectionSub } from './ProductSideBarSectionSub';
+import { useAtom } from 'jotai';
+import { initialPurchaseOrder, purchaseOrderAtom } from '../../ProductManagement/NewPurchaseOrder';
 
 interface SubSection {
   name: string;
@@ -29,6 +31,7 @@ interface ISideSections {
 }
 export const ProductSideBarSection: React.FC<ISideSections> = ({ sbEl }) => {
   const { name, link, Icon, buttonText, subSection = [] } = sbEl;
+  const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
   const navigate = useNavigate();
   const [open, setOpen] = useState<boolean>(true);
   const { t } = useTranslation();
@@ -67,7 +70,7 @@ export const ProductSideBarSection: React.FC<ISideSections> = ({ sbEl }) => {
             color: (theme: any) => theme.palette.primary.main,
             cursor: 'pointer',
           }}
-          onClick={() => navigate(ROUTES.PRODUCT_NEW_PURCHASE.main.href)}
+          onClick={() => {setPurchaseOrder(initialPurchaseOrder);navigate(ROUTES.PRODUCT_NEW_PURCHASE.main.href)}}
         >
           {t('Add purchase order')}
         </Body2>

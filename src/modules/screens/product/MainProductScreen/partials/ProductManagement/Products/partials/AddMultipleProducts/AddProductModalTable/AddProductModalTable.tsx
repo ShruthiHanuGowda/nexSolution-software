@@ -1,4 +1,3 @@
-import { useTranslation } from 'react-i18next';
 import {
   Paper,
   Table,
@@ -8,6 +7,7 @@ import {
   TableHead,
   TableRow,
 } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
 import { Box } from '@flyksoft/design/components/importer';
 import { CheckBox } from '@flyksoft/design/components/inputs/CheckBox/CheckBox';
@@ -37,30 +37,30 @@ export const AddProductModalTable = ({ productList, setProductList }) => {
               <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
                 #
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+              <TableCell sx={{minWidth:'100px', fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
                 {t('Product Name')}
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+              <TableCell sx={{ minWidth:'100px',fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
                 {t('Category')}
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+              <TableCell sx={{minWidth:'100px', fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
                 {t('Brand')}
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+              <TableCell sx={{minWidth:'100px', fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
                 {t('Business Cost')}
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+              <TableCell sx={{ minWidth:'100px',fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
                 {t('QTY')}
               </TableCell>
 
-              <TableCell sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
+              <TableCell sx={{ minWidth:'100px',fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}>
                 {t('Vat')}
               </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {productList?.map((info) => (
-              <TableRow sx={{ border: 'none' }} key={info.id}>
+              <TableRow sx={{ minWidth:'100px',border: 'none' }} key={info.id}>
                 <TableCell
                   sx={{
                     fontSize: 13,
@@ -76,6 +76,7 @@ export const AddProductModalTable = ({ productList, setProductList }) => {
                 </TableCell>
                 <TableCell
                   sx={{
+                    minWidth:'100px',
                     fontSize: 13,
                     fontWeight: 500,
                     border: 'none',
@@ -86,6 +87,7 @@ export const AddProductModalTable = ({ productList, setProductList }) => {
                 </TableCell>
                 <TableCell
                   sx={{
+                    minWidth:'100px',
                     fontSize: 13,
                     fontWeight: 500,
                     border: 'none',
@@ -96,6 +98,7 @@ export const AddProductModalTable = ({ productList, setProductList }) => {
                 </TableCell>
                 <TableCell
                   sx={{
+                    minWidth:'100px',
                     fontSize: 13,
                     fontWeight: 500,
                     border: 'none',
@@ -106,11 +109,12 @@ export const AddProductModalTable = ({ productList, setProductList }) => {
                 </TableCell>
                 <TableCell
                   sx={{
+                    minWidth:'100px',
                     fontSize: 13,
                     fontWeight: 500,
                     border: 'none',
                     p: 0,
-                    pl: 3,
+                    // pl: 3,
                   }}
                 >
                   {info.businessCost}
@@ -121,14 +125,16 @@ export const AddProductModalTable = ({ productList, setProductList }) => {
                     fontWeight: 500,
                     border: 'none',
                     p: 0,
+                    minWidth:'100px',
                   }}
                 >
                   {/* {info.quantity} */}
-                  {info?.quantity[0]?.count}
+                  {info?.quantity}
                 </TableCell>
 
                 <TableCell
                   sx={{
+                    minWidth:'100px',
                     fontSize: 13,
                     fontWeight: 500,
                     border: 'none',

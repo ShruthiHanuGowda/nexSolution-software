@@ -164,7 +164,7 @@ export const LogoAndBranding = () => {
                     />
                   )}
                 </Grid>
-                <Grid item mb={2} mt={4}>
+                {/* <Grid item mb={2} mt={4}>
                   <Body2 fontSize={16} fontWeight={600}>
                     {t('Cover Image')}
                   </Body2>
@@ -220,7 +220,7 @@ export const LogoAndBranding = () => {
                       />
                     )}
                   </Grid>
-                </Grid>
+                </Grid> */}
               </Grid>
             </Grid>
           </Grid>

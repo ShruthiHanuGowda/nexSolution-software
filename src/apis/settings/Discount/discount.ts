@@ -15,8 +15,14 @@ export const useAddDiscount = () => {
     isLoading,
     isSuccess,
   } = useMutation({
-    mutationFn: (discount: IDiscount) =>
-      axios.post(`${BASE_URL}/discount`, discount),
+    mutationFn: (discount: IDiscount) =>{
+      // alert("ss")
+// console.log(discount,discount.expires?.date,dayjs(discount.expires?.date).locale());
+// const discountTemp={...discount,startDate:dayjs(discount.startDate).format("YYYY-MM-DD"),expires:{...discount.expires,date:dayjs(discount.expires?.date).format('YYYY-MM-DD')}}
+      return axios.post(`${BASE_URL}/discount`, discount)
+  
+
+    },
     onSuccess: () => {
       queryClient.invalidateQueries(['discounts']);
       setAlert({
