@@ -85,6 +85,31 @@ export const DashBoardTopEmployeesApi = async (
   return response.data;
 };
 
+
+export interface DashBoardTodoListApiResult{
+  
+    maxItemsCount: Number,
+    currentPage: Number,
+    lastPage: Number,
+    results: {
+        id: string,
+        date: string,
+        name: string,
+        status: string,
+        description: string
+      }[]
+  
+}
+
+export const DashBoardTodoListApi = async (startDate: string, endDate?: string,page?: number, itemCount?: number ): Promise<DashBoardTodoListApiResult> => {
+  const response = await axios.get(`${BASE_URL}/todos`, { params: { startDate, endDate, page, itemCount } });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+
 const fetchDailyInformation = async (branchId: string, token: string) => {
   const response = await fetch(`${BASE_URL}/dailyInformation`, {
     headers: {

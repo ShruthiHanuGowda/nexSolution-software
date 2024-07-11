@@ -1,11 +1,23 @@
-import { useTranslation } from 'react-i18next';
 import ArrowDownIcon from '@mui/icons-material/ArrowDropDown';
 import { Select } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
 import { Box, Divider, MenuItem, Subtitle2 } from '@flyksoft/design';
+import { useDashBoardTodoList } from 'apis/Dashboard/useDashboard';
+import dayjs from 'dayjs';
+import { useEffect, useState } from 'react';
+import { TodoListCard } from './TodoListCard';
 
 export const DashboardTodoList = () => {
   const { t } = useTranslation();
+  const [query,setQuery]=useState<{startDate: string, endDate?: string, page?: number, itemCount?: number}>({
+    startDate:dayjs(new Date).format("YYYY-MM-DD"),
+    endDate:dayjs(new Date().getTime() - 30 * 24 * 60 * 60 * 1000).format('YYYY-MM-DD')
+  })
+  const {data,refetch}=useDashBoardTodoList(query.startDate,query.endDate,query.page,query.itemCount)
+  useEffect(()=>{
+    refetch()
+  },[query])
   return (
     <Box
       sx={{
@@ -35,6 +47,19 @@ export const DashboardTodoList = () => {
         <Select
           IconComponent={ArrowDownIcon}
           defaultValue={'Month'}
+          onChange={e=>{
+            alert(e.target.value)
+            if(e.target.value==="Month"){
+              setQuery({...query,endDate:dayjs(new Date().getTime() - 30 * 24 * 60 * 60 * 1000).format("YYYY-MM-DD")})
+
+          
+            }else if(e.target.value==="Week"){
+              setQuery({...query,endDate:dayjs(new Date().getTime() - 7 * 24 * 60 * 60 * 1000).format("YYYY-MM-DD")})
+
+    
+
+            }
+          }}
           sx={{
             height: '32px',
             width: '98px',
@@ -78,12 +103,16 @@ export const DashboardTodoList = () => {
           pt: 2.4,
         }}
       >
-        {/* <TodoListCard
-          day={5}
-          month='Nov'
-          title='Cleaning the massage room'
-          status='done'
-        /> */}
+        {data?.results.map(item=>{
+          console.log(item.date,dayjs(item.date).get("D"),dayjs(item.date))
+          return <TodoListCard
+          day={dayjs(item.date).get("D")}
+          month={String(dayjs(item.date).get("M"))}
+          title={item.description}
+          status={item.status}
+        /> 
+        })}
+         
         {/* <TodoListCard
           day={7}
           month='Nov'
