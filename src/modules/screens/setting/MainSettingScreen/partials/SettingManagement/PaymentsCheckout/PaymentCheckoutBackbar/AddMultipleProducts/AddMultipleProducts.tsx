@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
 import { searchBackBarProductResult } from 'apis/settings/backbar/backBarApi';
 import { useSearchBackBarProduct } from 'apis/settings/backbar/useBackBar';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Box,
@@ -196,33 +196,33 @@ export const AddMultipleProductModal: React.FunctionComponent<
                           #
                         </TableCell>
                         <TableCell
-                          sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}
+                          sx={{ minWidth:'100px',fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}
                         >
                           {t('Product Name')}
                         </TableCell>
                         <TableCell
-                          sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}
+                          sx={{  minWidth:'100px',fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}
                         >
                           {t('Category')}
                         </TableCell>
                         <TableCell
-                          sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}
+                          sx={{  minWidth:'100px',fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}
                         >
                           {t('Brand')}
                         </TableCell>
                         <TableCell
-                          sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}
+                          sx={{  minWidth:'100px',fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}
                         >
                           {t('Business Cost')}
                         </TableCell>
                         <TableCell
-                          sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}
+                          sx={{  minWidth:'100px',fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}
                         >
                           {t('QTY')}
                         </TableCell>
 
                         <TableCell
-                          sx={{ fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}
+                          sx={{  minWidth:'100px',fontWeight: 600, fontSize: 14, p: 0, pb: 2 }}
                         >
                           {t('Vat')}
                         </TableCell>
@@ -256,6 +256,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
                             </TableCell>
                             <TableCell
                               sx={{
+                                minWidth:'100px',
                                 fontSize: 13,
                                 fontWeight: 500,
                                 border: 'none',
@@ -266,6 +267,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
                             </TableCell>
                             <TableCell
                               sx={{
+                                minWidth:'100px',
                                 fontSize: 13,
                                 fontWeight: 500,
                                 border: 'none',
@@ -276,6 +278,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
                             </TableCell>
                             <TableCell
                               sx={{
+                                minWidth:'100px',
                                 fontSize: 13,
                                 fontWeight: 500,
                                 border: 'none',
@@ -286,17 +289,19 @@ export const AddMultipleProductModal: React.FunctionComponent<
                             </TableCell>
                             <TableCell
                               sx={{
+                                minWidth:'100px',
                                 fontSize: 13,
                                 fontWeight: 500,
                                 border: 'none',
                                 p: 0,
-                                pl: 3,
+                                // pl: 3,
                               }}
                             >
                               {info.businessCost}
                             </TableCell>
                             <TableCell
                               sx={{
+                                minWidth:'100px',
                                 fontSize: 13,
                                 fontWeight: 500,
                                 border: 'none',
@@ -308,6 +313,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
 
                             <TableCell
                               sx={{
+                                minWidth:'100px',
                                 fontSize: 13,
                                 fontWeight: 500,
                                 border: 'none',

@@ -72,7 +72,7 @@ export const AddDailyDeal = ({ edit }) => {
     useGetDailyDealDetails(id);
   const uploadImages = useUploadImages();
   const onSubmit = (values, actions) => {
-    alert('ss');
+   
     setDailyDealInfo({ ...values, edit: !!edit });
     navigate(ROUTES.SETTING_DAILY_DEALS_ADD_TABLE.main.href);
   };

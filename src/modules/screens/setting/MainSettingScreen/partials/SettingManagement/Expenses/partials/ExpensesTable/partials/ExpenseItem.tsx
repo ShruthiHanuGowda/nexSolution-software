@@ -49,7 +49,7 @@ const ExpenseItem: FunctionComponent<Props> = ({ expense, openDrawer }) => {
       <TableCell>{expense.amount}&nbsp;</TableCell>
       <TableCell>{expense.vat.toFixed(2)}</TableCell>
       <TableCell>
-        {expense.total} {expense.currencyType}
+      {expense.currencyType} {expense.total} 
       </TableCell>
       <TableCell onClick={(event) => event.stopPropagation()}>
         <DropMenue items={DropMenuItems} />
