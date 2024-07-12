@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { useGetTimeLines } from 'apis/Customer/customerApi';
 import { atom, useAtom } from 'jotai';
@@ -17,6 +18,7 @@ import {
 export const timeLineFilterAtom = atom<string>('all');
 
 export const TimeLineTab = () => {
+  const { t } = useTranslation();
   const [timeLineFilter, setTimeLineFilter] = useAtom(timeLineFilterAtom);
   const { id } = useParams();
   const [page, setPage] = useState(1);
@@ -67,7 +69,7 @@ export const TimeLineTab = () => {
       <TimeLineEntryForm />
       <Grid item mt={5}>
         <Body2 fontSize={16} fontWeight={500} sx={{ textAlign: 'center' }}>
-          Filter by:
+          {t('Filter by')}:
         </Body2>
       </Grid>
       <Grid container justifyContent='center' mt={3}>
@@ -82,7 +84,7 @@ export const TimeLineTab = () => {
             onClick={() => setTimeLineFilter('all')}
             fontWeight={timeLineFilter === 'all' ? 700 : 500}
           >
-            All
+            {t('All')}
           </Body2>
         </Grid>
         <Grid
@@ -96,7 +98,7 @@ export const TimeLineTab = () => {
             onClick={() => setTimeLineFilter('appointment')}
             fontWeight={timeLineFilter === 'appointment' ? 700 : 500}
           >
-            Appointment
+            {t('Appointment')}
           </Body2>
         </Grid>
         <Grid
@@ -110,7 +112,7 @@ export const TimeLineTab = () => {
             onClick={() => setTimeLineFilter('invoice')}
             fontWeight={timeLineFilter === 'invoice' ? 700 : 500}
           >
-            Sales
+            {t('Sales')}
           </Body2>
         </Grid>
         <Grid item sx={{ cursor: 'pointer' }}>
@@ -119,7 +121,7 @@ export const TimeLineTab = () => {
             onClick={() => setTimeLineFilter('note')}
             fontWeight={timeLineFilter === 'note' ? 700 : 500}
           >
-            Notes
+            {t('Notes')}
           </Body2>
         </Grid>
       </Grid>
@@ -132,7 +134,7 @@ export const TimeLineTab = () => {
             py: 3,
           }}
         >
-          They aren’t any entries to this timeline yet.
+          {t('They aren’t any entries to this timeline yet.')}
         </Body1>
       ) : (
         filteredTimeLines?.reverse().map((timeLine) => {
@@ -145,7 +147,7 @@ export const TimeLineTab = () => {
           );
         })
       )}
-      {hasMore && <div ref={loadMoreRef}>Load more...</div>}
+      {hasMore && <div ref={loadMoreRef}>{t('Load more ...')}</div>}
 
       {/* <TimeLineEntryBox />
       <TimeLineCompleted />

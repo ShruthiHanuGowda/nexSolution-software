@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Button,
   Dialog,
@@ -13,7 +15,6 @@ import {
 import { useTheme } from '@mui/material/styles';
 import { useGetCustomerBalance } from 'apis/Customer/customerApi';
 import { atom, useAtom } from 'jotai';
-import { useState } from 'react';
 
 import { Body2, InputText } from '@flyksoft/design/components';
 import { Balance } from '@flyksoft/modules/screens/customer/types';
@@ -38,7 +39,7 @@ const AddBalanceModal = ({
   const [customerBalance, setCustomerBalance] = useAtom(customerBalanceAtom);
   const [amount, setAmount] = useState(null);
   const theme = useTheme();
-
+  const { t } = useTranslation();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const updateBalance = useGetCustomerBalance(customerId);
 

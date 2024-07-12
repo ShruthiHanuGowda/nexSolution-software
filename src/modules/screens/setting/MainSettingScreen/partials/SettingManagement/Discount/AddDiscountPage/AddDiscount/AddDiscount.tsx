@@ -601,7 +601,7 @@ export const AddDiscount = ({ edit }) => {
                 }
                 label={t('Minimum Purchase Amount')}
                 subtitle={t(
-                  'Set the minimum purchase amount a customer must spen to qualify for this discount.'
+                  'Set the minimum purchase amount a customer must spend to qualify for this discount.'
                 )}
               />
               {values.minimumPurchaseAmount.isActive && (

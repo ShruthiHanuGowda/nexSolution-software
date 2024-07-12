@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import {
@@ -42,7 +43,7 @@ export const PointSetting = () => {
   const { addPointSetting, isLoading, isSuccess } = useAddPointSetting();
   const { pointSettingDetail, isLoading: pointSettingIsLoading } =
     useGetPointSetting();
-  console.log('pointSettingDetail: ', pointSettingDetail);
+  const { t } = useTranslation();
   useEffect(() => {
     if (pointSettingDetail) {
       setValues({
@@ -91,7 +92,6 @@ export const PointSetting = () => {
       discounts: datadiscounts,
     });
   };
-  console.log('pointsSettingInfo: ', pointsSettingInfo);
   useEffect(() => {
     if (isSuccess) {
       resetForm();
@@ -151,12 +151,12 @@ export const PointSetting = () => {
       >
         <Grid item justifyContent='space-between' alignItems='center'>
           <Body2 mb={3} fontWeight={600} fontSize={20}>
-            Point setting
+            {t('Point setting')}
           </Body2>
         </Grid>
         <Grid mb={3} item>
           <Body2 fontWeight={600} fontSize={16} sx={{ color: '#808080' }}>
-            Use points to book services or get more discounts.
+            {t('Use points to book services or get more discounts.')}
           </Body2>
         </Grid>
         {pointSettingIsLoading || isLoading ? (
@@ -171,7 +171,7 @@ export const PointSetting = () => {
               fontSize={13}
               mb={1}
             >
-              Description
+              {t('Description')}
             </Body2>
             <InputText
               size='small'
@@ -205,8 +205,8 @@ export const PointSetting = () => {
               onChange={handleChangeTab}
               aria-label='basic tabs example'
             >
-              <Tab label='Services' {...a11yProps(0)} />
-              <Tab label='Discount' {...a11yProps(1)} />
+              <Tab label={t('Services')} {...a11yProps(0)} />
+              <Tab label={t('Discount')} {...a11yProps(1)} />
             </Tabs>
           </Box>
         )}
@@ -224,8 +224,10 @@ export const PointSetting = () => {
                       !values.enableUseForService
                     );
                   }}
-                  label='Use for get service'
-                  subtitle='Determine the points required to get the free service.'
+                  label={t('Use for get service')}
+                  subtitle={t(
+                    'Determine the points required to get the free service.'
+                  )}
                 />
                 {values.enableUseForService && <GetServiceTier />}
               </Box>
@@ -240,8 +242,10 @@ export const PointSetting = () => {
                       !values.enableUseForDiscount
                     )
                   }
-                  label='Use for get discount'
-                  subtitle='Choose the amount of discount and points to be used.'
+                  label={t('Use for get discount')}
+                  subtitle={t(
+                    'Choose the amount of discount and points to be used.'
+                  )}
                 />
                 {values.enableUseForDiscount && <GetDiscoverTier />}
               </Box>
@@ -250,15 +254,15 @@ export const PointSetting = () => {
         )}
         <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
           <Button variant='outlined' onClick={() => console.log(false)}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button
-            sx={{ borderRadius: '10px !important', px: 4 }}
+            sx={{ px: 4 }}
             variant='contained'
             type='submit'
             disabled={isLoading}
           >
-            Save
+            {t('Save')}
           </Button>
         </Box>
       </Grid>

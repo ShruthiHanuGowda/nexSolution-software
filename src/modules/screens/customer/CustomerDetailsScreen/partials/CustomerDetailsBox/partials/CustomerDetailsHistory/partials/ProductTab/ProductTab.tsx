@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { useGetFilteredHistoryProduct } from 'apis/Customer/customerApi';
 import { formatDate } from 'helpers/date';
@@ -14,6 +15,7 @@ import {
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 export const ProductTab = () => {
+  const { t } = useTranslation();
   const { id } = useParams();
   const { data: customerProducts, isLoading } =
     useGetFilteredHistoryProduct(id);
@@ -36,14 +38,14 @@ export const ProductTab = () => {
           }}
         >
           <TableRow>
-            <TableCell>Purchase Date</TableCell>
+            <TableCell>{t('Purchase Date')}</TableCell>
             {/* <TableCell>Branch Name</TableCell> */}
-            <TableCell>Barcode</TableCell>
-            <TableCell>Product</TableCell>
-            <TableCell>Invoice no</TableCell>
-            <TableCell>Qty</TableCell>
-            <TableCell>Price</TableCell>
-            <TableCell>Total Amount</TableCell>
+            <TableCell>{t('Barcode')}</TableCell>
+            <TableCell>{t('Product')}</TableCell>
+            <TableCell>{t('Invoice no')}</TableCell>
+            <TableCell>{t('Qty')}</TableCell>
+            <TableCell>{t('Price')}</TableCell>
+            <TableCell>{t('Total Amount')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody

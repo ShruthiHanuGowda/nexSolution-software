@@ -76,10 +76,14 @@ export const TopHeader = () => {
               </Subtitle2>
             </StyledLink>
             {headerTitle.subTitle && (
-              <Body2 sx={{ fontWeight: '500' }}>{headerTitle.subTitle}</Body2>
+              <Body2 sx={{ fontWeight: '500' }}>
+                {t(headerTitle.subTitle)}
+              </Body2>
             )}
             {headerTitle.describe && (
-              <Body2 sx={{ fontWeight: '500' }}>{headerTitle.describe}</Body2>
+              <Body2 sx={{ fontWeight: '500' }}>
+                {t(headerTitle.describe)}
+              </Body2>
             )}
           </Box>
           <Box sx={{ display: 'flex' }}>

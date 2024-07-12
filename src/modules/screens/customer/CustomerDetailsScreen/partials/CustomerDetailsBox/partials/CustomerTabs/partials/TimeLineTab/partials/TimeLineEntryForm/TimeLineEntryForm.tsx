@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import {
   Autocomplete,
@@ -43,7 +44,7 @@ export const TimeLineEntryForm = () => {
   const { id } = useParams();
   const addTimeLine = useAddTimeLine(id);
   const setAlert = useSetAtom(alertAtom);
-
+  const { t } = useTranslation();
   const handleAdd = () => {
     addTimeLine(timeLine);
   };
@@ -110,7 +111,7 @@ export const TimeLineEntryForm = () => {
         }}
       >
         <Body2 fontSize={16} fontWeight={600}>
-          Note
+          {t('Note')}
         </Body2>
         <Grid container>
           <Grid item lg={3.5} mr={2}>
@@ -121,7 +122,7 @@ export const TimeLineEntryForm = () => {
               }}
               mb={1}
             >
-              Date
+              {t('Date')}
             </Body2>
             <StyledDatePicker
               // value={timeLine?.date}
@@ -152,7 +153,7 @@ export const TimeLineEntryForm = () => {
               }}
               mb={1}
             >
-              Note by
+              {t('Note by')}
             </Body2>
             <Autocomplete
               disablePortal
@@ -194,7 +195,7 @@ export const TimeLineEntryForm = () => {
                     setEmployeeQuery(e.target.value);
                     // setHadAppointmentWith(e.target.value);
                   }}
-                  placeholder='Search employee ...'
+                  placeholder={t('Search employee')}
                   sx={{
                     '& .MuiAutocomplete-endAdornment': {
                       display: 'none',
@@ -233,26 +234,26 @@ export const TimeLineEntryForm = () => {
               sx={{ mr: 0 }}
               value={'allergy'}
               control={<Radio />}
-              label='Allergy'
+              label={t('Allergy')}
               onChange={handleAddressChange}
             />
 
             <FormControlLabel
               value={'formula'}
               control={<Radio />}
-              label='Formula'
+              label={t('Formula')}
               onChange={handleAddressChange}
             />
             <FormControlLabel
               value={'general'}
               control={<Radio />}
-              label='General'
+              label={t('General')}
               onChange={handleAddressChange}
             />
             <FormControlLabel
               value={'popup'}
               control={<Radio />}
-              label='Pop-Up Notes'
+              label={t('Pop-Up Notes')}
               onChange={handleAddressChange}
             />
           </RadioGroup>
@@ -261,7 +262,7 @@ export const TimeLineEntryForm = () => {
           )}
         </Grid>
         <InputText
-          placeholder='Write on entry....'
+          placeholder={t('Write on entry')}
           multiline
           rows={!isMatch ? 4 : 2}
           id='note'
@@ -299,7 +300,7 @@ export const TimeLineEntryForm = () => {
               type='submit'
               // onClick={handleAdd}
             >
-              Add
+              {t('Add')}
             </Button>
           </Box>
         </div>
