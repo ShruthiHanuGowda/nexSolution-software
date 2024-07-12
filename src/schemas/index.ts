@@ -101,6 +101,10 @@ export const ServiceSchema = yup.object().shape({
     .min(1, 'At least one branch is required'),
   vat: yup.string().required(),
   serviceAtHome: yup.boolean().required(),
+  serviceAtHomePrice: yup
+    .number()
+    .required()
+    .typeError('Price must be a number'),
 });
 
 export const vendorSchema = yup.object().shape({

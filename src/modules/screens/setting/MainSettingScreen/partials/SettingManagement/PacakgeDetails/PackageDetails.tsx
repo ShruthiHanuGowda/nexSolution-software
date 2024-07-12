@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -50,15 +51,16 @@ function a11yProps(index: number) {
 }
 
 export const PackagDetails = () => {
+  const { t } = useTranslation();
   const [deleteModal, setDeleteModal] = useState(false);
   const DropMenueItems = [
     {
-      lable: 'Edit',
+      lable: t('Edit'),
       icon: <EditFillSvg />,
       onClick: () => navigate(ROUTES.SETTING_ADD_MANUAL_PACKAGE.main.href),
     },
     {
-      lable: 'Delete',
+      lable: t('Delete'),
       icon: <DeleteSvg />,
       onClick: () => setDeleteModal(true),
     },
@@ -127,7 +129,7 @@ export const PackagDetails = () => {
               mt={2}
             >
               <Body2 fontSize={15} fontWeight={500} sx={{ color: '#808080' }}>
-                Manual package name
+                {t('Manual package name')}
               </Body2>
               <Box mr={5}>
                 <DropMenue items={DropMenueItems} verticalMenueSvg={false} />
@@ -158,8 +160,8 @@ export const PackagDetails = () => {
                     width: 'fit-content',
                   }}
                 >
-                  <Tab label='Details' {...a11yProps(0)} />
-                  <Tab label='Payment' {...a11yProps(1)} />
+                  <Tab label={t('Details')} {...a11yProps(0)} />
+                  <Tab label={t('Payment')} {...a11yProps(1)} />
                 </Tabs>
               </Box>
             </Grid>
@@ -190,7 +192,7 @@ export const PackagDetails = () => {
                             sx={{ display: 'flex', flexDirection: 'column' }}
                           >
                             <Body2 fontWeight={600} fontSize={16}>
-                              Martin Peter
+                              {t('Martin Peter')}
                             </Body2>
                             <Body2
                               mt={2}
@@ -198,7 +200,7 @@ export const PackagDetails = () => {
                               fontSize={12}
                               fontWeight={500}
                             >
-                              Customer since{' '}
+                              {t('Customer since')}{' '}
                               {moment(
                                 manualPackageDetail?.customer?.customerSince
                               ).format('MMM Y')}
@@ -212,10 +214,11 @@ export const PackagDetails = () => {
                             fontSize={15}
                             fontWeight={500}
                           >
-                            Expire Date
+                            {t('Expire Date')}
                           </Body2>
                           <Body1 fontSize={14} fontWeight={500}>
-                            After {manualPackageDetail?.expireMonths} month
+                            {t('After')} {manualPackageDetail?.expireMonths}{' '}
+                            {t('month')}
                           </Body1>
                         </Grid>
                         <Grid item mt={2}>
@@ -240,9 +243,9 @@ export const PackagDetails = () => {
         onPermission={() => deleteManualPackageHandler(id)}
         onCancelation={() => setDeleteModal(false)}
         onClose={() => setDeleteModal(false)}
-        title='Delete Manual Package'
-        subtitle='Are you sure you want to delete this manaual package?'
-        permButtonText='Confirm'
+        title={t('Delete Manual Package')}
+        subtitle={t('Are you sure you want to delete this manaual package?')}
+        permButtonText={t('Confirm')}
       />
     </>
   );

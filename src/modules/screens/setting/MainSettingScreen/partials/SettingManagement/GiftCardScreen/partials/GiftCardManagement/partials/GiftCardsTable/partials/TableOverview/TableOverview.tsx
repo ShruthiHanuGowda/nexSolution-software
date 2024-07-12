@@ -1,3 +1,12 @@
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { getAllGiftCardsRequest } from 'apis/settings/giftCards/getGiftCards';
+import {
+  useAllGiftCards,
+  useGetGiftCardDetails,
+} from 'apis/settings/giftCards/useGiftCards';
+import { atom, useAtom } from 'jotai';
+
 import {
   Box,
   Pagination,
@@ -10,13 +19,7 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { getAllGiftCardsRequest } from 'apis/settings/giftCards/getGiftCards';
-import {
-  useAllGiftCards,
-  useGetGiftCardDetails,
-} from 'apis/settings/giftCards/useGiftCards';
-import { atom, useAtom } from 'jotai';
-import { useEffect, useState } from 'react';
+
 import { GiftCardDetailsDrawer } from '../GiftCardDetailsView/GiftCardDetailsDrawer';
 import { GiftCardFilter } from '../GiftCardFilter/GiftCardFilter';
 
@@ -26,7 +29,7 @@ export const drawerManager = atom({
 });
 
 export const TableOverview = (props: any) => {
-
+  const { t } = useTranslation();
   const [GiftCardDrawerOpen, setGiftCardDrawerOpen] = useAtom(drawerManager);
   const [searchParams, setSearchParams] = useState<getAllGiftCardsRequest>({
     page: 1,
@@ -34,15 +37,14 @@ export const TableOverview = (props: any) => {
     query: undefined,
   });
 
-
   const { data, isLoading, refetch } = useAllGiftCards(searchParams);
-  const { data: giftCardDetails, isLoading: giftCardDetailsLoading, refetch: dataDetailsRefech } =
-    useGetGiftCardDetails(GiftCardDrawerOpen.GiftId, {
-      enabled: !!GiftCardDrawerOpen.GiftId,
-    });
-
-
-
+  const {
+    data: giftCardDetails,
+    isLoading: giftCardDetailsLoading,
+    refetch: dataDetailsRefech,
+  } = useGetGiftCardDetails(GiftCardDrawerOpen.GiftId, {
+    enabled: !!GiftCardDrawerOpen.GiftId,
+  });
 
   useEffect(() => {
     if (props.refech) {
@@ -54,10 +56,9 @@ export const TableOverview = (props: any) => {
   // this control list when action is delete giftcard
   useEffect(() => {
     if (GiftCardDrawerOpen.show === false) {
-      refetch()
+      refetch();
     }
-  }, [GiftCardDrawerOpen.show])
-
+  }, [GiftCardDrawerOpen.show]);
 
   if (isLoading) {
     return (
@@ -83,7 +84,6 @@ export const TableOverview = (props: any) => {
       <TableContainer component={Paper}>
         <Table aria-label='simple table'>
           <TableHead
-
             sx={{
               width: '100%',
               '& th': {
@@ -95,10 +95,10 @@ export const TableOverview = (props: any) => {
             }}
           >
             <TableRow>
-              <TableCell>Number</TableCell>
-              <TableCell>Balance</TableCell>
-              <TableCell>Purchasing Customer</TableCell>
-              <TableCell>Owner Customer</TableCell>
+              <TableCell>{t('Number')}</TableCell>
+              <TableCell>{t('Balance')}</TableCell>
+              <TableCell>{t('Purchasing Customer')}</TableCell>
+              <TableCell>{t('Owner Customer')}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody
@@ -130,10 +130,9 @@ export const TableOverview = (props: any) => {
                         ...GiftCardDrawerOpen,
                         show: true,
                         GiftId: item.id,
-                      })
-                      dataDetailsRefech()
-                    }
-                    }
+                      });
+                      dataDetailsRefech();
+                    }}
                   >
                     <TableCell>{item.code}</TableCell>
                     <TableCell>{item.balance}</TableCell>
@@ -178,15 +177,16 @@ export const TableOverview = (props: any) => {
         />
         {/* <AddBottomButton onclick={() => setGiftCardDrawerOpen(true)} /> */}
       </Box>
-      {GiftCardDrawerOpen.show && <GiftCardDetailsDrawer
-        data={giftCardDetails}
-        dataLoading={giftCardDetailsLoading}
-        open={GiftCardDrawerOpen.show}
-        onClose={() =>
-          setGiftCardDrawerOpen({ ...GiftCardDrawerOpen, show: false })
-        }
-      ></GiftCardDetailsDrawer>
-      }
+      {GiftCardDrawerOpen.show && (
+        <GiftCardDetailsDrawer
+          data={giftCardDetails}
+          dataLoading={giftCardDetailsLoading}
+          open={GiftCardDrawerOpen.show}
+          onClose={() =>
+            setGiftCardDrawerOpen({ ...GiftCardDrawerOpen, show: false })
+          }
+        ></GiftCardDetailsDrawer>
+      )}
     </>
   );
 };

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ButtonBase, Skeleton, Stack, useMediaQuery } from '@mui/material';
 import Menu from '@mui/material/Menu';
@@ -37,7 +38,7 @@ export const EachPackageDetails = () => {
   const { id } = useParams();
   const { packageDetail, isLoading } = useGetPackageSettingsDetails(id);
   const handleDelete = async () => {};
-
+  const { t } = useTranslation();
   return (
     <Grid
       component='form'
@@ -91,7 +92,7 @@ export const EachPackageDetails = () => {
                 fontSize={15}
                 fontWeight={500}
               >
-                Package name
+                {t('Package name')}
               </Body2>
               <Body1 fontSize={20} fontWeight={600}>
                 {isLoading ? <Skeleton /> : packageDetail?.name}
@@ -132,12 +133,12 @@ export const EachPackageDetails = () => {
                           onClick={() => console.log('sdf')}
                         >
                           <EditSvg />
-                          <Subtitle3>Edit</Subtitle3>
+                          <Subtitle3>{t('Edit')}</Subtitle3>
                         </MenuItem>
                       </Link>
                       <MenuItem sx={{ gap: 1, py: 1 }} onClick={handleDelete}>
                         <DeleteSvg />
-                        <Subtitle3>Delete</Subtitle3>
+                        <Subtitle3>{t('Delete')}</Subtitle3>
                       </MenuItem>
                     </Menu>
                   </>
@@ -153,16 +154,16 @@ export const EachPackageDetails = () => {
                   <TableHead>
                     <TableRow>
                       <TableCell sx={{ fontWeight: 600 }}>
-                        Service Group
+                        {t('Service Group')}
                       </TableCell>
                       <TableCell sx={{ fontWeight: 600 }} align='left'>
-                        Price
+                        {t('Price')}
                       </TableCell>
                       <TableCell sx={{ fontWeight: 600 }} align='center'>
-                        Visit
+                        {t('Visit')}
                       </TableCell>
                       <TableCell sx={{ fontWeight: 600 }} align='right'>
-                        Group Price
+                        {t('Group Price')}
                       </TableCell>
                     </TableRow>
                   </TableHead>
@@ -214,7 +215,7 @@ export const EachPackageDetails = () => {
                             >
                               {!!index && (
                                 <Body2 sx={{ color: '#808080' }} mr={1}>
-                                  Or
+                                  {t('Or')}
                                 </Body2>
                               )}
                               {service.name}
@@ -228,7 +229,7 @@ export const EachPackageDetails = () => {
                             >
                               {!!index && (
                                 <Body2 sx={{ color: '#808080' }} mr={1}>
-                                  Or
+                                  {t('Or')}
                                 </Body2>
                               )}
                               {product.name}
@@ -236,12 +237,12 @@ export const EachPackageDetails = () => {
                           ))}
                         </TableCell>
                         <TableCell align='left'>
-                          AED&nbsp;
+                          {t('AED')}&nbsp;
                           {Number(item?.price / item?.quantity).toFixed(2)}
                         </TableCell>
                         <TableCell align='center'>{item.quantity}</TableCell>
                         <TableCell align='right'>
-                          AED {item.price.toFixed(2)}
+                          {t('AED')} {item.price.toFixed(2)}
                         </TableCell>
                       </TableRow>
                     ))}

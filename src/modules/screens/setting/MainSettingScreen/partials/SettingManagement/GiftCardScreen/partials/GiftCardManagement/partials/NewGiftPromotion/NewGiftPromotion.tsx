@@ -1,9 +1,6 @@
-import { Body2, Box, Button } from '@flyksoft/design/components';
-import { Grid } from '@flyksoft/design/components/importer';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { DeleteSvg } from '@flyksoft/icons/svg';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { ROUTES } from '@flyksoft/routes/router';
+import { FC, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 // import StyledDatePicker from '@flyksoft/modules/Components/StyledDatePicker/StyledDatePicker';
 import {
   Dialog,
@@ -16,16 +13,20 @@ import { styled, useTheme } from '@mui/system';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useAllGiftCardsArtwork } from 'apis/settings/artwork/useArtwork';
 import {
-  UpdateGiftCardPromote,
   getAllGiftCardsPromoteResponse,
   postNewGiftCardPromoteRequest,
+  UpdateGiftCardPromote,
 } from 'apis/settings/promotions/getGiftCardsPromotion';
 import { useCreateGiftCardPromotion } from 'apis/settings/promotions/useGiftCardsPromotion';
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
-import { FC, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
+import { Body2, Box, Button } from '@flyksoft/design/components';
+import { Grid } from '@flyksoft/design/components/importer';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { DeleteSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { ROUTES } from '@flyksoft/routes/router';
 
 const StyledDatePicker = styled(DatePicker)({
   flexShrink: 0,
@@ -42,6 +43,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
   EditData,
   onClose,
 }) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const [startDate, setStartDate] = useState('');
@@ -67,11 +69,9 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
 
     onSubmit: async (values) => {
       if (EditData) {
-
         await UpdateGiftCardPromote(values);
         onClose();
       } else {
-
         handleCreateNewGiftCardPromotion(values);
         onClose();
       }
@@ -93,7 +93,6 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
     }
   }, [EditData]);
 
-
   if (isLoading) {
     return <Loading />;
   }
@@ -104,7 +103,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
           <>
             <Grid item>
               <Body2 mt={4} fontSize={20} fontWeight={600}>
-                Promotions
+                {t('Promotions')}
               </Body2>
             </Grid>
             <Grid item>
@@ -114,8 +113,9 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                   color: '#808080',
                 }}
               >
-                A promotion allows customers to purchase a gift card for a set
-                amount.
+                {t(
+                  'A promotion allows customers to purchase a gift card for a set amount.'
+                )}
               </Body2>
             </Grid>
           </>
@@ -140,11 +140,11 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
             <Grid item mb={3}>
               {EditData && EditData ? (
                 <Body2 fontWeight={600} fontSize={20} mt={2}>
-                  Edit Gift Card Promotion
+                  {t('Edit Gift Card Promotion')}
                 </Body2>
               ) : (
                 <Body2 fontWeight={600} fontSize={20} mt={2}>
-                  New Gift Card Promotion
+                  {t('New Gift Card Promotion')}
                 </Body2>
               )}
             </Grid>
@@ -156,7 +156,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 }}
                 mb={2}
               >
-                Display Name
+                {t('Display Name')}
               </Body2>
               <InputText
                 name='name'
@@ -166,8 +166,9 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 onChange={formik.handleChange}
               />
               <Body2 fontSize={12}>
-                Customers will see this as the name of the promotion when they
-                buy gift cards online.
+                {t(
+                  'Customers will see this as the name of the promotion when they buy gift cards online.'
+                )}
               </Body2>
             </Grid>
             <Grid item mb={2} mr={3}>
@@ -178,7 +179,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 }}
                 mb={2}
               >
-                Description
+                {t('Description')}
               </Body2>
               <InputText
                 name='description'
@@ -198,7 +199,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 }}
                 mb={2}
               >
-                Gift Card Value
+                {t('Gift Card Value')}
               </Body2>
               <InputText
                 name='value'
@@ -217,7 +218,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 }}
                 mb={2}
               >
-                Sale Price
+                {t('Sale Price')}
               </Body2>
               <InputText
                 size='small'
@@ -228,7 +229,9 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 onChange={formik.handleChange}
               />
               <Body2 fontSize={12}>
-                This is the price that people have to pay to buy this gift card.
+                {t(
+                  'This is the price that people have to pay to buy this gift card.'
+                )}
               </Body2>
             </Grid>
             <Grid item mb={2} mr={3}>
@@ -239,7 +242,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 }}
                 mb={2}
               >
-                Start Date
+                {t('Start Date')}
               </Body2>
               <StyledDatePicker
                 sx={{
@@ -252,7 +255,12 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 // value={formik.values.startDate}
                 format='DD-MM-YYYY'
                 // defaultValue={formik.values.startDate}
-                onChange={(e: any) => { formik.setFieldValue('startDate', dayjs(e).format('DD-MM-YYYY')) }}
+                onChange={(e: any) => {
+                  formik.setFieldValue(
+                    'startDate',
+                    dayjs(e).format('DD-MM-YYYY')
+                  );
+                }}
               />
               {/* <Select
                 // onChange={(value) => {
@@ -269,7 +277,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 ))}
               </Select> */}
               <Body2 fontSize={12}>
-                This promotion will be active starting
+                {t('This promotion will be active starting')}
                 {dayjs(formik.values.startDate).format('DD-MM-YYYY')}
               </Body2>
             </Grid>
@@ -281,7 +289,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 }}
                 mb={2}
               >
-                End Date
+                {t('End Date')}
               </Body2>
               {/* {dayjs(formik.values.endDate).format('DD-MM-YYYY')} */}
               <StyledDatePicker
@@ -296,11 +304,16 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 // value={formik.values.endDate}
                 // defaultValue={formik.values.endDate}
                 // onChange={formik.handleChange}
-                onChange={(e: any) => { formik.setFieldValue('endDate', dayjs(e).format('DD-MM-YYYY')) }}
+                onChange={(e: any) => {
+                  formik.setFieldValue(
+                    'endDate',
+                    dayjs(e).format('DD-MM-YYYY')
+                  );
+                }}
 
-              // value={dayjs(formik.values.endDate).format('DD-MM-YYYY')}
-              // onChange={formik.handleChange}
-              // renderInput={(params) => <TextField {...params} />}
+                // value={dayjs(formik.values.endDate).format('DD-MM-YYYY')}
+                // onChange={formik.handleChange}
+                // renderInput={(params) => <TextField {...params} />}
               />
               {/* <Select
                 // onChange={(value) => {
@@ -317,7 +330,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 ))}
               </Select> */}
               <Body2 fontSize={12}>
-                This promotion will stay active until{' '}
+                {t('This promotion will stay active until')}{' '}
                 {dayjs(formik.values.endDate).format('DD-MM-YYYY')}.
               </Body2>
             </Grid>
@@ -329,7 +342,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 }}
                 mb={2}
               >
-                Photo
+                {t('Photo')}
               </Body2>
               {showArtWork.urlSelect ? (
                 <Box
@@ -365,7 +378,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                   borderBottom={'1px solid Highlight'}
                   display={'inline-block'}
                 >
-                  Select Image
+                  {t('Select Image')}
                 </Body2>
               )}
             </Grid>
@@ -377,17 +390,17 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                   onClose();
                 }}
               >
-                Cancel
+                {t('Cancel')}
               </Button>
               <Button
-                sx={{ borderRadius: '10px !important', px: 4 }}
+                sx={{ px: 4 }}
                 variant='contained'
                 onClick={(e) => {
                   e.preventDefault();
                   formik.handleSubmit();
                 }}
               >
-                Save
+                {t('Save')}
               </Button>
             </Box>
           </Grid>
@@ -413,7 +426,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
           fontWeight={'600px'}
           mb={'32px'}
         >
-          Select Image
+          {t('Select Image')}
         </DialogTitle>
         <DialogContent>
           <Box display={'flex'} flexWrap={'wrap'} gap={4}>
@@ -484,7 +497,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
             color='secondary'
             sx={{ borderRadius: '10px', px: '40px' }}
           >
-            cancel
+            {t('Cancel')}
           </Button>
           <Button
             disabled={!formik.values.image}
@@ -494,9 +507,9 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
             autoFocus
             variant='contained'
             color='primary'
-            sx={{ borderRadius: '10px', px: '40px' }}
+            sx={{ px: '40px' }}
           >
-            Add
+            {t('Add')}
           </Button>
         </DialogActions>
       </Dialog>

@@ -398,6 +398,7 @@ export const PaymentDrawer = () => {
                 <SelfDetail
                   onCancel={() => setOpenSelf(false)}
                   invoiceId={invoiceDetails?.id}
+                  amountValue={amountValue}
                 />
               ) : (
                 <Box

@@ -55,7 +55,7 @@ export const AppointmentInfoDrawer = () => {
   const updateAppointmentStatus = useAppointmentStatusUpdate(
     appointmentInfoDrawer
   );
-  console.log('appointmentInfoDrawer', appointmentInfoDrawer);
+  // const { reopenInvoice } = useUpdateInvoiceOpen();
   const [anchorEl, setAnchorEl] = useState(null);
   const [checkInAnchorEl, setCheckInAnchorEl] = useState(null);
   const setAlert = useSetAtom(alertAtom);
@@ -166,7 +166,7 @@ export const AppointmentInfoDrawer = () => {
                   open={Boolean(anchorEl)}
                   onClose={handleClose}
                 >
-                  {appointmentDetails?.status === 'completed' && (
+                  {/* {appointmentDetails?.status === 'completed' && (
                     <MenuItem
                       onClick={() => {
                         setCheckoutDrawer(appointmentInfoDrawer);
@@ -175,7 +175,7 @@ export const AppointmentInfoDrawer = () => {
                     >
                       {t('Reopen')}
                     </MenuItem>
-                  )}
+                  )} */}
                   <MenuItem onClick={() => setOpenDeleteModal(true)}>
                     {t('Cancel / Void')}
                   </MenuItem>

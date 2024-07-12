@@ -82,8 +82,8 @@ export const AddService = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [imageURLs, setImageURLs] = useState<string[]>([]);
-  const [showServicePriceHome, setShowServicePriceHome] = useState(false);
   const [proccesingTime, setProccesingTime] = useState<boolean>(false);
+  const [showServicePriceHome, setShowServicePriceHome] = useState(false);
   const branchId = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [bufferTime, setBufferingTime] = useState<boolean>(false);
@@ -121,8 +121,10 @@ export const AddService = () => {
         processingTime: serviceDetail?.processingTime,
         bufferTime: serviceDetail?.bufferTime,
         serviceAtHome: serviceDetail?.serviceAtHome,
+        serviceAtHomePrice: serviceDetail?.serviceAtHomePrice,
       });
       setProccesingTime(serviceDetail?.processingTime?.isActive);
+      setShowServicePriceHome(serviceDetail?.serviceAtHome);
     }
   }, [serviceDetail]);
 
@@ -216,6 +218,7 @@ export const AddService = () => {
         end: 0,
       },
       serviceAtHome: false,
+      serviceAtHomePrice: '',
     },
     validationSchema: ServiceSchema,
     onSubmit,
@@ -684,7 +687,7 @@ export const AddService = () => {
                 label={t('Service at home')}
               />
             </Grid>
-            {/* {showServicePriceHome && (
+            {showServicePriceHome && (
               <Grid item mb={2} lg={4}>
                 <Body2
                   sx={{
@@ -693,23 +696,23 @@ export const AddService = () => {
                   }}
                   mb={1}
                 >
-                  Price
+                  {t('Service At Home Price')}
                 </Body2>
                 <InputText
                   size='small'
                   placeholder='e.g. AED 100.00'
-                  name='price2'
-                  id='price2'
-                  value={''}
-                  onChange={() => {}}
-                  onBlur={() => {}}
+                  name='serviceAtHomePrice'
+                  id='serviceAtHomePrice'
+                  value={values.serviceAtHomePrice}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
                   type='number'
                   inputProps={{
                     min: 0,
                   }}
                 />
               </Grid>
-            )} */}
+            )}
             <Grid mt={3}>
               <TextImageUploader
                 setImage={(url: string) => setImageURLs(url)}

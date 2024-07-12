@@ -1,3 +1,6 @@
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate, useParams } from 'react-router';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useGetDiscountDetails } from 'apis/settings/Discount/discount';
@@ -5,20 +8,14 @@ import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
 import moment from 'moment';
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { discountSchema } from 'schemas';
 
-import {
-  Body2,
-  Button,
-  InputText
-} from '@flyksoft/design/components';
+import { Body2, Button, InputText } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
 import StyledDatePicker from '@flyksoft/modules/Components/StyledDatePicker/StyledDatePicker';
 import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
 import { ROUTES } from '@flyksoft/routes/router';
-import { discountSchema } from 'schemas';
 
 export const discountAtom = atom({
   name: '',
@@ -60,6 +57,7 @@ export const discountAtom = atom({
 });
 
 export const AddDiscount = ({ edit }) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const navigate = useNavigate();
   const [discountInfo, setDiscountInfo] = useAtom(discountAtom);
@@ -140,9 +138,7 @@ export const AddDiscount = ({ edit }) => {
     }
   }, [edit, discountDetail]);
 
-
   // console.log('startDateSesh: ', startDateSesh)
-
 
   const {
     values,
@@ -181,7 +177,7 @@ export const AddDiscount = ({ edit }) => {
       products: [],
     },
     validationSchema: discountSchema,
-    onSubmit
+    onSubmit,
   });
 
   return (
@@ -206,7 +202,7 @@ export const AddDiscount = ({ edit }) => {
       >
         <Grid item justifyContent='space-between' alignItems='center'>
           <Body2 mb={3} fontWeight={600} fontSize={20}>
-            {edit ? 'Edit Discount' : ' New Discount'}
+            {edit ? t('Edit Discount') : t('New Discount')}
           </Body2>
         </Grid>
         <Grid item>
@@ -218,14 +214,14 @@ export const AddDiscount = ({ edit }) => {
             fontSize={13}
             mb={1}
           >
-            Discount Name
+            {t('Discount Name')}
           </Body2>
           {getDetailIsLoading && edit ? (
             <Skeleton />
           ) : (
             <InputText
               size='small'
-              placeholder='Enter discount name'
+              placeholder={t('Enter discount name')}
               value={values.name}
               id='name'
               onChange={handleChange}
@@ -246,14 +242,14 @@ export const AddDiscount = ({ edit }) => {
             fontSize={13}
             mb={1}
           >
-            Description
+            {t('Description')}
           </Body2>
           {getDetailIsLoading && edit ? (
             <Skeleton />
           ) : (
             <InputText
               size='small'
-              placeholder='Enter the description'
+              placeholder={t('Enter the description')}
               value={values.description}
               id='description'
               onChange={handleChange}
@@ -275,7 +271,7 @@ export const AddDiscount = ({ edit }) => {
               justifyContent={'space-between'}
               direction={'row'}
             >
-              <Grid item >
+              <Grid item>
                 <Body2
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
@@ -284,7 +280,7 @@ export const AddDiscount = ({ edit }) => {
                   }}
                   mb={1}
                 >
-                  Start Date
+                  {t('Start Date')}
                 </Body2>
                 <StyledDatePicker
                   value={dayjs(values.startDate)}
@@ -292,8 +288,8 @@ export const AddDiscount = ({ edit }) => {
                   sx={{
                     '& .MuiButtonBase-root': {
                       border: 'none',
-                      boxShadow: 'none'
-                    }
+                      boxShadow: 'none',
+                    },
                   }}
                   onChange={(date) => {
                     if (date && dayjs(date).isValid()) {
@@ -392,8 +388,8 @@ export const AddDiscount = ({ edit }) => {
                     time: values.expires.time,
                   })
                 }
-                label='Discount has an expiry date'
-                subtitle='Give this discount an end date and time'
+                label={t('Discount has an expiry date')}
+                subtitle={t('Give this discount an end date and time')}
               />
               {values.expires.isActive && (
                 <Grid
@@ -404,7 +400,7 @@ export const AddDiscount = ({ edit }) => {
                   ml={8}
                   width={'auto'}
                 >
-                  <Grid ml={1} item  >
+                  <Grid ml={1} item>
                     <Body2
                       sx={{
                         color: (theme: any) => theme.palette.text.primary,
@@ -413,15 +409,15 @@ export const AddDiscount = ({ edit }) => {
                       }}
                       mb={1}
                     >
-                      End Date
+                      {t('End Date')}
                     </Body2>
                     <StyledDatePicker
                       value={dayjs(values.expires.date)}
                       sx={{
                         '& .MuiButtonBase-root': {
                           border: 'none',
-                          boxShadow: 'none'
-                        }
+                          boxShadow: 'none',
+                        },
                       }}
                       id='endExptDate'
                       onChange={(date) => {
@@ -526,8 +522,10 @@ export const AddDiscount = ({ edit }) => {
                     code: values.promotionalCode.code,
                   })
                 }
-                label='Create Promotional Code for Online Shopping Cart'
-                subtitle='Make this discount available in your online store'
+                label={t('Create Promotional Code for Online Shopping Cart')}
+                subtitle={t(
+                  'Make this discount available in your online store'
+                )}
               />
               {values.promotionalCode.isActive && (
                 <Grid ml={8} mt={2} item lg={3}>
@@ -538,7 +536,7 @@ export const AddDiscount = ({ edit }) => {
                     }}
                     mb={1}
                   >
-                    Promo Code
+                    {t('Promo Code')}
                   </Body2>
                   <InputText
                     onChange={(e) =>
@@ -562,8 +560,10 @@ export const AddDiscount = ({ edit }) => {
                     count: values.totalNumberOfUse.count,
                   })
                 }
-                label='Limit Total No. of Uses'
-                subtitle='See the total amount of times this discount can be used.'
+                label={t('Limit Total No. of Uses')}
+                subtitle={t(
+                  'See the total amount of times this discount can be used.'
+                )}
               />
               {values.totalNumberOfUse.isActive && (
                 <Grid ml={8} mt={2} item lg={3}>
@@ -574,7 +574,7 @@ export const AddDiscount = ({ edit }) => {
                     }}
                     mb={1}
                   >
-                    Total no. of Uses
+                    {t('Total no. of Uses')}
                   </Body2>
                   <InputText
                     onChange={(e) =>
@@ -599,8 +599,10 @@ export const AddDiscount = ({ edit }) => {
                     amount: values.minimumPurchaseAmount.amount,
                   })
                 }
-                label='Minimum Purchase Amount'
-                subtitle='Set the minimum purchase amount a customer must spen to qualify for this discount.'
+                label={t('Minimum Purchase Amount')}
+                subtitle={t(
+                  'Set the minimum purchase amount a customer must spen to qualify for this discount.'
+                )}
               />
               {values.minimumPurchaseAmount.isActive && (
                 <Grid ml={8} mt={2} item lg={3}>
@@ -611,7 +613,7 @@ export const AddDiscount = ({ edit }) => {
                     }}
                     mb={1}
                   >
-                    Total no. of Uses
+                    {t('Total no. of Uses')}
                   </Body2>
                   <InputText
                     onChange={(e) =>
@@ -631,16 +633,15 @@ export const AddDiscount = ({ edit }) => {
         )}
         <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
           <Button variant='outlined' onClick={() => navigate(-1)}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button
-            sx={{ borderRadius: '10px !important', px: 4 }}
+            sx={{ px: 4 }}
             variant='contained'
             type='submit'
-
             disabled={getDetailIsLoading && edit}
           >
-            Next
+            {t('Next')}
           </Button>
         </Box>
       </Grid>

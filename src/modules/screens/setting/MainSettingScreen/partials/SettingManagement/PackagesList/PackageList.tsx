@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -20,6 +21,7 @@ import { ManualPackageTable } from './ManualPackageTable/ManualPackageTable';
 const TABLE_HEADERS = ['Date', 'Package Name', 'Customer', 'Status', 'Price'];
 
 export const PackageList = () => {
+  const { t } = useTranslation();
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
   const [page, setPage] = useState<number>(1);
@@ -106,7 +108,7 @@ export const PackageList = () => {
                     },
                   },
                 }}
-                placeholder='Search by name or phone number'
+                placeholder={t('Search by name or phone number')}
                 InputProps={{
                   endAdornment: <SearchSvg />,
                 }}
@@ -132,9 +134,9 @@ export const PackageList = () => {
         onPermission={() => deleteManualPackageHandler(id)}
         onCancelation={() => setDeleteModal(false)}
         onClose={() => setDeleteModal(false)}
-        title='Delete Manual Package'
-        subtitle='Are you sure you want to delete this manaual package?'
-        permButtonText='Confirm'
+        title={t('Delete Manual Package')}
+        subtitle={t('Are you sure you want to delete this manaual package?')}
+        permButtonText={t('Confirm')}
       />
     </>
   );

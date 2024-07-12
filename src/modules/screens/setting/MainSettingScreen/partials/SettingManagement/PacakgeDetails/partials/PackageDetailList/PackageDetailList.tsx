@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Stack } from '@mui/material';
 
@@ -19,7 +20,7 @@ interface IPackageDetailList {
 
 export const PackageDetailList: React.FC<IPackageDetailList> = (props) => {
   const navigate = useNavigate();
-
+  const { t } = useTranslation();
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -34,11 +35,11 @@ export const PackageDetailList: React.FC<IPackageDetailList> = (props) => {
           }}
         >
           <TableRow>
-            <TableCell>Service Group</TableCell>
+            <TableCell>{t('Service Group')}</TableCell>
             <TableCell>&nbsp;</TableCell>
-            <TableCell align='right'>Discount Price</TableCell>
-            <TableCell align='right'>QTY</TableCell>
-            <TableCell align='right'>Group Price</TableCell>
+            <TableCell align='right'>{t('Discount Price')}</TableCell>
+            <TableCell align='right'>{t('QTY')}</TableCell>
+            <TableCell align='right'>{t('Group Price')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -67,7 +68,7 @@ export const PackageDetailList: React.FC<IPackageDetailList> = (props) => {
                   <Stack direction='row' gap='4px' sx={{ cursor: 'pointer' }}>
                     {!!index && (
                       <Body2 sx={{ color: '#808080' }} mr={1}>
-                        Or
+                        {t('Or')}
                       </Body2>
                     )}
                     {service.name}
@@ -77,7 +78,7 @@ export const PackageDetailList: React.FC<IPackageDetailList> = (props) => {
                   <Stack direction='row' gap='4px' sx={{ cursor: 'pointer' }}>
                     {!!index && (
                       <Body2 sx={{ color: '#808080' }} mr={1}>
-                        Or
+                        {t('Or')}
                       </Body2>
                     )}
                     {product.name}

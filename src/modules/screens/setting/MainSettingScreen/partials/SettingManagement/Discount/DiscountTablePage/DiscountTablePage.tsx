@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
@@ -5,8 +8,6 @@ import {
   useDuplicateDiscount,
   useGetDiscounts,
 } from 'apis/settings/Discount/discount';
-import { useState } from 'react';
-import { useNavigate } from 'react-router';
 
 import { Body2, Box, Grid } from '@flyksoft/design/components';
 import { FlashDiskSvg, UploadSvg } from '@flyksoft/icons/svg';
@@ -16,6 +17,7 @@ import { DiscountSidebar } from '../DiscountSidebar';
 import { SharedTable } from '../SharedTable/SharedTable';
 
 export const DiscountTablePage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const matches = useMediaQuery('(min-width:900px)');
   const [page, setPage] = useState<number>(1);
@@ -85,7 +87,7 @@ export const DiscountTablePage = () => {
           >
             <Grid item>
               <Body2 fontSize={20} fontWeight={600}>
-                Discount
+                {t('Discount')}
               </Body2>
             </Grid>
             <Grid item>

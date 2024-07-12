@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useGetSearchCustomers } from 'apis/Customer/customerApi';
 
 import {
@@ -7,7 +9,6 @@ import {
   InputText,
 } from '@flyksoft/design/components';
 import { AddSquare } from '@flyksoft/icons/svg';
-import { useEffect, useState } from 'react';
 // import { appointmentAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 
 const SearchShowCustomer = ({
@@ -16,6 +17,7 @@ const SearchShowCustomer = ({
   setShowAddCustomer,
   newValue,
 }: any) => {
+  const { t } = useTranslation();
   // const [customerInfo, setcustomerInfo] = useAtom(appointmentAtom);
   const [customerFilter, setCustomerFilter] = useState<any>({
     query: undefined,
@@ -87,7 +89,6 @@ const SearchShowCustomer = ({
           },
         }}
         onChange={(event, newdata: any) => {
-          console.log('sss', event, newdata);
           if (newdata) {
             setCustomer(newdata?.id);
           }
@@ -101,7 +102,7 @@ const SearchShowCustomer = ({
                 query: e.target.value,
               });
             }}
-            placeholder='Search customer...'
+            placeholder={t('Search customer')}
             sx={{
               '& .MuiAutocomplete-endAdornment': {
                 display: 'none',

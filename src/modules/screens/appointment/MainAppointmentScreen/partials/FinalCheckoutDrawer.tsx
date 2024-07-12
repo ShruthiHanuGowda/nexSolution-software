@@ -9,7 +9,10 @@ import {
   styled,
   Typography,
 } from '@mui/material';
-import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
+import {
+  useGetInvoiceDetail,
+  useUpdateInvoiceOpen,
+} from 'apis/Invoice/invoiceApi';
 import { formatDateToMonth } from 'helpers/date';
 import { atom, useAtom } from 'jotai';
 
@@ -31,7 +34,7 @@ export const FinalCheckoutDrawer = () => {
   const [openRefundModal, setOpenRefundModal] = useState(false);
   const [openPrintModal, setOpenPrintModal] = useState(false);
   const { data: invoiceDetails } = useGetInvoiceDetail(finalCheckout);
-
+  const reopenInvoice = useUpdateInvoiceOpen(finalCheckout);
   const { t } = useTranslation();
 
   const handleClick = (event) => {
@@ -138,6 +141,13 @@ export const FinalCheckoutDrawer = () => {
                   },
                 }}
               >
+                <MenuItem
+                  onClick={() => {
+                    reopenInvoice.mutate();
+                  }}
+                >
+                  {t('Reopen')}
+                </MenuItem>
                 <MenuItem
                   onClick={() => {
                     setOpenSaleNoteModal(true);

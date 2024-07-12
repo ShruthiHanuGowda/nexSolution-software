@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box } from '@flyksoft/design/components/importer';
@@ -10,6 +11,7 @@ interface ClickTextPropsType {
 }
 
 export const ClickText: React.FC<ClickTextPropsType> = (props) => {
+  const { t } = useTranslation();
   return (
     <Box
       display='flex'
@@ -29,7 +31,7 @@ export const ClickText: React.FC<ClickTextPropsType> = (props) => {
         onClick={() => props.onClick()}
         fontSize={{ lg: 13, xs: 12 }}
       >
-        {props.text}
+        {t(props.text)}
       </Body2>
     </Box>
   );
