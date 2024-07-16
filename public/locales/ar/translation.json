@@ -901,5 +901,10 @@
   "They aren’t any entries to this timeline yet.": "لا توجد إدخالات في هذا الجدول حتى الآن.",
   "Load more ...": "تحميل المزيد ...",
   "Search employee": "البحث عن موظف",
-  "Note by": "ملاحظة من قبل"
+  "Note by": "ملاحظة من قبل",
+  "Cancel/ void Appointment": "إلغاء / إبطال الموعد",
+  "Just void it": "فقط ألغِه",
+  "No show": "عدم الحضور",
+  "Late cancellation": "إلغاء متأخر",
+  "Normal cancellation": "إلغاء عادي"
 }
