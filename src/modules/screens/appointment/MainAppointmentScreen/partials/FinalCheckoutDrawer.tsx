@@ -14,18 +14,21 @@ import {
   useUpdateInvoiceOpen,
 } from 'apis/Invoice/invoiceApi';
 import { formatDateToMonth } from 'helpers/date';
-import { atom, useAtom } from 'jotai';
+import { atom, useAtom, useSetAtom } from 'jotai';
 
 import { Box, Divider, H5 } from '@flyksoft/design/components';
 import { CloseSvg, EditSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
 
+import { checkoutReopenDrawerAtom } from './WaitListDrawer/CheckoutDrawerReopen';
 import { AddSaleNotesModal } from './AddSaleNotesModal';
 import { RefundModal } from './RefundModal';
 import { SendPrintModal } from './SendPrintModal';
 import { SendReceiptModal } from './SendReceiptModal';
 export const finalCheckoutAtom = atom('');
 export const FinalCheckoutDrawer = () => {
+  const setCheckoutDrawer = useSetAtom(checkoutReopenDrawerAtom);
+
   const location = useLocation();
   const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
   const [anchorEl, setAnchorEl] = useState(null);
@@ -143,7 +146,15 @@ export const FinalCheckoutDrawer = () => {
               >
                 <MenuItem
                   onClick={() => {
-                    reopenInvoice.mutate();
+                    reopenInvoice.mutate(
+                      {},
+                      {
+                        onSuccess: () => {
+                          setCheckoutDrawer(invoiceDetails?.id);
+                          setFinalCheckout('');
+                        },
+                      }
+                    );
                   }}
                 >
                   {t('Reopen')}

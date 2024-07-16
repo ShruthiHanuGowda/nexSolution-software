@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button, FormControlLabel, Radio, RadioGroup } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
@@ -16,6 +17,7 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { appointmentInfoDrawerAtom } from './AppointmentInfoDrawer';
 
 export const CancelAppointmentModal = ({ open, onClose }) => {
+  const { t } = useTranslation();
   const setAlert = useSetAtom(alertAtom);
   const [cancellationType, setCancellationType] = useState('normal');
   const setAppointmentInfoDrawer = useSetAtom(appointmentInfoDrawerAtom);
@@ -96,7 +98,7 @@ export const CancelAppointmentModal = ({ open, onClose }) => {
             fontSize={20}
             fontWeight={600}
           >
-            Cancel/ void Appointment
+            {t('Cancel/ void Appointment')}
           </Typography>
           <Body1
             sx={{
@@ -105,7 +107,7 @@ export const CancelAppointmentModal = ({ open, onClose }) => {
               pb: 3,
             }}
           >
-            Please select the cancellation type.
+            {t('Please select the cancellation type.')}
           </Body1>
           <RadioGroup
             aria-label='cancellation type'
@@ -117,22 +119,22 @@ export const CancelAppointmentModal = ({ open, onClose }) => {
             <FormControlLabel
               value='cancel'
               control={<Radio />}
-              label='Normal cancellation'
+              label={t('Normal cancellation')}
             />
             <FormControlLabel
               value='late'
               control={<Radio />}
-              label='Late cancellation'
+              label={t('Late cancellation')}
             />
             <FormControlLabel
               value='noShow'
               control={<Radio />}
-              label='No show'
+              label={t('No show')}
             />
             <FormControlLabel
               value='delete'
               control={<Radio />}
-              label='Just void it'
+              label={t('Just void it')}
             />
           </RadioGroup>
           <Box
@@ -159,15 +161,15 @@ export const CancelAppointmentModal = ({ open, onClose }) => {
                 variant='outlined'
                 onClick={() => onClose()}
               >
-                cancel
+                {t('Cancel')}
               </Button>
               <Button
                 ml={2}
-                sx={{ borderRadius: '10px !important', width: '155px' }}
+                sx={{ width: '155px' }}
                 variant='contained'
                 onClick={() => handleRemove()}
               >
-                Apply
+                {t('Apply')}
               </Button>
             </Grid>
           </Box>
