@@ -1,14 +1,31 @@
+import { useEffect } from 'react';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { Select } from '@mui/material';
+import { useGetBranchesList } from 'apis/settings/Business/branch';
+import { useAtom } from 'jotai';
+import { selectedBranchAtom } from 'store/jotai/branch';
 
 import { MenuItem } from '@flyksoft/design';
 
 export const HeaderSearch = () => {
+  const { branches } = useGetBranchesList();
+  const [selectedBranch, setSelectedBranch] = useAtom(selectedBranchAtom);
+
+  useEffect(() => {
+    if (!selectedBranch && branches && branches.length > 0) {
+      setSelectedBranch(branches![0]);
+    }
+  }, [branches]);
   return (
     <>
       <Select
         IconComponent={ArrowDropDownIcon}
-        defaultValue={'Beautiful Minds Salon'}
+        value={selectedBranch?.id ?? ''}
+        onChange={(e) => {
+          setSelectedBranch(
+            branches?.find((branch) => branch.id === e.target.value)
+          );
+        }}
         sx={{
           borderRadius: (theme) => theme.spacing(1.3),
           height: '45px',
@@ -17,18 +34,9 @@ export const HeaderSearch = () => {
           backgroundColor: (theme) => theme.palette.grey[100],
         }}
       >
-        {[
-          {
-            value: 'Beautiful Minds Salon',
-            label: 'Beautiful Minds Salon',
-          },
-          {
-            value: 50,
-            label: 50,
-          },
-        ].map((option) => (
-          <MenuItem key={option.value} value={option.value}>
-            {option.label}
+        {branches?.map((branch) => (
+          <MenuItem key={branch.id} value={branch.id}>
+            {branch.name}
           </MenuItem>
         ))}
       </Select>
