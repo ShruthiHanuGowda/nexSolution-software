@@ -69,10 +69,16 @@ export const AddEmployee = (props) => {
   const { t } = useTranslation();
   const { data: categories } = useFetchCategoriesQuery('employee');
   const { addEmployee, isLoading, isError, isSuccess } = useAddEmployee();
-  const onSubmit = async (values, actions) => {
-    console.log('values', values);
-    // const phoneSplitedPrefix = values.prefixnumber.split(/\s(.+)/)[0];
-    // const phoneSplitedNumber = values.prefixnumber.split(/\s(.+)/)[1];
+  const onSubmit = async (valuestemp, actions) => {
+    const values = {
+      ...valuestemp,
+      birthday: valuestemp.birthday === '' ? null : valuestemp.birthday,
+      timeClockPin:
+        valuestemp.timeClockPin === '' ? null : valuestemp.timeClockPin,
+    };
+    console.log(values);
+    const phoneSplitedPrefix = values.prefixnumber.split(/\s(.+)/)[0];
+    const phoneSplitedNumber = values.prefixnumber.split(/\s(.+)/)[1];
     if (props.edit) {
       editEmployee({
         ...values,

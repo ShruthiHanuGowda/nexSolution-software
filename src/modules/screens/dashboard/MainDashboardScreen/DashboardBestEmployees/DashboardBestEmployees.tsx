@@ -18,7 +18,7 @@ export const DashboardBestEmployees = () => {
     itemCount?: number;
   }>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
-    endDate: dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format(
+    endDate: dayjs(new Date().getTime() + 24 * 60 * 60 * 1000).format(
       'YYYY-MM-DD'
     ),
     page: 1,

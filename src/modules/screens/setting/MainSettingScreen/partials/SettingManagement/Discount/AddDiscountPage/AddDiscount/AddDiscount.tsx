@@ -4,7 +4,6 @@ import { useNavigate, useParams } from 'react-router';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useGetDiscountDetails } from 'apis/settings/Discount/discount';
-import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
 import moment from 'moment';
@@ -16,6 +15,8 @@ import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
 import StyledDatePicker from '@flyksoft/modules/Components/StyledDatePicker/StyledDatePicker';
 import { SwitchWithSubtitle } from '@flyksoft/modules/Components/SwitchWithSubtitle/SwitchWithSubtitle';
 import { ROUTES } from '@flyksoft/routes/router';
+import dayjs from 'dayjs';
+
 
 export const discountAtom = atom({
   name: '',
@@ -100,7 +101,7 @@ export const AddDiscount = ({ edit }) => {
   }, [expDateHour, expDateMinute, expDateSesh]);
 
   const onSubmit = (values, actions) => {
-    // console.log('hello', values)
+    console.log('hello', values)
     setDiscountInfo({ ...values, edit: !!edit });
     navigate(ROUTES.SETTING_DISCOUNT_ADD_TABLE.main.href);
   };
@@ -180,6 +181,10 @@ export const AddDiscount = ({ edit }) => {
     onSubmit,
   });
 
+
+  useEffect(()=>{
+    console.log({values})
+  },[values])
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Grid
@@ -282,8 +287,38 @@ export const AddDiscount = ({ edit }) => {
                 >
                   {t('Start Date')}
                 </Body2>
+
+
                 <StyledDatePicker
-                  value={dayjs(values.startDate)}
+              sx={{
+                // width: 'auto',
+               
+              }}
+              // disabled={viewMode}
+              name={'startDate'}
+              value={dayjs(values.startDate)}
+              format='DD/MM/YYYY'
+              // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
+              // defa ultValue={dayjs().add(1, 'day')}
+              // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
+              onChange={(e: any) => {
+              
+                if (e && dayjs(e).isValid()) {
+                  // alert(e)
+                  setFieldValue(
+                    'startDate',
+                   String(dayjs(e).format('DD-MM-YYYY'))
+                  );
+                }
+              }}
+                 id='startDate'
+              onBlur={handleBlur}
+              // renderInput={(params) => <TextField defaultValue={dayjs(date)} {...params} />}
+            />
+                {/* <StyledDatePicker
+                  value={'30-05-2024'}
+                  defaultValue={'30-05-2024'}
+                  
                   id='startDate'
                   sx={{
                     '& .MuiButtonBase-root': {
@@ -291,16 +326,17 @@ export const AddDiscount = ({ edit }) => {
                       boxShadow: 'none',
                     },
                   }}
-                  onChange={(date) => {
-                    if (date && dayjs(date).isValid()) {
+                  format='DD-MM-YYYY'
+                  onChange={(e) => {
+                    if (e && dayjs(e).isValid()) {
                       setFieldValue(
                         'startDate',
-                        dayjs(date).format('DD-MM-YYYY')
+                        dayjs(e).format('DD-MM-YYYY')
                       );
                     }
                   }}
                   onBlur={handleBlur}
-                />
+                /> */}
                 {errors.startDate && touched.startDate && (
                   <ErrorTitle>{errors.startDate}</ErrorTitle>
                 )}
@@ -412,7 +448,33 @@ export const AddDiscount = ({ edit }) => {
                       {t('End Date')}
                     </Body2>
                     <StyledDatePicker
-                      value={dayjs(values.expires.date)}
+              sx={{
+                // width: 'auto',
+               
+              }}
+              // disabled={viewMode}
+              name={'startDate'}
+              value={dayjs(values.expires.date)}
+              format='DD/MM/YYYY'
+              // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
+              // defa ultValue={dayjs().add(1, 'day')}
+              // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
+              onChange={(e: any) => {
+              
+                if (e && dayjs(e).isValid()) {
+                  setFieldValue('expires', {
+                    isActive: values.expires.isActive,
+                    date: dayjs(e).format('DD-MM-YYYY'),
+                    time: values.expires.time,
+                  });
+                }
+              }}
+                 id='endExptDate'
+              onBlur={handleBlur}
+              // renderInput={(params) => <TextField defaultValue={dayjs(date)} {...params} />}
+            />
+                    {/* <StyledDatePicker
+                      value={dayjs(values.expires.date).format('DD-MM-YYYY')}
                       sx={{
                         '& .MuiButtonBase-root': {
                           border: 'none',
@@ -420,6 +482,7 @@ export const AddDiscount = ({ edit }) => {
                         },
                       }}
                       id='endExptDate'
+                      format='DD-MM-YYYY'
                       onChange={(date) => {
                         if (date && dayjs(date).isValid()) {
                           setFieldValue('expires', {
@@ -433,7 +496,7 @@ export const AddDiscount = ({ edit }) => {
                     />
                     {errors.startDate && touched.startDate && (
                       <ErrorTitle>{errors.startDate}</ErrorTitle>
-                    )}
+                    )} */}
                   </Grid>
                   {/* <Grid ml={1} item lg={3.5}>
                     <Body2
@@ -636,7 +699,7 @@ export const AddDiscount = ({ edit }) => {
             {t('Cancel')}
           </Button>
           <Button
-            sx={{ px: 4 }}
+            sx={{ borderRadius: '5px !important', px: 4 }}
             variant='contained'
             type='submit'
             disabled={getDetailIsLoading && edit}
