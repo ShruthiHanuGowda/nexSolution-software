@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Button, Select, styled } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -29,6 +30,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { TablePackage } from '../AddPackageSetup/partials';
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 export const AddManualPackage = () => {
+  const { t } = useTranslation();
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
   const { data: customers, isLoading, isError } = useGetCustomersQuery('');
@@ -159,7 +161,7 @@ export const AddManualPackage = () => {
                 }}
                 mb={2}
               >
-                New Manual Package
+                {t('New Manual Package')}
               </Body2>
             </Grid>
             <Grid item mb={2} mr={30}>
@@ -170,11 +172,11 @@ export const AddManualPackage = () => {
                 }}
                 mb={2}
               >
-                Package Name
+                {t('Package Name')}
               </Body2>
               <InputText
                 size='small'
-                placeholder='Enter the package name'
+                placeholder={t('Enter the package name')}
                 value={values.name}
                 id='name'
                 onChange={handleChange}
@@ -192,7 +194,7 @@ export const AddManualPackage = () => {
                 }}
                 mb={2}
               >
-                Customer
+                {t('Customer')}
               </Body2>
               <Select
                 onChange={(value) => {
@@ -224,7 +226,7 @@ export const AddManualPackage = () => {
                 }}
                 mb={1}
               >
-                Vat
+                {t('Vat')}
               </Body2>
               <Select
                 fullWidth
@@ -232,7 +234,7 @@ export const AddManualPackage = () => {
                 onBlur={handleBlur}
                 value={
                   vats?.results.find((vat) => vat.id === values.vat)?.amount ||
-                  'Select an option'
+                  t('Select an option')
                 }
                 onChange={(e) => {
                   const selectedVatAmount = e.target.value;
@@ -268,7 +270,7 @@ export const AddManualPackage = () => {
                   textAlign: 'end',
                 }}
               >
-                Total Price: AED {totalPrice()} / month
+                {t('Total Price')}: {t('AED')} {totalPrice()} / {t('month')}
               </Body2>
             </Grid>
             <Grid item mb={2} mr={30}>
@@ -279,7 +281,7 @@ export const AddManualPackage = () => {
                 }}
                 mb={2}
               >
-                Expire Date
+                {t('Expire Date')}
               </Body2>
               <Select
                 onChange={(value) => {
@@ -288,12 +290,12 @@ export const AddManualPackage = () => {
                 fullWidth
               >
                 {[
-                  { value: 1, lable: 'After 1 month' },
-                  { value: 2, lable: 'After 2 month' },
-                  { value: 3, lable: 'After 3 month' },
-                  { value: 4, lable: 'After 4 month' },
-                  { value: 5, lable: 'After 5 month' },
-                  { value: 6, lable: 'After 6 month' },
+                  { value: 1, lable: t('After 1 month') },
+                  { value: 2, lable: t('After 2 month') },
+                  { value: 3, lable: t('After 3 month') },
+                  { value: 4, lable: t('After 4 month') },
+                  { value: 5, lable: t('After 5 month') },
+                  { value: 6, lable: t('After 6 month') },
                 ].map((i) => (
                   <MenuItem value={i.value}>{i.lable}</MenuItem>
                 ))}
@@ -313,7 +315,7 @@ export const AddManualPackage = () => {
                     name='Auto Renew'
                   />
                 }
-                label='Auto Renew'
+                label={t('Auto Renew')}
               />
             </Grid>
             <Grid item mb={2}>
@@ -330,7 +332,7 @@ export const AddManualPackage = () => {
                     name='Discount initial payments'
                   />
                 }
-                label='Discount initial payments'
+                label={t('Discount initial payments')}
               />
               {values.initialPayments.isActive ? (
                 <Box ml={6} mt={2} mr={65}>
@@ -341,7 +343,7 @@ export const AddManualPackage = () => {
                     }}
                     mb={2}
                   >
-                    Discount
+                    {t('Discount')}
                   </Body2>
                   <InputText
                     size='small'
@@ -361,14 +363,14 @@ export const AddManualPackage = () => {
               ) : null}
             </Grid>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-              <Button variant='outlined'>Cancel</Button>
+              <Button variant='outlined'>{t('Cancel')}</Button>
               <Button
-                sx={{ borderRadius: '10px !important', px: 4 }}
+                sx={{ px: 4 }}
                 variant='contained'
                 type='submit'
                 disabled={createManualPackageLoading}
               >
-                Create
+                {t('Create')}
               </Button>
             </Box>
           </Grid>

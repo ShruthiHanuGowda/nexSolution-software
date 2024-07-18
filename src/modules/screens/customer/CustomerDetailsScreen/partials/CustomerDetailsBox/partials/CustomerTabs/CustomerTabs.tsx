@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Box, Hidden, Tab, Tabs } from '@flyksoft/design';
 
@@ -42,7 +43,7 @@ function a11yProps(index: number) {
 
 export const CustomerTabs = () => {
   const [value, setValue] = React.useState(0);
-
+  const { t } = useTranslation();
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
@@ -59,11 +60,31 @@ export const CustomerTabs = () => {
             onChange={handleChange}
             aria-label='basic tabs example'
           >
-            <Tab sx={{ fontWeight: '500' }} label='Timeline' {...a11yProps(0)} />
-            <Tab sx={{ fontWeight: '500' }} label='Credit/Gift Cards' {...a11yProps(1)} />
-            <Tab sx={{ fontWeight: '500' }} label='Packages' {...a11yProps(2)} />
-            <Tab sx={{ fontWeight: '500' }} label='Membership' {...a11yProps(3)} />
-            <Tab sx={{ fontWeight: '500' }} label='form' {...a11yProps(4)} />
+            <Tab
+              sx={{ fontWeight: '500' }}
+              label={t('Timeline')}
+              {...a11yProps(0)}
+            />
+            <Tab
+              sx={{ fontWeight: '500' }}
+              label={t('Credit/Gift Cards')}
+              {...a11yProps(1)}
+            />
+            <Tab
+              sx={{ fontWeight: '500' }}
+              label={t('Packages')}
+              {...a11yProps(2)}
+            />
+            <Tab
+              sx={{ fontWeight: '500' }}
+              label={t('Membership')}
+              {...a11yProps(3)}
+            />
+            <Tab
+              sx={{ fontWeight: '500' }}
+              label={t('form')}
+              {...a11yProps(4)}
+            />
           </Tabs>
         </Box>
         <Box>

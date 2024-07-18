@@ -1,10 +1,5 @@
-import { Body2, Typography } from '@flyksoft/design/components';
-import { Box, Grid } from '@flyksoft/design/components/importer';
-import { DeleteSvg } from '@flyksoft/icons/svg';
-import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
-import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '@mui/system';
 import { useUploadImages } from 'apis/File/fileApi';
 import {
@@ -13,19 +8,29 @@ import {
   usedeleteeGiftCardArtwork,
 } from 'apis/settings/artwork/useArtwork';
 import { useSetAtom } from 'jotai';
-import { useEffect, useRef, useState } from 'react';
+
+import { Body2, Typography } from '@flyksoft/design/components';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import { DeleteSvg } from '@flyksoft/icons/svg';
+import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 export const GiftCardsArtwork = () => {
   const theme = useTheme();
   const { data } = useAllGiftCardsArtwork();
   const setAlert = useSetAtom(alertAtom);
-  const [canDelete, setCanDelet] = useState({ showModal: false, artworkId: '' });
+  const [canDelete, setCanDelet] = useState({
+    showModal: false,
+    artworkId: '',
+  });
   const uploadImages = useUploadImages();
   const { handleCreateNewGiftCardArtwork, isLoading } =
     useCreateGiftCardArtwork();
   const { handleDeleteGiftCardArtwork } = usedeleteeGiftCardArtwork();
   const hiddenFileInput = useRef<HTMLInputElement>(null);
-
+  const { t } = useTranslation();
   useEffect(() => {
     if (uploadImages?.data) {
       const result: { results?: any[] } = uploadImages?.data;
@@ -40,27 +45,27 @@ export const GiftCardsArtwork = () => {
     <>
       {canDelete.showModal && (
         <AlertModal
-          body={'Are you sure you want to delete the artwork?'}
-          title={'Delete Gift Card Artwork'}
-          submitText={'delete'}
-          cancelText={'cancel'}
+          body={t('Are you sure you want to delete the artwork?')}
+          title={t('Delete Gift Card Artwork')}
+          submitText={t('delete')}
+          cancelText={t('cancel')}
           onSubmit={() => {
             try {
               handleDeleteGiftCardArtwork(canDelete.artworkId);
-              setCanDelet({ artworkId: '', showModal: false })
-            } catch (error) {
-
-            }
+              setCanDelet({ artworkId: '', showModal: false });
+            } catch (error) {}
           }}
-          onCancel={() => { setCanDelet({ artworkId: '', showModal: false }) }}
+          onCancel={() => {
+            setCanDelet({ artworkId: '', showModal: false });
+          }}
           isOpen={true}
           onClose={() => setCanDelet({ artworkId: '', showModal: false })}
-        ></AlertModal >
+        ></AlertModal>
       )}
       <Grid container px={3} pb={0} direction={'column'}>
         <Grid item>
           <Body2 mt={4} fontSize={20} fontWeight={600}>
-            Artwork
+            {t('Artwork')}
           </Body2>
         </Grid>
         <Grid item mt={4} mb={4}>
@@ -84,7 +89,7 @@ export const GiftCardsArtwork = () => {
           >
             <Grid item>
               <Body2 fontWeight={600} fontSize={20} mt={2}>
-                Selected Artwork
+                {t('Selected Artwork')}
               </Body2>
             </Grid>
             <Grid>
@@ -94,8 +99,9 @@ export const GiftCardsArtwork = () => {
                 fontSize={15}
                 mt={3}
               >
-                Select a design that is shown on the online sales page and
-                included in the email message for the digital gift card.
+                {t(
+                  'Select a design that is shown on the online sales page and included in the email message for the digital gift card.'
+                )}
               </Body2>
             </Grid>
             <Grid container my={3} gap={2} display={'flex'}>
@@ -118,7 +124,6 @@ export const GiftCardsArtwork = () => {
                     <Box
                       onClick={() => {
                         setCanDelet({ showModal: true, artworkId: artwork.id });
-
                       }}
                       position={'absolute'}
                       top={'-7px'}
@@ -167,7 +172,7 @@ export const GiftCardsArtwork = () => {
                     cursor: 'pointer',
                   }}
                 />
-                Upload your own design
+                {t('Upload your own design')}
                 <input
                   id='fileInput'
                   style={{
@@ -177,7 +182,7 @@ export const GiftCardsArtwork = () => {
                   type='file'
                   onChange={(e) => {
                     if (e.target.files) {
-                      let targetFile = e.target.files[0];
+                      const targetFile = e.target.files[0];
                       const newImages = {
                         file: targetFile,
                         url: URL.createObjectURL(targetFile),

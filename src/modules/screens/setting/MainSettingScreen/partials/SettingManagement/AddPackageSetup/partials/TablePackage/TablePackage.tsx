@@ -1,4 +1,5 @@
 import { Dispatch, SetStateAction, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { TPaginatedAPIResult } from 'types/common';
 import { IOption, IService } from 'types/menuGroupTypes';
 import { GroupMember } from 'types/PackageSetup/GroupMember';
@@ -37,6 +38,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
   setGroupMembers,
 }) => {
   const boxRef = useRef(null);
+  const { t } = useTranslation();
   const [withServiceSelected, setWithServiceSelected] = useState<IOption[]>([]);
   const [withProductSelected, setWithProductSelected] = useState<
     ProductMember[]
@@ -315,11 +317,11 @@ export const TablePackage: React.FC<ITablePackage> = ({
           }}
         >
           <TableRow>
-            <TableCell>Service Group</TableCell>
+            <TableCell>{t('Service Group')}</TableCell>
             <TableCell>&nbsp;</TableCell>
-            <TableCell>Price</TableCell>
-            <TableCell>Visit</TableCell>
-            <TableCell>Group Price</TableCell>
+            <TableCell>{t('Price')}</TableCell>
+            <TableCell>{t('Visit')}</TableCell>
+            <TableCell>{t('Group Price')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -361,7 +363,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
                         }}
                         variant='body2'
                       >
-                        Add
+                        {t('Add')}
                         <Button
                           sx={{ px: 0.5, m: 0 }}
                           onClick={() =>
@@ -369,7 +371,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
                           }
                           color='primary'
                         >
-                          service
+                          {t('service')}
                         </Button>
                         or
                         <Button
@@ -415,10 +417,10 @@ export const TablePackage: React.FC<ITablePackage> = ({
                 <TableCell>
                   <Box display='flex' sx={{ mt: 1 }} flexDirection='column'>
                     <Body2 fontSize={14} fontWeight={500}>
-                      AED
+                      {t('AED')}
                       {Number(group?.groupPrice / group?.qty).toFixed(2)}
                     </Body2>
-                    <Body2 sx={{ color: '#808080' }}>Per service</Body2>
+                    <Body2 sx={{ color: '#808080' }}>{t('Per service')}</Body2>
                   </Box>
                 </TableCell>
                 <TableCell>
@@ -495,7 +497,7 @@ export const TablePackage: React.FC<ITablePackage> = ({
                     ])
                   }
                 >
-                  Add Group
+                  {t('Add Group')}
                 </Body2>
               </Box>
             </TableCell>

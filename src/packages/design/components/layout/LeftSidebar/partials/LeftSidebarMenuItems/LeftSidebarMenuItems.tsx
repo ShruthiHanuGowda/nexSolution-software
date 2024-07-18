@@ -1,10 +1,13 @@
 import { FunctionComponent } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Typography } from '@mui/material';
 
 import {
   Box,
   LeftSidebarMenuItem,
   LeftSidebarMenuItemProps,
 } from '@flyksoft/design';
+import { TurnOffSvg2 } from '@flyksoft/icons/svg/common/TurnOffSvg2';
 import { ROUTES } from '@flyksoft/routes';
 
 import { LeftSidebarMenuItemsProps } from './LeftSidebarMenuItems.types';
@@ -22,6 +25,7 @@ const MENU_ITEMS: LeftSidebarMenuItemProps[] = [
 export const LeftSidebarMenuItems: FunctionComponent<
   LeftSidebarMenuItemsProps
 > = (props) => {
+  const { t } = useTranslation();
   return (
     <Box flexGrow={1}>
       {MENU_ITEMS.map((route) => {
@@ -34,6 +38,29 @@ export const LeftSidebarMenuItems: FunctionComponent<
           />
         );
       })}
+      {props.mobileDeign && (
+        <Box
+          sx={{
+            pr: '16px',
+            pl: '24px',
+            py: '12px',
+            fontWeight: '600',
+            display: 'flex',
+            gap: 3,
+            cursor: 'pointer',
+            alignItems: 'center',
+          }}
+          onClick={() => {
+            localStorage.removeItem('loginData');
+            window.location.reload();
+          }}
+        >
+          <TurnOffSvg2 sx={{ height: '16px' }} fontSize='small' />
+          <Typography color='#000' variant={'body2'}>
+            {t('Log out')}
+          </Typography>
+        </Box>
+      )}
     </Box>
   );
 };

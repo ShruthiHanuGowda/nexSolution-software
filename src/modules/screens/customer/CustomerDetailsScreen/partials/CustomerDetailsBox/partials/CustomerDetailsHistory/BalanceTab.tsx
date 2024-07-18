@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { useGetBalanceHistory } from 'apis/Customer/customerApi';
 
@@ -15,7 +16,7 @@ import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 export const BalanceTab = () => {
   const { id } = useParams();
   const { data: balanceHistory, isLoading } = useGetBalanceHistory(id);
-
+  const { t } = useTranslation();
   if (isLoading) {
     return <Loading />;
   }
@@ -34,12 +35,12 @@ export const BalanceTab = () => {
           }}
         >
           <TableRow>
-            <TableCell>Added By</TableCell>
-            <TableCell>Amount</TableCell>
-            <TableCell>Currency Type</TableCell>
-            <TableCell>Date</TableCell>
-            <TableCell>Method</TableCell>
-            <TableCell>Type</TableCell>
+            <TableCell>{t('Added By')}</TableCell>
+            <TableCell>{t('Amount')}</TableCell>
+            <TableCell>{t('Currency Type')}</TableCell>
+            <TableCell>{t('Date')}</TableCell>
+            <TableCell>{t('Method')}</TableCell>
+            <TableCell>{t('Type')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody

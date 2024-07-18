@@ -12,6 +12,7 @@ import {
 } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 import { appointmentInfoDrawerAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/AppointmentInfoDrawer';
 import { ExistAppointmentNotifyModalAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/ExistAppointmentNotifyModal';
+import { ExistAppointmentNotifyEditModalAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/WaitListDrawer/ExistAppointmentNotifyOnEditModal';
 
 const createAppointment = async (
   branchId: string,
@@ -303,8 +304,7 @@ const updateAppointment = async (
     body: JSON.stringify(appointment),
   });
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
-    throw new Error(errorResponse.error); // Throw the error message from the server
+    throw new Error(response.status.toString());
   }
   return response.json();
 };
@@ -314,6 +314,7 @@ export const useUpdateAppointment = () => {
   const queryClient = useQueryClient();
   const branchId = useAtomValue(selectedBranchIdAtom);
   const setAlert = useSetAtom(alertAtom);
+  const setOpenModal = useSetAtom(ExistAppointmentNotifyEditModalAtom);
 
   return useMutation(
     (appointment: any) => {
@@ -333,6 +334,9 @@ export const useUpdateAppointment = () => {
       },
       onError: (error) => {
         console.error('errrr2', error);
+        if (error.message === '412') {
+          setOpenModal(true);
+        }
         setAlert({
           open: true,
           message: error instanceof Error ? error.message : 'An error occurred',

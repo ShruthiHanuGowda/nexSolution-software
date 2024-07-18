@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Hidden, IconButton, useMediaQuery, useTheme } from '@mui/material';
 import { atom, useAtom, useSetAtom } from 'jotai';
 
@@ -51,6 +52,7 @@ function a11yProps(index: number) {
 }
 export const CustomerDetailsHistory = () => {
   const [value, setValue] = React.useState(0);
+  const { t } = useTranslation();
   const setHeaderTitle = useSetAtom(headerTitleAtom);
   const [filteredAppointmentHistory, setFilteredAppointmentHistory] = useAtom(
     customerAppointmentHistoryFilter
@@ -122,7 +124,7 @@ export const CustomerDetailsHistory = () => {
               },
             },
           }}
-          placeholder='Search by employee or service'
+          placeholder={t('Search by employee or service')}
           InputProps={{
             endAdornment: <SearchSvg />,
           }}
@@ -190,9 +192,9 @@ export const CustomerDetailsHistory = () => {
                   onChange={handleChange}
                   aria-label='basic tabs example'
                 >
-                  <Tab label='Appointment' {...a11yProps(0)} />
-                  <Tab label='Product' {...a11yProps(1)} />
-                  <Tab label='Balance' {...a11yProps(2)} />
+                  <Tab label={t('Appointment')} {...a11yProps(0)} />
+                  <Tab label={t('Product')} {...a11yProps(1)} />
+                  <Tab label={t('Balance')} {...a11yProps(2)} />
                 </Tabs>
               </Box>
               <Box>
@@ -223,21 +225,6 @@ export const CustomerDetailsHistory = () => {
               </Box>
             </Box>
           </Box>
-
-          {/* <Box sx={{ px: { lg: 4, xs: 2 }, pb: 2 }}>
-            <Pagination
-              sx={{
-                '& .MuiPaginationItem-previousNext ': {
-                  backgroundColor: '#FCFCFC !important',
-                },
-                pt: { lg: 3, xs: 7 },
-              }}
-              size={!isMatch ? 'large' : 'medium'}
-              count={4}
-              defaultPage={0}
-              shape='rounded'
-            />
-          </Box> */}
         </Box>
       </Box>
     </>

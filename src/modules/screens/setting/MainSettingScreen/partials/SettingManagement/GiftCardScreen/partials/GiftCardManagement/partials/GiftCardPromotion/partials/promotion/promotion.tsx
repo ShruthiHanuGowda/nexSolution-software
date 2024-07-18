@@ -1,20 +1,23 @@
-import { Body2 } from '@flyksoft/design/components';
-import { Box, Grid } from '@flyksoft/design/components/importer';
-import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
-import { DropMenue } from '@flyksoft/modules/Components';
-import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
+import { FC, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+  QueryObserverResult,
+  RefetchOptions,
+  RefetchQueryFilters,
+} from 'react-query';
 import { useTheme } from '@mui/system';
 import {
   deleteGiftCardsPromote,
   getAllGiftCardsPromoteResponse,
 } from 'apis/settings/promotions/getGiftCardsPromotion';
 import dayjs from 'dayjs';
-import { FC, useEffect, useState } from 'react';
-import {
-  QueryObserverResult,
-  RefetchOptions,
-  RefetchQueryFilters,
-} from 'react-query';
+
+import { Body2 } from '@flyksoft/design/components';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
+import { DropMenue } from '@flyksoft/modules/Components';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
+
 import { NewGiftPromotion } from '../../../NewGiftPromotion/NewGiftPromotion';
 
 interface promotionprops {
@@ -25,6 +28,7 @@ interface promotionprops {
 }
 
 export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const [CanEdit, setCanEdit] = useState<{
     showDialog: boolean;
@@ -125,14 +129,14 @@ export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
                         <DropMenue
                           items={[
                             {
-                              lable: 'Delete',
+                              lable: t('Delete'),
                               icon: <DeleteSvg />,
                               onClick: async () => {
                                 setCanDelete({ showDialog: true, id: item.id });
                               },
                             },
                             {
-                              lable: 'Edit',
+                              lable: t('Edit'),
                               icon: <EditSvg />,
                               onClick: () => {
                                 setCanEdit({ data: item, showDialog: true });
@@ -150,7 +154,7 @@ export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
                         fontSize={16}
                         fontWeight={500}
                       >
-                        Description
+                        {t('Description')}
                       </Body2>
                       <Body2 mt={1} fontSize={15}>
                         {item.description}
@@ -164,7 +168,7 @@ export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
                         fontSize={16}
                         fontWeight={500}
                       >
-                        Gift Card Value
+                        {t('Gift Card Value')}
                       </Body2>
                       <Body2 mt={1} fontSize={15}>
                         {item.value}
@@ -178,7 +182,7 @@ export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
                         fontSize={16}
                         fontWeight={500}
                       >
-                        Sale Price
+                        {t('Sale Price')}
                       </Body2>
                       <Body2 mt={1} fontSize={15}>
                         {item.price}
@@ -192,10 +196,11 @@ export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
                         fontSize={16}
                         fontWeight={500}
                       >
-                        Start Date
+                        {t('Start Date')}
                       </Body2>
                       <Body2 mt={1} fontSize={15}>
-                        {item.startDate && dayjs(item.startDate).format('DD-MM-YYYY')}
+                        {item.startDate &&
+                          dayjs(item.startDate).format('DD-MM-YYYY')}
                       </Body2>
                     </Grid>
                     <Grid item mt={3}>
@@ -206,10 +211,11 @@ export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
                         fontSize={16}
                         fontWeight={500}
                       >
-                        End Date
+                        {t('End Date')}
                       </Body2>
                       <Body2 mt={1} fontSize={15}>
-                        {item.endDate && dayjs(item.endDate).format('DD-MM-YYYY')}
+                        {item.endDate &&
+                          dayjs(item.endDate).format('DD-MM-YYYY')}
                       </Body2>
                     </Grid>
                   </Grid>

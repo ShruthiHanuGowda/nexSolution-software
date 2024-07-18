@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useGetPackages } from 'apis/settings/PackageSetup/PackageSetup';
 
@@ -11,6 +12,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 export const PackageSetupSideBar = () => {
   const navigate = useNavigate();
   const { data: packages, isLoading } = useGetPackages();
+  const { t } = useTranslation();
   return (
     <SideBar>
       <Grid container p={2} direction='column'>
@@ -29,7 +31,7 @@ export const PackageSetupSideBar = () => {
           startIcon={<AddSvg />}
           onClick={() => navigate(ROUTES.SETTING_ADD_PACKAGE_SETUP.main.href)}
         >
-          Add Package
+          {t('Add Package')}
         </Button>
         <Button
           sx={{
@@ -45,7 +47,7 @@ export const PackageSetupSideBar = () => {
           fullWidth
           onClick={() => navigate(ROUTES.SETTING_PACKAGE_LIST.main.href)}
         >
-          Manual Package
+          {t('Manual Package')}
         </Button>
         {!isLoading &&
           packages?.results?.map((pckg) => {

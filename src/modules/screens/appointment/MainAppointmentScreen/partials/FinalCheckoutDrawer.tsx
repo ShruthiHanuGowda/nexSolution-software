@@ -9,20 +9,26 @@ import {
   styled,
   Typography,
 } from '@mui/material';
-import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
+import {
+  useGetInvoiceDetail,
+  useUpdateInvoiceOpen,
+} from 'apis/Invoice/invoiceApi';
 import { formatDateToMonth } from 'helpers/date';
-import { atom, useAtom } from 'jotai';
+import { atom, useAtom, useSetAtom } from 'jotai';
 
 import { Box, Divider, H5 } from '@flyksoft/design/components';
 import { CloseSvg, EditSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
 
+import { checkoutReopenDrawerAtom } from './WaitListDrawer/CheckoutDrawerReopen';
 import { AddSaleNotesModal } from './AddSaleNotesModal';
 import { RefundModal } from './RefundModal';
 import { SendPrintModal } from './SendPrintModal';
 import { SendReceiptModal } from './SendReceiptModal';
 export const finalCheckoutAtom = atom('');
 export const FinalCheckoutDrawer = () => {
+  const setCheckoutDrawer = useSetAtom(checkoutReopenDrawerAtom);
+
   const location = useLocation();
   const [finalCheckout, setFinalCheckout] = useAtom(finalCheckoutAtom);
   const [anchorEl, setAnchorEl] = useState(null);
@@ -31,7 +37,7 @@ export const FinalCheckoutDrawer = () => {
   const [openRefundModal, setOpenRefundModal] = useState(false);
   const [openPrintModal, setOpenPrintModal] = useState(false);
   const { data: invoiceDetails } = useGetInvoiceDetail(finalCheckout);
-
+  const reopenInvoice = useUpdateInvoiceOpen(finalCheckout);
   const { t } = useTranslation();
 
   const handleClick = (event) => {
@@ -138,6 +144,21 @@ export const FinalCheckoutDrawer = () => {
                   },
                 }}
               >
+                <MenuItem
+                  onClick={() => {
+                    reopenInvoice.mutate(
+                      {},
+                      {
+                        onSuccess: () => {
+                          setCheckoutDrawer(invoiceDetails?.id);
+                          setFinalCheckout('');
+                        },
+                      }
+                    );
+                  }}
+                >
+                  {t('Reopen')}
+                </MenuItem>
                 <MenuItem
                   onClick={() => {
                     setOpenSaleNoteModal(true);

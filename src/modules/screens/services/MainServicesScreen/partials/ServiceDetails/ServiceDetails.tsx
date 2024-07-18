@@ -25,7 +25,11 @@ export const ServiceDetails = () => {
     { title: t('Service Name'), description: serviceDetail?.name },
     { title: t('Category Name'), description: serviceDetail?.category.name },
     { title: t('Duration'), description: serviceDetail?.duration },
-    { title: t('Price'), description: serviceDetail?.price[0]?.price },
+    { title: t('Price'), description: serviceDetail?.price },
+    {
+      title: t('Service At Home Price'),
+      description: serviceDetail?.serviceAtHomePrice,
+    },
     { title: t('Vat'), description: serviceDetail?.vat?.amount },
     { title: t('Loyalty Point'), description: serviceDetail?.loyaltyPoint },
   ];

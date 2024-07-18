@@ -1,3 +1,23 @@
+import { FC, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+  createCustomerShortCut,
+  useCreateCustomerShortCut,
+} from 'apis/Customer/customerApi';
+import {
+  editNewGiftCards,
+  postGiftcardNumber,
+} from 'apis/settings/giftCards/getGiftCards';
+import {
+  useCreateGiftCards,
+  useGetGiftCardDetails,
+} from 'apis/settings/giftCards/useGiftCards';
+import { useFormik } from 'formik';
+import { parsePhoneNumber } from 'helpers/phone';
+import { useAtom, useSetAtom } from 'jotai';
+import { MuiTelInput } from 'mui-tel-input';
+import { newGiftCardsProps } from 'types/Setting/GiftCards/giftCards';
+
 import {
   Body2,
   Button,
@@ -8,22 +28,10 @@ import {
 } from '@flyksoft/design';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { CloseSvg } from '@flyksoft/icons/svg';
-import { useCreateGiftCards, useGetGiftCardDetails } from 'apis/settings/giftCards/useGiftCards';
-import { useFormik } from 'formik';
-import { useAtom, useSetAtom } from 'jotai';
-import { FC, useEffect, useState } from 'react';
-
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import SearchShowCustomer from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/GiftCardScreen/partials/GiftCardManagement/partials/GiftCardsTable/partials/SearchShowCustomer/SearchShowCustomer';
-import {
-  createCustomerShortCut,
-  useCreateCustomerShortCut,
-} from 'apis/Customer/customerApi';
-import { editNewGiftCards, postGiftcardNumber } from 'apis/settings/giftCards/getGiftCards';
-import { parsePhoneNumber } from 'helpers/phone';
-import { MuiTelInput } from 'mui-tel-input';
-import { newGiftCardsProps } from 'types/Setting/GiftCards/giftCards';
+
 import { drawerManager } from '../../GiftCardsTable';
 
 export const NewGiftCardDrawer: FC<any> = (props) => {
@@ -33,22 +41,24 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
     isSuccess,
   } = useCreateGiftCards();
 
-
-  const { data: giftCardDetails, isLoading: giftCardDetailsLoading, refetch } =
-    useGetGiftCardDetails(props.Editing.giftId, {
-      enabled: !!props.Editing.showModal,
-    });
+  const {
+    data: giftCardDetails,
+    isLoading: giftCardDetailsLoading,
+    refetch,
+  } = useGetGiftCardDetails(props.Editing.giftId, {
+    enabled: !!props.Editing.showModal,
+  });
 
   const [, setNewTimeDrawerOpen] = useAtom(drawerManager);
   const setAlert = useSetAtom(alertAtom);
-
+  const { t } = useTranslation();
   const [customer, setCustomer] = useState();
   const [purchaseBy, setPurchaseBy] = useState();
 
   const [autoGenerateNumber, setautoGenerateNumber] = useState<{
     number: string;
     autoGenerateNumber: true;
-  }>()
+  }>();
   const [showAddCustomer, setShowAddCustomer] = useState({
     customer: false,
     purchaseBy: false,
@@ -60,23 +70,20 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
       customer: undefined,
       note: undefined,
       purchaseBy: undefined,
-      id: undefined
-
+      id: undefined,
     },
 
     onSubmit: async (values) => {
-
       try {
-        if (!!props.Editing.showModal) {
-          await editNewGiftCards(values)
-          refetch()
+        if (props.Editing.showModal) {
+          await editNewGiftCards(values);
+          refetch();
           setAlert({
             open: true,
             message: `GiftCard edit successfully!`,
             severity: 'success',
           });
         } else {
-
           await handleCreateNewGiftCard(values);
           setAlert({
             open: true,
@@ -85,59 +92,51 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
           });
         }
         setNewTimeDrawerOpen(false);
-        props.onClose()
+        props.onClose();
       } catch (error) {
         console.error(error);
-
       }
     },
-
 
     // validationSchema: customerSchema,
   });
 
   const getGiftcardautoGenerateNumberStatus = async () => {
-
-    const result = await postGiftcardNumber()
+    const result = await postGiftcardNumber();
     if (result.autoGenerateNumber) {
-      formik.setFieldValue('code', result.number)
+      formik.setFieldValue('code', result.number);
     }
-    setautoGenerateNumber(result)
-
-  }
-
+    setautoGenerateNumber(result);
+  };
 
   useEffect(() => {
     if (giftCardDetails && !!props.Editing.showModal) {
-      formik.setFieldValue("code", giftCardDetails.code)
-      formik.setFieldValue("balance", giftCardDetails.balance)
-      formik.setFieldValue("customer", giftCardDetails.customer.id)
-      formik.setFieldValue("purchaseBy", giftCardDetails.purchaseBy.id)
-      formik.setFieldValue("note", giftCardDetails.note)
-      formik.setFieldValue("id", giftCardDetails.id)
+      formik.setFieldValue('code', giftCardDetails.code);
+      formik.setFieldValue('balance', giftCardDetails.balance);
+      formik.setFieldValue('customer', giftCardDetails.customer.id);
+      formik.setFieldValue('purchaseBy', giftCardDetails.purchaseBy.id);
+      formik.setFieldValue('note', giftCardDetails.note);
+      formik.setFieldValue('id', giftCardDetails.id);
     }
-  }, [giftCardDetails, props.Editing.showModal])
+  }, [giftCardDetails, props.Editing.showModal]);
 
   useEffect(() => {
-    if (!!props.Editing.showModal) {
-      refetch()
+    if (props.Editing.showModal) {
+      refetch();
     }
-  }, [props.Editing.showModal])
-
+  }, [props.Editing.showModal]);
 
   useEffect(() => {
     if (!props.Editing.showModal) {
-
-      formik.setFieldValue("code", undefined)
-      formik.setFieldValue("balance", undefined)
-      formik.setFieldValue("customer", undefined)
-      formik.setFieldValue("purchaseBy", undefined)
-      formik.setFieldValue("note", undefined)
-      formik.setFieldValue("id", undefined)
-
+      formik.setFieldValue('code', undefined);
+      formik.setFieldValue('balance', undefined);
+      formik.setFieldValue('customer', undefined);
+      formik.setFieldValue('purchaseBy', undefined);
+      formik.setFieldValue('note', undefined);
+      formik.setFieldValue('id', undefined);
     }
-    getGiftcardautoGenerateNumberStatus()
-  }, [props.open])
+    getGiftcardautoGenerateNumberStatus();
+  }, [props.open]);
 
   if (giftCardDetailsLoading) {
     return (
@@ -176,12 +175,14 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
             <ButtonBase onClick={props.onClose}>
               <CloseSvg />
             </ButtonBase>
-            {props.Editing.showModal ? <Subtitle2 className=''>Edit Gift Card</Subtitle2> :
-              <Subtitle2 className=''>New Gift Card</Subtitle2>}
+            {props.Editing.showModal ? (
+              <Subtitle2 className=''>{t('Edit Gift Card')}</Subtitle2>
+            ) : (
+              <Subtitle2 className=''>{t('New Gift Card')}</Subtitle2>
+            )}
           </Box>
           <form
             onSubmit={(e) => {
-
               e.preventDefault();
               formik.handleSubmit(e);
             }}
@@ -196,16 +197,20 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
                   }}
                   mb={1}
                 >
-                  Number
+                  {t('Number')}
                 </Body2>
 
                 <InputText
                   disabled={autoGenerateNumber?.autoGenerateNumber}
                   name='code'
-                  value={autoGenerateNumber?.autoGenerateNumber ? autoGenerateNumber?.number : formik.values.code}
+                  value={
+                    autoGenerateNumber?.autoGenerateNumber
+                      ? autoGenerateNumber?.number
+                      : formik.values.code
+                  }
                   onChange={formik.handleChange}
                   size='small'
-                  placeholder='Enter gift card number'
+                  placeholder={t('Enter gift card number')}
                 />
               </Grid>
               <Grid item lg={12} mt={3}>
@@ -217,7 +222,7 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
                   }}
                   mb={1}
                 >
-                  Balance
+                  {t('Balance')}
                 </Body2>
                 <InputText
                   name='balance'
@@ -236,7 +241,7 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
                   }}
                   mb={1}
                 >
-                  Owner Customer
+                  {t('Owner Customer')}
                 </Body2>
 
                 {showAddCustomer.customer ? (
@@ -278,7 +283,7 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
                   }}
                   mb={1}
                 >
-                  Purchasing Customer
+                  {t('Purchasing Customer')}
                 </Body2>
 
                 {showAddCustomer.purchaseBy ? (
@@ -321,7 +326,7 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
                   }}
                   mb={1}
                 >
-                  Notes
+                  {t('Notes')}
                 </Body2>
                 <InputText
                   name='note'
@@ -346,24 +351,17 @@ export const NewGiftCardDrawer: FC<any> = (props) => {
                   type='reset'
                   onClick={() => setNewTimeDrawerOpen(false)}
                 >
-                  Cancel
+                  {t('Cancel')}
                 </Button>
-                {!!props.Editing.showModal ?
-                  <Button
-                    sx={{ borderRadius: '10px !important', px: 4 }}
-                    variant='contained'
-                    type='submit'
-                  >
-                    Edit
-                  </Button> :
-                  <Button
-                    sx={{ borderRadius: '10px !important', px: 4 }}
-                    variant='contained'
-                    type='submit'
-                  >
-                    Apply
+                {props.Editing.showModal ? (
+                  <Button sx={{ px: 4 }} variant='contained' type='submit'>
+                    {t('Edit')}
                   </Button>
-                }
+                ) : (
+                  <Button sx={{ px: 4 }} variant='contained' type='submit'>
+                    {t('Apply')}
+                  </Button>
+                )}
               </Box>
             </Grid>
           </form>

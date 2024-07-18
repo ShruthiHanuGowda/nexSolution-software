@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import moment from 'moment';
 
@@ -24,6 +25,7 @@ interface IManualPackageTableProps {
 export const ManualPackageTable: React.FC<IManualPackageTableProps> = (
   props
 ) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   return (
     <TableContainer component={Paper}>
@@ -40,7 +42,7 @@ export const ManualPackageTable: React.FC<IManualPackageTableProps> = (
         >
           <TableRow>
             {props.headers.map((item) => (
-              <TableCell>{item}</TableCell>
+              <TableCell>{t(item)}</TableCell>
             ))}
             <TableCell>&nbsp;</TableCell>
           </TableRow>

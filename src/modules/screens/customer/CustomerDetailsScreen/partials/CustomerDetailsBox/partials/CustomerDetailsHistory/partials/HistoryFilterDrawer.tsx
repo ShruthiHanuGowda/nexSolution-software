@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Autocomplete,
   Grid,
@@ -50,7 +51,7 @@ const HistoryFilterDrawer = (props) => {
     customerProductHistoryFilter
   );
   const selectedHistoryTab = useAtomValue(selectedHistoryTabAtom);
-
+  const { t } = useTranslation();
   const [periodDate, setPeriodDate] = useState();
   const [employee, setEmployee] = useState('');
   const [status, setStatus] = useState('active');
@@ -121,13 +122,13 @@ const HistoryFilterDrawer = (props) => {
           <ButtonBase onClick={props.onClose}>
             <CloseSvg />
           </ButtonBase>
-          <Subtitle2>Filter</Subtitle2>
+          <Subtitle2>{t('Filter')}</Subtitle2>
         </Box>
         <Box sx={{ display: 'grid', gap: 3 }}>
           {isAppointment && (
             <>
               <Box>
-                <Title sx={{ mb: 1 }}>Employee</Title>
+                <Title sx={{ mb: 1 }}>{t('Employee')}</Title>
                 <Autocomplete
                   disablePortal
                   value={
@@ -157,7 +158,7 @@ const HistoryFilterDrawer = (props) => {
                         setEmployeeQuery(e.target.value);
                         setEmployee(e.target.value);
                       }}
-                      placeholder='Search employee...'
+                      placeholder={t('Search employee')}
                       sx={{
                         '& .MuiAutocomplete-endAdornment': {
                           display: 'none',
@@ -168,7 +169,7 @@ const HistoryFilterDrawer = (props) => {
                 />
               </Box>
               <Grid item mb={2}>
-                <Title sx={{ mb: 1 }}>Status</Title>
+                <Title sx={{ mb: 1 }}>{t('Status')}</Title>
                 <Select
                   value={status}
                   onChange={(e) => {
@@ -178,10 +179,10 @@ const HistoryFilterDrawer = (props) => {
                   fullWidth
                 >
                   {[
-                    { value: 'active', lable: 'active' },
-                    { value: 'cancel', lable: 'cancel' },
-                    { value: 'completed', lable: 'completed' },
-                    { value: 'inProcess', lable: 'inProcess' },
+                    { value: 'active', lable: t('active') },
+                    { value: 'cancel', lable: t('cancel') },
+                    { value: 'completed', lable: t('completed') },
+                    { value: 'inProcess', lable: t('inProcess') },
                   ].map((i) => (
                     <MenuItem value={i.value}>{i.lable}</MenuItem>
                   ))}
@@ -190,10 +191,10 @@ const HistoryFilterDrawer = (props) => {
             </>
           )}
           <Box sx={{ display: 'grid' }}>
-            <Title>Period date</Title>
+            <Title>{t('Period date')}</Title>
 
             <Box>
-              <SubTitle>start</SubTitle>
+              <SubTitle>{t('start')}</SubTitle>
               <StyledDatePicker
                 sx={{
                   '& .MuiInputBase-root input': {
@@ -226,7 +227,7 @@ const HistoryFilterDrawer = (props) => {
             </Box>
           </Box>
           <Box sx={{ width: 300 }}>
-            <Title sx={{ mb: 1 }}>Price</Title>
+            <Title sx={{ mb: 1 }}>{t('Price')}</Title>
             <Slider
               sx={{
                 '& .MuiSlider-markLabel': {
@@ -247,14 +248,10 @@ const HistoryFilterDrawer = (props) => {
             sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}
           >
             <Button variant='outlined' onClick={props.onClose}>
-              Cancel
+              {t('Cancel')}
             </Button>
-            <Button
-              sx={{ borderRadius: '10px !important', px: 4 }}
-              variant='contained'
-              onClick={handleDone}
-            >
-              Done
+            <Button sx={{ px: 4 }} variant='contained' onClick={handleDone}>
+              {t('Done')}
             </Button>
           </Box>
         </Box>

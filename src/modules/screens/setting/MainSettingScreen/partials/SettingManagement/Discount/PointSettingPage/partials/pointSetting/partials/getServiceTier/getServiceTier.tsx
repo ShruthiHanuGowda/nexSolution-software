@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useGetServicesQuery } from 'apis';
 import { useAtom } from 'jotai';
 import { IOption } from 'types/menuGroupTypes';
@@ -16,7 +17,7 @@ export const GetServiceTier = () => {
   const [pointsSettingInfo, setPointSettingInfo] = useAtom(pointSettingAtom);
   const { data: Services, isLoading: getServicesLoading } =
     useGetServicesQuery();
-
+  const { t } = useTranslation();
   const serviceList =
     Services?.results?.flatMap((item) =>
       item.services.map((service) => ({
@@ -98,7 +99,7 @@ export const GetServiceTier = () => {
           <Grid container ml={8} mt={4}>
             <Grid lg={3} item mr={2}>
               <Body2 mb={2} fontWeight={500} fontSize={13}>
-                Points
+                {t('Points')}
               </Body2>
               <InputText
                 placeholder='e.g 100'
@@ -121,11 +122,11 @@ export const GetServiceTier = () => {
             </Grid>
             <Grid lg={7} item ref={boxRef}>
               <Body2 mb={2} fontWeight={500} fontSize={13}>
-                Service
+                {t('Service')}
               </Body2>
               {!getServicesLoading && (
                 <SelectServices
-                  inputValue={srv.service.label || 'Select service'}
+                  inputValue={srv.service.label || t('Select service')}
                   onSelect={(value: any) => handleServiceChange(value, srv.id)}
                   services={serviceList ?? []}
                 />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Button, Select, styled } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -33,6 +34,7 @@ interface IAddPackageSetup {
 
 export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
   const matches = useMediaQuery('(min-width:900px)');
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams();
   const {
@@ -215,7 +217,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                 }}
                 mb={2}
               >
-                {props.edit ? 'Edit Package' : ' New Package'}
+                {props.edit ? t('Edit Package') : t('New Package')}
               </Body2>
             </Grid>
             <Grid item mb={2} mr={30}>
@@ -226,11 +228,11 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                 }}
                 mb={2}
               >
-                Package Name
+                {t('Package Name')}
               </Body2>
               <InputText
                 size='small'
-                placeholder='Enter the package name '
+                placeholder={t('Enter the package name')}
                 value={values.name}
                 id='name'
                 onChange={handleChange}
@@ -248,7 +250,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                 }}
                 mb={2}
               >
-                Branch
+                {t('Branch')}
               </Body2>
               <Select
                 defaultValue='Beautiful Minds Salon'
@@ -272,7 +274,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                 }}
                 mb={2}
               >
-                Vat
+                {t('Vat')}
               </Body2>
               <Select
                 defaultValue='5%'
@@ -296,7 +298,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                 }}
                 mb={2}
               >
-                Reward Points
+                {t('Reward Points')}
               </Body2>
               <InputText
                 size='small'
@@ -319,7 +321,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                 }}
                 mb={2}
               >
-                Description
+                {t('Description')}
               </Body2>
               <InputText
                 size='small'
@@ -343,7 +345,9 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
               />
               {errors?.items?.length && touched.items && (
                 <ErrorTitle>
-                  please make sure to put correct quantity and price for groups
+                  {t(
+                    'please make sure to put correct quantity and price for groups'
+                  )}
                 </ErrorTitle>
               )}
             </Grid>
@@ -355,7 +359,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                   textAlign: 'end',
                 }}
               >
-                Total Price: AED {totalPrice()} / month
+                {t('Total Price')}: {t('AED')} {totalPrice()} / {t('month')}
               </Body2>
             </Grid>
             <Grid item mb={2} mr={30}>
@@ -366,7 +370,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                 }}
                 mb={2}
               >
-                Expire Date
+                {t('Expire Date')}
               </Body2>
               <Select
                 fullWidth
@@ -374,12 +378,12 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                 onChange={(e) => setFieldValue('expireMonths', e.target.value)}
               >
                 {[
-                  { value: 1, lable: 'After 1 month' },
-                  { value: 2, lable: 'After 2 month' },
-                  { value: 3, lable: 'After 3 month' },
-                  { value: 4, lable: 'After 4 month' },
-                  { value: 5, lable: 'After 5 month' },
-                  { value: 6, lable: 'After 6 month' },
+                  { value: 1, lable: t('After 1 month') },
+                  { value: 2, lable: t('After 2 month') },
+                  { value: 3, lable: t('After 3 month') },
+                  { value: 4, lable: t('After 4 month') },
+                  { value: 5, lable: t('After 5 month') },
+                  { value: 6, lable: t('After 6 month') },
                 ].map((i) => (
                   <MenuItem value={i.value}>{i.lable}</MenuItem>
                 ))}
@@ -402,7 +406,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                     name='Discount initial payments'
                   />
                 }
-                label='Discount initial payments'
+                label={t('Discount initial payments')}
               />
               {values.initialPayments.isActive ? (
                 <Box ml={6} mt={2} mr={65}>
@@ -413,7 +417,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                     }}
                     mb={2}
                   >
-                    Discount
+                    {t('Discount')}
                   </Body2>
                   <InputText
                     size='small'
@@ -443,19 +447,15 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                     name='Show package online'
                   />
                 }
-                label='Show package online'
+                label={t('Show package online')}
               />
             </Grid>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
               <Button variant='outlined' onClick={() => navigate(-1)}>
-                Cancel
+                {t('Cancel')}
               </Button>
-              <Button
-                sx={{ borderRadius: '10px !important', px: 4 }}
-                disabled={isSubmitting}
-                type='submit'
-              >
-                {props.edit ? 'Save' : 'Create'}
+              <Button sx={{ px: 4 }} disabled={isSubmitting} type='submit'>
+                {props.edit ? t('Save') : t('Create')}
               </Button>
             </Box>
           </Grid>

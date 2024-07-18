@@ -75,6 +75,10 @@ import {
   CheckoutDrawer,
   checkoutDrawerAtom,
 } from './partials/WaitListDrawer/CheckoutDrawer';
+import {
+  CheckoutDrawerReopen,
+  checkoutReopenDrawerAtom,
+} from './partials/WaitListDrawer/CheckoutDrawerReopen';
 import { WaitListInfoDrawer } from './partials/WaitListDrawer/WaitListInfoDrawer';
 import { WorkingHourNotifyModal } from './partials/WorkingHourNotifyModal';
 import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
@@ -139,6 +143,8 @@ const MainAppointmentScreen = () => {
 
   const [currentView, setCurrentView] = useState('timeGridDay');
   const checkoutDrawer = useAtomValue(checkoutDrawerAtom);
+  const checkoutReopenDrawer = useAtomValue(checkoutReopenDrawerAtom);
+
   const [paymentDrawer, setPaymentDrawer] = useAtom(paymentDrawerAtom);
   const customerDetailDrawer = useAtomValue(CustomerDetailDrawerAtom);
   const [calendarRefs, setCalendarRefs] = useState([]);
@@ -1196,6 +1202,8 @@ const MainAppointmentScreen = () => {
       {filterModal && <FilterDrawer onClose={() => setFilterModal(false)} />}
       {showEntry && <NewWaitListEntryDrawer />}
       {checkoutDrawer && <CheckoutDrawer />}
+      {checkoutReopenDrawer && <CheckoutDrawerReopen />}
+
       {singleCheckoutDrawer && <SingleCheckoutDrawer />}
       {finalCheckout && <FinalCheckoutDrawer />}
       {timeBlockDrawer && <TimeBlockDrawer />}

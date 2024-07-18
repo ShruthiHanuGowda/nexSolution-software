@@ -29,15 +29,24 @@ export const employeeSchema = yup.object().shape({
   firstName: yup.string().required(),
   lastName: yup.string().required(),
   displayName: yup.string(),
-  birthday: yup.string(),
+  birthday: yup.string().nullable(),
   email: yup.string().email().required(),
   gender: yup.string(),
-  prefixnumber: yup.string().required(),
+  // prefixnumber: yup.string().required(),
+  phone: yup
+    .object()
+    .required()
+    .shape({
+      number: yup.string().trim().required('Phone number is required'),
+      prefix: yup.string(),
+      // .matches(/^\+971$/, 'Phone prefix must be +971'),
+    }),
   userType: yup.string(),
-  timeClockPin: yup.number(),
+  timeClockPin: yup.number().nullable(),
   isServiceProvider: yup.boolean().required(),
   enableOnlineBooking: yup.boolean().required(),
   requireCreditCard: yup.boolean().required(),
+  category: yup.string().required(),
 });
 
 export const advancedSchema = yup.object().shape({
@@ -100,7 +109,8 @@ export const ServiceSchema = yup.object().shape({
     .required()
     .min(1, 'At least one branch is required'),
   vat: yup.string().required(),
-  serviceAtHome: yup.boolean().required(),
+  serviceAtHome: yup.boolean(),
+  serviceAtHomePrice: yup.number().typeError('Price must be a number'),
 });
 
 export const vendorSchema = yup.object().shape({

@@ -85,30 +85,33 @@ export const DashBoardTopEmployeesApi = async (
   return response.data;
 };
 
-
-export interface DashBoardTodoListApiResult{
-  
-    maxItemsCount: Number,
-    currentPage: Number,
-    lastPage: Number,
-    results: {
-        id: string,
-        date: string,
-        name: string,
-        status: string,
-        description: string
-      }[]
-  
+export interface DashBoardTodoListApiResult {
+  maxItemsCount: number;
+  currentPage: number;
+  lastPage: number;
+  results: {
+    id: string;
+    date: string;
+    name: string;
+    status: string;
+    description: string;
+  }[];
 }
 
-export const DashBoardTodoListApi = async (startDate: string, endDate?: string,page?: number, itemCount?: number ): Promise<DashBoardTodoListApiResult> => {
-  const response = await axios.get(`${BASE_URL}/todos`, { params: { startDate, endDate, page, itemCount } });
+export const DashBoardTodoListApi = async (
+  startDate: string,
+  endDate?: string,
+  page?: number,
+  itemCount?: number
+): Promise<DashBoardTodoListApiResult> => {
+  const response = await axios.get(`${BASE_URL}/todos`, {
+    params: { startDate, endDate, page, itemCount },
+  });
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
   return response.data;
-}
-
+};
 
 const fetchDailyInformation = async (branchId: string, token: string) => {
   const response = await fetch(`${BASE_URL}/dailyInformation`, {
@@ -229,6 +232,50 @@ export const useGetTopEmployees = (
         endDate,
         page,
         itemCount,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const fetchTodos = async (
+  branchId: string,
+  startDate: string,
+  endDate: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/todos?startDate=${startDate}&endDate=${endDate}`,
+    {
+      headers: {
+        token: token,
+        branchId,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetTodos = (startDate: string, endDate: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useQuery(
+    ['todos', branchId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchTodos(
+        branchId!,
+        startDate,
+        endDate,
         loginResponse?.accessToken
       );
     },

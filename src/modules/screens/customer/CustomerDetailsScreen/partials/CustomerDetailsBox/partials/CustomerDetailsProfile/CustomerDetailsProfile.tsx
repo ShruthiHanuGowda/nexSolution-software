@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { Button, ButtonBase, Hidden } from '@mui/material';
 import { useGetCustomerSummary } from 'apis/Customer/customerApi';
@@ -22,7 +23,7 @@ export const CustomerDetailsProfile = () => {
   const customerSince = customerSummary?.customerSince;
   const lastVisit = customerSummary?.lastVisit;
   const [showBalance, setShowBalance] = useState(false);
-
+  const { t } = useTranslation();
   if (isLoading) {
     return <Loading />;
   }
@@ -93,7 +94,7 @@ export const CustomerDetailsProfile = () => {
               variant='text'
               startIcon={<RefreshSvg />}
             >
-              History
+              {t('History')}
             </Button>
           </Link>
         </Box>
@@ -117,7 +118,7 @@ export const CustomerDetailsProfile = () => {
                 color: (theme) => theme.palette.text.secondary,
               }}
             >
-              Phone Number
+              {t('Phone Number')}
             </Body2>
             {customerSummary?.phone && (
               <Body1
@@ -134,7 +135,7 @@ export const CustomerDetailsProfile = () => {
                 color: (theme) => theme.palette.text.secondary,
               }}
             >
-              Address
+              {'Address'}
             </Body2>
             <Body1
               sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
@@ -149,7 +150,7 @@ export const CustomerDetailsProfile = () => {
                 color: (theme) => theme.palette.text.secondary,
               }}
             >
-              Birthday
+              {t('Birthday')}
             </Body2>
             <Body1
               sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
@@ -164,7 +165,7 @@ export const CustomerDetailsProfile = () => {
                 color: (theme) => theme.palette.text.secondary,
               }}
             >
-              Customer Since
+              {t('Customer Since')}
             </Body2>
             <Body1
               sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
@@ -179,7 +180,7 @@ export const CustomerDetailsProfile = () => {
                 color: (theme) => theme.palette.text.secondary,
               }}
             >
-              Last Visit
+              {t('Last Visit')}
             </Body2>
             <Body1
               sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
@@ -194,7 +195,7 @@ export const CustomerDetailsProfile = () => {
                 color: (theme) => theme.palette.text.secondary,
               }}
             >
-              Sales
+              {t('Sales')}
             </Body2>
             <Body1
               sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
@@ -217,7 +218,7 @@ export const CustomerDetailsProfile = () => {
                   color: (theme) => theme.palette.text.secondary,
                 }}
               >
-                Balance
+                {t('Balance')}
               </Body2>
               <Body1
                 sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
@@ -236,7 +237,7 @@ export const CustomerDetailsProfile = () => {
                 color: (theme) => theme.palette.text.secondary,
               }}
             >
-              cancellation
+              {t('cancellation')}
             </Body2>
             <Body1
               sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
@@ -251,7 +252,7 @@ export const CustomerDetailsProfile = () => {
                 color: (theme) => theme.palette.text.secondary,
               }}
             >
-              Point
+              {t('Point')}
             </Body2>
             <Body1
               sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
@@ -276,7 +277,9 @@ export const CustomerDetailsProfile = () => {
             })
           }
         >
-          {customerDetailsHeight === 300 ? 'More Details' : 'Less Details'}
+          {customerDetailsHeight === 300
+            ? t('More Details')
+            : t('Less Details')}
         </ButtonBase>
       </Hidden>
     </>

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { useGetFilteredHistoryAppointment } from 'apis/Customer/customerApi';
 import { formatDate } from 'helpers/date';
@@ -14,6 +15,7 @@ import {
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 export const AppointmentTab = () => {
+  const { t } = useTranslation();
   const { id } = useParams();
   const { data: customerAppointments, isLoading } =
     useGetFilteredHistoryAppointment(id);
@@ -36,14 +38,14 @@ export const AppointmentTab = () => {
           }}
         >
           <TableRow>
-            <TableCell>ID</TableCell>
-            <TableCell>Checkout Date</TableCell>
-            <TableCell>Appointment Date</TableCell>
-            <TableCell>Status</TableCell>
-            <TableCell>Employee</TableCell>
-            <TableCell>Service</TableCell>
-            <TableCell>Invoice no</TableCell>
-            <TableCell>Price</TableCell>
+            <TableCell>{t('ID')}</TableCell>
+            <TableCell>{t('Checkout Date')}</TableCell>
+            <TableCell>{t('Appointment Date')}</TableCell>
+            <TableCell>{t('Status')}</TableCell>
+            <TableCell>{t('Employee')}</TableCell>
+            <TableCell>{t('Service')}</TableCell>
+            <TableCell>{t('Invoice no')}</TableCell>
+            <TableCell>{t('Price')}</TableCell>
             {/* <TableCell>Total Amount</TableCell> */}
           </TableRow>
         </TableHead>

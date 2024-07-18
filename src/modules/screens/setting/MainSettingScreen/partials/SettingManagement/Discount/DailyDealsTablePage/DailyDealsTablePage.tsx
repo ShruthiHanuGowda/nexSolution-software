@@ -1,21 +1,23 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
   useDeleteDailyDeals,
+  useDuplicateDailyDeals,
   useGetDailyDeals,
 } from 'apis/settings/Discount/dailydeals';
-import { useState } from 'react';
-import { useNavigate } from 'react-router';
 
 import { Body2, Box, Grid } from '@flyksoft/design/components';
 import { FlashDiskSvg, UploadSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 
-import { useDuplicateDailyDeals } from 'apis/settings/Discount/dailydeals';
 import { DiscountSidebar } from '../DiscountSidebar';
 import { SharedTable } from '../SharedTable/SharedTable';
 
 export const DailyDealsTablePage = () => {
+  const { t } = useTranslation();
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
   const [page, setPage] = useState<number>(1);
@@ -34,17 +36,17 @@ export const DailyDealsTablePage = () => {
 
   const DropMenueItems = [
     {
-      lable: 'Edit',
+      lable: t('Edit'),
       onClick: (id: string) => {
         navigate(ROUTES.SETTING_DAILY_DEAL_EDIT_BASE.main.href + id);
       },
     },
     {
-      lable: 'Duplicate',
+      lable: t('Duplicate'),
       onClick: (id: string) => duplicateDailyDealsHandler(id),
     },
     {
-      lable: 'Delete',
+      lable: t('Delete'),
       onClick: (id: string) => deleteDailyDealsHandler(id),
     },
   ];
@@ -86,7 +88,7 @@ export const DailyDealsTablePage = () => {
           >
             <Grid item>
               <Body2 fontSize={20} fontWeight={600}>
-                Daily Deals
+                {t('Daily Deals')}
               </Body2>
             </Grid>
             <Grid item>

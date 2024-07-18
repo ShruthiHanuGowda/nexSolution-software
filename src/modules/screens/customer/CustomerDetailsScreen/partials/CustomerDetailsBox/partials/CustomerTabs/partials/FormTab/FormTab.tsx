@@ -1,15 +1,6 @@
 import Visibility from '@mui/icons-material/Visibility';
 
-import {
-  Box,
-  Paper,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-} from '@flyksoft/design';
+import { Box } from '@flyksoft/design';
 
 const rows = [
   {
@@ -40,7 +31,7 @@ const rows = [
 export const FormTab = () => {
   return (
     <Box sx={{ pt: 4 }}>
-      <TableContainer component={Paper}>
+      {/* <TableContainer component={Paper}>
         <Table aria-label='simple table'>
           <TableHead
             sx={{
@@ -90,7 +81,7 @@ export const FormTab = () => {
             ))}
           </TableBody>
         </Table>
-      </TableContainer>
+      </TableContainer> */}
     </Box>
   );
 };

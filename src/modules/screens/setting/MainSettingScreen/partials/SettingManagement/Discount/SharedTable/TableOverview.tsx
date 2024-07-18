@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Paper,
@@ -14,6 +15,7 @@ import { DropMenue } from '@flyksoft/modules/Components';
 import { ITableOverviewProps } from './SharedTable.type';
 
 export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
+  const { t } = useTranslation();
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -28,11 +30,11 @@ export const TableOverview: React.FC<ITableOverviewProps> = (props) => {
           }}
         >
           <TableRow>
-            <TableCell>Date</TableCell>
-            <TableCell>Name</TableCell>
-            <TableCell>Created by</TableCell>
-            <TableCell>Date range</TableCell>
-            <TableCell>Visits</TableCell>
+            <TableCell>{t('Date')}</TableCell>
+            <TableCell>{t('Name')}</TableCell>
+            <TableCell>{t('Created by')}</TableCell>
+            <TableCell>{t('Date range')}</TableCell>
+            <TableCell>{t('Visits')}</TableCell>
             <TableCell></TableCell>
           </TableRow>
         </TableHead>
