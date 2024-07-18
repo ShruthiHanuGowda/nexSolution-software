@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTheme } from '@emotion/react';
 import { Button, useMediaQuery } from '@mui/material';
 import { useCreateInvoice, useGetInvoices } from 'apis/Invoice/invoiceApi';
+import { formatDate } from 'helpers/date';
 import { useAtom, useSetAtom } from 'jotai';
 
 import {
@@ -73,8 +74,8 @@ const Page = () => {
     status: status,
     paymentMethod: paymentMethod,
     saleDate: {
-      start: startDate,
-      end: endDate,
+      start: startDate ? formatDate(startDate) : null,
+      end: endDate ? formatDate(endDate) : null,
     },
     includeEmployees: selectedEmployeeItems?.map((item) => item.id),
     page: pageCount,
