@@ -38,27 +38,29 @@ export const LeftSidebarMenuItems: FunctionComponent<
           />
         );
       })}
-      <Box
-        sx={{
-          pr: '16px',
-          pl: '24px',
-          py: '12px',
-          fontWeight: '600',
-          display: 'flex',
-          gap: 3,
-          cursor: 'pointer',
-          alignItems: 'center',
-        }}
-        onClick={() => {
-          localStorage.removeItem('loginData');
-          window.location.reload();
-        }}
-      >
-        <TurnOffSvg2 sx={{ height: '16px' }} fontSize='small' />
-        <Typography color='#000' variant={'body2'}>
-          {t('Log out')}
-        </Typography>
-      </Box>
+      {props.mobileDeign && (
+        <Box
+          sx={{
+            pr: '16px',
+            pl: '24px',
+            py: '12px',
+            fontWeight: '600',
+            display: 'flex',
+            gap: 3,
+            cursor: 'pointer',
+            alignItems: 'center',
+          }}
+          onClick={() => {
+            localStorage.removeItem('loginData');
+            window.location.reload();
+          }}
+        >
+          <TurnOffSvg2 sx={{ height: '16px' }} fontSize='small' />
+          <Typography color='#000' variant={'body2'}>
+            {t('Log out')}
+          </Typography>
+        </Box>
+      )}
     </Box>
   );
 };

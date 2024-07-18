@@ -70,24 +70,25 @@ export const AddEmployee = (props) => {
   const { data: categories } = useFetchCategoriesQuery('employee');
   const { addEmployee, isLoading, isError, isSuccess } = useAddEmployee();
   const onSubmit = async (values, actions) => {
-    const phoneSplitedPrefix = values.prefixnumber.split(/\s(.+)/)[0];
-    const phoneSplitedNumber = values.prefixnumber.split(/\s(.+)/)[1];
+    console.log('values', values);
+    // const phoneSplitedPrefix = values.prefixnumber.split(/\s(.+)/)[0];
+    // const phoneSplitedNumber = values.prefixnumber.split(/\s(.+)/)[1];
     if (props.edit) {
       editEmployee({
         ...values,
-        phone: {
-          prefix: phoneSplitedPrefix,
-          number: phoneSplitedNumber.replace(/ /g, ''),
-        },
+        // phone: {
+        //   prefix: phoneSplitedPrefix,
+        //   number: phoneSplitedNumber?.replace(/ /g, ''),
+        // },
         userType: values.userType.toLowerCase(),
       });
     } else {
       await addEmployee({
         ...values,
-        phone: {
-          prefix: phoneSplitedPrefix,
-          number: phoneSplitedNumber.replace(/ /g, ''),
-        },
+        // phone: {
+        //   prefix: phoneSplitedPrefix,
+        //   number: phoneSplitedNumber?.replace(/ /g, ''),
+        // },
         userType: values.userType.toLowerCase(),
       });
       props.onCancel();
@@ -116,27 +117,30 @@ export const AddEmployee = (props) => {
       lastName: '',
       displayName: '',
       email: '',
-      prefixnumber: '',
+      phone: {
+        prefix: '',
+        number: '',
+      },
       userType: 'Normal',
-      timeClockPin: '',
+      timeClockPin: null,
       isServiceProvider: false,
       enableOnlineBooking: false,
       requireCreditCard: false,
       gender: 'male',
-      birthday: '',
+      birthday: null,
       category: '',
     },
     validationSchema: employeeSchema,
     onSubmit,
   });
-
+  console.log('errors', errors);
   useEffect(() => {
     if (props.employeeDetails) {
-      const phone = props.employeeDetails.phone;
-      const phonePrefix = phone.prefix + ' ' + phone.number;
+      // const phone = props.employeeDetails.phone;
+      // const phonePrefix = phone.prefix + ' ' + phone.number;
       setValues({
         ...props.employeeDetails,
-        prefixnumber: phonePrefix,
+        // prefixnumber: phonePrefix,
         category: props?.employeeDetails?.category?.id,
       });
     }
@@ -292,13 +296,28 @@ export const AddEmployee = (props) => {
             }}
             size='small'
             label={t('Phone Number')}
-            value={values.prefixnumber}
+            // value={values.phone}
             id='prefixnumber'
-            onChange={(value) => setFieldValue('prefixnumber', value)}
+            // onChange={(value) => setFieldValue('phone', value)}
+            //                 value={
+            //       values.phone
+            //         ? values.phone.prefix + values.phone.number
+            //         : ''
+            //     }
+            value={
+              values.phone ? values.phone.prefix + values.phone.number : ''
+            }
+            onChange={(_, inputInfo) => {
+              console.log('inputInfo', inputInfo);
+              setFieldValue('phone', {
+                prefix: '+' + inputInfo.countryCallingCode,
+                number: inputInfo.nationalNumber,
+              });
+            }}
             onBlur={handleBlur}
           />
-          {errors.prefixnumber && touched.prefixnumber && (
-            <ErrorTitle>{errors.prefixnumber}</ErrorTitle>
+          {errors.phone && touched.phone && (
+            <ErrorTitle>{errors.phone}</ErrorTitle>
           )}
           <Grid item>
             <Body2 mb={1} fontSize={14} sx={{ color: '#101010' }}>
@@ -322,7 +341,9 @@ export const AddEmployee = (props) => {
               {t('Manage Category')}
             </Body2>
           </Grid>
-
+          {errors.category && touched.category && (
+            <ErrorTitle>{errors.category}</ErrorTitle>
+          )}
           <Grid item>
             <Body2 mb={1} fontSize={14} sx={{ color: '#101010' }}>
               {t('User Type')}
