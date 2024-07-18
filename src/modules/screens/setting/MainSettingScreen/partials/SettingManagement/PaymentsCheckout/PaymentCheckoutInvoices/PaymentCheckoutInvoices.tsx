@@ -13,6 +13,10 @@ import {
   SingleCheckoutDrawer,
   singleCheckoutDrawerAtom,
 } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/SingleCheckoutDrawer';
+import {
+  CheckoutDrawerReopen,
+  checkoutReopenDrawerAtom,
+} from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/WaitListDrawer/CheckoutDrawerReopen';
 
 import { PaymentCheckoutSidebar } from '../PaymentCheckoutSidebar/PaymentCheckoutSidebar';
 
@@ -26,6 +30,7 @@ const PaymentCheckoutInvoices = () => {
   const openFilter = useAtomValue(filterInvoicesDrawerAtom);
   const finalCheckout = useAtomValue(finalCheckoutAtom);
   const paymentDrawer = useAtomValue(paymentDrawerAtom);
+  const checkoutReopenDrawer = useAtomValue(checkoutReopenDrawerAtom);
 
   const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
 
@@ -61,6 +66,8 @@ const PaymentCheckoutInvoices = () => {
       {openFilter && <FilterInvoicesDrawer />}
       {finalCheckout && <FinalCheckoutDrawer />}
       {singleCheckoutDrawer && <SingleCheckoutDrawer />}
+      {checkoutReopenDrawer && <CheckoutDrawerReopen />}
+
       {paymentDrawer && <PaymentDrawer />}
     </>
   );
