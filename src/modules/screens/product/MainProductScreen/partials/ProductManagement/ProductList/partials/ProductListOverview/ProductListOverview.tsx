@@ -1,16 +1,16 @@
-import { IconButton, useMediaQuery, useTheme } from '@mui/material';
+import { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { IconButton, useMediaQuery, useTheme } from '@mui/material';
+import { exportProductApi, importProductApi } from 'apis/Product/ProductApi';
+import { downloadCSV } from 'helpers/downloadCSV';
+import { useSetAtom } from 'jotai';
 
 import { Box, Hidden } from '@flyksoft/design';
-
 import { DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import { exportProductApi, importProductApi } from 'apis/Product/ProductApi';
-import { useSetAtom } from 'jotai';
-import { useRef } from 'react';
+
 import { ProductListOverviewTableMobile } from './partials/ProductListOverviewMobile/ProductListOverviewMobile';
 import { ProductListOverviewTable } from './partials/ProductListOverviewTable/ProductListOverviewTable';
-import { downloadCSV } from 'helpers/downloadCSV';
 export const ProductListOverview = () => {
   const theme = useTheme();
   const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
@@ -18,16 +18,11 @@ export const ProductListOverview = () => {
   const hiddenFileInput = useRef<HTMLInputElement>(null);
   const setAlert = useSetAtom(alertAtom);
 
-
-
-
-
   const DownloadHandler = async () => {
     try {
-      
-      const url=await exportProductApi();
-    
-      downloadCSV(url.file,"ProductsListExport")
+      const url = await exportProductApi();
+
+      downloadCSV(url.file, 'ProductsListExport');
     } catch (e: any) {
       setAlert({
         open: true,
@@ -35,7 +30,7 @@ export const ProductListOverview = () => {
         severity: 'error',
       });
     }
-  }
+  };
   return (
     <>
       <Box
@@ -53,13 +48,11 @@ export const ProductListOverview = () => {
             gap: 2,
           }}
         >
-
-
-
-
-          <IconButton onClick={() => {
-            hiddenFileInput?.current?.click();
-          }} >
+          <IconButton
+            onClick={() => {
+              hiddenFileInput?.current?.click();
+            }}
+          >
             <UploadSvg />
             <input
               id='fileInput'
@@ -72,12 +65,11 @@ export const ProductListOverview = () => {
                 if (e.target.files) {
                   const file = e.target.files[0];
                   const formData = new FormData();
-                  formData.append("file", file);
+                  formData.append('file', file);
 
                   try {
-           
-                    await importProductApi(formData)
-                    
+                    await importProductApi(formData);
+
                     setAlert({
                       open: true,
                       message: 'upload excell successfuly!',
@@ -94,7 +86,11 @@ export const ProductListOverview = () => {
               }}
             />
           </IconButton>
-          <IconButton onClick={() => { DownloadHandler() }}>
+          <IconButton
+            onClick={() => {
+              DownloadHandler();
+            }}
+          >
             <DownloadSvg />
           </IconButton>
         </Box>
