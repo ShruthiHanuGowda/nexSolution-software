@@ -398,7 +398,7 @@ export const useAddEmployee = () => {
   const queryClient = useQueryClient();
   const branchId = useAtomValue(selectedBranchIdAtom);
   const navigate = useNavigate();
-
+  console.log('wdas');
   const {
     mutateAsync: addEmployee,
     isLoading,
@@ -422,6 +422,7 @@ export const useAddEmployee = () => {
       navigate(ROUTES.EMPLOYEES.main.href);
     },
     onError: (e: unknown) => {
+      console.error('Error adding employee:', e);
       if (isAxiosError(e)) {
         setAlert({
           open: true,

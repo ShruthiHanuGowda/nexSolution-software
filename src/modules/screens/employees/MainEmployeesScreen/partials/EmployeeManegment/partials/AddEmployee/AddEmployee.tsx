@@ -76,25 +76,14 @@ export const AddEmployee = (props) => {
       timeClockPin:
         valuestemp.timeClockPin === '' ? null : valuestemp.timeClockPin,
     };
-    console.log(values);
-    const phoneSplitedPrefix = values.prefixnumber.split(/\s(.+)/)[0];
-    const phoneSplitedNumber = values.prefixnumber.split(/\s(.+)/)[1];
     if (props.edit) {
       editEmployee({
         ...values,
-        // phone: {
-        //   prefix: phoneSplitedPrefix,
-        //   number: phoneSplitedNumber?.replace(/ /g, ''),
-        // },
         userType: values.userType.toLowerCase(),
       });
     } else {
       await addEmployee({
         ...values,
-        // phone: {
-        //   prefix: phoneSplitedPrefix,
-        //   number: phoneSplitedNumber?.replace(/ /g, ''),
-        // },
         userType: values.userType.toLowerCase(),
       });
       props.onCancel();
@@ -322,8 +311,8 @@ export const AddEmployee = (props) => {
             }}
             onBlur={handleBlur}
           />
-          {errors.phone && touched.phone && (
-            <ErrorTitle>{errors.phone}</ErrorTitle>
+          {errors.phone?.number && touched.phone?.number && (
+            <ErrorTitle>{errors.phone?.number}</ErrorTitle>
           )}
           <Grid item>
             <Body2 mb={1} fontSize={14} sx={{ color: '#101010' }}>
