@@ -41,590 +41,686 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
   }, [open, receiptOptions, handlePrint]);
 
   return (
-    <Modal
-      aria-labelledby='transition-modal-title'
-      aria-describedby='transition-modal-description'
-      open={open}
-      onClose={() => {
-        onClose();
-      }}
-      closeAfterTransition
-      slots={{ backdrop: Backdrop }}
-      slotProps={{
-        backdrop: {
-          timeout: 500,
-        },
-      }}
-    >
-      <Fade in={open}>
-        <Box
-          ref={printAreaRef}
-          sx={{
-            position: 'absolute',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            width: 607,
-            bgcolor: 'background.paper',
-            boxShadow: 24,
-            p: 4,
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            flexDirection: 'column',
-            zIndex: '100',
-            borderRadius: (theme) => theme.spacing(2.5),
-            border: (theme) => `2px solid ${theme.palette.grey[200]}`,
-            '@media print': {
-              marginTop: '16px',
-              top: '0',
-              left: '50%', // Center horizontally
-              transform: 'translateX(-50%)', // Adjust for the width of the element
-              '& #wrapper1': {
-                maxHeight: 'unset !important',
-              },
-              '& #wrapper2': {
-                maxHeight: 'unset !important',
-              },
-            },
-          }}
-        >
+    <>
+      <Modal
+        id='modalprint'
+        aria-labelledby='transition-modal-title'
+        aria-describedby='transition-modal-description'
+        open={open}
+        onClose={() => {
+          onClose();
+        }}
+        closeAfterTransition
+        slots={{ backdrop: Backdrop }}
+        slotProps={{
+          backdrop: {
+            timeout: 500,
+          },
+        }}
+      >
+        <Fade in={open}>
           <Box
             sx={{
-              borderTopLeftRadius: '20px',
-              borderTopRightRadius: '20px',
-              width: '491px',
-              px: 4,
-              py: 4,
-              backgroundColor: '#F7F7F9',
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)',
+              maxWidth: 600,
+              width: '100%',
+              bgcolor: 'background.paper',
+              boxShadow: 24,
+              p: 4,
               display: 'flex',
-              justifyContent: 'space-between',
+              justifyContent: 'center',
               alignItems: 'center',
+              flexDirection: 'column',
+              zIndex: '100',
+              borderRadius: (theme) => theme.spacing(2.5),
+              border: (theme) => `2px solid ${theme.palette.grey[200]}`,
             }}
           >
-            {receiptOptions?.image ? (
-              <img src={receiptOptions?.image} alt='logo' height={60} />
-            ) : (
-              <Typography fontSize={12} fontWeight={600}>
-                Logo
-              </Typography>
-            )}
-            <Typography
-              fontSize={12}
-              fontWeight={400}
-              sx={{ whiteSpace: 'pre' }}
-            >
-              {receiptOptions?.header}
-            </Typography>
-          </Box>
-          <Grid
-            sx={{ position: 'absolute', top: '1rem', right: '1rem' }}
-            onClick={() => onClose()}
-          >
-            <StyledCloseSvg
-              style={{ width: '30px', height: '30px', cursor: 'pointer' }}
-            />
-          </Grid>
-          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
             <Box
+              ref={printAreaRef}
               sx={{
                 display: 'flex',
                 flexDirection: 'column',
-                borderRadius: '20px',
+                '@media print': {
+                  fontSize: '12px !important',
+                  '& #tbody': {
+                    '& tr': {
+                      '& td': {
+                        fontSize: '12px',
+                      },
+                    },
+                  },
+                  marginTop: '16px',
+                  '& #tableHead': {
+                    '& th': {
+                      fontSize: '12px',
+                    },
+                    '& th:first-child': {
+                      px: 0,
+                    },
+                    '& th:not(:first-child):not(:last-child)': {
+                      px: '8px',
+                    },
+                  },
+                  '& #wrapper1': {
+                    maxHeight: 'unset !important',
+                  },
+                  '& #wrapper2': {
+                    maxHeight: 'unset !important',
+                  },
+                  '& #headerBox': {
+                    backgroundColor: 'white',
+                    border: '1px solid #e0dddd',
+                    color: '#000',
+                  },
+                },
+                '@media (max-width: 400px)': {
+                  '& #tbody': {
+                    '& tr': {
+                      '& td': {
+                        fontSize: '12px',
+                      },
+                    },
+                  },
+                  '& #tableHead': {
+                    '& th': {
+                      fontSize: '12px',
+                    },
+                  },
+                },
               }}
             >
               <Box
+                id='logoBox'
                 sx={{
-                  width: '523px',
+                  borderTopLeftRadius: '20px',
+                  borderTopRightRadius: '20px',
+                  px: 4,
+                  py: 4,
+                  backgroundColor: '#F7F7F9',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  backgroundColor: '#5546A0',
-                  borderRadius: '20px',
-                  color: '#fff',
-                  p: 3,
                 }}
               >
-                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                  <Typography fontSize={10} fontWeight={400}>
-                    INVOICE TO:
+                {receiptOptions?.image ? (
+                  <img src={receiptOptions?.image} alt='logo' height={60} />
+                ) : (
+                  <Typography fontSize={12} fontWeight={600}>
+                    Logo
                   </Typography>
-                  <Typography fontSize={14} fontWeight={600}>
-                    {!invoiceDetails?.customer
-                      ? 'Walk in'
-                      : `${invoiceDetails?.customer?.firstName} ${invoiceDetails?.customer?.lastName}`}
-                  </Typography>
-                  <Typography fontSize={10} fontWeight={400}>
-                    {invoiceDetails?.customer?.phone?.prefix}{' '}
-                    {invoiceDetails?.customer?.phone?.number}
-                  </Typography>
-                  <Typography fontSize={10} fontWeight={400}>
-                    {invoiceDetails?.customer?.address}
-                  </Typography>
-                </Box>
+                )}
+                <Typography
+                  fontSize={12}
+                  fontWeight={400}
+                  sx={{ whiteSpace: 'pre' }}
+                >
+                  {receiptOptions?.header}
+                </Typography>
+              </Box>
+              <Grid
+                sx={{ position: 'absolute', top: '5px', right: '5px' }}
+                onClick={() => onClose()}
+              >
+                <StyledCloseSvg
+                  style={{ width: '30px', height: '30px', cursor: 'pointer' }}
+                />
+              </Grid>
+              <Box
+                id='container'
+                sx={{
+                  display: 'flex',
+                  width: '100%',
+                  px: 1,
+                  flexDirection: 'column',
+                }}
+              >
                 <Box
                   sx={{
                     display: 'flex',
                     flexDirection: 'column',
-                    backgroundColor: '#FFFFFF',
-                    color: '#101010',
-                    borderRadius: '10px',
-                    p: 1,
+                    borderRadius: '20px',
                   }}
-                >
-                  <Typography fontSize={10} fontWeight={400}>
-                    Amount Due
-                  </Typography>
-                  <Typography fontSize={24} fontWeight={600}>
-                    {invoiceDetails?.currencyType} {invoiceDetails?.grandTotal}
-                  </Typography>
-                  <Typography fontSize={10} fontWeight={400}>
-                    {formatDate(invoiceDetails?.addedBy?.createdAt)}
-                  </Typography>
-                </Box>
-              </Box>
-              <TableContainer component={Paper}>
-                <Box
-                  sx={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    borderRadius: '10px',
-                    backgroundColor: '#EEEDF6',
-                    py: 1,
-                    px: 2,
-                  }}
-                >
-                  <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                    <Typography fontSize={12} fontWeight={400} color='#808080'>
-                      Invoice Number:
-                    </Typography>
-                    <Typography fontSize={12} fontWeight={600}>
-                      #{invoiceDetails?.invoiceNumber}
-                    </Typography>
-                  </Box>
-                  {!receiptOptions?.enableHidePaymentMethod && (
-                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                      <Typography
-                        fontSize={12}
-                        fontWeight={400}
-                        color='#808080'
-                      >
-                        Payment Method:
-                      </Typography>
-                      <Typography fontSize={12} fontWeight={600}>
-                        {invoiceDetails?.paymentMethods?.map((item) => (
-                          <span style={{ marginRight: '4px' }}>
-                            {item?.method}
-                          </span>
-                        ))}
-                      </Typography>
-                    </Box>
-                  )}
-                  <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                    <Typography fontSize={12} fontWeight={400} color='#808080'>
-                      Time:
-                    </Typography>
-                    <Typography fontSize={12} fontWeight={600}>
-                      {get24HourTimeFromISOString(
-                        invoiceDetails?.addedBy?.createdAt
-                      )}
-                    </Typography>
-                  </Box>
-                </Box>
-                <div
-                  id='wrapper1'
-                  style={{ overflow: 'auto', maxHeight: '220px' }}
-                >
-                  <Table aria-label='simple table'>
-                    <TableHead
-                      sx={{
-                        '& th': {
-                          // backgroundColor: '#EEEDF6',
-                          fontSize: '12px',
-                          fontWeight: 500,
-                          color: '#808080',
-                        },
-                      }}
-                    >
-                      <TableRow>
-                        <TableCell>Description</TableCell>
-                        {!receiptOptions?.enableHideQuantity && (
-                          <TableCell>QTY</TableCell>
-                        )}
-                        <TableCell align='right'>Price</TableCell>
-                        <TableCell align='right'>
-                          {receiptOptions?.discountText
-                            ? receiptOptions?.discountText
-                            : 'Discount'}
-                        </TableCell>
-                        {!receiptOptions?.enableHideVat && (
-                          <TableCell align='right'>
-                            {receiptOptions?.vatText
-                              ? receiptOptions?.vatText
-                              : 'Vat'}
-                          </TableCell>
-                        )}
-                        <TableCell align='right'>Tip</TableCell>
-                        <TableCell align='right'>Total</TableCell>
-                      </TableRow>
-                    </TableHead>
-                    <TableBody
-                      sx={{
-                        backgroundColor: (theme) => theme.palette.grey[100],
-                        '& tr': {
-                          '& td': {
-                            fontSize: '12px',
-                            fontWeight: '600',
-                            color: '#808080',
-                            py: '19px',
-                          },
-                        },
-                        '& th': {
-                          fontSize: '16px',
-                          fontWeight: '500',
-                          color: (theme) => theme.palette.common.black,
-                        },
-                        borderRadius: '0',
-                        '& tr:nth-of-type(even)': {
-                          backgroundColor: (theme) =>
-                            theme.palette.common.white,
-                        },
-                      }}
-                    >
-                      {invoiceDetails?.services?.map((row) => (
-                        <TableRow key={row?.service?.id}>
-                          <TableCell
-                            sx={{
-                              color: '#101010 !important',
-                              fontSize: '14px !important',
-                              fontWeight: '600 !important',
-                            }}
-                          >
-                            {row?.service?.name}
-                          </TableCell>
-                          {!receiptOptions?.enableHideQuantity && (
-                            <TableCell sx={{ color: '#808080' }}>
-                              {row.quantity}
-                            </TableCell>
-                          )}
-                          <TableCell align='right'>{row.actualPrice}</TableCell>
-                          <TableCell align='center'>
-                            {row.actualPrice - row.discountedPrice}
-                          </TableCell>
-                          {!receiptOptions?.enableHideVat && (
-                            <TableCell align='right'>{row.vatAmount}</TableCell>
-                          )}
-                          <TableCell align='right'>{row.tip}</TableCell>
-                          <TableCell
-                            align='right'
-                            sx={{
-                              color: '#101010 !important',
-                            }}
-                          >
-                            {row.discountedPrice}
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                      {invoiceDetails?.products?.map((row) => (
-                        <TableRow
-                          sx={{ cursor: 'pointer' }}
-                          key={row?.product?.id}
-                        >
-                          <TableCell
-                            sx={{
-                              color: '#101010 !important',
-                              fontSize: '14px !important',
-                              fontWeight: '600 !important',
-                            }}
-                          >
-                            {row?.product?.name}
-                          </TableCell>
-                          {!receiptOptions?.enableHideQuantity && (
-                            <TableCell>{row.quantity}</TableCell>
-                          )}
-                          <TableCell align='right'>{row.actualPrice}</TableCell>
-                          <TableCell align='center'>
-                            {row.actualPrice - row.discountedPrice}
-                          </TableCell>
-                          {!receiptOptions?.enableHideVat && (
-                            <TableCell align='right'>{row.vatAmount}</TableCell>
-                          )}
-                          <TableCell align='right'>
-                            {row.tip ? row.tip : '-'}
-                          </TableCell>
-                          <TableCell
-                            align='right'
-                            sx={{
-                              color: '#101010 !important',
-                            }}
-                          >
-                            {row.discountedPrice}
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                      {invoiceDetails?.packages?.map((row) => (
-                        <TableRow
-                          sx={{ cursor: 'pointer' }}
-                          key={row?.package?.id}
-                        >
-                          <TableCell
-                            sx={{
-                              color: '#101010 !important',
-                              fontSize: '14px !important',
-                              fontWeight: '600 !important',
-                            }}
-                          >
-                            {row?.package?.name}
-                          </TableCell>
-                          {!receiptOptions?.enableHideQuantity && (
-                            <TableCell>{row.quantity}</TableCell>
-                          )}
-                          <TableCell align='right'>{row.actualPrice}</TableCell>
-                          <TableCell align='center'>
-                            {row.actualPrice - row.discountedPrice}
-                          </TableCell>
-                          {!receiptOptions?.enableHideVat && (
-                            <TableCell align='right'>{row.vatAmount}</TableCell>
-                          )}
-                          <TableCell align='right'>
-                            {row.tip ? row.tip : '-'}
-                          </TableCell>
-                          <TableCell
-                            align='right'
-                            sx={{
-                              color: '#101010 !important',
-                            }}
-                          >
-                            {row.discountedPrice}
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                      {invoiceDetails?.memberships?.map((row) => (
-                        <TableRow
-                          sx={{ cursor: 'pointer' }}
-                          key={row?.membership?.id}
-                        >
-                          <TableCell
-                            sx={{
-                              color: '#101010 !important',
-                              fontSize: '14px !important',
-                              fontWeight: '600 !important',
-                            }}
-                          >
-                            {row?.membership?.name}
-                          </TableCell>
-                          {!receiptOptions?.enableHideQuantity && (
-                            <TableCell>{row.quantity}</TableCell>
-                          )}
-                          <TableCell align='right'>{row.actualPrice}</TableCell>
-                          <TableCell align='center'>
-                            {row.actualPrice - row.discountedPrice}
-                          </TableCell>
-                          {!receiptOptions?.enableHideVat && (
-                            <TableCell align='right'>{row.vatAmount}</TableCell>
-                          )}
-                          <TableCell align='right'>
-                            {row.tip ? row.tip : '-'}
-                          </TableCell>
-                          <TableCell
-                            align='right'
-                            sx={{
-                              color: '#101010 !important',
-                            }}
-                          >
-                            {row.discountedPrice}
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                      {invoiceDetails?.giftCertificates?.map((row) => (
-                        <TableRow sx={{ cursor: 'pointer' }} key={row?.code}>
-                          <TableCell
-                            sx={{
-                              color: '#101010 !important',
-                              fontSize: '14px !important',
-                              fontWeight: '600 !important',
-                            }}
-                          >
-                            Gift Card #{row?.code}
-                          </TableCell>
-                          {!receiptOptions?.enableHideQuantity && (
-                            <TableCell>{1}</TableCell>
-                          )}
-                          <TableCell align='right'>{row.price}</TableCell>
-                          <TableCell align='center'>
-                            {row.actualPrice - row.discountedPrice}
-                          </TableCell>
-                          {!receiptOptions?.enableHideVat && (
-                            <TableCell align='right'>{row.vatAmount}</TableCell>
-                          )}
-                          <TableCell align='right'>
-                            {row.tip ? row.tip : '-'}
-                          </TableCell>
-                          <TableCell
-                            align='right'
-                            sx={{
-                              color: '#101010 !important',
-                            }}
-                          >
-                            {row.discountedPrice}
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-                <div
-                  id='wrapper2'
-                  style={{ overflow: 'auto', maxHeight: '250px' }}
                 >
                   <Box
+                    id='headerBox'
                     sx={{
                       display: 'flex',
-                      flexDirection: 'column',
                       justifyContent: 'space-between',
-                      borderRadius: '10px',
-                      backgroundColor: '#F7F7F9',
-                      p: 2,
+                      alignItems: 'center',
+                      backgroundColor: '#5546A0',
+                      borderRadius: '20px',
+                      color: '#fff',
+                      p: 3,
                     }}
                   >
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                      <Typography fontSize={10} fontWeight={400}>
+                        INVOICE TO:
+                      </Typography>
+                      <Typography fontSize={14} fontWeight={600}>
+                        {!invoiceDetails?.customer
+                          ? 'Walk in'
+                          : `${invoiceDetails?.customer?.firstName} ${invoiceDetails?.customer?.lastName}`}
+                      </Typography>
+                      <Typography fontSize={10} fontWeight={400}>
+                        {invoiceDetails?.customer?.phone?.prefix}{' '}
+                        {invoiceDetails?.customer?.phone?.number}
+                      </Typography>
+                      <Typography fontSize={10} fontWeight={400}>
+                        {invoiceDetails?.customer?.address}
+                      </Typography>
+                    </Box>
                     <Box
                       sx={{
                         display: 'flex',
                         flexDirection: 'column',
-                        gap: '4px',
+                        backgroundColor: '#FFFFFF',
+                        color: '#101010',
+                        borderRadius: '10px',
+                        p: 1,
                       }}
                     >
-                      <Box
-                        sx={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                        }}
-                      >
-                        <Typography fontSize={14} fontWeight={400}>
-                          {receiptOptions?.subtotalText}:
-                        </Typography>
-                        <Typography fontSize={14} fontWeight={600}>
-                          {invoiceDetails?.currencyType}{' '}
-                          {invoiceDetails?.subTotal}
-                        </Typography>
-                      </Box>
-                      <Box
-                        sx={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                        }}
-                      >
-                        <Typography fontSize={14} fontWeight={400}>
-                          Vat Total:
-                        </Typography>
-                        <Typography fontSize={14} fontWeight={600}>
-                          {invoiceDetails?.currencyType}{' '}
-                          {invoiceDetails?.vatTotal}
-                        </Typography>
-                      </Box>
-                      <Box
-                        sx={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                        }}
-                      >
-                        <Typography fontSize={14} fontWeight={400}>
-                          Tip Total:
-                        </Typography>
-                        <Typography fontSize={14} fontWeight={600}>
-                          {invoiceDetails?.currencyType}{' '}
-                          {invoiceDetails?.tipTotal}
-                        </Typography>
-                      </Box>
-
-                      <Box
-                        sx={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                        }}
-                      >
-                        <Typography fontSize={14} fontWeight={400}>
-                          {receiptOptions?.grandtotalText}:
-                        </Typography>
-                        <Typography fontSize={16} fontWeight={600}>
-                          {invoiceDetails?.currencyType}{' '}
-                          {invoiceDetails?.grandTotal}
-                        </Typography>
-                      </Box>
-                      {invoiceDetails?.paymentHistory?.length > 0 && (
-                        <Box
-                          sx={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: '4px',
-                            mt: 2,
-                          }}
-                        >
-                          {invoiceDetails?.paymentHistory?.map?.((item) => (
-                            <Box
-                              sx={{
-                                display: 'flex',
-                                justifyContent: 'space-between',
-                              }}
-                            >
-                              <Typography fontSize={14} fontWeight={400}>
-                                {item?.method === 'creditCard'
-                                  ? 'Credit Card'
-                                  : item?.method === 'cash'
-                                    ? 'Cash'
-                                    : item?.method === 'giftcard'
-                                      ? 'Gift Card'
-                                      : item?.method}
-                                :
-                              </Typography>
-                              <Typography fontSize={14} fontWeight={600}>
-                                {invoiceDetails?.currencyType} {item?.amount}
-                              </Typography>
-                            </Box>
-                          ))}
-                        </Box>
-                      )}
+                      <Typography fontSize={10} fontWeight={400}>
+                        Amount Due
+                      </Typography>
+                      <Typography fontSize={24} fontWeight={600}>
+                        {invoiceDetails?.currencyType}{' '}
+                        {invoiceDetails?.grandTotal}
+                      </Typography>
+                      <Typography fontSize={10} fontWeight={400}>
+                        {formatDate(invoiceDetails?.addedBy?.createdAt)}
+                      </Typography>
                     </Box>
+                  </Box>
+                  <TableContainer component={Paper}>
                     <Box
                       sx={{
                         display: 'flex',
                         justifyContent: 'space-between',
-                        alignItems: 'center',
-                        mt: 3,
+                        borderRadius: '10px',
+                        backgroundColor: '#EEEDF6',
+                        py: 1,
+                        px: 2,
                       }}
                     >
                       <Box sx={{ display: 'flex', flexDirection: 'column' }}>
                         <Typography
                           fontSize={12}
                           fontWeight={400}
-                          sx={{ whiteSpace: 'pre' }}
+                          color='#808080'
                         >
-                          {receiptOptions?.footer}
+                          Invoice Number:
+                        </Typography>
+                        <Typography fontSize={12} fontWeight={600}>
+                          #{invoiceDetails?.invoiceNumber}
                         </Typography>
                       </Box>
-                      {/* {receiptOptions?.image ? (
-                      <img src={receiptOptions?.image} alt='logo' height={60} />
-                    ) : (
-                      <Typography fontSize={12} fontWeight={600}>
-                        Logo
-                      </Typography>
-                    )} */}
+                      {!receiptOptions?.enableHidePaymentMethod && (
+                        <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                          <Typography
+                            fontSize={12}
+                            fontWeight={400}
+                            color='#808080'
+                          >
+                            Payment Method:
+                          </Typography>
+                          <Typography fontSize={12} fontWeight={600}>
+                            {invoiceDetails?.paymentMethods?.map((item) => (
+                              <span style={{ marginRight: '4px' }}>
+                                {item?.method}
+                              </span>
+                            ))}
+                          </Typography>
+                        </Box>
+                      )}
+                      <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                        <Typography
+                          fontSize={12}
+                          fontWeight={400}
+                          color='#808080'
+                        >
+                          Time:
+                        </Typography>
+                        <Typography fontSize={12} fontWeight={600}>
+                          {get24HourTimeFromISOString(
+                            invoiceDetails?.addedBy?.createdAt
+                          )}
+                        </Typography>
+                      </Box>
                     </Box>
-                  </Box>
-                </div>
-              </TableContainer>
+                    <div
+                      id='wrapper1'
+                      style={{ overflow: 'auto', maxHeight: '220px' }}
+                    >
+                      <Table aria-label='simple table'>
+                        <TableHead
+                          id='tableHead'
+                          sx={{
+                            // '& th:first-child, & th:last-child': {
+                            //   px: 0,
+                            // },
+                            // '& th:not(:first-child):not(:last-child)': {
+                            //   px: '8px',
+                            // },
+                            '& th': {
+                              fontSize: '12px',
+                              fontWeight: 500,
+                              color: '#808080',
+                            },
+                          }}
+                        >
+                          <TableRow>
+                            <TableCell>Description</TableCell>
+                            {!receiptOptions?.enableHideQuantity && (
+                              <TableCell>QTY</TableCell>
+                            )}
+                            <TableCell align='right'>Price</TableCell>
+                            <TableCell align='right'>
+                              {receiptOptions?.discountText
+                                ? receiptOptions?.discountText
+                                : 'Discount'}
+                            </TableCell>
+                            {!receiptOptions?.enableHideVat && (
+                              <TableCell align='right'>
+                                {receiptOptions?.vatText
+                                  ? receiptOptions?.vatText
+                                  : 'Vat'}
+                              </TableCell>
+                            )}
+                            <TableCell align='right'>Tip</TableCell>
+                            <TableCell align='right'>Total</TableCell>
+                          </TableRow>
+                        </TableHead>
+                        <TableBody
+                          id='tbody'
+                          sx={{
+                            backgroundColor: (theme) => theme.palette.grey[100],
+                            '& tr': {
+                              '& td': {
+                                fontSize: '12px',
+                                fontWeight: '600',
+                                color: '#808080',
+                                py: '19px',
+                                px: 0,
+                                '&:first-child, &:last-child': {
+                                  paddingInline: '12px',
+                                },
+                              },
+                            },
+                            '& th': {
+                              fontSize: '16px',
+                              fontWeight: '500',
+                              color: (theme) => theme.palette.common.black,
+                            },
+                            borderRadius: '0',
+                            '& tr:nth-of-type(even)': {
+                              backgroundColor: (theme) =>
+                                theme.palette.common.white,
+                            },
+                          }}
+                        >
+                          {invoiceDetails?.services?.map((row) => (
+                            <TableRow key={row?.service?.id}>
+                              <TableCell
+                                sx={{
+                                  color: '#101010 !important',
+                                  fontSize: '14px !important',
+                                  fontWeight: '600 !important',
+                                }}
+                              >
+                                {row?.service?.name}
+                              </TableCell>
+                              {!receiptOptions?.enableHideQuantity && (
+                                <TableCell
+                                  align='center'
+                                  sx={{ color: '#808080' }}
+                                >
+                                  {row.quantity}
+                                </TableCell>
+                              )}
+                              <TableCell align='right'>
+                                {row.actualPrice}
+                              </TableCell>
+                              <TableCell align='center'>
+                                {row.actualPrice - row.discountedPrice}
+                              </TableCell>
+                              {!receiptOptions?.enableHideVat && (
+                                <TableCell align='right'>
+                                  {row.vatAmount}
+                                </TableCell>
+                              )}
+                              <TableCell align='center'>{row.tip}</TableCell>
+                              <TableCell
+                                align='right'
+                                sx={{
+                                  color: '#101010 !important',
+                                }}
+                              >
+                                {row.discountedPrice}
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                          {invoiceDetails?.products?.map((row) => (
+                            <TableRow
+                              sx={{ cursor: 'pointer' }}
+                              key={row?.product?.id}
+                            >
+                              <TableCell
+                                sx={{
+                                  color: '#101010 !important',
+                                  fontSize: '14px !important',
+                                  fontWeight: '600 !important',
+                                }}
+                              >
+                                {row?.product?.name}
+                              </TableCell>
+                              {!receiptOptions?.enableHideQuantity && (
+                                <TableCell>{row.quantity}</TableCell>
+                              )}
+                              <TableCell align='right'>
+                                {row.actualPrice}
+                              </TableCell>
+                              <TableCell align='center'>
+                                {row.actualPrice - row.discountedPrice}
+                              </TableCell>
+                              {!receiptOptions?.enableHideVat && (
+                                <TableCell align='right'>
+                                  {row.vatAmount}
+                                </TableCell>
+                              )}
+                              <TableCell align='right'>
+                                {row.tip ? row.tip : '-'}
+                              </TableCell>
+                              <TableCell
+                                align='right'
+                                sx={{
+                                  color: '#101010 !important',
+                                }}
+                              >
+                                {row.discountedPrice}
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                          {invoiceDetails?.packages?.map((row) => (
+                            <TableRow
+                              sx={{ cursor: 'pointer' }}
+                              key={row?.package?.id}
+                            >
+                              <TableCell
+                                sx={{
+                                  color: '#101010 !important',
+                                  fontSize: '14px !important',
+                                  fontWeight: '600 !important',
+                                }}
+                              >
+                                {row?.package?.name}
+                              </TableCell>
+                              {!receiptOptions?.enableHideQuantity && (
+                                <TableCell>{row.quantity}</TableCell>
+                              )}
+                              <TableCell align='right'>
+                                {row.actualPrice}
+                              </TableCell>
+                              <TableCell align='center'>
+                                {row.actualPrice - row.discountedPrice}
+                              </TableCell>
+                              {!receiptOptions?.enableHideVat && (
+                                <TableCell align='right'>
+                                  {row.vatAmount}
+                                </TableCell>
+                              )}
+                              <TableCell align='right'>
+                                {row.tip ? row.tip : '-'}
+                              </TableCell>
+                              <TableCell
+                                align='right'
+                                sx={{
+                                  color: '#101010 !important',
+                                }}
+                              >
+                                {row.discountedPrice}
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                          {invoiceDetails?.memberships?.map((row) => (
+                            <TableRow
+                              sx={{ cursor: 'pointer' }}
+                              key={row?.membership?.id}
+                            >
+                              <TableCell
+                                sx={{
+                                  color: '#101010 !important',
+                                  fontSize: '14px !important',
+                                  fontWeight: '600 !important',
+                                }}
+                              >
+                                {row?.membership?.name}
+                              </TableCell>
+                              {!receiptOptions?.enableHideQuantity && (
+                                <TableCell>{row.quantity}</TableCell>
+                              )}
+                              <TableCell align='right'>
+                                {row.actualPrice}
+                              </TableCell>
+                              <TableCell align='center'>
+                                {row.actualPrice - row.discountedPrice}
+                              </TableCell>
+                              {!receiptOptions?.enableHideVat && (
+                                <TableCell align='right'>
+                                  {row.vatAmount}
+                                </TableCell>
+                              )}
+                              <TableCell align='right'>
+                                {row.tip ? row.tip : '-'}
+                              </TableCell>
+                              <TableCell
+                                align='right'
+                                sx={{
+                                  color: '#101010 !important',
+                                }}
+                              >
+                                {row.discountedPrice}
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                          {invoiceDetails?.giftCertificates?.map((row) => (
+                            <TableRow
+                              sx={{ cursor: 'pointer' }}
+                              key={row?.code}
+                            >
+                              <TableCell
+                                sx={{
+                                  color: '#101010 !important',
+                                  fontSize: '14px !important',
+                                  fontWeight: '600 !important',
+                                }}
+                              >
+                                Gift Card #{row?.code}
+                              </TableCell>
+                              {!receiptOptions?.enableHideQuantity && (
+                                <TableCell>{1}</TableCell>
+                              )}
+                              <TableCell align='right'>{row.price}</TableCell>
+                              <TableCell align='center'>
+                                {row.actualPrice - row.discountedPrice}
+                              </TableCell>
+                              {!receiptOptions?.enableHideVat && (
+                                <TableCell align='right'>
+                                  {row.vatAmount}
+                                </TableCell>
+                              )}
+                              <TableCell align='right'>
+                                {row.tip ? row.tip : '-'}
+                              </TableCell>
+                              <TableCell
+                                align='right'
+                                sx={{
+                                  color: '#101010 !important',
+                                }}
+                              >
+                                {row.discountedPrice}
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
+                    <div
+                      id='wrapper2'
+                      style={{ overflow: 'auto', maxHeight: '250px' }}
+                    >
+                      <Box
+                        sx={{
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'space-between',
+                          borderRadius: '10px',
+                          backgroundColor: '#F7F7F9',
+                          p: 2,
+                        }}
+                      >
+                        <Box
+                          sx={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '4px',
+                          }}
+                        >
+                          <Box
+                            sx={{
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                            }}
+                          >
+                            <Typography fontSize={14} fontWeight={400}>
+                              {receiptOptions?.subtotalText}:
+                            </Typography>
+                            <Typography fontSize={14} fontWeight={600}>
+                              {invoiceDetails?.currencyType}{' '}
+                              {invoiceDetails?.subTotal}
+                            </Typography>
+                          </Box>
+                          <Box
+                            sx={{
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                            }}
+                          >
+                            <Typography fontSize={14} fontWeight={400}>
+                              Vat Total:
+                            </Typography>
+                            <Typography fontSize={14} fontWeight={600}>
+                              {invoiceDetails?.currencyType}{' '}
+                              {invoiceDetails?.vatTotal}
+                            </Typography>
+                          </Box>
+                          <Box
+                            sx={{
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                            }}
+                          >
+                            <Typography fontSize={14} fontWeight={400}>
+                              Tip Total:
+                            </Typography>
+                            <Typography fontSize={14} fontWeight={600}>
+                              {invoiceDetails?.currencyType}{' '}
+                              {invoiceDetails?.tipTotal}
+                            </Typography>
+                          </Box>
+
+                          <Box
+                            sx={{
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                            }}
+                          >
+                            <Typography fontSize={14} fontWeight={400}>
+                              {receiptOptions?.grandtotalText}:
+                            </Typography>
+                            <Typography fontSize={16} fontWeight={600}>
+                              {invoiceDetails?.currencyType}{' '}
+                              {invoiceDetails?.grandTotal}
+                            </Typography>
+                          </Box>
+                          {invoiceDetails?.paymentHistory?.length > 0 && (
+                            <Box
+                              sx={{
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '4px',
+                                mt: 2,
+                              }}
+                            >
+                              {invoiceDetails?.paymentHistory?.map?.((item) => (
+                                <Box
+                                  sx={{
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                  }}
+                                >
+                                  <Typography fontSize={14} fontWeight={400}>
+                                    {item?.method === 'creditCard'
+                                      ? 'Credit Card'
+                                      : item?.method === 'cash'
+                                        ? 'Cash'
+                                        : item?.method === 'giftcard'
+                                          ? 'Gift Card'
+                                          : item?.method}
+                                    :
+                                  </Typography>
+                                  <Typography fontSize={14} fontWeight={600}>
+                                    {invoiceDetails?.currencyType}{' '}
+                                    {item?.amount}
+                                  </Typography>
+                                </Box>
+                              ))}
+                            </Box>
+                          )}
+                        </Box>
+                        <Box
+                          sx={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            mt: 3,
+                          }}
+                        >
+                          <Box
+                            sx={{ display: 'flex', flexDirection: 'column' }}
+                          >
+                            <Typography
+                              fontSize={12}
+                              fontWeight={400}
+                              sx={{ whiteSpace: 'pre' }}
+                            >
+                              {receiptOptions?.footer}
+                            </Typography>
+                          </Box>
+                        </Box>
+                      </Box>
+                    </div>
+                  </TableContainer>
+                </Box>
+              </Box>
             </Box>
+            <StyledButton
+              sx={{ borderRadius: '10px !important', px: 6, mt: 2 }}
+              variant='contained'
+              onClick={() => {
+                handlePrint();
+              }}
+            >
+              Print Receipt
+            </StyledButton>
           </Box>
-          <StyledButton
-            sx={{ borderRadius: '10px !important', px: 6, mt: 2 }}
-            variant='contained'
-            onClick={handlePrint}
-          >
-            Print Receipt
-          </StyledButton>
-        </Box>
-      </Fade>
-    </Modal>
+        </Fade>
+      </Modal>
+    </>
   );
 };
 
