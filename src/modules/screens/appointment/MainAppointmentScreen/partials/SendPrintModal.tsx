@@ -98,9 +98,9 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                     '& th': {
                       fontSize: '12px',
                     },
-                    '& th:first-child': {
-                      px: 0,
-                    },
+                    // '& th:first-child': {
+                    //   px: 0,
+                    // },
                     '& th:not(:first-child):not(:last-child)': {
                       px: '8px',
                     },
@@ -346,7 +346,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                                 color: '#808080',
                                 py: '19px',
                                 px: 0,
-                                '&:first-child, &:last-child': {
+                                '&:first-of-type, &:last-of-type': {
                                   paddingInline: '12px',
                                 },
                               },
