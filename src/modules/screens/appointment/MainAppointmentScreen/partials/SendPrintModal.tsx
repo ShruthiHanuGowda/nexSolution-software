@@ -364,7 +364,10 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                           }}
                         >
                           {invoiceDetails?.services?.map((row) => (
-                            <TableRow key={row?.service?.id}>
+                            <TableRow
+                              key={row?.service?.id}
+                              sx={{ position: 'relative' }}
+                            >
                               <TableCell
                                 sx={{
                                   color: '#101010 !important',
@@ -372,8 +375,9 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                                   fontWeight: '600 !important',
                                 }}
                               >
-                                {row?.service?.name}
+                                <span>{row?.service?.name}</span>
                               </TableCell>
+
                               {!receiptOptions?.enableHideQuantity && (
                                 <TableCell
                                   align='center'
@@ -402,6 +406,21 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                               >
                                 {row.discountedPrice}
                               </TableCell>
+                              {receiptOptions?.enableShowEmployee && (
+                                <Typography
+                                  sx={{
+                                    position: 'absolute',
+                                    bottom: '4px',
+                                    left: '11px',
+                                    color: '#808080 !important',
+                                    fontSize: '12px !important',
+                                    lineHeight: '1rem',
+                                  }}
+                                >
+                                  {row?.employee?.firstName}{' '}
+                                  {row?.employee?.lastName}
+                                </Typography>
+                              )}
                             </TableRow>
                           ))}
                           {invoiceDetails?.products?.map((row) => (
