@@ -7,11 +7,12 @@ import { Button, InputText } from '@flyksoft/design';
 import { Grid } from '@flyksoft/design/components/importer';
 import { AddSvg, SearchSvg } from '@flyksoft/icons/svg';
 
+import { Skeleton } from '@mui/material';
 import { SideBarSectionSub } from './partials';
 
 const SideBarSectionsArray = () => {
   const [query, setQuery] = useState('');
-  const { data } = useGetAllServicesQuery(query);
+  const { isLoading , data } = useGetAllServicesQuery(query);
   const navigate = useNavigate();
   const { t } = useTranslation();
   return (
@@ -64,7 +65,21 @@ const SideBarSectionsArray = () => {
         />
         </Grid>
 
-        {data?.results?.map((category) => (
+        {
+        isLoading && (
+          <>
+          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
+          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
+          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
+          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
+          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
+          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
+          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
+          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
+          </>
+        )
+      }
+        {!isLoading && data?.results?.map((category) => (
           <SideBarSectionSub
             key={category.name}
             category={category}

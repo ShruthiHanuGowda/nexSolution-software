@@ -1,8 +1,8 @@
-import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
 import { Theme } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useGetServiceDetailsQuery } from 'apis/Service/serviceApis';
+import { useTranslation } from 'react-i18next';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import {
   Body1,
@@ -11,13 +11,14 @@ import {
 import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { Skeleton } from '@mui/material';
 
 export const ServiceDetails = () => {
   const theme = useTheme();
 
   const navigate = useNavigate();
   const { id } = useParams();
-  const { data: serviceDetail } = useGetServiceDetailsQuery(id!);
+  const { isLoading, data: serviceDetail } = useGetServiceDetailsQuery(id!);
   const { t } = useTranslation();
 
   const categoryData = [
@@ -74,7 +75,19 @@ export const ServiceDetails = () => {
           {t('Edit')}
         </Button>
       </Grid>
-      {categoryData.map((data) => (
+      {
+        isLoading && (
+          <>
+          <Skeleton variant="rectangular" sx={{mt: 1}} width={"100%"} height={10} />
+          <Skeleton variant="rectangular" sx={{mt: 1}} width={"100%"} height={60} />
+          <Skeleton variant="rectangular" sx={{mt: 1}} width={"100%"} height={10} />
+          <Skeleton variant="rectangular" sx={{mt: 1}} width={"100%"} height={60} />
+          <Skeleton variant="rectangular" sx={{mt: 1}} width={"100%"} height={10} />
+          <Skeleton variant="rectangular" sx={{mt: 1}} width={"100%"} height={60} />
+          </>
+        )
+      }
+      {!isLoading && categoryData.map((data) => (
         <Grid item mt={2.5}>
           <Body1
             sx={{

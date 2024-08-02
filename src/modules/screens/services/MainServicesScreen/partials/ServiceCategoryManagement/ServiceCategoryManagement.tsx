@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Link, useLocation, useParams } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import {
   useDeleteServiceMutation,
   useGetServiceDetailsQuery,
 } from 'apis/Service/serviceApis';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link, useLocation, useParams } from 'react-router-dom';
 
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import {
@@ -23,6 +23,7 @@ import {
 import { DeleteSvg } from '@flyksoft/icons/svg/common';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common/MoreDotsSvg';
 
+import { Skeleton } from '@mui/material';
 import AlertModal from '../../../../../Components/Share/AlertModal';
 
 const SideTabs = [
@@ -38,8 +39,8 @@ export const ServiceCategoryManagement = (props: any) => {
   const { t } = useTranslation();
   const location = useLocation();
   const { id } = useParams();
-  const { data: serviceDetail } = useGetServiceDetailsQuery(id!);
-  const deleteServiceMutation = useDeleteServiceMutation(id!);
+  const { isLoading, data: serviceDetail } = useGetServiceDetailsQuery(id!);
+  const deleteServiceMutation = useDeleteServiceMutation();
   const [openModal, setOpenModal] = useState(false);
 
   const isActive = (path: any) => {
@@ -64,7 +65,17 @@ export const ServiceCategoryManagement = (props: any) => {
       />
       <Grid container p={5} direction='column'>
         <Grid container justifyContent='space-between'>
-          <Body2>{serviceDetail?.category?.name}</Body2>
+          <Body2>
+            {
+              !isLoading &&
+              serviceDetail?.category?.name
+            }
+            {
+              isLoading && (
+                <Skeleton variant="rectangular" width={210} height={10} />
+              )
+            }
+          </Body2>
           <ButtonBase onClick={(event) => event.stopPropagation()}>
             <PopupState variant='popover' popupId='demo-popup-menu'>
               {(popupState) => (
@@ -88,7 +99,6 @@ export const ServiceCategoryManagement = (props: any) => {
                       vertical: 'top',
                       horizontal: 'left',
                     }}
-                    anchorReference='anchorPosition'
                     anchorPosition={{ top: 0, left: 0 }} // You may need to adjust these values
                     MenuListProps={{
                       style: {
@@ -132,7 +142,15 @@ export const ServiceCategoryManagement = (props: any) => {
         </Grid>
         <Grid mt={1}>
           <Body1 fontSize={20} fontWeight={600}>
-            {serviceDetail?.name}
+            {
+              !isLoading &&
+              serviceDetail?.name
+            }
+            {
+              isLoading && (
+                <Skeleton variant="rectangular" width={210} height={10} />
+              )
+            }
           </Body1>
         </Grid>
         <Grid mt={3}>

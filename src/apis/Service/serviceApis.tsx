@@ -1,9 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useNavigate } from 'react-router-dom';
 import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
-import { useAtomValue, useSetAtom } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { TService } from 'types/TService';
 
@@ -13,6 +13,7 @@ import {
   Service,
   Time,
 } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService';
+import { globalErrorAtom } from 'store/jotai/globalAtom';
 
 export interface ServiceResponse {
   code: string;
@@ -29,6 +30,7 @@ export interface ServiceResponse {
   image: null;
   directLinkSlug: string;
   currencyType: string;
+  serviceAtHomePrice?: number;
 }
 
 const createService = async (
@@ -117,7 +119,7 @@ export const fetchServiceEmployees = async (
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<{results: any[]}>;
 };
 export const fetchServiceEmployeesQuery = async (
   branchId: string,
@@ -593,6 +595,16 @@ export const importServiceApi = async (file: FormData): Promise<any> => {
   return response.data;
 };
 
+export interface IServiceLocations{ 
+  results: {
+    id: string,
+    name: string,
+    price: number,
+    currencyType: string,
+    isActive: boolean,
+ }[];
+ }
+
 export const fetchServiceLocations = async (
   branchId: string,
   id: string,
@@ -607,7 +619,7 @@ export const fetchServiceLocations = async (
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<IServiceLocations>;
 };
 export const useGetServiceLocations = (serviceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
@@ -647,7 +659,8 @@ const updateServiceLocation = async (
     body: JSON.stringify(location),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
   return response.json();
 };
@@ -656,6 +669,7 @@ export const useUpdateServiceLocation = (serviceId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const [,setError] = useAtom(globalErrorAtom);
 
   return useMutation(
     (location: any) => {
@@ -673,6 +687,9 @@ export const useUpdateServiceLocation = (serviceId: string) => {
       onSuccess: () => {
         queryClient.refetchQueries('serviceLocations');
       },
+      onError: (error: any)=>{
+        setError(error.message);
+      }
     }
   );
 };
