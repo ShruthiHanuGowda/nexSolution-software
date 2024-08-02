@@ -5,7 +5,7 @@ import { useTheme } from '@mui/system';
 import { Body2, Box, FormControlLabel, Switch } from '@flyksoft/design';
 
 interface ISwitchChangerLongTypeProps {
-  onChange: () => void;
+  onChange: (e) => void;
   label: string | React.ReactNode;
   checked: boolean;
   subTitle: string;
@@ -44,8 +44,8 @@ export const SwitchChangerLongType: React.FC<ISwitchChangerLongTypeProps> = (
         control={
           <Switch
             checked={props.checked}
-            onChange={() => {
-              props.onChange();
+            onChange={(e) => {
+              props.onChange(e);
             }}
             sx={{}}
             size='medium'

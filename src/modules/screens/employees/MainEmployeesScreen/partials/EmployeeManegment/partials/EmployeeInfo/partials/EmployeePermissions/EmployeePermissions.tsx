@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { useParams } from 'react-router';
 import {
   useGetEmployeePermissions,
-  useGetUpdateEmployeePermissions,
 } from 'apis/Employee/EmployeeApis';
 import { atom, useAtom } from 'jotai';
 
@@ -16,7 +15,7 @@ import {
   PermissionEmailMarketing,
   PermissionForm,
   PermissionGiftCards,
-  PermissionMessage,
+  // PermissionMessage,
   PermissionProducts,
   PermissionReports,
   PermissionResources,
@@ -25,6 +24,7 @@ import {
   PermissionSetting,
   PermissionTimeClock,
 } from './partials';
+import { Skeleton } from '@mui/material';
 
 export const employeePermissionsAtom = atom({
   editCampaigns: false,
@@ -71,6 +71,7 @@ export const employeePermissionsAtom = atom({
   manageServiceSettings: false,
   managePaymentsAccounts: false,
   managePackagesSetups: false,
+  managePackages: false,
 });
 
 type permType = {
@@ -95,11 +96,11 @@ type permType = {
     sellNonRetailProducts: boolean;
     refundPayments: boolean;
   };
-  messages: {
-    viewIndividualConversations: boolean;
-    viewAllConversations: boolean;
-    sendMessages: boolean;
-  };
+  // messages: {
+  //   viewIndividualConversations: boolean;
+  //   viewAllConversations: boolean;
+  //   sendMessages: boolean;
+  // };
   reports: {
     accessCompanyReports: boolean;
   };
@@ -198,10 +199,10 @@ export const EmployeePermissions = () => {
           manageMembershipSetups:
             permissions.memberships.manageMembershipSetups,
           manageMemberships: permissions.memberships.manageMemberships,
-          sendMessages: permissions.messages.sendMessages,
-          viewAllConversations: permissions.messages.viewAllConversations,
+          sendMessages: false,
+          viewAllConversations: false,
           viewIndividualConversations:
-            permissions.messages.viewIndividualConversations,
+            false,
           manageProducts: permissions.products.manageProducts,
           managePurchaseOrders: permissions.products.managePurchaseOrders,
           accessCompanyReports: permissions.reports.accessCompanyReports,
@@ -222,36 +223,34 @@ export const EmployeePermissions = () => {
           changeOwnWorkSchedule: permissions.userProfile.changeOwnWorkSchedule,
           viewOwnDailyOrWeeklyTotals:
             permissions.userProfile.viewOwnDailyOrWeeklyTotals,
-          editCampaigns: false,
-          sendCampaigns: false,
-          viewPayrollScreen: false,
-          managePayrollAdjustments: false,
-          processPayrollRuns: false,
-          managePaymentsAccounts: false,
-          manageServiceSettings: false,
-          manageEmployees: false,
-          managePackagesSetups: false,
-          managePackages: false,
+          editCampaigns: permissions.emailMarketing.editCampaigns,
+          sendCampaigns: permissions.emailMarketing.sendCampaigns,
+          viewPayrollScreen: permissions.payrolls.viewPayrollScreen,
+          managePayrollAdjustments: permissions.payrolls.managePayrollAdjustments,
+          processPayrollRuns: permissions.payrolls.processPayrollRuns,
+          managePaymentsAccounts: permissions.settings.managePaymentsAccounts,
+          manageServiceSettings: permissions.settings.manageServiceSettings,
+          manageEmployees: permissions.settings.manageEmployees,
+          managePackagesSetups: permissions.packages.managePackagesSetups,
+          managePackages: permissions.packages.managePackagesSetups,
         });
       }
     }
   }, [permissions]);
-  const {
-    updateEmployeePermissions,
-    isLoading: permissionsUpdateLoading,
-    isSuccess: permissionsUpdateSuccess,
-  } = useGetUpdateEmployeePermissions(id);
-  // useEffect(() => {
-  //   updateEmployeePermissions(employeePermission);
-  // }, [employeePermission]);
+
+  
   return (
     <>
       {isLoading ? (
-        <div>loading...</div>
+        <Box>
+          <Skeleton variant="rounded" sx={{mt:2}} width={500} height={600} />
+          <Skeleton variant="rounded" sx={{mt:2}} width={500} height={600} />
+        </Box>
       ) : (
         <Box>
           <PermissionsCalender
-            perms={{
+            employee={id!}
+            props={{
               changeStatusOfAppointments:
                 employeePermission.changeStatusOfAppointments,
               bookAndChangeOwnAppointments:
@@ -268,14 +267,16 @@ export const EmployeePermissions = () => {
             }}
           />
           <PermissionClient
-            perms={{
+           employee={id!}
+            props={{
               accessContactDetails: employeePermission.accessContactDetails,
               viewClientLastNames: employeePermission.viewClientLastNames,
             }}
-            setEmployeePermission={setEmployeePermission}
+          
           />
           <PermissionSales
-            perms={{
+           employee={id!}
+            props={{
               viewIndividualSales: employeePermission.viewIndividualSales,
               viewListOfOwnSales: employeePermission.viewListOfOwnSales,
               viewAllSales: employeePermission.viewAllSales,
@@ -284,94 +285,105 @@ export const EmployeePermissions = () => {
               sellNonRetailProducts: employeePermission.sellNonRetailProducts,
               refundPayments: employeePermission.refundPayments,
             }}
-            setEmployeePermission={setEmployeePermission}
           />
-          <PermissionMessage
-            perms={{
+          {/* <PermissionMessage
+          employee={id!}
+            props={{
               viewIndividualConversations:
                 employeePermission.viewIndividualConversations,
               viewAllConversations: employeePermission.viewAllConversations,
               sendMessages: false,
             }}
-            setEmployeePermission={setEmployeePermission}
-          />
+           
+          /> */}
           <PermissionReports
-            perms={{
+           employee={id!}
+            props={{
               accessCompanyReports: employeePermission.accessCompanyReports,
             }}
-            setEmployeePermission={setEmployeePermission}
           />
           <PermissionProducts
-            perms={{
+          employee={id!}
+            props={{
               manageProducts: employeePermission.manageProducts,
               managePurchaseOrders: employeePermission.managePurchaseOrders,
             }}
-            setEmployeePermission={setEmployeePermission}
+          
           />
           <PermissionGiftCards
-            perms={{ manageGiftCards: employeePermission.manageGiftCards }}
-            setEmployeePermission={setEmployeePermission}
+          employee={id!}
+            props={{ manageGiftCards: employeePermission.manageGiftCards }}
+          
           />
           <PermissionMembership
-            perms={{
+          employee={id!}
+            props={{
               manageMemberships: employeePermission.manageMemberships,
               manageMembershipSetups: employeePermission.manageMembershipSetups,
             }}
-            setEmployeePermission={setEmployeePermission}
+            
           />
           <PermissionCashDrawer
-            perms={{
+          employee={id!}
+            props={{
               manageCashDrawer: employeePermission.manageCashDrawer,
             }}
-            setEmployeePermission={setEmployeePermission}
+           
           />
           <PermissionTimeClock
-            perms={{
+          employee={id!}
+            props={{
               viewTimeClockScrean: employeePermission.viewTimeClockScrean,
               manageTimeCards: employeePermission.manageTimeCards,
             }}
-            setEmployeePermission={setEmployeePermission}
+            
           />
           <PermissionForm
-            perms={{
+          employee={id!}
+            props={{
               viewIndividualFormSubmissions:
                 employeePermission.viewIndividualFormSubmissions,
               viewAllFormSubmissions: employeePermission.viewAllFormSubmissions,
               manageFormTemplates: employeePermission.manageFormTemplates,
             }}
-            setEmployeePermission={setEmployeePermission}
+          
           />
           <PermissionResources
-            perms={{
+          employee={id!}
+            props={{
               manageResources: employeePermission.manageResources,
               viewResourcesOnCalendar:
                 employeePermission.viewResourcesOnCalendar,
             }}
-            setEmployeePermission={setEmployeePermission}
+         
           />
           <PermissionEmailMarketing
-            perms={{
-              canEditCampaign: employeePermission.editCampaigns,
-              canSendCampaign: employeePermission.sendCampaigns,
+            employee={id!}
+            props={{
+              editCampaigns: employeePermission.editCampaigns,
+              sendCampaigns: employeePermission.sendCampaigns,
             }}
-            setEmployeePermission={setEmployeePermission}
+
           />
           <PermissionSetting
-            perms={{
+          employee={id!}
+            props={{
               manageEmployees: employeePermission.manageEmployees,
               manageServiceSettings: employeePermission.manageServiceSettings,
               managePaymentsAccounts: employeePermission.managePaymentsAccounts,
             }}
-            setEmployeePermission={setEmployeePermission}
+            
           />
           <PermissionUserProfile
-            perms={{
+            employee={id!}
+            props={{
               changeOwnWorkSchedule: employeePermission.changeOwnWorkSchedule,
               changeOwnServiceAssignments:
                 employeePermission.changeOwnServiceAssignments,
-              viewOwnDailyOrWeeklyTotals: false,
+              viewOwnDailyOrWeeklyTotals: 
+              employeePermission.viewOwnDailyOrWeeklyTotals,
             }}
-            setEmployeePermission={setEmployeePermission}
+      
           />
         </Box>
       )}

@@ -28,7 +28,8 @@ export const EmployeeList = () => {
         py: 3,
         px: { lg: 3, xs: 2 },
         overflow: 'scroll',
-        maxHeight: '40rem',
+        height:'calc(100vh - 135px)',
+  
       }}
     >
       <Hidden lgDown>

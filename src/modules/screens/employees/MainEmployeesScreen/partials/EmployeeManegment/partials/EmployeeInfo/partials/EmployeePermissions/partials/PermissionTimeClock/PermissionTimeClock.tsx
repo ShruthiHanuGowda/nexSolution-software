@@ -1,18 +1,26 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { useAtom } from 'jotai';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 
-type PermissionTimeClockProps = {
-  perms: { manageTimeCards: boolean; viewTimeClockScrean: boolean };
-  setEmployeePermission: any;
-};
 
-export const PermissionTimeClock: React.FC<PermissionTimeClockProps> = (
-  props
-) => {
+export const PermissionTimeClock = ({
+  props,
+  employee
+}:{
+  props:{ manageTimeCards: boolean; viewTimeClockScrean: boolean },
+  employee: string
+}) => {
+  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+
+  const {
+    updateEmployeePermissions,
+  } = useGetUpdateEmployeePermissions(employee);
+
   const { t } = useTranslation();
   return (
     <Box
@@ -31,13 +39,17 @@ export const PermissionTimeClock: React.FC<PermissionTimeClockProps> = (
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              manageTimeCards: !prevState.manageTimeCards,
+              manageTimeCards: e.target.checked,
             }));
+            updateEmployeePermissions({
+              ...employeePermissions,
+              manageTimeCards: e.target.checked
+            });
           }}
-          checked={props.perms.manageTimeCards}
+          checked={props.manageTimeCards}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -51,13 +63,17 @@ export const PermissionTimeClock: React.FC<PermissionTimeClockProps> = (
         />
 
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              viewTimeClockScrean: !prevState.viewTimeClockScrean,
+              viewTimeClockScrean: e.target.checked,
             }));
+            updateEmployeePermissions({
+              ...employeePermissions,
+              viewTimeClockScrean: e.target.checked
+            });
           }}
-          checked={props.perms.viewTimeClockScrean}
+          checked={props.viewTimeClockScrean}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

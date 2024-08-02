@@ -10,6 +10,7 @@ import { INotificationOptions } from 'types';
 import { Box, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChanger } from '../SwitchChanger/SwitchChanger';
+import { Skeleton } from '@mui/material';
 
 export const EmployeeNotification = () => {
   const { id } = useParams();
@@ -24,7 +25,7 @@ export const EmployeeNotification = () => {
     isLoading: boolean;
   };
 
-  const changeEmployeeNotificationOptions = useEmployeeNotificationOptions(id);
+  const changeEmployeeNotificationOptions = useEmployeeNotificationOptions(id!);
   const [notif, setNotif] = useState<INotificationOptions>({
     enableSMSForOnline: false,
     enableSMSForOther: false,
@@ -39,7 +40,9 @@ export const EmployeeNotification = () => {
   return (
     <>
       {isLoading ? (
-        <div>{t('loading')}</div>
+        <Box>
+        <Skeleton variant="rounded" sx={{mt:2}} width={500} height={600} />
+      </Box>
       ) : (
         <Box
           sx={{
@@ -58,15 +61,15 @@ export const EmployeeNotification = () => {
           <Box sx={{ pt: 3, display: 'grid', gap: 1, mb: { lg: 5, xs: 2 } }}>
             <SwitchChanger
               checked={notif.enableSMSForOnline}
-              onChange={() => {
+              onChange={(e) => {
                 setNotif({
                   ...notif,
-                  enableSMSForOnline: !notif.enableSMSForOnline,
+                  enableSMSForOnline: e.target.checked,
                 });
                 changeEmployeeNotificationOptions.mutate({
                   notification: {
                     ...notifications,
-                    enableSMSForOnline: !notifications.enableSMSForOnline,
+                    enableSMSForOnline: e.target.checked,
                   },
                 });
               }}
@@ -74,15 +77,15 @@ export const EmployeeNotification = () => {
             />
             <SwitchChanger
               checked={notif.enableSMSForOther}
-              onChange={() => {
+              onChange={(e) => {
                 setNotif({
                   ...notif,
-                  enableSMSForOther: !notif.enableSMSForOther,
+                  enableSMSForOther: e.target.checked,
                 });
                 changeEmployeeNotificationOptions.mutate({
                   notification: {
                     ...notifications,
-                    enableSMSForOther: !notifications.enableSMSForOther,
+                    enableSMSForOther: e.target.checked,
                   },
                 });
               }}
@@ -96,15 +99,15 @@ export const EmployeeNotification = () => {
           <Box sx={{ pt: 3, display: 'grid', gap: 1, mb: { lg: 5, xs: 2 } }}>
             <SwitchChanger
               checked={notif.enableEmailForOnline}
-              onChange={() => {
+              onChange={(e) => {
                 setNotif({
                   ...notif,
-                  enableEmailForOnline: !notif.enableEmailForOnline,
+                  enableEmailForOnline: e.target.checked,
                 });
                 changeEmployeeNotificationOptions.mutate({
                   notification: {
                     ...notifications,
-                    enableEmailForOnline: !notifications.enableEmailForOnline,
+                    enableEmailForOnline: e.target.checked,
                   },
                 });
               }}
@@ -118,17 +121,17 @@ export const EmployeeNotification = () => {
           <Box sx={{ pt: 3, display: 'grid', gap: 1, mb: { lg: 5, xs: 2 } }}>
             <SwitchChanger
               checked={notif.enableWhatsappForNewMessages}
-              onChange={() => {
+              onChange={(e) => {
                 setNotif({
                   ...notif,
                   enableWhatsappForNewMessages:
-                    !notif.enableWhatsappForNewMessages,
+                    e.target.checked
                 });
                 changeEmployeeNotificationOptions.mutate({
                   notification: {
                     ...notifications,
                     enableWhatsappForNewMessages:
-                      !notifications.enableWhatsappForNewMessages,
+                     e.target.checked
                   },
                 });
               }}

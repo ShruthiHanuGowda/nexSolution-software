@@ -1,21 +1,31 @@
-import React from 'react';
+
 import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { useAtom } from 'jotai';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 
-type PermissionEmailMarketingType = {
-  perms: {
-    canEditCampaign: boolean;
-    canSendCampaign: boolean;
-  };
-  setEmployeePermission: any;
-};
 
-export const PermissionEmailMarketing: React.FC<
-  PermissionEmailMarketingType
-> = (props) => {
+export const PermissionEmailMarketing = ({
+  props,
+employee
+}:{
+  props: {
+    editCampaigns: boolean;
+    sendCampaigns: boolean;
+  },
+employee:string
+}) => {
+
+  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+
+  const {
+    updateEmployeePermissions,
+  } = useGetUpdateEmployeePermissions(employee);
+
   const { t } = useTranslation();
   return (
     <Box
@@ -36,13 +46,18 @@ export const PermissionEmailMarketing: React.FC<
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              canEditCampaign: !prevState.canEditCampaign,
+              editCampaigns: e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              editCampaigns: e.target.checked
+            });
           }}
-          checked={props.perms.canEditCampaign}
+          checked={props.editCampaigns}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -53,13 +68,17 @@ export const PermissionEmailMarketing: React.FC<
           subTitle={t('Create and modify email campaigns.')}
         />
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              canSendCampaign: !prevState.canSendCampaign,
+              sendCampaigns: e.target.checked,
             }));
+            updateEmployeePermissions({
+              ...employeePermissions,
+              sendCampaigns: e.target.checked
+            });
           }}
-          checked={props.perms.canSendCampaign}
+          checked={props.sendCampaigns}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

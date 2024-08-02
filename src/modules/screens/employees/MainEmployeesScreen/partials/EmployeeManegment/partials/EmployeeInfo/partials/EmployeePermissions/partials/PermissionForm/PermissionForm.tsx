@@ -1,20 +1,31 @@
-import { React } from 'react';
+
 import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { useAtom } from 'jotai';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 
-type PermissionFormType = {
-  perms: {
+export const PermissionForm = ({
+  props,
+  employee
+}:{
+  props:{
     manageFormTemplates: boolean;
     viewAllFormSubmissions: boolean;
     viewIndividualFormSubmissions: boolean;
-  };
-  setEmployeePermission: any;
-};
+  },
+  employee: string
+}
+) => {
 
-export const PermissionForm: React.FC<PermissionFormType> = (props) => {
+  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+
+  const {
+    updateEmployeePermissions,
+  } = useGetUpdateEmployeePermissions(employee);
   const { t } = useTranslation();
   return (
     <Box
@@ -33,13 +44,19 @@ export const PermissionForm: React.FC<PermissionFormType> = (props) => {
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          checked={props.perms.viewIndividualFormSubmissions}
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          checked={props.viewIndividualFormSubmissions}
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
               viewIndividualFormSubmissions:
-                !prevState.viewIndividualFormSubmissions,
+               e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              viewIndividualFormSubmissions:
+               e.target.checked,
+            });
           }}
           label={
             <>
@@ -53,12 +70,18 @@ export const PermissionForm: React.FC<PermissionFormType> = (props) => {
           )}
         />
         <SwitchChangerLongType
-          checked={props.perms.viewAllFormSubmissions}
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          checked={props.viewAllFormSubmissions}
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              viewAllFormSubmissions: !prevState.viewAllFormSubmissions,
+              viewAllFormSubmissions: e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              viewAllFormSubmissions:
+               e.target.checked,
+            });
           }}
           label={
             <>
@@ -70,12 +93,18 @@ export const PermissionForm: React.FC<PermissionFormType> = (props) => {
           subTitle={t('Grants access to the Form Submission screen.')}
         />
         <SwitchChangerLongType
-          checked={props.perms.manageFormTemplates}
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          checked={props.manageFormTemplates}
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              manageFormTemplates: !prevState.manageFormTemplates,
+              manageFormTemplates: e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              manageFormTemplates:
+               e.target.checked,
+            });
           }}
           label={
             <>

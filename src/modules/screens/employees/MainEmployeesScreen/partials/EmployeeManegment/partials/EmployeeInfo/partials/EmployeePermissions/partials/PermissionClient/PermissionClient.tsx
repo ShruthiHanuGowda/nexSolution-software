@@ -1,16 +1,33 @@
-import React from 'react';
+
 import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
+import { useAtom } from 'jotai';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
 
-type PermissionClientType = {
-  perms: { accessContactDetails: boolean; viewClientLastNames: boolean };
-  setEmployeePermission: any;
-};
 
-export const PermissionClient: React.FC<PermissionClientType> = (props) => {
+
+export const PermissionClient = ({
+  props,
+employee
+}:{
+  props: { 
+    accessContactDetails: boolean;
+     viewClientLastNames: boolean 
+    },
+    employee: string
+}) => {
+
+  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+  
+  
+  const {
+    updateEmployeePermissions,
+  } = useGetUpdateEmployeePermissions(employee);
+
   const { t } = useTranslation();
   return (
     <Box
@@ -28,12 +45,18 @@ export const PermissionClient: React.FC<PermissionClientType> = (props) => {
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          checked={props.perms.accessContactDetails}
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          checked={props.accessContactDetails}
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              accessContactDetails: !prevState.accessContactDetails,
+              accessContactDetails: e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              accessContactDetails: e.target.checked,
+            })
+
           }}
           label={
             <>

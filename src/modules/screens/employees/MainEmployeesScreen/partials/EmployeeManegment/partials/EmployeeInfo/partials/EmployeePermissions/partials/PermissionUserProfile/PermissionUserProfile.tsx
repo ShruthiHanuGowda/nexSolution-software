@@ -1,21 +1,32 @@
-import React from 'react';
+
 import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
-type PermissionUserProfileType = {
-  perms: {
+import { useAtom } from 'jotai';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
+
+
+export const PermissionUserProfile = ({
+  props,
+  employee
+}:{
+  props:{
     changeOwnServiceAssignments: boolean;
     changeOwnWorkSchedule: boolean;
     viewOwnDailyOrWeeklyTotals: boolean;
-  };
-  setEmployeePermission: any;
-};
+  },
+  employee:string
+}) => {
 
-export const PermissionUserProfile: React.FC<PermissionUserProfileType> = (
-  props
-) => {
+  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+
+  const {
+    updateEmployeePermissions,
+  } = useGetUpdateEmployeePermissions(employee);
+
   const { t } = useTranslation();
   return (
     <Box
@@ -34,13 +45,18 @@ export const PermissionUserProfile: React.FC<PermissionUserProfileType> = (
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              changeOwnWorkSchedule: !prevState.changeOwnWorkSchedule,
+              changeOwnWorkSchedule: e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              changeOwnWorkSchedule: e.target.checked
+            });
           }}
-          checked={props.perms.changeOwnWorkSchedule}
+          checked={props.changeOwnWorkSchedule}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -53,14 +69,18 @@ export const PermissionUserProfile: React.FC<PermissionUserProfileType> = (
           )}
         />
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
               changeOwnServiceAssignments:
-                !prevState.changeOwnServiceAssignments,
+                e.target.checked,
             }));
+            updateEmployeePermissions({
+              ...employeePermissions,
+              changeOwnServiceAssignments: e.target.checked
+            });
           }}
-          checked={props.perms.changeOwnServiceAssignments}
+          checked={props.changeOwnServiceAssignments}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -74,13 +94,17 @@ export const PermissionUserProfile: React.FC<PermissionUserProfileType> = (
         />
 
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              viewOwnDailyOrWeeklyTotals: !prevState.viewOwnDailyOrWeeklyTotals,
+              viewOwnDailyOrWeeklyTotals: e.target.checked,
             }));
+            updateEmployeePermissions({
+              ...employeePermissions,
+              viewOwnDailyOrWeeklyTotals: e.target.checked
+            });
           }}
-          checked={props.perms.viewOwnDailyOrWeeklyTotals}
+          checked={props.viewOwnDailyOrWeeklyTotals}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

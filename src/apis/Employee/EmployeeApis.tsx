@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
-import { useAtomValue, useSetAtom } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { INotificationOptions } from 'types';
 import { TPaginatedAPIResult } from 'types/common';
@@ -12,6 +12,7 @@ import { TEmployee } from 'types/Employee/common';
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { ROUTES } from '@flyksoft/routes/router';
+import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 
 const fetchEmployees = async (
   //   query: string,
@@ -311,6 +312,7 @@ const updateEmployeeNotificationOptions = async (
   notifications: INotificationOptions,
   token: string
 ) => {
+
   const response = await fetch(
     `${BASE_URL}/employee/${employeeId}/notificationOptions`,
     {
@@ -324,8 +326,10 @@ const updateEmployeeNotificationOptions = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json =await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
+
   return response.json();
 };
 
@@ -334,8 +338,18 @@ export const useEmployeeNotificationOptions = (employeeId: string) => {
   const queryClient = useQueryClient();
   const branchId = useAtomValue(selectedBranchIdAtom);
 
+  const [, setSuccessMessage] = useAtom(globalSuccessAtom);
+  const [, setErrorMessage] = useAtom(globalErrorAtom);
+
   return useMutation(
-    ({ notification }) => {
+    ({ notification  }:{
+      notification:{ 
+        enableSMSForOnline: boolean,
+        enableSMSForOther: boolean,
+        enableEmailForOnline: boolean,
+        enableWhatsappForNewMessages: boolean
+      }
+    }) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
@@ -348,8 +362,12 @@ export const useEmployeeNotificationOptions = (employeeId: string) => {
     },
     {
       onSuccess: () => {
+        setSuccessMessage('employees notification option successfully updated!')
         queryClient.refetchQueries('employeeNotification');
       },
+      onError: (e: Error)=>{
+       setErrorMessage( e.message);
+      }
     }
   );
 };
@@ -364,6 +382,10 @@ export const useGetUpdateEmployeePermissions = (employeeId: string) => {
     mutateAsync: updateEmployeePermissions,
     isLoading,
     isSuccess,
+  }:{
+    mutateAsync: any,
+    isLoading:boolean,
+    isSuccess: boolean,
   } = useMutation({
     mutationKey: ['employee-permissions', branchId],
     mutationFn: (permissions) =>
