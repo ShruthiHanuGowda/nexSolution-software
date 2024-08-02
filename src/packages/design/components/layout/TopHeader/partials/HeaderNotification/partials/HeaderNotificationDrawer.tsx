@@ -1,5 +1,5 @@
-import { FunctionComponent } from 'react';
 import { useGetNotifications } from 'apis/Appointment/AppointmentApi';
+import { FunctionComponent } from 'react';
 
 import { Box, ButtonBase, Drawer, List, Subtitle2 } from '@flyksoft/design';
 import { CloseSvg } from '@flyksoft/icons/svg';
@@ -33,6 +33,7 @@ export const HeaderNotificationDrawer: FunctionComponent<
             code={item?.customer?.phone}
             time={item?.createdAt}
             id={item?.id}
+            key={item?.id}
             src=''
           />
         ))}

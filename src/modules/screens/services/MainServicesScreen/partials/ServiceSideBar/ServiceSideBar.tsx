@@ -9,12 +9,17 @@ const ServiceSideBar = () => {
       sx={{
         background: (theme) => theme.palette.background.paper,
         border: (theme) => `2px solid ${theme.palette.grey[300]}`,
-        height: '100%',
+        height: 'calc(100vh - 130px)',
+        overflow:"hidden",
         borderTop: 'none',
+        marginLeft:0,
+        display: "flex",
+        alignItems: "start",
+        justifyContent:"start",
       }}
       mt={0}
-      p={1}
       direction='column'
+
     >
       <SideBarSectionsArray />
     </Grid>

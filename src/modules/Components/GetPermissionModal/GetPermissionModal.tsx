@@ -1,7 +1,7 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { Box, Grid, Modal } from '@flyksoft/design/components/importer';
@@ -16,7 +16,7 @@ interface MyComponentProps {
   disabled?: boolean;
   title: string;
   subtitle: string;
-  permButtonText: string;
+  permButtonText?: string;
 }
 
 export const GetPermissionModal: React.FunctionComponent<MyComponentProps> = ({
@@ -100,7 +100,6 @@ export const GetPermissionModal: React.FunctionComponent<MyComponentProps> = ({
             >
               <Button
                 disabled={disabled}
-                mr={1}
                 sx={{ px: 5 }}
                 variant='outlined'
                 onClick={() => onCancelation()}

@@ -1,28 +1,46 @@
-import { useState } from 'react';
-import {
-  Grid,
-  Box,
-  Switch,
-  FormControlLabel,
-} from '@flyksoft/design/components/importer';
-import { useTheme } from '@flyksoft/design/hooks/importer';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import {
+  Box,
+  FormControlLabel,
+  Grid,
+  Switch,
+} from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { useNavigate } from 'react-router-dom';
-import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
+import { useTheme } from '@flyksoft/design/hooks/importer';
+import { useGetCategoryDetailsQuery, useUpdateCategoryOnlineBooking } from 'apis/Category/categoryApi';
+import { useAtom } from 'jotai';
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { localLoadingAtom } from 'store/jotai/globalAtom';
 
 export const AdvanceCategoryEdit = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const [onlyOnlineBooking, setOnlyOnlineBooking] = useState<boolean>(false);
-  const [openModal, setOpenModal] = useState<boolean>(false);
-  const handleOpenModal = () => {
-    setOpenModal(true);
+  const { id } = useParams();
+  const [loading ,setLoading] = useAtom(localLoadingAtom);
+
+  const { isLoading, data: categoryDetail} = useGetCategoryDetailsQuery(id as string);
+  
+  useEffect(()=>{
+    setOnlyOnlineBooking(categoryDetail?.enableOnlineBooking ?? false);
+  } , [isLoading]);
+
+  const updateOnlineBooking = useUpdateCategoryOnlineBooking();
+
+
+  const handleSave = async()=>{
+    if(id){
+      setLoading(true);
+      await updateOnlineBooking.mutateAsync({
+        id,
+        toggleTo: onlyOnlineBooking
+      });
+      setLoading(false);
+    }
   };
-  const handleCloseModal = () => {
-    console.log('modal close');
-    setOpenModal(false);
-  };
+
+  useEffect
   return (
     <>
       <Grid
@@ -60,25 +78,27 @@ export const AdvanceCategoryEdit = () => {
           </Grid>
         </Grid>
         <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-          <Button variant='outlined' onClick={() => handleOpenModal()}>
+          <Button variant='outlined' onClick={() => navigate(-1)}>
             Cancel
           </Button>
           <Button
-            sx={{ borderRadius: '10px !important', px: 4 }}
+            size='small'
+       
+            sx={{ 
+              borderRadius: '10px !important',
+               px: 4,
+               '.MuiLoadingButton-loadingIndicator': {
+                  color: '#fff',
+              },
+            }}
             variant='contained'
+            onClick={handleSave}
+            loading={loading}
           >
-            Create
+            Save
           </Button>
         </Box>
       </Grid>
-      <GetPermissionModal
-        open={openModal}
-        onPermission={() => navigate(-1)}
-        onCancelation={() => navigate(-1)}
-        onClose={handleCloseModal}
-        title='Unsaved Changes'
-        subtitle='Are you sure you want to discard your changes?'
-      />
     </>
   );
 };

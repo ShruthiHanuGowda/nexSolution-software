@@ -1,8 +1,9 @@
-import { forwardRef, type ForwardRefRenderFunction } from 'react';
 import { LoadingButton } from '@mui/lab';
+import { forwardRef, type ForwardRefRenderFunction } from 'react';
 
 import { DotLoader } from '@flyksoft/design';
 
+import { Box } from '@mui/system';
 import { ButtonProps } from './types';
 
 const ButtonComponent: ForwardRefRenderFunction<
@@ -16,7 +17,13 @@ const ButtonComponent: ForwardRefRenderFunction<
       ref={ref}
       {...restProps}
     >
-      {children}
+      <Box
+      sx={{
+        visibility: restProps.loading ? "hidden" : "visible"
+      }}
+      >
+        {children}
+      </Box>
     </LoadingButton>
   );
 };
