@@ -1,7 +1,7 @@
+import { useGetAllServicesQuery } from 'apis/Service/serviceApis';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { useGetAllServicesQuery } from 'apis/Service/serviceApis';
 
 import { Button, InputText } from '@flyksoft/design';
 import { Grid } from '@flyksoft/design/components/importer';
@@ -15,8 +15,12 @@ const SideBarSectionsArray = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   return (
-    <Grid item>
-      <Grid container alignItems='center' justifyContent='center'>
+      <Grid item container alignItems='center' justifyContent='start'
+      sx={{
+        overflowY: "scroll",
+        height: 'calc(100vh - 135px)',
+      }}
+      >
         <Button
           sx={{
             borderRadius: (theme) => theme.spacing(1.5),
@@ -55,13 +59,15 @@ const SideBarSectionsArray = () => {
             endAdornment: <SearchSvg />,
           }}
         />
-      </Grid>
-      {data?.results?.map((category) => (
-        <SideBarSectionSub
-          key={category.name}
-          category={category}
-        ></SideBarSectionSub>
-      ))}
+      
+
+        {data?.results?.map((category) => (
+          <SideBarSectionSub
+            key={category.name}
+            category={category}
+          ></SideBarSectionSub>
+        ))}
+
     </Grid>
   );
 };

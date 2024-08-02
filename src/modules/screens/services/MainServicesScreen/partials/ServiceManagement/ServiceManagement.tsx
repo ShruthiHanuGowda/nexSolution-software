@@ -1,5 +1,5 @@
-import { ReactNode } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { ReactNode } from 'react';
 
 import { Grid } from '@flyksoft/design/components/importer';
 
@@ -20,6 +20,7 @@ export const ServiceManagement = (props: { outlet: ReactNode }) => {
         mr: { lg: 3, xs: 2 },
         ml: { lg: 3, xs: 2 },
         width: 'auto',
+        height: "calc(100vh - 130px)",
         justifyContent: {
           xs: 'center',
           lg: 'space-between',
@@ -31,7 +32,12 @@ export const ServiceManagement = (props: { outlet: ReactNode }) => {
           <ServiceSideBar />
         </Grid>
       )}
-      <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}>
+      <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}
+      sx={{
+        overflowY: "scroll",
+        height: 'calc(100vh - 135px)',
+      }}
+      >
         {props.outlet}
       </Grid>
     </Grid>
