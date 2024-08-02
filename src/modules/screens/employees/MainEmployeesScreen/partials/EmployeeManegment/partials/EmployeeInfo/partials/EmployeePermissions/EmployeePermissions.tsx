@@ -24,6 +24,7 @@ import {
   PermissionSetting,
   PermissionTimeClock,
 } from './partials';
+import { Skeleton } from '@mui/material';
 
 export const employeePermissionsAtom = atom({
   editCampaigns: false,
@@ -237,13 +238,14 @@ export const EmployeePermissions = () => {
     }
   }, [permissions]);
 
-  // useEffect(() => {
-  //   updateEmployeePermissions(employeePermission);
-  // }, [employeePermission]);
+  
   return (
     <>
       {isLoading ? (
-        <div>loading...</div>
+        <Box>
+          <Skeleton variant="rounded" sx={{mt:2}} width={500} height={600} />
+          <Skeleton variant="rounded" sx={{mt:2}} width={500} height={600} />
+        </Box>
       ) : (
         <Box>
           <PermissionsCalender

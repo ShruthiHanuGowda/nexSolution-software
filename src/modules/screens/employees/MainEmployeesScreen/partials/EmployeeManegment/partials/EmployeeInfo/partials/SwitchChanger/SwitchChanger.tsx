@@ -6,7 +6,7 @@ import { useTheme } from '@mui/system';
 import { FormControlLabel, Switch } from '@flyksoft/design';
 
 interface ISwitchChangerProps {
-  onChange: () => void;
+  onChange: (e) => void;
   label: string | React.ReactNode;
   checked: boolean;
 }
@@ -35,14 +35,14 @@ export const SwitchChanger: React.FC<ISwitchChangerProps> = (props) => {
       control={
         <Switch
           checked={props.checked}
-          onChange={() => {
-            props.onChange();
+          onChange={(e) => {
+            props.onChange(e);
           }}
           sx={{ mr: { lg: 3, xs: 0 }, ml: { xs: 0 } }}
           size='medium'
         />
       }
-      label={t(props.label)}
+      label={t(String(props.label))}
     />
   );
 };

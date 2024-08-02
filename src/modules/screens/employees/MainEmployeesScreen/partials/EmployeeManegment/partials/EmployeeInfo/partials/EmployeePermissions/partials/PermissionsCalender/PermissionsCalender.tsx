@@ -24,7 +24,6 @@ employee: string
 ) => {
   const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
   
-  
   const {
     updateEmployeePermissions,
   } = useGetUpdateEmployeePermissions(employee);
