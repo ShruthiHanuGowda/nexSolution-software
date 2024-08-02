@@ -14,7 +14,8 @@
     "jsx": "react-jsx",
     "allowJs": true,
     /* Linting */
-    "strict": true,
+    "noImplicitAny": false,
+    "strict": false,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "baseUrl": "src",

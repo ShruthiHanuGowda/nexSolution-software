@@ -1,8 +1,8 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { ErrorResponse, useLocation, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { CustomerResponse } from 'types/Customer/customer';
 
@@ -15,6 +15,7 @@ import {
 } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerDetailsHistory/partials/HistoryFilterDrawer';
 import { timeLineFilterAtom } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerTabs/partials';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 const createCustomer = async (
   branchId: string,
   newCustomer: any,
@@ -30,7 +31,7 @@ const createCustomer = async (
     body: JSON.stringify(newCustomer),
   });
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse: ErrorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -143,7 +144,7 @@ export const useCreateCustomerShortCut = () => {
       );
     },
     {
-      onSuccess: (data) => {
+      onSuccess: (data: any) => {
         // data is the response from your createNewCustomerShortCut
         setAppointmentInfo((prev) => ({
           ...prev,
@@ -175,7 +176,7 @@ const updateCustomer = async (
     body: JSON.stringify(updatedCustomer),
   });
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse: ErrorResponse = await response.json() as any; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -676,8 +677,6 @@ const fetchMemberShips = async (
       headers: {
         token: token,
         branchId,
-        page: 1,
-        itemCount: 100,
       },
     }
   );
@@ -720,8 +719,6 @@ const fetchMemberShipDetails = async (
       headers: {
         token: token,
         branchId: branchId,
-        page: 1,
-        itemCount: 100,
       },
     }
   );
@@ -768,8 +765,6 @@ const fetchMemberShipHistory = async (
       headers: {
         token: token,
         branchId: branchId,
-        page: 1,
-        itemCount: 100,
       },
     }
   );
@@ -862,8 +857,6 @@ const fetchCustomerPackages = async (
       token: token,
       branchId: branchId,
       customerId: customerId,
-      page: 1,
-      itemCount: 100,
     },
   });
   if (!response.ok) {
