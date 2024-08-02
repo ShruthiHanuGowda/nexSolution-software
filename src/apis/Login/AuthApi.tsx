@@ -1,7 +1,7 @@
-import { useMutation, useQueryClient } from 'react-query';
-import axios from 'axios';
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import { useSetAtom } from 'jotai';
 import { atomWithStorage } from 'jotai/utils';
+import { useMutation, useQueryClient } from 'react-query';
 type LoginData = {
   username: string;
   password: string;
@@ -32,7 +32,8 @@ export const useLoginMutation = () => {
       });
 
       if (!response.ok) {
-        throw new Error('Network response was not ok');
+        const json = await response.json() as ErrorResponse;
+        throw new Error(json.error);
       }
 
       return response.json() as Promise<LoginResponse>;

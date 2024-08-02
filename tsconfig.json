@@ -15,7 +15,7 @@
     "allowJs": true,
     /* Linting */
     "noImplicitAny": false,
-    "strict": false,
+    "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "baseUrl": "src",

@@ -2624,7 +2624,7 @@ export const router = createBrowserRouter(
                   path: defineRoutes(
                     ROUTES.SETTING_GIFT_CARD_SCREEN_NEW_GIFT_PROMOTION.main.path
                   ),
-                  element: <NewGiftPromotion />,
+                  element: <NewGiftPromotion onClose={()=>{}}/>,
                 },
               ],
             },

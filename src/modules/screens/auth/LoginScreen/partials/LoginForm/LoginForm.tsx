@@ -1,10 +1,9 @@
-import { useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { Link, useNavigate } from 'react-router-dom';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import { useLoginMutation } from 'apis/Login/AuthApi';
-import { atom, useAtom } from 'jotai';
+import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { Link, useNavigate } from 'react-router-dom';
 import { setUser } from 'reducers';
 
 import {
@@ -17,15 +16,15 @@ import {
   InputText,
 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes/router';
+import { useAtom } from 'jotai';
+import { globalErrorAtom } from 'store/jotai/globalAtom';
 
-const usernameAtom = atom<string>('');
-const passwordAtom = atom<string>('');
 
 export const LoginForm = () => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
-  const [username, setUsername] = useAtom(usernameAtom);
-  const [password, setPassword] = useAtom(passwordAtom);
-
+  const [username, setUsername] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+  const [error, setError] = useAtom(globalErrorAtom);
   const navigate = useNavigate();
 
   const loginMutation = useLoginMutation();
@@ -44,6 +43,9 @@ export const LoginForm = () => {
           //TODO:remove after migrate to react query
           dispatch(setUser(loginResult));
           navigate('/en');
+        },
+        onError(error, variables, context) {
+          setError(error.message);
         },
       }
     );
