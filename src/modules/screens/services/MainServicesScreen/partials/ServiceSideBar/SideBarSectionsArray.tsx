@@ -21,6 +21,9 @@ const SideBarSectionsArray = () => {
         height: 'calc(100vh - 135px)',
       }}
       >
+        <Grid item alignItems='start' justifyContent='start'>
+
+      
         <Button
           sx={{
             borderRadius: (theme) => theme.spacing(1.5),
@@ -59,7 +62,7 @@ const SideBarSectionsArray = () => {
             endAdornment: <SearchSvg />,
           }}
         />
-      
+        </Grid>
 
         {data?.results?.map((category) => (
           <SideBarSectionSub

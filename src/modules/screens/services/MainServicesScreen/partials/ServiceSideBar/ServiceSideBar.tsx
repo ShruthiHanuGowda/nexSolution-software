@@ -14,8 +14,8 @@ const ServiceSideBar = () => {
         borderTop: 'none',
         marginLeft:0,
         display: "flex",
-        flexDirection: "column",
         alignItems: "start",
+        justifyContent:"start",
       }}
       mt={0}
       direction='column'
