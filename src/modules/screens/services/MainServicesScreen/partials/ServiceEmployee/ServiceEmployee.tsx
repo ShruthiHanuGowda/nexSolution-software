@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
 import { Input, Typography, useTheme } from '@mui/material';
 import { useEnableAllServiceEmployees } from 'apis/Employee/EmployeeApis';
 import {
   useGetServiceEmployees,
   useUpdateEmployeesService,
 } from 'apis/Service/serviceApis';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import {
@@ -16,28 +16,45 @@ import {
   Switch,
 } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+import { Skeleton } from '@mui/material';
 
 export const ServiceEmployee = () => {
   const { id } = useParams();
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { data: servicesEmployee } = useGetServiceEmployees(id!);
+  const { isLoading ,data: servicesEmployee } = useGetServiceEmployees(id!);
   const theme = useTheme();
   const updateEmployeeServiceMutation = useUpdateEmployeesService();
 
-  const [durations, setDurations] = useState({});
-  const [prices, setPrices] = useState({});
-  const enableAllService = useEnableAllServiceEmployees(id);
+  const [state , setState] = useState<any[]>([]);
 
-  const toggleActiveService = (employeeId: string, newOption) => {
+  const enableAllService = useEnableAllServiceEmployees(id!);
+
+
+  useEffect(()=>{
+    setState(servicesEmployee?.results as any[])
+  }, [servicesEmployee]);
+
+  const toggleActiveService = (employeeId: string, newOption: any) => {
     const newService = {
       items: [
         {
+
           ...newOption,
           service: id,
         },
       ],
     };
+    
+    let newState = state.map(s=>{
+      if(s?.employee?.id == employeeId){
+        
+        s.isActive = newOption.isActive;
+      }
+      return s
+    });
+
+    setState(newState);
 
     updateEmployeeServiceMutation({
       employeeId: employeeId,
@@ -60,10 +77,6 @@ export const ServiceEmployee = () => {
   const handleDurationChange = (e, employee) => {
     const newDuration = Number(e.target.value);
 
-    setDurations((prevDurations) => ({
-      ...prevDurations,
-      [employee.employee.id]: newDuration,
-    }));
 
     const newService = {
       items: [
@@ -75,6 +88,15 @@ export const ServiceEmployee = () => {
       ],
     };
 
+    let newState = state.map(s=>{
+      if(s?.employee?.id == employee?.employee?.id){
+        s.duration = newDuration;
+      }
+      return s
+    });
+
+    setState(newState);
+
     updateEmployeeServiceMutation({
       employeeId: employee.employee.id,
       updatedService: newService,
@@ -82,11 +104,6 @@ export const ServiceEmployee = () => {
   };
   const handlePriceChange = (e, employee) => {
     const newPrice = Number(e.target.value);
-
-    setPrices((prevPrices) => ({
-      ...prevPrices,
-      [employee.employee.id]: newPrice,
-    }));
 
     const newService = {
       items: [
@@ -97,6 +114,15 @@ export const ServiceEmployee = () => {
         },
       ],
     };
+
+    let newState = state.map(s=>{
+      if(s?.employee?.id == employee?.employee?.id){
+        s.price = newPrice;
+      }
+      return s
+    });
+
+    setState(newState);
 
     updateEmployeeServiceMutation({
       employeeId: employee.employee.id,
@@ -133,7 +159,19 @@ export const ServiceEmployee = () => {
           {t('Select all')}
         </Typography>
       </Box>
-      {servicesEmployee?.results?.map((employee) => (
+
+      {
+        isLoading && (
+          <>
+          <Skeleton variant="rectangular" width={"100%"} height={60} sx={{mt: 1}}/>
+          <Skeleton variant="rectangular" width={"100%"} height={60} sx={{mt: 1}}/>
+          <Skeleton variant="rectangular" width={"100%"} height={60} sx={{mt: 1}}/>
+          </>
+        )
+      }
+      {
+      !isLoading &&
+      state?.map((employee) => (
         <Grid
           container
           direction='column'
@@ -193,7 +231,7 @@ export const ServiceEmployee = () => {
                 inputProps={{
                   min: 0,
                 }}
-                value={durations[employee.employee.id] || employee.duration}
+                value={ employee.duration}
                 onChange={(e) => handleDurationChange(e, employee)}
                 style={{
                   '& .MuiInputBase-root': { border: 'none' },
@@ -226,7 +264,7 @@ export const ServiceEmployee = () => {
               </Body2> */}
               <Input
                 type='number'
-                value={prices[employee.employee.id] || employee.price}
+                value={ employee.price}
                 onChange={(e) => handlePriceChange(e, employee)}
                 style={{
                   '& .MuiInputBase-root': { border: 'none' },
