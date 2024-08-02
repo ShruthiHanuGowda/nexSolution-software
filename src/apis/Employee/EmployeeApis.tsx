@@ -364,6 +364,10 @@ export const useGetUpdateEmployeePermissions = (employeeId: string) => {
     mutateAsync: updateEmployeePermissions,
     isLoading,
     isSuccess,
+  }:{
+    mutateAsync: any,
+    isLoading:boolean,
+    isSuccess: boolean,
   } = useMutation({
     mutationKey: ['employee-permissions', branchId],
     mutationFn: (permissions) =>

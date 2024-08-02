@@ -21,8 +21,7 @@ export const EmployeeManegment = (props: { outlet: ReactNode }) => {
         border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
         display: 'flex',
         flexDirection: 'column',
-        mb: 3,
-        overflow: 'hidden',
+        height:'calc(100vh - 135px)'
       }}
     >
       <Grid
@@ -40,7 +39,7 @@ export const EmployeeManegment = (props: { outlet: ReactNode }) => {
         >
           <EmployeeList />
         </Grid>
-        <Grid item lg={8.5} sm={12} xs={12}>
+        <Grid item lg={8.5} sm={12} xs={12} sx={{   overflow: 'scroll',   height:'calc(100vh - 135px)'}}>
           {props.outlet}
         </Grid>
       </Grid>

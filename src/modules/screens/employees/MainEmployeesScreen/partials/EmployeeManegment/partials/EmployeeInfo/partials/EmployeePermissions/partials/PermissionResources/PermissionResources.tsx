@@ -1,17 +1,29 @@
-import React from 'react';
+
 import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
-type PermissionResourcesType = {
-  perms: { manageResources: boolean; viewResourcesOnCalendar: boolean };
-  setEmployeePermission: any;
-};
+import { useAtom } from 'jotai';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 
-export const PermissionResources: React.FC<PermissionResourcesType> = (
-  props
-) => {
+
+export const PermissionResources = ({
+  props,
+  employee
+}:{
+  props:{ manageResources: boolean; viewResourcesOnCalendar: boolean },
+  employee:string
+}) => {
+
+  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+
+  const {
+    updateEmployeePermissions,
+  } = useGetUpdateEmployeePermissions(employee);
+
+
   const { t } = useTranslation();
   return (
     <Box
@@ -30,13 +42,17 @@ export const PermissionResources: React.FC<PermissionResourcesType> = (
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              manageResources: !prevState.manageResources,
+              manageResources: e.target.checked,
             }));
+            updateEmployeePermissions({
+              ...employeePermissions,
+              manageResources: e.target.checked
+            });
           }}
-          checked={props.perms.manageResources}
+          checked={props.manageResources}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -49,13 +65,18 @@ export const PermissionResources: React.FC<PermissionResourcesType> = (
           )}
         />
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              viewResourcesOnCalendar: !prevState.viewResourcesOnCalendar,
+              viewResourcesOnCalendar: e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              viewResourcesOnCalendar: e.target.checked
+            });
           }}
-          checked={props.perms.viewResourcesOnCalendar}
+          checked={props.viewResourcesOnCalendar}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

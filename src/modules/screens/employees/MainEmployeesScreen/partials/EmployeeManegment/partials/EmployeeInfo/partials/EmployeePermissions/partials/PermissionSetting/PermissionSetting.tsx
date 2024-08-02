@@ -1,20 +1,34 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { useAtom } from 'jotai';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 
-type PermissionSettingType = {
-  perms: {
+
+
+export const PermissionSetting = ({
+  props,
+  employee
+}:{
+  props:{
     manageEmployees: boolean;
     managePaymentsAccounts: boolean;
     manageServiceSettings: boolean;
-  };
-  setEmployeePermission: any;
-};
+  },
+  employee:string
+}) => {
 
-export const PermissionSetting: React.FC<PermissionSettingType> = (props) => {
+  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+
+  const {
+    updateEmployeePermissions,
+  } = useGetUpdateEmployeePermissions(employee);
+
+  
+  
   const { t } = useTranslation();
   return (
     <Box
@@ -33,13 +47,17 @@ export const PermissionSetting: React.FC<PermissionSettingType> = (props) => {
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              manageEmployees: !prevState.manageEmployees,
+              manageEmployees: e.target.checked,
             }));
+            updateEmployeePermissions({
+              ...employeePermissions,
+              manageEmployees: e.target.checked
+            });
           }}
-          checked={props.perms.manageEmployees}
+          checked={props.manageEmployees}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -52,13 +70,18 @@ export const PermissionSetting: React.FC<PermissionSettingType> = (props) => {
           )}
         />
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              manageServiceSettings: !prevState.manageServiceSettings,
+              manageServiceSettings: e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              manageServiceSettings: e.target.checked
+            });
           }}
-          checked={props.perms.manageServiceSettings}
+          checked={props.manageServiceSettings}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -71,14 +94,18 @@ export const PermissionSetting: React.FC<PermissionSettingType> = (props) => {
           )}
         />
         <SwitchChangerLongType
-          onChange={() => {
-            props.perms.managePaymentsAccounts;
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              managePaymentsAccounts: !prevState.managePaymentsAccounts,
+              managePaymentsAccounts: e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              managePaymentsAccounts: e.target.checked
+            });
           }}
-          checked={props.perms.managePaymentsAccounts}
+          checked={props.managePaymentsAccounts}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

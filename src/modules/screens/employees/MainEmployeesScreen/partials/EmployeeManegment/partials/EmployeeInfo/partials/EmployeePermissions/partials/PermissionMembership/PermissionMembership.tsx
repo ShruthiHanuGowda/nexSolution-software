@@ -1,18 +1,29 @@
-import React from 'react';
+
 import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { useAtom } from 'jotai';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 
-type PermissionMembershipProps = {
-  perms: { manageMembershipSetups: boolean; manageMemberships: boolean };
-  setEmployeePermission: any;
-};
 
-export const PermissionMembership: React.FC<PermissionMembershipProps> = (
-  props
-) => {
+export const PermissionMembership = ({
+  props,
+  employee
+}:{
+  props: { manageMembershipSetups: boolean; manageMemberships: boolean },
+  employee:string
+
+}) => {
+
+  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+
+  const {
+    updateEmployeePermissions,
+  } = useGetUpdateEmployeePermissions(employee);
+
   const { t } = useTranslation();
   return (
     <Box
@@ -31,12 +42,17 @@ export const PermissionMembership: React.FC<PermissionMembershipProps> = (
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          checked={props.perms.manageMembershipSetups}
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          checked={props.manageMembershipSetups}
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              manageMembershipSetups: !prevState.manageMembershipSetups,
+              manageMembershipSetups: e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              manageMembershipSetups: e.target.checked
+            });
           }}
           label={
             <>
@@ -48,12 +64,17 @@ export const PermissionMembership: React.FC<PermissionMembershipProps> = (
           subTitle={t('Start, change, and cancel client memberships.')}
         />
         <SwitchChangerLongType
-          checked={props.perms.manageMemberships}
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          checked={props.manageMemberships}
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              manageMemberships: !prevState.manageMemberships,
+              manageMemberships: e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              manageMemberships: e.target.checked
+            });
           }}
           label={
             <>

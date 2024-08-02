@@ -1,22 +1,35 @@
-import React from 'react';
+
 import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
-type PermissionSalseType = {
-  perms: {
+import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
+import { useAtom } from 'jotai';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
+
+
+export const PermissionSales= ({
+  props,
+employee,
+}:{
+  props: {
     refundPayments: boolean;
     sellNonRetailProducts: boolean;
     startCheckoutAndModifySales: boolean;
     viewAllSales: boolean;
     viewIndividualSales: boolean;
     viewListOfOwnSales: boolean;
-  };
-  setEmployeePermission: any;
-};
+  },
+  employee: string,
+}) => {
 
-export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
+  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+
+  const {
+    updateEmployeePermissions,
+  } = useGetUpdateEmployeePermissions(employee);
+
   const { t } = useTranslation();
   return (
     <Box
@@ -35,13 +48,18 @@ export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              viewIndividualSales: !prevState.viewIndividualSales,
+              viewIndividualSales: e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              viewIndividualSales: e.target.checked,
+            });
           }}
-          checked={props.perms.viewIndividualSales}
+          checked={props.viewIndividualSales}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -54,13 +72,18 @@ export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
           )}
         />
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              viewAllSales: !prevState.viewAllSales,
+              viewAllSales: e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              viewAllSales: e.target.checked,
+            });
           }}
-          checked={props.perms.viewAllSales}
+          checked={props.viewAllSales}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -73,14 +96,19 @@ export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
           )}
         />
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
               startCheckoutAndModifySales:
-                !prevState.startCheckoutAndModifySales,
+                e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              startCheckoutAndModifySales: e.target.checked,
+            });
           }}
-          checked={props.perms.startCheckoutAndModifySales}
+          checked={props.startCheckoutAndModifySales}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -93,13 +121,18 @@ export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
           )}
         />
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              sellNonRetailProducts: !prevState.sellNonRetailProducts,
+              sellNonRetailProducts: e.target.value,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              sellNonRetailProducts: e.target.checked,
+            });
           }}
-          checked={props.perms.sellNonRetailProducts}
+          checked={props.sellNonRetailProducts}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -112,13 +145,18 @@ export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
           )}
         />
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              viewListOfOwnSales: !prevState.viewListOfOwnSales,
+              viewListOfOwnSales: e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              viewListOfOwnSales: e.target.checked,
+            });
           }}
-          checked={props.perms.viewListOfOwnSales}
+          checked={props.viewListOfOwnSales}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -131,13 +169,18 @@ export const PermissionSales: React.FC<PermissionSalseType> = (props) => {
           )}
         />
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              refundPayments: !prevState.refundPayments,
+              refundPayments: e.target.checked,
             }));
+            
+            updateEmployeePermissions({
+              ...employeePermissions,
+              refundPayments: e.target.checked,
+            });
           }}
-          checked={props.perms.refundPayments}
+          checked={props.refundPayments}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

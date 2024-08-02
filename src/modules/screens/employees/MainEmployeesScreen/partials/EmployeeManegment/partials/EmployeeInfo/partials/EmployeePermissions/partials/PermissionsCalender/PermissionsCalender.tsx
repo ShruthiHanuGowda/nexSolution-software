@@ -1,26 +1,33 @@
 import { useTranslation } from 'react-i18next';
-import { useSetAtom } from 'jotai';
+import { useAtom} from 'jotai';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 import { employeePermissionsAtom } from '../..';
-type PermissionCashDrawerProps = {
-  perms: {
-    bookAndChangeOwnAppointments: boolean;
-    bookAndOtherPeoplesAppointments: boolean;
-    changeStatusOfAppointments: boolean;
-    createAndChangeOwnTimeBlocks: boolean;
-    createAndChangePeoplesTimeBlocks: boolean;
-    manageWaitlist: boolean;
-    viewOtherPeoplesCalendar: boolean;
-  };
-};
+import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 
-export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
-  props
+
+export const PermissionsCalender = (
+ { props, employee}:{
+  props: {
+  bookAndChangeOwnAppointments: boolean;
+  bookAndOtherPeoplesAppointments: boolean;
+  changeStatusOfAppointments: boolean;
+  createAndChangeOwnTimeBlocks: boolean;
+  createAndChangePeoplesTimeBlocks: boolean;
+  manageWaitlist: boolean;
+  viewOtherPeoplesCalendar: boolean;
+},
+employee: string
+}
 ) => {
-  const setEmployeePermission = useSetAtom(employeePermissionsAtom);
+  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+  
+  
+  const {
+    updateEmployeePermissions,
+  } = useGetUpdateEmployeePermissions(employee);
   const { t } = useTranslation();
   return (
     <Box
@@ -38,16 +45,22 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          onChange={() => {
+          onChange={(e) => {
             setEmployeePermission((prevState) => {
               return {
                 ...prevState,
-                bookAndOtherPeoplesAppointments:
-                  !prevState.bookAndOtherPeoplesAppointments,
+                changeStatusOfAppointments:
+                  e.target.checked,
               };
             });
+            updateEmployeePermissions({
+              ...employeePermissions,
+              changeStatusOfAppointments:
+              e.target.checked,
+            });
+
           }}
-          checked={props.perms.bookAndOtherPeoplesAppointments}
+          checked={props.changeStatusOfAppointments}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -60,14 +73,20 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
           )}
         />
         <SwitchChangerLongType
-          onChange={() => {
+          onChange={(e) => {
             setEmployeePermission((prevState) => ({
               ...prevState,
               bookAndChangeOwnAppointments:
-                !prevState.bookAndChangeOwnAppointments,
+              e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              bookAndChangeOwnAppointments:
+              e.target.checked,
+            });
           }}
-          checked={props.perms.bookAndChangeOwnAppointments}
+          checked={props.bookAndChangeOwnAppointments}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -80,13 +99,17 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
           )}
         />
         <SwitchChangerLongType
-          onChange={() => {
+          onChange={(e) => {
             setEmployeePermission((prevState) => ({
               ...prevState,
-              viewOtherPeoplesCalendar: !prevState.viewOtherPeoplesCalendar,
+              viewOtherPeoplesCalendar: e.target.checked,
             }));
+            updateEmployeePermissions({
+              ...employeePermissions,
+              viewOtherPeoplesCalendar: e.target.checked,
+            });
           }}
-          checked={props.perms.viewOtherPeoplesCalendar}
+          checked={props.viewOtherPeoplesCalendar}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -98,15 +121,22 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
             'Viewing only. Does not allow Changing appointments or time blocks on other people’s calendar.'
           )}
         />
+
+
         <SwitchChangerLongType
-          onChange={() => {
+          onChange={(e) => {
             setEmployeePermission((prevState) => ({
               ...prevState,
               bookAndOtherPeoplesAppointments:
-                !prevState.bookAndOtherPeoplesAppointments,
+              e.target.checked,
             }));
+            updateEmployeePermissions({
+              ...employeePermissions,
+              bookAndOtherPeoplesAppointments:
+              e.target.checked,
+            });
           }}
-          checked={props.perms.bookAndOtherPeoplesAppointments}
+          checked={props.bookAndOtherPeoplesAppointments}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -120,35 +150,19 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
         />
 
         <SwitchChangerLongType
-          onChange={() => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              bookAndOtherPeoplesAppointments:
-                !prevState.bookAndOtherPeoplesAppointments,
-            }));
-          }}
-          checked={props.perms.bookAndOtherPeoplesAppointments}
-          label={
-            <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                {t('Can book and other people’s appointments')}
-              </Body1>
-            </>
-          }
-          subTitle={t(
-            'Book, change, and cancel appointments where another employee is assigned.'
-          )}
-        />
-
-        <SwitchChangerLongType
-          onChange={() => {
+          onChange={(e) => {
             setEmployeePermission((prevState) => ({
               ...prevState,
               createAndChangeOwnTimeBlocks:
-                !prevState.createAndChangeOwnTimeBlocks,
+              e.target.checked,
             }));
+            updateEmployeePermissions({
+              ...employeePermissions,
+              createAndChangeOwnTimeBlocks:
+              e.target.checked,
+            });
           }}
-          checked={props.perms.createAndChangeOwnTimeBlocks}
+          checked={props.createAndChangeOwnTimeBlocks}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -162,14 +176,19 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
         />
 
         <SwitchChangerLongType
-          onChange={() => {
+          onChange={(e) => {
             setEmployeePermission((prevState) => ({
               ...prevState,
               createAndChangePeoplesTimeBlocks:
-                !prevState.createAndChangePeoplesTimeBlocks,
+                e.target.checked,
             }));
+            updateEmployeePermissions({
+              ...employeePermissions,
+              createAndChangePeoplesTimeBlocks:
+              e.target.checked,
+            });
           }}
-          checked={props.perms.createAndChangePeoplesTimeBlocks}
+          checked={props.createAndChangePeoplesTimeBlocks}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -183,13 +202,14 @@ export const PermissionsCalender: React.FC<PermissionCashDrawerProps> = (
         />
 
         <SwitchChangerLongType
-          onChange={() => {
+          onChange={(e) => {
             setEmployeePermission((prevState) => ({
               ...prevState,
-              manageWaitlist: !prevState.manageWaitlist,
+              manageWaitlist: e.target.checked,
             }));
+            updateEmployeePermissions({...employeePermissions, manageWaitlist: e.target.checked});
           }}
-          checked={props.perms.manageWaitlist}
+          checked={props.manageWaitlist}
           label={
             <>
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>

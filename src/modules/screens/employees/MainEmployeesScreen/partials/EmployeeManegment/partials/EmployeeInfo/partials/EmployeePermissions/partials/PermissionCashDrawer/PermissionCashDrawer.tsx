@@ -1,17 +1,27 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
-type PermissionCashDrawerProps = {
-  perms: { manageCashDrawer: boolean };
-  setEmployeePermission: any;
-};
+import { useAtom } from 'jotai';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 
-export const PermissionCashDrawer: React.FC<PermissionCashDrawerProps> = (
-  props
-) => {
+
+export const PermissionCashDrawer = ({
+  props,
+  employee
+}:{
+  props:{ manageCashDrawer: boolean },
+  employee:string
+}) => {
+
+  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+
+  const {
+    updateEmployeePermissions,
+  } = useGetUpdateEmployeePermissions(employee);
+
   const { t } = useTranslation();
   return (
     <Box
@@ -30,12 +40,16 @@ export const PermissionCashDrawer: React.FC<PermissionCashDrawerProps> = (
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          checked={props.perms.manageCashDrawer}
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          checked={props.manageCashDrawer}
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              manageCashDrawer: !prevState.manageCashDrawer,
+              manageCashDrawer: e.target.checked,
             }));
+            updateEmployeePermissions({
+              ...employeePermissions,
+              manageCashDrawer: e.target.checked
+            });
           }}
           label={
             <>

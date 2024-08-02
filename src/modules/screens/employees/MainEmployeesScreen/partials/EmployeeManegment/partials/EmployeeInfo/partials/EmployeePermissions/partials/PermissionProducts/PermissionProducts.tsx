@@ -1,16 +1,27 @@
-import React from 'react';
+
 import { useTranslation } from 'react-i18next';
 
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { useAtom } from 'jotai';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 
-type PermissionProductType = {
-  perms: { manageProducts: boolean; managePurchaseOrders: boolean };
-  setEmployeePermission: any;
-};
 
-export const PermissionProducts: React.FC<PermissionProductType> = (props) => {
+export const PermissionProducts = ({
+  props,
+  employee
+}:{
+  props:{ manageProducts: boolean; managePurchaseOrders: boolean },
+  employee:string
+}) => {
+
+  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+
+  const {
+    updateEmployeePermissions,
+  } = useGetUpdateEmployeePermissions(employee);
   const { t } = useTranslation();
   return (
     <Box
@@ -28,12 +39,16 @@ export const PermissionProducts: React.FC<PermissionProductType> = (props) => {
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          checked={props.perms.manageProducts}
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          checked={props.manageProducts}
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              manageProducts: !prevState.manageProducts,
+              manageProducts: e.target.checked,
             }));
+            updateEmployeePermissions({
+              ...employeePermissions,
+              manageProducts: e.target.checked
+            });
           }}
           label={
             <>
@@ -47,12 +62,17 @@ export const PermissionProducts: React.FC<PermissionProductType> = (props) => {
           )}
         />
         <SwitchChangerLongType
-          checked={props.perms.managePurchaseOrders}
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          checked={props.managePurchaseOrders}
+          onChange={(e) => {
+            setEmployeePermission((prevState) => ({
               ...prevState,
-              managePurchaseOrders: !prevState.managePurchaseOrders,
+              managePurchaseOrders: e.target.checked,
             }));
+
+            updateEmployeePermissions({
+              ...employeePermissions,
+              managePurchaseOrders: e.target.checked
+            });
           }}
           label={
             <>

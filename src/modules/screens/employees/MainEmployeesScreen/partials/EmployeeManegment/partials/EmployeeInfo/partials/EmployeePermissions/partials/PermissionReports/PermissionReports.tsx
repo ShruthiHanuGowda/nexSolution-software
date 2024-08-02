@@ -3,13 +3,26 @@ import { useTranslation } from 'react-i18next';
 import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
 
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { useAtom } from 'jotai';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 
-type PermissionReportsType = {
-  perms: { accessCompanyReports: boolean };
-  setEmployeePermission: any;
-};
 
-export const PermissionReports: React.FC<PermissionReportsType> = (props) => {
+export const PermissionReports = ({
+  props,
+  employee
+}:{
+  props:{ accessCompanyReports: boolean },
+  employee:string
+}) => {
+
+  
+  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+
+  const {
+    updateEmployeePermissions,
+  } = useGetUpdateEmployeePermissions(employee);
+
   const { t } = useTranslation();
   return (
     <Box
@@ -27,11 +40,15 @@ export const PermissionReports: React.FC<PermissionReportsType> = (props) => {
       <Divider />
       <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
-          onChange={() => {
-            props.setEmployeePermission((prevState) => ({
+          onChange={(e) => {
+           setEmployeePermission((prevState) => ({
               ...prevState,
-              accessCompanyReports: !prevState.accessCompanyReports,
+              accessCompanyReports: e.target.checked,
             }));
+            updateEmployeePermissions({
+              ...employeePermissions,
+              accessCompanyReports: e.target.checked
+            });
           }}
           label={
             <>
@@ -41,7 +58,7 @@ export const PermissionReports: React.FC<PermissionReportsType> = (props) => {
             </>
           }
           subTitle={t('Grants access to all available reports')}
-          checked={props.perms.accessCompanyReports}
+          checked={props.accessCompanyReports}
         />
       </Box>
     </Box>
