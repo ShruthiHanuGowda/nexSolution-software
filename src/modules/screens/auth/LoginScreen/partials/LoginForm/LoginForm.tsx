@@ -9,22 +9,24 @@ import { setUser } from 'reducers';
 import {
   Body2,
   Box,
-  Button,
   ButtonBase,
   CheckBox,
   H2,
-  InputText,
+  InputText
 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes/router';
+import { LoadingButton } from '@mui/lab';
 import { useAtom } from 'jotai';
-import { globalErrorAtom } from 'store/jotai/globalAtom';
+import { globalErrorAtom, globalSuccessAtom, localLoadingAtom } from 'store/jotai/globalAtom';
 
 
 export const LoginForm = () => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
-  const [error, setError] = useAtom(globalErrorAtom);
+  const [, setError] = useAtom(globalErrorAtom);
+  const [, setSuccess] = useAtom(globalSuccessAtom);
+  const [loading, setLoading] = useAtom(localLoadingAtom);
   const navigate = useNavigate();
 
   const loginMutation = useLoginMutation();
@@ -32,6 +34,7 @@ export const LoginForm = () => {
   const dispatch = useDispatch();
 
   const loginHandlerSubmit = () => {
+    setLoading(true);
     loginMutation.mutate(
       {
         username,
@@ -42,10 +45,14 @@ export const LoginForm = () => {
         onSuccess: (loginResult) => {
           //TODO:remove after migrate to react query
           dispatch(setUser(loginResult));
+          setLoading(false);
+          setSuccess("Successfully Logged in");
           navigate('/en');
+          
         },
         onError(error, variables, context) {
           setError(error.message);
+          setLoading(false);
         },
       }
     );
@@ -114,15 +121,24 @@ export const LoginForm = () => {
           <Link to={ROUTES.AUTH.forgot.href}>Forgot Password?</Link>
         </Box>
       </Box>
-      <Button
-        onClick={() => loginHandlerSubmit()}
-        sx={{ mt: 6 }}
-        fullWidth
-        size='large'
-        variant='contained'
+      <LoadingButton 
+      loading= {loading}
+      onClick={() => loginHandlerSubmit()}
+      sx={{
+         mt: 6, 
+         height: "61px",
+         '.MuiLoadingButton-loadingIndicator': {
+          color: '#fff',
+          
+        },
+      }}
+      fullWidth
+      size='large'
+      variant='contained'
       >
-        Login
-      </Button>
+        {!loading ? "Login" : ""}
+      </LoadingButton>
+
     </Box>
   );
 };
