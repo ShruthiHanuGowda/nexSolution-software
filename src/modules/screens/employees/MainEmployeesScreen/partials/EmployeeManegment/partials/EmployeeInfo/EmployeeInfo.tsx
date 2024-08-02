@@ -22,6 +22,7 @@ import {
   EmployeeServices,
   EmployeeWorkHours,
 } from './partials';
+import { Skeleton } from '@mui/material';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -58,15 +59,16 @@ export const EmployeeInfo = () => {
   useEffect(() => {
     setHeaderTitle({
       title: 'Employees',
+      titlePath: ' ',
       subTitle: ' ',
       describe: '',
     });
   }, []);
-  const { employeeDetails, isLoading, isError } = useGetEmployee(id);
+  const { employeeDetails, isLoading, isError } = useGetEmployee(id!);
   const [value, setValue] = React.useState(0);
   const [infoBox] = useQueryParam('info-box', NumberParam);
   const infoBoxes = [
-    <EmployeeInfoDetails employeeDetails={employeeDetails} employeeId={id} />,
+    <EmployeeInfoDetails employeeDetails={employeeDetails} employeeId={id!} />,
     <EmployeeLocation />,
     <EmployeeNotification />,
     <EmployeePermissions />,
@@ -80,7 +82,7 @@ export const EmployeeInfo = () => {
 
   return (
     <>
-      {!isLoading && !isError ? (
+      {!isLoading && !isError  ? (
         <Box
           sx={{
             borderLeft: (theme) => `2px solid ${theme.palette.grey[300]}`,
@@ -171,7 +173,51 @@ export const EmployeeInfo = () => {
             </Grid>
           </Grid>
         </Box>
-      ) : null}
+      ) : (
+        <Grid container sx={{ 
+          pt:4,
+          pb: 3,
+          pl: 9,
+          pr: 5.5,
+          }}>
+            <Grid item xs={12}>
+              <Box sx={{
+                display:'flex',
+                alignItems:'center',
+                }}>
+                <Skeleton variant="circular" width={128} height={128} />
+                <Box sx={{ml:2}}>
+                <Skeleton variant="text" sx={{ fontSize: '1rem' }} width={200} />
+                <Skeleton variant="text" sx={{ fontSize: '1rem' }} width={200} />
+                </Box>
+              </Box>
+            </Grid>
+            <Grid item xs={12} sx={{display:'flex'}}>
+             
+         
+                <Box
+                  sx={{
+
+                    px: 2.2,
+                    display:'flex',
+                    flexDirection:'column',
+                    mt:3
+                  }}
+                 
+                >
+                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={150} />
+                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={150} />
+                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={150} />
+                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={150} />
+                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={150} />
+                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={150} />
+                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={150} />
+                </Box>
+                <Skeleton variant="rounded" width={400} height={400} sx={{mt:3, ml:5}} />
+            
+            </Grid>
+          </Grid>
+      )}
     </>
   );
 };

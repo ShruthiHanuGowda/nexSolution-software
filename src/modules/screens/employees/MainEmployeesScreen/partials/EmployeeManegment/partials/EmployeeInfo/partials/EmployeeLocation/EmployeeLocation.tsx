@@ -10,7 +10,7 @@ export const EmployeeLocation = () => {
   if (!id) {
     console.error('error');
   }
-  const { data: locations, isError, isLoading } = useGetEmployeeLocation(id);
+  const { data: locations, isLoading } = useGetEmployeeLocation(id);
   return (
     <>
      {isLoading ? (
