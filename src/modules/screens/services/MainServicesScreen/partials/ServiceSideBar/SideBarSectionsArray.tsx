@@ -15,7 +15,7 @@ const SideBarSectionsArray = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   return (
-      <Grid item container alignItems='center' justifyContent='start'
+      <Grid item container alignItems='start' justifyContent='start'
       sx={{
         overflowY: "scroll",
         height: 'calc(100vh - 135px)',

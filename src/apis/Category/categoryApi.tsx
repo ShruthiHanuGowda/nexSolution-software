@@ -1,12 +1,14 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
-import { useAtomValue } from 'jotai';
+import { useAtom, useAtomValue } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
-import { TCategory } from 'types/category';
+
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
+import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 
 export interface Category {
   id?: string;
@@ -35,7 +37,7 @@ const createCategory = async (
     }),
   });
   if (!response.ok) {
-    const errorData = await response.json();
+    const errorData = await response.json() as ErrorResponse;
     throw new Error(errorData.error);
   }
   return response.json();
@@ -91,6 +93,9 @@ const fetchCategoryDetails = async (
   }
   return response.json() as Promise<CategoryResponse>;
 };
+
+
+
 export const useCreateCategoryMutation = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
@@ -130,7 +135,7 @@ export const useFetchCategoriesQuery = (
   const branchId = useAtomValue(selectedBranchIdAtom);
 
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery<{ results: TCategory[] }>(
+  return useQuery<{ results: Category[] }>(
     ['categories', type, branchId],
     () =>
       axios.get(`${BASE_URL}/categories?type=${type}`, {
@@ -248,6 +253,7 @@ const fetchCustomerGifts = async (
   }
   return response.json() as Promise<CategoryResponse>;
 };
+
 export const useGetCustomerGifts = (customerId: string, query: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -267,6 +273,68 @@ export const useGetCustomerGifts = (customerId: string, query: string) => {
     },
     {
       enabled: !!customerId,
+
+    }
+  );
+};
+
+
+const updateCategoryOnlineBooking = async (
+  branchId: string,
+  id: string,
+  token: string,
+  toggleTo: boolean
+): Promise<{status: boolean}> => {
+  const response = await fetch(`${BASE_URL}/category/${id}/onlineBooking`, {
+    method:"PATCH",
+    headers: {
+      "content-type": "application/json",
+      token: token,
+      branchId: branchId,
+    },
+    body:JSON.stringify({toggleTo}),
+  });
+
+  if (!response.ok) {
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error);
+  }
+  return response.json() as Promise<{status: boolean}>;
+};
+
+
+export const useUpdateCategoryOnlineBooking = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [, setError] = useAtom(globalErrorAtom);
+  const [, setSuccess] = useAtom(globalSuccessAtom);
+
+  return useMutation(
+    ({ id, toggleTo }: {id: string, toggleTo:boolean}) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateCategoryOnlineBooking(
+        branchId!,
+        id,
+        loginResponse?.accessToken,
+        toggleTo
+      );
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('categoryDetails');
+        setSuccess('Successfully Updated');
+        if (location.pathname.includes('services/category/')) {
+          navigate('../advanced');
+        }
+      },
+      onError: (error: Error) => {
+        setError(error.message)
+      },
     }
   );
 };
