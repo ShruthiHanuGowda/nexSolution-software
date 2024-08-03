@@ -6,6 +6,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import axios from 'axios';
 
 const createProduct = async (
@@ -82,7 +83,7 @@ const fetchProducts = async (
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
-  return response.json() as Promise<{ lastPage: number, currentPage: number, maxItemsCount:number ,results: any[] }>;
+  return response.json() as Promise<{ lastPage: number, currentPage: number, maxItemsCount: number, results: any[] }>;
 };
 export const useGetProducts = (
   vendorId: string,
@@ -96,7 +97,7 @@ export const useGetProducts = (
   const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useQuery(
-    ['products', vendorId, categoryId, sortBy, query, branchId, page , itemCount],
+    ['products', vendorId, categoryId, sortBy, query, branchId, page, itemCount],
 
     () => {
       if (!loginResponse?.accessToken) {
@@ -131,9 +132,10 @@ const fetchProductDetails = async (
     },
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as any;
 };
 export const useGetProductDetails = (productId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);

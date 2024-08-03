@@ -1,6 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
 import { LoadingButton } from '@mui/lab';
 import {
   Button,
@@ -28,6 +25,9 @@ import { useDeleteVendor, useGetVendors } from 'apis/Vendor/VendorApi';
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate, useParams } from 'react-router-dom';
 import { productSchema } from 'schemas';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
@@ -155,13 +155,13 @@ export const AddProduct = () => {
         description: productDetail?.description,
         brand: productDetail?.brand?.id,
         category: productDetail?.category?.id,
-        businessCost: productDetail?.businessCost,
-        price: productDetail?.price,
-        quantity: productDetail?.quantity,
-        orderLevel: productDetail?.reorderLevel,
+        businessCost: productDetail?.businessCost ?? 0,
+        price: productDetail?.price ?? 0,
+        quantity: productDetail?.quantity ?? 0,
+        orderLevel: productDetail?.reorderLevel ?? 0,
         branches: productDetail?.branches?.map((branch) => branch.id),
         storage: productDetail?.storage?.id,
-        points: productDetail?.points,
+        points: productDetail?.points ?? 0,
         vat: productDetail?.vat?.id,
         vendor: productDetail?.vendor?.id,
         purchaseDate: productDetail?.purchaseDate,
@@ -252,7 +252,7 @@ export const AddProduct = () => {
   useEffect(() => {
     // Update selectedVat when vats data changes
     const vat = vats?.results?.find((vat) => vat.id === values.vat);
-    setSelectedVat(vat?.amount || 'Select an option');
+    setSelectedVat(String(vat?.amount) || 'Select an option');
   }, [vats, values.vat]);
 
   useEffect(() => {
@@ -706,9 +706,9 @@ export const AddProduct = () => {
             renderValue={(selected) =>
               branches
                 ? branches
-                    .filter((branch) => selected.includes(branch?.id))
-                    .map((branch) => branch.name)
-                    .join(', ')
+                  .filter((branch) => selected.includes(branch?.id))
+                  .map((branch) => branch.name)
+                  .join(', ')
                 : ''
             }
             fullWidth

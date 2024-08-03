@@ -1,10 +1,9 @@
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
 import {
   ButtonBase,
   Divider,
   Paper,
   Select,
+  Skeleton,
   styled,
   Table,
   TableBody,
@@ -23,6 +22,8 @@ import {
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { inventorySchema } from 'schemas';
 
 import { Body1, Body2, Box, Subtitle3 } from '@flyksoft/design';
@@ -41,8 +42,8 @@ export const ProductDetails = () => {
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const navigate = useNavigate();
 
-  const { data: productDetail } = useGetProductDetails(id);
-  const createInventory = useCreateInventoryChanges(id);
+  const { isLoading, data: productDetail } = useGetProductDetails(id!);
+  const createInventory = useCreateInventoryChanges(id!);
   const deleteProduct = useDeleteProduct();
 
   const onSubmit = async (values, actions) => {
@@ -50,7 +51,7 @@ export const ProductDetails = () => {
     actions.resetForm();
   };
   const handleDelete = () => {
-    deleteProduct.mutate(id);
+    deleteProduct.mutate(id!);
     setDeleteModal(false);
   };
 
@@ -106,7 +107,10 @@ export const ProductDetails = () => {
           ))}
         </Grid>
 
-        <Divider sx={{ height: 4, mt: 2, mb: 2 }} />
+        {
+          productDetail?.images?.length && <Divider sx={{ height: 4, mt: 2, mb: 2 }} />
+        }
+
 
         <Grid
           item
@@ -181,7 +185,13 @@ export const ProductDetails = () => {
             Name
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.name}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                productDetail?.name
+            }
+
           </Body1>
         </Grid>
         <Grid item lg={12} mt={4} ml={2}>
@@ -194,7 +204,13 @@ export const ProductDetails = () => {
             Brand Name
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.brand?.name}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                productDetail?.brand?.name
+            }
+
           </Body1>
         </Grid>
         <Grid item lg={12} mt={4} ml={2}>
@@ -207,7 +223,12 @@ export const ProductDetails = () => {
             Category
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.category?.name}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                productDetail?.category?.name
+            }
           </Body1>
         </Grid>
 
@@ -221,7 +242,12 @@ export const ProductDetails = () => {
             Purchase cost
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.businessCost}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                productDetail?.businessCost
+            }
           </Body1>
         </Grid>
 
@@ -235,7 +261,12 @@ export const ProductDetails = () => {
             Sell price
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.price}
+            `{
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                productDetail?.price
+            }
           </Body1>
         </Grid>
 
@@ -249,7 +280,12 @@ export const ProductDetails = () => {
             Vat
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.vat?.amount}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                productDetail?.vat?.amount
+            }
           </Body1>
         </Grid>
 
@@ -263,7 +299,13 @@ export const ProductDetails = () => {
             Vendor
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.vendor?.firstName} {productDetail?.vendor?.lastName}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                productDetail?.vendor?.firstName + ' ' + productDetail?.vendor?.lastName
+            }
+
           </Body1>
         </Grid>
 
@@ -277,7 +319,12 @@ export const ProductDetails = () => {
             Purchase date
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.purchaseDate}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                productDetail?.purchaseDate
+            }
           </Body1>
         </Grid>
 
@@ -291,7 +338,13 @@ export const ProductDetails = () => {
             Track inventory
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.enableTrackInventory ? 'Yes' : 'No'}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                (productDetail?.enableTrackInventory ? 'Yes' : 'No')
+            }
+
           </Body1>
         </Grid>
 
@@ -305,7 +358,13 @@ export const ProductDetails = () => {
             Backbar product
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.enableBackbar ? 'On' : 'Off'}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                (productDetail?.enableBackbar ? 'On' : 'Off')
+            }
+
           </Body1>
         </Grid>
 
@@ -319,7 +378,12 @@ export const ProductDetails = () => {
             Retail product
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.enableRetail ? 'On' : 'Off'}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                (productDetail?.enableRetail ? 'On' : 'Off')
+            }
           </Body1>
         </Grid>
 
@@ -333,7 +397,13 @@ export const ProductDetails = () => {
             Sell product online
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.enableSaleOnline ? 'On' : 'Off'}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                (productDetail?.enableSaleOnline ? 'On' : 'Off')
+            }
+
           </Body1>
         </Grid>
 
@@ -347,7 +417,12 @@ export const ProductDetails = () => {
             Commission enable
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.enableCalculateCommission ? 'On' : 'Off'}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                (productDetail?.enableCalculateCommission ? 'On' : 'Off')
+            }
           </Body1>
         </Grid>
 
@@ -361,7 +436,12 @@ export const ProductDetails = () => {
             Assign an employee to sale
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.enableEmployeeToSale ? 'On' : 'Off'}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                (productDetail?.enableEmployeeToSale ? 'On' : 'Off')
+            }
           </Body1>
         </Grid>
 
@@ -375,7 +455,12 @@ export const ProductDetails = () => {
             Automatically add to new sales
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.enableAutomaticallyAdd ? 'On' : 'Off'}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                (productDetail?.enableAutomaticallyAdd ? 'On' : 'Off')
+            }
           </Body1>
         </Grid>
 
@@ -389,7 +474,12 @@ export const ProductDetails = () => {
             Quantity
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            {productDetail?.quantity}
+            {
+              isLoading ?
+                <Skeleton variant='text' width={"50%"} />
+                :
+                productDetail?.quantity
+            }
           </Body1>
         </Grid>
 

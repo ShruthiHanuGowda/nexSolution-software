@@ -38,14 +38,12 @@ export const EditProduct = () => {
   const [assignAnEmployee, setAssignAnEmployee] = useState<boolean>(false);
   const [considerRevenue, setConsiderRevnue] = useState<boolean>(false);
   const [automaticalyAdd, setAutomaticalyAdd] = useState<boolean>(false);
-  const hiddenFileInput = useRef(null);
+  const hiddenFileInput = useRef<HTMLInputElement>(null);
   const [branch, setBranch] = useState<string>('');
   const [storage, setStorage] = useState<string>('');
   const location = useLocation();
   console.log('location: ', location);
-  function handleProccesChange() {
-    setProcessingTime(1);
-  }
+
   const navigate = useNavigate();
   useEffect(() => {
     if (images.length < 1) return;
@@ -59,7 +57,7 @@ export const EditProduct = () => {
   }
 
   const handleClick = (event) => {
-    hiddenFileInput.current.click();
+    hiddenFileInput?.current?.click?.();
   };
 
   const handlePictureDelete = (link: string) => {

@@ -105,7 +105,7 @@ export const useCreateCategoryMutation = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
-    ({ name, type }: Category) => {
+    ({ name, type }: { name: string, type: string }) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }

@@ -85,6 +85,7 @@ export const ProductTableAndFilter = () => {
               variant='outlined'
               onClick={() =>
                 setPurchaseOrdersFilter({
+                  ...purchaseOrdersFilter,
                   vendorId: '',
                   poNumber: '',
                   status: '',
