@@ -1,6 +1,3 @@
-import { useRef } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import { Pagination, useMediaQuery, useTheme } from '@mui/material';
 import {
   exportCustomerApi,
@@ -9,6 +6,9 @@ import {
 } from 'apis/Customer/customerApi';
 import { downloadCSV } from 'helpers/downloadCSV';
 import { useAtom, useSetAtom } from 'jotai';
+import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 import { Box, H5, Hidden, IconButton } from '@flyksoft/design';
 import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
@@ -176,7 +176,7 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
               },
             }}
             size={!isMatch ? 'large' : 'medium'}
-            count={Math.ceil(totalCustomers / 5)}
+            count={Math.ceil(totalCustomers / customerFilter.itemCount)}
             defaultPage={customerFilter.page}
             shape='rounded'
             onChange={(event, value) =>
