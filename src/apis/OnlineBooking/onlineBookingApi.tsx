@@ -1,10 +1,12 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { IOnlineBooking } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceOnlineBooking';
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 
 const fetchOnlineBooking = async (
   serviceId: string,
@@ -22,9 +24,10 @@ const fetchOnlineBooking = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<IOnlineBooking>;
 };
 const updateServiceResource = async (
   { serviceId, newService }: { serviceId: string; newService: any },

@@ -30,6 +30,7 @@ export interface ServiceResponse {
   image: null;
   directLinkSlug: string;
   currencyType: string;
+  serviceAtHome: boolean;
   serviceAtHomePrice?: number;
 }
 
@@ -48,7 +49,7 @@ const createService = async (
     body: JSON.stringify(newService),
   });
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse: ErrorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -119,7 +120,7 @@ export const fetchServiceEmployees = async (
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
-  return response.json() as Promise<{results: any[]}>;
+  return response.json() as Promise<{ results: any[] }>;
 };
 export const fetchServiceEmployeesQuery = async (
   branchId: string,
@@ -354,6 +355,7 @@ export const useUpdateServiceMutation = () => {
       onSuccess: () => {
         queryClient.invalidateQueries('serviceDetails');
         queryClient.invalidateQueries('services');
+        queryClient.refetchQueries('servicesQuery');
         navigate(-1);
       },
     }
@@ -462,7 +464,7 @@ export const useUpdateEmployeesService = () => {
   const queryClient = useQueryClient();
 
   const mutation = useMutation(
-    ({ employeeId, updatedService }) => {
+    ({ employeeId, updatedService }: { employeeId: string, updatedService: { items: { service: string, duration: number, price: number, isActive: boolean }[] } }) => {
       if (!loginResponse?.accessToken || !employeeId) {
         throw new Error('Access token is not available');
       }
@@ -595,15 +597,15 @@ export const importServiceApi = async (file: FormData): Promise<any> => {
   return response.data;
 };
 
-export interface IServiceLocations{ 
+export interface IServiceLocations {
   results: {
     id: string,
     name: string,
     price: number,
     currencyType: string,
     isActive: boolean,
- }[];
- }
+  }[];
+}
 
 export const fetchServiceLocations = async (
   branchId: string,
@@ -669,7 +671,7 @@ export const useUpdateServiceLocation = (serviceId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
-  const [,setError] = useAtom(globalErrorAtom);
+  const [, setError] = useAtom(globalErrorAtom);
 
   return useMutation(
     (location: any) => {
@@ -687,7 +689,7 @@ export const useUpdateServiceLocation = (serviceId: string) => {
       onSuccess: () => {
         queryClient.refetchQueries('serviceLocations');
       },
-      onError: (error: any)=>{
+      onError: (error: any) => {
         setError(error.message);
       }
     }

@@ -12,19 +12,20 @@ import { SideBarSectionSub } from './partials';
 
 const SideBarSectionsArray = () => {
   const [query, setQuery] = useState('');
-  const { isLoading , data } = useGetAllServicesQuery(query);
+  const { isLoading, data } = useGetAllServicesQuery(query);
   const navigate = useNavigate();
   const { t } = useTranslation();
   return (
-      <Grid item container alignItems='start' justifyContent='start'
+    <Grid item container alignItems='start' justifyContent='start'
       sx={{
+        paddingBottom: "50px",
         overflowY: "scroll",
         height: 'calc(100vh - 135px)',
       }}
-      >
-        <Grid item alignItems='start' justifyContent='start'>
+    >
+      <Grid item alignItems='start' justifyContent='start'>
 
-      
+
         <Button
           sx={{
             borderRadius: (theme) => theme.spacing(1.5),
@@ -63,28 +64,28 @@ const SideBarSectionsArray = () => {
             endAdornment: <SearchSvg />,
           }}
         />
-        </Grid>
+      </Grid>
 
-        {
+      {
         isLoading && (
           <>
-          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
-          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
-          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
-          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
-          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
-          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
-          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
-          <Skeleton variant="rectangular" width={"100%"} height={30} sx={{mt: 1}}/>
+            <Skeleton variant="rectangular" width={"100%"} height={30} sx={{ mt: 1 }} />
+            <Skeleton variant="rectangular" width={"100%"} height={30} sx={{ mt: 1 }} />
+            <Skeleton variant="rectangular" width={"100%"} height={30} sx={{ mt: 1 }} />
+            <Skeleton variant="rectangular" width={"100%"} height={30} sx={{ mt: 1 }} />
+            <Skeleton variant="rectangular" width={"100%"} height={30} sx={{ mt: 1 }} />
+            <Skeleton variant="rectangular" width={"100%"} height={30} sx={{ mt: 1 }} />
+            <Skeleton variant="rectangular" width={"100%"} height={30} sx={{ mt: 1 }} />
+            <Skeleton variant="rectangular" width={"100%"} height={30} sx={{ mt: 1 }} />
           </>
         )
       }
-        {!isLoading && data?.results?.map((category) => (
-          <SideBarSectionSub
-            key={category.name}
-            category={category}
-          ></SideBarSectionSub>
-        ))}
+      {!isLoading && data?.results?.map((category) => (
+        <SideBarSectionSub
+          key={category.name}
+          category={category}
+        ></SideBarSectionSub>
+      ))}
 
     </Grid>
   );

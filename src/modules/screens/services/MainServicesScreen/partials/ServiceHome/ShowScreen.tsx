@@ -1,28 +1,34 @@
-import { useRef } from 'react';
-import { useTranslation } from 'react-i18next';
 import { exportServicetApi, importServiceApi } from 'apis/Service/serviceApis';
 import { downloadCSV } from 'helpers/downloadCSV';
 import { useSetAtom } from 'jotai';
+import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body1, Body2 } from '@flyksoft/design/components';
 import { Box, Grid, IconButton } from '@flyksoft/design/components/importer';
 import { DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { CircularProgress } from '@mui/material';
 export const ServiceHome = () => {
+  const [uploadLoading, setUploadLoading] = useState<boolean>(false);
+  const [downloadLoading, setDownloadLoading] = useState<boolean>(false);
   const { t } = useTranslation();
   const hiddenFileInput = useRef<HTMLInputElement>(null);
   const setAlert = useSetAtom(alertAtom);
   const DownloadHandler = async () => {
     try {
+      setDownloadLoading(true);
       const url = await exportServicetApi();
 
-      downloadCSV(url.file, 'ServiceListExport');
+      await downloadCSV(url.file, 'ServiceListExport');
+      setDownloadLoading(false);
     } catch (e: any) {
       setAlert({
         open: true,
         message: `${e.response.data.error ? e.response.data.error : '  download excell  unsuccessfully!'}`,
         severity: 'error',
       });
+      setDownloadLoading(false);
     }
   };
   return (
@@ -53,11 +59,21 @@ export const ServiceHome = () => {
         }}
       >
         <IconButton
+
           onClick={() => {
             hiddenFileInput?.current?.click();
           }}
         >
-          <UploadSvg />
+          {
+            uploadLoading ?
+              <CircularProgress
+                size={'1.5rem'}
+              />
+              :
+              <UploadSvg />
+          }
+
+
           <input
             id='fileInput'
             style={{
@@ -67,6 +83,7 @@ export const ServiceHome = () => {
             type='file'
             onChange={async (e) => {
               if (e.target.files) {
+                setUploadLoading(true)
                 const file = e.target.files[0];
                 const formData = new FormData();
                 formData.append('file', file);
@@ -86,6 +103,8 @@ export const ServiceHome = () => {
                     severity: 'error',
                   });
                 }
+
+                setUploadLoading(false);
               }
             }}
           />
@@ -95,7 +114,17 @@ export const ServiceHome = () => {
             DownloadHandler();
           }}
         >
-          <DownloadSvg />
+          {
+            downloadLoading ?
+              <CircularProgress
+                size={'1.5rem'}
+              />
+              :
+              <DownloadSvg />
+          }
+
+
+
         </IconButton>
       </Box>
       {/* <FullCalendar

@@ -1,8 +1,8 @@
+import { useTheme } from '@mui/system';
+import { useGetOnlineBooking } from 'apis/OnlineBooking/onlineBookingApi';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useTheme } from '@mui/system';
-import { useGetOnlineBooking } from 'apis/OnlineBooking/onlineBookingApi';
 
 import {
   Body1,
@@ -12,8 +12,9 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { Skeleton } from '@mui/material';
 
-export interface OnlineBooking {
+export interface IOnlineBooking {
   enableOnlineBooking: boolean;
   description: string;
   requireHomeAddress: boolean;
@@ -26,9 +27,9 @@ export const ServiceOnlineBooking = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const { id } = useParams();
-  const { data: onlineBooking } = useGetOnlineBooking(id!);
+  const { isLoading, data: onlineBooking } = useGetOnlineBooking(id!);
   const [newOnlineBooking, setNewOnlineBooking] =
-    useState<OnlineBooking | null>(null);
+    useState<IOnlineBooking | null>(null);
   const { t } = useTranslation();
   useEffect(() => {
     if (onlineBooking) {
@@ -95,9 +96,19 @@ export const ServiceOnlineBooking = () => {
         >
           {t('Available in online booking')}
         </Body1>
-        <Body2 fontSize={15} fontWeight={500}>
-          {newOnlineBooking?.enableOnlineBooking ? 'Yes' : 'No'}
-        </Body2>
+        {
+          isLoading && (
+            <>
+              <Skeleton variant="rectangular" width={"50%"} height={10} sx={{ mt: 1 }} />
+            </>
+          )
+        }
+        {
+          !isLoading &&
+          <Body2 fontSize={15} fontWeight={500}>
+            {newOnlineBooking?.enableOnlineBooking ? 'Yes' : 'No'}
+          </Body2>
+        }
       </Grid>
       <Grid item mt={3}>
         <Body1
@@ -110,9 +121,18 @@ export const ServiceOnlineBooking = () => {
         >
           {t('Direct Link')}
         </Body1>
-        <Body2 fontSize={15} fontWeight={500}>
-          {`${BASE_URL}/${newOnlineBooking?.directLink}`}
-        </Body2>
+        {
+          isLoading && (
+            <>
+              <Skeleton variant="rectangular" width={"50%"} height={10} sx={{ mt: 1 }} />
+            </>
+          )
+        }
+        {!isLoading &&
+          <Body2 fontSize={15} fontWeight={500}>
+            {`${BASE_URL}/${newOnlineBooking?.directLink}`}
+          </Body2>
+        }
       </Grid>
       <Grid item mt={3}>
         <Body1
@@ -125,9 +145,19 @@ export const ServiceOnlineBooking = () => {
         >
           {t('Require home address')}
         </Body1>
-        <Body2 fontSize={15} fontWeight={500}>
-          {newOnlineBooking?.requireHomeAddress ? 'Yes' : 'No'}
-        </Body2>
+        {
+          isLoading && (
+            <>
+              <Skeleton variant="rectangular" width={"50%"} height={10} sx={{ mt: 1 }} />
+            </>
+          )
+        }
+        {
+          !isLoading &&
+          <Body2 fontSize={15} fontWeight={500}>
+            {newOnlineBooking?.requireHomeAddress ? 'Yes' : 'No'}
+          </Body2>
+        }
       </Grid>
       <Grid item mt={3}>
         <Body1
@@ -140,9 +170,19 @@ export const ServiceOnlineBooking = () => {
         >
           {t('Require a credit card')}
         </Body1>
-        <Body2 fontSize={15} fontWeight={500}>
-          {newOnlineBooking?.requireACreditCard ? 'Yes' : 'No'}
-        </Body2>
+        {
+          isLoading && (
+            <>
+              <Skeleton variant="rectangular" width={"50%"} height={10} sx={{ mt: 1 }} />
+            </>
+          )
+        }
+        {
+          !isLoading &&
+          <Body2 fontSize={15} fontWeight={500}>
+            {newOnlineBooking?.requireACreditCard ? 'Yes' : 'No'}
+          </Body2>
+        }
       </Grid>
       <Grid item mt={3}>
         <Body1
@@ -155,9 +195,19 @@ export const ServiceOnlineBooking = () => {
         >
           {t('Require payment at the time of booking')}
         </Body1>
-        <Body2 fontSize={15} fontWeight={500}>
-          {newOnlineBooking?.requirePaymentAtBooking ? 'Yes' : 'No'}
-        </Body2>
+        {
+          isLoading && (
+            <>
+              <Skeleton variant="rectangular" width={"50%"} height={10} sx={{ mt: 1 }} />
+            </>
+          )
+        }
+        {
+          !isLoading &&
+          <Body2 fontSize={15} fontWeight={500}>
+            {newOnlineBooking?.requirePaymentAtBooking ? 'Yes' : 'No'}
+          </Body2>
+        }
       </Grid>
     </Grid>
   );

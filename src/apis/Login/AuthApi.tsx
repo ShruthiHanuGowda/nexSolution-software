@@ -33,7 +33,7 @@ export const useLoginMutation = () => {
 
       if (!response.ok) {
         const json = await response.json() as ErrorResponse;
-        throw new Error(json.error);
+        throw new Error(json?.error ?? "Faild To Login");
       }
 
       return response.json() as Promise<LoginResponse>;

@@ -58,7 +58,8 @@ const updateCategory = async (
     body: JSON.stringify({ id, name, type }),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
   return response.json();
 };
@@ -135,7 +136,7 @@ export const useFetchCategoriesQuery = (
   const branchId = useAtomValue(selectedBranchIdAtom);
 
   const loginResponse = useAtomValue(loginResponseAtom);
-  return useQuery<{ results: Category[] }>(
+  return useQuery<{ data: { results: Category[] } }>(
     ['categories', type, branchId],
     () =>
       axios.get(`${BASE_URL}/categories?type=${type}`, {
@@ -153,6 +154,7 @@ export const useFetchCategoriesQuery = (
 export const useUpdateCategoryMutation = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
+  const [, setError] = useAtom(globalErrorAtom);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const location = useLocation();
@@ -171,14 +173,15 @@ export const useUpdateCategoryMutation = () => {
     {
       onSuccess: () => {
         queryClient.refetchQueries('services');
+        queryClient.refetchQueries('servicesQuery');
         queryClient.refetchQueries('categories');
         queryClient.refetchQueries('categoryDetails');
         if (location.pathname.includes('services/category/')) {
           navigate(-1);
         }
       },
-      onError: (error) => {
-        console.error(error);
+      onError: (error: Error) => {
+        setError(error?.message);
       },
     }
   );
@@ -284,22 +287,22 @@ const updateCategoryOnlineBooking = async (
   id: string,
   token: string,
   toggleTo: boolean
-): Promise<{status: boolean}> => {
+): Promise<{ status: boolean }> => {
   const response = await fetch(`${BASE_URL}/category/${id}/onlineBooking`, {
-    method:"PATCH",
+    method: "PATCH",
     headers: {
       "content-type": "application/json",
       token: token,
       branchId: branchId,
     },
-    body:JSON.stringify({toggleTo}),
+    body: JSON.stringify({ toggleTo }),
   });
 
   if (!response.ok) {
     const json = await response.json() as ErrorResponse;
     throw new Error(json?.error);
   }
-  return response.json() as Promise<{status: boolean}>;
+  return response.json() as Promise<{ status: boolean }>;
 };
 
 
@@ -313,7 +316,7 @@ export const useUpdateCategoryOnlineBooking = () => {
   const [, setSuccess] = useAtom(globalSuccessAtom);
 
   return useMutation(
-    ({ id, toggleTo }: {id: string, toggleTo:boolean}) => {
+    ({ id, toggleTo }: { id: string, toggleTo: boolean }) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }

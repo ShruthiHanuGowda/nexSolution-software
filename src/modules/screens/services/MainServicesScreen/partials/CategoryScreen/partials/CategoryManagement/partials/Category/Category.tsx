@@ -1,7 +1,7 @@
-import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
 import { useTheme } from '@mui/system';
 import { useGetCategoryDetailsQuery } from 'apis/Category/categoryApi';
+import { useTranslation } from 'react-i18next';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import {
   Body1,
@@ -10,13 +10,14 @@ import {
 import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { Skeleton } from '@mui/material';
 
 export const Category = () => {
   const theme = useTheme();
   const { t } = useTranslation();
   const { id } = useParams();
 
-  const { data: categoryDetail } = useGetCategoryDetailsQuery(id);
+  const { isLoading, data: categoryDetail } = useGetCategoryDetailsQuery(id!);
 
   const navigate = useNavigate();
 
@@ -71,9 +72,18 @@ export const Category = () => {
         >
           {t('Category Name')}
         </Body1>
-        <Body2 fontSize={15} fontWeight={500}>
-          {categoryDetail?.name}
-        </Body2>
+        {
+          isLoading && (
+            <>
+              <Skeleton variant="rectangular" width={"50%"} height={10} sx={{ mt: 1 }} />
+            </>
+          )
+        }
+        {!isLoading &&
+          <Body2 fontSize={15} fontWeight={500}>
+            {categoryDetail?.name}
+          </Body2>
+        }
       </Grid>
       <Grid item mt={2.5}>
         <Body1
@@ -85,9 +95,19 @@ export const Category = () => {
         >
           {t('Category Type')}
         </Body1>
-        <Body2 fontSize={15} fontWeight={500}>
-          {t(`${categoryDetail?.type}`)}
-        </Body2>
+        {
+          isLoading && (
+            <>
+              <Skeleton variant="rectangular" width={"50%"} height={10} sx={{ mt: 1 }} />
+            </>
+          )
+        }
+        {
+          !isLoading &&
+          <Body2 fontSize={15} fontWeight={500}>
+            {t(`${categoryDetail?.type}`)}
+          </Body2>
+        }
       </Grid>
     </Grid>
   );

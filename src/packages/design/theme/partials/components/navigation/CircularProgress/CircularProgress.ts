@@ -8,8 +8,8 @@ import { StylePropsType } from '@flyksoft/design/theme/types';
 export const MuiCircularProgress: Components['MuiCircularProgress'] = {
   styleOverrides: {
     root: ({ theme }: StylePropsType<CircularProgressProps>) => ({
-      width: `${theme.spacing(7)}!important`,
-      height: `${theme.spacing(7)}!important`,
+      width: `${theme.spacing(7)}`,
+      height: `${theme.spacing(7)}`,
       [`& .${circularProgressClasses.circle}`]: {
         strokeLinecap: 'round',
       },

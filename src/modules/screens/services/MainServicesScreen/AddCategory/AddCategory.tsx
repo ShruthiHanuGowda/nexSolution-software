@@ -1,8 +1,8 @@
+import { useTheme } from '@mui/system';
+import { useCreateCategoryMutation } from 'apis/Category/categoryApi';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { useTheme } from '@mui/system';
-import { useCreateCategoryMutation } from 'apis/Category/categoryApi';
 
 import {
   Body1,
@@ -15,17 +15,20 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 export const AddCategory = () => {
   const theme = useTheme();
   const [catName, setCatName] = useState('');
+  const [loading, setLoading] = useState<boolean>(false);
   const navigate = useNavigate();
   const createCategoryMutation = useCreateCategoryMutation();
-  const error = createCategoryMutation.error;
+  const error = createCategoryMutation.error as string;
   const { t } = useTranslation();
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      setLoading(true);
       await createCategoryMutation.mutateAsync({
         name: catName,
         type: 'service',
       });
+      setLoading(false);
       navigate('/en/services/add-service');
     } catch (error) {}
   };
@@ -50,7 +53,7 @@ export const AddCategory = () => {
       <Body1 fontWeight={900} fontSize={20} m={1} mb={3}>
         {t('New Category')}
       </Body1>
-      <Divider mb={2} />
+      <Divider sx={{mb:2}} />
       <Grid item mb={2} mt={2}>
         <Body2
           sx={{
@@ -72,7 +75,12 @@ export const AddCategory = () => {
         <Button variant='outlined' onClick={() => navigate('/en/services')}>
           {t('Cancel')}
         </Button>
-        <Button sx={{ px: 4 }} variant='contained' onClick={handleSubmit}>
+        <Button
+          loading={loading}
+          sx={{ px: 4 }}
+          variant='contained'
+          onClick={handleSubmit}
+        >
           {t('Create')}
         </Button>
       </Box>

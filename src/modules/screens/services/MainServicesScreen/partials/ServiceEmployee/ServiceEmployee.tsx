@@ -48,7 +48,6 @@ export const ServiceEmployee = () => {
     
     let newState = state.map(s=>{
       if(s?.employee?.id == employeeId){
-        
         s.isActive = newOption.isActive;
       }
       return s
@@ -62,9 +61,9 @@ export const ServiceEmployee = () => {
     });
   };
 
-  const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
+  const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState<any[]>([]);
   const toggleAdditionalOptionsVisibility = (employeeId) => {
-    setVisibleAdditionalOptions((prevState) => {
+    setVisibleAdditionalOptions((prevState:any[]) => {
       if (prevState.includes(employeeId)) {
         // If the ID is already in the array, remove it
         return prevState.filter((id) => id !== employeeId);
@@ -195,10 +194,10 @@ export const ServiceEmployee = () => {
               control={
                 <Switch
                   checked={employee.isActive}
-                  onChange={() =>
+                  onChange={(e) =>
                     toggleActiveService(employee.employee.id, {
                       ...employee,
-                      isActive: event.target.checked,
+                      isActive: e?.target?.checked ?? false,
                     })
                   }
                   name='employeeStatus'
@@ -233,7 +232,7 @@ export const ServiceEmployee = () => {
                 }}
                 value={ employee.duration}
                 onChange={(e) => handleDurationChange(e, employee)}
-                style={{
+                sx={{
                   '& .MuiInputBase-root': { border: 'none' },
                   paddingLeft: '16px',
                   fontSize: '16px',
@@ -266,7 +265,7 @@ export const ServiceEmployee = () => {
                 type='number'
                 value={ employee.price}
                 onChange={(e) => handlePriceChange(e, employee)}
-                style={{
+                sx={{
                   '& .MuiInputBase-root': { border: 'none' },
                   paddingLeft: '16px',
                   fontSize: '16px',
@@ -311,6 +310,7 @@ export const ServiceEmployee = () => {
                   {t('Enable in online booking')}
                 </Body2>
                 <FormControlLabel
+                  label=" "
                   sx={{
                     '& .MuiTypography-root': {
                       fontSize: '16px',
@@ -320,10 +320,10 @@ export const ServiceEmployee = () => {
                   control={
                     <Switch
                       checked={employee.enableOnlineBooking}
-                      onChange={() =>
+                      onChange={(e) =>
                         toggleActiveService(employee.employee.id, {
                           ...employee,
-                          enableOnlineBooking: event.target.checked,
+                          enableOnlineBooking: e.target.checked,
                         })
                       }
                       name='enableOnlineBooking'
@@ -342,11 +342,11 @@ export const ServiceEmployee = () => {
                 mt={3}
                 ml={6}
               >
-                <Body2 fontSize={15} fontWeigh={500}>
+                <Body2 fontSize={15} fontWeight={500}>
                   {t('Online booking')}
                 </Body2>
                 <Body2
-                  fontWeigh={600}
+                  fontWeight={600}
                   fontSize={14}
                   sx={{ color: '#5546A0', cursor: 'pointer' }}
                 >

@@ -1,9 +1,6 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Checkbox, ListItemText, Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
+import { Category, useFetchCategoriesQuery } from 'apis/Category/categoryApi';
 import {
   useCreateServiceMutation,
   useGetServiceDetailsQuery,
@@ -13,6 +10,9 @@ import { useGetBranches } from 'apis/settings/Business/branch';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useFormik } from 'formik';
 import { atom, useAtom, useAtomValue } from 'jotai';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ServiceSchema } from 'schemas';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
@@ -33,6 +33,7 @@ import { ImageFile } from '@flyksoft/modules/Components/ImageFile';
 import { TextImageUploader } from '@flyksoft/modules/Components/UploadImage/UploadImage';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { ROUTES } from '@flyksoft/routes/router';
+import { globalErrorAtom, localLoadingAtom } from 'store/jotai/globalAtom';
 export interface Time {
   isActive: boolean;
   start: number;
@@ -87,10 +88,11 @@ export const AddService = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [bufferTime, setBufferingTime] = useState<boolean>(false);
-
+  const [, setError] = useAtom(globalErrorAtom);
+  const [loading, setLoading] = useAtom(localLoadingAtom);
   const { id } = useParams();
 
-  const { data: serviceDetail } = useGetServiceDetailsQuery(id);
+  const { data: serviceDetail } = useGetServiceDetailsQuery(id!);
 
   const { data: categories } = useFetchCategoriesQuery('service');
 
@@ -121,7 +123,7 @@ export const AddService = () => {
         processingTime: serviceDetail?.processingTime,
         bufferTime: serviceDetail?.bufferTime,
         serviceAtHome: serviceDetail?.serviceAtHome,
-        serviceAtHomePrice: serviceDetail?.serviceAtHomePrice,
+        serviceAtHomePrice: serviceDetail?.serviceAtHomePrice ?? 0,
       });
       setProccesingTime(serviceDetail?.processingTime?.isActive);
       setShowServicePriceHome(serviceDetail?.serviceAtHome);
@@ -148,7 +150,7 @@ export const AddService = () => {
     mr: isInEditMode ? 0 : { sm: 0, md: 0, lg: 15 },
     ml: isInEditMode ? 0 : { xl: 5, lg: 0 },
     p: 2,
-    lg: isInEditMode ? 8 : null,
+    lg: isInEditMode ? 8 : undefined,
     sx: {
       borderRadius: (theme: any) => theme.spacing(2.5),
       border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
@@ -163,10 +165,27 @@ export const AddService = () => {
 
   const onSubmit = async (values, actions) => {
     if (isInEditMode) {
-      updateServiceMutation({ ...values, id: id });
+      setLoading(true);
+      updateServiceMutation({ ...values, id: id }, {
+        onSuccess: () => {
+          setLoading(false);
+          setAlert({
+            open: true,
+            message: 'Service updated successfully',
+            severity: 'success',
+          });
+          actions.resetForm();
+        },
+        onError: (e: any, variables: Service, context: unknown) => {
+          setError(e.message);
+          setLoading(false);
+        }
+      });
     } else {
+      setLoading(true);
       createServiceMutation.mutate(values, {
         onSuccess: () => {
+          setLoading(false);
           setAlert({
             open: true,
             message: 'Service added successfully',
@@ -174,6 +193,10 @@ export const AddService = () => {
           });
           actions.resetForm();
         },
+        onError: (e: any, variables: Service, context: unknown) => {
+          setError(e.message);
+          setLoading(false);
+        }
       });
     }
   };
@@ -203,8 +226,8 @@ export const AddService = () => {
       description: '',
       category: '',
       duration: 15,
-      price: '',
-      branches: '',
+      price: 0,
+      branches: [] as string[],
       vat: '',
       loyaltyPoint: 0,
       processingTime: {
@@ -218,7 +241,7 @@ export const AddService = () => {
         end: 0,
       },
       serviceAtHome: false,
-      serviceAtHomePrice: '',
+      serviceAtHomePrice: 0,
     },
     validationSchema: ServiceSchema,
     onSubmit,
@@ -227,7 +250,7 @@ export const AddService = () => {
   useEffect(() => {
     // Update selectedVat when vats data changes
     const vat = vats?.results?.find((vat) => vat.id === values.vat);
-    setSelectedVat(vat?.amount || 'Select an option');
+    setSelectedVat(vat?.amount != null ? String(vat?.amount) : 'Select an option');
   }, [vats, values.vat]);
 
   return (
@@ -342,7 +365,7 @@ export const AddService = () => {
               renderValue={(selected) => selected}
             >
               {categories?.data?.results?.map(
-                (cat: { name: string; id: string }) => (
+                (cat: Category) => (
                   <MenuItem id={cat.id} value={cat.name}>
                     {cat.name}
                   </MenuItem>
@@ -579,7 +602,7 @@ export const AddService = () => {
               onChange={(e) => {
                 const selectedVatAmount = e.target.value;
                 const selectedVat = vats?.results?.find(
-                  (vat) => vat.amount === selectedVatAmount
+                  (vat) => Number(vat.amount) == Number(selectedVatAmount)
                 );
                 setFieldValue('vat', selectedVat?.id as string);
               }}
@@ -648,9 +671,9 @@ export const AddService = () => {
                 renderValue={(selected) =>
                   branches
                     ? branches
-                        .filter((branch) => selected.includes(branch?.id))
-                        .map((branch) => branch.name)
-                        .join(', ')
+                      .filter((branch) => selected.includes(branch?.id))
+                      .map((branch) => branch.name)
+                      .join(', ')
                     : ''
                 }
                 fullWidth
@@ -709,7 +732,7 @@ export const AddService = () => {
             </Grid>
           )}
           <Grid mt={3}>
-            <TextImageUploader setImage={(url: string) => setImageURLs(url)} />
+            <TextImageUploader setImage={(url: string) => setImageURLs([url])} />
           </Grid>
           <Grid container mt={2}>
             {imageURLs.map((item) => (
@@ -730,6 +753,7 @@ export const AddService = () => {
               {t('Cancel')}
             </Button>
             <Button
+              loading={loading}
               sx={{ px: 4 }}
               variant='contained'
               disabled={isSubmitting}

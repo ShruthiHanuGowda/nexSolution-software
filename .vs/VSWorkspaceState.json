@@ -1,0 +1,15 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\modules",
+    "\\src\\modules\\screens",
+    "\\src\\modules\\screens\\services",
+    "\\src\\modules\\screens\\services\\MainServicesScreen",
+    "\\src\\modules\\screens\\services\\MainServicesScreen\\AddCategory",
+    "\\src\\modules\\screens\\services\\MainServicesScreen\\partials",
+    "\\src\\modules\\screens\\services\\MainServicesScreen\\partials\\EditCategory"
+  ],
+  "SelectedNode": "\\src\\modules\\screens\\services\\MainServicesScreen\\partials\\EditCategory\\EditCategory.tsx",
+  "PreviewInSolutionExplorer": false
+}
