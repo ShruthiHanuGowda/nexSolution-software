@@ -19,8 +19,6 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { DeleteSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
-import { ExportSvg } from '@flyksoft/icons/svg/common/ExportSvg';
-import { ImportSvg } from '@flyksoft/icons/svg/common/ImportSvg';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
@@ -156,20 +154,6 @@ export const ProductListOverviewTable = () => {
                           >
                             <DeleteSvg style={{ width: 15, height: 15 }} />
                             <Body2>{t('Delete')}</Body2>
-                          </MenuItem>
-                          <MenuItem
-                            sx={{ gap: 1, py: 1 }}
-                            onClick={popupState.close}
-                          >
-                            <ImportSvg style={{ width: 15, height: 15 }} />
-                            <Body2>{t('Import')}</Body2>
-                          </MenuItem>
-                          <MenuItem
-                            sx={{ gap: 1, py: 1 }}
-                            onClick={popupState.close}
-                          >
-                            <ExportSvg style={{ width: 15, height: 15 }} />
-                            <Body2>{t('Export')}</Body2>
                           </MenuItem>
                         </Menu>
                       </>

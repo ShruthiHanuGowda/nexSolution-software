@@ -34,20 +34,41 @@ import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg/common';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common/MoreDotsSvg';
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { ROUTES } from '@flyksoft/routes/router';
+import { useSetAtom } from 'jotai';
+import { globalErrorAtom } from 'store/jotai/globalAtom';
 
 export const ProductDetails = () => {
   const { id } = useParams();
   const [addChange, setAddChange] = useState<boolean>(false);
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const navigate = useNavigate();
+  const [loading, setLoading] = useState<boolean>(false);
+  const setAlert = useSetAtom(alertAtom);
+  const setError = useSetAtom(globalErrorAtom);
 
   const { isLoading, data: productDetail } = useGetProductDetails(id!);
   const createInventory = useCreateInventoryChanges(id!);
   const deleteProduct = useDeleteProduct();
 
   const onSubmit = async (values, actions) => {
-    createInventory.mutate(values);
+    setLoading(true);
+    createInventory.mutateAsync(values, {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Added successfully',
+          severity: 'success',
+        });
+        setLoading(false);
+        setAddChange(false);
+      },
+      onError: (e: any) => {
+        setError(e.message);
+        setLoading(false);
+      }
+    });
     actions.resetForm();
   };
   const handleDelete = () => {
@@ -67,8 +88,8 @@ export const ProductDetails = () => {
     setValues,
   } = useFormik({
     initialValues: {
-      type: '',
-      changes: '',
+      type: 'personalUse',
+      changes: 0,
       description: '',
     },
     validationSchema: inventorySchema,
@@ -541,12 +562,12 @@ export const ProductDetails = () => {
                   onBlur={handleBlur}
                 >
                   {[
-                    { value: 'personalUse', lable: 'personalUse' },
-                    { value: 'recount', lable: 'recount' },
-                    { value: 'receivedStoke', lable: 'receivedStoke' },
-                    { value: 'other', lable: 'other' },
+                    { value: 'personalUse', label: 'Personal Use' },
+                    { value: 'recount', label: 'Recount' },
+                    { value: 'receivedStoke', label: 'Received Stoke' },
+                    { value: 'other', label: 'Other' },
                   ].map((i) => (
-                    <MenuItem value={i.value}>{i.lable}</MenuItem>
+                    <MenuItem value={i.value}>{i.label}</MenuItem>
                   ))}
                 </Select>
                 {errors.type && touched.type && (
@@ -613,6 +634,7 @@ export const ProductDetails = () => {
                     Cancel
                   </Button>
                   <Button
+                    loading={loading}
                     sx={{ borderRadius: '10px !important', px: 4 }}
                     variant='contained'
                     type='submit'
