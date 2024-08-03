@@ -85,7 +85,7 @@ export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
           >
             <EmployeeInfoUserDetails
               title={t('Email')}
-              desc={employeeDetails.email}
+              desc={employeeDetails?.email??''}
             />
             <EmployeeInfoUserDetails
               title={t('User Type')}

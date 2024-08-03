@@ -17,7 +17,6 @@ export const EmployeeNotification = () => {
   const { t } = useTranslation();
   const {
     data: notifications,
-    isError,
     isLoading,
   } = useGetEmployeeNotification(id) as {
     data: INotificationOptions;

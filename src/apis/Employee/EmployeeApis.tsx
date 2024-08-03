@@ -153,7 +153,11 @@ export const useGetEmployeeLocation = (employeeId: string | undefined) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
 
-  return useQuery(
+  const {data, isError, isLoading}:{
+    data:any,
+    isError:boolean,
+    isLoading: boolean
+  } = useQuery(
     ['employeeLocations', employeeId, branchId],
 
     () => {
@@ -170,6 +174,7 @@ export const useGetEmployeeLocation = (employeeId: string | undefined) => {
       enabled: !!employeeId && !!loginResponse?.accessToken,
     }
   );
+  return {data, isError, isLoading};
 };
 
 const fetchEmployeePermissions = async (
@@ -286,8 +291,11 @@ export const useEmployeeLocationStatus = (employeeId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
 
+  const [, setSuccessMessage] = useAtom(globalSuccessAtom);
+  const [, setErrorMessage] = useAtom(globalErrorAtom);
+
   return useMutation(
-    ({ branchId, isActive }) => {
+    ({ branchId, isActive }:{branchId:string, isActive:boolean}) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
@@ -300,8 +308,13 @@ export const useEmployeeLocationStatus = (employeeId: string) => {
     },
     {
       onSuccess: () => {
+        setSuccessMessage('employee locations successfully updated!')
+
         queryClient.refetchQueries('employeeLocations');
-      },
+      }, 
+      onError: (e: Error)=>{
+       setErrorMessage( e.message);
+      }
     }
   );
 };
