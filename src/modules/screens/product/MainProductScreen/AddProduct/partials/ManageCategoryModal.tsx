@@ -23,12 +23,12 @@ import {
 interface ManageCategoryModalProps {
   open: boolean;
   onClose: () => void;
-  type: 'employee' | 'service' | 'category';
+  type: 'employee' | 'service' | 'category' | 'product';
 }
 export const selectedCategoryAtom = atom<{
   id: string;
   name: string;
-}>();
+} | undefined>(undefined);
 
 const ManageCategoryModal = ({
   open,

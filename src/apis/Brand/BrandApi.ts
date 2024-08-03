@@ -1,7 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -21,7 +21,7 @@ const fetchBrands = async (accessToken: string, branchId: string) => {
     throw new Error('Network response was not ok');
   }
 
-  return response.json();
+  return response.json() as Promise<{ results: any[] }>;
 };
 
 export const useGetBrands = () => {

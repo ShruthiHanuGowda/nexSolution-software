@@ -1,9 +1,10 @@
-import { useMutation } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
+import { useMutation } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 
 const createFile = async (branchId: string, images: File[], token: string) => {
   const formData = new FormData();
@@ -21,9 +22,10 @@ const createFile = async (branchId: string, images: File[], token: string) => {
   });
 
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<{ results: { file: string, url: string }[] }>;
 };
 export const useUploadImages = () => {
   const loginResponse = useAtomValue(loginResponseAtom);

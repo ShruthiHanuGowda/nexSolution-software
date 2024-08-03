@@ -1,6 +1,5 @@
 import { LoadingButton } from '@mui/lab';
 import {
-  Button,
   Checkbox,
   ListItemText,
   Select,
@@ -31,7 +30,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { productSchema } from 'schemas';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
-import { Body2, Box, InputText, MenuItem } from '@flyksoft/design/components';
+import { Body2, Box, Button, InputText, MenuItem } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import {
   FormControlLabel,
@@ -43,6 +42,8 @@ import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
+import { globalErrorAtom } from 'store/jotai/globalAtom';
+import { TFile } from 'types/common';
 import AddBrandModal from './partials/AddBrandModal';
 import AddCategoryModal from './partials/AddCategoryModal';
 import EditBrandModal from './partials/EditBrandModal';
@@ -76,8 +77,10 @@ export const deleteVendorModalAtom = atom(false);
 export const AddProduct = () => {
   const { t } = useTranslation();
 
-  const [images, setImages] = useState<{ file: File; url: string }[]>([]);
-  const [editImages, setEditImages] = useState<{ file: File; url: string }[]>(
+  const [loading, setLoading] = useState<boolean>(false);
+  const [, setError] = useAtom(globalErrorAtom);
+  const [images, setImages] = useState<{ file: string; url: string }[]>([]);
+  const [editImages, setEditImages] = useState<{ file: string; url: string }[]>(
     []
   );
   const [editBrandModal, setEditBrandModal] = useAtom(editBrandModalAtom);
@@ -109,9 +112,9 @@ export const AddProduct = () => {
   const selectedVendor = useAtomValue(selectedVendorAtom);
   const [selectedVat, setSelectedVat] = useState('');
 
-  const hiddenFileInput = useRef(null);
+  const hiddenFileInput = useRef<HTMLInputElement>(null);
   const { id } = useParams();
-  const { data: productDetail } = useGetProductDetails(id);
+  const { data: productDetail } = useGetProductDetails(id!);
 
   const navigate = useNavigate();
   const setAlert = useSetAtom(alertAtom);
@@ -138,7 +141,9 @@ export const AddProduct = () => {
     setDeleteBrandModal(false);
   };
   const handleDeleteCat = () => {
-    deleteCategoryMutation.mutate(selectedCat?.id);
+    if (selectedCat?.id) {
+      deleteCategoryMutation.mutate(selectedCat?.id);
+    }
 
     setDeleteCategoryModal(false);
   };
@@ -188,15 +193,32 @@ export const AddProduct = () => {
   }, [branchId]);
 
   const onSubmit = async (values, actions) => {
+    setLoading(true);
     if (isEditMode) {
+
       updateProduct.mutate({
         ...values,
         id: id,
         images: editImages.map((image) => image.file),
+      }, {
+        onSuccess: () => {
+          setLoading(false);
+          setAlert({
+            open: true,
+            message: 'Product updated successfully',
+            severity: 'success',
+          });
+          actions.resetForm();
+        },
+        onError: (e: any) => {
+          setError(e?.message);
+          setLoading(false);
+        }
       });
     } else {
       createProduct.mutate(values, {
         onSuccess: () => {
+          setLoading(false);
           setAlert({
             open: true,
             message: 'Product added successfully',
@@ -204,6 +226,10 @@ export const AddProduct = () => {
           });
           actions.resetForm();
         },
+        onError: (e: any) => {
+          setError(e?.message);
+          setLoading(false);
+        }
       });
     }
   };
@@ -229,7 +255,7 @@ export const AddProduct = () => {
       price: 0,
       quantity: 0,
       orderLevel: 0,
-      branches: [],
+      branches: [] as string[],
       storage: '',
       points: 0,
       vat: '',
@@ -257,7 +283,7 @@ export const AddProduct = () => {
 
   useEffect(() => {
     if (isEditMode) {
-      if (uploadImages?.data?.results.length > 0) {
+      if (uploadImages?.data?.results?.length) {
         setEditImages([
           // ...images,
           ...editImages,
@@ -295,19 +321,19 @@ export const AddProduct = () => {
   }
 
   const handleClick = (event) => {
-    hiddenFileInput.current.click();
+    hiddenFileInput?.current?.click?.();
   };
 
-  const handlePictureDelete = (url: string) => {
+  const handlePictureDelete = (item: TFile) => {
     if (isEditMode && editImages?.length > 0) {
-      const newEditImages = editImages.filter((image) => image.url !== url);
+      const newEditImages = editImages.filter((image) => image.url !== item.url);
       setEditImages(newEditImages);
       setFieldValue(
         'images',
         editImages?.map((image) => image.file)
       );
     } else {
-      const newImages = images.filter((image) => image.url !== url);
+      const newImages = images.filter((image) => image.url !== item.url);
       setImages(newImages);
       setFieldValue(
         'images',
@@ -651,7 +677,7 @@ export const AddProduct = () => {
               onBlur={handleBlur}
               type='number'
               inputProps={{
-                min: 0,
+                // min: 0,
               }}
             />
             {errors.quantity && touched.quantity && (
@@ -703,7 +729,7 @@ export const AddProduct = () => {
             onChange={(e) => {
               setFieldValue('branches', e.target.value);
             }}
-            renderValue={(selected) =>
+            renderValue={(selected: string[]) =>
               branches
                 ? branches
                   .filter((branch) => selected.includes(branch?.id))
@@ -806,7 +832,7 @@ export const AddProduct = () => {
             onChange={(e) => {
               const selectedVatAmount = e.target.value;
               const selectedVat = vats?.results?.find(
-                (vat) => vat.amount === selectedVatAmount
+                (vat) => String(vat.amount) == selectedVatAmount
               );
               setFieldValue('vat', selectedVat?.id as string);
             }}
@@ -885,14 +911,16 @@ export const AddProduct = () => {
           </Body2>
           <StyledDatePicker
             value={dayjs(values.purchaseDate)}
-            id='purchaseDate'
-            onChange={(date) => {
+            onChange={(date: any) => {
               if (date && dayjs(date).isValid()) {
                 setFieldValue('purchaseDate', dayjs(date).format('YYYY-MM-DD'));
               }
             }}
-            onBlur={handleBlur}
-            renderInput={(params) => <TextField {...params} />}
+
+            // onBlur={handleBlur}
+            slots={{
+              textField: params => <TextField id='purchaseDate' {...params} />
+            }}
           />
           {errors.purchaseDate && touched.purchaseDate && (
             <ErrorTitle>{errors.purchaseDate}</ErrorTitle>
@@ -1073,14 +1101,14 @@ export const AddProduct = () => {
             ) : isEditMode ? (
               editImages.map((image) => (
                 <ImageFile
-                  item={image.url}
+                  item={image}
                   handleDelete={handlePictureDelete}
                 />
               ))
             ) : (
               images.map((image) => (
                 <ImageFile
-                  item={image.url}
+                  item={image}
                   handleDelete={handlePictureDelete}
                 />
               ))
@@ -1107,6 +1135,7 @@ export const AddProduct = () => {
             />
           ) : (
             <Button
+              loading={loading}
               sx={{ px: 3 }}
               variant='contained'
               disabled={isSubmitting}

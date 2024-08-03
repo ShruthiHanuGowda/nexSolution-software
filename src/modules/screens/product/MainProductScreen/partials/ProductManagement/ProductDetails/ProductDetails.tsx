@@ -108,7 +108,7 @@ export const ProductDetails = () => {
         </Grid>
 
         {
-          productDetail?.images?.length && <Divider sx={{ height: 4, mt: 2, mb: 2 }} />
+          productDetail?.images?.length ? <Divider sx={{ height: 4, mt: 2, mb: 2 }} /> : null
         }
 
 
