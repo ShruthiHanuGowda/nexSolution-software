@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { useDeleteProduct, useGetProducts } from 'apis/Product/ProductApi';
-import { useAtomValue } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 import {
   Body2,
   ButtonBase,
+  Pagination,
   Paper,
   Table,
   TableBody,
@@ -18,27 +18,29 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { MoreDotsSvg } from '@flyksoft/icons/svg';
+import { DeleteSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { ExportSvg } from '@flyksoft/icons/svg/common/ExportSvg';
 import { ImportSvg } from '@flyksoft/icons/svg/common/ImportSvg';
-import { RefreshSvg } from '@flyksoft/icons/svg/common/RefreshSvg';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { useAtom } from 'jotai';
 import { productQuerySearch } from '../../../ProductListTableAndFilter/partials';
 
 export const ProductListOverviewTable = () => {
   const [selectedProduct, setSelectedProduct] = useState('');
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const productFilter = useAtomValue(productQuerySearch);
+  const [productFilter, setProductFilter] = useAtom(productQuerySearch);
 
   const { data: products, isLoading } = useGetProducts(
     productFilter?.vendor,
     productFilter?.category,
     productFilter?.sortBy,
-    productFilter?.query
+    productFilter?.query,
+    productFilter?.page ?? 1,
+    productFilter?.itemCount ?? 100
   );
 
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
@@ -54,9 +56,15 @@ export const ProductListOverviewTable = () => {
     return <Loading />;
   }
 
+
   return (
     <>
-      <TableContainer component={Paper}>
+      <TableContainer sx={{
+        borderRadius: (theme) => theme.spacing(2.5),
+        boxShadow: (theme) => theme.shadows[11],
+        backgroundColor: (theme) => theme.palette.grey[100],
+        border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
+      }} component={Paper}>
         <Table aria-label='simple table'>
           <TableHead
             sx={{
@@ -69,7 +77,7 @@ export const ProductListOverviewTable = () => {
             }}
           >
             <TableRow>
-              <TableCell>{t('ID')}</TableCell>
+              <TableCell>{t('Barcode')}</TableCell>
               <TableCell>{t('Name')}</TableCell>
               <TableCell>{t('Brand')}</TableCell>
               <TableCell>{t('Category')}</TableCell>
@@ -105,7 +113,7 @@ export const ProductListOverviewTable = () => {
                 sx={{ cursor: 'pointer' }}
                 key={row.id}
               >
-                <TableCell scope='row'>{i + 1}</TableCell>
+                <TableCell scope='row'>{row.barcode}&nbsp;</TableCell>
                 <TableCell>{row.name}&nbsp;</TableCell>
                 <TableCell>{row.brand}&nbsp;</TableCell>
                 <TableCell>{row.category}&nbsp;</TableCell>
@@ -146,7 +154,7 @@ export const ProductListOverviewTable = () => {
                               setDeleteModal(true);
                             }}
                           >
-                            <RefreshSvg style={{ width: 15, height: 15 }} />
+                            <DeleteSvg style={{ width: 15, height: 15 }} />
                             <Body2>{t('Delete')}</Body2>
                           </MenuItem>
                           <MenuItem
@@ -173,6 +181,21 @@ export const ProductListOverviewTable = () => {
           </TableBody>
         </Table>
       </TableContainer>
+      <Pagination
+        sx={{
+          '& .MuiPaginationItem-previousNext ': {
+            backgroundColor: '#FCFCFC !important',
+          },
+          mt: "20px"
+        }}
+        size={'medium'}
+        count={products?.lastPage}
+        defaultPage={products?.currentPage}
+        shape='rounded'
+        onChange={(event, value) =>
+          setProductFilter({ ...productFilter, page: value })
+        }
+      />
       <GetPermissionModal
         open={deleteModal}
         onPermission={handleDelete}

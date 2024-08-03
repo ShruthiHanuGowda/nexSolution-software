@@ -66,10 +66,12 @@ const fetchProducts = async (
   categoryId: string,
   sortBy: string,
   query: string,
+  page: number,
+  itemCount: number,
   token: string
 ) => {
   const response = await fetch(
-    `${BASE_URL}/products?query=${query}&vendor=${vendorId}&category=${categoryId}&sortBy=${sortBy}&page=1&itemCount=100`,
+    `${BASE_URL}/products?query=${query}&vendor=${vendorId}&category=${categoryId}&sortBy=${sortBy}&page=${page}&itemCount=${itemCount}`,
     {
       headers: {
         token: token,
@@ -80,19 +82,21 @@ const fetchProducts = async (
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<{ lastPage: number, currentPage: number, maxItemsCount:number ,results: any[] }>;
 };
 export const useGetProducts = (
   vendorId: string,
   categoryId: string,
   sortBy: string,
-  query: string
+  query: string,
+  page: number,
+  itemCount: number,
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useQuery(
-    ['products', vendorId, categoryId, sortBy, query, branchId],
+    ['products', vendorId, categoryId, sortBy, query, branchId, page , itemCount],
 
     () => {
       if (!loginResponse?.accessToken) {
@@ -104,6 +108,8 @@ export const useGetProducts = (
         categoryId,
         sortBy,
         query,
+        page,
+        itemCount,
         loginResponse?.accessToken
       );
     },

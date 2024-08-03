@@ -1,12 +1,16 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
-import { useAtom } from 'jotai';
+import { useAtom, useSetAtom } from 'jotai';
+import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Box, IconButton } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { FilterSvg, SearchSvg } from '@flyksoft/icons/svg';
+import { DownloadSvg, FilterSvg, SearchSvg, UploadSvg } from '@flyksoft/icons/svg';
 
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { CircularProgress } from '@mui/material';
+import { exportProductApi, importProductApi } from 'apis/Product/ProductApi';
+import { downloadCSV } from 'helpers/downloadCSV';
 import {
   ProductListFilterDrawer,
   productQuerySearch,
@@ -18,6 +22,28 @@ export const ProductListTableAndFilter = () => {
   const hasFilterProduct =
     productFilter.vendor || productFilter.category || productFilter.query;
   const { t } = useTranslation();
+  const hiddenFileInput = useRef<HTMLInputElement>(null);
+  const [uploadLoading, setUploadLoading] = useState<boolean>(false);
+  const [downloadLoading, setDownloadLoading] = useState<boolean>(false);
+
+  const setAlert = useSetAtom(alertAtom);
+
+  const DownloadHandler = async () => {
+    try {
+      setDownloadLoading(true);
+      const url = await exportProductApi();
+
+      downloadCSV(url.file, 'ProductsListExport');
+    } catch (e: any) {
+      setAlert({
+        open: true,
+        message: `${e.response.data.error ? e.response.data.error : '  download excell  unsuccessfully!'}`,
+        severity: 'error',
+      });
+    }
+
+    setDownloadLoading(false);
+  };
   return (
     <>
       <Box
@@ -28,7 +54,6 @@ export const ProductListTableAndFilter = () => {
           justifyContent: 'space-between',
         }}
         mb={4}
-        ml={4}
         mt={6}
       >
         <Box>
@@ -72,21 +97,101 @@ export const ProductListTableAndFilter = () => {
           </IconButton>
           {hasFilterProduct && (
             <Button
-              mr={1}
-              sx={{ px: 1 }}
+              sx={{ px: 1, mr: 1 }}
               variant='outlined'
               onClick={() =>
                 setProductFilter({
+                  ...productFilter,
                   vendor: '',
                   category: '',
                   sortBy: 'category',
                   query: '',
+                  page: 1,
                 })
               }
             >
               {t('Clear Filters')}
             </Button>
           )}
+        </Box>
+        <Box>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'end',
+            }}
+          >
+            {/* <H5 sx={{ fontWeight: 600 }}>Overview</H5> */}
+            <Box
+              sx={{
+                display: 'flex',
+                gap: 2,
+              }}
+            >
+              <IconButton
+                onClick={() => {
+                  hiddenFileInput?.current?.click();
+                }}
+              >
+                {
+                  uploadLoading ?
+                    <CircularProgress
+                      size={'1.5rem'}
+                    />
+                    :
+                    <UploadSvg />
+                }
+                <input
+                  id='fileInput'
+                  style={{
+                    display: 'none',
+                  }}
+                  ref={hiddenFileInput}
+                  type='file'
+                  onChange={async (e) => {
+                    if (e.target.files) {
+                      setUploadLoading(true);
+                      const file = e.target.files[0];
+                      const formData = new FormData();
+                      formData.append('file', file);
+
+                      try {
+                        await importProductApi(formData);
+
+                        setAlert({
+                          open: true,
+                          message: 'upload excell successfuly!',
+                          severity: 'success',
+                        });
+                      } catch (e: any) {
+                        setAlert({
+                          open: true,
+                          message: `${e.response.data.error ? e.response.data.error : '  upload excell  unsuccessfully!'}`,
+                          severity: 'error',
+                        });
+                      }
+
+                      setUploadLoading(false);
+                    }
+                  }}
+                />
+              </IconButton>
+              <IconButton
+                onClick={() => {
+                  DownloadHandler();
+                }}
+              >
+                {
+                  downloadLoading ?
+                    <CircularProgress
+                      size={'1.5rem'}
+                    />
+                    :
+                    <DownloadSvg />
+                }
+              </IconButton>
+            </Box>
+          </Box>
         </Box>
       </Box>
       <ProductListFilterDrawer

@@ -1,9 +1,9 @@
-import { FunctionComponent, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Grid, Select, styled, Typography } from '@mui/material';
 import { useFetchCategoriesQuery } from 'apis/Category/categoryApi';
 import { useGetVendors } from 'apis/Vendor/VendorApi';
 import { atom, useAtom } from 'jotai';
+import { FunctionComponent, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Box,
@@ -21,11 +21,15 @@ export const productQuerySearch = atom<{
   category: string;
   sortBy: string;
   query: string;
+  page: number,
+  itemCount: number,
 }>({
   vendor: '',
   category: '',
   sortBy: 'category',
   query: '',
+  page: 1,
+  itemCount: 10
 });
 
 export const ProductListFilterDrawer: FunctionComponent<
@@ -97,7 +101,9 @@ export const ProductListFilterDrawer: FunctionComponent<
               const selectedCategory = categories?.data?.results?.find(
                 (cat) => cat.name === selectedCategoryName
               );
-              setSelectedCat(selectedCategory);
+              if (selectedCategory) {
+                setSelectedCat(selectedCategory);
+              }
             }}
             renderValue={(selected) => selected}
           >
@@ -125,7 +131,12 @@ export const ProductListFilterDrawer: FunctionComponent<
               const selectedVendor = vendors?.results?.find(
                 (vendor) => vendor.name === selectedVendorName
               );
-              setSelectedVendor(selectedVendor);
+              if (selectedVendor) {
+                setSelectedVendor({
+                  name: selectedVendor.name,
+                  id: selectedVendor.id,
+                });
+              }
             }}
             renderValue={(selected) => selected}
           >

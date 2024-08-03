@@ -1,13 +1,13 @@
-import { ReactNode } from 'react';
 import { Grid } from '@flyksoft/design/components/importer';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { ReactNode } from 'react';
 import ProductSideBar from '../ProductSideBar/ProductSideBar';
 export const ProductManagement = (props: { outlet: ReactNode }) => {
   const matches = useMediaQuery('(min-width:900px)');
 
   return (
     <Grid
-      container
+
       sx={{
         border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
         borderRadius: (theme: any) => theme.spacing(4.5),
@@ -17,6 +17,8 @@ export const ProductManagement = (props: { outlet: ReactNode }) => {
         mr: { lg: 3, xs: 2 },
         ml: { lg: 3, xs: 2 },
         width: 'auto',
+        height: "calc(100vh - 135px)",
+        display: 'flex',
         justifyContent: {
           xs: 'center',
           lg: 'start',
@@ -28,7 +30,14 @@ export const ProductManagement = (props: { outlet: ReactNode }) => {
           <ProductSideBar />
         </Grid>
       )}
-      <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}>
+      <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}
+        sx={{
+          height: "calc(100vh - 135px)",
+          overflowY: 'scroll',
+          width: "100%",
+          px: "10px"
+        }}
+      >
         {props.outlet}
       </Grid>
     </Grid>

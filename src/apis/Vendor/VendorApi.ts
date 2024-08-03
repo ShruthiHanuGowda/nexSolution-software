@@ -1,11 +1,12 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { ErrorResponse, useNavigate } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 
 const fetchVendors = async (accessToken: string, branchId: string) => {
   const token = accessToken;
@@ -19,10 +20,11 @@ const fetchVendors = async (accessToken: string, branchId: string) => {
   });
 
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
 
-  return response.json();
+  return response.json() as Promise<{results: {id: string, name: string}[]}>;
 };
 
 export const useGetVendors = () => {
@@ -54,7 +56,7 @@ const createVendor = async (branchId: string, vendor: any, token: string) => {
     body: JSON.stringify(vendor),
   });
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse: ErrorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -142,7 +144,7 @@ const updateVendor = async (
     body: JSON.stringify(newVendor),
   });
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse: ErrorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();

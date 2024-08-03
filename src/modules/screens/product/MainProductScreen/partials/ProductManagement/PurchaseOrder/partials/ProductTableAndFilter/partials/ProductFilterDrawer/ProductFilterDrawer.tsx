@@ -1,10 +1,10 @@
-import { FunctionComponent, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Select, styled, TextField, Typography } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useGetVendors } from 'apis/Vendor/VendorApi';
 import dayjs from 'dayjs';
 import { atom, useAtom } from 'jotai';
+import { FunctionComponent, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Box,
@@ -20,16 +20,20 @@ import { TableFilterDrawerProps } from '@flyksoft/modules/screens/customer/MainC
 
 export const purchaseOrdersFilterAtom = atom<{
   vendorId: string;
-  poNumber: number;
+  poNumber: string;
   status: string;
   startDate: string;
   endDate: string;
+  page: number;
+  itemCount: number;
 }>({
   vendorId: '',
   poNumber: '',
   status: '',
   startDate: '',
   endDate: '',
+  page: 1,
+  itemCount: 10,
 });
 export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
   props
@@ -118,7 +122,9 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
               const selectedVendor = vendors?.results?.find(
                 (vendor) => vendor.name === selectedVendorName
               );
-              setSelectedVendor(selectedVendor);
+              if (selectedVendor) {
+                setSelectedVendor(selectedVendor);
+              }
             }}
             renderValue={(selected) => selected}
           >
@@ -161,7 +167,7 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
               onChange={(date) => {
                 setProductDate({
                   ...productDate,
-                  start: date,
+                  start: date as string,
                 });
               }}
               renderInput={(params) => <TextField {...params} />}
@@ -174,7 +180,7 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
               onChange={(date) => {
                 setProductDate({
                   ...productDate,
-                  end: date,
+                  end: date as string,
                 });
               }}
               renderInput={(params) => <TextField {...params} />}

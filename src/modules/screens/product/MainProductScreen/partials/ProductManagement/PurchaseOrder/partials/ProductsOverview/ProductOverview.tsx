@@ -1,5 +1,5 @@
-import { useNavigate } from 'react-router-dom';
 import { useMediaQuery, useTheme } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 
 import { Box, Hidden } from '@flyksoft/design';
 
@@ -13,13 +13,10 @@ export const ProductsOverview = () => {
     <>
       <Box
         sx={{
-          borderRadius: (theme) => theme.spacing(2.5),
-          boxShadow: (theme) => theme.shadows[11],
-          backgroundColor: (theme) => theme.palette.grey[100],
-          border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'start',
+          pb: "30px"
         }}
       >
         <Hidden lgDown>
@@ -30,31 +27,6 @@ export const ProductsOverview = () => {
         <Hidden lgUp>
           <ProductOverviewTableMobile />
         </Hidden>
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            pt: 4,
-            '& button': {
-              fontWeight: 600,
-            },
-          }}
-          ml={4}
-          mb={4}
-        >
-          {/* <Pagination
-            sx={{
-              '& .MuiPaginationItem-previousNext ': {
-                backgroundColor: '#FCFCFC !important',
-              },
-            }}
-            size={!isMatch ? 'large' : 'medium'}
-            count={4}
-            defaultPage={0}
-            shape='rounded'
-          /> */}
-        </Box>
       </Box>
     </>
   );

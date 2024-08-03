@@ -11,7 +11,7 @@ import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 
 export interface Category {
-  id?: string;
+  id: string;
   name: string;
   type: string;
 }

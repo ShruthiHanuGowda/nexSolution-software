@@ -5,7 +5,9 @@ import { ProductListTableAndFilter } from './partials/ProductListTableAndFilter/
 
 export const ProductList = () => {
   return (
-    <Box>
+    <Box
+      width={"100%"}
+    >
       <ProductListTableAndFilter />
       <ProductListOverview />
     </Box>

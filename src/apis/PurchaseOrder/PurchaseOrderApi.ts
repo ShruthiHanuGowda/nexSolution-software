@@ -1,10 +1,10 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useNavigate } from 'react-router-dom';
 import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import dayjs from 'dayjs';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -21,12 +21,14 @@ const fetchPurchaseOrders = async (
   status: string,
   startDate: string,
   endDate: string,
+  page: number,
+  itemCount,
   accessToken: string
 ) => {
   const token = accessToken;
 
   // Construct the base URL
-  let url = `${BASE_URL}/PurchaseOrders?${vendorId && 'vendor=' + vendorId + '&'}${poNumber && 'po=' + poNumber + '&'}${startDate && 'startDate=' + startDate + '&'}${endDate && 'endDate=' + endDate + '&'}`;
+  let url = `${BASE_URL}/PurchaseOrders?${vendorId && 'vendor=' + vendorId + '&'}${poNumber && 'po=' + poNumber + '&'}${startDate && 'startDate=' + startDate + '&'}${endDate && 'endDate=' + endDate + '&'}${page && 'page=' + page + '&'}${itemCount && 'itemCount=' + itemCount + '&'}`;
 
   // Conditionally append the status parameter to the URL
   if (status !== '') {
@@ -42,10 +44,11 @@ const fetchPurchaseOrders = async (
   });
 
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
 
-  return response.json();
+  return response.json() as Promise<{ currentPage: number, lastPage: number, maxItemsCount: number, results: any[] }>;
 };
 
 export const useGetPurchaseOrders = (
@@ -53,7 +56,9 @@ export const useGetPurchaseOrders = (
   poNumber: number,
   status: string,
   startDate: string,
-  endDate: string
+  endDate: string,
+  page: number,
+  itemCount: number,
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -67,6 +72,8 @@ export const useGetPurchaseOrders = (
       startDate,
       endDate,
       branchId,
+      page,
+      itemCount
     ],
     () => {
       if (!loginResponse?.accessToken) {
@@ -79,6 +86,8 @@ export const useGetPurchaseOrders = (
         status,
         startDate,
         endDate,
+        page,
+        itemCount,
         loginResponse?.accessToken
       );
     },

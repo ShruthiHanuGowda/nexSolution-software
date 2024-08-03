@@ -1,7 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
-import { useReactToPrint } from 'react-to-print';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { Box } from '@mui/system';
@@ -12,12 +8,17 @@ import {
   usePurchaseReorder,
 } from 'apis/PurchaseOrder/PurchaseOrderApi';
 import { formatDate } from 'helpers/date';
-import { useAtomValue } from 'jotai';
+import { useAtom } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { useReactToPrint } from 'react-to-print';
 
 import {
   Body2,
   ButtonBase,
+  Pagination,
   Paper,
   Table,
   TableBody,
@@ -42,16 +43,19 @@ export const ProductOverviewTable = () => {
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const [reorderModal, setReorderModal] = useState<boolean>(false);
   const [emailModal, setEmailModal] = useState<boolean>(false);
-  const purchaseOrdersFilter = useAtomValue(purchaseOrdersFilterAtom);
-  const [selectedPurchase, setSelectedPurchase] = useState();
+  const [purchaseOrdersFilter, setPurchaseOrdersFiler] = useAtom(purchaseOrdersFilterAtom);
+  const [selectedPurchase, setSelectedPurchase] = useState<string | undefined>();
   const { data: purchaseOrders, isLoading } = useGetPurchaseOrders(
     purchaseOrdersFilter?.vendorId,
     purchaseOrdersFilter?.poNumber,
     purchaseOrdersFilter?.status,
     purchaseOrdersFilter?.startDate,
-    purchaseOrdersFilter?.endDate
+    purchaseOrdersFilter?.endDate,
+    purchaseOrdersFilter?.page ?? 1,
+    purchaseOrdersFilter?.itemCount ?? 10,
+
   );
-  const purchaseReorder = usePurchaseReorder(selectedPurchase);
+  const purchaseReorder = usePurchaseReorder();
 
   const deletePurchasePrder = useDeletePurchaseOrder();
   const componentRefPrint = useRef(null);
@@ -90,7 +94,14 @@ export const ProductOverviewTable = () => {
 
   return (
     <>
-      <TableContainer component={Paper}>
+      <TableContainer
+        sx={{
+          borderRadius: (theme) => theme.spacing(2.5),
+          boxShadow: (theme) => theme.shadows[11],
+          backgroundColor: (theme) => theme.palette.grey[100],
+          border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
+        }}
+        component={Paper}>
         <Table aria-label='simple table'>
           <TableHead
             sx={{
@@ -246,7 +257,9 @@ export const ProductOverviewTable = () => {
         <GetPermissionModal
           open={deleteModal}
           onPermission={() => {
-            deletePurchasePrder.mutate(selectedPurchase);
+            if (selectedPurchase) {
+              deletePurchasePrder.mutate(selectedPurchase);
+            }
             setDeleteModal(false);
           }}
           onCancelation={() => setDeleteModal(false)}
@@ -258,7 +271,9 @@ export const ProductOverviewTable = () => {
         <GetPermissionModal
           open={reorderModal}
           onPermission={() => {
-            purchaseReorder.mutate(selectedPurchase);
+            if (selectedPurchase) {
+              purchaseReorder.mutate(selectedPurchase);
+            }
             setReorderModal(false);
           }}
           onCancelation={() => setReorderModal(false)}
@@ -285,6 +300,21 @@ export const ProductOverviewTable = () => {
           />
         }
       </Box>
+      <Pagination
+        sx={{
+          mt: "20px",
+          '& .MuiPaginationItem-previousNext ': {
+            backgroundColor: '#FCFCFC !important',
+          },
+        }}
+        size={'medium'}
+        count={purchaseOrders?.lastPage ?? 1}
+        defaultPage={purchaseOrders?.currentPage ?? 1}
+        shape='rounded'
+        onChange={(event, value) =>
+          setPurchaseOrdersFiler({ ...purchaseOrdersFilter, page: value })
+        }
+      />
     </>
   );
 };

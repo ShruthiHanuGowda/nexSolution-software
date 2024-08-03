@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Button } from '@mui/material';
 import { useAtom } from 'jotai';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Box, IconButton } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
@@ -35,7 +35,6 @@ export const ProductTableAndFilter = () => {
           justifyContent: 'space-between',
         }}
         mb={4}
-        ml={4}
         mt={6}
       >
         <Box>
@@ -82,8 +81,7 @@ export const ProductTableAndFilter = () => {
           </IconButton>
           {hasFilter && (
             <Button
-              mr={1}
-              sx={{ px: 1 }}
+              sx={{ px: 1, mr: 1 }}
               variant='outlined'
               onClick={() =>
                 setPurchaseOrdersFilter({
