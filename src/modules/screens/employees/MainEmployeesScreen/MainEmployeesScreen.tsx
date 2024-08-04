@@ -12,6 +12,7 @@ const MainEmployeesScreen = () => {
   useEffect(() => {
     setHeaderTitle({
       title: 'Employees',
+      titlePath:'',
       subTitle: ' ',
       describe: '',
     });

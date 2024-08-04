@@ -40,7 +40,7 @@ export const EmployeeNotification = () => {
     <>
       {isLoading ? (
         <Box>
-        <Skeleton variant="rounded" sx={{mt:2}} width={500} height={600} />
+        <Skeleton variant="rounded" sx={{mt:2}} width={'95%'} height={500} />
       </Box>
       ) : (
         <Box

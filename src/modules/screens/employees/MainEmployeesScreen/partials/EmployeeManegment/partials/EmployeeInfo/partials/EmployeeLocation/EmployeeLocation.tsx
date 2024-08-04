@@ -15,9 +15,9 @@ export const EmployeeLocation = () => {
     <>
      {isLoading ? (
         <Box>
-        <Skeleton variant="rounded" sx={{mt:4}} width={470} height={103} />
-        <Skeleton variant="rounded" sx={{mt:4}} width={470} height={103} />
-        <Skeleton variant="rounded" sx={{mt:4}} width={470} height={103} />
+        <Skeleton variant="rounded" sx={{mt:4}} width={'80%'} height={103} />
+        <Skeleton variant="rounded" sx={{mt:4}} width={'80%'} height={103} />
+        <Skeleton variant="rounded" sx={{mt:4}} width={'80%'} height={103} />
       </Box>
       ) : (
       (locations?.results??[]).map((loc) => (

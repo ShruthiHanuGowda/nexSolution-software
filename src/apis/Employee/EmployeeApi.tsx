@@ -70,11 +70,7 @@ export const employeesApi = createApi({
     'NotificationOptions',
   ],
   endpoints: (builder) => ({
-    getEmployees: builder.query<Employee[], void>({
-      query: ({ showArchived = false, query, page = 1, itemCount }) =>
-        `/employees?showArchived=${showArchived}&query=${query}&page=${page}&itemCount=${itemCount}`,
-      providesTags: ['Employees'],
-    }),
+ 
     createEmployee: builder.mutation<Employee, Partial<Employee>>({
       query: (newEmployee) => ({
         url: '/employee',
@@ -120,10 +116,7 @@ export const employeesApi = createApi({
       }),
       invalidatesTags: ['Employees', 'Employee'],
     }),
-    getEmployeeDetails: builder.query<Employee, {id:string}>({
-      query: ({ id }) => `/employee/${id}/details`,
-      providesTags: ['Employee'],
-    }),
+   
     getEmployeenotificationOptions: builder.query<Employee, void>({
       query: ({ id }) => `/employee/${id}/notificationOptions`,
       providesTags: ['NotificationOptions'],
