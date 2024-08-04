@@ -13,25 +13,46 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { ListEmployeeArchiveModal } from '../ListEmployeeArchiveModal/ListEmployeeArchiveModal';
 
 import { EmployeeListItem } from './partials';
+import { Skeleton } from '@mui/material';
+
+export interface GetEmployeesResponse {
+  currentPage: number;
+  lastPage: number;
+  maxItemsCount: number;
+  results: Result[];
+  [property: string]: any;
+}
+
+export interface Result {
+  id: string;
+  image?: string;
+  name: string;
+  [property: string]: any;
+}
+
+
 export const EmployeeList = () => {
   const theme = useTheme();
   const matches = useMediaQuery('(max-width:1200px)');
   const [showArchiveModal, setShowArchiveModal] = useState(false);
-  const { data: employees } = useGetEmployees('', false);
+  const { data: employees , isLoading} = useGetEmployees('', false);
   const navigate = useNavigate();
   const { t } = useTranslation();
   return (
-    <Box
-      sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        py: 3,
-        px: { lg: 3, xs: 2 },
-        overflow: 'scroll',
-        height:'calc(100vh - 135px)',
+    <>
   
-      }}
-    >
+    {!isLoading?(
+        <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          py: 3,
+          px: { lg: 3, xs: 2 },
+          overflow: 'scroll',
+          height:'calc(100vh - 135px)',
+    
+        }}
+      >
       <Hidden lgDown>
         <Button
           sx={{ borderRadius: (theme) => theme.spacing(1.5), py: 1.7 }}
@@ -101,6 +122,84 @@ export const EmployeeList = () => {
         open={showArchiveModal}
         onClose={() => setShowArchiveModal(false)}
       />
-    </Box>
+      </Box>
+    ):(
+      <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        py: 3,
+        px: { lg: 3, xs: 2 },
+        overflow: 'scroll',
+        height:'calc(100vh - 135px)',
+  
+      }}
+    >
+   
+        
+     
+      <Box sx={{ display: 'grid', gap: 2.5, mt: { lg: 4, xs: 0 } }}>
+      <Skeleton variant="rounded" width={406} height={51} />
+        <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
+        <Skeleton variant="circular" width={80} height={80} />
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={250}/>
+
+        
+        </Box>
+        <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
+        <Skeleton variant="circular" width={80} height={80} />
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={250}/>
+
+        
+        </Box>
+        <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
+        <Skeleton variant="circular" width={80} height={80} />
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={250}/>
+
+        
+        </Box>
+        <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
+        <Skeleton variant="circular" width={80} height={80} />
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={250}/>
+
+        
+        </Box>
+        <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
+        <Skeleton variant="circular" width={80} height={80} />
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={250}/>
+
+        
+        </Box>
+        <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
+        <Skeleton variant="circular" width={80} height={80} />
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={250}/>
+
+        
+        </Box>
+     
+      </Box>
+
+      <Box
+        sx={{
+          width: '100%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flexDirection: 'row',
+          [theme.breakpoints.down('sm')]: {
+            justifyContent: 'space-between',
+          },
+        }}
+        mt={5}
+      >
+         <Skeleton variant="rounded" width={406} height={51} />
+      </Box>
+     
+      </Box>
+    )}
+   
+      
+   
+    </>
   );
 };
