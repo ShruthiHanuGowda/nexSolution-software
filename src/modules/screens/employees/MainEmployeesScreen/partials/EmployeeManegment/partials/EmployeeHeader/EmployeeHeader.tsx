@@ -5,7 +5,7 @@ import { Avatar, ButtonBase, Divider, Hidden, Modal } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useUpdateEmployeeProfileImageMutation } from 'apis/Employee/EmployeeApi';
+import { employeesApi, useUpdateEmployeeProfileImageMutation } from 'apis/Employee/EmployeeApi';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import {
@@ -25,6 +25,9 @@ import { useAtom } from 'jotai';
 import { globalErrorAtom, globalLoadingAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import { CircularProgress } from '@mui/material';
 import ErrorSnakeBars from '@flyksoft/modules/Components/ErrorAndSuccessMessages/ErrorSnakeBars';
+import { useDispatch } from 'react-redux';
+
+
 export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   props
 ) => {
@@ -44,6 +47,7 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   const [isLoading, setLoading ] = useAtom(globalLoadingAtom);
   const [, setErrorMessage ] = useAtom(globalErrorAtom);
   const [, setSuccessMessage ] = useAtom(globalSuccessAtom);
+  const dispatch = useDispatch();
 
   const updateEmployeeProfileImage = async (file) => {
     const formData = new FormData();
@@ -58,15 +62,18 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
     }
 
     setSuccessMessage(t('The employee image has been successfully updated'));
+
   };
-  const imageFileOnChangeHandler = (e) => {
+  const imageFileOnChangeHandler = async(e) => {
     const file = e.target.files[0];
     if (!file) {
       return;
       // setImageFile(file);
     }
     setLoading(true);
-    updateEmployeeProfileImage(file);
+    await updateEmployeeProfileImage(file);
+
+    dispatch(employeesApi.util.resetApiState());
   };
   return (
     <Box sx={{ width: '100%', pr: { lg: 7, xs: 2 }, pl: { lg: 9, xs: 2 } }}>
