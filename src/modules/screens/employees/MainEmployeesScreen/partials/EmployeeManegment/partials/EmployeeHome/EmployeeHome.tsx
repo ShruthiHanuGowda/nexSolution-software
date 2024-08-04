@@ -9,7 +9,7 @@ import { Grid } from '@flyksoft/design/components/importer';
 export const EmployeeHome = () => {
   const { t } = useTranslation();
   return (
-    <Grid container p={4} ml={3}>
+    <Grid container p={4} ml={3} sx={{width:'500px'}}>
       <Grid item lg={12}>
         <Body1 fontSize={24} fontWeight={600} sx={{ color: '#101010' }}>
           {t('Manage Your Employees')}
