@@ -1,11 +1,11 @@
 import { ButtonBase, Menu, Skeleton } from '@mui/material';
 import MenuItem from '@mui/material/MenuItem';
 import {
-  purchaseOrderSupplierReceiptNumberApi,
   useDeletePurchaseOrder,
   useGePurchaseOrderDetails,
-  usePurchaseChangeStatus,
   usePurchaseOrderReceive,
+  useSendPurchaseOrder,
+  useUpdateSupplierReceiptNumberApi
 } from 'apis/PurchaseOrder/PurchaseOrderApi';
 import { formatDate } from 'helpers/date';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
@@ -38,6 +38,8 @@ import { GetPermissionModal } from '@flyksoft/modules/Components';
 import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { useSetAtom } from 'jotai';
+import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import { ProductPurchaseCheckoutModal } from '.';
 
 export const ProductPurchaseCheckout = () => {
@@ -48,15 +50,19 @@ export const ProductPurchaseCheckout = () => {
   const { t } = useTranslation();
   const { isLoading, data: purchaseOrdersDetails } = useGePurchaseOrderDetails(id!);
   const [loading, setLoading] = useState<boolean>(false);
-
+  const setError = useSetAtom(globalErrorAtom);
+  const setSuccess = useSetAtom(globalSuccessAtom);
   const [receivedQuantity, setReceivedQuantity] = useState<{ id: string, receivedQuantity: number }[]>([]);
   const deletePurchaseOrder = useDeletePurchaseOrder();
+  const sendPurchaseOrder = useSendPurchaseOrder();
+  const updateSupplierReceiptNumberApi = useUpdateSupplierReceiptNumberApi();
   const purchaseOrderReceive = usePurchaseOrderReceive(id!);
-  const changeStatus = usePurchaseChangeStatus(id!);
   const [SupplierReceiptNumber, setSupplierReceiptNumber] = useState({
     showModal: false,
     value: '',
   });
+
+
 
   const printAreaRef = useRef<HTMLDivElement>(null);
   const handlePrint = useReactToPrint({ content: () => printAreaRef.current });
@@ -68,6 +74,10 @@ export const ProductPurchaseCheckout = () => {
         receivedQuantity: product.receivedQuantity,
       })) || [];
     setReceivedQuantity(initialReceivedQuantity);
+    setSupplierReceiptNumber({
+      ...SupplierReceiptNumber,
+      value: purchaseOrdersDetails?.supplierReceiptNumber ?? ''
+    });
   }, [purchaseOrdersDetails]);
 
   const navigate = useNavigate();
@@ -83,13 +93,35 @@ export const ProductPurchaseCheckout = () => {
         onSubmit={async () => {
           try {
             setLoading(true);
-            await purchaseOrderSupplierReceiptNumberApi(
-              String(id),
-              SupplierReceiptNumber.value
+
+            updateSupplierReceiptNumberApi.mutate(
+              {
+                id: String(id),
+                supplierReceiptNumber: SupplierReceiptNumber.value
+              },
+              {
+                onSuccess: () => {
+                  setLoading(false);
+                  setSuccess('Updated successfully');
+                },
+                onError: (e: any) => {
+                  setLoading(false);
+                  setError(e.message);
+                  setSupplierReceiptNumber({ value: purchaseOrdersDetails?.supplierReceiptNumber ?? '', showModal: false });
+                }
+              }
             );
+
+            setSupplierReceiptNumber({
+              ...SupplierReceiptNumber,
+              showModal: false,
+            });
+
+          } catch (error: any) {
+            console.log(error.message);
             setLoading(false);
-            setSupplierReceiptNumber({ value: '', showModal: false });
-          } catch (error) { }
+
+          }
         }}
         onCancel={() =>
           setSupplierReceiptNumber({
@@ -479,7 +511,7 @@ export const ProductPurchaseCheckout = () => {
           justifyContent: 'end',
         }}
         mr={2}
-        mt={10}
+        mt={1}
         mb={4}
       >
         <Button
@@ -525,8 +557,21 @@ export const ProductPurchaseCheckout = () => {
             });
           }
         }}
-        onCancelation={() => setModal(false)}
+        onSendEmail={() => {
+          setLoading(true);
+          sendPurchaseOrder.mutate(purchaseOrdersDetails?.id!, {
+            onSuccess(data, variables, context) {
+              setLoading(false);
+              setSuccess("Sent successfully");
+            },
+            onError: (e: any) => {
+              setLoading(false);
+              setError(e.message);
+            }
+          });
+        }}
         onClose={() => setModal(false)}
+        onPrint={handlePrint}
         title={`Purchase order PO#${purchaseOrdersDetails?.number}.`}
         subtitle={
           'Would you like to print the purchase order for your records?'

@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import { Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { useGetVendorDetails, useGetVendors } from 'apis/Vendor/VendorApi';
+import { GetVendorProductsListResponse, useGetVendorDetails, useGetVendors } from 'apis/Vendor/VendorApi';
 import { getCurrentDate } from 'helpers/date';
 import { atom, useAtom } from 'jotai';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 import {
   Body1,
@@ -17,13 +17,7 @@ import {
 import { Divider, Grid } from '@flyksoft/design/components/importer';
 import { ROUTES } from '@flyksoft/routes/router';
 
-interface Product {
-  id: string;
-  name: string;
-  quantity: number;
-  price: number;
-  vat: number;
-}
+
 
 interface Address {
   name: string;
@@ -35,30 +29,32 @@ interface Address {
 interface Vendor {
   id: string;
   address: string;
+  name: string;
   email: string;
   phone: string;
 }
 
 interface PurchaseOrder {
-  vendor: Vendor;
-  recipientAddress: Address;
-  orderDate: string;
-  products: Product[];
+  vendor: Vendor | null;
+  recipientAddress: Address | null;
+  orderDate: string | null;
+  products: GetVendorProductsListResponse['results'];
   status: string;
-  totalPrice: number;
-  totalVat: number;
-  subTotal: number;
+  totalPrice: string;
+  totalVat: string;
+  subTotal: string;
+  totalReceivedPrice: string;
 }
 export const initialPurchaseOrder = {
   vendor: null,
   recipientAddress: null,
   orderDate: null,
-  products: null,
+  products: [],
   status: 'close',
-  totalPrice: 0,
-  totalVat: 0,
-  subTotal: 0,
-  totalReceivedPrice: 0,
+  totalPrice: "0",
+  totalVat: "0",
+  subTotal: "0",
+  totalReceivedPrice: "0",
 };
 
 export const purchaseOrderAtom = atom<PurchaseOrder>(initialPurchaseOrder);
@@ -67,20 +63,27 @@ export const NewPurchaseOrder = () => {
   const theme = useTheme();
   const { t } = useTranslation();
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
-  const [selectedVendor, setSelectedVendor] = useState(purchaseOrder?.vendor);
-  const [error, setError] = useState('');
+  const [selectedVendor, setSelectedVendor] = useState<{ id: string, name: string } | undefined>(purchaseOrder?.vendor ? {
+    id: purchaseOrder?.vendor?.id,
+    name: purchaseOrder?.vendor?.name,
+  } : undefined);
+  const [error, setError] = useState<string | null>('');
 
   const { data: vendors } = useGetVendors();
   const { data: vendorDetail, isLoading } = useGetVendorDetails(
-    selectedVendor?.id
+    selectedVendor?.id!
   );
+
+  useEffect(() => {
+    if (!selectedVendor) {
+      setSelectedVendor(vendors?.[0]);
+    }
+  }, [vendors])
 
   return (
     <Grid
       container
-      m={{ sm: 2, md: 2, lg: 5 }}
-      mr={{ sm: 0, md: 0, lg: 15 }}
-      ml={{ xl: 5, lg: 0 }}
+
       p={2}
       sx={{
         borderRadius: (theme: any) => theme.spacing(2.5),
@@ -96,7 +99,7 @@ export const NewPurchaseOrder = () => {
       <Body1 fontWeight={600} fontSize={18} m={1} mb={3}>
         {t('New purchase order')}
       </Body1>
-      <Divider mb={2} />
+      <Divider sx={{ mb: 2 }} />
       <Grid item mb={2} mt={2}>
         <Body2
           sx={{
@@ -110,7 +113,7 @@ export const NewPurchaseOrder = () => {
         <Select
           value={
             vendors?.results.find((vendor) => vendor.id === selectedVendor?.id)
-              ?.name || purchaseOrder?.vendor?.name
+              ?.name || purchaseOrder?.vendor?.name || vendors?.results?.[0]?.name
           }
           onChange={(e) => {
             const selectedVendorName = e.target.value;
@@ -139,24 +142,26 @@ export const NewPurchaseOrder = () => {
           sx={{ px: 4, width: '115.36px' }}
           variant='contained'
           onClick={() => {
+            if (!selectedVendor) {
+              setError('Select vendor');
+              return;
+            }
             setPurchaseOrder({
               ...purchaseOrder,
               vendor: {
                 id: selectedVendor?.id,
                 name: selectedVendor?.name,
-                email: vendorDetail?.email,
-                address: vendorDetail?.address,
-                phone: vendorDetail?.phone,
+                email: vendorDetail?.email ?? '',
+                address: vendorDetail?.address ?? '',
+                phone: vendorDetail?.phone ?? '',
               },
               orderDate: getCurrentDate(),
             });
-            if (selectedVendor) {
-              navigate(
-                `${ROUTES.PRODUCT_ADD_NEW_PURCHASE_ORDER.main.href}/${selectedVendor?.id}`
-              );
-            } else {
-              setError('Select vendor');
-            }
+
+            navigate(
+              `${ROUTES.PRODUCT_ADD_NEW_PURCHASE_ORDER.main.href}/${selectedVendor?.id}`
+            );
+
           }}
           loading={isLoading}
         >

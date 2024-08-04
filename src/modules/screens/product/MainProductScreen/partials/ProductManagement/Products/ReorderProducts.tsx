@@ -27,7 +27,7 @@ export const ReorderProducts = () => {
   const [priceModal, setPriceModal] = useState(false);
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
   const { id } = useParams();
-  const { data: purchaseOrderDetails } = useGePurchaseOrderDetails(id);
+  const { data: purchaseOrderDetails } = useGePurchaseOrderDetails(id!);
 
   useEffect(() => {
     if (purchaseOrderDetails) {
@@ -83,19 +83,19 @@ export const ReorderProducts = () => {
       >
         <Grid
           mb={2}
-          Item
+          item
           sx={{ display: 'flex', justifyContent: 'space-between' }}
         >
           <Body1 fontSize={20} fontWeight={600}>
             Purchase Order
           </Body1>
         </Grid>
-        <Grid Item mb={2}>
+        <Grid item mb={2}>
           <Body1 fontSize={20} fontWeight={500}>
             PO #1
           </Body1>
         </Grid>
-        <Grid mb={2} Item sx={{ display: 'flex', justifyContent: 'row' }}>
+        <Grid mb={2} item sx={{ display: 'flex', justifyContent: 'row' }}>
           <Grid
             sx={{
               borderRadius: (theme: any) => theme.spacing(2.5),
@@ -108,7 +108,7 @@ export const ReorderProducts = () => {
           <Grid>Open</Grid>
         </Grid>
         <Grid
-          Item
+          item
           mt={2}
           sx={{ display: 'flex', justifyContent: 'space-between' }}
         >
@@ -135,11 +135,11 @@ export const ReorderProducts = () => {
               Date Order
             </Body2>
             <Body1 fontSize={15} fontWeight={500}>
-              {formatDate(purchaseOrder?.orderDate)}
+              {formatDate(purchaseOrder?.orderDate!)}
             </Body1>
           </Grid>
         </Grid>
-        <Grid Item mt={4}>
+        <Grid item mt={4}>
           <ProductOverview />
           {/* if im sure about anything is that we gotta get to a similar undrestanding and mutual workign environment */}
         </Grid>

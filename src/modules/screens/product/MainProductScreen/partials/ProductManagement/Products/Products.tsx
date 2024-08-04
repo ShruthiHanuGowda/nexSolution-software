@@ -19,7 +19,6 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { initialPurchaseOrder, purchaseOrderAtom } from '../NewPurchaseOrder';
 
 import { AddMultipleProductModal } from './partials/AddMultipleProducts/AddMultipleProducts';
-import { AddSingleProduct } from './partials/AddSingleProduct/AddSingleProduct';
 import { ProductOverview } from './partials/ProductOverview/ProductOverview';
 
 export const Products = () => {
@@ -27,14 +26,14 @@ export const Products = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const [getPerm, setGetPerm] = useState<boolean>(false);
-  const [addSingleProd, setAddSingleProd] = useState<boolean>(false);
+  const [openProductModal, setOpenProductModal] = useState<boolean>(false);
   const [priceModal, setPriceModal] = useState(false);
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
   const handleNextClick = () => {
     const invalidProductExists =
       purchaseOrder?.products?.some(
         (product) =>
-          product.price === undefined || product.quantity === undefined
+          product.unitPrice === undefined || product.quantity === undefined
       ) || !purchaseOrder?.products;
 
     if (invalidProductExists) {
@@ -60,23 +59,24 @@ export const Products = () => {
           },
         }}
         direction='column'
-        m={2}
+        my={2}
+        mx="auto"
       >
         <Grid
           mb={2}
-          Item
+          item
           sx={{ display: 'flex', justifyContent: 'space-between' }}
         >
           <Body1 fontSize={20} fontWeight={600}>
             {t('Purchase Order')}
           </Body1>
         </Grid>
-        <Grid Item mb={2}>
+        <Grid item mb={2}>
           <Body1 fontSize={20} fontWeight={500}>
             {t('PO #1')}
           </Body1>
         </Grid>
-        <Grid mb={2} Item sx={{ display: 'flex', justifyContent: 'row' }}>
+        <Grid mb={2} item sx={{ display: 'flex', justifyContent: 'row', alignItems: 'center' }}>
           <Grid
             sx={{
               borderRadius: (theme: any) => theme.spacing(2.5),
@@ -86,10 +86,14 @@ export const Products = () => {
               height: '20px',
             }}
           ></Grid>
-          <Grid>{t('Open')}</Grid>
+          <Grid>
+            <Body1 px={1} fontSize={16} fontWeight={500}>
+              {t('Open')}
+            </Body1>
+          </Grid>
         </Grid>
         <Grid
-          Item
+          item
           mt={2}
           sx={{ display: 'flex', justifyContent: 'space-between' }}
         >
@@ -116,11 +120,11 @@ export const Products = () => {
               {t('Date Order')}
             </Body2>
             <Body1 fontSize={15} fontWeight={500}>
-              {formatDate(purchaseOrder?.orderDate)}
+              {formatDate(purchaseOrder?.orderDate!)}
             </Body1>
           </Grid>
         </Grid>
-        <Grid Item mt={4}>
+        <Grid item mt={4}>
           <ProductOverview />
           {/* if im sure about anything is that we gotta get to a similar undrestanding and mutual workign environment */}
         </Grid>
@@ -149,12 +153,11 @@ export const Products = () => {
                 color: (theme: any) => theme.palette.primary.main,
                 cursor: 'pointer',
               }}
-              onClick={() => setAddSingleProd(true)}
+              onClick={() => setOpenProductModal(true)}
             >
               {t('Add Product')}
             </Body2>
           </Box>
-          {addSingleProd && <AddSingleProduct />}
         </Grid>
         <Divider />
         <Grid
@@ -200,8 +203,8 @@ export const Products = () => {
           </Button>
         </Box>
         <AddMultipleProductModal
-          open={addSingleProd}
-          onClose={() => setAddSingleProd(false)}
+          open={openProductModal}
+          onClose={() => setOpenProductModal(false)}
         />
         <GetPermissionModal
           open={getPerm}

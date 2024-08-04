@@ -50,7 +50,7 @@ export const useCreateProduct = () => {
         queryClient.invalidateQueries('vendorProducts');
         navigate('/en/product/products');
       },
-      onError: (error) => {
+      onError: (error: any) => {
         setAlert({
           open: true,
           message: error.message,
@@ -332,6 +332,17 @@ export const useDeleteProductImage = (productId: string) => {
   );
 };
 
+export interface BusinessDetailsResponse {
+  address: string;
+  country: string;
+  currencyType: string;
+  email: string;
+  name: string;
+  phone: string;
+  website?: string;
+  [property: string]: any;
+}
+
 const fetchBusinessDetails = async (branchId: string, token: string) => {
   const response = await fetch(`${BASE_URL}/business`, {
     headers: {
@@ -340,9 +351,10 @@ const fetchBusinessDetails = async (branchId: string, token: string) => {
     },
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<BusinessDetailsResponse>;
 };
 export const useGetBusinessDetails = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);

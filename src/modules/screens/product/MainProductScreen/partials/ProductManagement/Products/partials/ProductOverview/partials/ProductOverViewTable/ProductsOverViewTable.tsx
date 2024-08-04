@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import { useGetVendorDetails } from 'apis/Vendor/VendorApi';
 import { getCurrentDate } from 'helpers/date';
 import { useAtom } from 'jotai';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 import {
   Box,
@@ -22,15 +22,15 @@ import { purchaseOrderAtom } from '../../../../../NewPurchaseOrder';
 
 export const ProductOverviewTable = () => {
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
-  const [prices, setPrices] = useState([]);
-  const [quantity, setQuantity] = useState([]);
+  const [prices, setPrices] = useState<number[]>([]);
+  const [quantity, setQuantity] = useState<number[]>([]);
   const { id } = useParams();
   const [modal, setModal] = useState(false);
   const [selectedItem, setSelectedItem] = useState({
     id: '',
     index: 0,
   });
-  const { data: vendorDetails } = useGetVendorDetails(id);
+  const { data: vendorDetails } = useGetVendorDetails(id!);
   useEffect(() => {
     const products = purchaseOrder?.products;
     let totalPrice = 0;
@@ -65,6 +65,10 @@ export const ProductOverviewTable = () => {
       setPurchaseOrder({
         ...purchaseOrder,
         vendor: {
+          address: '',
+          email: '',
+          phone: '',
+          ...purchaseOrder.vendor,
           id: vendorDetails?.id,
           name: `${vendorDetails?.firstName} ${vendorDetails?.lastName}`,
         },
@@ -148,18 +152,6 @@ export const ProductOverviewTable = () => {
           </TableHead>
           <TableBody>
             {purchaseOrder?.products?.map((row, index) => {
-              const totalPrice = isNaN(
-                prices[index] * quantity[index] +
-                  prices[index] * quantity[index] * (row.vat / 100)
-              )
-                ? 0
-                : (
-                    Math.floor(
-                      (prices[index] * quantity[index] +
-                        prices[index] * quantity[index] * (row.vat / 100)) *
-                        100
-                    ) / 100
-                  ).toFixed(2);
               return (
                 <TableRow
                   key={row.id}
@@ -198,35 +190,24 @@ export const ProductOverviewTable = () => {
                         },
                       }}
                       sx={{ width: '60px' }}
-                      value={quantity[index]}
+                      value={row.quantity}
                       onChange={(e) => {
-                        const newQuantities = [...quantity];
-                        newQuantities[index] = Number(e.target.value);
-
+                        const quantity = Number(e.target.value);
                         // Calculate the VAT and subtotal with the new quantity
-                        const vatAmount =
-                          prices[index] *
-                          newQuantities[index] *
-                          (row.vat / 100);
-                        const subtotal = prices[index] * newQuantities[index];
-
-                        // Format vatAmount and subtotal to two decimal places
-                        // vatAmount = Number(vatAmount.toFixed(2));
-                        // subtotal = Number(subtotal.toFixed(2));
-
-                        setQuantity(newQuantities);
+                        const vatAmount = row.unitPrice * quantity * (row.vat / 100);
+                        const subtotal = row.unitPrice * quantity;
 
                         // Update the VAT, subtotal, and total in the purchaseOrder state
                         const updatedProducts = purchaseOrder.products.map(
                           (product) =>
                             product.id === row.id
                               ? {
-                                  ...product,
-                                  vatAmount,
-                                  subtotal,
-                                  total: vatAmount + subtotal,
-                                  quantity: newQuantities[index],
-                                }
+                                ...product,
+                                vatAmount,
+                                subtotal,
+                                total: vatAmount + subtotal,
+                                quantity: quantity,
+                              }
                               : product
                         );
                         setPurchaseOrder({
@@ -249,33 +230,23 @@ export const ProductOverviewTable = () => {
                       sx={{
                         width: '100px',
                       }}
-                      value={prices[index]}
+                      value={row.unitPrice}
                       onChange={(e) => {
-                        const newPrices = [...prices];
-                        newPrices[index] = Number(e.target.value);
+                        const price = Number(e.target.value);
+                        const vatAmount = price * row.quantity * (row.vat / 100);
+                        const subtotal = price * row.quantity;
 
-                        // Calculate the VAT and subtotal with the new price
-                        const vatAmount =
-                          newPrices[index] * quantity[index] * (row.vat / 100);
-                        const subtotal = newPrices[index] * quantity[index];
-
-                        // Format vatAmount and subtotal to two decimal places
-                        // vatAmount = Number(vatAmount.toFixed(2));
-                        // subtotal = Number(subtotal.toFixed(2));
-
-                        setPrices(newPrices);
-
-                        // Update the VAT, subtotal, and total in the purchaseOrder state
                         const updatedProducts = purchaseOrder.products.map(
                           (product) =>
                             product.id === row.id
                               ? {
-                                  ...product,
-                                  vatAmount,
-                                  subtotal,
-                                  total: vatAmount + subtotal,
-                                  price: newPrices[index],
-                                }
+                                ...product,
+                                vatAmount,
+                                subtotal,
+                                total: vatAmount + subtotal,
+                                unitPrice: price,
+                                price: price,
+                              }
                               : product
                         );
                         setPurchaseOrder({
@@ -289,7 +260,7 @@ export const ProductOverviewTable = () => {
                     {row.vat}
                   </TableCell>
                   <TableCell sx={{ padding: '5px 2px' }} align='center'>
-                    {totalPrice}
+                    {row.total}
                   </TableCell>
                   <TableCell sx={{ padding: '5px 2px' }} align='center'>
                     {' '}

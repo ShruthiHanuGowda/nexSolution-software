@@ -24,7 +24,7 @@ const fetchVendors = async (accessToken: string, branchId: string) => {
     throw new Error(json?.error ?? 'Network response was not ok');
   }
 
-  return response.json() as Promise<{results: {id: string, name: string}[]}>;
+  return response.json() as Promise<{ results: { id: string, name: string }[] }>;
 };
 
 export const useGetVendors = () => {
@@ -91,6 +91,18 @@ export const useCreateVendor = () => {
   );
 };
 
+export interface VendorDetailsResponse {
+  address?: string;
+  email?: string;
+  firstName: string;
+  id: string;
+  lastName: string;
+  phone: string;
+  vatNumber?: string;
+  website?: string;
+  [property: string]: any;
+}
+
 const fetchVendorDetails = async (
   vendorId: string,
   branchId: string,
@@ -103,9 +115,10 @@ const fetchVendorDetails = async (
     },
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<VendorDetailsResponse>;
 };
 export const useGetVendorDetails = (vendorId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -216,11 +229,34 @@ export const useDeleteVendor = () => {
   );
 };
 
+export interface GetVendorProductsListResponse {
+  currentPage: number;
+  lastPage: number;
+  maxItemsCount: number;
+  results: {
+    barcode: string;
+    brand: string;
+    businessCost: number;
+    categoryName: string;
+    currencyType: string;
+    id: string;
+    name: string;
+    orderLevel: number;
+    quantity: number;
+    size: string;
+    vat: number;
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
+
+
 const fetchVendorProducts = async (
   branchId: string,
   vendorId: string,
   query: string,
-  page: string,
+  page: number,
   token: string
 ) => {
   const response = await fetch(
@@ -233,13 +269,14 @@ const fetchVendorProducts = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<GetVendorProductsListResponse>;
 };
 export const useGetVendorProducts = (
   vendorId: string,
-  page: string,
+  page: number,
   query: string
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);

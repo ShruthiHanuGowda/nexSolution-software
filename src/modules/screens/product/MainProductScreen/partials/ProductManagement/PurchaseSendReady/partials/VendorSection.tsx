@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Box } from '@mui/system';
 import { useFormik } from 'formik';
 import { atom, useAtom, useSetAtom } from 'jotai';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { purchaseVendorSchema } from 'schemas';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -14,7 +14,7 @@ import { purchaseOrderAtom } from '../../NewPurchaseOrder';
 import VendorInfo from '../VendorInfo';
 import VendorInputForm from '../VendorInputForm';
 
-export const purchaseVendorErrorAtom = atom('');
+export const purchaseVendorErrorAtom = atom<any>('');
 const VendorSection = () => {
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
   const [editMode, setEditMode] = useState(false);
@@ -24,11 +24,12 @@ const VendorSection = () => {
     setPurchaseOrder({
       ...purchaseOrder,
       vendor: {
+        id: '',
         ...purchaseOrder?.vendor,
-        name: values?.vendorName,
-        email: values?.vendorEmail,
-        address: values?.vendorAddress,
-        phone: values?.vendorPhone,
+        name: values?.vendorName ?? '',
+        email: values?.vendorEmail ?? '',
+        address: values?.vendorAddress ?? '',
+        phone: values?.vendorPhone ?? '',
       },
     });
     setEditMode(false);
@@ -149,11 +150,12 @@ const VendorSection = () => {
                 setPurchaseOrder({
                   ...purchaseOrder,
                   vendor: {
+                    id: '',
                     ...purchaseOrder?.vendor,
-                    name: vendor?.name,
-                    email: vendor?.email,
-                    address: vendor?.address,
-                    phone: vendor?.phoneNumber,
+                    name: values?.vendorName ?? '',
+                    email: values?.vendorEmail ?? '',
+                    address: values?.vendorAddress ?? '',
+                    phone: values?.vendorPhone ?? '',
                   },
                 });
                 setEditMode(false);

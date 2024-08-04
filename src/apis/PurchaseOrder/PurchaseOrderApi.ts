@@ -1,6 +1,5 @@
 import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
-import axios from 'axios';
 import dayjs from 'dayjs';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
@@ -199,7 +198,7 @@ const createPurchaseOrder = async (
     body: JSON.stringify(validpurchaseOrder),
   });
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -282,6 +281,40 @@ export const useDeletePurchaseOrder = () => {
         queryClient.refetchQueries('purchaseOrders');
       },
     }
+  );
+};
+
+
+const sendPurchaseOrder = async (
+  branchId: string,
+  id: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/purchaseOrder/${id}/send`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      branchId,
+    },
+  });
+  if (!response.ok) {
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useSendPurchaseOrder = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useMutation(
+    (id: string) => {
+      if (!loginResponse?.accessToken || !id) {
+        throw new Error('Access token is not available');
+      }
+      return sendPurchaseOrder(branchId!, id, loginResponse?.accessToken);
+    },
   );
 };
 
@@ -375,19 +408,49 @@ export const usePurchaseReorder = () => {
   );
 };
 
-export const purchaseOrderSupplierReceiptNumberApi = async (
+const updateSupplierReceiptNumberApi = async (
+  branchId: string,
   id: string,
-  supplierReceiptNumber: string
-): Promise<any> => {
-  const response = await axios.patch(
-    `${BASE_URL}/purchaseOrder/${id}/supplierReceiptNumber`,
-    { supplierReceiptNumber }
-  );
-  if (response.status !== 200) {
-    throw new Error(response.statusText);
+  supplierReceiptNumber: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/purchaseOrder/${id}/supplierReceiptNumber`, {
+    method: 'PATCH',
+    headers: {
+      token: token,
+      branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ supplierReceiptNumber })
+  });
+  if (!response.ok) {
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.data;
+  return response.json();
 };
+
+export const useUpdateSupplierReceiptNumberApi = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useMutation(
+    ({ id, supplierReceiptNumber }: { id: string, supplierReceiptNumber: string }) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateSupplierReceiptNumberApi(branchId!, id, supplierReceiptNumber, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.invalidateQueries('purchaseOrderDetails');
+      },
+    }
+  );
+};
+
+
 
 const fetchPurchaseChangeStatus = async (
   branchId: string,

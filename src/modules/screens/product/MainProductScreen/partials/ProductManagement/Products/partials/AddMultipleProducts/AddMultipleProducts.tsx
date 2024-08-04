@@ -1,12 +1,11 @@
+import { useTheme } from '@emotion/react';
+import Backdrop from '@mui/material/Backdrop';
+import Fade from '@mui/material/Fade';
+import { GetVendorProductsListResponse, useGetVendorProducts } from 'apis/Vendor/VendorApi';
+import { useAtom } from 'jotai';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
-import { useTheme } from '@emotion/react';
-import { useMediaQuery } from '@mui/material';
-import Backdrop from '@mui/material/Backdrop';
-import Fade from '@mui/material/Fade';
-import { useGetVendorProducts } from 'apis/Vendor/VendorApi';
-import { useAtom } from 'jotai';
 
 import {
   Box,
@@ -38,18 +37,18 @@ export const AddMultipleProductModal: React.FunctionComponent<
   const theme = useTheme();
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
-  const { data: vendorProducts } = useGetVendorProducts(id, page, query);
+  const { data: vendorProducts } = useGetVendorProducts(id!, page, query);
 
-  const [productList, setProductList] = useState<any[]>(
-    vendorProducts?.results?.map((result: any) => ({
+  const [productList, setProductList] = useState<GetVendorProductsListResponse['results']>(
+    vendorProducts?.results?.map((result) => ({
       ...result,
       checked: false,
-    }))
+    })) ?? []
   );
 
   const [productSelected, setProductSelected] = useState<any[]>([]);
 
-  const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
+  // const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
 
   useEffect(() => {
     if (vendorProducts) {
@@ -80,13 +79,29 @@ export const AddMultipleProductModal: React.FunctionComponent<
     // Create a new array that only includes unique products
     const uniqueProducts = Array.from(
       new Set(combinedProducts.map((product) => product.id))
-    ).map((id) => combinedProducts.find((product) => product.id === id));
+    ).map((id) => {
+      let product = combinedProducts.find((product) => product.id === id);
+      if (product && product.unitPrice == null) {
+        const unitPrice = product.unitPirce ?? product.businessCost;
+        const quantity = (!product.quantity || (product.quantity ?? 0) < 1) ? 1 : product.quantity;
+        const subtotal = unitPrice * quantity;
+        const vatAmount = subtotal * (product.vat / 100);
+
+        product.vatAmount = vatAmount;
+        product.subtotal = subtotal;
+        product.total = (subtotal + vatAmount).toFixed(2);
+        product.quantity = quantity;
+        product.unitPrice = unitPrice;
+        product.price = unitPrice;
+      }
+      return product;
+    }).filter(id => !!id);
 
     setPurchaseOrder({
       ...purchaseOrder,
-      products: uniqueProducts,
+      products: uniqueProducts ?? [],
     });
-    setProductList(vendorProducts?.results);
+    setProductList(vendorProducts?.results ?? []);
     onClose();
   };
   return (
@@ -180,7 +195,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
                 setProductList={setProductList}
               />
             </Grid>
-            {Math.ceil(vendorProducts?.maxItemsCount / 10) > 1 && (
+            {Math.ceil((vendorProducts?.maxItemsCount ?? 0) / 10) > 1 && (
               <Pagination
                 sx={{
                   '& .MuiPaginationItem-previousNext ': {
@@ -188,8 +203,8 @@ export const AddMultipleProductModal: React.FunctionComponent<
                   },
                   mt: 2,
                 }}
-                size={!isMatch ? 'large' : 'medium'}
-                count={Math.ceil(vendorProducts?.maxItemsCount / 10)}
+                size={'medium'}
+                count={Math.ceil((vendorProducts?.maxItemsCount ?? 0) / 10)}
                 defaultPage={1}
                 shape='rounded'
                 onChange={(event, value) => setPage(value)}
@@ -207,14 +222,13 @@ export const AddMultipleProductModal: React.FunctionComponent<
               }}
             >
               <Button
-                mr={2}
                 sx={{ mr: 1 }}
                 variant='outlined'
                 onClick={() => onClose()}
               >
                 {t('Cancel')}
               </Button>
-              <Button ml={2} variant='contained' onClick={handleCreate}>
+              <Button sx={{ ml: 2 }} variant='contained' onClick={handleCreate}>
                 {t('Create')}
               </Button>
             </Grid>

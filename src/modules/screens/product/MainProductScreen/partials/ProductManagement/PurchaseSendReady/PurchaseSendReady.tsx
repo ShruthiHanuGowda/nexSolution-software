@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { styled } from '@mui/material';
+import { Skeleton, styled } from '@mui/material';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useGetBusinessDetails } from 'apis/Product/ProductApi';
 import { useCreatePurchaseOrder } from 'apis/PurchaseOrder/PurchaseOrderApi';
 import { useFormik } from 'formik';
 import { useAtom, useAtomValue } from 'jotai';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { purchaseRecipientSchema } from 'schemas';
 
 import {
@@ -19,6 +19,7 @@ import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 
 import { purchaseOrderAtom } from '../NewPurchaseOrder';
 
+import { useNavigate } from 'react-router-dom';
 import { NewAddressForm } from './partials/NewAddressForm/NewAddressForm';
 import VendorSection, {
   purchaseVendorErrorAtom,
@@ -30,12 +31,13 @@ export const PurchaseSendReady = () => {
   const VendorError = useAtomValue(purchaseVendorErrorAtom);
   const { t } = useTranslation();
   const [sendModal, setSendModal] = useState(false);
+  const navigate = useNavigate();
 
-  function handleAddressChange(event: React.ChangeEvent<HTMLInputElement>) {
+  function handleAddressChange(event: any) {
     setAddress((event.target as HTMLInputElement).value);
   }
   const createPurchaseOrder = useCreatePurchaseOrder();
-  const { data: businessData } = useGetBusinessDetails();
+  const { isLoading, data: businessData } = useGetBusinessDetails();
 
   const onSubmit = async (values, actions) => {
     setPurchaseOrder({
@@ -192,7 +194,12 @@ export const PurchaseSendReady = () => {
                     {t('Name')}
                   </Body2>
                   <Body1 fontSize={15} fontWeight={500}>
-                    {businessData?.name}
+                    {
+                      isLoading ?
+                        <Skeleton variant='text' width={"100px"} /> :
+                        businessData?.name
+                    }
+
                   </Body1>
                 </Grid>
                 <Grid item lg={12} mt={3}>
@@ -205,7 +212,12 @@ export const PurchaseSendReady = () => {
                     {t('Address')}
                   </Body2>
                   <Body1 fontSize={15} fontWeight={500}>
-                    {businessData?.address}
+                    {
+                      isLoading ?
+                        <Skeleton variant='text' width={"100px"} /> :
+                        businessData?.address
+                    }
+
                   </Body1>
                 </Grid>
                 <Grid item lg={12} mt={3}>
@@ -218,7 +230,12 @@ export const PurchaseSendReady = () => {
                     {t('Email')}
                   </Body2>
                   <Body1 fontSize={15} fontWeight={500}>
-                    {businessData?.email}
+                    {
+                      isLoading ?
+                        <Skeleton variant='text' width={"100px"} /> :
+                        businessData?.email
+                    }
+
                   </Body1>
                 </Grid>
                 <Grid item lg={12} mt={3}>
@@ -231,7 +248,12 @@ export const PurchaseSendReady = () => {
                     {t('Phone Number')}
                   </Body2>
                   <Body1 fontSize={15} fontWeight={500}>
-                    {businessData?.phone}
+                    {
+                      isLoading ?
+                        <Skeleton variant='text' width={"100px"} /> :
+                        businessData?.phone
+                    }
+
                   </Body1>
                 </Grid>
               </>
@@ -244,29 +266,7 @@ export const PurchaseSendReady = () => {
                 setFieldValue={setFieldValue}
               />
             )}
-            {address === 'newAddress' && (
-              <Grid
-                container
-                lg={8}
-                sx={{
-                  width: 'auto',
-                  maxWidth: '600px !important',
-                  justifyContent: 'end',
-                }}
-                direction='row'
-                mt={2}
-                mb={2}
-                ml={2}
-              >
-                <Button
-                  sx={{ borderRadius: '10px !important', px: 5 }}
-                  variant='contained'
-                  type='submit'
-                >
-                  {t('Save')}
-                </Button>
-              </Grid>
-            )}
+
           </Grid>
         </form>
       </Grid>
@@ -285,10 +285,11 @@ export const PurchaseSendReady = () => {
         mb={2}
         ml={2}
       >
-        <Button variant='outlined' sx={{ px: 4, mr: '1rem !important' }}>
-          {t('Cancel')}
+        <Button variant='outlined' sx={{ px: 4, mr: '1rem !important' }} onClick={() => navigate(-1)}>
+          {t('Previous')}
         </Button>
         <Button
+          loading={isLoading}
           sx={{ px: 5 }}
           variant='contained'
           // type='submit'
