@@ -25,6 +25,7 @@ import { useAtom } from 'jotai';
 import { globalErrorAtom, globalLoadingAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import { CircularProgress } from '@mui/material';
 import { useDispatch } from 'react-redux';
+import { useQueryClient } from 'react-query';
 
 
 export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
@@ -43,10 +44,10 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   const { id } = useParams();
   const [updateEmployeeProfileImageMutation] =
     useUpdateEmployeeProfileImageMutation();
-  const [isLoading, setLoading ] = useAtom(globalLoadingAtom);
-  const [, setErrorMessage ] = useAtom(globalErrorAtom);
-  const [, setSuccessMessage ] = useAtom(globalSuccessAtom);
-  const dispatch = useDispatch();
+  const [isLoading, setLoading] = useAtom(globalLoadingAtom);
+  const [, setErrorMessage] = useAtom(globalErrorAtom);
+  const [, setSuccessMessage] = useAtom(globalSuccessAtom);
+  const queryClient = useQueryClient();
 
   const updateEmployeeProfileImage = async (file) => {
     const formData = new FormData();
@@ -62,9 +63,11 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
     }
 
     setSuccessMessage(t('The employee image has been successfully updated'));
+    queryClient.refetchQueries(['employees']);
+    queryClient.refetchQueries(['employee']);
 
   };
-  const imageFileOnChangeHandler = async(e) => {
+  const imageFileOnChangeHandler = async (e) => {
     const file = e.target.files[0];
     if (!file) {
       return;
@@ -72,8 +75,6 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
     }
     setLoading(true);
     await updateEmployeeProfileImage(file);
-
-    dispatch(employeesApi.util.resetApiState());
   };
   return (
     <Box sx={{ width: '100%', pr: { lg: 7, xs: 2 }, pl: { lg: 9, xs: 2 } }}>
@@ -95,14 +96,14 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
           }}
         >
           <Box sx={{ position: 'relative' }}>
-            <Box sx={{ width: { lg: 128, xs: 50 }, height: { lg: 128, xs: 50 }, position: 'relative' , overflow:'hidden', borderRadius:'80px'}}>
+            <Box sx={{ width: { lg: 128, xs: 50 }, height: { lg: 128, xs: 50 }, position: 'relative', overflow: 'hidden', borderRadius: '80px' }}>
               <Avatar
                 src={props.image}
-                sx={{ width: { lg: 128, xs: 50 }, height: { lg: 128, xs: 50 },filter: isLoading?'blur(8px)':'blur(0)' }}
+                sx={{ width: { lg: 128, xs: 50 }, height: { lg: 128, xs: 50 }, filter: isLoading ? 'blur(8px)' : 'blur(0)' }}
               />
               {
                 isLoading &&
-                <CircularProgress  sx={{ position:'absolute',top:30,left:30 , color:'#fff'}} size="4rem"/>
+                <CircularProgress sx={{ position: 'absolute', top: 30, left: 30, color: '#fff' }} size="4rem" />
               }
             </Box>
             <ButtonBase
