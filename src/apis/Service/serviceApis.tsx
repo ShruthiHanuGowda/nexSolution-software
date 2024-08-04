@@ -464,7 +464,7 @@ export const useUpdateEmployeesService = () => {
   const queryClient = useQueryClient();
 
   const mutation = useMutation(
-    ({ employeeId, updatedService }: { employeeId: string, updatedService: { items: { service: string, duration: number, price: number, isActive: boolean }[] } }) => {
+    ({ employeeId, updatedService }: { employeeId: string, updatedService: { items: { service: string, duration: number, price: number, isActive: boolean ,enableOnlineBooking:boolean}[] } }) => {
       if (!loginResponse?.accessToken || !employeeId) {
         throw new Error('Access token is not available');
       }

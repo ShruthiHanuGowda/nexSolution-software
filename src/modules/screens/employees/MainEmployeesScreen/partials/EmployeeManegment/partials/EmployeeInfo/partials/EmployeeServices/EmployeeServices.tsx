@@ -30,11 +30,11 @@ export const EmployeeServices = () => {
   const [durations, setDurations] = useState({});
   const [prices, setPrices] = useState({});
   const enableAllService = useEnableAllEmployeesService(id!);
-  const toggleAdditionalOptionsVisibility = (serviceId) => {
-    setVisibleAdditionalOptions((prevState) => {
-      if (prevState.includes(serviceId)) {
+  const toggleAdditionalOptionsVisibility = (serviceId:string) => {
+    setVisibleAdditionalOptions((prevState:any) => {
+      if (prevState.includes(serviceId as never)) {
         // If the ID is already in the array, remove it
-        return prevState.filter((id) => id !== serviceId);
+        return prevState.filter((id:string) => id !== serviceId);
       } else {
         // If the ID is not in the array, add it
         return [...prevState, serviceId];
@@ -61,7 +61,7 @@ export const EmployeeServices = () => {
     };
 
     updateEmployeeServiceMutation({
-      employeeId: id,
+      employeeId: id!,
       updatedService: newService,
     });
   };
@@ -84,7 +84,7 @@ export const EmployeeServices = () => {
     };
 
     updateEmployeeServiceMutation({
-      employeeId: id,
+      employeeId: id!,
       updatedService: newService,
     });
 
@@ -141,7 +141,7 @@ export const EmployeeServices = () => {
               </Body1>
             </ButtonBase> */}
           </Box>
-          {cat?.services?.map((item, index) => (
+          {cat?.services?.map((item) => (
             <Grid
               container
               direction='column'
@@ -169,7 +169,7 @@ export const EmployeeServices = () => {
                       checked={item?.isActive}
                       onChange={() => {
                         updateEmployeeServiceMutation({
-                          employeeId: id,
+                          employeeId: id!,
                           updatedService: {
                             items: [
                               {
@@ -216,8 +216,8 @@ export const EmployeeServices = () => {
                     }}
                     value={durations[item?.duration] || item?.duration}
                     onChange={(e) => handleDurationChange(e, item)}
-                    style={{
-                      '& .MuiInputBase-root': { border: 'none' },
+                    sx={{
+                      '&.MuiInputBase-root': { border: 'none' },
                       paddingLeft: '16px',
                       fontSize: '16px',
                       width: '80px',
@@ -248,7 +248,7 @@ export const EmployeeServices = () => {
                     }}
                     value={prices[item?.price] || item?.price}
                     onChange={(e) => handlePriceChange(e, item)}
-                    style={{
+                    sx={{
                       '& .MuiInputBase-root': { border: 'none' },
                       paddingLeft: '16px',
                       fontSize: '16px',
@@ -258,7 +258,7 @@ export const EmployeeServices = () => {
                   />
                 </Grid>
               </Grid>
-              {!visibleAdditionalOptions?.includes(item?.service?.id) ? (
+              {!visibleAdditionalOptions?.includes(item?.service?.id as never) ? (
                 <Grid item ml={6}>
                   <Body2
                     fontWeight={500}
@@ -275,7 +275,7 @@ export const EmployeeServices = () => {
                   </Body2>
                 </Grid>
               ) : null}
-              {visibleAdditionalOptions?.includes(item?.service?.id) ? (
+              {visibleAdditionalOptions?.includes(item?.service?.id as never) ? (
                 <Grid id='additional' container direction='row'>
                   <Grid
                     item
@@ -292,6 +292,7 @@ export const EmployeeServices = () => {
                       {'Enable in online booking'}
                     </Body2>
                     <FormControlLabel
+                      label=''
                       sx={{
                         '& .MuiTypography-root': {
                           fontSize: matches ? '12px' : '16px',
@@ -303,7 +304,7 @@ export const EmployeeServices = () => {
                           checked={item?.enableOnlineBooking}
                           onChange={() => {
                             updateEmployeeServiceMutation({
-                              employeeId: id,
+                              employeeId: id!,
                               updatedService: {
                                 items: [
                                   {
@@ -334,11 +335,11 @@ export const EmployeeServices = () => {
                     mt={3}
                     ml={6}
                   >
-                    <Body2 fontSize={{ lg: 15, xs: 12 }} fontWeigh={500}>
+                    <Body2 fontSize={{ lg: 15, xs: 12 }} fontWeight={500}>
                       {t('Online booking')}
                     </Body2>
                     <Body2
-                      fontWeigh={600}
+                      fontWeight={600}
                       fontSize={{ lg: 14, xs: 12 }}
                       sx={{
                         color: '#5546A0',

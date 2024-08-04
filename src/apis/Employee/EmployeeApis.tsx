@@ -14,6 +14,34 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { ROUTES } from '@flyksoft/routes/router';
 import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 
+ interface GetEmployeeServicesResponse {
+  results: {
+    categoryName: string;
+    services: {
+      currencyType: string;
+      directLink: string;
+      duration: number;
+      enableOnlineBooking: boolean;
+      finishingTime: number;
+      isActive: boolean;
+      price: number;
+      processingTime: number;
+      service: {
+        id: string;
+        name: string;
+      };
+    
+    }[];
+  
+  }[];
+  
+}
+
+
+
+
+
+
 const fetchEmployees = async (
   //   query: string,
   //   page: string,
@@ -107,7 +135,7 @@ const fetchEmployeeServices = async (
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<GetEmployeeServicesResponse>;
 };
 export const useGetEmployeeServices = (employeeId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
@@ -130,6 +158,7 @@ export const useGetEmployeeServices = (employeeId: string) => {
       enabled: !!employeeId && !!loginResponse?.accessToken,
     }
   );
+  
 };
 
 const fetchEmployeeLocations = async (
