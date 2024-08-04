@@ -47,7 +47,7 @@ export const useGetEmployees = (query?: string, archived?: boolean) => {
             headers: { branchId: branchId },
           }
         )
-        .then((x) => x.data),
+        .then((x) => x.data as TPaginatedAPIResult<TEmployee>),
   });
 };
 

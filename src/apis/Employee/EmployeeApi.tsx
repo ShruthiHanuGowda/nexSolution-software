@@ -2,11 +2,24 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 import { RootState } from '../../store/store';
 
+
 type Employee = {
   name: string;
   image: string;
   id: string;
 };
+
+interface SetEmployeeImageRequest {
+  
+  id: string;
+  image: string;
+
+}
+interface ResponseSetEmployeeImage {
+  
+  image: string;
+
+}
 const baseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_BASE_URL,
   prepareHeaders: (headers, { getState }) => {
@@ -36,6 +49,8 @@ const baseQuery = fetchBaseQuery({
 //   }
 //   return result;
 // };
+
+
 export const employeesApi = createApi({
   reducerPath: 'employeesApi',
   baseQuery: fetchBaseQuery({
@@ -105,7 +120,7 @@ export const employeesApi = createApi({
       }),
       invalidatesTags: ['employees', 'employee'],
     }),
-    getEmployeeDetails: builder.query<Employee, void>({
+    getEmployeeDetails: builder.query<Employee, {id:string}>({
       query: ({ id }) => `/employee/${id}/details`,
       providesTags: ['employee'],
     }),
@@ -116,7 +131,7 @@ export const employeesApi = createApi({
     getEmployeePermissions: builder.query<Employee, void>({
       query: ({ id }) => `/employee/${id}/permissions`,
     }),
-    updateEmployeeProfileImage: builder.mutation<void, void>({
+    updateEmployeeProfileImage: builder.mutation<ResponseSetEmployeeImage, SetEmployeeImageRequest>({
       query: ({ id, image }) => {
         const bodyFormData = new FormData();
         bodyFormData.append('image', image);
@@ -127,7 +142,34 @@ export const employeesApi = createApi({
           formData: true,
         };
       },
-      invalidatesTags: ['employees', 'employee'],
+      async onQueryStarted(args, { queryFulfilled, dispatch }) {
+      
+        try {
+
+            const { data: updatedImage } = await queryFulfilled;
+
+            dispatch(
+                employeesApi.util.updateQueryData('getEmployeeDetails', {id:args.id}, (draft) => {
+                  console.log('here');
+                  
+                  console.log(draft.image);
+                  
+                    // let project = draft?.find((item) => item?.id === args?.id);
+
+                    // project.thumbnail = updatedProject?.thumbnail;
+                    // project.title = updatedProject?.title;
+                    // project.category = updatedProject?.category;
+                    // project.description = updatedProject?.description;
+                    // project.demo = updatedProject?.demo;
+
+                })
+            )
+
+        } catch (error:any) {
+            console.log("test: "+error.message)
+        }
+
+    }
     }),
     getWorkingHours: builder.query<void, void>({
       query: ({ id, startDate, endDate }) =>

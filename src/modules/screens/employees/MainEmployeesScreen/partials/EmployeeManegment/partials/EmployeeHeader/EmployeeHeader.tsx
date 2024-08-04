@@ -21,6 +21,10 @@ import { ArchiveSvg } from '@flyksoft/icons/svg/common/ArchiveSvg';
 
 import { EmployeeHeaderProps } from './EmployeeHeader.type';
 import { EmployeeArchiveModal, EmployeeChangePassModal } from './partials';
+import { useAtom } from 'jotai';
+import { globalErrorAtom, globalLoadingAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
+import { CircularProgress } from '@mui/material';
+import ErrorSnakeBars from '@flyksoft/modules/Components/ErrorAndSuccessMessages/ErrorSnakeBars';
 export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   props
 ) => {
@@ -37,20 +41,31 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   const { id } = useParams();
   const [updateEmployeeProfileImageMutation] =
     useUpdateEmployeeProfileImageMutation();
+  const [isLoading, setLoading ] = useAtom(globalLoadingAtom);
+  const [, setErrorMessage ] = useAtom(globalErrorAtom);
+  const [, setSuccessMessage ] = useAtom(globalSuccessAtom);
 
   const updateEmployeeProfileImage = async (file) => {
     const formData = new FormData();
     formData.append('image', file);
     const imageUpdateResult = await updateEmployeeProfileImageMutation({
-      id: id,
+      id: id!,
       image: file,
     });
+    setLoading(false);
+    if (imageUpdateResult.error) {
+      return setErrorMessage(t(imageUpdateResult.error.data.error));
+    }
+
+    setSuccessMessage(t('The employee image has been successfully updated'));
   };
   const imageFileOnChangeHandler = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      setImageFile(file);
+    if (!file) {
+      return;
+      // setImageFile(file);
     }
+    setLoading(true);
     updateEmployeeProfileImage(file);
   };
   return (
@@ -73,10 +88,16 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
           }}
         >
           <Box sx={{ position: 'relative' }}>
-            <Avatar
-              src={props.image}
-              sx={{ width: { lg: 128, xs: 50 }, height: { lg: 128, xs: 50 } }}
-            />
+            <Box sx={{ width: { lg: 128, xs: 50 }, height: { lg: 128, xs: 50 }, position: 'relative' , overflow:'hidden', borderRadius:'80px'}}>
+              <Avatar
+                src={props.image}
+                sx={{ width: { lg: 128, xs: 50 }, height: { lg: 128, xs: 50 },filter: isLoading?'blur(8px)':'blur(0)' }}
+              />
+              {
+                isLoading &&
+                <CircularProgress  sx={{ position:'absolute',top:30,left:30 , color:'#fff'}} size="4rem"/>
+              }
+            </Box>
             <ButtonBase
               sx={{
                 border: (theme) => `1px solid ${theme.palette.grey[300]}`,
@@ -90,7 +111,7 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
                 width: { lg: 40, xs: 20 },
                 height: { lg: 40, xs: 20 },
               }}
-              onClick={() => inputRef.current.click()}
+              onClick={() => inputRef?.current?.click()}
             >
               <EditSvg style={{ width: matches ? '15px' : '40px' }} />
             </ButtonBase>
