@@ -258,7 +258,7 @@ export const useCreatePurchaseOrder = () => {
         setPurchaseOrder(initialPurchaseOrder);
         setAlert({
           open: true,
-          message: 'Purchase order successfully created!',
+          message: 'Purchaseorder successfully created!',
           severity: 'success',
         });
       },

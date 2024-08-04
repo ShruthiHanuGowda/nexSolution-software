@@ -75,9 +75,7 @@ export const NewPurchaseOrder = () => {
   );
 
   useEffect(() => {
-    if (!selectedVendor) {
-      setSelectedVendor(vendors?.[0]);
-    }
+    setSelectedVendor(vendors?.results?.[0]);
   }, [vendors])
 
   return (

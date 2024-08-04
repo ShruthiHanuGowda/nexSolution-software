@@ -20,6 +20,7 @@ import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { purchaseOrderAtom } from '../NewPurchaseOrder';
 
 import { useNavigate } from 'react-router-dom';
+import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import { NewAddressForm } from './partials/NewAddressForm/NewAddressForm';
 import VendorSection, {
   purchaseVendorErrorAtom,
@@ -28,10 +29,13 @@ import VendorSection, {
 export const PurchaseSendReady = () => {
   const [address, setAddress] = useState<string>('businessAddress');
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
+  const [, setError] = useAtom(globalErrorAtom);
+  const [, setSuccess] = useAtom(globalSuccessAtom);
   const VendorError = useAtomValue(purchaseVendorErrorAtom);
   const { t } = useTranslation();
   const [sendModal, setSendModal] = useState(false);
   const navigate = useNavigate();
+  const [loading, setLoading] = useState<boolean>(false);
 
   function handleAddressChange(event: any) {
     setAddress((event.target as HTMLInputElement).value);
@@ -58,7 +62,16 @@ export const PurchaseSendReady = () => {
     ) {
       return;
     }
-    createPurchaseOrder.mutate(purchaseOrder);
+    setSendModal(false);
+    setLoading(true);
+    createPurchaseOrder.mutate(purchaseOrder, {
+      onSuccess() {
+        setLoading(false);
+      },
+      onError(error: any, variables, context) {
+        setLoading(false);
+      },
+    });
   };
 
   const {
@@ -289,7 +302,7 @@ export const PurchaseSendReady = () => {
           {t('Previous')}
         </Button>
         <Button
-          loading={isLoading}
+          loading={isLoading || loading}
           sx={{ px: 5 }}
           variant='contained'
           // type='submit'
@@ -301,7 +314,7 @@ export const PurchaseSendReady = () => {
             (errors && Object.keys(errors).length > 0)
           }
         >
-          {t('Next')}
+          {t('Create')}
         </Button>
       </Grid>
       <AlertModal
