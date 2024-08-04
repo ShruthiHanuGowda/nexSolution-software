@@ -22,8 +22,9 @@ import { ArchiveSvg } from '@flyksoft/icons/svg/common/ArchiveSvg';
 import { EmployeeHeaderProps } from './EmployeeHeader.type';
 import { EmployeeArchiveModal, EmployeeChangePassModal } from './partials';
 import { useAtom } from 'jotai';
-import { globalLoadingAtom } from 'store/jotai/globalAtom';
+import { globalErrorAtom, globalLoadingAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import { CircularProgress } from '@mui/material';
+import ErrorSnakeBars from '@flyksoft/modules/Components/ErrorAndSuccessMessages/ErrorSnakeBars';
 export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   props
 ) => {
@@ -41,6 +42,8 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   const [updateEmployeeProfileImageMutation] =
     useUpdateEmployeeProfileImageMutation();
   const [isLoading, setLoading ] = useAtom(globalLoadingAtom);
+  const [, setErrorMessage ] = useAtom(globalErrorAtom);
+  const [, setSuccessMessage ] = useAtom(globalSuccessAtom);
 
   const updateEmployeeProfileImage = async (file) => {
     const formData = new FormData();
@@ -50,6 +53,11 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
       image: file,
     });
     setLoading(false);
+    if (imageUpdateResult.error) {
+      return setErrorMessage(t(imageUpdateResult.error.data.error));
+    }
+
+    setSuccessMessage(t('The employee image has been successfully updated'));
   };
   const imageFileOnChangeHandler = (e) => {
     const file = e.target.files[0];

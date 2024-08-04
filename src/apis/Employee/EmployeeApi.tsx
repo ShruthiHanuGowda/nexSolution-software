@@ -120,7 +120,7 @@ export const employeesApi = createApi({
       }),
       invalidatesTags: ['employees', 'employee'],
     }),
-    getEmployeeDetails: builder.query<Employee, void>({
+    getEmployeeDetails: builder.query<Employee, {id:string}>({
       query: ({ id }) => `/employee/${id}/details`,
       providesTags: ['employee'],
     }),
@@ -142,8 +142,34 @@ export const employeesApi = createApi({
           formData: true,
         };
       },
+      async onQueryStarted(args, { queryFulfilled, dispatch }) {
       
-      invalidatesTags: ['employees', 'employee'],
+        try {
+
+            const { data: updatedImage } = await queryFulfilled;
+
+            dispatch(
+                employeesApi.util.updateQueryData('getEmployeeDetails', {id:args.id}, (draft) => {
+                  console.log('here');
+                  
+                  console.log(draft.image);
+                  
+                    // let project = draft?.find((item) => item?.id === args?.id);
+
+                    // project.thumbnail = updatedProject?.thumbnail;
+                    // project.title = updatedProject?.title;
+                    // project.category = updatedProject?.category;
+                    // project.description = updatedProject?.description;
+                    // project.demo = updatedProject?.demo;
+
+                })
+            )
+
+        } catch (error:any) {
+            console.log("test: "+error.message)
+        }
+
+    }
     }),
     getWorkingHours: builder.query<void, void>({
       query: ({ id, startDate, endDate }) =>
