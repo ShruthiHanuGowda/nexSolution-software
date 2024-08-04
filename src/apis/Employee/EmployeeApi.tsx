@@ -63,17 +63,17 @@ export const employeesApi = createApi({
     },
   }),
   tagTypes: [
-    'employees',
-    'employee',
-    'workingHours',
-    'employeeCompensation',
-    'notificationOptions',
+    'Employees',
+    'Employee',
+    'WorkingHours',
+    'EmployeeCompensation',
+    'NotificationOptions',
   ],
   endpoints: (builder) => ({
     getEmployees: builder.query<Employee[], void>({
       query: ({ showArchived = false, query, page = 1, itemCount }) =>
         `/employees?showArchived=${showArchived}&query=${query}&page=${page}&itemCount=${itemCount}`,
-      providesTags: ['employees'],
+      providesTags: ['Employees'],
     }),
     createEmployee: builder.mutation<Employee, Partial<Employee>>({
       query: (newEmployee) => ({
@@ -81,7 +81,7 @@ export const employeesApi = createApi({
         method: 'POST',
         body: newEmployee,
       }),
-      invalidatesTags: ['employees'],
+      invalidatesTags: ['Employees'],
       // onQueryStarted: (args, { dispatch, queryFulfilled }) => {
       //   return queryFulfilled.then(() => {
       //     // Navigate back here
@@ -97,7 +97,7 @@ export const employeesApi = createApi({
           body: updatedEmployee,
         };
       },
-      invalidatesTags: ['employees', 'employee'],
+      invalidatesTags: ['Employees', 'Employee'],
       onQueryStarted: (args, { dispatch, queryFulfilled }) => {
         return queryFulfilled.then(() => {
           // Navigate back here
@@ -110,7 +110,7 @@ export const employeesApi = createApi({
         url: `/employee/${id}`,
         method: 'DELETE',
       }),
-      invalidatesTags: ['employees'],
+      invalidatesTags: ['Employees'],
     }),
     archiveEmployee: builder.mutation<void, number>({
       query: ({ id }) => ({
@@ -118,15 +118,15 @@ export const employeesApi = createApi({
         method: 'PATCH',
         body: { isArchived: true },
       }),
-      invalidatesTags: ['employees', 'employee'],
+      invalidatesTags: ['Employees', 'Employee'],
     }),
     getEmployeeDetails: builder.query<Employee, {id:string}>({
       query: ({ id }) => `/employee/${id}/details`,
-      providesTags: ['employee'],
+      providesTags: ['Employee'],
     }),
     getEmployeenotificationOptions: builder.query<Employee, void>({
       query: ({ id }) => `/employee/${id}/notificationOptions`,
-      providesTags: ['notificationOptions'],
+      providesTags: ['NotificationOptions'],
     }),
     getEmployeePermissions: builder.query<Employee, void>({
       query: ({ id }) => `/employee/${id}/permissions`,
@@ -142,39 +142,12 @@ export const employeesApi = createApi({
           formData: true,
         };
       },
-      async onQueryStarted(args, { queryFulfilled, dispatch }) {
-      
-        try {
-
-            const { data: updatedImage } = await queryFulfilled;
-
-            dispatch(
-                employeesApi.util.updateQueryData('getEmployeeDetails', {id:args.id}, (draft) => {
-                  console.log('here');
-                  
-                  console.log(draft.image);
-                  
-                    // let project = draft?.find((item) => item?.id === args?.id);
-
-                    // project.thumbnail = updatedProject?.thumbnail;
-                    // project.title = updatedProject?.title;
-                    // project.category = updatedProject?.category;
-                    // project.description = updatedProject?.description;
-                    // project.demo = updatedProject?.demo;
-
-                })
-            )
-
-        } catch (error:any) {
-            console.log("test: "+error.message)
-        }
-
-    }
+      // invalidatesTags: ['Employees', 'Employee'],
     }),
     getWorkingHours: builder.query<void, void>({
       query: ({ id, startDate, endDate }) =>
         `/employee/${id}/workingHours?startDate=${startDate}&endDate=${endDate}`,
-      providesTags: ['workingHours'],
+      providesTags: ['WorkingHours'],
     }),
     createWorkingHours: builder.mutation<void, void>({
       query: ({ createWoringHourBody }) => {
@@ -184,7 +157,7 @@ export const employeesApi = createApi({
           body: createWoringHourBody,
         };
       },
-      invalidatesTags: ['workingHours'],
+      invalidatesTags: ['WorkingHours'],
     }),
     getWorkingHoursForDate: builder.query<void, void>({
       query: ({ employeeId, date }) =>
@@ -192,7 +165,7 @@ export const employeesApi = createApi({
     }),
     getEmployeeCompensation: builder.query<void, void>({
       query: ({ employeeId }) => `/employee/${employeeId}/compensation`,
-      providesTags: ['employeeCompensation'],
+      providesTags: ['EmployeeCompensation'],
     }),
     updateActiveCommissionTypesEmpmloyee: builder.mutation<void, number>({
       query: ({ id, activeCommissionTypes }) => ({
@@ -200,7 +173,7 @@ export const employeesApi = createApi({
         method: 'PATCH',
         body: activeCommissionTypes,
       }),
-      invalidatesTags: ['employeeCompensation'],
+      invalidatesTags: ['EmployeeCompensation'],
     }),
     updateNotificationOptionsEmployee: builder.mutation<void, number>({
       query: ({ id, notificationOptions }) => {
@@ -210,7 +183,7 @@ export const employeesApi = createApi({
           body: notificationOptions,
         };
       },
-      invalidatesTags: ['notificationOptions'],
+      invalidatesTags: ['NotificationOptions'],
     }),
   }),
 });
