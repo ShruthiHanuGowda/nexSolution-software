@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { Typography } from '@mui/material';
@@ -30,15 +30,47 @@ export const EmployeeServices = () => {
   const [durations, setDurations] = useState({});
   const [prices, setPrices] = useState({});
   const enableAllService = useEnableAllEmployeesService(id!);
-  const toggleAdditionalOptionsVisibility = (serviceId:string) => {
-    setVisibleAdditionalOptions((prevState:any) => {
+  const toggleAdditionalOptionsVisibility = (serviceId: string) => {
+    setVisibleAdditionalOptions((prevState: any) => {
       if (prevState.includes(serviceId as never)) {
         // If the ID is already in the array, remove it
-        return prevState.filter((id:string) => id !== serviceId);
+        return prevState.filter((id: string) => id !== serviceId);
       } else {
         // If the ID is not in the array, add it
         return [...prevState, serviceId];
       }
+    });
+  };
+
+  const [state , setState] = useState<any[]>([]);
+  useEffect(()=>{
+    setState(employeeServices?.results as any[])
+  }, [employeeServices]);
+
+
+  const toggleActive = (employeeId: string, newOption: any) => {
+    const newService = {
+      items: [
+        {
+
+          ...newOption,
+          service: newOption.service.id,
+        },
+      ],
+    };
+    
+    let newState = state.map(s=>{
+      if(s?.employee?.id == employeeId){
+        s.isActive = newOption.isActive;
+      }
+      return s
+    });
+
+    setState(newState);
+
+    updateEmployeeServiceMutation({
+      employeeId: employeeId,
+      updatedService: newService,
     });
   };
 
@@ -59,6 +91,15 @@ export const EmployeeServices = () => {
         },
       ],
     };
+
+    let newState = state.map(s=>{
+      if(s?.employee?.id == item?.employee?.id){
+        s.duration = newDuration;
+      }
+      return s
+    });
+
+    setState(newState);
 
     updateEmployeeServiceMutation({
       employeeId: id!,
@@ -83,6 +124,15 @@ export const EmployeeServices = () => {
       ],
     };
 
+    let newState = state.map(s=>{
+      if(s?.employee?.id == item?.employee?.id){
+        s.price = newPrice;
+      }
+      return s
+    });
+
+    setState(newState);
+
     updateEmployeeServiceMutation({
       employeeId: id!,
       updatedService: newService,
@@ -92,16 +142,16 @@ export const EmployeeServices = () => {
 
   return (
     <>
-    {isLoading&&
-      <Box>
-        <Skeleton variant="rounded" sx={{mt:2}} width={'96%'} height={220} />
-        <Skeleton variant="rounded" sx={{mt:2}} width={'96%'} height={220} />
-        <Skeleton variant="rounded" sx={{mt:2}} width={'96%'} height={220} />
-        <Skeleton variant="rounded" sx={{mt:2}} width={'96%'} height={220} />
-   
+      {isLoading &&
+        <Box>
+          <Skeleton variant="rounded" sx={{ mt: 2 }} width={'96%'} height={220} />
+          <Skeleton variant="rounded" sx={{ mt: 2 }} width={'96%'} height={220} />
+          <Skeleton variant="rounded" sx={{ mt: 2 }} width={'96%'} height={220} />
+          <Skeleton variant="rounded" sx={{ mt: 2 }} width={'96%'} height={220} />
+
         </Box>
-    }
-    
+      }
+
       <Box>
         <Typography
           fontWeight={600}
@@ -118,7 +168,7 @@ export const EmployeeServices = () => {
           {t('Select All')}
         </Typography>
       </Box>
-      {employeeServices?.results?.map((cat) => (
+      {state?.map((cat) => (
         <>
           <Box
             sx={{
@@ -166,21 +216,12 @@ export const EmployeeServices = () => {
                   }}
                   control={
                     <Switch
+                      value={item?.isActive }
                       checked={item?.isActive}
-                      onChange={() => {
-                        updateEmployeeServiceMutation({
-                          employeeId: id!,
-                          updatedService: {
-                            items: [
-                              {
-                                isActive: !item?.isActive,
-                                service: item?.service?.id,
-                                duration: item?.duration,
-                                price: item?.price,
-                                enableOnlineBooking: item?.enableOnlineBooking,
-                              },
-                            ],
-                          },
+                      onChange={(e) => {
+                        toggleActive(id!, {
+                          ...item,
+                          isActive: e?.target?.checked ?? false,
                         });
                       }}
                       name='employeeStatus'
@@ -214,7 +255,7 @@ export const EmployeeServices = () => {
                     inputProps={{
                       min: 0,
                     }}
-                    value={durations[item?.duration] || item?.duration}
+                    value={item?.duration}
                     onChange={(e) => handleDurationChange(e, item)}
                     sx={{
                       '&.MuiInputBase-root': { border: 'none' },
@@ -356,7 +397,7 @@ export const EmployeeServices = () => {
           ))}
         </>
       ))}
-  
+
     </>
   );
 };
