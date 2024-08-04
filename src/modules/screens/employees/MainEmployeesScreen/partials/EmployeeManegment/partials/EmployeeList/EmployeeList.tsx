@@ -135,47 +135,62 @@ export const EmployeeList = () => {
   
       }}
     >
-   
+    <Box
+        sx={{
+          width: '100%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flexDirection: 'row',
+          [theme.breakpoints.down('sm')]: {
+            justifyContent: 'space-between',
+          },
+        }}
+        mb={5}
+      >
+
+      <Skeleton variant="rounded" width={'90%'} height={51} />
+      </Box>
         
      
       <Box sx={{ display: 'grid', gap: 2.5, mt: { lg: 4, xs: 0 } }}>
-      <Skeleton variant="rounded" width={406} height={51} />
         <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
-        <Skeleton variant="circular" width={80} height={80} />
-        <Skeleton variant="text" sx={{ml:2}} height={30} width={150}/>
+        <Skeleton variant="circular" width={60} height={60} />
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={'60%'}/>
 
         
         </Box>
         <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
-        <Skeleton variant="circular" width={80} height={80} />
-        <Skeleton variant="text" sx={{ml:2}} height={30} width={150}/>
+        <Skeleton variant="circular" width={60} height={60} />
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={'60%'}/>
 
         
         </Box>
         <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
-        <Skeleton variant="circular" width={80} height={80} />
-        <Skeleton variant="text" sx={{ml:2}} height={30} width={150}/>
+        <Skeleton variant="circular" width={60} height={60} />
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={'60%'}/>
 
         
         </Box>
         <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
-        <Skeleton variant="circular" width={80} height={80} />
-        <Skeleton variant="text" sx={{ml:2}} height={30} width={150}/>
+        <Skeleton variant="circular" width={60} height={60} />
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={'60%'}/>
 
         
         </Box>
         <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
-        <Skeleton variant="circular" width={80} height={80} />
-        <Skeleton variant="text" sx={{ml:2}} height={30} width={150}/>
+        <Skeleton variant="circular" width={60} height={60} />
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={'60%'}/>
 
         
         </Box>
         <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
-        <Skeleton variant="circular" width={80} height={80} />
-        <Skeleton variant="text" sx={{ml:2}} height={30} width={150}/>
+        <Skeleton variant="circular" width={60} height={60} />
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={'60%'}/>
 
         
         </Box>
+       
      
       </Box>
 
@@ -192,7 +207,7 @@ export const EmployeeList = () => {
         }}
         mt={5}
       >
-         <Skeleton variant="rounded" width={406} height={51} />
+         <Skeleton variant="rounded" width={'90%'} height={51} />
       </Box>
      
       </Box>
