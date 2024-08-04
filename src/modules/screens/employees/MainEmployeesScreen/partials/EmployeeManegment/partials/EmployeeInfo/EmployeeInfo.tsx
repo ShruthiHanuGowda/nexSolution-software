@@ -184,11 +184,12 @@ export const EmployeeInfo = () => {
               <Box sx={{
                 display:'flex',
                 alignItems:'center',
+                width:'600px'
                 }}>
                 <Skeleton variant="circular" width={128} height={128} />
-                <Box sx={{ml:2}}>
-                <Skeleton variant="text" sx={{ fontSize: '1rem' }} width={200} />
-                <Skeleton variant="text" sx={{ fontSize: '1rem' }} width={200} />
+                <Box sx={{ml:2 , width:{lg:300 ,xs:200}}}>
+                <Skeleton variant="rounded"  width={'100%'} height={20} />
+                <Skeleton variant="text" sx={{ fontSize: '1rem' }} width={'100%'} />
                 </Box>
               </Box>
             </Grid>
@@ -201,19 +202,20 @@ export const EmployeeInfo = () => {
                     px: 2.2,
                     display:'flex',
                     flexDirection:'column',
-                    mt:3
+                    mt:3,
+                    width:{lg:200 ,xs:150}
                   }}
                  
                 >
-                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={150} />
-                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={150} />
-                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={150} />
-                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={150} />
-                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={150} />
-                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={150} />
-                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={150} />
+                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={'100%'} />
+                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={'100%'} />
+                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={'100%'} />
+                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={'100%'} />
+                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={'100%'} />
+                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={'100%'} />
+                   <Skeleton variant="text" sx={{ fontSize: '2rem',mt:2 }} width={'100%'} />
                 </Box>
-                <Skeleton variant="rounded" width={400} height={400} sx={{mt:3, ml:5}} />
+                <Skeleton variant="rounded" width={'50%'} height={400} sx={{mt:5, ml:5}} />
             
             </Grid>
           </Grid>
