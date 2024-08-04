@@ -18,17 +18,18 @@ import {
   Input,
   Switch,
 } from '@flyksoft/design';
+import { Skeleton } from '@mui/material';
 
 export const EmployeeServices = () => {
   const matches = useMediaQuery('(max-width:450px)');
   const { id } = useParams();
-  const { data: employeeServices } = useGetEmployeeServices(id);
+  const { data: employeeServices, isLoading } = useGetEmployeeServices(id!);
   const updateEmployeeServiceMutation = useUpdateEmployeesService();
   const { t } = useTranslation();
   const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
   const [durations, setDurations] = useState({});
   const [prices, setPrices] = useState({});
-  const enableAllService = useEnableAllEmployeesService(id);
+  const enableAllService = useEnableAllEmployeesService(id!);
   const toggleAdditionalOptionsVisibility = (serviceId) => {
     setVisibleAdditionalOptions((prevState) => {
       if (prevState.includes(serviceId)) {
@@ -86,9 +87,21 @@ export const EmployeeServices = () => {
       employeeId: id,
       updatedService: newService,
     });
+
   };
+
   return (
     <>
+    {isLoading&&
+      <Box>
+        <Skeleton variant="rounded" sx={{mt:2}} width={'96%'} height={220} />
+        <Skeleton variant="rounded" sx={{mt:2}} width={'96%'} height={220} />
+        <Skeleton variant="rounded" sx={{mt:2}} width={'96%'} height={220} />
+        <Skeleton variant="rounded" sx={{mt:2}} width={'96%'} height={220} />
+   
+        </Box>
+    }
+    
       <Box>
         <Typography
           fontWeight={600}
@@ -342,6 +355,7 @@ export const EmployeeServices = () => {
           ))}
         </>
       ))}
+  
     </>
   );
 };
