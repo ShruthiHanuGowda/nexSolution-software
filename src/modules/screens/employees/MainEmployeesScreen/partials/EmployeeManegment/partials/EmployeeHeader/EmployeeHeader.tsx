@@ -56,15 +56,16 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
       id: id!,
       image: file,
     });
-    setLoading(false);
+    
     if (imageUpdateResult.error) {
       //@ts-expect-error
       return setErrorMessage(t(imageUpdateResult.error.data.error));
     }
 
+    await queryClient.refetchQueries(['employees']);
+    await queryClient.refetchQueries(['employee']);
+    setLoading(false);
     setSuccessMessage(t('The employee image has been successfully updated'));
-    queryClient.refetchQueries(['employees']);
-    queryClient.refetchQueries(['employee']);
 
   };
   const imageFileOnChangeHandler = async (e) => {
