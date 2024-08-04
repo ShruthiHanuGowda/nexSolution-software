@@ -49,6 +49,7 @@ export const ProductPurchaseCheckout = () => {
   const [receiveModal, setReceiveModal] = useState<boolean>(false);
   const { t } = useTranslation();
   const { isLoading, data: purchaseOrdersDetails } = useGePurchaseOrderDetails(id!);
+
   const [loading, setLoading] = useState<boolean>(false);
   const setError = useSetAtom(globalErrorAtom);
   const setSuccess = useSetAtom(globalSuccessAtom);

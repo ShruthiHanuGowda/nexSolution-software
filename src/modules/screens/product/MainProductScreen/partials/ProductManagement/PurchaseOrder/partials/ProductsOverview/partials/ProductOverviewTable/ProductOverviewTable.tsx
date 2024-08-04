@@ -2,13 +2,15 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { Box } from '@mui/system';
 import {
+  fetchPurchaseOrderDetails,
+  PurchaseOrderDetailsResponse,
   useDeletePurchaseOrder,
   useGePurchaseOrderDetails,
   useGetPurchaseOrders,
   usePurchaseReorder,
 } from 'apis/PurchaseOrder/PurchaseOrderApi';
-import { formatDate } from 'helpers/date';
-import { useAtom } from 'jotai';
+import { formatDate, getCurrentDate } from 'helpers/date';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -34,6 +36,11 @@ import { ROUTES } from '@flyksoft/routes/router';
 
 import { purchaseOrdersFilterAtom } from '../../../ProductTableAndFilter/partials';
 
+import { loginResponseAtom } from 'apis/Login/AuthApi';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
+import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
+import { purchaseOrderAtom } from '../../../../../NewPurchaseOrder';
+import { initialPurchaseOrder } from '../../../../../NewPurchaseOrder/NewPurchaseOrder';
 import ProductOverViewPrinting from './ProductOverViewPrinting';
 
 export const ProductOverviewTable = () => {
@@ -56,10 +63,15 @@ export const ProductOverviewTable = () => {
 
   );
   const purchaseReorder = usePurchaseReorder();
+  const setError = useSetAtom(globalErrorAtom);
+  const setSuccess = useSetAtom(globalSuccessAtom);
+  const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
 
   const deletePurchasePrder = useDeletePurchaseOrder();
   const componentRefPrint = useRef(null);
-  const [componentRefPrintid, setcomponentRefPrintid] = useState();
+  const [componentRefPrintid, setcomponentRefPrintid] = useState<string | undefined>();
   const { data: purchaseOrdersDetails, refetch: purchaseOrdersDetailsrefetch } =
     useGePurchaseOrderDetails(componentRefPrintid ? componentRefPrintid : '');
   const handlePrint = useReactToPrint({
@@ -225,12 +237,52 @@ export const ProductOverviewTable = () => {
                           </MenuItem>
                           <MenuItem
                             sx={{ gap: 1, py: 1 }}
-                            onClick={() => {
-                              setSelectedPurchase(row?.id);
-                              // setReorderModal(true);
+                            onClick={async () => {
+                              if (!loginResponse) {
+                                return;
+                              }
+                              let purchaseOrderDetails: PurchaseOrderDetailsResponse | null = null;
+                              try {
+                                purchaseOrderDetails = await fetchPurchaseOrderDetails(branchId!, row.id, loginResponse?.accessToken);
+                              } catch (error) {
+                                setError("Faild to get purchaseorder details");
+                                return;
+                              }
+
+                              setPurchaseOrder({
+                                ...initialPurchaseOrder,
+                                vendor: purchaseOrderDetails.vendor,
+                                recipientAddress: purchaseOrderDetails.recipientAddress,
+                                products: (purchaseOrderDetails?.products ?? []).map(p => {
+                                  let subtotal = p.price * p.quantity;
+                                  let vatAmount = subtotal * (p.vat / 100);
+                                  let total = subtotal + vatAmount;
+                                  return ({
+                                    barcode: p.barcode,
+                                    brand: p.brand,
+                                    businessCost: p.price,
+                                    categoryName: "",
+                                    currencyType: "string",
+                                    id: p.id,
+                                    name: p.name,
+                                    orderLevel: 0,
+                                    quantity: p.quantity,
+                                    size: "",
+                                    vat: p.vat,
+                                    unitPrice: p.price,
+                                    price: p.price,
+                                    vatAmount,
+                                    subtotal,
+                                    total,
+                                  })
+                                }),
+                                orderDate: getCurrentDate(),
+                              });
+
                               navigate(
-                                `${ROUTES.PRODUCT_REORDER_PURCHASE_ORDER.main.href}/${row?.id}`
+                                `${ROUTES.PRODUCT_ADD_NEW_PURCHASE_ORDER.main.href}/${row?.vendor?.id}`
                               );
+
                             }}
                           >
                             <Body2>{t('Reorder')}</Body2>
@@ -239,6 +291,7 @@ export const ProductOverviewTable = () => {
                             sx={{ gap: 1, py: 1 }}
                             onClick={() => {
                               popupState.close();
+
                               setDeleteModal(true);
                               setSelectedPurchase(row?.id);
                             }}
@@ -258,7 +311,14 @@ export const ProductOverviewTable = () => {
           open={deleteModal}
           onPermission={() => {
             if (selectedPurchase) {
-              deletePurchasePrder.mutate(selectedPurchase);
+              deletePurchasePrder.mutate(selectedPurchase, {
+                onSuccess() {
+                  setSuccess('Purchaseorder deleted successfully')
+                },
+                onError(error: any, variables, context) {
+                  setError(error.message)
+                },
+              });
             }
             setDeleteModal(false);
           }}

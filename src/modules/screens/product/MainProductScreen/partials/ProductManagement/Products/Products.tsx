@@ -42,6 +42,8 @@ export const Products = () => {
       navigate('/en/product/purchase-send');
     }
   };
+
+
   return (
     <>
       <Grid

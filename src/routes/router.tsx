@@ -35,7 +35,6 @@ import { ProductHome } from '@flyksoft/modules/screens/product/MainProductScreen
 import { ProductList } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductList/ProductList';
 import { ProductPurchaseCheckout } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductPurchaseCheckout/ProductPurchaseCheckout';
 import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products';
-import { ReorderProducts } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products/ReorderProducts';
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder';
 import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseSendReady/PurchaseSendReady';
 import { AppointmentCancellation } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/AppointmentCancellation/AppointmentCancellation';
@@ -359,14 +358,6 @@ export const ROUTES = {
       path: '/product/new-purchase-order/:id',
       href: accessRoutes('/product/new-purchase-order'),
       title: 'New Purchase',
-    },
-  },
-  PRODUCT_REORDER_PURCHASE_ORDER: {
-    main: {
-      icon: <ServicesSvg />,
-      path: '/product/reorder/:id',
-      href: accessRoutes('/product/reorder'),
-      title: 'Reorder Purchase',
     },
   },
   PRODUCT_PRODUCTS: {
@@ -2020,12 +2011,7 @@ export const router = createBrowserRouter(
                   ),
                   element: <Products />,
                 },
-                {
-                  path: defineRoutes(
-                    ROUTES.PRODUCT_REORDER_PURCHASE_ORDER.main.path
-                  ),
-                  element: <ReorderProducts />,
-                },
+
                 {
                   path: defineRoutes(ROUTES.PRODUCT_PRODUCTS.main.path),
                   element: <ProductList />,
@@ -2624,7 +2610,7 @@ export const router = createBrowserRouter(
                   path: defineRoutes(
                     ROUTES.SETTING_GIFT_CARD_SCREEN_NEW_GIFT_PROMOTION.main.path
                   ),
-                  element: <NewGiftPromotion onClose={()=>{}}/>,
+                  element: <NewGiftPromotion onClose={() => { }} />,
                 },
               ],
             },

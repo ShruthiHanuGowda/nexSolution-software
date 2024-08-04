@@ -13,15 +13,43 @@ import {
   purchaseOrderAtom,
 } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder';
 
+
+export interface PurchaseOrderListsResponse {
+  currentPage: number;
+  lastPage: number;
+  maxItemsCount: number;
+  results: {
+    currencyType: string;
+    id: string;
+    number: string;
+    orderDate: string;
+    received: number;
+    status: Status;
+    total: number;
+    vendor: {
+      id: string;
+      name: string;
+      [property: string]: any;
+    };
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+export enum Status {
+  Close = "close",
+  Open = "open",
+  Received = "received",
+}
+
 const fetchPurchaseOrders = async (
   branchId: string,
   vendorId: string,
-  poNumber: number,
+  poNumber: string,
   status: string,
   startDate: string,
   endDate: string,
   page: number,
-  itemCount,
+  itemCount: number,
   accessToken: string
 ) => {
   const token = accessToken;
@@ -47,12 +75,12 @@ const fetchPurchaseOrders = async (
     throw new Error(json?.error ?? 'Network response was not ok');
   }
 
-  return response.json() as Promise<{ currentPage: number, lastPage: number, maxItemsCount: number, results: any[] }>;
+  return response.json() as Promise<PurchaseOrderListsResponse>;
 };
 
 export const useGetPurchaseOrders = (
   vendorId: string,
-  poNumber: number,
+  poNumber: string,
   status: string,
   startDate: string,
   endDate: string,
@@ -138,7 +166,7 @@ export interface PurchaseOrderDetailsResponse {
 
 
 
-const fetchPurchaseOrderDetails = async (
+export const fetchPurchaseOrderDetails = async (
   branchId: string,
   id: string,
   token: string
