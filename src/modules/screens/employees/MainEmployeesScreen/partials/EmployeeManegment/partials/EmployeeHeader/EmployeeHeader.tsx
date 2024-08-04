@@ -24,7 +24,6 @@ import { EmployeeArchiveModal, EmployeeChangePassModal } from './partials';
 import { useAtom } from 'jotai';
 import { globalErrorAtom, globalLoadingAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import { CircularProgress } from '@mui/material';
-import ErrorSnakeBars from '@flyksoft/modules/Components/ErrorAndSuccessMessages/ErrorSnakeBars';
 import { useDispatch } from 'react-redux';
 
 
@@ -39,8 +38,8 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   const { t } = useTranslation();
   const handleOpenChangePassModal = () => setChangePasswordOpen(true);
   const handleCloseChangePassModal = () => setChangePasswordOpen(false);
-  const [imageFile, setImageFile] = React.useState(null);
-  const inputRef = useRef(null);
+  // const [imageFile, setImageFile] = React.useState(null);
+  const inputRef = useRef<any>(null);
   const { id } = useParams();
   const [updateEmployeeProfileImageMutation] =
     useUpdateEmployeeProfileImageMutation();
@@ -58,6 +57,7 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
     });
     setLoading(false);
     if (imageUpdateResult.error) {
+      //@ts-expect-error
       return setErrorMessage(t(imageUpdateResult.error.data.error));
     }
 
