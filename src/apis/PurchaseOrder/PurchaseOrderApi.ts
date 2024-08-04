@@ -97,6 +97,48 @@ export const useGetPurchaseOrders = (
   );
 };
 
+export interface PurchaseOrderDetailsResponse {
+  currencyType: string;
+  id: string;
+  number: string;
+  orderDate: string;
+  products: {
+    barcode: string;
+    brand: string;
+    id: string;
+    name: string;
+    price: number;
+    quantity: number;
+    receivedQuantity: number;
+    total: number;
+    vat: number;
+    [property: string]: any;
+  }[];
+  recipientAddress: {
+    address: string;
+    email: string;
+    name: string;
+    phone: string;
+    [property: string]: any;
+  };
+  subTotal?: number;
+  supplierReceiptNumber?: string;
+  totalPrice: number;
+  totalVat: number;
+  vendor: {
+    address: string;
+    email: string;
+    id: string;
+    name: string;
+    phone: string;
+    [property: string]: any;
+  };
+  [property: string]: any;
+}
+
+
+
+
 const fetchPurchaseOrderDetails = async (
   branchId: string,
   id: string,
@@ -108,10 +150,12 @@ const fetchPurchaseOrderDetails = async (
       branchId,
     },
   });
+
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<PurchaseOrderDetailsResponse>;
 };
 export const useGePurchaseOrderDetails = (purchaseOrderId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
@@ -244,7 +288,7 @@ export const useDeletePurchaseOrder = () => {
 const updatePurchaseOrderReceive = async (
   branchId: string,
   id: string,
-  receive: any,
+  receive: { id: string, receivedQuantity: number }[],
   token: string
 ) => {
   const response = await fetch(`${BASE_URL}/purchaseOrder/${id}/receive`, {
@@ -271,7 +315,7 @@ export const usePurchaseOrderReceive = (id: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
 
   return useMutation(
-    (receive) => {
+    (receive: { id: string, receivedQuantity: number }[]) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }

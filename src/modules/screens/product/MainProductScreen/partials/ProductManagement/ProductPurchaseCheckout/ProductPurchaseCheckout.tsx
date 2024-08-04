@@ -1,8 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { useReactToPrint } from 'react-to-print';
-import { ButtonBase, Menu } from '@mui/material';
+import { ButtonBase, Menu, Skeleton } from '@mui/material';
 import MenuItem from '@mui/material/MenuItem';
 import {
   purchaseOrderSupplierReceiptNumberApi,
@@ -13,6 +9,10 @@ import {
 } from 'apis/PurchaseOrder/PurchaseOrderApi';
 import { formatDate } from 'helpers/date';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useReactToPrint } from 'react-to-print';
 
 import { Subtitle3 } from '@flyksoft/design';
 import {
@@ -46,12 +46,13 @@ export const ProductPurchaseCheckout = () => {
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const [receiveModal, setReceiveModal] = useState<boolean>(false);
   const { t } = useTranslation();
-  const { data: purchaseOrdersDetails } = useGePurchaseOrderDetails(id);
+  const { isLoading, data: purchaseOrdersDetails } = useGePurchaseOrderDetails(id!);
+  const [loading, setLoading] = useState<boolean>(false);
 
-  const [receivedQuantity, setReceivedQuantity] = useState([]);
+  const [receivedQuantity, setReceivedQuantity] = useState<{ id: string, receivedQuantity: number }[]>([]);
   const deletePurchaseOrder = useDeletePurchaseOrder();
-  const purchaseOrderReceive = usePurchaseOrderReceive(id);
-  const changeStatus = usePurchaseChangeStatus(id);
+  const purchaseOrderReceive = usePurchaseOrderReceive(id!);
+  const changeStatus = usePurchaseChangeStatus(id!);
   const [SupplierReceiptNumber, setSupplierReceiptNumber] = useState({
     showModal: false,
     value: '',
@@ -81,12 +82,14 @@ export const ProductPurchaseCheckout = () => {
         cancelText={'cancel'}
         onSubmit={async () => {
           try {
+            setLoading(true);
             await purchaseOrderSupplierReceiptNumberApi(
               String(id),
               SupplierReceiptNumber.value
             );
+            setLoading(false);
             setSupplierReceiptNumber({ value: '', showModal: false });
-          } catch (error) {}
+          } catch (error) { }
         }}
         onCancel={() =>
           setSupplierReceiptNumber({
@@ -126,16 +129,26 @@ export const ProductPurchaseCheckout = () => {
         direction='column'
         m={2}
       >
-        <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
           <Box>
-            <Grid Item mb={2}>
+            <Grid item mb={2}>
               <Body1 ml={2} fontSize={20} fontWeight={500}>
-                PO #{purchaseOrdersDetails?.number}
+                {
+                  isLoading ?
+                    <Skeleton variant='text' width={'100px'} />
+                    : "PO #" + purchaseOrdersDetails?.number
+                }
+
               </Body1>
             </Grid>
             <Grid item>
               <Body2 ml={2} fontSize={16} fontWeight={500}>
-                {formatDate(purchaseOrdersDetails?.orderDate)}
+                {
+                  isLoading ?
+                    <Skeleton variant='text' width={'100px'} />
+                    : formatDate(purchaseOrdersDetails?.orderDate as string)
+                }
+
               </Body2>
             </Grid>
           </Box>
@@ -165,6 +178,7 @@ export const ProductPurchaseCheckout = () => {
               placeholder={t('Supplier Receipt Number')}
             />
             <Button
+              loading={loading}
               sx={{ borderRadius: '5px !important', px: 5 }}
               variant='contained'
               onClick={() => {
@@ -205,34 +219,7 @@ export const ProductPurchaseCheckout = () => {
                     }}
                     {...bindMenu(popupState)}
                   >
-                    <MenuItem
-                      sx={{ gap: 1, py: 1 }}
-                      onClick={() => {
-                        changeStatus.mutate('close');
-                        navigate(-1);
-                      }}
-                    >
-                      <Grid
-                        Item
-                        sx={{
-                          display: 'flex',
-                          justifyContent: 'center',
-                          alignItems: 'center',
-                        }}
-                      >
-                        <Grid
-                          sx={{
-                            borderRadius: (theme: any) => theme.spacing(2.5),
-                            border: `1px solid #494454`,
-                            backgroundColor: '#E9E8EA',
-                            width: '15px',
-                            height: '15px',
-                            mr: 1,
-                          }}
-                        ></Grid>
-                        <Subtitle3>{t('Close')}</Subtitle3>
-                      </Grid>
-                    </MenuItem>
+
                     <MenuItem
                       sx={{ gap: 1, py: 1 }}
                       onClick={() => setDeleteModal(true)}
@@ -252,7 +239,7 @@ export const ProductPurchaseCheckout = () => {
         </Box>
         <Grid
           ml={2}
-          Item
+          item
           mt={10}
           sx={{ display: 'flex', justifyContent: 'start' }}
         >
@@ -266,16 +253,36 @@ export const ProductPurchaseCheckout = () => {
               {t('Vendor')}
             </Body2>
             <Body1 mb={2} fontSize={15} fontWeight={500}>
-              {purchaseOrdersDetails?.vendor?.name}
+              {
+                isLoading ?
+                  <Skeleton variant='text' width={'100px'} />
+                  : purchaseOrdersDetails?.vendor?.name
+              }
+
             </Body1>
             <Body1 mb={2} fontSize={15} fontWeight={500}>
-              {purchaseOrdersDetails?.vendor?.address}
+              {
+                isLoading ?
+                  <Skeleton variant='text' width={'100px'} />
+                  : purchaseOrdersDetails?.vendor?.address
+              }
+
             </Body1>
             <Body1 mb={2} fontSize={15} fontWeight={500}>
-              {purchaseOrdersDetails?.vendor?.email}
+              {
+                isLoading ?
+                  <Skeleton variant='text' width={'100px'} />
+                  : purchaseOrdersDetails?.vendor?.email
+              }
+
             </Body1>
             <Body1 mb={2} fontSize={15} fontWeight={500}>
-              {purchaseOrdersDetails?.vendor?.phone}
+              {
+                isLoading ?
+                  <Skeleton variant='text' width={'100px'} />
+                  : purchaseOrdersDetails?.vendor?.phone
+              }
+
             </Body1>
           </Grid>
           <Grid>
@@ -288,20 +295,39 @@ export const ProductPurchaseCheckout = () => {
               {t('Ship to')}
             </Body2>
             <Body1 mb={2} fontSize={15} fontWeight={500}>
-              {purchaseOrdersDetails?.recipientAddress?.name}
+              {
+                isLoading ?
+                  <Skeleton variant='text' width={'100px'} />
+                  : purchaseOrdersDetails?.recipientAddress?.name
+              }
             </Body1>
             <Body1 mb={2} fontSize={15} fontWeight={500}>
-              {purchaseOrdersDetails?.recipientAddress?.address}
+              {
+                isLoading ?
+                  <Skeleton variant='text' width={'100px'} />
+                  : purchaseOrdersDetails?.recipientAddress?.address
+              }
+
             </Body1>
             <Body1 mb={2} fontSize={15} fontWeight={500}>
-              {purchaseOrdersDetails?.recipientAddress?.email}
+              {
+                isLoading ?
+                  <Skeleton variant='text' width={'100px'} />
+                  : purchaseOrdersDetails?.recipientAddress?.email
+              }
+
             </Body1>
             <Body1 mb={2} fontSize={15} fontWeight={500}>
-              {purchaseOrdersDetails?.recipientAddress?.phone}
+              {
+                isLoading ?
+                  <Skeleton variant='text' width={'100px'} />
+                  : purchaseOrdersDetails?.recipientAddress?.phone
+              }
+
             </Body1>
           </Grid>
         </Grid>
-        <Grid Item mt={4}>
+        <Grid item mt={4}>
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 650 }} aria-label='simple table'>
               <TableHead>
@@ -334,6 +360,27 @@ export const ProductPurchaseCheckout = () => {
                 </TableRow>
               </TableHead>
               <TableBody>
+                {isLoading && (
+                  <TableRow>
+                    <TableCell
+                      component='th'
+                      sx={{ fontWeight: 600, fontSize: 14 }}
+                      scope='row'
+                      align='center'
+                    >
+                      <Skeleton variant='rectangular' width={"100%"} />
+                    </TableCell>
+                    <TableCell align='center'><Skeleton variant='rectangular' width={"100%"} /></TableCell>
+                    <TableCell align='center'><Skeleton variant='rectangular' width={"100%"} /></TableCell>
+                    <TableCell align='center'><Skeleton variant='rectangular' width={"100%"} /></TableCell>
+
+                    <TableCell align='center'><Skeleton variant='rectangular' width={"100%"} /></TableCell>
+                    <TableCell align='center'><Skeleton variant='rectangular' width={"100%"} /></TableCell>
+                    <TableCell align='center'><Skeleton variant='rectangular' width={"100%"} /></TableCell>
+                    <TableCell align='center'><Skeleton variant='rectangular' width={"100%"} /></TableCell>
+
+                  </TableRow>
+                )}
                 {purchaseOrdersDetails?.products?.map((row, index) => (
                   <TableRow
                     key={row.id}
@@ -393,18 +440,35 @@ export const ProductPurchaseCheckout = () => {
           mt={2}
           sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end' }}
         >
-          <Body2>
-            {t('Sub Total')}: {purchaseOrdersDetails?.currencyType}{' '}
-            {purchaseOrdersDetails?.subTotal}
-          </Body2>
-          <Body2 mt={2}>
-            {t('Vat')}: {purchaseOrdersDetails?.currencyType}{' '}
-            {purchaseOrdersDetails?.totalVat}
-          </Body2>
-          <Body2 mt={2} fontWeight={600}>
-            {t('Total')}: {purchaseOrdersDetails?.currencyType}{' '}
-            {purchaseOrdersDetails?.totalPrice}
-          </Body2>
+          {
+            isLoading && (
+              <>
+                <Skeleton variant='text' width={"100px"} sx={{ mt: 1 }} />
+                <Skeleton variant='text' width={"100px"} sx={{ mt: 1 }} />
+                <Skeleton variant='text' width={"100px"} sx={{ mt: 1 }} />
+              </>
+            )
+          }
+          {
+            !isLoading && (
+              <>
+
+                <Body2>
+                  {t('Sub Total')}: {purchaseOrdersDetails?.currencyType}{' '}
+                  {purchaseOrdersDetails?.subTotal}
+                </Body2>
+                <Body2 mt={2}>
+                  {t('Vat')}: {purchaseOrdersDetails?.currencyType}{' '}
+                  {purchaseOrdersDetails?.totalVat}
+                </Body2>
+                <Body2 mt={2} fontWeight={600}>
+                  {t('Total')}: {purchaseOrdersDetails?.currencyType}{' '}
+                  {purchaseOrdersDetails?.totalPrice}
+                </Body2>
+              </>
+            )
+          }
+
         </Grid>
       </Grid>
       <Box
@@ -426,6 +490,7 @@ export const ProductPurchaseCheckout = () => {
           {t('View all PO')}
         </Button>
         <Button
+          loading={loading}
           sx={{ borderRadius: '5px !important', px: 5 }}
           variant='contained'
           onClick={() => {
@@ -440,8 +505,8 @@ export const ProductPurchaseCheckout = () => {
         >
           {location.pathname.includes('purchase-received')
             ? // ||
-              // location.pathname.includes('purchase-checkout')
-              t('Received PO')
+            // location.pathname.includes('purchase-checkout')
+            t('Received PO')
             : t('Send PO')}
         </Button>
       </Box>
@@ -449,7 +514,15 @@ export const ProductPurchaseCheckout = () => {
         open={modal}
         onPermission={() => {
           if (location.pathname.includes('purchase-received')) {
-            purchaseOrderReceive.mutate(receivedQuantity);
+            setLoading(true);
+            purchaseOrderReceive.mutate(receivedQuantity, {
+              onSuccess(data, variables, context) {
+                setLoading(false);
+              },
+              onError: (e: any) => {
+                setLoading(false);
+              }
+            });
           }
         }}
         onCancelation={() => setModal(false)}
@@ -463,7 +536,15 @@ export const ProductPurchaseCheckout = () => {
       <GetPermissionModal
         open={deleteModal}
         onPermission={() => {
-          deletePurchaseOrder.mutate(purchaseOrdersDetails?.id);
+          setLoading(true);
+          deletePurchaseOrder.mutate(purchaseOrdersDetails?.id!, {
+            onSuccess(data, variables, context) {
+              setLoading(false);
+            },
+            onError: (e: any) => {
+              setLoading(false);
+            }
+          });
           setDeleteModal(false);
           navigate(-1);
         }}
@@ -483,7 +564,15 @@ export const ProductPurchaseCheckout = () => {
         onClose={() => setReceiveModal(false)}
         onCancel={() => setReceiveModal(false)}
         onSubmit={() => {
-          purchaseOrderReceive.mutate(receivedQuantity);
+          setLoading(true);
+          purchaseOrderReceive.mutate(receivedQuantity, {
+            onSuccess(data, variables, context) {
+              setLoading(false);
+            },
+            onError: (e: any) => {
+              setLoading(false);
+            }
+          });
         }}
         cancelText={t('Cancel')}
         submitText={t('Submit')}
