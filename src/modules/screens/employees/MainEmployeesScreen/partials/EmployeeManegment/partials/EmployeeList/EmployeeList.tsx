@@ -142,37 +142,37 @@ export const EmployeeList = () => {
       <Skeleton variant="rounded" width={406} height={51} />
         <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
         <Skeleton variant="circular" width={80} height={80} />
-        <Skeleton variant="text" sx={{ml:2}} height={30} width={250}/>
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={150}/>
 
         
         </Box>
         <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
         <Skeleton variant="circular" width={80} height={80} />
-        <Skeleton variant="text" sx={{ml:2}} height={30} width={250}/>
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={150}/>
 
         
         </Box>
         <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
         <Skeleton variant="circular" width={80} height={80} />
-        <Skeleton variant="text" sx={{ml:2}} height={30} width={250}/>
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={150}/>
 
         
         </Box>
         <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
         <Skeleton variant="circular" width={80} height={80} />
-        <Skeleton variant="text" sx={{ml:2}} height={30} width={250}/>
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={150}/>
 
         
         </Box>
         <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
         <Skeleton variant="circular" width={80} height={80} />
-        <Skeleton variant="text" sx={{ml:2}} height={30} width={250}/>
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={150}/>
 
         
         </Box>
         <Box sx={{display:'flex',alignItems:'center', mt: { lg: 2, xs: 0 } }}>
         <Skeleton variant="circular" width={80} height={80} />
-        <Skeleton variant="text" sx={{ml:2}} height={30} width={250}/>
+        <Skeleton variant="text" sx={{ml:2}} height={30} width={150}/>
 
         
         </Box>

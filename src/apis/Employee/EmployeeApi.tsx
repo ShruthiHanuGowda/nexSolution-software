@@ -2,11 +2,24 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 import { RootState } from '../../store/store';
 
+
 type Employee = {
   name: string;
   image: string;
   id: string;
 };
+
+interface SetEmployeeImageRequest {
+  
+  id: string;
+  image: string;
+
+}
+interface ResponseSetEmployeeImage {
+  
+  image: string;
+
+}
 const baseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_BASE_URL,
   prepareHeaders: (headers, { getState }) => {
@@ -36,6 +49,8 @@ const baseQuery = fetchBaseQuery({
 //   }
 //   return result;
 // };
+
+
 export const employeesApi = createApi({
   reducerPath: 'employeesApi',
   baseQuery: fetchBaseQuery({
@@ -116,7 +131,7 @@ export const employeesApi = createApi({
     getEmployeePermissions: builder.query<Employee, void>({
       query: ({ id }) => `/employee/${id}/permissions`,
     }),
-    updateEmployeeProfileImage: builder.mutation<void, void>({
+    updateEmployeeProfileImage: builder.mutation<ResponseSetEmployeeImage, SetEmployeeImageRequest>({
       query: ({ id, image }) => {
         const bodyFormData = new FormData();
         bodyFormData.append('image', image);
@@ -127,6 +142,7 @@ export const employeesApi = createApi({
           formData: true,
         };
       },
+      
       invalidatesTags: ['employees', 'employee'],
     }),
     getWorkingHours: builder.query<void, void>({

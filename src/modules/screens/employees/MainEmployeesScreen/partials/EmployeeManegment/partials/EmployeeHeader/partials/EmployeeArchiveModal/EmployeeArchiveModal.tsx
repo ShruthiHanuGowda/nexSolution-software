@@ -7,7 +7,7 @@ import { Body1, Box, Button, H4 } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 type EmployeeArchiveModalProps = {
-  employeeId: number;
+  employeeId: string;
   onclose: () => void;
   archive: boolean;
 };
@@ -18,7 +18,7 @@ export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
   const theme = useTheme();
   const [archiveEmployee] = useArchiveEmployeeMutation();
 
-  const employeeArchiveHandler = async (employeeId: number) => {
+  const employeeArchiveHandler = async (employeeId: string) => {
     handleArchiveEmployee(employeeId);
   };
 
