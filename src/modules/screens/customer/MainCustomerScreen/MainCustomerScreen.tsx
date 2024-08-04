@@ -1,14 +1,14 @@
-import { useState } from 'react';
 import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
 
 import { Box } from '@flyksoft/design';
 
+import { useAtomValue } from 'jotai';
 import { CustomerOverview } from './partials/CustomerOverview/CustomerOverview';
-import { TableSearchAndFilter } from './partials/TableSearchAndFilter';
+import { customerQuerySearch } from './partials/TableSearchAndFilter/partials';
 
 const MainCustomerScreen = () => {
-  const [page, setPage] = useState(1);
-  const { data: customers } = useGetFilteredCustomer();
+  const filter = useAtomValue(customerQuerySearch);
+  const { data: customers } = useGetFilteredCustomer(filter);
   return (
     <Box
       sx={{
@@ -16,7 +16,7 @@ const MainCustomerScreen = () => {
         pr: { lg: 3, xs: 2 },
       }}
     >
-      <TableSearchAndFilter />
+
       <CustomerOverview
         customers={customers?.results}
         totalCustomers={customers?.maxItemsCount}

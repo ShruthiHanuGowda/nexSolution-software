@@ -1,4 +1,4 @@
-import { Pagination, useMediaQuery, useTheme } from '@mui/material';
+import { CircularProgress, Pagination, useMediaQuery, useTheme } from '@mui/material';
 import {
   exportCustomerApi,
   importCustomerApi,
@@ -6,19 +6,20 @@ import {
 } from 'apis/Customer/customerApi';
 import { downloadCSV } from 'helpers/downloadCSV';
 import { useAtom, useSetAtom } from 'jotai';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import { Box, H5, Hidden, IconButton } from '@flyksoft/design';
+import { Box, Hidden, IconButton } from '@flyksoft/design';
 import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { ROUTES } from '@flyksoft/routes/router';
 
-import { customerQuerySearch } from '../TableSearchAndFilter/partials';
 
+
+import { TableSearchAndFilter } from '../TableSearchAndFilter';
+import { customerQuerySearch } from '../TableSearchAndFilter/partials';
 import {
   CustomerOverviewTable,
   CustomerOverviewTableMobile,
@@ -34,6 +35,9 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
   const [selectedDeleteCustomer, setSelectedDeleteCustomer] = useAtom(
     selectDeleteCustomerAtom
   );
+  const [uploadLoading, setUploadLoading] = useState<boolean>(false);
+  const [downloadLoading, setDownloadLoading] = useState<boolean>(false);
+
   const { t } = useTranslation();
   const deleteCustomer = useDeleteCustomerMutation();
 
@@ -45,6 +49,7 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
   };
 
   const DownloadHandler = async () => {
+    setDownloadLoading(true);
     try {
       const url = await exportCustomerApi();
 
@@ -56,10 +61,11 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
         severity: 'error',
       });
     }
+    setDownloadLoading(false);
   };
-  if (!customers) {
-    return <Loading />;
-  }
+  // if (!customers) {
+  //   return <Loading />;
+  // }
 
   return (
     <>
@@ -80,22 +86,29 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
           boxShadow: (theme) => theme.shadows[11],
           backgroundColor: (theme) => theme.palette.grey[100],
           border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
-          py: { lg: 5, xs: 2 },
-          my: 3,
-          minHeight: { lg: '460px', xs: '315px' },
+          py: 0,//{ lg: 5, xs: 2 },
+          pb: 2,
+          my: 0,
+          height: "calc(100vh - 135px)",
+          overflowY: 'scroll',
           display: 'flex',
           flexDirection: 'column',
+          // position: 'relative'
         }}
       >
         <Box
           sx={{
+            background: '#F7F7F9',
             display: 'flex',
             justifyContent: 'space-between',
-            px: { lg: 4, xs: 2 },
-            pb: { lg: 2.5, xs: 1.5 },
+            px: 2,
+            py: 2,
+            position: 'sticky',
+            top: 0,
+            zIndex: 100,
           }}
         >
-          <H5 sx={{ fontWeight: 600 }}>{t('Overview')}</H5>
+          <TableSearchAndFilter />
           <Box
             sx={{
               display: 'flex',
@@ -107,7 +120,14 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
                 hiddenFileInput?.current?.click();
               }}
             >
-              <UploadSvg />
+              {
+                uploadLoading ?
+                  <CircularProgress
+                    size={'1.5rem'}
+                  />
+                  :
+                  <UploadSvg />
+              }
               <input
                 id='fileInput'
                 style={{
@@ -117,6 +137,7 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
                 type='file'
                 onChange={async (e) => {
                   if (e.target.files) {
+                    setUploadLoading(true);
                     const file = e.target.files[0];
                     const formData = new FormData();
                     formData.append('file', file);
@@ -134,6 +155,7 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
                         severity: 'error',
                       });
                     }
+                    setUploadLoading(false);
                   }
                 }}
               />
@@ -143,7 +165,14 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
                 DownloadHandler();
               }}
             >
-              <DownloadSvg />
+              {
+                downloadLoading ?
+                  <CircularProgress
+                    size={'1.5rem'}
+                  />
+                  :
+                  <DownloadSvg />
+              }
             </IconButton>
           </Box>
         </Box>
@@ -177,10 +206,13 @@ export const CustomerOverview = ({ customers, totalCustomers }) => {
             }}
             size={!isMatch ? 'large' : 'medium'}
             count={Math.ceil(totalCustomers / customerFilter.itemCount)}
-            defaultPage={customerFilter.page}
+            defaultPage={customerFilter.page ?? ' '}
             shape='rounded'
-            onChange={(event, value) =>
+            onChange={(event, value) => {
+
               setCustomerFilter({ ...customerFilter, page: value })
+
+            }
             }
           />
 

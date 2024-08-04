@@ -1,9 +1,9 @@
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { atom, useSetAtom } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 import {
   Body2,
@@ -20,8 +20,9 @@ import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
 import { ROUTES } from '@flyksoft/routes/router';
+import { Skeleton } from '@mui/material';
 
-export const selectDeleteCustomerAtom = atom<boolean>(false);
+export const selectDeleteCustomerAtom = atom<any>(null);
 export const CustomerOverviewTable = ({ customers }) => {
   const navigate = useNavigate();
   const setDeleteCustomer = useSetAtom(selectDeleteCustomerAtom);
@@ -68,6 +69,17 @@ export const CustomerOverviewTable = ({ customers }) => {
             },
           }}
         >
+          {
+            !customers && (
+              <TableRow sx={{ cursor: 'pointer' }}>
+                <TableCell scope='row'><Skeleton variant='text' /></TableCell>
+                <TableCell><Skeleton variant='text' /></TableCell>
+                <TableCell><Skeleton variant='text' /></TableCell>
+                <TableCell><Skeleton variant='text' /></TableCell>
+                <TableCell><Skeleton variant='text' /></TableCell>
+              </TableRow>
+            )
+          }
           {customers?.map((row) => (
             <TableRow
               onClick={() =>

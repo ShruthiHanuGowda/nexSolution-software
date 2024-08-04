@@ -14,7 +14,7 @@ import {
   customerProductHistoryFilter,
 } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerDetailsHistory/partials/HistoryFilterDrawer';
 import { timeLineFilterAtom } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerTabs/partials';
-import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
+import { CustomerQuery } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 const createCustomer = async (
   branchId: string,
@@ -72,6 +72,30 @@ const createNewCustomerShortCut = async (
   return response.json();
 };
 
+
+export interface GetCustomersResponse {
+  currentPage: number;
+  lastPage: number;
+  maxItemsCount: number;
+  results: {
+    email?: string;
+    id: string;
+    image?: string;
+    membership?: {
+      id: string;
+      name: string;
+      [property: string]: any;
+    };
+    name: string;
+    number?: number;
+    phone: string;
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
+
+
 const fetchFilteredCustomers = async (
   branchId: string,
   filter: any,
@@ -87,9 +111,10 @@ const fetchFilteredCustomers = async (
     body: JSON.stringify(filter),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<GetCustomersResponse>;
 };
 
 export const useCreateCustomer = () => {
@@ -182,10 +207,10 @@ const updateCustomer = async (
   return response.json();
 };
 
-export const useGetFilteredCustomer = () => {
+export const useGetFilteredCustomer = (filter: CustomerQuery) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
-  const filter = useAtomValue(customerQuerySearch);
+
   const query = useQuery(
     ['filteredCustomers', branchId, filter],
     () => {
@@ -199,7 +224,7 @@ export const useGetFilteredCustomer = () => {
       );
     },
     {
-      onSuccess: () => {},
+      onSuccess: () => { },
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
@@ -396,7 +421,7 @@ export const useGetFilteredHistoryAppointment = (customerId: string) => {
       );
     },
     {
-      onSuccess: () => {},
+      onSuccess: () => { },
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );
@@ -445,7 +470,7 @@ export const useGetFilteredHistoryProduct = (customerId: string) => {
       );
     },
     {
-      onSuccess: () => {},
+      onSuccess: () => { },
       enabled: !!loginResponse?.accessToken && !!branchId,
     }
   );

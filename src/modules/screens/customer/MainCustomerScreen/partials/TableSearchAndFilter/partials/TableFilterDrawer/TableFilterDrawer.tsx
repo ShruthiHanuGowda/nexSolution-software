@@ -1,5 +1,3 @@
-import { FunctionComponent, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Autocomplete, styled, TextField, Typography } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import {
@@ -8,6 +6,8 @@ import {
 } from 'apis/Service/serviceApis';
 import { parseDate } from 'helpers/phone';
 import { atom, useAtom } from 'jotai';
+import { FunctionComponent, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Body2,
@@ -34,7 +34,7 @@ const initialAppointmentDate: Appointment = {
   end: null,
 };
 
-interface CustomerQuery {
+export interface CustomerQuery {
   query: string | null;
   hadFirstAppointment: Appointment | null;
   hadAppointment: Appointment | null;
