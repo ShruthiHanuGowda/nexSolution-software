@@ -11,23 +11,32 @@ import { EmployeeInfoUserDetails } from './partials';
 
 export type EmployeeInfoDetailsType = {
   employeeDetails: {
+    birthday?: string;
+    category: {
+      id: string;
+      name: string;
+      
+    };
+    directLink: string;
+    displayName?: string;
+    email: string;
+    employeeSince: string;
+    enableInOnlineBooking: boolean;
+    enableLocation: boolean;
+    firstName: string;
+    gender?: 'female'|'male'|'nonBinary';
     id: string;
     image: string;
-    firstName: string;
-    lastName: string;
-    email: string;
-    phone: {
-      prefix: string;
-      number: string;
-    };
-    userType: string;
-    timeClockPin: string;
-    employeeSince: string;
     isServiceProvider: boolean;
-    enableInOnlineBooking: boolean;
+    lastName: string;
+    phone: {
+      number: string;
+      prefix: string;
+    };
     requireACreditCardInOnline: boolean;
-    gender: string;
-    directLink: string;
+    timeClockPin?: string;
+    userType?: string;
+  
   };
   employeeId: string;
 };
@@ -89,7 +98,7 @@ export const EmployeeInfoDetails: React.FC<EmployeeInfoDetailsType> = ({
             />
             <EmployeeInfoUserDetails
               title={t('User Type')}
-              desc={employeeDetails.userType}
+              desc={employeeDetails.userType??''}
             />
             <EmployeeInfoUserDetails
               title={t('Is service provider')}

@@ -37,17 +37,104 @@ import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
   
 }
 
+interface UpdateEmployeeRequest {
+  birthday?: string;
+  category: string;
+  displayName?: string;
+  email: string;
+  enableOnlineBooking: boolean;
+  firstName: string;
+  gender?: 'female'|'male'|'nonBinary';
+  id: string;
+  isServiceProvider: boolean;
+  lastName: string;
+  phone: {
+    number: string;
+  prefix: string;
+  };
+  requireCreditCard: boolean;
+  timeClockPin?: string;
+  userType?: string;
+}
+
+interface AddEmployeeRequest {
+  birthday?: string;
+  category: string;
+  displayName?: string;
+  email: string;
+  enableOnlineBooking: boolean;
+  firstName: string;
+  gender?: 'female'|'male'|'nonBinary';
+  isServiceProvider: boolean;
+  lastName: string;
+  phone: {
+    number: string;
+    prefix: string;
+  };
+  requireCreditCard: boolean;
+  timeClockPin?: string;
+  userType?: string;
+
+}
+
+
+interface GetEmployeeDetailResponse {
+  birthday?: string;
+  category: {
+    id: string;
+    name: string;
+    
+  };
+  directLink: string;
+  displayName?: string;
+  email: string;
+  employeeSince: string;
+  enableInOnlineBooking: boolean;
+  enableLocation: boolean;
+  firstName: string;
+  gender?: 'female'|'male'|'nonBinary';
+  id: string;
+  image: string;
+  isServiceProvider: boolean;
+  lastName: string;
+  phone: {
+    number: string;
+    prefix: string;
+  };
+  requireACreditCardInOnline: boolean;
+  timeClockPin?: string;
+  userType?: string;
+
+}
+
+export interface GetEmployeeWorkingHoursResponse {
+  businessEndAt: string;
+  businessStartAt: string;
+  results: {
+    date: string;
+    isNotWorking: boolean;
+    isOverridden: boolean;
+    reason?: 'holiday'|'other'|'reqular'|'sick'| 'vacation';
+    times: {
+      endAt: string;
+      startAt: string;
+     
+    }[];
+    type: 'dayOnly'|'repeating';
+  
+  }[];
+
+}
 
 
 
 
-
-const fetchEmployees = async (
+ async function employeeApis(
   //   query: string,
   //   page: string,
   //   itemCount: string,
   token: string
-) => {
+) {
   const response = await fetch(
     `${BASE_URL}/employees?showArchived=false&query=&page=1&itemCount=100`,
     {
@@ -462,7 +549,7 @@ export const useAddEmployee = () => {
   const queryClient = useQueryClient();
   const branchId = useAtomValue(selectedBranchIdAtom);
   const navigate = useNavigate();
-  console.log('wdas');
+
   const {
     mutateAsync: addEmployee,
     isLoading,
@@ -470,7 +557,7 @@ export const useAddEmployee = () => {
     isSuccess,
   } = useMutation({
     mutationKey: ['add-employee', branchId],
-    mutationFn: (employee: any) =>
+    mutationFn: (employee: AddEmployeeRequest) =>
       axios.post(`${BASE_URL}/employee`, employee, {
         headers: {
           branchId: branchId,
@@ -486,7 +573,7 @@ export const useAddEmployee = () => {
       navigate(ROUTES.EMPLOYEES.main.href);
     },
     onError: (e: unknown) => {
-      console.error('Error adding employee:', e);
+      
       if (isAxiosError(e)) {
         setAlert({
           open: true,
@@ -506,7 +593,7 @@ export const useEditEmployee = () => {
 
   const { mutateAsync: editEmployee, isLoading } = useMutation({
     mutationKey: ['update-employee', branchId],
-    mutationFn: (body: any) =>
+    mutationFn: (body: UpdateEmployeeRequest) =>
       axios.put(`${BASE_URL}/employee`, body, {
         headers: {
           branchId: branchId,
@@ -552,7 +639,7 @@ export const useGetEmployee = (employeeId: string) => {
             branchId: branchId,
           },
         })
-        .then((x) => x.data),
+        .then((x) => x.data as GetEmployeeDetailResponse ),
     onError: (e) => {
       if (isAxiosError(e)) {
         setAlert({
@@ -677,7 +764,7 @@ export const useGetWorkingHours = (
             },
           }
         )
-        .then((x) => x.data),
+        .then((x) => x.data as GetEmployeeWorkingHoursResponse),
     onError: (e) => {
       if (isAxiosError(e)) {
         setAlert({
@@ -784,7 +871,7 @@ const enableAllServiceEmployees = async (
     }
   );
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -848,7 +935,7 @@ const enableAllEmployeesService = async (
     }
   );
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -894,7 +981,7 @@ export const useEnableAllEmployeesService = (employeeId: string) => {
 
 const updateEmployeePassword = async (
   employeeId: string,
-  password: boolean,
+  password: string,
   branchId: string,
   token: string
 ) => {
@@ -910,7 +997,7 @@ const updateEmployeePassword = async (
     }),
   });
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -944,7 +1031,7 @@ export const useEmployeePassword = (employeeId: string) => {
         });
       },
       onError: (error) => {
-        console.error('errrr2', error);
+        
         setAlert({
           open: true,
           message: error instanceof Error ? error.message : 'An error occurred',

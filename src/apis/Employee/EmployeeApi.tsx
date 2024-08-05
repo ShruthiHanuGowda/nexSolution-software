@@ -20,10 +20,33 @@ interface ResponseSetEmployeeImage {
   image: string;
 
 }
+
+interface UpdateEmployeeRequest {
+  birthday?: string;
+  category: string;
+  displayName?: string;
+  email: string;
+  enableOnlineBooking: boolean;
+  firstName: string;
+  gender?: 'female'|'male'|'nonBinary';
+  id: string;
+  isServiceProvider: boolean;
+  lastName: string;
+  phone: {
+    number: string;
+  prefix: string;
+  };
+  requireCreditCard: boolean;
+  timeClockPin?: string;
+  userType?: string;
+}
+
+
+
 const baseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_BASE_URL,
   prepareHeaders: (headers, { getState }) => {
-    const user = (getState() as RootState).login.user;
+    const user:any = (getState() as RootState).login.user;
     headers.set('token', user.accessToken);
     headers.set('branchId', '1');
     return headers;
@@ -56,8 +79,8 @@ export const employeesApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: import.meta.env.VITE_BASE_URL,
     prepareHeaders: (headers, { getState }) => {
-      const user = (getState() as RootState).login.user;
-      headers.set('token', user.accessToken);
+      const user:any= (getState() as RootState).login.user;
+      headers.set('token', user.accessToken );
       headers.set('branchId', '1');
       return headers;
     },
@@ -71,44 +94,44 @@ export const employeesApi = createApi({
   ],
   endpoints: (builder) => ({
  
-    createEmployee: builder.mutation<Employee, Partial<Employee>>({
-      query: (newEmployee) => ({
-        url: '/employee',
-        method: 'POST',
-        body: newEmployee,
-      }),
-      invalidatesTags: ['Employees'],
-      // onQueryStarted: (args, { dispatch, queryFulfilled }) => {
-      //   return queryFulfilled.then(() => {
-      //     // Navigate back here
-      //     // history.back();
-      //   });
-      // },
-    }),
-    updateEmployee: builder.mutation<Employee, Partial<Employee>>({
-      query: ({ updatedEmployee }) => {
-        return {
-          url: `/employee`,
-          method: 'PUT',
-          body: updatedEmployee,
-        };
-      },
-      invalidatesTags: ['Employees', 'Employee'],
-      onQueryStarted: (args, { dispatch, queryFulfilled }) => {
-        return queryFulfilled.then(() => {
-          // Navigate back here
-          history.back();
-        });
-      },
-    }),
-    deleteEmployee: builder.mutation<void, number>({
+    // createEmployee: builder.mutation<Employee, Partial<Employee>>({
+    //   query: (newEmployee) => ({
+    //     url: '/employee',
+    //     method: 'POST',
+    //     body: newEmployee,
+    //   }),
+    //   invalidatesTags: ['Employees'],
+    //   // onQueryStarted: (args, { dispatch, queryFulfilled }) => {
+    //   //   return queryFulfilled.then(() => {
+    //   //     // Navigate back here
+    //   //     // history.back();
+    //   //   });
+    //   // },
+    // }),
+    // updateEmployee: builder.mutation<{status:boolean}, UpdateEmployeeRequest>({
+    //   query: ({ updatedEmployee }:{updatedEmployee:UpdateEmployeeRequest}) => {
+    //     return {
+    //       url: `/employee`,
+    //       method: 'PUT',
+    //       body: updatedEmployee,
+    //     };
+    //   },
+    //   invalidatesTags: ['Employees', 'Employee'],
+    //   onQueryStarted: (args, { dispatch, queryFulfilled }) => {
+    //     return queryFulfilled.then(() => {
+    //       // Navigate back here
+    //       history.back();
+    //     });
+    //   },
+    // }),
+    deleteEmployee: builder.mutation<void, string>({
       query: (id) => ({
         url: `/employee/${id}`,
         method: 'DELETE',
       }),
       invalidatesTags: ['Employees'],
     }),
-    archiveEmployee: builder.mutation<void, number>({
+    archiveEmployee: builder.mutation<void, {id:string}>({
       query: ({ id }) => ({
         url: `/employee/${id}/archive`,
         method: 'PATCH',
@@ -117,11 +140,11 @@ export const employeesApi = createApi({
       invalidatesTags: ['Employees', 'Employee'],
     }),
    
-    getEmployeenotificationOptions: builder.query<Employee, void>({
+    getEmployeenotificationOptions: builder.query<Employee, {id:string}>({
       query: ({ id }) => `/employee/${id}/notificationOptions`,
       providesTags: ['NotificationOptions'],
     }),
-    getEmployeePermissions: builder.query<Employee, void>({
+    getEmployeePermissions: builder.query<Employee, {id:string}>({
       query: ({ id }) => `/employee/${id}/permissions`,
     }),
     updateEmployeeProfileImage: builder.mutation<ResponseSetEmployeeImage, SetEmployeeImageRequest>({
@@ -137,7 +160,7 @@ export const employeesApi = createApi({
       },
       // invalidatesTags: ['Employees', 'Employee'],
     }),
-    getWorkingHours: builder.query<void, void>({
+    getWorkingHours: builder.query<void, {id:string,startDate:string, endDate:string}>({
       query: ({ id, startDate, endDate }) =>
         `/employee/${id}/workingHours?startDate=${startDate}&endDate=${endDate}`,
       providesTags: ['WorkingHours'],
@@ -152,11 +175,11 @@ export const employeesApi = createApi({
       },
       invalidatesTags: ['WorkingHours'],
     }),
-    getWorkingHoursForDate: builder.query<void, void>({
+    getWorkingHoursForDate: builder.query<void, {employeeId: string , date:string}>({
       query: ({ employeeId, date }) =>
         `/employee/${employeeId}/workingHour/${date}`,
     }),
-    getEmployeeCompensation: builder.query<void, void>({
+    getEmployeeCompensation: builder.query<void, {employeeId: string}>({
       query: ({ employeeId }) => `/employee/${employeeId}/compensation`,
       providesTags: ['EmployeeCompensation'],
     }),
@@ -182,12 +205,12 @@ export const employeesApi = createApi({
 });
 
 export const {
-  useGetEmployeesQuery,
-  useCreateEmployeeMutation,
-  useUpdateEmployeeMutation,
+  // useGetEmployeesQuery,
+  // useCreateEmployeeMutation,
+  // useUpdateEmployeeMutation,
   useDeleteEmployeeMutation,
   useArchiveEmployeeMutation,
-  useGetEmployeeDetailsQuery,
+  // useGetEmployeeDetailsQuery,
   useGetEmployeenotificationOptionsQuery,
   useGetEmployeePermissionsQuery,
   useUpdateEmployeeProfileImageMutation,

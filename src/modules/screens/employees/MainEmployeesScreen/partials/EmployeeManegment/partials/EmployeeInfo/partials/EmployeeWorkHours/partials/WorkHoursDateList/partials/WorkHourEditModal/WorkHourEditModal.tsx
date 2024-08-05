@@ -3,7 +3,7 @@ import { Dispatch, SetStateAction } from 'react';
 import { Body1, Box, ButtonBase, Subtitle1 } from '@flyksoft/design';
 
 export const WorkHourEditModal = (props: {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  
   onRepeating: Dispatch<SetStateAction<any>>;
 }) => {
   return (
