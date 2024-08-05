@@ -13,7 +13,6 @@ import {
   customerAppointmentHistoryFilter,
   customerProductHistoryFilter,
 } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerDetailsHistory/partials/HistoryFilterDrawer';
-import { timeLineFilterAtom } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerTabs/partials';
 import { CustomerQuery } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 import { Balance } from '@flyksoft/modules/screens/customer/types';
 import { ErrorResponse } from 'apis/Invoice/invoiceApi';
@@ -1014,15 +1013,45 @@ export const useGetCustomerPackages = (customerId: string) => {
   );
 };
 
+export interface GetCustomerTimeLinesResponse {
+  currentPage: number;
+  lastPage: number;
+  maxItemsCount: number;
+  results: {
+    date: string;
+    id?: string;
+    note?: string;
+    type: "appointment" | "invoice" | "note";
+    duration?: string;
+    employee?: string;
+    service?: string;
+    status?: string;
+    time?: string;
+    cash?: number;
+    creditCard?: number;
+    currencyType?: string;
+    invoiceNumber?: string;
+    items?: {
+      employee?: string;
+      name: string;
+      price: number;
+      [property: string]: any;
+    }[];
+    totalPrice?: number;
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
 const fetchTimeLines = async (
   branchId: string,
   customerId: string,
   timeLineFilter: string,
-  page: string,
+  page: number,
   token: string
 ) => {
   const response = await fetch(
-    `${BASE_URL}/customer/${customerId}/timeLines?filter=all&page=${page}&itemCount=100`,
+    `${BASE_URL}/customer/${customerId}/timeLines?filter=${timeLineFilter}&page=${page}&itemCount=100`,
     {
       headers: {
         token: token,
@@ -1032,16 +1061,16 @@ const fetchTimeLines = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<GetCustomerTimeLinesResponse>;
 };
-export const useGetTimeLines = (customerId: string, page: string) => {
+export const useGetTimeLines = (customerId: string, page: number, timeLineFilter: "all" | "appointment" | "invoice" | "note") => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
-  const timeLineFilter = useAtomValue(timeLineFilterAtom);
   return useQuery(
-    ['customerTimeLines', customerId, page, branchId],
+    ['customerTimeLines', customerId, page, branchId, timeLineFilter],
 
     () => {
       if (!loginResponse?.accessToken) {

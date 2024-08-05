@@ -12,9 +12,8 @@ import {
   Divider,
   Drawer,
   Subtitle2,
-  Subtitle3,
   Tab,
-  Tabs,
+  Tabs
 } from '@flyksoft/design';
 import { CloseSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 
@@ -130,7 +129,7 @@ export const AddMembershipDrawer: FunctionComponent<
                     sx={{ gap: 1, py: 1 }}
                     onClick={() => props?.onCancelClick()}
                   >
-                    <Subtitle3 fontSize={14}>Cancel Membership</Subtitle3>
+                    <Body1 fontSize={14}>Cancel Membership</Body1>
                   </MenuItem>
                 </Menu>
               </>
