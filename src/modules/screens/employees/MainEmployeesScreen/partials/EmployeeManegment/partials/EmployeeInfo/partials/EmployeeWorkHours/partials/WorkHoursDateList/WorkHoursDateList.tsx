@@ -82,8 +82,8 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
             handleClose();
             setOpenRepeatingShiftsModal(true);
           }}
-          isNotWorking={props?.workingHrs?.isNotWorking}
-          reason={props?.workingHrs?.reason}
+          // isNotWorking={props?.workingHrs?.isNotWorking}
+          // reason={props?.workingHrs?.reason}
         />
       </Modal>
 

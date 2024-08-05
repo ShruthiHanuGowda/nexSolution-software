@@ -107,13 +107,34 @@ interface GetEmployeeDetailResponse {
 
 }
 
+export interface GetEmployeeWorkingHoursResponse {
+  businessEndAt: string;
+  businessStartAt: string;
+  results: {
+    date: string;
+    isNotWorking: boolean;
+    isOverridden: boolean;
+    reason?: 'holiday'|'other'|'reqular'|'sick'| 'vacation';
+    times: {
+      endAt: string;
+      startAt: string;
+     
+    }[];
+    type: 'dayOnly'|'repeating';
+  
+  }[];
 
- async (
+}
+
+
+
+
+ async function employeeApis(
   //   query: string,
   //   page: string,
   //   itemCount: string,
   token: string
-) => {
+) {
   const response = await fetch(
     `${BASE_URL}/employees?showArchived=false&query=&page=1&itemCount=100`,
     {
@@ -743,7 +764,7 @@ export const useGetWorkingHours = (
             },
           }
         )
-        .then((x) => x.data),
+        .then((x) => x.data as GetEmployeeWorkingHoursResponse),
     onError: (e) => {
       if (isAxiosError(e)) {
         setAlert({
