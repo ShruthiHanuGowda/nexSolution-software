@@ -126,6 +126,13 @@ export interface GetEmployeeWorkingHoursResponse {
 
 }
 
+export interface GetEmployeeNotificationOptionsResponse {
+  enableEmailForOnline:         boolean;
+  enableSMSForOnline:           boolean;
+  enableSMSForOther:            boolean;
+  enableWhatsappForNewMessages: boolean;
+
+}
 
 
 
@@ -340,7 +347,7 @@ const fetchEmployeeNotification = async (
   branchId: string,
   employeeId: string | undefined,
   token: string
-) => {
+):Promise<GetEmployeeNotificationOptionsResponse> => {
   const response = await fetch(
     `${BASE_URL}/employee/${employeeId}/notificationOptions`,
     {
@@ -363,7 +370,7 @@ export const useGetEmployeeNotification = (employeeId: string | undefined) => {
   return useQuery(
     ['employeeNotification', employeeId, branchId],
 
-    () => {
+    ():Promise<GetEmployeeNotificationOptionsResponse> => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
