@@ -64,7 +64,7 @@ export const EmployeeMobileDetails: React.FC<IEmployeeMobileDetailsProps> = (
         }}
       >
         <EmployeeInfoUserDetails title='Email' desc={email} />
-        <EmployeeInfoUserDetails title='User Type' desc={userType} />
+        <EmployeeInfoUserDetails title='User Type' desc={userType??''} />
         <EmployeeInfoUserDetails
           title='Is service provider'
           desc={isServiceProvider ? 'Yes' : 'No'}

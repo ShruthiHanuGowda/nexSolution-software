@@ -78,8 +78,37 @@ interface AddEmployeeRequest {
 }
 
 
+interface GetEmployeeDetailResponse {
+  birthday?: string;
+  category: {
+    id: string;
+    name: string;
+    
+  };
+  directLink: string;
+  displayName?: string;
+  email: string;
+  employeeSince: string;
+  enableInOnlineBooking: boolean;
+  enableLocation: boolean;
+  firstName: string;
+  gender?: 'female'|'male'|'nonBinary';
+  id: string;
+  image: string;
+  isServiceProvider: boolean;
+  lastName: string;
+  phone: {
+    number: string;
+    prefix: string;
+  };
+  requireACreditCardInOnline: boolean;
+  timeClockPin?: string;
+  userType?: string;
 
-const fetchEmployees = async (
+}
+
+
+ async (
   //   query: string,
   //   page: string,
   //   itemCount: string,
@@ -589,7 +618,7 @@ export const useGetEmployee = (employeeId: string) => {
             branchId: branchId,
           },
         })
-        .then((x) => x.data),
+        .then((x) => x.data as GetEmployeeDetailResponse ),
     onError: (e) => {
       if (isAxiosError(e)) {
         setAlert({
@@ -821,7 +850,7 @@ const enableAllServiceEmployees = async (
     }
   );
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -885,7 +914,7 @@ const enableAllEmployeesService = async (
     }
   );
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -931,7 +960,7 @@ export const useEnableAllEmployeesService = (employeeId: string) => {
 
 const updateEmployeePassword = async (
   employeeId: string,
-  password: boolean,
+  password: string,
   branchId: string,
   token: string
 ) => {
@@ -947,7 +976,7 @@ const updateEmployeePassword = async (
     }),
   });
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -981,7 +1010,7 @@ export const useEmployeePassword = (employeeId: string) => {
         });
       },
       onError: (error) => {
-        console.error('errrr2', error);
+        
         setAlert({
           open: true,
           message: error instanceof Error ? error.message : 'An error occurred',

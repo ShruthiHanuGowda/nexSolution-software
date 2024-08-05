@@ -46,7 +46,7 @@ interface UpdateEmployeeRequest {
 const baseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_BASE_URL,
   prepareHeaders: (headers, { getState }) => {
-    const user = (getState() as RootState).login.user;
+    const user:any = (getState() as RootState).login.user;
     headers.set('token', user.accessToken);
     headers.set('branchId', '1');
     return headers;
@@ -79,8 +79,8 @@ export const employeesApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: import.meta.env.VITE_BASE_URL,
     prepareHeaders: (headers, { getState }) => {
-      const user = (getState() as RootState).login.user;
-      headers.set('token', user.accessToken);
+      const user:any= (getState() as RootState).login.user;
+      headers.set('token', user.accessToken );
       headers.set('branchId', '1');
       return headers;
     },
@@ -124,14 +124,14 @@ export const employeesApi = createApi({
     //     });
     //   },
     // }),
-    deleteEmployee: builder.mutation<void, number>({
+    deleteEmployee: builder.mutation<void, string>({
       query: (id) => ({
         url: `/employee/${id}`,
         method: 'DELETE',
       }),
       invalidatesTags: ['Employees'],
     }),
-    archiveEmployee: builder.mutation<void, number>({
+    archiveEmployee: builder.mutation<void, {id:string}>({
       query: ({ id }) => ({
         url: `/employee/${id}/archive`,
         method: 'PATCH',
@@ -140,11 +140,11 @@ export const employeesApi = createApi({
       invalidatesTags: ['Employees', 'Employee'],
     }),
    
-    getEmployeenotificationOptions: builder.query<Employee, void>({
+    getEmployeenotificationOptions: builder.query<Employee, {id:string}>({
       query: ({ id }) => `/employee/${id}/notificationOptions`,
       providesTags: ['NotificationOptions'],
     }),
-    getEmployeePermissions: builder.query<Employee, void>({
+    getEmployeePermissions: builder.query<Employee, {id:string}>({
       query: ({ id }) => `/employee/${id}/permissions`,
     }),
     updateEmployeeProfileImage: builder.mutation<ResponseSetEmployeeImage, SetEmployeeImageRequest>({
@@ -160,7 +160,7 @@ export const employeesApi = createApi({
       },
       // invalidatesTags: ['Employees', 'Employee'],
     }),
-    getWorkingHours: builder.query<void, void>({
+    getWorkingHours: builder.query<void, {id:string,startDate:string, endDate:string}>({
       query: ({ id, startDate, endDate }) =>
         `/employee/${id}/workingHours?startDate=${startDate}&endDate=${endDate}`,
       providesTags: ['WorkingHours'],
@@ -175,11 +175,11 @@ export const employeesApi = createApi({
       },
       invalidatesTags: ['WorkingHours'],
     }),
-    getWorkingHoursForDate: builder.query<void, void>({
+    getWorkingHoursForDate: builder.query<void, {employeeId: string , date:string}>({
       query: ({ employeeId, date }) =>
         `/employee/${employeeId}/workingHour/${date}`,
     }),
-    getEmployeeCompensation: builder.query<void, void>({
+    getEmployeeCompensation: builder.query<void, {employeeId: string}>({
       query: ({ employeeId }) => `/employee/${employeeId}/compensation`,
       providesTags: ['EmployeeCompensation'],
     }),

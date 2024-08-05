@@ -68,7 +68,7 @@ export const EmployeeInfo = () => {
   const [value, setValue] = React.useState(0);
   const [infoBox] = useQueryParam('info-box', NumberParam);
   const infoBoxes = [
-    <EmployeeInfoDetails employeeDetails={employeeDetails} employeeId={id!} />,
+    <EmployeeInfoDetails employeeDetails={employeeDetails!} employeeId={id!} />,
     <EmployeeLocation />,
     <EmployeeNotification />,
     <EmployeePermissions />,
@@ -95,7 +95,7 @@ export const EmployeeInfo = () => {
                   employeeDetails?.firstName + ' ' + employeeDetails?.lastName
                 }
                 time={`${t('Employee since')} ${moment(employeeDetails?.employeeSince).format(' Do MMMM YYYY')}`}
-                employeeId={employeeDetails?.id}
+                employeeId={employeeDetails?.id!}
                 image={employeeDetails?.image || ''}
               />
             </Grid>
@@ -149,7 +149,7 @@ export const EmployeeInfo = () => {
                   <Tab label='Compensation' {...a11yProps(6)} />
                 </Tabs>
                 <CustomTabPanel value={value} index={0}>
-                  <EmployeeMobileDetails employeeDetails={employeeDetails} />
+                  <EmployeeMobileDetails employeeDetails={employeeDetails!} />
                 </CustomTabPanel>
                 <CustomTabPanel value={value} index={1}>
                   <EmployeeLocation />
