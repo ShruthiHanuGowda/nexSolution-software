@@ -59,7 +59,7 @@ export const EmployeeWorkHours = () => {
       >
         {isLoading &&
           <>
-            <Skeleton variant='rounded' width={"100%"} height={"70px"}  />
+            <Skeleton variant='rounded' width={"100%"} height={"70px"} />
             <Skeleton variant='rounded' width={"100%"} height={"70px"} sx={{ mt: 2 }} />
             <Skeleton variant='rounded' width={"100%"} height={"70px"} sx={{ mt: 2 }} />
             <Skeleton variant='rounded' width={"100%"} height={"70px"} sx={{ mt: 2 }} />
@@ -68,8 +68,9 @@ export const EmployeeWorkHours = () => {
             <Skeleton variant='rounded' width={"100%"} height={"70px"} sx={{ mt: 2 }} />
           </>
         }
-        {employeeHours?.results?.map((workingHrs) => (
+        {(employeeHours?.results ?? []).map((workingHrs) => (
           <WorkHoursDateList
+            key={workingHrs.date}
             date={workingHrs.date}
             times={workingHrs.times}
             workingHrs={workingHrs}

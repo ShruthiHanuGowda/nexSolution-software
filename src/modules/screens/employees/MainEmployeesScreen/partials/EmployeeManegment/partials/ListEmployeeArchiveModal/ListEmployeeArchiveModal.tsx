@@ -3,11 +3,12 @@ import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
 import { useGetEmployees } from 'apis/Employee/EmployeeApis';
 
-import { Avatar, Body1, ButtonBase } from '@flyksoft/design';
+import { Avatar, Body1 } from '@flyksoft/design';
 import { Box, Grid, Modal } from '@flyksoft/design/components/importer';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
 import { EmployeeArchiveModal } from '../EmployeeHeader/partials';
+import { Link } from '@mui/material';
 
 interface MyComponentProps {
   open: boolean;
@@ -65,7 +66,7 @@ export const ListEmployeeArchiveModal: React.FunctionComponent<
               />
             </Grid>
             <Box
-              item
+           
               sx={{
                 display: 'grid',
                 justifyContent: 'flex-start',
@@ -79,7 +80,8 @@ export const ListEmployeeArchiveModal: React.FunctionComponent<
             >
               {archivedEmployees?.results?.map((emp) => {
                 return (
-                  <ButtonBase
+                  <Link
+                    key={emp.id}
                     onClick={() => {
                       setEmployeeArchivedModal(true);
                       setEmpId(emp.id);
@@ -87,6 +89,8 @@ export const ListEmployeeArchiveModal: React.FunctionComponent<
                     sx={{
                       display: 'flex',
                       gap: 2,
+                      textDecoration:'none',
+                      cursor:'pointer',
                       alignItems: 'center',
                       justifyContent: 'start',
                     }}
@@ -97,7 +101,7 @@ export const ListEmployeeArchiveModal: React.FunctionComponent<
                     >
                       {emp.name}
                     </Body1>
-                  </ButtonBase>
+                  </Link>
                 );
               })}
             </Box>

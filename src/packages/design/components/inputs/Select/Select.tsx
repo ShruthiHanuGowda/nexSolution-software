@@ -12,7 +12,7 @@ import { forwardRef, useEffect, useState } from 'react';
 import type { SelectComponentProps } from './types';
 
 interface customSelectComponentProps extends SelectComponentProps {
-  totalselect: any;
+  totalselect?: any;
 }
 const SelectComponent: ForwardRefRenderFunction<
   HTMLDivElement,

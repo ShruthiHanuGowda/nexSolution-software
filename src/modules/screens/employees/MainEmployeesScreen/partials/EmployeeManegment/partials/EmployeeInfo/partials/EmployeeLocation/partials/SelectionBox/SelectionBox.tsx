@@ -20,7 +20,7 @@ export const SelectionBox: React.FC<ISelectionBoxProps> = (props) => {
   const theme = useTheme();
   const [active, setActive] = useState(false);
   const { id } = useParams();
-  const changeLocationStatusMutation = useEmployeeLocationStatus(id);
+  const changeLocationStatusMutation = useEmployeeLocationStatus(id!);
   useEffect(() => {
     setActive(props.isActive);
   }, []);
