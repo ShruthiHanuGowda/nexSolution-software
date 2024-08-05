@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
-import { Avatar, ButtonBase, Divider, Hidden, Modal } from '@mui/material';
+import { Avatar, ButtonBase, Divider, Hidden, Link, Modal } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -146,7 +146,7 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
             </Box>
           </Hidden>
         </Box>
-        <ButtonBase onClick={(event) => event.stopPropagation()}>
+        <Link onClick={(event) => event.stopPropagation()}>
           <PopupState variant='popover' popupId='demo-popup-menu'>
             {(popupState) => (
               <>
@@ -203,7 +203,7 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
           <Modal open={changePasswordOpen} onClose={handleCloseChangePassModal}>
             <EmployeeChangePassModal onClose={handleCloseChangePassModal} />
           </Modal>
-        </ButtonBase>
+        </Link>
       </Box>
       <Divider />
     </Box>
