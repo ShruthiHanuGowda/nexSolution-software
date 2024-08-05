@@ -136,14 +136,6 @@ export const MembershipTab = () => {
                     >
                       SERVICE GROUP
                     </TableCell>
-                    {/* <TableCell
-                      sx={{
-                        borderBottom: 'none',
-                        color: (theme) => theme.palette.text.secondary,
-                      }}
-                    >
-                      PRICE
-                    </TableCell> */}
                     <TableCell
                       sx={{
                         borderBottom: 'none',

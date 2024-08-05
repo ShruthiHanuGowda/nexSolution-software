@@ -1,11 +1,12 @@
-import { FunctionComponent, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import { Menu, MenuItem, styled } from '@mui/material';
 import { useGetMembershipDetails } from 'apis/Customer/customerApi';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { FunctionComponent, useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 import {
   Badge,
+  Body1,
   Box,
   ButtonBase,
   Divider,
@@ -17,9 +18,9 @@ import {
 } from '@flyksoft/design';
 import { CloseSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 
+import { AddMembershipDrawerProps } from '.';
 import DetailTab from './DetailTab';
 import HistoryTab from './HistoryTab';
-import { AddMembershipDrawerProps } from '.';
 interface TabPanelProps {
   children?: React.ReactNode;
   index: number;
@@ -32,7 +33,7 @@ export const AddMembershipDrawer: FunctionComponent<
   const { id } = useParams();
 
   const { data: membershipDetails, isLoading } = useGetMembershipDetails(
-    id,
+    id!,
     props?.membershipId
   );
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
@@ -103,8 +104,7 @@ export const AddMembershipDrawer: FunctionComponent<
                     vertical: 'top',
                     horizontal: 'left',
                   }}
-                  anchorReference='anchorPosition'
-                  anchorPosition={{ top: 0, left: 0 }} // You may need to adjust these values
+                  anchorPosition={{ top: 0, left: 0 }}
                   MenuListProps={{
                     style: {
                       left: 'auto',
@@ -164,31 +164,16 @@ export const AddMembershipDrawer: FunctionComponent<
             badgeContent=' '
             variant='dot'
           ></Badge>
-          <Subtitle3
+          <Body1
             sx={{
               fontWeight: 500,
               color: (theme) => theme.palette.text.secondary,
               fontSize: { lg: 12, xs: 10 },
             }}
           >
-            {membershipDetails?.status}
-          </Subtitle3>
-          <Subtitle3
-            sx={{
-              fontWeight: 500,
-              color: (theme) => theme.palette.text.secondary,
-            }}
-          >
-            |
-          </Subtitle3>
-          <Subtitle3
-            sx={{
-              fontWeight: 500,
-              color: (theme) => theme.palette.text.secondary,
-            }}
-          >
-            Next Billing on: {membershipDetails?.expires}
-          </Subtitle3>
+            {membershipDetails?.status} | Next Billing on: {membershipDetails?.expires}
+          </Body1>
+
         </Box>
       </Box>
       <Box sx={{ width: '100%', pb: 3 }}>

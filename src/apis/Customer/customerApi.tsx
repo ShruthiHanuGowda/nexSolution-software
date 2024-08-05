@@ -780,6 +780,34 @@ export const useGetMemberships = (customerId: string) => {
   );
 };
 
+
+export interface CustomerMembershipWithIdDetailsResponse {
+  autoRenew: boolean;
+  createdAt: string;
+  currencyType: string;
+  customer: {
+    customerSince: string;
+    firstName: string;
+    image?: string;
+    lastName: string;
+    [property: string]: any;
+  };
+  id: string;
+  items: {
+    id: string;
+    name?: string[];
+    price: number;
+    quantity: number;
+    [property: string]: any;
+  }[];
+  membership: string;
+  price: number;
+  productDiscount: number;
+  serviceDiscount: number;
+  status: "active" | "canceled" | "expired";
+  [property: string]: any;
+}
+
 const fetchMemberShipDetails = async (
   customerId: string,
   membershipId: string,
@@ -796,15 +824,16 @@ const fetchMemberShipDetails = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<CustomerMembershipWithIdDetailsResponse>;
 };
 export const useGetMembershipDetails = (
   customerId: string,
-  membershipId: string,
-  branchId: string
+  membershipId: string
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
     ['membershipDetails', customerId, membershipId, branchId],
@@ -816,7 +845,7 @@ export const useGetMembershipDetails = (
       return fetchMemberShipDetails(
         customerId,
         membershipId,
-        branchId,
+        branchId!,
         loginResponse?.accessToken
       );
     },

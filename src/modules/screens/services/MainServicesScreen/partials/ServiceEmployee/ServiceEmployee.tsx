@@ -83,6 +83,7 @@ export const ServiceEmployee = () => {
     const newDuration = Number(e.target.value);
     setUpdateList([...updateList, employee?.employee?.id]);
 
+
     let newState = state.map(s => {
       if (s?.employee?.id == employee?.employee?.id) {
         s.duration = newDuration;
@@ -116,8 +117,7 @@ export const ServiceEmployee = () => {
     try {
       setLoading(true);
       for await (const item of (state ?? [])) {
-        if (updateList.includes(item.id)) {
-
+        if (updateList.includes(item.employee.id)) {
           await updateEmployeeServiceMutation.mutateAsync({
             employeeId: item?.employee?.id,
             updatedService: {
