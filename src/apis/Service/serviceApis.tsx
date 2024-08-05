@@ -13,7 +13,7 @@ import {
   Service,
   Time,
 } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService';
-import { globalErrorAtom } from 'store/jotai/globalAtom';
+import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 
 export interface ServiceResponse {
   code: string;
@@ -33,6 +33,7 @@ export interface ServiceResponse {
   serviceAtHome: boolean;
   serviceAtHomePrice?: number;
 }
+
 
 const createService = async (
   branchId: string,
@@ -488,6 +489,8 @@ export const useUpdateEmployeesService = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
+  const [, setErrorMessage] = useAtom(globalErrorAtom);
+  const [, setSuccessMessage] = useAtom(globalSuccessAtom);
 
   const mutation = useMutation(
     ({ employeeId, updatedService }: { employeeId: string, updatedService: { items: { service: string, duration: number, price: number, enableOnlineBooking: boolean, finishingTime?: number, processingTime?: number, isActive: boolean }[] } }) => {
@@ -504,7 +507,11 @@ export const useUpdateEmployeesService = () => {
       onSuccess: () => {
         queryClient.refetchQueries('serviceEmployees');
         queryClient.refetchQueries('employeeServices');
+        setSuccessMessage('Success updated');
       },
+      onError: (error: any) => {
+        setErrorMessage(error.message);
+      }
     }
   );
 
@@ -697,7 +704,8 @@ export const useUpdateServiceLocation = (serviceId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
-  const [, setError] = useAtom(globalErrorAtom);
+  const [, setErrorMessage] = useAtom(globalErrorAtom);
+  const [, setSuccessMessage] = useAtom(globalSuccessAtom);
 
   return useMutation(
     (location: any) => {
@@ -713,10 +721,11 @@ export const useUpdateServiceLocation = (serviceId: string) => {
     },
     {
       onSuccess: () => {
+        setSuccessMessage('Service locations were updated');
         queryClient.refetchQueries('serviceLocations');
       },
       onError: (error: any) => {
-        setError(error.message);
+        setErrorMessage(error.message);
       }
     }
   );
