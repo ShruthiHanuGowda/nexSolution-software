@@ -715,6 +715,29 @@ export const useAddTimeLine = (customerId: string) => {
   );
 };
 
+
+export interface CustomerMembershipDetailsResponse {
+  currentPage: number;
+  lastPage: number;
+  maxItemsCount: number;
+  results: {
+    expiresOn: string;
+    id: string;
+    items: {
+      initialQuantity: number;
+      name: string[];
+      quantity: number;
+      usedQuantity: number;
+      [property: string]: any;
+    }[];
+    membership: string;
+    status: "active" | "cancelled" | "expired";
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
+
 const fetchMemberShips = async (
   branchId: string,
   customerId: string,
@@ -730,9 +753,10 @@ const fetchMemberShips = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<CustomerMembershipDetailsResponse>;
 };
 export const useGetMemberships = (customerId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -896,6 +920,31 @@ export const useCancelMembership = (customerId: string) => {
   );
 };
 
+export interface CustomerPackageDetailsResponse {
+  currentPage: number;
+  lastPage: number;
+  maxItemsCount: number;
+  results: {
+    currencyType: string;
+    expireDate: string;
+    id: string;
+    items: {
+      groupPrice: number;
+      initialQuantity: number;
+      name: string[];
+      price: number;
+      quantity: number;
+      usedQuantity: number;
+      [property: string]: any;
+    }[];
+    package: string;
+    total?: number;
+    type: "manualPackage" | "package";
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
 const fetchCustomerPackages = async (
   customerId: string,
   branchId: string,
@@ -909,9 +958,10 @@ const fetchCustomerPackages = async (
     },
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<CustomerPackageDetailsResponse>;
 };
 export const useGetCustomerPackages = (customerId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);

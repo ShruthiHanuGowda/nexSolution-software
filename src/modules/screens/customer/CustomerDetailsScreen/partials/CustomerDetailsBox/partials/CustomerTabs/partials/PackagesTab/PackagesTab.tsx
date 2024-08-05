@@ -1,5 +1,5 @@
-import { useParams } from 'react-router-dom';
 import { useGetCustomerPackages } from 'apis/Customer/customerApi';
+import { useParams } from 'react-router-dom';
 
 import {
   Badge,
@@ -7,21 +7,26 @@ import {
   Body2,
   Box,
   Paper,
-  Subtitle3,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
-  TableRow,
+  TableRow
 } from '@flyksoft/design/components';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { Skeleton } from '@mui/material';
 
 export const PackagesTab = () => {
   const { id } = useParams();
-  const { data: customerPackages, isLoading } = useGetCustomerPackages(id);
+  const { data: customerPackages, isLoading } = useGetCustomerPackages(id!);
   if (isLoading) {
-    return <Loading />;
+    return (
+      <>
+        <Skeleton variant='rectangular' width={"100%"} height={"200px"} sx={{ mt: 1 }} />
+        <Skeleton variant='rectangular' width={"100%"} height={"200px"} sx={{ mt: 1 }} />
+        <Skeleton variant='rectangular' width={"100%"} height={"200px"} sx={{ mt: 1 }} />
+      </>
+    );
   }
   if (customerPackages?.maxItemsCount === 0) {
     return (
@@ -89,7 +94,7 @@ export const PackagesTab = () => {
               badgeContent=' '
               variant='dot'
             ></Badge>
-            <Subtitle3
+            <Body1
               sx={{
                 fontWeight: 500,
                 color: '#101010',
@@ -97,7 +102,7 @@ export const PackagesTab = () => {
               }}
             >
               {item?.type}
-            </Subtitle3>
+            </Body1>
           </Box>
           <TableContainer
             component={Paper}

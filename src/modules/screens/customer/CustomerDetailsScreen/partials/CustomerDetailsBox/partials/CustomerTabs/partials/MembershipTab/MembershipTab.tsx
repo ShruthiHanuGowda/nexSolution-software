@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { useParams } from 'react-router-dom';
 import { useGetMemberships } from 'apis/Customer/customerApi';
 import { atom } from 'jotai';
+import { useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 import {
   Badge,
@@ -10,17 +10,16 @@ import {
   Box,
   ButtonBase,
   Paper,
-  Subtitle3,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
-  TableRow,
+  TableRow
 } from '@flyksoft/design/components';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import CancelModal from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerTabs/partials/MembershipTab/CancelModal';
 
+import { Skeleton } from '@mui/material';
 import { AddMembershipDrawer } from './partials';
 
 export const cancelModalAtom = atom<boolean>(false);
@@ -30,10 +29,16 @@ export const MembershipTab = () => {
   const [currentMembership, setCurrentMemberships] = useState('');
   const [cancelModal, setCancelModal] = useState(false);
   const { id } = useParams();
-  const { data: memberships, isLoading } = useGetMemberships(id);
+  const { data: memberships, isLoading } = useGetMemberships(id!);
 
   if (isLoading) {
-    return <Loading />;
+    return (
+      <>
+        <Skeleton variant='rectangular' width={"100%"} height={"200px"} sx={{ mt: 1 }} />
+        <Skeleton variant='rectangular' width={"100%"} height={"200px"} sx={{ mt: 1 }} />
+        <Skeleton variant='rectangular' width={"100%"} height={"200px"} sx={{ mt: 1 }} />
+      </>
+    );
   }
   return (
     <>
@@ -93,31 +98,15 @@ export const MembershipTab = () => {
                 badgeContent=' '
                 variant='dot'
               ></Badge>
-              <Subtitle3
+              <Body1
                 sx={{
                   fontWeight: 500,
                   color: (theme) => theme.palette.text.secondary,
                   fontSize: { lg: 12, xs: 10 },
                 }}
               >
-                {item?.status}
-              </Subtitle3>
-              <Subtitle3
-                sx={{
-                  fontWeight: 500,
-                  color: (theme) => theme.palette.text.secondary,
-                }}
-              >
-                |
-              </Subtitle3>
-              <Subtitle3
-                sx={{
-                  fontWeight: 500,
-                  color: (theme) => theme.palette.text.secondary,
-                }}
-              >
-                Next Billing on: {item?.expiresOn}
-              </Subtitle3>
+                {item?.status} | Next Billing on: {item?.expiresOn}
+              </Body1>
             </Box>
             <Body2 sx={{ fontWeight: 600, pb: 2 }}>Services remaining</Body2>
             <TableContainer
@@ -243,7 +232,7 @@ export const MembershipTab = () => {
           setCancelModal(false);
         }}
         currentMembership={currentMembership}
-        customerId={id}
+        customerId={id!}
       />
     </>
   );
