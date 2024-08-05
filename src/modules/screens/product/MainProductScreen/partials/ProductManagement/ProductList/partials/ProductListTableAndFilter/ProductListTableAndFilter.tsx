@@ -52,9 +52,12 @@ export const ProductListTableAndFilter = () => {
           gap: 1,
           alignItems: 'center',
           justifyContent: 'space-between',
+          position: 'sticky',
+          top: 0,
+          padding: '20px 0',
+          background: '#F7F7F9',
+          zIndex: 100,
         }}
-        mb={4}
-        mt={6}
       >
         <Box>
           <InputText
