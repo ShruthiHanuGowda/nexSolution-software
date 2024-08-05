@@ -106,6 +106,31 @@ const fetchServiceDetails = async (
   return response.json() as Promise<ServiceResponse>;
 };
 
+export interface ServiceEmployeesDetailsResponse {
+  results: {
+    currencyType: string;
+    directLinkSlug: string;
+    duration: number;
+    employee: {
+      id: string;
+      name: string;
+      [property: string]: any;
+    };
+    enableOnlineBooking: boolean;
+    finishingTime?: number;
+    isActive: boolean;
+    price: number;
+    processingTime?: number;
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
+
+
+
+
+
 export const fetchServiceEmployees = async (
   branchId: string,
   id: string,
@@ -118,7 +143,8 @@ export const fetchServiceEmployees = async (
     },
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
   return response.json() as Promise<{ results: any[] }>;
 };
@@ -464,7 +490,7 @@ export const useUpdateEmployeesService = () => {
   const queryClient = useQueryClient();
 
   const mutation = useMutation(
-    ({ employeeId, updatedService }: { employeeId: string, updatedService: { items: { service: string, duration: number, price: number, isActive: boolean }[] } }) => {
+    ({ employeeId, updatedService }: { employeeId: string, updatedService: { items: { service: string, duration: number, price: number, enableOnlineBooking: boolean, finishingTime?: number, processingTime?: number, isActive: boolean }[] } }) => {
       if (!loginResponse?.accessToken || !employeeId) {
         throw new Error('Access token is not available');
       }
@@ -482,7 +508,7 @@ export const useUpdateEmployeesService = () => {
     }
   );
 
-  return mutation.mutate;
+  return mutation;
 };
 
 export const useGetServicesOnlineBookingQuery = () => {

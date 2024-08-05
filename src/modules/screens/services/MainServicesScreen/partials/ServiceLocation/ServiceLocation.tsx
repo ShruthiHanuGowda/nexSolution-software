@@ -15,7 +15,9 @@ import {
   Switch,
 } from '@flyksoft/design/components/importer';
 import { Skeleton, TextField } from '@mui/material';
+import { useSetAtom } from 'jotai';
 import { useEffect, useState } from 'react';
+import { globalSuccessAtom } from 'store/jotai/globalAtom';
 
 export const ServiceLocation = () => {
   const theme = useTheme();
@@ -23,19 +25,19 @@ export const ServiceLocation = () => {
   const { t } = useTranslation();
   const { isLoading, data: locations } = useGetServiceLocations(id!);
   const updateLocation = useUpdateServiceLocation(id!);
+  const setSuccess = useSetAtom(globalSuccessAtom);
+  const [state, setState] = useState<IServiceLocations["results"] | undefined>(undefined);
+  const [updateList, setUpdateList] = useState<string[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
 
-  const [state , setState] = useState<IServiceLocations["results"]|undefined>( undefined );
-  const [updateList , setUpdateList] = useState<string[]>([]);
-  const [loading ,setLoading] = useState<boolean>(false);
-
-  const handleUpdate = async (e)=>{
+  const handleUpdate = async (e) => {
     let locationId = e.target.id.split("_").at(-1);
-    let isActive = document.querySelector<HTMLInputElement>("#location_switch_"+locationId)?.checked ?? false;
-    let priceInput = document.querySelector<HTMLInputElement>("#location_input_"+locationId)?.value ?? 0;
+    let isActive = document.querySelector<HTMLInputElement>("#location_switch_" + locationId)?.checked ?? false;
+    let priceInput = document.querySelector<HTMLInputElement>("#location_input_" + locationId)?.value ?? 0;
     let price = Number(priceInput);
-    setUpdateList([...updateList , locationId]);
-    let newState: IServiceLocations['results'] = state?.map(s =>{
-      if(s.id == locationId){
+    setUpdateList([...updateList, locationId]);
+    let newState: IServiceLocations['results'] = state?.map(s => {
+      if (s.id == locationId) {
         s.isActive = isActive;
         s.price = price;
       }
@@ -45,32 +47,35 @@ export const ServiceLocation = () => {
     setState(newState);
 
   }
-  
-  useEffect(()=>{
+
+  useEffect(() => {
     setState(locations?.results);
 
   }, [locations]);
 
 
-  useDebounce(async ()=>{
-    
-    for await (const item of (state?? [])) {
-       if(updateList.includes(item.id)){
-        setLoading(true);
-        await updateLocation.mutateAsync({
-          branch: item.id,
-          isActive: item.isActive,
-          price: item.price,
-        });
-       }
+  useDebounce(async () => {
+
+    try {
+      for await (const item of (state ?? [])) {
+        if (updateList.includes(item.id)) {
+          setLoading(true);
+          await updateLocation.mutateAsync({
+            branch: item.id,
+            isActive: item.isActive,
+            price: item.price,
+          });
+        }
+      }
+
+      setLoading(false);
+      setSuccess("Successfully updated");
+    } catch (error) {
+      setLoading(false);
     }
 
-    setTimeout(()=>{
-      setLoading(false);
-    }, 500);
-    
     setUpdateList([]);
-  } , 300 , [state]);
+  }, 1000, [state]);
 
   return (
     <Grid
@@ -89,9 +94,9 @@ export const ServiceLocation = () => {
       {
         isLoading && (
           <>
-          <Skeleton variant="rectangular" width={"100%"} height={60} sx={{mt: 1}}/>
-          <Skeleton variant="rectangular" width={"100%"} height={60} sx={{mt: 1}}/>
-          <Skeleton variant="rectangular" width={"100%"} height={60} sx={{mt: 1}}/>
+            <Skeleton variant="rectangular" width={"100%"} height={60} sx={{ mt: 1 }} />
+            <Skeleton variant="rectangular" width={"100%"} height={60} sx={{ mt: 1 }} />
+            <Skeleton variant="rectangular" width={"100%"} height={60} sx={{ mt: 1 }} />
           </>
         )
       }
@@ -119,7 +124,7 @@ export const ServiceLocation = () => {
               control={
                 <Switch
                   disabled={loading}
-                  id={'location_switch_'+location.id}
+                  id={'location_switch_' + location.id}
                   checked={location.isActive}
                   onChange={handleUpdate}
                   name={location.name}
@@ -153,26 +158,26 @@ export const ServiceLocation = () => {
                 alignItems: 'center'
               }}
             >
-              {location.currencyType} <TextField 
-                                        disabled={loading}
-                                        size='small' 
-                                        onChange={handleUpdate} 
-                                        sx={{
-                                          width: "100px" ,
-                                           padding: 0,
-                                          '& .MuiInputBase-root': {
-                                              border: 'none!important',
-                                            },
-                                          '& .MuiInputBase-root:hover': {
-                                              border: 'none!important',
-                                            },
-                                          '& .MuiInputBase-root:focus': {
-                                              border: 'none!important',
-                                            },
-                                          }} 
-                                        id={'location_input_'+location.id} 
-                                        variant="standard"
-                                        value={location.price} />
+              {location.currencyType} <TextField
+                disabled={loading}
+                size='small'
+                onChange={handleUpdate}
+                sx={{
+                  width: "100px",
+                  padding: 0,
+                  '& .MuiInputBase-root': {
+                    border: 'none!important',
+                  },
+                  '& .MuiInputBase-root:hover': {
+                    border: 'none!important',
+                  },
+                  '& .MuiInputBase-root:focus': {
+                    border: 'none!important',
+                  },
+                }}
+                id={'location_input_' + location.id}
+                variant="standard"
+                value={location.price} />
             </Body2>
           </Grid>
         </Grid>
