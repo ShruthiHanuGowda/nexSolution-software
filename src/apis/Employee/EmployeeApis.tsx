@@ -37,8 +37,45 @@ import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
   
 }
 
+interface UpdateEmployeeRequest {
+  birthday?: string;
+  category: string;
+  displayName?: string;
+  email: string;
+  enableOnlineBooking: boolean;
+  firstName: string;
+  gender?: 'female'|'male'|'nonBinary';
+  id: string;
+  isServiceProvider: boolean;
+  lastName: string;
+  phone: {
+    number: string;
+  prefix: string;
+  };
+  requireCreditCard: boolean;
+  timeClockPin?: string;
+  userType?: string;
+}
 
+interface AddEmployeeRequest {
+  birthday?: string;
+  category: string;
+  displayName?: string;
+  email: string;
+  enableOnlineBooking: boolean;
+  firstName: string;
+  gender?: 'female'|'male'|'nonBinary';
+  isServiceProvider: boolean;
+  lastName: string;
+  phone: {
+    number: string;
+    prefix: string;
+  };
+  requireCreditCard: boolean;
+  timeClockPin?: string;
+  userType?: string;
 
+}
 
 
 
@@ -462,7 +499,7 @@ export const useAddEmployee = () => {
   const queryClient = useQueryClient();
   const branchId = useAtomValue(selectedBranchIdAtom);
   const navigate = useNavigate();
-  console.log('wdas');
+
   const {
     mutateAsync: addEmployee,
     isLoading,
@@ -470,7 +507,7 @@ export const useAddEmployee = () => {
     isSuccess,
   } = useMutation({
     mutationKey: ['add-employee', branchId],
-    mutationFn: (employee: any) =>
+    mutationFn: (employee: AddEmployeeRequest) =>
       axios.post(`${BASE_URL}/employee`, employee, {
         headers: {
           branchId: branchId,
@@ -486,7 +523,7 @@ export const useAddEmployee = () => {
       navigate(ROUTES.EMPLOYEES.main.href);
     },
     onError: (e: unknown) => {
-      console.error('Error adding employee:', e);
+      
       if (isAxiosError(e)) {
         setAlert({
           open: true,
@@ -506,7 +543,7 @@ export const useEditEmployee = () => {
 
   const { mutateAsync: editEmployee, isLoading } = useMutation({
     mutationKey: ['update-employee', branchId],
-    mutationFn: (body: any) =>
+    mutationFn: (body: UpdateEmployeeRequest) =>
       axios.put(`${BASE_URL}/employee`, body, {
         headers: {
           branchId: branchId,

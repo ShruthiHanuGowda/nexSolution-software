@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
-import { Button, Select, styled } from '@mui/material';
+import {  Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { DatePicker } from '@mui/x-date-pickers';
 import {
@@ -19,6 +19,7 @@ import {
   Body1,
   Body2,
   Box,
+  Button,
   ButtonBase,
   FormControlLabel,
   Grid,
@@ -49,6 +50,7 @@ export const AddEmployee = (props) => {
   const theme = useTheme();
   const navigate = useNavigate();
   const { editEmployee } = useEditEmployee();
+  const [loading,setLoading]= useState<boolean>(false);
   const [manageCategoryModal, setManageCategoryModal] = useAtom(
     manageCategoryModalAtom
   );
@@ -62,14 +64,15 @@ export const AddEmployee = (props) => {
   const deleteCategoryMutation = useDeleteCategoryMutation();
   const selectedCat = useAtomValue(selectedCategoryAtom);
   const handleDeleteCat = () => {
-    deleteCategoryMutation.mutate(selectedCat?.id);
+    deleteCategoryMutation.mutate(selectedCat?.id!);
 
     setDeleteCategoryModal(false);
   };
   const { t } = useTranslation();
   const { data: categories } = useFetchCategoriesQuery('employee');
-  const { addEmployee, isLoading, isError, isSuccess } = useAddEmployee();
+  const { addEmployee,  isSuccess } = useAddEmployee();
   const onSubmit = async (valuestemp, actions) => {
+    setLoading(true)
     const values = {
       ...valuestemp,
       birthday: valuestemp.birthday === '' ? null : valuestemp.birthday,
@@ -77,15 +80,17 @@ export const AddEmployee = (props) => {
         valuestemp.timeClockPin === '' ? null : valuestemp.timeClockPin,
     };
     if (props.edit) {
-      editEmployee({
+      await editEmployee({
         ...values,
         userType: values.userType.toLowerCase(),
       });
+      setLoading(false);
     } else {
       await addEmployee({
         ...values,
         userType: values.userType.toLowerCase(),
       });
+      setLoading(false);
       props.onCancel();
     }
     props.onCancel();
@@ -128,7 +133,6 @@ export const AddEmployee = (props) => {
     validationSchema: employeeSchema,
     onSubmit,
   });
-  console.log('errors', errors);
   useEffect(() => {
     if (props.employeeDetails) {
       // const phone = props.employeeDetails.phone;
@@ -181,6 +185,7 @@ export const AddEmployee = (props) => {
               id='firstName'
               onChange={handleChange}
               onBlur={handleBlur}
+              required
             />
             {errors.firstName && touched.firstName && (
               <ErrorTitle>{errors.firstName}</ErrorTitle>
@@ -203,6 +208,7 @@ export const AddEmployee = (props) => {
               id='lastName'
               onChange={handleChange}
               onBlur={handleBlur}
+              required
             />
             {errors.lastName && touched.lastName && (
               <ErrorTitle>{errors.lastName}</ErrorTitle>
@@ -242,13 +248,12 @@ export const AddEmployee = (props) => {
             </Body2>
             <StyledDatePicker
               value={dayjs(values.birthday)}
-              id='birthday'
-              onChange={(date) => {
+              onChange={(date:any) => {
                 if (date && dayjs(date).isValid()) {
                   setFieldValue('birthday', dayjs(date).format('YYYY-MM-DD'));
                 }
               }}
-              onBlur={handleBlur}
+              // onBlur={handleBlur}
             />
             {errors.birthday && touched.birthday && (
               <ErrorTitle>{errors.birthday}</ErrorTitle>
@@ -271,6 +276,7 @@ export const AddEmployee = (props) => {
               id='email'
               onChange={handleChange}
               onBlur={handleBlur}
+              required
             />
             {errors.email && touched.email && (
               <ErrorTitle>{errors.email}</ErrorTitle>
@@ -310,6 +316,7 @@ export const AddEmployee = (props) => {
               });
             }}
             onBlur={handleBlur}
+            required
           />
           {errors.phone?.number && touched.phone?.number && (
             <ErrorTitle>{errors.phone?.number}</ErrorTitle>
@@ -322,6 +329,7 @@ export const AddEmployee = (props) => {
               fullWidth
               value={values.category}
               onChange={(e) => setFieldValue('category', e.target.value)}
+              required
             >
               {categories?.data?.results?.map((i) => (
                 <MenuItem value={i.id}>{i.name}</MenuItem>
@@ -386,6 +394,7 @@ export const AddEmployee = (props) => {
                 onChange={() =>
                   setFieldValue('isServiceProvider', !values.isServiceProvider)
                 }
+                required
               />
             }
             label={t('Is service provider')}
@@ -409,6 +418,7 @@ export const AddEmployee = (props) => {
                     !values.enableOnlineBooking
                   );
                 }}
+                required
               />
             }
             label={t('Enable in online booking')}
@@ -429,6 +439,7 @@ export const AddEmployee = (props) => {
                 onChange={() => {
                   setFieldValue('requireCreditCard', !values.requireCreditCard);
                 }}
+                required
               />
             }
             label={t('Require a credit card in online booking')}
@@ -479,6 +490,7 @@ export const AddEmployee = (props) => {
               {t('Cancel')}
             </Button>
             <Button
+              loading={loading}
               sx={{ px: 3 }}
               variant='contained'
               type='submit'

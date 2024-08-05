@@ -42,7 +42,7 @@ export const employeeSchema = yup.object().shape({
       // .matches(/^\+971$/, 'Phone prefix must be +971'),
     }),
   userType: yup.string(),
-  timeClockPin: yup.number().nullable(),
+  timeClockPin: yup.string().nullable(),
   isServiceProvider: yup.boolean().required(),
   enableOnlineBooking: yup.boolean().required(),
   requireCreditCard: yup.boolean().required(),

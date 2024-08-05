@@ -20,6 +20,29 @@ interface ResponseSetEmployeeImage {
   image: string;
 
 }
+
+interface UpdateEmployeeRequest {
+  birthday?: string;
+  category: string;
+  displayName?: string;
+  email: string;
+  enableOnlineBooking: boolean;
+  firstName: string;
+  gender?: 'female'|'male'|'nonBinary';
+  id: string;
+  isServiceProvider: boolean;
+  lastName: string;
+  phone: {
+    number: string;
+  prefix: string;
+  };
+  requireCreditCard: boolean;
+  timeClockPin?: string;
+  userType?: string;
+}
+
+
+
 const baseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_BASE_URL,
   prepareHeaders: (headers, { getState }) => {
@@ -71,36 +94,36 @@ export const employeesApi = createApi({
   ],
   endpoints: (builder) => ({
  
-    createEmployee: builder.mutation<Employee, Partial<Employee>>({
-      query: (newEmployee) => ({
-        url: '/employee',
-        method: 'POST',
-        body: newEmployee,
-      }),
-      invalidatesTags: ['Employees'],
-      // onQueryStarted: (args, { dispatch, queryFulfilled }) => {
-      //   return queryFulfilled.then(() => {
-      //     // Navigate back here
-      //     // history.back();
-      //   });
-      // },
-    }),
-    updateEmployee: builder.mutation<Employee, Partial<Employee>>({
-      query: ({ updatedEmployee }) => {
-        return {
-          url: `/employee`,
-          method: 'PUT',
-          body: updatedEmployee,
-        };
-      },
-      invalidatesTags: ['Employees', 'Employee'],
-      onQueryStarted: (args, { dispatch, queryFulfilled }) => {
-        return queryFulfilled.then(() => {
-          // Navigate back here
-          history.back();
-        });
-      },
-    }),
+    // createEmployee: builder.mutation<Employee, Partial<Employee>>({
+    //   query: (newEmployee) => ({
+    //     url: '/employee',
+    //     method: 'POST',
+    //     body: newEmployee,
+    //   }),
+    //   invalidatesTags: ['Employees'],
+    //   // onQueryStarted: (args, { dispatch, queryFulfilled }) => {
+    //   //   return queryFulfilled.then(() => {
+    //   //     // Navigate back here
+    //   //     // history.back();
+    //   //   });
+    //   // },
+    // }),
+    // updateEmployee: builder.mutation<{status:boolean}, UpdateEmployeeRequest>({
+    //   query: ({ updatedEmployee }:{updatedEmployee:UpdateEmployeeRequest}) => {
+    //     return {
+    //       url: `/employee`,
+    //       method: 'PUT',
+    //       body: updatedEmployee,
+    //     };
+    //   },
+    //   invalidatesTags: ['Employees', 'Employee'],
+    //   onQueryStarted: (args, { dispatch, queryFulfilled }) => {
+    //     return queryFulfilled.then(() => {
+    //       // Navigate back here
+    //       history.back();
+    //     });
+    //   },
+    // }),
     deleteEmployee: builder.mutation<void, number>({
       query: (id) => ({
         url: `/employee/${id}`,
@@ -182,12 +205,12 @@ export const employeesApi = createApi({
 });
 
 export const {
-  useGetEmployeesQuery,
-  useCreateEmployeeMutation,
-  useUpdateEmployeeMutation,
+  // useGetEmployeesQuery,
+  // useCreateEmployeeMutation,
+  // useUpdateEmployeeMutation,
   useDeleteEmployeeMutation,
   useArchiveEmployeeMutation,
-  useGetEmployeeDetailsQuery,
+  // useGetEmployeeDetailsQuery,
   useGetEmployeenotificationOptionsQuery,
   useGetEmployeePermissionsQuery,
   useUpdateEmployeeProfileImageMutation,
