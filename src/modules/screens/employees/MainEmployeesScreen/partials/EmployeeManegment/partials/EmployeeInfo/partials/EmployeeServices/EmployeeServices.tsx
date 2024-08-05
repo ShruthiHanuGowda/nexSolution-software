@@ -7,7 +7,7 @@ import {
   useEnableAllEmployeesService,
   useGetEmployeeServices,
 } from 'apis/Employee/EmployeeApis';
-import { useUpdateEmployeesService } from 'apis/Service/serviceApis';
+import { ServiceEmployeesDetailsResponse, useUpdateEmployeesService } from 'apis/Service/serviceApis';
 
 import {
   Body1,
@@ -19,6 +19,9 @@ import {
   Switch,
 } from '@flyksoft/design';
 import { Skeleton } from '@mui/material';
+import { useDebounce } from 'react-use';
+import { globalSuccessAtom } from 'store/jotai/globalAtom';
+import { useSetAtom } from 'jotai';
 
 export const EmployeeServices = () => {
   const matches = useMediaQuery('(max-width:450px)');
@@ -42,103 +45,136 @@ export const EmployeeServices = () => {
     });
   };
 
-  const [state , setState] = useState<any[]>([]);
-  useEffect(()=>{
+  const [state, setState] = useState<any[]>([]);
+  const [updateList, setUpdateList] = useState<string[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
+  const setSuccess = useSetAtom(globalSuccessAtom);
+  useEffect(() => {
     setState(employeeServices?.results as any[])
   }, [employeeServices]);
 
 
-  const toggleActive = (employeeId: string, newOption: any) => {
-    const newService = {
-      items: [
-        {
-
-          ...newOption,
-          service: newOption.service.id,
-        },
-      ],
-    };
+  const toggleActive = (serviceId: string, isActive: boolean) => {
+    setUpdateList([...updateList, serviceId]);
+    let newState = state.map(s => {
+      for (const service of s.services) {
     
-    let newState = state.map(s=>{
-      if(s?.employee?.id == employeeId){
-        s.isActive = newOption.isActive;
+        if (service?.service?.id == serviceId) {
+          service.isActive = isActive;
+        }
       }
       return s
     });
 
     setState(newState);
+  };
 
-    updateEmployeeServiceMutation({
-      employeeId: employeeId,
-      updatedService: newService,
+  const toggleEnableOnlineBooking = (serviceId: string, enableOnlineBooking: boolean) => {
+    setUpdateList([...updateList, serviceId]);
+    let newState = state.map(s => {
+      for (const service of s.services) {
+    
+        if (service?.service?.id == serviceId) {
+          service.enableOnlineBooking = enableOnlineBooking;
+        }
+      }
+      return s
     });
+
+    setState(newState);
   };
 
   const handleDurationChange = (e, item) => {
     const newDuration = Number(e.target.value);
+  
+    setUpdateList([...updateList, item?.service?.id]);
 
-    setDurations((prevDurations) => ({
-      ...prevDurations,
-      [item?.service?.id]: newDuration,
-    }));
 
-    const newService = {
-      items: [
-        {
-          ...item,
-          service: item?.service?.id,
-          duration: newDuration,
-        },
-      ],
-    };
-
-    let newState = state.map(s=>{
-      if(s?.employee?.id == item?.employee?.id){
-        s.duration = newDuration;
+    let newState = state.map(s => {
+     
+      for (const service of s.services) {
+        
+        if (service?.service?.id == item?.service?.id) {
+          service.duration = newDuration;
+        }
       }
-      return s
+
+      return s;
     });
+
+
 
     setState(newState);
 
-    updateEmployeeServiceMutation({
-      employeeId: id!,
-      updatedService: newService,
-    });
   };
+
+
   const handlePriceChange = (e, item) => {
     const newPrice = Number(e.target.value);
+    setUpdateList([...updateList, item?.service?.id]);
 
-    setPrices((prevPrices) => ({
-      ...prevPrices,
-      [item?.service?.id]: newPrice,
-    }));
 
-    const newService = {
-      items: [
-        {
-          ...item,
-          service: item?.service?.id,
-          price: newPrice,
-        },
-      ],
-    };
 
-    let newState = state.map(s=>{
-      if(s?.employee?.id == item?.employee?.id){
-        s.price = newPrice;
+    let newState = state.map(s => {
+      for (const service of s.services) {
+    
+        if (service?.service?.id == item.service.id) {
+          service.price = newPrice;
+        }
       }
       return s
     });
 
     setState(newState);
 
-    updateEmployeeServiceMutation({
-      employeeId: id!,
-      updatedService: newService,
-    });
-
   };
+
+  useDebounce(async () => {
+    if (!updateList.length) {
+      return;
+    }
+    try {
+      setLoading(true);
+      for await (const item of (state ?? [])) {
+        for (const service of item.services) {
+          
+          if (updateList.includes(service.service.id)) {
+  
+            await updateEmployeeServiceMutation.mutateAsync({
+              employeeId: id!,
+              updatedService: {
+                items: [
+                  {
+                    isActive: service.isActive,
+                    enableOnlineBooking: service.enableOnlineBooking,
+                    price: service.price,
+                    duration: service.duration,
+                    processingTime: service.processingTime,
+                    finishingTime: service.finishingTime,
+                    service: service.service.id!,
+                  }
+                ]
+              }
+              ,
+            });
+          }
+        }
+      }
+
+      setTimeout(() => {
+        setLoading(false);
+      }, 500)
+
+      setSuccess("Successfully updated");
+
+    } catch (error) {
+      setTimeout(() => {
+        setLoading(false);
+      }, 500)
+    }
+
+    setUpdateList([]);
+  }, 1000, [state]);
 
   return (
     <>
@@ -208,6 +244,7 @@ export const EmployeeServices = () => {
             >
               <Grid item mb={4}>
                 <FormControlLabel
+                  disabled={loading}
                   sx={{
                     '& .MuiTypography-root': {
                       fontSize: matches ? '14px' : '16px',
@@ -216,13 +253,11 @@ export const EmployeeServices = () => {
                   }}
                   control={
                     <Switch
-                      value={item?.isActive }
+                      disabled={loading}
+                      value={item?.isActive}
                       checked={item?.isActive}
                       onChange={(e) => {
-                        toggleActive(id!, {
-                          ...item,
-                          isActive: e?.target?.checked ?? false,
-                        });
+                        toggleActive(item.service.id!, e?.target?.checked ?? false);
                       }}
                       name='employeeStatus'
                     />
@@ -251,6 +286,7 @@ export const EmployeeServices = () => {
                 </Grid>
                 <Grid item>
                   <Input
+                    disabled={loading}
                     type='number'
                     inputProps={{
                       min: 0,
@@ -283,11 +319,12 @@ export const EmployeeServices = () => {
                 </Grid>
                 <Grid item>
                   <Input
+                    disabled={loading}
                     type='number'
                     inputProps={{
                       min: 0,
                     }}
-                    value={prices[item?.price] || item?.price}
+                    value={item?.price}
                     onChange={(e) => handlePriceChange(e, item)}
                     sx={{
                       '& .MuiInputBase-root': { border: 'none' },
@@ -333,6 +370,7 @@ export const EmployeeServices = () => {
                       {'Enable in online booking'}
                     </Body2>
                     <FormControlLabel
+                      disabled={loading}
                       label=''
                       sx={{
                         '& .MuiTypography-root': {
@@ -342,23 +380,10 @@ export const EmployeeServices = () => {
                       }}
                       control={
                         <Switch
+                          disabled={loading}
                           checked={item?.enableOnlineBooking}
-                          onChange={() => {
-                            updateEmployeeServiceMutation({
-                              employeeId: id!,
-                              updatedService: {
-                                items: [
-                                  {
-                                    isActive: item?.isActive,
-                                    service: item?.service?.id,
-                                    duration: item?.duration,
-                                    price: item?.price,
-                                    enableOnlineBooking:
-                                      !item?.enableOnlineBooking,
-                                  },
-                                ],
-                              },
-                            });
+                          onChange={(e) => {
+                            toggleEnableOnlineBooking(item.service.id!, e.target.checked ?? false);
                           }}
                           name='enableOnlineBooking'
                         />
