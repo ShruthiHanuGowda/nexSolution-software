@@ -10,16 +10,18 @@ export const CustomerDetailsBox = () => {
         boxShadow: (theme) => theme.shadows[11],
         backgroundColor: (theme) => theme.palette.grey[100],
         border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
-        px: { lg: 3, xs: 3 },
-        my: { lg: 1.5, xs: 0 },
+        height: "calc(100vh - 135px)",
+        overflowY: 'hidden',
       }}
     >
       <Grid
         container
-        rowSpacing={{ lg: 0, xs: 1 }}
-        columnSpacing={{ xs: 1, sm: 2, md: 5 }}
       >
-        <Grid item lg={3.5} xs={12}>
+        <Grid item lg={3.5} xs={12} sx={{
+          height: "calc(100vh - 135px)",
+          overflowY: 'scroll',
+          px: 3
+        }}>
           <CustomerDetailsProfile />
         </Grid>
         <Grid
@@ -28,10 +30,13 @@ export const CustomerDetailsBox = () => {
               lg: '3px solid #E0E0E0',
               xs: 'none',
             },
+            height: "calc(100vh - 135px)",
+            overflowY: 'scroll',
           }}
           item
           lg={8.5}
           xs={12}
+          px={3}
         >
           <CustomerTabs />
         </Grid>

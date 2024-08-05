@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 
 import { Box, Hidden, Tab, Tabs } from '@flyksoft/design';
 
-import { PackageTabMobile } from './partials/PackagesTab/partials';
 import {
   CreditGiftCardsTab,
   FormTab,
@@ -12,6 +11,7 @@ import {
   PackagesTab,
   TimeLineTab,
 } from './partials';
+import { PackageTabMobile } from './partials/PackagesTab/partials';
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -48,13 +48,9 @@ export const CustomerTabs = () => {
     setValue(newValue);
   };
   return (
-    <Box
-      sx={{
-        py: { lg: 3, xs: 2 },
-      }}
-    >
+    <Box>
       <Box sx={{ width: '100%' }}>
-        <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+        <Box sx={{ borderBottom: 1, borderColor: 'divider', position: 'sticky', top: 0, zIndex: 100, background: '#f7f7f9', pt: 2 }}>
           <Tabs
             value={value}
             onChange={handleChange}

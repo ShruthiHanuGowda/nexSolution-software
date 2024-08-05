@@ -8,7 +8,8 @@ const CustomerDetailsScreen = () => {
       sx={{
         pl: { lg: 5, xs: 2 },
         pr: { lg: 3, xs: 2 },
-        pb: 4,
+        height: "calc(100vh - 135px)",
+        overflow: 'hidden',
       }}
     >
       <CustomerDetailsBox />
