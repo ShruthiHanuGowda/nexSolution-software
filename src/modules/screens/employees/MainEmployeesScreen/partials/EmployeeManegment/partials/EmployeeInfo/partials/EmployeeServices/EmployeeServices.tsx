@@ -204,8 +204,8 @@ export const EmployeeServices = () => {
           {t('Select All')}
         </Typography>
       </Box>
-      {state?.map((cat) => (
-        <>
+      {state?.map((cat,i) => (
+        <Box key={i}>
           <Box
             sx={{
               display: 'flex',
@@ -420,7 +420,7 @@ export const EmployeeServices = () => {
               ) : null}
             </Grid>
           ))}
-        </>
+        </Box>
       ))}
 
     </>

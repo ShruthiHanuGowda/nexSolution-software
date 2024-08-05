@@ -56,7 +56,7 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
       id: id!,
       image: file,
     });
-    
+
     if (imageUpdateResult.error) {
       //@ts-expect-error
       return setErrorMessage(t(imageUpdateResult.error.data.error));
@@ -193,15 +193,21 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
           </PopupState>
 
           <Modal open={archiveEmployeeOpen} onClose={handleCloseArchiveModal}>
-            <EmployeeArchiveModal
-              employeeId={props.employeeId}
-              onclose={handleCloseArchiveModal}
-              archive={true}
-            />
+            <Box>
+
+              <EmployeeArchiveModal
+                employeeId={props.employeeId}
+                onclose={handleCloseArchiveModal}
+                archive={true}
+              />
+            </Box>
           </Modal>
 
           <Modal open={changePasswordOpen} onClose={handleCloseChangePassModal}>
-            <EmployeeChangePassModal onClose={handleCloseChangePassModal} />
+            <Box>
+
+              <EmployeeChangePassModal onClose={handleCloseChangePassModal} />
+            </Box>
           </Modal>
         </Link>
       </Box>
