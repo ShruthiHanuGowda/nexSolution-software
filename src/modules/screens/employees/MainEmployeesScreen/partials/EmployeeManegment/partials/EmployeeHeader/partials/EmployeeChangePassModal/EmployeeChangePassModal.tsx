@@ -12,6 +12,8 @@ import {
   InputText,
 } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
+import { useSetAtom } from 'jotai';
+import { globalErrorAtom } from 'store/jotai/globalAtom';
 
 interface IEmployeeChangePassModal {
   onClose: () => void;
@@ -20,17 +22,34 @@ interface IEmployeeChangePassModal {
 export const EmployeeChangePassModal: React.FC<IEmployeeChangePassModal> = (
   props
 ) => {
-  const [passwordValue, setPasswordValue] = useState();
-  const [passwordRetypeValue, setPasswordRetypeValue] = useState();
+  const [passwordValue, setPasswordValue] = useState<string | null>(null);
+  const [passwordRetypeValue, setPasswordRetypeValue] = useState<string | null>(null);
   const [error, setError] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const setErrorMessage = useSetAtom(globalErrorAtom);
   const { id } = useParams();
 
-  const updatePass = useEmployeePassword(id);
+  const updatePass = useEmployeePassword(id!);
   const handleConfirm = () => {
-    if (passwordValue === passwordRetypeValue) {
-      updatePass.mutate(passwordValue);
+    
+    
+    if ((passwordValue === passwordRetypeValue) && passwordValue) {
+      if (passwordValue?.length < 6) {
+        return setErrorMessage('The minimum length of the password must be 6');
+      }
+      setIsLoading(true);
+      updatePass.mutate(passwordValue,{
+        onSuccess() {
+            
+          setIsLoading(false);
+          props.onClose();
+        },
+        onError() {
+          setIsLoading(false);
+        },
+      });
       setError(false);
-      props.onClose();
+      
     } else {
       setError(true);
     }
@@ -101,6 +120,7 @@ export const EmployeeChangePassModal: React.FC<IEmployeeChangePassModal> = (
               size='small'
               label='Re-Type Password'
               type='password'
+              
               value={passwordRetypeValue}
               onChange={(e) => setPasswordRetypeValue(e.target.value)}
             />
@@ -126,6 +146,7 @@ export const EmployeeChangePassModal: React.FC<IEmployeeChangePassModal> = (
               Cancel
             </Button>
             <Button
+              loading={isLoading}
               sx={{ px: 4 }}
               variant='contained'
               onClick={handleConfirm}

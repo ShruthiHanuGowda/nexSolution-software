@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ButtonBase, useTheme } from '@mui/material';
 import { useArchiveEmployeeMutation } from 'apis/Employee/EmployeeApi';
 import { useHandleArchiveEmployee } from 'apis/Employee/EmployeeApis';
@@ -17,9 +17,12 @@ export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
 ) => {
   const theme = useTheme();
   const [archiveEmployee] = useArchiveEmployeeMutation();
+  const [loading, setLoading]= useState<boolean>(false);
 
   const employeeArchiveHandler = async (employeeId: string) => {
-    handleArchiveEmployee(employeeId);
+    setLoading(true);
+    await handleArchiveEmployee(employeeId);
+    setLoading(false);
   };
 
   const { handleArchiveEmployee, isLoading } = useHandleArchiveEmployee(
@@ -107,11 +110,12 @@ export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
               Cancel
             </Button>
             <Button
+            loading={loading}
               sx={{ borderRadius: '10px !important', px: 4 }}
               variant='contained'
               disabled={isLoading}
-              onClick={() => {
-                employeeArchiveHandler(props.employeeId);
+              onClick={async() => {
+                await employeeArchiveHandler(props.employeeId);
                 props.onclose();
               }}
             >
