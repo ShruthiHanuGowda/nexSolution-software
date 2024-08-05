@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Link, useParams } from 'react-router-dom';
 import { Button, ButtonBase, Hidden } from '@mui/material';
 import { useGetCustomerSummary } from 'apis/Customer/customerApi';
 import { stringifyPhoneNumber } from 'helpers/phone';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link, useParams } from 'react-router-dom';
 
 import { Avatar, Body1, Body2, Box, H5 } from '@flyksoft/design';
 import { EditSvg, RefreshSvg } from '@flyksoft/icons/svg';
@@ -33,7 +33,7 @@ export const CustomerDetailsProfile = () => {
       <AddBalanceModal
         open={showBalance}
         onClose={() => setShowBalance(false)}
-        customerId={id}
+        customerId={id!}
       />
       <Box
         sx={{

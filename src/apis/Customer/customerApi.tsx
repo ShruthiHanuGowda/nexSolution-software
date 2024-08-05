@@ -15,6 +15,7 @@ import {
 } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerDetailsHistory/partials/HistoryFilterDrawer';
 import { timeLineFilterAtom } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerTabs/partials';
 import { CustomerQuery } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
+import { Balance } from '@flyksoft/modules/screens/customer/types';
 import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 const createCustomer = async (
   branchId: string,
@@ -342,6 +343,27 @@ export const useDeleteCustomerMutation = () => {
   );
 };
 
+export interface CustomerSummaryDetailsResponse {
+  address?: string;
+  balance: number;
+  birthday?: string;
+  cancellations: number;
+  currencyType: string;
+  customerSince: string;
+  email?: string;
+  id: string;
+  image?: string;
+  lastVisit: string;
+  name: string;
+  phone: {
+    prefix: string,
+    number: string,
+  };
+  points: number;
+  sales: number;
+  [property: string]: any;
+}
+
 const fetchCustomerSummary = async (
   customerId: string,
   branchId: string,
@@ -354,9 +376,10 @@ const fetchCustomerSummary = async (
     },
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<CustomerSummaryDetailsResponse>;
 };
 export const useGetCustomerSummary = (customerId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -557,7 +580,7 @@ export const useDeleteCustomerCardMutation = () => {
 const updateCustomerBalance = async (
   branchId: string,
   customerId: string,
-  balance: any,
+  balance: Balance,
   token: string
 ) => {
   const response = await fetch(`${BASE_URL}/customer/${customerId}/balance`, {
@@ -570,7 +593,8 @@ const updateCustomerBalance = async (
     body: JSON.stringify(balance),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
   return response.json();
 };
@@ -581,7 +605,7 @@ export const useGetCustomerBalance = (customerId: string) => {
   const queryClient = useQueryClient();
 
   const mutation = useMutation(
-    (balance) => {
+    (balance: Balance) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }

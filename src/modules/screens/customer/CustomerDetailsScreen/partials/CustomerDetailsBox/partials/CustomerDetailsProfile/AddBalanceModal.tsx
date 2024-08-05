@@ -1,7 +1,4 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import {
-  Button,
   Dialog,
   DialogActions,
   DialogContent,
@@ -14,10 +11,13 @@ import {
 } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { useGetCustomerBalance } from 'apis/Customer/customerApi';
-import { atom, useAtom } from 'jotai';
+import { atom, useAtom, useSetAtom } from 'jotai';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import { Body2, InputText } from '@flyksoft/design/components';
+import { Body2, Button, InputText } from '@flyksoft/design/components';
 import { Balance } from '@flyksoft/modules/screens/customer/types';
+import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 
 interface AddBalanceModalProps {
   open: boolean;
@@ -27,7 +27,7 @@ interface AddBalanceModalProps {
 }
 
 export const customerBalanceAtom = atom<Balance>({
-  amount: null,
+  amount: 0,
   method: 'creditCard',
   type: 'payable',
 });
@@ -37,21 +37,34 @@ const AddBalanceModal = ({
   customerId,
 }: AddBalanceModalProps) => {
   const [customerBalance, setCustomerBalance] = useAtom(customerBalanceAtom);
-  const [amount, setAmount] = useState(null);
+  const [amount, setAmount] = useState<number>(0);
+  const [loading, setLoading] = useState<boolean>(false);
   const theme = useTheme();
   const { t } = useTranslation();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const updateBalance = useGetCustomerBalance(customerId);
+  const setError = useSetAtom(globalErrorAtom);
+  const setSuccess = useSetAtom(globalSuccessAtom);
 
   const onSubmit = () => {
-    updateBalance(customerBalance);
-    setCustomerBalance({
-      amount: null,
-      method: 'creditCard',
-      type: 'payable',
+    setLoading(true);
+    updateBalance(customerBalance, {
+      onSuccess: () => {
+        setLoading(false);
+        setCustomerBalance({
+          amount: null,
+          method: 'creditCard',
+          type: 'payable',
+        });
+        setAmount(0);
+        onClose();
+        setSuccess("Successfully updated");
+      },
+      onError: (e: any) => {
+        setLoading(false);
+        setError(e.message);
+      }
     });
-    setAmount(null);
-    onClose();
   };
 
   return (
@@ -98,13 +111,13 @@ const AddBalanceModal = ({
               inputProps={{
                 min: 0,
               }}
-              value={customerBalance?.amount}
+              value={amount}
               onChange={(e) => {
                 setCustomerBalance({
                   ...customerBalance,
                   amount: Number(e.target.value),
                 });
-                setAmount(e.target.value);
+                setAmount(Number(e.target.value));
               }}
               size='small'
               placeholder='Enter paid amount'
@@ -126,15 +139,15 @@ const AddBalanceModal = ({
               onChange={(e) => {
                 setCustomerBalance({
                   ...customerBalance,
-                  method: e.target.value,
+                  method: e.target.value as ("creditCard" | "cash" | "cheque"),
                 });
               }}
               fullWidth
             >
               {[
-                { value: 'creditCard', label: 'creditCard' },
-                { value: 'cash', label: 'cash' },
-                { value: 'cheque', label: 'cheque' },
+                { value: 'creditCard', label: 'Credit Card' },
+                { value: 'cash', label: 'Cash' },
+                { value: 'cheque', label: 'Cheque' },
               ].map((i) => (
                 <MenuItem value={i.value}>{i.label}</MenuItem>
               ))}
@@ -156,14 +169,14 @@ const AddBalanceModal = ({
               onChange={(e) => {
                 setCustomerBalance({
                   ...customerBalance,
-                  type: e.target.value,
+                  type: e.target.value as ("payable" | "receiveable"),
                 });
               }}
               fullWidth
             >
               {[
-                { value: 'payable', label: 'pay advance' },
-                { value: 'receiveable', label: 'receiveable' },
+                { value: 'payable', label: 'Pay Advance' },
+                { value: 'receiveable', label: 'Receiveable' },
               ].map((i) => (
                 <MenuItem value={i.value}>{i.label}</MenuItem>
               ))}
@@ -176,9 +189,9 @@ const AddBalanceModal = ({
           autoFocus
           onClick={() => {
             onClose();
-            setAmount(null);
+            setAmount(0);
             setCustomerBalance({
-              amount: null,
+              amount: 0,
               method: 'creditCard',
               type: 'payable',
             });
@@ -189,6 +202,7 @@ const AddBalanceModal = ({
           Cancel
         </Button>
         <Button
+          loading={loading}
           onClick={onSubmit}
           autoFocus
           variant='contained'
