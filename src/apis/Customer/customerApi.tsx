@@ -795,7 +795,7 @@ export interface CustomerMembershipWithIdDetailsResponse {
   id: string;
   items: {
     id: string;
-    name?: string[];
+    names?: string[];
     price: number;
     quantity: number;
     [property: string]: any;

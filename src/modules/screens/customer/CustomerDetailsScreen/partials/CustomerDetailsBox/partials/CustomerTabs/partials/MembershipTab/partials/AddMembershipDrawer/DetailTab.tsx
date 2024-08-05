@@ -16,7 +16,8 @@ import {
   TableRow,
 } from '@flyksoft/design/components';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-const DetailTab = ({ membershipDetails, loading }) => {
+import { CustomerMembershipWithIdDetailsResponse } from 'apis/Customer/customerApi';
+const DetailTab = ({ membershipDetails, loading }: { membershipDetails: CustomerMembershipWithIdDetailsResponse, loading: boolean }) => {
   if (loading) {
     return <Loading />;
   }
@@ -35,7 +36,7 @@ const DetailTab = ({ membershipDetails, loading }) => {
             },
           }}
           alt='avatar'
-          // src={customerSummary?.image}
+        // src={customerSummary?.image}
         />
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
           <Subtitle2
@@ -170,7 +171,7 @@ const DetailTab = ({ membershipDetails, loading }) => {
             {membershipDetails?.items?.map((service, index) => (
               <TableRow key={index}>
                 <TableCell style={{ borderBottom: 'none' }}>
-                  {service?.name?.map((name, i) => (
+                  {service?.names?.map((name, i) => (
                     <Body1 sx={{ pr: 1, fontWeight: 600 }} key={i}>
                       {name}
                     </Body1>

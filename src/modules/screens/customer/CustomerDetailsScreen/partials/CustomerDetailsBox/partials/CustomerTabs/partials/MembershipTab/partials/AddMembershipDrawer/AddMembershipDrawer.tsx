@@ -200,7 +200,7 @@ export const AddMembershipDrawer: FunctionComponent<
         <Box>
           <CustomTabPanel value={value} index={0}>
             <DetailTab
-              membershipDetails={membershipDetails}
+              membershipDetails={membershipDetails!}
               loading={isLoading}
             />
           </CustomTabPanel>
