@@ -228,6 +228,61 @@ const fetchEmployeesQuery = async (
   return response.json();
 };
 
+export interface SetServiceCustomizationRequest {
+  customerPrompt: string;
+  /**
+   * customization id
+   */
+  customization: string;
+  internalOnly?: boolean;
+  name: string;
+  optional?: {
+    isActive: boolean;
+    selectAtMost?: number;
+    [property: string]: any;
+  };
+  options?: {
+    addAResource?: {
+      isActive: boolean;
+      resourceGroup: string[];
+      [property: string]: any;
+    }
+    ;
+    changeDuration?: {
+      isActive: boolean;
+      type?: 'increase' | "decrease";
+      [property: string]: any;
+    };
+    changePrice?: {
+      amount: number;
+      isActive: boolean;
+      type?: "increase" | "decrease";
+      [property: string]: any;
+    };
+    description?: string;
+    enableCommissionDeduction?: boolean;
+    excludeEmployees?: {
+      employees: string[];
+      isActive: boolean;
+      [property: string]: any;
+    }
+    ;
+    name?: string;
+    [property: string]: any;
+  };
+  required?: {
+    isActive: boolean;
+    selectAtLeast: number;
+    selectAtMost?: number;
+    [property: string]: any;
+  };
+  showDurationChanges?: boolean;
+  showIconOnCalendar?: boolean;
+  showOptionAsBasePrice?: boolean;
+  showOptionPrice?: boolean;
+  [property: string]: any;
+}
+
 const updateCustomizationOption = async (
   { serviceId, updatedOption }: { serviceId: string; updatedOption: any },
   branchId: string,
@@ -518,7 +573,7 @@ export const useUpdateEmployeesService = () => {
   return mutation;
 };
 
-export const useGetServicesOnlineBookingQuery = () => {
+export const useGetServicesOnlineBookingQuery = (serviceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
 
@@ -554,7 +609,7 @@ export const useUpdateCustomizationOption = () => {
   const queryClient = useQueryClient();
 
   const mutation = useMutation(
-    ({ serviceId, updatedOption }) => {
+    ({ serviceId, updatedOption }: { serviceId: string, updatedOption: any }) => {
       if (!loginResponse?.accessToken || !serviceId) {
         throw new Error('Access token is not available');
       }

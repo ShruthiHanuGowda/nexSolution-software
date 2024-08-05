@@ -94,7 +94,7 @@ export const ServiceEmployee = () => {
   };
 
   const handlePriceChange = (e, employee) => {
-    setLoading(true);
+
     const newPrice = Number(e.target.value);
     setUpdateList([...updateList, employee?.employee?.id]);
 
@@ -111,7 +111,7 @@ export const ServiceEmployee = () => {
 
   useDebounce(async () => {
     if (!updateList.length) {
-      false;
+      return;
     }
     try {
       setLoading(true);
