@@ -7,6 +7,7 @@ import { useParams } from 'react-router-dom';
 import { Body1, Body2, Button } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
 
+import { Box } from '@mui/system';
 import {
   TimeLineAppointment,
   TimeLineCompleted,
@@ -46,64 +47,73 @@ export const TimeLineTab = () => {
   return (
     <>
       <TimeLineEntryForm />
-      <Grid item mt={5}>
-        <Body2 fontSize={16} fontWeight={500} sx={{ textAlign: 'center' }}>
-          {t('Filter by')}:
-        </Body2>
-      </Grid>
-      <Grid container justifyContent='center' mt={3}>
-        <Grid
-          item
-          mr={1}
-          pr={1}
-          sx={{ borderRight: '1px solid #C0C0C0', cursor: 'pointer' }}
-        >
-          <Body2
-            fontSize={16}
-            onClick={() => setTimeLineFilter('all')}
-            fontWeight={timeLineFilter === 'all' ? 700 : 500}
-          >
-            {t('All')}
+      <Box sx={{
+        position: 'sticky',
+        top: "30px",
+        background: '#f7f7f9',
+        pb: 1,
+      }} >
+
+        <Grid item mt={5}>
+          <Body2 fontSize={16} fontWeight={500} sx={{ textAlign: 'center' }}>
+            {t('Filter by')}:
           </Body2>
         </Grid>
-        <Grid
-          item
-          mr={1}
-          pr={1}
-          sx={{ borderRight: '1px solid #C0C0C0', cursor: 'pointer' }}
-        >
-          <Body2
-            fontSize={16}
-            onClick={() => setTimeLineFilter('appointment')}
-            fontWeight={timeLineFilter === 'appointment' ? 700 : 500}
+        <Grid container justifyContent='center' mt={3}>
+          <Grid
+            item
+            mr={1}
+            pr={1}
+            sx={{ borderRight: '1px solid #C0C0C0', cursor: 'pointer' }}
           >
-            {t('Appointment')}
-          </Body2>
-        </Grid>
-        <Grid
-          item
-          mr={1}
-          pr={1}
-          sx={{ borderRight: '1px solid #C0C0C0', cursor: 'pointer' }}
-        >
-          <Body2
-            fontSize={16}
-            onClick={() => setTimeLineFilter('invoice')}
-            fontWeight={timeLineFilter === 'invoice' ? 700 : 500}
+            <Body2
+              fontSize={16}
+              onClick={() => setTimeLineFilter('all')}
+              fontWeight={timeLineFilter === 'all' ? 700 : 500}
+            >
+              {t('All')}
+            </Body2>
+          </Grid>
+          <Grid
+            item
+            mr={1}
+            pr={1}
+            sx={{ borderRight: '1px solid #C0C0C0', cursor: 'pointer' }}
           >
-            {t('Sales')}
-          </Body2>
-        </Grid>
-        <Grid item sx={{ cursor: 'pointer' }}>
-          <Body2
-            fontSize={16}
-            onClick={() => setTimeLineFilter('note')}
-            fontWeight={timeLineFilter === 'note' ? 700 : 500}
+            <Body2
+              fontSize={16}
+              onClick={() => setTimeLineFilter('appointment')}
+              fontWeight={timeLineFilter === 'appointment' ? 700 : 500}
+            >
+              {t('Appointment')}
+            </Body2>
+          </Grid>
+          <Grid
+            item
+            mr={1}
+            pr={1}
+            sx={{ borderRight: '1px solid #C0C0C0', cursor: 'pointer' }}
           >
-            {t('Notes')}
-          </Body2>
+            <Body2
+              fontSize={16}
+              onClick={() => setTimeLineFilter('invoice')}
+              fontWeight={timeLineFilter === 'invoice' ? 700 : 500}
+            >
+              {t('Sales')}
+            </Body2>
+          </Grid>
+          <Grid item sx={{ cursor: 'pointer' }}>
+            <Body2
+              fontSize={16}
+              onClick={() => setTimeLineFilter('note')}
+              fontWeight={timeLineFilter === 'note' ? 700 : 500}
+            >
+              {t('Notes')}
+            </Body2>
+          </Grid>
         </Grid>
-      </Grid>
+
+      </Box>
 
 
       {
