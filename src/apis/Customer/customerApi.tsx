@@ -253,7 +253,6 @@ export const useUpdateCustomerMutation = () => {
         navigate(-1);
       },
       onError: (error) => {
-        console.error('errrr2', error);
         setAlert({
           open: true,
           message: error instanceof Error ? error.message : 'An error occurred',
@@ -265,6 +264,43 @@ export const useUpdateCustomerMutation = () => {
 
   return mutation.mutate;
 };
+
+
+export interface CustomerDetailsResponse {
+  address?: string;
+  allowOnlineBooking: boolean;
+  birthday?: string;
+  category: {
+    id: string;
+    name: string;
+    [property: string]: any;
+  };
+  city?: string;
+  country: string;
+  customerSince: string;
+  email?: string;
+  firstName: string;
+  gender?: string;
+  id: string;
+  image?: string;
+  lastName: string;
+  phone: {
+    number: string;
+    prefix: string;
+    [property: string]: any;
+  };
+  referredBy?: {
+    firstName: string;
+    id: string;
+    lastName: string;
+    [property: string]: any;
+  };
+  reminderByEmail: boolean;
+  reminderBySms: boolean;
+  reminderByWhatsapp: boolean;
+  [property: string]: any;
+}
+
 
 const fetchCustomerDetails = async (
   customerId: string,
@@ -278,9 +314,10 @@ const fetchCustomerDetails = async (
     },
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<CustomerDetailsResponse>;
 };
 export const useGetCustomerDetails = (customerId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);

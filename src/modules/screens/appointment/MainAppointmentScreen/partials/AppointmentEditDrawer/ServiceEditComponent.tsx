@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import {
   Autocomplete,
   CircularProgress,
@@ -13,6 +11,8 @@ import {
   get24HourTimeFromISOString,
 } from 'helpers/date';
 import { useAtomValue } from 'jotai';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body2, Box, Divider } from '@flyksoft/design/components';
 import { TrashSvg } from '@flyksoft/icons/svg';
@@ -169,7 +169,7 @@ const ServiceEditComponent = ({ service, index, services, setServices }) => {
 };
 export default ServiceEditComponent;
 
-const StyledAutocomplete = styled(Autocomplete)({
+export const StyledAutocomplete = styled(Autocomplete)({
   pl: { lg: 5, xs: 4 },
   alignContent: 'center',
   '&.MuiAutocomplete-root': {

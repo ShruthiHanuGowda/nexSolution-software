@@ -1,6 +1,3 @@
-import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Select, styled } from '@mui/material';
 import {
   useCreateCustomer,
@@ -11,6 +8,9 @@ import { useFormik } from 'formik';
 import { countries } from 'helpers/countries';
 import { parsePhoneNumber, stringifyPhoneNumber } from 'helpers/phone';
 import { MuiTelInput } from 'mui-tel-input';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { customerSchema } from 'schemas';
 
 import {
@@ -27,7 +27,7 @@ import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 export const AddCustomerFormBox = () => {
   const location = useLocation();
   const navigate = useNavigate();
-
+  const [loading, setLoading] = useState<boolean>(false);
   const { id } = useParams();
   const isEditMode = location?.pathname.includes('edit');
   const { t } = useTranslation();
@@ -37,18 +37,33 @@ export const AddCustomerFormBox = () => {
   const updateCustomerMutation = useUpdateCustomerMutation();
 
   const onSubmit = async (values, actions) => {
+    setLoading(true);
     if (isEditMode) {
       updateCustomerMutation({
         ...values,
         id: customerDetail?.id,
-        birthday: values.day + values.month + values.year,
+        birthday: (values.day && values.month && values.year) ? (`${values.year}-${values.month}-${values.day}`) : null,
         phone: parsePhoneNumber(values.phone),
+      }, {
+        onSuccess() {
+          setLoading(false);
+        },
+        onError() {
+          setLoading(false);
+        }
       });
     } else {
       createCustomer.mutate({
         ...values,
-        birthday: values.day + values.month + values.year,
+        birthday: (values.day && values.month && values.year) ? (`${values.year}-${values.month}-${values.day}`) : null,
         phone: parsePhoneNumber(values.phone),
+      }, {
+        onSuccess() {
+          setLoading(false);
+        },
+        onError() {
+          setLoading(false);
+        }
       });
       actions.resetForm();
     }
@@ -68,14 +83,14 @@ export const AddCustomerFormBox = () => {
     initialValues: {
       firstName: '',
       lastName: '',
-      day: '',
-      month: '',
-      year: '',
-      email: '',
+      day: '' as (string | undefined),
+      month: '' as (string | undefined),
+      year: '' as (string | undefined),
+      email: '' as (string | undefined),
       phone: '',
-      gender: '',
+      gender: '' as (string | undefined),
       country: '',
-      address: '',
+      address: '' as (string | undefined),
       reminderByEmail: false,
       reminderBySms: false,
       reminderByWhatsapp: false,
@@ -458,6 +473,7 @@ export const AddCustomerFormBox = () => {
             {t('Cancel')}
           </Button>
           <Button
+            loading={loading}
             sx={{ px: 3 }}
             variant='contained'
             disabled={isSubmitting}

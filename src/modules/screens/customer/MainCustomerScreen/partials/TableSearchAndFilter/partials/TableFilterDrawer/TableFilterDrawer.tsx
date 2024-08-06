@@ -35,13 +35,13 @@ const initialAppointmentDate: Appointment = {
 };
 
 export interface CustomerQuery {
-  query: string | null;
-  hadFirstAppointment: Appointment | null;
-  hadAppointment: Appointment | null;
-  futureAppointment: Appointment | null;
-  lastAppointmentMinDaysAgo: number | null;
-  hadAppointmentWith: string | null;
-  service: string | null;
+  query: string | null | undefined;
+  hadFirstAppointment: Appointment | null | undefined;
+  hadAppointment: Appointment | null | undefined;
+  futureAppointment: Appointment | null | undefined;
+  lastAppointmentMinDaysAgo: number | null | undefined;
+  hadAppointmentWith: string | null | undefined;
+  service: string | undefined;
   page: number;
   itemCount: number;
 }
@@ -52,7 +52,7 @@ const initialCustomerQuery: CustomerQuery = {
   futureAppointment: initialAppointmentDate,
   lastAppointmentMinDaysAgo: 0,
   hadAppointmentWith: null,
-  service: null,
+  service: undefined,
   page: 1,
   itemCount: 10,
 };
@@ -64,18 +64,23 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
   const { t } = useTranslation();
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
 
-  const [firstAppointmentDate, setFirstAppointmentDate] = useState();
-  const [appointmentDate, setAppointmentDate] = useState();
-  const [futureAppointmentDate, setFutureAppointmentDate] = useState();
-  const [lastAppointmentMinDaysAgo, setLastAppointmentMinDaysAgo] = useState(0);
+  type DateRangeType = {
+    start: Date | undefined | null,
+    end: Date | undefined | null,
+  }
+
+  const [firstAppointmentDate, setFirstAppointmentDate] = useState<DateRangeType>();
+  const [appointmentDate, setAppointmentDate] = useState<DateRangeType>();
+  const [futureAppointmentDate, setFutureAppointmentDate] = useState<DateRangeType>();
+  const [lastAppointmentMinDaysAgo, setLastAppointmentMinDaysAgo] = useState<number>(0);
   const [hadAppointmentWith, setHadAppointmentWith] = useState('');
   const [activeLastAppointment, setActiveLastAppointment] = useState(false);
   const [activeHadAppointment, setActiveHadAppointment] = useState(false);
   const [activeHadService, setActiveHadService] = useState(false);
   const [employeeQuery, setEmployeeQuery] = useState('');
   const [serviceQuery, setServiceQuery] = useState('');
-  const [service, setService] = useState();
-  const { data: searchEmployee } = useGetEmployeesSearch(employeeQuery);
+  const [service, setService] = useState<string | undefined>();
+  const { data: searchEmployee, isLoading: isEmployeeLoading } = useGetEmployeesSearch(employeeQuery);
   const { data: searchService } = useGetSearchServiceQuery(serviceQuery);
 
   const employeesList =
@@ -107,6 +112,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
         pl: { lg: 3, xs: 2 },
         pt: { lg: 5, xs: 2 },
         pr: { lg: 3, xs: 2 },
+        overflowX: 'hidden',
       }}
       role='presentation'
     >
@@ -129,35 +135,44 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
           <Box>
             <SubTitle>{t('start')}</SubTitle>
             <StyledDatePicker
+
               sx={{
                 '& .MuiInputBase-root input': {
                   padding: '11px 14px',
                 },
               }}
-              value={firstAppointmentDate?.start}
-              onChange={(date) => {
+              value={firstAppointmentDate?.start ?? ' '}
+              onChange={(date: any) => {
                 setFirstAppointmentDate({
+                  end: null,
                   ...firstAppointmentDate,
                   start: date,
                 });
               }}
-              renderInput={(params) => <TextField {...params} />}
+              slots={{
+                textField: params => <TextField {...params} />
+              }}
+
             />
           </Box>
           <Box>
             <SubTitle>{t('end')}</SubTitle>
             <StyledDatePicker
-              value={firstAppointmentDate?.end}
-              onChange={(date) => {
+              value={firstAppointmentDate?.end ?? ' '}
+              onChange={(date: any) => {
                 // if (date && dayjs(date).isValid()) {
                 //   const formattedDate = dayjs(date).format('YYYY-MM-DD');
                 setFirstAppointmentDate({
+                  start: null,
                   ...firstAppointmentDate,
                   end: date,
                 });
                 // }
               }}
-              renderInput={(params) => <TextField {...params} />}
+              slots={{
+                textField: (params) => <TextField {...params} />
+              }}
+
             />
           </Box>
         </Box>
@@ -173,27 +188,29 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
                   padding: '11px 14px',
                 },
               }}
-              value={appointmentDate?.start}
-              onChange={(date) => {
+              value={appointmentDate?.start ?? ' '}
+              onChange={(date: any) => {
                 setAppointmentDate({
+                  end: null,
                   ...appointmentDate,
                   start: date,
                 });
               }}
-              renderInput={(params) => <TextField {...params} />}
+              slots={{ textField: (params) => <TextField {...params} /> }}
             />
           </Box>
           <Box>
             <SubTitle>{t('end')}</SubTitle>
             <StyledDatePicker
-              value={appointmentDate?.end}
-              onChange={(date) => {
+              value={appointmentDate?.end ?? ' '}
+              onChange={(date: any) => {
                 setAppointmentDate({
+                  start: null,
                   ...appointmentDate,
                   end: date,
                 });
               }}
-              renderInput={(params) => <TextField {...params} />}
+              slots={{ textField: (params) => <TextField {...params} /> }}
             />
           </Box>
         </Box>
@@ -209,27 +226,30 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
                   padding: '11px 14px',
                 },
               }}
-              value={futureAppointmentDate?.start}
-              onChange={(date) => {
+              value={futureAppointmentDate?.start ?? ' '}
+              onChange={(date: any) => {
                 setFutureAppointmentDate({
+                  end: null,
                   ...futureAppointmentDate,
                   start: date,
                 });
               }}
-              renderInput={(params) => <TextField {...params} />}
+              slots={{ textField: (params) => <TextField {...params} /> }}
             />
           </Box>
           <Box>
             <SubTitle>{t('end')}</SubTitle>
             <StyledDatePicker
-              value={futureAppointmentDate?.end}
-              onChange={(date) => {
+
+              value={futureAppointmentDate?.end ?? ' '}
+              onChange={(date: any) => {
                 setFutureAppointmentDate({
+                  start: null,
                   ...futureAppointmentDate,
                   end: date,
                 });
               }}
-              renderInput={(params) => <TextField {...params} />}
+              slots={{ textField: (params) => <TextField {...params} /> }}
             />
           </Box>
         </Box>
@@ -278,7 +298,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
                 size='small'
                 variant='outlined'
                 value={lastAppointmentMinDaysAgo}
-                onChange={(e) => setLastAppointmentMinDaysAgo(e.target.value)}
+                onChange={(e) => setLastAppointmentMinDaysAgo(Number(e.target.value))}
                 type='number'
                 inputProps={{
                   min: 0,
@@ -306,47 +326,49 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
             }
             label={t('Had appointment with')}
           />
-          <Autocomplete
-            disablePortal
-            disabled={!activeHadAppointment}
-            value={
-              employeesList.find(
-                (employee) => employee.id === hadAppointmentWith
-              )?.label
-            }
-            id='combo-box-demo'
-            options={employeesList}
-            sx={{
-              pl: { lg: 5, xs: 4 },
-              alignContent: 'center',
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 600,
-              },
-            }}
-            onChange={(event, newValue) => {
-              if (newValue) {
-                // Set the id of the selected employee to hadAppointmentWith state
-                setHadAppointmentWith(newValue.id);
+          {activeHadAppointment && (
+            <Autocomplete
+              disablePortal
+              loading={isEmployeeLoading}
+              value={
+                employeesList.find(
+                  (employee) => employee.id === hadAppointmentWith
+                )
               }
-            }}
-            renderInput={(params) => (
-              <InputText
-                {...params}
-                value={employeeQuery}
-                onChange={(e) => {
-                  setEmployeeQuery(e.target.value);
-                  setHadAppointmentWith(e.target.value);
-                }}
-                placeholder={t('Search employee')}
-                sx={{
-                  '& .MuiAutocomplete-endAdornment': {
-                    display: 'none',
-                  },
-                }}
-              />
-            )}
-          />
+              id='combo-box-demo'
+              options={employeesList}
+              sx={{
+                pl: 0,
+                alignContent: 'center',
+                '& .MuiTypography-root': {
+                  fontSize: '14px',
+                  fontWeight: 600,
+                },
+              }}
+              onChange={(event, newValue: any) => {
+                if (newValue) {
+                  // Set the id of the selected employee to hadAppointmentWith state
+                  setHadAppointmentWith(newValue.id);
+                }
+              }}
+              renderInput={(params) => (
+                <InputText
+                  {...params}
+                  value={employeeQuery}
+                  onChange={(e) => {
+                    setEmployeeQuery(e.target.value);
+                  }}
+                  placeholder={t('Search employee')}
+                  sx={{
+                    '& .MuiAutocomplete-endAdornment': {
+                      display: 'none',
+                    },
+                  }}
+                />
+              )}
+            />
+          )}
+
         </Box>
         <Box>
           <FormControlLabel
@@ -366,40 +388,44 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
             }
             label='Had service'
           />
-          <Autocomplete
-            disablePortal
-            disabled={!activeHadService}
-            value={serviceList.find((item) => item.id === service)?.label}
-            id='combo-box-demo'
-            options={serviceList}
-            sx={{
-              pl: { lg: 5, xs: 4 },
-              alignContent: 'center',
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 600,
-              },
-            }}
-            onChange={(event, newValue) => {
-              if (newValue) {
-                // Set the id of the selected employee to hadAppointmentWith state
-                setService(newValue.id);
-              }
-            }}
-            renderInput={(params) => (
-              <InputText
-                {...params}
-                value={serviceQuery}
-                onChange={(e) => setServiceQuery(e.target.value)}
-                placeholder={t('Search service')}
+          {
+            activeHadService && (
+              <Autocomplete
+                disablePortal
+                disabled={!activeHadService}
+                value={serviceList.find((item) => item.id === service)?.label}
+                id='combo-box-demo'
+                options={serviceList}
                 sx={{
-                  '& .MuiAutocomplete-endAdornment': {
-                    display: 'none',
+                  pl: 0,
+                  alignContent: 'center',
+                  '& .MuiTypography-root': {
+                    fontSize: '14px',
+                    fontWeight: 600,
                   },
                 }}
+                onChange={(event, newValue) => {
+                  if (newValue) {
+                    // Set the id of the selected employee to hadAppointmentWith state
+                    setService(newValue.id);
+                  }
+                }}
+                renderInput={(params) => (
+                  <InputText
+                    {...params}
+                    value={serviceQuery}
+                    onChange={(e) => setServiceQuery(e.target.value)}
+                    placeholder={t('Search service')}
+                    sx={{
+                      '& .MuiAutocomplete-endAdornment': {
+                        display: 'none',
+                      },
+                    }}
+                  />
+                )}
               />
-            )}
-          />
+            )
+          }
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, py: 4 }}>
           <Button variant='outlined' onClick={props.onClose}>
