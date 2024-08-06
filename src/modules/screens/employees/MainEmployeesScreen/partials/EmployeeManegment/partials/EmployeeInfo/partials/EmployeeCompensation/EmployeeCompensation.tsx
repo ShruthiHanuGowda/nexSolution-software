@@ -81,6 +81,7 @@ export const EmployeeCompensation = () => {
         type: (employeeCompensation?.serviceCommission?.sliding.type ?? 'zeroBased')
       }
     });
+
    
     
   }, [employeeCompensation]);

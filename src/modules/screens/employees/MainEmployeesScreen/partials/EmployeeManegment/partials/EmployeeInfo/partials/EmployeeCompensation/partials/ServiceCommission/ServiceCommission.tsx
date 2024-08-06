@@ -51,7 +51,7 @@ export const ServiceCommission = (props: any) => {
     }
     try {
       setLoading(true);
-
+      
 
       await updateEmployeeServiceCommissionMutation.mutateAsync({
         id: props.id,
