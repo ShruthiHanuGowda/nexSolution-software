@@ -15,7 +15,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import { CreateWorkingHour } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeInfo/partials/EmployeeWorkHours/partials/WorkHoursDateList/partials';
 
- interface GetEmployeeServicesResponse {
+interface GetEmployeeServicesResponse {
   results: {
     categoryName: string;
     services: {
@@ -31,11 +31,11 @@ import { CreateWorkingHour } from '@flyksoft/modules/screens/employees/MainEmplo
         id: string;
         name: string;
       };
-    
+
     }[];
-  
+
   }[];
-  
+
 }
 
 interface UpdateEmployeeRequest {
@@ -45,13 +45,13 @@ interface UpdateEmployeeRequest {
   email: string;
   enableOnlineBooking: boolean;
   firstName: string;
-  gender?: 'female'|'male'|'nonBinary';
+  gender?: 'female' | 'male' | 'nonBinary';
   id: string;
   isServiceProvider: boolean;
   lastName: string;
   phone: {
     number: string;
-  prefix: string;
+    prefix: string;
   };
   requireCreditCard: boolean;
   timeClockPin?: string;
@@ -65,7 +65,7 @@ interface AddEmployeeRequest {
   email: string;
   enableOnlineBooking: boolean;
   firstName: string;
-  gender?: 'female'|'male'|'nonBinary';
+  gender?: 'female' | 'male' | 'nonBinary';
   isServiceProvider: boolean;
   lastName: string;
   phone: {
@@ -84,7 +84,7 @@ interface GetEmployeeDetailResponse {
   category: {
     id: string;
     name: string;
-    
+
   };
   directLink: string;
   displayName?: string;
@@ -93,7 +93,7 @@ interface GetEmployeeDetailResponse {
   enableInOnlineBooking: boolean;
   enableLocation: boolean;
   firstName: string;
-  gender?: 'female'|'male'|'nonBinary';
+  gender?: 'female' | 'male' | 'nonBinary';
   id: string;
   image: string;
   isServiceProvider: boolean;
@@ -115,29 +115,46 @@ export interface GetEmployeeWorkingHoursResponse {
     date: string;
     isNotWorking: boolean;
     isOverridden: boolean;
-    reason?: 'holiday'|'other'|'reqular'|'sick'| 'vacation';
+    reason?: 'holiday' | 'other' | 'reqular' | 'sick' | 'vacation';
     times: {
       endAt: string;
       startAt: string;
-     
+
     }[];
-    type: 'dayOnly'|'repeating';
-  
+    type: 'dayOnly' | 'repeating';
+
   }[];
 
 }
 
 export interface GetEmployeeNotificationOptionsResponse {
-  enableEmailForOnline:         boolean;
-  enableSMSForOnline:           boolean;
-  enableSMSForOther:            boolean;
+  enableEmailForOnline: boolean;
+  enableSMSForOnline: boolean;
+  enableSMSForOther: boolean;
   enableWhatsappForNewMessages: boolean;
+
+}
+
+export interface SetEmployeeServiceCommissionRequest {
+  basic?: {
+    percent?: number;
+  };
+  serviceCommissionType?: 'basic'|'slidingScale';
+  sliding?: {
+    tiers: {
+      commission: number;
+      from: number;
+      to: number;
+    }[];
+    type: 'progressive' | 'zeroBased';
+  };
 
 }
 
 
 
- async function employeeApis(
+
+async function employeeApis(
   //   query: string,
   //   page: string,
   //   itemCount: string,
@@ -253,7 +270,7 @@ export const useGetEmployeeServices = (employeeId: string) => {
       enabled: !!employeeId && !!loginResponse?.accessToken,
     }
   );
-  
+
 };
 
 const fetchEmployeeLocations = async (
@@ -277,9 +294,9 @@ export const useGetEmployeeLocation = (employeeId: string | undefined) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
 
-  const {data, isError, isLoading}:{
-    data:any,
-    isError:boolean,
+  const { data, isError, isLoading }: {
+    data: any,
+    isError: boolean,
     isLoading: boolean
   } = useQuery(
     ['employeeLocations', employeeId, branchId],
@@ -298,7 +315,7 @@ export const useGetEmployeeLocation = (employeeId: string | undefined) => {
       enabled: !!employeeId && !!loginResponse?.accessToken,
     }
   );
-  return {data, isError, isLoading};
+  return { data, isError, isLoading };
 };
 
 const fetchEmployeePermissions = async (
@@ -348,7 +365,7 @@ const fetchEmployeeNotification = async (
   branchId: string,
   employeeId: string | undefined,
   token: string
-):Promise<GetEmployeeNotificationOptionsResponse> => {
+): Promise<GetEmployeeNotificationOptionsResponse> => {
   const response = await fetch(
     `${BASE_URL}/employee/${employeeId}/notificationOptions`,
     {
@@ -361,7 +378,7 @@ const fetchEmployeeNotification = async (
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
-  return response.json() as Promise<GetEmployeeNotificationOptionsResponse> ;
+  return response.json() as Promise<GetEmployeeNotificationOptionsResponse>;
 };
 
 export const useGetEmployeeNotification = (employeeId: string | undefined) => {
@@ -371,7 +388,7 @@ export const useGetEmployeeNotification = (employeeId: string | undefined) => {
   return useQuery(
     ['employeeNotification', employeeId, branchId],
 
-    ():Promise<GetEmployeeNotificationOptionsResponse> => {
+    (): Promise<GetEmployeeNotificationOptionsResponse> => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
@@ -419,7 +436,7 @@ export const useEmployeeLocationStatus = (employeeId: string) => {
   const [, setErrorMessage] = useAtom(globalErrorAtom);
 
   return useMutation(
-    ({ branchId, isActive }:{branchId:string, isActive:boolean}) => {
+    ({ branchId, isActive }: { branchId: string, isActive: boolean }) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
@@ -435,9 +452,9 @@ export const useEmployeeLocationStatus = (employeeId: string) => {
         setSuccessMessage('employee locations successfully updated!')
 
         queryClient.refetchQueries('employeeLocations');
-      }, 
-      onError: (e: Error)=>{
-       setErrorMessage( e.message);
+      },
+      onError: (e: Error) => {
+        setErrorMessage(e.message);
       }
     }
   );
@@ -463,7 +480,7 @@ const updateEmployeeNotificationOptions = async (
     }
   );
   if (!response.ok) {
-    const json =await response.json() as ErrorResponse;
+    const json = await response.json() as ErrorResponse;
     throw new Error(json?.error ?? 'Network response was not ok');
   }
 
@@ -479,8 +496,8 @@ export const useEmployeeNotificationOptions = (employeeId: string) => {
   const [, setErrorMessage] = useAtom(globalErrorAtom);
 
   return useMutation(
-    ({ notification  }:{
-      notification:{ 
+    ({ notification }: {
+      notification: {
         enableSMSForOnline: boolean,
         enableSMSForOther: boolean,
         enableEmailForOnline: boolean,
@@ -502,8 +519,8 @@ export const useEmployeeNotificationOptions = (employeeId: string) => {
         setSuccessMessage('employees notification option successfully updated!')
         queryClient.refetchQueries('employeeNotification');
       },
-      onError: (e: Error)=>{
-       setErrorMessage( e.message);
+      onError: (e: Error) => {
+        setErrorMessage(e.message);
       }
     }
   );
@@ -519,9 +536,9 @@ export const useGetUpdateEmployeePermissions = (employeeId: string) => {
     mutateAsync: updateEmployeePermissions,
     isLoading,
     isSuccess,
-  }:{
+  }: {
     mutateAsync: any,
-    isLoading:boolean,
+    isLoading: boolean,
     isSuccess: boolean,
   } = useMutation({
     mutationKey: ['employee-permissions', branchId],
@@ -581,7 +598,7 @@ export const useAddEmployee = () => {
       navigate(ROUTES.EMPLOYEES.main.href);
     },
     onError: (e: unknown) => {
-      
+
       if (isAxiosError(e)) {
         setAlert({
           open: true,
@@ -647,7 +664,7 @@ export const useGetEmployee = (employeeId: string) => {
             branchId: branchId,
           },
         })
-        .then((x) => x.data as GetEmployeeDetailResponse ),
+        .then((x) => x.data as GetEmployeeDetailResponse),
     onError: (e) => {
       if (isAxiosError(e)) {
         setAlert({
@@ -831,7 +848,7 @@ export const useCreateWorkingHours = (id: string, date: string) => {
     isSuccess,
   } = useMutation({
     mutationKey: ['create-workinghours', branchId],
-    mutationFn: (body:CreateWorkingHour) =>
+    mutationFn: (body: CreateWorkingHour) =>
       axios.post(`${BASE_URL}/employee/workingHours`, body, {
         headers: {
           branchId: branchId,
@@ -1039,7 +1056,7 @@ export const useEmployeePassword = (employeeId: string) => {
         });
       },
       onError: (error) => {
-        
+
         setAlert({
           open: true,
           message: error instanceof Error ? error.message : 'An error occurred',
@@ -1048,4 +1065,41 @@ export const useEmployeePassword = (employeeId: string) => {
       },
     }
   );
+};
+
+
+
+export const useHandleServiceCommission = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const mutation = useMutation({
+    mutationKey: ['commission-employee', branchId],
+    mutationFn: ({id, body}:{id: string , body:SetEmployeeServiceCommissionRequest}) =>
+      axios.patch(
+        `${BASE_URL}/employee/${id}/serviceCommission`,body,
+        {
+          headers: {
+            branchId: branchId,
+          },
+        }
+      ),
+    onSuccess: () => {
+      setAlert({
+        open: true,
+        message: 'Employee Commission updated!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return mutation;
 };

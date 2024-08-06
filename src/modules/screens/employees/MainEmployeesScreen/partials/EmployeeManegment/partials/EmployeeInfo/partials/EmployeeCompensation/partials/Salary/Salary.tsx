@@ -103,7 +103,6 @@ export const Salary = (props: any) => {
               placeholder='e.g. AED 10.00'
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              size='e.g. AED 100.00'
             />
             <Box
               mt={-2}
