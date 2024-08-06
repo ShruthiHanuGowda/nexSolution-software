@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import {
-  Button,
   ButtonBase,
   Dialog,
   DialogActions,
@@ -19,9 +17,12 @@ import { useTheme } from '@mui/material/styles';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useCancelMembership } from 'apis/Customer/customerApi';
 import dayjs from 'dayjs';
+import { useState } from 'react';
 
-import { Body2, Subtitle3 } from '@flyksoft/design/components';
+import { Body1, Body2, Button } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
+import { useSetAtom } from 'jotai';
+import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 
 interface CancelModalProps {
   open: boolean;
@@ -44,7 +45,10 @@ const CancelModal = ({
   const [value, setValue] = useState('Immediately');
   const today = new Date();
   const parseDate = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
-  const [date, setDate] = useState(parseDate);
+  const [date, setDate] = useState<string>(parseDate);
+  const [loading, setLoading] = useState<boolean>(false);
+  const setError = useSetAtom(globalErrorAtom);
+  const setSuccess = useSetAtom(globalSuccessAtom);
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setValue((event.target as HTMLInputElement).value);
 
@@ -54,7 +58,7 @@ const CancelModal = ({
     ) {
       setDate(parseDate);
     } else {
-      setDate(dayjs(date).format('YYYY-MM-DD'));
+      setDate(dayjs(date).toISOString());
     }
   };
 
@@ -90,23 +94,18 @@ const CancelModal = ({
       <DialogTitle id='responsive-dialog-title' sx={{ pt: 7 }}>
         Cancel membership
       </DialogTitle>
-      <DialogContent>
-        {/* <DialogContentText
-          sx={{
-            color: (theme) => theme.palette.text.secondary,
-            fontWeight: 600,
-          }}
-        > */}
-        <Subtitle3
+      <DialogContent sx={{ px: 2 }}>
+        <Body1
           sx={{
             fontWeight: 600,
             color: (theme) => theme.palette.text.secondary,
             fontSize: { lg: 16, xs: 10 },
             mb: 3,
+            textAlign: 'center',
           }}
         >
           Please select the cancellation date.
-        </Subtitle3>
+        </Body1>
         <FormControl sx={{ pt: 3 }}>
           <RadioGroup
             aria-labelledby='demo-radio-buttons-group-label'
@@ -145,12 +144,14 @@ const CancelModal = ({
               Select Date
             </Body2>
             <StyledDatePicker
-              // value={timeLine?.date}
-              onChange={(date) => {
-                setDate(date);
+              onChange={(date: any) => {
+                setDate(date.toISOString());
               }}
-              renderInput={(params) => <TextField {...params} />}
+              slots={{
+                textField: params => <TextField {...params} />
+              }}
             />
+
           </Grid>
         )}
       </DialogContent>
@@ -167,14 +168,27 @@ const CancelModal = ({
           Cancel
         </Button>
         <Button
+          loading={loading}
           onClick={() => {
-            onSubmit();
+
+            setLoading(true);
             cancelMembership.mutate({
-              date: { date: date },
+              date: { date: date.slice(0, 10) },
               membershipId: currentMembership,
+            }, {
+              onSuccess() {
+                setLoading(false);
+                setSuccess("Successfully cancelled");
+                onSubmit?.();
+                setDate(parseDate);
+                setValue('Immediately');
+              },
+              onError(e: any) {
+                setLoading(false);
+                setError(e.message);
+              }
             });
-            setDate(parseDate);
-            setValue('Immediately');
+
           }}
           autoFocus
           variant='contained'

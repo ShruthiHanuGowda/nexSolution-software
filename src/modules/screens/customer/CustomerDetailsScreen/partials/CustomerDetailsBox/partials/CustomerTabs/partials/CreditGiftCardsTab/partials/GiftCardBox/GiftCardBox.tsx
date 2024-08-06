@@ -1,13 +1,7 @@
 import { Body1, Body2, Box } from '@flyksoft/design/components';
+import { GetCardsResponse } from 'apis/Customer/customerApi';
 
-interface Card {
-  cardNumber: string;
-  date: string;
-  id: string;
-  name: string;
-  type: string;
-}
-export const GiftCardBox = ({ card }: Card) => {
+export const GiftCardBox = ({ card }: { card: GetCardsResponse['giftCards'][0] }) => {
   const date = new Date(card?.purchaseDate);
   const purchaseDate = date.toLocaleString();
   return (

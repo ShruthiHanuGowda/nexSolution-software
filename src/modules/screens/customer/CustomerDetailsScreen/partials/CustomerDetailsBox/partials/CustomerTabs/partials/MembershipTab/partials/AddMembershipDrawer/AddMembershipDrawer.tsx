@@ -230,8 +230,9 @@ export const AddMembershipDrawer: FunctionComponent<
 const StyledDrawer = styled(Drawer)({
   '& .MuiDrawer-paperAnchorRight': {
     // width: { lg: '599px', xs: '100%' },
-    top: '123px',
+    top: '110px',
     borderRadius: '0px 22px 30px 0px',
-    right: '36px',
+    right: '10px',
+    height: "calc(100vh - 135px)"
   },
 });

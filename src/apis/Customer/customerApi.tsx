@@ -500,6 +500,29 @@ export const useGetFilteredHistoryProduct = (customerId: string) => {
   return query;
 };
 
+
+export interface GetCardsResponse {
+  creditCards: {
+    cardNumber: string;
+    date: string;
+    id: string;
+    name: string;
+    type: "masterCard" | "visaCard";
+    [property: string]: any;
+  }[];
+  giftCards: {
+    balance: number;
+    code: string;
+    currencyType: string;
+    id: string;
+    purchaseDate: string;
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
+
+
 const fetchCustomerCards = async (
   customerId: string,
   branchId: string,
@@ -512,9 +535,10 @@ const fetchCustomerCards = async (
     },
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<GetCardsResponse>;
 };
 export const useGetCustomerCards = (customerId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -919,7 +943,8 @@ const cancelMembership = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
   return response.json();
 };
