@@ -11,10 +11,10 @@ import { Select } from '@flyksoft/design/components/inputs/Select/Select';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 
 type ShiftProps = {
-  handleDelete: () => void;
+  handleDelete: (id: any) => void;
   handleStartTimeChange: (value) => void;
   handleEndTimeChange: (value) => void;
-  id: number;
+  id: string;
   startAt: string;
   endAt: string;
 };
@@ -53,8 +53,8 @@ export const Shift: React.FC<ShiftProps> = ({
   id,
   startAt,
   endAt,
-  isNotWorking,
-  reason,
+  // isNotWorking,
+  // reason,
 }) => {
   const matches = useMediaQuery('(max-width:450px)');
   return (
@@ -85,12 +85,13 @@ export const Shift: React.FC<ShiftProps> = ({
           value={startAt}
           onChange={(value) => handleStartTimeChange(value)}
         >
-          {timeArray.map((i) => (
+          {timeArray.map((time, i) => (
             <MenuItem
+              key={i}
               sx={{ fontSize: matches ? '10px' : '16px' }}
-              value={i.value}
+              value={time.value}
             >
-              {i.lable}
+              {time.lable}
             </MenuItem>
           ))}
         </Select>
@@ -114,12 +115,13 @@ export const Shift: React.FC<ShiftProps> = ({
           value={endAt}
           onChange={(value) => handleEndTimeChange(value)}
         >
-          {timeArray.map((i) => (
+          {timeArray.map((time, i) => (
             <MenuItem
+              key={i}
               sx={{ fontSize: matches ? '10px' : '16px' }}
-              value={i.value}
+              value={time.value}
             >
-              {i.lable}
+              {time.lable}
             </MenuItem>
           ))}
         </Select>

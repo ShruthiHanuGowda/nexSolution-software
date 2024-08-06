@@ -10,12 +10,12 @@ import { Select } from '@flyksoft/design/components/inputs/Select/Select';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 
 type ShiftProps = {
-  handleDelete: () => void;
+  handleDelete: (id:any) => void;
   handleStartTimeChange: (value) => void;
   handleEndTimeChange: (value) => void;
-  id: number;
-  startAt: string;
-  endAt: string;
+  id: string;
+  startAt: string|null;
+  endAt: string|null;
 };
 
 const timeArray = [

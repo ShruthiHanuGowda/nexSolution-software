@@ -3,13 +3,15 @@ import React from 'react';
 import { Body1, Box, ButtonBase } from '@flyksoft/design';
 import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
 import { Shift } from '@flyksoft/modules/Components/Shift/Shift';
+import { ShiftItem } from '../../RepeatingShiftsModal';
 
 interface ShiftsListPropsType {
-  shifts: [];
-  addShift: () => void;
+  shifts: ShiftItem[];
+  addShift: () => void;  
+  deleteShift: (id:any) => void;  
   thisDayOnly: boolean;
-  handleStartTime: () => void;
-  handleEndTime: () => void;
+  handleStartTime: (value:string,id:string) => void;
+  handleEndTime: (value:string, id:string) => void;
   commandTitle: string;
   showShiftAlaram: boolean;
 }

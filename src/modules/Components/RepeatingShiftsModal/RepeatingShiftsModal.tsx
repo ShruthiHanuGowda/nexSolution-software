@@ -12,10 +12,10 @@ import { CloseSvg } from '@flyksoft/icons/svg';
 
 import { NotScheduleSelect } from './partials/NotScheduleSelect/NotScheduleSelect';
 import { ShiftsList } from './partials/ShiftsList/ShiftsList';
-type ShiftItem = {
+export interface ShiftItem {
   id: string;
-  startAt: string;
-  endAt: string;
+  startAt: string| null;
+  endAt: string|null;
 };
 
 type RepeatingShiftsModalProps = {
@@ -33,10 +33,10 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
 ) => {
   const [shifts, setShifts] = useState<Array<ShiftItem>>([]);
   const [notWorking, setNotWorking] = useState<boolean>(false);
-  const [reason, setReason] = useState('closed');
+  const [reason, setReason] = useState<'other'|'closed'|string>('closed');
   const { id } = useParams();
   const { resourceWorkingHoursOfDate, isLoading, isError } =
-    useGetResourceWorkingHoursOfDate(id, props?.date);
+    useGetResourceWorkingHoursOfDate(id!, props?.date);
 
   const {
     addResourceWorkingHours,
@@ -45,9 +45,9 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   } = useAddResourceWorkingHours();
 
   const addShift = () => {
-    setShifts((prevState) => [
-      ...prevState,
-      { id: prevState[prevState?.length - 1]?.id + 1 || 1 },
+    setShifts([
+      ...shifts,
+      { id: shifts[shifts?.length - 1]?.id + '1' || '1' , startAt:null,endAt:null },
     ]);
   };
 
@@ -85,7 +85,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
     addResourceWorkingHours({
       isNotSchedule: notWorking,
       reason: reason,
-      resource: id,
+      resource: id!,
       type: props.thisDayOnly ? 'dayOnly' : 'repeating',
       times: shifts.map((shift) => {
         return {

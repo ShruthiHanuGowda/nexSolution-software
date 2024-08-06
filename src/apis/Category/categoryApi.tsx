@@ -131,7 +131,7 @@ export const useCreateCategoryMutation = () => {
 };
 
 export const useFetchCategoriesQuery = (
-  type: 'service' | 'product' | 'employee'
+  type: 'service' | 'product' | 'employee'|'customer'
 ) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
 
