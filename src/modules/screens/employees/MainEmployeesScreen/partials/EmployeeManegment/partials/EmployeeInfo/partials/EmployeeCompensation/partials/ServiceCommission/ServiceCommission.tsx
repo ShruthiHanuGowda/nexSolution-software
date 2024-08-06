@@ -13,15 +13,68 @@ import {
 } from '@flyksoft/design/components';
 
 import { CommissionTable } from './partials/CommissionTable/CommissionTable';
+import { SetEmployeeServiceCommissionRequest, useHandleServiceCommission } from 'apis/Employee/EmployeeApis';
+import { useDebounce } from 'react-use';
+import { globalSuccessAtom } from 'store/jotai/globalAtom';
+import { atom, useAtom, useSetAtom } from 'jotai';
+
+export const employeeServiceComission = atom<SetEmployeeServiceCommissionRequest>({
+  serviceCommissionType: 'basic',
+  basic: {
+    percent: 0
+  },
+  sliding: {
+    tiers: [],
+    type: 'zeroBased'
+  }
+});
 
 export const ServiceCommission = (props: any) => {
   const matches = useMediaQuery('(max-width:450px)');
   const [dispatchCompleted, setDispatchCompleted] = useState(false);
-  const [commisionKind, setCommisionKind] = useState('');
-  const [typeKind, setTypeKind] = useState('');
-  const [basicServiceDefaultPercentage, setBasicServiceDefaultPercentage] =
-    useState<number>(0);
   const { t } = useTranslation();
+  const updateEmployeeServiceCommissionMutation = useHandleServiceCommission();
+  const [loading, setLoading] = useState<boolean>(false);
+  const setSuccess = useSetAtom(globalSuccessAtom);
+  const [update, setUpdate] = useState<boolean>(false);
+
+
+
+  const [state, setState] = useAtom(employeeServiceComission);
+
+
+
+
+  useDebounce(async () => {
+    if (!update) {
+      return;
+    }
+    try {
+      setLoading(true);
+
+
+      await updateEmployeeServiceCommissionMutation.mutateAsync({
+        id: props.id,
+        body: state
+      });
+
+
+      setTimeout(() => {
+        setLoading(false);
+      }, 500)
+
+      setSuccess("Successfully updated");
+      setUpdate(false);
+    } catch (error) {
+      setTimeout(() => {
+        setLoading(false);
+      }, 500)
+    }
+
+
+  }, 1000, [state]);
+
+
   useEffect(() => {
     if (dispatchCompleted) {
       props.submit();
@@ -31,15 +84,7 @@ export const ServiceCommission = (props: any) => {
     };
   }, [dispatchCompleted]);
 
-  function handleCommisiontTypeChange(
-    event: React.ChangeEvent<HTMLInputElement>
-  ) {
-    setCommisionKind((event.target as HTMLInputElement).value);
-  }
 
-  function handleTypeKindChange(event: React.ChangeEvent<HTMLInputElement>) {
-    setTypeKind((event.target as HTMLInputElement).value);
-  }
 
   return (
     <Box
@@ -71,6 +116,7 @@ export const ServiceCommission = (props: any) => {
           }}
           control={
             <Switch
+              disabled={loading}
               checked={props.service}
               onChange={() => {
                 props.dispatch({
@@ -96,10 +142,17 @@ export const ServiceCommission = (props: any) => {
         </Body2>
 
         <RadioGroup
+
           aria-labelledby='demo-controlled-radio-buttons-group'
           name='controlled-radio-buttons-group'
-          value={commisionKind}
-          onChange={handleCommisiontTypeChange}
+          value={state.serviceCommissionType}
+          onChange={(e) => {
+            setState({
+              ...state,
+              serviceCommissionType: (e.target.value as 'basic' | 'slidingScale' | undefined) ?? 'basic'
+            });
+            setUpdate(true);
+          }}
           sx={{
             display: 'flex',
             flexDirection: 'column',
@@ -113,7 +166,8 @@ export const ServiceCommission = (props: any) => {
           }}
         >
           <FormControlLabel
-            value='Basic'
+            disabled={loading}
+            value='basic'
             control={<Radio />}
             label={t('Basic service commission')}
             sx={{
@@ -133,7 +187,7 @@ export const ServiceCommission = (props: any) => {
           >
             {t('A flat percentage of total sales')}
           </Body2>
-          {commisionKind === 'Basic' ? (
+          {state.serviceCommissionType === 'basic' ? (
             <Box
               ml={5.5}
               mb={4}
@@ -148,6 +202,7 @@ export const ServiceCommission = (props: any) => {
                 {t('Default Percentage')}
               </Body2>
               <InputText
+                disabled={loading}
                 sx={{
                   width: matches ? '40px' : '100px',
                   borderBottom: '1px solid black',
@@ -164,15 +219,22 @@ export const ServiceCommission = (props: any) => {
                   '& .MuiInputBase-root:hover': { border: 'none' },
                 }}
                 type='number'
-                value={basicServiceDefaultPercentage}
-                onChange={(e) =>
-                  setBasicServiceDefaultPercentage(e.target.value)
-                }
+                value={state.basic?.percent ?? 0}
+                onChange={(e) => {
+                  setState({
+                    ...state,
+                    basic: {
+                      percent: Number(e.target.value) ?? 0
+                    }
+                  });
+                  setUpdate(true);
+                }}
               />
             </Box>
           ) : null}
           <FormControlLabel
-            value='Sliding'
+            disabled={loading}
+            value='slidingScale'
             control={<Radio />}
             label={t('Sliding scale service commission')}
             sx={{
@@ -193,21 +255,35 @@ export const ServiceCommission = (props: any) => {
             {t('Percentage depends on amount sold')}
           </Body2>
         </RadioGroup>
-        {commisionKind === 'Sliding' && (
+        {state.serviceCommissionType === 'slidingScale' && (
           <Box sx={{ marginLeft: !matches ? '4rem' : '0' }}>
-            <CommissionTable />
+            <CommissionTable
+              tiers={state.sliding?.tiers ?? []}
+              currencyType={props.currencyType ?? 'AED'}
+              setUpdate={setUpdate}
+            />
           </Box>
         )}
-        {commisionKind === 'Sliding' && (
+        {state.serviceCommissionType === 'slidingScale' && (
           <Box ml={{ lg: 8, xs: 0 }} mt={{ lg: 4, xs: 2 }}>
             <Body2 fontSize={14} fontWeight={500} sx={{ color: '#808080' }}>
               {t('Type')}
             </Body2>
             <RadioGroup
+
               aria-labelledby='demo-controlled-radio-buttons-group'
               name='controlled-radio-buttons-group'
-              value={typeKind}
-              onChange={handleTypeKindChange}
+              value={state.sliding?.type}
+              onChange={(e) => {
+                setState({
+                  ...state,
+                  sliding: {
+                    tiers: state.sliding?.tiers ?? [],
+                    type: (e.target.value as "progressive" | "zeroBased") ?? "progressive"
+                  }
+                });
+                setUpdate(true);
+              }}
               sx={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -220,7 +296,8 @@ export const ServiceCommission = (props: any) => {
               }}
             >
               <FormControlLabel
-                value='Basic'
+                disabled={loading}
+                value='zeroBased'
                 control={<Radio />}
                 label='Zero-based'
                 sx={{
@@ -241,7 +318,8 @@ export const ServiceCommission = (props: any) => {
               </Body2>
 
               <FormControlLabel
-                value='Sliding'
+                disabled={loading}
+                value='progressive'
                 control={<Radio />}
                 label='Progressive'
                 sx={{
