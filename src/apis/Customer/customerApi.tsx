@@ -686,13 +686,32 @@ export const useGetCustomerBalance = (customerId: string) => {
   return mutation.mutate;
 };
 
+export interface SetCustomerHistoryBalanceResponse {
+  currentPage: number;
+  lastPage: number;
+  maxItemsCount: number;
+  results: {
+    addedBy: string;
+    amount: number;
+    currencyType: string;
+    date: string;
+    id: number;
+    method: "cash" | "cheque" | "creditCard";
+    type: "payable" | "receivable";
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
+
 const fetchBalanceHistory = async (
   customerId: string,
+  page: number,
   branchId: string,
   token: string
 ) => {
   const response = await fetch(
-    `${BASE_URL}/customer/${customerId}/history/balance`,
+    `${BASE_URL}/customer/${customerId}/history/balance?page=${page}&itemCount=15`,
     {
       headers: {
         token: token,
@@ -701,15 +720,16 @@ const fetchBalanceHistory = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<SetCustomerHistoryBalanceResponse>;
 };
-export const useGetBalanceHistory = (customerId: string) => {
+export const useGetBalanceHistory = (customerId: string, page: number) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['balanceHistory', customerId, branchId],
+    ['balanceHistory', customerId, branchId, page],
 
     () => {
       if (!loginResponse?.accessToken) {
@@ -717,6 +737,7 @@ export const useGetBalanceHistory = (customerId: string) => {
       }
       return fetchBalanceHistory(
         customerId,
+        page,
         branchId!,
         loginResponse?.accessToken
       );

@@ -160,10 +160,11 @@ export const CustomerDetailsHistory = () => {
             boxShadow: (theme) => theme.shadows[11],
             backgroundColor: (theme) => theme.palette.grey[100],
             border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
-            my: { lg: 1.5, xs: 0 },
+            my: 0,
 
             display: 'flex',
             flexDirection: 'column',
+            height: "calc(100vh - 200px)",
           }}
         >
           <Box
