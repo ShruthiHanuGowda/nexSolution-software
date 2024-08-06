@@ -59,32 +59,32 @@ export const EmployeeNotification = () => {
           </Subtitle2>
           <Box sx={{ pt: 3, display: 'grid', gap: 1, mb: { lg: 5, xs: 2 } }}>
             <SwitchChanger
-              checked={notif.enableSMSForOnline}
+              checked={notif.enableSMSForOnline ?? false}
               onChange={(e) => {
                 setNotif({
                   ...notif,
-                  enableSMSForOnline: e.target.checked,
+                  enableSMSForOnline: e.target.checked?? false,
                 });
                 changeEmployeeNotificationOptions.mutate({
                   notification: {
                     ...notifications,
-                    enableSMSForOnline: e.target.checked,
+                    enableSMSForOnline: e.target.checked?? false,
                   },
                 });
               }}
               label={t('Online booking are created, changed, or removed')}
             />
             <SwitchChanger
-              checked={notif.enableSMSForOther}
+              checked={notif.enableSMSForOther ?? false}
               onChange={(e) => {
                 setNotif({
                   ...notif,
-                  enableSMSForOther: e.target.checked,
+                  enableSMSForOther: e.target.checked?? false,
                 });
                 changeEmployeeNotificationOptions.mutate({
                   notification: {
                     ...notifications,
-                    enableSMSForOther: e.target.checked,
+                    enableSMSForOther: e.target.checked?? false,
                   },
                 });
               }}
@@ -97,16 +97,16 @@ export const EmployeeNotification = () => {
           </Subtitle2>
           <Box sx={{ pt: 3, display: 'grid', gap: 1, mb: { lg: 5, xs: 2 } }}>
             <SwitchChanger
-              checked={notif.enableEmailForOnline}
+              checked={notif.enableEmailForOnline ?? false}
               onChange={(e) => {
                 setNotif({
                   ...notif,
-                  enableEmailForOnline: e.target.checked,
+                  enableEmailForOnline: e.target.checked?? false,
                 });
                 changeEmployeeNotificationOptions.mutate({
                   notification: {
                     ...notifications,
-                    enableEmailForOnline: e.target.checked,
+                    enableEmailForOnline: e.target.checked?? false,
                   },
                 });
               }}
@@ -119,18 +119,18 @@ export const EmployeeNotification = () => {
           </Subtitle2>
           <Box sx={{ pt: 3, display: 'grid', gap: 1, mb: { lg: 5, xs: 2 } }}>
             <SwitchChanger
-              checked={notif.enableWhatsappForNewMessages}
+              checked={notif.enableWhatsappForNewMessages ?? false}
               onChange={(e) => {
                 setNotif({
                   ...notif,
                   enableWhatsappForNewMessages:
-                    e.target.checked
+                    e.target.checked?? false
                 });
                 changeEmployeeNotificationOptions.mutate({
                   notification: {
                     ...notifications,
                     enableWhatsappForNewMessages:
-                     e.target.checked
+                     e.target.checked?? false
                   },
                 });
               }}
