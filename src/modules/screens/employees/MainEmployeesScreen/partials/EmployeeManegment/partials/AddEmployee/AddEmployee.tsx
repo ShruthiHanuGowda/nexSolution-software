@@ -121,7 +121,7 @@ export const AddEmployee = (props) => {
         prefix: '',
         number: '',
       },
-      userType: 'Normal',
+      userType: 'normal',
       timeClockPin: null,
       isServiceProvider: false,
       enableOnlineBooking: false,
@@ -181,7 +181,7 @@ export const AddEmployee = (props) => {
             <InputText
               size='small'
               placeholder={t('Enter first name')}
-              value={values.firstName}
+              value={values.firstName ?? ''}
               id='firstName'
               onChange={handleChange}
               onBlur={handleBlur}
@@ -204,7 +204,7 @@ export const AddEmployee = (props) => {
             <InputText
               size='small'
               placeholder={t('Enter last name')}
-              value={values.lastName}
+              value={values.lastName ??''}
               id='lastName'
               onChange={handleChange}
               onBlur={handleBlur}
@@ -227,7 +227,7 @@ export const AddEmployee = (props) => {
             <InputText
               size='small'
               placeholder={t('Enter display name')}
-              value={values.displayName}
+              value={values.displayName?? ''}
               id='displayName'
               onChange={handleChange}
               onBlur={handleBlur}
@@ -247,7 +247,7 @@ export const AddEmployee = (props) => {
               {t('Birthday')}
             </Body2>
             <StyledDatePicker
-              value={dayjs(values.birthday)}
+              value={dayjs(values.birthday)??''}
               onChange={(date:any) => {
                 if (date && dayjs(date).isValid()) {
                   setFieldValue('birthday', dayjs(date).format('YYYY-MM-DD'));
@@ -272,7 +272,7 @@ export const AddEmployee = (props) => {
             <InputText
               size='small'
               placeholder={t('me@example.com')}
-              value={values.email}
+              value={values.email??''}
               id='email'
               onChange={handleChange}
               onBlur={handleBlur}
@@ -327,12 +327,12 @@ export const AddEmployee = (props) => {
             </Body2>
             <Select
               fullWidth
-              value={values.category}
+              value={values.category??''}
               onChange={(e) => setFieldValue('category', e.target.value)}
               required
             >
               {categories?.data?.results?.map((i) => (
-                <MenuItem value={i.id}>{i.name}</MenuItem>
+                <MenuItem key={i.id} value={i.id}>{i.name}</MenuItem>
               ))}
             </Select>
 
@@ -352,9 +352,9 @@ export const AddEmployee = (props) => {
               {t('User Type')}
             </Body2>
             <Select
-              defaultValue='Normal'
+          
               fullWidth
-              value={values.userType}
+              value={values.userType ?? 'normal'}
               onChange={(e) => {
                 setFieldValue('userType', e.target.value);
               }}
@@ -362,8 +362,8 @@ export const AddEmployee = (props) => {
               {[
                 { value: 'normal', lable: 'Normal' },
                 { value: 'admin', lable: 'Admin' },
-              ].map((i) => (
-                <MenuItem value={i.value}>{i.lable}</MenuItem>
+              ].map((userType,i) => (
+                <MenuItem key={i} value={userType.value}>{userType.lable}</MenuItem>
               ))}
             </Select>
           </Grid>
@@ -371,7 +371,7 @@ export const AddEmployee = (props) => {
           <InputText
             size='small'
             label={t('Time clock pin')}
-            value={values.timeClockPin}
+            value={values.timeClockPin??''}
             id='timeClockPin'
             onChange={handleChange}
             onBlur={handleBlur}
@@ -390,9 +390,9 @@ export const AddEmployee = (props) => {
               <Switch
                 sx={{ mr: 2 }}
                 size='medium'
-                checked={values.isServiceProvider}
-                onChange={() =>
-                  setFieldValue('isServiceProvider', !values.isServiceProvider)
+                checked={values.isServiceProvider ?? false}
+                onChange={(e) =>
+                  setFieldValue('isServiceProvider', e.target.checked ?? false)
                 }
                 required
               />
@@ -411,11 +411,11 @@ export const AddEmployee = (props) => {
               <Switch
                 sx={{ mr: 2 }}
                 size='medium'
-                checked={values.enableOnlineBooking}
-                onChange={() => {
+                checked={values.enableOnlineBooking?? false}
+                onChange={(e) => {
                   setFieldValue(
                     'enableOnlineBooking',
-                    !values.enableOnlineBooking
+                    e.target.checked ?? false
                   );
                 }}
                 required
@@ -435,9 +435,9 @@ export const AddEmployee = (props) => {
               <Switch
                 sx={{ mr: 2 }}
                 size='medium'
-                checked={values.requireCreditCard}
-                onChange={() => {
-                  setFieldValue('requireCreditCard', !values.requireCreditCard);
+                checked={values.requireCreditCard?? false}
+                onChange={(e) => {
+                  setFieldValue('requireCreditCard', e.target.checked ?? false);
                 }}
                 required
               />
@@ -454,15 +454,14 @@ export const AddEmployee = (props) => {
           </Body2>
           <Select
             fullWidth
-            defaultValue='male'
-            value={values.gender}
+            value={values.gender ?? 'male'}
             onChange={(e) => setFieldValue('gender', e.target.value)}
           >
             {[
               { value: 'male', lable: t('male') },
               { value: 'female', lable: t('female') },
-            ].map((i) => (
-              <MenuItem value={i.value}>{i.lable}</MenuItem>
+            ].map((gender,i) => (
+              <MenuItem key={i} value={gender.value}>{gender.lable}</MenuItem>
             ))}
           </Select>
           <Body2

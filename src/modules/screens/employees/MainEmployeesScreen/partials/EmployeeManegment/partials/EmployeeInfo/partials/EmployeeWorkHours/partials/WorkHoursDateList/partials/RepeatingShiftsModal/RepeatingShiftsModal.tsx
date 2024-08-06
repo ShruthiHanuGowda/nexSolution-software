@@ -20,6 +20,7 @@ import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
 import { NotScheduleSelect } from '@flyksoft/modules/Components/RepeatingShiftsModal/partials/NotScheduleSelect/NotScheduleSelect';
 
 import { Shift } from './partials/shift/shift';
+import { CircularProgress } from '@mui/material';
 
 
 type ShiftItem = {
@@ -254,7 +255,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               }}
             >
               {isLoading ? (
-                <div>loading</div>
+                <CircularProgress sx={{m:3}}/>
               ) : (
                 <>
                   {shifts?.length
@@ -351,7 +352,8 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             <Button
               sx={{ px: 6 }}
               variant='contained'
-              disabled={isLoading || isCreateLoading}
+              loading={isCreateLoading}
+              disabled={isLoading}
               onClick={() => submit()}
               size={matches ? 'small' : 'medium'}
             >
