@@ -10,8 +10,7 @@ import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { appointmentAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 import {
-  customerAppointmentHistoryFilter,
-  customerProductHistoryFilter,
+  customerProductHistoryFilter
 } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerDetailsHistory/partials/HistoryFilterDrawer';
 import { CustomerQuery } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 import { Balance } from '@flyksoft/modules/screens/customer/types';
@@ -402,6 +401,26 @@ export const useGetCustomerSummary = (customerId: string) => {
   );
 };
 
+
+export interface CustomerAppointmentHistoryResponse {
+  currentPage: number;
+  lastPage: number;
+  maxItemsCount: number;
+  results: {
+    checkoutDate: string;
+    currencyType: string;
+    date: string;
+    employee: string;
+    invoiceNumber: string;
+    price: number;
+    service: string;
+    status: string;
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
+
 const fetchCustomerAppointmentHistory = async (
   branchId: string,
   customerId: string,
@@ -421,14 +440,14 @@ const fetchCustomerAppointmentHistory = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<CustomerAppointmentHistoryResponse>;
 };
-export const useGetFilteredHistoryAppointment = (customerId: string) => {
+export const useGetFilteredHistoryAppointment = (customerId: string, filter: any) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
-  const filter = useAtomValue(customerAppointmentHistoryFilter);
   const query = useQuery(
     ['filteredCustomerHistoryAppointment', branchId, filter, customerId],
     () => {

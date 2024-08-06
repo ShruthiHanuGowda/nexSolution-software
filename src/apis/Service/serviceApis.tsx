@@ -210,6 +210,16 @@ const updateEmployeesService = async (
   }
   return response.json();
 };
+
+export interface SearchEmployeeResponse {
+  results: {
+    id: string;
+    name: string;
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
 const fetchEmployeesQuery = async (
   query: string,
   branchId: string,
@@ -223,9 +233,10 @@ const fetchEmployeesQuery = async (
     },
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<SearchEmployeeResponse>;
 };
 
 export interface SetServiceCustomizationRequest {

@@ -1,7 +1,7 @@
+import { IconButton, useTheme } from '@mui/material';
+import { atom, useAtom, useSetAtom } from 'jotai';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Hidden, IconButton, useMediaQuery, useTheme } from '@mui/material';
-import { atom, useAtom, useSetAtom } from 'jotai';
 
 import { Box, InputText, Tab, Tabs } from '@flyksoft/design';
 import { FilterSvg, SearchSvg } from '@flyksoft/icons/svg';
@@ -11,17 +11,15 @@ import {
 } from '@flyksoft/modules/screens/customer/types';
 import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
+import { BalanceTab } from './BalanceTab';
+import {
+  AppointmentTab,
+  ProductTab
+} from './partials';
 import HistoryFilterDrawer, {
   customerAppointmentHistoryFilter,
   customerProductHistoryFilter,
 } from './partials/HistoryFilterDrawer';
-import { BalanceTab } from './BalanceTab';
-import {
-  AppoinmentTabMobile,
-  AppointmentTab,
-  ProductTab,
-  ProductTabMobile,
-} from './partials';
 interface TabPanelProps {
   children?: React.ReactNode;
   index: number;
@@ -65,6 +63,7 @@ export const CustomerDetailsHistory = () => {
   useEffect(() => {
     setHeaderTitle({
       title: 'Customer',
+      titlePath: '',
       subTitle: '. Customer Details',
       describe: '. History',
     });
@@ -77,7 +76,6 @@ export const CustomerDetailsHistory = () => {
     setFilteredAppointmentHistory(initialCustomerAppointmentHistoryFilter);
   };
   const theme = useTheme();
-  const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
   const [openTableFilterDrawer, setOpenTableFilterDrawer] =
     useState<boolean>(false);
   const isAppointment = value === 0;
@@ -170,7 +168,7 @@ export const CustomerDetailsHistory = () => {
         >
           <Box
             sx={{
-              py: { lg: 3, xs: 2 },
+              pb: { lg: 3, xs: 2 },
               height: { lg: '539px', xs: 'auto' },
               overflow: 'auto',
             }}
@@ -178,9 +176,13 @@ export const CustomerDetailsHistory = () => {
             <Box sx={{ width: '100%' }}>
               <Box
                 sx={{
+                  width: '100%',
+                  background: '#f7f7f9',
                   borderColor: 'divider',
                   px: { lg: 4, xs: 2 },
-
+                  py: 1,
+                  position: 'sticky',
+                  top: 0,
                   '& .MuiTabs-flexContainer': {
                     justifyContent: 'start !important',
                     width: 'max-content',
@@ -199,25 +201,25 @@ export const CustomerDetailsHistory = () => {
               </Box>
               <Box>
                 <CustomTabPanel value={value} index={0}>
-                  <Hidden smDown>
-                    <AppointmentTab />
-                  </Hidden>
-                  <Hidden smUp>
+                  {/* <Hidden smDown> */}
+                  <AppointmentTab />
+                  {/* </Hidden> */}
+                  {/* <Hidden smUp>
                     <AppoinmentTabMobile />
-                  </Hidden>
+                  </Hidden> */}
                 </CustomTabPanel>
                 <CustomTabPanel value={value} index={1}>
-                  <Hidden smDown>
-                    <ProductTab />
-                  </Hidden>
-                  <Hidden smUp>
+                  {/* <Hidden smDown> */}
+                  <ProductTab />
+                  {/* </Hidden> */}
+                  {/* <Hidden smUp>
                     <ProductTabMobile />
-                  </Hidden>
+                  </Hidden> */}
                 </CustomTabPanel>
                 <CustomTabPanel value={value} index={2}>
-                  <Hidden smDown>
-                    <BalanceTab />
-                  </Hidden>
+                  {/* <Hidden smDown> */}
+                  <BalanceTab />
+                  {/* </Hidden> */}
                   {/* <Hidden smUp>
                     <ProductTabMobile />
                   </Hidden> */}

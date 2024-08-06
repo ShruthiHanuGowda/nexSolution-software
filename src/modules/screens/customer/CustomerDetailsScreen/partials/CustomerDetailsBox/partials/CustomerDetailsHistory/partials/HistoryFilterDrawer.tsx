@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import {
   Autocomplete,
   Grid,
@@ -16,6 +14,8 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
 import { parseDate } from 'helpers/phone';
 import { atom, useAtom, useAtomValue } from 'jotai';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Box,
@@ -27,8 +27,9 @@ import {
 } from '@flyksoft/design';
 import { CloseSvg } from '@flyksoft/icons/svg';
 import {
-  customerAppointmentHistoryFilter,
-  customerProductHistoryFilter,
+  CustomerAppointmentStatusType,
+  customerAppointmentHistoryFilter as ICustomerAppointmentHistoryFilter,
+  customerProductHistoryFilter as ICustomerProductHistoryFilter,
   initialCustomerAppointmentHistoryFilter,
   initialCustomerProductHistoryFilter,
 } from '@flyksoft/modules/screens/customer/types';
@@ -36,10 +37,10 @@ import {
 import { selectedHistoryTabAtom } from '..';
 
 export const customerAppointmentHistoryFilter =
-  atom<customerAppointmentHistoryFilter>(
+  atom<ICustomerAppointmentHistoryFilter>(
     initialCustomerAppointmentHistoryFilter
   );
-export const customerProductHistoryFilter = atom<customerProductHistoryFilter>(
+export const customerProductHistoryFilter = atom<ICustomerProductHistoryFilter>(
   initialCustomerProductHistoryFilter
 );
 
@@ -52,9 +53,9 @@ const HistoryFilterDrawer = (props) => {
   );
   const selectedHistoryTab = useAtomValue(selectedHistoryTabAtom);
   const { t } = useTranslation();
-  const [periodDate, setPeriodDate] = useState();
+  const [periodDate, setPeriodDate] = useState<{ start?: string, end?: string } | undefined>();
   const [employee, setEmployee] = useState('');
-  const [status, setStatus] = useState('active');
+  const [status, setStatus] = useState<CustomerAppointmentStatusType | undefined>();
   const [employeeQuery, setEmployeeQuery] = useState('');
   const [price, setPrice] = useState<number[]>([0, 0]);
   const handleChange = (event: Event, newValue: number | number[]) => {
@@ -132,8 +133,7 @@ const HistoryFilterDrawer = (props) => {
                 <Autocomplete
                   disablePortal
                   value={
-                    employeesList.find((employee) => employee.id === employee)
-                      ?.label
+                    employeesList.find((employee) => employee.id === employee.id)
                   }
                   id='combo-box-demo'
                   options={employeesList}
@@ -173,7 +173,7 @@ const HistoryFilterDrawer = (props) => {
                 <Select
                   value={status}
                   onChange={(e) => {
-                    setStatus(e.target.value);
+                    setStatus(e.target.value as CustomerAppointmentStatusType);
                   }}
                   defaultValue='select category'
                   fullWidth
@@ -201,28 +201,39 @@ const HistoryFilterDrawer = (props) => {
                     padding: '11px 14px',
                   },
                 }}
+
                 value={periodDate?.start}
-                onChange={(date) => {
+                onChange={(date: any) => {
                   setPeriodDate({
                     ...periodDate,
-                    start: date,
+                    start: date.toISOString().slice(0, 10),
                   });
                 }}
-                renderInput={(params) => <TextField {...params} />}
+                slots={{
+                  textField: params => <TextField {...params} />
+                }}
               />
             </Box>
             <Box>
               <SubTitle>end</SubTitle>
+
               <StyledDatePicker
+                sx={{
+                  '& .MuiInputBase-root input': {
+                    padding: '11px 14px',
+                  },
+                }}
+
                 value={periodDate?.end}
-                onChange={(date) => {
+                onChange={(date: any) => {
                   setPeriodDate({
                     ...periodDate,
-                    end: date,
+                    end: date.toISOString().slice(0, 10),
                   });
-                  // }
                 }}
-                renderInput={(params) => <TextField {...params} />}
+                slots={{
+                  textField: params => <TextField {...params} />
+                }}
               />
             </Box>
           </Box>

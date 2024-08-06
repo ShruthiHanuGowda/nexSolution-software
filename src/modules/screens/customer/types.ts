@@ -1,4 +1,4 @@
-export type Status = 'inService' | 'cancel' | 'completed' | 'inProcess';
+export type CustomerAppointmentStatusType = 'inService' | 'cancel' | 'completed' | 'inProcess';
 
 export interface DateRange {
   start: string | null;
@@ -12,7 +12,7 @@ export interface PriceRange {
 
 export interface customerAppointmentHistoryFilter {
   employee: string | null;
-  status: Status;
+  status?: CustomerAppointmentStatusType;
   query: string | null;
   date: DateRange;
   price: PriceRange;
@@ -28,36 +28,36 @@ export interface customerProductHistoryFilter {
 }
 
 export const initialCustomerAppointmentHistoryFilter: customerAppointmentHistoryFilter =
-  {
-    employee: null,
-    // status: 'completed',
-    date: {
-      start: null,
-      end: null,
-    },
-    price: {
-      start: 0,
-      end: 0,
-    },
-    query: '',
-    page: 1,
-    itemCount: 100,
-  };
+{
+  employee: null,
+  status: 'completed',
+  date: {
+    start: null,
+    end: null,
+  },
+  price: {
+    start: 0,
+    end: 0,
+  },
+  query: '',
+  page: 1,
+  itemCount: 15,
+};
 
 export const initialCustomerProductHistoryFilter: customerProductHistoryFilter =
-  {
-    date: {
-      start: null,
-      end: null,
-    },
-    price: {
-      start: 0,
-      end: 0,
-    },
-    query: '',
-    page: 1,
-    itemCount: 100,
-  };
+{
+  date: {
+    start: null,
+    end: null,
+  },
+  price: {
+    start: 0,
+    end: 0,
+  },
+  query: '',
+  page: 1,
+  itemCount: 100,
+};
 
 export interface Balance {
   amount: number | null;
