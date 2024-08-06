@@ -61,7 +61,6 @@ const SelectComponent: ForwardRefRenderFunction<
         label={value ? '' : label}
         onChange={(event) => setValue(event.target.value)}
         renderValue={(selected) => {
-          console.log({ selected }, value, totalselect);
           if (
             selected.length >= totalselect ||
             selected[selected.length - 1] === 'selectAll'

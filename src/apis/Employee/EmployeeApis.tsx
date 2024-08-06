@@ -13,6 +13,7 @@ import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { ROUTES } from '@flyksoft/routes/router';
 import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
+import { CreateWorkingHour } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeInfo/partials/EmployeeWorkHours/partials/WorkHoursDateList/partials';
 
  interface GetEmployeeServicesResponse {
   results: {
@@ -360,7 +361,7 @@ const fetchEmployeeNotification = async (
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<GetEmployeeNotificationOptionsResponse> ;
 };
 
 export const useGetEmployeeNotification = (employeeId: string | undefined) => {
@@ -830,7 +831,7 @@ export const useCreateWorkingHours = (id: string, date: string) => {
     isSuccess,
   } = useMutation({
     mutationKey: ['create-workinghours', branchId],
-    mutationFn: (body) =>
+    mutationFn: (body:CreateWorkingHour) =>
       axios.post(`${BASE_URL}/employee/workingHours`, body, {
         headers: {
           branchId: branchId,

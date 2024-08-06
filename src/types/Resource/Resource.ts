@@ -11,7 +11,7 @@ export interface ITime {
 
 export interface IResourceWorkingHours {
   isNotSchedule: boolean;
-  reason: 'other ' | 'closed';
+  reason: 'other ' | 'closed'|string;
   resource: string;
   type: 'dayOnly' | 'repeating';
   times: ITime[];

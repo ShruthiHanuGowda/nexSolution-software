@@ -21,6 +21,7 @@ import { NotScheduleSelect } from '@flyksoft/modules/Components/RepeatingShiftsM
 
 import { Shift } from './partials/shift/shift';
 
+
 type ShiftItem = {
   id: string;
   startAt: string;
@@ -34,13 +35,13 @@ type RepeatingShiftsModalProps = {
   reason?: string;
 };
 
-type CreateWorkingHour = {
+export interface CreateWorkingHour  {
   employee: string;
   type: string;
   times: ShiftItem[];
   date: string;
   isNotWorking?: boolean;
-  reason?: string;
+  reason?: string|null;
 };
 export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   props
@@ -51,12 +52,12 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
     handleCreateWorkingHours,
     isLoading: isCreateLoading,
     isSuccess,
-  } = useCreateWorkingHours(id, props.date);
+  } = useCreateWorkingHours(id!, props.date);
   const [shifts, setShifts] = useState<Array<ShiftItem>>([]);
   const [notWorking, setNotWorking] = useState<boolean>(false);
-  const [reason, setReason] = useState<string>('');
+  const [reason, setReason] = useState<string|null>('');
   const { allShiftsForDate, isLoading, isError } = useGetWorkingHoursForDate(
-    id,
+    id!,
     props.date
   );
   const generateRandomId = () => {
@@ -65,7 +66,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
 
   useEffect(() => {
     if (props?.isNotWorking) {
-      setReason(props?.reason);
+      setReason(props?.reason ?? null);
       setNotWorking(true);
     }
   }, [props?.reason]);
@@ -84,24 +85,24 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   }, [allShiftsForDate]);
 
   const addShift = () => {
-    setShifts((prevState) => [
-      ...prevState,
-      { id: prevState[prevState?.length - 1]?.id + 1 || 1 },
+    setShifts([
+      ...shifts,
+      { id: (shifts[shifts?.length - 1]?.id + '1' || '1') ,startAt:'',endAt:''},
     ]);
   };
 
-  const deleteShift = (id) => {
+  const deleteShift = (id:string) => {
     setShifts((prevState) => prevState.filter((item) => item.id !== id));
   };
 
   const submit = async () => {
     const data: CreateWorkingHour = {
-      employee: id,
+      employee: id!,
       type: props.thisDayOnly ? 'dayOnly' : 'repeating',
       times: shifts,
       date: props.date,
       isNotWorking: notWorking,
-      reason: reason,
+      reason: reason?? null,
     };
     if (props.thisDayOnly) {
       data.isNotWorking = notWorking;
@@ -237,7 +238,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               ml={{ lg: 10, xs: 0 }}
             >
               <NotScheduleSelect
-                reason={reason}
+                reason={reason??'other'}
                 handleSetReason={(value: string) => setReason(value)}
               />
             </Grid>
@@ -258,21 +259,22 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
                 <>
                   {shifts?.length
                     ? shifts?.map((item) => (
-                        <Shift
-                          handleStartTimeChange={(value: string) =>
-                            handleStartTime(value, item.id)
-                          }
-                          handleEndTimeChange={(value: string) =>
-                            handleEndTime(value, item.id)
-                          }
-                          handleDelete={deleteShift}
-                          id={item.id}
-                          startAt={item?.startAt}
-                          endAt={item?.endAt}
-                          isNotWorking={item?.isNotWorking || false}
-                          reason={item?.reason || ''}
-                        />
-                      ))
+                      <Shift
+                        key={item.id}
+                        handleStartTimeChange={(value: string) =>
+                          handleStartTime(value, item.id)
+                        }
+                        handleEndTimeChange={(value: string) =>
+                          handleEndTime(value, item.id)
+                        }
+                        handleDelete={deleteShift}
+                        id={item.id}
+                        startAt={item?.startAt}
+                        endAt={item?.endAt}
+                        // isNotWorking={item?.isNotWorking || false}
+                        // reason={item?.reason || ''}
+                      />
+                    ))
                     : null}
                   {!shifts?.length && (
                     <Body1

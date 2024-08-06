@@ -58,16 +58,15 @@ export const SelectionBox: React.FC<ISelectionBoxProps> = (props) => {
           }}
           control={
             <Switch
-              defaultChecked={true}
-              checked={active}
-              onChange={() => {
+              checked={active ?? false}
+              onChange={(e) => {
                 if (props.locationCounts === 1) {
                   setOpen(true);
                 } else {
-                  setActive(!active);
+                  setActive(e.target.checked ?? false);
                   changeLocationStatusMutation.mutate({
                     branchId: props.id,
-                    isActive: !active,
+                    isActive: e.target.checked ?? false,
                   });
                 }
               }}

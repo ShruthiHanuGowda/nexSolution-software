@@ -309,7 +309,7 @@ export const AddEmployee = (props) => {
               values.phone ? values.phone.prefix + values.phone.number : ''
             }
             onChange={(_, inputInfo) => {
-              console.log('inputInfo', inputInfo);
+             
               setFieldValue('phone', {
                 prefix: '+' + inputInfo.countryCallingCode,
                 number: inputInfo.nationalNumber,
