@@ -202,11 +202,11 @@ const HistoryFilterDrawer = (props) => {
                   },
                 }}
 
-                value={periodDate?.start}
+                value={periodDate?.start ?? ' '}
                 onChange={(date: any) => {
                   setPeriodDate({
                     ...periodDate,
-                    start: date.toISOString().slice(0, 10),
+                    start: date,//.toISOString().slice(0, 10),
                   });
                 }}
                 slots={{
@@ -224,11 +224,13 @@ const HistoryFilterDrawer = (props) => {
                   },
                 }}
 
-                value={periodDate?.end}
+                value={periodDate?.end ?? ' '}
                 onChange={(date: any) => {
+
+
                   setPeriodDate({
                     ...periodDate,
-                    end: date.toISOString().slice(0, 10),
+                    end: date,
                   });
                 }}
                 slots={{

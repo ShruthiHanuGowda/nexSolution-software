@@ -9,11 +9,8 @@ import { CustomerResponse } from 'types/Customer/customer';
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { appointmentAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
-import {
-  customerProductHistoryFilter
-} from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials/CustomerDetailsHistory/partials/HistoryFilterDrawer';
 import { CustomerQuery } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
-import { Balance } from '@flyksoft/modules/screens/customer/types';
+import { Balance, customerProductHistoryFilter } from '@flyksoft/modules/screens/customer/types';
 import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 const createCustomer = async (
   branchId: string,
@@ -470,6 +467,24 @@ export const useGetFilteredHistoryAppointment = (customerId: string, filter: any
   return query;
 };
 
+export interface CustomerProductHistoryResponse {
+  currentPage: number;
+  lastPage: number;
+  maxItemsCount: number;
+  results: {
+    barcode: string;
+    currencyType: string;
+    invoiceNumber: string;
+    name: string;
+    price: number;
+    purchaseDate: string;
+    quantity: number;
+    total: number;
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
 const fetchCustomerProductHistory = async (
   branchId: string,
   customerId: string,
@@ -489,14 +504,15 @@ const fetchCustomerProductHistory = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<CustomerProductHistoryResponse>;
 };
-export const useGetFilteredHistoryProduct = (customerId: string) => {
+export const useGetFilteredHistoryProduct = (customerId: string, filter: customerProductHistoryFilter) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
-  const filter = useAtomValue(customerProductHistoryFilter);
+
   const query = useQuery(
     ['filteredCustomerHistoryProduct', branchId, filter, customerId],
     () => {

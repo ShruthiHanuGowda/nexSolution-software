@@ -107,6 +107,7 @@ export const AppointmentTab = () => {
             backgroundColor: '#FCFCFC !important',
           },
           mt: 1,
+          mx: 2
         }}
         size={'medium'}
         count={customerAppointments?.lastPage}
