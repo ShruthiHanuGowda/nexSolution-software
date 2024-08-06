@@ -1,8 +1,8 @@
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
 
 import { Body2, Box, IconButton } from '@flyksoft/design';
 import { FAQSvg } from '@flyksoft/icons/svg/common/FAQSvg';
@@ -132,7 +132,7 @@ export const HeaderAvatar = () => {
         <MenuItem
           onClick={() => {
             localStorage.removeItem('loginData');
-            window.location.reload();
+            window.location.href = 'en/auth/login';
             handleClose();
           }}
         >

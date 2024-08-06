@@ -79,7 +79,7 @@ export const useUpdateOnlineBooking = () => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const mutation = useMutation(
-    ({ serviceId, newService }) => {
+    ({ serviceId, newService }: { serviceId: string, newService: any }) => {
       if (!loginResponse?.accessToken || !serviceId) {
         throw new Error('Access token is not available');
       }

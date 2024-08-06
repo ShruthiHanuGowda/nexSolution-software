@@ -150,8 +150,6 @@ export const searchBackBarProduct = async (
       checked: false,
     })),
   };
-
-  // console.log({ data });
   return data;
 };
 

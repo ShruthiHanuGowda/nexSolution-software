@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { createBrowserRouter, Outlet } from 'react-router-dom';
 import { QueryParamProvider } from 'use-query-params';
 import { ReactRouter6Adapter } from 'use-query-params/adapters/react-router-6';
@@ -14,6 +13,7 @@ import {
   ServicesSvg,
   SettingHomeSvg,
 } from '@flyksoft/icons/svg';
+import MainLayout from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import MainAppointmentScreen from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 import AddCustomerScreen from '@flyksoft/modules/screens/customer/AddCustomerScreen/AddCustomerScreen';
 import CustomerDetailsScreen from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/CustomerDetailsScreen';
@@ -174,17 +174,24 @@ import { SettingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen
 import { TimeClock } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo/AddToDo';
-import {
-  AuthLayout,
-  ForgotScreen,
-  LoginScreen,
-  MainCustomerScreen,
-  MainDashboardScreen,
-  MainEmployeesScreen,
-  MainLayout,
-  MainProductScreen,
-  MainReportsScreen,
-} from '@flyksoft/routes';
+// import {
+//   AuthLayout,
+//   ForgotScreen,
+//   LoginScreen,
+//   MainCustomerScreen,
+//   MainDashboardScreen,
+//   MainEmployeesScreen,
+//   MainProductScreen,
+//   MainReportsScreen,
+// } from '@flyksoft/routes';
+import AuthLayout from '@flyksoft/modules/layouts/AuthLayout/AuthLayout';
+import ForgotScreen from '@flyksoft/modules/screens/auth/ForgotScreen/ForgotScreen';
+import LoginScreen from '@flyksoft/modules/screens/auth/LoginScreen/LoginScreen';
+import MainCustomerScreen from '@flyksoft/modules/screens/customer/MainCustomerScreen/MainCustomerScreen';
+import MainDashboardScreen from '@flyksoft/modules/screens/dashboard/MainDashboardScreen/MainDashboardScreen';
+import MainEmployeesScreen from '@flyksoft/modules/screens/employees/MainEmployeesScreen/MainEmployeesScreen';
+import MainProductScreen from '@flyksoft/modules/screens/product/MainProductScreen/MainProductScreen';
+import MainReportsScreen from '@flyksoft/modules/screens/reports/MainReportsScreen/MainReportsScreen';
 import { Providers } from '@flyksoft/system';
 
 export const ROUTES = {
@@ -1864,6 +1871,7 @@ export const ROUTES = {
   },
 } as const;
 
+
 export const router = createBrowserRouter(
   [
     {
@@ -1878,26 +1886,20 @@ export const router = createBrowserRouter(
       children: [
         {
           path: defineRoutes(ROUTES.AUTH.main.path),
-          element: (
-            <Suspense fallback={<></>}>
-              <AuthLayout />
-            </Suspense>
-          ),
+          element: (<AuthLayout />),
           children: [
             {
               path: defineRoutes(ROUTES.AUTH.login.path),
               element: (
-                <Suspense fallback={<></>}>
-                  <LoginScreen />
-                </Suspense>
+
+                <LoginScreen />
+
               ),
             },
             {
               path: defineRoutes(ROUTES.AUTH.forgot.path),
               element: (
-                <Suspense fallback={<></>}>
-                  <ForgotScreen />
-                </Suspense>
+                <ForgotScreen />
               ),
             },
           ],
@@ -1905,14 +1907,14 @@ export const router = createBrowserRouter(
         {
           path: defineRoutes(ROUTES.DASHBOARD.main.path),
           element: (
-            <Suspense fallback={<></>}>
-              <MainLayout />
-            </Suspense>
+            <MainLayout />
           ),
           children: [
             {
               path: defineRoutes(ROUTES.DASHBOARD.main.path) + '/',
-              element: <MainDashboardScreen />,
+              element: (
+                <MainDashboardScreen />
+              ),
             },
             {
               path: defineRoutes(ROUTES.USER_PROFILE_DASHBOARD.main.path) + '/',
@@ -1953,11 +1955,15 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(ROUTES.CUSTOMER.main.path) + '/',
-              element: <MainCustomerScreen />,
+              element: (
+                <MainCustomerScreen />
+              ),
             },
             {
               path: defineRoutes(ROUTES.EMPLOYEES.main.path) + '/',
-              element: <MainEmployeesScreen />,
+              element: (
+                <MainEmployeesScreen />
+              ),
               children: [
                 {
                   path: defineRoutes(ROUTES.EMPLOYEES_HOME.main.path),
@@ -1975,7 +1981,9 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(ROUTES.PRODUCT.main.path) + '/',
-              element: <MainProductScreen />,
+              element: (
+                <MainProductScreen />
+              ),
               children: [
                 {
                   path: defineRoutes(ROUTES.PRODUCT_HOME.main.path),
@@ -2057,7 +2065,9 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(ROUTES.REPORTS.main.path) + '/',
-              element: <MainReportsScreen />,
+              element: (
+                <MainReportsScreen />
+              ),
               children: [
                 {
                   path: defineRoutes(ROUTES.REPORTS_SALES_REPORT.main.path),

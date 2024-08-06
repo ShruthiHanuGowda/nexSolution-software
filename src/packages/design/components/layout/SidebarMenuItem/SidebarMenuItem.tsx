@@ -1,7 +1,7 @@
+import { useSetAtom } from 'jotai';
 import { FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, useLocation } from 'react-router-dom';
-import { useSetAtom } from 'jotai';
 
 import {
   Box,
@@ -31,22 +31,22 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
         className={
           props.href
             ? ({ isActive }) => {
-                if (
-                  props.title === t('Dashboard') &&
-                  location.pathname === '/en/'
-                )
-                  return 'active-link';
-                return isActive && props.title !== t('Dashboard')
-                  ? 'active-link'
-                  : '';
-              }
+              if (
+                props.title === t('Dashboard') &&
+                location.pathname === '/en/'
+              )
+                return 'active-link';
+              return isActive && props.title !== t('Dashboard')
+                ? 'active-link'
+                : '';
+            }
             : ''
         }
         to={props.href ?? '#'}
         onClick={() => {
           if (props.title === t('Log out')) {
             localStorage.removeItem('loginData');
-            window.location.reload();
+            window.location.href = 'en/auth/login';
           }
           if (
             props.title === t('Appointment') ||

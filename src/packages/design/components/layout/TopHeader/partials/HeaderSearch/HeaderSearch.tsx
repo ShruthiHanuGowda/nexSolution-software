@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { Select } from '@mui/material';
 import { useGetBranchesList } from 'apis/settings/Business/branch';
 import { useAtom } from 'jotai';
+import { useEffect } from 'react';
 import { selectedBranchAtom } from 'store/jotai/branch';
 
 import { MenuItem } from '@flyksoft/design';
@@ -16,6 +16,8 @@ export const HeaderSearch = () => {
     if (!selectedBranch && branches && branches.length > 0) {
       setSelectedBranch(branches![0]);
     }
+    console.log(branches);
+
   }, [branches]);
   return (
     <>

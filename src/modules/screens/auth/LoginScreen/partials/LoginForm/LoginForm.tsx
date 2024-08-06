@@ -9,13 +9,13 @@ import { setUser } from 'reducers';
 import {
   Body2,
   Box,
+  Button,
   ButtonBase,
   CheckBox,
   H2,
   InputText
 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes/router';
-import { LoadingButton } from '@mui/lab';
 import { useAtom } from 'jotai';
 import { globalErrorAtom, globalSuccessAtom, localLoadingAtom } from 'store/jotai/globalAtom';
 
@@ -48,7 +48,7 @@ export const LoginForm = () => {
           setLoading(false);
           setSuccess("Successfully Logged in");
           navigate('/en');
-          
+
         },
         onError(error, variables, context) {
           setError(error.message);
@@ -121,23 +121,23 @@ export const LoginForm = () => {
           <Link to={ROUTES.AUTH.forgot.href}>Forgot Password?</Link>
         </Box>
       </Box>
-      <LoadingButton 
-      loading= {loading}
-      onClick={() => loginHandlerSubmit()}
-      sx={{
-         mt: 6, 
-         height: "61px",
-         '.MuiLoadingButton-loadingIndicator': {
-          color: '#fff',
-          
-        },
-      }}
-      fullWidth
-      size='large'
-      variant='contained'
+      <Button
+        loading={loading}
+        onClick={() => loginHandlerSubmit()}
+        sx={{
+          mt: 6,
+          height: "61px",
+          '.MuiLoadingButton-loadingIndicator': {
+            color: '#fff',
+
+          },
+        }}
+        fullWidth
+        size='large'
+        variant='contained'
       >
-        {!loading ? "Login" : ""}
-      </LoadingButton>
+        Login
+      </Button>
 
     </Box>
   );

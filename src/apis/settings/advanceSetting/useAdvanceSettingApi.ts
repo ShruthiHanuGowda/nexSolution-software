@@ -1,12 +1,12 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { ErrorResponse } from 'react-router-dom';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import {
   createVAT,
   deleteVAT,
@@ -54,7 +54,6 @@ export const useDeleteVAT = () => {
       });
     },
     onError: (e: any) => {
-      console.log(e);
       setAlert({
         open: true,
 
@@ -85,7 +84,6 @@ export const useCreateVAT = () => {
       });
     },
     onError: (e: any) => {
-      console.log(e);
       setAlert({
         open: true,
 
@@ -116,7 +114,6 @@ export const useUpdateVAT = () => {
       });
     },
     onError: (e: any) => {
-      console.log(e);
       setAlert({
         open: true,
 
@@ -141,7 +138,7 @@ const updateLineUp = async (branchId: string, lineUp: any, token: string) => {
     }),
   });
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();

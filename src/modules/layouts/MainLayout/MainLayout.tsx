@@ -1,6 +1,6 @@
-import { Outlet } from 'react-router-dom';
 import { Alert, Snackbar } from '@mui/material';
 import { atom, useAtom } from 'jotai';
+import { Outlet } from 'react-router-dom';
 
 import {
   Box,
@@ -52,32 +52,32 @@ const MainLayout = () => {
             open: false,
           })
         }
-        // sx={{
-        //   height: '70px',
-        //   borderRadius: '10px',
-        //   backgroundColor: 'white',
-        //   boxShadow: '0px 2px 10px 0px #E0E0E066',
-        //   border: '1px solid #E0E0E0',
-        //   position: 'relative',
-        //   '&:before': {
-        //     content: '""',
-        //     position: 'absolute',
-        //     top: 0,
-        //     bottom: 0,
-        //     left: '-1px',
-        //     width: '4px',
-        //     backgroundColor: 'red',
-        //     borderTopLeftRadius: '10px',
-        //     borderBottomLeftRadius: '10px',
-        //   },
-        //   '&.MuiSnackbar-root': {
-        //     bottom: '100px',
-        //   },
-        //   '& .MuiAlert-filledError': {
-        //     color: 'red',
-        //     backgroundColor: 'white',
-        //   },
-        // }}
+      // sx={{
+      //   height: '70px',
+      //   borderRadius: '10px',
+      //   backgroundColor: 'white',
+      //   boxShadow: '0px 2px 10px 0px #E0E0E066',
+      //   border: '1px solid #E0E0E0',
+      //   position: 'relative',
+      //   '&:before': {
+      //     content: '""',
+      //     position: 'absolute',
+      //     top: 0,
+      //     bottom: 0,
+      //     left: '-1px',
+      //     width: '4px',
+      //     backgroundColor: 'red',
+      //     borderTopLeftRadius: '10px',
+      //     borderBottomLeftRadius: '10px',
+      //   },
+      //   '&.MuiSnackbar-root': {
+      //     bottom: '100px',
+      //   },
+      //   '& .MuiAlert-filledError': {
+      //     color: 'red',
+      //     backgroundColor: 'white',
+      //   },
+      // }}
       >
         <Alert
           onClose={() =>
@@ -110,7 +110,7 @@ const MainLayout = () => {
         sx={{
           background: (theme) => theme.palette.background.default,
           borderRadius: { lg: '0 0 0  45px', xs: 0 },
-          height: { lg: 'calc(100vh - 110px)', xs: 'initial' },
+          height: 'calc(100vh - 110px)',
           overflow: 'auto',
         }}
         component='main'

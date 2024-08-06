@@ -1,6 +1,6 @@
+import { Typography } from '@mui/material';
 import { FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Typography } from '@mui/material';
 
 import {
   Box,
@@ -52,7 +52,8 @@ export const LeftSidebarMenuItems: FunctionComponent<
           }}
           onClick={() => {
             localStorage.removeItem('loginData');
-            window.location.reload();
+            window.location.href = 'en/auth/login';
+
           }}
         >
           <TurnOffSvg2 sx={{ height: '16px' }} fontSize='small' />
