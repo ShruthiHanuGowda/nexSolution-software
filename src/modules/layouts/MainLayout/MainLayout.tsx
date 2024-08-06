@@ -110,7 +110,6 @@ const MainLayout = () => {
         sx={{
           background: (theme) => theme.palette.background.default,
           borderRadius: { lg: '0 0 0  45px', xs: 0 },
-          height: 'calc(100vh - 110px)',
           overflow: 'auto',
         }}
         component='main'
