@@ -1051,7 +1051,7 @@ const fetchTimeLines = async (
   token: string
 ) => {
   const response = await fetch(
-    `${BASE_URL}/customer/${customerId}/timeLines?filter=${timeLineFilter}&page=${page}&itemCount=100`,
+    `${BASE_URL}/customer/${customerId}/timeLines?filter=${timeLineFilter}&page=${page}&itemCount=10`,
     {
       headers: {
         token: token,

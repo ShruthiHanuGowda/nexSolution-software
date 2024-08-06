@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { GetCustomerTimeLinesResponse, useGetTimeLines } from 'apis/Customer/customerApi';
+import { atom, useAtom } from 'jotai';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
-import { useGetTimeLines } from 'apis/Customer/customerApi';
-import { atom, useAtom } from 'jotai';
 
-import { Body1, Body2 } from '@flyksoft/design/components';
+import { Body1, Body2, Button } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 import {
   TimeLineAppointment,
@@ -15,54 +14,34 @@ import {
   TimeLineEntryForm,
 } from './partials';
 
-export const timeLineFilterAtom = atom<string>('all');
+export const timeLineFilterAtom = atom<"all" | "appointment" | "note" | "invoice">('all');
+
 
 export const TimeLineTab = () => {
   const { t } = useTranslation();
   const [timeLineFilter, setTimeLineFilter] = useAtom(timeLineFilterAtom);
+  const [tabChanged, setTabChanged] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
   const { id } = useParams();
   const [page, setPage] = useState(1);
-  const [timeLines, setTimeLines] = useState([]);
-  const loadMoreRef = useRef<HTMLDivElement>(null);
-  const [filteredTimeLines, setFilteredTimeLines] = useState([]);
-  const { data, isLoading } = useGetTimeLines(id, page);
-
+  const [timeLines, setTimeLines] = useState<GetCustomerTimeLinesResponse['results']>([]);
+  const { data, isLoading } = useGetTimeLines(id!, page, timeLineFilter);
   useEffect(() => {
     if (data) {
       setTimeLines((oldTimeLines) => [...oldTimeLines, ...data.results]);
     }
+
+    setTimeout(() => {
+      setLoading(false);
+    }, 500);
+
   }, [data]);
-  useEffect(() => {
-    if (timeLineFilter === 'all') {
-      setFilteredTimeLines(timeLines);
-    } else {
-      setFilteredTimeLines(
-        timeLines.filter((timeline) => timeline.type === timeLineFilter)
-      );
-    }
-  }, [timeLineFilter, timeLines]);
 
-  const hasMore = Math.ceil(data?.maxItemsCount / 100) > page;
   useEffect(() => {
-    if (isLoading || !hasMore) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setPage((prevPage) => prevPage + 1);
-      }
-    });
-    if (loadMoreRef.current) {
-      observer.observe(loadMoreRef.current);
-    }
-    return () => {
-      if (loadMoreRef.current) {
-        observer.unobserve(loadMoreRef.current);
-      }
-    };
-  }, [isLoading, hasMore]);
-
-  if (isLoading) {
-    return <Loading />;
-  }
+    setLoading(true);
+    setTimeLines([]);
+    setPage(1);
+  }, [timeLineFilter]);
 
   return (
     <>
@@ -125,19 +104,25 @@ export const TimeLineTab = () => {
           </Body2>
         </Grid>
       </Grid>
-      {data?.maxItemsCount === 0 ? (
-        <Body1
-          sx={{
-            color: (theme) => theme.palette.text.primary,
-            fontSize: '20px',
-            fontWeight: 500,
-            py: 3,
-          }}
-        >
-          {t('They aren’t any entries to this timeline yet.')}
-        </Body1>
-      ) : (
-        filteredTimeLines?.reverse().map((timeLine) => {
+
+
+      {
+        (!isLoading && data?.maxItemsCount === 0) && (
+          <Body1
+            sx={{
+              color: (theme) => theme.palette.text.primary,
+              fontSize: '20px',
+              fontWeight: 500,
+              py: 3,
+            }}
+          >
+            {t('They aren’t any entries to this timeline yet.')}
+          </Body1>
+        )
+      }
+
+      {
+        timeLines.map((timeLine) => {
           return timeLine?.type === 'note' ? (
             <TimeLineEntryBox timeLine={timeLine} />
           ) : timeLine?.type === 'invoice' ? (
@@ -146,13 +131,25 @@ export const TimeLineTab = () => {
             <TimeLineAppointment timeLine={timeLine} />
           );
         })
-      )}
-      {hasMore && <div ref={loadMoreRef}>{t('Load more ...')}</div>}
+      }
 
-      {/* <TimeLineEntryBox />
-      <TimeLineCompleted />
-      <TimeLineBook />
-      <TimeLineAppointment /> */}
+
+      {(!data || (data?.lastPage ?? 0) > (data?.currentPage ?? 0)) && (
+        <Button
+          loading={loading}
+          sx={{
+            width: '100%',
+            height: '40px',
+            mt: 1,
+            mb: 5,
+          }}
+          variant='outlined'
+          onClick={() => {
+            setPage((data?.currentPage ?? 0) + 1);
+            setLoading(true);
+          }}
+        >{t('Load More')}</Button>
+      )}
     </>
   );
 };
