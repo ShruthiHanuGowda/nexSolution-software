@@ -6,10 +6,12 @@ import { TBusinessDetails, TBusinessImages } from 'types/business';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 
 export const useBusinessDetails = () => {
   const auth = useAtomValue(loginResponseAtom);
-
+  const setErrorMessage = useSetAtom(globalErrorAtom);
+  const setSuccessMessage = useSetAtom(globalSuccessAtom);
   const {
     data: businessDetails,
     isLoading: businessDetailsLoading,
@@ -27,8 +29,14 @@ export const useBusinessDetails = () => {
     mutationFn: (values: TBusinessDetails) =>
       axios.put(`${BASE_URL}/business`, values),
     onSuccess: () => {
+      setSuccessMessage('Business details updated');
       refetchBusinessDetails();
     },
+    onError:(e)=>{
+      if (isAxiosError(e)) {
+        setErrorMessage(e.response?.data?.error);
+      }
+    }
   });
 
   return {

@@ -32,10 +32,10 @@ export const BusinessSetupSideBar = () => {
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
-  
+
   return (
     <SideBar >
-      <Grid item p={2} direction='column' >
+      <Grid container p={2} direction='column' >
         {SideBarItem.map((item) => {
           return (
             <Body2

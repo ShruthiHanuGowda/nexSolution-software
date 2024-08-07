@@ -24,7 +24,6 @@ export const Details: FunctionComponent<Props> = (props) => {
     <Grid
       container
       p={2}
-      lg={8}
       sx={{
         borderRadius: (theme) => theme.spacing(2.5),
         border: (theme) => `2px solid ${theme.palette.grey[200]}`,
@@ -38,57 +37,59 @@ export const Details: FunctionComponent<Props> = (props) => {
       mt={4}
       mb={20}
     >
-      <Grid container justifyContent='space-between' alignItems='center'>
-        <Body2 fontWeight={600} fontSize={20}>
-          {t('Details')}
-        </Body2>
-        <Button
-          sx={{
-            borderRadius: (theme) => theme.spacing(1.5),
-            backgroundColor: (theme) => theme.palette.background.paper,
-            border: (theme) =>
-              `1px solid ${theme.palette.grey[400]} !important`,
-            color: 'black !important',
-            p: 1,
-            py: 1,
-            pl: 2,
-            pr: 2,
-            fontSize: '16px !important',
-          }}
-          variant='outlined'
-          size='small'
-          startIcon={<EditSvg />}
-          onClick={() => props.setEditMode(true)}
-        >
-          {t('Edit')}
-        </Button>
-      </Grid>
+      <Grid item lg={8}>
+        <Grid container justifyContent='space-between' alignItems='center'>
+          <Body2 fontWeight={600} fontSize={20}>
+            {t('Details')}
+          </Body2>
+          <Button
+            sx={{
+              borderRadius: (theme) => theme.spacing(1.5),
+              backgroundColor: (theme) => theme.palette.background.paper,
+              border: (theme) =>
+                `1px solid ${theme.palette.grey[400]} !important`,
+              color: 'black !important',
+              p: 1,
+              py: 1,
+              pl: 2,
+              pr: 2,
+              fontSize: '16px !important',
+            }}
+            variant='outlined'
+            size='small'
+            startIcon={<EditSvg />}
+            onClick={() => props.setEditMode(true)}
+          >
+            {t('Edit')}
+          </Button>
+        </Grid>
 
-      <DetailsRow
-        title={t('Business Name')}
-        value={businessDetails?.name}
-        isLoading={isLoading}
-      />
-      <DetailsRow
-        title={t('Business Email')}
-        value={businessDetails?.email}
-        isLoading={isLoading}
-      />
-      <DetailsRow
-        title={t('Website')}
-        value={businessDetails?.website}
-        isLoading={isLoading}
-      />
-      <DetailsRow
-        title={t('Country')}
-        value={businessDetails?.country}
-        isLoading={isLoading}
-      />
-      <DetailsRow
-        title={t('Currency')}
-        value={businessDetails?.currencyType}
-        isLoading={isLoading}
-      />
+        <DetailsRow
+          title={t('Business Name')}
+          value={businessDetails?.name}
+          isLoading={isLoading}
+        />
+        <DetailsRow
+          title={t('Business Email')}
+          value={businessDetails?.email}
+          isLoading={isLoading}
+        />
+        <DetailsRow
+          title={t('Website')}
+          value={businessDetails?.website}
+          isLoading={isLoading}
+        />
+        <DetailsRow
+          title={t('Country')}
+          value={businessDetails?.country}
+          isLoading={isLoading}
+        />
+        <DetailsRow
+          title={t('Currency')}
+          value={businessDetails?.currencyType}
+          isLoading={isLoading}
+        />
+      </Grid>
     </Grid>
   );
 };
