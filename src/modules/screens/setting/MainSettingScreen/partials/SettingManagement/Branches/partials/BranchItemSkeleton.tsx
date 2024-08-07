@@ -13,7 +13,7 @@ const BranchItemSkeleton: FunctionComponent = () => {
       <Grid
         container
         p={2}
-        lg={8}
+
         sx={{
           borderRadius: (theme) => theme.spacing(2.5),
           border: (theme) => `2px solid ${theme.palette.grey[200]}`,
@@ -27,15 +27,19 @@ const BranchItemSkeleton: FunctionComponent = () => {
         mt={4}
         mb={2}
       >
-        <Grid container justifyContent='space-between' alignItems='center'>
-          <Skeleton variant='rounded' width='40px' />
-          <Skeleton variant='rounded' height='41px' width='87px' />
+        <Grid item lg={8}>
+
+
+          <Grid container justifyContent='space-between' alignItems='center'>
+            <Skeleton variant='rounded' width='40px' />
+            <Skeleton variant='rounded' height='41px' width='87px' />
+          </Grid>
+          <Fragment>
+            <BranchDataRow title='Address' isLoading />
+            <BranchDataRow title='Email' isLoading />
+            <BranchDataRow title='Phone Number' isLoading />
+          </Fragment>
         </Grid>
-        <Fragment>
-          <BranchDataRow title='Address' isLoading />
-          <BranchDataRow title='Email' isLoading />
-          <BranchDataRow title='Phone Number' isLoading />
-        </Fragment>
       </Grid>
     </Grid>
   );
