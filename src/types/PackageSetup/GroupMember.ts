@@ -10,10 +10,10 @@ interface IProduct {
 
 export type GroupMember = {
   id: string;
-  serviceGroups: IService[];
-  productGroups: IProduct[];
+  services: IService[];
+  products: IProduct[];
   addServiceActivated: boolean;
   addProductActivated: boolean;
-  qty: number | null;
-  groupPrice: number | null;
+  quantity: number | null;
+  price: number | null;
 };

@@ -120,6 +120,56 @@ export const useGetProducts = (
   );
 };
 
+const fetchSearchProducts = async (
+  branchId: string,
+  query: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/search/products/${query}`,
+    {
+      headers: {
+        token: token,
+        branchId,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json() as Promise<{
+    currencyType: string, results: {
+      id: string,
+      name: string,
+      price: number
+    }[]
+  }>;
+};
+export const useSearchProducts = (
+  query: string,
+) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useQuery(
+    ['products', query, branchId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchSearchProducts(
+        branchId!,
+        query,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
 const fetchProductDetails = async (
   productId: string,
   branchId: string,

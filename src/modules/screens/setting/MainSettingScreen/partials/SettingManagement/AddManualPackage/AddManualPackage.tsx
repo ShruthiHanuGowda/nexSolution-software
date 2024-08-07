@@ -1,14 +1,12 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import { Button, Select, styled } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useGetCustomersQuery } from 'apis/Customer/customerApi';
-import { useGetProducts } from 'apis/Product/ProductApi';
-import { useGetServicesQuery } from 'apis/Service/serviceApis';
 import { useCreateManualPackage } from 'apis/settings/PackageSetup/PackageSetup';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { useFormik } from 'formik';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { manualPackageSchema } from 'schemas';
 import { CustomerResponse } from 'types/Customer/customer';
 import { GroupMember } from 'types/PackageSetup/GroupMember';
@@ -27,21 +25,15 @@ import {
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { ROUTES } from '@flyksoft/routes/router';
 
-import { TablePackage } from '../AddPackageSetup/partials';
+
+import { MembershipAndPackageGroupItems } from '@flyksoft/modules/Components/MembershipAndPackageGroupItems/MembershipAndPackageGroupItems';
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 export const AddManualPackage = () => {
   const { t } = useTranslation();
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
   const { data: customers, isLoading, isError } = useGetCustomersQuery('');
-  const { data: menueServices, isLoading: getServicesLoading } =
-    useGetServicesQuery('');
-  const { data: menueProducts, isLoading: loadingProduct } = useGetProducts(
-    '',
-    '',
-    'category',
-    ''
-  );
+
   const [groupMembers, setGroupMembers] = useState<GroupMember[]>([]);
 
   const { data: vats } = useGetVatsQuery();
@@ -54,10 +46,10 @@ export const AddManualPackage = () => {
   useEffect(() => {
     const items = groupMembers.map((service) => {
       return {
-        quantity: service.qty,
-        price: service.groupPrice,
-        services: service.serviceGroups.map((srvGroup) => srvGroup.id),
-        products: service.productGroups.map((prdGroup) => prdGroup.id),
+        quantity: service.quantity,
+        price: service.price,
+        services: service.services.map((srvGroup) => srvGroup.id),
+        products: service.products.map((prdGroup) => prdGroup.id),
       };
     });
     setFieldValue('items', items);
@@ -101,7 +93,7 @@ export const AddManualPackage = () => {
   const totalPrice = () => {
     let total = 0;
     groupMembers?.map((grp) => {
-      total += parseInt(grp?.groupPrice);
+      total += (grp?.price ?? 0);
     });
     return total;
   };
@@ -148,7 +140,7 @@ export const AddManualPackage = () => {
               borderRadius: (theme: any) => theme.spacing(2.5),
               border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
               backgroundColor: (theme: any) => theme.palette.background.paper,
-              width: '800px',
+              width: 'calc(100% - 30px)',
             }}
             direction='column'
           >
@@ -203,7 +195,7 @@ export const AddManualPackage = () => {
                 fullWidth
               >
                 {customers?.results?.map((customer: CustomerResponse) => (
-                  <MenuItem mt={2} value={customer.id}>
+                  <MenuItem value={customer.id}>
                     <Box
                       pt={2}
                       sx={{ display: 'flex', flexDirection: 'column' }}
@@ -255,12 +247,7 @@ export const AddManualPackage = () => {
               )}
             </Grid>
             <Grid item mb={2}>
-              <TablePackage
-                menueservices={menueServices || []}
-                menueproducts={menueProducts || []}
-                groupMembers={groupMembers}
-                setGroupMembers={setGroupMembers}
-              />
+              <MembershipAndPackageGroupItems onChange={(group) => setGroupMembers(group)} />
             </Grid>
             <Grid item mb={2}>
               <Body2

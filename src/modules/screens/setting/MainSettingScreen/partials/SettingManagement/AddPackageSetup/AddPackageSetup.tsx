@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 
-import { useGetProducts } from 'apis/Product/ProductApi';
 import { useGetBranches } from 'apis/settings/Business/branch';
 import {
   useCreatePackageSetup,
@@ -27,8 +26,7 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 
-import { useGetServicesQuery } from 'apis/Service/serviceApis';
-import { TablePackage } from './partials/TablePackage/TablePackage';
+import { MembershipAndPackageGroupItems } from '@flyksoft/modules/Components/MembershipAndPackageGroupItems/MembershipAndPackageGroupItems';
 interface IAddPackageSetup {
   edit: boolean;
 }
@@ -47,19 +45,10 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
     handleEditPackage,
     isLoading: editPackageLoading,
     isSuccess: isEditSuccess,
-  } = useEditPackage(id);
+  } = useEditPackage(id!);
   const { branches, isLoading } = useGetBranches();
   const { data: vats } = useGetVatsQuery();
-  const { data: menueServices, isLoading: getServicesLoading } =
-    useGetServicesQuery("");
-  const { data: menueProducts, isLoading: loadingProduct } = useGetProducts(
-    '',
-    '',
-    'category',
-    '',
-    1,
-    100
-  );
+
 
   const { packageDetail, isLoading: isLoadingPackageDetail } =
     useGetPackageSettingsDetails(id);
@@ -71,6 +60,8 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
     }
   }, [props?.edit]);
   const onSubmit = async (values, actions) => {
+    console.log(values);
+
     if (!props.edit) {
       await handleCreatePackageSetup(values);
     } else {
@@ -82,17 +73,27 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
       navigate(-1);
     }
   }, [isEditSuccess]);
+
   useEffect(() => {
     const serviceItem = groupMembers.map((service) => {
       return {
-        quantity: service.qty,
-        price: service.groupPrice,
-        services: service.serviceGroups.map((srvGroup) => srvGroup.id),
-        products: service.productGroups.map((prdGroup) => prdGroup.id),
+        quantity: service.quantity,
+        price: service.price,
+        services: service.services.map((srvGroup) => srvGroup.id),
+        products: service.products.map((prdGroup) => prdGroup.id),
       };
     });
     setFieldValue('items', serviceItem);
   }, [groupMembers]);
+
+  useEffect(() => {
+    if (!values.vat) {
+      setFieldValue('vat', vats?.results?.[0]?.id);
+    }
+    if (!values.branch) {
+      setFieldValue('branch', branches?.[0]?.id);
+    }
+  }, [branches, vats]);
 
   useEffect(() => {
     if (isSuccess) {
@@ -101,15 +102,15 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
   }, [isSuccess]);
 
   useEffect(() => {
-    if (props.edit && !isLoadingPackageDetail) {
+    if (props.edit && !isLoadingPackageDetail && packageDetail) {
       const editGroupMembers = packageDetail.items.map((itm) => {
         return {
-          serviceGroups: itm.services,
-          productGroups: itm.products,
+          services: itm.services,
+          products: itm.products,
           addServiceActivated: false,
           addProductActivated: false,
-          groupPrice: itm.price,
-          qty: itm.quantity,
+          price: itm.price,
+          quantity: itm.quantity,
           id: itm.id,
         };
       });
@@ -122,17 +123,18 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
       );
 
       setValues({
-        ...packageDetail,
+        ...(packageDetail as any),
         vat: foundedVat?.id || '',
         branch: foundedBranch?.id || '',
-        items: packageDetail.items.map((itm) => {
+        items: packageDetail?.items?.map((itm) => {
           return {
+            id: itm.id,
             services: itm.services.map((srv) => srv.id),
             products: itm.products.map((srv) => srv.id),
             price: itm.price,
             quantity: itm.quantity,
           };
-        }),
+        }) ?? [],
       });
     }
   }, [packageDetail, isLoadingPackageDetail]);
@@ -150,8 +152,8 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
     resetForm,
   } = useFormik({
     initialValues: {
-      branch: '',
-      vat: '',
+      vat: undefined,
+      branch: undefined,
       name: '',
       description: '',
       pointsReward: 0,
@@ -161,18 +163,35 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
         discount: 0,
       },
       showOnline: false,
-      items: [],
+      items: [] as any[],
+    } as {
+      branch?: string | undefined,
+      vat?: string | undefined,
+      name: string,
+      description: string | undefined,
+      pointsReward: number,
+      expireMonths: number,
+      initialPayments: {
+        isActive: boolean,
+        discount: number,
+      },
+      showOnline: boolean,
+      items: any[],
+      [property: string]: any,
     },
     validationSchema: packageSchema,
     onSubmit,
   });
+
   const totalPrice = () => {
     let total = 0;
     groupMembers?.map((grp) => {
-      total += parseInt(grp?.groupPrice);
+      total += grp?.price ?? 0;
     });
     return total;
   };
+
+
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Grid
@@ -207,7 +226,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
               borderRadius: (theme: any) => theme.spacing(2.5),
               border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
               backgroundColor: (theme: any) => theme.palette.background.paper,
-              width: '800px',
+              width: 'calc(100% - 30px)',
             }}
             direction='column'
           >
@@ -258,7 +277,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
               <Select
                 defaultValue='Beautiful Minds Salon'
                 fullWidth
-                value={values.branch}
+                value={values.branch || branches?.[0]?.id || ''}
                 onChange={(e) => setFieldValue('branch', e.target.value)}
               >
                 {branches?.map((i) => (
@@ -282,7 +301,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
               <Select
                 defaultValue='5%'
                 fullWidth
-                value={values.vat}
+                value={values.vat || vats?.results?.[0]?.id || ''}
                 onChange={(e) => setFieldValue('vat', e.target.value)}
               >
                 {vats?.results?.map((i) => (
@@ -340,12 +359,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
               )}
             </Grid>
             <Grid item mb={2}>
-              <TablePackage
-                menueservices={menueServices || []}
-                menueproducts={menueProducts || []}
-                groupMembers={groupMembers}
-                setGroupMembers={setGroupMembers}
-              />
+              <MembershipAndPackageGroupItems default={packageDetail} onChange={(group) => setGroupMembers(group)} />
               {errors?.items?.length && touched.items && (
                 <ErrorTitle>
                   {t(
@@ -457,14 +471,16 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
               <Button variant='outlined' onClick={() => navigate(-1)}>
                 {t('Cancel')}
               </Button>
-              <Button sx={{ px: 4 }} disabled={isSubmitting} type='submit'>
+              <Button sx={{ px: 4 }}
+                onClick={() => console.log(values)}
+                disabled={isSubmitting} type='submit'>
                 {props.edit ? t('Save') : t('Create')}
               </Button>
             </Box>
           </Grid>
         </Grid>
       </Grid>
-    </form>
+    </form >
   );
 };
 const ErrorTitle = styled('p')({

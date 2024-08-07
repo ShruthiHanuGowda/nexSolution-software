@@ -1,6 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import axios, { isAxiosError } from 'axios';
 import { useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { IManualPackageDetail } from 'types/manualPackage/manualPackage';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -46,11 +46,55 @@ export const useGetPackages = () => {
   return { data, isLoading };
 };
 
+
+export interface PackageDetailsResponse {
+  branch: {
+    id: string,
+    name: string,
+  };
+  description: string;
+  currencyType: string;
+  expireMonths: number;
+  initialPayments: {
+    discount?: number;
+    isActive?: boolean;
+    [property: string]: any;
+  };
+  items: {
+    id: string;
+    itemPrice: number;
+    price: number;
+    products: {
+      id: string;
+      name: string;
+      [property: string]: any;
+    }[];
+    quantity: number;
+    services: {
+      id: string;
+      name: string;
+      [property: string]: any;
+    }[];
+    [property: string]: any;
+  }[];
+  name: string;
+  pointsReward: number;
+  price: number;
+  showOnline: boolean;
+  vat: {
+    id: string,
+    amount: number
+  };
+  [property: string]: any;
+}
+
+
+
 export const useGetPackageSettingsDetails = (id?: string) => {
   const { data: packageDetail, isLoading } = useQuery({
     queryKey: ['package', id],
     queryFn: () =>
-      axios.get(`${BASE_URL}/package/${id}/details`).then((x) => x.data),
+      axios.get(`${BASE_URL}/package/${id}/details`).then((x) => x.data as PackageDetailsResponse),
     enabled: !!id,
   });
 

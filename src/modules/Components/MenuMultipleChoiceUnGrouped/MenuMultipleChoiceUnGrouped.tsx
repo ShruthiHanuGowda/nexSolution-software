@@ -1,23 +1,28 @@
-import React from 'react';
 import { TextField } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import { ProductMember } from 'types/PackageSetup/ProductMember';
+import React from 'react';
 
 import { Body2 } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { SearchSvg } from '@flyksoft/icons/svg';
 const ITEM_HEIGHT = 48;
 
+export type MultipleMenuOptionType = {
+  id: string,
+  name: string,
+  currencyType: string,
+  price: number,
+};
+
 interface IMenuMultipleChoiceUnGroupedProps {
   id: string;
   handleClose: () => void;
-  handleChange: (value: ProductMember) => void;
+  handleChange: (value: MultipleMenuOptionType) => void;
   boxRef: any;
-  options: ProductMember[];
-  selected: ProductMember[];
+  options: MultipleMenuOptionType[];
 }
 
 export const MenuMultipleChoiceUnGrouped: React.FC<
@@ -82,7 +87,6 @@ export const MenuMultipleChoiceUnGrouped: React.FC<
               }}
             >
               <Checkbox
-                checked={props.selected.some((sel) => sel.id === option.id)}
               />
               <ListItemText
                 sx={{
