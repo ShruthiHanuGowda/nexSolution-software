@@ -1,4 +1,4 @@
-import { useReducer, useState } from 'react';
+import { useReducer } from 'react';
 import {
   employeeHourlyComission,
   employeeProductComission,
@@ -15,7 +15,6 @@ import { CompensationReducer } from 'reducers/appReducers/Employee/Compensation'
 import { useEffect } from 'react';
 import { useAtom } from 'jotai';
 import { useGetEmployeeCompensation, useUpdateActiveCommissionTypesEmployee } from 'apis/Employee/EmployeeApis';
-import { Box } from '@mui/material';
 import { Skeleton } from '@mui/material';
 
 const initialState: CommissionTypes = {
@@ -40,7 +39,6 @@ export const EmployeeCompensation = () => {
 
   const {
     employeeCompensation,
-    isError,
     isLoading,
   } = useGetEmployeeCompensation(id!);
 
