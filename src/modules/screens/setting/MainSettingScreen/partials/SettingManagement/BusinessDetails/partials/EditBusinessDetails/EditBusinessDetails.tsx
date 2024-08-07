@@ -20,6 +20,7 @@ interface Props {
   setEditMode: (value: boolean) => void;
 }
 
+
 export const EditBusinessDetails: FunctionComponent<Props> = ({
   setEditMode,
 }) => {
@@ -57,7 +58,6 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
       onSubmit={formik.handleSubmit}
       container
       p={2}
-      lg={8}
       sx={{
         borderRadius: (theme) => theme.spacing(2.5),
         border: (theme) => `2px solid ${theme.palette.grey[200]}`,
@@ -71,152 +71,159 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
       mt={4}
       mb={20}
     >
-      <Grid container justifyContent='space-between' alignItems='center'>
-        <Body2 fontWeight={600} fontSize={20}>
-          {t('Details')}
-        </Body2>
+      <Grid item lg={8}>
+        <Grid item justifyContent='space-between' alignItems='center'>
+          <Body2 fontWeight={600} fontSize={20}>
+            {t('Details')}
+          </Body2>
+        </Grid>
+        <Grid item mt={3}>
+          <Body2
+            sx={{
+              color: (theme) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            {t('Name')}
+          </Body2>
+          <InputText
+            disabled={changeBusinessDetailsLoading}
+            name='name'
+            value={formik.values.name}
+            onChange={formik.handleChange}
+            size='small'
+            placeholder='Flyksoft'
+            error={!!formik.errors.name && !!formik.touched.name}
+            helperText={
+              formik.errors.name && formik.touched.name ? formik.errors.name : ''
+            }
+            required
+          />
+        </Grid>
+        <Grid item mt={3}>
+          <Body2
+            sx={{
+              color: (theme) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            {t('Business Email')}
+          </Body2>
+          <InputText
+            disabled={changeBusinessDetailsLoading}
+            name='email'
+            type='email'
+            value={formik.values.email}
+            onChange={formik.handleChange}
+            size='small'
+            placeholder={t('Email')}
+            error={!!formik.errors.email && !!formik.touched.email}
+            helperText={
+              formik.errors.email && formik.touched.email
+                ? formik.errors.email
+                : ''
+            }
+            required
+          />
+        </Grid>
+        <Grid item mt={3}>
+          <Body2
+            sx={{
+              color: (theme) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            {t('Website')}
+          </Body2>
+          <InputText
+            disabled={changeBusinessDetailsLoading}
+            name='website'
+            value={formik.values.website}
+            onChange={formik.handleChange}
+            size='small'
+            placeholder='www.test.com'
+            error={!!formik.errors.website && !!formik.touched.website}
+            helperText={
+              formik.errors.website && formik.touched.website
+                ? formik.errors.website
+                : ''
+            }
+          />
+        </Grid>
+        <Grid item mt={3}>
+          <Body2
+            sx={{
+              color: (theme) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            {t('Country')}
+          </Body2>
+          <Select
+            required
+            name='country'
+            value={formik.values.country}
+            disabled={changeBusinessDetailsLoading}
+            inputProps={{
+              onChange: formik.handleChange,
+            }}
+            fullWidth
+          >
+            {countries.map((i) => (
+              <MenuItem key={i.label} value={i.label}>{i.label}</MenuItem>
+            ))}
+          </Select>
+        </Grid>
+        <Grid item mt={3}>
+          <Body2
+            sx={{
+              color: (theme) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={1}
+          >
+            {t('Currency')}
+          </Body2>
+          <Select
+            required
+            name='currencyType'
+            id='currencyType'
+            component='select'
+            disabled={changeBusinessDetailsLoading}
+            value={formik.values.currencyType}
+            inputProps={{
+              onChange: formik.handleChange,
+            }}
+            fullWidth
+          >
+            {countries.map((i) => (
+              <MenuItem key={i.currency} value={i.currency}>{i.currency}</MenuItem>
+            ))}
+          </Select>
+        </Grid>
+        <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+          <Button
+            disabled={changeBusinessDetailsLoading}
+            variant='outlined'
+            onClick={() => setEditMode(false)}
+          >
+            {t('Cancel')}
+          </Button>
+          <Button
+            loading={changeBusinessDetailsLoading}
+            disabled={!formik.dirty}
+            type='submit'
+            sx={{ px: 4 }}
+            variant='contained'
+          >
+            {t('Save')}
+          </Button>
+        </Box>
       </Grid>
-      <Grid item mt={3}>
-        <Body2
-          sx={{
-            color: (theme) => theme.palette.text.primary,
-            fontWeight: 600,
-          }}
-          mb={1}
-        >
-          {t('Service Name')}
-        </Body2>
-        <InputText
-          disabled={changeBusinessDetailsLoading}
-          name='name'
-          value={formik.values.name}
-          onChange={formik.handleChange}
-          size='small'
-          placeholder='Flyksoft'
-          error={!!formik.errors.name && !!formik.touched.name}
-          helperText={
-            formik.errors.name && formik.touched.name ? formik.errors.name : ''
-          }
-        />
-      </Grid>
-      <Grid item mt={3}>
-        <Body2
-          sx={{
-            color: (theme) => theme.palette.text.primary,
-            fontWeight: 600,
-          }}
-          mb={1}
-        >
-          {t('Business Email')}
-        </Body2>
-        <InputText
-          disabled={changeBusinessDetailsLoading}
-          name='email'
-          type='email'
-          value={formik.values.email}
-          onChange={formik.handleChange}
-          size='small'
-          placeholder={t('Email')}
-          error={!!formik.errors.email && !!formik.touched.email}
-          helperText={
-            formik.errors.email && formik.touched.email
-              ? formik.errors.email
-              : ''
-          }
-        />
-      </Grid>
-      <Grid item mt={3}>
-        <Body2
-          sx={{
-            color: (theme) => theme.palette.text.primary,
-            fontWeight: 600,
-          }}
-          mb={1}
-        >
-          {t('Website')}
-        </Body2>
-        <InputText
-          disabled={changeBusinessDetailsLoading}
-          name='website'
-          value={formik.values.website}
-          onChange={formik.handleChange}
-          size='small'
-          placeholder='www.test.com'
-          error={!!formik.errors.website && !!formik.touched.website}
-          helperText={
-            formik.errors.website && formik.touched.website
-              ? formik.errors.website
-              : ''
-          }
-        />
-      </Grid>
-      <Grid item mt={3}>
-        <Body2
-          sx={{
-            color: (theme) => theme.palette.text.primary,
-            fontWeight: 600,
-          }}
-          mb={1}
-        >
-          {t('Country')}
-        </Body2>
-        <Select
-          name='country'
-          value={formik.values.country}
-          disabled={changeBusinessDetailsLoading}
-          inputProps={{
-            onChange: formik.handleChange,
-          }}
-          fullWidth
-        >
-          {countries.map((i) => (
-            <MenuItem value={i.label}>{i.label}</MenuItem>
-          ))}
-        </Select>
-      </Grid>
-      <Grid item mt={3}>
-        <Body2
-          sx={{
-            color: (theme) => theme.palette.text.primary,
-            fontWeight: 600,
-          }}
-          mb={1}
-        >
-          {t('Currency')}
-        </Body2>
-        <Select
-          name='currencyType'
-          id='currencyType'
-          component='select'
-          disabled={changeBusinessDetailsLoading}
-          value={formik.values.currencyType}
-          inputProps={{
-            onChange: formik.handleChange,
-          }}
-          fullWidth
-        >
-          {countries.map((i) => (
-            <MenuItem value={i.currency}>{i.currency}</MenuItem>
-          ))}
-        </Select>
-      </Grid>
-      <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-        <Button
-          disabled={changeBusinessDetailsLoading}
-          variant='outlined'
-          onClick={() => setEditMode(false)}
-        >
-          {t('Cancel')}
-        </Button>
-        <Button
-          disabled={changeBusinessDetailsLoading || !formik.dirty}
-          type='submit'
-          sx={{ px: 4 }}
-          variant='contained'
-        >
-          {t('Save')}
-        </Button>
-      </Box>
     </Grid>
   );
 };

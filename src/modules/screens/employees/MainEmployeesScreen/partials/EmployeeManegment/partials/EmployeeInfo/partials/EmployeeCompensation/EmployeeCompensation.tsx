@@ -1,5 +1,8 @@
-import { useReducer, useState } from 'react';
+import { useReducer } from 'react';
 import {
+  employeeHourlyComission,
+  employeeProductComission,
+  employeeSalaryComission,
   employeeServiceComission,
   Hourly,
   ProductCommission,
@@ -7,14 +10,12 @@ import {
   ServiceCommission,
 } from './partials';
 import { useParams } from 'react-router';
-import {
-  useGetEmployeeCompensationQuery,
-  useUpdateActiveCommissionTypesEmpmloyeeMutation,
-} from 'apis/Employee';
 import { CommissionTypes } from 'types/Employee/Compensation';
 import { CompensationReducer } from 'reducers/appReducers/Employee/Compensation';
 import { useEffect } from 'react';
 import { useAtom } from 'jotai';
+import { useGetEmployeeCompensation, useUpdateActiveCommissionTypesEmployee } from 'apis/Employee/EmployeeApis';
+import { Skeleton } from '@mui/material';
 
 const initialState: CommissionTypes = {
   enableServiceCommission: false,
@@ -27,24 +28,24 @@ export const EmployeeCompensation = () => {
   const { id } = useParams();
 
   const [, setServiceCommission] = useAtom(employeeServiceComission);
+  const [, setProductCommission] = useAtom(employeeProductComission);
+  const [, setHourlyCommission] = useAtom(employeeHourlyComission);
+  const [, setSalaryCommission] = useAtom(employeeSalaryComission);
 
 
   const [state, dispatch] = useReducer(CompensationReducer, initialState);
-  const [updateActiveCommissionTypes] =
-    useUpdateActiveCommissionTypesEmpmloyeeMutation();
+  const updateEmployeeCommissionType =
+    useUpdateActiveCommissionTypesEmployee();
 
   const {
-    data: employeeCompensation,
-    error,
+    employeeCompensation,
     isLoading,
-  } = useGetEmployeeCompensationQuery({
-    employeeId: id!,
-  });
+  } = useGetEmployeeCompensation(id!);
 
   const submit = async () => {
-    const updateResult = await updateActiveCommissionTypes({
+    updateEmployeeCommissionType.mutateAsync({
       id: id!,
-      activeCommissionTypes: state,
+      body: state,
     });
   };
 
@@ -68,8 +69,8 @@ export const EmployeeCompensation = () => {
       });
     }
 
-    const firstTiers= (employeeCompensation?.serviceCommission?.sliding.tiers ?? []).map((tier, i) => {
-      return {...tier , id: String(i)};
+    const firstTiers = (employeeCompensation?.serviceCommission?.sliding.tiers ?? []).map((tier, i) => {
+      return { ...tier, id: String(i) };
     });
     setServiceCommission({
       serviceCommissionType: (employeeCompensation?.serviceCommission?.serviceCommissionType ?? 'basic'),
@@ -82,34 +83,57 @@ export const EmployeeCompensation = () => {
       }
     });
 
-   
-    
+    setProductCommission({
+      percent: employeeCompensation?.productCommission.defaultPercentage ?? 0
+    });
+    setHourlyCommission({
+      amount: employeeCompensation?.hourlyCommission.amount ?? 0
+    });
+    setSalaryCommission({
+      amount: employeeCompensation?.salary.amount ?? 0
+    });
+
+
+
   }, [employeeCompensation]);
 
   return (
     <>
-      <ServiceCommission
-        id={id!}
-        service={state.enableServiceCommission}
-        dispatch={dispatch}
-        submit={submit}
-        currencyType={employeeCompensation?.currencyType}
-      />
-      <ProductCommission
-        product={state.enableProductCommission}
-        dispatch={dispatch}
-        submit={submit}
-      />
-      <Hourly
-        hourly={state.enableHourlyCommission}
-        dispatch={dispatch}
-        submit={submit}
-      />
-      <Salary
-        salaryState={state.enableSalary}
-        dispatch={dispatch}
-        submit={submit}
-      />
+      {isLoading ? (
+        <>
+          <Skeleton variant="rounded" sx={{ mt: 2 }} width={'95%'} height={300} />
+          <Skeleton variant="rounded" sx={{ mt: 2 }} width={'95%'} height={300} />
+          <Skeleton variant="rounded" sx={{ mt: 2 }} width={'95%'} height={300} />
+        </>
+      ) : (
+        <>
+          <ServiceCommission
+            id={id!}
+            service={state.enableServiceCommission}
+            dispatch={dispatch}
+            submit={submit}
+            currencyType={employeeCompensation?.currencyType}
+          />
+          <ProductCommission
+            id={id!}
+            product={state.enableProductCommission}
+            dispatch={dispatch}
+            submit={submit}
+          />
+          <Hourly
+            id={id!}
+            hourly={state.enableHourlyCommission}
+            dispatch={dispatch}
+            submit={submit}
+          />
+          <Salary
+            id={id!}
+            salaryState={state.enableSalary}
+            dispatch={dispatch}
+            submit={submit}
+          />
+        </>
+    )}
     </>
   );
 };

@@ -42,6 +42,211 @@ export const ServiceCommission = (props: any) => {
 
   const [state, setState] = useAtom(employeeServiceComission);
 
+  const serviceCommissionDetails = (
+    <>
+      <RadioGroup
+
+        aria-labelledby='demo-controlled-radio-buttons-group'
+        name='controlled-radio-buttons-group'
+        value={state.serviceCommissionType}
+        onChange={(e) => {
+          setState({
+            ...state,
+            serviceCommissionType: (e.target.value as 'basic' | 'slidingScale' | undefined) ?? 'basic'
+          });
+          setUpdate(true);
+        }}
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          width: '100%',
+          '.MuiFormControlLabel-root': {
+            marginRight: 1,
+            marginLeft: -0.5,
+          },
+          marginTop: matches ? '1rem' : '2rem',
+          paddingLeft: '3.5rem',
+        }}
+      >
+        <FormControlLabel
+          disabled={loading}
+          value='basic'
+          control={<Radio />}
+          label={t('Basic service commission')}
+          sx={{
+            '& .MuiTypography-root': {
+              fontSize: matches ? '13px' : '16px',
+            },
+          }}
+        />
+        <Body2
+          ml={5.5}
+          mt={1}
+          mb={{ lg: 4, xs: 2 }}
+          sx={{
+            color: (theme) => theme.palette.text.secondary,
+            fontSize: matches ? '12px' : '14px',
+          }}
+        >
+          {t('A flat percentage of total sales')}
+        </Body2>
+        {state.serviceCommissionType === 'basic' ? (
+          <Box
+            ml={5.5}
+            mb={4}
+            sx={{
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+            }}
+          >
+            <Body2 fontSize={{ lg: '15px', xs: '10px' }}>
+              {t('Default Percentage')}
+            </Body2>
+            <InputText
+              disabled={loading}
+              sx={{
+                width: matches ? '40px' : '100px',
+                borderBottom: '1px solid black',
+                ackgroundColor: '#F0F0F0',
+                '& input': {
+                  padding: '0px !important',
+                },
+                padding: '0',
+                '& .MuiInputBase-root': {
+                  border: 'none',
+                  padding: '0',
+                },
+                '& .MuiInputBase-root:focus-within': { border: 'none' },
+                '& .MuiInputBase-root:hover': { border: 'none' },
+              }}
+              type='number'
+              value={state.basic?.percent ?? 0}
+              onChange={(e) => {
+                setState({
+                  ...state,
+                  basic: {
+                    percent: Number(e.target.value) ?? 0
+                  }
+                });
+                setUpdate(true);
+              }}
+            />
+          </Box>
+        ) : null}
+        <FormControlLabel
+          disabled={loading}
+          value='slidingScale'
+          control={<Radio />}
+          label={t('Sliding scale service commission')}
+          sx={{
+            '& .MuiTypography-root': {
+              fontSize: matches ? '13px' : '16px',
+            },
+          }}
+        />
+        <Body2
+          ml={5.5}
+          mt={1}
+          mb={{ lg: 4, xs: 2 }}
+          sx={{
+            color: (theme) => theme.palette.text.secondary,
+            fontSize: matches ? '12px' : '14px',
+          }}
+        >
+          {t('Percentage depends on amount sold')}
+        </Body2>
+      </RadioGroup>
+      {state.serviceCommissionType === 'slidingScale' && (
+        <Box sx={{ marginLeft: !matches ? '4rem' : '0' }}>
+          <CommissionTable
+            tiers={state.sliding?.tiers ?? []}
+            currencyType={props.currencyType ?? 'AED'}
+            setUpdate={setUpdate}
+          />
+        </Box>
+      )}
+      {state.serviceCommissionType === 'slidingScale' && (
+        <Box ml={{ lg: 8, xs: 0 }} mt={{ lg: 4, xs: 2 }}>
+          <Body2 fontSize={14} fontWeight={500} sx={{ color: '#808080' }}>
+            {t('Type')}
+          </Body2>
+          <RadioGroup
+
+            aria-labelledby='demo-controlled-radio-buttons-group'
+            name='controlled-radio-buttons-group'
+            value={state.sliding?.type}
+            onChange={(e) => {
+              setState({
+                ...state,
+                sliding: {
+                  tiers: state.sliding?.tiers ?? [],
+                  type: (e.target.value as "progressive" | "zeroBased") ?? "progressive"
+                }
+              });
+              setUpdate(true);
+            }}
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              width: '100%',
+              '.MuiFormControlLabel-root': {
+                marginRight: 1,
+                marginLeft: -0.5,
+              },
+              marginTop: !matches ? '2rem' : '1rem',
+            }}
+          >
+            <FormControlLabel
+              disabled={loading}
+              value='zeroBased'
+              control={<Radio />}
+              label='Zero-based'
+              sx={{
+                fontSize: matches ? '12px' : '16px',
+                '& .MuiTypography-root': {
+                  fontSize: matches ? '12px' : '16px',
+                },
+              }}
+            />
+            <Body2
+              ml={5.5}
+              mt={{ lg: 1, xs: 0 }}
+              mb={{ lg: 4, xs: 2 }}
+              sx={{ color: (theme) => theme.palette.text.secondary }}
+              fontSize={{ lg: 14, xs: 10 }}
+            >
+              {t('Rate of highest tier reached applies to total sales')}
+            </Body2>
+
+            <FormControlLabel
+              disabled={loading}
+              value='progressive'
+              control={<Radio />}
+              label='Progressive'
+              sx={{
+                fontSize: matches ? '12px' : '16px',
+                '& .MuiTypography-root': {
+                  fontSize: matches ? '12px' : '16px',
+                },
+              }}
+            />
+            <Body2
+              ml={5.5}
+              mt={{ lg: 1, xs: 0 }}
+              mb={{ lg: 4, xs: 2 }}
+              sx={{ color: (theme) => theme.palette.text.secondary }}
+              fontSize={{ lg: 14, xs: 10 }}
+            >
+              {t('Percentages only apply to their respective tier')}
+            </Body2>
+          </RadioGroup>
+
+        </Box>
+      )}
+    </>
+  )
 
 
 
@@ -51,7 +256,7 @@ export const ServiceCommission = (props: any) => {
     }
     try {
       setLoading(true);
-      
+
 
       await updateEmployeeServiceCommissionMutation.mutateAsync({
         id: props.id,
@@ -140,207 +345,10 @@ export const ServiceCommission = (props: any) => {
         >
           {t('Compensation is calculated as a percentage of service sales')}
         </Body2>
+        {props.service &&
+          serviceCommissionDetails
+        }
 
-        <RadioGroup
-
-          aria-labelledby='demo-controlled-radio-buttons-group'
-          name='controlled-radio-buttons-group'
-          value={state.serviceCommissionType}
-          onChange={(e) => {
-            setState({
-              ...state,
-              serviceCommissionType: (e.target.value as 'basic' | 'slidingScale' | undefined) ?? 'basic'
-            });
-            setUpdate(true);
-          }}
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            width: '100%',
-            '.MuiFormControlLabel-root': {
-              marginRight: 1,
-              marginLeft: -0.5,
-            },
-            marginTop: matches ? '1rem' : '2rem',
-            paddingLeft: '3.5rem',
-          }}
-        >
-          <FormControlLabel
-            disabled={loading}
-            value='basic'
-            control={<Radio />}
-            label={t('Basic service commission')}
-            sx={{
-              '& .MuiTypography-root': {
-                fontSize: matches ? '13px' : '16px',
-              },
-            }}
-          />
-          <Body2
-            ml={5.5}
-            mt={1}
-            mb={{ lg: 4, xs: 2 }}
-            sx={{
-              color: (theme) => theme.palette.text.secondary,
-              fontSize: matches ? '12px' : '14px',
-            }}
-          >
-            {t('A flat percentage of total sales')}
-          </Body2>
-          {state.serviceCommissionType === 'basic' ? (
-            <Box
-              ml={5.5}
-              mb={4}
-              sx={{
-                display: 'flex',
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}
-            >
-              <Body2 fontSize={{ lg: '15px', xs: '10px' }}>
-                {t('Default Percentage')}
-              </Body2>
-              <InputText
-                disabled={loading}
-                sx={{
-                  width: matches ? '40px' : '100px',
-                  borderBottom: '1px solid black',
-                  ackgroundColor: '#F0F0F0',
-                  '& input': {
-                    padding: '0px !important',
-                  },
-                  padding: '0',
-                  '& .MuiInputBase-root': {
-                    border: 'none',
-                    padding: '0',
-                  },
-                  '& .MuiInputBase-root:focus-within': { border: 'none' },
-                  '& .MuiInputBase-root:hover': { border: 'none' },
-                }}
-                type='number'
-                value={state.basic?.percent ?? 0}
-                onChange={(e) => {
-                  setState({
-                    ...state,
-                    basic: {
-                      percent: Number(e.target.value) ?? 0
-                    }
-                  });
-                  setUpdate(true);
-                }}
-              />
-            </Box>
-          ) : null}
-          <FormControlLabel
-            disabled={loading}
-            value='slidingScale'
-            control={<Radio />}
-            label={t('Sliding scale service commission')}
-            sx={{
-              '& .MuiTypography-root': {
-                fontSize: matches ? '13px' : '16px',
-              },
-            }}
-          />
-          <Body2
-            ml={5.5}
-            mt={1}
-            mb={{ lg: 4, xs: 2 }}
-            sx={{
-              color: (theme) => theme.palette.text.secondary,
-              fontSize: matches ? '12px' : '14px',
-            }}
-          >
-            {t('Percentage depends on amount sold')}
-          </Body2>
-        </RadioGroup>
-        {state.serviceCommissionType === 'slidingScale' && (
-          <Box sx={{ marginLeft: !matches ? '4rem' : '0' }}>
-            <CommissionTable
-              tiers={state.sliding?.tiers ?? []}
-              currencyType={props.currencyType ?? 'AED'}
-              setUpdate={setUpdate}
-            />
-          </Box>
-        )}
-        {state.serviceCommissionType === 'slidingScale' && (
-          <Box ml={{ lg: 8, xs: 0 }} mt={{ lg: 4, xs: 2 }}>
-            <Body2 fontSize={14} fontWeight={500} sx={{ color: '#808080' }}>
-              {t('Type')}
-            </Body2>
-            <RadioGroup
-
-              aria-labelledby='demo-controlled-radio-buttons-group'
-              name='controlled-radio-buttons-group'
-              value={state.sliding?.type}
-              onChange={(e) => {
-                setState({
-                  ...state,
-                  sliding: {
-                    tiers: state.sliding?.tiers ?? [],
-                    type: (e.target.value as "progressive" | "zeroBased") ?? "progressive"
-                  }
-                });
-                setUpdate(true);
-              }}
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                width: '100%',
-                '.MuiFormControlLabel-root': {
-                  marginRight: 1,
-                  marginLeft: -0.5,
-                },
-                marginTop: !matches ? '2rem' : '1rem',
-              }}
-            >
-              <FormControlLabel
-                disabled={loading}
-                value='zeroBased'
-                control={<Radio />}
-                label='Zero-based'
-                sx={{
-                  fontSize: matches ? '12px' : '16px',
-                  '& .MuiTypography-root': {
-                    fontSize: matches ? '12px' : '16px',
-                  },
-                }}
-              />
-              <Body2
-                ml={5.5}
-                mt={{ lg: 1, xs: 0 }}
-                mb={{ lg: 4, xs: 2 }}
-                sx={{ color: (theme) => theme.palette.text.secondary }}
-                fontSize={{ lg: 14, xs: 10 }}
-              >
-                {t('Rate of highest tier reached applies to total sales')}
-              </Body2>
-
-              <FormControlLabel
-                disabled={loading}
-                value='progressive'
-                control={<Radio />}
-                label='Progressive'
-                sx={{
-                  fontSize: matches ? '12px' : '16px',
-                  '& .MuiTypography-root': {
-                    fontSize: matches ? '12px' : '16px',
-                  },
-                }}
-              />
-              <Body2
-                ml={5.5}
-                mt={{ lg: 1, xs: 0 }}
-                mb={{ lg: 4, xs: 2 }}
-                sx={{ color: (theme) => theme.palette.text.secondary }}
-                fontSize={{ lg: 14, xs: 10 }}
-              >
-                {t('Percentages only apply to their respective tier')}
-              </Body2>
-            </RadioGroup>
-          </Box>
-        )}
       </Box>
     </Box>
   );

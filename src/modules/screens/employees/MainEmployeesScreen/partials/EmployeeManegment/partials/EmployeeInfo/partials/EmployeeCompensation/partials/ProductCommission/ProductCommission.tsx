@@ -10,12 +10,57 @@ import {
   InputText,
   Switch,
 } from '@flyksoft/design';
+import { atom, useAtom, useSetAtom } from 'jotai';
+import { SetEmployeeProductCommissionRequest, useHandleProductCommission } from 'apis/Employee/EmployeeApis';
+import { useDebounce } from 'react-use';
+import { globalSuccessAtom } from 'store/jotai/globalAtom';
+
+export const employeeProductComission = atom<SetEmployeeProductCommissionRequest>({
+  percent: 0
+
+});
 
 export const ProductCommission = (props: any) => {
   const matches = useMediaQuery('(max-width:450px)');
   const [dispatchCompleted, setDispatchCompleted] = useState(false);
-  const [commission, setCommission] = useState('');
+  
   const { t } = useTranslation();
+
+  const [loading, setLoading] = useState<boolean>(false);
+  const setSuccess = useSetAtom(globalSuccessAtom);
+  const updateEmployeeProductCommissionMutation = useHandleProductCommission();
+  const [state, setState] = useAtom(employeeProductComission);
+  const [update, setUpdate] = useState<boolean>(false);
+
+  useDebounce(async () => {
+    if (!update) {
+      return;
+    }
+    try {
+      setLoading(true);
+
+
+      await updateEmployeeProductCommissionMutation.mutateAsync({
+        id: props.id,
+        body: state
+      });
+
+
+      setTimeout(() => {
+        setLoading(false);
+      }, 500)
+
+      setSuccess("Successfully updated");
+      setUpdate(false);
+    } catch (error) {
+      setTimeout(() => {
+        setLoading(false);
+      }, 500)
+    }
+
+
+  }, 1000, [state]);
+
   useEffect(() => {
     if (dispatchCompleted) {
       props.submit();
@@ -47,6 +92,7 @@ export const ProductCommission = (props: any) => {
         }}
         control={
           <Switch
+            disabled={loading}
             checked={props.product}
             onChange={() => {
               props.dispatch({
@@ -97,6 +143,7 @@ export const ProductCommission = (props: any) => {
             }}
           >
             <InputText
+              disabled={loading}
               inputProps={{
                 style: {
                   padding: matches ? '20px 20px' : '20px 20px',
@@ -113,8 +160,13 @@ export const ProductCommission = (props: any) => {
                 fontSize: '10px',
               }}
               placeholder='0%'
-              value={commission}
-              onChange={(e) => setCommission(e.target.value)}
+              value={state.percent ?? 0}
+              onChange={(e) => {
+                setState({
+                  percent: Number(e.target.value) ?? 0
+                });
+                setUpdate(true);
+              }}
             />
             <Box
               mt={-2}

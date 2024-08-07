@@ -18,8 +18,6 @@ import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { useAtom, useSetAtom } from 'jotai';
 import { globalErrorAtom } from 'store/jotai/globalAtom';
-import { preventContextMenu } from '@fullcalendar/core/internal';
-import { SetEmployeeServiceCommissionRequest } from 'apis/Employee/EmployeeApis';
 import { employeeServiceComission } from '../../ServiceCommission';
 
 export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
@@ -164,8 +162,8 @@ export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
             </TableRow>
           </TableHead>
           <TableBody>
-            {tier?.map((info) => (
-              <TableRow key={info.id} sx={{ border: 'none' }}>
+            {tier?.map((info,i) => (
+              <TableRow key={info.id??`${i}`} sx={{ border: 'none' }}>
                 <TableCell
                   sx={{
                     fontSize: { lg: 14, xs: 10 },
@@ -197,6 +195,7 @@ export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
                   }}
                 >
                   <Body2
+                  component={'div'}
                     sx={{
                       width: 'fit-content',
                     }}

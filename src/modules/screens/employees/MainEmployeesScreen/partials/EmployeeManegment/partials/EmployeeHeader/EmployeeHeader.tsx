@@ -5,7 +5,6 @@ import { Avatar, ButtonBase, Divider, Hidden, Link, Modal } from '@mui/material'
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { employeesApi, useUpdateEmployeeProfileImageMutation } from 'apis/Employee/EmployeeApi';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 
 import {
@@ -22,10 +21,9 @@ import { ArchiveSvg } from '@flyksoft/icons/svg/common/ArchiveSvg';
 import { EmployeeHeaderProps } from './EmployeeHeader.type';
 import { EmployeeArchiveModal, EmployeeChangePassModal } from './partials';
 import { useAtom } from 'jotai';
-import { globalErrorAtom, globalLoadingAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
+import { globalLoadingAtom} from 'store/jotai/globalAtom';
 import { CircularProgress } from '@mui/material';
-import { useDispatch } from 'react-redux';
-import { useQueryClient } from 'react-query';
+import { useUpdateImageEmployee } from 'apis/Employee/EmployeeApis';
 
 
 export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
@@ -39,33 +37,28 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
   const { t } = useTranslation();
   const handleOpenChangePassModal = () => setChangePasswordOpen(true);
   const handleCloseChangePassModal = () => setChangePasswordOpen(false);
-  // const [imageFile, setImageFile] = React.useState(null);
+
   const inputRef = useRef<any>(null);
   const { id } = useParams();
-  const [updateEmployeeProfileImageMutation] =
-    useUpdateEmployeeProfileImageMutation();
+  const { handleUpdateImage } =
+    useUpdateImageEmployee(id!);
   const [isLoading, setLoading] = useAtom(globalLoadingAtom);
-  const [, setErrorMessage] = useAtom(globalErrorAtom);
-  const [, setSuccessMessage] = useAtom(globalSuccessAtom);
-  const queryClient = useQueryClient();
 
-  const updateEmployeeProfileImage = async (file) => {
+
+  const updateEmployeeProfileImage =  async(file) => {
     const formData = new FormData();
     formData.append('image', file);
-    const imageUpdateResult = await updateEmployeeProfileImageMutation({
-      id: id!,
-      image: file,
-    });
-
-    if (imageUpdateResult.error) {
-      //@ts-expect-error
-      return setErrorMessage(t(imageUpdateResult.error.data.error));
+  
+    try {
+      
+      await handleUpdateImage(formData);
+    } catch (error) {
+      
+      setLoading(false);
     }
+  
 
-    await queryClient.refetchQueries(['employees']);
-    await queryClient.refetchQueries(['employee']);
     setLoading(false);
-    setSuccessMessage(t('The employee image has been successfully updated'));
 
   };
   const imageFileOnChangeHandler = async (e) => {
@@ -75,7 +68,7 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
       // setImageFile(file);
     }
     setLoading(true);
-    await updateEmployeeProfileImage(file);
+     updateEmployeeProfileImage(file);
   };
   return (
     <Box sx={{ width: '100%', pr: { lg: 7, xs: 2 }, pl: { lg: 9, xs: 2 } }}>
