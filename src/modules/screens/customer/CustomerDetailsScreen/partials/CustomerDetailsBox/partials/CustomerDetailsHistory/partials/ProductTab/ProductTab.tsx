@@ -1,5 +1,5 @@
 import { useGetFilteredHistoryProduct } from 'apis/Customer/customerApi';
-import { formatDate } from 'helpers/date';
+import { formatEnglishDate } from 'helpers/date';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 
@@ -76,7 +76,7 @@ export const ProductTab = () => {
           >
             {customerProducts?.results?.map((row) => (
               <TableRow sx={{ cursor: 'pointer' }} key={row.id}>
-                <TableCell scope='row'>{formatDate(row.purchaseDate)}</TableCell>
+                <TableCell scope='row'>{formatEnglishDate(row.purchaseDate)}</TableCell>
                 {/* <TableCell>-</TableCell> */}
                 <TableCell>{row.barcode}</TableCell>
                 <TableCell>{row.name}</TableCell>

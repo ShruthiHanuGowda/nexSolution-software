@@ -1,5 +1,5 @@
 import { useTheme } from '@mui/system';
-import { formatDate } from 'helpers/date';
+import { formatEnglishDate } from 'helpers/date';
 import { useAtom } from 'jotai';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -122,7 +122,7 @@ export const Products = () => {
               {t('Date Order')}
             </Body2>
             <Body1 fontSize={15} fontWeight={500}>
-              {formatDate(purchaseOrder?.orderDate!)}
+              {formatEnglishDate(purchaseOrder?.orderDate!)}
             </Body1>
           </Grid>
         </Grid>
@@ -178,7 +178,7 @@ export const Products = () => {
             {t('Vat')}: AED {purchaseOrder?.totalVat}
           </Body1>
           <Body1 fontWeight={600}>
-            {t('Total')}: AED {purchaseOrder?.totalPrice}
+            {t('Total')}: AED {(Number(purchaseOrder?.subTotal ?? 0) + Number(purchaseOrder?.totalVat ?? 0)).toFixed(2)}
           </Body1>
         </Grid>
         <Box

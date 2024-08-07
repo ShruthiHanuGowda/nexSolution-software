@@ -2,7 +2,7 @@ import { Grid } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
 import { Body1, Body2 } from '@flyksoft/design/components';
-import { formatDate } from 'helpers/date';
+import { formatEnglishDate } from 'helpers/date';
 
 const VendorInfo = ({ purchaseOrder }) => {
   const { t } = useTranslation();
@@ -30,7 +30,7 @@ const VendorInfo = ({ purchaseOrder }) => {
           {t('Date')}
         </Body2>
         <Body1 fontSize={15} fontWeight={500}>
-          {purchaseOrder?.orderDate ? formatDate(purchaseOrder?.orderDate) : null}
+          {purchaseOrder?.orderDate ? formatEnglishDate(purchaseOrder?.orderDate) : null}
         </Body1>
       </Grid>
       <Grid item lg={12} mt={3}>

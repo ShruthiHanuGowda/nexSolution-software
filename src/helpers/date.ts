@@ -8,14 +8,22 @@ export function formatDate(dateString: string) {
 
   return `${year}-${month}-${day}`;
 }
+
+export function formatEnglishDate(dateString: string) {
+  const date = new Date(dateString);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed in JavaScript
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${day}-${month}-${year}`;
+}
 export function formatDateToMonth(dateString: string) {
   if (isNaN(Date.parse(dateString))) {
     console.error('Invalid date string:', dateString);
     return '';
   }
   const date = new Date(dateString);
-  const options = { year: 'numeric', month: 'long' };
-  return new Intl.DateTimeFormat('en-US', options).format(date);
+  return new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long' }).format(date);
 }
 export function convertTimeToTimePicker(timeString: string) {
   const [hours, minutes] = timeString.split(':');
@@ -98,6 +106,7 @@ export function calcDifferentHoursHeight(slotMinTime, slotMaxTime) {
   const maxTimeDate = new Date(`${dummyDate}T${slotMaxTime}`);
 
   // Calculate the difference in hours
+  //@ts-expect-error
   const diffHours = (maxTimeDate - minTimeDate) / (1000 * 60 * 60);
   const height = diffHours * 96 + 27;
   return height;

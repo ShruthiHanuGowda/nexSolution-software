@@ -36,7 +36,6 @@ const queryClient = new QueryClient({
 export const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
-      {/* <ReactQueryDevtools initialIsOpen={false} /> */}
       <JotaiProvider>
         <RecoilRoot>
           <Provider store={store}>
@@ -44,7 +43,7 @@ export const App = () => {
               <ThemeProvider>
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                   <ClickToComponent />
-                  <ErrorSnakeBars/>
+                  <ErrorSnakeBars />
                   <SuccessSnakeBars />
                   <RouterProvider router={router} />
                 </LocalizationProvider>

@@ -7,7 +7,7 @@ import {
   useSendPurchaseOrder,
   useUpdateSupplierReceiptNumberApi
 } from 'apis/PurchaseOrder/PurchaseOrderApi';
-import { formatDate } from 'helpers/date';
+import { formatEnglishDate } from 'helpers/date';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -179,7 +179,7 @@ export const ProductPurchaseCheckout = () => {
                 {
                   isLoading ?
                     <Skeleton variant='text' width={'100px'} />
-                    : formatDate(purchaseOrdersDetails?.orderDate as string)
+                    : formatEnglishDate(purchaseOrdersDetails?.orderDate as string)
                 }
 
               </Body2>
