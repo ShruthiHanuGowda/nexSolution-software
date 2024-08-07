@@ -40,7 +40,7 @@ export const EmployeeHeader: FunctionComponent<EmployeeHeaderProps> = (
 
   const inputRef = useRef<any>(null);
   const { id } = useParams();
-  const { handleUpdateImage, isError } =
+  const { handleUpdateImage } =
     useUpdateImageEmployee(id!);
   const [isLoading, setLoading] = useAtom(globalLoadingAtom);
 

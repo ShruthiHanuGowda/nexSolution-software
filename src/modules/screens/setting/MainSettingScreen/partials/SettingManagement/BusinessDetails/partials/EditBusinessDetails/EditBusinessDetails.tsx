@@ -20,6 +20,7 @@ interface Props {
   setEditMode: (value: boolean) => void;
 }
 
+
 export const EditBusinessDetails: FunctionComponent<Props> = ({
   setEditMode,
 }) => {
@@ -71,7 +72,7 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
       mt={4}
       mb={20}
     >
-      <Grid container justifyContent='space-between' alignItems='center'>
+      <Grid item justifyContent='space-between' alignItems='center'>
         <Body2 fontWeight={600} fontSize={20}>
           {t('Details')}
         </Body2>
@@ -84,7 +85,7 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           }}
           mb={1}
         >
-          {t('Service Name')}
+          {t('Name')}
         </Body2>
         <InputText
           disabled={changeBusinessDetailsLoading}
@@ -170,7 +171,7 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           fullWidth
         >
           {countries.map((i) => (
-            <MenuItem value={i.label}>{i.label}</MenuItem>
+            <MenuItem key={i.label} value={i.label}>{i.label}</MenuItem>
           ))}
         </Select>
       </Grid>
@@ -196,7 +197,7 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           fullWidth
         >
           {countries.map((i) => (
-            <MenuItem value={i.currency}>{i.currency}</MenuItem>
+            <MenuItem key={i.currency} value={i.currency}>{i.currency}</MenuItem>
           ))}
         </Select>
       </Grid>
@@ -209,7 +210,8 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           {t('Cancel')}
         </Button>
         <Button
-          disabled={changeBusinessDetailsLoading || !formik.dirty}
+          loading={changeBusinessDetailsLoading}
+          disabled={!formik.dirty}
           type='submit'
           sx={{ px: 4 }}
           variant='contained'

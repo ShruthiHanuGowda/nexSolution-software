@@ -32,16 +32,18 @@ export const BusinessSetupSideBar = () => {
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
+  
   return (
-    <SideBar>
-      <Grid container p={2} direction='column'>
+    <SideBar >
+      <Grid item p={2} direction='column' >
         {SideBarItem.map((item) => {
           return (
             <Body2
+              key={item.url}
               fontWeight={isActive(item.url) ? 600 : 500}
               fontSize={14}
               sx={{
-                color: isActive ? '#101010' : '#808080',
+                color: isActive(item.url) ? '#101010' : '#808080',
                 cursor: 'pointer',
               }}
               mt={3}
