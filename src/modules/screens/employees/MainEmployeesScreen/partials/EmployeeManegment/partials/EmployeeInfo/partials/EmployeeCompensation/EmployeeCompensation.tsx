@@ -101,7 +101,9 @@ export const EmployeeCompensation = () => {
     <>
       {isLoading ? (
         <>
-          <Skeleton variant="rounded" sx={{ mt: 2 }} width={'95%'} height={500} />
+          <Skeleton variant="rounded" sx={{ mt: 2 }} width={'95%'} height={300} />
+          <Skeleton variant="rounded" sx={{ mt: 2 }} width={'95%'} height={300} />
+          <Skeleton variant="rounded" sx={{ mt: 2 }} width={'95%'} height={300} />
         </>
       ) : (
         <>
