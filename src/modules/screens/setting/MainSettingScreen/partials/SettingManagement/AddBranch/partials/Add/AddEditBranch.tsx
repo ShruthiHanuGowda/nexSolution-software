@@ -72,7 +72,6 @@ export const AddEditBranch = () => {
         mr: { sm: 0, md: 0, lg: 15 },
         ml: { xl: 5, lg: 5 },
         p: 2,
-        lg: isInEditMode ? 8 : null,
         sx: {
           borderRadius: (theme: Theme) => theme.spacing(2.5),
           border: (theme: Theme) => `2px solid ${theme.palette.grey[200]}`,
@@ -82,7 +81,7 @@ export const AddEditBranch = () => {
             width: isInEditMode ? 'auto' : '600px', // Adjust as needed for screens under 800px
           },
         },
-        direction: 'column',
+       
       }) as GridProps<'form'>,
     [isInEditMode]
   );
@@ -117,11 +116,12 @@ export const AddEditBranch = () => {
       {(props) => (
         <Grid
           component='form'
+          container
           {...containerStyles}
           direction='column'
           onSubmit={props.handleSubmit}
         >
-          <Grid item mb={3}>
+          <Grid item mb={3} lg={isInEditMode ? 8 : 0}>
             <Body2
               sx={{
                 color: (theme) => theme.palette.text.primary,
@@ -268,7 +268,7 @@ export const AddEditBranch = () => {
                   { value: 'male', lable: t('For Male') },
                   { value: 'unisex', lable: t('Unisex') },
                 ].map((i) => (
-                  <MenuItem value={i.value}>{i.lable}</MenuItem>
+                  <MenuItem key={i.value} value={i.value}>{i.lable}</MenuItem>
                 ))}
               </FormikSelect>
             </Grid>
@@ -482,7 +482,7 @@ export const AddEditBranch = () => {
                 <Button variant='outlined'>{t('Cancel')}</Button>
               </Link>
               <Button
-                disabled={editBranchLoading || addBranchLoading}
+                loading={editBranchLoading || addBranchLoading}
                 sx={{ px: 4 }}
                 variant='contained'
                 type='submit'

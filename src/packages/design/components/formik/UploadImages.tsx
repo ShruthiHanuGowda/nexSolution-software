@@ -103,9 +103,9 @@ const UploadImages: FunctionComponent<Props> = ({
       </Grid>
       <Grid container mt={2}>
         {Array.isArray(fieldValue)
-          ? fieldValue?.map((item) => (
+          ? fieldValue?.map((item,i) => (
               <ImageFile
-                key={item.file}
+                key={i}
                 item={item}
                 handleDelete={handlePictureDelete}
               />

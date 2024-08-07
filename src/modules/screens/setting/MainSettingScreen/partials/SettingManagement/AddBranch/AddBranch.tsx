@@ -30,11 +30,11 @@ export const AddBranch = () => {
       }}
     >
       {matches && (
-        <Grid item xl={2.5} lg={3} md={3}>
+        <Grid item xl={2.5} lg={3} md={3} sx={{   overflow: 'scroll',   height:'calc(100vh - 135px)'}}>
           <BusinessSetupSideBar />
         </Grid>
       )}
-      <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}>
+      <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12} sx={{   overflow: 'scroll',   height:'calc(100vh - 135px)'}}>
         <AddEditBranch />
       </Grid>
     </Grid>

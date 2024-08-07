@@ -34,7 +34,7 @@ const BranchItem: FunctionComponent<Props> = ({ branch }) => {
       <Grid
         container
         p={2}
-        lg={8}
+
         sx={{
           borderRadius: (theme) => theme.spacing(2.5),
           border: (theme) => `2px solid ${theme.palette.grey[200]}`,
@@ -48,62 +48,64 @@ const BranchItem: FunctionComponent<Props> = ({ branch }) => {
         mt={4}
         mb={2}
       >
-        <Grid container justifyContent='space-between' alignItems='center'>
-          <FormControlLabel
-            sx={{
-              '& .MuiTypography-root': {
-                fontSize: '16px',
-                fontWeight: 500,
-              },
-            }}
-            control={
-              <Switch
-                defaultChecked={true}
-                sx={{ mr: 2 }}
-                size='medium'
-                disabled={isLoading}
-                checked={branch.isActive}
-                onClick={handleToggleActivation}
-              />
-            }
-            label={branch.name}
-          />
-          {branch.isActive && (
-            <Link
-              to={`${ROUTES.SETTING_EDIT_BRANCHES.main.href}?id=${branch.id}`}
-            >
-              <Button
-                sx={{
-                  borderRadius: (theme) => theme.spacing(1.5),
-                  backgroundColor: (theme) => theme.palette.background.paper,
-                  border: (theme) =>
-                    `1px solid ${theme.palette.grey[400]} !important`,
-                  color: 'black !important',
-                  p: 1,
-                  py: 1,
-                  pl: 2,
-                  pr: 2,
-                  fontSize: '16px !important',
-                }}
-                variant='outlined'
-                size='small'
-                startIcon={<EditSvg />}
+        <Grid item lg={8}>
+          <Grid container justifyContent='space-between' alignItems='center'>
+            <FormControlLabel
+              sx={{
+                '& .MuiTypography-root': {
+                  fontSize: '16px',
+                  fontWeight: 500,
+                },
+              }}
+              control={
+                <Switch
+
+                  sx={{ mr: 2 }}
+                  size='medium'
+                  disabled={isLoading}
+                  checked={branch.isActive ?? false}
+                  onClick={handleToggleActivation}
+                />
+              }
+              label={branch.name}
+            />
+            {branch.isActive && (
+              <Link
+                to={`${ROUTES.SETTING_EDIT_BRANCHES.main.href}?id=${branch.id}`}
               >
-                {t('Edit')}
-              </Button>
-            </Link>
+                <Button
+                  sx={{
+                    borderRadius: (theme) => theme.spacing(1.5),
+                    backgroundColor: (theme) => theme.palette.background.paper,
+                    border: (theme) =>
+                      `1px solid ${theme.palette.grey[400]} !important`,
+                    color: 'black !important',
+                    p: 1,
+                    py: 1,
+                    pl: 2,
+                    pr: 2,
+                    fontSize: '16px !important',
+                  }}
+                  variant='outlined'
+                  size='small'
+                  startIcon={<EditSvg />}
+                >
+                  {t('Edit')}
+                </Button>
+              </Link>
+            )}
+          </Grid>
+          {branch.isActive && (
+            <Fragment>
+              <BranchDataRow title={t('Address')} value={branch.address} />
+              <BranchDataRow title={t('Email')} value={branch.email} />
+              <BranchDataRow
+                title={t('Phone Number')}
+                value={joinPhonePrefixAndNumber(branch.phone)}
+              />
+            </Fragment>
           )}
         </Grid>
-        {branch.isActive && (
-          <Fragment>
-            <BranchDataRow title={t('Address')} value={branch.address} />
-            <BranchDataRow title={t('Email')} value={branch.email} />
-            <BranchDataRow
-              title={t('Phone Number')}
-              value={joinPhonePrefixAndNumber(branch.phone)}
-            />
-          </Fragment>
-        )}
       </Grid>
     </Grid>
   );
