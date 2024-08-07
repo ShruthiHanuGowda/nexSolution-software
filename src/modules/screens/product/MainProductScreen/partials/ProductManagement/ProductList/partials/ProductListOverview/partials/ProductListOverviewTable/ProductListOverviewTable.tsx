@@ -20,9 +20,9 @@ import {
 } from '@flyksoft/design';
 import { DeleteSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { Skeleton } from '@mui/material';
 import { useAtom } from 'jotai';
 import { productQuerySearch } from '../../../ProductListTableAndFilter/partials';
 
@@ -49,10 +49,6 @@ export const ProductListOverviewTable = () => {
     deleteProduct.mutate(selectedProduct);
     setDeleteModal(false);
   };
-
-  if (isLoading) {
-    return <Loading />;
-  }
 
 
   return (
@@ -103,6 +99,22 @@ export const ProductListOverviewTable = () => {
               },
             }}
           >
+
+            {
+              isLoading && (
+                <TableRow
+                  sx={{ cursor: 'pointer' }}
+                >
+                  <TableCell><Skeleton variant='text' /></TableCell>
+                  <TableCell><Skeleton variant='text' /></TableCell>
+                  <TableCell><Skeleton variant='text' /></TableCell>
+                  <TableCell><Skeleton variant='text' /></TableCell>
+                  <TableCell><Skeleton variant='text' /></TableCell>
+                  <TableCell><Skeleton variant='text' /></TableCell>
+                  <TableCell><Skeleton variant='text' /></TableCell>
+                </TableRow>
+              )
+            }
             {products?.results?.map((row, i) => (
               <TableRow
                 onClick={() =>

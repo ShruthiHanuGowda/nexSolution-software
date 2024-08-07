@@ -31,11 +31,11 @@ import {
 } from '@flyksoft/design';
 import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import { purchaseOrdersFilterAtom } from '../../../ProductTableAndFilter/partials';
 
+import { Skeleton } from '@mui/material';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
@@ -100,9 +100,6 @@ export const ProductOverviewTable = () => {
       purchaseOrdersDetailsrefetch();
     }
   }, [componentRefPrintid]);
-  if (isLoading || pageLoading) {
-    return <Loading />;
-  }
 
   return (
     <>
@@ -154,6 +151,22 @@ export const ProductOverviewTable = () => {
               },
             }}
           >
+
+            {
+              (isLoading || pageLoading) && (
+                <TableRow
+                  sx={{ cursor: 'pointer' }}
+                >
+                  <TableCell><Skeleton variant='text' /></TableCell>
+                  <TableCell><Skeleton variant='text' /></TableCell>
+                  <TableCell><Skeleton variant='text' /></TableCell>
+                  <TableCell><Skeleton variant='text' /></TableCell>
+                  <TableCell><Skeleton variant='text' /></TableCell>
+                  <TableCell><Skeleton variant='text' /></TableCell>
+                  <TableCell><Skeleton variant='text' /></TableCell>
+                </TableRow>
+              )
+            }
             {purchaseOrders?.results?.map((row, i) => (
               <TableRow
                 onClick={() =>
