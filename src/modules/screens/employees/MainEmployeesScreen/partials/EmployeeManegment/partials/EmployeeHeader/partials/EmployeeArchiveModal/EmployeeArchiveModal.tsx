@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ButtonBase, useTheme } from '@mui/material';
-import { useArchiveEmployeeMutation } from 'apis/Employee/EmployeeApi';
 import { useHandleArchiveEmployee } from 'apis/Employee/EmployeeApis';
 
 import { Body1, Box, Button, H4 } from '@flyksoft/design/components';
@@ -16,7 +15,7 @@ export const EmployeeArchiveModal: React.FC<EmployeeArchiveModalProps> = (
   props
 ) => {
   const theme = useTheme();
-  const [archiveEmployee] = useArchiveEmployeeMutation();
+
   const [loading, setLoading]= useState<boolean>(false);
 
   const employeeArchiveHandler = async (employeeId: string) => {

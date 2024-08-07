@@ -162,8 +162,8 @@ export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
             </TableRow>
           </TableHead>
           <TableBody>
-            {tier?.map((info) => (
-              <TableRow key={info.id} sx={{ border: 'none' }}>
+            {tier?.map((info,i) => (
+              <TableRow key={info.id??`${i}`} sx={{ border: 'none' }}>
                 <TableCell
                   sx={{
                     fontSize: { lg: 14, xs: 10 },

@@ -135,6 +135,41 @@ export interface GetEmployeeNotificationOptionsResponse {
 
 }
 
+export interface GetEmployeeCompensationResponse {
+  currencyType: string;
+  hourlyCommission: {
+    amount: number;
+    isActive: boolean;
+  };
+  productCommission: {
+    defaultPercentage: number;
+    isActive: boolean;
+  };
+  salary: {
+    amount: number;
+    isActive: boolean;
+
+  };
+  serviceCommission: {
+    basic: { defaultPercentage?: number; };
+    isActive: boolean;
+    serviceCommissionType?: 'basic' | 'slidingScale';
+    sliding: {
+      tiers: {
+        id?: string | null;
+        commission: number;
+        from: number;
+        to: number;
+
+      }[];
+      type: 'progressive' | 'zeroBased';
+
+    };
+
+  };
+
+}
+
 export interface SetEmployeeServiceCommissionRequest {
   basic?: {
     percent?: number;
@@ -161,6 +196,15 @@ export interface SetEmployeeHourlyCommissionRequest {
 }
 export interface SetEmployeeSalaryCommissionRequest {
   amount: number;
+}
+
+interface ActiveCommissionTypes {
+
+  enableServiceCommission: boolean,
+  enableProductCommission: boolean,
+  enableHourlyCommission: boolean,
+  enableSalary: boolean,
+
 }
 
 
@@ -846,6 +890,36 @@ export const useGetWorkingHoursForDate = (employeeId: string, date: string) => {
   });
   return { allShiftsForDate, isLoading, isError };
 };
+export const useGetEmployeeCompensation = (employeeId: string) => {
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  const {
+    data: employeeCompensation,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ['employeeCompensation',  employeeId, branchId],
+    queryFn: () =>
+      axios
+        .get(`${BASE_URL}/employee/${employeeId}/compensation`, {
+          headers: {
+            branchId: branchId,
+          },
+        })
+        .then((x) => x.data as GetEmployeeCompensationResponse),
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { employeeCompensation, isLoading, isError };
+};
 
 export const useCreateWorkingHours = (id: string, date: string) => {
   const queryClient = useQueryClient();
@@ -1079,6 +1153,93 @@ export const useEmployeePassword = (employeeId: string) => {
 
 
 
+export const  useUpdateImageEmployee = (id:string) => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  const {
+    mutateAsync: handleUpdateImage,
+    isLoading,
+    isSuccess,
+    isError
+  } =useMutation({
+    mutationKey: ['image-employee', branchId],
+    mutationFn: (image:any) =>
+      axios.patch(
+        `${BASE_URL}/employee/${id}/image`,
+        image,
+        {
+          headers: {
+            branchId: branchId,
+            "Content-Type": "multipart/form-data" 
+
+          },
+        }
+      ),
+    onSuccess: () => {
+      queryClient.refetchQueries(['employees']);
+      queryClient.refetchQueries(['employee']);
+      setAlert({
+        open: true,
+        message: 'Employee Image updated!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return {
+    handleUpdateImage,
+    isLoading,
+    isSuccess,
+    isError
+  };
+};
+
+export const  useUpdateActiveCommissionTypesEmployee = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const mutation = useMutation({
+    mutationKey: ['commission-employee', branchId],
+    mutationFn: ({id, body}:{id: string , body:ActiveCommissionTypes}) =>
+      axios.patch(
+        `${BASE_URL}/employee/${id}/activeCommissionTypes`,body,
+        {
+          headers: {
+            branchId: branchId,
+          },
+        }
+      ),
+    onSuccess: () => {
+      queryClient.refetchQueries(['employeeCompensation']);
+      setAlert({
+        open: true,
+        message: 'Employee Commission updated!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return mutation;
+};
+
 export const useHandleServiceCommission = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
@@ -1095,6 +1256,7 @@ export const useHandleServiceCommission = () => {
         }
       ),
     onSuccess: () => {
+      queryClient.refetchQueries(['employeeCompensation']);
       setAlert({
         open: true,
         message: 'Employee Commission updated!',
@@ -1131,6 +1293,8 @@ export const useHandleProductCommission = () => {
         }
       ),
     onSuccess: () => {
+      queryClient.refetchQueries(['employeeCompensation']);
+
       setAlert({
         open: true,
         message: 'Employee Commission updated!',
@@ -1165,6 +1329,8 @@ export const useHandleHourlyCommission = () => {
         }
       ),
     onSuccess: () => {
+      queryClient.refetchQueries(['employeeCompensation']);
+
       setAlert({
         open: true,
         message: 'Employee Commission updated!',
@@ -1200,6 +1366,8 @@ export const useHandleSalaryCommission = () => {
         }
       ),
     onSuccess: () => {
+      queryClient.refetchQueries(['employeeCompensation']);
+
       setAlert({
         open: true,
         message: 'Employee Commission updated!',

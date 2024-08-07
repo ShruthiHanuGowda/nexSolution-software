@@ -10,14 +10,13 @@ import {
   ServiceCommission,
 } from './partials';
 import { useParams } from 'react-router';
-import {
-  useGetEmployeeCompensationQuery,
-  useUpdateActiveCommissionTypesEmpmloyeeMutation,
-} from 'apis/Employee';
 import { CommissionTypes } from 'types/Employee/Compensation';
 import { CompensationReducer } from 'reducers/appReducers/Employee/Compensation';
 import { useEffect } from 'react';
 import { useAtom } from 'jotai';
+import { useGetEmployeeCompensation, useUpdateActiveCommissionTypesEmployee } from 'apis/Employee/EmployeeApis';
+import { Box } from '@mui/material';
+import { Skeleton } from '@mui/material';
 
 const initialState: CommissionTypes = {
   enableServiceCommission: false,
@@ -36,21 +35,19 @@ export const EmployeeCompensation = () => {
 
 
   const [state, dispatch] = useReducer(CompensationReducer, initialState);
-  const [updateActiveCommissionTypes] =
-    useUpdateActiveCommissionTypesEmpmloyeeMutation();
+  const updateEmployeeCommissionType =
+    useUpdateActiveCommissionTypesEmployee();
 
   const {
-    data: employeeCompensation,
-    error,
+    employeeCompensation,
+    isError,
     isLoading,
-  } = useGetEmployeeCompensationQuery({
-    employeeId: id!,
-  });
+  } = useGetEmployeeCompensation(id!);
 
   const submit = async () => {
-    const updateResult = await updateActiveCommissionTypes({
+    updateEmployeeCommissionType.mutateAsync({
       id: id!,
-      activeCommissionTypes: state,
+      body: state,
     });
   };
 
@@ -92,10 +89,10 @@ export const EmployeeCompensation = () => {
       percent: employeeCompensation?.productCommission.defaultPercentage ?? 0
     });
     setHourlyCommission({
-      amount: employeeCompensation?.hourlyCommission.amount??0
+      amount: employeeCompensation?.hourlyCommission.amount ?? 0
     });
     setSalaryCommission({
-      amount: employeeCompensation?.salary.amount??0
+      amount: employeeCompensation?.salary.amount ?? 0
     });
 
 
@@ -104,31 +101,39 @@ export const EmployeeCompensation = () => {
 
   return (
     <>
-      <ServiceCommission
-        id={id!}
-        service={state.enableServiceCommission}
-        dispatch={dispatch}
-        submit={submit}
-        currencyType={employeeCompensation?.currencyType}
-      />
-      <ProductCommission
-        id={id!}
-        product={state.enableProductCommission}
-        dispatch={dispatch}
-        submit={submit}
-      />
-      <Hourly
-        id={id!}
-        hourly={state.enableHourlyCommission}
-        dispatch={dispatch}
-        submit={submit}
-      />
-      <Salary
-        id={id!}
-        salaryState={state.enableSalary}
-        dispatch={dispatch}
-        submit={submit}
-      />
+      {isLoading ? (
+        <>
+          <Skeleton variant="rounded" sx={{ mt: 2 }} width={'95%'} height={500} />
+        </>
+      ) : (
+        <>
+          <ServiceCommission
+            id={id!}
+            service={state.enableServiceCommission}
+            dispatch={dispatch}
+            submit={submit}
+            currencyType={employeeCompensation?.currencyType}
+          />
+          <ProductCommission
+            id={id!}
+            product={state.enableProductCommission}
+            dispatch={dispatch}
+            submit={submit}
+          />
+          <Hourly
+            id={id!}
+            hourly={state.enableHourlyCommission}
+            dispatch={dispatch}
+            submit={submit}
+          />
+          <Salary
+            id={id!}
+            salaryState={state.enableSalary}
+            dispatch={dispatch}
+            submit={submit}
+          />
+        </>
+    )}
     </>
   );
 };

@@ -394,7 +394,7 @@ export const AddEmployee = (props) => {
                 onChange={(e) =>
                   setFieldValue('isServiceProvider', e.target.checked ?? false)
                 }
-                required
+            
               />
             }
             label={t('Is service provider')}
@@ -418,7 +418,7 @@ export const AddEmployee = (props) => {
                     e.target.checked ?? false
                   );
                 }}
-                required
+             
               />
             }
             label={t('Enable in online booking')}
@@ -439,7 +439,7 @@ export const AddEmployee = (props) => {
                 onChange={(e) => {
                   setFieldValue('requireCreditCard', e.target.checked ?? false);
                 }}
-                required
+             
               />
             }
             label={t('Require a credit card in online booking')}
