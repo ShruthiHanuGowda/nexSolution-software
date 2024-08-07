@@ -4,7 +4,7 @@ import { ClickToComponent } from 'click-to-react-component';
 import { Provider as JotaiProvider } from 'jotai';
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { RouterProvider } from 'react-router-dom';
-import { RecoilRoot } from 'recoil';
+
 
 import { ThemeProvider } from '@flyksoft/design/theme';
 import { router } from '@flyksoft/routes';
@@ -35,18 +35,16 @@ export const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <JotaiProvider>
-        <RecoilRoot>
-          <Authentication>
-            <ThemeProvider>
-              <LocalizationProvider dateAdapter={AdapterDayjs}>
-                <ClickToComponent />
-                <ErrorSnakeBars />
-                <SuccessSnakeBars />
-                <RouterProvider router={router} />
-              </LocalizationProvider>
-            </ThemeProvider>
-          </Authentication>
-        </RecoilRoot>
+        <Authentication>
+          <ThemeProvider>
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <ClickToComponent />
+              <ErrorSnakeBars />
+              <SuccessSnakeBars />
+              <RouterProvider router={router} />
+            </LocalizationProvider>
+          </ThemeProvider>
+        </Authentication>
       </JotaiProvider>
     </QueryClientProvider>
   );

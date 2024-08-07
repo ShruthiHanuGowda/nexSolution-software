@@ -1,9 +1,8 @@
+import { languageAtom } from '@flyksoft/design/components/layout/TopHeader/partials';
+import { useSetAtom } from 'jotai';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useRecoilState } from 'recoil';
-
-import { languageAtom } from '@flyksoft/system';
 
 type AvailableLanguagesType = 'fa' | 'en';
 const AVAILABLE_LANGUAGES: string[] = ['fa', 'en'];
@@ -11,7 +10,7 @@ const AVAILABLE_LANGUAGES: string[] = ['fa', 'en'];
 export const useUpdateRouteLang = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const [, setLang] = useRecoilState(languageAtom);
+  const setLang = useSetAtom(languageAtom);
   const { i18n } = useTranslation();
 
   const changeLanguage = (lang: AvailableLanguagesType) => {
