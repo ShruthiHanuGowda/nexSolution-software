@@ -42,13 +42,13 @@ interface UpdateEmployeeRequest {
 }
 
 
-interface ActiveCommissionTypes{
-  
-    enableServiceCommission: boolean,
-    enableProductCommission: boolean,
-    enableHourlyCommission: boolean,
-    enableSalary: boolean,
-  
+interface ActiveCommissionTypes {
+
+  enableServiceCommission: boolean,
+  enableProductCommission: boolean,
+  enableHourlyCommission: boolean,
+  enableSalary: boolean,
+
 }
 
 export interface GetEmployeeCompensationResponse {
@@ -64,26 +64,26 @@ export interface GetEmployeeCompensationResponse {
   salary: {
     amount: number;
     isActive: boolean;
-    
+
   };
   serviceCommission: {
-    basic: { defaultPercentage?: number;};
+    basic: { defaultPercentage?: number; };
     isActive: boolean;
-    serviceCommissionType?: 'basic'|'slidingScale';
+    serviceCommissionType?: 'basic' | 'slidingScale';
     sliding: {
       tiers: {
-        id?:string|null;
+        id?: string | null;
         commission: number;
         from: number;
         to: number;
-        
+
       }[];
-      type: 'progressive'|'zeroBased';
-     
+      type: 'progressive' | 'zeroBased';
+
     };
-   
+
   };
- 
+
 }
 
 
@@ -231,14 +231,14 @@ export const employeesApi = createApi({
       query: ({ employeeId }) => `/employee/${employeeId}/compensation`,
       providesTags: ['EmployeeCompensation'],
     }),
-    updateActiveCommissionTypesEmpmloyee: builder.mutation<void, {id: string,activeCommissionTypes: ActiveCommissionTypes}>({
-        query: ({ id, activeCommissionTypes }) => ({
-          url: `/employee/${id}/activeCommissionTypes`,
-          method: 'PATCH',
-          body: activeCommissionTypes,
-        }),
-        invalidatesTags: ['EmployeeCompensation'],
+    updateActiveCommissionTypesEmpmloyee: builder.mutation<void, { id: string, activeCommissionTypes: ActiveCommissionTypes }>({
+      query: ({ id, activeCommissionTypes }) => ({
+        url: `/employee/${id}/activeCommissionTypes`,
+        method: 'PATCH',
+        body: activeCommissionTypes,
       }),
+      invalidatesTags: ['EmployeeCompensation'],
+    }),
     updateNotificationOptionsEmployee: builder.mutation<void, number>({
       query: ({ id, notificationOptions }) => {
         return {
@@ -253,10 +253,7 @@ export const employeesApi = createApi({
 });
 
 export const {
-  // useGetEmployeesQuery,
-  // useCreateEmployeeMutation,
-  // useUpdateEmployeeMutation,
-  useDeleteEmployeeMutation,
+
   useArchiveEmployeeMutation,
   // useGetEmployeeDetailsQuery,
   useGetEmployeenotificationOptionsQuery,
