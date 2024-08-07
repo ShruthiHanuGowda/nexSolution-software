@@ -1,7 +1,8 @@
-import React from 'react';
+
+import moment from 'moment';
+import React, { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import moment from 'moment';
 
 import {
   Box,
@@ -20,6 +21,21 @@ interface IManualPackageTableProps {
   page: number;
   lastPage: number;
   handlePageChange: (value: number) => void;
+  headers: string[],
+  DropMenueItems: {
+    lable: string;
+    onClick: (id: string) => void;
+    icon: ReactNode;
+  }[],
+  rows: {
+    id: string,
+    createdAt: string,
+    name: string,
+    customer: string,
+    status: string,
+    price: number,
+    currencyType: string,
+  }[]
 }
 
 export const ManualPackageTable: React.FC<IManualPackageTableProps> = (

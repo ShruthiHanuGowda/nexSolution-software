@@ -1,19 +1,19 @@
-import { ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 import { ButtonBase } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Subtitle3 } from '@flyksoft/design';
 import { MenueMeatBallSvg, MenuKebabIcon } from '@flyksoft/icons/svg';
 interface ItemOptionType {
   lable: string;
-  onClick: () => void;
+  onClick: (val: any) => void;
   icon: ReactNode;
 }
 
-interface DropMenueType {
+export interface DropMenueType {
   items: ItemOptionType[];
   info?: any;
   verticalMenueSvg?: boolean;

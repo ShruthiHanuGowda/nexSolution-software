@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
   useDeleteManualPackage,
   useGetManualPackages,
 } from 'apis/settings/PackageSetup/PackageSetup';
+import { ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
@@ -40,10 +40,12 @@ export const PackageList = () => {
           ROUTES.SETTING_MANUAL_PACKAGE_DETAILS_BASE.main.href + '/' + id
         );
       },
+      icon: <></> as ReactNode,
     },
     {
       lable: 'Delete',
-      onClick: () => setDeleteModal(true),
+      onClick: (id: any) => setDeleteModal(true),
+      icon: <></> as ReactNode,
     },
   ];
   const handlePageChange = (page: number) => {
@@ -131,7 +133,7 @@ export const PackageList = () => {
       </Grid>
       <GetPermissionModal
         open={deleteModal}
-        onPermission={() => deleteManualPackageHandler(id)}
+        onPermission={() => { }}//deleteManualPackageHandler(id!)
         onCancelation={() => setDeleteModal(false)}
         onClose={() => setDeleteModal(false)}
         title={t('Delete Manual Package')}
