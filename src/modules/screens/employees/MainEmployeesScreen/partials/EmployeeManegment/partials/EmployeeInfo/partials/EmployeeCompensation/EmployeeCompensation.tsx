@@ -1,5 +1,8 @@
 import { useReducer, useState } from 'react';
 import {
+  employeeHourlyComission,
+  employeeProductComission,
+  employeeSalaryComission,
   employeeServiceComission,
   Hourly,
   ProductCommission,
@@ -27,6 +30,9 @@ export const EmployeeCompensation = () => {
   const { id } = useParams();
 
   const [, setServiceCommission] = useAtom(employeeServiceComission);
+  const [, setProductCommission] = useAtom(employeeProductComission);
+  const [, setHourlyCommission] = useAtom(employeeHourlyComission);
+  const [, setSalaryCommission] = useAtom(employeeSalaryComission);
 
 
   const [state, dispatch] = useReducer(CompensationReducer, initialState);
@@ -68,8 +74,8 @@ export const EmployeeCompensation = () => {
       });
     }
 
-    const firstTiers= (employeeCompensation?.serviceCommission?.sliding.tiers ?? []).map((tier, i) => {
-      return {...tier , id: String(i)};
+    const firstTiers = (employeeCompensation?.serviceCommission?.sliding.tiers ?? []).map((tier, i) => {
+      return { ...tier, id: String(i) };
     });
     setServiceCommission({
       serviceCommissionType: (employeeCompensation?.serviceCommission?.serviceCommissionType ?? 'basic'),
@@ -82,8 +88,18 @@ export const EmployeeCompensation = () => {
       }
     });
 
-   
-    
+    setProductCommission({
+      percent: employeeCompensation?.productCommission.defaultPercentage ?? 0
+    });
+    setHourlyCommission({
+      amount: employeeCompensation?.hourlyCommission.amount??0
+    });
+    setSalaryCommission({
+      amount: employeeCompensation?.salary.amount??0
+    });
+
+
+
   }, [employeeCompensation]);
 
   return (
@@ -96,16 +112,19 @@ export const EmployeeCompensation = () => {
         currencyType={employeeCompensation?.currencyType}
       />
       <ProductCommission
+        id={id!}
         product={state.enableProductCommission}
         dispatch={dispatch}
         submit={submit}
       />
       <Hourly
+        id={id!}
         hourly={state.enableHourlyCommission}
         dispatch={dispatch}
         submit={submit}
       />
       <Salary
+        id={id!}
         salaryState={state.enableSalary}
         dispatch={dispatch}
         submit={submit}

@@ -151,7 +151,17 @@ export interface SetEmployeeServiceCommissionRequest {
 
 }
 
+export interface SetEmployeeProductCommissionRequest {
+  percent: number;
 
+}
+
+export interface SetEmployeeHourlyCommissionRequest {
+  amount: number;
+}
+export interface SetEmployeeSalaryCommissionRequest {
+  amount: number;
+}
 
 
 async function employeeApis(
@@ -1078,6 +1088,111 @@ export const useHandleServiceCommission = () => {
     mutationFn: ({id, body}:{id: string , body:SetEmployeeServiceCommissionRequest}) =>
       axios.patch(
         `${BASE_URL}/employee/${id}/serviceCommission`,body,
+        {
+          headers: {
+            branchId: branchId,
+          },
+        }
+      ),
+    onSuccess: () => {
+      setAlert({
+        open: true,
+        message: 'Employee Commission updated!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return mutation;
+};
+
+
+export const useHandleProductCommission = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const mutation = useMutation({
+    mutationKey: ['commission-employee', branchId],
+    mutationFn: ({id, body}:{id: string , body:SetEmployeeProductCommissionRequest}) =>
+      axios.patch(
+        `${BASE_URL}/employee/${id}/productCommission`,body,
+        {
+          headers: {
+            branchId: branchId,
+          },
+        }
+      ),
+    onSuccess: () => {
+      setAlert({
+        open: true,
+        message: 'Employee Commission updated!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return mutation;
+};
+export const useHandleHourlyCommission = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const mutation = useMutation({
+    mutationKey: ['commission-employee', branchId],
+    mutationFn: ({id, body}:{id: string , body:SetEmployeeHourlyCommissionRequest}) =>
+      axios.patch(
+        `${BASE_URL}/employee/${id}/hourlyCommission`,body,
+        {
+          headers: {
+            branchId: branchId,
+          },
+        }
+      ),
+    onSuccess: () => {
+      setAlert({
+        open: true,
+        message: 'Employee Commission updated!',
+        severity: 'success',
+      });
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return mutation;
+};
+export const useHandleSalaryCommission = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const mutation = useMutation({
+    mutationKey: ['commission-employee', branchId],
+    mutationFn: ({id, body}:{id: string , body:SetEmployeeSalaryCommissionRequest}) =>
+      axios.patch(
+        `${BASE_URL}/employee/${id}/salaryCommission
+`,body,
         {
           headers: {
             branchId: branchId,

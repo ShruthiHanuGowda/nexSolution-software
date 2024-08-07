@@ -10,12 +10,55 @@ import {
   InputText,
   Switch,
 } from '@flyksoft/design';
+import { SetEmployeeSalaryCommissionRequest, useHandleSalaryCommission } from 'apis/Employee/EmployeeApis';
+import { atom, useAtom, useSetAtom } from 'jotai';
+import { useDebounce } from 'react-use';
+import { globalSuccessAtom } from 'store/jotai/globalAtom';
+
+export const employeeSalaryComission = atom<SetEmployeeSalaryCommissionRequest>({
+  amount: 0
+
+});
 
 export const Salary = (props: any) => {
   const matches = useMediaQuery('(max-width:450px)');
   const [dispatchCompleted, setDispatchCompleted] = useState(false);
-  const [amount, setAmount] = useState('');
   const { t } = useTranslation();
+
+  const [loading, setLoading] = useState<boolean>(false);
+  const setSuccess = useSetAtom(globalSuccessAtom);
+  const updateEmployeeSalaryCommissionMutation = useHandleSalaryCommission();
+  const [state, setState] = useAtom(employeeSalaryComission);
+  const [update, setUpdate] = useState<boolean>(false);
+
+  useDebounce(async () => {
+    if (!update) {
+      return;
+    }
+    try {
+      setLoading(true);
+
+
+      await updateEmployeeSalaryCommissionMutation.mutateAsync({
+        id: props.id,
+        body: state
+      });
+
+
+      setTimeout(() => {
+        setLoading(false);
+      }, 500)
+
+      setSuccess("Successfully updated");
+      setUpdate(false);
+    } catch (error) {
+      setTimeout(() => {
+        setLoading(false);
+      }, 500)
+    }
+
+
+  }, 1000, [state]);
 
   useEffect(() => {
     if (dispatchCompleted) {
@@ -48,6 +91,7 @@ export const Salary = (props: any) => {
         }}
         control={
           <Switch
+            disabled={loading}
             checked={props.salaryState}
             onChange={() => {
               props.dispatch({
@@ -91,6 +135,7 @@ export const Salary = (props: any) => {
             }}
           >
             <InputText
+             disabled={loading}
               type='number'
               sx={{
                 ackgroundColor: '#F0F0F0',
@@ -101,8 +146,14 @@ export const Salary = (props: any) => {
                 '& .MuiInputBase-root:hover': { border: 'none' },
               }}
               placeholder='e.g. AED 10.00'
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
+              value={state.amount ?? 0}
+              onChange={(e) => {
+                setState({
+                  amount: Number(e.target.value) ?? 0
+
+                });
+                setUpdate(true);
+              }}
             />
             <Box
               mt={-2}
