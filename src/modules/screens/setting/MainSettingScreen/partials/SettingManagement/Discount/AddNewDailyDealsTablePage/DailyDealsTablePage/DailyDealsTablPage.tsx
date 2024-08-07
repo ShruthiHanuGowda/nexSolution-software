@@ -1,18 +1,18 @@
-import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
 import { useTheme } from '@mui/system';
-import { useGetServicesQuery } from 'apis';
 import { useGetProducts } from 'apis/Product/ProductApi';
 import {
   useAddDailyDeals,
   useEditDailyDeals,
 } from 'apis/settings/Discount/dailydeals';
 import { useAtom } from 'jotai';
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 
 import { Body2, Button, Modal, Tab, Tabs } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { useGetServicesQuery } from 'apis/Service/serviceApis';
 import { dailyDealAtom } from '../../AddDailyDealPage/AddDailyDeal/AddDailyDeal';
 import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
 import {
@@ -50,7 +50,7 @@ export const DailyDealsTablePage = () => {
   const [dailyDealInfo, setDailyDealInfo] = useAtom(dailyDealAtom);
 
   const { data: Services, isLoading: getServicesLoading } =
-    useGetServicesQuery();
+    useGetServicesQuery("");
 
   const {
     addDailyDeals,
@@ -68,7 +68,9 @@ export const DailyDealsTablePage = () => {
     '',
     '',
     'category',
-    ''
+    '',
+    1,
+    100
   );
 
   const [serviceItems, setServiceItems] = useAtom(serviceItemOptionSelected);

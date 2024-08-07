@@ -1,14 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useTheme } from '@mui/system';
-import { useGetServicesQuery } from 'apis';
 import { useGetEmployees } from 'apis/Employee/EmployeeApis';
 import { useGetProducts } from 'apis/Product/ProductApi';
 import { useGetBranches } from 'apis/settings/Business/branch';
 import { useGetAllMemberships } from 'apis/settings/membershipApis';
 import { FormikProps } from 'formik';
 import { useAtom } from 'jotai';
+import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { CampaignFormValues } from 'types/Campaign/Campaign';
 import { IOption } from 'types/menuGroupTypes';
 import { ProductMember } from 'types/PackageSetup/ProductMember';
@@ -31,6 +30,7 @@ import { MenuMultipleChoiceUnGrouped } from '@flyksoft/modules/Components/MenuMu
 
 import { campaignFilterAtom } from '../../EmailAndTextMarketing';
 
+import { useGetServicesQuery } from 'apis/Service/serviceApis';
 import { CustomTimePeriodMenu } from './partials/CustomTimePeriod/CustomTimePeriod';
 import { MoreThanXDayMenu } from './partials/MoreThanXDay/MoreThanXDay';
 import { ReferedByMenu } from './partials/ReferedBy/ReferedBy';
@@ -48,8 +48,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     '',
     false
   );
-  const { data: Services, isLoading: getServicesLoading } =
-    useGetServicesQuery();
+  const { data: Services, isLoading: getServicesLoading } = useGetServicesQuery("");
   const { memberships, isLoading: membershipIsLoading } =
     useGetAllMemberships();
 
@@ -57,7 +56,9 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     '',
     '',
     'category',
-    ''
+    '',
+    1,
+    100
   );
   const { branches, isLoading: branchesIsLoading } = useGetBranches();
   const [showFilter, setShowFilter] = useState(false);
@@ -195,8 +196,8 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
         (withSrv) => withSrv.id === foundRelatedEmployee?.id
       )
         ? prevState.filter.withServiceProvider.filter(
-            (item) => item.id !== value.id
-          )
+          (item) => item.id !== value.id
+        )
         : [...prevState.filter.withServiceProvider, value.id];
 
       return {
@@ -250,8 +251,8 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
         (withSrv) => withSrv.id === value.id
       )
         ? prevState.filter.withServiceInCategory.filter(
-            (item) => item.id !== value.id
-          )
+          (item) => item.id !== value.id
+        )
         : [...prevState.filter.withServiceInCategory, value.id];
 
       return {
@@ -463,8 +464,8 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
         (withSrv) => withSrv.name === value.name
       )
         ? prevState.filter.hasMembership.filter(
-            (item) => item.name !== value.name
-          )
+          (item) => item.name !== value.name
+        )
         : [...prevState.filter.hasMembership, value];
 
       return {
@@ -869,7 +870,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
               />
             ) : null}
             {campaignFilter.filter?.onDate?.endDate !== '' &&
-            campaignFilter.filter?.onDate ? (
+              campaignFilter.filter?.onDate ? (
               <FilterItem
                 property='on date'
                 value={`${campaignFilter.filter.onDate?.startDate} - ${campaignFilter.filter.onDate.endDate}`}
@@ -884,7 +885,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
               />
             ) : null}
             {campaignFilter.filter.profileCreatedOn?.endDate !== '' &&
-            campaignFilter.filter.profileCreatedOn ? (
+              campaignFilter.filter.profileCreatedOn ? (
               <FilterItem
                 property='profile created on'
                 value={`${campaignFilter.filter.profileCreatedOn?.startDate} - ${campaignFilter.filter.profileCreatedOn.endDate}`}
@@ -899,7 +900,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
               />
             ) : null}
             {campaignFilter.filter.hadFirstAppointmentOn?.endDate !== '' &&
-            campaignFilter.filter.hadFirstAppointmentOn ? (
+              campaignFilter.filter.hadFirstAppointmentOn ? (
               <FilterItem
                 property='had first appointment on'
                 value={`${campaignFilter.filter.hadFirstAppointmentOn?.startDate} - ${campaignFilter.filter.hadFirstAppointmentOn.endDate}`}
@@ -960,7 +961,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
               />
             ) : null}
             {campaignFilter.filter.hasFutureAppointment ||
-            campaignFilter.filter.hasNoFutureAppointment ? (
+              campaignFilter.filter.hasNoFutureAppointment ? (
               <FilterItem
                 property='Has future appointment'
                 value={

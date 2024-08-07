@@ -1,7 +1,6 @@
+import { useAtom } from 'jotai';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useGetServicesQuery } from 'apis';
-import { useAtom } from 'jotai';
 import { IOption } from 'types/menuGroupTypes';
 
 import { Body2, InputText } from '@flyksoft/design/components';
@@ -10,13 +9,13 @@ import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import SelectServices from '@flyksoft/modules/Components/SelectService/SelectService';
 
+import { useGetServicesQuery } from 'apis/Service/serviceApis';
 import { pointSettingAtom } from '../../pointSetting';
 export const GetServiceTier = () => {
   const boxRef = useRef(null);
   const [service, setService] = useState<string>('');
   const [pointsSettingInfo, setPointSettingInfo] = useAtom(pointSettingAtom);
-  const { data: Services, isLoading: getServicesLoading } =
-    useGetServicesQuery();
+  const { data: Services, isLoading: getServicesLoading } = useGetServicesQuery("");
   const { t } = useTranslation();
   const serviceList =
     Services?.results?.flatMap((item) =>

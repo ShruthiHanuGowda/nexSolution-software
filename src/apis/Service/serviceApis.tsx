@@ -334,6 +334,23 @@ const fetchServiceOnlineBooking = async (branchId, serviceId, token) => {
   return response.json();
 };
 
+
+export interface SearchServiceResponse {
+  results: {
+    id: string;
+    name: string;
+    services: {
+      currencyType: string;
+      id: string;
+      name: string;
+      price: number;
+      [property: string]: any;
+    }[];
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
 export const useGetServicesQuery = (query: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -347,7 +364,7 @@ export const useGetServicesQuery = (query: string) => {
             branchId: branchId,
           },
         })
-        .then((x) => x.data),
+        .then((x) => x.data as SearchServiceResponse),
     {
       enabled: !!loginResponse?.accessToken,
     }

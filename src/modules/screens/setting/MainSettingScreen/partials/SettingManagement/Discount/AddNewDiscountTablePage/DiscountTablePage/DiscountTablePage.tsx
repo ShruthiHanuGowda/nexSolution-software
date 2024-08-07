@@ -1,5 +1,4 @@
 import { useTheme } from '@mui/system';
-import { useGetServicesQuery } from 'apis';
 import { useGetProducts } from 'apis/Product/ProductApi';
 import {
   useAddDiscount,
@@ -16,6 +15,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { discountAtom } from '../../AddDiscountPage/AddDiscount/AddDiscount';
 import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
 
+import { useGetServicesQuery } from 'apis/Service/serviceApis';
 import { ProductsTable } from './partials/ProductsTable/ProductsTable';
 import { ServiceTable } from './partials/ServicesTable/ServicesTable';
 interface TabPanelProps {
@@ -49,7 +49,7 @@ export const DiscountTablePage = () => {
   const [value, setValue] = useState(0);
   const [openModal, setOpenModal] = useState(false);
   const { data: Services, isLoading: getServicesLoading } =
-    useGetServicesQuery();
+    useGetServicesQuery("");
 
   const {
     addDiscount,
@@ -67,7 +67,9 @@ export const DiscountTablePage = () => {
     '',
     '',
     'category',
-    ''
+    '',
+    1,
+    100
   );
   const [serviceItems, setServiceItems] = useAtom(serviceItemOptionSelected);
   const [productItems, setProductItems] = useAtom(productItemOptionSelected);

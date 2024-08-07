@@ -1,9 +1,9 @@
+import { Button, Select, styled } from '@mui/material';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Button, Select, styled } from '@mui/material';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useGetServicesQuery } from 'apis';
+
 import { useGetProducts } from 'apis/Product/ProductApi';
 import { useGetBranches } from 'apis/settings/Business/branch';
 import {
@@ -27,6 +27,7 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 
+import { useGetServicesQuery } from 'apis/Service/serviceApis';
 import { TablePackage } from './partials/TablePackage/TablePackage';
 interface IAddPackageSetup {
   edit: boolean;
@@ -50,12 +51,14 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
   const { branches, isLoading } = useGetBranches();
   const { data: vats } = useGetVatsQuery();
   const { data: menueServices, isLoading: getServicesLoading } =
-    useGetServicesQuery();
+    useGetServicesQuery("");
   const { data: menueProducts, isLoading: loadingProduct } = useGetProducts(
     '',
     '',
     'category',
-    ''
+    '',
+    1,
+    100
   );
 
   const { packageDetail, isLoading: isLoadingPackageDetail } =
