@@ -145,6 +145,7 @@ export const AddEditBranch = () => {
                 {t('Branch Name')}
               </Body2>
               <FormikInputText
+                required
                 name='name'
                 placeholder={t('Beautiful Minds Salon')}
               />
@@ -160,7 +161,7 @@ export const AddEditBranch = () => {
               >
                 {t('Address')}
               </Body2>
-              <FormikInputText name='address' placeholder={t('Address')} />
+              <FormikInputText   required name='address' placeholder={t('Address')} />
             </Grid>
             <Grid item mb={2}>
               <Body2
@@ -173,7 +174,7 @@ export const AddEditBranch = () => {
               >
                 {t('City')}
               </Body2>
-              <FormikInputText name='city' placeholder={t('City')} />
+              <FormikInputText  required name='city' placeholder={t('City')} />
             </Grid>
             <Grid item mb={2}>
               <Grid container sx={{ justifyContent: 'space-between' }}>
@@ -188,7 +189,7 @@ export const AddEditBranch = () => {
                   >
                     {t('State')}
                   </Body2>
-                  <FormikInputText name='state' placeholder={t('State')} />
+                  <FormikInputText   required name='state' placeholder={t('State')} />
                 </Grid>
                 <Grid item lg={5}>
                   <Body2
@@ -201,7 +202,7 @@ export const AddEditBranch = () => {
                   >
                     {t('Zip Code')}
                   </Body2>
-                  <FormikInputText name='zipcode' placeholder={t('Zip Code')} />
+                  <FormikInputText   required name='zipcode' placeholder={t('Zip Code')} />
                 </Grid>
               </Grid>
             </Grid>
@@ -218,6 +219,7 @@ export const AddEditBranch = () => {
               </Body2>
 
               <FormikSelect
+                required
                 name='tags'
                 multiple
                 placeholder={t('Select Category')}
@@ -262,7 +264,7 @@ export const AddEditBranch = () => {
               >
                 {t('Gender')}
               </Body2>
-              <FormikSelect name='gender' fullWidth placeholder='Select gender'>
+              <FormikSelect   required name='gender' fullWidth placeholder='Select gender'>
                 {[
                   { value: 'female', lable: t('For Female') },
                   { value: 'male', lable: t('For Male') },
@@ -274,6 +276,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item sx={{ position: 'relative', overflow: 'hidden' }}>
               <MapComponent
+              
                 location={props.values.location!}
                 onLocationChange={(location) =>
                   props.setFieldValue('location', location)
@@ -292,6 +295,7 @@ export const AddEditBranch = () => {
                 {t('Description')}
               </Body2>
               <FormikInputText
+                required
                 name='description'
                 placeholder={t('Enter description')}
               />
@@ -313,6 +317,7 @@ export const AddEditBranch = () => {
                 {t('Email')}
               </Body2>
               <FormikInputText
+                required
                 name='email'
                 placeholder='mohammadib2024@gmail.com'
               />
@@ -329,6 +334,7 @@ export const AddEditBranch = () => {
                 {t('Phone Number')}
               </Body2>
               <MuiTelInput
+              required
                 defaultCountry='AE'
                 sx={{
                   '& .MuiButtonBase-root': {
@@ -360,7 +366,7 @@ export const AddEditBranch = () => {
               </Body2>
             </Grid>
             <Grid item mb={2}>
-              <RadioGroup {...props.getFieldProps('vatType')} name='vatType'>
+              <RadioGroup  {...props.getFieldProps('vatType')} name='vatType'>
                 <FormControlLabel
                   control={<Radio />}
                   value='including'
