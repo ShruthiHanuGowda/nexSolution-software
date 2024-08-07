@@ -1,6 +1,6 @@
+import { useGetPackages } from 'apis/settings/PackageSetup/PackageSetup';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { useGetPackages } from 'apis/settings/PackageSetup/PackageSetup';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid } from '@flyksoft/design/components/importer';
@@ -15,7 +15,7 @@ export const PackageSetupSideBar = () => {
   const { t } = useTranslation();
   return (
     <SideBar>
-      <Grid container p={2} direction='column'>
+      <Grid sx={{ height: 'calc(100vh - 135px)', overflowY: 'scroll', overflowX: 'hidden', flexWrap: 'nowrap' }} container p={2} direction='column'>
         <Button
           sx={{
             borderRadius: (theme) => theme.spacing(1.5),
@@ -49,30 +49,34 @@ export const PackageSetupSideBar = () => {
         >
           {t('Manual Package')}
         </Button>
-        {!isLoading &&
-          packages?.results?.map((pckg) => {
-            return (
-              <Box
-                mt={1.5}
-                sx={{
-                  display: 'flex',
-                  flexDirection: 'row',
-                  justifyContent: 'flex-left',
-                  cursor: 'pointer',
-                }}
-                onClick={() =>
-                  navigate(
-                    `/${ROUTES.SETTING_PACKAGE_DETAIL_HELPER_ROUTE.main.href}/${pckg.id}/detail`
-                  )
-                }
-              >
-                <AddFolder />
-                <Body2 fontWeight={600} ml={2}>
-                  {pckg.name}
-                </Body2>
-              </Box>
-            );
-          })}
+        <Box>
+
+
+          {!isLoading &&
+            packages?.results?.map((pckg) => {
+              return (
+                <Box
+                  mt={1.5}
+                  sx={{
+                    display: 'flex',
+                    flexDirection: 'row',
+                    justifyContent: 'flex-left',
+                    cursor: 'pointer',
+                  }}
+                  onClick={() =>
+                    navigate(
+                      `/${ROUTES.SETTING_PACKAGE_DETAIL_HELPER_ROUTE.main.href}/${pckg.id}/detail`
+                    )
+                  }
+                >
+                  <AddFolder />
+                  <Body2 fontWeight={600} ml={2}>
+                    {pckg.name}
+                  </Body2>
+                </Box>
+              );
+            })}
+        </Box>
       </Grid>
     </SideBar>
   );

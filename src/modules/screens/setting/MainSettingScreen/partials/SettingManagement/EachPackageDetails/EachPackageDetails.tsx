@@ -1,11 +1,11 @@
-import { useTranslation } from 'react-i18next';
-import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ButtonBase, Skeleton, Stack, useMediaQuery } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/system';
 import { useGetPackageSettingsDetails } from 'apis/settings/PackageSetup/PackageSetup';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { useTranslation } from 'react-i18next';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { Subtitle3 } from '@flyksoft/design';
 import {
@@ -37,7 +37,7 @@ export const EachPackageDetails = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const { packageDetail, isLoading } = useGetPackageSettingsDetails(id);
-  const handleDelete = async () => {};
+  const handleDelete = async () => { };
   const { t } = useTranslation();
   return (
     <Grid
@@ -56,33 +56,32 @@ export const EachPackageDetails = () => {
           xs: 'center',
           lg: 'start',
         },
+        height: 'calc(100vh - 135px)',
       }}
     >
       {matches && (
-        <Grid item xl={2.5} lg={3} md={3}>
+        <Grid sx={{ height: 'calc(100vh - 135px)', overflowY: 'scroll' }} item xl={2.5} lg={3} md={3}>
           <PackageSetupSideBar />
         </Grid>
       )}
-      <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}>
+      <Grid sx={{ height: 'calc(100vh - 135px)', overflowY: 'scroll', overflowX: 'hidden', width: '100%' }} item xl={9.5} lg={8.5} md={9} sm={12} xs={12}>
         <Grid
           container
-          m={2}
+          my={2}
           p={2}
           sx={{
             borderRadius: (theme) => theme.spacing(2.5),
             border: (theme) => `2px solid ${theme.palette.grey[200]}`,
             backgroundColor: (theme) => theme.palette.background.paper,
-            width: '90%', // Default width for larger screens
-            height: '700px',
-            [theme.breakpoints.down('sm')]: {
-              width: 'auto', // Set width to auto for screens under 800px
-            },
+            width: 'calc(100%)', // Default width for larger screens
+            minHeight: 'calc(100vh - 200px)',
+            paddingBottom: 15
           }}
           direction='column'
         >
           <Grid
             mb={2}
-            Item
+            item
             sx={{ display: 'flex', justifyContent: 'space-between' }}
           >
             <Box>
@@ -148,9 +147,9 @@ export const EachPackageDetails = () => {
           </Grid>
           <Divider />
           <Grid item>
-            <Grid Item mt={4}>
+            <Grid item mt={4}>
               <TableContainer sx={{ overflowY: 'scroll' }} component={Paper}>
-                <Table sx={{ minWidth: 650 }} aria-label='simple table'>
+                <Table aria-label='simple table'>
                   <TableHead>
                     <TableRow>
                       <TableCell sx={{ fontWeight: 600 }}>

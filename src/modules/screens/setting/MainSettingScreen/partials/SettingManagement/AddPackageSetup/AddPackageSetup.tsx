@@ -1,4 +1,4 @@
-import { Button, Select, styled } from '@mui/material';
+import { Select, styled } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,7 +15,7 @@ import { useFormik } from 'formik';
 import { packageSchema } from 'schemas';
 import { GroupMember } from 'types/PackageSetup/GroupMember';
 
-import { Box, MenuItem } from '@flyksoft/design/components';
+import { Box, Button, MenuItem } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import {
   FormControlLabel,
@@ -49,6 +49,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
   const { branches, isLoading } = useGetBranches();
   const { data: vats } = useGetVatsQuery();
 
+  const [loading, setLoading] = useState<boolean>(false);
 
   const { packageDetail, isLoading: isLoadingPackageDetail } =
     useGetPackageSettingsDetails(id);
@@ -60,12 +61,26 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
     }
   }, [props?.edit]);
   const onSubmit = async (values, actions) => {
-    console.log(values);
+    setLoading(true);
 
     if (!props.edit) {
-      await handleCreatePackageSetup(values);
+      await handleCreatePackageSetup(values, {
+        onSuccess() {
+          setLoading(false)
+        },
+        onError() {
+          setLoading(false)
+        }
+      });
     } else {
-      await handleEditPackage(values);
+      await handleEditPackage(values, {
+        onSuccess() {
+          setLoading(false)
+        },
+        onError() {
+          setLoading(false)
+        }
+      });
     }
   };
   useEffect(() => {
@@ -219,8 +234,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
         <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}>
           <Grid
             container
-            m={5}
-            mr={25}
+            m={3}
             p={2}
             sx={{
               borderRadius: (theme: any) => theme.spacing(2.5),
@@ -471,7 +485,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
               <Button variant='outlined' onClick={() => navigate(-1)}>
                 {t('Cancel')}
               </Button>
-              <Button sx={{ px: 4 }}
+              <Button variant='contained' loading={loading} sx={{ px: 4 }}
                 onClick={() => console.log(values)}
                 disabled={isSubmitting} type='submit'>
                 {props.edit ? t('Save') : t('Create')}
