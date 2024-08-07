@@ -2,8 +2,7 @@ import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue } from 'jotai';
 import React, { ReactNode, useEffect } from 'react';
-import { useDispatch } from 'react-redux';
-import { setUser } from 'reducers';
+
 
 interface WrapperProps {
   children: ReactNode;
@@ -11,7 +10,7 @@ interface WrapperProps {
 
 const Authentication: React.FC<WrapperProps> = ({ children }) => {
   const loginResponse = useAtomValue(loginResponseAtom);
-  const dispatch = useDispatch();
+
 
   useEffect(() => {
     const storedLoginData = localStorage.getItem('loginData');
@@ -36,21 +35,7 @@ const Authentication: React.FC<WrapperProps> = ({ children }) => {
     );
   }, []);
 
-  useEffect(() => {
-    const storedLoginData = localStorage.getItem('loginData');
-    if (
-      !storedLoginData &&
-      window.location.pathname !== '/v1/en/auth/login'
-    ) {
-      window.location.href = 'en/auth/login';
-    } else {
-      const userString = localStorage.getItem('user');
-      if (userString) {
-        const user = JSON.parse(userString);
-        dispatch(setUser(user));
-      }
-    }
-  }, [dispatch]);
+
 
   return <>{children}</>;
 };

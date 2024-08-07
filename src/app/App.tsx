@@ -3,14 +3,12 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { ClickToComponent } from 'click-to-react-component';
 import { Provider as JotaiProvider } from 'jotai';
 import { QueryClient, QueryClientProvider } from 'react-query';
-import { Provider } from 'react-redux';
 import { RouterProvider } from 'react-router-dom';
 import { RecoilRoot } from 'recoil';
 
 import { ThemeProvider } from '@flyksoft/design/theme';
 import { router } from '@flyksoft/routes';
 
-import store from '../store/store';
 
 import Authentication from './Authentication';
 
@@ -38,18 +36,16 @@ export const App = () => {
     <QueryClientProvider client={queryClient}>
       <JotaiProvider>
         <RecoilRoot>
-          <Provider store={store}>
-            <Authentication>
-              <ThemeProvider>
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                  <ClickToComponent />
-                  <ErrorSnakeBars />
-                  <SuccessSnakeBars />
-                  <RouterProvider router={router} />
-                </LocalizationProvider>
-              </ThemeProvider>
-            </Authentication>
-          </Provider>
+          <Authentication>
+            <ThemeProvider>
+              <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <ClickToComponent />
+                <ErrorSnakeBars />
+                <SuccessSnakeBars />
+                <RouterProvider router={router} />
+              </LocalizationProvider>
+            </ThemeProvider>
+          </Authentication>
         </RecoilRoot>
       </JotaiProvider>
     </QueryClientProvider>

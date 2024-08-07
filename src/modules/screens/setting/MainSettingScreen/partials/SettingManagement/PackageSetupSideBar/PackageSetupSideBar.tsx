@@ -9,6 +9,7 @@ import { AddFolder } from '@flyksoft/icons/svg/common/AddFolder';
 import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
 import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { ROUTES } from '@flyksoft/routes/router';
+import { Skeleton } from '@mui/material';
 export const PackageSetupSideBar = () => {
   const navigate = useNavigate();
   const { data: packages, isLoading } = useGetPackages();
@@ -33,7 +34,7 @@ export const PackageSetupSideBar = () => {
         >
           {t('Add Package')}
         </Button>
-        <Button
+        {/* <Button
           sx={{
             borderRadius: (theme) => theme.spacing(1.5),
             p: 0.5,
@@ -48,10 +49,17 @@ export const PackageSetupSideBar = () => {
           onClick={() => navigate(ROUTES.SETTING_PACKAGE_LIST.main.href)}
         >
           {t('Manual Package')}
-        </Button>
+        </Button> */}
         <Box>
 
-
+          {isLoading &&
+            (<>
+              <Skeleton variant='rectangular' width={"100%"} sx={{ mt: 1 }} />
+              <Skeleton variant='rectangular' width={"100%"} sx={{ mt: 1 }} />
+              <Skeleton variant='rectangular' width={"100%"} sx={{ mt: 1 }} />
+              <Skeleton variant='rectangular' width={"100%"} sx={{ mt: 1 }} />
+            </>)
+          }
           {!isLoading &&
             packages?.results?.map((pckg) => {
               return (
