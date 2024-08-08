@@ -806,6 +806,9 @@ export const useUpdateServiceLocation = (serviceId: string) => {
       onSuccess: () => {
         setSuccessMessage('Service locations were updated');
         queryClient.refetchQueries('serviceLocations');
+        queryClient.invalidateQueries('services');
+        queryClient.invalidateQueries('serviceDetails');
+        queryClient.invalidateQueries('servicesQuery');
       },
       onError: (error: any) => {
         setErrorMessage(error.message);
