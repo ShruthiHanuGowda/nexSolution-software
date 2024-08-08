@@ -188,8 +188,8 @@ export const branchUploadSchema = yup.object().shape({
   }),
   profile: yup.object().optional(),
   images: yup.array().optional(),
-  emailCode: yup.string().trim().required(),
-  mobileCode: yup.string().trim().required(),
+  emailCode: yup.string().trim().nullable(),
+  mobileCode: yup.string().trim().nullable(),
   location: yup.object().optional(),
   tags: yup.array(yup.string().trim()).min(1, 'At least one tag is required'),
 });

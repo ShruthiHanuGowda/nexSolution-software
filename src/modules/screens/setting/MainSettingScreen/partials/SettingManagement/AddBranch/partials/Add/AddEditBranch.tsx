@@ -30,7 +30,7 @@ import FormikSelect from '@flyksoft/design/components/formik/FormikSelect';
 import UploadImages from '@flyksoft/design/components/formik/UploadImages';
 import { Grid } from '@flyksoft/design/components/importer';
 import { ROUTES } from '@flyksoft/routes/router';
-import {DateTime} from 'luxon';
+
 
 import MapComponent from '../../../../../../../../Components/Share/MapComponent';
 
@@ -40,7 +40,7 @@ export const AddEditBranch = () => {
   const [mobileVerificationSent, setMobileVerificationSent] = useState(false);
   const [emailVerificationSent, setEmailVerificationSent] = useState(false);
   const [activeTimer, setActiveTimer] = useState(false);
-  const { requestMobileVerifyCode} =
+  const { requestMobileVerifyCode } =
     useVerifyMobile();
   const { requestEmailVerifyCode } =
     useVerifyEmail();
@@ -52,7 +52,7 @@ export const AddEditBranch = () => {
   const { t } = useTranslation();
 
   const [timer, setTimer] = useState<number>(120);
-  const [checkInterval , setCheckInterval ] = useState<any|null>(null);
+  const [checkInterval, setCheckInterval] = useState<any | null>(null);
   const handleSendMobileCode = async (formik: FormikProps<TBranch>) => {
     try {
       await requestMobileVerifyCode(formik.values.phone!);
@@ -64,7 +64,7 @@ export const AddEditBranch = () => {
   };
   const handleSendEmailCode = async (formik: FormikProps<TBranch>) => {
     try {
-      // await requestEmailVerifyCode(formik.values.email);
+      await requestEmailVerifyCode(formik.values.email);
       setEmailVerificationSent(true);
       setActiveTimer(true);
     } catch (e) {
@@ -78,11 +78,11 @@ export const AddEditBranch = () => {
       if (emailVerificationSent) {
 
         if (!checkInterval) {
-          
+
           const interval = setInterval(() => {
-  
+
             setTimer((prevProgress) => prevProgress - 1);
-  
+
           }, 1000);
           setCheckInterval(interval);
         }
@@ -92,11 +92,11 @@ export const AddEditBranch = () => {
 
       if (mobileVerificationSent) {
         if (!checkInterval) {
-          
+
           const interval = setInterval(() => {
-  
+
             setTimer((prevProgress) => prevProgress - 1);
-  
+
           }, 1000);
           setCheckInterval(interval);
         }
@@ -114,15 +114,15 @@ export const AddEditBranch = () => {
     };
   }, [timer]);
 
-  function convertSecondsToTime(seconds:number) {
-   
+  function convertSecondsToTime(seconds: number) {
+
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
 
     const paddedSeconds = remainingSeconds.toString().padStart(2, '0');
 
     return `${minutes}:${paddedSeconds}`;
-}
+  }
 
   const containerStyles = useMemo(
     () =>
@@ -182,6 +182,7 @@ export const AddEditBranch = () => {
         >
           <Grid item mb={3} lg={isInEditMode ? 8 : 0}>
             <Body2
+            component="div"
               sx={{
                 color: (theme) => theme.palette.text.primary,
                 fontWeight: 600,
@@ -194,6 +195,7 @@ export const AddEditBranch = () => {
             </Body2>
             <Grid item mb={2}>
               <Body2
+              component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -211,6 +213,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item mb={2}>
               <Body2
+              component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -224,6 +227,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item mb={2}>
               <Body2
+              component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -239,6 +243,7 @@ export const AddEditBranch = () => {
               <Grid container sx={{ justifyContent: 'space-between' }}>
                 <Grid item lg={5}>
                   <Body2
+                  component="div"
                     sx={{
                       color: (theme) => theme.palette.text.primary,
                       fontWeight: 600,
@@ -252,6 +257,7 @@ export const AddEditBranch = () => {
                 </Grid>
                 <Grid item lg={5}>
                   <Body2
+                  component="div"
                     sx={{
                       color: (theme) => theme.palette.text.primary,
                       fontWeight: 600,
@@ -267,6 +273,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item mb={2}>
               <Body2
+              component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -314,6 +321,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item mb={2}>
               <Body2
+              component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -344,6 +352,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item>
               <Body2
+              component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -360,12 +369,13 @@ export const AddEditBranch = () => {
               />
             </Grid>
             <Grid item mt={4} mb={4}>
-              <Body2 fontSize={16} fontWeight={600}>
+              <Body2 component="div" fontSize={16} fontWeight={600}>
                 {t('Contact Details')}
               </Body2>
             </Grid>
             <Grid item mb={3}>
               <Body2
+                component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -383,6 +393,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item mb={3}>
               <Body2
+              component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -420,7 +431,7 @@ export const AddEditBranch = () => {
               />
             </Grid>
             <Grid item mb={4} mt={4}>
-              <Body2 fontSize={16} fontWeight={600}>
+              <Body2  component="div" fontSize={16} fontWeight={600}>
                 {t('Tax')}
               </Body2>
             </Grid>
@@ -450,13 +461,14 @@ export const AddEditBranch = () => {
             {(props.values.email || props.values.phone?.number) && (
               <>
                 <Grid item mb={4} mt={4}>
-                  <Body2 fontSize={16} fontWeight={600}>
+                  <Body2 fontSize={16} fontWeight={600} component="div">
                     {t('Verification')}
                   </Body2>
                 </Grid>
                 {props.values.email && (
                   <Grid item mb={2}>
                     <Body2
+                      component="div"
                       sx={{
                         color: (theme) => theme.palette.text.primary,
                         fontWeight: 600,
@@ -468,7 +480,7 @@ export const AddEditBranch = () => {
                       <b>{props.values.email}</b>
                     </Body2>
                     <FormikInputText
-                   
+
                       name='emailCode'
                       placeholder={t('Verification code')}
                     />
@@ -483,7 +495,7 @@ export const AddEditBranch = () => {
                       disabled={activeTimer}
                       sx={{ all: 'unset', cursor: 'pointer' }}
                     >
-                      <Body2 fontSize={14} fontWeight={500} sx={{ color: activeTimer ? '#7c7c7c' : '#5546A0' , cursor: activeTimer? 'default':'pointer'}}>
+                      <Body2  component="div" fontSize={14} fontWeight={500} sx={{ color: activeTimer ? '#7c7c7c' : '#5546A0', cursor: activeTimer ? 'default' : 'pointer' }}>
                         {activeTimer
                           ? convertSecondsToTime(timer)
                           : t('Send a new code')}
@@ -494,6 +506,7 @@ export const AddEditBranch = () => {
                 {props.values.phone?.number && (
                   <Grid item mb={2}>
                     <Body2
+                      component="div"
                       sx={{
                         color: (theme) => theme.palette.text.primary,
                         fontWeight: 600,
@@ -505,7 +518,7 @@ export const AddEditBranch = () => {
                       {joinPhonePrefixAndNumber(props.values.phone)}
                     </Body2>
                     <FormikInputText
-                    
+
                       name='mobileCode'
                       placeholder={t('Verification code')}
                     />
@@ -520,7 +533,7 @@ export const AddEditBranch = () => {
                       disabled={activeTimer}
                       sx={{ all: 'unset', cursor: 'pointer' }}
                     >
-                      <Body2 fontSize={14} fontWeight={500} sx={{ color: activeTimer ? '#7c7c7c' : '#5546A0', cursor: activeTimer? 'default':'pointer'}}>
+                      <Body2 component="div" fontSize={14} fontWeight={500} sx={{ color: activeTimer ? '#7c7c7c' : '#5546A0', cursor: activeTimer ? 'default' : 'pointer' }}>
                         {activeTimer
                           ? convertSecondsToTime(timer)
                           : t('Send a new code')}
