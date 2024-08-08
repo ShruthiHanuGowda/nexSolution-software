@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
@@ -30,6 +30,7 @@ import FormikSelect from '@flyksoft/design/components/formik/FormikSelect';
 import UploadImages from '@flyksoft/design/components/formik/UploadImages';
 import { Grid } from '@flyksoft/design/components/importer';
 import { ROUTES } from '@flyksoft/routes/router';
+import {DateTime} from 'luxon';
 
 import MapComponent from '../../../../../../../../Components/Share/MapComponent';
 
@@ -38,9 +39,10 @@ export const AddEditBranch = () => {
   const theme = useTheme();
   const [mobileVerificationSent, setMobileVerificationSent] = useState(false);
   const [emailVerificationSent, setEmailVerificationSent] = useState(false);
-  const { requestMobileVerifyCode, isLoading: sendMobileCodeLoading } =
+  const [activeTimer, setActiveTimer] = useState(false);
+  const { requestMobileVerifyCode} =
     useVerifyMobile();
-  const { requestEmailVerifyCode, isLoading: sendEmailCodeLoading } =
+  const { requestEmailVerifyCode } =
     useVerifyEmail();
   const [searchParams] = useSearchParams();
   const { addBranch, isLoading: addBranchLoading } = useAddBranch();
@@ -48,22 +50,79 @@ export const AddEditBranch = () => {
   const isInEditMode = !!searchParams.get('id');
   const { branch } = useGetBranchID(searchParams.get('id') as string);
   const { t } = useTranslation();
+
+  const [timer, setTimer] = useState<number>(120);
+  const [checkInterval , setCheckInterval ] = useState<any|null>(null);
   const handleSendMobileCode = async (formik: FormikProps<TBranch>) => {
     try {
       await requestMobileVerifyCode(formik.values.phone!);
       setMobileVerificationSent(true);
+      setActiveTimer(true);
     } catch (e) {
       console.log(e);
     }
   };
   const handleSendEmailCode = async (formik: FormikProps<TBranch>) => {
     try {
-      await requestEmailVerifyCode(formik.values.email);
+      // await requestEmailVerifyCode(formik.values.email);
       setEmailVerificationSent(true);
+      setActiveTimer(true);
     } catch (e) {
       console.log(e);
     }
   };
+
+  useEffect(() => {
+    if (activeTimer) {
+
+      if (emailVerificationSent) {
+
+        if (!checkInterval) {
+          
+          const interval = setInterval(() => {
+  
+            setTimer((prevProgress) => prevProgress - 1);
+  
+          }, 1000);
+          setCheckInterval(interval);
+        }
+
+      }
+
+
+      if (mobileVerificationSent) {
+        if (!checkInterval) {
+          
+          const interval = setInterval(() => {
+  
+            setTimer((prevProgress) => prevProgress - 1);
+  
+          }, 1000);
+          setCheckInterval(interval);
+        }
+
+      }
+    }
+
+  }, [mobileVerificationSent, emailVerificationSent]);
+
+  useEffect(() => {
+    if (timer <= 0) {
+      setActiveTimer(false);
+      setEmailVerificationSent(false);
+      setTimer(120);
+    };
+  }, [timer]);
+
+  function convertSecondsToTime(seconds:number) {
+   
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+
+    const paddedSeconds = remainingSeconds.toString().padStart(2, '0');
+
+    return `${minutes}:${paddedSeconds}`;
+}
 
   const containerStyles = useMemo(
     () =>
@@ -81,7 +140,7 @@ export const AddEditBranch = () => {
             width: isInEditMode ? 'auto' : '600px', // Adjust as needed for screens under 800px
           },
         },
-       
+
       }) as GridProps<'form'>,
     [isInEditMode]
   );
@@ -161,7 +220,7 @@ export const AddEditBranch = () => {
               >
                 {t('Address')}
               </Body2>
-              <FormikInputText   required name='address' placeholder={t('Address')} />
+              <FormikInputText required name='address' placeholder={t('Address')} />
             </Grid>
             <Grid item mb={2}>
               <Body2
@@ -174,7 +233,7 @@ export const AddEditBranch = () => {
               >
                 {t('City')}
               </Body2>
-              <FormikInputText  required name='city' placeholder={t('City')} />
+              <FormikInputText required name='city' placeholder={t('City')} />
             </Grid>
             <Grid item mb={2}>
               <Grid container sx={{ justifyContent: 'space-between' }}>
@@ -189,7 +248,7 @@ export const AddEditBranch = () => {
                   >
                     {t('State')}
                   </Body2>
-                  <FormikInputText   required name='state' placeholder={t('State')} />
+                  <FormikInputText required name='state' placeholder={t('State')} />
                 </Grid>
                 <Grid item lg={5}>
                   <Body2
@@ -202,7 +261,7 @@ export const AddEditBranch = () => {
                   >
                     {t('Zip Code')}
                   </Body2>
-                  <FormikInputText   required name='zipcode' placeholder={t('Zip Code')} />
+                  <FormikInputText required name='zipcode' placeholder={t('Zip Code')} />
                 </Grid>
               </Grid>
             </Grid>
@@ -264,7 +323,7 @@ export const AddEditBranch = () => {
               >
                 {t('Gender')}
               </Body2>
-              <FormikSelect   required name='gender' fullWidth placeholder='Select gender'>
+              <FormikSelect required name='gender' fullWidth placeholder='Select gender'>
                 {[
                   { value: 'female', lable: t('For Female') },
                   { value: 'male', lable: t('For Male') },
@@ -276,7 +335,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item sx={{ position: 'relative', overflow: 'hidden' }}>
               <MapComponent
-              
+
                 location={props.values.location!}
                 onLocationChange={(location) =>
                   props.setFieldValue('location', location)
@@ -334,7 +393,7 @@ export const AddEditBranch = () => {
                 {t('Phone Number')}
               </Body2>
               <MuiTelInput
-              required
+                required
                 defaultCountry='AE'
                 sx={{
                   '& .MuiButtonBase-root': {
@@ -409,6 +468,7 @@ export const AddEditBranch = () => {
                       <b>{props.values.email}</b>
                     </Body2>
                     <FormikInputText
+                   
                       name='emailCode'
                       placeholder={t('Verification code')}
                     />
@@ -418,14 +478,14 @@ export const AddEditBranch = () => {
                       onClick={() =>
                         emailVerificationSent
                           ? undefined
-                          : () => handleSendEmailCode(props)
+                          : handleSendEmailCode(props)
                       }
-                      disabled={sendEmailCodeLoading}
+                      disabled={activeTimer}
                       sx={{ all: 'unset', cursor: 'pointer' }}
                     >
-                      <Body2 fontSize={11} fontWeight={500}>
-                        {emailVerificationSent
-                          ? t('Verification sent')
+                      <Body2 fontSize={14} fontWeight={500} sx={{ color: activeTimer ? '#7c7c7c' : '#5546A0' , cursor: activeTimer? 'default':'pointer'}}>
+                        {activeTimer
+                          ? convertSecondsToTime(timer)
                           : t('Send a new code')}
                       </Body2>
                     </Box>
@@ -445,6 +505,7 @@ export const AddEditBranch = () => {
                       {joinPhonePrefixAndNumber(props.values.phone)}
                     </Body2>
                     <FormikInputText
+                    
                       name='mobileCode'
                       placeholder={t('Verification code')}
                     />
@@ -454,14 +515,14 @@ export const AddEditBranch = () => {
                       onClick={() =>
                         mobileVerificationSent
                           ? undefined
-                          : () => handleSendMobileCode(props)
+                          : handleSendMobileCode(props)
                       }
-                      disabled={sendMobileCodeLoading}
+                      disabled={activeTimer}
                       sx={{ all: 'unset', cursor: 'pointer' }}
                     >
-                      <Body2 fontSize={11} fontWeight={500}>
-                        {mobileVerificationSent
-                          ? t('Verification sent')
+                      <Body2 fontSize={14} fontWeight={500} sx={{ color: activeTimer ? '#7c7c7c' : '#5546A0', cursor: activeTimer? 'default':'pointer'}}>
+                        {activeTimer
+                          ? convertSecondsToTime(timer)
                           : t('Send a new code')}
                       </Body2>
                     </Box>

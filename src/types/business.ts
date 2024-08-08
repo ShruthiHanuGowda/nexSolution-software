@@ -20,8 +20,8 @@ export type TBranch = {
   description?: string;
   email: string;
   phone?: TPhone;
-  emailCode?: string;
-  mobileCode?: string;
+  emailCode?: string|null;
+  mobileCode?: string|null;
   vatType: TVatType;
   profile?: TFile;
   images?: TFile[];
