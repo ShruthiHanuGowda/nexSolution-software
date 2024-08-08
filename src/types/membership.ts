@@ -1,4 +1,4 @@
-import { TService } from './TService';
+import { GetMembershipDetailsResponse } from 'apis/settings/membershipApis';
 
 export type TMembership = {
   id: string;
@@ -28,8 +28,8 @@ export type TMembershipItem = {
   id: string;
   quantity: number;
   discount: string;
-  services: Omit<TService, 'services'>[];
-  products: string[];
+  services: GetMembershipDetailsResponse['items'][0]['services'];
+  products: GetMembershipDetailsResponse['items'][0]['products'];
 };
 
 export type TAddMembershipItem = Omit<TMembershipItem, 'services'> & {
@@ -48,7 +48,7 @@ export const MEMBERSHIP_DEFAULT: TMembership = {
   period: 'monthly',
   expireMonths: 0,
   name: '',
-  description: '-',
+  description: '',
   productDiscount: {
     isActive: false,
     discount: 0,

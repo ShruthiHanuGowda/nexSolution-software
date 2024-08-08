@@ -25,7 +25,8 @@ interface IDefault {
     currencyType: string;
     items: {
         id: string;
-        price: number;
+        price?: number;
+        discount?: string;
         quantity: number;
         products: {
             id: string;
@@ -42,7 +43,9 @@ interface IDefault {
 }
 export const MembershipAndPackageGroupItems: React.FC<{
     onChange: (groupItems: GroupMember[]) => void,
-    default?: IDefault
+    default?: IDefault,
+    enableDiscountMode?: boolean,
+    disableProducts?: boolean,
 }> = (props) => {
     const { t } = useTranslation();
     const [groupItems, setGroupItems] = useState<GroupMember[]>([]);
@@ -73,7 +76,8 @@ export const MembershipAndPackageGroupItems: React.FC<{
                 addServiceActivated: false,
                 addProductActivated: false,
                 quantity: item.quantity,
-                price: item.price,
+                price: item?.price ?? 0,
+                discount: item?.discount ?? '0',
 
             })
         }
@@ -126,6 +130,7 @@ export const MembershipAndPackageGroupItems: React.FC<{
             addProductActivated: false,
             quantity: 1,
             price: 10,
+            discount: '10',
         }]);
     }
 
@@ -170,9 +175,9 @@ export const MembershipAndPackageGroupItems: React.FC<{
                     <TableRow>
                         <TableCell>{t('Service Group')}</TableCell>
                         <TableCell>&nbsp;</TableCell>
-                        <TableCell>{t('Price')}</TableCell>
+                        {!props.enableDiscountMode && <TableCell>{t('Price')}</TableCell>}
                         <TableCell>{t('Visit')}</TableCell>
-                        <TableCell>{t('Group Price')}</TableCell>
+                        <TableCell>{props.enableDiscountMode ? t('Discount') : t('Group Price')}</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody
@@ -230,22 +235,28 @@ export const MembershipAndPackageGroupItems: React.FC<{
                                             >
                                                 {t('service')}
                                             </Button>
-                                            or
-                                            <Button
-                                                sx={{ px: 0.5, m: 0 }}
-                                                onClick={() => {
-                                                    setGroupItems(groupItems.map(item => {
-                                                        if (item.id == group.id) {
-                                                            item.addProductActivated = true;
-                                                            item.addServiceActivated = false;
-                                                        }
-                                                        return item;
-                                                    }));
-                                                }}
-                                                color='primary'
-                                            >
-                                                product
-                                            </Button>
+                                            {
+                                                !props.disableProducts && (
+                                                    <>
+                                                        or
+                                                        <Button
+                                                            sx={{ px: 0.5, m: 0 }}
+                                                            onClick={() => {
+                                                                setGroupItems(groupItems.map(item => {
+                                                                    if (item.id == group.id) {
+                                                                        item.addProductActivated = true;
+                                                                        item.addServiceActivated = false;
+                                                                    }
+                                                                    return item;
+                                                                }));
+                                                            }}
+                                                            color='primary'
+                                                        >
+                                                            product
+                                                        </Button>
+                                                    </>
+                                                )
+                                            }
                                             to group
                                         </Typography>
                                     </Box>
@@ -289,15 +300,20 @@ export const MembershipAndPackageGroupItems: React.FC<{
                                         )}
                                 </TableCell>
                                 <TableCell></TableCell>
-                                <TableCell>
-                                    <Box display='flex' sx={{ mt: 1 }} flexDirection='column'>
-                                        <Body2 fontSize={14} fontWeight={500}>
-                                            {t('AED')}
-                                            {(group?.quantity ?? 0) > 0 ? Number((group?.price ?? 0) / (group?.quantity ?? 0)).toFixed(2) : "0.00"}
-                                        </Body2>
-                                        <Body2 sx={{ color: '#808080' }}>{t('Per service')}</Body2>
-                                    </Box>
-                                </TableCell>
+                                {
+                                    !props.enableDiscountMode && (
+                                        <TableCell>
+                                            <Box display='flex' sx={{ mt: 1 }} flexDirection='column'>
+                                                <Body2 fontSize={14} fontWeight={500}>
+                                                    {t('AED')}
+                                                    {(group?.quantity ?? 0) > 0 ? Number((group?.price ?? 0) / (group?.quantity ?? 0)).toFixed(2) : "0.00"}
+                                                </Body2>
+                                                <Body2 sx={{ color: '#808080' }}>{t('Per service')}</Body2>
+                                            </Box>
+                                        </TableCell>
+                                    )
+                                }
+
                                 <TableCell>
                                     <InputText
                                         inputProps={{
@@ -328,12 +344,13 @@ export const MembershipAndPackageGroupItems: React.FC<{
                                             },
                                         }}
                                         sx={{ width: '100px' }}
-                                        type='number'
-                                        value={group.price || undefined}
+                                        type={props.enableDiscountMode ? 'text' : 'number'}
+                                        value={(props.enableDiscountMode ? group.discount : group.price) || undefined}
                                         onChange={(e) => {
                                             setGroupItems(groupItems.map(item => {
                                                 if (item.id == group.id) {
                                                     item.price = Number(e.target.value);
+                                                    item.discount = e.target.value;
                                                 }
                                                 return item;
                                             }));

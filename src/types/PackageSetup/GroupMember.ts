@@ -15,5 +15,6 @@ export type GroupMember = {
   addServiceActivated: boolean;
   addProductActivated: boolean;
   quantity: number | null;
-  price: number | null;
+  price?: number | null;
+  discount?: string | null;
 };

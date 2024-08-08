@@ -67,7 +67,22 @@ export interface GetMembershipDetailsResponse {
   enableSaleOnline: boolean;
   expireMonths: number;
   id: string;
-  items: Item[];
+  items: {
+    id: string,
+    discount: string;
+    products: {
+      id: string;
+      name: string;
+      [property: string]: any;
+    }[];
+    quantity: number;
+    services: {
+      id: string;
+      name: string;
+      [property: string]: any;
+    }[];
+    [property: string]: any;
+  }[];
   name: string;
   period: "monthly" | "quaterly" | "yearly";
   price: number;
@@ -89,28 +104,17 @@ export interface GetMembershipDetailsResponse {
   [property: string]: any;
 }
 
-export interface Item {
-  discount: string;
-  products?: {
-    id: string;
-    name: string;
-    [property: string]: any;
-  }[];
-  quantity: number;
-  services?: {
-    id: string;
-    name: string;
-    [property: string]: any;
-  }[];
-  [property: string]: any;
-}
 
 export const useGetMembershipSettingsDetails = (id?: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
-  const { data: membership, isLoading } = useQuery<GetMembershipDetailsResponse>({
+  const { data: membership, isLoading } = useQuery<GetMembershipDetailsResponse | undefined>({
     queryKey: ['membership', id, branchId],
-    queryFn: () =>
-      axios.get(`${BASE_URL}/membership/${id}/details`).then((x) => x.data as GetMembershipDetailsResponse),
+    queryFn: () => {
+      if (!id) {
+        return;
+      }
+      return axios.get(`${BASE_URL}/membership/${id}/details`).then((x) => x.data as GetMembershipDetailsResponse)
+    },
     enabled: !!id,
   });
 
