@@ -1,14 +1,11 @@
-import { useState, useEffect } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
 import { Body2, Box, Button } from '@flyksoft/design';
-import { addItem } from 'reducers/index';
-import { useDispatch } from 'react-redux';
+import { Grid } from '@flyksoft/design/components/importer';
 import { WYSEditor } from '@flyksoft/modules/Components/WYSEditor/WYSEditor';
+import { useTheme } from '@mui/system';
+import { addItem } from 'reducers/index';
 
 export const FormTextBlock = (props) => {
   const theme = useTheme();
-  const dispatch = useDispatch();
 
   return (
     <>

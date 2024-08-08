@@ -27,7 +27,7 @@ export type TAddMembership = Omit<TMembership, 'items' | 'id'> & {
 export type TMembershipItem = {
   id: string;
   quantity: number;
-  price: number;
+  discount: string;
   services: Omit<TService, 'services'>[];
   products: string[];
 };
@@ -63,5 +63,5 @@ export const MEMBERSHIP_DEFAULT: TMembership = {
   enableOnTopOfDailydeal: false,
   enableOnTopOfOtherDiscount: false,
   rewardPoints: 0,
-  items: [],
+  items: [] as any[],
 };

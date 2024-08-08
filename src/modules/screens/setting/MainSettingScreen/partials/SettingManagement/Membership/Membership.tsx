@@ -255,10 +255,9 @@ export const Membership = () => {
                           ))}
                         </TableCell>
                         <TableCell align='left'>
-                          AED&nbsp;
                           {item?.discount}
                         </TableCell>
-                        <TableCell align='center'>1</TableCell>
+                        <TableCell align='center'>{item?.quantity}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>

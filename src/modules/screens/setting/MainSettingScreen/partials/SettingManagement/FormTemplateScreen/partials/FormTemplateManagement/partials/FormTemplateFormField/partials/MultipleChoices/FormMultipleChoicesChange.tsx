@@ -1,18 +1,15 @@
-import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
 import { Body2, Box, Button, FormControlLabel, Switch } from '@flyksoft/design';
+import { Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { addItem } from 'reducers/index';
-import { useDispatch } from 'react-redux';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
+import { useTheme } from '@mui/system';
+import { useState } from 'react';
 
 export const FormMultipleChoices = (props) => {
   const [birthday, setBirthday] = useState('');
   const [availableOption, setAvailableOption] = useState([{ id: 1 }])
   const theme = useTheme();
-  const dispatch = useDispatch();
 
   const addOption = () => {
     setAvailableOption((prevState) => [...prevState, { id: availableOption.length + 1 }])
@@ -141,7 +138,7 @@ export const FormMultipleChoices = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem('dropdown')); props.onChange('Multiple Choice') } }}
+                onClick={() => { { props.onChange('Multiple Choice') } }}
               >
                 Save
               </Button>

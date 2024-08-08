@@ -1,16 +1,14 @@
-import { useState, useEffect } from 'react';
+import { Body2, Box, Button } from '@flyksoft/design';
 import { Grid } from '@flyksoft/design/components/importer';
 import { useTheme } from '@mui/system';
-import { Body2, Box, Button, FormControlLabel, Switch } from '@flyksoft/design';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { useState } from 'react';
 import { addItem } from 'reducers/index';
-import { useDispatch } from 'react-redux';
 
 export const FormAppointmentDetails = (props) => {
   const [email, setEmail] = useState('');
   const [emailAdd, setEmailAdd] = useState('');
   const theme = useTheme();
-  const dispatch = useDispatch();
+
 
   return (
     <>

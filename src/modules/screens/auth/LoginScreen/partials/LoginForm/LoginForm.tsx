@@ -2,9 +2,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import { useLoginMutation } from 'apis/Login/AuthApi';
 import { useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
-import { setUser } from 'reducers';
 
 import {
   Body2,
@@ -31,7 +29,6 @@ export const LoginForm = () => {
 
   const loginMutation = useLoginMutation();
 
-  const dispatch = useDispatch();
 
   const loginHandlerSubmit = () => {
     setLoading(true);
@@ -44,7 +41,7 @@ export const LoginForm = () => {
       {
         onSuccess: (loginResult) => {
           //TODO:remove after migrate to react query
-          dispatch(setUser(loginResult));
+
           setLoading(false);
           setSuccess("Successfully Logged in");
           navigate('/en');

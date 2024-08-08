@@ -1,29 +1,27 @@
-import { useState } from 'react';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
+import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { ClickText } from '@flyksoft/modules/Components/ClickText/ClickText';
 import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
-import { FormEmailChange } from './partials/FormEmailChange/FormEmailChange';
-import { FormNameChange } from './partials/FormNameChange/FormNameChange';
-import { FormPhoneNumberChange } from './partials/FormPhoneNumberChange/FormPhoneNumberChange';
 import { FormAnswerChange } from './partials/FormAnswerChange/FormAnswerChange';
+import { FormAppointmentDetails } from './partials/FormAppointmentDetails/FormAppointmentDetails';
 import { FormBirthdayChange } from './partials/FormBirthdayChange/FormBirthDayChange';
-import { FormDropdownChange } from './partials/FormDropDownChange/FormDropDownChange';
-import { FormMultipleChoices } from './partials/MultipleChoices/FormMultipleChoicesChange';
 import { FormChooseOne } from './partials/FormChooseOne/FormChooseOne';
-import { FormToggleChange } from './partials/FormToggleChange/FormToggleChange';
+import { FormDropdownChange } from './partials/FormDropDownChange/FormDropDownChange';
+import { FormEmailChange } from './partials/FormEmailChange/FormEmailChange';
 import { FormImageMarkup } from './partials/FormImageMarkup/FormImageMarkup';
 import { FormImageUpload } from './partials/FormImageUpload/FormImageUpload';
+import { FormLayoutChange } from './partials/FormLayoutChange/FormLayoutChange';
+import { FormNameChange } from './partials/FormNameChange/FormNameChange';
+import { FormPhoneNumberChange } from './partials/FormPhoneNumberChange/FormPhoneNumberChange';
 import { FormSignatureChange } from './partials/FormSignatureChange/FormSignatureChange';
 import { FormTextBlock } from './partials/FormTextBlockChange/FormTextBlockChange';
-import { FormAppointmentDetails } from './partials/FormAppointmentDetails/FormAppointmentDetails';
-import { FormLayoutChange } from './partials/FormLayoutChange/FormLayoutChange';
-import { ClickText } from '@flyksoft/modules/Components/ClickText/ClickText';
-import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
-import { ROUTES } from '@flyksoft/routes/router';
-import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
-import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import { FormToggleChange } from './partials/FormToggleChange/FormToggleChange';
+import { FormMultipleChoices } from './partials/MultipleChoices/FormMultipleChoicesChange';
 export const FormTemplateFormField = () => {
   const DropMenueItems = [
     {
@@ -38,7 +36,7 @@ export const FormTemplateFormField = () => {
     },
   ];
   const navigate = useNavigate();
-  const formField = useSelector((formField) => formField.formField);
+
   const [formType, setFormType] = useState('')
   const [FormList, setFormList] = useState([
     { title: 'First/Last Name', visited: false },

@@ -1,6 +1,6 @@
+import { Stack } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { Stack } from '@mui/material';
 
 import {
   Body2,
@@ -15,7 +15,7 @@ import {
 import { ROUTES } from '@flyksoft/routes/router';
 
 interface IPackageDetailList {
-  items: [];
+  items: any[];
 }
 
 export const PackageDetailList: React.FC<IPackageDetailList> = (props) => {

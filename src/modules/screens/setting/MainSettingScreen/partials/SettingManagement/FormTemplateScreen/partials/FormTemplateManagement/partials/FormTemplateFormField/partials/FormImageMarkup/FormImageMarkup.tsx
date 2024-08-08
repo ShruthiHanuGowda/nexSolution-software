@@ -1,8 +1,3 @@
-import { useState, useEffect } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
-import { addItem } from 'reducers/index';
-import { useDispatch } from 'react-redux';
 import {
   Body2,
   Box,
@@ -12,12 +7,15 @@ import {
   Select,
   Switch
 } from '@flyksoft/design/components';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
+import { FormControlLabel, Grid } from '@flyksoft/design/components/importer';
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
-import RadioGroup from '@mui/material/RadioGroup';
 import { UploadSvg } from '@flyksoft/icons/svg/common/UploadSvg';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
+import RadioGroup from '@mui/material/RadioGroup';
+import { useTheme } from '@mui/system';
+import { useState } from 'react';
+import { addItem } from 'reducers/index';
 
 const markuptools = [
   'Pen',
@@ -35,7 +33,6 @@ export const FormImageMarkup = (props) => {
   const [selectMarkup, setSelectMarkup] = useState<string[]>(['Select markup tools']);
   const [imageType, setImageType] = useState('')
   const theme = useTheme();
-  const dispatch = useDispatch();
 
   function handleImageTypeChange(event: React.ChangeEvent<HTMLInputElement>) {
     setImageType((event.target as HTMLInputElement).value);

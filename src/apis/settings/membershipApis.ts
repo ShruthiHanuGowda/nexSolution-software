@@ -69,7 +69,7 @@ export interface GetMembershipDetailsResponse {
   id: string;
   items: Item[];
   name: string;
-  period: "monthly" | "quanterly" | "yearly";
+  period: "monthly" | "quaterly" | "yearly";
   price: number;
   priceCustomization: number;
   productDiscount: {
