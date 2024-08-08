@@ -1,7 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import axios from 'axios';
 import { getErrorText } from 'helpers/timeclock';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { TAPIListResult } from 'types/common';
 import { TAddMembership, TMembership } from 'types/membership';
@@ -57,12 +57,60 @@ export const useGetAllMemberships = () => {
   return { memberships, isLoading };
 };
 
+export interface GetMembershipDetailsResponse {
+  allowAutoRenew: boolean;
+  branch: string;
+  currencyType: string;
+  description: string;
+  enableOnTopOfDailydeal: boolean;
+  enableOnTopOfOtherDiscount: boolean;
+  enableSaleOnline: boolean;
+  expireMonths: number;
+  id: string;
+  items: Item[];
+  name: string;
+  period: "monthly" | "quanterly" | "yearly";
+  price: number;
+  priceCustomization: number;
+  productDiscount: {
+    discount: number;
+    isActive: boolean;
+    [property: string]: any;
+  }
+  ;
+  rewardPoints: number;
+  serviceDiscount: {
+    discount: number;
+    isActive: boolean;
+    [property: string]: any;
+  }
+  ;
+  vat: string;
+  [property: string]: any;
+}
+
+export interface Item {
+  discount: string;
+  products?: {
+    id: string;
+    name: string;
+    [property: string]: any;
+  }[];
+  quantity: number;
+  services?: {
+    id: string;
+    name: string;
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
 export const useGetMembershipSettingsDetails = (id?: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
-  const { data: membership, isLoading } = useQuery<TMembership>({
+  const { data: membership, isLoading } = useQuery<GetMembershipDetailsResponse>({
     queryKey: ['membership', id, branchId],
     queryFn: () =>
-      axios.get(`${BASE_URL}/membership/${id}/details`).then((x) => x.data),
+      axios.get(`${BASE_URL}/membership/${id}/details`).then((x) => x.data as GetMembershipDetailsResponse),
     enabled: !!id,
   });
 

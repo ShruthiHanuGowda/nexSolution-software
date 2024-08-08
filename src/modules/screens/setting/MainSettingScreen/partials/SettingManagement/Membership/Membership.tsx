@@ -1,4 +1,3 @@
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ButtonBase, Skeleton, Stack, useMediaQuery } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
@@ -8,6 +7,7 @@ import {
   useGetMembershipSettingsDetails,
 } from 'apis/settings/membershipApis';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
 import { Subtitle3 } from '@flyksoft/design';
 import {
@@ -87,7 +87,7 @@ export const Membership = () => {
             border: (theme) => `2px solid ${theme.palette.grey[200]}`,
             backgroundColor: (theme) => theme.palette.background.paper,
             width: '90%', // Default width for larger screens
-            height: '700px',
+            minHeight: 'calc(100vh - 135px)',
             [theme.breakpoints.down('sm')]: {
               width: 'auto', // Set width to auto for screens under 800px
             },
@@ -96,7 +96,7 @@ export const Membership = () => {
         >
           <Grid
             mb={2}
-            Item
+            item
             sx={{ display: 'flex', justifyContent: 'space-between' }}
           >
             <Box>
@@ -183,9 +183,9 @@ export const Membership = () => {
             </Box>
           </Grid>
           <Grid item>
-            <Grid Item mt={4}>
+            <Grid item mt={4}>
               <TableContainer sx={{ overflowY: 'scroll' }} component={Paper}>
-                <Table sx={{ minWidth: 650 }} aria-label='simple table'>
+                <Table aria-label='simple table'>
                   <TableHead>
                     <TableRow>
                       <TableCell sx={{ fontWeight: 600 }}>
@@ -239,7 +239,7 @@ export const Membership = () => {
                           sx={{ fontWeight: 600, fontSize: 14 }}
                           scope='row'
                         >
-                          {item.services.map((service, index) => (
+                          {item?.services?.map((service, index) => (
                             <Stack
                               direction='row'
                               gap='4px'
