@@ -35,6 +35,11 @@ export const useEditBranch = () => {
     onSuccess: () => {
       queryClient.refetchQueries(['branches']);
       queryClient.refetchQueries(['branch']);
+      setAlert({
+        open: true,
+        message: 'Branch updated successfully',
+        severity: 'success',
+      });
     },
     onError: (e) => {
       if (isAxiosError(e)) {
@@ -61,6 +66,11 @@ export const useAddBranch = () => {
       axios.post(`${BASE_URL}/branch`, branch),
     onSuccess: () => {
       queryClient.refetchQueries(['branches']);
+      setAlert({
+        open: true,
+        message: 'Branch added successfully',
+        severity: 'success',
+      });
     },
     onError: (e) => {
       if (isAxiosError(e)) {
@@ -78,6 +88,7 @@ export const useAddBranch = () => {
     isLoading,
   };
 };
+
 
 export const useGetBranch = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);

@@ -11,6 +11,13 @@ export const useVerifyMobile = () => {
   const { mutateAsync: requestMobileVerifyCode, isLoading } = useMutation({
     mutationFn: (phone: TPhone) =>
       axios.post(`${BASE_URL}/sendMobileCode`, { phone }),
+    onSuccess: () => {
+      setAlert({
+        open: true,
+        message: 'The validation code has been sent to the phone number',
+        severity: 'success',
+      });
+    },
     onError: (e) => {
       if (isAxiosError(e)) {
         setAlert({
@@ -33,6 +40,13 @@ export const useVerifyEmail = () => {
   const { mutateAsync: requestEmailVerifyCode, isLoading } = useMutation({
     mutationFn: (email: string) =>
       axios.post(`${BASE_URL}/sendEmailCode`, { email }),
+    onSuccess:()=>{
+      setAlert({
+        open: true,
+        message: 'The validation code has been sent to the email',
+        severity: 'success',
+      });
+    },
     onError: (e: unknown) => {
       if (isAxiosError(e)) {
         setAlert({
