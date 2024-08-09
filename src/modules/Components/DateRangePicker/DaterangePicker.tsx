@@ -1,9 +1,10 @@
 
-import { ArrowLeft, ArrowRight } from '@flyksoft/icons/svg/common copy';
+import { ArrowLeft, ArrowRight, CloseSvg } from '@flyksoft/icons/svg/common copy';
 import './dateRangePicker.css';
 import { useEffect, useState } from 'react';
+import { CalendarIcon } from '@mui/x-date-pickers';
 
-function formatDate(dateString: string) {
+function formatNumberDate(dateString: string) {
     let [year, month, day] = dateString.split('-');
 
 
@@ -13,11 +14,11 @@ function formatDate(dateString: string) {
     return `${year}-${month}-${day}`;
 }
 
-function daysInMonth(month, year) {
+function daysInMonth(month: string, year: string) {
     return new Date(parseInt(year), parseInt(month) + 1, 0).getDate();
 }
 
-function getDatesBetween(startDate, endDate) {
+function getDatesBetween(startDate: string, endDate: string) {
     const dates: string[] = [];
     let currentDate = new Date(startDate);
 
@@ -33,6 +34,20 @@ function getDatesBetween(startDate, endDate) {
     return dates;
 }
 
+function formatDate(dateString: string, format: string) {
+    const date = new Date(dateString);
+
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+
+
+    return format
+        .replace('dd', day)
+        .replace('mm', month)
+        .replace('yyyy', String(year));
+}
+
 export const DateRangePicker = () => {
 
     const [date, setDate] = useState<Date>(new Date());
@@ -41,6 +56,7 @@ export const DateRangePicker = () => {
     const [startDate, setStartDate] = useState<string | null>(null);
     const [endDate, setEndDate] = useState<string | null>(null);
     const [betweenDates, setBetweenDates] = useState<string[]>([]);
+    const [isOpen, setIsOpen] = useState<boolean>(false);
 
     const handleUpdateMonth = (count: number) => {
 
@@ -55,35 +71,49 @@ export const DateRangePicker = () => {
 
         if (!startDate) {
             setBetweenDates([]);
-            return setStartDate(formatDate(e.target.value));
-        } else if (startDate == formatDate(e.target.value)) {
-            setBetweenDates([]);
-            setEndDate(null);
-            return setStartDate(formatDate(e.target.value));
-
-        } else if (formatDate(e.target.value) < startDate) {
-            setEndDate(startDate);
-            setStartDate(formatDate(e.target.value));
-          
-            return  setBetweenDates(getDatesBetween(formatDate(e.target.value), startDate));
-        } else if (!endDate) {
-            setBetweenDates(getDatesBetween(startDate, formatDate(e.target.value)));
-            return setEndDate(formatDate(e.target.value));
+            return setStartDate(formatNumberDate(e.target.value));
         } else if (startDate && endDate) {
-            setStartDate(formatDate(e.target.value));
+            setStartDate(formatNumberDate(e.target.value));
             setBetweenDates([]);
             return setEndDate(null);
+        } else if (formatNumberDate(e.target.value) < startDate) {
+            setEndDate(startDate);
+            setStartDate(formatNumberDate(e.target.value));
+            setBetweenDates(getDatesBetween(formatNumberDate(e.target.value), startDate));
+            return setIsOpen(false);
+        } else if (!endDate) {
+            setBetweenDates(getDatesBetween(startDate, formatNumberDate(e.target.value)));
+            setEndDate(formatNumberDate(e.target.value));
+
+            return setIsOpen(false);
         }
 
     }
+    const handleDoubleClick = (e) => {
 
+         if (startDate == formatNumberDate(e.target.value)) {
+            setBetweenDates([]);
+            setEndDate(null);
+            setStartDate(formatNumberDate(e.target.value));
+
+            return setIsOpen(false);
+
+        } 
+
+    }
+
+    const handleRemoveDates = () => {
+        setStartDate(null);
+        setEndDate(null);
+        setBetweenDates([]);
+    }
     useEffect(() => {
 
         const month = ["January", "February", "March", "April", "May", "June",
             "July", "August", "September", "October", "November", "December"][date.getMonth()];
         setHeaderDate(month + ' ' + date.getFullYear());
 
-        const days = daysInMonth(date.getMonth(), date.getFullYear());
+        const days = daysInMonth(String(date.getMonth()), String(date.getFullYear()));
         let newDays: { day: number, month: number, year: number }[] = [];
         for (let i = 1; i <= days; i++) {
             newDays.push({ day: i, month: date.getMonth(), year: date.getFullYear() });
@@ -95,36 +125,47 @@ export const DateRangePicker = () => {
 
     return (
         <>
-            <div className="datePicker">
-                <div className="datePickerHeader">
-                    <button className="arrow" onClick={() => handleUpdateMonth(-1)}>
-                        <ArrowLeft />
-                    </button>
-                    <h2 className="month">{headerDate}</h2>
-                    <button className="arrow" onClick={() => handleUpdateMonth(1)}>
-                        <ArrowRight />
-                    </button>
+            <div className="allParts">
+                <div className='dateInputBox'>
+                    <input type="text" className='dateRangeInput' onClick={() => setIsOpen(true)} name="dateRange" value={(startDate) ? `${formatDate(startDate, 'dd-mm-yyyy')} ${endDate ? 'to' : ''} ${(endDate) ? formatDate(endDate, 'dd-mm-yyyy') : ''}` : 'Select Date Range'} readOnly />
+                    {startDate ? <CloseSvg className='calendarSvg' onClick={handleRemoveDates} /> : <CalendarIcon className='calendarSvg' />}
                 </div>
-                <div className="datePickerBody">
-                    {dayOfMonths.map(date => (
-                        <div className={betweenDates.includes(formatDate(`${date.year}-${date.month}-${date.day}`)) ?
-                            "selectedDate"
-                            : "notSelectedDate"
-                        }>
-                            <button key={date.day} value={`${date.year}-${date.month}-${date.day}`} onClick={(e) => handleSelectedDate(e)} className={
-                                ((startDate == formatDate(`${date.year}-${date.month}-${date.day}`)
-                                    ||
-                                    (endDate == formatDate(`${date.year}-${date.month}-${date.day}`)
-                                    )))
-                                    ? 'selectedNumberOfDay'
-                                    : betweenDates.includes(formatDate(`${date.year}-${date.month}-${date.day}`)) ?
-                                    "betweenNumberOfDay"
-                                    :'numberOfDay'
+                <div className="datePicker" style={{ display: isOpen ? 'flex' : 'none' }} >
+                    <div className="datePickerHeader">
+                        <button className="arrow" onClick={() => handleUpdateMonth(-1)}>
+                            <ArrowLeft />
+                        </button>
+                        <h2 className="month">{headerDate}</h2>
+                        <button className="arrow" onClick={() => handleUpdateMonth(1)}>
+                            <ArrowRight />
+                        </button>
+                    </div>
+                    <div className="datePickerBody">
+                        {dayOfMonths.map(date => (
+                            <div className={betweenDates.includes(formatNumberDate(`${date.year}-${date.month}-${date.day}`)) ?
+                                "selectedDate"
+                                : "notSelectedDate"
                             }>
-                                {date.day}
-                            </button>
-                        </div>
-                    ))}
+                                <button
+                                    key={date.day}
+                                    value={`${date.year}-${date.month}-${date.day}`}
+                                    onClick={(e) => handleSelectedDate(e)}
+                                    onDoubleClick={(e)=>handleDoubleClick(e)}
+                                    className={
+                                        ((startDate == formatNumberDate(`${date.year}-${date.month}-${date.day}`)
+                                            ||
+                                            (endDate == formatNumberDate(`${date.year}-${date.month}-${date.day}`)
+                                            )))
+                                            ? 'selectedNumberOfDay'
+                                            : betweenDates.includes(formatNumberDate(`${date.year}-${date.month}-${date.day}`)) ?
+                                                "betweenNumberOfDay"
+                                                : 'numberOfDay'
+                                    }>
+                                    {date.day}
+                                </button>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </>

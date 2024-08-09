@@ -97,26 +97,9 @@ export const Expenses = () => {
             mt={6}
           >
             <Box>
-              <InputText
-                size='tiny'
-                sx={{
-                  width: '368px',
-                  '& .MuiInputBase-root': {
-                    borderRadius: (theme) => theme.spacing(1.9),
-                    backgroundColor: (theme) => theme.palette.background.paper,
-                    boxShadow: (theme) => theme.shadows[11],
-                    '& input ': {
-                      padding: '8px 16px',
-                    },
-                  },
-                }}
-                placeholder={t('Search by name or phone number')}
-                InputProps={{
-                  endAdornment: <SearchSvg />,
-                }}
-              />
+            
 
-{/* <DateRangePicker/> */}
+<DateRangePicker/>
             </Box>
             <Box mr={2} sx={{ display: 'flex', flexDirection: 'row' }}>
               <Box

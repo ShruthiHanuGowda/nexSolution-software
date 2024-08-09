@@ -1,4 +1,4 @@
-.datePicker{
+.datePicker {
     background-color: #fff;
     width: 400px;
     font-family: "Inter", "Quicksand";
@@ -8,8 +8,10 @@
     align-items: center;
     padding: 10px;
     border-radius: 10px;
+    position: absolute;
 }
-.arrow{
+
+.arrow {
     border-radius: 10px;
     background-color: none;
     border: none;
@@ -19,14 +21,14 @@
     justify-content: center;
 }
 
-.datePickerHeader{
+.datePickerHeader {
     display: flex;
     justify-content: space-between;
     padding: 10px;
     width: 100%;
 }
 
-.datePickerBody{
+.datePickerBody {
     display: flex;
     width: 360px;
     flex-wrap: wrap;
@@ -34,7 +36,7 @@
     margin: 10px;
 }
 
-.numberOfDay{
+.numberOfDay {
     border-radius: 10px;
     margin: 5px;
     width: 30px;
@@ -46,7 +48,8 @@
     align-items: center;
     justify-content: center;
 }
-.selectedNumberOfDay{
+
+.selectedNumberOfDay {
     border-radius: 10px;
     margin: 5px;
     width: 30px;
@@ -60,7 +63,8 @@
     background-color: #5546A0;
     color: #fff;
 }
-.betweenNumberOfDay{
+
+.betweenNumberOfDay {
     margin: 5px;
     width: 30px;
     height: 30px;
@@ -74,19 +78,41 @@
     color: #fff;
 }
 
-.notSelectedDate{
+.notSelectedDate {
     margin-top: 5px;
-  
+
 }
+
 .selectedDate {
     margin-top: 5px;
     background-color: #6657b1;
     color: #fff;
 }
 
-.selectedDate:last-child{
-    border-radius: 0px 15px 15px 0px;
+
+
+.dateRangeInput {
+    width: 368px;
+    height: 42px;
+    border-radius: 12px;
+    outline: none;
+    border: 1px solid #7c7c7c;
+    font-size: 15px;
+    padding-left: 12px;
+    cursor: pointer;
 }
-.selectedDate:first-child{
-    border-radius: 15px 0px 0px 15px;
+
+.dateInputBox {
+    width: 368px;
+    position: relative;
+}
+
+.calendarSvg {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    right: 12px;
+    top:9px;
+    cursor: pointer;
+    color: #232323;
 }
