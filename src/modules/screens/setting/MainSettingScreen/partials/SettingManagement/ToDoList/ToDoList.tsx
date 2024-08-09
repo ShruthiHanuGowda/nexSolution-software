@@ -49,7 +49,7 @@ export const ToDoList = () => {
             <BusinessSetupSideBar />
           </Grid>
         )}
-        <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}>
+        <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}  sx={{   overflow: 'scroll',   height:'calc(100vh - 135px)'}}>
           <Grid item mt={4}>
             <Body2 fontWeight={600} fontSize={20}>
               {t('To-Do-list')}

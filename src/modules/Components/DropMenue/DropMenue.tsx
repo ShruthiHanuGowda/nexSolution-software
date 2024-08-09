@@ -1,4 +1,4 @@
-import { ButtonBase } from '@mui/material';
+import { ButtonBase, Link } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
@@ -23,7 +23,7 @@ export const DropMenue: React.FC<DropMenueType> = (props) => {
   const { verticalMenueSvg = true } = props;
   const { t } = useTranslation();
   return (
-    <ButtonBase onClick={(event) => event.stopPropagation()}>
+    <Link onClick={(event) => event.stopPropagation()}>
       <PopupState variant='popover' popupId='demo-popup-menu'>
         {(popupState) => (
           <>
@@ -55,6 +55,7 @@ export const DropMenue: React.FC<DropMenueType> = (props) => {
             >
               {props.items?.map((item) => (
                 <MenuItem
+                  key={item.lable}
                   sx={{ gap: 1, py: 0.5 }}
                   onClick={() => item.onClick(props.info)}
                 >
@@ -72,6 +73,6 @@ export const DropMenue: React.FC<DropMenueType> = (props) => {
           </>
         )}
       </PopupState>
-    </ButtonBase>
+    </Link>
   );
 };

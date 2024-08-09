@@ -270,6 +270,7 @@ export const SettingHome = () => {
       {settingList.map((settingItem) => {
         return (
           <Grid
+          key={settingItem.title}
             sx={{
               borderRadius: (theme: any) => theme.spacing(2.5),
               backgroundColor: (theme: any) => theme.palette.background.paper,

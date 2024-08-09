@@ -10,7 +10,7 @@ const ToDoItemSkeleton: FunctionComponent = () => {
     <Grid
       container
       p={2}
-      lg={8}
+ 
       sx={{
         borderRadius: (theme) => theme.spacing(2.5),
         border: (theme) => `2px solid ${theme.palette.grey[200]}`,
@@ -22,6 +22,7 @@ const ToDoItemSkeleton: FunctionComponent = () => {
       }}
       direction='column'
     >
+      <Grid item      lg={8}>
       <Grid
         item
         sx={{
@@ -32,13 +33,13 @@ const ToDoItemSkeleton: FunctionComponent = () => {
         }}
       >
         <Skeleton variant='text' width={200} height={20} />
-        <DropMenue items={[]} />
       </Grid>
       <Grid item>
         <Skeleton variant='text' width={80} height={15} />
       </Grid>
       <Grid item>
         <Skeleton variant='text' width={100} height={15} />
+      </Grid>
       </Grid>
     </Grid>
   );

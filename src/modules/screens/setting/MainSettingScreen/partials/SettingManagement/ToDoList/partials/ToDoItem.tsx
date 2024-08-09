@@ -37,7 +37,7 @@ const ToDoItem: FunctionComponent<Props> = ({ item }) => {
     <Grid
       container
       p={2}
-      lg={8}
+
       sx={{
         borderRadius: (theme) => theme.spacing(2.5),
         border: (theme) => `2px solid ${theme.palette.grey[200]}`,
@@ -49,27 +49,29 @@ const ToDoItem: FunctionComponent<Props> = ({ item }) => {
       }}
       direction='column'
     >
-      <Grid
-        item
-        sx={{
-          display: 'flex',
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          width: '100%',
-        }}
-      >
-        <Body2>{item.name}</Body2>
-        <DropMenue items={DropMenueItems} />
-      </Grid>
-      <Grid item>
-        <Body2 fontWeight={400} fontSize={12}>
-          {item.status}
-        </Body2>
-      </Grid>
-      <Grid item>
-        <Body2 fontWeight={400} fontSize={12}>
-          {item.date}
-        </Body2>
+      <Grid item lg={8}>
+        <Grid
+          item
+          sx={{
+            display: 'flex',
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            width: '100%',
+          }}
+        >
+          <Body2>{item.name}</Body2>
+          <DropMenue items={DropMenueItems} />
+        </Grid>
+        <Grid item>
+          <Body2 fontWeight={400} fontSize={12}>
+            {item.status}
+          </Body2>
+        </Grid>
+        <Grid item>
+          <Body2 fontWeight={400} fontSize={12}>
+            {item.date}
+          </Body2>
+        </Grid>
       </Grid>
     </Grid>
   );

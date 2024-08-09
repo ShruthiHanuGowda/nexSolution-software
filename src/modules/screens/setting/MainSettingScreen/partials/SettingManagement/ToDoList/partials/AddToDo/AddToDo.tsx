@@ -73,7 +73,7 @@ export const AddToDo = () => {
             <Grid
               container
               p={2}
-              lg={8}
+
               mt={4}
               sx={{
                 borderRadius: (theme) => theme.spacing(2.5),
@@ -86,95 +86,97 @@ export const AddToDo = () => {
               }}
               direction='column'
             >
-              <Grid item>
-                <Body2 fontSize={20} fontWeight={500}>
-                  {t('New List')}
-                </Body2>
-              </Grid>
-              <Grid item mt={4}>
-                <Body2
-                  sx={{
-                    color: (theme) => theme.palette.text.primary,
-                    fontWeight: 600,
-                  }}
-                  mb={1}
+              <Grid item lg={8}>
+                <Grid item>
+                  <Body2 fontSize={20} fontWeight={500}>
+                    {t('New List')}
+                  </Body2>
+                </Grid>
+                <Grid item mt={4}>
+                  <Body2
+                    sx={{
+                      color: (theme) => theme.palette.text.primary,
+                      fontWeight: 600,
+                    }}
+                    mb={1}
+                  >
+                    {t('List Name')}
+                  </Body2>
+                  <FormikInputText
+                    name='name'
+                    size='small'
+                    placeholder={t('Cleaning the massage room')}
+                  />
+                </Grid>
+                <Grid item mt={2}>
+                  <Body2
+                    sx={{
+                      color: (theme) => theme.palette.text.primary,
+                      fontWeight: 600,
+                    }}
+                    mb={1}
+                  >
+                    {t('Date')}
+                  </Body2>
+                  <FormikInputText
+                    type='date'
+                    name='date'
+                    size='small'
+                    placeholder='2/16/2024'
+                  />
+                </Grid>
+                <Grid item mt={2}>
+                  <Body2
+                    sx={{
+                      color: (theme) => theme.palette.text.primary,
+                      fontWeight: 600,
+                    }}
+                    mb={1}
+                  >
+                    {t('Status')}
+                  </Body2>
+                  <FormikSelect name='status' defaultValue='Done' fullWidth>
+                    {[
+                      { value: 'upcoming', lable: t('Upcoming') },
+                      { value: 'tomorrow', lable: t('Tomorrow') },
+                      { value: 'done', lable: t('Done') },
+                    ].map((i) => (
+                      <MenuItem key={i.value} value={i.value}>{i.lable}</MenuItem>
+                    ))}
+                  </FormikSelect>
+                </Grid>
+                <Grid item>
+                  <Body2
+                    sx={{
+                      fontWeight: 500,
+                    }}
+                    my={2}
+                  >
+                    {t('Description')}
+                  </Body2>
+                  <FormikInputText
+                    placeholder={t('Enter your description')}
+                    multiline
+                    rows={3}
+                    name='description'
+                  />
+                </Grid>
+                <Box
+                  sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
                 >
-                  {t('List Name')}
-                </Body2>
-                <FormikInputText
-                  name='name'
-                  size='small'
-                  placeholder={t('Cleaning the massage room')}
-                />
+                  <Link to={ROUTES.SETTING_TODO_LIST.main.href}>
+                    <Button variant='outlined'>{t('Cancel')}</Button>
+                  </Link>
+                  <Button
+                    type='submit'
+                    loading={props.isSubmitting}
+                    sx={{ px: 4 }}
+                    variant='contained'
+                  >
+                    {t('Save')}
+                  </Button>
+                </Box>
               </Grid>
-              <Grid item mt={2}>
-                <Body2
-                  sx={{
-                    color: (theme) => theme.palette.text.primary,
-                    fontWeight: 600,
-                  }}
-                  mb={1}
-                >
-                  {t('Date')}
-                </Body2>
-                <FormikInputText
-                  type='date'
-                  name='date'
-                  size='small'
-                  placeholder='2/16/2024'
-                />
-              </Grid>
-              <Grid item mt={2}>
-                <Body2
-                  sx={{
-                    color: (theme) => theme.palette.text.primary,
-                    fontWeight: 600,
-                  }}
-                  mb={1}
-                >
-                  {t('Status')}
-                </Body2>
-                <FormikSelect name='status' defaultValue='Done' fullWidth>
-                  {[
-                    { value: 'upcoming', lable: t('Upcoming') },
-                    { value: 'tomorrow', lable: t('Tomorrow') },
-                    { value: 'done', lable: t('Done') },
-                  ].map((i) => (
-                    <MenuItem value={i.value}>{i.lable}</MenuItem>
-                  ))}
-                </FormikSelect>
-              </Grid>
-              <Grid item>
-                <Body2
-                  sx={{
-                    fontWeight: 500,
-                  }}
-                  my={2}
-                >
-                  {t('Description')}
-                </Body2>
-                <FormikInputText
-                  placeholder={t('Enter your description')}
-                  multiline
-                  rows={3}
-                  name='description'
-                />
-              </Grid>
-              <Box
-                sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
-              >
-                <Link to={ROUTES.SETTING_TODO_LIST.main.href}>
-                  <Button variant='outlined'>{t('Cancel')}</Button>
-                </Link>
-                <Button
-                  type='submit'
-                  disabled={props.isSubmitting}
-                  sx={{ px: 4 }}
-                  variant='contained'
-                >
-                  {t('Save')}
-                </Button>
-              </Box>
             </Grid>
           </Grid>
         </Grid>
