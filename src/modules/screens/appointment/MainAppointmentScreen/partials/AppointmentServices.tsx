@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
 import { ListSubheader, Typography } from '@mui/material';
 import { useGetEmployeesServiceSearch } from 'apis/Employee/EmployeeApis';
 import { addMinutes, get24HourTimeFromISOString } from 'helpers/date';
 import { useAtom, useAtomValue } from 'jotai';
+import { useEffect, useState } from 'react';
 
 import {
   Autocomplete,
@@ -20,7 +20,15 @@ import ServiceComponent from './WaitListDrawer/AddServiceMenu/ServiceComponent';
 const AppointmentServices = ({ startTime }) => {
   const [serviceQuery, setServiceQuery] = useState(' ');
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
-  const [services, setServices] = useState([]);
+  const [services, setServices] = useState<{
+    category: string;
+    label: string;
+    service: string;
+    price: number;
+    duration: number;
+    employee: any;
+    startAt: string;
+  }[]>([]);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
 
@@ -43,7 +51,15 @@ const AppointmentServices = ({ startTime }) => {
     ) || [];
   useEffect(() => {
     // Calculate the new startAt for each service
-    let newServices = [];
+    let newServices: {
+      category: string;
+      label: string;
+      service: string;
+      price: number;
+      duration: number;
+      employee: any;
+      startAt: string;
+    }[] = [];
     let previousEnd = get24HourTimeFromISOString(startTime);
 
     newServices = services.map((service) => {

@@ -199,8 +199,8 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
               setCustomer={setCustomer}
               setShowAddCustomer={setShowAddCustomer}
               onChange={(val: any) => setAppointmentPreview(appointmentPreview.map(preview => {
-                preview.customerName = val.label;
-                preview.customerImage = val.image;
+                preview.customerName = val?.label;
+                preview.customerImage = val?.image;
                 return preview;
               }))}
             />

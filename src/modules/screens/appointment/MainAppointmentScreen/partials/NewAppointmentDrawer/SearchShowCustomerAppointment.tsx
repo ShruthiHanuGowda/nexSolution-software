@@ -29,7 +29,7 @@ const SearchShowCustomerAppointment = ({
   setCustomer,
   setShowAddCustomer,
   onChange,
-}: { customer: any, setCustomer: any, setShowAddCustomer: any, onChange?: (val: IAppointmentCustomer) => void }) => {
+}: { customer: any, setCustomer: any, setShowAddCustomer: any, onChange?: (val: IAppointmentCustomer | null) => void }) => {
   const [searchCustomerPhrase, setSearchCustomerPhrase] = useState(' ');
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
@@ -191,7 +191,8 @@ const SearchShowCustomerAppointment = ({
                     height: '20px',
                   }}
                   fill='#808080'
-                  onClick={() =>
+                  onClick={() => {
+                    onChange?.(null);
                     setAppointmentInfo({
                       ...appointmentInfo,
                       customer: {
@@ -199,6 +200,7 @@ const SearchShowCustomerAppointment = ({
                         id: '',
                       },
                     })
+                  }
                   }
                 />
               </Box>

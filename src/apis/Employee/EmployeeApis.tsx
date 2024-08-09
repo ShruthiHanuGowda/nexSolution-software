@@ -1,9 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useNavigate } from 'react-router-dom';
 import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios, { isAxiosError } from 'axios';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { INotificationOptions } from 'types';
 import { TPaginatedAPIResult } from 'types/common';
@@ -11,9 +11,9 @@ import { TEmployee } from 'types/Employee/common';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { CreateWorkingHour } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeInfo/partials/EmployeeWorkHours/partials/WorkHoursDateList/partials';
 import { ROUTES } from '@flyksoft/routes/router';
 import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
-import { CreateWorkingHour } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeInfo/partials/EmployeeWorkHours/partials/WorkHoursDateList/partials';
 
 interface GetEmployeeServicesResponse {
   results: {
@@ -174,7 +174,7 @@ export interface SetEmployeeServiceCommissionRequest {
   basic?: {
     percent?: number;
   };
-  serviceCommissionType?: 'basic'|'slidingScale';
+  serviceCommissionType?: 'basic' | 'slidingScale';
   sliding?: {
     tiers: {
       commission: number;
@@ -732,6 +732,24 @@ export const useGetEmployee = (employeeId: string) => {
   return { employeeDetails, isLoading, isError };
 };
 
+export interface SearchEmployeeServicesResponse {
+  results: {
+    name: string;
+    services: {
+      currencyType: string;
+      duration: number;
+      finishingTime?: number;
+      id: string;
+      name: string;
+      price: number;
+      processingTime?: number;
+      [property: string]: any;
+    }[];
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
 const fetchEmployeesServiceQuery = async (
   branchId: string,
   employeeId: string,
@@ -749,9 +767,10 @@ const fetchEmployeesServiceQuery = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<SearchEmployeeServicesResponse>;
 };
 export const useGetEmployeesServiceSearch = (
   query: string,
@@ -899,7 +918,7 @@ export const useGetEmployeeCompensation = (employeeId: string) => {
     isLoading,
     isError,
   } = useQuery({
-    queryKey: ['employeeCompensation',  employeeId, branchId],
+    queryKey: ['employeeCompensation', employeeId, branchId],
     queryFn: () =>
       axios
         .get(`${BASE_URL}/employee/${employeeId}/compensation`, {
@@ -1153,7 +1172,7 @@ export const useEmployeePassword = (employeeId: string) => {
 
 
 
-export const  useUpdateImageEmployee = (id:string) => {
+export const useUpdateImageEmployee = (id: string) => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -1163,16 +1182,16 @@ export const  useUpdateImageEmployee = (id:string) => {
     isLoading,
     isSuccess,
     isError
-  } =useMutation({
+  } = useMutation({
     mutationKey: ['image-employee', branchId],
-    mutationFn: (image:any) =>
+    mutationFn: (image: any) =>
       axios.patch(
         `${BASE_URL}/employee/${id}/image`,
         image,
         {
           headers: {
             branchId: branchId,
-            "Content-Type": "multipart/form-data" 
+            "Content-Type": "multipart/form-data"
 
           },
         }
@@ -1204,15 +1223,15 @@ export const  useUpdateImageEmployee = (id:string) => {
   };
 };
 
-export const  useUpdateActiveCommissionTypesEmployee = () => {
+export const useUpdateActiveCommissionTypesEmployee = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
   const mutation = useMutation({
     mutationKey: ['commission-employee', branchId],
-    mutationFn: ({id, body}:{id: string , body:ActiveCommissionTypes}) =>
+    mutationFn: ({ id, body }: { id: string, body: ActiveCommissionTypes }) =>
       axios.patch(
-        `${BASE_URL}/employee/${id}/activeCommissionTypes`,body,
+        `${BASE_URL}/employee/${id}/activeCommissionTypes`, body,
         {
           headers: {
             branchId: branchId,
@@ -1246,9 +1265,9 @@ export const useHandleServiceCommission = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const mutation = useMutation({
     mutationKey: ['commission-employee', branchId],
-    mutationFn: ({id, body}:{id: string , body:SetEmployeeServiceCommissionRequest}) =>
+    mutationFn: ({ id, body }: { id: string, body: SetEmployeeServiceCommissionRequest }) =>
       axios.patch(
-        `${BASE_URL}/employee/${id}/serviceCommission`,body,
+        `${BASE_URL}/employee/${id}/serviceCommission`, body,
         {
           headers: {
             branchId: branchId,
@@ -1283,9 +1302,9 @@ export const useHandleProductCommission = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const mutation = useMutation({
     mutationKey: ['commission-employee', branchId],
-    mutationFn: ({id, body}:{id: string , body:SetEmployeeProductCommissionRequest}) =>
+    mutationFn: ({ id, body }: { id: string, body: SetEmployeeProductCommissionRequest }) =>
       axios.patch(
-        `${BASE_URL}/employee/${id}/productCommission`,body,
+        `${BASE_URL}/employee/${id}/productCommission`, body,
         {
           headers: {
             branchId: branchId,
@@ -1319,9 +1338,9 @@ export const useHandleHourlyCommission = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const mutation = useMutation({
     mutationKey: ['commission-employee', branchId],
-    mutationFn: ({id, body}:{id: string , body:SetEmployeeHourlyCommissionRequest}) =>
+    mutationFn: ({ id, body }: { id: string, body: SetEmployeeHourlyCommissionRequest }) =>
       axios.patch(
-        `${BASE_URL}/employee/${id}/hourlyCommission`,body,
+        `${BASE_URL}/employee/${id}/hourlyCommission`, body,
         {
           headers: {
             branchId: branchId,
@@ -1355,10 +1374,10 @@ export const useHandleSalaryCommission = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const mutation = useMutation({
     mutationKey: ['commission-employee', branchId],
-    mutationFn: ({id, body}:{id: string , body:SetEmployeeSalaryCommissionRequest}) =>
+    mutationFn: ({ id, body }: { id: string, body: SetEmployeeSalaryCommissionRequest }) =>
       axios.patch(
         `${BASE_URL}/employee/${id}/salaryCommission
-`,body,
+`, body,
         {
           headers: {
             branchId: branchId,
