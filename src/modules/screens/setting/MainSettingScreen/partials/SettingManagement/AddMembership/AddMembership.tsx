@@ -93,6 +93,8 @@ export const AddMemberShip = () => {
             mr: { lg: 3, xs: 2 },
             ml: { lg: 3, xs: 2 },
             width: 'auto',
+            height: 'calc(100vh - 135px)',
+            overflowY: 'hidden',
             justifyContent: {
               xs: 'center',
               lg: 'start',
@@ -104,17 +106,20 @@ export const AddMemberShip = () => {
               <SettingSideBar />
             </Grid>
           )}
-          <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12}>
+          <Grid item xl={9.5} lg={9} md={9} sm={12} xs={12} sx={{
+            height: 'calc(100vh - 135px)',
+            overflowY: 'scroll',
+            overflowX: 'hidden',
+          }}>
             <Grid
               container
-              m={5}
-              mr={25}
+              m={2}
               p={2}
               sx={{
                 borderRadius: (theme) => theme.spacing(2.5),
                 border: (theme) => `2px solid ${theme.palette.grey[200]}`,
                 backgroundColor: (theme) => theme.palette.background.paper,
-                width: '100%',
+                width: 'calc(100% - 30px)',
               }}
               direction='column'
             >

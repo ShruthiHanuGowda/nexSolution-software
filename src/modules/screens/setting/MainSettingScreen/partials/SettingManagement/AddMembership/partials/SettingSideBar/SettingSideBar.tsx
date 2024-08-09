@@ -1,6 +1,5 @@
-import { useLocation, useNavigate } from 'react-router-dom';
-import useMediaQuery from '@mui/material/useMediaQuery';
 import { useGetAllMemberships } from 'apis/settings/membershipApis';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
@@ -8,25 +7,27 @@ import { ArrowUp } from '@flyksoft/icons';
 import { AwardSvg } from '@flyksoft/icons/svg/common/AwardSvg';
 import { ROUTES } from '@flyksoft/routes/router';
 
+import { Skeleton } from '@mui/material';
 import { SettingSideBarSection } from './partials/SettingSideBarSection';
 
-const sideBarArray = [
-  {
-    Icon: <ArrowUp />,
-    name: 'Product',
-    // link: ROUTES.SETTING_ADD_MEMBERSHIP.main.href,
-    buttonText: 'Add Membership',
-  },
-];
 const SettingSideBar = () => {
-  const matches = useMediaQuery('(min-width:900px)');
+
   const location = useLocation();
-  const { memberships } = useGetAllMemberships();
+  const { memberships, isLoading } = useGetAllMemberships();
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
   const navigate = useNavigate();
 
+
+  const sideBarArray = [
+    {
+      Icon: <ArrowUp />,
+      name: 'Product',
+      link: ROUTES.SETTING_ADD_MEMBERSHIP.main.href,
+      buttonText: 'Add Membership',
+    },
+  ];
   return (
     <Grid
       container
@@ -34,9 +35,12 @@ const SettingSideBar = () => {
       sx={{
         background: (theme) => theme.palette.background.paper,
         border: (theme) => `2px solid ${theme.palette.grey[300]}`,
-        height: '100%',
+        height: 'calc(100vh - 135px)',
         borderTop: 'none',
-        overFlow: 'hidden',
+        overflowX: 'hidden',
+        overflowY: 'scroll',
+        flexWrap: 'nowrap',
+
       }}
       mt={0}
       p={1}
@@ -45,6 +49,14 @@ const SettingSideBar = () => {
       {sideBarArray?.map((sbEl, index) => (
         <SettingSideBarSection key={index} sbEl={sbEl}></SettingSideBarSection>
       ))}
+      {
+        isLoading && (<>
+          <Skeleton variant='rectangular' width={'90%'} height={"60px"} sx={{ mt: 2, mx: 4, display: 'block' }} />
+          <Skeleton variant='rectangular' width={'90%'} height={"60px"} sx={{ mt: 2, mx: 4, display: 'block' }} />
+          <Skeleton variant='rectangular' width={'90%'} height={"60px"} sx={{ mt: 2, mx: 4, display: 'block' }} />
+          <Skeleton variant='rectangular' width={'90%'} height={"60px"} sx={{ mt: 2, mx: 4, display: 'block' }} />
+        </>)
+      }
       {memberships?.results.map((item) => (
         <Body2
           ml={4.5}

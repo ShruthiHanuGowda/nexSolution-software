@@ -1,5 +1,5 @@
-import { useNavigate } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { useNavigate } from 'react-router-dom';
 
 import {
   Body1,
@@ -24,6 +24,7 @@ export const MembershipHome = () => {
           mr: { lg: 3, xs: 2 },
           ml: { lg: 3, xs: 2 },
           width: 'auto',
+          height: 'calc(100vh - 135px)',
           justifyContent: {
             xs: 'center',
             lg: 'start',
