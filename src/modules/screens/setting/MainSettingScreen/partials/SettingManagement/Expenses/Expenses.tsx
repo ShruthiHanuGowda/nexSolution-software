@@ -5,7 +5,6 @@ import { useReactToPrint } from 'react-to-print';
 import { Stack, useMediaQuery, useTheme } from '@mui/material';
 import { useGetPaginatedExpenses } from 'apis/settings/expenseApis';
 import { TExpensesInList } from 'types/expens';
-
 import { Box, Grid, Pagination } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { SearchSvg } from '@flyksoft/icons/svg';
@@ -18,6 +17,7 @@ import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideB
 
 import { ExpenseDrawer } from './partials/ExpenseDrawer/ExpenseDrawer';
 import { ExpensesTable } from './partials/ExpensesTable/ExpensesTable';
+import { DateRangePicker } from '@flyksoft/modules/Components/DateRangePicker/DaterangePicker';
 
 export const Expenses = () => {
   const printAreaRef = useRef<HTMLDivElement>(null);
@@ -38,6 +38,20 @@ export const Expenses = () => {
   const [selectedExpense, setSelectedExpense] = useState<
     TExpensesInList | undefined
   >();
+  const [range, setRange] = useState<{ startDate: Date | null; endDate: Date | null }>({
+    startDate: null,
+    endDate: null,
+  });
+
+  const handleSelect =(ranges)=>{
+    console.log(ranges);
+    // {
+    //   selection: {
+    //     startDate: [native Date Object],
+    //     endDate: [native Date Object],
+    //   }
+    // }
+  }
   return (
     <>
       <Grid
@@ -63,7 +77,7 @@ export const Expenses = () => {
           </Grid>
         )}
         <Grid
-          sx={{ position: 'relative' }}
+          sx={{ position: 'relative', overflow: 'scroll', height: 'calc(100vh - 135px)' }}
           item
           xl={9.5}
           lg={9}
@@ -101,6 +115,8 @@ export const Expenses = () => {
                   endAdornment: <SearchSvg />,
                 }}
               />
+
+{/* <DateRangePicker/> */}
             </Box>
             <Box mr={2} sx={{ display: 'flex', flexDirection: 'row' }}>
               <Box

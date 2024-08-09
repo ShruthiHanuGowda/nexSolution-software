@@ -49,7 +49,7 @@ export const ExpensesTable = forwardRef<HTMLDivElement, Props>(
           >
             <TableRow>
               {TABLE_HEADERS.map((item) => (
-                <TableCell>{t(item)}</TableCell>
+                <TableCell key={item}>{t(item)}</TableCell>
               ))}
               <TableCell></TableCell>
             </TableRow>
