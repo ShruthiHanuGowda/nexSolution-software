@@ -450,6 +450,7 @@ const MainAppointmentScreen = () => {
             boxShadow: '0px 2px 10px 0px #E0E0E066',
             justifyContent: 'space-between',
             alignItems: 'center',
+            overflow: 'hidden'
           }}
         >
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
