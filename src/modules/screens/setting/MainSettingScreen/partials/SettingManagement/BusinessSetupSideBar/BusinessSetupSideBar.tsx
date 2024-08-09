@@ -35,7 +35,7 @@ export const BusinessSetupSideBar = () => {
 
   return (
     <SideBar >
-      <Grid container p={2} direction='column' >
+      <Grid container p={2} direction='column' sx={{ overflowY: 'scroll', height: 'calc(100vh - 135px)' }} >
         {SideBarItem.map((item) => {
           return (
             <Body2
