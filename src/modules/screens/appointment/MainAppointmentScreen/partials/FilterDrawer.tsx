@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import Autocomplete from '@mui/material/Autocomplete';
@@ -10,6 +8,8 @@ import { useGetResourcesGroups } from 'apis/Resource/resourseApi';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
 import { atom, useAtom, useSetAtom } from 'jotai';
 import { atomWithStorage } from 'jotai/utils';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Box,
@@ -33,7 +33,7 @@ interface AppointmentFilter {
 
 const icon = <CheckBoxOutlineBlankIcon fontSize='small' />;
 const checkedIcon = <CheckBoxIcon fontSize='small' />;
-export const selectedEmployeeAppointmentsAtom = atom([]);
+export const selectedEmployeeAppointmentsAtom = atom<SelectedItemType[]>([]);
 export const agendaFilterAtom = atom(false);
 
 export const appointmentsFilter = atom<AppointmentFilter>({
@@ -43,8 +43,12 @@ export const appointmentsFilter = atom<AppointmentFilter>({
   startDate: '2024-06-01',
   endDate: '2024-08-30',
 });
-export const selectedEmployeeItemsAtom = atomWithStorage('selectedItems', []);
-export const selectedCategoriesItemsAtom = atomWithStorage(
+export type SelectedItemType = {
+  label: string;
+  id: string;
+};
+export const selectedEmployeeItemsAtom = atomWithStorage<SelectedItemType[]>('selectedItems', []);
+export const selectedCategoriesItemsAtom = atomWithStorage<SelectedItemType[]>(
   'selectedCatItems',
   []
 );
@@ -52,7 +56,7 @@ export const FilterDrawer = (props: FilterDrawerProps) => {
   const { t } = useTranslation();
   const setEmployees = useSetAtom(selectedEmployeeAppointmentsAtom);
   const [selectedItems, setSelectedItems] = useAtom(selectedEmployeeItemsAtom);
-  const [selectedSourceItems, setSelectedSourseItems] = useState([]);
+  const [selectedSourceItems, setSelectedSourseItems] = useState<SelectedItemType[]>([]);
   const [agenda, setAgenda] = useAtom(agendaFilterAtom);
   const [open, setOpen] = useState(false);
   const [appointmentFilter, setAppointmentFilter] = useAtom(appointmentsFilter);

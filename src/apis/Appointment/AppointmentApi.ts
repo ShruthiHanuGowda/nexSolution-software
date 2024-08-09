@@ -31,7 +31,7 @@ const createAppointment = async (
   if (!response.ok) {
     throw new Error(response.status.toString());
   }
-  return response.json();
+  return response.json() as Promise<{ id: string }>;
 };
 export const useCreateAppointment = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
@@ -48,7 +48,7 @@ export const useCreateAppointment = () => {
         throw new Error('Access token is not available');
       }
       return createAppointment(
-        branchId,
+        branchId!,
         appointment,
         loginResponse?.accessToken
       );
@@ -60,23 +60,100 @@ export const useCreateAppointment = () => {
         setAppointmentInfoDrawer(data.id);
         setAppointmentInfo({});
       },
-      onError: (error) => {
+      onError: (error: Error) => {
         if (error.message === '412') {
           setOpenModal(true);
         }
-        console.error('errrr2', error, error.status, error.message);
       },
     }
   );
 };
 
+
+export interface GetAppointmentsResponse {
+  businessWorkingHours: {
+    specialHours: {
+      date: string;
+      endAt: string;
+      isOpen: boolean;
+      startAt: string;
+      weekDay: number;
+      [property: string]: any;
+    }[];
+    workingHours: {
+      endAt: string;
+      isOpen: boolean;
+      startAt: string;
+      weekDay: number;
+      [property: string]: any;
+    }[];
+    [property: string]: any;
+  };
+  results: {
+    employee?: {
+      id: string;
+      image?: string;
+      name: string;
+      workingHours: {
+        date: string;
+        isNotWorking: boolean;
+        times: {
+          endAt: string;
+          startAt: string;
+          [property: string]: any;
+        }[];
+        [property: string]: any;
+      }[];
+      [property: string]: any;
+    };
+    services?: {
+      bufferTime?: {
+        end: number;
+        start: number;
+        [property: string]: any;
+      };
+      customer: {
+        image?: string;
+        imageAlt: string;
+        name: string;
+        [property: string]: any;
+      };
+      date: string;
+      endAt: string;
+      finishingTime?: number;
+      hasMembership: boolean;
+      hasNote: boolean;
+      hasRepeating: boolean;
+      id: string;
+      isOnline: boolean;
+      item: string;
+      processingTime?: number;
+      service: string;
+      startAt: string;
+      status: "canceled" | "completed" | "confirmed" | "inService" | "waiting";
+      [property: string]: any;
+    }[];
+    timeBlocks?: {
+      date: string;
+      endAt: string;
+      id: string;
+      isRepeat: boolean;
+      reason: string;
+      startAt: string;
+      [property: string]: any;
+    }[];
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
 const fetchAppointments = async (
-  branchId,
-  employeeIds,
-  resourceIds,
-  employeeCategoryIds,
-  startDate,
-  endDate,
+  branchId: string,
+  employeeIds: string[],
+  resourceIds: string[],
+  employeeCategoryIds: string[],
+  startDate: string,
+  endDate: string,
   token: string
 ) => {
   const response = await fetch(`${BASE_URL}/get/appointments`, {
@@ -95,17 +172,19 @@ const fetchAppointments = async (
     }),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<GetAppointmentsResponse>;
 };
 
+
 export const useGetAppointments = (
-  employeeIds,
-  resourceIds,
-  employeeCategoryIds,
-  startDate,
-  endDate
+  employeeIds: string[],
+  resourceIds: string[],
+  employeeCategoryIds: string[],
+  startDate: string,
+  endDate: string
 ) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -125,7 +204,7 @@ export const useGetAppointments = (
         throw new Error('Access token is not available');
       }
       return fetchAppointments(
-        branchId,
+        branchId!,
         employeeIds,
         resourceIds,
         employeeCategoryIds,
@@ -332,8 +411,7 @@ export const useUpdateAppointment = () => {
         queryClient.refetchQueries('appointmentDetails');
         queryClient.refetchQueries('appointments');
       },
-      onError: (error) => {
-        console.error('errrr2', error);
+      onError: (error: Error) => {
         if (error.message === '412') {
           setOpenModal(true);
         }
@@ -510,7 +588,7 @@ const acceptAppointment = async (
     }),
   });
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse: ErrorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -571,7 +649,7 @@ const rejectAppointment = async (
     }),
   });
   if (!response.ok) {
-    const errorResponse: ErrorResponse = await response.json(); // Parse the JSON body of the response
+    const errorResponse: ErrorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();

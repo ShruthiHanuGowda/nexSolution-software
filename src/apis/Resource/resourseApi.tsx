@@ -1,9 +1,19 @@
-import { useMutation, useQuery } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
+import { useMutation, useQuery } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+
+export interface GetResourceGroupListResponse {
+  results: {
+    id: string;
+    name: string;
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
 
 const fetchResourceGroups = async (branchId: string, token: string) => {
   const response = await fetch(`${BASE_URL}/resourceGroups`, {
@@ -15,7 +25,7 @@ const fetchResourceGroups = async (branchId: string, token: string) => {
   if (!response.ok) {
     throw new Error('Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<GetResourceGroupListResponse>;
 };
 const fetchResourceGroupItems = async (
   resourceGroupId: string,
@@ -38,8 +48,19 @@ const fetchResourceGroupItems = async (
   return response.json();
 };
 
+
 const updateServiceResource = async (
-  { serviceId, newResource }: { serviceId: string; newResource: any },
+  { serviceId, newResource }: {
+    serviceId: string; newResource: {
+      resourceGroups: {
+        group: string;
+        resources?: string[];
+        type: "all" | "specific";
+        [property: string]: any;
+      };
+      [property: string]: any;
+    }
+  },
   branchId: string,
   token: string
 ) => {
@@ -100,7 +121,17 @@ export const useUpdateServiceResource = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const mutation = useMutation(
-    ({ serviceId, newResource }) => {
+    ({ serviceId, newResource }: {
+      serviceId: string, newResource: {
+        resourceGroups: {
+          group: string;
+          resources?: string[];
+          type: "all" | "specific";
+          [property: string]: any;
+        };
+        [property: string]: any;
+      }
+    }) => {
       if (!loginResponse?.accessToken || !serviceId) {
         throw new Error('Access token is not available');
       }
