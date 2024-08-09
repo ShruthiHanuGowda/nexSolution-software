@@ -35,7 +35,7 @@ export const BusinessDetails = () => {
         }}
       >
         {matches && (
-          <Grid item xl={2.5} lg={3} md={3} sx={{   overflow: 'scroll',   height:'calc(100vh - 135px)'}}>
+          <Grid item xl={2.5} lg={3} md={3} >
             <BusinessSetupSideBar />
           </Grid>
         )}
