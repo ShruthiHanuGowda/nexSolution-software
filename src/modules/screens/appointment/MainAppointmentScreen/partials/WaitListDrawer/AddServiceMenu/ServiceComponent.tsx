@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import {
   Autocomplete,
   CircularProgress,
@@ -12,6 +11,7 @@ import {
   get24HourTimeFromISOString,
 } from 'helpers/date';
 import { useAtomValue } from 'jotai';
+import { useEffect, useState } from 'react';
 
 import { Body2, Box, Divider } from '@flyksoft/design/components';
 import { TrashSvg } from '@flyksoft/icons/svg';
@@ -88,13 +88,19 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
               }
               options={employeesList}
               sx={{}}
-              onChange={(event, newValue) => {
+              onChange={(event, newValue: any) => {
                 if (newValue) {
-                  setSelectedEmployee(newValue.label);
+                  setSelectedEmployee(newValue.id);
                   const selectedService = services.find(
-                    (item) => item.service === service.service
+                    (item, i) => i === index
                   );
                   selectedService.employee = newValue.id;
+                  setServices(services.map((s, i) => {
+                    if (i == index) {
+                      s.employee = newValue.id;
+                    }
+                    return s;
+                  }));
                 }
               }}
               renderInput={(params) => (
@@ -131,21 +137,38 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
                 },
               }}
               value={startTime}
-              onChange={(newValue) => {
+              onChange={(newValue: any) => {
                 setStartTime(newValue);
                 const selectedService = services.find(
-                  (item) => item.service === service.service
+                  (item, i) => i == index
                 );
 
                 selectedService.startAt = get24HourTimeFromISOString(newValue);
+                setServices(services.map((s, i) => {
+                  if (i == index) {
+                    s.startAt = selectedService.startAt;
+                  }
+                  return s;
+                }));
               }}
             />
           </Box>
           <Box sx={{ display: 'flex', gap: 1 }}>
             <Body2 sx={{ fontSize: '12px', color: '#808080' }}>for</Body2>
-            <Body2 sx={{ fontSize: '14px', fontWeight: '500' }}>
-              {service?.duration}
-            </Body2>
+            <input type="number"
+              style={{ fontSize: '15px', fontWeight: '500', border: 'none', borderBottom: '1px solid #808080', outline: "none", width: '80px' }}
+              value={service?.duration}
+              onChange={(e) => {
+                setServices(services.map((s, i) => {
+                  if (i == index) {
+                    s.duration = Number(e.target.value);
+                  }
+                  return s;
+                }));
+              }}
+            />
+
+            {/* </InputText> */}
           </Box>
         </Box>
       </Box>

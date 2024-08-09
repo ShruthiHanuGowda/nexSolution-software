@@ -15,20 +15,23 @@ import { AddSquare } from '@flyksoft/icons/svg';
 
 import { appintmentTimeAtom, appointmentAtom } from '../MainAppointmentScreen';
 
+import { Dayjs } from 'dayjs';
 import ServiceComponent from './WaitListDrawer/AddServiceMenu/ServiceComponent';
+type ServiceType = {
+  category: string;
+  label: string;
+  service: string;
+  price: number;
+  duration: number;
+  employee: any;
+  startAt: string;
+}
 
-const AppointmentServices = ({ startTime }) => {
+const AppointmentServices = ({ startTime, onChange }: { startTime: Dayjs, onChange?: (services: ServiceType[]) => void }) => {
   const [serviceQuery, setServiceQuery] = useState(' ');
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
-  const [services, setServices] = useState<{
-    category: string;
-    label: string;
-    service: string;
-    price: number;
-    duration: number;
-    employee: any;
-    startAt: string;
-  }[]>([]);
+
+  const [services, setServices] = useState<ServiceType[]>([]);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
 
@@ -51,15 +54,7 @@ const AppointmentServices = ({ startTime }) => {
     ) || [];
   useEffect(() => {
     // Calculate the new startAt for each service
-    let newServices: {
-      category: string;
-      label: string;
-      service: string;
-      price: number;
-      duration: number;
-      employee: any;
-      startAt: string;
-    }[] = [];
+    let newServices: ServiceType[] = [];
     let previousEnd = get24HourTimeFromISOString(startTime);
 
     newServices = services.map((service) => {
@@ -91,8 +86,10 @@ const AppointmentServices = ({ startTime }) => {
     // Update the appointment info
     setAppointmentInfo((prev) => ({
       ...prev,
-      services: [...prev.services, newService],
+      services: [...(prev?.services ?? []), newService],
     }));
+
+
 
     setServiceQuery(' ');
     setShowAutocomplete(false);
@@ -104,6 +101,8 @@ const AppointmentServices = ({ startTime }) => {
         ...appointmentInfo,
         services: services,
       });
+
+      onChange?.(services);
     }
   }, [services]);
 

@@ -149,6 +149,22 @@ export const fetchServiceEmployees = async (
   }
   return response.json() as Promise<{ results: any[] }>;
 };
+
+export interface SearchServiceEmployeeResponse {
+  results: {
+    currencyType: string;
+    duration: number;
+    finishingTime?: number;
+    id: string;
+    name: string;
+    price: number;
+    processingTime?: number;
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
+
 export const fetchServiceEmployeesQuery = async (
   branchId: string,
   id: string,
@@ -165,9 +181,10 @@ export const fetchServiceEmployeesQuery = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<SearchServiceEmployeeResponse>;
 };
 
 const fetchServiceCustomization = async (

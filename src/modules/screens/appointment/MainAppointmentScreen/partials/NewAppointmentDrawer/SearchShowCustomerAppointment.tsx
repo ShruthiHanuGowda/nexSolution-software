@@ -193,6 +193,7 @@ const SearchShowCustomerAppointment = ({
                   fill='#808080'
                   onClick={() => {
                     onChange?.(null);
+                    setSearchCustomerPhrase(' ');
                     setAppointmentInfo({
                       ...appointmentInfo,
                       customer: {

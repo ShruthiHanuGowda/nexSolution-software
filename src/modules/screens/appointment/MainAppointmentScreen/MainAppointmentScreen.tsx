@@ -93,17 +93,20 @@ export type TimeBoxType = {
   minutes: number;
 } | null;
 
-interface Customer {
-  label: string;
-  id: string;
-}
+
 interface Service {
+  id?: string;
+  category: string;
   label: string;
-  id: string;
+  service: string;
+  price: number;
+  duration: number;
+  employee: any;
+  startAt: string;
 }
 export interface Appointment {
   customer?: IAppointmentCustomer;
-  service?: Service;
+  services?: Service[];
 }
 
 export interface IAppointmentPreview {
@@ -213,8 +216,10 @@ const MainAppointmentScreen = () => {
       const employees = appointments?.results?.map((item) => item.employee);
       if (appointmentFilter?.employeeIds?.length !== 0) {
         setEmployees(employees);
+
       }
     }
+    setAppointmentPreview([]);
   }, [appointments]);
 
   useEffect(() => {
@@ -242,15 +247,14 @@ const MainAppointmentScreen = () => {
       const newEmployees = appointments?.results?.map((item) => item?.employee);
       if (newEmployees?.length) {
         setEmployees(newEmployees);
+
       }
     }
   }, [appointments, selectedEmployeeItems]);
 
   useEffect(() => {
     setCalendarRefs((refs) =>
-      Array(employees?.length)
-        // .fill()
-        .map((_, i) => refs[i] || createRef())
+      employees.map((_, i) => refs[i] || createRef())
     );
   }, [employees]);
 
@@ -267,8 +271,11 @@ const MainAppointmentScreen = () => {
     if (selectedDate) {
       // Convert selectedDate to local time zone
       const localSelectedDate = convertToDateString(selectedDate.toISOString());
+
+
       calendarRefs.forEach((ref) => {
         if (ref.current) {
+
           const calendarApi = ref.current.getApi();
           calendarApi.gotoDate(localSelectedDate);
         }
@@ -320,7 +327,7 @@ const MainAppointmentScreen = () => {
       calendarRefs.forEach((ref) => {
         if (ref.current) {
           const calendarApi = ref.current.getApi();
-          calendarApi.gotoDate(newSelectedDate.toISOString());
+          calendarApi.gotoDate(newSelectedDate.toDate());
         }
       });
       return newSelectedDate;
@@ -1023,8 +1030,8 @@ const MainAppointmentScreen = () => {
                   id: "preview" + preview.startAt,
                   start: preview.startAt,
                   end: preview.endAt,
-                  backgroundColor: '#D4EEF9',
-                  borderColor: '#29ABE2',
+                  backgroundColor: '#cef5d8',
+                  borderColor: '#badec4',
                   extendedProps: {
                     customer: preview.customerName ?? '',
                     customerImage: preview.customerImage ?? '',
