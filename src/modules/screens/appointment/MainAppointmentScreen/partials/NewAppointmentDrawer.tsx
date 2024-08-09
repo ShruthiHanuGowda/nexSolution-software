@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { styled, TextField, Typography } from '@mui/material';
 import { DatePicker, TimePicker } from '@mui/x-date-pickers';
 import { useCreateAppointment } from 'apis/Appointment/AppointmentApi';
@@ -9,18 +8,19 @@ import {
   get24HourTimeFromISOString,
 } from 'helpers/date';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useEffect, useState } from 'react';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
 import { useEmployeeWorkingHoursSelection } from '@flyksoft/hooks/useIsInWorkingHours';
 import { CloseSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
 
-import { appintmentTimeAtom, appointmentAtom } from '../MainAppointmentScreen';
+import { appintmentTimeAtom, appointmentAtom, appointmentPreviewsAtom } from '../MainAppointmentScreen';
 
-import SearchShowCustomerAppointment from './NewAppointmentDrawer/SearchShowCustomerAppointment';
-import AddNewCustomer from './WaitListDrawer/NewEntryWaitlist/AddNewCustomer';
 import AppointmentServices from './AppointmentServices';
 import { ExistAppointmentNotifyModal } from './ExistAppointmentNotifyModal';
+import SearchShowCustomerAppointment from './NewAppointmentDrawer/SearchShowCustomerAppointment';
 import { timeBlockDrawerAtom } from './TimeBlockDrawer';
+import AddNewCustomer from './WaitListDrawer/NewEntryWaitlist/AddNewCustomer';
 
 type TimeBlockDrawerProps = {
   onClose: () => void;
@@ -32,6 +32,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [showAddCustomer, setShowAddCustomer] = useState(false);
   const setTimeBlockDrawer = useSetAtom(timeBlockDrawerAtom);
+  const [appointmentPreview, setAppointmentPreview] = useAtom(appointmentPreviewsAtom);
   const [customer, setCustomer] = useState();
   const [note, setNote] = useState('');
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
@@ -45,12 +46,12 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const handleBook = () => {
     createAppointment.mutate({
       ...appointmentInfo,
-      customer: appointmentInfo.customer.id,
-      date: convertToDateString(date),
+      customer: appointmentInfo?.customer?.id,
+      date: convertToDateString(date.toISOString()),
     });
   };
   const isInWorkingHours = useEmployeeWorkingHoursSelection(
-    convertToDateString(date),
+    convertToDateString(date.toISOString()),
     get24HourTimeFromISOString(startTime),
     props?.appointments,
     selectedAppintmentTime?.employee
@@ -65,7 +66,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   }, [selectedAppintmentTime]);
   return (
     <>
-      <ExistAppointmentNotifyModal date={convertToDateString(date)} />
+      <ExistAppointmentNotifyModal date={convertToDateString(date.toISOString())} />
 
       <Box
         sx={{
@@ -141,10 +142,10 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
                   },
                 }}
                 value={date}
-                onChange={(date) => {
+                onChange={(date: any) => {
                   setDate(date);
                 }}
-                renderInput={(params) => <TextField {...params} />}
+                slots={{ textField: (params) => <TextField {...params} /> }}
               />
             </Box>
 
@@ -181,7 +182,9 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
                 }}
                 value={startTime}
                 onChange={(newValue) => {
-                  setStartTime(newValue);
+                  if (newValue) {
+                    setStartTime(newValue);
+                  }
                 }}
               />
             </Box>
@@ -195,6 +198,11 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
               customer={customer}
               setCustomer={setCustomer}
               setShowAddCustomer={setShowAddCustomer}
+              onChange={(val: any) => setAppointmentPreview(appointmentPreview.map(preview => {
+                preview.customerName = val.label;
+                preview.customerImage = val.image;
+                return preview;
+              }))}
             />
           )}
 
@@ -259,6 +267,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
               onClick={() => {
                 setAppointmentInfo({});
                 props.onClose();
+                setAppointmentPreview([]);
               }}
               variant='outlined'
             >

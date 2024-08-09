@@ -1,7 +1,7 @@
-import { useState } from 'react';
 import { Avatar, createFilterOptions, Typography } from '@mui/material';
-import { useGetSearchCustomers } from 'apis/Customer/customerApi';
+import { SearchCustomerSummaryDetailsResponse, useGetSearchCustomers } from 'apis/Customer/customerApi';
 import { useAtom } from 'jotai';
+import { useState } from 'react';
 
 import {
   Autocomplete,
@@ -16,16 +16,25 @@ import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCust
 
 import { appointmentAtom } from '../../MainAppointmentScreen';
 
+export interface IAppointmentCustomer {
+  id: string | null,
+  image?: string | null,
+  label: string,
+  phone?: string,
+  email?: string,
+  membership?: SearchCustomerSummaryDetailsResponse['results'][0]['membership'],
+}
 const SearchShowCustomerAppointment = ({
   customer,
   setCustomer,
   setShowAddCustomer,
-}) => {
+  onChange,
+}: { customer: any, setCustomer: any, setShowAddCustomer: any, onChange?: (val: IAppointmentCustomer) => void }) => {
   const [searchCustomerPhrase, setSearchCustomerPhrase] = useState(' ');
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
   const { data: customers } = useGetSearchCustomers(searchCustomerPhrase);
-  const customersList = [
+  const customersList: IAppointmentCustomer[] = [
     { label: 'Walk In', id: null },
     ...(customers?.results?.map((customer) => ({
       label: customer.name,
@@ -37,7 +46,7 @@ const SearchShowCustomerAppointment = ({
   ];
   const filterOptions = createFilterOptions({
     matchFrom: 'any',
-    stringify: (option) => `${option.label} ${option.phone}`,
+    stringify: (option: IAppointmentCustomer) => `${option.label} ${option.phone}`,
   });
   return (
     <Box sx={{ pt: 1 }}>
@@ -45,7 +54,7 @@ const SearchShowCustomerAppointment = ({
         <Autocomplete
           disablePortal
           filterOptions={filterOptions}
-          value={customersList.find((item) => item.id === customer)?.label}
+          value={customersList.find((item) => item.id === customer)}
           id='combo-box-demo'
           options={customersList}
           sx={{
@@ -63,6 +72,7 @@ const SearchShowCustomerAppointment = ({
           }}
           onChange={(e, newValue) => {
             if (newValue) {
+              onChange?.(newValue);
               setCustomer(newValue.id);
               setAppointmentInfo({
                 ...appointmentInfo,
@@ -193,7 +203,7 @@ const SearchShowCustomerAppointment = ({
                 />
               </Box>
             </Box>
-            {appointmentInfo?.customer?.membership?.length > 0 ? (
+            {(appointmentInfo?.customer?.membership?.length ?? 0) > 0 ? (
               appointmentInfo?.customer?.membership?.map((item) => (
                 <Box
                   key={item?.id}

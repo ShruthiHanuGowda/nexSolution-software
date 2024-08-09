@@ -1,4 +1,9 @@
 /* eslint-disable no-unsafe-optional-chaining */
+import { Body2, Box, openLeftSidebarAtom } from '@flyksoft/design';
+import { languageAtom } from '@flyksoft/design/components/layout/TopHeader/partials';
+import { AwardSvg, EditSvg } from '@flyksoft/icons/svg';
+import { RepeateSvg } from '@flyksoft/icons/svg/common/RepeateSvg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import listPlugin from '@fullcalendar/list';
@@ -14,15 +19,11 @@ import {
   get24HourTimeFromISOString,
 } from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { DateTime } from 'luxon';
 import { createRef, RefObject, useEffect, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 
-import { Body2, Box, openLeftSidebarAtom } from '@flyksoft/design';
-import { languageAtom } from '@flyksoft/design/components/layout/TopHeader/partials';
-import { AwardSvg, EditSvg } from '@flyksoft/icons/svg';
-import { RepeateSvg } from '@flyksoft/icons/svg/common/RepeateSvg';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-
+import { EventClickArg } from '@fullcalendar/core/index.js';
 import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
 import {
@@ -49,6 +50,7 @@ import {
   FinalCheckoutDrawer,
 } from './partials/FinalCheckoutDrawer';
 import { NewAppointmentDrawer } from './partials/NewAppointmentDrawer';
+import { IAppointmentCustomer } from './partials/NewAppointmentDrawer/SearchShowCustomerAppointment';
 import { NotifyMoveCustomerModal } from './partials/NotifyMoveCustomerModal';
 import {
   initialPaymentInfo,
@@ -100,13 +102,24 @@ interface Service {
   id: string;
 }
 export interface Appointment {
-  customer?: Customer;
+  customer?: IAppointmentCustomer;
   service?: Service;
 }
 
+export interface IAppointmentPreview {
+  customerImage?: string,
+  customerName?: string,
+  startAt: string,
+  endAt: string,
+  serviceName: string,
+  employeeId: string,
+  serviceId?: string,
+}
+
 export const appointmentAtom = atom<Appointment>({});
+export const appointmentPreviewsAtom = atom<IAppointmentPreview[]>([]);
 export const waitlistDrawerModalAtom = atom(false);
-export const appintmentTimeAtom = atom({});
+export const appintmentTimeAtom = atom<any>({});
 export const newAppintmentTimeAtom = atom(false);
 
 // export const selectedCalenderApiAtom = atom();
@@ -130,6 +143,7 @@ const MainAppointmentScreen = () => {
   const setPaymentInfo = useSetAtom(paymentAtom);
   const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
   const timeBlockDrawer = useAtomValue(timeBlockDrawerAtom);
+  const [appointmentPreview, setAppointmentPreview] = useAtom(appointmentPreviewsAtom);
   const [timeBlockInfoDrawer, setTimeBlockInfoDrawer] = useAtom(
     timeBlockInfoDrawerAtom
   );
@@ -325,6 +339,15 @@ const MainAppointmentScreen = () => {
     );
     const workingHours = employee?.employee?.workingHours || [];
 
+
+    setAppointmentPreview([
+      {
+        startAt: selectInfo.startStr,
+        endAt: DateTime.fromISO(selectInfo.startStr).plus({ minutes: 30 }).toISO() ?? selectInfo.endStr,
+        serviceName: "New Appointment",
+        employeeId: employeeId,
+      }
+    ]);
     // Check if the selected time falls within the working hours
     const selectedStart = new Date(selectInfo.startStr);
     const selectedEnd = new Date(selectInfo.endStr);
@@ -366,7 +389,7 @@ const MainAppointmentScreen = () => {
     }
   };
 
-  const handleEventClick = (clickInfo) => {
+  const handleEventClick = (clickInfo: EventClickArg) => {
     setTimeInfo({
       time: '',
       employee: clickInfo.event.extendedProps.employeeId,
@@ -377,9 +400,9 @@ const MainAppointmentScreen = () => {
     setPaymentDrawer('');
     setPaymentInfo(initialPaymentInfo);
     setFinalCheckout('');
-    if (clickInfo.event.extendedProps.block) {
+    if (clickInfo.event.extendedProps.block && clickInfo.event.extendedProps.eventId != "preview") {
       setTimeBlockInfoDrawer(clickInfo.event.extendedProps.eventId);
-    } else {
+    } else if (clickInfo.event.extendedProps.eventId != "preview") {
       setAppointmentInfoDrawer(clickInfo.event.extendedProps.eventId);
     }
   };
@@ -994,6 +1017,23 @@ const MainAppointmentScreen = () => {
               const businessHoursEvents = createBusinessHoursEvents(
                 item.employee
               );
+              // const preview = [];
+              const preview = appointmentPreview.filter(preview => item.employee?.id == preview.employeeId).map(preview => {
+                return ({
+                  id: "preview" + preview.startAt,
+                  start: preview.startAt,
+                  end: preview.endAt,
+                  backgroundColor: '#D4EEF9',
+                  borderColor: '#29ABE2',
+                  extendedProps: {
+                    customer: preview.customerName ?? '',
+                    customerImage: preview.customerImage ?? '',
+                    employeeId: preview.employeeId,
+                    service: preview.serviceName ?? '',
+                    eventId: "preview",
+                  },
+                });
+              });
               return (
                 <StyledBox
                   className={
@@ -1053,7 +1093,7 @@ const MainAppointmentScreen = () => {
                     editable={true}
                     droppable={true}
                     selectable={true}
-                    selectMirror={true}
+                    // selectMirror={true}
                     eventDrop={handleEventDrop}
                     eventReceive={(info) =>
                       handleEventReceive(info, item?.employee?.id)
@@ -1062,15 +1102,16 @@ const MainAppointmentScreen = () => {
                     dayMaxEvents={true}
                     headerToolbar={false}
                     height='100%'
-                    select={(selectInfo) =>
+                    select={(selectInfo) => {
                       handleDateSelect(selectInfo, item?.employee?.id)
+                    }
                     }
                     eventContent={renderEventContent}
                     eventClick={handleEventClick}
                     slotDuration='00:15:00'
                     slotLabelInterval='01:00:00'
                     allDaySlot={false}
-                    events={[...events, ...businessHoursEvents]}
+                    events={[...events, ...businessHoursEvents, ...preview]}
                     initialView={'timeGridDay'}
                     datesSet={(dateInfo) => {
                       const viewDate = new Date(dateInfo.start);
@@ -1186,7 +1227,10 @@ const MainAppointmentScreen = () => {
       />
       <WorkingHourNotifyModal
         open={openWorkingHourModal}
-        onClose={() => setOpenWorkingHourModal(false)}
+        onClose={(remove: boolean) => {
+          setOpenWorkingHourModal(false);
+          remove && setAppointmentPreview([]);
+        }}
         onConfirm={() => {
           handleSelectAppointment();
         }}

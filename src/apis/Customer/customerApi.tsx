@@ -1314,11 +1314,31 @@ export const useGetCustomersQuery = (query: string) => {
     }
   );
 };
+
+export interface SearchCustomerSummaryDetailsResponse {
+  results: {
+    customerSince: string;
+    email: string;
+    id: string;
+    image?: string;
+    membership?: {
+      expiersOn: string;
+      id: string;
+      name: string;
+      [property: string]: any;
+    }[];
+    name: string;
+    phone: string;
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
 const fetchSearchCustomers = async (
   branchId: string,
   query: string,
   token: string
-): Promise<any> => {
+) => {
   const response = await fetch(`${BASE_URL}/search/customer/${query}`, {
     headers: {
       token: token,
@@ -1326,9 +1346,10 @@ const fetchSearchCustomers = async (
     },
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<SearchCustomerSummaryDetailsResponse>;
 };
 export const useGetSearchCustomers = (query: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);

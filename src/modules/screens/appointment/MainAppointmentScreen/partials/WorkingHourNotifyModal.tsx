@@ -45,7 +45,7 @@ export const WorkingHourNotifyModal = ({ open, onClose, onConfirm }) => {
         >
           <Grid
             sx={{ position: 'absolute', top: '1rem', right: '1rem' }}
-            onClick={() => onClose()}
+            onClick={() => onClose(true)}
           >
             <CloseSvg
               style={{ width: '30px', height: '30px', cursor: 'pointer' }}
@@ -93,7 +93,7 @@ export const WorkingHourNotifyModal = ({ open, onClose, onConfirm }) => {
               }}
             >
               <Button
-                mr={2}
+
                 sx={{ mr: 1, width: '155px' }}
                 variant='outlined'
                 onClick={() => onClose()}
@@ -101,12 +101,12 @@ export const WorkingHourNotifyModal = ({ open, onClose, onConfirm }) => {
                 Cancel
               </Button>
               <Button
-                ml={2}
+
                 sx={{ width: '155px' }}
                 variant='contained'
                 onClick={() => {
                   onConfirm();
-                  onClose();
+                  onClose(false);
                 }}
               >
                 Continue
