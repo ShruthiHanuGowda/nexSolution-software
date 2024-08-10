@@ -1057,7 +1057,7 @@ const MainAppointmentScreen = () => {
             top: 117,
             zIndex: 100,
             backgroundColor: '#f7f7f9',
-            paddingLeft: '50px',
+            paddingLeft: currentView == "dayGridMonth" ? 0 : '50px',
           }}
         >
           {employees?.map((item) => (
