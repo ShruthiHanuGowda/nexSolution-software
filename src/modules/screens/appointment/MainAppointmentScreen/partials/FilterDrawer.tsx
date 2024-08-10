@@ -20,6 +20,7 @@ import {
   Paper,
   Switch,
 } from '@flyksoft/design/components';
+import { DateTime } from 'luxon';
 type FilterDrawerProps = {
   onClose: () => void;
 };
@@ -40,8 +41,8 @@ export const appointmentsFilter = atom<AppointmentFilter>({
   employeeIds: [],
   resourceIds: [],
   employeeCategoryIds: [],
-  startDate: '2024-06-01',
-  endDate: '2024-08-30',
+  startDate: DateTime.now().toLocal().toISODate(),
+  endDate: DateTime.now().toLocal().toISODate(),
 });
 export type SelectedItemType = {
   label: string;

@@ -931,9 +931,85 @@ const MainAppointmentScreen = () => {
     ];
   };
 
+
+  useEffect(() => {
+
+    if (!selectedDate) {
+      return;
+    }
+    let startDate: string | null = null;
+    let endDate: string | null = null;
+    if (currentView == "timeGridDay") {
+      const date = DateTime.fromISO(selectedDate?.toISOString()).toLocal().toISODate()!;
+      if (appointmentFilter.startDate <= date && appointmentFilter.endDate >= date) {
+        startDate = appointmentFilter.startDate;
+        endDate = appointmentFilter.endDate;
+      } else {
+        startDate = DateTime.fromISO(selectedDate?.toISOString()).toLocal().minus({ days: 7 }).toISODate();
+        endDate = DateTime.fromISO(selectedDate?.toISOString()).toLocal().plus({ days: 7 }).toISODate();
+      }
+    }
+
+    if (currentView == "timeGridWeek") {
+      startDate = DateTime.fromISO(selectedDate?.toISOString()).toLocal().startOf('week').minus({ weeks: 1 }).toISODate()!;
+      endDate = DateTime.fromISO(selectedDate?.toISOString()).toLocal().endOf('week').plus({ weeks: 1 }).toISODate()!;
+      if (appointmentFilter.startDate <= startDate && appointmentFilter.endDate >= endDate) {
+        startDate = appointmentFilter.startDate;
+        endDate = appointmentFilter.endDate;
+      }
+    }
+
+    if (currentView == "dayGridMonth") {
+      startDate = DateTime.fromISO(selectedDate?.toISOString()).toLocal().startOf('month').minus({ months: 1 }).toISODate()!;
+      endDate = DateTime.fromISO(selectedDate?.toISOString()).toLocal().endOf('month').plus({ months: 1 }).toISODate()!;
+      if (appointmentFilter.startDate <= startDate && appointmentFilter.endDate >= endDate) {
+        startDate = appointmentFilter.startDate;
+        endDate = appointmentFilter.endDate;
+      }
+    }
+
+    if (startDate && endDate) {
+      setAppointmentFilter((prevFilter) => ({
+        ...prevFilter,
+        startDate,
+        endDate,
+      }));
+    }
+  }, [selectedDate, currentView]);
+
+
   if (isLoading) {
-    return <Loading />;
+    return (
+      <Box
+        sx={{
+          ml: 5,
+          mr: 3,
+          boxShadow: (theme) => theme.shadows[9],
+          backgroundColor: (theme) => theme.palette.grey[100],
+          borderRadius: (theme) => theme.spacing(3.5),
+          border: (theme) => `1px solid ${theme.palette.grey[300]}`,
+          position: 'relative',
+          overflow: 'auto',
+          height: 'calc(100vh - 120px)',
+        }}
+      >
+        <HeaderAppointment
+          handleViewChange={handleViewChange}
+          handleTodayClick={handleTodayClick}
+          handlePrevClick={handlePrevClick}
+          handleNextClick={handleNextClick}
+          onWaitListClick={() => setWaitListModal(true)}
+          onFilterClick={() => setFilterModal(true)}
+          selectedDate={selectedDate}
+          setSelectedDate={setSelectedDate}
+        />
+        <Loading />
+      </Box>
+    );
   }
+
+
+
   return (
     <>
       <Box
@@ -1130,7 +1206,7 @@ const MainAppointmentScreen = () => {
                     slotLabelInterval='01:00:00'
                     allDaySlot={false}
                     events={[...events, ...businessHoursEvents, ...preview]}
-                    initialView={'timeGridDay'}
+                    initialView={currentView}
                     datesSet={(dateInfo) => {
                       const viewDate = new Date(dateInfo.start);
                       const viewDayOfWeek = viewDate.getDay();

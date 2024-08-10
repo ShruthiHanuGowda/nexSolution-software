@@ -1,5 +1,3 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
 import { TextField } from '@mui/material';
 import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
@@ -8,6 +6,8 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useCreateInvoice } from 'apis/Invoice/invoiceApi';
 import { useAtomValue, useSetAtom } from 'jotai';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body1, Body2, Box, ButtonBase, IconButton } from '@flyksoft/design';
 import { languageAtom } from '@flyksoft/design/components/layout/TopHeader/partials';
@@ -95,7 +95,7 @@ export const HeaderAppointment = ({
           onChange={(date) => {
             setSelectedDate(date);
           }}
-          renderInput={(params) => <TextField {...params} />}
+          slots={{ textField: (params) => <TextField {...params} /> }}
         />
       </Box>
 
@@ -153,7 +153,7 @@ export const HeaderAppointment = ({
         <IconButton
           onClick={() => {
             createInvoice.mutate(
-              {},
+              {} as any,
               {
                 onSuccess: (data) => {
                   setSingleCheckoutDrawer(data.id);
