@@ -165,6 +165,12 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
                 value={date}
                 onChange={(date: any) => {
                   setDate(date);
+                  setAppointmentPreview(
+                    appointmentPreview.map(preview => {
+                      preview.startAt = DateTime.fromISO(date.toISOString().split("T")[0] + "T" + preview.startAt.split("T")[1]).toISO()!;
+                      preview.endAt = DateTime.fromISO(date.toISOString().split("T")[0] + "T" + preview.endAt.split("T")[1]).toISO()!;
+                      return preview;
+                    }))
                 }}
                 slots={{ textField: (params) => <TextField {...params} /> }}
               />
