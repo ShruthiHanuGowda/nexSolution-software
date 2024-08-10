@@ -1051,7 +1051,7 @@ const MainAppointmentScreen = () => {
             top: 117,
             zIndex: 100,
             backgroundColor: '#f7f7f9',
-            paddingLeft: '34px',
+            paddingLeft: '50px',
           }}
         >
           {employees?.map((item) => (
@@ -1060,7 +1060,9 @@ const MainAppointmentScreen = () => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                mb: 2,
+                flexDirection: 'column',
+                mb: 1,
+                width: '100%'
               }}
               id='sticky-avatar'
               employeeIdsLength={employees?.length}
@@ -1069,12 +1071,12 @@ const MainAppointmentScreen = () => {
                 sx={{
                   width: 36,
                   height: 36,
-                  mr: 1,
+
                 }}
                 alt='customer'
                 src={item?.image}
               />
-              <Body2 sx={{ fontSize: '16px', fontWeight: 500 }}>
+              <Body2 sx={{ fontSize: '16px', fontWeight: 500, width: '100%', overflow: 'hidden', textWrap: 'nowrap', textAlign: 'center' }}>
                 {item?.name}
               </Body2>
             </AvatarsWrapper>
