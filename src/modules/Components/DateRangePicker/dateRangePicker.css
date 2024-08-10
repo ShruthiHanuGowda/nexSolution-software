@@ -48,6 +48,18 @@
     align-items: center;
     justify-content: center;
 }
+.monthButton {
+    border-radius: 10px;
+    margin: 5px;
+    width: 80px;
+    height: 40px;
+    cursor: pointer;
+    outline: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
 .selectedNumberOfDay {
     border-radius: 10px;
