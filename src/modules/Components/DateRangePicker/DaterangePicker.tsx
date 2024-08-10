@@ -35,11 +35,10 @@ function getDatesBetween(startDate: string, endDate: string) {
 }
 
 function formatDate(dateString: string, format: string) {
-    const date = new Date(dateString);
-
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const year = date.getFullYear();
+   
+    const day = dateString.split('-')[2].padStart(2, '0');
+    const month = dateString.split('-')[1].padStart(2, '0');
+    const year = dateString.split('-')[0]
 
 
     return format
@@ -119,7 +118,7 @@ export const DateRangePicker = () => {
     }
     const handleSelectedMonth = (count: number) => {
 
-        const newDate = new Date(date.setMonth( count));
+        const newDate = new Date(date.setMonth(count));
 
 
         setDate(newDate);
@@ -136,6 +135,8 @@ export const DateRangePicker = () => {
 
 
     const handleSelectedDate = (e) => {
+
+
 
         if (!startDate) {
             setBetweenDates([]);
@@ -254,9 +255,9 @@ export const DateRangePicker = () => {
                                     <button
                                         key={month.number}
                                         value={month.number}
-                                        onClick={(e:any) => handleSelectedMonth(Number(e.target.value))}
+                                        onClick={(e: any) => handleSelectedMonth(Number(e.target.value))}
                                         className='monthButton'
-                                        >
+                                    >
                                         {month.name}
                                     </button>
                                 </div>
