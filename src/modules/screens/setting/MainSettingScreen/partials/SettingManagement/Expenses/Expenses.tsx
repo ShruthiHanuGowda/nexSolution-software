@@ -43,7 +43,7 @@ export const Expenses = () => {
     endDate: null,
   });
 
-  const handleSelect =(ranges)=>{
+  const handleSelect = (ranges) => {
     console.log(ranges);
     // {
     //   selection: {
@@ -90,16 +90,21 @@ export const Expenses = () => {
               display: 'flex',
               gap: 1,
               alignItems: 'center',
+              position:'sticky',
+              top:0,
+
+              height:100,
+              backgroundColor: (theme) => theme.palette.grey[100],
               justifyContent: 'space-between',
             }}
             mb={4}
-            ml={4}
+          pl={4}
             mt={6}
           >
             <Box>
-            
 
-<DateRangePicker/>
+
+              <DateRangePicker />
             </Box>
             <Box mr={2} sx={{ display: 'flex', flexDirection: 'row' }}>
               <Box

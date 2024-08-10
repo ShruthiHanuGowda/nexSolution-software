@@ -57,10 +57,78 @@ export const DateRangePicker = () => {
     const [endDate, setEndDate] = useState<string | null>(null);
     const [betweenDates, setBetweenDates] = useState<string[]>([]);
     const [isOpen, setIsOpen] = useState<boolean>(false);
+    const [enableYearAndMonth, setEnableYearAndMonth] = useState<boolean>(false);
+    const listOfMonth = [
+        {
+            number: 0,
+            name: "January"
+        },
+        {
+            number: 1,
+            name: "February"
+        },
+        {
+            number: 2,
+            name: "March"
+        },
+        {
+            number: 3,
+            name: "April"
+        },
+        {
+            number: 4,
+            name: "May"
+        },
+        {
+            number: 5,
+            name: "June"
+        },
+        {
+            number: 6,
+            name: "July"
+        },
+        {
+            number: 7,
+            name: "August"
+        },
+        {
+            number: 8,
+            name: "September"
+        },
+        {
+            number: 9,
+            name: "October"
+        },
+        {
+            number: 10,
+            name: "November"
+        },
+        {
+            number: 11,
+            name: "December"
+        },
+
+    ];
 
     const handleUpdateMonth = (count: number) => {
 
         const newDate = new Date(date.setMonth(date.getMonth() + count));
+
+
+        setDate(newDate);
+    }
+    const handleSelectedMonth = (count: number) => {
+
+        const newDate = new Date(date.setMonth( count));
+
+
+        setDate(newDate);
+        setEnableYearAndMonth(false);
+    }
+    const handleUpdateYear = (count: number) => {
+
+
+        const newDate = new Date(date.setFullYear(date.getFullYear() + count));
 
 
         setDate(newDate);
@@ -91,14 +159,14 @@ export const DateRangePicker = () => {
     }
     const handleDoubleClick = (e) => {
 
-         if (startDate == formatNumberDate(e.target.value)) {
+        if (startDate == formatNumberDate(e.target.value)) {
             setBetweenDates([]);
             setEndDate(null);
             setStartDate(formatNumberDate(e.target.value));
 
             return setIsOpen(false);
 
-        } 
+        }
 
     }
 
@@ -130,43 +198,72 @@ export const DateRangePicker = () => {
                     <input type="text" className='dateRangeInput' onClick={() => setIsOpen(true)} name="dateRange" value={(startDate) ? `${formatDate(startDate, 'dd-mm-yyyy')} ${endDate ? 'to' : ''} ${(endDate) ? formatDate(endDate, 'dd-mm-yyyy') : ''}` : 'Select Date Range'} readOnly />
                     {startDate ? <CloseSvg className='calendarSvg' onClick={handleRemoveDates} /> : <CalendarIcon className='calendarSvg' />}
                 </div>
-                <div className="datePicker" style={{ display: isOpen ? 'flex' : 'none' }} >
-                    <div className="datePickerHeader">
-                        <button className="arrow" onClick={() => handleUpdateMonth(-1)}>
-                            <ArrowLeft />
-                        </button>
-                        <h2 className="month">{headerDate}</h2>
-                        <button className="arrow" onClick={() => handleUpdateMonth(1)}>
-                            <ArrowRight />
-                        </button>
-                    </div>
-                    <div className="datePickerBody">
-                        {dayOfMonths.map(date => (
-                            <div className={betweenDates.includes(formatNumberDate(`${date.year}-${date.month}-${date.day}`)) ?
-                                "selectedDate"
-                                : "notSelectedDate"
-                            }>
-                                <button
-                                    key={date.day}
-                                    value={`${date.year}-${date.month}-${date.day}`}
-                                    onClick={(e) => handleSelectedDate(e)}
-                                    onDoubleClick={(e)=>handleDoubleClick(e)}
-                                    className={
-                                        ((startDate == formatNumberDate(`${date.year}-${date.month}-${date.day}`)
-                                            ||
-                                            (endDate == formatNumberDate(`${date.year}-${date.month}-${date.day}`)
-                                            )))
-                                            ? 'selectedNumberOfDay'
-                                            : betweenDates.includes(formatNumberDate(`${date.year}-${date.month}-${date.day}`)) ?
-                                                "betweenNumberOfDay"
-                                                : 'numberOfDay'
-                                    }>
-                                    {date.day}
-                                </button>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+                {!enableYearAndMonth ?
+                    (<div className="datePicker" style={{ display: isOpen ? 'flex' : 'none' }} >
+                        <div className="datePickerHeader">
+                            <button className="arrow" onClick={() => handleUpdateMonth(-1)}>
+                                <ArrowLeft />
+                            </button>
+                            <h2 className="month" onClick={() => setEnableYearAndMonth(true)}>{headerDate}</h2>
+                            <button className="arrow" onClick={() => handleUpdateMonth(1)}>
+                                <ArrowRight />
+                            </button>
+                        </div>
+                        <div className="datePickerBody">
+                            {dayOfMonths.map(date => (
+                                <div className={betweenDates.includes(formatNumberDate(`${date.year}-${date.month}-${date.day}`)) ?
+                                    "selectedDate"
+                                    : "notSelectedDate"
+                                }>
+                                    <button
+                                        key={date.day}
+                                        value={`${date.year}-${date.month}-${date.day}`}
+                                        onClick={(e) => handleSelectedDate(e)}
+                                        onDoubleClick={(e) => handleDoubleClick(e)}
+                                        className={
+                                            ((startDate == formatNumberDate(`${date.year}-${date.month}-${date.day}`)
+                                                ||
+                                                (endDate == formatNumberDate(`${date.year}-${date.month}-${date.day}`)
+                                                )))
+                                                ? 'selectedNumberOfDay'
+                                                : betweenDates.includes(formatNumberDate(`${date.year}-${date.month}-${date.day}`)) ?
+                                                    "betweenNumberOfDay"
+                                                    : 'numberOfDay'
+                                        }>
+                                        {date.day}
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    </div>)
+                    :
+
+                    (<div className="datePicker" style={{ display: isOpen ? 'flex' : 'none' }} >
+                        <div className="datePickerHeader">
+                            <button className="arrow" onClick={() => handleUpdateYear(-1)}>
+                                <ArrowLeft />
+                            </button>
+                            <h2 className="year" >{new Date(headerDate!).getFullYear()}</h2>
+                            <button className="arrow" onClick={() => handleUpdateYear(1)}>
+                                <ArrowRight />
+                            </button>
+                        </div>
+                        <div className="datePickerBody">
+                            {listOfMonth.map(month => (
+                                <div className={"notSelectedDate"}>
+                                    <button
+                                        key={month.number}
+                                        value={month.number}
+                                        onClick={(e:any) => handleSelectedMonth(Number(e.target.value))}
+                                        className='monthButton'
+                                        >
+                                        {month.name}
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    </div>)
+                }
             </div>
         </>
     );
