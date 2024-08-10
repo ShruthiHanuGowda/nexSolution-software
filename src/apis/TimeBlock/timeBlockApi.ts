@@ -1,9 +1,11 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
+
 
 const addTimeblock = async (
   branchId: string,
@@ -20,7 +22,8 @@ const addTimeblock = async (
     body: JSON.stringify(timeblock),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
   return response.json();
 };

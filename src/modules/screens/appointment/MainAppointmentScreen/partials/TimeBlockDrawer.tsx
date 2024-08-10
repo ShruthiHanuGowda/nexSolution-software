@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { Button, TextField } from '@mui/material';
+import { TextField } from '@mui/material';
 import { TimePicker } from '@mui/x-date-pickers';
 import { useAddTimeblock } from 'apis/TimeBlock/timeBlockApi';
 import {
@@ -7,10 +6,12 @@ import {
   get24HourTimeFromISOString,
 } from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useState } from 'react';
 
 import {
   Body2,
   Box,
+  Button,
   Divider,
   H5,
   InputText,
@@ -18,7 +19,8 @@ import {
 import { CloseSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
-import { appintmentTimeAtom } from '../MainAppointmentScreen';
+import { DateTime } from 'luxon';
+import { appintmentTimeAtom, appointmentPreviewsAtom } from '../MainAppointmentScreen';
 
 export const timeBlockDrawerAtom = atom('');
 export const TimeBlockDrawer = () => {
@@ -27,31 +29,42 @@ export const TimeBlockDrawer = () => {
   const selectedTime = get24HourTimeFromISOString(
     selectedAppintmentTime?.time?.startStr
   );
-  const initialTime = convertTimeToTimePicker(selectedTime);
+  const [appointmentPreview, setAppointmentPreview] = useAtom(appointmentPreviewsAtom);
+  const initialTime = convertTimeToTimePicker(appointmentPreview?.[0]?.startAt?.split('T')[1]);
 
   const [startTime, setStartTime] = useState(initialTime);
-  const [duration, setDuration] = useState('');
-  const [note, setNote] = useState('');
+  const [duration, setDuration] = useState(DateTime.fromISO(appointmentPreview?.[0]?.endAt).diff(DateTime.fromISO(appointmentPreview?.[0]?.startAt), ['minutes'])?.toObject()?.minutes ?? '');
+  const [note, setNote] = useState('New Time Block');
   const addTimeBlock = useAddTimeblock();
   const setAlert = useSetAtom(alertAtom);
-
+  const [loading, setLoading] = useState<boolean>(false);
   const handleAddTimeblock = () => {
+    setLoading(true);
     addTimeBlock.mutate(
       {
         employee: timeBlockDrawer,
-        start: get24HourTimeFromISOString(startTime),
-        duration: duration,
+        start: DateTime.fromISO(startTime.toISOString()).toLocal().toUTC(0, { keepLocalTime: true }).toISO(),
+        duration: Number(duration),
         reason: note,
       },
       {
         onSuccess: () => {
           setAlert({
             open: true,
-            message: 'Appointment successfully updated!',
+            message: 'Successfully added!',
             severity: 'success',
           });
           setTimeBlockDrawer('');
+          setLoading(false);
         },
+        onError(e: any) {
+          setLoading(false);
+          setAlert({
+            open: true,
+            message: e.message ?? 'Faild to add!',
+            severity: 'error',
+          });
+        }
       }
     );
   };
@@ -80,6 +93,7 @@ export const TimeBlockDrawer = () => {
             sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
             onClick={() => {
               setTimeBlockDrawer('');
+              setAppointmentPreview([]);
             }}
           />
           <H5>New Time Block</H5>
@@ -113,36 +127,20 @@ export const TimeBlockDrawer = () => {
                 }}
                 value={startTime}
                 onChange={(newValue) => {
-                  setStartTime(newValue);
+                  if (newValue) {
+                    setStartTime(newValue);
+                    const newStartAt = appointmentPreview?.[0]?.startAt?.split?.('T')?.[0] + 'T' + newValue.toISOString().split("T")[1];
+                    setAppointmentPreview([
+                      {
+                        ...appointmentPreview[0],
+                        startAt: newStartAt,
+                        endAt: DateTime.fromISO(newStartAt).plus({ minutes: Number(duration) }).toISO() ?? appointmentPreview[0]?.endAt
+                      }
+                    ])
+                  }
                 }}
               />
-              {/* <StyledFormControl variant='standard'>
-              <Select
-                MenuProps={{
-                  PaperProps: {
-                    style: {
-                      maxHeight: '400px',
-                    },
-                  },
-                }}
-                value={startTime}
-                placeholder='Select time'
-                onChange={(e) => {
-                  setStartTime(e.target.value);
-                  const selectedService = services.find(
-                    (item) => item.service === service.service
-                  );
 
-                  selectedService.startAt = e.target.value;
-                }}
-              >
-                {valueOptions.map((option, i) => (
-                  <MenuItem key={option} value={option}>
-                    {option}
-                  </MenuItem>
-                ))}
-              </Select>
-            </StyledFormControl> */}
             </Box>
             <Box sx={{ display: 'flex', gap: 1 }}>
               <Body2 sx={{ fontSize: '12px', color: '#808080' }}>for</Body2>
@@ -152,6 +150,12 @@ export const TimeBlockDrawer = () => {
                 value={duration}
                 onChange={(e) => {
                   setDuration(e.target.value);
+                  setAppointmentPreview([
+                    {
+                      ...appointmentPreview[0],
+                      endAt: DateTime.fromISO(appointmentPreview?.[0]?.startAt).plus({ minutes: Number(e.target.value) }).toISO() ?? appointmentPreview[0]?.endAt
+                    }
+                  ])
                 }}
                 placeholder='Duration'
                 sx={{
@@ -192,6 +196,12 @@ export const TimeBlockDrawer = () => {
             value={note}
             onChange={(e) => {
               setNote(e.target.value);
+              setAppointmentPreview([
+                {
+                  ...appointmentPreview[0],
+                  serviceName: e.target.value,
+                }
+              ])
             }}
           />
         </Box>
@@ -209,10 +219,14 @@ export const TimeBlockDrawer = () => {
           bottom: 0,
         }}
       >
-        <Button onClick={() => setTimeBlockDrawer('')} variant='outlined'>
+        <Button onClick={() => {
+          setTimeBlockDrawer('');
+          setAppointmentPreview([]);
+        }} variant='outlined'>
           Cancel
         </Button>
         <Button
+          loading={loading}
           sx={{ borderRadius: '10px !important', px: 4 }}
           variant='contained'
           onClick={handleAddTimeblock}

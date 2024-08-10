@@ -1,7 +1,7 @@
-import React from 'react';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import React from 'react';
 
 import {
   Body1,
@@ -16,12 +16,15 @@ import {
 import { ClockSvg, CloseSvg, EditSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { UserSvg } from '@flyksoft/icons/svg/common/UserSvg';
 
+import { useAtom } from 'jotai';
 import { RepeatingTimeBlockModal } from '..';
+import { appointmentPreviewsAtom } from '../../MainAppointmentScreen';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ShowTimeBlockDrawer = (props: any) => {
   const [open, setOpen] = React.useState(false);
   const handleOpenArchiveModal = () => setOpen(true);
   const handleCloseShowTimeBlockModal = () => setOpen(false);
+  const [appointmentPreview, setAppointmentPreview] = useAtom(appointmentPreviewsAtom);
   return (
     <Box
       sx={{
@@ -59,14 +62,14 @@ export const ShowTimeBlockDrawer = (props: any) => {
           <Box sx={{ display: 'flex', gap: 2 }}>
             <PopupState
               variant='popover'
-              anchorOrigin={{
-                vertical: 'center',
-                horizontal: 'left',
-              }}
-              transformOrigin={{
-                vertical: 'bottom',
-                horizontal: 'right',
-              }}
+              // anchorOrigin={{
+              //   vertical: 'center',
+              //   horizontal: 'left',
+              // }}
+              // transformOrigin={{
+              //   vertical: 'bottom',
+              //   horizontal: 'right',
+              // }}
               popupId='demo-popup-menu'
             >
               {(popupState) => (
@@ -87,7 +90,7 @@ export const ShowTimeBlockDrawer = (props: any) => {
                     }}
                     {...bindMenu(popupState)}
                   >
-                    <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => {}}>
+                    <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => { }}>
                       <Body2>Delete</Body2>
                     </MenuItem>
                     <MenuItem

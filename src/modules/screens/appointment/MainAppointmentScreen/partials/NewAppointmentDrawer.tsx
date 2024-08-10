@@ -128,7 +128,15 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
                 sx={{ textDecoration: 'underline' }}
                 onClick={() => {
                   props.onClose();
-                  setAppointmentPreview([]);
+                  setAppointmentPreview([
+                    {
+                      startAt: appointmentPreview?.[0]?.startAt,
+                      endAt: appointmentPreview?.[0]?.endAt,
+                      serviceName: "New Time Block",
+                      employeeId: selectedAppintmentTime?.employee,
+                      isBlock: true,
+                    }
+                  ]);
                   setTimeBlockDrawer(selectedAppintmentTime?.employee);
                 }}
               >

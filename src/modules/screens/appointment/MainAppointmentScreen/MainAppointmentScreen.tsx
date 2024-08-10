@@ -117,6 +117,7 @@ export interface IAppointmentPreview {
   serviceName: string,
   employeeId: string,
   serviceId?: string,
+  isBlock?: boolean,
 }
 
 export const appointmentAtom = atom<Appointment>({});
@@ -442,6 +443,7 @@ const MainAppointmentScreen = () => {
     if (agenda) {
       return (
         <Box
+
           sx={{
             display: 'flex',
             p: 1,
@@ -450,7 +452,8 @@ const MainAppointmentScreen = () => {
             boxShadow: '0px 2px 10px 0px #E0E0E066',
             justifyContent: 'space-between',
             alignItems: 'center',
-            overflow: 'hidden'
+            overflow: 'hidden',
+            pointerEvents: eventInfo?.event?.extendedProps?.eventId == "preview" ? "none" : "all"
           }}
         >
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
@@ -533,6 +536,7 @@ const MainAppointmentScreen = () => {
             width: '37px',
             height: '37px',
             borderRadius: '50%',
+            pointerEvents: eventInfo?.event?.extendedProps?.eventId == "preview" ? "none" : "all"
           }}
         >
           {!eventInfo.event.extendedProps.block && (
@@ -556,6 +560,7 @@ const MainAppointmentScreen = () => {
                 display: 'flex',
                 px: '4px',
                 pt: '1px',
+                pointerEvents: eventInfo?.event?.extendedProps?.eventId == "preview" ? "none" : "all"
               }}
             >
               {!eventInfo.event.extendedProps.block && (
@@ -579,6 +584,7 @@ const MainAppointmentScreen = () => {
                 display: 'flex',
                 p: '2px',
                 position: 'relative',
+                pointerEvents: eventInfo?.event?.extendedProps?.eventId == "preview" ? "none" : "all"
               }}
             >
               {!eventInfo.event.extendedProps.block && (
@@ -669,6 +675,7 @@ const MainAppointmentScreen = () => {
         sx={{
           display: 'flex',
           p: 3,
+          pointerEvents: eventInfo?.event?.extendedProps?.eventId == "preview" ? "none" : "all"
         }}
       >
         <Box
@@ -1031,14 +1038,17 @@ const MainAppointmentScreen = () => {
                   id: "preview" + preview.startAt,
                   start: preview.startAt,
                   end: preview.endAt,
-                  backgroundColor: '#cef5d8',
-                  borderColor: '#badec4',
+                  backgroundColor: (preview.isBlock) ? "#d1d1d1" : '#cef5d8',
+                  borderColor: (preview.isBlock) ? "#b3b3b3" : '#badec4',
+                  className: (preview.isBlock) ? 'blocked-time' : undefined,
+                  editable: false,
                   extendedProps: {
                     customer: preview.customerName ?? '',
                     customerImage: preview.customerImage ?? '',
                     employeeId: preview.employeeId,
                     service: preview.serviceName ?? '',
                     eventId: "preview",
+                    block: preview.isBlock
                   },
                 });
               });

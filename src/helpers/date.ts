@@ -27,6 +27,7 @@ export function formatDateToMonth(dateString: string) {
 }
 export function convertTimeToTimePicker(timeString: string) {
   const [hours, minutes] = timeString.split(':');
+
   return dayjs().hour(Number(hours)).minute(Number(minutes));
 }
 

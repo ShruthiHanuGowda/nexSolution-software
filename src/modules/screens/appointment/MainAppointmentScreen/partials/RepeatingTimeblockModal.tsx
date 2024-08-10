@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   Button,
   FormControlLabel,
@@ -14,6 +13,7 @@ import { DatePicker } from '@mui/x-date-pickers';
 import { useUpdateTimeblock } from 'apis/TimeBlock/timeBlockApi';
 import dayjs from 'dayjs';
 import { useSetAtom } from 'jotai';
+import { useState } from 'react';
 
 import { Body1, Box, Grid, Modal } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
@@ -22,9 +22,9 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 import { timeBlockInfoDrawerAtom } from './TimeBlockInfoDrawer';
 
-export const RepeatingTimeBlockModal = ({ open, onClose, timeBlockId }) => {
+export const RepeatingTimeBlockModal = ({ open, onClose, timeBlockId }: { open?: any, onClose?: any, timeBlockId?: any }) => {
   const [week, setWeek] = useState(1);
-  const [endDate, setEndDate] = useState();
+  const [endDate, setEndDate] = useState<string>('');
   const [isRepeating, setIsRepeating] = useState(false);
   const setTimeBlockInfoDrawer = useSetAtom(timeBlockInfoDrawerAtom);
   const setAlert = useSetAtom(alertAtom);
@@ -163,7 +163,7 @@ export const RepeatingTimeBlockModal = ({ open, onClose, timeBlockId }) => {
 
                   <Select
                     value={week}
-                    onChange={(e) => setWeek(e.target.value)}
+                    onChange={(e) => setWeek(Number(e.target.value))}
                     sx={{
                       '& .MuiSelect-select': {
                         width: '117px',
@@ -214,10 +214,10 @@ export const RepeatingTimeBlockModal = ({ open, onClose, timeBlockId }) => {
                       },
                     }}
                     value={endDate}
-                    onChange={(date) => {
+                    onChange={(date: any) => {
                       setEndDate(date);
                     }}
-                    renderInput={(params) => <TextField {...params} />}
+                    slots={{ textField: (params) => <TextField {...params} /> }}
                   />
                 </Box>
               </>
@@ -232,7 +232,7 @@ export const RepeatingTimeBlockModal = ({ open, onClose, timeBlockId }) => {
               }}
             >
               <Button
-                mr={2}
+
                 sx={{ mr: 1, width: '155px' }}
                 variant='outlined'
                 onClick={() => onClose()}
@@ -240,7 +240,7 @@ export const RepeatingTimeBlockModal = ({ open, onClose, timeBlockId }) => {
                 Cancel
               </Button>
               <Button
-                ml={2}
+
                 sx={{ borderRadius: '10px !important', width: '155px' }}
                 variant='contained'
                 onClick={handleApply}
