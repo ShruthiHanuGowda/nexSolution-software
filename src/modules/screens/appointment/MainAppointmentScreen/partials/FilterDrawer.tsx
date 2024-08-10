@@ -41,8 +41,8 @@ export const appointmentsFilter = atom<AppointmentFilter>({
   employeeIds: [],
   resourceIds: [],
   employeeCategoryIds: [],
-  startDate: DateTime.now().toLocal().toISODate(),
-  endDate: DateTime.now().toLocal().toISODate(),
+  startDate: DateTime.now().toLocal().minus({ weeks: 1 }).toISODate(),
+  endDate: DateTime.now().toLocal().plus({ weeks: 1 }).toISODate(),
 });
 export type SelectedItemType = {
   label: string;

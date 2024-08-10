@@ -311,26 +311,31 @@ const MainAppointmentScreen = () => {
 
   const handlePrevClick = () => {
     setSelectedDate((prevSelectedDate) => {
-      const newSelectedDate = dayjs(prevSelectedDate).subtract(1, 'day');
+      let newSelectedDate = dayjs(prevSelectedDate);
       calendarRefs.forEach((ref) => {
         if (ref.current) {
           const calendarApi = ref.current.getApi();
-          calendarApi.gotoDate(newSelectedDate.toISOString());
+          calendarApi.prev();
+          newSelectedDate = dayjs(calendarApi.getDate().toISOString());
         }
       });
+      console.log(newSelectedDate.toISOString());
+
       return newSelectedDate;
     });
   };
 
   const handleNextClick = () => {
     setSelectedDate((prevSelectedDate) => {
-      const newSelectedDate = dayjs(prevSelectedDate).add(1, 'day');
+      let newSelectedDate = dayjs(prevSelectedDate);
       calendarRefs.forEach((ref) => {
         if (ref.current) {
           const calendarApi = ref.current.getApi();
-          calendarApi.gotoDate(newSelectedDate.toDate());
+          calendarApi.next();
+          newSelectedDate = dayjs(calendarApi.getDate().toISOString());
         }
       });
+      console.log(newSelectedDate.toDate());
       return newSelectedDate;
     });
   };
@@ -951,8 +956,8 @@ const MainAppointmentScreen = () => {
     }
 
     if (currentView == "timeGridWeek") {
-      startDate = DateTime.fromISO(selectedDate?.toISOString()).toLocal().startOf('week').minus({ weeks: 1 }).toISODate()!;
-      endDate = DateTime.fromISO(selectedDate?.toISOString()).toLocal().endOf('week').plus({ weeks: 1 }).toISODate()!;
+      startDate = DateTime.fromISO(selectedDate?.toISOString()).toLocal().startOf('week').minus({ weeks: 2 }).toISODate()!;
+      endDate = DateTime.fromISO(selectedDate?.toISOString()).toLocal().endOf('week').plus({ weeks: 2 }).toISODate()!;
       if (appointmentFilter.startDate <= startDate && appointmentFilter.endDate >= endDate) {
         startDate = appointmentFilter.startDate;
         endDate = appointmentFilter.endDate;
@@ -1207,6 +1212,7 @@ const MainAppointmentScreen = () => {
                     allDaySlot={false}
                     events={[...events, ...businessHoursEvents, ...preview]}
                     initialView={currentView}
+                    initialDate={selectedDate.format("YYYY-MM-DD")}
                     datesSet={(dateInfo) => {
                       const viewDate = new Date(dateInfo.start);
                       const viewDayOfWeek = viewDate.getDay();
