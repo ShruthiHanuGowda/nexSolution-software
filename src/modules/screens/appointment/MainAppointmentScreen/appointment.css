@@ -1,0 +1,8 @@
+.fc-v-event .fc-event-main {
+    overflow: hidden;
+    height: 100%;
+}
+
+.fc-timegrid-event-harness {
+    overflow: hidden;
+}

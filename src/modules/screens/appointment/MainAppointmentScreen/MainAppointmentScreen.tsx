@@ -22,6 +22,7 @@ import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { DateTime } from 'luxon';
 import { createRef, RefObject, useEffect, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
+import './appointment.css';
 
 import { EventClickArg } from '@fullcalendar/core/index.js';
 import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
@@ -541,6 +542,7 @@ const MainAppointmentScreen = () => {
             width: '37px',
             height: '37px',
             borderRadius: '50%',
+            overflow: 'hidden',
             pointerEvents: eventInfo?.event?.extendedProps?.eventId == "preview" ? "none" : "all"
           }}
         >
@@ -565,6 +567,7 @@ const MainAppointmentScreen = () => {
                 display: 'flex',
                 px: '4px',
                 pt: '1px',
+                overflow: 'hidden',
                 pointerEvents: eventInfo?.event?.extendedProps?.eventId == "preview" ? "none" : "all"
               }}
             >
@@ -589,6 +592,7 @@ const MainAppointmentScreen = () => {
                 display: 'flex',
                 p: '2px',
                 position: 'relative',
+                overflow: 'hidden',
                 pointerEvents: eventInfo?.event?.extendedProps?.eventId == "preview" ? "none" : "all"
               }}
             >
@@ -680,6 +684,7 @@ const MainAppointmentScreen = () => {
         sx={{
           display: 'flex',
           p: 3,
+          overflow: 'hidden',
           pointerEvents: eventInfo?.event?.extendedProps?.eventId == "preview" ? "none" : "all"
         }}
       >
@@ -712,6 +717,7 @@ const MainAppointmentScreen = () => {
         sx={{
           display: 'flex',
           p: '2px',
+          overflow: 'hidden',
           position: 'relative',
         }}
       >
@@ -1331,7 +1337,9 @@ const MainAppointmentScreen = () => {
         open={openWorkingHourModal}
         onClose={(remove: boolean) => {
           setOpenWorkingHourModal(false);
-          remove && setAppointmentPreview([]);
+          if (remove) {
+            setAppointmentPreview([]);
+          }
         }}
         onConfirm={() => {
           handleSelectAppointment();
