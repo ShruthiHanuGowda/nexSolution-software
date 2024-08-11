@@ -20,22 +20,45 @@ function daysInMonth(month: string, year: string) {
 
 function getDatesBetween(startDate: string, endDate: string) {
     const dates: string[] = [];
-    let currentDate = new Date(startDate);
+    let currentDate = startDate;
 
-    while (currentDate <= new Date(endDate)) {
+    while (currentDate <= endDate) {
 
-        const formattedDate = currentDate.toISOString().split('T')[0];
+        const formattedDate = currentDate;
+        const getCountOFMonth = daysInMonth(currentDate.split('-')[1], currentDate.split('-')[0]);
+        console.log(getCountOFMonth);
+
         dates.push(formattedDate);
 
+        let day =  Number(currentDate.split('-')[2]);
+        if (getCountOFMonth > Number(currentDate.split('-')[2])) {
+            day = Number(currentDate.split('-')[2]) + 1;
+        }else if (getCountOFMonth == Number(currentDate.split('-')[2])) {
+            day =1
+        }
 
-        currentDate.setDate(currentDate.getDate() + 1);
+        let month = Number(currentDate.split('-')[1]);
+        if ((getCountOFMonth == Number(currentDate.split('-')[2]))&& (12 > Number(currentDate.split('-')[1])) ) {
+            month = Number(currentDate.split('-')[1])+1;
+        } else if ((getCountOFMonth == Number(currentDate.split('-')[2]))&& (12 == Number(currentDate.split('-')[1]))) {
+            month = 1;
+        }
+
+        let year = Number(currentDate.split('-')[0]);
+        if ((12 == Number(currentDate.split('-')[1]))) {
+            year = Number(currentDate.split('-')[0])+1
+        }
+
+        const fixFormat = formatNumberDate(`${year}-${month}-${day}`);
+
+        currentDate = fixFormat;
     }
 
     return dates;
 }
 
 function formatDate(dateString: string, format: string) {
-   
+
     const day = dateString.split('-')[2].padStart(2, '0');
     const month = dateString.split('-')[1].padStart(2, '0');
     const year = dateString.split('-')[0]
