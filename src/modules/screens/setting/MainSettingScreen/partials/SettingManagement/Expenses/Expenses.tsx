@@ -97,7 +97,7 @@ export const Expenses = () => {
             pl={4}
             mt={6}
           >
-            <Box>
+            <Box >
 
 
               <DateRangePicker
@@ -157,6 +157,7 @@ export const Expenses = () => {
           >
             <Pagination
               sx={{
+             
                 '& .MuiPaginationItem-previousNext ': {
                   backgroundColor: '#FCFCFC !important',
                 },
@@ -167,7 +168,9 @@ export const Expenses = () => {
               count={expenses?.lastPage}
               shape='rounded'
             />
+            
             <AddBottomButton
+            
               onclick={() => navigate(ROUTES.SETTING_ADD_EXPENSES.main.href)}
             />
           </Stack>

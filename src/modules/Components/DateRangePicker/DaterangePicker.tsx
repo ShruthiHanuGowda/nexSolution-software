@@ -265,12 +265,12 @@ export const DateRangePicker = ({
                     </div>
                     <div className="datePickerBody" >
                         {dayOfMonths.map(date => (
-                            <div className={betweenDates.includes(formatNumberDate(`${date.year}-${date.month}-${date.day}`)) ?
+                            <div  key={date.day} className={betweenDates.includes(formatNumberDate(`${date.year}-${date.month}-${date.day}`)) ?
                                 "selectedDate"
                                 : "notSelectedDate"
                             }>
                                 <button
-                                    key={date.day}
+                                   
                                     value={`${date.year}-${date.month}-${date.day}`}
                                     onClick={(e) => handleSelectedDate(e)}
                                     onDoubleClick={(e) => handleDoubleClick(e)}
@@ -302,11 +302,12 @@ export const DateRangePicker = ({
                             <ArrowRight />
                         </button>
                     </div>
+                    
                     <div className="datePickerBody">
                         {listOfMonth.map(month => (
-                            <div className={"notSelectedDate"}>
+                            <div  key={month.number} className={"notSelectedDate"}>
                                 <button
-                                    key={month.number}
+                                   
                                     value={month.number}
                                     onClick={(e: any) => handleSelectedMonth(Number(e.target.value))}
                                     className='monthButton'

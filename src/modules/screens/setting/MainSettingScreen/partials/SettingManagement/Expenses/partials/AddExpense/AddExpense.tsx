@@ -99,11 +99,11 @@ export const AddExpense = () => {
                 <BusinessSetupSideBar />
               </Grid>
             )}
-            <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}>
+            <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2} sx={{overflow: 'scroll', height: 'calc(100vh - 135px)' }}>
               <Grid
                 container
                 p={2}
-                lg={8}
+
                 mt={4}
                 sx={{
                   borderRadius: (theme) => theme.spacing(2.5),
@@ -116,143 +116,145 @@ export const AddExpense = () => {
                 }}
                 direction='column'
               >
-                <Grid item>
-                  <Body2 fontSize={20} fontWeight={500}>
-                    {t('New Expenses')}
-                  </Body2>
+                <Grid item lg={8}>
+                  <Grid item>
+                    <Body2 fontSize={20} fontWeight={500}>
+                      {t('New Expenses')}
+                    </Body2>
+                  </Grid>
+                  <Grid item mt={4}>
+                    <Body2
+                      sx={{
+                        color: (theme) => theme.palette.text.primary,
+                        fontWeight: 600,
+                      }}
+                      mb={1}
+                    >
+                      {t('Date')}
+                    </Body2>
+                    <FormikInputText
+                      name='date'
+                      placeholder={t('Select the date')}
+                      type='date'
+                    />
+                  </Grid>
+                  <Grid item mt={2}>
+                    <Body2
+                      sx={{
+                        color: (theme) => theme.palette.text.primary,
+                        fontWeight: 600,
+                      }}
+                      mb={1}
+                    >
+                      {t('Name')}
+                    </Body2>
+                    <FormikInputText
+                      name='name'
+                      placeholder={t('Enter the name')}
+                    />
+                  </Grid>
+                  <Grid item mt={2}>
+                    <Body2
+                      sx={{
+                        color: (theme) => theme.palette.text.primary,
+                        fontWeight: 600,
+                      }}
+                      mb={1}
+                    >
+                      {t('Expenses type')}
+                    </Body2>
+                    <FormikInputText
+                      name='type'
+                      size='small'
+                      placeholder='e.g. Stationary expenses'
+                    />
+                  </Grid>
+                  <Grid item mt={2}>
+                    <Body2
+                      sx={{
+                        color: (theme) => theme.palette.text.primary,
+                        fontWeight: 600,
+                      }}
+                      mb={1}
+                    >
+                      {t('Employee')}
+                    </Body2>
+                    <FormikSelect name='employee' fullWidth>
+                      {employees?.results?.map((i) => (
+                        <MenuItem key={i.id} value={i.id}>
+                          {i.name}
+                        </MenuItem>
+                      ))}
+                    </FormikSelect>
+                  </Grid>
+                  <Grid item mt={2}>
+                    <Body2
+                      sx={{
+                        color: (theme) => theme.palette.text.primary,
+                        fontWeight: 600,
+                      }}
+                      mb={1}
+                    >
+                      {t('Payment method')}
+                    </Body2>
+                    <FormikSelect name='paymentMethod' fullWidth>
+                      {expensesPaymentMethods?.results?.map((i) => (
+                        <MenuItem key={i} value={i}>
+                          {i}
+                        </MenuItem>
+                      ))}
+                    </FormikSelect>
+                  </Grid>
+                  <Grid item mt={2}>
+                    <Body2
+                      sx={{
+                        color: (theme) => theme.palette.text.primary,
+                        fontWeight: 600,
+                      }}
+                      mb={1}
+                    >
+                      {t('Vat')}
+                    </Body2>
+                    <FormikSelect name='vat' fullWidth>
+                      {vatTypes?.results?.map((i) => (
+                        <MenuItem key={i.id} value={i.id}>{i.amount}%</MenuItem>
+                      ))}
+                    </FormikSelect>
+                  </Grid>
+                  <Grid item>
+                    <Body2
+                      sx={{
+                        fontWeight: 500,
+                      }}
+                      mt={2}
+                    >
+                      {t('Amount')}
+                    </Body2>
+                    <FormikInputText
+                      name='amount'
+                      type='number'
+                      placeholder={t('Cash payment out of the cash drawer.')}
+                    />
+                  </Grid>
+                  <Box
+                    sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
+                  >
+                    <Button
+                      variant='outlined'
+                      onClick={() => navigate(ROUTES.SETTING_EXPENSES.main.href)}
+                    >
+                      {t('Cancel')}
+                    </Button>
+                    <Button
+                      type='submit'
+                      disabled={props.isSubmitting}
+                      sx={{ px: 4 }}
+                      variant='contained'
+                    >
+                      {t('Save')}
+                    </Button>
+                  </Box>
                 </Grid>
-                <Grid item mt={4}>
-                  <Body2
-                    sx={{
-                      color: (theme) => theme.palette.text.primary,
-                      fontWeight: 600,
-                    }}
-                    mb={1}
-                  >
-                    {t('Date')}
-                  </Body2>
-                  <FormikInputText
-                    name='date'
-                    placeholder={t('Select the date')}
-                    type='date'
-                  />
-                </Grid>
-                <Grid item mt={2}>
-                  <Body2
-                    sx={{
-                      color: (theme) => theme.palette.text.primary,
-                      fontWeight: 600,
-                    }}
-                    mb={1}
-                  >
-                    {t('Name')}
-                  </Body2>
-                  <FormikInputText
-                    name='name'
-                    placeholder={t('Enter the name')}
-                  />
-                </Grid>
-                <Grid item mt={2}>
-                  <Body2
-                    sx={{
-                      color: (theme) => theme.palette.text.primary,
-                      fontWeight: 600,
-                    }}
-                    mb={1}
-                  >
-                    {t('Expenses type')}
-                  </Body2>
-                  <FormikInputText
-                    name='type'
-                    size='small'
-                    placeholder='e.g. Stationary expenses'
-                  />
-                </Grid>
-                <Grid item mt={2}>
-                  <Body2
-                    sx={{
-                      color: (theme) => theme.palette.text.primary,
-                      fontWeight: 600,
-                    }}
-                    mb={1}
-                  >
-                    {t('Employee')}
-                  </Body2>
-                  <FormikSelect name='employee' fullWidth>
-                    {employees?.results?.map((i) => (
-                      <MenuItem key={i.id} value={i.id}>
-                        {i.name}
-                      </MenuItem>
-                    ))}
-                  </FormikSelect>
-                </Grid>
-                <Grid item mt={2}>
-                  <Body2
-                    sx={{
-                      color: (theme) => theme.palette.text.primary,
-                      fontWeight: 600,
-                    }}
-                    mb={1}
-                  >
-                    {t('Payment method')}
-                  </Body2>
-                  <FormikSelect name='paymentMethod' fullWidth>
-                    {expensesPaymentMethods?.results?.map((i) => (
-                      <MenuItem key={i} value={i}>
-                        {i}
-                      </MenuItem>
-                    ))}
-                  </FormikSelect>
-                </Grid>
-                <Grid item mt={2}>
-                  <Body2
-                    sx={{
-                      color: (theme) => theme.palette.text.primary,
-                      fontWeight: 600,
-                    }}
-                    mb={1}
-                  >
-                    {t('Vat')}
-                  </Body2>
-                  <FormikSelect name='vat' fullWidth>
-                    {vatTypes?.results?.map((i) => (
-                      <MenuItem value={i.id}>{i.amount}%</MenuItem>
-                    ))}
-                  </FormikSelect>
-                </Grid>
-                <Grid item>
-                  <Body2
-                    sx={{
-                      fontWeight: 500,
-                    }}
-                    mt={2}
-                  >
-                    {t('Amount')}
-                  </Body2>
-                  <FormikInputText
-                    name='amount'
-                    type='number'
-                    placeholder={t('Cash payment out of the cash drawer.')}
-                  />
-                </Grid>
-                <Box
-                  sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}
-                >
-                  <Button
-                    variant='outlined'
-                    onClick={() => navigate(ROUTES.SETTING_EXPENSES.main.href)}
-                  >
-                    {t('Cancel')}
-                  </Button>
-                  <Button
-                    type='submit'
-                    disabled={props.isSubmitting}
-                    sx={{ px: 4 }}
-                    variant='contained'
-                  >
-                    {t('Save')}
-                  </Button>
-                </Box>
               </Grid>
             </Grid>
           </Grid>

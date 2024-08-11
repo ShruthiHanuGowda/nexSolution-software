@@ -1,5 +1,6 @@
 .allParts{
     position: relative;
+  
 }
 .datePicker {
     background-color: #fff;
@@ -13,7 +14,10 @@
     border-radius: 10px;
     position: absolute;
     z-index: 1000;
+   
+ 
 }
+
 
 .arrow {
     border-radius: 10px;
