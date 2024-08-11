@@ -8,6 +8,27 @@ import { TExpense, TExpensesInList, TExpenseUpload } from 'types/expens';
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
+export interface GetExpensesListResponse {
+  currentPage: number;
+  lastPage: number;
+  maxItemsCount: number;
+  results: {
+    amount: number;
+    currencyType: string;
+    date: string;
+    id: string;
+    name: string;
+    paymentMethod: string;
+    total: number;
+    type: string;
+    vat: number;
+    
+  }[];
+
+}
+
+
+
 export const useAddExpense = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
@@ -88,16 +109,16 @@ export const useGetExpensesPaymentMethods = () => {
   };
 };
 
-export const useGetPaginatedExpenses = () => {
+export const useGetPaginatedExpenses = ({startDate, endDate }:{startDate:string|null,endDate:string|null}) => {
   const [page, setPage] = useState(1);
-  const query = useQuery<TPaginatedAPIResult<TExpensesInList>>({
-    queryKey: ['paginatedExpenses', page],
+  const query = useQuery<GetExpensesListResponse>({
+    queryKey: ['paginatedExpenses', page,startDate,endDate],
     queryFn: () =>
       axios
         .get(`${BASE_URL}/expenses`, {
-          params: { page, itemCount: 12 },
+          params: { page, itemCount: 12, startDate,endDate },
         })
-        .then((x) => x.data),
+        .then((x) => x.data as GetExpensesListResponse),
     getNextPageParam: (lastPage) => {
       if (lastPage.currentPage === lastPage.lastPage) {
         return undefined;

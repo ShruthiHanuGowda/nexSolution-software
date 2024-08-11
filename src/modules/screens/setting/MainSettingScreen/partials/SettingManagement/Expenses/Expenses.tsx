@@ -24,12 +24,19 @@ export const Expenses = () => {
   const handlePrint = useReactToPrint({ content: () => printAreaRef.current });
 
   const matches = useMediaQuery('(min-width:900px)');
+  const [startDate, setStartDate] = useState<string | null>(null);
+  const [endDate, setEndDate] = useState<string | null>(null);
+
+
   const {
     data: expenses,
     page,
     setPage,
     isLoading,
-  } = useGetPaginatedExpenses();
+  } = useGetPaginatedExpenses({
+    startDate, 
+    endDate
+  });
 
   const navigate = useNavigate();
   const theme = useTheme();
@@ -38,20 +45,9 @@ export const Expenses = () => {
   const [selectedExpense, setSelectedExpense] = useState<
     TExpensesInList | undefined
   >();
-  const [range, setRange] = useState<{ startDate: Date | null; endDate: Date | null }>({
-    startDate: null,
-    endDate: null,
-  });
 
-  const handleSelect = (ranges) => {
-    console.log(ranges);
-    // {
-    //   selection: {
-    //     startDate: [native Date Object],
-    //     endDate: [native Date Object],
-    //   }
-    // }
-  }
+
+
   return (
     <>
       <Grid
@@ -90,21 +86,26 @@ export const Expenses = () => {
               display: 'flex',
               gap: 1,
               alignItems: 'center',
-              position:'sticky',
-              top:0,
+              position: 'sticky',
+              top: 0,
 
-              height:100,
+              height: 100,
               backgroundColor: (theme) => theme.palette.grey[100],
               justifyContent: 'space-between',
             }}
             mb={4}
-          pl={4}
+            pl={4}
             mt={6}
           >
-            <Box>
+            <Box >
 
 
-              <DateRangePicker />
+              <DateRangePicker
+                dateFormat={'dd-mm-yyyy'}
+                updateStartDate={setStartDate}
+                updateEndDate={setEndDate}
+              />
+            
             </Box>
             <Box mr={2} sx={{ display: 'flex', flexDirection: 'row' }}>
               <Box
@@ -156,6 +157,7 @@ export const Expenses = () => {
           >
             <Pagination
               sx={{
+             
                 '& .MuiPaginationItem-previousNext ': {
                   backgroundColor: '#FCFCFC !important',
                 },
@@ -166,7 +168,9 @@ export const Expenses = () => {
               count={expenses?.lastPage}
               shape='rounded'
             />
+            
             <AddBottomButton
+            
               onclick={() => navigate(ROUTES.SETTING_ADD_EXPENSES.main.href)}
             />
           </Stack>
