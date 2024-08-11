@@ -1,6 +1,3 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
 import {
   Avatar,
   IconButton,
@@ -15,16 +12,19 @@ import {
 } from 'apis/Invoice/invoiceApi';
 import { formatDateToMonth } from 'helpers/date';
 import { atom, useAtom, useSetAtom } from 'jotai';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router-dom';
 
 import { Box, Divider, H5 } from '@flyksoft/design/components';
 import { CloseSvg, EditSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
 
-import { checkoutReopenDrawerAtom } from './WaitListDrawer/CheckoutDrawerReopen';
 import { AddSaleNotesModal } from './AddSaleNotesModal';
 import { RefundModal } from './RefundModal';
 import { SendPrintModal } from './SendPrintModal';
 import { SendReceiptModal } from './SendReceiptModal';
+import { checkoutReopenDrawerAtom } from './WaitListDrawer/CheckoutDrawerReopen';
 export const finalCheckoutAtom = atom('');
 export const FinalCheckoutDrawer = () => {
   const setCheckoutDrawer = useSetAtom(checkoutReopenDrawerAtom);
@@ -146,18 +146,23 @@ export const FinalCheckoutDrawer = () => {
               >
                 <MenuItem
                   onClick={() => {
-                    reopenInvoice.mutate(
-                      {},
-                      {
-                        onSuccess: () => {
-                          setCheckoutDrawer(invoiceDetails?.id);
-                          setFinalCheckout('');
-                        },
-                      }
-                    );
+                    if (invoiceDetails?.isPaid) {
+                      reopenInvoice.mutate(
+                        {} as any,
+                        {
+                          onSuccess: () => {
+                            setCheckoutDrawer(invoiceDetails?.id!);
+                            setFinalCheckout('');
+                          },
+                        }
+                      );
+                    } else {
+                      setCheckoutDrawer(invoiceDetails?.id!);
+                      setFinalCheckout('');
+                    }
                   }}
                 >
-                  {t('Reopen')}
+                  {invoiceDetails?.isPaid ? t('Reopen') : t('Edit')}
                 </MenuItem>
                 <MenuItem
                   onClick={() => {
@@ -488,7 +493,7 @@ export const FinalCheckoutDrawer = () => {
             </Box>
           </Box>
 
-          {invoiceDetails?.paymentHistory?.length > 0 && (
+          {(invoiceDetails?.paymentHistory?.length ?? 0) > 0 && (
             <>
               <Divider />
               <Box
@@ -535,7 +540,7 @@ export const FinalCheckoutDrawer = () => {
             <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
               {t('Created by')} {invoiceDetails?.addedBy?.firstName}{' '}
               {invoiceDetails?.addedBy?.lastName} on{' '}
-              {formatDateToMonth(invoiceDetails?.addedBy?.createdAt)}
+              {formatDateToMonth(invoiceDetails?.addedBy?.createdAt!)}
             </Typography>
           </Box>
           {invoiceDetails?.updatedBy?.updatedAt && (

@@ -1692,7 +1692,7 @@ export const useChangeInvoiceGiftValuePrice = (
     },
     {
       onSuccess: () => {
-        queryClient.refetchQueries('invoiceDetail');
+        queryClient.invalidateQueries('invoiceDetail');
         setAlert({
           open: true,
           message: 'Gift card updated',
@@ -1763,7 +1763,7 @@ export const useChangeInvoiceGiftCustomer = (
     },
     {
       onSuccess: () => {
-        queryClient.refetchQueries('invoiceDetail');
+        queryClient.invalidateQueries('invoiceDetail');
         setAlert({
           open: true,
           message: 'Gift card customer updated',
@@ -1826,7 +1826,8 @@ export const useSendInvoice = (invoiceId: string) => {
     },
     {
       onSuccess: () => {
-        queryClient.refetchQueries('invoiceDetail');
+        queryClient.invalidateQueries('invoiceDetail');
+        queryClient.invalidateQueries('appointments');
         setAlert({
           open: true,
           message: 'Self checkout sent successfully',
@@ -1880,8 +1881,9 @@ export const useUpdateInvoiceOpen = (invoiceId: string) => {
     },
     {
       onSuccess: () => {
-        queryClient.refetchQueries('invoiceDetail');
-        queryClient.refetchQueries('appointments');
+        queryClient.invalidateQueries('invoiceDetail');
+        queryClient.invalidateQueries('appointments');
+        queryClient.invalidateQueries('allInvoices');
 
         setAlert({
           open: true,
