@@ -43,13 +43,12 @@ function formatDate(dateString: string, format: string) {
 
     const day = dateString.split('-')[2].padStart(2, '0');
     const month = dateString.split('-')[1].padStart(2, '0');
-    const year = dateString.split('-')[0]
+    const year = dateString.split('-')[0];
 
-
-    return format
-        .replace('dd', day)
-        .replace('mm', month)
-        .replace('yyyy', String(year));
+    const date = DateTime.fromISO(`${year}-${month}-${day}`).toISODate()!;
+    
+    return DateTime.fromFormat(date, 'yyyy-mm-dd').toFormat(format);
+ 
 }
 
 export const DateRangePicker = () => {
@@ -116,12 +115,8 @@ export const DateRangePicker = () => {
 
     const handleUpdateMonth = (count: number) => {
 
-        // const newDate = new Date(date.setMonth(((date.getMonth() == 0) ? 12 : date.getMonth()) + count));
         const newDate = DateTime.fromJSDate(date).plus({ months: count }).toJSDate();
       
-       
-
-
         setDate(newDate);
     }
 
