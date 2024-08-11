@@ -88,7 +88,7 @@ export const AddCustomerFormBox = () => {
       year: '' as (string | undefined),
       email: '' as (string | undefined),
       phone: '',
-      gender: '' as (string | undefined),
+      gender: 'nonBinary' as (string | undefined),
       country: '',
       address: '' as (string | undefined),
       reminderByEmail: false,

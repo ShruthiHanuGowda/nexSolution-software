@@ -1073,7 +1073,7 @@ const MainAppointmentScreen = () => {
             paddingLeft: currentView == "dayGridMonth" ? 0 : '50px',
           }}
         >
-          {(currentView == 'timeGridDay' ? employees : employees?.slice(0, 1))?.map((item) => (
+          {(currentView == 'timeGridDay' ? employees : employees?.slice(0))?.map((item) => (
             <AvatarsWrapper
               sx={{
                 display: 'flex',
@@ -1102,7 +1102,7 @@ const MainAppointmentScreen = () => {
           ))}
         </Box>
         <StyleWrapper
-          employeeIdsLength={(currentView == 'timeGridDay' ? employees : employees?.slice(0, 1))?.length ?? 0}
+          employeeIdsLength={(currentView == 'timeGridDay' ? employees : employees?.slice(0))?.length ?? 0}
           style={{
             display: 'flex',
           }}
@@ -1129,7 +1129,7 @@ const MainAppointmentScreen = () => {
               />
             </div>
           ) : (
-            (currentView == 'timeGridDay' ? appointments?.results : appointments?.results?.slice(0, 1))?.map((item, index) => {
+            (currentView == 'timeGridDay' ? appointments?.results : appointments?.results?.slice(0))?.map((item, index) => {
               const events = createEvents(item);
               const businessHoursEvents = createBusinessHoursEvents(
                 item.employee
@@ -1166,7 +1166,7 @@ const MainAppointmentScreen = () => {
                         : ''
                   }
                   // index={index}
-                  employeeIdsLength={(currentView == 'timeGridDay' ? employees : employees?.slice(0, 1))?.length}
+                  employeeIdsLength={(currentView == 'timeGridDay' ? employees : employees?.slice(0))?.length}
                   key={item?.employee?.id}
                   data-employee-id={item?.employee?.id}
                 >
