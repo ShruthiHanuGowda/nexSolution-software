@@ -1,23 +1,21 @@
-import { useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
-import { useReactToPrint } from 'react-to-print';
-import { Stack, useMediaQuery, useTheme } from '@mui/material';
-import { useGetPaginatedExpenses } from 'apis/settings/expenseApis';
-import { TExpensesInList } from 'types/expens';
 import { Box, Grid, Pagination } from '@flyksoft/design/components/importer';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { SearchSvg } from '@flyksoft/icons/svg';
 import { FlashDiskSvg } from '@flyksoft/icons/svg/common/FlashDiskSvg';
 import { UploadSvg } from '@flyksoft/icons/svg/common/UploadSvg';
 import { AddBottomButton } from '@flyksoft/modules/Components/AddBottomButton/AddBottomButton';
 import { ROUTES } from '@flyksoft/routes/router';
+import { Stack, useMediaQuery, useTheme } from '@mui/material';
+import { useGetPaginatedExpenses } from 'apis/settings/expenseApis';
+import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { useReactToPrint } from 'react-to-print';
+import { TExpensesInList } from 'types/expens';
 
 import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
 
+import { DateRangePicker } from '@flyksoft/modules/Components/DateRangePicker/DaterangePicker';
 import { ExpenseDrawer } from './partials/ExpenseDrawer/ExpenseDrawer';
 import { ExpensesTable } from './partials/ExpensesTable/ExpensesTable';
-import { DateRangePicker } from '@flyksoft/modules/Components/DateRangePicker/DaterangePicker';
 
 export const Expenses = () => {
   const printAreaRef = useRef<HTMLDivElement>(null);
@@ -34,7 +32,7 @@ export const Expenses = () => {
     setPage,
     isLoading,
   } = useGetPaginatedExpenses({
-    startDate, 
+    startDate,
     endDate
   });
 
@@ -88,7 +86,7 @@ export const Expenses = () => {
               alignItems: 'center',
               position: 'sticky',
               top: 0,
-
+              zIndex: 100,
               height: 100,
               backgroundColor: (theme) => theme.palette.grey[100],
               justifyContent: 'space-between',
@@ -105,7 +103,7 @@ export const Expenses = () => {
                 updateStartDate={setStartDate}
                 updateEndDate={setEndDate}
               />
-            
+
             </Box>
             <Box mr={2} sx={{ display: 'flex', flexDirection: 'row' }}>
               <Box
@@ -157,7 +155,7 @@ export const Expenses = () => {
           >
             <Pagination
               sx={{
-             
+
                 '& .MuiPaginationItem-previousNext ': {
                   backgroundColor: '#FCFCFC !important',
                 },
@@ -168,9 +166,9 @@ export const Expenses = () => {
               count={expenses?.lastPage}
               shape='rounded'
             />
-            
+
             <AddBottomButton
-            
+
               onclick={() => navigate(ROUTES.SETTING_ADD_EXPENSES.main.href)}
             />
           </Stack>
