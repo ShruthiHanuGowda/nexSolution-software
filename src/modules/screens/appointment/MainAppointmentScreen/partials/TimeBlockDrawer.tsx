@@ -30,7 +30,7 @@ export const TimeBlockDrawer = () => {
     selectedAppintmentTime?.time?.startStr
   );
   const [appointmentPreview, setAppointmentPreview] = useAtom(appointmentPreviewsAtom);
-  const initialTime = convertTimeToTimePicker(appointmentPreview?.[0]?.startAt?.split('T')[1]);
+  const initialTime = convertTimeToTimePicker(appointmentPreview?.[0]?.startAt?.split?.('T')?.[1]);
 
   const [startTime, setStartTime] = useState(initialTime);
   const [duration, setDuration] = useState(DateTime.fromISO(appointmentPreview?.[0]?.endAt).diff(DateTime.fromISO(appointmentPreview?.[0]?.startAt), ['minutes'])?.toObject()?.minutes ?? '');
@@ -129,7 +129,7 @@ export const TimeBlockDrawer = () => {
                 onChange={(newValue) => {
                   if (newValue) {
                     setStartTime(newValue);
-                    const newStartAt = appointmentPreview?.[0]?.startAt?.split?.('T')?.[0] + 'T' + newValue.toISOString().split("T")[1];
+                    const newStartAt = appointmentPreview?.[0]?.startAt?.split?.('T')?.[0] + 'T' + newValue.toISOString()?.split?.("T")?.[1];
                     setAppointmentPreview([
                       {
                         ...appointmentPreview[0],

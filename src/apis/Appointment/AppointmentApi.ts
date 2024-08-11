@@ -489,6 +489,80 @@ export const useUpdateAppointmentPosition = () => {
   );
 };
 
+const updateAppointmentDuration = async (
+  branchId,
+  appointmentId: string,
+  itemId: string,
+  duration: number,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/appointment/${appointmentId}/${itemId}/duration`,
+    {
+      method: 'PATCH',
+      headers: {
+        token: token,
+        branchId,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ duration }),
+    }
+  );
+  if (!response.ok) {
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useUpdateAppointmentDuration = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useMutation(
+    ({
+      appointmentId,
+      itemId,
+      duration,
+    }: {
+      appointmentId: string;
+      itemId: string;
+      duration: number;
+    }) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateAppointmentDuration(
+        branchId,
+        appointmentId,
+        itemId,
+        duration,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Successfully updated!',
+          severity: 'success',
+        });
+        queryClient.invalidateQueries('appointments');
+        queryClient.invalidateQueries('appointmentDetails');
+      },
+      onError: (error) => {
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};
+
 const addRepeatingAppointment = async (
   branchId: string,
   appointmentId: string,

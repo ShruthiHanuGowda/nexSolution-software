@@ -13,7 +13,7 @@ export const WorkingHourNotifyModal = ({ open, onClose, onConfirm }) => {
       aria-describedby='transition-modal-description'
       open={open}
       onClose={() => {
-        onClose();
+        onClose(true);
       }}
       closeAfterTransition
       slots={{ backdrop: Backdrop }}
@@ -96,7 +96,7 @@ export const WorkingHourNotifyModal = ({ open, onClose, onConfirm }) => {
 
                 sx={{ mr: 1, width: '155px' }}
                 variant='outlined'
-                onClick={() => onClose()}
+                onClick={() => onClose(true)}
               >
                 Cancel
               </Button>

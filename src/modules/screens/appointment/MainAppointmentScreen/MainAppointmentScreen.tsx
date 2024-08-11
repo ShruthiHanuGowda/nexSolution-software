@@ -5,12 +5,12 @@ import { AwardSvg, EditSvg } from '@flyksoft/icons/svg';
 import { RepeateSvg } from '@flyksoft/icons/svg/common/RepeateSvg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import dayGridPlugin from '@fullcalendar/daygrid';
-import interactionPlugin from '@fullcalendar/interaction';
+import interactionPlugin, { EventResizeDoneArg } from '@fullcalendar/interaction';
 import listPlugin from '@fullcalendar/list';
 import FullCalendar from '@fullcalendar/react';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import { Avatar, Badge, styled } from '@mui/material';
-import { GetAppointmentsResponse, useGetAppointments } from 'apis/Appointment/AppointmentApi';
+import { GetAppointmentsResponse, useGetAppointments, useUpdateAppointmentDuration } from 'apis/Appointment/AppointmentApi';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
 import dayjs from 'dayjs';
 import {
@@ -143,7 +143,7 @@ const MainAppointmentScreen = () => {
   });
   const setAppointmentInfo = useSetAtom(appointmentAtom);
   const openLeftSidebar = useAtomValue(openLeftSidebarAtom);
-
+  const updateAppointmentDuration = useUpdateAppointmentDuration();
   const [openWorkingHourModal, setOpenWorkingHourModal] = useState(false);
   const setPaymentInfo = useSetAtom(paymentAtom);
   const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
@@ -827,6 +827,19 @@ const MainAppointmentScreen = () => {
     });
   };
 
+  const eventResizeHandler = (resizeInfo: EventResizeDoneArg) => {
+    const { startStr, endStr, extendedProps } = resizeInfo.event;
+    const difference = DateTime.fromISO(endStr)?.diff(DateTime.fromISO(startStr), ['minutes'])?.toObject()?.minutes ?? 0;
+    if (difference) {
+      updateAppointmentDuration.mutate({
+        appointmentId: extendedProps?.eventId,
+        itemId: extendedProps?.item,
+        duration: difference
+      });
+    }
+
+  };
+
   const getWorkingHoursForDay = (dayOfWeek, workingHours) => {
     const adjustedDayOfWeek = (dayOfWeek + 6) % 7;
     const dayHours = workingHours?.find(
@@ -1060,7 +1073,7 @@ const MainAppointmentScreen = () => {
             paddingLeft: currentView == "dayGridMonth" ? 0 : '50px',
           }}
         >
-          {employees?.map((item) => (
+          {(currentView == 'timeGridDay' ? employees : employees?.slice(0, 1))?.map((item) => (
             <AvatarsWrapper
               sx={{
                 display: 'flex',
@@ -1089,7 +1102,7 @@ const MainAppointmentScreen = () => {
           ))}
         </Box>
         <StyleWrapper
-          employeeIdsLength={employees?.length ?? 0}
+          employeeIdsLength={(currentView == 'timeGridDay' ? employees : employees?.slice(0, 1))?.length ?? 0}
           style={{
             display: 'flex',
           }}
@@ -1116,7 +1129,7 @@ const MainAppointmentScreen = () => {
               />
             </div>
           ) : (
-            appointments?.results?.map((item, index) => {
+            (currentView == 'timeGridDay' ? appointments?.results : appointments?.results?.slice(0, 1))?.map((item, index) => {
               const events = createEvents(item);
               const businessHoursEvents = createBusinessHoursEvents(
                 item.employee
@@ -1145,7 +1158,7 @@ const MainAppointmentScreen = () => {
                 <StyledBox
                   className={
                     lang === 'ar'
-                      ? index === appointments?.results?.length - 1
+                      ? index === (appointments?.results?.length ?? 0) - 1
                         ? ''
                         : 'hide-axis'
                       : index !== 0
@@ -1153,39 +1166,10 @@ const MainAppointmentScreen = () => {
                         : ''
                   }
                   // index={index}
-                  employeeIdsLength={employees?.length}
+                  employeeIdsLength={(currentView == 'timeGridDay' ? employees : employees?.slice(0, 1))?.length}
                   key={item?.employee?.id}
                   data-employee-id={item?.employee?.id}
                 >
-                  {/* <Box
-                    ref={ref}
-                    id='avatarWrapper'
-                    sx={{ display: 'flex', justifyContent: 'center' }}
-                  >
-                    <AvatarsWrapper
-                      sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        mb: 2,
-                      }}
-                      id='sticky-avatar'
-                      employeeIdsLength={employees?.length}
-                    >
-                      <Avatar
-                        sx={{
-                          width: 36,
-                          height: 36,
-                          mr: 1,
-                        }}
-                        alt='customer'
-                        src={item?.employee?.image}
-                      />
-                      <Body2 sx={{ fontSize: '16px', fontWeight: 500 }}>
-                        {item?.employee?.name}
-                      </Body2>
-                    </AvatarsWrapper>
-                  </Box> */}
                   <FullCalendar
                     locale={lang === 'ar' ? 'ar' : 'en'}
                     data-employee-id={item?.employee?.id}
@@ -1206,6 +1190,7 @@ const MainAppointmentScreen = () => {
                       handleEventReceive(info, item?.employee?.id)
                     }
                     eventDidMount={eventDidMount}
+                    eventResize={eventResizeHandler}
                     dayMaxEvents={true}
                     headerToolbar={false}
                     height='100%'
@@ -1299,7 +1284,7 @@ const MainAppointmentScreen = () => {
         </StyleWrapper>
       </Box>
 
-      {appointmentModal && (
+      {(appointmentModal && appointmentPreview.length) && (
         <NewAppointmentDrawer
           onClose={() => setAppointmentModal(false)}
           appointments={appointments}
@@ -1322,7 +1307,7 @@ const MainAppointmentScreen = () => {
 
       {singleCheckoutDrawer && <SingleCheckoutDrawer />}
       {finalCheckout && <FinalCheckoutDrawer />}
-      {timeBlockDrawer && <TimeBlockDrawer />}
+      {(timeBlockDrawer && appointmentPreview?.[0]?.isBlock) && <TimeBlockDrawer />}
       {timeBlockInfoDrawer && <TimeBlockInfoDrawer />}
 
       {paymentDrawer && <PaymentDrawer />}
