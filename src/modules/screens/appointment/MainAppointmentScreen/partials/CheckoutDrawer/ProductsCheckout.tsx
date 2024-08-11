@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Autocomplete, ListSubheader, Paper, Typography } from '@mui/material';
 import { useAddInvoiceProduct } from 'apis/Invoice/invoiceApi';
 import { useGetProducts } from 'apis/Product/ProductApi';
 import { useSetAtom } from 'jotai';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body2, Box, InputText } from '@flyksoft/design/components';
 import { AddSquare } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
 const ProductsCheckout = ({ invoiceId }) => {
-  const [productList, setProductList] = useState([]);
+  const [productList, setProductList] = useState<any[]>([]);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const [inputValue, setInputValue] = useState('');
   const setAlert = useSetAtom(alertAtom);
@@ -21,7 +21,9 @@ const ProductsCheckout = ({ invoiceId }) => {
     '',
     '',
     'category',
-    ' '
+    inputValue,
+    1,
+    10
   );
 
   useEffect(() => {
@@ -151,6 +153,7 @@ const ProductsCheckout = ({ invoiceId }) => {
           renderInput={(params) => (
             <InputText
               {...params}
+
               placeholder={t('Search product by name or barcode')}
               sx={{
                 '& .MuiAutocomplete-endAdornment': {

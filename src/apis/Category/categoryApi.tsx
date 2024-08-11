@@ -131,7 +131,7 @@ export const useCreateCategoryMutation = () => {
 };
 
 export const useFetchCategoriesQuery = (
-  type: 'service' | 'product' | 'employee'|'customer'
+  type: 'service' | 'product' | 'employee' | 'customer'
 ) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
 
@@ -236,12 +236,24 @@ export const useGetCategoryDetailsQuery = (serviceId: string) => {
   );
 };
 
+export interface SearchCustomerGiftCertificatesResponse {
+  results: {
+    balance: number;
+    code: string;
+    id: string;
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
+
+
+
 const fetchCustomerGifts = async (
   branchId: string,
   customerId: string,
   query: string,
   token: string
-): Promise<CategoryResponse> => {
+): Promise<SearchCustomerGiftCertificatesResponse> => {
   const response = await fetch(
     `${BASE_URL}/customer/${customerId}/giftCertificate/${query}`,
     {
@@ -252,16 +264,17 @@ const fetchCustomerGifts = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json() as Promise<CategoryResponse>;
+  return response.json() as Promise<SearchCustomerGiftCertificatesResponse>;
 };
 
 export const useGetCustomerGifts = (customerId: string, query: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
 
-  return useQuery<CategoryResponse>(
+  return useQuery<SearchCustomerGiftCertificatesResponse>(
     ['customerGifts', customerId, branchId, query],
     () => {
       if (!loginResponse?.accessToken) {

@@ -7,6 +7,305 @@ import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { finalCheckoutAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/FinalCheckoutDrawer';
 import { paymentDrawerAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/PaymentDrawer';
+
+export interface GetInvoiceDetailsResponse {
+  addedBy: {
+    createdAt: string;
+    firstName: string;
+    lastName: string;
+    [property: string]: any;
+  };
+  cash: number;
+  creditCard: number;
+  currencyType: string;
+  customer?: {
+    balance: number;
+    email?: string;
+    firstName: string;
+    id: string;
+    image?: string;
+    lastName: string;
+    phone: {
+      number?: string;
+      prefix?: string;
+      [property: string]: any;
+    };
+    [property: string]: any;
+  };
+  employee: {
+    firstName: string;
+    id: string;
+    lastName: string;
+    [property: string]: any;
+  };
+  giftCard: {
+    balance: number;
+    id: string;
+    [property: string]: any;
+  };
+  giftCertificates: {
+    customer?: {
+      firstName?: string;
+      id?: string;
+      lastName?: string;
+      [property: string]: any;
+    };
+    id?: string;
+    isNewGiftCard?: boolean;
+    price?: number;
+    value?: number;
+    [property: string]: any;
+  }[];
+  grandTotal: string;
+  id: string;
+  invoiceNumber?: number;
+  isPaid: boolean;
+  memberships: {
+    actualPrice?: number;
+    autoRenew?: boolean;
+    discount?: string;
+    discountedPrice?: number;
+    employee?: {
+      firstName?: string;
+      id?: string;
+      lastName?: string;
+      [property: string]: any;
+    };
+    id?: string;
+    membership?: {
+      id?: string;
+      name?: string;
+      [property: string]: any;
+    };
+    price?: number;
+    quantity?: number;
+    vat?: number;
+    vatAmount?: string;
+    [property: string]: any;
+  }[];
+  note?: string;
+  packages: {
+    actualPrice?: number;
+    discount?: string;
+    discountedPrice?: number;
+    employee?: {
+      firstName?: string;
+      id?: string;
+      lastName?: string;
+      [property: string]: any;
+    };
+    id?: string;
+    package?: {
+      id?: string;
+      name?: string;
+      [property: string]: any;
+    };
+    price?: number;
+    quantity?: number;
+    vat?: number;
+    vatAmount?: string;
+    [property: string]: any;
+  }[];
+  payemntMethodsButtons?: string[];
+  paymentHistory: {
+    amount: number;
+    date: string;
+    description?: string;
+    method: string;
+    [property: string]: any;
+  }[];
+  paymentMethods?: {
+    amount: number;
+    method: string;
+    [property: string]: any;
+  }[];
+  products: {
+    actualPrice?: number;
+    dailydeal?: {
+      discount?: number;
+      discountAmount?: number;
+      id?: string;
+      initialVisit?: number;
+      itemName?: string;
+      name?: string;
+      visit?: number;
+      [property: string]: any;
+    }[];
+    discount?: string;
+    discountD?: {
+      discount?: number;
+      discountAmount?: number;
+      id?: string;
+      initialVisit?: number;
+      itemName?: string;
+      name?: string;
+      visit?: number;
+      [property: string]: any;
+    }[];
+    discountedPrice?: number;
+    employee?: {
+      firstName?: string;
+      id?: string;
+      lastName?: string;
+      [property: string]: any;
+    };
+    isMembershipDiscount?: boolean;
+    membership?: {
+      id?: string;
+      initialVisit?: number;
+      itemName?: string;
+      name?: string;
+      price?: number;
+      visit?: number;
+      [property: string]: any;
+    }[];
+    package?: {
+      id?: string;
+      initialVisit?: number;
+      itemName?: string;
+      name?: string;
+      price?: number;
+      visit?: number;
+      [property: string]: any;
+    }[];
+    price?: number;
+    product?: {
+      id?: string;
+      name?: string;
+      [property: string]: any;
+    };
+    quantity?: number;
+    redemption?: {
+      discount?: string;
+      discountType?: "dailydeal" | "discountD" | "membership" | "package" | "usePoints";
+      name?: string;
+      [property: string]: any;
+    };
+    vat?: number;
+    vatAmount?: string;
+    [property: string]: any;
+  }[];
+  services: {
+    actualPrice?: number;
+    advancePrice?: number;
+    customizations?: {
+      id?: string;
+      max?: number;
+      min?: number;
+      options?: {
+        duration?: number;
+        id?: string;
+        name?: string;
+        price?: number;
+        [property: string]: any;
+      }[];
+      required?: boolean;
+      selectedOptions?: {
+        duration?: number;
+        id?: string;
+        name?: string;
+        price?: number;
+        [property: string]: any;
+      }[];
+      showIconOnCalendar?: boolean;
+      [property: string]: any;
+    }[];
+    dailydeal?: {
+      discount?: number;
+      discountAmount?: number;
+      id?: string;
+      initialVisit?: number;
+      itemName?: string;
+      name?: string;
+      visit?: number;
+      [property: string]: any;
+    }[];
+    discount?: string;
+    discountD?: {
+      discount?: number;
+      discountAmount?: number;
+      id?: string;
+      initialVisit?: number;
+      itemName?: string;
+      name?: string;
+      visit?: number;
+      [property: string]: any;
+    }[];
+    discountedPrice?: number;
+    employee?: {
+      firstName?: string;
+      id?: string;
+      lastName?: string;
+      [property: string]: any;
+    };
+    id?: string;
+    isMembershipDiscount?: boolean;
+    membership?: {
+      id?: string;
+      initialVisit?: number;
+      itemName?: string;
+      name?: string;
+      price?: number;
+      visit?: number;
+      [property: string]: any;
+    }[];
+    pacakge?: {
+      id?: string;
+      initialVisit?: number;
+      itemName?: string;
+      name?: string;
+      price?: number;
+      visit?: number;
+      [property: string]: any;
+    }[];
+    price?: number;
+    quantity?: number;
+    redemption?: {
+      discount?: string;
+      discountType?: "dailydeal" | "discountD" | "membership" | "package" | "usePoints";
+      name?: string;
+      [property: string]: any;
+    };
+    service?: {
+      id?: string;
+      name?: string;
+      [property: string]: any;
+    };
+    tip?: number;
+    usePoints?: {
+      id?: string;
+      points?: number;
+      [property: string]: any;
+    };
+    vat?: number;
+    vatAmount?: string;
+    [property: string]: any;
+  }[];
+  status: "Close" | "Open" | "Void";
+  subTotal: number;
+  tip: {
+    amount: number;
+    percent: number;
+    [property: string]: any;
+  };
+  tipTotal: number;
+  updatedBy?: {
+    firstName: string;
+    lastName: string;
+    updatedAt: string;
+    [property: string]: any;
+  };
+  usePointsDiscounts: {
+    discount: number;
+    points: number;
+    [property: string]: any;
+  }[];
+  vatTotal: number;
+  [property: string]: any;
+}
+
+
+
 const fetchInvoiceDetail = async (
   branchId: string,
   id: string,
@@ -19,10 +318,13 @@ const fetchInvoiceDetail = async (
     },
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<GetInvoiceDetailsResponse>;
 };
+
+
 
 export const useGetInvoiceDetail = (id: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
@@ -470,6 +772,10 @@ export const useUpdateInvoiceEmployee = (
   );
 };
 
+export interface GetInvoiceTipButtonsAndPaymentMethodsResponse {
+  payemntMethods: string[];
+  [property: string]: any;
+}
 const fetchPayInformation = async (branchId: string, token: string) => {
   const response = await fetch(`${BASE_URL}/invoice/payInformation`, {
     headers: {
@@ -478,9 +784,10 @@ const fetchPayInformation = async (branchId: string, token: string) => {
     },
   });
   if (!response.ok) {
+    const json = await response.json() as ErrorResponse;
     throw new Error('Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<GetInvoiceTipButtonsAndPaymentMethodsResponse>;
 };
 
 export const useGetPayInformation = () => {

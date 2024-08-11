@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   Autocomplete,
   Box,
@@ -9,6 +8,7 @@ import {
 } from '@mui/material';
 import { useGetCustomerGifts } from 'apis/Category/categoryApi';
 import { useAtom } from 'jotai';
+import { useState } from 'react';
 
 import { Body2, InputText } from '@flyksoft/design/components';
 
@@ -17,8 +17,8 @@ import { paymentAtom } from '../PaymentDrawer';
 const GiftCardDetail = ({ onCancel, customerId }) => {
   const [query, setQuery] = useState('');
   const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
-  const [giftCart, setGiftCart] = useState('');
-  const [amount, setAmount] = useState();
+  const [giftCart, setGiftCart] = useState<{ label: string, id: string }>();
+  const [amount, setAmount] = useState<string>('');
   // const { data: customerGifts } = useGetCustomerGifts(customerId, query);
   const { data: customerGifts } = useGetCustomerGifts(customerId, query);
 
@@ -31,7 +31,7 @@ const GiftCardDetail = ({ onCancel, customerId }) => {
 
   const filterOptions = createFilterOptions({
     matchFrom: 'any',
-    stringify: (option) => `${option.label} ${option.code}`,
+    stringify: (option: any) => `${option.label} ${option.code}`,
   });
 
   return (
@@ -126,7 +126,6 @@ const GiftCardDetail = ({ onCancel, customerId }) => {
       )}
       <Grid marginTop={2} container justifyContent='end' gap={2}>
         <Button
-          mr={1}
           sx={{ width: 126 }}
           variant='outlined'
           onClick={() => {

@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { IconButton, Menu, MenuItem, styled, Typography } from '@mui/material';
 import { useGetAppointmentDetails } from 'apis/Appointment/AppointmentApi';
 import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
 import { CloseSvg, EditSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
@@ -30,7 +30,7 @@ export const CheckoutDrawer = () => {
   const { data: appointmentDetails } = useGetAppointmentDetails(checkoutDrawer);
   const { t } = useTranslation();
   const { data: invoiceDetails } = useGetInvoiceDetail(
-    appointmentDetails?.invoice
+    appointmentDetails?.invoice!
   );
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -217,7 +217,7 @@ export const CheckoutDrawer = () => {
               }}
               variant='contained'
               onClick={() => {
-                setPaymentDrawer(appointmentDetails?.invoice);
+                setPaymentDrawer(appointmentDetails?.invoice!);
                 setCheckoutDrawer('');
               }}
             >
