@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, CloseSvg } from '@flyksoft/icons/svg/common copy
 import './dateRangePicker.css';
 import { useEffect, useRef, useState } from 'react';
 import { CalendarIcon } from '@mui/x-date-pickers';
+import { DateTime } from 'luxon';
 
 function formatNumberDate(dateString: string) {
     let [year, month, day] = dateString.split('-');
@@ -19,49 +20,27 @@ function daysInMonth(month: string, year: string) {
 }
 
 function getDatesBetween(startDate: string, endDate: string) {
-   
-    
+
     const dates: string[] = [];
     let currentDate = startDate;
-    
+
     while (currentDate <= endDate) {
-       
-        
+
         const formattedDate = currentDate;
-        const getCountOFMonth = daysInMonth(currentDate.split('-')[1], currentDate.split('-')[0]);
 
         dates.push(formattedDate);
 
-        let day = Number(currentDate.split('-')[2]);
-        if (getCountOFMonth > Number(currentDate.split('-')[2])) {
-            day = Number(currentDate.split('-')[2]) + 1;
-        } else if (getCountOFMonth == Number(currentDate.split('-')[2])) {
-            day = 1
-        }
-       
-        
-        let year = Number(currentDate.split('-')[0]);
-        let month = Number(currentDate.split('-')[1]);
-        if ((getCountOFMonth == Number(currentDate.split('-')[2])) && (12 > Number(currentDate.split('-')[1]))) {
-            month = Number(currentDate.split('-')[1]) + 1;
-        } else if ((getCountOFMonth == Number(currentDate.split('-')[2])) && (12 == Number(currentDate.split('-')[1]))) {
-            month = 1;
-            year = Number(currentDate.split('-')[0]) + 1;
-        }
+        const fixFormat = DateTime.fromISO(currentDate).plus({days:1}).toISODate()!;
 
-        const fixFormat = formatNumberDate(`${year}-${month}-${day}`);
-        
         currentDate = fixFormat;
     }
 
- 
-    
     return dates;
 }
 
 function formatDate(dateString: string, format: string) {
 
-    
+
     const day = dateString.split('-')[2].padStart(2, '0');
     const month = dateString.split('-')[1].padStart(2, '0');
     const year = dateString.split('-')[0]
@@ -137,15 +116,22 @@ export const DateRangePicker = () => {
 
     const handleUpdateMonth = (count: number) => {
 
-        const newDate = new Date(date.setMonth(date.getMonth() + count));
+        // const newDate = new Date(date.setMonth(((date.getMonth() == 0) ? 12 : date.getMonth()) + count));
+        const newDate = DateTime.fromJSDate(date).plus({ months: count }).toJSDate();
+      
+       
+
 
         setDate(newDate);
     }
 
     const handleSelectedMonth = (count: number) => {
-
-        const newDate = new Date(date.setMonth(count));
-
+        
+        const newCount =(count<10)?'0'+String(count):count;
+        const isoDate = DateTime.fromJSDate(date).toISODate();        
+        
+        const newDate = DateTime.fromISO(`${isoDate?.split('-')[0]}-${newCount}-${isoDate?.split('-')[2]}`).toJSDate();
+        
         setDate(newDate);
         setEnableYearAndMonth(false);
     }
@@ -221,15 +207,15 @@ export const DateRangePicker = () => {
             "October",
             "November",
             "December"
-        ][(date.getMonth() == 0) ? 12 : date.getMonth()];
-       
-        
+        ][date.getMonth() +1];
+
+
         setHeaderDate(month + ' ' + date.getFullYear());
 
         const days = daysInMonth(String(date.getMonth()), String(date.getFullYear()));
         let newDays: { day: number, month: number, year: number }[] = [];
         for (let i = 1; i <= days; i++) {
-            newDays.push({ day: i, month: (date.getMonth() == 0) ? 12 : date.getMonth(), year: date.getFullYear() });
+            newDays.push({ day: i, month: date.getMonth()+1, year: date.getFullYear() });
 
         }
 
