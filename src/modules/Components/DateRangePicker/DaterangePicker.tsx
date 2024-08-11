@@ -1,7 +1,7 @@
 
 import { ArrowLeft, ArrowRight, CloseSvg } from '@flyksoft/icons/svg/common copy';
 import './dateRangePicker.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CalendarIcon } from '@mui/x-date-pickers';
 
 function formatNumberDate(dateString: string) {
@@ -19,46 +19,49 @@ function daysInMonth(month: string, year: string) {
 }
 
 function getDatesBetween(startDate: string, endDate: string) {
+   
+    
     const dates: string[] = [];
     let currentDate = startDate;
-
+    
     while (currentDate <= endDate) {
-
+       
+        
         const formattedDate = currentDate;
         const getCountOFMonth = daysInMonth(currentDate.split('-')[1], currentDate.split('-')[0]);
-        console.log(getCountOFMonth);
 
         dates.push(formattedDate);
 
-        let day =  Number(currentDate.split('-')[2]);
+        let day = Number(currentDate.split('-')[2]);
         if (getCountOFMonth > Number(currentDate.split('-')[2])) {
             day = Number(currentDate.split('-')[2]) + 1;
-        }else if (getCountOFMonth == Number(currentDate.split('-')[2])) {
-            day =1
+        } else if (getCountOFMonth == Number(currentDate.split('-')[2])) {
+            day = 1
         }
-
-        let month = Number(currentDate.split('-')[1]);
-        if ((getCountOFMonth == Number(currentDate.split('-')[2]))&& (12 > Number(currentDate.split('-')[1])) ) {
-            month = Number(currentDate.split('-')[1])+1;
-        } else if ((getCountOFMonth == Number(currentDate.split('-')[2]))&& (12 == Number(currentDate.split('-')[1]))) {
-            month = 1;
-        }
-
+       
+        
         let year = Number(currentDate.split('-')[0]);
-        if ((12 == Number(currentDate.split('-')[1]))) {
-            year = Number(currentDate.split('-')[0])+1
+        let month = Number(currentDate.split('-')[1]);
+        if ((getCountOFMonth == Number(currentDate.split('-')[2])) && (12 > Number(currentDate.split('-')[1]))) {
+            month = Number(currentDate.split('-')[1]) + 1;
+        } else if ((getCountOFMonth == Number(currentDate.split('-')[2])) && (12 == Number(currentDate.split('-')[1]))) {
+            month = 1;
+            year = Number(currentDate.split('-')[0]) + 1;
         }
 
         const fixFormat = formatNumberDate(`${year}-${month}-${day}`);
-
+        
         currentDate = fixFormat;
     }
 
+ 
+    
     return dates;
 }
 
 function formatDate(dateString: string, format: string) {
 
+    
     const day = dateString.split('-')[2].padStart(2, '0');
     const month = dateString.split('-')[1].padStart(2, '0');
     const year = dateString.split('-')[0]
@@ -71,7 +74,7 @@ function formatDate(dateString: string, format: string) {
 }
 
 export const DateRangePicker = () => {
-
+    const boxRef = useRef<any>(null);
     const [date, setDate] = useState<Date>(new Date());
     const [headerDate, setHeaderDate] = useState<string | null>();
     const [dayOfMonths, setDayOfMonth] = useState<{ day: number, month: number, year: number }[]>([]);
@@ -82,51 +85,51 @@ export const DateRangePicker = () => {
     const [enableYearAndMonth, setEnableYearAndMonth] = useState<boolean>(false);
     const listOfMonth = [
         {
-            number: 0,
+            number: 1,
             name: "January"
         },
         {
-            number: 1,
+            number: 2,
             name: "February"
         },
         {
-            number: 2,
+            number: 3,
             name: "March"
         },
         {
-            number: 3,
+            number: 4,
             name: "April"
         },
         {
-            number: 4,
+            number: 5,
             name: "May"
         },
         {
-            number: 5,
+            number: 6,
             name: "June"
         },
         {
-            number: 6,
+            number: 7,
             name: "July"
         },
         {
-            number: 7,
+            number: 8,
             name: "August"
         },
         {
-            number: 8,
+            number: 9,
             name: "September"
         },
         {
-            number: 9,
+            number: 10,
             name: "October"
         },
         {
-            number: 10,
+            number: 11,
             name: "November"
         },
         {
-            number: 11,
+            number: 12,
             name: "December"
         },
 
@@ -136,31 +139,27 @@ export const DateRangePicker = () => {
 
         const newDate = new Date(date.setMonth(date.getMonth() + count));
 
-
         setDate(newDate);
     }
+
     const handleSelectedMonth = (count: number) => {
 
         const newDate = new Date(date.setMonth(count));
 
-
         setDate(newDate);
         setEnableYearAndMonth(false);
     }
+
     const handleUpdateYear = (count: number) => {
 
-
         const newDate = new Date(date.setFullYear(date.getFullYear() + count));
-
-
         setDate(newDate);
     }
 
 
     const handleSelectedDate = (e) => {
-
-
-
+      
+        
         if (!startDate) {
             setBetweenDates([]);
             return setStartDate(formatNumberDate(e.target.value));
@@ -181,6 +180,7 @@ export const DateRangePicker = () => {
         }
 
     }
+
     const handleDoubleClick = (e) => {
 
         if (startDate == formatNumberDate(e.target.value)) {
@@ -189,7 +189,6 @@ export const DateRangePicker = () => {
             setStartDate(formatNumberDate(e.target.value));
 
             return setIsOpen(false);
-
         }
 
     }
@@ -199,21 +198,51 @@ export const DateRangePicker = () => {
         setEndDate(null);
         setBetweenDates([]);
     }
+
+    const handleClickOutside = (event: any) => {
+        if (boxRef.current && !boxRef.current.contains(event.target)) {
+            setIsOpen(false);
+        }
+    };
+
     useEffect(() => {
 
-        const month = ["January", "February", "March", "April", "May", "June",
-            "July", "August", "September", "October", "November", "December"][date.getMonth()];
+        const month = [
+            '',
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December"
+        ][(date.getMonth() == 0) ? 12 : date.getMonth()];
+       
+        
         setHeaderDate(month + ' ' + date.getFullYear());
 
         const days = daysInMonth(String(date.getMonth()), String(date.getFullYear()));
         let newDays: { day: number, month: number, year: number }[] = [];
         for (let i = 1; i <= days; i++) {
-            newDays.push({ day: i, month: date.getMonth(), year: date.getFullYear() });
+            newDays.push({ day: i, month: (date.getMonth() == 0) ? 12 : date.getMonth(), year: date.getFullYear() });
 
         }
 
         setDayOfMonth(newDays);
+
     }, [date]);
+
+    useEffect(() => {
+        document.addEventListener('click', handleClickOutside, true);
+        return () => {
+            document.removeEventListener('click', handleClickOutside, true);
+        };
+    }, []);
 
     return (
         <>
@@ -223,7 +252,7 @@ export const DateRangePicker = () => {
                     {startDate ? <CloseSvg className='calendarSvg' onClick={handleRemoveDates} /> : <CalendarIcon className='calendarSvg' />}
                 </div>
                 {!enableYearAndMonth ?
-                    (<div className="datePicker" style={{ display: isOpen ? 'flex' : 'none' }} >
+                    (<div className="datePicker" style={{ display: isOpen ? 'flex' : 'none' }} ref={boxRef}>
                         <div className="datePickerHeader">
                             <button className="arrow" onClick={() => handleUpdateMonth(-1)}>
                                 <ArrowLeft />
@@ -233,7 +262,7 @@ export const DateRangePicker = () => {
                                 <ArrowRight />
                             </button>
                         </div>
-                        <div className="datePickerBody">
+                        <div className="datePickerBody" >
                             {dayOfMonths.map(date => (
                                 <div className={betweenDates.includes(formatNumberDate(`${date.year}-${date.month}-${date.day}`)) ?
                                     "selectedDate"
@@ -262,7 +291,7 @@ export const DateRangePicker = () => {
                     </div>)
                     :
 
-                    (<div className="datePicker" style={{ display: isOpen ? 'flex' : 'none' }} >
+                    (<div className="datePicker" style={{ display: isOpen ? 'flex' : 'none' }} ref={boxRef}>
                         <div className="datePickerHeader">
                             <button className="arrow" onClick={() => handleUpdateYear(-1)}>
                                 <ArrowLeft />
