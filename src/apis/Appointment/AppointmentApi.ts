@@ -219,6 +219,105 @@ export const useGetAppointments = (
   );
 };
 
+export interface GetAppointmentResponse {
+  addedBy: {
+    firstName?: string;
+    lastName?: string;
+    [property: string]: any;
+  };
+  createdAt: string;
+  customer?: {
+    email?: string;
+    firstName: string;
+    id: string;
+    image?: string;
+    lastName: string;
+    membership?: {
+      expiersOn: string;
+      id: string;
+      name: string;
+      [property: string]: any;
+    }[];
+    phone: {
+      prefix: string,
+      number: string,
+    };
+    [property: string]: any;
+  };
+  date: string;
+  id: string;
+  invoice: string;
+  note?: string;
+  repeating: {
+    isActive: boolean;
+    lastDate?: string;
+    period?: number;
+    [property: string]: any;
+  };
+  serviceAtHome?: boolean;
+  services: {
+    bufferTime?: {
+      end: number;
+      start: number;
+      [property: string]: any;
+    };
+    currencyType: string;
+    customizations?: {
+      id?: string;
+      max?: number;
+      min?: number;
+      options?: {
+        duration?: number;
+        id?: string;
+        name?: string;
+        price?: number;
+        [property: string]: any;
+      }[];
+      required?: boolean;
+      selectedOptions?: {
+        currencyType?: string;
+        description?: string;
+        duration?: number;
+        id?: string;
+        name?: string;
+        price?: number;
+        [property: string]: any;
+      }[];
+      showIconOnCalendar?: boolean;
+      [property: string]: any;
+    }[];
+    duration: number;
+    employee: {
+      firstName?: string;
+      id?: string;
+      lastName?: string;
+      [property: string]: any;
+    };
+    endAt?: string;
+    finishingTime?: number;
+    id: string;
+    price: number;
+    processingTime?: number;
+    resource: string;
+    service: {
+      id?: string;
+      name?: string;
+      [property: string]: any;
+    };
+    startAt?: string;
+    [property: string]: any;
+  }[];
+  status: "completed" | "confirmed" | "inService" | "waiting";
+  updatedAt?: string;
+  updatedBy?: {
+    firstName?: string;
+    lastName?: string;
+    [property: string]: any;
+  };
+  [property: string]: any;
+}
+
+
 const fetchAppointmentDetails = async (
   branchId: string,
   appointmentId: string,
@@ -234,9 +333,10 @@ const fetchAppointmentDetails = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const json = await response.json() as ErrorResponse;
+    throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json();
+  return response.json() as Promise<GetAppointmentResponse>;
 };
 export const useGetAppointmentDetails = (appointmentId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
@@ -414,12 +514,14 @@ export const useUpdateAppointment = () => {
       onError: (error: Error) => {
         if (error.message === '412') {
           setOpenModal(true);
+
+        } else {
+          setAlert({
+            open: true,
+            message: error instanceof Error ? error.message : 'An error occurred',
+            severity: 'error',
+          });
         }
-        setAlert({
-          open: true,
-          message: error instanceof Error ? error.message : 'An error occurred',
-          severity: 'error',
-        });
       },
     }
   );

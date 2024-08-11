@@ -1,9 +1,6 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import {
   Autocomplete,
   Avatar,
-  Button,
   ListSubheader,
   Paper,
   styled,
@@ -26,10 +23,13 @@ import {
   get24HourTimeFromISOString,
 } from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Body2,
   Box,
+  Button,
   Divider,
   H5,
   InputText,
@@ -49,15 +49,55 @@ import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCust
 import { appintmentTimeAtom } from '../MainAppointmentScreen';
 
 import ServiceEditComponent from './AppointmentEditDrawer/ServiceEditComponent';
-import { ExistAppointmentNotifyOnEditModal } from './WaitListDrawer/ExistAppointmentNotifyOnEditModal';
 import { appointmentInfoDrawerAtom } from './AppointmentInfoDrawer';
+import { ExistAppointmentNotifyOnEditModal } from './WaitListDrawer/ExistAppointmentNotifyOnEditModal';
+
+export interface UpdateAppointmentRequest {
+  bookAnyWay?: boolean | undefined;
+  customer?: { label: string; id: string; phone: string; email: string | undefined; };
+  date?: string | undefined;
+  id?: string | undefined;
+  note?: string;
+  services: {
+    customizations?: {
+      customization?: string;
+      selectedOptions?: {
+        duration?: number;
+        hasCommissionDeduction?: boolean;
+        name?: string;
+        price?: number;
+        resource?: string;
+        [property: string]: any;
+      }[];
+      [property: string]: any;
+    }[];
+    duration: number;
+    employee: string;
+    finishingTime?: number;
+    price: number;
+    processingTime?: number;
+    resource?: string;
+    service: string;
+    startAt: string;
+    [property: string]: any;
+  }[];
+  [property: string]: any;
+}
 
 export const appointmentEditDrawerAtom = atom('');
-export const appointmentEditInfoAtom = atom('');
+export const appointmentEditInfoAtom = atom<UpdateAppointmentRequest | null>(null);
 export const AppointmentEditDrawer = () => {
   const { t } = useTranslation();
-
-  const [services, setServices] = useState([]);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [services, setServices] = useState<{
+    category?: string;
+    label: string;
+    service: string;
+    price: number;
+    duration: number;
+    employee: any;
+    startAt: string;
+  }[]>([]);
 
   const [appointmentEditDrawer, setAppointmentEditDrawer] = useAtom(
     appointmentEditDrawerAtom
@@ -70,7 +110,7 @@ export const AppointmentEditDrawer = () => {
     appointmentEditInfoAtom
   );
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
-  const { data: customers } = useGetFilteredCustomer();
+  const { data: customers } = useGetFilteredCustomer(customerFilter);
 
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const [serviceQuery, setServiceQuery] = useState(' ');
@@ -78,9 +118,9 @@ export const AppointmentEditDrawer = () => {
   const timeInfo = useAtomValue(appintmentTimeAtom);
 
   const initialTime = convertTimeToTimePicker(
-    appointmentDetails?.services[0]?.startAt
+    appointmentDetails?.services[0]?.startAt!
   );
-  const isoDate = new Date(appointmentDetails?.date).toISOString();
+  const isoDate = new Date(appointmentDetails?.date!).toISOString();
   const [date, setDate] = useState(dayjs(isoDate));
   const [startTime, setStartTime] = useState(initialTime);
 
@@ -104,7 +144,15 @@ export const AppointmentEditDrawer = () => {
       }))
     ) || [];
 
-  const addService = (service) => {
+  const addService = (service: {
+    category: string;
+    label: string;
+    service: string;
+    price: number;
+    duration: number;
+    employee: any;
+    startAt: string;
+  }) => {
     // Calculate the startAt for the new service
     const lastService = services[services.length - 1];
     let startAt;
@@ -130,10 +178,9 @@ export const AppointmentEditDrawer = () => {
     })) || [];
   useEffect(() => {
     // Calculate the new startAt for each service
-    let newServices = [];
     let previousEnd = get24HourTimeFromISOString(startTime);
 
-    newServices = services.map((service) => {
+    let newServices = services.map((service) => {
       const startAt = previousEnd;
       previousEnd = addMinutes(startAt, service.duration);
       return { ...service, startAt };
@@ -155,22 +202,31 @@ export const AppointmentEditDrawer = () => {
   useEffect(() => {
     if (appointmentDetails) {
       const newServices = appointmentDetails.services.map((item) => ({
-        label: item.service.name,
-        service: item.service.id,
-        employee: item.employee.id,
-        price: item.price,
-        duration: item?.duration,
-        startAt: item?.startAt,
+        label: item.service.name!,
+        service: item.service.id!,
+        employee: item.employee.id!,
+        price: item.price!,
+        duration: item?.duration!,
+        startAt: item?.startAt!,
       }));
       setServices(newServices);
+
       setAppointmentEditInfo({
+        ...appointmentEditInfo!,
         id: appointmentEditDrawer,
-        customer: appointmentDetails.customer,
+        customer: {
+          id: appointmentDetails?.customer?.id!,
+          label: (appointmentDetails.customer?.firstName ?? '') + " " + (appointmentDetails.customer?.lastName ?? ''),
+          phone: appointmentDetails?.customer?.phone.prefix + appointmentDetails?.customer?.phone.number!,
+          email: appointmentDetails?.customer?.email!,
+        },
       });
+
     }
   }, [appointmentDetails]);
 
   const handleSave = () => {
+    setLoading(true);
     updateAppointment.mutate(
       {
         ...appointmentEditInfo,
@@ -179,6 +235,7 @@ export const AppointmentEditDrawer = () => {
       },
       {
         onSuccess: () => {
+          setLoading(false);
           setAlert({
             open: true,
             message: 'Appointment successfully updated!',
@@ -186,6 +243,9 @@ export const AppointmentEditDrawer = () => {
           });
           setAppointmentEditDrawer('');
         },
+        onError() {
+          setLoading(false);
+        }
       }
     );
   };
@@ -260,10 +320,10 @@ export const AppointmentEditDrawer = () => {
                     },
                   }}
                   value={date}
-                  onChange={(date) => {
+                  onChange={(date: any) => {
                     setDate(date);
                   }}
-                  renderInput={(params) => <TextField {...params} />}
+                  slots={{ textField: (params) => <TextField {...params} /> }}
                 />
               </Box>
 
@@ -300,7 +360,9 @@ export const AppointmentEditDrawer = () => {
                   }}
                   value={startTime}
                   onChange={(newValue) => {
-                    setStartTime(newValue);
+                    if (newValue) {
+                      setStartTime(newValue);
+                    }
                   }}
                 />
               </Box>
@@ -314,7 +376,7 @@ export const AppointmentEditDrawer = () => {
                   value={
                     customersList.find(
                       (item) => item.id === appointmentEditInfo?.customer?.id
-                    )?.label
+                    )
                   }
                   id='combo-box-demo'
                   options={customersList}
@@ -334,7 +396,7 @@ export const AppointmentEditDrawer = () => {
                   onChange={(event, newValue) => {
                     if (newValue) {
                       setAppointmentEditInfo({
-                        ...appointmentEditInfo,
+                        ...appointmentEditInfo!,
                         customer: newValue,
                       });
                     }
@@ -423,9 +485,7 @@ export const AppointmentEditDrawer = () => {
                           }}
                         >
                           <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
-                            {appointmentEditInfo?.customer?.firstName
-                              ? `${appointmentEditInfo?.customer?.firstName} ${appointmentEditInfo?.customer?.lastName}`
-                              : appointmentEditInfo?.customer?.label}
+                            {appointmentEditInfo?.customer?.label}
                           </Body2>
                         </Box>
                         <TrashSvg
@@ -440,6 +500,8 @@ export const AppointmentEditDrawer = () => {
                               customer: {
                                 label: '',
                                 id: '',
+                                phone: '',
+                                email: ''
                               },
                             })
                           }
@@ -466,7 +528,7 @@ export const AppointmentEditDrawer = () => {
                         </Body2>
                       </Box>
                     )}
-                    {appointmentEditInfo?.customer?.phone?.number && (
+                    {appointmentEditInfo?.customer?.phone && (
                       <Box
                         sx={{ display: 'flex', gap: 2, alignItems: 'center' }}
                       >
@@ -482,9 +544,7 @@ export const AppointmentEditDrawer = () => {
                             fontWeight: '500',
                           }}
                         >
-                          {appointmentEditInfo?.customer?.phone?.prefix
-                            ? `${appointmentEditInfo?.customer?.phone?.prefix} ${appointmentEditInfo?.customer?.phone?.number}`
-                            : appointmentEditInfo?.customer?.phone}
+                          {appointmentEditInfo?.customer?.phone}
                         </Body2>
                       </Box>
                     )}
@@ -642,7 +702,7 @@ export const AppointmentEditDrawer = () => {
             <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
               <ClockSvg sx={{ width: '16px', height: '16px' }} />
               <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
-                {t('Booked on')} {formatDate(appointmentDetails?.createdAt)}
+                {t('Booked on')} {formatDate(appointmentDetails?.createdAt!)}
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
@@ -675,7 +735,7 @@ export const AppointmentEditDrawer = () => {
           >
             {t('Cancel')}
           </Button>
-          <Button sx={{ px: 4 }} variant='contained' onClick={handleSave}>
+          <Button loading={loading} sx={{ px: 4 }} variant='contained' onClick={handleSave}>
             {t('Save')}
           </Button>
         </Box>

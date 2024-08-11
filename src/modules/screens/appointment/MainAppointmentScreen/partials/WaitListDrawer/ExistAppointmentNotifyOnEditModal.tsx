@@ -1,15 +1,17 @@
-import { useTranslation } from 'react-i18next';
-import { Button } from '@mui/material';
+
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
 import { useUpdateAppointment } from 'apis/Appointment/AppointmentApi';
-import { atom, useAtom, useAtomValue } from 'jotai';
+import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useTranslation } from 'react-i18next';
 
-import { Body1, Box, Grid, Modal } from '@flyksoft/design/components';
+import { Body1, Box, Button, Grid, Modal } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
-import { appointmentEditInfoAtom } from '../AppointmentEditDrawer';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { useState } from 'react';
+import { appointmentEditDrawerAtom, appointmentEditInfoAtom } from '../AppointmentEditDrawer';
 
 export const ExistAppointmentNotifyEditModalAtom = atom(false);
 export const ExistAppointmentNotifyOnEditModal = ({ date, customer }) => {
@@ -18,15 +20,40 @@ export const ExistAppointmentNotifyOnEditModal = ({ date, customer }) => {
   const [openModal, setOpenModal] = useAtom(
     ExistAppointmentNotifyEditModalAtom
   );
-
+  const [appointmentEditDrawer, setAppointmentEditDrawer] = useAtom(
+    appointmentEditDrawerAtom
+  );
+  const [loading, setLoading] = useState<boolean>(false);
+  const setAlert = useSetAtom(alertAtom);
   const updateAppointment = useUpdateAppointment();
 
   const handleBook = () => {
+    setLoading(true);
     updateAppointment.mutate({
       ...appointmentEditInfo,
       customer: customer,
       date: date,
       bookAnyWay: true,
+    }, {
+
+      onSuccess: () => {
+        setLoading(false);
+        setOpenModal(false);
+        setAlert({
+          open: true,
+          message: 'Appointment successfully updated!',
+          severity: 'success',
+        });
+        setAppointmentEditDrawer('');
+      },
+      onError(e) {
+        setLoading(false);
+        setAlert({
+          open: true,
+          message: e.message,
+          severity: 'error',
+        });
+      }
     });
   };
 
@@ -116,7 +143,6 @@ export const ExistAppointmentNotifyOnEditModal = ({ date, customer }) => {
               }}
             >
               <Button
-                mr={2}
                 sx={{ mr: 1, width: '155px' }}
                 variant='outlined'
                 onClick={() => setOpenModal(false)}
@@ -124,11 +150,11 @@ export const ExistAppointmentNotifyOnEditModal = ({ date, customer }) => {
                 {t('Cancel')}
               </Button>
               <Button
-                ml={2}
+                loading={loading}
                 sx={{ width: '155px' }}
                 variant='contained'
                 onClick={() => {
-                  setOpenModal(false);
+
                   handleBook();
                 }}
               >

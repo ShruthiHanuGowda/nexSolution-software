@@ -119,7 +119,7 @@ export const NotifyMoveCustomerModal = ({ openMoveModal, onClose }) => {
               }}
             >
               <Button
-                mr={2}
+
                 sx={{ mr: 1, width: '155px' }}
                 variant='outlined'
                 onClick={() => onClose()}
@@ -127,7 +127,7 @@ export const NotifyMoveCustomerModal = ({ openMoveModal, onClose }) => {
                 Undo Move
               </Button>
               <Button
-                mr={2}
+
                 sx={{ mr: 1, width: '155px' }}
                 variant='outlined'
                 onClick={() => {
@@ -138,7 +138,7 @@ export const NotifyMoveCustomerModal = ({ openMoveModal, onClose }) => {
                 Don’t Notify
               </Button>
               <Button
-                ml={2}
+
                 sx={{ width: '155px' }}
                 variant='contained'
                 onClick={() => {

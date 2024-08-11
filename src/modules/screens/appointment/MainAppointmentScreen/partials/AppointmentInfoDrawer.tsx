@@ -1,6 +1,3 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import { Avatar, IconButton, Menu, MenuItem, Typography } from '@mui/material';
 import {
   useAppointmentStatusUpdate,
@@ -12,6 +9,9 @@ import {
   formatDate,
 } from 'helpers/date';
 import { atom, useAtom, useSetAtom } from 'jotai';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 import { Body2, Box, Divider, H5 } from '@flyksoft/design/components';
 import {
@@ -26,13 +26,13 @@ import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
-import { checkoutDrawerAtom } from './WaitListDrawer/CheckoutDrawer';
 import { appointmentEditDrawerAtom } from './AppointmentEditDrawer';
 import { CancelAppointmentModal } from './CancelAppointmentModal';
 import { CustomerDetailDrawerAtom } from './CustomerDetailDrawer';
 import { finalCheckoutAtom } from './FinalCheckoutDrawer';
 import { NotifAppointmentModal } from './NotifAppointmentModal';
 import { RepeatingAppointmentModal } from './RepeatingAppointmentModal';
+import { checkoutDrawerAtom } from './WaitListDrawer/CheckoutDrawer';
 
 export const appointmentInfoDrawerAtom = atom('');
 export const AppointmentInfoDrawer = () => {
@@ -219,7 +219,7 @@ export const AppointmentInfoDrawer = () => {
                 {appointmentDetails?.status !== 'completed' && (
                   <EditSvg
                     onClick={() => {
-                      setAppointmentEditDrawer(appointmentDetails?.id);
+                      setAppointmentEditDrawer(appointmentDetails?.id!);
                       setAppointmentInfoDrawer('');
                     }}
                   />
@@ -253,7 +253,7 @@ export const AppointmentInfoDrawer = () => {
                     <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
                       {t(
                         appointmentDetails?.status?.charAt(0)?.toUpperCase() +
-                          appointmentDetails?.status?.slice(1)
+                        appointmentDetails?.status?.slice(1)
                       )}
                     </Typography>
                   </Box>
@@ -272,11 +272,13 @@ export const AppointmentInfoDrawer = () => {
                     }}
                     onClick={handleCheckInClick}
                   >
-                    {appointmentDetails?.status === 'inService'
-                      ? t('CheckOut')
-                      : appointmentDetails?.status === 'completed'
-                        ? t('View Sale')
-                        : t('Check-In')}
+                    <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
+                      {appointmentDetails?.status === 'inService'
+                        ? t('CheckOut')
+                        : appointmentDetails?.status === 'completed'
+                          ? t('View Sale')
+                          : t('Check-In')}
+                    </Typography>
                   </Box>
                   <Menu
                     anchorEl={checkInAnchorEl}
@@ -317,7 +319,7 @@ export const AppointmentInfoDrawer = () => {
               }}
               onClick={() => {
                 setAppointmentInfoDrawer('');
-                setCustomerDetailDrawerAtom(appointmentDetails?.customer?.id);
+                setCustomerDetailDrawerAtom(appointmentDetails?.customer?.id!);
                 navigate(
                   `/en/appointment/customer/details/${appointmentDetails?.customer?.id}`
                 );
@@ -497,7 +499,7 @@ export const AppointmentInfoDrawer = () => {
             <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
               <ClockSvg sx={{ width: '16px', height: '16px' }} />
               <Typography sx={{ fontSize: '12px', fontWeight: '500' }}>
-                {t('Booked on')} {formatDate(appointmentDetails?.createdAt)}
+                {t('Booked on')} {formatDate(appointmentDetails?.createdAt!)}
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
