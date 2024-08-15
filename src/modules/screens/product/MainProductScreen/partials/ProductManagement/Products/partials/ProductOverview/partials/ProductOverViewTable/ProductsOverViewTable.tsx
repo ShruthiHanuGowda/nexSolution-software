@@ -39,15 +39,15 @@ export const ProductOverviewTable = () => {
 
     if (products) {
       totalPrice = products.reduce(
-        (sum, product) => sum + (product?.total || 0),
+        (sum, product) => sum + Number(product?.total || 0),
         0
       );
       totalVat = products.reduce(
-        (sum, product) => sum + (product?.vatAmount || 0),
+        (sum, product) => sum + Number(product?.vatAmount || 0),
         0
       );
       totalSub = products.reduce(
-        (sum, product) => sum + (product?.subtotal || 0),
+        (sum, product) => sum + Number(product?.subtotal || 0),
         0
       );
     }

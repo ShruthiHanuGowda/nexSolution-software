@@ -83,7 +83,7 @@ export const AddMultipleProductModal: React.FunctionComponent<
       let product = combinedProducts.find((product) => product.id === id);
       if (product && product.unitPrice == null) {
         const unitPrice = product.unitPirce ?? product.businessCost;
-        const quantity = (!product.quantity || (product.quantity ?? 0) < 1) ? 1 : product.quantity;
+        const quantity = 1;//(!product.quantity || (product.quantity ?? 0) < 1) ? 1 : product.quantity;
         const subtotal = unitPrice * quantity;
         const vatAmount = subtotal * (product.vat / 100);
 
