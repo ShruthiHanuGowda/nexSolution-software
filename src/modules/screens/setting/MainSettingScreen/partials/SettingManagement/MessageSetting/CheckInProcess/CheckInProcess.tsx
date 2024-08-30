@@ -1,25 +1,23 @@
-import React, { useState, useRef } from 'react';
+import { InputText } from '@flyksoft/design';
+import {
+  Body2,
+  Box,
+  Button,
+  Grid,
+  Modal
+} from '@flyksoft/design/components';
+import { MessageCloudIconSvg, MessageIconSvg } from '@flyksoft/icons/svg';
+import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
+import { NoneCustomizableTextInfoDrawer } from '@flyksoft/modules/Components/NoneCustomizableTextInfoDrawer/NoneCustomizableTextInfoDrawer';
+import { TextInfoDrawer } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
+import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
-import {
-  Box,
-  Grid,
-  Body2,
-  Modal,
-  Button
-} from '@flyksoft/design/components';
+import React, { useState } from 'react';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
-import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
-import { TextInfoDrawer } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
-import { Switch, FormControlLabel } from '@flyksoft/design/components';
 import { EmailToCustomerDrawer } from './partials/EmailToCustomerDrawer/EmailToCustomerDrawer';
-import { NoneCustomizableTextInfoDrawer } from '@flyksoft/modules/Components/NoneCustomizableTextInfoDrawer/NoneCustomizableTextInfoDrawer';
-import { Send } from './partials/Send/Send';
-import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
-import { InputText } from '@flyksoft/design';
 import { EmailToCustomerNotifyDrawer } from './partials/EmailToCustomerNotifyDrawer/EmailToCustomerNotifyDrawer';
-import { MessageIconSvg, MessageSvg } from '@flyksoft/icons/svg';
-import { MessageCloudIconSvg } from '@flyksoft/icons/svg';
+import { Send } from './partials/Send/Send';
 
 interface ISendOption {
   value: string;
@@ -361,34 +359,43 @@ export const CheckInProcess = () => {
 
       <TextInfoDrawer
         open={textMessageDrawer}
-        message='Your appointment starts soon. When you arrive, please check in here: 
-https://flyksoft.com/vnj902'
-        title="Text message to customer to check-in as waiting"
-        configElements={
-          <>
-            <FormControlLabel
-              sx={{
-                '& .MuiTypography-root': {
-                  fontSize: '14px',
-                  fontWeight: 600,
-                },
-              }}
-              control={
-                <Switch
-                  size='medium'
-                  checked={addCustomer}
-                  onChange={() => setAddCustomer(!addCustomer)}
-                />
-              }
-              label='Ask customers to wait outside'
-            />
-            <Body2 mt={1}>
-              This also applies to check-in emails
-            </Body2>
-          </>
-        }
-
         onClose={() => setTextMessageDrawer(false)}
+        title="Text message to customer to check-in as waiting"
+        message='Your appointment starts soon. When you arrive, please check in here:  https://flyksoft.com/vnj902'
+        data={{
+          category: null,
+          includeFormRequest: undefined,
+          message: undefined
+        }}
+        field={''}
+      //         
+      //        
+      //       
+      //         configElements={
+      //           <>
+      //             <FormControlLabel
+      //               sx={{
+      //                 '& .MuiTypography-root': {
+      //                   fontSize: '14px',
+      //                   fontWeight: 600,
+      //                 },
+      //               }}
+      //               control={
+      //                 <Switch
+      //                   size='medium'
+      //                   checked={addCustomer}
+      //                   onChange={() => setAddCustomer(!addCustomer)}
+      //                 />
+      //               }
+      //               label='Ask customers to wait outside'
+      //             />
+      //             <Body2 mt={1}>
+      //               This also applies to check-in emails
+      //             </Body2>
+      //           </>
+      //         }
+
+      //         
       />
       <EmailToCustomerDrawer
         open={emailDrawer}
