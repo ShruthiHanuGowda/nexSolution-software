@@ -1,7 +1,7 @@
-import React from 'react';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
 import MenuItem from '@mui/material/MenuItem';
+import React from 'react';
 
 import { Body2 } from '@flyksoft/design';
 import { ArrowRight } from '@flyksoft/icons/svg';
@@ -32,7 +32,7 @@ export const SelectMultipleChoiceGrouped: React.FC<
   console.log('props.options: ', props.options);
   return (
     <div style={{ maxHeight: '400px', overflowY: 'scroll' }}>
-      {props.options.map((option) => {
+      {props.options?.map((option) => {
         return (
           <div
             onClick={() => {

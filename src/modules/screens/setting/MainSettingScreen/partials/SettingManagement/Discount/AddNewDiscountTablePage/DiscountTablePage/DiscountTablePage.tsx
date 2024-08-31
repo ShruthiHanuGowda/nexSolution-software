@@ -4,7 +4,7 @@ import {
   useAddDiscount,
   useEditDiscount,
 } from 'apis/settings/Discount/discount';
-import { atom, useAtom } from 'jotai';
+import { atom, useAtom, useAtomValue } from 'jotai';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 
@@ -13,9 +13,9 @@ import { Box, Grid } from '@flyksoft/design/components/importer';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import { discountAtom } from '../../AddDiscountPage/AddDiscount/AddDiscount';
-import { AddItemModal } from '../../AddItemsModal/AddItemsModal';
+import { AddItemModal, searchDiscountAtom } from '../../AddItemsModal/AddItemsModal';
 
-import { useGetServicesQuery } from 'apis/Service/serviceApis';
+import { useGetAllServicesQuery } from 'apis/Service/serviceApis';
 import { ProductsTable } from './partials/ProductsTable/ProductsTable';
 import { ServiceTable } from './partials/ServicesTable/ServicesTable';
 interface TabPanelProps {
@@ -48,8 +48,10 @@ export const DiscountTablePage = () => {
   const [discountInfo, setDiscountInfo] = useAtom(discountAtom);
   const [value, setValue] = useState(0);
   const [openModal, setOpenModal] = useState(false);
+  const query = useAtomValue(searchDiscountAtom);
+
   const { data: Services, isLoading: getServicesLoading } =
-    useGetServicesQuery("");
+    useGetAllServicesQuery(query);
 
   const {
     addDiscount,

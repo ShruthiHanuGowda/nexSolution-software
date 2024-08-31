@@ -1,4 +1,4 @@
-import { useAtom } from 'jotai';
+import { atom, useAtom } from 'jotai';
 import React, { useEffect, useState } from 'react';
 import { IService } from 'types/menuGroupTypes';
 
@@ -24,13 +24,15 @@ interface IAddItemModalProps {
   options: any;
   type: string;
 }
-
+export const searchDiscountAtom = atom('')
 export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
   const [optionsSelected, setOptionSelected] = useState([]);
   const [itemOptions, setItemOptions] = useState([]);
   const [serviceItems, setServiceItems] = useAtom(serviceItemOptionSelected);
   const [productItems, setProductItems] = useAtom(productItemOptionSelected);
-
+  const [query, setQuery] = useAtom(searchDiscountAtom);
+  // const { isLoading, data } = useGetAllServicesQuery(query);
+  console.log('itemOptions', itemOptions)
   useEffect(() => {
     if (props.type === 'products') {
       if (props?.options?.length) {
@@ -56,7 +58,7 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
       }
     } else {
       setItemOptions(
-        props?.options.map((srv) => ({
+        props?.options?.map((srv) => ({
           ...srv,
           show: false,
           subs: srv.services,
@@ -165,6 +167,8 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
         </Grid>
         <Grid lg={12} sx={{ width: '100%' }} item mt={4}>
           <InputText
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
             size='tiny'
             sx={{
               width: '100%',
@@ -244,7 +248,7 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
             Cancel
           </Button>
           <Button
-            sx={{ borderRadius: '10px !important', px: 8 }}
+            sx={{ px: 8 }}
             variant='contained'
             onClick={() => handleAddItemToTable()}
           >
