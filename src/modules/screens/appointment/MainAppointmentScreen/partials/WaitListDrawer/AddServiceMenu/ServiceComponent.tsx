@@ -18,7 +18,7 @@ import { TrashSvg } from '@flyksoft/icons/svg';
 
 import { appintmentTimeAtom } from '../../../MainAppointmentScreen';
 
-const ServiceComponent = ({ service, index, services, setServices }) => {
+const ServiceComponent = ({ service, index, services, setServices, type = "service" }) => {
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
 
   const [selectedEmployee, setSelectedEmployee] = useState(
@@ -57,7 +57,7 @@ const ServiceComponent = ({ service, index, services, setServices }) => {
       <Box sx={{ py: 2, px: 3, display: 'flex', flexDirection: 'column' }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 3 }}>
           <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
-            {service.label}
+            {type === 'service' ? service.label : service.name}
           </Body2>
           <TrashSvg
             fill='#808080'

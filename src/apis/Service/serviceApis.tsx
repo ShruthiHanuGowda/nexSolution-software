@@ -872,3 +872,51 @@ export const useGetServiceResources = (serviceId: string) => {
     }
   );
 };
+
+const deleteServiceResource = async (branchId: string, serviceId: string, resourceId: string, token: string) => {
+  const response = await fetch(`${BASE_URL}/service/${serviceId}/resource/${resourceId}`, {
+    method: 'DELETE',
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+export const useDeleteServiceResource = (serviceId: string) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+
+  return useMutation(
+    (resourceId: string) => {
+      if (!loginResponse?.accessToken || !resourceId) {
+        throw new Error('Access token is not available');
+      }
+      return deleteServiceResource(branchId!, serviceId, resourceId, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.refetchQueries('serviceResources');
+        setAlert({
+          open: true,
+          message: 'Resource successfully deleted',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};

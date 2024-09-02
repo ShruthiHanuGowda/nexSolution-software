@@ -1,4 +1,4 @@
-import { Button, Checkbox, ListItemText, Select, styled } from '@mui/material';
+import { Button, Select, styled } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useGetBranches } from 'apis/settings/Business/branch';
 import { useCreateCombo } from 'apis/settings/combo/comboApis';
@@ -33,6 +33,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
     // if (!props.edit) {
     //   await handleCreatePackageSetup(values);
     // } else {
+    console.log('values', values)
     await createCombo.mutate(values);
     // }
   };
@@ -51,7 +52,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
   } = useFormik({
     initialValues: {
       name: '',
-      branches: [],
+      branch: '65b210a44d8776c7e1c87ed2',
       rewardPoints: 0,
       services: [
         // {
@@ -139,7 +140,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                 <ErrorTitle>{errors.name}</ErrorTitle>
               )}
             </Grid>
-            <Grid item mb={2} mr={30}>
+            {/* <Grid item mb={2} mr={30}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -179,7 +180,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
               {errors.branches && touched.branches && (
                 <ErrorTitle>{errors.branches as any}</ErrorTitle>
               )}
-            </Grid>
+            </Grid> */}
             <Grid item mb={2} mr={30}>
               <Body2
                 sx={{
