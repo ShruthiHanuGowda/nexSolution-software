@@ -833,3 +833,42 @@ export const useUpdateServiceLocation = (serviceId: string) => {
     }
   );
 };
+
+const fetchServiceResources = async (
+  branchId: string,
+  serviceId: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/service/${serviceId}/resources`, {
+    headers: {
+      token: token,
+      branchId: branchId,
+    },
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+export const useGetServiceResources = (serviceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useQuery(
+    ['serviceResources', serviceId, branchId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchServiceResources(
+        branchId!,
+        serviceId,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!serviceId && !!loginResponse?.accessToken,
+    }
+  );
+};

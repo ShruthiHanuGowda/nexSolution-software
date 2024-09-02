@@ -240,7 +240,12 @@ const itemPackageSchema = yup.object().shape({
 });
 
 export const packageSchema = yup.object().shape({
-  branch: yup.string().required('Branch ID is required'),
+  // branch: yup.string().required('Branch ID is required'),
+  branches: yup
+    .array()
+    .of(yup.string())
+    .required()
+    .min(1, 'At least one branch is required'),
   vat: yup.string().required('Vat ID is required'),
   name: yup.string().required('Name required'),
   description: yup.string().required('Description required'),
@@ -252,6 +257,24 @@ export const packageSchema = yup.object().shape({
   }),
   showOnline: yup.boolean().required('Show online is required'),
   items: yup.array().of(itemPackageSchema).required('Items are required'),
+});
+export const comboSchema = yup.object().shape({
+  name: yup.string().required('Name required'),
+  branch: yup.string().required('Branch ID is required'),
+
+  rewardPoints: yup.number().required('Points reward is required'),
+  services: yup
+    .array()
+    .of(
+      yup.object().shape({
+        service: yup.string().required('Service is required'),
+        serviceName: yup.string().required('Service name is required'),
+        servicePrice: yup.number().required('Service price is required'),
+      })
+    )
+    .required('Services are required'),
+  discount: yup.number().required('Discount is required'),
+  discountType: yup.string().required('Discount Type required'),
 });
 
 export const manualPackageSchema = yup.object().shape({

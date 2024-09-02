@@ -87,7 +87,9 @@ import { AddBranch } from '@flyksoft/modules/screens/setting/MainSettingScreen/p
 import { AddFormTemplate } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddFormTemplate/AddFormTemplate';
 import { AddManualPackage } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddManualPackage/AddManualPackage';
 import { AddMemberShip } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddMembership/AddMembership';
+import { AddComboSetup } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddPackageSetup/AddComboSetup';
 import { AddPackageSetup } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddPackageSetup/AddPackageSetup';
+import { EachComboDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddPackageSetup/partials/EachComboDetails';
 import { AdvancedSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AdvancedSetting/AdvancedSetting';
 import { Branches } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Branches/Branches';
 import { BusinessDetails } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/BusinessDetails/BusinessDetails';
@@ -679,6 +681,14 @@ export const ROUTES = {
       title: 'Settings',
     },
   },
+  SETTING_COMBO_DETAIL_HELPER_ROUTE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/combo/',
+      href: accessRoutes('/setting/combo/'),
+      title: 'Settings',
+    },
+  },
 
   SETTING_PACKAGE_SETUP: {
     main: {
@@ -694,6 +704,14 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/add_package_setup',
       href: accessRoutes('/setting/add_package_setup'),
+      title: 'Settings',
+    },
+  },
+  SETTING_ADD_COMBO_SETUP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/add_combo_setup',
+      href: accessRoutes('/setting/add_combo_setup'),
       title: 'Settings',
     },
   },
@@ -713,6 +731,14 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/package/:id/detail',
       href: accessRoutes('/setting/package/:id/detail'),
+      title: 'Settings',
+    },
+  },
+  SETTING_COMBO_DETAIL: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/combo/:id/detail',
+      href: accessRoutes('/setting/combo/:id/detail'),
       title: 'Settings',
     },
   },
@@ -2341,6 +2367,12 @@ export const router = createBrowserRouter(
                 },
                 {
                   path:
+                    defineRoutes(ROUTES.SETTING_ADD_COMBO_SETUP.main.path) +
+                    '/',
+                  element: <AddComboSetup edit={false} />,
+                },
+                {
+                  path:
                     defineRoutes(ROUTES.SETTING_EDIT_PACKAGE_SETUP.main.path) +
                     '/',
                   element: <AddPackageSetup edit={true} />,
@@ -2349,6 +2381,11 @@ export const router = createBrowserRouter(
                   path:
                     defineRoutes(ROUTES.SETTING_PACKAGE_DETAIL.main.path) + '/',
                   element: <EachPackageDetails />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_COMBO_DETAIL.main.path) + '/',
+                  element: <EachComboDetails />,
                 },
                 {
                   path:
