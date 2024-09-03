@@ -260,8 +260,12 @@ export const packageSchema = yup.object().shape({
 });
 export const comboSchema = yup.object().shape({
   name: yup.string().required('Name required'),
-  branch: yup.string().required('Branch ID is required'),
-
+  // branch: yup.string().required('Branch ID is required'),
+  branches: yup
+    .array()
+    .of(yup.string())
+    .required()
+    .min(1, 'At least one branch is required'),
   rewardPoints: yup.number().required('Points reward is required'),
   services: yup
     .array()

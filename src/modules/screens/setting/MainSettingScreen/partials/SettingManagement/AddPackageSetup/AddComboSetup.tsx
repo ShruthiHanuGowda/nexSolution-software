@@ -1,4 +1,4 @@
-import { Autocomplete, Button, Grid, ListSubheader, Select, styled, Typography } from '@mui/material';
+import { Autocomplete, Button, Checkbox, Grid, ListItemText, ListSubheader, Select, styled, Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useGetBranches } from 'apis/settings/Business/branch';
 import { useCreateCombo, useGetComboDetail, useUpdateCombo } from 'apis/settings/combo/comboApis';
@@ -88,7 +88,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
       // Set Formik values based on serviceDetail
       setValues({
         name: packageDetail?.name,
-        branch: packageDetail?.branch?.id,
+        branches: packageDetail?.branches?.map((branch) => branch.id),
         rewardPoints: packageDetail?.rewardPoints,
         services: packageDetail?.services,
         discount: packageDetail?.discount,
@@ -113,7 +113,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
   } = useFormik({
     initialValues: {
       name: '',
-      branch: '65b210a44d8776c7e1c87ed2',
+      branches: [],
       rewardPoints: 0,
       services: [
         // {
@@ -201,7 +201,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                 <ErrorTitle>{errors.name}</ErrorTitle>
               )}
             </Grid>
-            {/* <Grid item mb={2} mr={30}>
+            <Grid item mb={2} mr={30}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -241,7 +241,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
               {errors.branches && touched.branches && (
                 <ErrorTitle>{errors.branches as any}</ErrorTitle>
               )}
-            </Grid> */}
+            </Grid>
             <Grid item mb={2} mr={30}>
               <Body2
                 sx={{
