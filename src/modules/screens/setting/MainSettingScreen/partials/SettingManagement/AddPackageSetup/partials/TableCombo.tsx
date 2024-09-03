@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Autocomplete, Grid, ListSubheader, Typography } from '@mui/material';
 import { useGetServicesQuery } from 'apis/Service/serviceApis';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Body2,
@@ -27,7 +27,6 @@ export const TableCombo: React.FC<ITableCombo> = ({ setFieldValue }) => {
   const [serviceQuery, setServiceQuery] = useState(' ');
   const [services, setServices] = useState([]);
   const [totalPrice, setTotalPrice] = useState(0);
-  console.log('services', services);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
 
   const { data: searchService } = useGetServicesQuery(serviceQuery);

@@ -716,6 +716,16 @@ export const ROUTES = {
     },
   },
 
+  SETTING_EDIT_COMBO_SETUP: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/edit_combo_setup/:id',
+      href: accessRoutes('/setting/edit_combo_setup/:id'),
+      helper: accessRoutes('/setting/edit_combo_setup'),
+      title: 'Settings',
+    },
+  },
+
   SETTING_EDIT_PACKAGE_SETUP: {
     main: {
       icon: <SettingHomeSvg />,
@@ -2376,6 +2386,12 @@ export const router = createBrowserRouter(
                     defineRoutes(ROUTES.SETTING_EDIT_PACKAGE_SETUP.main.path) +
                     '/',
                   element: <AddPackageSetup edit={true} />,
+                },
+                {
+                  path:
+                    defineRoutes(ROUTES.SETTING_EDIT_COMBO_SETUP.main.path) +
+                    '/',
+                  element: <AddComboSetup edit={true} />,
                 },
                 {
                   path:

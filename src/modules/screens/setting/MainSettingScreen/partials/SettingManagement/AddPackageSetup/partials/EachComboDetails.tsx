@@ -129,7 +129,7 @@ export const EachComboDetails = () => {
                       {...bindMenu(popupState)}
                     >
                       <Link
-                        to={`${ROUTES.SETTING_EDIT_PACKAGE_SETUP.main.helper}/${packageDetail?.id}`}
+                        to={`${ROUTES.SETTING_EDIT_COMBO_SETUP.main.helper}/${packageDetail?.id}`}
                       >
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
@@ -212,7 +212,7 @@ export const EachComboDetails = () => {
                             gap='4px'
                             sx={{ cursor: 'pointer' }}
                           >
-                            {item.name}
+                            {item.serviceName}
                           </Stack>
                           {/* {item?.services?.map((service, index) => (
                             <Stack

@@ -214,3 +214,57 @@ export const useDeleteCombo = () => {
     }
   );
 };
+
+const updateCombo = async (branchId: string, combo: any, token: string) => {
+  const response = await fetch(`${BASE_URL}/combo`, {
+    method: 'PUT',
+    headers: {
+      token: token,
+      branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(combo),
+  });
+  if (!response.ok) {
+    const errorResponse: ErrorResponse =
+      (await response.json()) as ErrorResponse; // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
+  }
+  return response.json();
+};
+
+export const useUpdateCombo = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useMutation(
+    (combo: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return updateCombo(branchId!, combo, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        queryClient.invalidateQueries('comboDetail');
+        queryClient.invalidateQueries('combo');
+
+        setAlert({
+          open: true,
+          message: 'combo updated successfully',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};
