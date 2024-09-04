@@ -1,4 +1,5 @@
 export const BASE_URL = import.meta.env.VITE_BASE_URL;
+export const CLIENT_BASE_URL = 'https://clientfront.flyksoft.com';
 export const valueOptions = [
   '00:00',
   '00:15',
