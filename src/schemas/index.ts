@@ -74,6 +74,8 @@ export const productSchema = yup.object().shape({
   quantity: yup.number().required(),
   orderLevel: yup.number().required(),
   // branches: yup.array().of(yup.string()).required(),
+  size: yup.string(),
+  useFor: yup.string(),
   branches: yup
     .array()
     .of(yup.string())
