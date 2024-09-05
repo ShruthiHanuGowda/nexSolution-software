@@ -6,6 +6,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { useNavigate } from 'react-router-dom';
 
 const createCombo = async (branchId: string, combo: any, token: string) => {
   const response = await fetch(`${BASE_URL}/combo`, {
@@ -30,6 +31,7 @@ export const useCreateCombo = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
+  const navigate = useNavigate();
 
   return useMutation(
     (combo: any) => {
@@ -46,6 +48,8 @@ export const useCreateCombo = () => {
           message: 'combo added successfully',
           severity: 'success',
         });
+        navigate('/en/setting/package_setup');
+
       },
       onError: (error) => {
         console.error('errrr2', error);
@@ -137,7 +141,7 @@ const fetchComboServiceQuery = async (
   token: string
 ) => {
   const response = await fetch(
-    `${BASE_URL}/search/combos/${query}`,
+    `${BASE_URL}/search/combos/${query}?page=1&itemCount=100`,
     {
       headers: {
         token: token,
@@ -197,7 +201,8 @@ export const useDeleteCombo = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const branchId = useAtomValue(selectedBranchIdAtom);
-
+  const setAlert = useSetAtom(alertAtom);
+  const navigate = useNavigate();
   return useMutation(
     (id: string) => {
       if (!loginResponse?.accessToken || !id) {
@@ -209,7 +214,21 @@ export const useDeleteCombo = () => {
       onSuccess: () => {
         queryClient.refetchQueries('searchCombosService');
         queryClient.refetchQueries('combo');
+        navigate('/en/setting/package_setup');
+        setAlert({
+          open: true,
+          message: 'combo deleted successfully',
+          severity: 'success',
+        });
 
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
       },
     }
   );
@@ -238,6 +257,7 @@ export const useUpdateCombo = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
+  const navigate = useNavigate();
 
   return useMutation(
     (combo: any) => {
@@ -250,7 +270,7 @@ export const useUpdateCombo = () => {
       onSuccess: () => {
         queryClient.invalidateQueries('comboDetail');
         queryClient.invalidateQueries('combo');
-
+        navigate('/en/setting/package_setup');
         setAlert({
           open: true,
           message: 'combo updated successfully',

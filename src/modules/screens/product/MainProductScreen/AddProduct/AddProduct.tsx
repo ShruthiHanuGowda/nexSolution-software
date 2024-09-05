@@ -200,6 +200,7 @@ export const AddProduct = () => {
         ...values,
         id: id,
         images: editImages.map((image) => image.file),
+        // purchaseDate: formatDate(values?.purchaseDate)
       }, {
         onSuccess: () => {
           setLoading(false);

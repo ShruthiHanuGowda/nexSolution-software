@@ -27,15 +27,16 @@ import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { useGetServicesQuery } from 'apis/Service/serviceApis';
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 
-
 interface IAddComboSetup {
   edit: boolean;
 }
 
+import React, { useCallback, useMemo } from 'react';
+
+
 export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
   const [serviceQuery, setServiceQuery] = useState(' ');
   const [services, setServices] = useState([]);
-  const [totalPrice, setTotalPrice] = useState(0);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
 
   const { data: searchService } = useGetServicesQuery(serviceQuery);
@@ -43,7 +44,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
 
   const isInEditMode = location.pathname.includes('/edit');
 
-  console.log('services', services, isInEditMode)
+  console.log('services', services, isInEditMode);
   const serviceList =
     searchService?.results?.flatMap((item) =>
       item.services.map((service) => ({
@@ -54,14 +55,12 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
       }))
     ) || [];
 
-
-
   const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams();
   const createCombo = useCreateCombo();
-  const updatedCombo = useUpdateCombo()
+  const updatedCombo = useUpdateCombo();
 
   const { branches, isLoading } = useGetBranches();
   const { data: packageDetail, isLoading: combodetailLoading } = useGetComboDetail(id);
@@ -73,31 +72,6 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
       await createCombo.mutate(values);
     }
   };
-
-  // Update total price whenever services change
-  useEffect(() => {
-    const newTotalPrice = services.reduce(
-      (total, service) => total + service.servicePrice,
-      0
-    );
-    setTotalPrice(newTotalPrice);
-  }, [services]);
-
-  useEffect(() => {
-    if (packageDetail) {
-      // Set Formik values based on serviceDetail
-      setValues({
-        name: packageDetail?.name,
-        branches: packageDetail?.branches?.map((branch) => branch.id),
-        rewardPoints: packageDetail?.rewardPoints,
-        services: packageDetail?.services,
-        discount: packageDetail?.discount,
-        discountType: packageDetail?.discountType,
-
-      });
-      setServices(packageDetail?.services)
-    }
-  }, [packageDetail]);
 
   const {
     values,
@@ -115,20 +89,85 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
       name: '',
       branches: [],
       rewardPoints: 0,
-      services: [
-        // {
-        //   service: '',
-        //   serviceName: '',
-        //   servicePrice: 0,
-        // },
-      ],
+      services: [],
       discount: 0,
       discountType: '',
+      customPrice: 0,
     },
     validationSchema: comboSchema,
     onSubmit,
   });
-  console.log('errors', errors)
+
+  const calculateDiscountedPrices = useCallback((services, discountType, discount, customPrice) => {
+    const originalTotal = services.reduce((total, service) => total + service.originalPrice, 0);
+
+    switch (discountType) {
+      case 'percent':
+        return discount > 0 ? services.map(service => ({
+          ...service,
+          servicePrice: service.originalPrice * (1 - discount / 100)
+        })) : services;
+      case 'custom':
+        return customPrice < originalTotal ? services.map(service => ({
+          ...service,
+          servicePrice: service.originalPrice * (customPrice / originalTotal)
+        })) : services;
+      case 'free':
+        return services.map(service => ({ ...service, servicePrice: 0 }));
+      case 'service':
+      default:
+        return services.map(service => ({ ...service, servicePrice: service.originalPrice }));
+    }
+  }, []);
+
+  const discountedServices = useMemo(() =>
+    calculateDiscountedPrices(services, values.discountType, values.discount, values.customPrice),
+    [services, values.discountType, values.discount, values.customPrice, calculateDiscountedPrices]
+  );
+
+  const discountedTotalPrice = useMemo(() =>
+    discountedServices.reduce((total, service) => total + service.servicePrice, 0),
+    [discountedServices]
+  );
+
+  const shouldShowDiscount = useCallback((discountType, discount, customPrice, originalTotal) => {
+    return (discountType === 'percent' && discount > 0) ||
+      (discountType === 'custom' && customPrice < originalTotal) ||
+      discountType === 'free';
+  }, []);
+
+  // Update discount percentage when custom price changes
+  useEffect(() => {
+    if (values.discountType === 'custom') {
+      const originalTotal = services.reduce((total, service) => total + service.originalPrice, 0);
+      const discountPercentage = ((originalTotal - values.customPrice) / originalTotal) * 100;
+      setFieldValue('discount', discountPercentage > 0 ? discountPercentage.toFixed(2) : 0);
+    }
+  }, [values.discountType, values.customPrice, services, setFieldValue]);
+
+  // Update services when discount changes
+  useEffect(() => {
+    setFieldValue('services', discountedServices);
+  }, [discountedServices, setFieldValue]);
+
+  useEffect(() => {
+    if (packageDetail) {
+      // Set Formik values based on serviceDetail
+      setValues({
+        name: packageDetail?.name,
+        branches: packageDetail?.branches?.map((branch) => branch.id),
+        rewardPoints: packageDetail?.rewardPoints,
+        services: packageDetail?.services,
+        discount: packageDetail?.discount,
+        discountType: packageDetail?.discountType,
+        customPrice: packageDetail?.customPrice,
+      });
+      setServices(packageDetail?.services);
+    }
+  }, [packageDetail]);
+
+  console.log('errors', errors);
+
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Grid
@@ -230,7 +269,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                 fullWidth
               >
                 {branches?.map((cat: { name: string; id: string }) => (
-                  <MenuItem id={cat.id} value={cat.id}>
+                  <MenuItem key={cat.id} value={cat.id}>
                     <Checkbox
                       checked={values.branches.indexOf(cat.id) > -1}
                     />
@@ -305,7 +344,10 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                       },
                     }}
                   >
-                    {services?.map((item) => {
+                    {discountedServices.map((item) => {
+                      const originalTotal = services.reduce((total, service) => total + service.originalPrice, 0);
+                      const showDiscount = shouldShowDiscount(values.discountType, values.discount, values.customPrice, originalTotal);
+
                       return (
                         <TableRow sx={{ cursor: 'pointer' }} key={item.id}>
                           <TableCell scope='row'>{item?.serviceName}</TableCell>
@@ -313,7 +355,16 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                           <TableCell></TableCell>
                           <TableCell>
                             <Body2 fontSize={14} fontWeight={500}>
-                              {t('AED')} {item?.servicePrice}
+                              {showDiscount ? (
+                                <>
+                                  <span style={{ textDecoration: 'line-through', marginRight: '8px' }}>
+                                    {t('AED')} {item?.originalPrice.toFixed(2)}
+                                  </span>
+                                  {t('AED')} {item?.servicePrice.toFixed(2)}
+                                </>
+                              ) : (
+                                <>{t('AED')} {item?.originalPrice.toFixed(2)}</>
+                              )}
                             </Body2>
                           </TableCell>
                           <TableCell>
@@ -330,7 +381,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                         </TableRow>
                       );
                     })}
-                    <TableRow sx={{ cursor: 'pointer' }} key={'table row package row'}>
+                    <TableRow sx={{ cursor: 'pointer' }} key={'table-row-package-row'}>
                       <TableCell scope='row'>
                         {showAutocomplete ? (
                           <Autocomplete
@@ -416,15 +467,15 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                             )}
                             onChange={(event, newValue) => {
                               const { serviceName, service, servicePrice } = newValue;
-                              const newService = { serviceName, service, servicePrice };
+                              const newService = {
+                                serviceName,
+                                service,
+                                servicePrice,
+                                originalPrice: servicePrice
+                              };
 
-                              if (
-                                !services.find(
-                                  (service) => service.service === newService.service
-                                )
-                              ) {
-                                setServices([...services, newService]);
-                                setFieldValue('services', [...services, newService]);
+                              if (!services.find((s) => s.service === newService.service)) {
+                                setServices(prevServices => [...prevServices, newService]);
                               }
                               setShowAutocomplete(false);
                             }}
@@ -445,7 +496,6 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                         ) : (
                           <Box
                             display='flex'
-                            flexDirection='row'
                             onClick={() => setShowAutocomplete(true)}
                           >
                             <AddSquare style={{ cursor: 'pointer', width: '14px' }} />{' '}
@@ -479,7 +529,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                       mt: 2,
                     }}
                   >
-                    {t('Total Price')}: {t('AED')} {totalPrice}
+                    {t('Total Price')}: {t('AED')} {discountedTotalPrice.toFixed(2)}
                   </Body2>
                 </Grid>
               </TableContainer>
@@ -501,16 +551,21 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                 <Select
                   fullWidth
                   value={values.discountType}
-                  onChange={(e) =>
-                    setFieldValue('discountType', e.target.value)
-                  }
+                  onChange={(e) => {
+                    setFieldValue('discountType', e.target.value);
+                    if (e.target.value === 'service' || e.target.value === 'free') {
+                      setFieldValue('discount', 0);
+                      setFieldValue('customPrice', 0);
+                    }
+                  }}
                 >
                   {[
-                    { value: 'custom', lable: t('Custom pricing') },
-                    { value: 'percent', lable: t('Percentage discount') },
-                    { value: 'free', lable: t('Free') },
+                    { value: 'service', label: t('Service pricing') },
+                    { value: 'custom', label: t('Custom pricing') },
+                    { value: 'percent', label: t('Percentage discount') },
+                    { value: 'free', label: t('Free') },
                   ].map((i) => (
-                    <MenuItem value={i.value}>{i.lable}</MenuItem>
+                    <MenuItem key={i.value} value={i.value}>{i.label}</MenuItem>
                   ))}
                 </Select>
                 {errors.discountType && touched.discountType && (
@@ -525,20 +580,32 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                   }}
                   mb={1}
                 >
-                  {t('Retail price')}
+                  {values.discountType === 'custom' ? t('Custom price') : t('Discount percentage')}
                 </Body2>
                 <InputText
                   size='small'
                   placeholder={t('Enter the number')}
-                  value={values.discount}
-                  id='discount'
+                  value={values.discountType === 'custom' ? values.customPrice : values.discount}
+                  id={values.discountType === 'custom' ? 'customPrice' : 'discount'}
                   onChange={handleChange}
                   onBlur={handleBlur}
                   type='number'
                   inputProps={{
                     min: 0,
+                    max: values.discountType === 'percent' ? 100 : undefined,
                   }}
+                  disabled={values.discountType === 'service' || values.discountType === 'free'}
                 />
+                {values.discountType === 'custom' && (
+                  <Body2
+                    sx={{
+                      color: (theme: any) => theme.palette.grey[600],
+                      mt: 1,
+                    }}
+                  >
+                    {t('Discounted by')} {values.discount}%
+                  </Body2>
+                )}
                 {errors.discount && touched.discount && (
                   <ErrorTitle>{errors.discount}</ErrorTitle>
                 )}
@@ -564,7 +631,13 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
     </form>
   );
 };
+
 const ErrorTitle = styled('p')({
   color: 'red',
   marginTop: '6px',
 });
+
+export default AddComboSetup;
+
+
+
