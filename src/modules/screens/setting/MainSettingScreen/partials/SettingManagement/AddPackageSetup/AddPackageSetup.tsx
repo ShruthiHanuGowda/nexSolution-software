@@ -1,4 +1,4 @@
-import { Select, styled } from '@mui/material';
+import { Checkbox, ListItemText, Select, styled } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -27,6 +27,8 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 
 import { MembershipAndPackageGroupItems } from '@flyksoft/modules/Components/MembershipAndPackageGroupItems/MembershipAndPackageGroupItems';
+import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 interface IAddPackageSetup {
   edit: boolean;
 }
@@ -48,7 +50,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
   } = useEditPackage(id!);
   const { branches, isLoading } = useGetBranches();
   const { data: vats } = useGetVatsQuery();
-
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const [loading, setLoading] = useState<boolean>(false);
 
   const { packageDetail, isLoading: isLoadingPackageDetail } =
@@ -105,9 +107,9 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
     if (!values.vat) {
       setFieldValue('vat', vats?.results?.[0]?.id);
     }
-    if (!values.branch) {
-      setFieldValue('branch', branches?.[0]?.id);
-    }
+    // if (!values.branches) {
+    //   setFieldValue('branches', branches?.[0]?.id);
+    // }
   }, [branches, vats]);
 
   useEffect(() => {
@@ -115,6 +117,13 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
       resetForm();
     }
   }, [isSuccess]);
+
+  useEffect(() => {
+    // If there is a branchId, set it as the default selected value
+    if (branchId) {
+      setFieldValue('branches', [branchId]);
+    }
+  }, [branchId]);
 
   useEffect(() => {
     if (props.edit && !isLoadingPackageDetail && packageDetail) {
@@ -134,13 +143,13 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
         (vt) => vt.id === packageDetail?.vat?.id
       );
       const foundedBranch = branches?.find(
-        (brnch) => brnch.id === packageDetail?.branch?.id
+        (brnch) => brnch.id === packageDetail?.branches?.id
       );
 
       setValues({
         ...(packageDetail as any),
         vat: foundedVat?.id || '',
-        branch: foundedBranch?.id || '',
+        branches: packageDetail?.branches?.map((branch) => branch.id),
         items: packageDetail?.items?.map((itm) => {
           return {
             id: itm.id,
@@ -168,7 +177,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
   } = useFormik({
     initialValues: {
       vat: undefined,
-      branch: undefined,
+      branches: [],
       name: '',
       description: '',
       pointsReward: 0,
@@ -180,7 +189,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
       showOnline: false,
       items: [] as any[],
     } as {
-      branch?: string | undefined,
+      branches?: string | [],
       vat?: string | undefined,
       name: string,
       description: string | undefined,
@@ -289,17 +298,34 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                 {t('Branch')}
               </Body2>
               <Select
-                defaultValue='Beautiful Minds Salon'
+                id='branches'
+                multiple
+                onBlur={handleBlur}
+                value={values.branches || []}
+                onChange={(e) => {
+                  setFieldValue('branches', e.target.value);
+                }}
+                renderValue={(selected) =>
+                  branches
+                    ? branches
+                      .filter((branch) => selected.includes(branch.id))
+                      .map((branch) => branch.name)
+                      .join(', ')
+                    : ''
+                }
                 fullWidth
-                value={values.branch || branches?.[0]?.id || ''}
-                onChange={(e) => setFieldValue('branch', e.target.value)}
               >
-                {branches?.map((i) => (
-                  <MenuItem value={i.id}>{i.name}</MenuItem>
+                {branches?.map((cat: { name: string; id: string }) => (
+                  <MenuItem id={cat.id} value={cat.id}>
+                    <Checkbox
+                      checked={values.branches.indexOf(cat.id) > -1}
+                    />
+                    <ListItemText primary={cat.name} />
+                  </MenuItem>
                 ))}
               </Select>
-              {errors.branch && touched.branch && (
-                <ErrorTitle>{errors.branch}</ErrorTitle>
+              {errors.branches && touched.branches && (
+                <ErrorTitle>{errors.branches as any}</ErrorTitle>
               )}
             </Grid>
             <Grid item mb={2} mr={30}>

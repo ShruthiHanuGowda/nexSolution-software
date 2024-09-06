@@ -96,6 +96,7 @@ export const HeaderAppointment = ({
             setSelectedDate(date);
           }}
           slots={{ textField: (params) => <TextField {...params} /> }}
+          format="YYYY/DD/MM"
         />
       </Box>
 

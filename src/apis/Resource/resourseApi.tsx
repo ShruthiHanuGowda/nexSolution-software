@@ -1,9 +1,10 @@
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useAtomValue } from 'jotai';
-import { useMutation, useQuery } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { useNavigate } from 'react-router-dom';
 
 export interface GetResourceGroupListResponse {
   results: {
@@ -120,18 +121,11 @@ export const useGetResourceGroupItems = (resourceGroupId: string) => {
 export const useUpdateServiceResource = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
   const mutation = useMutation(
-    ({ serviceId, newResource }: {
-      serviceId: string, newResource: {
-        resourceGroups: {
-          group: string;
-          resources?: string[];
-          type: "all" | "specific";
-          [property: string]: any;
-        };
-        [property: string]: any;
-      }
-    }) => {
+    ({ serviceId, newResource }) => {
       if (!loginResponse?.accessToken || !serviceId) {
         throw new Error('Access token is not available');
       }
@@ -142,10 +136,12 @@ export const useUpdateServiceResource = () => {
       );
     },
     {
-      onSuccess: () => {
-        // queryClient.refetchQueries('serviceDetails');
-        // queryClient.refetchQueries('services');
-        // navigate(-1);
+      onSuccess: (_, { serviceId }) => {
+        // Refetch queries to ensure data consistency
+        queryClient.invalidateQueries('serviceResources');
+
+        // Navigate to the new route using serviceId
+        navigate(`/en/services/categories/${serviceId}/resources`);
       },
     }
   );

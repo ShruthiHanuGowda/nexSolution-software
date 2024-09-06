@@ -158,6 +158,8 @@ export const AddProduct = () => {
         barcode: productDetail?.barcode,
         name: productDetail?.name,
         description: productDetail?.description,
+        useFor: productDetail?.useFor,
+        size: productDetail?.size,
         brand: productDetail?.brand?.id,
         category: productDetail?.category?.id,
         businessCost: productDetail?.businessCost ?? 0,
@@ -200,6 +202,7 @@ export const AddProduct = () => {
         ...values,
         id: id,
         images: editImages.map((image) => image.file),
+        // purchaseDate: formatDate(values?.purchaseDate)
       }, {
         onSuccess: () => {
           setLoading(false);
@@ -249,6 +252,8 @@ export const AddProduct = () => {
       barcode: '',
       name: '',
       description: '',
+      useFor: '',
+      size: '',
       brand: '',
       category: '',
       businessCost: 0,
@@ -482,7 +487,7 @@ export const AddProduct = () => {
             }}
             mb={2}
           >
-            {t('Description')}
+            {t('Description (Optional)')}
           </Body2>
           <InputText
             size='small'
@@ -494,6 +499,50 @@ export const AddProduct = () => {
           />
           {errors.description && touched.description && (
             <ErrorTitle>{errors.description}</ErrorTitle>
+          )}
+        </Grid>
+        <Grid item mb={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={2}
+          >
+            {t('Use For (Optional)')}
+          </Body2>
+          <InputText
+            size='small'
+            placeholder={t('Enter the Use For')}
+            value={values.useFor}
+            id='useFor'
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {errors.useFor && touched.useFor && (
+            <ErrorTitle>{errors.useFor}</ErrorTitle>
+          )}
+        </Grid>
+        <Grid item mb={2}>
+          <Body2
+            sx={{
+              color: (theme: any) => theme.palette.text.primary,
+              fontWeight: 600,
+            }}
+            mb={2}
+          >
+            {t('Size')}
+          </Body2>
+          <InputText
+            size='small'
+            placeholder={t('Enter the Size')}
+            value={values.size}
+            id='size'
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {errors.size && touched.size && (
+            <ErrorTitle>{errors.size}</ErrorTitle>
           )}
         </Grid>
         <Grid item mb={2}>

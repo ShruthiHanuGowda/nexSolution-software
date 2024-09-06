@@ -259,11 +259,11 @@ export const AppointmentInfoDrawer = () => {
                   </Box>
                   <Box
                     sx={{
-                      borderRadius: '14px',
-                      width: '88px',
-                      height: '30px',
-                      border: '1px solid #808080',
-                      color: '#808080',
+                      backgroundColor: '#5546A0',
+                      borderRadius: '24px',
+                      width: '95px',
+                      height: '38px',
+                      color: 'white',
                       display: 'flex',
                       justifyContent: 'center',
                       alignItems: 'center',

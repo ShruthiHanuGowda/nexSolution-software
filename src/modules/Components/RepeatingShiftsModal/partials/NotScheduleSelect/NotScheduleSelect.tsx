@@ -1,10 +1,10 @@
-import React from 'react';
 import MenuItem from '@mui/material/MenuItem';
+import React from 'react';
 
 import { Body2, Grid, Select } from '@flyksoft/design/components';
 
 interface INotScheduleSelect {
-  reason?: 'other ' | 'closed'|string;
+  reason?: 'other ' | 'closed' | string;
   handleSetReason: (value: string) => void;
 }
 
@@ -31,8 +31,11 @@ export const NotScheduleSelect: React.FC<INotScheduleSelect> = (props) => {
       >
         {[
           { value: 'other', lable: 'Other' },
-          { value: 'closed', lable: 'Closed' },
-        ].map((reason ,i) => (
+          { value: 'vacation', lable: 'Vacation' },
+          { value: 'sick', lable: 'Sick' },
+          { value: 'holiday', lable: 'Holiday' },
+          { value: 'regular', lable: 'Regular' },
+        ].map((reason, i) => (
           <MenuItem key={i} value={reason.value}>{reason.lable}</MenuItem>
         ))}
       </Select>

@@ -21,7 +21,6 @@ import {
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { DateTime } from 'luxon';
 import { createRef, RefObject, useEffect, useState } from 'react';
-import { useInView } from 'react-intersection-observer';
 import './appointment.css';
 
 import { EventClickArg } from '@fullcalendar/core/index.js';
@@ -35,6 +34,7 @@ import {
   AppointmentInfoDrawer,
   appointmentInfoDrawerAtom,
 } from './partials/AppointmentInfoDrawer';
+import CustomerAvatar from './partials/CustomerAvatar';
 import {
   CustomerDetailDrawer,
   CustomerDetailDrawerAtom,
@@ -59,6 +59,7 @@ import {
   PaymentDrawer,
   paymentDrawerAtom,
 } from './partials/PaymentDrawer';
+import { SetTimeWarningServiceModal } from './partials/SetTimeWarningServiceModal';
 import {
   SingleCheckoutDrawer,
   singleCheckoutDrawerAtom,
@@ -126,13 +127,10 @@ export const appointmentPreviewsAtom = atom<IAppointmentPreview[]>([]);
 export const waitlistDrawerModalAtom = atom(false);
 export const appintmentTimeAtom = atom<any>({});
 export const newAppintmentTimeAtom = atom(false);
+export const conflictTimeModalAtom = atom(false);
 
 // export const selectedCalenderApiAtom = atom();
 const MainAppointmentScreen = () => {
-  const [ref, inView] = useInView({
-    threshold: 0,
-    // rootMargin: '-170px',
-  });
   const lang = useAtomValue(languageAtom);
   const [openMoveModal, setOpenMoveModal] = useState({
     open: false,
@@ -166,6 +164,7 @@ const MainAppointmentScreen = () => {
   const [calendarRefs, setCalendarRefs] = useState<RefObject<FullCalendar>[]>([]);
 
   const [timeBlockBox, setTimeBlockBox] = useState<boolean>(false);
+  const [conflictTimeModal, setConflictTimeModal] = useAtom(conflictTimeModalAtom);
   const [waitListModal, setWaitListModal] = useAtom<boolean>(
     waitlistDrawerModalAtom
   );
@@ -1086,14 +1085,10 @@ const MainAppointmentScreen = () => {
               id='sticky-avatar'
               employeeIdsLength={employees?.length}
             >
-              <Avatar
-                sx={{
-                  width: 36,
-                  height: 36,
-
-                }}
-                alt='customer'
-                src={item?.image}
+              <CustomerAvatar
+                name={item?.name}
+                imageSrc={item?.image}
+                size={36}
               />
               <Body2 sx={{ fontSize: '16px', fontWeight: 500, width: '100%', overflow: 'hidden', textWrap: 'nowrap', textAlign: 'center' }}>
                 {item?.name}
@@ -1328,6 +1323,15 @@ const MainAppointmentScreen = () => {
         }}
         onConfirm={() => {
           handleSelectAppointment();
+        }}
+      />
+      <SetTimeWarningServiceModal
+        open={conflictTimeModal}
+        onClose={() => {
+          setConflictTimeModal(false);
+        }}
+        onConfirm={() => {
+          setConflictTimeModal(false);
         }}
       />
     </>

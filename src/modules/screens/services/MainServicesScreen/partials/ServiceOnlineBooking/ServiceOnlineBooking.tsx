@@ -10,9 +10,12 @@ import {
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { BASE_URL } from '@flyksoft/helpers/constants';
+import { CLIENT_BASE_URL } from '@flyksoft/helpers/constants';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { Skeleton } from '@mui/material';
+import { useGetBranches } from 'apis/settings/Business/branch';
+import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 export interface IOnlineBooking {
   enableOnlineBooking: boolean;
@@ -31,6 +34,11 @@ export const ServiceOnlineBooking = () => {
   const [newOnlineBooking, setNewOnlineBooking] =
     useState<IOnlineBooking | null>(null);
   const { t } = useTranslation();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const { branches } = useGetBranches();
+  const directLinkSlug = branches?.find((branch) => branch?.id === branchId)?.directLinkSlug
+  console.log('branches', branches?.find((branch) => branch?.id === branchId), directLinkSlug)
+
   useEffect(() => {
     if (onlineBooking) {
       setNewOnlineBooking({
@@ -130,7 +138,7 @@ export const ServiceOnlineBooking = () => {
         }
         {!isLoading &&
           <Body2 fontSize={15} fontWeight={500}>
-            {`${BASE_URL}/${newOnlineBooking?.directLink}`}
+            {`${CLIENT_BASE_URL}/salons/${directLinkSlug}?booking=true`}
           </Body2>
         }
       </Grid>
