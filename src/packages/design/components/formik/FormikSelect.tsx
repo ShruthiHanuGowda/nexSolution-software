@@ -1,4 +1,3 @@
-import { FunctionComponent, useMemo } from 'react';
 import {
   FormHelperText,
   MenuItem,
@@ -7,6 +6,7 @@ import {
   SelectProps,
 } from '@mui/material';
 import { FormikValues, useFormikContext } from 'formik';
+import { FunctionComponent, useMemo } from 'react';
 
 type Props = SelectProps & {
   name: string;
@@ -74,13 +74,21 @@ const FormikSelect: FunctionComponent<Props> = ({
         renderValue={
           multiple
             ? (selected) => {
-                if (!formik.values?.[name].length) {
-                  return placeholder;
-                }
-                return selected.join(', ');
+              if (!formik.values?.[name].length) {
+                return placeholder;
               }
+              return selected.join(', ');
+            }
             : undefined
         }
+        sx={{
+          '& .MuiSelect-select': {
+            whiteSpace: 'normal',
+            minHeight: '1.4375em',
+            textOverflow: 'ellipsis',
+            overflow: 'hidden',
+          },
+        }}
         {...selectProps}
       >
         {placeholder && (
