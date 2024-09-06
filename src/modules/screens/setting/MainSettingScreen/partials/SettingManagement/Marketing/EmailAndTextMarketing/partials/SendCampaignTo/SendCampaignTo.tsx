@@ -5,7 +5,7 @@ import { useGetProducts } from 'apis/Product/ProductApi';
 import { useGetBranches } from 'apis/settings/Business/branch';
 import { useGetAllMemberships } from 'apis/settings/membershipApis';
 import { FormikProps } from 'formik';
-import { useAtom } from 'jotai';
+import { useAtom, useAtomValue } from 'jotai';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CampaignFormValues } from 'types/Campaign/Campaign';
@@ -30,6 +30,8 @@ import { MenuMultipleChoiceUnGrouped } from '@flyksoft/modules/Components/MenuMu
 
 import { campaignFilterAtom } from '../../EmailAndTextMarketing';
 
+import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
+import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
 import { useGetServicesQuery } from 'apis/Service/serviceApis';
 import { CustomTimePeriodMenu } from './partials/CustomTimePeriod/CustomTimePeriod';
 import { MoreThanXDayMenu } from './partials/MoreThanXDay/MoreThanXDay';
@@ -41,6 +43,8 @@ interface NewCampaignProps {
   formik: FormikProps<CampaignFormValues>;
 }
 export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
+  const filter = useAtomValue(customerQuerySearch);
+  const { data: customers } = useGetFilteredCustomer(filter);
   const theme = useTheme();
   const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
   console.log('campaignFilter&&&&&: ', campaignFilter);
@@ -799,6 +803,12 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
               {t(
                 'Send campaign to all customers subscribed to your mailing list'
               )}
+              <div className=''>
+                {t(
+                  'count of costumers : '
+                )}
+                {customers?.maxItemsCount}
+              </div>
             </Body2>
             <FormControlLabel
               control={<Radio />}

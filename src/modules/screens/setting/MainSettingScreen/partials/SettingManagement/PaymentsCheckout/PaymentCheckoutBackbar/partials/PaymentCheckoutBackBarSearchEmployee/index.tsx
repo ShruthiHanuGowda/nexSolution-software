@@ -38,11 +38,14 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
         }
     }, [ProductList]);
     useEffect(() => {
-        if (selectedEmploy) {
-            setInputSearch(selectedEmploy);
+        if (selectedEmploy && selectedEmploy.name) {
+            alert(selectedEmploy.name)
+            setInputSearch(selectedEmploy.name);
         }
-    }, [])
-
+    }, [selectedEmploy])
+    useEffect(() => {
+        console.log("inputSearch", selectedEmploy)
+    }, [selectedEmploy])
     return (
         <Box>
             <Autocomplete
@@ -52,7 +55,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
                 defaultValue={selectedEmploy ? { name: selectOption?.name, id: selectOption?.id } : ""}
                 id='combo-box-demo'
                 options={ProductList ? ProductList : []}
-                
+
                 sx={{
                     px: { lg: 0, xs: 0 },
                     // width: '100px',
@@ -87,7 +90,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
                         }}
                     />
                 )}
-                getOptionLabel={(option) =>{console.log("=====<",!!option.name,!!Object.keys(selectedEmploy),selectOption);return( option.name ? option.name : selectedEmploy ? selectOption?.name?selectOption?.name:'select emploee' : '')}}
+                getOptionLabel={(option) => { console.log("=====<", !!option.name, !!Object.keys(selectedEmploy), selectOption); return (option.name ? option.name : selectedEmploy ? selectOption?.name ? selectOption?.name : 'select emploee' : '') }}
                 renderOption={(props, option) => {
                     return (
                         <li {...props}>

@@ -9,7 +9,7 @@ export const MatchCustomer = () => {
   const theme = useTheme();
   function handleIncDecRadioChange(
     event: React.ChangeEvent<HTMLInputElement>
-  ) {}
+  ) { }
   return (
     <>
       <Grid

@@ -5,7 +5,6 @@ import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 
-import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
 
 import { EmployeeSalesReportTable } from './partials/EmployeeSalesReportTable/EmployeeSalesReportTable';
 import { Filter } from './partials/Filter/Filter';
@@ -73,7 +72,7 @@ export const EmployeeSalesReport = () => {
           <Filter />
         </Grid>
         <Grid lg={12} item>
-          <DataDisplay />
+          {/* <DataDisplay datashow={undefined} /> */}
         </Grid>
         <Grid lg={12} item>
           <EmployeeSalesReportTable />

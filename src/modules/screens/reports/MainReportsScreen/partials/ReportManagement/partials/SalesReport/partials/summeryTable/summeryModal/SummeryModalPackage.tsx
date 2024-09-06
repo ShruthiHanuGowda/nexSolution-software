@@ -39,9 +39,9 @@ const SummeryModalPackage: FC<summerModalProps> = ({ open, onClose, filterValue 
                         bgcolor: 'background.paper',
                         borderRadius: (theme) => theme.spacing(3.5),
                         boxShadow: 24,
-                        p: 4,
-                        pb: 10,
-                        px: '100px',
+                        p: 2,
+                        pb: 2,
+                        px: '30px',
                     }}
                 >
                     <Box
@@ -69,7 +69,7 @@ const SummeryModalPackage: FC<summerModalProps> = ({ open, onClose, filterValue 
                     <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'start' }} mt={2}>
                         <Body2 mt={4} display={'flex'} justifyContent={'space-between'} width={'100%'} alignItems={'center'}>
                             <Body2 fontWeight={600} fontSize={20} textAlign={'left'}>
-                                Package Details for {dayjs(filterValue.startDate).format("DD-MM-YYYY")}{filterValue.endDate&&<>to {dayjs(filterValue.endDate).format("DD-MM-YYYY")}</> }
+                                Package Details for {dayjs(filterValue.startDate).format("DD-MM-YYYY")}{filterValue.endDate && <>to {dayjs(filterValue.endDate).format("DD-MM-YYYY")}</>}
 
                             </Body2>
                             <Box

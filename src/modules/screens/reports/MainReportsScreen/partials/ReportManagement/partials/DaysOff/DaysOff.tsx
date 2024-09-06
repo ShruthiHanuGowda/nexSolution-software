@@ -68,10 +68,12 @@ export const DaysOff = () => {
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter />
+          <Filter filterValue={function (value: any): void {
+            throw new Error('Function not implemented.');
+          }} />
         </Grid>
         <Grid lg={12} item>
-          <DataDisplay />
+          <DataDisplay datashow={undefined} />
         </Grid>
         <Grid lg={12} item>
           <DayOffTable />
