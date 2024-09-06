@@ -10,20 +10,35 @@ import {
   convertTimeToTimePicker,
   get24HourTimeFromISOString,
 } from 'helpers/date';
-import { useAtomValue } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { useEffect, useState } from 'react';
 
 import { Body2, Box, Divider } from '@flyksoft/design/components';
 import { TrashSvg } from '@flyksoft/icons/svg';
 
-import { appintmentTimeAtom } from '../../../MainAppointmentScreen';
+import { appintmentTimeAtom, conflictTimeModalAtom } from '../../../MainAppointmentScreen';
 
+
+export function checkTimeConflict(
+  startTime1: string,
+  startTime2: string,
+  duration1: number,
+  duration2: number
+): boolean {
+  const start1 = new Date(`1970-01-01T${startTime1}`);
+  const end1 = new Date(start1.getTime() + duration1 * 60000);
+  const start2 = new Date(`1970-01-01T${startTime2}`);
+  const end2 = new Date(start2.getTime() + duration2 * 60000);
+
+  return (start1 < end2 && start2 < end1);
+}
 const ServiceComponent = ({ service, index, services, setServices, type = "service" }) => {
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
 
   const [selectedEmployee, setSelectedEmployee] = useState(
     selectedAppintmentTime?.employee
   );
+  const setConflictTimeModal = useSetAtom(conflictTimeModalAtom);
 
   const initialTime = convertTimeToTimePicker(service?.startAt);
   const [startTime, setStartTime] = useState(initialTime);
@@ -32,7 +47,6 @@ const ServiceComponent = ({ service, index, services, setServices, type = "servi
     service.service,
     ''
   );
-
   useEffect(() => {
     const initialTime = convertTimeToTimePicker(service?.startAt);
     setStartTime(initialTime);
@@ -50,6 +64,24 @@ const ServiceComponent = ({ service, index, services, setServices, type = "servi
     // Delete the service from the services state
     const updatedServices = services.filter((service, i) => i !== index);
     setServices(updatedServices);
+  };
+
+  const checkConflicts = (newStartTime: string, currentIndex: number) => {
+    const conflicts = services.some((s, i) => {
+      if (i === currentIndex) return false;
+      return checkTimeConflict(
+        newStartTime,
+        s.startAt,
+        service.duration,
+        s.duration
+      );
+    });
+
+    if (conflicts) {
+      setConflictTimeModal(true);
+    } else {
+      setConflictTimeModal(false);
+    }
   };
 
   return (
@@ -138,15 +170,13 @@ const ServiceComponent = ({ service, index, services, setServices, type = "servi
               }}
               value={startTime}
               onChange={(newValue: any) => {
+                const newStartTime = get24HourTimeFromISOString(newValue);
                 setStartTime(newValue);
-                const selectedService = services.find(
-                  (item, i) => i == index
-                );
+                checkConflicts(newStartTime, index);
 
-                selectedService.startAt = get24HourTimeFromISOString(newValue);
                 setServices(services.map((s, i) => {
-                  if (i == index) {
-                    s.startAt = selectedService.startAt;
+                  if (i === index) {
+                    s.startAt = newStartTime;
                   }
                   return s;
                 }));

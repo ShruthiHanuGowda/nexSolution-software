@@ -1,6 +1,6 @@
+import { useAtom } from 'jotai';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAtom } from 'jotai';
 
 import { Box, IconButton, InputText } from '@flyksoft/design';
 import { FilterSvg, SearchSvg } from '@flyksoft/icons/svg';
@@ -27,6 +27,7 @@ export const TableSearchAndFilter = () => {
           onChange={(e) =>
             setCustomerFilter({
               ...customerFilter,
+              page: 1,
               query: e.target.value,
             })
           }

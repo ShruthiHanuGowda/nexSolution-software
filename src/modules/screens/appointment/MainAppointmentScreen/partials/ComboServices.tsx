@@ -53,11 +53,13 @@ const ComboServices = ({ startTime }) => {
             const startAt = previousEnd;
             previousEnd = addMinutes(previousEnd, service.duration);
             updatedServices.push({
-                ...service,
+                combo: combo.id,
+                duration: service.duration,
                 startAt,
                 employee: selectedAppintmentTime?.employee,
                 service: service.id,
-                price: service?.price?.find((item) => item.branch === branchId)?.price,
+                // price: service?.price?.find((item) => item.branch === branchId)?.price,
+                price: service.servicePrice,
                 processingTime: undefined
             });
 
