@@ -8,6 +8,9 @@ import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import { Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
+import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
+import { useAtomValue } from 'jotai';
+import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
 interface NewCampaignProps {
   formik: FormikProps<CampaignFormValues>;
 }
@@ -16,6 +19,9 @@ export const NewCampaign: React.FC<NewCampaignProps> = ({ formik, edit }) => {
   const theme = useTheme();
   const [advancedOpt, setAdvancedOpt] = useState<boolean>(false);
   const { t } = useTranslation();
+
+  const filter = useAtomValue(customerQuerySearch);
+  const { data: customers } = useGetFilteredCustomer(filter);
   return (
     <>
       <Grid

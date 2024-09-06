@@ -1,3 +1,10 @@
+import { Select as Select2 } from '@mui/material';
+import Checkbox from '@mui/material/Checkbox';
+import ListItemText from '@mui/material/ListItemText';
+import { useTheme } from '@mui/system';
+import { useGetEmployees } from 'apis/Employee/EmployeeApis';
+import { salesReportApiRequest } from 'apis/Report/ReportApi';
+import dayjs from 'dayjs';
 import {
   Dispatch,
   FunctionComponent,
@@ -7,13 +14,6 @@ import {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Select as Select2 } from '@mui/material';
-import Checkbox from '@mui/material/Checkbox';
-import ListItemText from '@mui/material/ListItemText';
-import { useTheme } from '@mui/system';
-import { useGetEmployees } from 'apis/Employee/EmployeeApis';
-import { salesReportApiRequest } from 'apis/Report/ReportApi';
-import dayjs from 'dayjs';
 
 import {
   Body2,
@@ -104,7 +104,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
             ref={datePicker}
             value={`${date.startDate}${date.endDate && date.endDate}`}
             fullWidth
-            sx={{ minWidth: '300px' }}
+            sx={{ minWidth: '100px' }}
           >
             <MenuItem
               sx={{ display: 'none' }}

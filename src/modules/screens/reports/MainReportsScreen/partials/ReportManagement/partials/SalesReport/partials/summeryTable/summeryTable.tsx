@@ -1,9 +1,9 @@
-import { FC, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import {
   salesReportApiRequest,
   salesReportApiResponse,
 } from 'apis/Report/ReportApi';
+import { FC, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Paper,
@@ -238,18 +238,19 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
             <TableRow sx={{ cursor: 'pointer' }} key={'Sub Total'}>
               <TableCell
                 scope='row'
-                colSpan={3}
+                // colSpan={3}
                 sx={{ fontSize: '16px', fontWeight: 'bold' }}
               >
                 {' '}
                 {t('Sub Total')} : {data.currencyType} {data.subTotal}{' '}
               </TableCell>
-            </TableRow>
+              <TableCell></TableCell>
+              {/* </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={'Vat Total'}>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Vat Total'}> */}
               <TableCell
                 scope='row'
-                colSpan={3}
+                // colSpan={3}
                 sx={{ fontSize: '16px', fontWeight: 'bold' }}
               >
                 {' '}
@@ -260,18 +261,19 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
             <TableRow sx={{ cursor: 'pointer' }} key={'Total Tips'}>
               <TableCell
                 scope='row'
-                colSpan={3}
+                // colSpan={3}
                 sx={{ fontSize: '16px', fontWeight: 'bold' }}
               >
                 {' '}
                 {t('Total Tips')} : {data.currencyType} {data.tipTotal}
               </TableCell>
-            </TableRow>
+              <TableCell></TableCell>
+              {/* </TableRow>
 
-            <TableRow sx={{ cursor: 'pointer' }} key={'Grand Total '}>
+            <TableRow sx={{ cursor: 'pointer' }} key={'Grand Total '}> */}
               <TableCell
                 scope='row'
-                colSpan={3}
+                // colSpan={3}
                 sx={{ fontSize: '16px', fontWeight: 'bold' }}
               >
                 {' '}

@@ -9,15 +9,15 @@ interface Props { }
 
 
 interface DataDisplayProps {
-  datashow: salesReportApiResponse
+  datashow: salesReportApiResponse | undefined
 }
 export const DataDisplay: FunctionComponent<DataDisplayProps> = ({ datashow }) => {
   const theme = useTheme();
   const matches = useMediaQuery('(min-width:670px)');
   const data = [
-    { label: 'chash', value: datashow.cash },
-    { label: 'giftRedemption', value: datashow.giftRedemption },
-    { label: 'creditCard', value: datashow.creditCard },
+    { label: 'chash', value: datashow ? datashow.cash : 0 },
+    { label: 'giftRedemption', value: datashow ? datashow.giftRedemption : 0 },
+    { label: 'creditCard', value: datashow ? datashow.creditCard : 0 },
 
   ];
   return (
@@ -74,7 +74,7 @@ export const DataDisplay: FunctionComponent<DataDisplayProps> = ({ datashow }) =
             Total
             <Hidden lgUp>
               <Body2 fontSize={{ lg: 24, xs: 16 }} fontWeight={600}>
-                {datashow.currencyType} {datashow.paymentTotal}
+                {datashow && datashow.currencyType} {datashow && datashow.paymentTotal}
               </Body2>
             </Hidden>
           </Body2>
@@ -107,7 +107,7 @@ export const DataDisplay: FunctionComponent<DataDisplayProps> = ({ datashow }) =
             Cash
           </Body2>
           <Body2 mx={0.5} fontWeight={600} fontSize={{ lg: 20, xs: 14 }}>
-            {datashow.currencyType} {datashow.cash}
+            {datashow && datashow.currencyType} {datashow && datashow.cash}
           </Body2>
         </Grid>
         <Grid
@@ -138,7 +138,7 @@ export const DataDisplay: FunctionComponent<DataDisplayProps> = ({ datashow }) =
             credit Card
           </Body2>
           <Body2 mx={0.5} fontWeight={600} fontSize={{ lg: 20, xs: 14 }}>
-            {datashow.currencyType} {datashow.creditCard}
+            {datashow && datashow.currencyType} {datashow && datashow.creditCard}
           </Body2>
         </Grid>
         <Hidden lgDown>
@@ -152,7 +152,7 @@ export const DataDisplay: FunctionComponent<DataDisplayProps> = ({ datashow }) =
             xs={12}
           >
             <Body2 fontSize={{ lg: 24, xs: 16 }} fontWeight={600}>
-              {datashow.currencyType} {datashow.paymentTotal}
+              {datashow && datashow.currencyType} {datashow && datashow.paymentTotal}
             </Body2>
           </Grid>
         </Hidden>
@@ -184,7 +184,7 @@ export const DataDisplay: FunctionComponent<DataDisplayProps> = ({ datashow }) =
             gift Redemption
           </Body2>
           <Body2 mx={0.5} fontWeight={600} fontSize={{ lg: 20, xs: 14 }}>
-            {datashow.currencyType} {datashow.giftRedemption}
+            {datashow && datashow.currencyType} {datashow && datashow.giftRedemption}
           </Body2>
         </Grid>
       </Grid>

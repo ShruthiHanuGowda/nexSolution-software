@@ -6,7 +6,6 @@ import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 
 import { Filter } from '../EmployeeSalesReport/partials/Filter/Filter';
-import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
 
 import { BookingRebookingReportTable } from './partials/BookingRebookingReportTable/BookingRebookingReportTable';
 
@@ -73,7 +72,7 @@ export const BookingRebookingReport = () => {
           <Filter />
         </Grid>
         <Grid lg={12} item>
-          <DataDisplay />
+          {/* <DataDisplay datashow={undefined} /> */}
         </Grid>
         <Grid lg={12} item>
           <BookingRebookingReportTable />

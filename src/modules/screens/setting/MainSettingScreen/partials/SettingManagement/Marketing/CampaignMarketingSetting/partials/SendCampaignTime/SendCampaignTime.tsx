@@ -1,8 +1,8 @@
-import { useState } from 'react';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useTheme } from '@mui/system';
 import { useAtom } from 'jotai';
 import moment from 'moment';
+import { useState } from 'react';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import {
@@ -33,19 +33,19 @@ export const SendCampaignTime = () => {
   const [days, setDays] = useState([
     {
       label: `${moment(new Date()).format('MMM DD')}`,
-      value: moment(new Date()).format('YYYY-M-D'),
+      value: moment(new Date()).format('YYYY-MM-DD'),
     },
     {
       label: `${moment(new Date()).add(1, 'day').format('MMM DD')}`,
-      value: moment(new Date()).add(1, 'day').format('YYYY-M-D'),
+      value: moment(new Date()).add(1, 'day').format('YYYY-MM-DD'),
     },
     {
       label: `${moment(new Date()).add(2, 'day').format('MMM DD')}`,
-      value: moment(new Date()).add(2, 'day').format('YYYY-M-D'),
+      value: moment(new Date()).add(2, 'day').format('YYYY-MM-DD'),
     },
     {
       label: `${moment(new Date()).add(3, 'day').format('MMM DD')}`,
-      value: moment(new Date()).add(3, 'day').format('YYYY-M-D'),
+      value: moment(new Date()).add(3, 'day').format('YYYY-MM-DD'),
     },
   ]);
   const timeArray = [
@@ -203,7 +203,11 @@ export const SendCampaignTime = () => {
                   </Body2>
                   <Select
                     sx={{ marginLeft: '2rem', border: 'none' }}
-                    value={campaignFilter?.schedule?.date}
+                    value={
+                      moment(
+                        campaignFilter?.schedule?.date,
+                      ).format('YYYY-MM-DD')
+                    }
                     onChange={(value) => handleDayChange(value)}
                   >
                     {days.map((i) => (
