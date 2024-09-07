@@ -26,7 +26,8 @@ const ComboServices = ({ startTime }) => {
         searchService?.results?.map(item => ({
             label: item.name,
             services: item.services,
-            discountPercent: item.discountPercent.toFixed(2)
+            discountPercent: item.discountPercent.toFixed(2),
+            id: item.id
         })) || [];
 
     const addService = (service) => {
@@ -52,6 +53,7 @@ const ComboServices = ({ startTime }) => {
         combo.services.forEach(service => {
             const startAt = previousEnd;
             previousEnd = addMinutes(previousEnd, service.duration);
+            console.log('combo', combo)
             updatedServices.push({
                 combo: combo.id,
                 duration: service.duration,
@@ -103,7 +105,6 @@ const ComboServices = ({ startTime }) => {
                         index={index}
                         services={services}
                         setServices={setServices}
-                        type='combo'
                     />
                 );
             })}
