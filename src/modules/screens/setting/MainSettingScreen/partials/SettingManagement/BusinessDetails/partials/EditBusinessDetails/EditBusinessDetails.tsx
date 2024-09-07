@@ -1,9 +1,9 @@
-import { FunctionComponent, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useTheme } from '@mui/system';
 import { useBusinessDetails } from 'apis/settings/Business/business';
 import { useFormik } from 'formik';
 import { countries } from 'helpers/countries';
+import { FunctionComponent, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { businessDetailsSchema } from 'schemas';
 import { TBusinessDetails } from 'types/business';
 
@@ -15,6 +15,8 @@ import {
 } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid } from '@flyksoft/design/components/importer';
+import { Autocomplete, TextField } from '@mui/material';
+import { currencies } from 'helpers/currencies';
 
 interface Props {
   setEditMode: (value: boolean) => void;
@@ -172,6 +174,7 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
               onChange: formik.handleChange,
             }}
             fullWidth
+
           >
             {countries.map((i) => (
               <MenuItem key={i.label} value={i.label}>{i.label}</MenuItem>
@@ -188,22 +191,23 @@ export const EditBusinessDetails: FunctionComponent<Props> = ({
           >
             {t('Currency')}
           </Body2>
-          <Select
-            required
-            name='currencyType'
-            id='currencyType'
-            component='select'
-            disabled={changeBusinessDetailsLoading}
+          <Autocomplete
+            options={currencies}
             value={formik.values.currencyType}
-            inputProps={{
-              onChange: formik.handleChange,
+            onChange={(_, newValue) => {
+              formik.setFieldValue('currencyType', newValue);
             }}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                name="currencyType"
+                error={!!formik.errors.currencyType && !!formik.touched.currencyType}
+                helperText={formik.touched.currencyType && formik.errors.currencyType}
+              />
+            )}
+            disabled={changeBusinessDetailsLoading}
             fullWidth
-          >
-            {countries.map((i) => (
-              <MenuItem key={i.currency} value={i.currency}>{i.currency}</MenuItem>
-            ))}
-          </Select>
+          />
         </Grid>
         <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
           <Button
