@@ -56,6 +56,7 @@ const ComboServices = ({ startTime }) => {
                 combo: combo.id,
                 duration: service.duration,
                 startAt,
+                label: service.serviceName,
                 employee: selectedAppintmentTime?.employee,
                 service: service.id,
                 // price: service?.price?.find((item) => item.branch === branchId)?.price,

@@ -32,7 +32,7 @@ export function checkTimeConflict(
 
   return (start1 < end2 && start2 < end1);
 }
-const ServiceComponent = ({ service, index, services, setServices, type = "service" }) => {
+const ServiceComponent = ({ service, index, services, setServices }) => {
   const selectedAppintmentTime = useAtomValue(appintmentTimeAtom);
 
   const [selectedEmployee, setSelectedEmployee] = useState(
@@ -89,7 +89,7 @@ const ServiceComponent = ({ service, index, services, setServices, type = "servi
       <Box sx={{ py: 2, px: 3, display: 'flex', flexDirection: 'column' }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 3 }}>
           <Body2 sx={{ fontSize: '14px', fontWeight: '600' }}>
-            {type === 'service' ? service.label : service.name}
+            {service.label}
           </Body2>
           <TrashSvg
             fill='#808080'
