@@ -1,13 +1,14 @@
-import { FunctionComponent } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useTheme } from '@mui/system';
 import { useBusinessDetails } from 'apis/settings/Business/business';
+import { FunctionComponent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body2 } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 
+import { CLIENT_BASE_URL } from '@flyksoft/helpers/constants';
 import DetailsRow from './partials/DetailsRow';
 
 interface Props {
@@ -28,7 +29,7 @@ export const Details: FunctionComponent<Props> = (props) => {
         borderRadius: (theme) => theme.spacing(2.5),
         border: (theme) => `2px solid ${theme.palette.grey[200]}`,
         backgroundColor: (theme) => theme.palette.background.paper,
-        width: '550px',
+        width: '700px',
         [theme.breakpoints.down('sm')]: {
           width: 'auto',
         },
@@ -76,7 +77,7 @@ export const Details: FunctionComponent<Props> = (props) => {
         />
         <DetailsRow
           title={t('Website')}
-          value={businessDetails?.website}
+          value={`${CLIENT_BASE_URL}/BusinessSalons/${businessDetails?.id}`}
           isLoading={isLoading}
         />
         <DetailsRow

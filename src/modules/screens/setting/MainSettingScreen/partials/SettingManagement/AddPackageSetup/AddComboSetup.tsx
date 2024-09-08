@@ -99,24 +99,24 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
   });
 
   const calculateDiscountedPrices = useCallback((services, discountType, discount, customPrice) => {
-    const originalTotal = services.reduce((total, service) => total + service.originalPrice, 0);
+    const originalTotal = services.reduce((total, service) => total + service.price, 0);
 
     switch (discountType) {
       case 'percent':
         return discount > 0 ? services.map(service => ({
           ...service,
-          servicePrice: service.originalPrice * (1 - discount / 100)
+          servicePrice: service.price * (1 - discount / 100)
         })) : services;
       case 'custom':
         return customPrice < originalTotal ? services.map(service => ({
           ...service,
-          servicePrice: service.originalPrice * (customPrice / originalTotal)
+          servicePrice: service.price * (customPrice / originalTotal)
         })) : services;
       case 'free':
         return services.map(service => ({ ...service, servicePrice: 0 }));
       case 'service':
       default:
-        return services.map(service => ({ ...service, servicePrice: service.originalPrice }));
+        return services.map(service => ({ ...service, servicePrice: service.price }));
     }
   }, []);
 
@@ -139,9 +139,9 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
   // Update discount percentage when custom price changes
   useEffect(() => {
     if (values.discountType === 'custom') {
-      const originalTotal = services.reduce((total, service) => total + service.originalPrice, 0);
+      const originalTotal = services.reduce((total, service) => total + service.price, 0);
       const discountPercentage = ((originalTotal - values.customPrice) / originalTotal) * 100;
-      setFieldValue('discount', discountPercentage > 0 ? discountPercentage.toFixed(2) : 0);
+      setFieldValue('discount', discountPercentage > 0 ? discountPercentage?.toFixed(2) : 0);
     }
   }, [values.discountType, values.customPrice, services, setFieldValue]);
 
@@ -345,7 +345,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                     }}
                   >
                     {discountedServices.map((item) => {
-                      const originalTotal = services.reduce((total, service) => total + service.originalPrice, 0);
+                      const originalTotal = services.reduce((total, service) => total + service.price, 0);
                       const showDiscount = shouldShowDiscount(values.discountType, values.discount, values.customPrice, originalTotal);
 
                       return (
@@ -358,12 +358,12 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                               {showDiscount ? (
                                 <>
                                   <span style={{ textDecoration: 'line-through', marginRight: '8px' }}>
-                                    {t('AED')} {item?.originalPrice.toFixed(2)}
+                                    {t('AED')} {item?.price?.toFixed(2)}
                                   </span>
-                                  {t('AED')} {item?.servicePrice.toFixed(2)}
+                                  {t('AED')} {item?.servicePrice?.toFixed(2)}
                                 </>
                               ) : (
-                                <>{t('AED')} {item?.originalPrice.toFixed(2)}</>
+                                <>{t('AED')} {item?.price?.toFixed(2)}</>
                               )}
                             </Body2>
                           </TableCell>
@@ -471,7 +471,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                                 serviceName,
                                 service,
                                 servicePrice,
-                                originalPrice: servicePrice
+                                price: servicePrice
                               };
 
                               if (!services.find((s) => s.service === newService.service)) {
@@ -529,7 +529,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                       mt: 2,
                     }}
                   >
-                    {t('Total Price')}: {t('AED')} {discountedTotalPrice.toFixed(2)}
+                    {t('Total Price')}: {t('AED')} {discountedTotalPrice?.toFixed(2)}
                   </Body2>
                 </Grid>
               </TableContainer>
