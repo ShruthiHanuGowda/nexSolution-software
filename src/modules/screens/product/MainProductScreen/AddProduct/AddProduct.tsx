@@ -673,6 +673,7 @@ export const AddProduct = () => {
               type='number'
               inputProps={{
                 min: 0,
+                step: '0.01'
               }}
             />
             {errors.businessCost && touched.businessCost && (
