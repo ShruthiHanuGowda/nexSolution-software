@@ -19,6 +19,7 @@ import GiftCardDetail from './PaymentButtons/GiftCardDetail';
 import SelfDetail from './PaymentButtons/SelfDetail';
 import UserPointDetail from './PaymentButtons/UserPointDetail';
 import { WarningRemainingModal } from './PaymentButtons/WarningRemainingModal';
+import { singleCheckoutDrawerAtom } from './SingleCheckoutDrawer';
 
 export const initialPaymentInfo = {
   amountToCharge: '',
@@ -33,18 +34,23 @@ export const initialPaymentInfo = {
     points: 0,
     discount: 0,
   },
-  paymentMethods: [] as { method: string, amount: number }[],
+  paymentMethods: [] as { method: string; amount: number }[],
   total: '',
 };
 export const paymentDrawerAtom = atom('');
 export const paymentAtom = atom(initialPaymentInfo);
 export const PaymentDrawer = () => {
   const { t } = useTranslation();
-  const [paymentMethods, setPaymentMethods] = useState<{ method: string, value: 0 }[]>([]);
+  const [paymentMethods, setPaymentMethods] = useState<
+    { method: string; value: 0 }[]
+  >([]);
   const [openSelf, setOpenSelf] = useState(false);
   const [openWarning, setOpenWarning] = useState(false);
   const [userPoint, setUserPoint] = useState(false);
-  const [paymentAnchorElement, setPaymentAnchorElement] = useState<{ element?: HTMLElement, index?: number }>({});
+  const [paymentAnchorElement, setPaymentAnchorElement] = useState<{
+    element?: HTMLElement;
+    index?: number;
+  }>({});
   const [giftCart, setGiftCart] = useState(false);
   const [customerBalance, setCustomerBalance] = useState(false);
   const [remainingBalance, setRemainingBalance] = useState<string>('');
@@ -54,11 +60,9 @@ export const PaymentDrawer = () => {
   const { data: invoiceDetails, isLoading } =
     useGetInvoiceDetail(paymentDrawer);
   const firstUpdate = useRef<boolean>(true);
-
+  const setSingleCheckoutDrawer = useSetAtom(singleCheckoutDrawerAtom);
   const { data: payInformation } = useGetPayInformation();
-  const [amountValue, setAmountValue] = useState(
-    invoiceDetails?.grandTotal
-  );
+  const [amountValue, setAmountValue] = useState(invoiceDetails?.grandTotal);
 
   const updatePayInfo = usePostInvoicePay(paymentDrawer);
   const filterNonEmptyValues = (obj) => {
@@ -89,10 +93,11 @@ export const PaymentDrawer = () => {
         });
         setPaymentInfo(initialPaymentInfo);
         firstUpdate.current = false;
+        setSingleCheckoutDrawer('');
       },
       onError() {
         firstUpdate.current = false;
-      }
+      },
     });
   };
 
@@ -100,7 +105,10 @@ export const PaymentDrawer = () => {
     if (invoiceDetails) {
       setPaymentInfo({
         ...paymentInfo,
-        paymentMethods: [...paymentInfo.paymentMethods, ...(invoiceDetails?.paymentHistory ?? [])],
+        paymentMethods: [
+          ...paymentInfo.paymentMethods,
+          ...(invoiceDetails?.paymentHistory ?? []),
+        ],
         total: invoiceDetails?.grandTotal,
       });
     }
@@ -117,7 +125,6 @@ export const PaymentDrawer = () => {
     }
   }, [payInformation]);
 
-
   useEffect(() => {
     if (paymentInfo.total) {
       // Calculate the sum of the amounts in paymentInfo.paymentMethods
@@ -127,17 +134,21 @@ export const PaymentDrawer = () => {
       );
 
       setRemainingBalance(
-        (Number(paymentInfo.total) -
+        (
+          Number(paymentInfo.total) -
           (sumOfAmounts +
             (Number(paymentInfo?.usedPoints?.discount) +
-              Number(paymentInfo.giftCard.balance)))).toFixed(2)
+              Number(paymentInfo.giftCard.balance)))
+        ).toFixed(2)
       );
     }
 
     if (!firstUpdate.current) {
-
       if (
-        (remainingBalance != "" && invoiceDetails?.grandTotal != null && paymentInfo.total && Number(remainingBalance) <= 0) ||
+        (remainingBalance != '' &&
+          invoiceDetails?.grandTotal != null &&
+          paymentInfo.total &&
+          Number(remainingBalance) <= 0) ||
         Number(invoiceDetails?.grandTotal ?? '0') === 0
       ) {
         firstUpdate.current = true;
@@ -161,7 +172,6 @@ export const PaymentDrawer = () => {
       setAmountValue(parseFloat(remainingBalance).toFixed(2));
     }
   }, [remainingBalance]);
-
 
   if (isLoading) return <Loading />;
 
@@ -256,7 +266,8 @@ export const PaymentDrawer = () => {
                   {t('Total')}
                 </Typography>
                 <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
-                  {t(invoiceDetails?.currencyType!)} {invoiceDetails?.grandTotal}
+                  {t(invoiceDetails?.currencyType!)}{' '}
+                  {invoiceDetails?.grandTotal}
                 </Typography>
               </Box>
             </Box>
@@ -265,31 +276,34 @@ export const PaymentDrawer = () => {
               (invoiceDetails?.paymentHistory ?? [])?.length > 0 ||
               paymentInfo.giftCard.balance ||
               paymentInfo.usedPoints.discount !== 0) && (
-                <>
-                  <Box
-                    sx={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 3,
-                      p: 3,
+              <>
+                <Box
+                  sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 3,
+                    p: 3,
+                  }}
+                >
+                  <Menu
+                    anchorEl={paymentAnchorElement.element}
+                    keepMounted
+                    open={Boolean(paymentAnchorElement.element)}
+                    onClose={() => {
+                      setPaymentAnchorElement({});
                     }}
                   >
-
-                    <Menu
-                      anchorEl={paymentAnchorElement.element}
-                      keepMounted
-                      open={Boolean(paymentAnchorElement.element)}
-                      onClose={() => { setPaymentAnchorElement({}); }}
-                    >
-
-                      <MenuItem onClick={() => {
-
+                    <MenuItem
+                      onClick={() => {
                         let newPaymentMethods = paymentInfo.paymentMethods;
-                        newPaymentMethods.splice(paymentAnchorElement.index!, 1);
+                        newPaymentMethods.splice(
+                          paymentAnchorElement.index!,
+                          1
+                        );
                         setPaymentInfo({
                           ...paymentInfo,
-                          paymentMethods: newPaymentMethods
-                        })
+                          paymentMethods: newPaymentMethods,
+                        });
 
                         const sumOfAmounts = newPaymentMethods.reduce(
                           (sum, method) => sum + Number(method.amount),
@@ -300,91 +314,107 @@ export const PaymentDrawer = () => {
                           (
                             Number(paymentInfo.total) -
                             (sumOfAmounts +
-                              (
-                                Number(paymentInfo?.usedPoints?.discount) +
+                              (Number(paymentInfo?.usedPoints?.discount) +
                                 Number(paymentInfo.giftCard.balance)))
                           ).toString()
                         );
 
                         setPaymentAnchorElement({});
+                      }}
+                    >
+                      {t('Reverse')}
+                    </MenuItem>
+                  </Menu>
+                  {paymentInfo?.paymentMethods?.map((item, i) => (
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        {item?.method}
+                      </Typography>
+                      <Typography
+                        sx={{
+                          fontSize: '14px',
+                          fontWeight: '500',
+                          display: 'flex',
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                        }}
+                      >
+                        <IconButton
+                          sx={{
+                            width: '18px',
+                            mx: 2,
+                            color: '#ccc',
+                            '&.MuiButtonBase-root': {
+                              border: 'unset',
+                              boxShadow: 'unset',
+                            },
+                          }}
+                          onClick={(e) => {
+                            setPaymentAnchorElement({
+                              element: e.currentTarget,
+                              index: i,
+                            });
+                          }}
+                        >
+                          <MoreDotsSvg
+                            fontSize='small'
+                            sx={{ width: '16px' }}
+                          />
+                        </IconButton>
 
-                      }}>
-                        {t('Reverse')}
-                      </MenuItem>
-
-                    </Menu>
-                    {paymentInfo?.paymentMethods?.map((item, i) => (
-                      <Box
-                        sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-                      >
-                        <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                          {item?.method}
-                        </Typography>
-                        <Typography sx={{ fontSize: '14px', fontWeight: '500', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                          <IconButton
-                            sx={{
-                              width: '18px',
-                              mx: 2,
-                              color: '#ccc',
-                              '&.MuiButtonBase-root': {
-                                border: 'unset',
-                                boxShadow: 'unset',
-                              },
-                            }}
-                            onClick={(e) => {
-                              setPaymentAnchorElement({ element: e.currentTarget, index: i });
-                            }}
-                          >
-                            <MoreDotsSvg fontSize='small' sx={{ width: '16px' }} />
-                          </IconButton>
-
-                          {parseFloat(String(item?.amount)).toFixed(2)}
-                        </Typography>
-                      </Box>
-                    ))}
-                    {paymentInfo.usedPoints.discount !== 0 && (
-                      <Box
-                        sx={{ display: 'flex', justifyContent: 'space-between' }}
-                      >
-                        <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                          {t('Use point discount')}
-                        </Typography>
-                        <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                          {paymentInfo.usedPoints.discount}
-                        </Typography>
-                      </Box>
-                    )}
-                    {paymentInfo.giftCard.balance && (
-                      <Box
-                        sx={{ display: 'flex', justifyContent: 'space-between' }}
-                      >
-                        <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                          {t('Gift card')}
-                        </Typography>
-                        <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                          {paymentInfo.giftCard.balance}
-                        </Typography>
-                      </Box>
-                    )}
-                    {parseFloat(remainingBalance).toFixed(2) && (
-                      <Box
-                        sx={{ display: 'flex', justifyContent: 'space-between' }}
-                      >
-                        <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
-                          {typeof remainingBalance === 'number' &&
-                            remainingBalance <= 0
-                            ? 'Change'
-                            : 'Remaining Balance'}
-                        </Typography>
-                        <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
-                          {parseFloat(remainingBalance).toFixed(2)}
-                        </Typography>
-                      </Box>
-                    )}
-                  </Box>
-                  <Divider />
-                </>
-              )}
+                        {parseFloat(String(item?.amount)).toFixed(2)}
+                      </Typography>
+                    </Box>
+                  ))}
+                  {paymentInfo.usedPoints.discount !== 0 && (
+                    <Box
+                      sx={{ display: 'flex', justifyContent: 'space-between' }}
+                    >
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        {t('Use point discount')}
+                      </Typography>
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        {paymentInfo.usedPoints.discount}
+                      </Typography>
+                    </Box>
+                  )}
+                  {paymentInfo.giftCard.balance && (
+                    <Box
+                      sx={{ display: 'flex', justifyContent: 'space-between' }}
+                    >
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        {t('Gift card')}
+                      </Typography>
+                      <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                        {paymentInfo.giftCard.balance}
+                      </Typography>
+                    </Box>
+                  )}
+                  {parseFloat(remainingBalance).toFixed(2) && (
+                    <Box
+                      sx={{ display: 'flex', justifyContent: 'space-between' }}
+                    >
+                      <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
+                        {typeof remainingBalance === 'number' &&
+                        remainingBalance <= 0
+                          ? 'Change'
+                          : 'Remaining Balance'}
+                      </Typography>
+                      <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
+                        {parseFloat(remainingBalance).toFixed(2)}
+                      </Typography>
+                    </Box>
+                  )}
+                </Box>
+                <Divider />
+              </>
+            )}
             <Box>
               {!(userPoint || customerBalance || giftCart) && (
                 <Box
@@ -483,7 +513,6 @@ export const PaymentDrawer = () => {
                       sx={{ width: '160px' }}
                       variant='contained'
                       onClick={() => {
-
                         if (Number(amountValue!) != 0) {
                           setPaymentMethods(
                             paymentMethods.filter((method) => method !== item)
@@ -493,7 +522,10 @@ export const PaymentDrawer = () => {
                             [item.method]: amountValue,
                             paymentMethods: [
                               ...paymentInfo.paymentMethods,
-                              { method: item.method, amount: Number(amountValue!) },
+                              {
+                                method: item.method,
+                                amount: Number(amountValue!),
+                              },
                             ],
                           });
                         } else {
@@ -507,19 +539,15 @@ export const PaymentDrawer = () => {
                           0
                         );
 
-                        let totalRemaining = (
+                        let totalRemaining =
                           Number(paymentInfo.total) -
                           (sumOfAmounts +
                             (Number(amountValue) +
                               Number(paymentInfo?.usedPoints?.discount) +
-                              Number(paymentInfo.giftCard.balance)))
-                        );
-                        setAmountValue(
-                          totalRemaining.toString()
-                        );
+                              Number(paymentInfo.giftCard.balance)));
+                        setAmountValue(totalRemaining.toString());
 
                         firstUpdate.current = false;
-
                       }}
                     >
                       {item.method}
@@ -536,7 +564,10 @@ export const PaymentDrawer = () => {
                           creditCard: amountValue!,
                           paymentMethods: [
                             ...paymentInfo.paymentMethods,
-                            { method: 'creditCard', amount: Number(amountValue!) },
+                            {
+                              method: 'creditCard',
+                              amount: Number(amountValue!),
+                            },
                           ],
                         });
                       } else {
@@ -550,16 +581,13 @@ export const PaymentDrawer = () => {
                         0
                       );
 
-                      let totalRemaining = (
+                      let totalRemaining =
                         Number(paymentInfo.total) -
                         (sumOfAmounts +
                           (Number(amountValue) +
                             Number(paymentInfo?.usedPoints?.discount) +
-                            Number(paymentInfo.giftCard.balance)))
-                      );
-                      setAmountValue(
-                        totalRemaining.toString()
-                      );
+                            Number(paymentInfo.giftCard.balance)));
+                      setAmountValue(totalRemaining.toString());
 
                       firstUpdate.current = false;
                     }}
@@ -592,16 +620,13 @@ export const PaymentDrawer = () => {
                         0
                       );
 
-                      let totalRemaining = (
+                      let totalRemaining =
                         Number(paymentInfo.total) -
                         (sumOfAmounts +
                           (Number(amountValue) +
                             Number(paymentInfo?.usedPoints?.discount) +
-                            Number(paymentInfo.giftCard.balance)))
-                      );
-                      setAmountValue(
-                        totalRemaining.toString()
-                      );
+                            Number(paymentInfo.giftCard.balance)));
+                      setAmountValue(totalRemaining.toString());
 
                       firstUpdate.current = false;
                     }}

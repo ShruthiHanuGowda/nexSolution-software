@@ -1,7 +1,7 @@
-import { useTranslation } from 'react-i18next';
 import { Typography } from '@mui/material';
 import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
+import { useTranslation } from 'react-i18next';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
@@ -94,7 +94,7 @@ export const SingleCheckoutDrawer = () => {
             variant='contained'
             onClick={() => {
               setPaymentDrawer(singleCheckoutDrawer);
-              setSingleCheckoutDrawer('');
+              // setSingleCheckoutDrawer('');
             }}
             disabled={
               invoiceDetails?.services?.length === 0 &&
