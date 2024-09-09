@@ -272,7 +272,8 @@ const updateProduct = async (
     body: JSON.stringify(newProduct),
   });
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
 };
