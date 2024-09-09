@@ -44,7 +44,6 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
 
   const isInEditMode = location.pathname.includes('/edit');
 
-  console.log('services', services, isInEditMode);
   const serviceList =
     searchService?.results?.flatMap((item) =>
       item.services.map((service) => ({
@@ -67,7 +66,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
 
   const onSubmit = async (values, actions) => {
     if (isInEditMode) {
-      await updatedCombo.mutate({ ...values, id: packageDetail?.id, services: services });
+      await updatedCombo.mutate({ ...values, id: packageDetail?.id, services: discountedServices });
     } else {
       await createCombo.mutate(values);
     }
@@ -129,6 +128,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
     discountedServices.reduce((total, service) => total + service.servicePrice, 0),
     [discountedServices]
   );
+  console.log('services', services, isInEditMode, discountedServices);
 
   const shouldShowDiscount = useCallback((discountType, discount, customPrice, originalTotal) => {
     return (discountType === 'percent' && discount > 0) ||
