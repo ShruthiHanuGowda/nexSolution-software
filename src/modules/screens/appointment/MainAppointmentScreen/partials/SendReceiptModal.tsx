@@ -1,15 +1,19 @@
-import { useState } from 'react';
 import { Button } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
+import { useState } from 'react';
 
 import { Box, Grid, InputText, Modal } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { CloseSvg } from '@flyksoft/icons/svg';
+import { useSendInvoiceReceipt } from 'apis/Invoice/invoiceApi';
 
 export const SendReceiptModal = ({ open, onClose, invoiceId }) => {
   const [email, setEmail] = useState('');
-  const handleApply = () => {};
+  const { mutate: sendInvoiceReceipt } = useSendInvoiceReceipt(invoiceId);
+  const handleApply = () => {
+    sendInvoiceReceipt(email);
+  };
   return (
     <Modal
       aria-labelledby='transition-modal-title'

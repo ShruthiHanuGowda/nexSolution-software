@@ -1902,3 +1902,59 @@ export const useUpdateInvoiceOpen = (invoiceId: string) => {
     }
   );
 };
+
+const sendInvoiceReceipt = async (
+  branchId: string,
+  invoiceId: string,
+  email: string,
+  token: string
+) => {
+  const response = await fetch(`${BASE_URL}/invoice/${invoiceId}/send`, {
+    method: 'POST',
+    headers: {
+      token: token,
+      branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      email: email,
+    }),
+  });
+  if (!response.ok) {
+    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
+  }
+  return response.json();
+};
+
+export const useSendInvoiceReceipt = (invoiceId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const setAlert = useSetAtom(alertAtom);
+
+  return useMutation(
+    (email: string) => {
+      if (!loginResponse?.accessToken || !invoiceId) {
+        throw new Error('Access token is not available');
+      }
+      return sendInvoiceReceipt(email, branchId!, invoiceId, loginResponse?.accessToken);
+    },
+    {
+      onSuccess: () => {
+        setAlert({
+          open: true,
+          message: 'Invoice Receipt Successfully Send.',
+          severity: 'success',
+        });
+      },
+      onError: (error) => {
+        console.error('errrr2', error);
+        setAlert({
+          open: true,
+          message: error instanceof Error ? error.message : 'An error occurred',
+          severity: 'error',
+        });
+      },
+    }
+  );
+};
