@@ -177,7 +177,12 @@ export interface GetInvoiceDetailsResponse {
     quantity?: number;
     redemption?: {
       discount?: string;
-      discountType?: "dailydeal" | "discountD" | "membership" | "package" | "usePoints";
+      discountType?:
+        | 'dailydeal'
+        | 'discountD'
+        | 'membership'
+        | 'package'
+        | 'usePoints';
       name?: string;
       [property: string]: any;
     };
@@ -262,7 +267,12 @@ export interface GetInvoiceDetailsResponse {
     quantity?: number;
     redemption?: {
       discount?: string;
-      discountType?: "dailydeal" | "discountD" | "membership" | "package" | "usePoints";
+      discountType?:
+        | 'dailydeal'
+        | 'discountD'
+        | 'membership'
+        | 'package'
+        | 'usePoints';
       name?: string;
       [property: string]: any;
     };
@@ -281,7 +291,7 @@ export interface GetInvoiceDetailsResponse {
     vatAmount?: string;
     [property: string]: any;
   }[];
-  status: "Close" | "Open" | "Void";
+  status: 'Close' | 'Open' | 'Void';
   subTotal: number;
   tip: {
     amount: number;
@@ -304,8 +314,6 @@ export interface GetInvoiceDetailsResponse {
   [property: string]: any;
 }
 
-
-
 const fetchInvoiceDetail = async (
   branchId: string,
   id: string,
@@ -318,13 +326,11 @@ const fetchInvoiceDetail = async (
     },
   });
   if (!response.ok) {
-    const json = await response.json() as ErrorResponse;
+    const json = (await response.json()) as ErrorResponse;
     throw new Error(json?.error ?? 'Network response was not ok');
   }
   return response.json() as Promise<GetInvoiceDetailsResponse>;
 };
-
-
 
 export const useGetInvoiceDetail = (id: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
@@ -784,7 +790,7 @@ const fetchPayInformation = async (branchId: string, token: string) => {
     },
   });
   if (!response.ok) {
-    const json = await response.json() as ErrorResponse;
+    const json = (await response.json()) as ErrorResponse;
     throw new Error('Network response was not ok');
   }
   return response.json() as Promise<GetInvoiceTipButtonsAndPaymentMethodsResponse>;
@@ -827,7 +833,7 @@ const updateInvoicePay = async (
     body: JSON.stringify(payInfo),
   });
   if (!response.ok) {
-    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
+    const errorResponse = (await response.json()) as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -935,7 +941,7 @@ const createInvoice = async (branchId: string, token: string) => {
     },
   });
   if (!response.ok) {
-    const json = await response.json() as ErrorResponse;
+    const json = (await response.json()) as ErrorResponse;
     throw new Error(json?.error ?? 'Network response was not ok');
   }
   return response.json() as Promise<{ id: string }>;
@@ -953,7 +959,7 @@ export const useCreateInvoice = () => {
       return createInvoice(branchId!, loginResponse?.accessToken);
     },
     {
-      onSuccess: () => { },
+      onSuccess: () => {},
     }
   );
 };
@@ -1398,7 +1404,7 @@ const applyInvoiceRefund = async (
     body: JSON.stringify(refund),
   });
   if (!response.ok) {
-    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
+    const errorResponse = (await response.json()) as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -1531,7 +1537,7 @@ const addInvoiceServiceTip = async (
     }
   );
   if (!response.ok) {
-    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
+    const errorResponse = (await response.json()) as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -1597,7 +1603,7 @@ const addGiftCardToInvoice = async (
     }
   );
   if (!response.ok) {
-    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
+    const errorResponse = (await response.json()) as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -1662,7 +1668,7 @@ const changeInvoiceGiftValuePrice = async (
     }
   );
   if (!response.ok) {
-    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
+    const errorResponse = (await response.json()) as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -1733,7 +1739,7 @@ const changeInvoiceGiftCustomer = async (
     }
   );
   if (!response.ok) {
-    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
+    const errorResponse = (await response.json()) as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -1800,7 +1806,7 @@ const sendSelfInvoice = async (
     }),
   });
   if (!response.ok) {
-    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
+    const errorResponse = (await response.json()) as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -1860,7 +1866,7 @@ const makeInvoiceOpen = async (
     },
   });
   if (!response.ok) {
-    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
+    const errorResponse = (await response.json()) as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -1921,7 +1927,7 @@ const sendInvoiceReceipt = async (
     }),
   });
   if (!response.ok) {
-    const errorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
+    const errorResponse = (await response.json()) as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
@@ -1937,7 +1943,12 @@ export const useSendInvoiceReceipt = (invoiceId: string) => {
       if (!loginResponse?.accessToken || !invoiceId) {
         throw new Error('Access token is not available');
       }
-      return sendInvoiceReceipt(email, branchId!, invoiceId, loginResponse?.accessToken);
+      return sendInvoiceReceipt(
+        branchId!,
+        invoiceId,
+        email,
+        loginResponse?.accessToken
+      );
     },
     {
       onSuccess: () => {
