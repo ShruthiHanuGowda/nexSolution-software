@@ -1,15 +1,40 @@
-import { useState } from 'react'
-import { Grid, Box } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { useTheme } from '@mui/system';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
+import { FormControlLabel, Grid, Switch } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { CLIENT_BASE_URL, IS_PRODUCTION, PRODUCTION_BASE_URL } from '@flyksoft/helpers/constants';
+import { Skeleton } from '@mui/material';
+import { useTheme } from '@mui/system';
+import { useGetBranches } from 'apis/settings/Business/branch';
+import { useMemo, useState } from 'react';
+
+
+
 
 export const OnlineBooking = () => {
   const theme = useTheme();
-  const [bookingOne, setBookingOne] = useState<boolean>(false);
-  const [bookingTwo, setBookingTwo] = useState<boolean>(false);
+  const [bookingStates, setBookingStates] = useState<{ [key: string]: boolean }>({});
+  const { branches, isLoading } = useGetBranches();
+
+  const activeBranches = useMemo(() => {
+    return branches?.filter(branch => branch.isActive !== false) || [];
+  }, [branches]);
+
+
+
+
+  const getShareableBookingLink = (directLinkSlug: string) => {
+    if (IS_PRODUCTION) {
+      return `${PRODUCTION_BASE_URL}/salons/${directLinkSlug}`;
+    } else {
+      return `${CLIENT_BASE_URL}/salons/${directLinkSlug}`;
+    }
+  };
+  const renderBranchSkeleton = () => (
+    <Grid mt={3} container direction="column">
+      <Skeleton variant="text" width={200} height={40} />
+      <Skeleton variant="text" width={300} height={30} />
+    </Grid>
+  );
 
   return (
     <>
@@ -22,7 +47,7 @@ export const OnlineBooking = () => {
           borderRadius: (theme: any) => theme.spacing(2.5),
           border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
           backgroundColor: (theme: any) => theme.palette.background.paper,
-          width: '550px',
+          width: '650px',
           [theme.breakpoints.down('sm')]: {
             width: 'auto',
           },
@@ -40,71 +65,47 @@ export const OnlineBooking = () => {
             Allow clients to book appointments online.
           </Body2>
         </Grid>
-        <Grid mt={3} container direction="column">
-          <FormControlLabel
-            sx={{
-              marginTop: ' .5rem',
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 500,
-              },
-            }}
-            control={
-              <Switch
-                defaultChecked={true}
-                sx={{ mr: 2 }}
-                size='medium'
-                checked={bookingOne}
-                onChange={() => setBookingOne(!bookingOne)}
+        {isLoading ? (
+          <>
+            {renderBranchSkeleton()}
+            {renderBranchSkeleton()}
+          </>
+        ) : (
+          activeBranches.map((branch) => (
+            <Grid key={branch.id} mt={3} container direction="column">
+              <FormControlLabel
+                sx={{
+                  marginTop: ' .5rem',
+                  '& .MuiTypography-root': {
+                    fontSize: '14px',
+                    fontWeight: 500,
+                  },
+                }}
+                control={
+                  <Switch
+                    defaultChecked={true}
+                    sx={{ mr: 2 }}
+                    size='medium'
+                    checked={bookingStates[branch.id] ?? false}
+                    onChange={() => { }}
+                  />
+                }
+                label={branch.name}
               />
-            }
-            label='Beautiful Minds Salon'
-          />
-        </Grid>
-        <Grid mt={2} item>
-          <Body2 fontWeight={600} fontSize={16} sx={{
-            color: '#808080'
-          }}>
-            Shareable booking link
-          </Body2>
-          <Body2 mt={1} fontWeight={500} fontSize={15}>
-            http://booking.flyksoft.com/1286beauty
-          </Body2>
-        </Grid>
-        <Grid mt={3} container direction="column">
-          <FormControlLabel
-            sx={{
-              marginTop: ' .5rem',
-              '& .MuiTypography-root': {
-                fontSize: '14px',
-                fontWeight: 500,
-              },
-            }}
-            control={
-              <Switch
-                defaultChecked={true}
-                sx={{ mr: 2 }}
-                size='medium'
-                checked={bookingTwo}
-                onChange={() => setBookingTwo(!bookingTwo)}
-              />
-            }
-            label='Beautiful Minds Salon Business Bay'
-          />
-        </Grid>
-        <Grid mt={2} item>
-          <Body2 fontWeight={600} fontSize={16} sx={{
-            color: '#808080'
-          }}>
-            Shareable booking link
-          </Body2>
-          <Body2 mt={1} fontWeight={500} fontSize={15}>
-            http://booking.flyksoft.com/business3901
-          </Body2>
-        </Grid>
+              <Grid mt={2} item>
+                <Body2 fontWeight={600} fontSize={16} sx={{ color: '#808080' }}>
+                  Shareable booking link
+                </Body2>
+                <Body2 mt={1} fontWeight={500} fontSize={15}>
+                  {getShareableBookingLink(branch?.directLinkSlug)}
+                </Body2>
+              </Grid>
+            </Grid>
+          ))
+        )}
       </Grid>
 
-      {bookingOne &&
+      {Object.values(bookingStates).some(Boolean) && (
         <Grid
           item
           p={2}
@@ -157,8 +158,7 @@ export const OnlineBooking = () => {
             </Body2>
           </Grid>
         </Grid>
-      }
+      )}
     </>
-
   )
-} 
+}
