@@ -1,5 +1,5 @@
-import { FunctionComponent } from 'react';
 import { Skeleton } from '@mui/material';
+import { FunctionComponent } from 'react';
 
 import { Body2 } from '@flyksoft/design/components';
 import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -9,9 +9,10 @@ interface Props {
   title: string;
   value?: string;
   isLoading?: boolean;
+  isTag?: boolean;
 }
 
-const DetailsRow: FunctionComponent<Props> = ({ title, value, isLoading }) => {
+const DetailsRow: FunctionComponent<Props> = ({ title, value, isLoading, isTag }) => {
   return (
     <Grid item mt={2.5}>
       <Body1
@@ -26,6 +27,10 @@ const DetailsRow: FunctionComponent<Props> = ({ title, value, isLoading }) => {
       </Body1>
       {isLoading ? (
         <Skeleton variant='text' width={180} />
+      ) : isTag ? (
+        <a href={value} target="_blank" rel="noopener noreferrer" style={{ fontSize: '15px', fontWeight: 500 }}>
+          {value || '--'}
+        </a>
       ) : (
         <Body2 fontSize={15} fontWeight={500}>
           {value || '--'}

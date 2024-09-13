@@ -144,7 +144,9 @@ export const ServiceOnlineBooking = () => {
         )}
         {!isLoading && (
           <Body2 fontSize={15} fontWeight={500}>
-            {IS_PRODUCTION ? `${PRODUCTION_BASE_URL}/salons/${directLinkSlug}?booking=true` : `${CLIENT_BASE_URL}/salons/${directLinkSlug}?booking=true`}
+            <a href={IS_PRODUCTION ? `${PRODUCTION_BASE_URL}/salons/${directLinkSlug}?booking=true` : `${CLIENT_BASE_URL}/salons/${directLinkSlug}?booking=true`} target="_blank" rel="noopener noreferrer">
+              {IS_PRODUCTION ? `${PRODUCTION_BASE_URL}/salons/${directLinkSlug}?booking=true` : `${CLIENT_BASE_URL}/salons/${directLinkSlug}?booking=true`}
+            </a>
           </Body2>
         )}
       </Grid>

@@ -194,7 +194,8 @@ export const ProductOverviewTable = () => {
                       onChange={(e) => {
                         const quantity = Number(e.target.value);
                         // Calculate the VAT and subtotal with the new quantity
-                        const vatAmount = row.unitPrice * quantity * (row.vat / 100);
+                        const vatAmount =
+                          row.unitPrice * quantity * (row.vat / 100);
                         const subtotal = row.unitPrice * quantity;
 
                         // Update the VAT, subtotal, and total in the purchaseOrder state
@@ -202,12 +203,12 @@ export const ProductOverviewTable = () => {
                           (product) =>
                             product.id === row.id
                               ? {
-                                ...product,
-                                vatAmount,
-                                subtotal,
-                                total: vatAmount + subtotal,
-                                quantity: quantity,
-                              }
+                                  ...product,
+                                  vatAmount,
+                                  subtotal,
+                                  total: vatAmount + subtotal,
+                                  quantity: quantity,
+                                }
                               : product
                         );
                         setPurchaseOrder({
@@ -222,6 +223,7 @@ export const ProductOverviewTable = () => {
                       type='number'
                       inputProps={{
                         min: 0,
+                        step: 0.01,
                         style: {
                           padding: '.3rem',
                           height: '30px',
@@ -232,21 +234,24 @@ export const ProductOverviewTable = () => {
                       }}
                       value={row.unitPrice}
                       onChange={(e) => {
-                        const price = Number(e.target.value);
-                        const vatAmount = price * row.quantity * (row.vat / 100);
+                        const price = Number(
+                          parseFloat(e.target.value).toFixed(2)
+                        );
+                        const vatAmount =
+                          price * row.quantity * (row.vat / 100);
                         const subtotal = price * row.quantity;
 
                         const updatedProducts = purchaseOrder.products.map(
                           (product) =>
                             product.id === row.id
                               ? {
-                                ...product,
-                                vatAmount,
-                                subtotal,
-                                total: vatAmount + subtotal,
-                                unitPrice: price,
-                                price: price,
-                              }
+                                  ...product,
+                                  vatAmount,
+                                  subtotal,
+                                  total: vatAmount + subtotal,
+                                  unitPrice: price,
+                                  price: price,
+                                }
                               : product
                         );
                         setPurchaseOrder({
@@ -260,7 +265,7 @@ export const ProductOverviewTable = () => {
                     {row.vat}
                   </TableCell>
                   <TableCell sx={{ padding: '5px 2px' }} align='center'>
-                    {row.total}
+                    {typeof row.total === 'number' ? row.total.toFixed(2) : ''}
                   </TableCell>
                   <TableCell sx={{ padding: '5px 2px' }} align='center'>
                     {' '}

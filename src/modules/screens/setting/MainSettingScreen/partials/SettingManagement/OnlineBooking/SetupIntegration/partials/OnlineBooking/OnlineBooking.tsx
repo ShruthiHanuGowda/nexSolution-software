@@ -96,9 +96,14 @@ export const OnlineBooking = () => {
                 <Body2 fontWeight={600} fontSize={16} sx={{ color: '#808080' }}>
                   Shareable booking link
                 </Body2>
-                <Body2 mt={1} fontWeight={500} fontSize={15}>
-                  {getShareableBookingLink(branch?.directLinkSlug)}
-                </Body2>
+                <a
+                  href={getShareableBookingLink(branch.directLinkSlug)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ marginTop: '8px', fontWeight: 500, fontSize: '15px', display: 'inline-block' }}
+                >
+                  {getShareableBookingLink(branch.directLinkSlug)}
+                </a>
               </Grid>
             </Grid>
           ))
