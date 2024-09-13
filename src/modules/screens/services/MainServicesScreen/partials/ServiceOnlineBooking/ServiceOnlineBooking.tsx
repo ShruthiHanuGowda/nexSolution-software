@@ -10,7 +10,7 @@ import {
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { CLIENT_BASE_URL } from '@flyksoft/helpers/constants';
+import { CLIENT_BASE_URL, IS_PRODUCTION, PRODUCTION_BASE_URL } from '@flyksoft/helpers/constants';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { Skeleton } from '@mui/material';
 import { useGetBranches } from 'apis/settings/Business/branch';
@@ -36,8 +36,9 @@ export const ServiceOnlineBooking = () => {
   const { t } = useTranslation();
   const branchId = useAtomValue(selectedBranchIdAtom);
   const { branches } = useGetBranches();
-  const directLinkSlug = branches?.find((branch) => branch?.id === branchId)?.directLinkSlug
-  console.log('branches', branches?.find((branch) => branch?.id === branchId), directLinkSlug)
+  const directLinkSlug = branches?.find(
+    (branch) => branch?.id === branchId
+  )?.directLinkSlug;
 
   useEffect(() => {
     if (onlineBooking) {
@@ -104,19 +105,21 @@ export const ServiceOnlineBooking = () => {
         >
           {t('Available in online booking')}
         </Body1>
-        {
-          isLoading && (
-            <>
-              <Skeleton variant="rectangular" width={"50%"} height={10} sx={{ mt: 1 }} />
-            </>
-          )
-        }
-        {
-          !isLoading &&
+        {isLoading && (
+          <>
+            <Skeleton
+              variant='rectangular'
+              width={'50%'}
+              height={10}
+              sx={{ mt: 1 }}
+            />
+          </>
+        )}
+        {!isLoading && (
           <Body2 fontSize={15} fontWeight={500}>
             {newOnlineBooking?.enableOnlineBooking ? 'Yes' : 'No'}
           </Body2>
-        }
+        )}
       </Grid>
       <Grid item mt={3}>
         <Body1
@@ -129,18 +132,21 @@ export const ServiceOnlineBooking = () => {
         >
           {t('Direct Link')}
         </Body1>
-        {
-          isLoading && (
-            <>
-              <Skeleton variant="rectangular" width={"50%"} height={10} sx={{ mt: 1 }} />
-            </>
-          )
-        }
-        {!isLoading &&
+        {isLoading && (
+          <>
+            <Skeleton
+              variant='rectangular'
+              width={'50%'}
+              height={10}
+              sx={{ mt: 1 }}
+            />
+          </>
+        )}
+        {!isLoading && (
           <Body2 fontSize={15} fontWeight={500}>
-            {`${CLIENT_BASE_URL}/salons/${directLinkSlug}?booking=true`}
+            {IS_PRODUCTION ? `${PRODUCTION_BASE_URL}/salons/${directLinkSlug}?booking=true` : `${CLIENT_BASE_URL}/salons/${directLinkSlug}?booking=true`}
           </Body2>
-        }
+        )}
       </Grid>
       <Grid item mt={3}>
         <Body1
@@ -153,19 +159,21 @@ export const ServiceOnlineBooking = () => {
         >
           {t('Require home address')}
         </Body1>
-        {
-          isLoading && (
-            <>
-              <Skeleton variant="rectangular" width={"50%"} height={10} sx={{ mt: 1 }} />
-            </>
-          )
-        }
-        {
-          !isLoading &&
+        {isLoading && (
+          <>
+            <Skeleton
+              variant='rectangular'
+              width={'50%'}
+              height={10}
+              sx={{ mt: 1 }}
+            />
+          </>
+        )}
+        {!isLoading && (
           <Body2 fontSize={15} fontWeight={500}>
             {newOnlineBooking?.requireHomeAddress ? 'Yes' : 'No'}
           </Body2>
-        }
+        )}
       </Grid>
       <Grid item mt={3}>
         <Body1
@@ -178,19 +186,21 @@ export const ServiceOnlineBooking = () => {
         >
           {t('Require a credit card')}
         </Body1>
-        {
-          isLoading && (
-            <>
-              <Skeleton variant="rectangular" width={"50%"} height={10} sx={{ mt: 1 }} />
-            </>
-          )
-        }
-        {
-          !isLoading &&
+        {isLoading && (
+          <>
+            <Skeleton
+              variant='rectangular'
+              width={'50%'}
+              height={10}
+              sx={{ mt: 1 }}
+            />
+          </>
+        )}
+        {!isLoading && (
           <Body2 fontSize={15} fontWeight={500}>
             {newOnlineBooking?.requireACreditCard ? 'Yes' : 'No'}
           </Body2>
-        }
+        )}
       </Grid>
       <Grid item mt={3}>
         <Body1
@@ -203,19 +213,21 @@ export const ServiceOnlineBooking = () => {
         >
           {t('Require payment at the time of booking')}
         </Body1>
-        {
-          isLoading && (
-            <>
-              <Skeleton variant="rectangular" width={"50%"} height={10} sx={{ mt: 1 }} />
-            </>
-          )
-        }
-        {
-          !isLoading &&
+        {isLoading && (
+          <>
+            <Skeleton
+              variant='rectangular'
+              width={'50%'}
+              height={10}
+              sx={{ mt: 1 }}
+            />
+          </>
+        )}
+        {!isLoading && (
           <Body2 fontSize={15} fontWeight={500}>
             {newOnlineBooking?.requirePaymentAtBooking ? 'Yes' : 'No'}
           </Body2>
-        }
+        )}
       </Grid>
     </Grid>
   );

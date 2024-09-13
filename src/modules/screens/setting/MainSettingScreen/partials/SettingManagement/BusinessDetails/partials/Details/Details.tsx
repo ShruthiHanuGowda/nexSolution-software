@@ -8,7 +8,7 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 
-import { CLIENT_BASE_URL } from '@flyksoft/helpers/constants';
+import { CLIENT_BASE_URL, IS_PRODUCTION, PRODUCTION_BASE_URL } from '@flyksoft/helpers/constants';
 import DetailsRow from './partials/DetailsRow';
 
 interface Props {
@@ -20,7 +20,13 @@ export const Details: FunctionComponent<Props> = (props) => {
   const theme = useTheme();
   const { businessDetails, businessDetailsLoading: isLoading } =
     useBusinessDetails();
-
+  const getShareableBookingLink = () => {
+    if (IS_PRODUCTION) {
+      return `${PRODUCTION_BASE_URL}/BusinessSalons/${businessDetails?.id}`;
+    } else {
+      return `${CLIENT_BASE_URL}/BusinessSalons/${businessDetails?.id}`;
+    }
+  };
   return (
     <Grid
       container
@@ -77,7 +83,7 @@ export const Details: FunctionComponent<Props> = (props) => {
         />
         <DetailsRow
           title={t('Website')}
-          value={`${CLIENT_BASE_URL}/BusinessSalons/${businessDetails?.id}`}
+          value={getShareableBookingLink()}
           isLoading={isLoading}
         />
         <DetailsRow

@@ -178,11 +178,11 @@ export interface GetInvoiceDetailsResponse {
     redemption?: {
       discount?: string;
       discountType?:
-        | 'dailydeal'
-        | 'discountD'
-        | 'membership'
-        | 'package'
-        | 'usePoints';
+      | 'dailydeal'
+      | 'discountD'
+      | 'membership'
+      | 'package'
+      | 'usePoints';
       name?: string;
       [property: string]: any;
     };
@@ -268,11 +268,11 @@ export interface GetInvoiceDetailsResponse {
     redemption?: {
       discount?: string;
       discountType?:
-        | 'dailydeal'
-        | 'discountD'
-        | 'membership'
-        | 'package'
-        | 'usePoints';
+      | 'dailydeal'
+      | 'discountD'
+      | 'membership'
+      | 'package'
+      | 'usePoints';
       name?: string;
       [property: string]: any;
     };
@@ -959,7 +959,7 @@ export const useCreateInvoice = () => {
       return createInvoice(branchId!, loginResponse?.accessToken);
     },
     {
-      onSuccess: () => {},
+      onSuccess: () => { },
     }
   );
 };
@@ -1177,7 +1177,8 @@ const applyInvoiceDiscount = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorResponse = (await response.json()) as ErrorResponse; // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
 };
@@ -1245,7 +1246,8 @@ const applyInvoiceDailyDiscount = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorResponse = (await response.json()) as ErrorResponse; // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
 };
@@ -1472,7 +1474,8 @@ const applyInvoiceUsePointService = async (
     }
   );
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    const errorResponse = (await response.json()) as ErrorResponse; // Parse the JSON body of the response
+    throw new Error(errorResponse.error); // Throw the error message from the server
   }
   return response.json();
 };
