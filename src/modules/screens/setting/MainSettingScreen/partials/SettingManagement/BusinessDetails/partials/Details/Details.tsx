@@ -85,6 +85,7 @@ export const Details: FunctionComponent<Props> = (props) => {
           title={t('Website')}
           value={getShareableBookingLink()}
           isLoading={isLoading}
+          isTag={true}
         />
         <DetailsRow
           title={t('Country')}
