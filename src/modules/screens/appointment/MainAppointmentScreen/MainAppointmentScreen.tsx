@@ -269,18 +269,18 @@ const MainAppointmentScreen = () => {
   }, [currentView]);
 
   useEffect(() => {
-    if (selectedDate) {
+    if (selectedDate && selectedDate.isValid()) {
       // Convert selectedDate to local time zone
-      const localSelectedDate = convertToDateString(selectedDate.toISOString());
-
+      const localSelectedDate = convertToDateString(selectedDate.toDate().toISOString());
 
       calendarRefs.forEach((ref) => {
         if (ref.current) {
-
           const calendarApi = ref.current.getApi();
           calendarApi.gotoDate(localSelectedDate);
         }
       });
+    } else {
+      console.error('Invalid selectedDate:', selectedDate);
     }
   }, [selectedDate]);
 
@@ -319,7 +319,6 @@ const MainAppointmentScreen = () => {
           newSelectedDate = dayjs(calendarApi.getDate().toISOString());
         }
       });
-      console.log(newSelectedDate.toISOString());
 
       return newSelectedDate;
     });
@@ -335,7 +334,6 @@ const MainAppointmentScreen = () => {
           newSelectedDate = dayjs(calendarApi.getDate().toISOString());
         }
       });
-      console.log(newSelectedDate.toDate());
       return newSelectedDate;
     });
   };
