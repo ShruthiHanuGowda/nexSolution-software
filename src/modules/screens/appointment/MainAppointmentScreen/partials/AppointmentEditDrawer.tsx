@@ -120,7 +120,7 @@ export const AppointmentEditDrawer = () => {
   const initialTime = convertTimeToTimePicker(
     appointmentDetails?.services[0]?.startAt!
   );
-  const isoDate = new Date(appointmentDetails?.date!).toISOString();
+  const isoDate = appointmentDetails?.date ? new Date(appointmentDetails.date).toISOString() : null;
   const [date, setDate] = useState(dayjs(isoDate));
   const [startTime, setStartTime] = useState(initialTime);
 

@@ -33,7 +33,17 @@ export function convertTimeToTimePicker(timeString: string) {
 
 export function getCurrentDate() {
   const date = new Date();
-  return date.toISOString();
+  // Ensure the date is valid before calling toISOString()
+  if (isNaN(date.getTime())) {
+    console.error('Invalid date');
+    return null;
+  }
+  try {
+    return date.toISOString();
+  } catch (error) {
+    console.error('Error converting date to ISO string:', error);
+    return null;
+  }
 }
 
 export function getSimpleDate(date: string) {
