@@ -184,7 +184,7 @@ const MainAppointmentScreen = () => {
   );
   const [filterModal, setFilterModal] = useState(false);
   const [selectedDate, setSelectedDate] = useState(
-    dayjs(new Date().toLocaleDateString())
+    dayjs(new Date().toDateString())
   );
   const setTimeInfo = useSetAtom(appintmentTimeAtom);
   const [employees, setEmployees] = useState<GetAppointmentsResponse['results'][0]['employee'][]>([]);
