@@ -14,7 +14,7 @@ import { Body2, InputText } from '@flyksoft/design/components';
 
 import { paymentAtom } from '../PaymentDrawer';
 
-const GiftCardDetail = ({ onCancel, customerId }) => {
+const GiftCardDetail = ({ onCancel, customerId, handlePostInfo }) => {
   const [query, setQuery] = useState('');
   const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
   const [giftCart, setGiftCart] = useState<{ label: string, id: string }>();
@@ -146,6 +146,7 @@ const GiftCardDetail = ({ onCancel, customerId }) => {
                   balance: amount,
                 },
               });
+              handlePostInfo();
               onCancel();
             }}
           >

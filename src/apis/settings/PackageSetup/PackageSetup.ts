@@ -5,6 +5,7 @@ import { IManualPackageDetail } from 'types/manualPackage/manualPackage';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { useNavigate } from 'react-router-dom';
 
 export const useCreatePackageSetup = () => {
   const queryClient = useQueryClient();
@@ -218,4 +219,38 @@ export const useGetManualPackageDetails = (id?: string) => {
     });
 
   return { manualPackageDetail, isLoading };
+};
+
+export const useDeletePackage = () => {
+  const queryClient = useQueryClient();
+  const setAlert = useSetAtom(alertAtom);
+  const navigate = useNavigate();
+  const {
+    mutateAsync: deletePackageHandler,
+    isLoading,
+    isSuccess,
+  } = useMutation({
+    mutationKey: ['delete-package'],
+    mutationFn: (PId: string) =>
+      axios.delete(`${BASE_URL}/package/${PId}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['packages']);
+      setAlert({
+        open: true,
+        message: 'package deleted successfully!',
+        severity: 'success',
+      });
+      navigate('/en/setting/package_setup');
+    },
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+  return { deletePackageHandler, isLoading, isSuccess };
 };

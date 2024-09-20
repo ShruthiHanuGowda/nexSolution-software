@@ -427,43 +427,62 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                           ))}
                           {invoiceDetails?.products?.map((row) => (
                             <TableRow
-                              sx={{ cursor: 'pointer' }}
                               key={row?.product?.id}
+                              sx={{ position: 'relative' }}
                             >
                               <TableCell
                                 sx={{
                                   color: '#000 !important',
-                                  fontSize: '14px !important',
+                                  fontSize: '16px !important',
                                   fontWeight: '600 !important',
                                 }}
                               >
-                                {row?.product?.name}
+                                <span>{row?.product?.name}</span>
                               </TableCell>
+
                               {!receiptOptions?.enableHideQuantity && (
-                                <TableCell>{row.quantity}</TableCell>
+                                <TableCell
+                                  align='center'
+                                  sx={{ color: '#000' }}
+                                >
+                                  {row.quantity}
+                                </TableCell>
                               )}
-                              <TableCell align='right'>
+                              <TableCell align='center'>
                                 {row.actualPrice}
                               </TableCell>
                               <TableCell align='center'>
                                 {row.actualPrice - row.discountedPrice}
                               </TableCell>
                               {!receiptOptions?.enableHideVat && (
-                                <TableCell align='right'>
+                                <TableCell align='center'>
                                   {row.vatAmount}
                                 </TableCell>
                               )}
-                              <TableCell align='right'>
-                                {row.tip ? row.tip : '-'}
-                              </TableCell>
+                              <TableCell align='center'>{row.tip}</TableCell>
                               <TableCell
-                                align='right'
+                                align='center'
                                 sx={{
                                   color: '#000 !important',
                                 }}
                               >
                                 {row.discountedPrice}
                               </TableCell>
+                              {receiptOptions?.enableShowEmployee && (
+                                <Typography
+                                  sx={{
+                                    position: 'absolute',
+                                    bottom: '4px',
+                                    left: '11px',
+                                    color: '#000 !important',
+                                    fontSize: '14px !important',
+                                    lineHeight: '1rem',
+                                  }}
+                                >
+                                  {row?.employee?.firstName}{' '}
+                                  {row?.employee?.lastName}
+                                </Typography>
+                              )}
                             </TableRow>
                           ))}
                           {invoiceDetails?.packages?.map((row) => (

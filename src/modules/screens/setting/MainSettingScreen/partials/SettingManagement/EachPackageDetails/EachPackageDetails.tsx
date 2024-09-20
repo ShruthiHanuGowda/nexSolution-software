@@ -2,7 +2,7 @@ import { ButtonBase, Skeleton, Stack, useMediaQuery } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/system';
-import { useGetPackageSettingsDetails } from 'apis/settings/PackageSetup/PackageSetup';
+import { useDeletePackage, useGetPackageSettingsDetails } from 'apis/settings/PackageSetup/PackageSetup';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -38,6 +38,12 @@ export const EachPackageDetails = () => {
   const { id } = useParams();
   const { packageDetail, isLoading } = useGetPackageSettingsDetails(id);
   const handleDelete = async () => { };
+  const {
+    deletePackageHandler,
+    isLoading: deleteIsLoading,
+    isSuccess: deleteIsSuccess,
+  } = useDeletePackage();
+
   const { t } = useTranslation();
   return (
     <Grid
@@ -135,7 +141,7 @@ export const EachPackageDetails = () => {
                           <Subtitle3>{t('Edit')}</Subtitle3>
                         </MenuItem>
                       </Link>
-                      <MenuItem sx={{ gap: 1, py: 1 }} onClick={handleDelete}>
+                      <MenuItem sx={{ gap: 1, py: 1 }} onClick={() => deletePackageHandler(packageDetail?.id)}>
                         <DeleteSvg />
                         <Subtitle3>{t('Delete')}</Subtitle3>
                       </MenuItem>

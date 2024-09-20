@@ -271,7 +271,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                 {branches?.map((cat: { name: string; id: string }) => (
                   <MenuItem key={cat.id} value={cat.id}>
                     <Checkbox
-                      checked={values.branches.indexOf(cat.id) > -1}
+                      checked={values?.branches?.indexOf(cat.id) > -1}
                     />
                     <ListItemText primary={cat.name} />
                   </MenuItem>
