@@ -94,8 +94,9 @@ export const MembershipAndPackageItemPicker: React.FC<
         let findItem = items.find(item => item.id == id);
 
         if (findItem && checked) {
-            setSelectedOptions([...selectedOptions, findItem]);
-            props?.onChange?.([...selectedOptions, findItem], props.type)
+            const updatedSelection = [...selectedOptions, findItem];
+            setSelectedOptions(updatedSelection);
+            props?.onChange?.(updatedSelection, props.type)
 
             return;
         }
@@ -107,6 +108,10 @@ export const MembershipAndPackageItemPicker: React.FC<
 
     }
 
+    const handleItemClick = (option: OptionTypeForGroupItemsSearch) => {
+        const isSelected = selectedOptions.some(o => o.id === option.id);
+        toggleCheckBoxHandle(option.id, !isSelected);
+    }
 
     return (
         <div>
@@ -181,7 +186,7 @@ export const MembershipAndPackageItemPicker: React.FC<
                 }
                 {!(serviceLoading || productLoading) && (props.type == "service" ? prepareServicesOptions(services) : prepareProductsOptions(products))?.map((option) => (
                     <MenuItem
-                        onClick={() => { }}
+                        onClick={() => handleItemClick(option)}
                         key={option.id}
                         value={option.id}
                         sx={{ py: 0, justifyContent: 'space-between' }}
@@ -191,11 +196,13 @@ export const MembershipAndPackageItemPicker: React.FC<
                                 display: 'flex',
                                 flexDirection: 'row',
                                 alignItems: 'center',
+                                width: '100%',
                             }}
                         >
                             <Checkbox
+                                onClick={(e) => e.stopPropagation()} // Prevent MenuItem's onClick from firing
                                 onChange={(e) => { toggleCheckBoxHandle(option.id, e.target.checked) }}
-                                checked={props?.selected?.includes(option.id)}
+                                checked={selectedOptions.some(o => o.id === option.id)}
                             />
                             <ListItemText
                                 autoFocus={false}
@@ -207,11 +214,11 @@ export const MembershipAndPackageItemPicker: React.FC<
                                 }}
                                 primary={option.name}
                             />
-                        </Box>
-                        <Box>
-                            <Body2 fontSize={12} fontWeight={600}>
-                                {`${option.currencyType} ${option.price}`}
-                            </Body2>
+                            <Box>
+                                <Body2 fontSize={12} fontWeight={600}>
+                                    {`${option.currencyType} ${option.price}`}
+                                </Body2>
+                            </Box>
                         </Box>
                     </MenuItem>
                 ))}
