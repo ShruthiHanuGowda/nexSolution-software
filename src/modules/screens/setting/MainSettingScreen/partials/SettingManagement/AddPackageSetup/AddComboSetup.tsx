@@ -128,7 +128,6 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
     discountedServices.reduce((total, service) => total + service.servicePrice, 0),
     [discountedServices]
   );
-  console.log('services', services, isInEditMode, discountedServices);
 
   const shouldShowDiscount = useCallback((discountType, discount, customPrice, originalTotal) => {
     return (discountType === 'percent' && discount > 0) ||
@@ -152,7 +151,19 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
 
   useEffect(() => {
     if (packageDetail) {
-      // Set Formik values based on serviceDetail
+      const totalOriginalPrice = packageDetail.services.reduce((total, service) => total + service.price, 0);
+      let customPrice = totalOriginalPrice;
+
+
+
+      if (packageDetail.discountType === 'custom') {
+        customPrice = packageDetail.customPrice || totalOriginalPrice * (1 - packageDetail.discount / 100);
+      } else if (packageDetail.discountType === 'percent') {
+        customPrice = totalOriginalPrice * (1 - packageDetail.discount / 100);
+      }
+      // Format customPrice to 2 decimal places
+      customPrice = parseFloat(customPrice.toFixed(2));
+
       setValues({
         name: packageDetail?.name,
         branches: packageDetail?.branches?.map((branch) => branch.id),
@@ -160,13 +171,12 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
         services: packageDetail?.services,
         discount: packageDetail?.discount,
         discountType: packageDetail?.discountType,
-        customPrice: packageDetail?.customPrice,
+        customPrice: customPrice,
       });
       setServices(packageDetail?.services);
     }
   }, [packageDetail]);
 
-  console.log('errors', errors);
 
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
@@ -585,9 +595,19 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                 <InputText
                   size='small'
                   placeholder={t('Enter the number')}
-                  value={values.discountType === 'custom' ? values.customPrice : values.discount}
+                  value={values.discountType === 'custom' ? values.customPrice.toFixed(2) : values.discount}
                   id={values.discountType === 'custom' ? 'customPrice' : 'discount'}
-                  onChange={handleChange}
+                  onChange={(e) => {
+                    const value = parseFloat(e.target.value);
+                    if (values.discountType === 'custom') {
+                      setFieldValue('customPrice', parseFloat(value.toFixed(2)));
+                      const originalTotal = services.reduce((total, service) => total + service.price, 0);
+                      const discountPercentage = ((originalTotal - value) / originalTotal) * 100;
+                      setFieldValue('discount', discountPercentage > 0 ? parseFloat(discountPercentage.toFixed(2)) : 0);
+                    } else {
+                      setFieldValue('discount', parseFloat(value.toFixed(2)));
+                    }
+                  }}
                   onBlur={handleBlur}
                   type='number'
                   inputProps={{
