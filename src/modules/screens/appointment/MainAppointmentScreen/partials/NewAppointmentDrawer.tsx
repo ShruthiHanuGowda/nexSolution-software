@@ -17,8 +17,7 @@ import { CloseSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
 import {
   appintmentTimeAtom,
   appointmentAtom,
-  appointmentPreviewsAtom,
-  IAppointmentPreview,
+  appointmentPreviewsAtom
 } from '../MainAppointmentScreen';
 
 import { DateTime } from 'luxon';
@@ -56,6 +55,13 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const initialTime = convertTimeToTimePicker(time);
   const [startTime, setStartTime] = useState(initialTime);
   const [loading, setLoading] = useState<boolean>(false);
+  const [allEmployeesSelected, setAllEmployeesSelected] = useState(false);
+
+  useEffect(() => {
+    const allSelected = appointmentInfo.services?.every(service => service.employee);
+    setAllEmployeesSelected(allSelected);
+  }, [appointmentInfo.services]);
+
   const handleBook = () => {
     setLoading(true);
     createAppointment.mutate(
@@ -266,32 +272,12 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
           <AppointmentServices
             startTime={startTime}
             onChange={(services) => {
-              let newPreviews: IAppointmentPreview[] = [];
-              console.log(services);
-
-              for (const service of services) {
-                let appointmentDate =
-                  DateTime.fromISO(service.startAt).toISODate() ??
-                  DateTime.now().toISODate();
-                let startAt = DateTime.fromISO(
-                  appointmentDate + 'T' + service.startAt
-                ).toISO()!;
-                newPreviews.push({
-                  serviceId: service.service,
-                  customerImage: appointmentPreview?.[0]?.customerImage,
-                  customerName: appointmentPreview?.[0]?.customerName,
-                  startAt: startAt,
-                  endAt:
-                    DateTime.fromISO(startAt)
-                      .plus({ minutes: service.duration ?? 30 })
-                      .toISO() ?? startAt,
-                  serviceName: service.label,
-                  employeeId:
-                    service.employee ?? appointmentPreview?.[0]?.employeeId,
-                });
-              }
-              setAppointmentPreview(newPreviews);
+              setAppointmentInfo(prevInfo => ({
+                ...prevInfo,
+                services: services
+              }));
             }}
+            showEmployeeWarning={!allEmployeesSelected}
           />
           <ComboServices startTime={startTime} />
           <TextField
@@ -341,7 +327,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
                 sx={{ color: '#D50000' }}
                 onClick={() => {
                   props.onClose();
-                  setAppointmentPreview([]);
+                  setAppointmentInfo({});
                   setTimeBlockDrawer(selectedAppintmentTime?.employee);
                 }}
               >
@@ -354,7 +340,6 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
               onClick={() => {
                 setAppointmentInfo({});
                 props.onClose();
-                setAppointmentPreview([]);
               }}
               variant='outlined'
             >
@@ -365,6 +350,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
               sx={{ px: 4 }}
               variant='contained'
               onClick={handleBook}
+              disabled={!allEmployeesSelected}
             >
               Book
             </Button>

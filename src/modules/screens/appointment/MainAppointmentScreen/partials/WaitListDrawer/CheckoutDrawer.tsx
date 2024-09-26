@@ -6,9 +6,10 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
-import { CloseSvg, EditSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
+import { ArrowLeft, EditSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 
 import { AddSaleNotesModal } from '../AddSaleNotesModal';
+import { appointmentInfoDrawerAtom } from '../AppointmentInfoDrawer';
 import CheckoutDetails from '../CheckoutDrawer/CheckoutDetails';
 import CustomerCheckout from '../CheckoutDrawer/CustomerCheckout';
 import MoreCheckout from '../CheckoutDrawer/MoreCheckout';
@@ -19,15 +20,19 @@ import { SendPrintModal } from '../SendPrintModal';
 import { SendReceiptModal } from '../SendReceiptModal';
 
 export const checkoutDrawerAtom = atom('');
-
+export const checkoutDrawerInvoiceAtom = atom('');
 export const CheckoutDrawer = () => {
   const [checkoutDrawer, setCheckoutDrawer] = useAtom(checkoutDrawerAtom);
+  const [checkoutDrawerInvoice, setCheckoutDrawerInvoice] = useAtom(checkoutDrawerInvoiceAtom);
   const [anchorEl, setAnchorEl] = useState(null);
   const setPaymentDrawer = useSetAtom(paymentDrawerAtom);
   const [openSaleNoteModal, setOpenSaleNoteModal] = useState(false);
   const [openSendReceiptModal, setSendReceiptModal] = useState(false);
   const [openPrintModal, setOpenPrintModal] = useState(false);
   const { data: appointmentDetails } = useGetAppointmentDetails(checkoutDrawer);
+  const setAppointmentInfoDrawer = useSetAtom(
+    appointmentInfoDrawerAtom
+  );
   const { t } = useTranslation();
   const { data: invoiceDetails } = useGetInvoiceDetail(
     appointmentDetails?.invoice!
@@ -93,10 +98,11 @@ export const CheckoutDrawer = () => {
             }}
           >
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
-              <CloseSvg
-                sx={{ mr: 2, width: '24px', cursor: 'pointer' }}
+              <ArrowLeft
+                sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
                 onClick={() => {
                   setCheckoutDrawer('');
+                  setAppointmentInfoDrawer(appointmentDetails?.id);
                 }}
               />
               <H5>{t('Checkout')}</H5>
@@ -218,6 +224,7 @@ export const CheckoutDrawer = () => {
               variant='contained'
               onClick={() => {
                 setPaymentDrawer(appointmentDetails?.invoice!);
+                setCheckoutDrawerInvoice(appointmentDetails?.id!);
                 setCheckoutDrawer('');
               }}
             >

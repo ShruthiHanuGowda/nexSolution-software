@@ -253,7 +253,7 @@ export const AppointmentInfoDrawer = () => {
                     <Typography sx={{ fontSize: '16px', fontWeight: '500' }}>
                       {t(
                         appointmentDetails?.status?.charAt(0)?.toUpperCase() +
-                        appointmentDetails?.status?.slice(1)
+                          appointmentDetails?.status?.slice(1)
                       )}
                     </Typography>
                   </Box>

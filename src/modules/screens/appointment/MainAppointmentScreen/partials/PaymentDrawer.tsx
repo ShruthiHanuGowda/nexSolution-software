@@ -4,7 +4,7 @@ import {
   useGetPayInformation,
   usePostInvoicePay,
 } from 'apis/Invoice/invoiceApi';
-import { atom, useAtom, useSetAtom } from 'jotai';
+import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -20,6 +20,7 @@ import SelfDetail from './PaymentButtons/SelfDetail';
 import UserPointDetail from './PaymentButtons/UserPointDetail';
 import { WarningRemainingModal } from './PaymentButtons/WarningRemainingModal';
 import { singleCheckoutDrawerAtom } from './SingleCheckoutDrawer';
+import { checkoutDrawerAtom, checkoutDrawerInvoiceAtom } from './WaitListDrawer/CheckoutDrawer';
 
 export const initialPaymentInfo = {
   amountToCharge: '',
@@ -55,6 +56,8 @@ export const PaymentDrawer = () => {
   const [customerBalance, setCustomerBalance] = useState(false);
   const [remainingBalance, setRemainingBalance] = useState<string>('');
   const [paymentDrawer, setPaymentDrawer] = useAtom(paymentDrawerAtom);
+  const checkoutDrawerInvoice = useAtomValue(checkoutDrawerInvoiceAtom);
+  const setCheckoutDrawer = useSetAtom(checkoutDrawerAtom);
   const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
   const setAlert = useSetAtom(alertAtom);
   const { data: invoiceDetails, isLoading } =
@@ -209,6 +212,7 @@ export const PaymentDrawer = () => {
               sx={{ mr: 1, width: '24px', cursor: 'pointer' }}
               onClick={() => {
                 setPaymentDrawer('');
+                setCheckoutDrawer(checkoutDrawerInvoice)
               }}
             />
             <H5>{t('Payment')}</H5>
