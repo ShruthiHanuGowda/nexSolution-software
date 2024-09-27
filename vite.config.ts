@@ -17,7 +17,7 @@ export default defineConfig({
   // base: '/',
   base: '/v1/',
   preview: {
-    port: 8080,
+    port: 6006,
     strictPort: true,
   },
   server: serverOptions,
