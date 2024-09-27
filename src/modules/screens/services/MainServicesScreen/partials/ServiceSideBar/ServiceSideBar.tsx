@@ -10,12 +10,13 @@ const ServiceSideBar = () => {
         background: (theme) => theme.palette.background.paper,
         border: (theme) => `2px solid ${theme.palette.grey[300]}`,
         height: 'calc(100vh - 130px)',
-        overflow:"hidden",
+        overflow: "hidden",
         borderTop: 'none',
-        marginLeft:0,
+        marginLeft: 0,
         display: "flex",
         alignItems: "start",
-        justifyContent:"start",
+        justifyContent: "start",
+        width: "100%"
       }}
       mt={0}
       direction='column'

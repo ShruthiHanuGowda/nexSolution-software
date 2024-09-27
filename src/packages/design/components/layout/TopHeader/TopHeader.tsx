@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router-dom';
 import { styled } from '@mui/material';
 import { useAtom } from 'jotai';
 import moment from 'moment';
+import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link, useLocation } from 'react-router-dom';
 
 import { Body2, Box, Subtitle2 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes';
@@ -32,11 +32,11 @@ export const TopHeader = () => {
   useEffect(() => {
     CurrentItem &&
       setHeaderTitle({
-        title: CurrentItem?.main.title!,
-        titlePath: CurrentItem?.main.titlePath
-          ? `/en/${CurrentItem?.main.titlePath}`
+        title: (CurrentItem?.main as any)?.title!,
+        titlePath: (CurrentItem?.main as any)?.titlePath
+          ? `/en/${(CurrentItem?.main as any)?.titlePath}`
           : CurrentItem?.main.href,
-        subTitle: CurrentItem?.main.subTitle,
+        subTitle: (CurrentItem?.main as any)?.subTitle,
         describe: '',
       });
   }, [location]);

@@ -1,5 +1,7 @@
 import { useQuery } from 'react-query';
 
+import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import {
   backbarReportApi,
   backbarReportRequest,
@@ -49,8 +51,9 @@ export const useproductSalesReport = (
   data: productSalesReportRequest,
   options?: any
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<productSalesReportResponse>(
-    ['reports', 'productSalesReportApi', data],
+    ['reports', 'productSalesReportApi', data, branchId],
     async () => await productSalesReportApi(data),
     options
   );
@@ -70,9 +73,10 @@ export const useserviceSalesReport = (
 };
 
 export const usesalesReport = (data: salesReportApiRequest, options?: any) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<salesReportApiResponse>(
-    ['reports', 'salesReport', data],
-    async () => await salesReportApi(data),
+    ['reports', 'salesReport', data, branchId],
+    async () => await salesReportApi(data, branchId ?? ''),
     options
   );
   return result;

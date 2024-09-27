@@ -72,7 +72,6 @@ export const productSchema = yup.object().shape({
   businessCost: yup
     .number()
     .typeError('Must be a valid number')
-    .positive('Must be greater than zero')
     .required('Purchase cost is required'),
   price: yup.number().required(),
   quantity: yup.number().required(),

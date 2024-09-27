@@ -75,11 +75,15 @@ export interface salesReportApiResponse {
 
 }
 
-export const salesReportApi = async (query: salesReportApiRequest): Promise<salesReportApiResponse> => {
+export const salesReportApi = async (query: salesReportApiRequest, branchId: string): Promise<salesReportApiResponse> => {
   const response = await axios.post(`${BASE_URL}/salesReport`, {
     ...query, startDate: (query.startDate),
     endDate: query.endDate ? (query.endDate) : null,
     export: query.export && false
+  }, {
+    headers: {
+      branchId
+    }
   });
   if (response.status !== 200) {
     throw new Error(response.statusText);

@@ -16,7 +16,6 @@ export const HeaderSearch = () => {
     if (!selectedBranch && branches && branches.length > 0) {
       setSelectedBranch(branches![0]);
     }
-    console.log(branches);
 
   }, [branches]);
   return (

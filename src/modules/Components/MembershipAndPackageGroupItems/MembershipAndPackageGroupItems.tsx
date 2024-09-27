@@ -41,6 +41,7 @@ interface IDefault {
         [property: string]: any;
     }[];
 }
+
 export const MembershipAndPackageGroupItems: React.FC<{
     onChange: (groupItems: GroupMember[]) => void,
     default?: IDefault,
@@ -78,7 +79,6 @@ export const MembershipAndPackageGroupItems: React.FC<{
                 quantity: item.quantity,
                 price: item?.price ?? 0,
                 discount: item?.discount ?? '0',
-
             })
         }
 
@@ -134,30 +134,59 @@ export const MembershipAndPackageGroupItems: React.FC<{
         }]);
     }
 
-    const deleteItemHandle = (groupId: string, itemId) => {
-        let newItems: any[] = [];
-        for (const item of groupItems) {
-            if (item.id == groupId) {
-                item.services = item.services.filter(s => s.id != itemId);
-                item.products = item.products.filter(p => p.id != itemId);
+    const deleteItemHandle = (groupId: string, itemId: string) => {
+        let newItems: GroupMember[] = groupItems.map(item => {
+            if (item.id === groupId) {
+                return {
+                    ...item,
+                    services: item.services.filter(s => s.id !== itemId),
+                    products: item.products.filter(p => p.id !== itemId),
+                };
             }
-
-            if ([...item.products, ...item.services].length == 0) {
-                continue;
-            }
-
-            const itemCount = [...item.services, ...item.products].length;
-            item.quantity = itemCount;
-            newItems.push(item);
-        }
+            return item;
+        }).filter(item => [...item.products, ...item.services].length > 0)
+            .map(item => ({
+                ...item,
+                quantity: Math.max([...item.products, ...item.services].length, 1),
+                price: item.products[0]?.price || item.services[0]?.price || 0,
+            }));
 
         setGroupItems(newItems);
     }
 
-
     useEffect(() => {
         props.onChange(groupItems);
     }, [groupItems]);
+
+    const handleOnChange = (selected: any[], type: "service" | "product", groupId: string) => {
+        setGroupItems(prevGroupItems => prevGroupItems.map(item => {
+            if (item.id === groupId) {
+                let updatedServices = item.services;
+                let updatedProducts = item.products;
+
+                if (type === 'service') {
+                    // Merge selected services with existing ones, avoiding duplicates
+                    const existingIds = new Set(item.services.map(s => s.id));
+                    const newServices = selected.filter(s => !existingIds.has(s.id));
+                    updatedServices = [...item.services, ...newServices];
+                } else {
+                    // Merge selected products with existing ones, avoiding duplicates
+                    const existingIds = new Set(item.products.map(p => p.id));
+                    const newProducts = selected.filter(p => !existingIds.has(p.id));
+                    updatedProducts = [...item.products, ...newProducts];
+                }
+
+                return {
+                    ...item,
+                    services: updatedServices,
+                    products: updatedProducts,
+                    quantity: Math.max([...updatedServices, ...updatedProducts].length, 1),
+                    price: selected[0]?.price || item.price,
+                };
+            }
+            return item;
+        }));
+    }
 
     return (
         <TableContainer component={Paper}>
@@ -224,7 +253,7 @@ export const MembershipAndPackageGroupItems: React.FC<{
                                                 sx={{ px: 0.5, m: 0 }}
                                                 onClick={() => {
                                                     setGroupItems(groupItems.map(item => {
-                                                        if (item.id == group.id) {
+                                                        if (item.id === group.id) {
                                                             item.addProductActivated = false;
                                                             item.addServiceActivated = true;
                                                         }
@@ -243,7 +272,7 @@ export const MembershipAndPackageGroupItems: React.FC<{
                                                             sx={{ px: 0.5, m: 0 }}
                                                             onClick={() => {
                                                                 setGroupItems(groupItems.map(item => {
-                                                                    if (item.id == group.id) {
+                                                                    if (item.id === group.id) {
                                                                         item.addProductActivated = true;
                                                                         item.addServiceActivated = false;
                                                                     }
@@ -252,7 +281,7 @@ export const MembershipAndPackageGroupItems: React.FC<{
                                                             }}
                                                             color='primary'
                                                         >
-                                                            product
+                                                            {t('product')}
                                                         </Button>
                                                     </>
                                                 )
@@ -264,13 +293,13 @@ export const MembershipAndPackageGroupItems: React.FC<{
                                     {(group?.addProductActivated || group?.addServiceActivated) &&
                                         (
                                             <MembershipAndPackageItemPicker
-                                                id='menu multiple ungrouped add package section'
+                                                id={`menu-multiple-ungrouped-add-package-section-${group.id}`}
                                                 selected={
                                                     (group?.addProductActivated ? group.products : group.services).map(item => item.id)
                                                 }
                                                 onClose={() => {
                                                     setGroupItems(groupItems.map(item => {
-                                                        if (item.id == group.id) {
+                                                        if (item.id === group.id) {
                                                             item.addProductActivated = false;
                                                             item.addServiceActivated = false;
                                                         }
@@ -278,21 +307,7 @@ export const MembershipAndPackageGroupItems: React.FC<{
                                                     }));
                                                 }}
                                                 onChange={(selected, type) => {
-                                                    setGroupItems(groupItems.map(item => {
-                                                        if (item.id == group.id) {
-                                                            const itemCount = [...item.services, ...item.products].length;
-                                                            if (type == 'service') {
-                                                                item.services = selected;
-                                                            } else {
-                                                                item.products = selected;
-                                                            }
-                                                            if (itemCount == 0) {
-                                                                item.price = selected[0].price;
-                                                            }
-                                                            item.quantity = selected.length > 0 ? selected.length : 1;
-                                                        }
-                                                        return item;
-                                                    }));
+                                                    handleOnChange(selected, type, group.id);
                                                 }}
                                                 boxRef={boxRef}
                                                 type={group?.addProductActivated ? "product" : "service"}
@@ -325,7 +340,7 @@ export const MembershipAndPackageGroupItems: React.FC<{
                                         type='number'
                                         onChange={(e) => {
                                             setGroupItems(groupItems.map(item => {
-                                                if (item.id == group.id) {
+                                                if (item.id === group.id) {
                                                     item.quantity = Number(e.target.value);
                                                 }
                                                 return item;
@@ -348,7 +363,7 @@ export const MembershipAndPackageGroupItems: React.FC<{
                                         value={(props.enableDiscountMode ? group.discount : group.price) || undefined}
                                         onChange={(e) => {
                                             setGroupItems(groupItems.map(item => {
-                                                if (item.id == group.id) {
+                                                if (item.id === group.id) {
                                                     item.price = Number(e.target.value);
                                                     item.discount = e.target.value;
                                                 }
@@ -360,7 +375,7 @@ export const MembershipAndPackageGroupItems: React.FC<{
                             </TableRow>
                         );
                     })}
-                    <TableRow sx={{ cursor: 'pointer' }} key={'table row package row'}>
+                    <TableRow sx={{ cursor: 'pointer' }} key={'table-row-package-row'}>
                         <TableCell scope='row'>
                             <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
                                 <AddSquare
