@@ -1,6 +1,3 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router-dom';
 import {
   Box,
   Pagination,
@@ -9,6 +6,9 @@ import {
   useTheme,
 } from '@mui/material';
 import { useGetPaginatedTimeClocks } from 'apis/settings/timeClockApis';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router-dom';
 import { TTimeClock } from 'types/TTimeClock';
 
 import {
@@ -99,13 +99,16 @@ export const TimeClockTable = () => {
                   },
                 }}
               >
-                {timeClocks?.results?.map((row) => (
-                  <TimeClockRow
-                    key={row.id}
-                    item={row}
-                    onClick={() => setSelectedTimeClock(row)}
-                  />
-                ))}
+                {timeClocks?.results?.map((row) => {
+                  console.log(row);
+                  return (
+                    <TimeClockRow
+                      key={row.id}
+                      item={row}
+                      onClick={() => setSelectedTimeClock(row)}
+                    />
+                  )
+                })}
 
                 {isLoading &&
                   new Array(12)

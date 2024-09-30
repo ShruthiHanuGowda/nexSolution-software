@@ -1,10 +1,12 @@
-import { FunctionComponent } from 'react';
 import { useSubmitClock } from 'apis/settings/timeClockApis';
 import { useAtomValue } from 'jotai';
+import { FunctionComponent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { timeClockCheckInDetailsAtom } from 'store/jotai/timeClock';
 
 import { Body2, Button } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
+import moment from 'moment';
 
 interface Props {
   handleNext: (time: string) => void;
@@ -16,6 +18,8 @@ export const TimeClockClockOut: FunctionComponent<Props> = ({
 }) => {
   const { submitClock, isLoading } = useSubmitClock();
   const checkInDetails = useAtomValue(timeClockCheckInDetailsAtom);
+  const navigate = useNavigate();
+
   const handleClockOut = async () => {
     try {
       const time = new Date().toISOString();
@@ -25,6 +29,7 @@ export const TimeClockClockOut: FunctionComponent<Props> = ({
         time,
       });
       handleNext(time);
+      navigate('/en/setting/');
     } catch (e) {
       console.log(e);
     }
@@ -58,7 +63,9 @@ export const TimeClockClockOut: FunctionComponent<Props> = ({
           margin: '0rem 1rem',
         }}
       >
-        <Body2 mb={2}>You're clocked in since 3:36 PM.</Body2>
+        <Body2 mb={2}>
+          You're clocked in since {moment(checkInDetails!.clockInTime).format('hh:mm A')}
+        </Body2>
         <Box
           mt={4}
           sx={{
@@ -71,7 +78,7 @@ export const TimeClockClockOut: FunctionComponent<Props> = ({
         >
           <Button
             sx={{
-              borderRadius: (theme) => theme.spacing(1.5),
+              borderRadius: '8px', // Changed to a fixed value
               backgroundColor: (theme) => theme.palette.background.paper,
               border: (theme) =>
                 `1px solid ${theme.palette.grey[400]} !important`,
@@ -91,7 +98,7 @@ export const TimeClockClockOut: FunctionComponent<Props> = ({
           </Button>
           <Button
             sx={{
-              borderRadius: (theme) => theme.spacing(1.5),
+              borderRadius: '4px', // Changed to match the 'Back' button
               p: 0.5,
               py: 1.2,
               mt: 0,
