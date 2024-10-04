@@ -1,6 +1,3 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Checkbox,
   FormControlLabel,
@@ -21,6 +18,9 @@ import {
 import { Formik, FormikProps } from 'formik';
 import { joinPhonePrefixAndNumber } from 'helpers/phone';
 import { MuiTelInput } from 'mui-tel-input';
+import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { branchUploadSchema } from 'schemas';
 import { DEFAULT_BRANCH, TBranch } from 'types/business';
 
@@ -32,6 +32,7 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { ROUTES } from '@flyksoft/routes/router';
 
 
+import FormikSwitch from '@flyksoft/design/components/formik/FormikToggleButton';
 import MapComponent from '../../../../../../../../Components/Share/MapComponent';
 
 export const AddEditBranch = () => {
@@ -182,7 +183,7 @@ export const AddEditBranch = () => {
         >
           <Grid item mb={3} lg={isInEditMode ? 8 : 0}>
             <Body2
-            component="div"
+              component="div"
               sx={{
                 color: (theme) => theme.palette.text.primary,
                 fontWeight: 600,
@@ -195,7 +196,7 @@ export const AddEditBranch = () => {
             </Body2>
             <Grid item mb={2}>
               <Body2
-              component="div"
+                component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -213,7 +214,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item mb={2}>
               <Body2
-              component="div"
+                component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -227,7 +228,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item mb={2}>
               <Body2
-              component="div"
+                component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -243,7 +244,7 @@ export const AddEditBranch = () => {
               <Grid container sx={{ justifyContent: 'space-between' }}>
                 <Grid item lg={5}>
                   <Body2
-                  component="div"
+                    component="div"
                     sx={{
                       color: (theme) => theme.palette.text.primary,
                       fontWeight: 600,
@@ -257,7 +258,7 @@ export const AddEditBranch = () => {
                 </Grid>
                 <Grid item lg={5}>
                   <Body2
-                  component="div"
+                    component="div"
                     sx={{
                       color: (theme) => theme.palette.text.primary,
                       fontWeight: 600,
@@ -273,7 +274,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item mb={2}>
               <Body2
-              component="div"
+                component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -321,7 +322,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item mb={2}>
               <Body2
-              component="div"
+                component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -352,7 +353,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item>
               <Body2
-              component="div"
+                component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -393,7 +394,7 @@ export const AddEditBranch = () => {
             </Grid>
             <Grid item mb={3}>
               <Body2
-              component="div"
+                component="div"
                 sx={{
                   color: (theme) => theme.palette.text.primary,
                   fontWeight: 600,
@@ -431,7 +432,7 @@ export const AddEditBranch = () => {
               />
             </Grid>
             <Grid item mb={4} mt={4}>
-              <Body2  component="div" fontSize={16} fontWeight={600}>
+              <Body2 component="div" fontSize={16} fontWeight={600}>
                 {t('Tax')}
               </Body2>
             </Grid>
@@ -448,6 +449,18 @@ export const AddEditBranch = () => {
                   label={t('Excluding')}
                 />
               </RadioGroup>
+              {props.errors.vatType && (
+                <Typography
+                  variant='body1'
+                  color={(theme) => theme.palette.error.main}
+                >
+                  {props.errors.vatType}
+                </Typography>
+              )}
+            </Grid>
+
+            <Grid item mb={2}>
+              <FormikSwitch name='hideInSalonsList' label={t('Hide in salons list')} />
               {props.errors.vatType && (
                 <Typography
                   variant='body1'
@@ -495,7 +508,7 @@ export const AddEditBranch = () => {
                       disabled={activeTimer}
                       sx={{ all: 'unset', cursor: 'pointer' }}
                     >
-                      <Body2  component="div" fontSize={14} fontWeight={500} sx={{ color: activeTimer ? '#7c7c7c' : '#5546A0', cursor: activeTimer ? 'default' : 'pointer' }}>
+                      <Body2 component="div" fontSize={14} fontWeight={500} sx={{ color: activeTimer ? '#7c7c7c' : '#5546A0', cursor: activeTimer ? 'default' : 'pointer' }}>
                         {activeTimer
                           ? convertSecondsToTime(timer)
                           : t('Send a new code')}
