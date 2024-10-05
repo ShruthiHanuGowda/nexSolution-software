@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useGetDiscountDetails } from 'apis/settings/Discount/discount';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
 import moment from 'moment';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate, useParams } from 'react-router';
 import { discountSchema } from 'schemas';
 
 import { Body2, Button, InputText } from '@flyksoft/design/components';
@@ -182,9 +182,9 @@ export const AddDiscount = ({ edit }) => {
   });
 
 
-  useEffect(()=>{
-    console.log({values})
-  },[values])
+  useEffect(() => {
+    console.log({ values })
+  }, [values])
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Grid
@@ -290,31 +290,31 @@ export const AddDiscount = ({ edit }) => {
 
 
                 <StyledDatePicker
-              sx={{
-                // width: 'auto',
-               
-              }}
-              // disabled={viewMode}
-              name={'startDate'}
-              value={dayjs(values.startDate)}
-              format='DD/MM/YYYY'
-              // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
-              // defa ultValue={dayjs().add(1, 'day')}
-              // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
-              onChange={(e: any) => {
-              
-                if (e && dayjs(e).isValid()) {
-                  // alert(e)
-                  setFieldValue(
-                    'startDate',
-                   String(dayjs(e).format('DD-MM-YYYY'))
-                  );
-                }
-              }}
-                 id='startDate'
-              onBlur={handleBlur}
-              // renderInput={(params) => <TextField defaultValue={dayjs(date)} {...params} />}
-            />
+                  sx={{
+                    // width: 'auto',
+
+                  }}
+                  // disabled={viewMode}
+                  name={'startDate'}
+                  value={dayjs(values.startDate)}
+                  format="YYYY-MM-DD"
+                  // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
+                  // defa ultValue={dayjs().add(1, 'day')}
+                  // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
+                  onChange={(e: any) => {
+
+                    if (e && dayjs(e).isValid()) {
+                      // alert(e)
+                      setFieldValue(
+                        'startDate',
+                        String(dayjs(e).format('YYYY-MM-DD'))
+                      );
+                    }
+                  }}
+                  id='startDate'
+                  onBlur={handleBlur}
+                // renderInput={(params) => <TextField defaultValue={dayjs(date)} {...params} />}
+                />
                 {/* <StyledDatePicker
                   value={'30-05-2024'}
                   defaultValue={'30-05-2024'}
@@ -448,31 +448,31 @@ export const AddDiscount = ({ edit }) => {
                       {t('End Date')}
                     </Body2>
                     <StyledDatePicker
-              sx={{
-                // width: 'auto',
-               
-              }}
-              // disabled={viewMode}
-              name={'startDate'}
-              value={dayjs(values.expires.date)}
-              format='DD/MM/YYYY'
-              // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
-              // defa ultValue={dayjs().add(1, 'day')}
-              // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
-              onChange={(e: any) => {
-              
-                if (e && dayjs(e).isValid()) {
-                  setFieldValue('expires', {
-                    isActive: values.expires.isActive,
-                    date: dayjs(e).format('DD-MM-YYYY'),
-                    time: values.expires.time,
-                  });
-                }
-              }}
-                 id='endExptDate'
-              onBlur={handleBlur}
-              // renderInput={(params) => <TextField defaultValue={dayjs(date)} {...params} />}
-            />
+                      sx={{
+                        // width: 'auto',
+
+                      }}
+                      // disabled={viewMode}
+                      name={'startDate'}
+                      value={dayjs(values.expires.date)}
+                      format='YYYY-MM-DD'
+                      // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
+                      // defa ultValue={dayjs().add(1, 'day')}
+                      // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
+                      onChange={(e: any) => {
+
+                        if (e && dayjs(e).isValid()) {
+                          setFieldValue('expires', {
+                            isActive: values.expires.isActive,
+                            date: dayjs(e).format('YYYY-MM-DD'),
+                            time: values.expires.time,
+                          });
+                        }
+                      }}
+                      id='endExptDate'
+                      onBlur={handleBlur}
+                    // renderInput={(params) => <TextField defaultValue={dayjs(date)} {...params} />}
+                    />
                     {/* <StyledDatePicker
                       value={dayjs(values.expires.date).format('DD-MM-YYYY')}
                       sx={{
