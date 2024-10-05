@@ -1,7 +1,7 @@
-import { useNavigate } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { useAtom } from 'jotai';
+import { useNavigate } from 'react-router';
 
 import { Body2, Box, Button, Grid } from '@flyksoft/design/components';
 import { Message } from '@flyksoft/modules/Components/Message/Message';
@@ -81,7 +81,7 @@ export const TextPreviewContent = () => {
                   Back
                 </Button>
                 <Button
-                  sx={{ borderRadius: '10px !important', px: 4 }}
+                  sx={{ px: 4 }}
                   variant='contained'
                   onClick={() =>
                     navigate(
