@@ -210,7 +210,7 @@ export const DailyDealsTablePage = () => {
           Back
         </Button>
         <Button
-          sx={{ borderRadius: '10px !important', px: 4 }}
+          sx={{ px: 4 }}
           variant='contained'
           disabled={addIsLoading || editIsLoading}
           onClick={() => saveDailyDeals()}
