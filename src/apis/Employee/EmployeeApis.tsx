@@ -505,7 +505,8 @@ export const useEmployeeLocationStatus = (employeeId: string) => {
       onSuccess: () => {
         setSuccessMessage('employee locations successfully updated!')
 
-        queryClient.refetchQueries('employeeLocations');
+        queryClient.refetchQueries(['employeeLocations'], { exact: false });
+        queryClient.refetchQueries(["appointments"], { exact: false });
       },
       onError: (e: Error) => {
         setErrorMessage(e.message);
