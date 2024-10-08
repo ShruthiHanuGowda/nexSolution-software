@@ -41,7 +41,7 @@ export const FormTemplateSideBar = () => {
     };
 
     fetchData();
-  }, []);
+  }, [displayFormList]);
 
   const handleClick = async (id) => {
     console.log("id", id)
