@@ -1,6 +1,6 @@
 export const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 export const BASE_URL = import.meta.env.VITE_BASE_URL;
-export const CLIENT_BASE_URL = 'https://www.clientfront.flyksoft.com';
+export const CLIENT_BASE_URL = 'https://clientfront.flyksoft.com';
 export const PRODUCTION_BASE_URL = 'https://www.flyksoft.com/app';
 export const valueOptions = [
   '00:00',
