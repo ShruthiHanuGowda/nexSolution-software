@@ -1,12 +1,11 @@
 import { Box, Grid } from '@flyksoft/design/components/importer';
-import { Outlet } from 'react-router-dom';
-import { FormTemplateManagement } from './partials/FormTemplateManagement/FormTemplateManagement';
-import { FormTemplateSideBar } from '../FormTemplateSideBar/FormTemplateSideBar';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { Outlet } from 'react-router-dom';
+import { FormTemplateSideBar } from '../FormTemplateSideBar/FormTemplateSideBar';
+import { FormTemplateManagement } from './partials/FormTemplateManagement/FormTemplateManagement';
 
 export const FormTemplateScreen = () => {
   const matches = useMediaQuery('(min-width:900px)');
-
   return (
     <>
       <Grid

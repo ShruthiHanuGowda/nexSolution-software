@@ -1,21 +1,23 @@
+import { AppContext } from '@flyksoft/app/App';
+import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import {
-  Grid,
-  Divider,
-  ButtonBase,
-} from '@flyksoft/design/components/importer';
-import {
-  Body2,
   Body1,
+  Body2,
   Subtitle3,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import {
+  ButtonBase,
+  Divider,
+  Grid,
+  MenuItem,
+} from '@flyksoft/design/components/importer';
+import { DeleteSvg, ExportSvg, ImportSvg } from '@flyksoft/icons/svg/common';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common copy/MoreDotsSvg';
-import { MenuItem } from '@flyksoft/design/components/importer';
-import { DeleteSvg, ImportSvg, ExportSvg } from '@flyksoft/icons/svg/common';
-import { useLocation } from 'react-router';
-import { Link, useParams } from 'react-router-dom';
-import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import Menu from '@mui/material/Menu';
+import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { useContext } from 'react';
+import { useLocation } from 'react-router';
+import { Link } from 'react-router-dom';
 
 const SideTabs = [
   { title: 'Detail', route: 'Detail' },
@@ -63,7 +65,10 @@ const MenuItems = [
 ];
 
 export const FormTemplateManagement = (props: any) => {
-  let { name } = useParams();
+  const { displayformDetails }: any = useContext(AppContext)
+  // const { resultData }: any = useContext(AppContext)
+  console.log("props", displayformDetails)
+  // let { name } = useParams();
   const location = useLocation();
   const isActive = (path) => {
     return location.pathname.includes(path);
@@ -72,7 +77,8 @@ export const FormTemplateManagement = (props: any) => {
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
         <Body2 fontSize={24} fontWeight={600}>
-          Survey
+          {displayformDetails.name}
+          {/* {resultData} */}
         </Body2>
         <ButtonBase onClick={(event) => event.stopPropagation()}>
           <PopupState variant='popover' popupId='demo-popup-menu'>
@@ -97,7 +103,7 @@ export const FormTemplateManagement = (props: any) => {
                     vertical: 'top',
                     horizontal: 'left',
                   }}
-                  anchorReference='anchorPosition'
+                  // anchorReference='anchorPosition'
                   anchorPosition={{ top: 0, left: 0 }} // You may need to adjust these values
                   MenuListProps={{
                     style: {
@@ -123,7 +129,7 @@ export const FormTemplateManagement = (props: any) => {
                   {MenuItems.map((menuitem) => (
                     <MenuItem
                       sx={{ gap: 1, py: 1 }}
-                      onClick={console.log('menue')}
+                    // onClick={console.log('menue')}
                     >
                       {menuitem.svg}
                       <Subtitle3 fontSize={14}>{menuitem.subtitle}</Subtitle3>

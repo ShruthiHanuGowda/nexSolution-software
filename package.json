@@ -77,6 +77,7 @@
     "react-to-print": "^2.15.1",
     "react-use": "^17.5.1",
     "recoil": "^0.7.7",
+    "redux-devtools-extension": "^2.13.9",
     "sort-by": "^0.0.2",
     "styled-components": "^6.1.12",
     "stylis": "^4.3.2",

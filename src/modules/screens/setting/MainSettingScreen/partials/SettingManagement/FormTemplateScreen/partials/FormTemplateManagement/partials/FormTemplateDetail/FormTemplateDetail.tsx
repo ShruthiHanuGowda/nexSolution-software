@@ -1,21 +1,23 @@
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components';
-import { useTheme } from '@mui/system';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { AppContext } from '@flyksoft/app/App';
+import { Body2, FormControlLabel, Radio } from '@flyksoft/design/components';
 import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { Box } from '@flyksoft/design/components/importer';
-import { FormControlLabel, Radio, Switch } from '@flyksoft/design/components';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
-
-const categoryData = [
-  { title: 'Name', description: 'Survey' },
-  { title: 'Description', description: '-' },
-];
+import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { useTheme } from '@mui/system';
+import { useContext } from 'react';
 
 export const FormTemplateDetail = (props: any) => {
-  const theme = useTheme();
+  const { displayformDetails }: any = useContext(AppContext)
 
+  console.log("displayformDetailsssssss", displayformDetails)
+
+  const categoryData = [
+    { title: 'Name', description: displayformDetails.name },
+    { title: 'Description', description: displayformDetails.description },
+  ];
+  const theme = useTheme();
   return (
     <Grid container lg={10} sx={{ width: '100%' }}>
       <Grid
@@ -214,8 +216,8 @@ export const FormTemplateDetail = (props: any) => {
               All services in categories
             </Body2>
           </Grid>
-          <Grid item mb={2}> 
-            <Box display='flex' sx={{ mt: 1 , alignItems: 'center'}} flexDirection='row'>
+          <Grid item mb={2}>
+            <Box display='flex' sx={{ mt: 1, alignItems: 'center' }} flexDirection='row'>
               <AddSquare
                 style={{ cursor: 'pointer', width: '14px', height: '14px' }}
                 onClick={() => console.log('hi')}
@@ -241,7 +243,7 @@ export const FormTemplateDetail = (props: any) => {
             </Body2>
           </Grid>
           <Grid item>
-            <Box display='flex' sx={{ mt: 1 , alignItems: 'center'}} flexDirection='row'>
+            <Box display='flex' sx={{ mt: 1, alignItems: 'center' }} flexDirection='row'>
               <AddSquare
                 style={{ cursor: 'pointer', width: '14px', height: '14px' }}
                 onClick={() => console.log('hi')}

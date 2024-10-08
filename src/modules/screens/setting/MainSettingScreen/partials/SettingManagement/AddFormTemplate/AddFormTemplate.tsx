@@ -1,21 +1,51 @@
-import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { FormTemplateSideBar } from '../FormTemplateSideBar/FormTemplateSideBar';
+import { AppContext } from '@flyksoft/app/App';
 import {
-  InputText,
-  Select,
-  MenuItem,
-  Button,
   Box,
+  Button,
+  InputText,
 } from '@flyksoft/design/components';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
+import axios from 'axios';
+import { useContext } from 'react';
+import { FormTemplateSideBar } from '../FormTemplateSideBar/FormTemplateSideBar';
+import constants from "./../../../../../../../constants/constants";
+
+const ApiURL = constants.API_URL;
 
 export const AddFormTemplate = (props) => {
-  const [change, setChange] = useState();
+  const { formData, setFormData, setResultFormData }: any = useContext(AppContext)
   const theme = useTheme();
   const matches = useMediaQuery('(min-width:900px)');
+
+  const handleClick = async () => {
+    // setResultData(formData.name)
+    console.log("formData", formData)
+
+    const headers = {
+      'Content-Type': 'application/json',
+      'token': constants.ACCESS_TOKEN
+    }
+
+    try {
+      const res = await axios.post(`${ApiURL}/form`, JSON.stringify(formData), {
+        headers: headers,
+      });
+      setResultFormData(res.data)
+      // store the response
+    } catch (error) {
+      console.error('Error posting data:', error);
+    }
+  }
+
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    setFormData({ ...formData, [name]: value });
+  }
+
+
   return (
     <>
       <Grid
@@ -87,8 +117,9 @@ export const AddFormTemplate = (props) => {
                 Name
               </Body2>
               <InputText
-                value={change}
-                onChange={(e) => setChange(e.target.value)}
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
                 size='small'
                 placeholder='Enter a name'
               />
@@ -104,8 +135,9 @@ export const AddFormTemplate = (props) => {
                 Description
               </Body2>
               <InputText
-                value={change}
-                onChange={(e) => setChange(e.target.value)}
+                name="description"
+                value={formData.description}
+                onChange={handleChange}
                 size='small'
                 multiline
                 rows={3}
@@ -122,6 +154,7 @@ export const AddFormTemplate = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
+                onClick={handleClick}
               >
                 Create
               </Button>

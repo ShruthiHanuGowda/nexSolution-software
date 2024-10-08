@@ -1,11 +1,11 @@
-import { Grid } from '@flyksoft/design/components/importer';
 import {
   Body1,
   Body2,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useNavigate } from 'react-router-dom';
-import { FormTemplateSideBar } from '../FormTemplateSideBar/FormTemplateSideBar';
+import { FormTemplateSideBar } from '../FormTemplateSideBar';
 
 export const FormTemplateHome = () => {
   const matches = useMediaQuery('(min-width:900px)');

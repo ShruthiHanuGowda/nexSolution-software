@@ -131,7 +131,7 @@ export const FormTemplateFormField = () => {
           Get started by adding your first form field from the list below.
         </Body2>
       </Grid>
-      <Grid container my={2} sx={{ width: '100%' }}>
+      {/* <Grid container my={2} sx={{ width: '100%' }}>
         {formField?.map((item) => <Grid
           sx={{
             borderRadius: '15px',
@@ -151,7 +151,7 @@ export const FormTemplateFormField = () => {
           </Body2>
           <DropMenue items={DropMenueItems} />
         </Grid>)}
-      </Grid>
+      </Grid> */}
       <Grid mt={3} container gap={2}>
         {printFields() ? FormList.map((item) => {
           return (
