@@ -24,9 +24,9 @@ export const OnlineBooking = () => {
 
   const getShareableBookingLink = (directLinkSlug: string) => {
     if (IS_PRODUCTION) {
-      return `${PRODUCTION_BASE_URL}/salons/${directLinkSlug}`;
+      return `${PRODUCTION_BASE_URL}/salons/${directLinkSlug}?booking=true`;
     } else {
-      return `${CLIENT_BASE_URL}/salons/${directLinkSlug}`;
+      return `${CLIENT_BASE_URL}/salons/${directLinkSlug}?booking=true`;
     }
   };
   const renderBranchSkeleton = () => (
