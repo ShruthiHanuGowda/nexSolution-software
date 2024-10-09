@@ -5,6 +5,7 @@ import { styled } from '@mui/system';
 import { useGetReceiptOptions } from 'apis/settings/receipt/receiptApi';
 import { formatDate, get24HourTimeFromISOString } from 'helpers/date';
 import { useLayoutEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next'; // Add this import
 import { useReactToPrint } from 'react-to-print';
 
 import {
@@ -28,6 +29,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
     content: () => printAreaRef.current,
   });
   const { data: receiptOptions } = useGetReceiptOptions();
+  const { t } = useTranslation(); // Add this hook
 
   useLayoutEffect(() => {
     if (open && receiptOptions?.enableAutoPrint) {
@@ -202,6 +204,19 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                     <Box sx={{ display: 'flex', flexDirection: 'column' }}>
                       <Typography fontSize={13} fontWeight={400}>
                         INVOICE TO:
+                        <Typography
+                          component="span"
+                          fontSize={12}
+                          fontWeight="bold"
+                          sx={{
+                            display: 'block',
+                            '@media screen': {
+                              display: 'none',
+                            },
+                          }}
+                        >
+                          فاتورة إلى
+                        </Typography>
                       </Typography>
                       <Typography fontSize={16} fontWeight={600}>
                         {!invoiceDetails?.customer
@@ -247,6 +262,9 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                         backgroundColor: '#ffffff',
                         py: 2,
                         px: 2,
+                        '@media print': {
+                          color: '#000000',
+                        },
                       }}
                     >
                       <Box sx={{ display: 'flex', flexDirection: 'column' }}>
@@ -254,8 +272,26 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                           fontSize={16}
                           fontWeight={400}
                           color='#808080'
+                          sx={{
+                            '@media print': {
+                              color: '#000000',
+                            },
+                          }}
                         >
                           Invoice Number:
+                          <Typography
+                            component="span"
+                            fontSize={12}
+                            fontWeight="bold"
+                            sx={{
+                              display: 'block',
+                              '@media screen': {
+                                display: 'none',
+                              },
+                            }}
+                          >
+                            رقم الفاتورة
+                          </Typography>
                         </Typography>
                         <Typography fontSize={14} fontWeight={600}>
                           #{invoiceDetails?.invoiceNumber}
@@ -267,13 +303,84 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                             fontSize={12}
                             fontWeight={400}
                             color='#808080'
+                            sx={{
+                              '@media print': {
+                                color: '#000000',
+                              },
+                            }}
                           >
                             Payment Method:
+                            <Typography
+                              component="span"
+                              fontSize={10}
+                              fontWeight="bold"
+                              sx={{
+                                display: 'block',
+                                '@media screen': {
+                                  display: 'none',
+                                },
+                              }}
+                            >
+                              طريقة الدفع
+                            </Typography>
                           </Typography>
                           <Typography fontSize={12} fontWeight={600}>
                             {invoiceDetails?.paymentMethods?.map((item) => (
                               <span style={{ marginRight: '4px' }}>
-                                {item?.method}
+                                {item?.method === 'creditCard' ? (
+                                  <>
+                                    Credit Card
+                                    <Typography
+                                      component="span"
+                                      fontSize={10}
+                                      fontWeight="bold"
+                                      sx={{
+                                        display: 'block',
+                                        '@media screen': {
+                                          display: 'none',
+                                        },
+                                      }}
+                                    >
+                                      بطاقة ائتمان
+                                    </Typography>
+                                  </>
+                                ) : item?.method === 'cash' ? (
+                                  <>
+                                    Cash
+                                    <Typography
+                                      component="span"
+                                      fontSize={10}
+                                      fontWeight="bold"
+                                      sx={{
+                                        display: 'block',
+                                        '@media screen': {
+                                          display: 'none',
+                                        },
+                                      }}
+                                    >
+                                      نقدا
+                                    </Typography>
+                                  </>
+                                ) : item?.method === 'giftcard' ? (
+                                  <>
+                                    Gift Card
+                                    <Typography
+                                      component="span"
+                                      fontSize={10}
+                                      fontWeight="bold"
+                                      sx={{
+                                        display: 'block',
+                                        '@media screen': {
+                                          display: 'none',
+                                        },
+                                      }}
+                                    >
+                                      بطاقة هدية
+                                    </Typography>
+                                  </>
+                                ) : (
+                                  item?.method
+                                )}
                               </span>
                             ))}
                           </Typography>
@@ -284,8 +391,26 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                           fontSize={16}
                           fontWeight={400}
                           color='#808080'
+                          sx={{
+                            '@media print': {
+                              color: '#000000',
+                            },
+                          }}
                         >
                           Time:
+                          <Typography
+                            component="span"
+                            fontSize={12}
+                            fontWeight="bold"
+                            sx={{
+                              display: 'block',
+                              '@media screen': {
+                                display: 'none',
+                              },
+                            }}
+                          >
+                            الوقت
+                          </Typography>
                         </Typography>
                         <Typography fontSize={14} fontWeight={600}>
                           {get24HourTimeFromISOString(
@@ -302,12 +427,6 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                         <TableHead
                           id='tableHead'
                           sx={{
-                            // '& th:first-child, & th:last-child': {
-                            //   px: 0,
-                            // },
-                            // '& th:not(:first-child):not(:last-child)': {
-                            //   px: '8px',
-                            // },
                             '& th': {
                               fontSize: '14px',
                               fontWeight: 600,
@@ -316,25 +435,122 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                           }}
                         >
                           <TableRow>
-                            <TableCell>Description</TableCell>
-                            {!receiptOptions?.enableHideQuantity && (
-                              <TableCell>QTY</TableCell>
-                            )}
-                            <TableCell align='center'>Price</TableCell>
-                            <TableCell align='center'>
-                              {receiptOptions?.discountText
-                                ? receiptOptions?.discountText
-                                : 'Discount'}
+                            <TableCell>
+                              Description
+                              <Typography
+                                component="span"
+                                fontSize={10}
+                                fontWeight="bold"
+                                sx={{
+                                  display: 'block',
+                                  '@media screen': {
+                                    display: 'none',
+                                  },
+                                }}
+                              >
+                                الوصف
+                              </Typography>
                             </TableCell>
-                            {!receiptOptions?.enableHideVat && (
-                              <TableCell align='cneter'>
-                                {receiptOptions?.vatText
-                                  ? receiptOptions?.vatText
-                                  : 'Vat'}
+                            {!receiptOptions?.enableHideQuantity && (
+                              <TableCell>
+                                QTY
+                                <Typography
+                                  component="span"
+                                  fontSize={10}
+                                  fontWeight="bold"
+                                  sx={{
+                                    display: 'block',
+                                    '@media screen': {
+                                      display: 'none',
+                                    },
+                                  }}
+                                >
+                                  الكمية
+                                </Typography>
                               </TableCell>
                             )}
-                            <TableCell align='center'>Tip</TableCell>
-                            <TableCell align='center'>Total</TableCell>
+                            <TableCell align='center'>
+                              Price
+                              <Typography
+                                component="span"
+                                fontSize={10}
+                                fontWeight="bold"
+                                sx={{
+                                  display: 'block',
+                                  '@media screen': {
+                                    display: 'none',
+                                  },
+                                }}
+                              >
+                                السعر
+                              </Typography>
+                            </TableCell>
+                            <TableCell align='center'>
+                              {receiptOptions?.discountText ? receiptOptions?.discountText : 'Discount'}
+                              <Typography
+                                component="span"
+                                fontSize={10}
+                                fontWeight="bold"
+                                sx={{
+                                  display: 'block',
+                                  '@media screen': {
+                                    display: 'none',
+                                  },
+                                }}
+                              >
+                                الخصم
+                              </Typography>
+                            </TableCell>
+                            {!receiptOptions?.enableHideVat && (
+                              <TableCell align='center'>
+                                {receiptOptions?.vatText ? receiptOptions?.vatText : 'Vat'}
+                                <Typography
+                                  component="span"
+                                  fontSize={10}
+                                  fontWeight="bold"
+                                  sx={{
+                                    display: 'block',
+                                    '@media screen': {
+                                      display: 'none',
+                                    },
+                                  }}
+                                >
+                                  ضريبة القيمة المضافة
+                                </Typography>
+                              </TableCell>
+                            )}
+                            <TableCell align='center'>
+                              Tip
+                              <Typography
+                                component="span"
+                                fontSize={10}
+                                fontWeight="bold"
+                                sx={{
+                                  display: 'block',
+                                  '@media screen': {
+                                    display: 'none',
+                                  },
+                                }}
+                              >
+                                البقشيش
+                              </Typography>
+                            </TableCell>
+                            <TableCell align='center'>
+                              Total
+                              <Typography
+                                component="span"
+                                fontSize={10}
+                                fontWeight="bold"
+                                sx={{
+                                  display: 'block',
+                                  '@media screen': {
+                                    display: 'none',
+                                  },
+                                }}
+                              >
+                                الإجمالي
+                              </Typography>
+                            </TableCell>
                           </TableRow>
                         </TableHead>
                         <TableBody
@@ -491,6 +707,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                               key={row?.package?.id}
                             >
                               <TableCell
+
                                 sx={{
                                   color: '#000 !important',
                                   fontSize: '16px !important',
@@ -500,24 +717,24 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                                 {row?.package?.name}
                               </TableCell>
                               {!receiptOptions?.enableHideQuantity && (
-                                <TableCell>{row.quantity}</TableCell>
+                                <TableCell align='center'>{row.quantity}</TableCell>
                               )}
-                              <TableCell align='right'>
+                              <TableCell align='center'>
                                 {row.actualPrice}
                               </TableCell>
                               <TableCell align='center'>
                                 {row.actualPrice - row.discountedPrice}
                               </TableCell>
                               {!receiptOptions?.enableHideVat && (
-                                <TableCell align='right'>
+                                <TableCell align='center'>
                                   {row.vatAmount}
                                 </TableCell>
                               )}
-                              <TableCell align='right'>
+                              <TableCell align='center'>
                                 {row.tip ? row.tip : '-'}
                               </TableCell>
                               <TableCell
-                                align='right'
+                                align='center'
                                 sx={{
                                   color: '#000 !important',
                                 }}
@@ -541,9 +758,9 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                                 {row?.membership?.name}
                               </TableCell>
                               {!receiptOptions?.enableHideQuantity && (
-                                <TableCell>{row.quantity}</TableCell>
+                                <TableCell align='center'>{row.quantity}</TableCell>
                               )}
-                              <TableCell align='right'>
+                              <TableCell align='center'>
                                 {row.actualPrice}
                               </TableCell>
                               <TableCell align='center'>
@@ -554,11 +771,11 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                                   {row.vatAmount}
                                 </TableCell>
                               )}
-                              <TableCell align='right'>
+                              <TableCell align='center'>
                                 {row.tip ? row.tip : '-'}
                               </TableCell>
                               <TableCell
-                                align='right'
+                                align='center'
                                 sx={{
                                   color: '#000 !important',
                                 }}
@@ -632,69 +849,55 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                             display: 'flex',
                             flexDirection: 'column',
                             gap: '4px',
+                            '@media print': {
+                              paddingInline: '20px', // Increased horizontal padding
+                            },
                           }}
                         >
-                          <Box
-                            sx={{
-                              display: 'flex',
-                              justifyContent: 'space-between',
-                              mb: '5px',
-                            }}
-                          >
-                            <Typography fontSize={16} fontWeight={400}>
-                              {receiptOptions?.subtotalText}:
-                            </Typography>
-                            <Typography fontSize={16} fontWeight={600}>
-                              {invoiceDetails?.currencyType}{' '}
-                              {invoiceDetails?.subTotal}
-                            </Typography>
-                          </Box>
-                          <Box
-                            sx={{
-                              display: 'flex',
-                              justifyContent: 'space-between',
-                              mb: '5px',
-                            }}
-                          >
-                            <Typography fontSize={16} fontWeight={400}>
-                              Vat Total:
-                            </Typography>
-                            <Typography fontSize={16} fontWeight={600}>
-                              {invoiceDetails?.currencyType}{' '}
-                              {invoiceDetails?.vatTotal}
-                            </Typography>
-                          </Box>
-                          <Box
-                            sx={{
-                              display: 'flex',
-                              justifyContent: 'space-between',
-                              mb: '5px',
-                            }}
-                          >
-                            <Typography fontSize={16} fontWeight={400}>
-                              Tip Total:
-                            </Typography>
-                            <Typography fontSize={16} fontWeight={600}>
-                              {invoiceDetails?.currencyType}{' '}
-                              {invoiceDetails?.tipTotal}
-                            </Typography>
-                          </Box>
-
-                          <Box
-                            sx={{
-                              display: 'flex',
-                              justifyContent: 'space-between',
-                              mb: '5px',
-                            }}
-                          >
-                            <Typography fontSize={16} fontWeight={400}>
-                              {receiptOptions?.grandtotalText}:
-                            </Typography>
-                            <Typography fontSize={16} fontWeight={600}>
-                              {invoiceDetails?.currencyType}{' '}
-                              {invoiceDetails?.grandTotal}
-                            </Typography>
-                          </Box>
+                          {[
+                            { label: receiptOptions?.subtotalText, value: invoiceDetails?.subTotal, translation: 'المجموع الفرعي' },
+                            { label: 'Vat Total', value: invoiceDetails?.vatTotal, translation: 'إجمالي ضريبة القيمة المضافة' },
+                            { label: 'Tip Total', value: invoiceDetails?.tipTotal, translation: 'إجمالي البقشيش' },
+                            { label: receiptOptions?.grandtotalText, value: invoiceDetails?.grandTotal, translation: 'المجموع الكلي' },
+                          ].map((item, index) => (
+                            <Box
+                              key={index}
+                              sx={{
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                mb: '5px',
+                                '@media print': {
+                                  flexWrap: 'wrap',
+                                },
+                              }}
+                            >
+                              <Typography
+                                fontSize={16}
+                                fontWeight={400}
+                              >
+                                {item.label}:
+                                <Typography
+                                  component="span"
+                                  fontSize={12}
+                                  fontWeight="bold"
+                                  sx={{
+                                    display: 'block',
+                                    '@media screen': {
+                                      display: 'none',
+                                    },
+                                  }}
+                                >
+                                  {item.translation}
+                                </Typography>
+                              </Typography>
+                              <Typography
+                                fontSize={16}
+                                fontWeight={600}
+                              >
+                                {invoiceDetails?.currencyType} {item.value}
+                              </Typography>
+                            </Box>
+                          ))}
                           {invoiceDetails?.paymentHistory?.length > 0 && (
                             <Box
                               sx={{

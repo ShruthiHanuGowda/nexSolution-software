@@ -4,7 +4,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
-import { Body2, Box, IconButton } from '@flyksoft/design';
+import { Avatar, Body2, Box, IconButton } from '@flyksoft/design';
 import { FAQSvg } from '@flyksoft/icons/svg/common/FAQSvg';
 import { LogoutSvg } from '@flyksoft/icons/svg/common/LogoutSvg';
 import { ProfileSvg } from '@flyksoft/icons/svg/common/ProfileSvg';
@@ -12,7 +12,6 @@ import { SettingSvg } from '@flyksoft/icons/svg/common/SettingSvg';
 import { SubscriptionSvg } from '@flyksoft/icons/svg/common/SubscriptionSvg';
 import { ROUTES } from '@flyksoft/routes/router';
 
-import HeaderAvatarImg from '../../../../../../../../public/headerAvatarImg.jpg';
 export const HeaderAvatar = () => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -38,11 +37,12 @@ export const HeaderAvatar = () => {
           padding: '0',
         }}
       >
-        <img
-          src={HeaderAvatarImg}
-          width={'100%'}
-          height={'100%'}
-          loading='lazy'
+        <Avatar
+          sx={{
+            width: '43px',
+            height: '43px',
+            backgroundColor: '#808080', // Static dark gray color
+          }}
         />
       </IconButton>
       <Menu
