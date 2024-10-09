@@ -253,12 +253,12 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 }}
                 name={'startDate'}
                 // value={formik.values.startDate}
-                format='DD-MM-YYYY'
+                format='YYYY-MM-DD'
                 // defaultValue={formik.values.startDate}
                 onChange={(e: any) => {
                   formik.setFieldValue(
                     'startDate',
-                    dayjs(e).format('DD-MM-YYYY')
+                    dayjs(e).format('YYYY-MM-DD')
                   );
                 }}
               />
@@ -278,7 +278,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
               </Select> */}
               <Body2 fontSize={12}>
                 {t('This promotion will be active starting')}
-                {dayjs(formik.values.startDate).format('DD-MM-YYYY')}
+                {dayjs(formik.values.startDate).format('YYYY-MM-DD')}
               </Body2>
             </Grid>
             <Grid item mb={2} mr={3}>
@@ -291,7 +291,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
               >
                 {t('End Date')}
               </Body2>
-              {/* {dayjs(formik.values.endDate).format('DD-MM-YYYY')} */}
+              { }
               <StyledDatePicker
                 sx={{
                   width: '100%',
@@ -300,7 +300,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                   },
                 }}
                 name={'endDate'}
-                format='DD-MM-YYYY'
+                format='YYYY-MM-DD'
                 // value={formik.values.endDate}
                 // defaultValue={formik.values.endDate}
                 // onChange={formik.handleChange}
@@ -311,9 +311,9 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                   );
                 }}
 
-                // value={dayjs(formik.values.endDate).format('DD-MM-YYYY')}
-                // onChange={formik.handleChange}
-                // renderInput={(params) => <TextField {...params} />}
+              // value={dayjs(formik.values.endDate).format('YYYY-MM-DD')}
+              // onChange={formik.handleChange}
+              // renderInput={(params) => <TextField {...params} />}
               />
               {/* <Select
                 // onChange={(value) => {

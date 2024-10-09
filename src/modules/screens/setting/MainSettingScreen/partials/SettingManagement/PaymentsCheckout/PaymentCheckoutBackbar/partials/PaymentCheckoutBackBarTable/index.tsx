@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import {
   Button,
   Paper,
@@ -19,6 +17,8 @@ import {
   useDeleteBackBar,
 } from 'apis/settings/backbar/useBackBar';
 import dayjs from 'dayjs';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { AddSvg, DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
 import { ShowSvg } from '@flyksoft/icons/svg/common/ShowSvg';
@@ -125,8 +125,8 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
             },
           }}
           name={'startDate'}
-          // value={dayjs(date).format('DD-MM-YYYY')}
-          format='DD-MM-YYYY'
+          // value={dayjs(date).format('YYYY-MM-DD')}
+          format='YYYY-MM-DD'
           // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
           // defaultValue={'June 20, 2024'}
 
@@ -134,8 +134,8 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
           onChange={(e: any) => {
             setQueryBackbar({
               ...quaryBackbar,
-              startDate: dayjs(e).format('DD-MM-YYYY'),
-              endDate: dayjs(e).format('DD-MM-YYYY'),
+              startDate: dayjs(e).format('YYYY-MM-DD'),
+              endDate: dayjs(e).format('YYYY-MM-DD'),
             });
           }}
         />
@@ -227,7 +227,7 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
               data &&
               data.results.map((item) => {
                 return (
-                  <TableRow key={item.id} onClick={() => {}}>
+                  <TableRow key={item.id} onClick={() => { }}>
                     <TableCell># {item.backbarNumber}</TableCell>
                     <TableCell>
                       {dayjs(item.date).format('DD-MM-YYYY')}

@@ -326,12 +326,12 @@ export const AddDiscount = ({ edit }) => {
                       boxShadow: 'none',
                     },
                   }}
-                  format='DD-MM-YYYY'
+                  format='YYYY-MM-DD'
                   onChange={(e) => {
                     if (e && dayjs(e).isValid()) {
                       setFieldValue(
                         'startDate',
-                        dayjs(e).format('DD-MM-YYYY')
+                        dayjs(e).format('YYYY-MM-DD')
                       );
                     }
                   }}
@@ -482,7 +482,7 @@ export const AddDiscount = ({ edit }) => {
                         },
                       }}
                       id='endExptDate'
-                      format='DD-MM-YYYY'
+                      format='YYYY-MM-DD'
                       onChange={(date) => {
                         if (date && dayjs(date).isValid()) {
                           setFieldValue('expires', {

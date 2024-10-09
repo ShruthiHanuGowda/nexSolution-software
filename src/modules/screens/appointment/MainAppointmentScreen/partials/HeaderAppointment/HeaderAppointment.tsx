@@ -96,7 +96,7 @@ export const HeaderAppointment = ({
             setSelectedDate(date);
           }}
           slots={{ textField: (params) => <TextField {...params} /> }}
-          format="YYYY/DD/MM"
+          format='YYYY/MM/DD'
         />
       </Box>
 
@@ -153,14 +153,11 @@ export const HeaderAppointment = ({
       <Box sx={{ display: 'flex', gap: 1 }}>
         <IconButton
           onClick={() => {
-            createInvoice.mutate(
-              {} as any,
-              {
-                onSuccess: (data) => {
-                  setSingleCheckoutDrawer(data.id);
-                },
-              }
-            );
+            createInvoice.mutate({} as any, {
+              onSuccess: (data) => {
+                setSingleCheckoutDrawer(data.id);
+              },
+            });
           }}
           sx={{
             backgroundColor: (theme) => theme.palette.primary.main,
