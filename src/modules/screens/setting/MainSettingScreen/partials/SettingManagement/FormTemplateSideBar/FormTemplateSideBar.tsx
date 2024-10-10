@@ -13,14 +13,14 @@ import constants from "./../../../../../../../constants/constants";
 const ApiURL = constants.API_URL;
 
 export const FormTemplateSideBar = () => {
-  const { displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails }: any = useContext(AppContext)
+  const { resultFormData, setFormListId, displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails }: any = useContext(AppContext)
   const navigate = useNavigate();
   const location = useLocation();
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
 
-  console.log("displayFormList", displayformDetails)
+  console.log("display", displayFormList, displayformDetails)
 
   useEffect(() => {
     const fetchData = async () => {
@@ -41,10 +41,10 @@ export const FormTemplateSideBar = () => {
     };
 
     fetchData();
-  }, [displayFormList]);
+  }, [resultFormData, displayformDetails]);
 
   const handleClick = async (id) => {
-    console.log("id", id)
+    setFormListId(id)
     navigate('/en/setting/form-templates/survey/detail')
     const headers = {
       'Content-Type': 'application/json',

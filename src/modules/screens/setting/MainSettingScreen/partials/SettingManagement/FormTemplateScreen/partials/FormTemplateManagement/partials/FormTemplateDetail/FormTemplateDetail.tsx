@@ -5,19 +5,54 @@ import { Box, Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
+import { TextField } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { useContext } from 'react';
+import axios from 'axios';
+import constants from 'constants/constants';
+import { useContext, useState } from 'react';
+const ApiURL = constants.API_URL;
 
 export const FormTemplateDetail = (props: any) => {
-  const { displayformDetails }: any = useContext(AppContext)
+  const { displayformDetails, formListId }: any = useContext(AppContext);
+  const theme = useTheme();
 
-  console.log("displayformDetailsssssss", displayformDetails)
+  console.log("displayformDetails", displayformDetails, formListId)
+
+  // State to manage edit mode and form details
+  const [isEditing, setIsEditing] = useState(false);
+  const [formDetails, setFormDetails] = useState({
+    name: displayformDetails.name,
+    description: displayformDetails.description,
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    console.log("name, value", name, value)
+    setFormDetails((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleEditToggle = async () => {
+    if (isEditing) {
+      // Save changes
+      try {
+        const response = await axios.put(`${ApiURL}/form`, {
+          id: formListId,
+          name: formDetails.name,
+          description: formDetails.description,
+        });
+        console.log('Saved successfully:', response.data);
+      } catch (error) {
+        console.error('Error saving details:', error);
+      }
+    }
+    setIsEditing(!isEditing);
+  };
 
   const categoryData = [
-    { title: 'Name', description: displayformDetails.name },
-    { title: 'Description', description: displayformDetails.description },
+    { title: 'Name', key: 'name' },
+    { title: 'Description', key: 'description' },
   ];
-  const theme = useTheme();
+
   return (
     <Grid container lg={10} sx={{ width: '100%' }}>
       <Grid
@@ -25,9 +60,9 @@ export const FormTemplateDetail = (props: any) => {
         p={2}
         lg={11}
         sx={{
-          borderRadius: (theme: any) => theme.spacing(2.5),
-          border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
-          backgroundColor: (theme: any) => theme.palette.background.paper,
+          borderRadius: (theme) => theme.spacing(2.5),
+          border: (theme) => `2px solid ${theme.palette.grey[200]}`,
+          backgroundColor: (theme) => theme.palette.background.paper,
           width: '550px',
           [theme.breakpoints.down('sm')]: {
             width: 'auto',
@@ -43,9 +78,8 @@ export const FormTemplateDetail = (props: any) => {
           <Button
             sx={{
               borderRadius: (theme) => theme.spacing(1.5),
-              backgroundColor: (theme: any) => theme.palette.background.paper,
-              border: (theme: any) =>
-                `1px solid ${theme.palette.grey[400]} !important`,
+              backgroundColor: (theme) => theme.palette.background.paper,
+              border: (theme) => `1px solid ${theme.palette.grey[400]} !important`,
               color: 'black !important',
               p: 1,
               py: 1,
@@ -56,29 +90,41 @@ export const FormTemplateDetail = (props: any) => {
             variant='outlined'
             size='small'
             startIcon={<EditSvg />}
-            onClick={() => props.setEditMode(true)}
+            onClick={handleEditToggle}
           >
-            Edit
+            {isEditing ? 'Save' : 'Edit'}
           </Button>
         </Grid>
+
         {categoryData.map((data) => (
-          <Grid item mt={2.5}>
+          <Grid item mt={2.5} key={data.title}>
             <Body1
-              sx={{
-                color: '#808080',
-              }}
+              sx={{ color: '#808080' }}
               fontWeight={600}
               fontSize={16}
               mb={0.5}
             >
               {data.title}
             </Body1>
-            <Body2 fontSize={15} fontWeight={500}>
-              {data.description}
-            </Body2>
+            {isEditing ? (
+              <TextField
+                name={data.key} // Use lower case for name
+                value={formDetails[data.key]}
+                onChange={handleInputChange}
+                fullWidth
+                InputProps={{
+                  readOnly: !isEditing, // Ensure it's not read-only when editing
+                }}
+              />
+            ) : (
+              <Body2 fontSize={15} fontWeight={500}>
+                {formDetails[data.key]}
+              </Body2>
+            )}
           </Grid>
         ))}
       </Grid>
+
       <Grid
         container
         p={3}
