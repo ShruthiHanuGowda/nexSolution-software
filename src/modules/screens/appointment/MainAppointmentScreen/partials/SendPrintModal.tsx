@@ -608,7 +608,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                                 {row.actualPrice}
                               </TableCell>
                               <TableCell align='center'>
-                                {row.actualPrice - row.discountedPrice}
+                                {row.price - row.discountedPrice}
                               </TableCell>
                               {!receiptOptions?.enableHideVat && (
                                 <TableCell align='center'>
