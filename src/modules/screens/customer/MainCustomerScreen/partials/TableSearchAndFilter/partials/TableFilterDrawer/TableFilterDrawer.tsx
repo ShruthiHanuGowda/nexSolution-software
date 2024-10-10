@@ -45,7 +45,7 @@ export interface CustomerQuery {
   page: number;
   itemCount: number;
 }
-const initialCustomerQuery: CustomerQuery = {
+export const initialCustomerQuery: CustomerQuery = {
   query: null,
   hadFirstAppointment: initialAppointmentDate,
   hadAppointment: initialAppointmentDate,
