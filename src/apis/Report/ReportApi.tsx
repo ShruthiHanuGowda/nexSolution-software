@@ -129,12 +129,47 @@ export interface serviceSalesReportResponse {
   giftRedemption: number
 }
 
+export interface giftCardSalesReportRequest {
+  startDate: string,
+  endDate?: string,
+  // export?: boolean
+}
+
+export interface giftCardSalesReportResponse {
+  results: {
+    customer: {
+      firstName: string,
+      lastName: string,
+      id: string
+    },
+    purchaseBy: {
+      firstName: string,
+      lastName: string,
+      id: string
+    },
+    code: string,
+    balance: number,
+    purchaseDate: string,
+    price: number
+  }[],
+}
+
 export const serviceSalesReportApi = async (query: serviceSalesReportRequest): Promise<serviceSalesReportResponse> => {
   const response = await axios.post(`${BASE_URL}/serviceSalesReport`, query);
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
   return response.data;
+}
+
+export const giftCardSalesReportAPI = async (query: giftCardSalesReportRequest): Promise<giftCardSalesReportResponse> => {
+  console.log("gift card", `${BASE_URL}/giftcards`)
+  const response = await axios.get(`${BASE_URL}/giftcards`, { params: query })
+  console.log("response", response)
+  if (response.status !== 200) {
+    throw new Error(response.statusText)
+  }
+  return response.data
 }
 
 export const serviceSalesReportDownloadApi = async (query: serviceSalesReportRequest): Promise<{ file: string }> => {
@@ -144,6 +179,14 @@ export const serviceSalesReportDownloadApi = async (query: serviceSalesReportReq
   }
   return response.data;
 }
+
+// export const giftCardReportDownloadApi = async (query: giftCardSalesReportRequest): Promise<{ file: string }> => {
+//   const response = await axios.post(`${BASE_URL}/serviceSalesReport/export`, { ...query, export: true });
+//   if (response.status !== 200) {
+//     throw new Error(response.statusText);
+//   }
+//   return response.data;
+// }
 
 
 export interface productSalesReportRequest {

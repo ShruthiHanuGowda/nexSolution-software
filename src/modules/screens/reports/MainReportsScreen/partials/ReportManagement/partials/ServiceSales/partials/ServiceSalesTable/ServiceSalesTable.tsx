@@ -1,6 +1,6 @@
+import { serviceSalesReportResponse } from 'apis/Report/ReportApi';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import { serviceSalesReportResponse } from 'apis/Report/ReportApi';
 
 import {
   Paper,
@@ -26,6 +26,7 @@ interface ServiceSalesTableProps {
   data: serviceSalesReportResponse;
 }
 export const ServiceSalesTable: FC<ServiceSalesTableProps> = ({ data }) => {
+  console.log("data", data)
   const { t } = useTranslation();
   return (
     <TableContainer

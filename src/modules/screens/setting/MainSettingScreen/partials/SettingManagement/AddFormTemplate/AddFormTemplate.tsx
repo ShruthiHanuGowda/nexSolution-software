@@ -21,9 +21,6 @@ export const AddFormTemplate = (props) => {
   const matches = useMediaQuery('(min-width:900px)');
 
   const handleClick = async () => {
-    // setResultData(formData.name)
-    console.log("formData", formData)
-
     const headers = {
       'Content-Type': 'application/json',
       'token': constants.ACCESS_TOKEN
@@ -44,7 +41,6 @@ export const AddFormTemplate = (props) => {
     const { name, value } = e.target
     setFormData({ ...formData, [name]: value });
   }
-
 
   return (
     <>
