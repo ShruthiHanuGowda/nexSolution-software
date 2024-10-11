@@ -15,6 +15,7 @@ export const MarketingSidebar = () => {
       title: t('Email & Text Marketing'),
       url: ROUTES.SETTING_MARKETING_HOME.main.href,
     },
+    { title: t('Integrations'), url: ROUTES.SETTING_MARKETING_INTEGRATIONS_HOME.main.href },
     { title: t('Photos'), url: ROUTES.SETTING_MARKETING_PHOTOS_HOME.main.href },
   ];
 

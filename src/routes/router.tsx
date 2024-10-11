@@ -194,6 +194,7 @@ import MainDashboardScreen from '@flyksoft/modules/screens/dashboard/MainDashboa
 import MainEmployeesScreen from '@flyksoft/modules/screens/employees/MainEmployeesScreen/MainEmployeesScreen';
 import MainProductScreen from '@flyksoft/modules/screens/product/MainProductScreen/MainProductScreen';
 import MainReportsScreen from '@flyksoft/modules/screens/reports/MainReportsScreen/MainReportsScreen';
+import { IntegrationsHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Integeration/IntegrationsHome';
 import { Providers } from '@flyksoft/system';
 
 export const ROUTES = {
@@ -1455,12 +1456,19 @@ export const ROUTES = {
       title: 'Setting',
     },
   },
-
   SETTING_MARKETING_PHOTOS_HOME: {
     main: {
       icon: <SettingHomeSvg />,
       path: '/setting/marketing/photos/home',
       href: accessRoutes('/setting/marketing/photos/home'),
+      title: 'Setting',
+    },
+  },
+  SETTING_MARKETING_INTEGRATIONS_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/integrations/home',
+      href: accessRoutes('/setting/marketing/integrations/home'),
       title: 'Setting',
     },
   },
@@ -2822,6 +2830,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MARKETING_PHOTOS_HOME.main.path
               ),
               element: <PhotosHome />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_INTEGRATIONS_HOME.main.path
+              ),
+              element: <IntegrationsHome />,
             },
             {
               path: defineRoutes(
