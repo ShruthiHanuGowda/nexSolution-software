@@ -427,6 +427,13 @@ const MainAppointmentScreen = () => {
     });
   };
   function renderEventContent(eventInfo) {
+    const isWorkingHour1 = eventInfo.event.extendedProps.workingHour === false;
+
+    // If it's a working hour event (background), don't render any content
+    if (isWorkingHour1) {
+      return null;
+    }
+
     // Format the start and end times
     const startTime = eventInfo?.event?.start
       ? new Date(`1970/01/01 ${eventInfo?.event?.start?.toLocaleTimeString()}`)
@@ -864,31 +871,58 @@ const MainAppointmentScreen = () => {
   const createBusinessHoursEvents = (employee) => {
     return (employee?.workingHours || []).flatMap((wh) => {
       const workingDate = new Date(wh.date).toISOString().split('T')[0]; // YYYY-MM-DD
-      // If isNotWorking is true, return an event for each hour of the day
-      if (wh.isNotWorking) {
-        return Array.from({ length: 24 }, (_, i) => ({
-          groupId: 'testGroupId',
-          start: `00:00:00`,
-          end: `00:00:00`,
-          display: 'inverse-background',
+
+      // If isNotWorking is true or times is empty, return a full-day non-working event
+      if (wh.isNotWorking || wh.times?.length === 0) {
+        console.log(`Creating non-working day background for: ${workingDate}`);
+        return [{
+          groupId: 'businessHours',
+          start: `${workingDate}T00:00:00`,
+          end: `${workingDate}T23:59:59`,
+          display: 'background',
           color: '#B0B0B0',
           extendedProps: {
             workingHour: false,
           },
-        }));
+        }];
       }
-      return (wh.times || []).map((time) => {
-        return {
-          groupId: 'testGroupId',
-          start: `${workingDate}T${time.startAt}`,
-          end: `${workingDate}T${time.endAt}`,
-          display: 'inverse-background',
+
+      // For working days, create events for non-working hours
+      const workingHourEvents = [];
+      let currentTime = '00:00:00';
+
+      wh.times.forEach((time) => {
+        // Add non-working hour before the shift starts
+        if (currentTime !== time.startAt) {
+          workingHourEvents.push({
+            groupId: 'businessHours',
+            start: `${workingDate}T${currentTime}`,
+            end: `${workingDate}T${time.startAt}`,
+            display: 'background',
+            color: '#B0B0B0',
+            extendedProps: {
+              workingHour: false,
+            },
+          });
+        }
+        currentTime = time.endAt;
+      });
+
+      // Add non-working hour after the last shift ends
+      if (currentTime !== '23:59:59') {
+        workingHourEvents.push({
+          groupId: 'businessHours',
+          start: `${workingDate}T${currentTime}`,
+          end: `${workingDate}T23:59:59`,
+          display: 'background',
           color: '#B0B0B0',
           extendedProps: {
-            workingHour: true,
+            workingHour: false,
           },
-        };
-      });
+        });
+      }
+
+      return workingHourEvents;
     });
   };
   const createEvents = (item) => {

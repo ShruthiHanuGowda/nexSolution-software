@@ -1,20 +1,25 @@
-import { useState, useEffect } from 'react'
-import { Box, H5 } from '@flyksoft/design';
-import { Avatar, Grid, Typography } from '@mui/material';
-import { Button, ButtonBase, Hidden } from '@mui/material';
+import { Body2, Box } from '@flyksoft/design';
 import { EditSvg } from '@flyksoft/icons/svg';
-import AvatarImg from '../../../../../../public/headerAvatarImg.jpg';
-import { Body2 } from '@flyksoft/design';
-import { Link, useParams } from 'react-router-dom';
-import { useLocation } from 'react-router';
+import { Avatar, ButtonBase, Grid, Typography } from '@mui/material';
+import { useEffect, useState } from 'react';
+// import AvatarImg from '../../../../../../public/headerAvatarImg.jpg';
+import { Notificaitons } from './partials/Notifications/Notifications';
 import { Password } from './partials/Password/Password';
 import { Preferences } from './partials/Preferences/Preferences';
-import { Notificaitons } from './partials/Notifications/Notifications';
 import { Services } from './partials/Services/Services';
 const SideTabs = ['Password', 'Preferences', 'Notifications', 'Services'];
 
 export const UserProfile = () => {
   const [page, setPage] = useState('Password');
+  const [username, setUsername] = useState('');
+
+  useEffect(() => {
+    const storedLoginData = localStorage.getItem('loginData');
+    if (storedLoginData) {
+      const loginData = JSON.parse(storedLoginData);
+      setUsername(loginData.username || '');
+    }
+  }, []);
 
   const handlePageClick = (page: string) => {
     setPage(page);
@@ -77,9 +82,9 @@ export const UserProfile = () => {
                 lg: '136px',
                 xs: '84px',
               },
+              backgroundColor: '#808080'
             }}
-            alt='Remy Sharp'
-            src={AvatarImg}
+            alt='User Avatar'
           />
           <ButtonBase
             sx={{
@@ -99,11 +104,9 @@ export const UserProfile = () => {
         </Box>
         <Box>
           <Body2 ml={2} fontSize={28} fontWeight={600}>
-            Shina Gravand
+            {username}
           </Body2>
-          <Body2 ml={2} mt={2} fontSize={20} fontWeight={500}>
-            test@gmail.com
-          </Body2>
+          {/* Removed email display */}
         </Box>
       </Box>
       <Box mt={4} sx={{

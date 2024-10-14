@@ -743,6 +743,8 @@ export const useGetNotifications = () => {
     },
     {
       enabled: !!loginResponse?.accessToken,
+      refetchInterval: 1 * 60 * 1000, // Refetch every 1 minutes (60,000 milliseconds)
+      refetchIntervalInBackground: true, // Optional: Refetch even when the tab is in the background
     }
   );
 };

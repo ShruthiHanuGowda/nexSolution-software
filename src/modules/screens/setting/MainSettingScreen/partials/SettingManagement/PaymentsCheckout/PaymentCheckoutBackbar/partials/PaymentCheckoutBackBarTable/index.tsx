@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import {
+  Box,
   Button,
+  Pagination,
   Paper,
   styled,
   Table,
@@ -9,16 +9,20 @@ import {
   TableCell,
   TableContainer,
   TableHead,
+  TablePagination,
   TableRow,
   Typography,
 } from '@mui/material';
-import { DatePicker } from '@mui/x-date-pickers';
 import { allBackbarProps } from 'apis/settings/backbar/backBarApi';
 import {
   useAllBackBar,
   useDeleteBackBar,
 } from 'apis/settings/backbar/useBackBar';
 import dayjs from 'dayjs';
+import { useEffect, useState } from 'react';
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
+import { useTranslation } from 'react-i18next';
 
 import { AddSvg, DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
 import { ShowSvg } from '@flyksoft/icons/svg/common/ShowSvg';
@@ -28,16 +32,11 @@ import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import PaymentCheckoutNewBackbar from '../PaymentCheckoutBackBarNew';
 
 const StyledDatePicker = styled(DatePicker)({
-  flexShrink: 0,
-  width: '245px',
-  border: 'none',
-  '& .MuiInputBase-root': {
-    borderColor: '#E0E0E0',
-  },
-  '& .MuiInputBase-root input': {
-    padding: '11px 14px',
-    borderColor: '#E0E0E0',
-  },
+  width: '300px',
+  padding: '10px',
+  border: '1px solid #E0E0E0',
+  borderRadius: '4px',
+  fontSize: '14px',
 });
 
 const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
@@ -55,13 +54,24 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
     showDialog: false,
   });
   const { t } = useTranslation();
-  const { data, refetch } = useAllBackBar(quaryBackbar);
+  const {
+    data,
+    refetch,
+    page,
+    itemCount,
+    handlePageChange,
+    handleItemCountChange,
+    handleDateRangeChange: handleApiDateRangeChange,
+    totalPages,
+    totalItems,
+    isLoading,
+  } = useAllBackBar(quaryBackbar);
 
   const deleteFunction = useDeleteBackBar();
 
   useEffect(() => {
     refetch();
-  }, []);
+  }, [quaryBackbar]);
 
   useEffect(() => {
     if (!canEdit.showDialog) {
@@ -69,6 +79,20 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
     }
   }, [canEdit.showDialog]);
 
+  const handleDateRangeChange = (dates: [Date | null, Date | null]) => {
+    const [start, end] = dates;
+    const newStartDate = start ? dayjs(start).format('YYYY-MM-DD') : null;
+    const newEndDate = end ? dayjs(end).format('YYYY-MM-DD') : null;
+
+    setQueryBackbar({
+      ...quaryBackbar,
+      startDate: newStartDate,
+      endDate: newEndDate,
+      page: 1, // Reset to first page when changing date range
+    });
+
+    handleApiDateRangeChange(newStartDate, newEndDate);
+  };
   if (canView.showDialog) {
     return (
       <PaymentCheckoutNewBackbar
@@ -92,54 +116,42 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
   }
   return (
     <>
-      <Typography
-        variant='body1'
-        color='initial'
-        fontSize={13}
-        sx={{
-          color: '#808080',
-          fontWeight: '500',
-          display: 'inline-block',
-          ml: '32px',
-          mb: '32px',
-        }}
-      >
-        {t('Date')}
-        <StyledDatePicker
-          sx={{
-            width: '100%',
-            mt: '8px',
-            bgcolor: 'white',
-            fontSize: '14px',
-            borderColor: (theme) => theme.palette.grey['200'],
-            '& .MuiInputBase-root input': {
-              padding: '11px 14px',
-              borderColor: (theme) => theme.palette.grey['200'],
-              fontSize: '14px',
-            },
-            '& .MuiButtonBase-root': {
-              margin: '-14px',
-              padding: '5px',
-              border: 'none',
-              boxShadow: 'none',
-            },
-          }}
-          name={'startDate'}
-          // value={dayjs(date).format('DD-MM-YYYY')}
-          format='DD-MM-YYYY'
-          // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
-          // defaultValue={'June 20, 2024'}
-
-          // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
-          onChange={(e: any) => {
-            setQueryBackbar({
-              ...quaryBackbar,
-              startDate: dayjs(e).format('DD-MM-YYYY'),
-              endDate: dayjs(e).format('DD-MM-YYYY'),
-            });
-          }}
+      <Box sx={{ pr: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 2 }}>
+        <Box>
+          <Typography
+            variant='body1'
+            color='initial'
+            fontSize={13}
+            sx={{
+              color: '#808080',
+              fontWeight: '500',
+              display: 'inline-block',
+              ml: '32px',
+              mb: '8px',
+              mr: '8px'
+            }}
+          >
+            {t('Date Range')}
+          </Typography>
+          <StyledDatePicker
+            selectsRange={true}
+            startDate={quaryBackbar.startDate ? new Date(quaryBackbar.startDate) : null}
+            endDate={quaryBackbar.endDate ? new Date(quaryBackbar.endDate) : null}
+            onChange={handleDateRangeChange}
+            isClearable={true}
+            placeholderText="Select date range"
+          />
+        </Box>
+        <TablePagination
+          component="div"
+          count={totalItems}
+          page={page - 1}
+          onPageChange={(_, newPage) => handlePageChange(newPage + 1)}
+          rowsPerPage={itemCount}
+          onRowsPerPageChange={(event) => handleItemCountChange(parseInt(event.target.value, 10))}
+          rowsPerPageOptions={[5, 10, 15, 25, 50]}
         />
-      </Typography>
+      </Box>
       <Button
         sx={{
           borderRadius: (theme) => theme.spacing(1.5),
@@ -217,17 +229,19 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
               },
             }}
           >
-            {data && data.results.length <= 0 ? (
-              <TableRow key={'index0'}>
-                <TableCell colSpan={4} sx={{ textAlign: 'center' }}>
-                  no Data
-                </TableCell>
+            {isLoading ? (
+              <TableRow>
+                <TableCell colSpan={5} align="center">Loading...</TableCell>
+              </TableRow>
+            ) : data && data.results.length <= 0 ? (
+              <TableRow>
+                <TableCell colSpan={5} align="center">No Data</TableCell>
               </TableRow>
             ) : (
               data &&
               data.results.map((item) => {
                 return (
-                  <TableRow key={item.id} onClick={() => {}}>
+                  <TableRow key={item.id} onClick={() => { }}>
                     <TableCell># {item.backbarNumber}</TableCell>
                     <TableCell>
                       {dayjs(item.date).format('DD-MM-YYYY')}
@@ -293,6 +307,15 @@ const PaymentCheckoutBackBarTable = ({ setNewBackBar }: any) => {
           </TableBody>
         </Table>
       </TableContainer>
+
+      <Pagination
+        count={totalPages}
+        page={page}
+        onChange={(_, newPage) => handlePageChange(newPage)}
+        sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}
+      />
+
+
     </>
   );
 };

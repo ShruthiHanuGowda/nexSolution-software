@@ -570,7 +570,7 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                   }}
                 >
                   {[
-                    { value: 'service', label: t('Service pricing') },
+                    // { value: 'service', label: t('Service pricing') },
                     { value: 'custom', label: t('Custom pricing') },
                     { value: 'percent', label: t('Percentage discount') },
                     { value: 'free', label: t('Free') },
@@ -595,24 +595,40 @@ export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
                 <InputText
                   size='small'
                   placeholder={t('Enter the number')}
-                  value={values.discountType === 'custom' ? values.customPrice.toFixed(2) : values.discount}
+                  value={values.discountType === 'custom' ? values.customPrice : values.discount}
                   id={values.discountType === 'custom' ? 'customPrice' : 'discount'}
                   onChange={(e) => {
-                    const value = parseFloat(e.target.value);
+                    const inputValue = e.target.value;
                     if (values.discountType === 'custom') {
-                      setFieldValue('customPrice', parseFloat(value.toFixed(2)));
-                      const originalTotal = services.reduce((total, service) => total + service.price, 0);
-                      const discountPercentage = ((originalTotal - value) / originalTotal) * 100;
-                      setFieldValue('discount', discountPercentage > 0 ? parseFloat(discountPercentage.toFixed(2)) : 0);
+                      setFieldValue('customPrice', inputValue);
+                      if (inputValue !== '') {
+                        const numericValue = parseFloat(inputValue);
+                        const originalTotal = services.reduce((total, service) => total + service.price, 0);
+                        const discountPercentage = ((originalTotal - numericValue) / originalTotal) * 100;
+                        setFieldValue('discount', discountPercentage > 0 ? discountPercentage.toFixed(2) : '0');
+                      } else {
+                        setFieldValue('discount', '0');
+                      }
                     } else {
-                      setFieldValue('discount', parseFloat(value.toFixed(2)));
+                      setFieldValue('discount', inputValue);
                     }
                   }}
-                  onBlur={handleBlur}
-                  type='number'
+                  onBlur={(e) => {
+                    handleBlur(e);
+                    const value = e.target.value;
+                    if (value !== '') {
+                      const numericValue = parseFloat(value);
+                      if (values.discountType === 'custom') {
+                        setFieldValue('customPrice', numericValue.toFixed(2));
+                      } else {
+                        setFieldValue('discount', numericValue.toFixed(2));
+                      }
+                    }
+                  }}
+                  type='text'
                   inputProps={{
-                    min: 0,
-                    max: values.discountType === 'percent' ? 100 : undefined,
+                    inputMode: 'decimal',
+                    pattern: '[0-9]*[.]?[0-9]*',
                   }}
                   disabled={values.discountType === 'service' || values.discountType === 'free'}
                 />

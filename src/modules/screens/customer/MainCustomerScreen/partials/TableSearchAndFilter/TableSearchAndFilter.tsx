@@ -5,14 +5,25 @@ import { useTranslation } from 'react-i18next';
 import { Box, IconButton, InputText } from '@flyksoft/design';
 import { FilterSvg, SearchSvg } from '@flyksoft/icons/svg';
 
-import { customerQuerySearch, TableFilterDrawer } from './partials';
+import { Button } from '@mui/material';
+import { customerQuerySearch, initialCustomerQuery, TableFilterDrawer } from './partials';
 
 export const TableSearchAndFilter = () => {
   const [openTableFilterDrawer, setOpenTableFilterDrawer] =
     useState<boolean>(false);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
   const { t } = useTranslation();
-
+  const hasFilter =
+    customerFilter?.query ||
+    customerFilter?.hadFirstAppointment?.start ||
+    customerFilter?.hadAppointment?.start ||
+    customerFilter?.futureAppointment?.start ||
+    customerFilter?.hadFirstAppointment?.end ||
+    customerFilter?.hadAppointment?.end ||
+    customerFilter?.futureAppointment?.end ||
+    customerFilter?.lastAppointmentMinDaysAgo ||
+    customerFilter?.hadAppointmentWith ||
+    customerFilter?.service;
   return (
     <>
       <Box
@@ -62,6 +73,17 @@ export const TableSearchAndFilter = () => {
         >
           <FilterSvg />
         </IconButton>
+        {hasFilter && (
+          <Button
+            sx={{ px: 1, mr: 1 }}
+            variant='outlined'
+            onClick={() =>
+              setCustomerFilter(initialCustomerQuery)
+            }
+          >
+            {t('Clear Filters')}
+          </Button>
+        )}
         <TableFilterDrawer
           open={openTableFilterDrawer}
           onClose={() => setOpenTableFilterDrawer(false)}
