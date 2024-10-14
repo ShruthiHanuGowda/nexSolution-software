@@ -26,7 +26,7 @@ interface ServiceSalesTableProps {
   data: serviceSalesReportResponse;
 }
 export const ServiceSalesTable: FC<ServiceSalesTableProps> = ({ data }) => {
-  console.log("data", data)
+  console.log("data data", data)
   const { t } = useTranslation();
   return (
     <TableContainer

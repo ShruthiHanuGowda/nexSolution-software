@@ -72,28 +72,32 @@ export const GiftCardSalesTable: FC<giftCardSalesTableProps> = ({ data }) => {
         >
           {data.results.length > 0 ? (
             <>
-              {data.results.map((row) => (
-                <TableRow sx={{ cursor: 'pointer' }} key={row.customer.firstName}>
-                  <TableCell scope='row'>{row.purchaseDate}</TableCell>
-                  <TableCell scope='row'>{row.code}</TableCell>
-                  <TableCell align='center' scope='row'>
-                    {row.customer.firstName}
-                  </TableCell>
-                  <TableCell align='center' scope='row'>
-                    {row.purchaseBy.firstName}
-                  </TableCell>
-                  <TableCell align='center' scope='row'>
-                    {row.balance}
-                  </TableCell>
-                  <TableCell align='center' scope='row'>
-                    {row.price}
-                  </TableCell>
-                </TableRow>
-              ))}
+              {data.results.map((row) => {
+                const formattedDate = new Date(row.purchaseDate).toISOString().split('T')[0];
+                console.log("formattedDate", formattedDate)
+                return (
+                  <TableRow sx={{ cursor: 'pointer' }} key={row.customer.firstName}>
+                    <TableCell scope='row'>{formattedDate}</TableCell>
+                    <TableCell scope='row'>{row.code}</TableCell>
+                    <TableCell align='center' scope='row'>
+                      {row.customer.firstName}  {row.customer.lastName}
+                    </TableCell>
+                    <TableCell align='center' scope='row'>
+                      {row.purchaseBy.firstName}    {row.purchaseBy.lastName}
+                    </TableCell>
+                    <TableCell align='center' scope='row'>
+                      {row.balance}
+                    </TableCell>
+                    <TableCell align='center' scope='row'>
+                      {row.price}
+                    </TableCell>
+                  </TableRow>
+                )
+              })}
             </>
           ) : (
             <TableRow>
-              <TableCell>{t('No sales for the selected period.')}</TableCell>
+              <TableCell>{t('No gift cards for the selected period.')}</TableCell>
             </TableRow>
           )}
         </TableBody>
