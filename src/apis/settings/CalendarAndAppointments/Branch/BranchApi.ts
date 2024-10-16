@@ -16,12 +16,17 @@ import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { selectedBranchAtom } from 'store/jotai/branch';
 export const useGetBranchDisplayPreferencesQuery = () => {
+  const selectedBranch = useAtomValue(selectedBranchAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   return useQuery<IDisplayPreferencesRes>(
     ['display-preferences'],
     () =>
-      axios.get(`${BASE_URL}/branch/displayPreferences`).then((x) => x.data),
+      axios.get(`${BASE_URL}/branch/displayPreferences`, {
+        headers: {
+          branchId: selectedBranch?.id,
+        },
+      }).then((x) => x.data),
     {
       enabled: !!loginResponse?.accessToken,
       onSuccess: () => {
