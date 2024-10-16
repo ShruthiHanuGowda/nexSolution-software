@@ -14,6 +14,7 @@ import {
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { selectedBranchAtom } from 'store/jotai/branch';
 export const useGetBranchDisplayPreferencesQuery = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
@@ -32,6 +33,7 @@ export const useGetBranchDisplayPreferencesQuery = () => {
 
 export const useEditVisibleHours = () => {
   const queryClient = useQueryClient();
+  const selectedBranch = useAtomValue(selectedBranchAtom);
   const setAlert = useSetAtom(alertAtom);
   const {
     mutateAsync: handleEditVisibleHours,
@@ -40,7 +42,11 @@ export const useEditVisibleHours = () => {
   } = useMutation({
     mutationKey: ['visible-hours'],
     mutationFn: (body: IVisibleHour) =>
-      axios.put(`${BASE_URL}/branch/visibleHours`, body),
+      axios.put(`${BASE_URL}/branch/visibleHours`, body, {
+        headers: {
+          branchId: selectedBranch?.id,
+        },
+      }),
     onSuccess: () => {
       queryClient.refetchQueries(['display-preferences']);
       setAlert({

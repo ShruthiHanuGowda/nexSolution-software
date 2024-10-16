@@ -96,7 +96,6 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
   }, [props.visibleHours]);
 
   const handleEndAtChange = (value: string, weekDay: number) => {
-    console.log("111111111111", value)
     setVisibleHoursList((prevState) => {
       return prevState.map((hour) => {
         if (hour.weekDay === weekDay) {

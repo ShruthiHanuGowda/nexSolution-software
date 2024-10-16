@@ -1068,7 +1068,6 @@ const MainAppointmentScreen = () => {
     );
   }
 
-  console.log("11111111111111", `00:${schedulingOptions?.calendarTimeSize || 20}:00`)
   return (
     <>
       <Box
