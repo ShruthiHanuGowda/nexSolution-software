@@ -24,6 +24,7 @@ import { createRef, RefObject, useEffect, useState } from 'react';
 import './appointment.css';
 
 import { EventClickArg } from '@fullcalendar/core/index.js';
+import { useGetSchedilingOptionsQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
 import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
 import {
@@ -189,6 +190,10 @@ const MainAppointmentScreen = () => {
   const setTimeInfo = useSetAtom(appintmentTimeAtom);
   const [employees, setEmployees] = useState<GetAppointmentsResponse['results'][0]['employee'][]>([]);
   const { data: searchEmployee } = useGetEmployeesSearch(' ');
+
+  const {
+    data: schedulingOptions,
+  } = useGetSchedilingOptionsQuery();
 
   const { data: appointments, isLoading } = useGetAppointments(
     appointmentFilter.employeeIds,
@@ -1063,8 +1068,7 @@ const MainAppointmentScreen = () => {
     );
   }
 
-
-
+  console.log("11111111111111", `00:${schedulingOptions?.calendarTimeSize || 20}:00`)
   return (
     <>
       <Box
@@ -1106,6 +1110,7 @@ const MainAppointmentScreen = () => {
         >
           {(currentView == 'timeGridDay' ? employees : employees?.slice(0))?.map((item) => (
             <AvatarsWrapper
+              key={item?.id}
               sx={{
                 display: 'flex',
                 alignItems: 'center',
@@ -1146,7 +1151,7 @@ const MainAppointmentScreen = () => {
                 dayMaxEvents={true}
                 headerToolbar={false}
                 height='100%'
-                slotDuration='00:15:00'
+                slotDuration={`00:${(schedulingOptions?.calendarTimeSize || 20) < 10 ? '0' : ''}${schedulingOptions?.calendarTimeSize || 20}:00`}
                 slotLabelInterval='01:00:00'
                 allDaySlot={false}
                 initialView={'timeGridDay'}
@@ -1227,7 +1232,7 @@ const MainAppointmentScreen = () => {
                     }
                     eventContent={renderEventContent}
                     eventClick={handleEventClick}
-                    slotDuration='00:15:00'
+                    slotDuration={`00:${(schedulingOptions?.calendarTimeSize || 20) < 10 ? '0' : ''}${schedulingOptions?.calendarTimeSize || 20}:00`}
                     slotLabelInterval='01:00:00'
                     allDaySlot={false}
                     events={[...events, ...businessHoursEvents, ...preview]}

@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { FormLabel, Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useEditBusinessCalendarTimeSize } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { MenuItem, Select } from '@flyksoft/design';
 import { Button } from '@flyksoft/design/components';
@@ -16,6 +16,7 @@ const TIMES = [
   { value: 15, label: '15 minutes' },
   { value: 20, label: '20 minutes' },
   { value: 25, label: '25 minutes' },
+  { value: 30, label: '30 minutes' },
 ];
 interface IAppointmentIncreament {
   isLoading: boolean;
@@ -32,7 +33,7 @@ export const AppointmentIncreament: React.FC<IAppointmentIncreament> = (
   const { handleEditBusinessCalendarTimeSize, isLoading, isSuccess } =
     useEditBusinessCalendarTimeSize();
   const submitEditBusinessCalendarTimeSize = () => {
-    handleEditBusinessCalendarTimeSize({ calendarTimeSize: increament });
+    handleEditBusinessCalendarTimeSize({ calendarTimeSize: increament! });
   };
   useEffect(() => {
     if (props?.calendarTimeSize) setIncreament(props.calendarTimeSize);
