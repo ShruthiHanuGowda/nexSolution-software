@@ -20,7 +20,7 @@ export const useGetBranchDisplayPreferencesQuery = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   return useQuery<IDisplayPreferencesRes>(
-    ['display-preferences'],
+    ['display-preferences', selectedBranch],
     () =>
       axios.get(`${BASE_URL}/branch/displayPreferences`, {
         headers: {
