@@ -81,7 +81,7 @@ export const FormTemplateSideBar = () => {
       </Grid>
       <Grid item>
         {displayFormList &&
-          displayFormList.map((item) => (
+          displayFormList.slice().reverse().map((item) => (
             <Body2
               key={item._id} // Add a unique key for each item
               fontWeight={600}
