@@ -9,60 +9,58 @@ import { ROUTES } from '@flyksoft/routes/router';
 import axios from 'axios';
 import { useContext, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-// import constants from "./../../../../../../../constants/constants";
 
 export const FormTemplateSideBar = () => {
-  const { resultFormData, setFormListId, displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails, isFormVisible, setFormVisible }: any = useContext(AppContext)
+  const { resultFormData, formListId, setFormListId, displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails, isFormVisible, setFormVisible }: any = useContext(AppContext);
   const navigate = useNavigate();
   const location = useLocation();
-  const isActive = (path) => {
+
+  const isActive = (path: string) => {
     return location.pathname.includes(path);
   };
 
-  console.log("display", displayFormList, displayformDetails)
-
+  // Fetch the form list once when the component mounts
   useEffect(() => {
     const fetchData = async () => {
-      // const headers = {
-      //   'Content-Type': 'application/json',
-      //   // 'token': constants.ACCESS_TOKEN
-      // }
       try {
         const res = await axios.get(`${BASE_URL}/forms`);
-        console.log("form list", res)
-        setDisplayFormList(res.data.results)
+        console.log('Latest form list:', res.data.results);
+        setDisplayFormList(res.data.results);
       } catch (error) {
-        console.error('Error posting data:', error);
+        console.error('Error fetching data:', error);
       }
     };
 
     fetchData();
-  }, [resultFormData, displayformDetails]);
+  }, [resultFormData, setDisplayFormList, displayformDetails, formListId]); // Empty dependency array means this will run once when the component mounts
 
-  const handleClick = async (id) => {
-    setFormListId(id)
-    navigate('/en/setting/form-templates/survey/detail')
-    // const headers = {
-    //   'Content-Type': 'application/json',
-    //   'token': constants.ACCESS_TOKEN
-    // }
+  const handleClick = async (id: string) => {
+    setFormListId(id);
+    navigate('/en/setting/form-templates/survey/detail', {
+      state: {
+        name: displayformDetails?.name || '', // Passing name as state
+        description: displayformDetails?.description || '' // Passing description as state
+      }
+    });
     try {
       const res = await axios.get(`${BASE_URL}/form/${id}/details`);
-      console.log("details", res.data)
-      setDisplayformDetails(res.data)
+      console.log('Details:', res.data);
+      setDisplayformDetails(res.data);
     } catch (error) {
-      console.error('Error posting data:', error);
+      console.error('Error fetching form details:', error);
     }
-  }
+  };
 
   const handleClickAdd = () => {
-    navigate(ROUTES.SETTING_ADD_FORM_TEMPLATE.main.href)
-    setFormVisible(true);
-  }
+    setFormListId(null);
+    setDisplayformDetails(null);
+    navigate(ROUTES.SETTING_ADD_FORM_TEMPLATE.main.href);
+    setFormVisible(true); // Set form visible to true for displaying the form
+  };
 
   return (
     <SideBar lean={true}>
-      <Grid container mt={2} direction='column' p={1}>
+      <Grid container mt={2} direction="column" p={1}>
         <Button
           sx={{
             borderRadius: (theme) => theme.spacing(1.5),
@@ -72,8 +70,8 @@ export const FormTemplateSideBar = () => {
             mb: 2,
             fontSize: '14px !important',
           }}
-          variant='contained'
-          size='small'
+          variant="contained"
+          size="small"
           fullWidth
           startIcon={<AddSvg />}
           onClick={handleClickAdd}
@@ -82,24 +80,27 @@ export const FormTemplateSideBar = () => {
         </Button>
       </Grid>
       <Grid item>
-        {
-          displayFormList && displayFormList.map((item) => <Body2
-            fontWeight={600}
-            fontSize={16}
-            mb={2}
-            p={1.5}
-            sx={{
-              cursor: 'pointer',
-              background: isActive('form-template')
-                ? (theme) => theme.palette.grey[100]
-                : (theme) => theme.palette.background.paper,
-              display: 'flex',
-              alignItems: 'center',
-            }}
-            onClick={() => handleClick(item._id)}
-          >
-            {item.name}</Body2>)
-        }
+        {displayFormList &&
+          displayFormList.map((item) => (
+            <Body2
+              key={item._id} // Add a unique key for each item
+              fontWeight={600}
+              fontSize={16}
+              mb={2}
+              p={1.5}
+              sx={{
+                cursor: 'pointer',
+                background: isActive('form-template')
+                  ? (theme) => theme.palette.grey[100]
+                  : (theme) => theme.palette.background.paper,
+                display: 'flex',
+                alignItems: 'center',
+              }}
+              onClick={() => handleClick(item._id)}
+            >
+              {item.name}
+            </Body2>
+          ))}
       </Grid>
     </SideBar>
   );

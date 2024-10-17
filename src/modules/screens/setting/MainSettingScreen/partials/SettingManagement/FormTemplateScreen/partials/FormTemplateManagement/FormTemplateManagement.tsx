@@ -11,13 +11,16 @@ import {
   Grid,
   MenuItem,
 } from '@flyksoft/design/components/importer';
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import { DeleteSvg, ExportSvg, ImportSvg } from '@flyksoft/icons/svg/common';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common copy/MoreDotsSvg';
+import { ROUTES } from '@flyksoft/routes/index';
 import Menu from '@mui/material/Menu';
+import axios from 'axios';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import { useContext } from 'react';
 import { useLocation } from 'react-router';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const SideTabs = [
   { title: 'Detail', route: 'Detail' },
@@ -65,7 +68,8 @@ const MenuItems = [
 ];
 
 export const FormTemplateManagement = (props: any) => {
-  const { displayformDetails }: any = useContext(AppContext)
+  const navigate = useNavigate();
+  const { displayformDetails, setFormVisible, formListId, displayFormList, setDisplayFormList }: any = useContext(AppContext)
   // const { resultData }: any = useContext(AppContext)
   console.log("props", displayformDetails)
   // let { name } = useParams();
@@ -73,6 +77,23 @@ export const FormTemplateManagement = (props: any) => {
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
+
+  const handleMenuItemClick = async () => {
+    console.log("formListId", formListId)
+    try {
+      const res = await axios.delete(`${BASE_URL}/form/${formListId}`);
+      console.log("details delete", res.data)
+      // setDisplayformDetails(res.data)
+      const updatedFormList = displayFormList.filter((form) => form._id !== formListId);
+      console.log("updatedFormList", updatedFormList)
+      setDisplayFormList(updatedFormList);
+    } catch (error) {
+      console.error('Error posting data:', error);
+    }
+    setFormVisible(false);
+    navigate(ROUTES.SETTING_FORM_TEMPLATE.main.href);
+  }
+
   return (
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
@@ -129,6 +150,7 @@ export const FormTemplateManagement = (props: any) => {
                   {MenuItems.map((menuitem) => (
                     <MenuItem
                       sx={{ gap: 1, py: 1 }}
+                      onClick={() => handleMenuItemClick()}
                     // onClick={console.log('menue')}
                     >
                       {menuitem.svg}
