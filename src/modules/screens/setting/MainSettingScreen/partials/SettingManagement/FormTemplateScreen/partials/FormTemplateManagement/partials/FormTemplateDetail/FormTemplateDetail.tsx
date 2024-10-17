@@ -14,7 +14,7 @@ import { useLocation } from 'react-router-dom';
 const ApiURL = constants.API_URL;
 
 export const FormTemplateDetail = (props: any) => {
-  const { displayformDetails, formListId }: any = useContext(AppContext);
+  const { displayformDetails, formListId, setDisplayFormList }: any = useContext(AppContext);
   const theme = useTheme();
 
   // State to manage edit mode and form details
@@ -54,11 +54,25 @@ export const FormTemplateDetail = (props: any) => {
           description: formDetails.description,
         });
         console.log('Saved successfully:', response.data);
+
+        // Update form list after saving
+        await fetchFormList(); // Re-fetch or update form list state
       } catch (error) {
         console.error('Error saving details:', error);
       }
     }
     setIsEditing(!isEditing);
+  };
+
+  // Fetch updated form list
+  const fetchFormList = async () => {
+    try {
+      const res = await axios.get(`${ApiURL}/forms`);
+      console.log('Updated form list:', res.data.results);
+      setDisplayFormList(res.data.results); // Update the context state with the new list
+    } catch (error) {
+      console.error('Error fetching form list:', error);
+    }
   };
 
   const categoryData = [
