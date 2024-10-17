@@ -35,21 +35,27 @@ export const FormTemplateSideBar = () => {
   }, [resultFormData, setDisplayFormList, displayformDetails, formListId]); // Empty dependency array means this will run once when the component mounts
 
   const handleClick = async (id: string) => {
-    setFormListId(id);
-    navigate('/en/setting/form-templates/survey/detail', {
-      state: {
-        name: displayformDetails?.name || '', // Passing name as state
-        description: displayformDetails?.description || '' // Passing description as state
-      }
-    });
     try {
+      // Fetch form details first
       const res = await axios.get(`${BASE_URL}/form/${id}/details`);
       console.log('Details:', res.data);
-      setDisplayformDetails(res.data);
+      setDisplayformDetails(res.data); // Update state with the fetched details
+
+      // After fetching details, set the form list ID
+      setFormListId(id);
+
+      // Navigate with the name and description
+      navigate('/en/setting/form-templates/survey/detail', {
+        state: {
+          name: res.data.name || '', // Use the fetched name
+          description: res.data.description || '' // Use the fetched description
+        }
+      });
     } catch (error) {
       console.error('Error fetching form details:', error);
     }
   };
+
 
   const handleClickAdd = () => {
     setFormListId(null);
