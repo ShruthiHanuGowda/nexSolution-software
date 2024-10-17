@@ -1050,7 +1050,7 @@ const MainAppointmentScreen = () => {
           border: (theme) => `1px solid ${theme.palette.grey[300]}`,
           position: 'relative',
           overflow: 'auto',
-          height: 'calc(100vh - 120px)',
+          height: '100%',
         }}
       >
         <HeaderAppointment
@@ -1074,13 +1074,15 @@ const MainAppointmentScreen = () => {
         sx={{
           ml: 5,
           mr: 3,
+          height: "100%",
           boxShadow: (theme) => theme.shadows[9],
           backgroundColor: (theme) => theme.palette.grey[100],
           borderRadius: (theme) => theme.spacing(3.5),
           border: (theme) => `1px solid ${theme.palette.grey[300]}`,
           position: 'relative',
           overflow: 'auto',
-          height: 'calc(100vh - 120px)',
+          display: "flex",
+          flexDirection: "column"
         }}
       >
         <HeaderAppointment
@@ -1393,6 +1395,11 @@ const StyledBox = styled(Box) <{ employeeIdsLength: number }>`
 `;
 
 const StyleWrapper = styled(Box) <{ employeeIdsLength: number }>`
+  height: 100%;
+  overflow: auto;
+  .fc-media-screen {
+    height: 100% !important
+  }
   .fc-timeGridWeek-view .fc-event {
     ${(props) =>
     props.employeeIdsLength !== 1 &&
@@ -1437,6 +1444,11 @@ const StyleWrapper = styled(Box) <{ employeeIdsLength: number }>`
   }
   .fc-scrollgrid-shrink {
     border-top: 1px solid #aeaeae;
+  }
+  .fc-scroller{
+    height: 100% !important;
+    overflow: hidden !important;
+    position: relative
   }
   .fc-day-today {
     background-color: white !important;

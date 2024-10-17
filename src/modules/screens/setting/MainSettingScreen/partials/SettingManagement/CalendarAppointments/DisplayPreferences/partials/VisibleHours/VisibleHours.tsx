@@ -74,7 +74,7 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
   const navigate = useNavigate();
   const { handleEditVisibleHours, isLoading, isSuccess } =
     useEditVisibleHours();
-  console.log("visibleHoursList", visibleHoursList)
+
   const submitHandleVisibleHours = async () => {
     await handleEditVisibleHours({
       visibleHours: visibleHoursList.map((vHour) => ({

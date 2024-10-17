@@ -53,7 +53,8 @@ export const useEditVisibleHours = () => {
         },
       }),
     onSuccess: () => {
-      queryClient.refetchQueries(['display-preferences']);
+      queryClient.refetchQueries(['display-preferences'], { exact: false });
+      queryClient.refetchQueries(['appointments'], { exact: false });
       setAlert({
         open: true,
         message: 'visible hours edited successfully!',
@@ -197,7 +198,7 @@ export const useEditBusinessCalendarTimeSize = () => {
     mutationFn: (body: { calendarTimeSize: number }) =>
       axios.patch(`${BASE_URL}/business/CalendarTimeSize`, body),
     onSuccess: () => {
-      queryClient.refetchQueries(['scheduling-options']);
+      queryClient.refetchQueries(['scheduling-options'], { exact: false });
       setAlert({
         open: true,
         message: 'calendar time size edited successfully!',
@@ -233,7 +234,7 @@ export const useEditBusinessBufferTime = () => {
     mutationFn: (body: { isActive: boolean; showOnCalendar: boolean }) =>
       axios.patch(`${BASE_URL}/business/bufferTime`, body),
     onSuccess: () => {
-      queryClient.refetchQueries(['scheduling-options']);
+      queryClient.refetchQueries(['scheduling-options'], { exact: false });
       setAlert({
         open: true,
         message: 'buffer time edited successfully!',
@@ -269,7 +270,7 @@ export const useEditBusinessProcessingAndFinishingTime = () => {
     mutationFn: (body: { isActive: boolean; showOnCalendar: boolean }) =>
       axios.patch(`${BASE_URL}/business/processingAndFinishingTime`, body),
     onSuccess: () => {
-      queryClient.refetchQueries(['scheduling-options']);
+      queryClient.refetchQueries(['scheduling-options'], { exact: false });
       setAlert({
         open: true,
         message: 'processing and finishing time edited successfully!',
