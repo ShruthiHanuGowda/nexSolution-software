@@ -68,18 +68,19 @@ const MenuItems = [
 ];
 
 export const FormTemplateManagement = (props: any) => {
-  const navigate = useNavigate();
-  const { displayformDetails, setFormVisible, formListId, displayFormList, setDisplayFormList }: any = useContext(AppContext)
-  // const { resultData }: any = useContext(AppContext)
-  console.log("props", displayformDetails)
-  // let { name } = useParams();
+
+  // Fetch name and description from location state if available
   const location = useLocation();
+  const locationState = location.state || {};
+  const navigate = useNavigate();
+  const { detail, formDetails, displayformDetails, setFormVisible, formListId, displayFormList, setDisplayFormList }: any = useContext(AppContext)
   const isActive = (path) => {
     return location.pathname.includes(path);
   };
 
+  console.log("sssssssssssssssssssssssssss", detail.name)
+
   const handleMenuItemClick = async () => {
-    console.log("formListId", formListId)
     try {
       const res = await axios.delete(`${BASE_URL}/form/${formListId}`);
       console.log("details delete", res.data)
@@ -98,7 +99,7 @@ export const FormTemplateManagement = (props: any) => {
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
         <Body2 fontSize={24} fontWeight={600}>
-          {displayformDetails.name}
+          {formDetails.name}
           {/* {resultData} */}
         </Body2>
         <ButtonBase onClick={(event) => event.stopPropagation()}>

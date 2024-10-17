@@ -14,15 +14,11 @@ import { useLocation } from 'react-router-dom';
 const ApiURL = constants.API_URL;
 
 export const FormTemplateDetail = (props: any) => {
-  const { displayformDetails, formListId, setDisplayFormList }: any = useContext(AppContext);
+  const { detail, setDetail, displayformDetails, formListId, setDisplayFormList, formDetails, setFormDetails }: any = useContext(AppContext);
   const theme = useTheme();
 
   // State to manage edit mode and form details
   const [isEditing, setIsEditing] = useState(false);
-  const [formDetails, setFormDetails] = useState({
-    name: '',
-    description: '',
-  });
 
   // Fetch name and description from location state if available
   const location = useLocation();
@@ -45,6 +41,8 @@ export const FormTemplateDetail = (props: any) => {
   };
 
   const handleEditToggle = async () => {
+    console.log("formDetails", formDetails.name, detail)
+    setDetail(formDetails)
     if (isEditing) {
       // Save changes
       try {

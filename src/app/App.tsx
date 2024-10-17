@@ -28,6 +28,10 @@ interface AppContextType {
   setIsEditing: any
   isFormVisible: any
   setFormVisible: any
+  formDetails: any,
+  setFormDetails: any,
+  detail: any,
+  setDetail: any
 }
 
 // Create the context
@@ -59,13 +63,14 @@ export const App: React.FC = () => {
   const [formListId, setFormListId] = useState([])
   const [isEditing, setIsEditing] = useState(false);
   const [isFormVisible, setFormVisible] = useState(false);
-  // const [formDetails, setFormDetails] = useState({
-  //   name: displayformDetails.name,
-  //   description: displayformDetails.description,
-  // });
+  const [formDetails, setFormDetails] = useState({
+    name: '',
+    description: '',
+  });
+  const [detail, setDetail] = useState("");
 
   return (
-    <AppContext.Provider value={{ formData, setFormData, resultFormData, setResultFormData, displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails, formListId, setFormListId, isEditing, setIsEditing, isFormVisible, setFormVisible }}>
+    <AppContext.Provider value={{ detail, setDetail, formDetails, setFormDetails, formData, setFormData, resultFormData, setResultFormData, displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails, formListId, setFormListId, isEditing, setIsEditing, isFormVisible, setFormVisible }}>
       <QueryClientProvider client={queryClient}>
         <JotaiProvider>
           <Authentication>
