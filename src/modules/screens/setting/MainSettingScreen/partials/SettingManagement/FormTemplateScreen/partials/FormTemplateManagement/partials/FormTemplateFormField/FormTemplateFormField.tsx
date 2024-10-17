@@ -1,11 +1,16 @@
+import { AppContext } from '@flyksoft/app/App';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText/ClickText';
-import { DropMenue } from '@flyksoft/modules/Components/DropMenue/DropMenue';
-import { useState } from 'react';
+import { Stack } from '@mui/material';
+import Paper from '@mui/material/Paper';
+import { styled } from '@mui/material/styles';
+import axios from 'axios';
+import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FormAnswerChange } from './partials/FormAnswerChange/FormAnswerChange';
 import { FormAppointmentDetails } from './partials/FormAppointmentDetails/FormAppointmentDetails';
@@ -22,7 +27,21 @@ import { FormSignatureChange } from './partials/FormSignatureChange/FormSignatur
 import { FormTextBlock } from './partials/FormTextBlockChange/FormTextBlockChange';
 import { FormToggleChange } from './partials/FormToggleChange/FormToggleChange';
 import { FormMultipleChoices } from './partials/MultipleChoices/FormMultipleChoicesChange';
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: theme.palette.text.secondary,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#1A2027',
+  }),
+}));
+
 export const FormTemplateFormField = () => {
+  const { formListId }: any = useContext(AppContext)
+  const [formList, setFormLists]: any = useState([]);
   const DropMenueItems = [
     {
       lable: 'Edit',
@@ -37,9 +56,24 @@ export const FormTemplateFormField = () => {
   ];
   const navigate = useNavigate();
 
+  useEffect(() => {
+    const fetchFormFields = async () => {
+      try {
+        const response = await axios.get(`${BASE_URL}/form/${formListId}/items`);
+        setFormLists(response.data.items); // Set the form list from API response
+        console.log("responseresponseresponseresponse", response.data.items)
+      } catch (error) {
+        console.error('Error updating data:', error);
+        // Handle error appropriately (e.g., show an error message to the user)
+      }
+    };
+
+    fetchFormFields();
+  }, []);
+
   const [formType, setFormType] = useState('')
   const [FormList, setFormList] = useState([
-    { title: 'First/Last Name', visited: false },
+    { id: "name", title: 'First/Last Name', visited: false },
     { title: 'Email', visited: false },
     { title: 'Phone Number', visited: false },
     { title: 'Birthday', visited: false },
@@ -76,7 +110,7 @@ export const FormTemplateFormField = () => {
     if (!formType.length) { return null }
     switch (formType) {
       case 'First/Last Name':
-        return <FormNameChange onChange={(title) => addFormHandler(title)} />
+        return <FormNameChange formType={formType} onChange={(title) => addFormHandler(title)} />
       case 'Email':
         return <FormEmailChange onChange={(title) => addFormHandler(title)} />
       case 'Phone Number':
@@ -126,10 +160,24 @@ export const FormTemplateFormField = () => {
           Reorder
         </Body2>
       </Grid>
-      <Grid item mt={2}>
-        <Body2 fontSize={14} fontWeight={500} sx={{ color: '#808080' }}>
-          Get started by adding your first form field from the list below.
-        </Body2>
+      <Grid mt={3} container gap={2}>
+        {formList.length === 0 ? (  // Check if formList is empty
+          <Body2 fontSize={14} fontWeight={500} sx={{ color: '#808080', textAlign: 'center', width: '100%' }}>
+            Get started by adding your first form field from the list below.
+          </Body2>
+        ) : (
+          formList.map((item, index) => (
+            <Grid item mt={2} key={index}>
+              <Body2 fontSize={14} fontWeight={500} sx={{ color: '#808080' }}>
+                <Stack spacing={2}>
+                  <Item sx={{ width: "640px", height: "45px", padding: '8px', boxSizing: 'border-box' }}>
+                    {item.type} {/* Display item type */}
+                  </Item>
+                </Stack>
+              </Body2>
+            </Grid>
+          ))
+        )}
       </Grid>
       {/* <Grid container my={2} sx={{ width: '100%' }}>
         {formField?.map((item) => <Grid

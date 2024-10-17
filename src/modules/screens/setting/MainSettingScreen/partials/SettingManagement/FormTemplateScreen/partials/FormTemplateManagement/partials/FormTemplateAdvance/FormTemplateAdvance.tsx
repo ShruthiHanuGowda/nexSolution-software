@@ -1,14 +1,26 @@
-import { Grid } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components';
-import { useTheme } from '@mui/system';
+import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
-import { Box } from '@flyksoft/design/components/importer';
-import { FormControlLabel, Radio, Switch } from '@flyksoft/design/components';
-import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
+import { useTheme } from '@mui/system';
+import { useState } from 'react';
+import ReactQuill from 'react-quill';
+import 'react-quill/dist/quill.snow.css';
 
 export const FormTemplateAdvance = (props: any) => {
   const theme = useTheme();
+  const [value, setValue] = useState('');
+  const [isEditing, setIsEditing] = useState(false); // State to toggle editing mode
+
+  const handleEditClick = () => {
+    setIsEditing((prev) => !prev); // Toggle the editing state
+  };
+
+  const handleSave = () => {
+    // Handle saving the value (e.g., to a backend or local state)
+    console.log('Saved Value:', value); // Example of saving action
+    setIsEditing(false); // Exit editing mode
+  };
 
   return (
     <Grid container lg={10} sx={{ width: '100%' }}>
@@ -17,9 +29,9 @@ export const FormTemplateAdvance = (props: any) => {
         p={2}
         lg={11}
         sx={{
-          borderRadius: (theme: any) => theme.spacing(2.5),
-          border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
-          backgroundColor: (theme: any) => theme.palette.background.paper,
+          borderRadius: (theme) => theme.spacing(2.5),
+          border: (theme) => `2px solid ${theme.palette.grey[200]}`,
+          backgroundColor: (theme) => theme.palette.background.paper,
           width: '550px',
           [theme.breakpoints.down('sm')]: {
             width: 'auto',
@@ -35,9 +47,8 @@ export const FormTemplateAdvance = (props: any) => {
           <Button
             sx={{
               borderRadius: (theme) => theme.spacing(1.5),
-              backgroundColor: (theme: any) => theme.palette.background.paper,
-              border: (theme: any) =>
-                `1px solid ${theme.palette.grey[400]} !important`,
+              backgroundColor: (theme) => theme.palette.background.paper,
+              border: (theme) => `1px solid ${theme.palette.grey[400]} !important`,
               color: 'black !important',
               p: 1,
               py: 1,
@@ -48,9 +59,9 @@ export const FormTemplateAdvance = (props: any) => {
             variant='outlined'
             size='small'
             startIcon={<EditSvg />}
-            onClick={() => props.setEditMode(true)}
+            onClick={isEditing ? handleSave : handleEditClick} // Call appropriate function based on editing state
           >
-            Edit
+            {isEditing ? 'Save' : 'Edit'}
           </Button>
         </Grid>
         <Grid item>
@@ -70,9 +81,9 @@ export const FormTemplateAdvance = (props: any) => {
           </Body2>
         </Grid>
         <Grid mt={2} item>
-            <Body2>
-              -
-            </Body2>
+          {isEditing ? ( // Show the ReactQuill editor when in editing mode
+            <ReactQuill theme="snow" value={value} onChange={setValue} />
+          ) : "-"}
         </Grid>
       </Grid>
     </Grid>

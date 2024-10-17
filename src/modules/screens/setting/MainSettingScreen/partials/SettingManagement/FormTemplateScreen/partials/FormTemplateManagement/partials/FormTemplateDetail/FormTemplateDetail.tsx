@@ -3,15 +3,15 @@ import { Body2, FormControlLabel, Radio } from '@flyksoft/design/components';
 import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { TextField } from '@mui/material';
 import { useTheme } from '@mui/system';
 import axios from 'axios';
-import constants from 'constants/constants';
 import { useContext, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-const ApiURL = constants.API_URL;
+// const ApiURL = constants.API_URL;
 
 export const FormTemplateDetail = (props: any) => {
   const { detail, setDetail, displayformDetails, formListId, setDisplayFormList, formDetails, setFormDetails }: any = useContext(AppContext);
@@ -46,7 +46,7 @@ export const FormTemplateDetail = (props: any) => {
     if (isEditing) {
       // Save changes
       try {
-        const response = await axios.put(`${ApiURL}/form`, {
+        const response = await axios.put(`${BASE_URL}/form`, {
           id: formListId,
           name: formDetails.name,
           description: formDetails.description,
@@ -65,7 +65,7 @@ export const FormTemplateDetail = (props: any) => {
   // Fetch updated form list
   const fetchFormList = async () => {
     try {
-      const res = await axios.get(`${ApiURL}/forms`);
+      const res = await axios.get(`${BASE_URL}/forms`);
       console.log('Updated form list:', res.data.results);
       setDisplayFormList(res.data.results); // Update the context state with the new list
     } catch (error) {

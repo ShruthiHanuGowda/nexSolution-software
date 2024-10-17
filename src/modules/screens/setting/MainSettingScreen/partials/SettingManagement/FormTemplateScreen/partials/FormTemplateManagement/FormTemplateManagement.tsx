@@ -78,8 +78,6 @@ export const FormTemplateManagement = (props: any) => {
     return location.pathname.includes(path);
   };
 
-  console.log("sssssssssssssssssssssssssss", detail.name)
-
   const handleMenuItemClick = async () => {
     try {
       const res = await axios.delete(`${BASE_URL}/form/${formListId}`);
@@ -99,7 +97,7 @@ export const FormTemplateManagement = (props: any) => {
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
         <Body2 fontSize={24} fontWeight={600}>
-          {formDetails.name}
+          {displayformDetails.name}
           {/* {resultData} */}
         </Body2>
         <ButtonBase onClick={(event) => event.stopPropagation()}>
