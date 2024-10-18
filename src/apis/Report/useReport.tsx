@@ -6,6 +6,9 @@ import {
   backbarReportApi,
   backbarReportRequest,
   backbarReportResponse,
+  employeeSalesReportApi,
+  employeeSalesReportApiRequest,
+  employeeSalesReportApiResponse,
   giftCardSalesReportAPI,
   giftCardSalesReportRequest,
   giftCardSalesReportResponse,
@@ -28,6 +31,16 @@ import {
   serviceSalesReportRequest,
   serviceSalesReportResponse
 } from './ReportApi';
+
+export const useEmployeeSalesReport = (data: employeeSalesReportApiRequest, options?: any) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const result = useQuery<employeeSalesReportApiResponse>(
+    ['reports', 'salesReport', data, branchId],
+    async () => await employeeSalesReportApi(data, branchId ?? ''),
+    options
+  );
+  return result;
+};
 
 export const useBackbarReport = (data: backbarReportRequest, options?: any) => {
   const result = useQuery<backbarReportResponse>(

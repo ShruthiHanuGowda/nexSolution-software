@@ -1,5 +1,5 @@
-import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTranslation } from 'react-i18next';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -68,7 +68,9 @@ export const MembershipSales = () => {
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter />
+          <Filter filterValue={function (value: any): void {
+            throw new Error('Function not implemented.');
+          }} />
         </Grid>
         <Grid lg={12} item>
           <MembershipSalesTable />

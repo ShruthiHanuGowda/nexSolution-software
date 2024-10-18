@@ -20,6 +20,10 @@ const ROWS = [
   },
 ];
 
+// interface membershipSalesTableProps {
+//   data: membershipSalesReportResponse
+// }
+
 export const MembershipSalesTable = () => {
   const { t } = useTranslation();
   return (

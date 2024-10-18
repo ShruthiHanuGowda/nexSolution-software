@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { FC, useState } from 'react';
 
 import {
   Paper,
@@ -9,12 +9,16 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { ShowContainedSvg } from '@flyksoft/icons/svg/common/ShowContained';
 
-import { PrductDetailsTableReport } from '../ProductDetailsTableReport/ProductDetailsTableReport';
-import { ServiceDetailsTableReport } from '../ServiceDetailsTableReport/ServiceDetailsTableReport';
+import { employeeSalesReportApiResponse } from 'apis/Report/ReportApi';
 
-export const EmployeeSalesReportTable = () => {
+interface EmployeeSalesReportTableProps {
+  data: employeeSalesReportApiResponse | undefined;
+}
+
+export const EmployeeSalesReportTable: FC<EmployeeSalesReportTableProps> = ({ data }) => {
+  console.log("employee data", data)
+
   const [rows, setRows] = useState([
     {
       id: 1,
@@ -96,7 +100,10 @@ export const EmployeeSalesReportTable = () => {
             },
           }}
         >
-          {rows.map((row) => (
+
+
+
+          {/* {rows.map((row) => (
             <>
               <TableRow
                 onClick={() => handleShowDetails(row.id)}
@@ -147,7 +154,7 @@ export const EmployeeSalesReportTable = () => {
                 </>
               )}
             </>
-          ))}
+          ))} */}
         </TableBody>
       </Table>
     </TableContainer>

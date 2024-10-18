@@ -1,18 +1,26 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
-
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
-
-
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/system';
+import {
+  employeeSalesReportApiRequest,
+} from 'apis/Report/ReportApi';
+import { useEmployeeSalesReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
+import { useState } from 'react';
 import { EmployeeSalesReportTable } from './partials/EmployeeSalesReportTable/EmployeeSalesReportTable';
 import { Filter } from './partials/Filter/Filter';
 
 export const EmployeeSalesReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-
+  const [filterValue, setFilerVAlue] = useState<employeeSalesReportApiRequest>({
+    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+    employees: [],
+    includeInactiveEmployees: false,
+  });
+  const { data, isLoading, refetch } = useEmployeeSalesReport(filterValue);
   return (
     <>
       <Grid
@@ -75,7 +83,7 @@ export const EmployeeSalesReport = () => {
           {/* <DataDisplay datashow={undefined} /> */}
         </Grid>
         <Grid lg={12} item>
-          <EmployeeSalesReportTable />
+          <EmployeeSalesReportTable data={data} />
         </Grid>
       </Grid>
     </>
