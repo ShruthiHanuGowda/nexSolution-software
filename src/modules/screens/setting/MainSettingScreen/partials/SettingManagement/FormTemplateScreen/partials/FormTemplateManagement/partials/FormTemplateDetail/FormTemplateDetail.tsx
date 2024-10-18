@@ -14,7 +14,7 @@ import { useLocation } from 'react-router-dom';
 // const ApiURL = constants.API_URL;
 
 export const FormTemplateDetail = (props: any) => {
-  const { detail, setDetail, displayformDetails, formListId, setDisplayFormList, formDetails, setFormDetails }: any = useContext(AppContext);
+  const { createdVal, detail, setDetail, displayformDetails, formListId, setDisplayFormList, formDetails, setFormDetails }: any = useContext(AppContext);
   const theme = useTheme();
 
   // State to manage edit mode and form details
@@ -41,13 +41,17 @@ export const FormTemplateDetail = (props: any) => {
   };
 
   const handleEditToggle = async () => {
-    console.log("formDetails", formDetails.name, detail)
+    console.log("formDetails", formDetails.name, detail, createdVal)
+    // if (formListId === null || undefined) {
+    //   console.log("true")
+    //   formListId = createdVal
+    // }
     setDetail(formDetails)
     if (isEditing) {
       // Save changes
       try {
         const response = await axios.put(`${BASE_URL}/form`, {
-          id: formListId,
+          id: formListId ?? createdVal,
           name: formDetails.name,
           description: formDetails.description,
         });

@@ -11,14 +11,14 @@ import { useContext, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 export const FormTemplateSideBar = () => {
-  const { resultFormData, formListId, setFormListId, displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails, isFormVisible, setFormVisible }: any = useContext(AppContext);
+  const { createdVal, setCreatedVal, resultFormData, formListId, setFormListId, displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails, isFormVisible, setFormVisible }: any = useContext(AppContext);
   const navigate = useNavigate();
   const location = useLocation();
 
+  console.log("createdVal", createdVal)
   const isActive = (path: string) => {
     return location.pathname.includes(path);
   };
-
   // Fetch the form list once when the component mounts
   useEffect(() => {
     const fetchData = async () => {
@@ -26,13 +26,20 @@ export const FormTemplateSideBar = () => {
         const res = await axios.get(`${BASE_URL}/forms`);
         console.log('Latest form list:', res.data.results);
         setDisplayFormList(res.data.results);
+        const arrayList = res.data.results;
+        const lastObject = arrayList[arrayList.length - 1]
+        const lastId = lastObject._id;
+        const lastName = lastObject.name;
+        console.log("lastName", lastName)
+        setCreatedVal(lastId)
+        //setCreatedVal(res.data.results)
       } catch (error) {
         console.error('Error fetching data:', error);
       }
     };
-
     fetchData();
   }, [resultFormData, setDisplayFormList, displayformDetails, formListId]); // Empty dependency array means this will run once when the component mounts
+
 
   const handleClick = async (id: string) => {
     try {

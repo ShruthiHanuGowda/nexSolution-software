@@ -13,7 +13,7 @@ import { FormTemplateSideBar } from '../FormTemplateSideBar/FormTemplateSideBar'
 
 export const AddFormTemplate = (props) => {
   const navigate = useNavigate();
-  const { displayformDetails, setDisplayformDetails, setResultFormData, isFormVisible, setFormVisible }: any = useContext(AppContext);
+  const { displayformDetails, displayFormList, setDisplayformDetails, setResultFormData, isFormVisible, setFormVisible }: any = useContext(AppContext);
   const theme = useTheme();
   const matches = useMediaQuery('(min-width:900px)');
 
@@ -31,6 +31,7 @@ export const AddFormTemplate = (props) => {
   const handleClick = async () => {
     const { name, description } = displayformDetails;
 
+    console.log("displayFormList of first", displayFormList)
     // Check if name and description are not empty and proceed with the request
     if (!name || !description) {
       // Display an error message or handle it in any way you want
