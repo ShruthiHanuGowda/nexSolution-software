@@ -4,7 +4,6 @@ import { Body1 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { BASE_URL } from '@flyksoft/helpers/constants';
-import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { TextField } from '@mui/material';
 import { useTheme } from '@mui/system';
@@ -263,7 +262,7 @@ export const FormTemplateDetail = (props: any) => {
             </Body2>
           </Box>
         </Grid>
-        <Grid item mt={5} ml={2} sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+        {/* <Grid item mt={5} ml={2} sx={{ display: 'flex', justifyContent: 'flex-end' }}>
           <Button
             variant="outlined"
             size="small"
@@ -272,7 +271,7 @@ export const FormTemplateDetail = (props: any) => {
           >
             Add Template
           </Button>
-        </Grid>
+        </Grid> */}
       </Grid>
     </Grid>
   );
