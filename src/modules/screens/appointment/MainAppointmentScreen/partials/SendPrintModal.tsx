@@ -4,7 +4,7 @@ import Fade from '@mui/material/Fade';
 import { styled } from '@mui/system';
 import { useGetReceiptOptions } from 'apis/settings/receipt/receiptApi';
 import { formatDate, get24HourTimeFromISOString } from 'helpers/date';
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next'; // Add this import
 import { useReactToPrint } from 'react-to-print';
 
