@@ -18,6 +18,7 @@ export const FormTemplateDetail = (props: any) => {
   // State to manage edit mode and form details
   const [isEditing, setIsEditing] = useState(false);
   const [isButtonVisible, setIsButtonVisible] = useState(true);
+  const [localFormDetails, setLocalFormDetails] = useState(formDetails);
 
   // Fetch name and description from location state if available
   const location = useLocation();
@@ -29,18 +30,27 @@ export const FormTemplateDetail = (props: any) => {
         name: locationState.name,
         description: locationState.description,
       });
+
+      setLocalFormDetails({
+        name: locationState.name,
+        description: locationState.description,
+      });
     }
   }, [locationState]);
 
   // Handle form input changes
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormDetails((prev) => ({ ...prev, [name]: value }));
+    // setFormDetails((prev) => ({ ...prev, [name]: value }));
+    setLocalFormDetails((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleEditToggle = () => {
     setIsEditing(!isEditing);
     setIsButtonVisible(false);
+    if (!isEditing) {
+      setLocalFormDetails(formDetails); // Sync with current form details when entering edit mode
+    }
   };
 
   // Fetch updated form list
@@ -69,16 +79,17 @@ export const FormTemplateDetail = (props: any) => {
   const handleClick = async () => {
     // setFormVisible(false);
     // navigate(ROUTES.SETTING_FORM_TEMPLATE.main.href); // Navigate to the main form templates page
-    setDetail(formDetails);
+    setDetail(localFormDetails);
 
     try {
       const response = await axios.put(`${BASE_URL}/form`, {
         id: formListId ?? createdVal,
-        name: formDetails.name,
-        description: formDetails.description,
+        name: localFormDetails.name,
+        description: localFormDetails.description,
       });
       console.log('Saved successfully:', response.data);
       await fetchFormList(); // Update the form list after saving
+      setFormDetails(localFormDetails);
       setIsEditing(false); // Exit edit mode after saving
       setIsButtonVisible(true);
     } catch (error) {
@@ -144,7 +155,7 @@ export const FormTemplateDetail = (props: any) => {
             {isEditing ? (
               <TextField
                 name={data.key} // Use lower case for name
-                value={formDetails[data.key]}
+                value={localFormDetails[data.key]}
                 onChange={handleInputChange}
                 fullWidth
                 InputProps={{
