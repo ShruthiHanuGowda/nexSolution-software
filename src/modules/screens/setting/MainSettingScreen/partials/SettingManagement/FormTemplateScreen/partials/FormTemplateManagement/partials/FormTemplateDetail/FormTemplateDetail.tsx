@@ -17,6 +17,7 @@ export const FormTemplateDetail = (props: any) => {
   const theme = useTheme();
   // State to manage edit mode and form details
   const [isEditing, setIsEditing] = useState(false);
+  const [isButtonVisible, setIsButtonVisible] = useState(true);
 
   // Fetch name and description from location state if available
   const location = useLocation();
@@ -37,29 +38,9 @@ export const FormTemplateDetail = (props: any) => {
     setFormDetails((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleEditToggle = async () => {
-    // if (formListId === null || undefined) {
-    //   console.log("true")
-    //   formListId = createdVal
-    // }
-    setDetail(formDetails)
-    if (isEditing) {
-      // Save changes
-      try {
-        const response = await axios.put(`${BASE_URL}/form`, {
-          id: formListId ?? createdVal,
-          name: formDetails.name,
-          description: formDetails.description,
-        });
-        console.log('Saved successfully:', response.data);
-        // Update form list after saving
-        await fetchFormList(); // Re-fetch or update form list state
-      } catch (error) {
-        console.error('Error saving details:', error);
-      }
-    }
-    // setTitleFormName(formDetails.name)
+  const handleEditToggle = () => {
     setIsEditing(!isEditing);
+    setIsButtonVisible(false);
   };
 
   // Fetch updated form list
@@ -77,6 +58,33 @@ export const FormTemplateDetail = (props: any) => {
     { title: 'Name', key: 'name' },
     { title: 'Description', key: 'description' },
   ];
+
+  const handleClickCancel = () => {
+    // setFormVisible(false);
+    // navigate(ROUTES.SETTING_FORM_TEMPLATE.main.href); // Navigate to the main form templates page
+    setIsEditing(false);
+    setIsButtonVisible(true);
+  };
+
+  const handleClick = async () => {
+    // setFormVisible(false);
+    // navigate(ROUTES.SETTING_FORM_TEMPLATE.main.href); // Navigate to the main form templates page
+    setDetail(formDetails);
+
+    try {
+      const response = await axios.put(`${BASE_URL}/form`, {
+        id: formListId ?? createdVal,
+        name: formDetails.name,
+        description: formDetails.description,
+      });
+      console.log('Saved successfully:', response.data);
+      await fetchFormList(); // Update the form list after saving
+      setIsEditing(false); // Exit edit mode after saving
+      setIsButtonVisible(true);
+    } catch (error) {
+      console.error('Error saving details:', error);
+    }
+  };
 
   return (
     <Grid container lg={10} sx={{ width: '100%' }}>
@@ -100,25 +108,27 @@ export const FormTemplateDetail = (props: any) => {
           <Body2 fontWeight={600} fontSize={20}>
             Details
           </Body2>
-          <Button
-            sx={{
-              borderRadius: (theme) => theme.spacing(1.5),
-              backgroundColor: (theme) => theme.palette.background.paper,
-              border: (theme) => `1px solid ${theme.palette.grey[400]} !important`,
-              color: 'black !important',
-              p: 1,
-              py: 1,
-              pl: 2,
-              pr: 2,
-              fontSize: '16px !important',
-            }}
-            variant="outlined"
-            size="small"
-            startIcon={<EditSvg />}
-            onClick={handleEditToggle}
-          >
-            {isEditing ? 'Save' : 'Edit'}
-          </Button>
+          {isButtonVisible && ( // Render the Edit button based on visibility
+            <Button
+              sx={{
+                borderRadius: (theme) => theme.spacing(1.5),
+                backgroundColor: (theme) => theme.palette.background.paper,
+                border: (theme) => `1px solid ${theme.palette.grey[400]} !important`,
+                color: 'black !important',
+                p: 1,
+                py: 1,
+                pl: 2,
+                pr: 2,
+                fontSize: '16px !important',
+              }}
+              variant="outlined"
+              size="small"
+              startIcon={<EditSvg />}
+              onClick={handleEditToggle}
+            >
+              {isEditing ? 'Cancel' : 'Edit'}
+            </Button>
+          )}
         </Grid>
 
         {categoryData.map((data) => (
@@ -148,6 +158,20 @@ export const FormTemplateDetail = (props: any) => {
             )}
           </Grid>
         ))}
+        {isEditing && ( // Only show Cancel and Save buttons when editing
+          <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+            <Button variant="outlined" onClick={handleClickCancel}>
+              Cancel
+            </Button>
+            <Button
+              sx={{ borderRadius: '10px !important', px: 4 }}
+              variant="contained"
+              onClick={handleClick}
+            >
+              Save
+            </Button>
+          </Box>
+        )}
       </Grid>
 
       <Grid
