@@ -97,7 +97,7 @@ export const FormTemplateManagement = (props: any) => {
     <Grid container p={5} direction='column'>
       <Grid container justifyContent='space-between'>
         <Body2 fontSize={24} fontWeight={600}>
-          {displayformDetails.name}
+          {formDetails.name}
           {/* {resultData} */}
         </Body2>
         <ButtonBase onClick={(event) => event.stopPropagation()}>

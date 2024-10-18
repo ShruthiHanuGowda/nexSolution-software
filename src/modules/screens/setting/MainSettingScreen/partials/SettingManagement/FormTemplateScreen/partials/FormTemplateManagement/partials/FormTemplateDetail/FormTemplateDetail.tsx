@@ -16,14 +16,12 @@ import { useLocation } from 'react-router-dom';
 export const FormTemplateDetail = (props: any) => {
   const { createdVal, detail, setDetail, displayformDetails, formListId, setDisplayFormList, formDetails, setFormDetails }: any = useContext(AppContext);
   const theme = useTheme();
-
   // State to manage edit mode and form details
   const [isEditing, setIsEditing] = useState(false);
 
   // Fetch name and description from location state if available
   const location = useLocation();
   const locationState = location.state || {};
-
   // Update form details when location state is available
   useEffect(() => {
     if (locationState.name && locationState.description) {
@@ -41,7 +39,6 @@ export const FormTemplateDetail = (props: any) => {
   };
 
   const handleEditToggle = async () => {
-    console.log("formDetails", formDetails.name, detail, createdVal)
     // if (formListId === null || undefined) {
     //   console.log("true")
     //   formListId = createdVal
@@ -56,13 +53,13 @@ export const FormTemplateDetail = (props: any) => {
           description: formDetails.description,
         });
         console.log('Saved successfully:', response.data);
-
         // Update form list after saving
         await fetchFormList(); // Re-fetch or update form list state
       } catch (error) {
         console.error('Error saving details:', error);
       }
     }
+    // setTitleFormName(formDetails.name)
     setIsEditing(!isEditing);
   };
 
