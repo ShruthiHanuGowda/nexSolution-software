@@ -10,6 +10,7 @@ import {
   TableRow,
 } from '@flyksoft/design';
 
+import { ShowContainedSvg } from '@flyksoft/icons/svg/common/ShowContained';
 import { employeeSalesReportApiResponse } from 'apis/Report/ReportApi';
 
 interface EmployeeSalesReportTableProps {
@@ -17,33 +18,22 @@ interface EmployeeSalesReportTableProps {
 }
 
 export const EmployeeSalesReportTable: FC<EmployeeSalesReportTableProps> = ({ data }) => {
-  console.log("employee data", data)
+  console.log("employee data", data?.employees)
 
   const [rows, setRows] = useState([
     {
-      id: 1,
-      Date: 'Apr 6, 2024',
-      Employee: 'Saniya-V',
-      Services: '2',
-      Service_sales: '300.00',
-      Products: '3',
-      Product_Sales: '150.00',
-      Total: '450.00',
+      id: "",
+      Date: '',
+      Employee: '',
+      Services: '',
+      Service_sales: '',
+      Products: null,
+      Product_Sales: '',
+      Total: '',
       show: false,
-    },
-    {
-      id: 2,
-      Date: 'Apr 6, 2024',
-      Employee: 'Maria-Ela',
-      Services: '7',
-      Service_sales: '800.00',
-      Products: '2',
-      Product_Sales: '45.00',
-      Total: '845.00',
-      show: false,
-    },
+    }
   ]);
-  const handleShowDetails = (id: number) => {
+  const handleShowDetails = (id: string) => {
     setRows((prevState) => {
       return prevState.map((row) => {
         if (row.id === id) {
@@ -100,29 +90,26 @@ export const EmployeeSalesReportTable: FC<EmployeeSalesReportTableProps> = ({ da
             },
           }}
         >
-
-
-
-          {/* {rows.map((row) => (
+          {data?.employees?.map((row) => (
             <>
               <TableRow
                 onClick={() => handleShowDetails(row.id)}
                 sx={{ cursor: 'pointer' }}
-                key={row.Date}
+                key={row.id}
               >
-                <TableCell scope='row'>{row.Date}</TableCell>
-                <TableCell scope='row'>{row.Employee}</TableCell>
-                <TableCell scope='row'>{row.Services}</TableCell>
-                <TableCell scope='row'>{row.Service_sales}</TableCell>
-                <TableCell scope='row'>{row.Products}</TableCell>
-                <TableCell>{row.Product_Sales}</TableCell>
-                <TableCell>{row.Total}</TableCell>
+                <TableCell scope='row'>{"row.Date"}</TableCell>
+                <TableCell scope='row'>{row.name}</TableCell>
+                <TableCell scope='row'>{row.serviceCount}</TableCell>
+                <TableCell scope='row'>{row.serviceSales}</TableCell>
+                <TableCell scope='row'>{row.productCount}</TableCell>
+                <TableCell>{row.productSales}</TableCell>
+                <TableCell>{"row.Total"}</TableCell>
                 <TableCell scope='row'>
                   {' '}
                   <ShowContainedSvg style={{ width: '20px', height: '20px' }} />
                 </TableCell>
               </TableRow>
-              {row.show && (
+              {/* {row.show && (
                 <>
                   <TableRow
                     sx={{
@@ -152,9 +139,9 @@ export const EmployeeSalesReportTable: FC<EmployeeSalesReportTableProps> = ({ da
                     </TableCell>
                   </TableRow>
                 </>
-              )}
+              )} */}
             </>
-          ))} */}
+          ))}
         </TableBody>
       </Table>
     </TableContainer>

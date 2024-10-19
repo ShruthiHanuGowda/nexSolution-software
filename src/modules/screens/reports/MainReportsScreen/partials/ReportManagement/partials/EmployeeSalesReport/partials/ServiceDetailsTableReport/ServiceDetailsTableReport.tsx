@@ -73,7 +73,7 @@ export const ServiceDetailsTableReport = () => {
               },
             }}
           >
-            {ROWS.map((row) => (
+            {ROWS?.map((row) => (
               <TableRow sx={{ cursor: 'pointer' }} key={row.Date}>
                 <TableCell scope='row'>{row.Date}</TableCell>
                 <TableCell scope='row'>{row.Customer}</TableCell>
