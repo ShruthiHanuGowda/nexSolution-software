@@ -5,7 +5,6 @@ import {
   Drawer,
   Subtitle2,
 } from '@flyksoft/design';
-import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { CloseSvg, EditSvg } from '@flyksoft/icons/svg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
@@ -13,7 +12,7 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { appointmentBookedResponse } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
 import { useMSABSendForAllBookingsEmailOptions } from 'apis/settings/messageSetting/Appointment Booked/UseAppointmentBooked';
 import { useSetAtom } from 'jotai';
-import { FunctionComponent, useEffect, useState } from 'react';
+import { FunctionComponent, useState } from 'react';
 import { sendText } from '../../AppointmentBooked';
 import { Customization } from './Customization';
 import { Info } from './info';
@@ -56,7 +55,7 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void,
         </Box>
       </Box>
       <Box>
-        <FormControlLabel
+        {/* <FormControlLabel
           sx={{
             marginTop: ' .5rem',
             '& .MuiTypography-root': {
@@ -74,8 +73,8 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void,
             />
           }
           label='Send for appointments booked online (always required)'
-        />
-        <FormControlLabel
+        /> */}
+        {/* <FormControlLabel
           sx={{
             marginTop: ' .5rem',
             '& .MuiTypography-root': {
@@ -93,7 +92,7 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void,
             />
           }
           label='Send for appointments booked by a employee member '
-        />
+        /> */}
 
       </Box>
       <Box

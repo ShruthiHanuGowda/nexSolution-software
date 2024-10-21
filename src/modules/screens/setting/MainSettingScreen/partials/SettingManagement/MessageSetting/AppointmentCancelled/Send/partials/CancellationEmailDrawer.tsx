@@ -1,4 +1,3 @@
-import { useState, FunctionComponent } from 'react';
 import {
   Body2,
   Box,
@@ -6,13 +5,9 @@ import {
   Drawer,
   Subtitle2,
 } from '@flyksoft/design';
-import { CloseSvg } from '@flyksoft/icons/svg';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { EditSvg } from '@flyksoft/icons/svg';
-import { Customization } from './Customization';
-import { Info } from './info';
+import { CloseSvg, EditSvg } from '@flyksoft/icons/svg';
+import { FunctionComponent, useState } from 'react';
 
 export const CancellationEmailDrawer: FunctionComponent<{ open: boolean, onClose: () => void }> = (
   props

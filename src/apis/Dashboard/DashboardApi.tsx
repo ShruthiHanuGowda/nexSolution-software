@@ -1,7 +1,7 @@
-import { useQuery } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue } from 'jotai';
+import { useQuery } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -125,7 +125,7 @@ const fetchDailyInformation = async (branchId: string, token: string) => {
   }
   return response.json();
 };
-export const useGetDailyInformation = () => {
+export const useGetDailyInformation = (): any => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
 
