@@ -12,6 +12,7 @@ import { router } from '@flyksoft/routes';
 
 import Authentication from './Authentication';
 
+import AutoPrint from '@flyksoft/modules/Components/AutoPrint';
 import ErrorSnakeBars from '@flyksoft/modules/Components/ErrorAndSuccessMessages/ErrorSnakeBars';
 import SuccessSnakeBars from '@flyksoft/modules/Components/ErrorAndSuccessMessages/SuccessSnakeBars';
 import '@flyksoft/static/index.css';
@@ -40,6 +41,7 @@ export const App = () => {
             <LocalizationProvider dateAdapter={AdapterDayjs}>
               <ClickToComponent />
               <ErrorSnakeBars />
+              <AutoPrint />
               <SuccessSnakeBars />
               <RouterProvider router={router} />
             </LocalizationProvider>

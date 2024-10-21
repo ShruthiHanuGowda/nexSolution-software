@@ -4,9 +4,11 @@ import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { autoPrintInvoiceIdAtom } from '@flyksoft/modules/Components/AutoPrint';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { finalCheckoutAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/FinalCheckoutDrawer';
 import { paymentDrawerAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/PaymentDrawer';
+import { useGetReceiptOptions } from 'apis/settings/receipt/receiptApi';
 
 export interface GetInvoiceDetailsResponse {
   addedBy: {
@@ -332,7 +334,7 @@ const fetchInvoiceDetail = async (
   return response.json() as Promise<GetInvoiceDetailsResponse>;
 };
 
-export const useGetInvoiceDetail = (id: string) => {
+export const useGetInvoiceDetail = (id?: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
 
@@ -343,7 +345,7 @@ export const useGetInvoiceDetail = (id: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
-      return fetchInvoiceDetail(branchId!, id, loginResponse?.accessToken);
+      return fetchInvoiceDetail(branchId!, id!, loginResponse?.accessToken);
     },
     {
       enabled: !!id && !!loginResponse?.accessToken,
@@ -841,9 +843,11 @@ const updateInvoicePay = async (
 
 export const usePostInvoicePay = (invoiceId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
+  const { data: receiptOptions } = useGetReceiptOptions();
   const queryClient = useQueryClient();
   const [paymentDrawer, setPaymentDrawer] = useAtom(paymentDrawerAtom);
   const setFinalCheckout = useSetAtom(finalCheckoutAtom);
+  const setInvoiceId = useSetAtom(autoPrintInvoiceIdAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
   const setAlert = useSetAtom(alertAtom);
 
@@ -870,6 +874,9 @@ export const usePostInvoicePay = (invoiceId: string) => {
         queryClient.invalidateQueries('memberships');
         queryClient.invalidateQueries('customerPackages');
         queryClient.invalidateQueries('customerCards');
+        if (receiptOptions?.enableAutoPrint) {
+          setInvoiceId(invoiceId);
+        }
       },
       onError: (error) => {
         console.error('errrr2', error);

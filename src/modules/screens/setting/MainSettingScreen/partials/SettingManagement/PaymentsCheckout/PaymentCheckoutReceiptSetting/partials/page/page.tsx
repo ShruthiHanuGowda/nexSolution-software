@@ -1,5 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useTheme } from '@mui/system';
 import { useUploadImages } from 'apis/File/fileApi';
 import { receiptDetilasProps } from 'apis/settings/receipt/receiptApi';
@@ -11,6 +9,8 @@ import {
 } from 'apis/settings/receipt/useReceipt';
 import { useFormik } from 'formik';
 import { useSetAtom } from 'jotai';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Button, MenuItem, Select } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
@@ -19,7 +19,7 @@ import {
   Box,
   FormControlLabel,
   Grid,
-  Switch,
+  Switch
 } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
@@ -80,7 +80,7 @@ export const Page = () => {
         url: URL.createObjectURL(targetFile),
       };
       try {
-        await uploadImages.mutateAsync([newImages.file]).then(async () => {});
+        await uploadImages.mutateAsync([newImages.file]).then(async () => { });
       } catch (error) {
         setAlert({
           open: true,
@@ -103,7 +103,7 @@ export const Page = () => {
           message: 'Image upload successfuly!',
           severity: 'success',
         });
-      } catch (error) {}
+      } catch (error) { }
     }
   }, [uploadImages.data]);
   const handlePictureDelete = async (link: string) => {
@@ -464,28 +464,30 @@ export const Page = () => {
             />
           </Grid>
 
-          <Grid item>
-            <FormControlLabel
-              name='enableAutoPrint'
-              sx={{
-                marginTop: ' .5rem',
-                '& .MuiTypography-root': {
-                  fontSize: '14px',
-                  fontWeight: 500,
-                },
-              }}
-              control={
-                <Switch
-                  sx={{ mr: 2 }}
-                  size='medium'
-                  checked={formik.values.enableAutoPrint}
-                  onChange={formik.handleChange}
-                />
-              }
-              label={t('enableAutoPrint')}
-            />
-          </Grid>
+          <Grid item container spacing={2} alignItems="center">
+            <Grid item>
+              <FormControlLabel
+                name='enableAutoPrint'
+                sx={{
+                  marginTop: ' .5rem',
+                  '& .MuiTypography-root': {
+                    fontSize: '14px',
+                    fontWeight: 500,
+                  },
+                }}
+                control={
+                  <Switch
+                    sx={{ mr: 2 }}
+                    size='medium'
+                    checked={formik.values.enableAutoPrint}
+                    onChange={formik.handleChange}
+                  />
+                }
+                label={t('Enable Auto Print')}
+              />
+            </Grid>
 
+          </Grid>
           <Grid item>
             <FormControlLabel
               name='enableHideQuantity'

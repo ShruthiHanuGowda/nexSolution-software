@@ -22,8 +22,16 @@ import {
 } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { CloseSvg } from '@flyksoft/icons/svg';
+import { GetInvoiceDetailsResponse } from 'apis/Invoice/invoiceApi';
 
-export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
+interface SendPrintModalProps {
+  open: boolean;
+  onClose: () => void;
+  invoiceDetails: GetInvoiceDetailsResponse;
+  hidden?: boolean;
+}
+
+export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPrintModalProps) => {
   const printAreaRef = useRef<HTMLDivElement>(null);
   const handlePrint = useReactToPrint({
     content: () => printAreaRef.current,
@@ -60,6 +68,11 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
           backdrop: {
             timeout: 500,
           },
+        }}
+        sx={{
+          ...(hidden && {
+            display: 'none',
+          }),
         }}
       >
         <Fade in={open}>
@@ -564,48 +577,6 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails }) => {
                                 </TableCell>
 
                               </TableRow>
-                              <Box component="tr">
-                                <Box component="td" colSpan={5} sx={{
-                                  paddingTop: "0px !important",
-                                  bgcolor: (theme) => theme.palette.grey[100], borderBottom: (theme) => `1px solid ${theme.palette.grey[300]} !important`
-                                }}>
-                                  <Box display={"grid"} gridTemplateColumns={"1fr 1fr"} width={"100%"} sx={{
-                                    "& p": {
-                                      fontSize: "13px",
-                                      fontWeight: "600",
-                                    },
-                                    "& .data": {
-                                      textAlign: "end",
-                                    }
-                                  }}>
-                                    {receiptOptions?.enableShowEmployee && (<>
-                                      <Typography>
-                                        Employee
-                                      </Typography>
-                                      <Typography className="data">
-                                        {row?.employee?.firstName}{' '}
-                                        {row?.employee?.lastName}
-                                      </Typography>
-                                    </>
-                                    )}
-                                    {/* discount */}
-                                    <Typography>Discount</Typography>
-                                    <Typography align='center' className='data'>
-                                      {row.price - row.discountedPrice}
-                                    </Typography>
-                                    {/* vat */}
-                                    {!receiptOptions?.enableHideVat && (
-                                      <>
-                                        <Typography>Vat</Typography>
-                                        <Typography align='center' className='data'>
-                                          {row.vatAmount}
-                                        </Typography></>
-                                    )}
-                                    <Typography>Tip</Typography>
-                                    <Typography align='center' className='data'>{row.tip}</Typography>
-                                  </Box>
-                                </Box>
-                              </Box>
                             </>
                             ))}
                             {invoiceDetails?.products?.map((row) => (
