@@ -153,7 +153,7 @@ export const Customization: FC<{
                 message: `Save successfully!`,
                 severity: 'success',
               });
-            } catch (error) {}
+            } catch (error) { }
           }}
         >
           Save

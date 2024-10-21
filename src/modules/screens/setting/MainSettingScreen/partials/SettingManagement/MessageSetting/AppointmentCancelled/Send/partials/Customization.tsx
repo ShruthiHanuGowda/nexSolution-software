@@ -30,6 +30,7 @@ export const Customization: FC<{
   setTextMessage: Dispatch<SetStateAction<string | undefined>>;
   onClose: () => void;
 }> = ({ textMessage, setTextMessage, onClose }) => {
+  console.log("email pending setTextMessage", textMessage)
   const [value, setValue] = useState(0);
   const navigate = useNavigate();
   const setAlert = useSetAtom(alertAtom);
@@ -147,7 +148,6 @@ export const Customization: FC<{
               });
               setAlert({
                 open: true,
-
                 message: `Save successfully!`,
                 severity: 'success',
               });

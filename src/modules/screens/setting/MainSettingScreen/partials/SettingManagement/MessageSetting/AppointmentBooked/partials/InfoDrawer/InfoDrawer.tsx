@@ -3,7 +3,9 @@ import {
   Box,
   ButtonBase,
   Drawer,
+  FormControlLabel,
   Subtitle2,
+  Switch,
 } from '@flyksoft/design';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { CloseSvg, EditSvg } from '@flyksoft/icons/svg';
@@ -27,7 +29,7 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void,
   const { mutateAsync: updatebooking, isLoading } = useMSABSendForAllBookingsEmailOptions()
   const setAlert = useSetAtom(alertAtom);
   const sendTexthandler = useSetAtom(sendText);
-
+  console.log("props.data.message", props.data.message)
   // useEffect(() => { console.log(props.data) }, [props.data])
   const list = () => (
     <Box
@@ -55,7 +57,7 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void,
         </Box>
       </Box>
       <Box>
-        {/* <FormControlLabel
+        <FormControlLabel
           sx={{
             marginTop: ' .5rem',
             '& .MuiTypography-root': {
@@ -73,8 +75,8 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void,
             />
           }
           label='Send for appointments booked online (always required)'
-        /> */}
-        {/* <FormControlLabel
+        />
+        <FormControlLabel
           sx={{
             marginTop: ' .5rem',
             '& .MuiTypography-root': {
@@ -92,7 +94,7 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void,
             />
           }
           label='Send for appointments booked by a employee member '
-        /> */}
+        />
 
       </Box>
       <Box
@@ -127,7 +129,8 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void,
 
           <Box>&nbsp;</Box>}
         <Body2 fontSize={16} fontWeight={600}
-          onClick={() => sendTexthandler({ type: 'email', open: true, field: 'appointmentBooked.emailToCustomerWithAppointmentInfo' })}
+          onClick={() => sendTexthandler({ type: 'email', open: true, field: 'saleClosedEmail' })}
+          // onClick={() => sendTexthandler({ type: 'email', open: true, field: 'appointmentBooked.emailToCustomerWithAppointmentInfo' })}
           sx={{
             color: '#5546A0',
             borderBottom: '1px solid #5546A0',

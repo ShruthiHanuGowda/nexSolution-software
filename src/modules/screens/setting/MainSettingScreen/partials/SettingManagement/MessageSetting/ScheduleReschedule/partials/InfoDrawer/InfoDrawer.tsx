@@ -128,7 +128,8 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void,
 
           <Box>&nbsp;</Box>}
         <Body2 fontSize={16} fontWeight={600}
-          onClick={() => sendTexthandler({ type: 'email', open: true, field: 'appointmentBooked.emailToCustomerWithAppointmentInfo' })}
+          onClick={() => sendTexthandler({ type: 'email', open: true, field: 'saleClosedEmail' })}
+          // onClick={() => sendTexthandler({ type: 'email', open: true, field: 'appointmentBooked.emailToCustomerWithAppointmentInfo' })}
           sx={{
             color: '#5546A0',
             borderBottom: '1px solid #5546A0',

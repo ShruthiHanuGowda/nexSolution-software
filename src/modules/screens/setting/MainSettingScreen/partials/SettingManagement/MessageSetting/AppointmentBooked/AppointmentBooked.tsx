@@ -121,6 +121,7 @@ export const AppointmentBookedPage = () => {
 
   const { data: AppointmentBookedData, isLoading, isFetching, isFetched, refetch: AppointmentBookedDataRefetch } = useMessageSettingsAppointmentBooked()
 
+  console.log("dataavailable", AppointmentBookedData)
 
   const handleClose = () => {
     setOpen(false);
