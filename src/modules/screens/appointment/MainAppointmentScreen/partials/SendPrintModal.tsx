@@ -134,18 +134,16 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                 sx={{
                   display: 'flex',
                   flexDirection: 'column',
-                  "& td": {
-                    borderBottom: "transparent"
-                  },
+
                   '@media print': {
                     fontSize: '16px !important',
-                    '& #tbody': {
-                      '& tr': {
-                        '& td': {
-                          fontSize: '1px',
-                        },
-                      },
-                    },
+                    // '& #tbody': {
+                    //   '& tr': {
+                    //     '& td': {
+                    //       fontSize: '1px',
+                    //     },
+                    //   },
+                    // },
                     marginTop: '16px',
                     '& #tableHead': {
                       '& th': {
@@ -497,6 +495,47 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                                 </Typography>
                               </TableCell>
                               <TableCell align='center'>
+                                {receiptOptions?.discountText ? receiptOptions?.discountText : 'Discount'}
+                                <Typography
+                                  component="span"
+                                  fontSize={10}
+                                  fontWeight="bold"
+                                  sx={{
+                                    display: 'block',
+                                  }}
+                                >
+                                  الخصم
+                                </Typography>
+                              </TableCell>
+                              {!receiptOptions?.enableHideVat && (
+                                <TableCell align='center'>
+                                  {receiptOptions?.vatText ? receiptOptions?.vatText : 'Vat'}
+                                  <Typography
+                                    component="span"
+                                    fontSize={10}
+                                    fontWeight="bold"
+                                    sx={{
+                                      display: 'block',
+                                    }}
+                                  >
+                                    ضريبة القيمة المضافة
+                                  </Typography>
+                                </TableCell>
+                              )}
+                              <TableCell align='center'>
+                                Tip
+                                <Typography
+                                  component="span"
+                                  fontSize={10}
+                                  fontWeight="bold"
+                                  sx={{
+                                    display: 'block',
+                                  }}
+                                >
+                                  البقشيش
+                                </Typography>
+                              </TableCell>
+                              <TableCell align='center'>
                                 Total
                                 <Typography
                                   component="span"
@@ -559,13 +598,21 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                                     align='center'
                                     sx={{ color: '#000' }}
                                   >
-                                    {row.quantity}
+                                    {row.quantity}asd
                                   </TableCell>
                                 )}
                                 <TableCell align='center'>
                                   {row.actualPrice}
                                 </TableCell>
-
+                                <TableCell align='center'>
+                                  {row.price - row.discountedPrice}
+                                </TableCell>
+                                {!receiptOptions?.enableHideVat && (
+                                  <TableCell align='center'>
+                                    {row.vatAmount}
+                                  </TableCell>
+                                )}
+                                <TableCell align='center'>{row.tip}</TableCell>
 
                                 <TableCell
                                   align='center'
@@ -575,7 +622,21 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                                 >
                                   {row.discountedPrice}
                                 </TableCell>
-
+                                {receiptOptions?.enableShowEmployee && (
+                                  <Typography
+                                    sx={{
+                                      position: 'absolute',
+                                      bottom: '4px',
+                                      left: '11px',
+                                      color: '#000 !important',
+                                      fontSize: '14px !important',
+                                      lineHeight: '1rem',
+                                    }}
+                                  >
+                                    {row?.employee?.firstName}{' '}
+                                    {row?.employee?.lastName}
+                                  </Typography>
+                                )}
                               </TableRow>
                             </>
                             ))}
