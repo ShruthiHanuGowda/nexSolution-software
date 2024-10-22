@@ -11,7 +11,8 @@ import React, { createContext, useState } from "react";
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { RouterProvider } from 'react-router-dom';
 import Authentication from './Authentication';
-
+import AutoPrint from '@flyksoft/modules/Components/AutoPrint';
+import '@flyksoft/static/index.css';
 // Define the shape of the context
 interface AppContextType {
   formData: FormData;
@@ -82,6 +83,7 @@ export const App: React.FC = () => {
               <LocalizationProvider dateAdapter={AdapterDayjs}>
                 <ClickToComponent />
                 <ErrorSnakeBars />
+                <AutoPrint />
                 <SuccessSnakeBars />
                 <RouterProvider router={router} />
               </LocalizationProvider>

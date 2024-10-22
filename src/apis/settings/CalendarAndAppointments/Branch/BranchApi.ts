@@ -14,13 +14,19 @@ import {
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { selectedBranchAtom } from 'store/jotai/branch';
 export const useGetBranchDisplayPreferencesQuery = () => {
+  const selectedBranch = useAtomValue(selectedBranchAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   return useQuery<IDisplayPreferencesRes>(
-    ['display-preferences'],
+    ['display-preferences', selectedBranch],
     () =>
-      axios.get(`${BASE_URL}/branch/displayPreferences`).then((x) => x.data),
+      axios.get(`${BASE_URL}/branch/displayPreferences`, {
+        headers: {
+          branchId: selectedBranch?.id,
+        },
+      }).then((x) => x.data),
     {
       enabled: !!loginResponse?.accessToken,
       onSuccess: () => {
@@ -32,6 +38,7 @@ export const useGetBranchDisplayPreferencesQuery = () => {
 
 export const useEditVisibleHours = () => {
   const queryClient = useQueryClient();
+  const selectedBranch = useAtomValue(selectedBranchAtom);
   const setAlert = useSetAtom(alertAtom);
   const {
     mutateAsync: handleEditVisibleHours,
@@ -40,9 +47,14 @@ export const useEditVisibleHours = () => {
   } = useMutation({
     mutationKey: ['visible-hours'],
     mutationFn: (body: IVisibleHour) =>
-      axios.put(`${BASE_URL}/branch/visibleHours`, body),
+      axios.put(`${BASE_URL}/branch/visibleHours`, body, {
+        headers: {
+          branchId: selectedBranch?.id,
+        },
+      }),
     onSuccess: () => {
-      queryClient.refetchQueries(['display-preferences']);
+      queryClient.refetchQueries(['display-preferences'], { exact: false });
+      queryClient.refetchQueries(['appointments'], { exact: false });
       setAlert({
         open: true,
         message: 'visible hours edited successfully!',
@@ -186,7 +198,7 @@ export const useEditBusinessCalendarTimeSize = () => {
     mutationFn: (body: { calendarTimeSize: number }) =>
       axios.patch(`${BASE_URL}/business/CalendarTimeSize`, body),
     onSuccess: () => {
-      queryClient.refetchQueries(['scheduling-options']);
+      queryClient.refetchQueries(['scheduling-options'], { exact: false });
       setAlert({
         open: true,
         message: 'calendar time size edited successfully!',
@@ -222,7 +234,7 @@ export const useEditBusinessBufferTime = () => {
     mutationFn: (body: { isActive: boolean; showOnCalendar: boolean }) =>
       axios.patch(`${BASE_URL}/business/bufferTime`, body),
     onSuccess: () => {
-      queryClient.refetchQueries(['scheduling-options']);
+      queryClient.refetchQueries(['scheduling-options'], { exact: false });
       setAlert({
         open: true,
         message: 'buffer time edited successfully!',
@@ -258,7 +270,7 @@ export const useEditBusinessProcessingAndFinishingTime = () => {
     mutationFn: (body: { isActive: boolean; showOnCalendar: boolean }) =>
       axios.patch(`${BASE_URL}/business/processingAndFinishingTime`, body),
     onSuccess: () => {
-      queryClient.refetchQueries(['scheduling-options']);
+      queryClient.refetchQueries(['scheduling-options'], { exact: false });
       setAlert({
         open: true,
         message: 'processing and finishing time edited successfully!',

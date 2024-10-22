@@ -189,8 +189,8 @@ export const useGetAppointments = (
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
 
-  return useQuery(
-    [
+  return useQuery({
+    queryKey: [
       'appointments',
       employeeIds,
       resourceIds,
@@ -199,10 +199,7 @@ export const useGetAppointments = (
       endDate,
       branchId,
     ],
-    () => {
-      if (!loginResponse?.accessToken) {
-        throw new Error('Access token is not available');
-      }
+    queryFn: () => {
       return fetchAppointments(
         branchId!,
         employeeIds,
@@ -210,12 +207,11 @@ export const useGetAppointments = (
         employeeCategoryIds,
         startDate,
         endDate,
-        loginResponse?.accessToken
+        loginResponse!.accessToken
       );
     },
-    {
-      enabled: !!loginResponse?.accessToken,
-    }
+    enabled: !!loginResponse?.accessToken,
+  }
   );
 };
 

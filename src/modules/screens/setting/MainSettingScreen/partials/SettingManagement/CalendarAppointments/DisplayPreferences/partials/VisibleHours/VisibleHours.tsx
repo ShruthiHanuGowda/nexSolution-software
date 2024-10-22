@@ -1,18 +1,19 @@
-import React, { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
 import { FormLabel, Skeleton, Switch } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { useEditVisibleHours } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
 import moment from 'moment';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 import { IVisibleHour } from 'types/Setting/CalendarAndAppointments/CalendarAndAppointments';
 
-import { MenuItem, Select } from '@flyksoft/design';
 import { Button } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
 import { ROUTES } from '@flyksoft/routes/router';
+import { TimePicker } from '@mui/x-date-pickers';
+import dayjs from 'dayjs';
 
 const HoursOption = [
   { value: '1:00 AM', lable: '1:00 AM' },
@@ -180,7 +181,7 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
                 item
                 container
                 alignItems={'center'}
-                justifyContent={'center'}
+                justifyContent={'start'}
               >
                 <Grid item lg={2}>
                   <Body2 fontSize={16} fontWeight={600}>
@@ -206,7 +207,7 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
                     onChange={() => handleIsOpenChange(vHour.weekDay)}
                   />{' '}
                 </Grid>
-                <Grid
+                {vHour.isOpen && <Grid
                   lg={7}
                   item
                   container
@@ -222,24 +223,14 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
                         fontSize: '14px',
                       }}
                     ></FormLabel>
-                    <Select
-                      sx={{
-                        marginRight: '1rem',
-                        marginTop: '.4rem',
-                      }}
-                      onChange={(e) => handleStartAtChange(e, vHour.weekDay)}
-                      value={moment(vHour.startAt, 'HH:mm:ss').format(
-                        'hh:mm A'
-                      )}
-                      renderValue={(selected) =>
-                        moment(selected, 'HH:mm:ss').format('h:mm A')
+                    <TimePicker sx={{
+                      "& input": {
+                        padding: "10px !important"
                       }
-                      fullWidth
-                    >
-                      {HoursOption.map((i) => (
-                        <MenuItem value={i.value}>{i.lable}</MenuItem>
-                      ))}
-                    </Select>
+                    }}
+                      value={dayjs(vHour.startAt, 'HH:mm:ss')}
+                      onChange={(e) => e && handleStartAtChange(e.format('HH:mm:ss'), vHour.weekDay)}
+                    />
                   </Grid>
                   <Grid lg={0.5}>
                     <Body2>{t('to')}</Body2>
@@ -254,26 +245,16 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
                         fontSize: '14px',
                       }}
                     ></FormLabel>
-                    <Select
-                      sx={{
-                        marginTop: '.4rem',
-                      }}
-                      value={moment(vHour.endAt, 'HH:mm:ss').format('hh:mm A')}
-                      onChange={(e) => handleEndAtChange(e, vHour.weekDay)}
-                      renderValue={(selected) =>
-                        moment(selected, 'HH:mm:ss').format('h:mm A')
+                    <TimePicker sx={{
+                      "& input": {
+                        padding: "10px !important"
                       }
-                      fullWidth
-                    >
-                      {HoursOption.map((i) => (
-                        <MenuItem value={i.value}>{i.lable}</MenuItem>
-                      ))}
-                    </Select>
+                    }}
+                      value={dayjs(vHour.endAt, 'HH:mm:ss')}
+                      onChange={(e) => e && handleEndAtChange(e.format('HH:mm:ss'), vHour.weekDay)}
+                    />
                   </Grid>
-                </Grid>
-                <Grid item container lg={7}>
-                  <Body2>&nbsp;</Body2>
-                </Grid>
+                </Grid>}
               </Grid>
             ))
           )}

@@ -24,6 +24,7 @@ import { createRef, RefObject, useEffect, useState } from 'react';
 import './appointment.css';
 
 import { EventClickArg } from '@fullcalendar/core/index.js';
+import { useGetSchedilingOptionsQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
 import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
 import {
@@ -189,6 +190,10 @@ const MainAppointmentScreen = () => {
   const setTimeInfo = useSetAtom(appintmentTimeAtom);
   const [employees, setEmployees] = useState<GetAppointmentsResponse['results'][0]['employee'][]>([]);
   const { data: searchEmployee } = useGetEmployeesSearch(' ');
+
+  const {
+    data: schedulingOptions,
+  } = useGetSchedilingOptionsQuery();
 
   const { data: appointments, isLoading } = useGetAppointments(
     appointmentFilter.employeeIds,
@@ -1045,7 +1050,7 @@ const MainAppointmentScreen = () => {
           border: (theme) => `1px solid ${theme.palette.grey[300]}`,
           position: 'relative',
           overflow: 'auto',
-          height: 'calc(100vh - 120px)',
+          height: '100%',
         }}
       >
         <HeaderAppointment
@@ -1063,21 +1068,21 @@ const MainAppointmentScreen = () => {
     );
   }
 
-
-
   return (
     <>
       <Box
         sx={{
           ml: 5,
           mr: 3,
+          height: "100%",
           boxShadow: (theme) => theme.shadows[9],
           backgroundColor: (theme) => theme.palette.grey[100],
           borderRadius: (theme) => theme.spacing(3.5),
           border: (theme) => `1px solid ${theme.palette.grey[300]}`,
           position: 'relative',
           overflow: 'auto',
-          height: 'calc(100vh - 120px)',
+          display: "flex",
+          flexDirection: "column"
         }}
       >
         <HeaderAppointment
@@ -1106,6 +1111,7 @@ const MainAppointmentScreen = () => {
         >
           {(currentView == 'timeGridDay' ? employees : employees?.slice(0))?.map((item) => (
             <AvatarsWrapper
+              key={item?.id}
               sx={{
                 display: 'flex',
                 alignItems: 'center',
@@ -1146,7 +1152,7 @@ const MainAppointmentScreen = () => {
                 dayMaxEvents={true}
                 headerToolbar={false}
                 height='100%'
-                slotDuration='00:15:00'
+                slotDuration={`00:${(schedulingOptions?.calendarTimeSize || 20) < 10 ? '0' : ''}${schedulingOptions?.calendarTimeSize || 20}:00`}
                 slotLabelInterval='01:00:00'
                 allDaySlot={false}
                 initialView={'timeGridDay'}
@@ -1227,7 +1233,7 @@ const MainAppointmentScreen = () => {
                     }
                     eventContent={renderEventContent}
                     eventClick={handleEventClick}
-                    slotDuration='00:15:00'
+                    slotDuration={`00:${(schedulingOptions?.calendarTimeSize || 20) < 10 ? '0' : ''}${schedulingOptions?.calendarTimeSize || 20}:00`}
                     slotLabelInterval='01:00:00'
                     allDaySlot={false}
                     events={[...events, ...businessHoursEvents, ...preview]}
@@ -1389,6 +1395,11 @@ const StyledBox = styled(Box) <{ employeeIdsLength: number }>`
 `;
 
 const StyleWrapper = styled(Box) <{ employeeIdsLength: number }>`
+  height: 100%;
+  overflow: auto;
+  .fc-media-screen {
+    height: 100% !important
+  }
   .fc-timeGridWeek-view .fc-event {
     ${(props) =>
     props.employeeIdsLength !== 1 &&
@@ -1433,6 +1444,11 @@ const StyleWrapper = styled(Box) <{ employeeIdsLength: number }>`
   }
   .fc-scrollgrid-shrink {
     border-top: 1px solid #aeaeae;
+  }
+  .fc-scroller{
+    height: 100% !important;
+    overflow: hidden !important;
+    position: relative
   }
   .fc-day-today {
     background-color: white !important;

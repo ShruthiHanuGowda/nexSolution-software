@@ -1,7 +1,7 @@
-import { useQuery } from 'react-query';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue } from 'jotai';
+import { useQuery } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
@@ -83,23 +83,34 @@ const fetchReceiptOptions = async (branchId: string, token: string) => {
   }
   return response.json();
 };
+
+interface ReceiptOptions {
+  enableAutoPrint?: boolean;
+  enableHidePaymentMethod?: boolean;
+  enableHideQuantity?: boolean;
+  enableHideVat?: boolean;
+  enableShowEmployee?: boolean;
+  image?: string;
+  header?: string;
+  footer?: string;
+  subtotalText?: string;
+  grandtotalText?: string;
+}
 export const useGetReceiptOptions = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
 
-  return useQuery(
-    ['receiptOptions', branchId],
-
-    () => {
-      if (!loginResponse?.accessToken) {
-        throw new Error('Access token is not available');
-      }
-      return fetchReceiptOptions(branchId!, loginResponse?.accessToken);
-    },
-    {
-      enabled: !!loginResponse?.accessToken,
-      staleTime: 0,
-      cacheTime: 0,
-    }
+  return useQuery<ReceiptOptions>({
+    queryKey: ['receiptOptions', branchId],
+    queryFn: () => axios.get(`${BASE_URL}/business/receiptOptions`, {
+      headers: {
+        token: loginResponse!.accessToken,
+        branchId,
+      },
+    }).then(x => x.data),
+    enabled: !!loginResponse?.accessToken,
+    staleTime: 0,
+    cacheTime: 0,
+  }
   );
 };
