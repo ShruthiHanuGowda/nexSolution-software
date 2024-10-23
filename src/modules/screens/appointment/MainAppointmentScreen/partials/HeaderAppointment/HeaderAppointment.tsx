@@ -13,9 +13,10 @@ import { Body1, Body2, Box, ButtonBase, IconButton } from '@flyksoft/design';
 import { languageAtom } from '@flyksoft/design/components/layout/TopHeader/partials';
 import { AddSvg, ArrowLeft, ArrowRight, FilterSvg } from '@flyksoft/icons/svg';
 import { DocumentSvg } from '@flyksoft/icons/svg/common/DocumentSvg';
-
+import { useNavigate } from 'react-router-dom';
 import { agendaFilterAtom } from '../FilterDrawer';
 import { singleCheckoutDrawerAtom } from '../SingleCheckoutDrawer';
+
 const StyledToggleButtonGroup = styled(ToggleButtonGroup)(({ theme }) => ({
   '& .MuiToggleButtonGroup-grouped': {
     margin: theme.spacing(0.5),
@@ -44,6 +45,7 @@ export const HeaderAppointment = ({
   selectedDate,
   setSelectedDate,
 }) => {
+  const navigate = useNavigate();
   const { t } = useTranslation();
   const [alignment, setAlignment] = React.useState('left');
   const createInvoice = useCreateInvoice();
@@ -152,26 +154,6 @@ export const HeaderAppointment = ({
       )}
       <Box sx={{ display: 'flex', gap: 1 }}>
         <IconButton
-          onClick={() => {
-            createInvoice.mutate({} as any, {
-              onSuccess: (data) => {
-                setSingleCheckoutDrawer(data.id);
-              },
-            });
-          }}
-          sx={{
-            backgroundColor: (theme) => theme.palette.primary.main,
-            boxShadow: (theme) => theme.shadows[13],
-            '&:hover': {
-              backgroundColor: (theme) => theme.palette.primary.main,
-            },
-            p: 1,
-            borderRadius: '15px',
-          }}
-        >
-          <AddSvg />
-        </IconButton>
-        <IconButton
           onClick={() => onWaitListClick()}
           sx={{
             width: '117px',
@@ -193,7 +175,50 @@ export const HeaderAppointment = ({
           }}
         >
           <DocumentSvg />
-          {t('Waitist')}
+          {t('Waitlist')}
+        </IconButton>
+        <IconButton
+          onClick={()=>navigate('/en/setting/payment_checkout/invoices')}
+          sx={{
+            width: '117px',
+            backgroundColor: (theme) => theme.palette.primary.main,
+            boxShadow: (theme) => theme.shadows[13],
+            '&:hover': {
+              backgroundColor: (theme) => theme.palette.primary.main,
+            },
+            '& .MuiSvgIcon-root': {
+              width: '15px',
+              height: '15px',
+            },
+            p: 1,
+            color: '#FFF',
+            borderRadius: '15px',
+            fontSize: '14px',
+            fontWeight: 500,
+            gap: 1,
+          }}
+        >
+          {t('Invoices')}
+        </IconButton>
+        <IconButton
+          onClick={() => {
+            createInvoice.mutate({} as any, {
+              onSuccess: (data) => {
+                setSingleCheckoutDrawer(data.id);
+              },
+            });
+          }}
+          sx={{
+            backgroundColor: (theme) => theme.palette.primary.main,
+            boxShadow: (theme) => theme.shadows[13],
+            '&:hover': {
+              backgroundColor: (theme) => theme.palette.primary.main,
+            },
+            p: 1,
+            borderRadius: '15px',
+          }}
+        >
+          <AddSvg />
         </IconButton>
         <IconButton
           onClick={() => onFilterClick()}
