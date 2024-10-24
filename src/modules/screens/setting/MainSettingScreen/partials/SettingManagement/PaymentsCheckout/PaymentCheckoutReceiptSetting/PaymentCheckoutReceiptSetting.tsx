@@ -1,6 +1,6 @@
-import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
+import { useTranslation } from 'react-i18next';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';

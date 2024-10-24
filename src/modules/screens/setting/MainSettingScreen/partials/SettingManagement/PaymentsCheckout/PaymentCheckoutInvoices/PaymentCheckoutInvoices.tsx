@@ -18,8 +18,8 @@ import {
   checkoutReopenDrawerAtom,
 } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/WaitListDrawer/CheckoutDrawerReopen';
 
-import { PaymentCheckoutSidebar } from '../PaymentCheckoutSidebar/PaymentCheckoutSidebar';
 
+import { PaymentCheckoutSidebar } from '../PaymentCheckoutSidebar/PaymentCheckoutSidebar';
 import {
   FilterInvoicesDrawer,
   filterInvoicesDrawerAtom,
