@@ -1,3 +1,4 @@
+import { AppContext } from '@flyksoft/app/App';
 import {
   Body2,
   Box,
@@ -6,16 +7,82 @@ import {
   Switch,
 } from '@flyksoft/design';
 import { Grid } from '@flyksoft/design/components/importer';
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import { useTheme } from '@mui/system';
+import axios from 'axios';
+import { useContext, useState } from 'react';
 
-import { addItem } from 'reducers/index';
 export const FormNameChange = (props) => {
+  console.log("props of form name", props)
+  const [isRequiredAsk, setIsRequiredAsk] = useState(false);
+  const [isRequired, setIsRequired] = useState(false);
+  const { formListId }: any = useContext(AppContext)
   const theme = useTheme();
 
+  console.log("isRequiredAsk", isRequiredAsk, isRequired)
 
+  const handleClick = async () => {
+    // Dispatch the action to add item
+    // dispatch(addItem('name'));
+
+    // Prepare the data for the PUT request
+    const data =
+    {
+      "type": "Name",
+      "askForPronouns": isRequiredAsk,
+      "required": isRequired,
+      "label": "First/Last Name",
+      "placeholder": "Enter your name",
+      "connectToCustomer": true,
+      "options": [
+        "string"
+      ],
+      "text": "string",
+      "showAppointmentDetail": true
+    }
+    // Add any other necessary fields here
+
+
+    try {
+      const url = `${BASE_URL}/form/${formListId}/items`
+      console.log("url", url)
+      const response = await axios.patch(`${BASE_URL}/form/${formListId}/items`, data); // Replace with your API endpoint
+      console.log('Response:', response.data);
+      // // Optionally, you could also call props.onChange() here to update the parent
+      // props.onChange('First/Last Name');
+    } catch (error) {
+      console.error('Error updating data:', error);
+      // Handle error appropriately (e.g., show an error message to the user)
+    }
+
+    // try {
+    //   const response = await axios.put(`${ApiURL}/form`, {
+    //     id: formListId,
+    //     name: formDetails.name,
+    //     description: formDetails.description,
+    //   });
+    //   console.log('Saved successfully:', response.data);
+
+    //   // Update form list after saving
+    //   await fetchFormList(); // Re-fetch or update form list state
+    // } catch (error) {
+    //   console.error('Error saving details:', error);
+    // }
+  };
+
+  const handleChange = (event) => {
+    setIsRequired(event.target.checked); // Update state based on switch position
+    console.log("isRequired", isRequired)
+  };
+
+
+  const handleChangeAsk = (event) => {
+    setIsRequiredAsk(event.target.checked); // Update state based on switch position
+  };
   return (
     <>
-      <Grid container direction=' column' lg={10}>
+      {/* <Grid container direction=' column' lg={10}> */}
+      <Grid container lg={10}>
         <Grid
           container
           p={3}
@@ -50,7 +117,7 @@ export const FormNameChange = (props) => {
                   fontWeight: 600,
                 },
               }}
-              control={<Switch size='medium' />}
+              control={<Switch checked={isRequiredAsk} onChange={handleChangeAsk} size='medium' />}
               label='Ask for pronouns'
             />
             <FormControlLabel
@@ -61,7 +128,7 @@ export const FormNameChange = (props) => {
                 },
                 mt: 2,
               }}
-              control={<Switch size='medium' />}
+              control={<Switch checked={isRequired} onChange={handleChange} size='medium' />}
               label='Require this field'
             />
           </Grid>
@@ -71,7 +138,7 @@ export const FormNameChange = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { dispatch(addItem('name')); props.onChange('First/Last Name') }}
+                onClick={handleClick}
               >
                 Save
               </Button>

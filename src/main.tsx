@@ -3,9 +3,7 @@ import { I18nextProvider, initReactI18next } from 'react-i18next';
 import i18next from 'i18next';
 import languageDetector from 'i18next-browser-languagedetector';
 import backend from 'i18next-http-backend';
-
 import { App } from '@flyksoft/app';
-
 import global_ar from '../public/locales/ar/translation.json';
 import global_en from '../public/locales/en/translation.json';
 import global_fa from '../public/locales/fa/translation.json';

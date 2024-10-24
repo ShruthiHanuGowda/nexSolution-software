@@ -1,5 +1,3 @@
-import { useTranslation } from 'react-i18next';
-
 import {
   Paper,
   Table,
@@ -9,6 +7,9 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { giftCardSalesReportResponse } from 'apis/Report/ReportApi';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const ROWS = [
   {
@@ -21,7 +22,12 @@ const ROWS = [
   },
 ];
 
-export const GiftCardSalesTable = () => {
+interface giftCardSalesTableProps {
+  data: giftCardSalesReportResponse
+}
+
+export const GiftCardSalesTable: FC<giftCardSalesTableProps> = ({ data }) => {
+  console.log("gift card data", data.results)
   const { t } = useTranslation();
   return (
     <TableContainer component={Paper}>
@@ -64,24 +70,36 @@ export const GiftCardSalesTable = () => {
             },
           }}
         >
-          {ROWS.map((row) => (
-            <TableRow sx={{ cursor: 'pointer' }} key={row.Purchase_Customer}>
-              <TableCell scope='row'>{row.Purchase_Date}</TableCell>
-              <TableCell scope='row'>{row.Gift_Card}</TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Owner_Customer}
-              </TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Purchase_Customer}
-              </TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Value}
-              </TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Sale_Price}
-              </TableCell>
+          {data.results.length > 0 ? (
+            <>
+              {data.results.map((row) => {
+                const formattedDate = new Date(row.purchaseDate).toISOString().split('T')[0];
+                console.log("formattedDate", formattedDate)
+                return (
+                  <TableRow sx={{ cursor: 'pointer' }} key={row.customer.firstName}>
+                    <TableCell scope='row'>{formattedDate}</TableCell>
+                    <TableCell scope='row'>{row.code}</TableCell>
+                    <TableCell align='center' scope='row'>
+                      {row.customer.firstName}  {row.customer.lastName}
+                    </TableCell>
+                    <TableCell align='center' scope='row'>
+                      {row.purchaseBy.firstName}    {row.purchaseBy.lastName}
+                    </TableCell>
+                    <TableCell align='center' scope='row'>
+                      {row.balance}
+                    </TableCell>
+                    <TableCell align='center' scope='row'>
+                      {row.price}
+                    </TableCell>
+                  </TableRow>
+                )
+              })}
+            </>
+          ) : (
+            <TableRow>
+              <TableCell>{t('No gift cards for the selected period.')}</TableCell>
             </TableRow>
-          ))}
+          )}
         </TableBody>
       </Table>
     </TableContainer>

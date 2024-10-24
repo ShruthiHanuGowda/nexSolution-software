@@ -33,6 +33,59 @@ export const useAddBranch = () => {
 };
 
 
+export interface employeeSalesReportApiRequest {
+  startDate: string,
+  endDate?: string | null,
+  employees: string[],
+  includeInactiveEmployees: boolean
+  // export?: boolean
+}
+
+export interface employeeSalesReportApiResponse {
+  employees: {
+    id: string,
+    name: string,
+    serviceCount: number,
+    serviceSales: string,
+    productCount: number,
+    productSales: string
+    // total: string
+  }[],
+  currencyType: string,
+  products: {
+    date: string,
+    customer: string,
+    quantity: number,
+    product: string,
+    amount: number
+  }[],
+  services: {
+    date: string,
+    customer: string,
+    category: number,
+    service: string,
+    amount: number
+  }[],
+}
+
+export interface membershipSalesReportRequest {
+  startDate: string,
+  endDate?: string,
+  // export?: boolean
+}
+
+export interface membershipSalesReportResponse {
+  results: {
+    purchaseDate: string,
+    memberhsip: string,
+    customer: string,
+    expiresOn: string,
+    price: number,
+    visits: number,
+    currencyType: string
+  }[],
+}
+
 
 export interface salesReportApiRequest {
   startDate: string,
@@ -74,6 +127,31 @@ export interface salesReportApiResponse {
   paymentMethods: { amount: string, method: string }[]
 
 }
+
+export const employeeSalesReportApi = async (query: employeeSalesReportApiRequest, branchId: string): Promise<employeeSalesReportApiResponse> => {
+  const response = await axios.post(`${BASE_URL}/employeeSalesReport`, {
+    ...query, startDate: (query.startDate),
+    endDate: query.endDate ? (query.endDate) : null,
+    // export: query.export && false
+  }, {
+    headers: {
+      branchId
+    }
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+// export const membershipSalesReportAPI = async (query: membershipSalesReportRequest): Promise<membershipSalesReportResponse> => {
+//   console.log("membership card", `${BASE_URL}/membershipSalesReport`)
+//   const response = await axios.get(`${BASE_URL}/membershipSalesReport`, { params: query })
+//   console.log("response", response)
+//   if (response.status !== 200) {
+//     throw new Error(response.statusText)
+//   }
+//   return response.data
+// }
 
 export const salesReportApi = async (query: salesReportApiRequest, branchId: string): Promise<salesReportApiResponse> => {
   const response = await axios.post(`${BASE_URL}/salesReport`, {
@@ -129,12 +207,47 @@ export interface serviceSalesReportResponse {
   giftRedemption: number
 }
 
+export interface giftCardSalesReportRequest {
+  startDate: string,
+  endDate?: string,
+  // export?: boolean
+}
+
+export interface giftCardSalesReportResponse {
+  results: {
+    customer: {
+      firstName: string,
+      lastName: string,
+      id: string
+    },
+    purchaseBy: {
+      firstName: string,
+      lastName: string,
+      id: string
+    },
+    code: string,
+    balance: number,
+    purchaseDate: string,
+    price: number
+  }[],
+}
+
 export const serviceSalesReportApi = async (query: serviceSalesReportRequest): Promise<serviceSalesReportResponse> => {
   const response = await axios.post(`${BASE_URL}/serviceSalesReport`, query);
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
   return response.data;
+}
+
+export const giftCardSalesReportAPI = async (query: giftCardSalesReportRequest): Promise<giftCardSalesReportResponse> => {
+  console.log("gift card", `${BASE_URL}/giftcards`)
+  const response = await axios.get(`${BASE_URL}/giftcards`, { params: query })
+  console.log("response", response)
+  if (response.status !== 200) {
+    throw new Error(response.statusText)
+  }
+  return response.data
 }
 
 export const serviceSalesReportDownloadApi = async (query: serviceSalesReportRequest): Promise<{ file: string }> => {
@@ -144,6 +257,14 @@ export const serviceSalesReportDownloadApi = async (query: serviceSalesReportReq
   }
   return response.data;
 }
+
+// export const giftCardReportDownloadApi = async (query: giftCardSalesReportRequest): Promise<{ file: string }> => {
+//   const response = await axios.post(`${BASE_URL}/serviceSalesReport/export`, { ...query, export: true });
+//   if (response.status !== 200) {
+//     throw new Error(response.statusText);
+//   }
+//   return response.data;
+// }
 
 
 export interface productSalesReportRequest {

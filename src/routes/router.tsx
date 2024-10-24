@@ -148,6 +148,7 @@ import { FormSubmitted } from '@flyksoft/modules/screens/setting/MainSettingScre
 import { GiftCards } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/GiftCards/GiftCards';
 import { Memberships } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/Membership/Memberships';
 import { SaleClosed } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/SaleClosed/SaleClosed';
+import { ScheduleReschedule } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/ScheduleReschedule/ScheduleReschedule';
 import { WaitlistEntries } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/WaitlistEntries/WaitlistEntries';
 import { EmployeeSection } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/EmployeeSection/EmployeeSection';
 import { Preferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/Preferences/Preferences';
@@ -1590,6 +1591,15 @@ export const ROUTES = {
     },
   },
 
+  SETTING_MESSAGE_SETTING_SCHEDULE_RESCHEDULE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/schedule-reschedule',
+      href: accessRoutes('/setting/message-setting/schedule-reschedule'),
+      title: 'Setting',
+    },
+  },
+
   SETTING_MESSAGE_SETTING_APPOINTMENT_CANCELLED: {
     main: {
       icon: <SettingHomeSvg />,
@@ -2888,6 +2898,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_BOOKING.main.path
               ),
               element: <AppointmentBookedPage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_SCHEDULE_RESCHEDULE.main.path
+              ),
+              element: <ScheduleReschedule />,
             },
             {
               path: defineRoutes(

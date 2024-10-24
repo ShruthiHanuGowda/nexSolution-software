@@ -14,6 +14,10 @@ export const MessageSettingSidebar = () => {
       url: ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_BOOKING.main.href,
     },
     {
+      title: 'Schedule & Reschedule',
+      url: ROUTES.SETTING_MESSAGE_SETTING_SCHEDULE_RESCHEDULE.main.href,
+    },
+    {
       title: 'Appointment Canceled',
       url: ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_CANCELLED.main.href,
     },
@@ -59,7 +63,7 @@ export const MessageSettingSidebar = () => {
               fontWeight={isActive(item.url) ? 600 : 500}
               fontSize={14}
               sx={{
-                color: isActive ? '#101010' : '#808080',
+                color: isActive() ? '#101010' : '#808080',
                 cursor: 'pointer',
               }}
               mt={3}

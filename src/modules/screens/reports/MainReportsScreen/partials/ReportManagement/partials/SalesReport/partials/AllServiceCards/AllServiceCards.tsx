@@ -1,5 +1,4 @@
 import { Grid } from '@flyksoft/design';
-
 import { salesReportApiResponse } from 'apis/Report/ReportApi';
 import { FC } from 'react';
 import { Cards } from '../Cards/Cards';

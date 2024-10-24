@@ -141,13 +141,13 @@ export const MSABDeleteReminderToGroupApi = async (
 
 export interface MSABMoveReminderToGroupRequest {
   field:
-    | 'firstReminderText'
-    | 'secondReminderText'
-    | 'firstReminderEmail'
-    | 'secondReminderEmail'
-    | 'confirmationText'
-    | 'confirmationEmail'
-    | string;
+  | 'firstReminderText'
+  | 'secondReminderText'
+  | 'firstReminderEmail'
+  | 'secondReminderEmail'
+  | 'confirmationText'
+  | 'confirmationEmail'
+  | string;
   category: 0 | 1 | 2 | 3 | string;
 }
 export const MSABMoveReminderToGroupApi = async (
@@ -165,12 +165,12 @@ export const MSABMoveReminderToGroupApi = async (
 
 export interface MSABAddReminderToGroupRequest {
   field:
-    | 'firstReminderText'
-    | 'secondReminderText'
-    | 'firstReminderEmail'
-    | 'secondReminderEmail'
-    | 'confirmationText'
-    | 'confirmationEmail';
+  | 'firstReminderText'
+  | 'secondReminderText'
+  | 'firstReminderEmail'
+  | 'secondReminderEmail'
+  | 'confirmationText'
+  | 'confirmationEmail';
   category: 0 | 1 | 2 | 3;
 }
 export const MSABAddReminderToGroupApi = async (
@@ -220,29 +220,29 @@ export const MSadvancedSettingsApi = async (): Promise<{
 export interface emailPreviewApiRequest {
   emails: string;
   field:
-    | 'saleClosedEmail'
-    | 'appointmentBooked.sendForAllBookingsEmail'
-    | 'appointmentBooked.sendForOnlineBookingsOnly'
-    | 'appointmentBooked.sendForStaffMadeBookingsOnly'
-    | 'appointmentBooked.firstReminderEmail'
-    | 'appointmentBooked.secondReminderEmail'
-    | 'appointmentBooked.confirmationEmail'
-    | 'appointmentCanceled.sendForAllCancellationsEmail'
-    | 'appointmentCanceled.sendWhenCustomersCancel'
-    | 'formSubmitted.internalEmailNotification'
-    | 'waitlistEntries.clientWasAddedEmail'
-    | 'waitlistEntries.newOpening'
-    | 'checkInProcess.priorToAppointmentTimeEmail'
-    | 'checkInProcess.memberPressesNotifyEmail'
-    | 'saleClosed.thanksEmail'
-    | 'giftcards.sendPurchasedOnline.emailWithReceipt'
-    | 'giftcards.sendPurchasedOnline.emailWithGiftCardDetails'
-    | 'giftcards.sendPurchasedOnline.specificEmailAddress'
-    | 'giftcards.sendGiftCardByStaffMember'
-    | 'memberships.wasStartedEmail'
-    | 'memberships.beforeRenewalEmail'
-    | 'memberships.renewalWasSuccessfulEmail'
-    | 'memberships.wasCanceledEmail';
+  | 'saleClosedEmail'
+  | 'appointmentBooked.sendForAllBookingsEmail'
+  | 'appointmentBooked.sendForOnlineBookingsOnly'
+  | 'appointmentBooked.sendForStaffMadeBookingsOnly'
+  | 'appointmentBooked.firstReminderEmail'
+  | 'appointmentBooked.secondReminderEmail'
+  | 'appointmentBooked.confirmationEmail'
+  | 'appointmentCanceled.sendForAllCancellationsEmail'
+  | 'appointmentCanceled.sendWhenCustomersCancel'
+  | 'formSubmitted.internalEmailNotification'
+  | 'waitlistEntries.clientWasAddedEmail'
+  | 'waitlistEntries.newOpening'
+  | 'checkInProcess.priorToAppointmentTimeEmail'
+  | 'checkInProcess.memberPressesNotifyEmail'
+  | 'saleClosed.thanksEmail'
+  | 'giftcards.sendPurchasedOnline.emailWithReceipt'
+  | 'giftcards.sendPurchasedOnline.emailWithGiftCardDetails'
+  | 'giftcards.sendPurchasedOnline.specificEmailAddress'
+  | 'giftcards.sendGiftCardByStaffMember'
+  | 'memberships.wasStartedEmail'
+  | 'memberships.beforeRenewalEmail'
+  | 'memberships.renewalWasSuccessfulEmail'
+  | 'memberships.wasCanceledEmail';
 }
 export const emailPreviewApi = async (
   data: emailPreviewApiRequest
@@ -260,17 +260,17 @@ export interface textPreviewApiRequest {
     number: string;
   };
   field:
-    | 'appointmentBooked.confirmationText'
-    | 'appointmentBooked.secondReminderText'
-    | 'appointmentBooked.firstReminderText'
-    | 'appointmentBooked.sendForAllBookings'
-    | 'appointmentCanceled.sendForAllCancellationsText'
-    | 'waitlistEntries.clientWasAddedText'
-    | 'checkInProcess.priorToAppointmentTimeText'
-    | 'checkInProcess.customerCheckThemSelfInWaitingToServiceProvider'
-    | 'checkInProcess.customerCheckThemSelfInWaitingToSpecificPhone'
-    | 'checkInProcess.memberPressesNotifyText'
-    | 'checkInProcess.clientIsCheckedIn';
+  | 'appointmentBooked.confirmationText'
+  | 'appointmentBooked.secondReminderText'
+  | 'appointmentBooked.firstReminderText'
+  | 'appointmentBooked.sendForAllBookings'
+  | 'appointmentCanceled.sendForAllCancellationsText'
+  | 'waitlistEntries.clientWasAddedText'
+  | 'checkInProcess.priorToAppointmentTimeText'
+  | 'checkInProcess.customerCheckThemSelfInWaitingToServiceProvider'
+  | 'checkInProcess.customerCheckThemSelfInWaitingToSpecificPhone'
+  | 'checkInProcess.memberPressesNotifyText'
+  | 'checkInProcess.clientIsCheckedIn';
 }
 export const textPreviewApi = async (
   data: textPreviewApiRequest
@@ -284,15 +284,15 @@ export const textPreviewApi = async (
 
 export interface UpdateMessageSettingsTextPartsRequest {
   field:
-    | 'appointmentBooked.sendForAllBookingsText'
-    | 'appointmentCanceled.sendForAllCancellationsText'
-    | 'waitlistEntries.clientWasAddedText'
-    | 'checkInProcess.priorToAppointmentTimeText'
-    | 'checkInProcess.memberPressesNotifyText'
-    | 'checkInProcess.priorToAppointmentTimeText'
-    | 'appoinetmentBooked.confirmationText'
-    | 'appoinetmentBooked.secondReminderText'
-    | 'appointmentBooked.firstReminderText';
+  | 'appointmentBooked.sendForAllBookingsText'
+  | 'appointmentCanceled.sendForAllCancellationsText'
+  | 'waitlistEntries.clientWasAddedText'
+  | 'checkInProcess.priorToAppointmentTimeText'
+  | 'checkInProcess.memberPressesNotifyText'
+  | 'checkInProcess.priorToAppointmentTimeText'
+  | 'appoinetmentBooked.confirmationText'
+  | 'appoinetmentBooked.secondReminderText'
+  | 'appointmentBooked.firstReminderText';
   message: string;
 }
 export const UpdateMessageSettingsTextPartsApi = async (
@@ -322,24 +322,24 @@ export const DeleteMessageSettingsTextPartsApi = async (
 
 export interface UpdateMessageSettingsEmailPartsRequest {
   field:
-    | 'appointmentBooked.sendForAllBookingsEmail'
-    | 'appoinetmentBooked.confirmationEmail'
-    | 'appoinetmentBooked.secondReminderEmail'
-    | 'appointmentBooked.firstReminderEmail'
-    | 'saleClosedEmail'
-    | 'appointmentCanceled.sendForAllCancellationsEmail'
-    | 'waitlistEntries.clientWasAddedEmail'
-    | 'checkInProcess.priorToAppointmentTimeEmail'
-    | 'checkInProcess.memberPressesNotifyEmail'
-    | 'checkInProcess.priorToAppointmentTimeEmail'
-    | 'memberships.wasStartedEmail'
-    | 'memberships.beforeRenewalEmail'
-    | 'memberships.renewalWasSuccessfulEmail'
-    | 'memberships.wasCanceledEmail'
-    | 'giftcards.sendPurchasedOnline.emailWithReceipt'
-    | 'giftcards.sendPurchasedOnline.emailWithGiftCardDetails'
-    | 'giftcards.sendPurchasedOnline.specificEmailAddress'
-    | 'giftcards.sendGiftCardByStaffMember';
+  | 'appointmentBooked.sendForAllBookingsEmail'
+  | 'appoinetmentBooked.confirmationEmail'
+  | 'appoinetmentBooked.secondReminderEmail'
+  | 'appointmentBooked.firstReminderEmail'
+  | 'saleClosedEmail'
+  | 'appointmentCanceled.sendForAllCancellationsEmail'
+  | 'waitlistEntries.clientWasAddedEmail'
+  | 'checkInProcess.priorToAppointmentTimeEmail'
+  | 'checkInProcess.memberPressesNotifyEmail'
+  | 'checkInProcess.priorToAppointmentTimeEmail'
+  | 'memberships.wasStartedEmail'
+  | 'memberships.beforeRenewalEmail'
+  | 'memberships.renewalWasSuccessfulEmail'
+  | 'memberships.wasCanceledEmail'
+  | 'giftcards.sendPurchasedOnline.emailWithReceipt'
+  | 'giftcards.sendPurchasedOnline.emailWithGiftCardDetails'
+  | 'giftcards.sendPurchasedOnline.specificEmailAddress'
+  | 'giftcards.sendGiftCardByStaffMember';
   message: string;
 }
 export const UpdateMessageSettingsEmailPartsApi = async (
@@ -370,10 +370,10 @@ export const DeleteMessageSettingsEmailPartsApi = async (
 
 export interface UpdateMessageSettingssetInternalEmailsRequest {
   field:
-    | 'appointmentBooked.sendForOnlineBookingsOnly'
-    | 'appointmentBooked.sendForStaffMadeBookingsOnly'
-    | 'appointmentCanceled.sendWhenCustomersCancel'
-    | 'waitlistEntries.newOpening';
+  | 'appointmentBooked.sendForOnlineBookingsOnly'
+  | 'appointmentBooked.sendForStaffMadeBookingsOnly'
+  | 'appointmentCanceled.sendWhenCustomersCancel'
+  | 'waitlistEntries.newOpening';
   emails: {
     branch: string;
     email: string;

@@ -1,16 +1,14 @@
-import { useState } from 'react';
-import { useTheme } from '@mui/system';
 import {
+  Body2,
   Box,
   Grid,
-  Body2,
 } from '@flyksoft/design/components';
-import { MessageIconSvg, MessageCloudIconSvg } from '@flyksoft/icons/svg';
+import { AddSquare, MessageCloudIconSvg, MessageIconSvg } from '@flyksoft/icons/svg';
+import { DropMenue, GetPermissionModal } from '@flyksoft/modules/Components';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
-import { AddSquare } from '@flyksoft/icons/svg';
-import { DropMenue } from '@flyksoft/modules/Components';
-import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { TextButtonWithDropMenu } from '@flyksoft/modules/Components/TextButtonWithDropMenu/TextButtonWithDropMenu';
+import { useTheme } from '@mui/system';
+import { useState } from 'react';
 
 interface ISendProps {
   EmailCancelClick: () => void;

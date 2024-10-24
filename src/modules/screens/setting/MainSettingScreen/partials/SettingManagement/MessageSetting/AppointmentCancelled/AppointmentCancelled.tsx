@@ -1,23 +1,32 @@
-import { useState } from 'react';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 import {
+  Body2,
   Box,
   Grid,
-  Body2,
 } from '@flyksoft/design/components';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/system';
+import { useMessageSettingsAppointmentBooked } from 'apis/settings/messageSetting/Appointment Booked/UseAppointmentBooked';
+import { useAtom } from 'jotai';
+import { useState } from 'react';
+import { sendText } from '../AppointmentBooked/AppointmentBooked';
+import { SendExampleEmailModal } from '../AppointmentBooked/partials/SendExampleEmailModal/SendExampleEmailModal';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { Send } from './Send/Send';
 import { CancellationEmailDrawer } from './Send/partials/CancellationEmailDrawer';
 import { CancellationTextDrawer } from './Send/partials/CancellationTextDrawer';
 import { InternalNotificationDrawer } from './Send/partials/InternalNotificationDrawer';
-
 export const AppointmentCancelled = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [cancelEmailDrawer, setCancelEmailDrawer] = useState<boolean>(false);
   const [cancelTextDrawer, setCancelTextDrawer] = useState<boolean>(false);
   const [internalNotif, setInternalNotif] = useState<boolean>(false);
+  const [sendTextDrawer, setSendTextDrawer] = useAtom(sendText);
+  const { data: AppointmentBookedData, isLoading, isFetching, isFetched, refetch: AppointmentBookedDataRefetch } = useMessageSettingsAppointmentBooked()
+
+  console.log("dataaaaaa", AppointmentBookedData)
+
+
   return (
     <>
       <Grid
@@ -92,6 +101,7 @@ export const AppointmentCancelled = () => {
         </Grid>
       </Grid>
       <CancellationEmailDrawer
+        // data={AppointmentBookedData?.sendForAllBookingsEmail}
         open={cancelEmailDrawer}
         onClose={() => setCancelEmailDrawer(false)}
       />
@@ -102,6 +112,15 @@ export const AppointmentCancelled = () => {
       <InternalNotificationDrawer
         open={internalNotif}
         onClose={() => setInternalNotif(false)}
+      />
+
+      <SendExampleEmailModal
+        open={sendTextDrawer.open}
+        type={sendTextDrawer.type}
+        onClose={() => setSendTextDrawer({ ...sendTextDrawer, open: false })}
+        onCancel={() => setSendTextDrawer({ ...sendTextDrawer, open: false })}
+        onClick={() => setSendTextDrawer({ ...sendTextDrawer, open: false })}
+
       />
     </>
   );
