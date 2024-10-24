@@ -161,6 +161,12 @@ export const FormTemplateDetail = (props: any) => {
                 InputProps={{
                   readOnly: !isEditing, // Ensure it's not read-only when editing
                 }}
+                sx={{
+                  width: "530px", // Set the width of the TextField
+                  '& .MuiOutlinedInput-root': {
+                    height: '50px', // Set the height of the outer TextField component
+                  },
+                }}
               />
             ) : (
               <Body2 fontSize={15} fontWeight={500}>
@@ -170,7 +176,7 @@ export const FormTemplateDetail = (props: any) => {
           </Grid>
         ))}
         {isEditing && ( // Only show Cancel and Save buttons when editing
-          <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+          <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2, py: 4, pr: 15 }}>
             <Button variant="outlined" onClick={handleClickCancel}>
               Cancel
             </Button>

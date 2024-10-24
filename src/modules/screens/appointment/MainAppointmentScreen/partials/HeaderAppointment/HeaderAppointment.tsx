@@ -13,6 +13,7 @@ import { Body1, Body2, Box, ButtonBase, IconButton } from '@flyksoft/design';
 import { languageAtom } from '@flyksoft/design/components/layout/TopHeader/partials';
 import { AddSvg, ArrowLeft, ArrowRight, FilterSvg } from '@flyksoft/icons/svg';
 import { DocumentSvg } from '@flyksoft/icons/svg/common/DocumentSvg';
+import { ROUTES } from '@flyksoft/routes/router';
 import { useNavigate } from 'react-router-dom';
 import { agendaFilterAtom } from '../FilterDrawer';
 import { singleCheckoutDrawerAtom } from '../SingleCheckoutDrawer';
@@ -178,7 +179,7 @@ export const HeaderAppointment = ({
           {t('Waitlist')}
         </IconButton>
         <IconButton
-          onClick={()=>navigate('/en/setting/payment_checkout/invoices')}
+          onClick={() => navigate(ROUTES.APPOINTMENT_PAYMENT_CHECKOUT_INVOICES.main.href)}
           sx={{
             width: '117px',
             backgroundColor: (theme) => theme.palette.primary.main,
