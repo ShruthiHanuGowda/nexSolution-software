@@ -33,20 +33,20 @@ const PaymentCheckoutInvoicesCopy = () => {
 
   const singleCheckoutDrawer = useAtomValue(singleCheckoutDrawerAtom);
 
-  const matches = useMediaQuery('(min-width:1500px)');
+  const matches = useMediaQuery('(min-width:900px)');
   return (
     <>
       <Grid
         container
         sx={{
-          border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
-          borderRadius: (theme: any) => theme.spacing(4.5),
-          boxShadow: (theme: any) => theme.shadows[11],
-          backgroundColor: (theme: any) => theme.palette.grey[100],
+          // border: (theme: any) => `2px solid ${theme.palette.grey[300]}`,
+          // borderRadius: (theme: any) => theme.spacing(4.5),
+          // boxShadow: (theme: any) => theme.shadows[11],
+          // backgroundColor: (theme: any) => theme.palette.grey[100],
           overflow: 'hidden',
           mr: { lg: 3, xs: 2 },
           ml: { lg: 3, xs: 2 },
-          width: '124%',
+          width: "auto",
           justifyContent: {
             xs: 'center',
             lg: 'start',
@@ -67,7 +67,9 @@ const PaymentCheckoutInvoicesCopy = () => {
           )
         } */}
 
-        <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2} mb={5}>
+        <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2} mb={5}
+          style={{ flexBasis: '100%', flexGrow: 0, maxWidth: '100%' }}
+        >
           <Page />
         </Grid>
 
