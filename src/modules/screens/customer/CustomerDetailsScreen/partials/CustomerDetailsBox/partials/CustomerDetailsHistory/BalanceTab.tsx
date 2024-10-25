@@ -1,3 +1,4 @@
+import PrintOutlinedIcon from '@mui/icons-material/PrintOutlined';
 import { useGetBalanceHistory } from 'apis/Customer/customerApi';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
@@ -11,6 +12,7 @@ import {
   TableRow
 } from '@flyksoft/design';
 import { Pagination, Skeleton } from '@mui/material';
+import { Box } from '@mui/system';
 import { useState } from 'react';
 
 export const BalanceTab = () => {
@@ -22,7 +24,6 @@ export const BalanceTab = () => {
 
   return (
     <>
-
       <TableContainer sx={{
         px: 2,
       }}>
@@ -74,6 +75,7 @@ export const BalanceTab = () => {
                 <TableCell><Skeleton variant='text' width={'100%'} /></TableCell>
                 <TableCell><Skeleton variant='text' width={'100%'} /></TableCell>
                 <TableCell><Skeleton variant='text' width={'100%'} /></TableCell>
+                <TableCell><Skeleton variant='text' width={'100%'} /></TableCell>
               </TableRow>
             )}
             {balanceHistory?.results?.map((row) => (
@@ -84,6 +86,9 @@ export const BalanceTab = () => {
                 <TableCell>{row.date}</TableCell>
                 <TableCell>{row.method}</TableCell>
                 <TableCell>{row.type}</TableCell>
+                <TableCell><Box mt={2}> {/* mt={2} applies a margin-top of 16px (based on Material-UI's spacing unit) */}
+                  <PrintOutlinedIcon style={{ fontSize: 25 }} />
+                </Box></TableCell>
               </TableRow>
             ))}
           </TableBody>
