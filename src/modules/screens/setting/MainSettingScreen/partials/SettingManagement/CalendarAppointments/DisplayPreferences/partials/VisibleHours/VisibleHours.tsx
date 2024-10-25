@@ -85,6 +85,8 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
     });
   };
 
+  console.log("visibleHoursList", visibleHoursList)
+
   useEffect(() => {
     if (isSuccess) {
       setEditMode(false);
@@ -111,6 +113,7 @@ export const VisiblityHours: React.FC<IVisibleHoursProps> = (props) => {
   };
 
   const handleStartAtChange = (value: string, weekDay: number) => {
+    console.log("valuesssss", value)
     setVisibleHoursList((prevState) => {
       return prevState.map((hour) => {
         if (hour.weekDay === weekDay) {

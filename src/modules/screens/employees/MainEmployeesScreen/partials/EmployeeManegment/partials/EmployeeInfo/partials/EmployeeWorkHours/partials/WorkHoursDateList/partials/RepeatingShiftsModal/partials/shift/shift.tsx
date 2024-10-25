@@ -1,14 +1,16 @@
-import React from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import React from 'react';
 
 import { Body2 } from '@flyksoft/design';
 import {
   ButtonBase,
-  Grid,
-  MenuItem,
+  Grid
 } from '@flyksoft/design/components/importer';
-import { Select } from '@flyksoft/design/components/inputs/Select/Select';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
+import { FormLabel } from '@mui/material';
+import { TimePicker } from '@mui/x-date-pickers';
+import dayjs from 'dayjs';
+import { useTranslation } from 'react-i18next';
 
 type ShiftProps = {
   handleDelete: (id: any) => void;
@@ -56,7 +58,9 @@ export const Shift: React.FC<ShiftProps> = ({
   // isNotWorking,
   // reason,
 }) => {
+  const { t } = useTranslation();
   const matches = useMediaQuery('(max-width:450px)');
+  console.log("startAt", startAt, endAt, handleStartTimeChange, handleEndTimeChange)
   return (
     <Grid
       container
@@ -64,7 +68,7 @@ export const Shift: React.FC<ShiftProps> = ({
       lg={12}
       sx={{
         alignItems: 'end',
-        gap: { lg: 3, xs: 1 },
+        // gap: { lg: 3, xs: 1 },
         pb: { lg: 4, xs: 1 },
       }}
       direction={'row'}
@@ -72,10 +76,10 @@ export const Shift: React.FC<ShiftProps> = ({
       justifyContent={matches ? 'space-between' : 'center'}
     >
       <Grid item xs={5} lg={4}>
-        <Body2 mb={1} fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010' }}>
+        <Body2 mb={1} fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010', marginLeft: "45px" }}>
           Start Time
         </Body2>
-        <Select
+        {/* <Select
           sx={{
             fontSize: { lg: 14, xs: 10 },
             '& .MuiBox-root': {
@@ -94,7 +98,35 @@ export const Shift: React.FC<ShiftProps> = ({
               {time.lable}
             </MenuItem>
           ))}
-        </Select>
+        </Select> */}
+        <Grid lg={10}>
+          <FormLabel
+            sx={{
+              marginBottom: '1rem',
+              color: 'black',
+              fontWeight: 500,
+              fontSize: '14px',
+            }}
+          ></FormLabel>
+          <TimePicker sx={{
+            "& input": {
+              padding: "10px !important"
+            }
+          }}
+            value={dayjs(startAt, 'HH:mm:ss')}
+            // value={dayjs(item?.startAt, 'HH:mm:ss')}
+            // onChange={(e) => e && handleStartAtChange(e.format('HH:mm:ss'), vHour.weekDay)}
+            // onChange={(value) => handleStartTimeChange(value)}
+            onChange={(e) => e && handleStartTimeChange(e.format('HH:mm:ss'))}
+          />
+        </Grid>
+
+      </Grid>
+      <Grid lg={0.5} style={{ paddingTop: '-10px' }}>
+        <Body2 sx={{
+          marginBottom: '10px !important', // Move up slightly
+          // Additional styles can be added here
+        }}>{t('to')}</Body2>
       </Grid>
       <Grid
         item
@@ -102,10 +134,10 @@ export const Shift: React.FC<ShiftProps> = ({
         xs={5}
         sx={{ alignItems: 'center', justifyContent: 'center' }}
       >
-        <Body2 mb={1} fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010' }}>
+        <Body2 mb={1} fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010', marginLeft: "45px" }}>
           End Time
         </Body2>
-        <Select
+        {/* <Select
           sx={{
             fontSize: { lg: 14, xs: 10 },
             '& .MuiBox-root': {
@@ -124,7 +156,31 @@ export const Shift: React.FC<ShiftProps> = ({
               {time.lable}
             </MenuItem>
           ))}
-        </Select>
+        </Select> */}
+        {/* <Grid lg={0.5}>
+          <Body2>{t('to')}</Body2>
+        </Grid> */}
+        <Grid lg={10}>
+          <FormLabel
+            sx={{
+              marginBottom: '1rem',
+              marginTop: '.4rem',
+              color: 'black',
+              fontWeight: 500,
+              fontSize: '14px',
+            }}
+          ></FormLabel>
+          <TimePicker sx={{
+            "& input": {
+              padding: "10px !important"
+            }
+          }}
+            value={dayjs(endAt, 'HH:mm:ss')}
+            // onChange={(e) => e && handleEndAtChange(e.format('HH:mm:ss'), vHour.weekDay)}
+            // onChange={(value) => handleEndTimeChange(value)}
+            onChange={(e) => e && handleEndTimeChange(e.format('HH:mm:ss'))}
+          />
+        </Grid>
       </Grid>
       <Grid
         item
@@ -144,3 +200,45 @@ export const Shift: React.FC<ShiftProps> = ({
     </Grid>
   );
 };
+
+
+// <Grid lg={5.5}>
+// <FormLabel
+//   sx={{
+//     marginBottom: '1rem',
+//     color: 'black',
+//     fontWeight: 500,
+//     fontSize: '14px',
+//   }}
+// ></FormLabel>
+// <TimePicker sx={{
+//   "& input": {
+//     padding: "10px !important"
+//   }
+// }}
+//   value={dayjs(item?.startAt, 'HH:mm:ss')}
+// // onChange={(e) => e && handleStartAtChange(e.format('HH:mm:ss'), vHour.weekDay)}
+// />
+// </Grid>
+// <Grid lg={0.5}>
+// <Body2>{t('to')}</Body2>
+// </Grid>
+// <Grid lg={5.5}>
+// <FormLabel
+//   sx={{
+//     marginBottom: '1rem',
+//     marginTop: '.4rem',
+//     color: 'black',
+//     fontWeight: 500,
+//     fontSize: '14px',
+//   }}
+// ></FormLabel>
+// <TimePicker sx={{
+//   "& input": {
+//     padding: "10px !important"
+//   }
+// }}
+//   value={dayjs(item?.endAt, 'HH:mm:ss')}
+// // onChange={(e) => e && handleEndAtChange(e.format('HH:mm:ss'), vHour.weekDay)}
+// />
+// </Grid>
