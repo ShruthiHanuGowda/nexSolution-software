@@ -59,13 +59,17 @@ const PaymentCheckoutInvoicesCopy = () => {
           // </Grid>
           <></>
         )} */}
-        {
+        {/* {
           matches && (
             <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2} mb={5}>
               <Page />
             </Grid>
           )
-        }
+        } */}
+
+        <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2} mb={5}>
+          <Page />
+        </Grid>
 
       </Grid>
       {openFilter && <FilterInvoicesDrawer />}

@@ -1354,10 +1354,10 @@ export const ROUTES = {
 
   APPOINTMENT_PAYMENT_CHECKOUT_INVOICES: {
     main: {
-      icon: <SettingHomeSvg />,
-      path: '/setting/payment_checkout/invoices',
-      href: accessRoutes('/setting/payment_checkout/invoices'),
-      title: 'Invoices',
+      icon: <AppointmentSvg />,
+      path: '/appointment/payment_checkout/invoices',
+      href: accessRoutes('/appointment/payment_checkout/invoices'),
+      title: 'Appointment',
     },
   },
 
