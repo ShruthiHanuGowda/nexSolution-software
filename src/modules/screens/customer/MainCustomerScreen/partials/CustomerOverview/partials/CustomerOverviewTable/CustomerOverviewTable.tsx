@@ -1,3 +1,4 @@
+import PrintOutlinedIcon from '@mui/icons-material/PrintOutlined';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { atom, useSetAtom } from 'jotai';
@@ -21,6 +22,7 @@ import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { EditFillSvg } from '@flyksoft/icons/svg/common/EditFillSvg';
 import { ROUTES } from '@flyksoft/routes/router';
 import { Skeleton } from '@mui/material';
+import { Box } from '@mui/system';
 
 export const selectDeleteCustomerAtom = atom<any>(null);
 export const CustomerOverviewTable = ({ customers }) => {
@@ -46,6 +48,7 @@ export const CustomerOverviewTable = ({ customers }) => {
             <TableCell>{t('Name')}</TableCell>
             <TableCell>{t('Phone Number')} </TableCell>
             <TableCell>{t('Email')}</TableCell>
+            <TableCell></TableCell>
             <TableCell></TableCell>
           </TableRow>
         </TableHead>
@@ -147,6 +150,9 @@ export const CustomerOverviewTable = ({ customers }) => {
                   )}
                 </PopupState>
               </TableCell>
+              <Box mt={2}>
+                <PrintOutlinedIcon />
+              </Box>
             </TableRow>
           ))}
         </TableBody>
