@@ -883,7 +883,7 @@ export const useGetWorkingHours = (
 export const useGetWorkingHoursForDate = (employeeId: string, date: string) => {
   const setAlert = useSetAtom(alertAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
-
+  console.log("url", `${BASE_URL}/employee/${employeeId}/workingHour/${date}`)
   const {
     data: allShiftsForDate,
     isLoading,

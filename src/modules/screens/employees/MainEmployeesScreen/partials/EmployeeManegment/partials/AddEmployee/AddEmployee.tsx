@@ -1,7 +1,4 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
-import {  Select, styled } from '@mui/material';
+import { Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { DatePicker } from '@mui/x-date-pickers';
 import {
@@ -13,6 +10,9 @@ import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { useAtom, useAtomValue } from 'jotai';
 import { MuiTelInput } from 'mui-tel-input';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 import { employeeSchema } from 'schemas';
 
 import {
@@ -50,7 +50,7 @@ export const AddEmployee = (props) => {
   const theme = useTheme();
   const navigate = useNavigate();
   const { editEmployee } = useEditEmployee();
-  const [loading,setLoading]= useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
   const [manageCategoryModal, setManageCategoryModal] = useAtom(
     manageCategoryModalAtom
   );
@@ -70,7 +70,7 @@ export const AddEmployee = (props) => {
   };
   const { t } = useTranslation();
   const { data: categories } = useFetchCategoriesQuery('employee');
-  const { addEmployee,  isSuccess } = useAddEmployee();
+  const { addEmployee, isSuccess } = useAddEmployee();
   const onSubmit = async (valuestemp, actions) => {
     setLoading(true)
     const values = {
@@ -145,6 +145,10 @@ export const AddEmployee = (props) => {
     }
   }, [props?.employeeDetails]);
 
+  const handleClick = () => {
+    navigate(ROUTES.EMPLOYEES.main.href)
+  }
+
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Box
@@ -204,7 +208,7 @@ export const AddEmployee = (props) => {
             <InputText
               size='small'
               placeholder={t('Enter last name')}
-              value={values.lastName ??''}
+              value={values.lastName ?? ''}
               id='lastName'
               onChange={handleChange}
               onBlur={handleBlur}
@@ -227,7 +231,7 @@ export const AddEmployee = (props) => {
             <InputText
               size='small'
               placeholder={t('Enter display name')}
-              value={values.displayName?? ''}
+              value={values.displayName ?? ''}
               id='displayName'
               onChange={handleChange}
               onBlur={handleBlur}
@@ -247,13 +251,13 @@ export const AddEmployee = (props) => {
               {t('Birthday')}
             </Body2>
             <StyledDatePicker
-              value={dayjs(values.birthday)??''}
-              onChange={(date:any) => {
+              value={dayjs(values.birthday) ?? ''}
+              onChange={(date: any) => {
                 if (date && dayjs(date).isValid()) {
                   setFieldValue('birthday', dayjs(date).format('YYYY-MM-DD'));
                 }
               }}
-              // onBlur={handleBlur}
+            // onBlur={handleBlur}
             />
             {errors.birthday && touched.birthday && (
               <ErrorTitle>{errors.birthday}</ErrorTitle>
@@ -272,7 +276,7 @@ export const AddEmployee = (props) => {
             <InputText
               size='small'
               placeholder={t('me@example.com')}
-              value={values.email??''}
+              value={values.email ?? ''}
               id='email'
               onChange={handleChange}
               onBlur={handleBlur}
@@ -309,7 +313,7 @@ export const AddEmployee = (props) => {
               values.phone ? values.phone.prefix + values.phone.number : ''
             }
             onChange={(_, inputInfo) => {
-             
+
               setFieldValue('phone', {
                 prefix: '+' + inputInfo.countryCallingCode,
                 number: inputInfo.nationalNumber,
@@ -327,7 +331,7 @@ export const AddEmployee = (props) => {
             </Body2>
             <Select
               fullWidth
-              value={values.category??''}
+              value={values.category ?? ''}
               onChange={(e) => setFieldValue('category', e.target.value)}
               required
             >
@@ -352,7 +356,7 @@ export const AddEmployee = (props) => {
               {t('User Type')}
             </Body2>
             <Select
-          
+
               fullWidth
               value={values.userType ?? 'normal'}
               onChange={(e) => {
@@ -362,7 +366,7 @@ export const AddEmployee = (props) => {
               {[
                 { value: 'normal', lable: 'Normal' },
                 { value: 'admin', lable: 'Admin' },
-              ].map((userType,i) => (
+              ].map((userType, i) => (
                 <MenuItem key={i} value={userType.value}>{userType.lable}</MenuItem>
               ))}
             </Select>
@@ -371,7 +375,7 @@ export const AddEmployee = (props) => {
           <InputText
             size='small'
             label={t('Time clock pin')}
-            value={values.timeClockPin??''}
+            value={values.timeClockPin ?? ''}
             id='timeClockPin'
             onChange={handleChange}
             onBlur={handleBlur}
@@ -394,7 +398,7 @@ export const AddEmployee = (props) => {
                 onChange={(e) =>
                   setFieldValue('isServiceProvider', e.target.checked ?? false)
                 }
-            
+
               />
             }
             label={t('Is service provider')}
@@ -411,14 +415,14 @@ export const AddEmployee = (props) => {
               <Switch
                 sx={{ mr: 2 }}
                 size='medium'
-                checked={values.enableOnlineBooking?? false}
+                checked={values.enableOnlineBooking ?? false}
                 onChange={(e) => {
                   setFieldValue(
                     'enableOnlineBooking',
                     e.target.checked ?? false
                   );
                 }}
-             
+
               />
             }
             label={t('Enable in online booking')}
@@ -435,11 +439,11 @@ export const AddEmployee = (props) => {
               <Switch
                 sx={{ mr: 2 }}
                 size='medium'
-                checked={values.requireCreditCard?? false}
+                checked={values.requireCreditCard ?? false}
                 onChange={(e) => {
                   setFieldValue('requireCreditCard', e.target.checked ?? false);
                 }}
-             
+
               />
             }
             label={t('Require a credit card in online booking')}
@@ -460,7 +464,7 @@ export const AddEmployee = (props) => {
             {[
               { value: 'male', lable: t('male') },
               { value: 'female', lable: t('female') },
-            ].map((gender,i) => (
+            ].map((gender, i) => (
               <MenuItem key={i} value={gender.value}>{gender.lable}</MenuItem>
             ))}
           </Select>
@@ -484,7 +488,7 @@ export const AddEmployee = (props) => {
           >
             <Button
               variant='outlined'
-              onClick={() => navigate(ROUTES.EMPLOYEES.main.href)}
+              onClick={handleClick}
             >
               {t('Cancel')}
             </Button>
