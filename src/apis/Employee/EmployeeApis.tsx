@@ -635,35 +635,45 @@ export const useAddEmployee = () => {
     isLoading,
     isError,
     isSuccess,
+    data, // Capture response data
   } = useMutation({
     mutationKey: ['add-employee', branchId],
-    mutationFn: (employee: AddEmployeeRequest) =>
-      axios.post(`${BASE_URL}/employee`, employee, {
+    mutationFn: async (employee: AddEmployeeRequest) => {
+      const response = await axios.post(`${BASE_URL}/employee`, employee, {
         headers: {
           branchId: branchId,
         },
-      }),
+      });
+       console.log("response", response)
+      return response.data; // Return the response data
+    },
     onSuccess: () => {
       setAlert({
         open: true,
-        message: 'employee successfully added!',
+        message: 'Employee successfully added!',
         severity: 'success',
       });
       queryClient.invalidateQueries(['employees', 'appointments', branchId]);
       navigate(ROUTES.EMPLOYEES.main.href);
     },
     onError: (e: unknown) => {
-
       if (isAxiosError(e)) {
         setAlert({
           open: true,
-          message: e.response?.data?.error,
+          message: e.response?.data?.error || 'An error occurred',
+          severity: 'error',
+        });
+      } else {
+        setAlert({
+          open: true,
+          message: 'An unexpected error occurred',
           severity: 'error',
         });
       }
     },
   });
-  return { addEmployee, isLoading, isError, isSuccess };
+
+  return { addEmployee, isLoading, isError, isSuccess, data }; // Return response data
 };
 
 export const useEditEmployee = () => {

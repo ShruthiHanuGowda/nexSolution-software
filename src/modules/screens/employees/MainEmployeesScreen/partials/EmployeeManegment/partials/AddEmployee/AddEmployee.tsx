@@ -10,7 +10,7 @@ import dayjs from 'dayjs';
 import { useFormik } from 'formik';
 import { useAtom, useAtomValue } from 'jotai';
 import { MuiTelInput } from 'mui-tel-input';
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { employeeSchema } from 'schemas';
@@ -41,6 +41,7 @@ import ManageCategoryModal, {
   selectedCategoryAtom,
 } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/ManageCategoryModal';
 import { ROUTES } from '@flyksoft/routes/router';
+import { AppContext } from '@flyksoft/app/App';
 interface IAddEmployeeProps {
   employeeDetails: any;
   edit: boolean;
@@ -49,6 +50,7 @@ interface IAddEmployeeProps {
 export const AddEmployee = (props) => {
   const theme = useTheme();
   const navigate = useNavigate();
+  const {setAddEmployeeList }: any = useContext(AppContext);
   const { editEmployee } = useEditEmployee();
   const [loading, setLoading] = useState<boolean>(false);
   const [manageCategoryModal, setManageCategoryModal] = useAtom(
@@ -70,7 +72,8 @@ export const AddEmployee = (props) => {
   };
   const { t } = useTranslation();
   const { data: categories } = useFetchCategoriesQuery('employee');
-  const { addEmployee, isSuccess } = useAddEmployee();
+  const { addEmployee, isSuccess, data } = useAddEmployee();
+  console.log("dataaa", data)
   const onSubmit = async (valuestemp, actions) => {
     setLoading(true)
     const values = {
@@ -86,10 +89,12 @@ export const AddEmployee = (props) => {
       });
       setLoading(false);
     } else {
-      await addEmployee({
+      const responseData = await addEmployee({
         ...values,
         userType: values.userType.toLowerCase(),
       });
+      console.log("responseDataresponseData", responseData)
+      setAddEmployeeList(responseData)
       setLoading(false);
       props.onCancel();
     }
@@ -498,6 +503,7 @@ export const AddEmployee = (props) => {
               variant='contained'
               type='submit'
               disabled={isSubmitting}
+              // onClick={handleCreate}
             >
               {props?.edit ? t('Save') : t('Create')}
             </Button>
