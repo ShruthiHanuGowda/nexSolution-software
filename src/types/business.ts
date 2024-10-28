@@ -18,10 +18,11 @@ export type TBranch = {
   zipcode?: string;
   gender?: string;
   description?: string;
+  hideInSalonsList?: boolean;
   email: string;
   phone?: TPhone;
-  emailCode?: string|null;
-  mobileCode?: string|null;
+  emailCode?: string | null;
+  mobileCode?: string | null;
   vatType: TVatType;
   profile?: TFile;
   images?: TFile[];

@@ -7,11 +7,11 @@ import {
 } from '@flyksoft/design';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { CloseSvg, EditSvg } from '@flyksoft/icons/svg';
+import { useSetAtom } from 'jotai';
 import { FunctionComponent, useState } from 'react';
+import { sendText } from '../../AppointmentBooked';
 import { Customization } from './Customization';
 import { Info } from './info';
-import { useSetAtom } from 'jotai';
-import { sendText } from '../../AppointmentBooked';
 
 export const EmailConfirmationDrawer: FunctionComponent<{ open: boolean, onClose: () => void, data: { category: number | null; message?: string | undefined; }; }> = (
   props

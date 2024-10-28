@@ -148,6 +148,7 @@ import { FormSubmitted } from '@flyksoft/modules/screens/setting/MainSettingScre
 import { GiftCards } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/GiftCards/GiftCards';
 import { Memberships } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/Membership/Memberships';
 import { SaleClosed } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/SaleClosed/SaleClosed';
+import { ScheduleReschedule } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/ScheduleReschedule/ScheduleReschedule';
 import { WaitlistEntries } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/MessageSetting/WaitlistEntries/WaitlistEntries';
 import { EmployeeSection } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/EmployeeSection/EmployeeSection';
 import { Preferences } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/OnlineBooking/Preferences/Preferences';
@@ -159,6 +160,7 @@ import { PaymentCheckoutAdvancedSetting } from '@flyksoft/modules/screens/settin
 import { PaymentCheckoutBackBar } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutBackbar/PaymentCheckoutBackbar';
 import PaymentCheckoutInvoices from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutInvoices/PaymentCheckoutInvoices';
 import { PaymentCheckoutReceiptSetting } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckout/PaymentCheckoutReceiptSetting/PaymentCheckoutReceiptSetting';
+import PaymentCheckoutInvoicesCopy from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PaymentsCheckoutCopy/PaymentCheckoutInvoices/PaymentCheckoutInvoicesCopy';
 import { PayrollHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PayrollHome/PayrollHome';
 import { PhoneNumbers } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/PhoneNumbers/PhoneNumbers';
 import { AddEditResource } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddEditResource';
@@ -194,6 +196,7 @@ import MainDashboardScreen from '@flyksoft/modules/screens/dashboard/MainDashboa
 import MainEmployeesScreen from '@flyksoft/modules/screens/employees/MainEmployeesScreen/MainEmployeesScreen';
 import MainProductScreen from '@flyksoft/modules/screens/product/MainProductScreen/MainProductScreen';
 import MainReportsScreen from '@flyksoft/modules/screens/reports/MainReportsScreen/MainReportsScreen';
+import { IntegrationsHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Integeration/IntegrationsHome';
 import { Providers } from '@flyksoft/system';
 
 export const ROUTES = {
@@ -1343,11 +1346,21 @@ export const ROUTES = {
   SETTING_PAYMENT_CHECKOUT_INVOICES: {
     main: {
       icon: <SettingHomeSvg />,
-      path: '/setting/payment_checkout/invoices',
-      href: accessRoutes('/setting/payment_checkout/invoices'),
+      path: '/setting/payment_checkout/invoice',
+      href: accessRoutes('/setting/payment_checkout/invoice'),
       title: 'Invoices',
     },
   },
+
+  APPOINTMENT_PAYMENT_CHECKOUT_INVOICES: {
+    main: {
+      icon: <AppointmentSvg />,
+      path: '/appointment/payment_checkout/invoices',
+      href: accessRoutes('/appointment/payment_checkout/invoices'),
+      title: 'Appointment',
+    },
+  },
+
   SETTING_PAYMENT_CHECKOUT_BACKBAR: {
     main: {
       icon: <SettingHomeSvg />,
@@ -1455,12 +1468,19 @@ export const ROUTES = {
       title: 'Setting',
     },
   },
-
   SETTING_MARKETING_PHOTOS_HOME: {
     main: {
       icon: <SettingHomeSvg />,
       path: '/setting/marketing/photos/home',
       href: accessRoutes('/setting/marketing/photos/home'),
+      title: 'Setting',
+    },
+  },
+  SETTING_MARKETING_INTEGRATIONS_HOME: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/integrations/home',
+      href: accessRoutes('/setting/marketing/integrations/home'),
       title: 'Setting',
     },
   },
@@ -1578,6 +1598,15 @@ export const ROUTES = {
       icon: <SettingHomeSvg />,
       path: '/setting/message-setting/appointment-booking',
       href: accessRoutes('/setting/message-setting/appointment-booking'),
+      title: 'Setting',
+    },
+  },
+
+  SETTING_MESSAGE_SETTING_SCHEDULE_RESCHEDULE: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/message-setting/schedule-reschedule',
+      href: accessRoutes('/setting/message-setting/schedule-reschedule'),
       title: 'Setting',
     },
   },
@@ -2752,6 +2781,12 @@ export const router = createBrowserRouter(
               ),
               element: <PaymentCheckoutInvoices />,
             },
+            {
+              path: defineRoutes(
+                ROUTES.APPOINTMENT_PAYMENT_CHECKOUT_INVOICES.main.path
+              ),
+              element: <PaymentCheckoutInvoicesCopy />,
+            },
 
             {
               path: defineRoutes(
@@ -2825,6 +2860,12 @@ export const router = createBrowserRouter(
             },
             {
               path: defineRoutes(
+                ROUTES.SETTING_MARKETING_INTEGRATIONS_HOME.main.path
+              ),
+              element: <IntegrationsHome />,
+            },
+            {
+              path: defineRoutes(
                 ROUTES.SETTING_MARKETING_PHOTOS_PAGE.main.path
               ),
               element: <PhotoPage />,
@@ -2874,6 +2915,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_BOOKING.main.path
               ),
               element: <AppointmentBookedPage />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MESSAGE_SETTING_SCHEDULE_RESCHEDULE.main.path
+              ),
+              element: <ScheduleReschedule />,
             },
             {
               path: defineRoutes(

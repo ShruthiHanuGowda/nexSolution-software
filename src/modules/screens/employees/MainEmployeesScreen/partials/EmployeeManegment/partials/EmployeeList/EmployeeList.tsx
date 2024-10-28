@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -14,6 +14,7 @@ import { ListEmployeeArchiveModal } from '../ListEmployeeArchiveModal/ListEmploy
 
 import { EmployeeListItem } from './partials';
 import { Skeleton } from '@mui/material';
+import { AppContext } from '@flyksoft/app/App';
 
 export interface GetEmployeesResponse {
   currentPage: number;
@@ -35,9 +36,15 @@ export const EmployeeList = () => {
   const theme = useTheme();
   const matches = useMediaQuery('(max-width:1200px)');
   const [showArchiveModal, setShowArchiveModal] = useState(false);
-  const { data: employees, isLoading } = useGetEmployees('', false);
+  const { data: employees,refetch,isLoading } = useGetEmployees('', false);
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const {addEmployeeList}: any = useContext(AppContext);
+
+  useEffect(() => {
+    refetch();
+  }, [refetch, addEmployeeList]); 
+  
   return (
     <>
 

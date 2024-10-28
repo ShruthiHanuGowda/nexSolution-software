@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
   useCreateWorkingHours,
   useGetWorkingHoursForDate,
 } from 'apis/Employee/EmployeeApis';
 import moment from 'moment';
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router';
 
 import {
   Body1,
@@ -19,8 +19,8 @@ import { FormControlLabel, Switch } from '@flyksoft/design/components';
 import { OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
 import { NotScheduleSelect } from '@flyksoft/modules/Components/RepeatingShiftsModal/partials/NotScheduleSelect/NotScheduleSelect';
 
-import { Shift } from './partials/shift/shift';
 import { CircularProgress } from '@mui/material';
+import { Shift } from './partials/shift/shift';
 
 
 type ShiftItem = {
@@ -36,13 +36,13 @@ type RepeatingShiftsModalProps = {
   reason?: string;
 };
 
-export interface CreateWorkingHour  {
+export interface CreateWorkingHour {
   employee: string;
   type: string;
   times: ShiftItem[];
   date: string;
   isNotWorking?: boolean;
-  reason?: string|null;
+  reason?: string | null;
 };
 export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   props
@@ -56,7 +56,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   } = useCreateWorkingHours(id!, props.date);
   const [shifts, setShifts] = useState<Array<ShiftItem>>([]);
   const [notWorking, setNotWorking] = useState<boolean>(false);
-  const [reason, setReason] = useState<string|null>('');
+  const [reason, setReason] = useState<string | null>('');
   const { allShiftsForDate, isLoading, isError } = useGetWorkingHoursForDate(
     id!,
     props.date
@@ -77,8 +77,8 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
       setNotWorking(allShiftsForDate?.isNotWorking);
       const shiftsWithId = allShiftsForDate?.times?.map((item) => ({
         ...item,
-        startAt: moment(item.startAt, 'HH:mm:ss').format('h:mm A'),
-        endAt: moment(item.endAt, 'HH:mm:ss').format('h:mm A'),
+        startAt: moment(item.startAt, 'h:mm A').format('HH:mm:ss'),
+        endAt: moment(item.endAt, 'h:mm A').format('HH:mm:ss'),
         id: generateRandomId(),
       }));
       setShifts(shiftsWithId);
@@ -88,11 +88,11 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   const addShift = () => {
     setShifts([
       ...shifts,
-      { id: (shifts[shifts?.length - 1]?.id + '1' || '1') ,startAt:'',endAt:''},
+      { id: (shifts[shifts?.length - 1]?.id + '1' || '1'), startAt: '', endAt: '' },
     ]);
   };
 
-  const deleteShift = (id:string) => {
+  const deleteShift = (id: string) => {
     setShifts((prevState) => prevState.filter((item) => item.id !== id));
   };
 
@@ -103,7 +103,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
       times: shifts,
       date: props.date,
       isNotWorking: notWorking,
-      reason: reason?? null,
+      reason: reason ?? null,
     };
     if (props.thisDayOnly) {
       data.isNotWorking = notWorking;
@@ -239,7 +239,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               ml={{ lg: 10, xs: 0 }}
             >
               <NotScheduleSelect
-                reason={reason??'other'}
+                reason={reason ?? 'other'}
                 handleSetReason={(value: string) => setReason(value)}
               />
             </Grid>
@@ -255,7 +255,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
               }}
             >
               {isLoading ? (
-                <CircularProgress sx={{m:3}}/>
+                <CircularProgress sx={{ m: 3 }} />
               ) : (
                 <>
                   {shifts?.length
@@ -272,8 +272,8 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
                         id={item.id}
                         startAt={item?.startAt}
                         endAt={item?.endAt}
-                        // isNotWorking={item?.isNotWorking || false}
-                        // reason={item?.reason || ''}
+                      // isNotWorking={item?.isNotWorking || false}
+                      // reason={item?.reason || ''}
                       />
                     ))
                     : null}

@@ -3,7 +3,6 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { useTheme } from '@mui/system';
 import { useState } from 'react';
-import { addItem } from 'reducers/index';
 
 export const FormEmailChange = (props) => {
   const [email, setEmail] = useState('');
@@ -11,7 +10,7 @@ export const FormEmailChange = (props) => {
   const theme = useTheme();
   return (
     <>
-      <Grid container direction=' column' lg={10}>
+      <Grid container lg={10}>
         <Grid
           container
           p={3}
@@ -100,7 +99,7 @@ export const FormEmailChange = (props) => {
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem('email')); props.onChange('Email') } }}
+              // onClick={() => { { dispatch(addItem('email')); props.onChange('Email') } }}
               >
                 Save
               </Button>

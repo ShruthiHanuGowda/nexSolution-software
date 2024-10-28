@@ -203,7 +203,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
                     })
                   );
                 }}
-                format="YYYY/DD/MM"
+                format="YYYY-MM-DD"
                 slots={{ textField: (params) => <TextField {...params} /> }}
               />
             </Box>

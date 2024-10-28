@@ -20,7 +20,7 @@ const SideBarSectionsArray = () => {
       sx={{
         paddingBottom: "50px",
         overflowY: "scroll",
-        height: 'calc(100vh - 135px)',
+        // height: 'calc(100vh - 135px)',
       }}
     >
       <Grid item alignItems='start' justifyContent='start'>

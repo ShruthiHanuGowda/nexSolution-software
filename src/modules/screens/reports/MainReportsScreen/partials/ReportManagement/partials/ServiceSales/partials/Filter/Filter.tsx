@@ -1,3 +1,7 @@
+import { MenuItem, Select } from '@mui/material';
+import { styled } from '@mui/system';
+import { DatePicker } from '@mui/x-date-pickers';
+import dayjs from 'dayjs';
 import {
   Dispatch,
   FunctionComponent,
@@ -6,10 +10,6 @@ import {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MenuItem, Select } from '@mui/material';
-import { styled } from '@mui/system';
-import { DatePicker } from '@mui/x-date-pickers';
-import dayjs from 'dayjs';
 
 import { Body2, Box, Button, Grid } from '@flyksoft/design';
 
@@ -78,7 +78,7 @@ export const Filter: FunctionComponent<FilterProps> = (props) => {
             <>
               <StyledDatePicker
                 value={dayjs(date.startDate)}
-                format='DD-MM-YYYY'
+                format='YYYY-MM-DD'
                 onChange={(dateSelect: any) => {
                   if (dateSelect && dayjs(dateSelect).isValid()) {
                     setDate({

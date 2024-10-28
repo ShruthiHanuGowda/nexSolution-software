@@ -1,6 +1,6 @@
-import { FunctionComponent } from 'react';
 import { TableCell, TableRow } from '@mui/material';
 import moment from 'moment';
+import { FunctionComponent } from 'react';
 import { TTimeClock } from 'types/TTimeClock';
 
 interface Props {
@@ -17,7 +17,9 @@ const TimeClockRow: FunctionComponent<Props> = ({ item, onClick }) => {
       <TableCell>{item.employee.name}</TableCell>
       <TableCell>{item.branch.name}</TableCell>
       <TableCell>{moment(item.clockIn).format('hh:mm A')}</TableCell>
-      <TableCell>{moment(item.clockOut).format('hh:mm A')}</TableCell>
+      <TableCell>
+        {item.clockOut ? moment(item.clockOut).format('hh:mm A') : ''}
+      </TableCell>
       <TableCell>{item.paidHours}</TableCell>
     </TableRow>
   );

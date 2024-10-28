@@ -1,51 +1,99 @@
+import { ThemeProvider } from '@flyksoft/design/theme';
+import ErrorSnakeBars from '@flyksoft/modules/Components/ErrorAndSuccessMessages/ErrorSnakeBars';
+import SuccessSnakeBars from '@flyksoft/modules/Components/ErrorAndSuccessMessages/SuccessSnakeBars';
+import { router } from '@flyksoft/routes';
+import '@flyksoft/static/index.css';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { ClickToComponent } from 'click-to-react-component';
 import { Provider as JotaiProvider } from 'jotai';
+import React, { createContext, useState } from "react";
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { RouterProvider } from 'react-router-dom';
-
-
-import { ThemeProvider } from '@flyksoft/design/theme';
-import { router } from '@flyksoft/routes';
-
-
 import Authentication from './Authentication';
-
-import ErrorSnakeBars from '@flyksoft/modules/Components/ErrorAndSuccessMessages/ErrorSnakeBars';
-import SuccessSnakeBars from '@flyksoft/modules/Components/ErrorAndSuccessMessages/SuccessSnakeBars';
+import AutoPrint from '@flyksoft/modules/Components/AutoPrint';
 import '@flyksoft/static/index.css';
+// Define the shape of the context
+interface AppContextType {
+  formData: FormData;
+  setFormData: React.Dispatch<React.SetStateAction<FormData>>;
+  resultFormData: string;
+  setResultFormData: React.Dispatch<React.SetStateAction<string>>;
+  displayFormList: any
+  setDisplayFormList: any
+  displayformDetails: any
+  setDisplayformDetails: any
+  formListId: any
+  setFormListId: any
+  isEditing: any
+  setIsEditing: any
+  isFormVisible: any
+  setFormVisible: any
+  formDetails: any,
+  setFormDetails: any,
+  detail: any,
+  setDetail: any,
+  createdVal: any,
+  setCreatedVal: any,
+  addEmployeeList: any,
+  setAddEmployeeList: any
+}
+
+// Create the context
+export const AppContext = createContext<AppContextType | undefined>(undefined);
+
+interface FormData {
+  name: string;
+  description: string;
+}
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      // Set staleTime to 5 minutes
       staleTime: 5 * 60 * 1000,
-      // Set cacheTime to 60 minutes
       cacheTime: 60 * 60 * 1000,
-      // Set the retry count for queries here
-      retry: 1, // Set the retry count for queries here
+      retry: 1,
     },
     mutations: {
-      retry: 1, // Set the retry count for mutations here
+      retry: 1,
     },
   },
 });
-export const App = () => {
+
+export const App: React.FC = () => {
+  const [formData, setFormData] = useState<FormData>({ name: '', description: '' });
+  const [resultFormData, setResultFormData] = useState<string>("");
+  const [displayFormList, setDisplayFormList] = useState([])
+  const [displayformDetails, setDisplayformDetails] = useState([])
+  const [formListId, setFormListId] = useState([])
+  const [isEditing, setIsEditing] = useState(false);
+  const [isFormVisible, setFormVisible] = useState(false);
+  const [formDetails, setFormDetails] = useState({
+    name: '',
+    description: '',
+  });
+  const [detail, setDetail] = useState("");
+  const [createdVal, setCreatedVal] = useState("");
+  const [addEmployeeList, setAddEmployeeList] = useState("");
+
+
   return (
-    <QueryClientProvider client={queryClient}>
-      <JotaiProvider>
-        <Authentication>
-          <ThemeProvider>
-            <LocalizationProvider dateAdapter={AdapterDayjs}>
-              <ClickToComponent />
-              <ErrorSnakeBars />
-              <SuccessSnakeBars />
-              <RouterProvider router={router} />
-            </LocalizationProvider>
-          </ThemeProvider>
-        </Authentication>
-      </JotaiProvider>
-    </QueryClientProvider>
+    <AppContext.Provider value={{addEmployeeList, setAddEmployeeList, createdVal, setCreatedVal, detail, setDetail, formDetails, setFormDetails, formData, setFormData, resultFormData, setResultFormData, displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails, formListId, setFormListId, isEditing, setIsEditing, isFormVisible, setFormVisible }}>
+      <QueryClientProvider client={queryClient}>
+        <JotaiProvider>
+          <Authentication>
+            <ThemeProvider>
+              <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <ClickToComponent />
+                <ErrorSnakeBars />
+                <AutoPrint />
+                <SuccessSnakeBars />
+                <RouterProvider router={router} />
+              </LocalizationProvider>
+            </ThemeProvider>
+          </Authentication>
+        </JotaiProvider>
+      </QueryClientProvider>
+    </AppContext.Provider>
   );
 };

@@ -5,8 +5,12 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { Box, Grid } from '@flyksoft/design';
 
 import { EmployeeList } from './partials';
+import { useAddEmployee } from 'apis/Employee/EmployeeApis';
+
 
 export const EmployeeManegment = (props: { outlet: ReactNode }) => {
+  const { addEmployee, isSuccess, data } = useAddEmployee();
+  console.log("dataaa", data)
   const matches = useMediaQuery('(max-width:450px)');
   const location = useLocation();
   const { pathname } = location;

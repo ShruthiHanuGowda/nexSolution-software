@@ -5,8 +5,7 @@ import { WYSEditor } from '@flyksoft/modules/Components';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { ROUTES } from '@flyksoft/routes/index';
 import {
-  UpdateMessageSettingsEmailPartsApi,
-  UpdateMessageSettingsTextPartsApi,
+  UpdateMessageSettingsEmailPartsApi
 } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
 import { useSetAtom } from 'jotai';
 import { Dispatch, FC, SetStateAction, useState } from 'react';
@@ -155,7 +154,7 @@ export const Customization: FC<{
                 message: `save successfully!`,
                 severity: 'success',
               });
-            } catch (error) {}
+            } catch (error) { }
           }}
         >
           Save

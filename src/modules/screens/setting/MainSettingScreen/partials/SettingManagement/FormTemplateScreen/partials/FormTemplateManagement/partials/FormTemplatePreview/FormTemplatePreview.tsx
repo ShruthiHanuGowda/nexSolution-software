@@ -1,6 +1,3 @@
-import { useState } from 'react'
-import { Grid } from '@flyksoft/design/components/importer';
-import { useTheme } from '@mui/system';
 import {
   Body2,
   Box,
@@ -8,8 +5,10 @@ import {
   InputText,
   MenuItem,
   Select,
-  Switch
 } from '@flyksoft/design/components';
+import { Grid } from '@flyksoft/design/components/importer';
+import { useTheme } from '@mui/system';
+import { useState } from 'react';
 export const FormTemplatePreview = (props: any) => {
   const theme = useTheme();
   const [form, setForm] = useState({
@@ -59,7 +58,7 @@ export const FormTemplatePreview = (props: any) => {
             </Body2>
             <InputText
               value={form.name}
-              onChange={(e) => setForm({})}
+              // onChange={(e) => setForm({})}
               size='small'
               placeholder='Enter first name'
             />
@@ -77,7 +76,7 @@ export const FormTemplatePreview = (props: any) => {
             </Body2>
             <InputText
               value={form.lastname}
-              onChange={(e) => setForm({})}
+              // onChange={(e) => setForm({})}
               size='small'
               placeholder='Enter first name'
             />
@@ -96,7 +95,7 @@ export const FormTemplatePreview = (props: any) => {
           </Body2>
           <InputText
             value={form.name}
-            onChange={(e) => setForm({})}
+            // onChange={(e) => setForm({})}
             size='small'
             placeholder='Enter your email address'
           />
@@ -114,7 +113,7 @@ export const FormTemplatePreview = (props: any) => {
           </Body2>
           <InputText
             value={form.name}
-            onChange={(e) => setForm({})}
+            // onChange={(e) => setForm({})}
             size='small'
             placeholder='Enter your phone number'
           />
@@ -133,9 +132,9 @@ export const FormTemplatePreview = (props: any) => {
             </Body2>
             <Select
               value={form.birthdayDateMonth}
-              onChange={(value) => {
-                setForm({})
-              }}
+              // onChange={(value) => {
+              //   setForm({})
+              // }}
               defaultValue='Month'
               fullWidth
               name='duration'
@@ -155,7 +154,7 @@ export const FormTemplatePreview = (props: any) => {
             </Box>
             <InputText
               value={form.name}
-              onChange={(e) => setForm({})}
+              // onChange={(e) => setForm({})}
               size='small'
               placeholder='Day'
             />
@@ -166,7 +165,7 @@ export const FormTemplatePreview = (props: any) => {
             </Box>
             <InputText
               value={form.name}
-              onChange={(e) => setForm({})}
+              // onChange={(e) => setForm({})}
               size='small'
               placeholder='Year'
             />
@@ -185,7 +184,7 @@ export const FormTemplatePreview = (props: any) => {
           </Body2>
           <InputText
             value={form.name}
-            onChange={(e) => setForm({})}
+            // onChange={(e) => setForm({})}
             size='small'
             placeholder='Text1'
           />
@@ -203,7 +202,7 @@ export const FormTemplatePreview = (props: any) => {
           </Body2>
           <InputText
             value={form.name}
-            onChange={(e) => setForm({})}
+            // onChange={(e) => setForm({})}
             size='small'
             placeholder='Text1'
           />
@@ -221,9 +220,9 @@ export const FormTemplatePreview = (props: any) => {
           </Body2>
           <Select
             value={form.test3}
-            onChange={(value) => {
-              setForm({})
-            }}
+            // onChange={(value) => {
+            //   setForm({})
+            // }}
             defaultValue='test3'
             fullWidth
             name='duration'
@@ -239,7 +238,7 @@ export const FormTemplatePreview = (props: any) => {
         </Grid>
         <Grid item mt={3}>
           <Button
-            sx={{ borderRadius: '10px !important', px: 4 ,width: '100%' }}
+            sx={{ borderRadius: '10px !important', px: 4, width: '100%' }}
             variant='contained'
             onClick={() => { }}
           >

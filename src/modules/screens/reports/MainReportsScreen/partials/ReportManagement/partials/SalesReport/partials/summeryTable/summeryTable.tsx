@@ -343,7 +343,7 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
               },
             }}
           >
-            {data.paymentMethods.map((item) => (
+            {data?.paymentMethods?.map((item) => (
               <TableRow sx={{ cursor: 'pointer' }} key={item.method}>
                 <TableCell
                   scope='row'

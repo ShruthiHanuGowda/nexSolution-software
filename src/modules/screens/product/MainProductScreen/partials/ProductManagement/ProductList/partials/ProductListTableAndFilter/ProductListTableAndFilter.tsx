@@ -77,7 +77,7 @@ export const ProductListTableAndFilter = () => {
                 },
               },
             }}
-            placeholder={t('Search by name or phone number')}
+            placeholder={t('Search by name')}
             InputProps={{
               endAdornment: <SearchSvg />,
             }}

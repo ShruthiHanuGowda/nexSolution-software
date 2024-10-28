@@ -1,5 +1,6 @@
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { useSetAtom } from 'jotai';
+import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import {
   allBackbarProps,
@@ -132,7 +133,6 @@ export const useDeleteBackBar = () => {
       console.log(e);
       setAlert({
         open: true,
-
         message: `${e.response.data.error ? e.response.data.error : 'BackBar delete unsuccessfully!'}`,
         severity: 'error',
       });
@@ -141,13 +141,50 @@ export const useDeleteBackBar = () => {
   return { isLoading, isSuccess, mutateAsync };
 };
 
-export const useAllBackBar = (data: allBackbarProps, options?: any) => {
+export const useAllBackBar = (initialData: allBackbarProps, options?: any) => {
+  const [page, setPage] = useState(initialData.page);
+  const [itemCount, setItemCount] = useState(initialData.itemCount);
+  const [startDate, setStartDate] = useState(initialData.startDate);
+  const [endDate, setEndDate] = useState(initialData.endDate);
+
   const result = useQuery<allBackbarResult>(
-    ['setting', 'backBar', data],
-    async () => await getAllBackBar(data),
-    options
+    ['setting', 'backBar', { ...initialData, page, itemCount, startDate, endDate }],
+    async () => await getAllBackBar({ ...initialData, page, itemCount, startDate, endDate }),
+    {
+      ...options,
+      keepPreviousData: true,
+    }
   );
-  return result;
+
+  const { data } = result;
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+  };
+
+  const handleItemCountChange = (newItemCount: number) => {
+    setItemCount(newItemCount);
+    setPage(1); // Reset to first page when changing items per page
+  };
+
+  const handleDateRangeChange = (newStartDate: string | null, newEndDate: string | null) => {
+    setStartDate(newStartDate);
+    setEndDate(newEndDate);
+    setPage(1); // Reset to first page when changing date range
+  };
+
+  return {
+    ...result,
+    page,
+    itemCount,
+    startDate,
+    endDate,
+    handlePageChange,
+    handleItemCountChange,
+    handleDateRangeChange,
+    totalPages: data?.lastPage || 1,
+    totalItems: data?.maxItemsCount || 0,
+  };
 };
 
 export const useSearchBackBarProduct = (

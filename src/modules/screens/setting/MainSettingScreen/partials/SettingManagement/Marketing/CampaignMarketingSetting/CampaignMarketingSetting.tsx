@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import {
@@ -7,6 +5,8 @@ import {
   useEditCampaign,
 } from 'apis/settings/Marketing/Marketing';
 import { useAtom } from 'jotai';
+import { useEffect } from 'react';
+import { useNavigate } from 'react-router';
 
 import { Box, Button, Grid } from '@flyksoft/design/components';
 import { ROUTES } from '@flyksoft/routes/router';
@@ -113,12 +113,12 @@ export const CampaignMarketingSetting = () => {
                   Cancel
                 </Button>
                 <Button
-                  sx={{ borderRadius: '10px !important', px: 4 }}
+                  sx={{ px: 4 }}
                   variant='contained'
                   disabled={createCampaignLoading || editIsLoading}
                   onClick={() => handleSave()}
                 >
-                  {campaignFilter?.edit ? 'Edit' : 'Save'}
+                  {campaignFilter?.edit ? 'Edit' : 'Send'}
                 </Button>
               </Box>
             </Grid>

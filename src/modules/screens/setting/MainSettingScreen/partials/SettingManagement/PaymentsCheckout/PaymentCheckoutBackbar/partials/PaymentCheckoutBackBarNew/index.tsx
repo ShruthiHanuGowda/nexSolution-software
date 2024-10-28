@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import {
   Box,
   Button,
@@ -24,6 +22,8 @@ import {
   useUpdateBackBar,
 } from 'apis/settings/backbar/useBackBar';
 import dayjs from 'dayjs';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body2, InputText } from '@flyksoft/design/components';
 import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
@@ -241,14 +241,14 @@ const PaymentCheckoutNewBackbar = ({
               disabled={viewMode}
               name={'startDate'}
               value={dayjs(date)}
-              format='YYYY / MM / DD'
+              format='YYYY-MM-DD'
               // value={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
               defaultValue={dayjs().add(1, 'day')}
               // defaultValue={editItemID ? backbarDataEdit && backbarDataEdit.date : ''}
               onChange={(e: any) => {
                 setDate(dayjs(e).format('YYYY-MM-DD'));
               }}
-              // renderInput={(params) => <TextField defaultValue={dayjs(date)} {...params} />}
+            // renderInput={(params) => <TextField defaultValue={dayjs(date)} {...params} />}
             />
             {/* <StyledDatePicker
               sx={{

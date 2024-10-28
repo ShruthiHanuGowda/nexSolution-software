@@ -2,13 +2,15 @@ import { Input, Typography, useTheme } from '@mui/material';
 import { useEnableAllServiceEmployees } from 'apis/Employee/EmployeeApis';
 import {
   ServiceEmployeesDetailsResponse,
+  useGetAllEmployeeQuery,
   useGetServiceEmployees,
-  useUpdateEmployeesService,
+  useUpdateEmployeesService
 } from 'apis/Service/serviceApis';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 
+import { InputText } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import {
   Box,
@@ -16,6 +18,7 @@ import {
   Grid,
   Switch,
 } from '@flyksoft/design/components/importer';
+import { SearchSvg } from '@flyksoft/icons/svg';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { Skeleton } from '@mui/material';
 import { useSetAtom } from 'jotai';
@@ -23,6 +26,8 @@ import { useDebounce } from 'react-use';
 import { globalSuccessAtom } from 'store/jotai/globalAtom';
 
 export const ServiceEmployee = () => {
+  const [query, setQuery] = useState('');
+  const { dataResult } = useGetAllEmployeeQuery(query);   //to search the employee
   const { id } = useParams();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -35,7 +40,6 @@ export const ServiceEmployee = () => {
   const [loading, setLoading] = useState<boolean>(false);
 
   const enableAllService = useEnableAllServiceEmployees(id!);
-
 
   useEffect(() => {
     setState(servicesEmployee?.results as any[])
@@ -168,15 +172,44 @@ export const ServiceEmployee = () => {
       direction='column'
       spacing={2}
     >
-      <Box>
+      <Box
+        sx={{
+          display: 'flex',           // Use flexbox to align items
+          alignItems: 'center',     // Center items vertically
+          justifyContent: 'space-between', // Space between items
+          mb: 2                      // Margin at the bottom
+        }}
+      >
+        <InputText
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          size='tiny'
+          sx={{
+            flexGrow: 1, // Allow input to grow and fill available space
+            '& .MuiInputBase-root': {
+              borderRadius: (theme) => theme.spacing(1.9),
+              backgroundColor: (theme) => theme.palette.background.paper,
+              boxShadow: (theme) => theme.shadows[11],
+              '& input ': {
+                padding: '8px 16px',
+              },
+            },
+          }}
+          placeholder={t('Search Employee name')}
+          InputProps={{
+            endAdornment: <SearchSvg />,
+          }}
+          inputProps={{
+            'aria-label': t('Search service'), // Accessibility improvement
+          }}
+        />
         <Typography
           fontWeight={600}
           sx={{
-            display: 'flex',
-            justifyContent: 'end',
-            mb: 2,
+            ml: 2, // Add some left margin for spacing
             color: (theme) => theme.palette.primary.main,
             cursor: 'pointer',
+            width: "100px"
           }}
           fontSize={{ lg: 16, xs: 14 }}
           onClick={() => enableAllService.mutate()}
@@ -184,7 +217,6 @@ export const ServiceEmployee = () => {
           {t('Select all')}
         </Typography>
       </Box>
-
       {
         isLoading && (
           <>

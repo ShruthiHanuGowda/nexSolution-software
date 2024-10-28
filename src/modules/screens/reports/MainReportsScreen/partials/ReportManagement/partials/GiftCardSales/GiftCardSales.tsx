@@ -1,18 +1,26 @@
-import { useTranslation } from 'react-i18next';
-import useMediaQuery from '@mui/material/useMediaQuery';
-
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
-
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import {
+  // serviceSalesReportDownloadApi,
+  giftCardSalesReportRequest,
+} from 'apis/Report/ReportApi';
+import { useserviceGiftCard } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
-
 import { GiftCardSalesTable } from './partials/GiftCardSalesTable/GiftCardSalesTable';
 
 export const GiftCardSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
-
+  const [filterValue, setFilerVAlue] = useState<giftCardSalesReportRequest>({
+    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+  });
+  const { data, isLoading } = useserviceGiftCard(filterValue);
   return (
     <>
       <Grid
@@ -68,10 +76,21 @@ export const GiftCardSales = () => {
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter />
+          <Filter filterValue={setFilerVAlue} />
         </Grid>
-        <Grid lg={12} item>
+        {/* <Grid lg={12} item>
           <GiftCardSalesTable />
+        </Grid> */}
+
+        {/* <Grid lg={12} item>
+          {!isLoading && data ? <DataDisplay datashow={data} /> : <Loading></Loading>}
+        </Grid> */}
+        <Grid lg={12} item>
+          {!isLoading && data ? (
+            <GiftCardSalesTable data={data} />
+          ) : (
+            <Loading></Loading>
+          )}
         </Grid>
       </Grid>
     </>

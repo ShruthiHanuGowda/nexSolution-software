@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
-import { useParams } from 'react-router-dom';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { useGetCampaignDetails } from 'apis/settings/Marketing/Marketing';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
+import { useParams } from 'react-router-dom';
 import { campaignSchema } from 'schemas';
 
 import { Box, Button, Grid } from '@flyksoft/design/components';
@@ -60,7 +60,7 @@ export const campaignFilterAtom = atom({
   sendType: '',
   status: 'draft',
   schedule: {
-    date: '',
+    date: null,
     time: '',
   },
 });
@@ -121,7 +121,7 @@ export const EmailAndTextMarketing = ({ edit }) => {
         sendType: '',
         status: 'draft',
         schedule: {
-          date: '',
+          date: null,
           time: '',
         },
       });
@@ -187,7 +187,7 @@ export const EmailAndTextMarketing = ({ edit }) => {
       sendType: '',
       status: '',
       schedule: {
-        date: '',
+        date: null,
         time: '',
       },
     },

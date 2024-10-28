@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { useAtom } from 'jotai';
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
 
 import { Body2, Box, Button, Grid } from '@flyksoft/design/components';
 import { WYSEditor } from '@flyksoft/modules/Components';
@@ -106,7 +106,7 @@ export const TextContent = ({ edit }) => {
                   Back
                 </Button>
                 <Button
-                  sx={{ borderRadius: '10px !important', px: 4 }}
+                  sx={{ px: 4 }}
                   variant='contained'
                   onClick={() => {
                     handleNextStep();

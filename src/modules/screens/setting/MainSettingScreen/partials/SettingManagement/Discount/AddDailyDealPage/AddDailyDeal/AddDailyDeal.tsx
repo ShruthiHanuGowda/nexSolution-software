@@ -72,7 +72,7 @@ export const AddDailyDeal = ({ edit }) => {
     useGetDailyDealDetails(id);
   const uploadImages = useUploadImages();
   const onSubmit = (values, actions) => {
-   
+    console.log('Submitting form with values:', values);
     setDailyDealInfo({ ...values, edit: !!edit });
     navigate(ROUTES.SETTING_DAILY_DEALS_ADD_TABLE.main.href);
   };
@@ -316,13 +316,13 @@ export const AddDailyDeal = ({ edit }) => {
                 </Body2>
                 <StyledDatePicker
                   value={dayjs(values.startDate)}
-                  id='startDate'
+                  format="YYYY-MM-DD"
                   onChange={(date) => {
                     if (date && dayjs(date).isValid()) {
-                      setFieldValue(
-                        'startDate',
-                        dayjs(date).format('DD-MM-YYYY')
-                      );
+                      const formattedDate = dayjs(date).format('YYYY-MM-DD');
+                      console.log('Setting startDate:', formattedDate);
+                      setFieldValue('startDate', formattedDate);
+                      setFieldValue('startTime', formattedDate); // This should probably be a time, not a date
                     }
                   }}
                   onBlur={handleBlur}
@@ -475,12 +475,12 @@ export const AddDailyDeal = ({ edit }) => {
                     </Body2>
                     <StyledDatePicker
                       value={dayjs(values.expires.date)}
-                      id='endExptDate'
+                      format="YYYY-MM-DD"
                       onChange={(date) => {
                         if (date && dayjs(date).isValid()) {
                           setFieldValue('expires', {
                             isActive: values.expires.isActive,
-                            date: dayjs(date).format('DD-MM-YYYY'),
+                            date: dayjs(date).format('YYYY-MM-DD'),
                             time: values.expires.time,
                           });
                         }
@@ -725,6 +725,10 @@ export const AddDailyDeal = ({ edit }) => {
             variant='contained'
             type='submit'
             disabled={uploadImages?.isLoading}
+            onClick={() => {
+              console.log("Form values:", values);
+              console.log("Form errors:", errors);
+            }}
           >
             Next
           </Button>

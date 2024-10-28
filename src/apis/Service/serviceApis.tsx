@@ -425,6 +425,26 @@ export const useGetAllServicesQuery = (query: string) => {
   return { data, isLoading };
 };
 
+export const useGetAllEmployeeQuery = (query: string) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+ console.log("branchId", branchId, query)
+  const { dataResult, isLoading }:any = useQuery<{
+    enableProcessingAndFinishingTime: boolean;
+    enableBufferTime: boolean;
+    results: TService[];
+  }>(['servicesQuery', query, branchId], () =>
+    axios
+      .get(`${BASE_URL}/search/employee?query=${query}`, {
+        headers: {
+          branchId: branchId,
+        },
+      })
+      .then((x) => x.data)
+  );
+  return { dataResult, isLoading };
+};
+
+
 export const useCreateServiceMutation = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
