@@ -21,8 +21,8 @@ interface AddBalancePrintProps {
 // Use forwardRef to pass the ref to the div element
 export const AddBalancePrint = forwardRef<HTMLDivElement, AddBalancePrintProps>(
     ({ amount, method, type, userInfo }, ref) => {
-        const formattedAmount = amount !== null ? `$${amount.toFixed(2)}` : "N/A"; // Format amount as currency
-
+        // const formattedAmount = amount !== null ? `$${amount.toFixed(2)}` : "N/A"; // Format amount as currency
+        const formattedAmount = amount !== null ? `$` : "N/A";
         return (
             <div ref={ref} className="print-container" style={styles.container}>
                 <table style={styles.table} aria-label="Balance Print Details">
@@ -44,6 +44,9 @@ export const AddBalancePrint = forwardRef<HTMLDivElement, AddBalancePrintProps>(
                     </thead>
                     <tbody>
                         {/* Use a class name for styling */}
+                        <tr className="advancePaymentRow" style={styles.row}>
+                            <td colSpan={2} style={styles.cell}><strong>Advance Payment:</strong> {amount}</td>
+                        </tr>
                         <tr className="advancePaymentRow" style={styles.advancePaymentRow}>
                             <td colSpan={2} style={styles.cell}><strong>Payment By:</strong> {method}</td>
                         </tr>
