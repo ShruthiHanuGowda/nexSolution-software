@@ -1,9 +1,8 @@
 import {
-    Box,
     Typography
 } from '@flyksoft/design/components';
 import { useGetReceiptOptions } from 'apis/settings/receipt/receiptApi';
-import React, { forwardRef, useEffect } from "react";
+import React, { forwardRef } from "react";
 
 interface UserInfo {
     firstName: string;
@@ -31,85 +30,121 @@ export const AddBalancePrintCopy = forwardRef<HTMLDivElement, AddBalancePrintPro
     ({ amount, method, type, date, time, userInfo, currencyType }, ref) => {
         const formattedAmountFinal = amount !== null ? `${currencyType} ${amount?.toFixed(2)}` : "N/A";
         const { data: receiptOptions } = useGetReceiptOptions();
-
-        useEffect(() => {
-            const styleSheet = document.createElement("style");
-            styleSheet.type = "text/css";
-            styleSheet.innerText = printStyles;
-            document.head.appendChild(styleSheet);
-
-            return () => {
-                document.head.removeChild(styleSheet);
-            };
-        }, []);
-
         return (
             <>
-                <Box
-                    id='logoBox'
-                    sx={{
-                        borderTopLeftRadius: '20px',
-                        borderTopRightRadius: '20px',
-                        px: 4,
-                        py: 4,
-                        backgroundColor: '#fff',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                    }}
-                >
-                    {receiptOptions?.image ? (
+                <div style={{ display: "flex", justifyContent: "space-between" }}>
+                    <div>  {receiptOptions?.image ? (
                         <img src={receiptOptions?.image} alt='logo' height={60} />
                     ) : (
                         <Typography fontSize={14} fontWeight={600}>
                             Logo
                         </Typography>
-                    )}
-                    <Typography
+                    )}</div>
+                    <div> <Typography
                         fontSize={14}
                         fontWeight={600}
-                        sx={{ whiteSpace: 'pre' }}
+                        sx={{ whiteSpace: 'pre-line' }}
                     >
                         {receiptOptions?.header}
+                    </Typography></div>
+                </div>
+
+
+                <div style={{ display: "flex", justifyContent: "space-between", border: "2px solid #D3D3D3", borderRadius: "15px", padding: "5px", margin: "10px" }}>
+                    <div>
+                        <Typography fontSize={13} fontWeight={600}>
+                            INVOICE TO:
+                            <Typography
+                                fontWeight="bold"
+                            >
+                                فاتورة إلى
+                            </Typography>
+
+                            <Typography fontSize={16} fontWeight={600}>
+                                {userInfo?.firstName} {userInfo?.lastName}
+                            </Typography>
+                            <Typography fontSize={13} fontWeight={600}>
+                                {userInfo?.phone?.prefix} {userInfo?.phone?.number}
+                            </Typography>
+                            <Typography fontSize={13} fontWeight={600}>
+                                {userInfo?.email}
+                            </Typography>
+                            <Typography fontSize={13} fontWeight={600}>
+                                {userInfo?.address}
+                            </Typography>
+                        </Typography>
+                    </div>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Amount Due
+                        </Typography>
+                        <Typography fontSize={"50px"} fontWeight={600}>
+                            {formattedAmountFinal}
+                        </Typography>
+                        <Typography fontSize={"16px"} fontWeight={600}>
+                            {date}
+                        </Typography>
+                    </div>
+                </div>
+
+                <div style={{ display: "flex", justifyContent: "space-between", border: "1px solid #F5F5F5", borderRadius: "15px", padding: "5px", margin: "10px" }}>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Payment Method
+                        </Typography>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            {method}
+                        </Typography>
+                    </div>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Time:
+                        </Typography>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            {time}
+                        </Typography>
+                    </div>
+                </div>
+
+                <div style={{ display: "flex", justifyContent: "space-between", border: "1px solid #F5F5F5", borderRadius: "15px", padding: "5px", margin: "10px" }}>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Description
+                        </Typography>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            {type}
+                        </Typography>
+                    </div>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Total
+                        </Typography>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            {formattedAmountFinal}
+                        </Typography>
+                    </div>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", border: "1px solid #F5F5F5", borderRadius: "15px", padding: "5px", margin: "10px" }}>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Total Amount:
+                        </Typography>
+                    </div>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            {formattedAmountFinal}
+                        </Typography>
+                    </div>
+                </div>
+
+                <div style={{ border: "1px solid #FFFFFF", borderRadius: "15px", padding: "5px", marginLeft: "10px", marginTop: "40px" }} >
+                    <Typography fontSize={"13px"} fontWeight={600}>
+                        flyksoft
                     </Typography>
-                </Box>
-                <div ref={ref} className="print-container" style={styles.container}>
-                    <table style={styles.table} aria-label="Balance Print Details">
-                        <thead>
-                            <tr>
-                                <th style={styles.header} colSpan={2}>Invoice To:</th>
-                                <th style={styles.amountDue}>
-                                    <strong>Amount Due:</strong> {formattedAmountFinal} <br />
-                                    {date} {time}
-                                </th>
-                            </tr>
-                            <tr>
-                                <td style={styles.cells} colSpan={2}>
-                                    {userInfo?.firstName} {userInfo?.lastName}<br />
-                                    {userInfo?.phone?.prefix} {userInfo?.phone?.number}<br />
-                                    {userInfo?.email}<br />
-                                    {userInfo?.address}
-                                </td>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr className="advancePaymentRow" style={styles.row}>
-                                <td colSpan={2} style={styles.cell}><strong>Advance Payment:</strong> {formattedAmountFinal}</td>
-                            </tr>
-                            <tr className="advancePaymentRow" style={styles.advancePaymentRow}>
-                                <td colSpan={2} style={styles.cell}><strong>Payment By:</strong> {method}</td>
-                            </tr>
-                            <tr style={styles.rowAlt}>
-                                <td colSpan={2} style={styles.cell}><strong>Total Amount:</strong> {formattedAmountFinal}0</td>
-                            </tr>
-                            <tr style={styles.row}>
-                                <td colSpan={2} style={styles.cell}><strong>flyksoft</strong></td>
-                            </tr>
-                            <tr style={styles.rowAlt}>
-                                <td colSpan={2} style={styles.cell}>www.flyksoft.com</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <Typography fontSize={"13px"} fontWeight={600}>
+                        www.flyksoft.com
+                    </Typography>
+
                 </div>
             </>
         );
@@ -170,32 +205,4 @@ const styles: { [key: string]: React.CSSProperties } = {
     },
 };
 
-// Print styles
-const printStyles = `
-@media print {
-    body {
-        margin: 0;
-        padding: 20px;
-    }
-    .print-container {
-        width: 100%;
-        height: auto;
-        box-shadow: none;
-        border: none;
-        height: 600px;
-    }
-    table {
-        page-break-inside: avoid;
-        width: 100%;
-        max-width: none;
-    }
-    th, td {
-        page-break-inside: avoid;
-        border: none;
-    }
-    .advancePaymentRow {
-        background-color: #d9d9d9 !important;
-    }
-}
-`;
 

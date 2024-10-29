@@ -110,7 +110,7 @@ const AddBalanceModal = ({
   const handlePrint = () => {
     if (printRef.current) {
       const printWindowWidth = 1000;
-      const printWindowHeight = 800;
+      const printWindowHeight = 650;
 
       const left = (window.innerWidth / 2) - (printWindowWidth / 2);
       const top = (window.innerHeight / 2) - (printWindowHeight / 2);
