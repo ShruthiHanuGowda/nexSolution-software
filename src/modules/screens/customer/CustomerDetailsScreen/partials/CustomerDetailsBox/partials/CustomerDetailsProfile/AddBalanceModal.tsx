@@ -21,7 +21,7 @@ import { Balance } from '@flyksoft/modules/screens/customer/types';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
-import { AddBalancePrint } from './AddBalancePrint'; // Adjust the import path as necessary
+import { AddBalancePrintCopy } from './AddBalancePrintCopy';
 
 interface AddBalanceModalProps {
   open: boolean;
@@ -74,7 +74,7 @@ const AddBalanceModal = ({
         setSuccess("Successfully updated");
         // Prepare print data
         setPrintData(customerBalance);
-        fetchBalanceData();
+        fetchBalanceData(customerBalance);
       },
       onError: (e: any) => {
         setLoading(false);
@@ -83,7 +83,7 @@ const AddBalanceModal = ({
     });
   };
 
-  const fetchBalanceData = async () => {
+  const fetchBalanceData = async (customerBalance) => {
     try {
       const response = await fetch(`${BASE_URL}/customer/${customerId}/balance`, {
         method: 'PATCH', // Use PATCH method
@@ -92,7 +92,7 @@ const AddBalanceModal = ({
           branchId: branchId as string,
           'Content-Type': 'application/json', // Set the content type
         },
-        body: JSON.stringify(printData), // Convert the data to JSON
+        body: JSON.stringify(customerBalance), // Convert the data to JSON
       });
 
       // Check if the response is successful
@@ -149,11 +149,9 @@ const AddBalanceModal = ({
     }
   };
 
-
   useEffect(() => {
-    if (printData.amount > 0) { // Ensure there's data to print
-      handlePrint();
-    }
+    // Ensure there's data to print
+    handlePrint();
   }, [printData]); // Run handlePrint when printData changes
 
   const handleCancel = () => {
@@ -265,12 +263,14 @@ const AddBalanceModal = ({
 
         {/* Print component */}
         <div ref={printRef} style={{ display: 'none' }}>
-          <AddBalancePrint
+          <AddBalancePrintCopy
             amount={printUpdatedData?.historyInfo?.amount}
             method={printUpdatedData?.historyInfo?.method}
             type={printUpdatedData?.historyInfo?.type}
             userInfo={printUpdatedData?.historyInfo?.userInfo}
             date={printUpdatedData?.historyInfo?.date}
+            time={printUpdatedData?.historyInfo?.time}
+            currencyType={printUpdatedData?.historyInfo?.currencyType}
           />
         </div>
       </DialogContent>

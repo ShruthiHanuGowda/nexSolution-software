@@ -16,14 +16,15 @@ interface AddBalancePrintProps {
     method: "creditCard" | "cash" | "cheque";
     type: "payable" | "receiveable";
     userInfo: UserInfo; // Only keep the necessary props
-    date: ""
+    date: "";
+    time: "";
+    currencyType: ""
 }
 
 // Use forwardRef to pass the ref to the div element
 export const AddBalancePrint = forwardRef<HTMLDivElement, AddBalancePrintProps>(
-    ({ amount, method, type, date, userInfo }, ref) => {
-        const formattedAmount = amount !== null ? `AED 0.00` : "N/A";
-        const formattedAmountFinal = amount !== null ? `AED ${amount.toFixed(2)}` : "N/A";
+    ({ amount, method, type, date, time, userInfo, currencyType }, ref) => {
+        const formattedAmountFinal = amount !== null ? `${currencyType} ${amount?.toFixed(2)}` : "N/A";
         useEffect(() => {
             const styleSheet = document.createElement("style");
             styleSheet.type = "text/css";
@@ -42,9 +43,8 @@ export const AddBalancePrint = forwardRef<HTMLDivElement, AddBalancePrintProps>(
                         <tr>
                             <th style={styles.header} colSpan={2}>Invoice To:</th>
                             <th style={styles.amountDue}>
-                                <strong>Amount Due:</strong> <br />
-                                {formattedAmount} <br />
-                                {date}
+                                <strong>Amount Due:</strong> {formattedAmountFinal} <br />
+                                {date} {time}
                             </th>
                         </tr>
                         <tr>
@@ -64,7 +64,7 @@ export const AddBalancePrint = forwardRef<HTMLDivElement, AddBalancePrintProps>(
                             <td colSpan={2} style={styles.cell}><strong>Payment By:</strong> {method}</td>
                         </tr>
                         <tr style={styles.rowAlt}>
-                            <td colSpan={2} style={styles.cell}><strong>Total Amount:</strong> AED 0.00</td>
+                            <td colSpan={2} style={styles.cell}><strong>Total Amount:</strong> {formattedAmountFinal}0</td>
                         </tr>
                         <tr style={styles.row}>
                             <td colSpan={2} style={styles.cell}><strong>flyksoft</strong></td>

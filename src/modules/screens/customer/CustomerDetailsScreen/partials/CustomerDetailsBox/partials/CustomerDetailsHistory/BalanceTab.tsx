@@ -1,8 +1,3 @@
-import PrintOutlinedIcon from '@mui/icons-material/PrintOutlined';
-import { useGetBalanceHistory } from 'apis/Customer/customerApi';
-import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
-
 import {
   Table,
   TableBody,
@@ -11,9 +6,16 @@ import {
   TableHead,
   TableRow
 } from '@flyksoft/design';
+import {
+  Box
+} from '@flyksoft/design/components';
+import PrintOutlinedIcon from '@mui/icons-material/PrintOutlined';
 import { Pagination, Skeleton } from '@mui/material';
-import { Box } from '@mui/system';
+import { useGetBalanceHistory } from 'apis/Customer/customerApi';
+import { useGetReceiptOptions } from 'apis/settings/receipt/receiptApi';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
 export const BalanceTab = () => {
   const { id } = useParams();
@@ -21,6 +23,7 @@ export const BalanceTab = () => {
   const { data: balanceHistory, isLoading } = useGetBalanceHistory(id!, page);
   const { t } = useTranslation();
   const [selectedRow, setSelectedRow] = useState<any>(null);
+  const { data: receiptOptions } = useGetReceiptOptions();
 
   const handleRowClick = (row) => {
     setSelectedRow(row); // Set the selected row data in state
