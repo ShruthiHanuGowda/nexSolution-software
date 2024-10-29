@@ -1,34 +1,35 @@
 
-import { useTranslation } from 'react-i18next';
-
-import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
-
-import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
-import { useAtom } from 'jotai';
-import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { Body1, Box, Subtitle2 } from '@flyksoft/design';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
+import { useAtom } from 'jotai';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
 
 
 export const PermissionMessage = ({
   props,
-employee
-}:{
-props: {
-  sendMessages: boolean;
-  viewAllConversations: boolean;
-  viewIndividualConversations: boolean;
-},
-employee:string
+  employee
+}: {
+  props: {
+    sendMessages: boolean;
+    viewAllConversations: boolean;
+    viewIndividualConversations: boolean;
+  },
+  employee: string
 }) => {
 
-  
-  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+
+  const [employeePermissions, setEmployeePermission] = useAtom(employeePermissionsAtom);
 
   const {
     updateEmployeePermissions,
   } = useGetUpdateEmployeePermissions(employee);
 
   const { t } = useTranslation();
+  const [dropDown, setDropDown] = useState(false)
   return (
     <Box
       sx={{
@@ -41,86 +42,96 @@ employee:string
         p: { lg: 4, xs: 2 },
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Message')}</Subtitle2>
-      <Divider />
-      <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Message')}</Subtitle2>
         <SwitchChangerLongType
-          checked={props.viewIndividualConversations}
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              viewIndividualConversations:
-                e.taret.checked,
-            }));
-
-            updateEmployeePermissions({
-              ...employeePermissions,
-              viewIndividualConversations:
-                e.taret.checked,
-            });
-          }}
-          label={
-            <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                {t('Can view individual sales on calendar')}
-              </Body1>
-            </>
-          }
-          subTitle={t(
-            'Turn off this setting if you don’t want to collect credit cards for services booked with this employee online.'
-          )}
+          checked={false}
+          onChange={() => { }}
+          label={""}
+          subTitle={""}
         />
-        <SwitchChangerLongType
-          checked={props.viewAllConversations}
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              viewAllConversations: e.target.value,
-            }));
+        <KeyboardArrowDownIcon style={{ cursor: 'pointer' }} onClick={() => setDropDown(!dropDown)} />
+      </div>
+      {
+        dropDown && <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+          <SwitchChangerLongType
+            checked={props.viewIndividualConversations}
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                viewIndividualConversations:
+                  e.taret.checked,
+              }));
 
-            updateEmployeePermissions({
-              ...employeePermissions,
-              viewAllConversations:
-                e.taret.checked,
-            });
-          }}
-          label={
-            <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                {t('Can view all conversations')}
-              </Body1>
-            </>
-          }
-          subTitle={t(
-            'Viewing only. Grants access to the message screen, does not allow sending messages.'
-          )}
-        />
-        <SwitchChangerLongType
-          checked={props.sendMessages}
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              sendMessages: e.target.checked,
-            }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                viewIndividualConversations:
+                  e.taret.checked,
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can view individual sales on calendar')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'Turn off this setting if you don’t want to collect credit cards for services booked with this employee online.'
+            )}
+          />
+          <SwitchChangerLongType
+            checked={props.viewAllConversations}
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                viewAllConversations: e.target.value,
+              }));
 
-            updateEmployeePermissions({
-              ...employeePermissions,
-              sendMessages:
-                e.taret.checked,
-            });
-          }}
-          label={
-            <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                {t('Can send messages')}
-              </Body1>
-            </>
-          }
-          subTitle={t(
-            'Send message to clients in the conversations that are visible to this person.'
-          )}
-        />
-      </Box>
+              updateEmployeePermissions({
+                ...employeePermissions,
+                viewAllConversations:
+                  e.taret.checked,
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can view all conversations')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'Viewing only. Grants access to the message screen, does not allow sending messages.'
+            )}
+          />
+          <SwitchChangerLongType
+            checked={props.sendMessages}
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                sendMessages: e.target.checked,
+              }));
+
+              updateEmployeePermissions({
+                ...employeePermissions,
+                sendMessages:
+                  e.taret.checked,
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can send messages')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'Send message to clients in the conversations that are visible to this person.'
+            )}
+          />
+        </Box>}
+
     </Box>
   );
 };

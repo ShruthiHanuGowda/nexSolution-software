@@ -1,29 +1,31 @@
 import { useTranslation } from 'react-i18next';
 
-import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
-
-import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
-import { useAtom } from 'jotai';
-import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { Body1, Box, Subtitle2 } from '@flyksoft/design';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
+import { useAtom } from 'jotai';
+import { useState } from 'react';
+import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
 
 
 export const PermissionReports = ({
   props,
   employee
-}:{
-  props:{ accessCompanyReports: boolean },
-  employee:string
+}: {
+  props: { accessCompanyReports: boolean },
+  employee: string
 }) => {
 
-  
-  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+
+  const [employeePermissions, setEmployeePermission] = useAtom(employeePermissionsAtom);
 
   const {
     updateEmployeePermissions,
   } = useGetUpdateEmployeePermissions(employee);
 
   const { t } = useTranslation();
+  const [dropDown, setDropDown] = useState(false)
   return (
     <Box
       sx={{
@@ -36,12 +38,21 @@ export const PermissionReports = ({
         p: { lg: 4, xs: 2 },
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Reports')}</Subtitle2>
-      <Divider />
-      <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Reports')}</Subtitle2>
+        <SwitchChangerLongType
+          checked={false}
+          onChange={() => { }}
+          label={""}
+          subTitle={""}
+        />
+        <KeyboardArrowDownIcon style={{ cursor: 'pointer' }} onClick={() => setDropDown(!dropDown)} />
+      </div>
+
+      {dropDown && <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
           onChange={(e) => {
-           setEmployeePermission((prevState) => ({
+            setEmployeePermission((prevState) => ({
               ...prevState,
               accessCompanyReports: e.target.checked,
             }));
@@ -61,6 +72,7 @@ export const PermissionReports = ({
           checked={props.accessCompanyReports}
         />
       </Box>
+      }
     </Box>
   );
 };

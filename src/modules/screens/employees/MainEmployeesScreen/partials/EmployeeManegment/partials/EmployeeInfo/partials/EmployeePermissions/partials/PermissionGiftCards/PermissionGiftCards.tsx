@@ -1,32 +1,31 @@
 
-import { useTranslation } from 'react-i18next';
-
-import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
-
-import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
-import { useAtom } from 'jotai';
-import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { Body1, Box, Subtitle2 } from '@flyksoft/design';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
-
+import { useAtom } from 'jotai';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
 
 
 export const PermissionGiftCards = (
   {
     props,
     employee
-  }:{
+  }: {
     props: { manageGiftCards: boolean },
     employee: string
   }
 ) => {
 
-  
-  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+
+  const [employeePermissions, setEmployeePermission] = useAtom(employeePermissionsAtom);
 
   const {
     updateEmployeePermissions,
   } = useGetUpdateEmployeePermissions(employee);
-
+  const [dropDown, setDropDown] = useState(false)
   const { t } = useTranslation();
   return (
     <Box
@@ -41,33 +40,42 @@ export const PermissionGiftCards = (
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Gift Cards')}</Subtitle2>
-      <Divider />
-      <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Gift Cards')}</Subtitle2>
         <SwitchChangerLongType
-          checked={props.manageGiftCards}
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              manageGiftCards: e.target.checked,
-            }));
-            updateEmployeePermissions({
-              ...employeePermissions,
-              manageGiftCards: e.target.checked,
-            });
-          }}
-          label={
-            <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                {t('Can manage gift cards')}
-              </Body1>
-            </>
-          }
-          subTitle={t(
-            'manually create, adjust and delete gift cards. Not required to sell or redeem gift cards during checkout.'
-          )}
+          checked={false}
+          onChange={() => { }}
+          label={""}
+          subTitle={""}
         />
-      </Box>
+        <KeyboardArrowDownIcon style={{ cursor: 'pointer' }} onClick={() => setDropDown(!dropDown)} />
+      </div>
+      {
+        dropDown && <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+          <SwitchChangerLongType
+            checked={props.manageGiftCards}
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                manageGiftCards: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                manageGiftCards: e.target.checked,
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can manage gift cards')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'manually create, adjust and delete gift cards. Not required to sell or redeem gift cards during checkout.'
+            )}
+          />
+        </Box>}
     </Box>
   );
 };

@@ -1,33 +1,33 @@
-import { useTranslation } from 'react-i18next';
-import { useAtom} from 'jotai';
-
-import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
-
-import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
-import { employeePermissionsAtom } from '../..';
+import { Body1, Box, Subtitle2 } from '@flyksoft/design';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
+import { useAtom } from 'jotai';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { employeePermissionsAtom } from '../..';
+import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 
 
 export const PermissionsCalender = (
- { props, employee}:{
-  props: {
-  bookAndChangeOwnAppointments: boolean;
-  bookAndOtherPeoplesAppointments: boolean;
-  changeStatusOfAppointments: boolean;
-  createAndChangeOwnTimeBlocks: boolean;
-  createAndChangePeoplesTimeBlocks: boolean;
-  manageWaitlist: boolean;
-  viewOtherPeoplesCalendar: boolean;
-},
-employee: string
-}
+  { props, employee }: {
+    props: {
+      bookAndChangeOwnAppointments: boolean;
+      bookAndOtherPeoplesAppointments: boolean;
+      changeStatusOfAppointments: boolean;
+      createAndChangeOwnTimeBlocks: boolean;
+      createAndChangePeoplesTimeBlocks: boolean;
+      manageWaitlist: boolean;
+      viewOtherPeoplesCalendar: boolean;
+    },
+    employee: string
+  }
 ) => {
-  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
-  
+  const [employeePermissions, setEmployeePermission] = useAtom(employeePermissionsAtom);
   const {
     updateEmployeePermissions,
   } = useGetUpdateEmployeePermissions(employee);
   const { t } = useTranslation();
+  const [dropDown, setDropDown] = useState(false)
   return (
     <Box
       sx={{
@@ -40,9 +40,17 @@ employee: string
         p: { lg: 4, xs: 2 },
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Calendar')}</Subtitle2>
-      <Divider />
-      <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Calendar')}</Subtitle2>
+        <SwitchChangerLongType
+          checked={false}
+          onChange={() => { }}
+          label={""}
+          subTitle={""}
+        />
+        <KeyboardArrowDownIcon style={{ cursor: 'pointer' }} onClick={() => setDropDown(!dropDown)} />
+      </div>
+      {dropDown && <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
         <SwitchChangerLongType
           onChange={(e) => {
             setEmployeePermission((prevState) => {
@@ -55,7 +63,7 @@ employee: string
             updateEmployeePermissions({
               ...employeePermissions,
               changeStatusOfAppointments:
-              e.target.checked,
+                e.target.checked,
             });
 
           }}
@@ -76,13 +84,13 @@ employee: string
             setEmployeePermission((prevState) => ({
               ...prevState,
               bookAndChangeOwnAppointments:
-              e.target.checked,
+                e.target.checked,
             }));
 
             updateEmployeePermissions({
               ...employeePermissions,
               bookAndChangeOwnAppointments:
-              e.target.checked,
+                e.target.checked,
             });
           }}
           checked={props.bookAndChangeOwnAppointments}
@@ -127,12 +135,12 @@ employee: string
             setEmployeePermission((prevState) => ({
               ...prevState,
               bookAndOtherPeoplesAppointments:
-              e.target.checked,
+                e.target.checked,
             }));
             updateEmployeePermissions({
               ...employeePermissions,
               bookAndOtherPeoplesAppointments:
-              e.target.checked,
+                e.target.checked,
             });
           }}
           checked={props.bookAndOtherPeoplesAppointments}
@@ -153,12 +161,12 @@ employee: string
             setEmployeePermission((prevState) => ({
               ...prevState,
               createAndChangeOwnTimeBlocks:
-              e.target.checked,
+                e.target.checked,
             }));
             updateEmployeePermissions({
               ...employeePermissions,
               createAndChangeOwnTimeBlocks:
-              e.target.checked,
+                e.target.checked,
             });
           }}
           checked={props.createAndChangeOwnTimeBlocks}
@@ -184,7 +192,7 @@ employee: string
             updateEmployeePermissions({
               ...employeePermissions,
               createAndChangePeoplesTimeBlocks:
-              e.target.checked,
+                e.target.checked,
             });
           }}
           checked={props.createAndChangePeoplesTimeBlocks}
@@ -206,7 +214,7 @@ employee: string
               ...prevState,
               manageWaitlist: e.target.checked,
             }));
-            updateEmployeePermissions({...employeePermissions, manageWaitlist: e.target.checked});
+            updateEmployeePermissions({ ...employeePermissions, manageWaitlist: e.target.checked });
           }}
           checked={props.manageWaitlist}
           label={
@@ -218,7 +226,7 @@ employee: string
           }
           subTitle={t('Add, change, and remove waitlist entries.')}
         />
-      </Box>
+      </Box>}
     </Box>
   );
 };
