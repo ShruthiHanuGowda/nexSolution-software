@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, useEffect } from "react";
 
 interface UserInfo {
     firstName: string;
@@ -16,42 +16,55 @@ interface AddBalancePrintProps {
     method: "creditCard" | "cash" | "cheque";
     type: "payable" | "receiveable";
     userInfo: UserInfo; // Only keep the necessary props
+    date: ""
 }
 
 // Use forwardRef to pass the ref to the div element
 export const AddBalancePrint = forwardRef<HTMLDivElement, AddBalancePrintProps>(
-    ({ amount, method, type, userInfo }, ref) => {
-        // const formattedAmount = amount !== null ? `$${amount.toFixed(2)}` : "N/A"; // Format amount as currency
-        const formattedAmount = amount !== null ? `$` : "N/A";
+    ({ amount, method, type, date, userInfo }, ref) => {
+        const formattedAmount = amount !== null ? `AED 0.00` : "N/A";
+        const formattedAmountFinal = amount !== null ? `AED ${amount.toFixed(2)}` : "N/A";
+        useEffect(() => {
+            const styleSheet = document.createElement("style");
+            styleSheet.type = "text/css";
+            styleSheet.innerText = printStyles;
+            document.head.appendChild(styleSheet);
+
+            return () => {
+                document.head.removeChild(styleSheet);
+            };
+        }, []);
+
         return (
             <div ref={ref} className="print-container" style={styles.container}>
                 <table style={styles.table} aria-label="Balance Print Details">
                     <thead>
                         <tr>
-                            <th colSpan={2} style={styles.header}>Invoice To:</th>
-                            <th style={styles.amountDue} rowSpan={2}>
-                                <strong>Amount Due:</strong> {formattedAmount}
+                            <th style={styles.header} colSpan={2}>Invoice To:</th>
+                            <th style={styles.amountDue}>
+                                <strong>Amount Due:</strong> <br />
+                                {formattedAmount} <br />
+                                {date}
                             </th>
                         </tr>
                         <tr>
-                            <td style={styles.cells}>
+                            <td style={styles.cells} colSpan={2}>
                                 {userInfo?.firstName} {userInfo?.lastName}<br />
-                                {userInfo?.phone?.prefix} {userInfo?.phone?.number} <br />{/* Phone number on a new line */}
+                                {userInfo?.phone?.prefix} {userInfo?.phone?.number}<br />
                                 {userInfo?.email}<br />
                                 {userInfo?.address}
                             </td>
                         </tr>
                     </thead>
                     <tbody>
-                        {/* Use a class name for styling */}
                         <tr className="advancePaymentRow" style={styles.row}>
-                            <td colSpan={2} style={styles.cell}><strong>Advance Payment:</strong> {amount}</td>
+                            <td colSpan={2} style={styles.cell}><strong>Advance Payment:</strong> {formattedAmountFinal}</td>
                         </tr>
                         <tr className="advancePaymentRow" style={styles.advancePaymentRow}>
                             <td colSpan={2} style={styles.cell}><strong>Payment By:</strong> {method}</td>
                         </tr>
                         <tr style={styles.rowAlt}>
-                            <td colSpan={2} style={styles.cell}><strong>Total Amount:</strong></td>
+                            <td colSpan={2} style={styles.cell}><strong>Total Amount:</strong> AED 0.00</td>
                         </tr>
                         <tr style={styles.row}>
                             <td colSpan={2} style={styles.cell}><strong>flyksoft</strong></td>
@@ -87,7 +100,8 @@ const styles: { [key: string]: React.CSSProperties } = {
         backgroundColor: "white",
     },
     header: {
-        padding: "15px",
+        paddingLeft: "15px",
+        // paddingTop: "10px",
         textAlign: "left",
         backgroundColor: "#f1f1f1",
         borderTopLeftRadius: "8px",
@@ -131,6 +145,7 @@ const printStyles = `
         height: auto;
         box-shadow: none;
         border: none;
+        height: 600px;
     }
     table {
         page-break-inside: avoid;
@@ -141,15 +156,9 @@ const printStyles = `
         page-break-inside: avoid;
         border: none;
     }
-    /* Ensure background colors are printed */
     .advancePaymentRow {
-        background-color: #d9d9d9 !important; /* Use !important to force background color in print */
+        background-color: #d9d9d9 !important;
     }
 }
 `;
 
-// Add the print styles to the document
-const styleSheet = document.createElement("style");
-styleSheet.type = "text/css";
-styleSheet.innerText = printStyles;
-document.head.appendChild(styleSheet);

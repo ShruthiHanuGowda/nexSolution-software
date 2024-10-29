@@ -130,12 +130,20 @@ const AddBalanceModal = ({
         printWindow.document.write('</body></html>');
         printWindow.document.close();
 
+        // Set an interval to check if the print window is still open
+        const checkPrintWindow = setInterval(() => {
+          if (printWindow.closed) {
+            clearInterval(checkPrintWindow);
+          }
+        }, 1000); // Check every second
 
-        // Close the print window after printing
-        setTimeout(() => {
-          printWindow.close(); // Close the print window immediately
-        }, 0);
+        // Using onafterprint to close the window if print is completed
+        printWindow.onafterprint = () => {
+          clearInterval(checkPrintWindow);
+          printWindow.close();
+        };
 
+        // Print the content
         printWindow.print();
       }
     }
@@ -262,6 +270,7 @@ const AddBalanceModal = ({
             method={printUpdatedData?.historyInfo?.method}
             type={printUpdatedData?.historyInfo?.type}
             userInfo={printUpdatedData?.historyInfo?.userInfo}
+            date={printUpdatedData?.historyInfo?.date}
           />
         </div>
       </DialogContent>
