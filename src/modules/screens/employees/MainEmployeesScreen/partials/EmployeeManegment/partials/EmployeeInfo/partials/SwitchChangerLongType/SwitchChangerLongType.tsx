@@ -1,6 +1,6 @@
-import React from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
+import React from 'react';
 
 import { Body2, Box, FormControlLabel, Switch } from '@flyksoft/design';
 
@@ -47,8 +47,8 @@ export const SwitchChangerLongType: React.FC<ISwitchChangerLongTypeProps> = (
             onChange={(e) => {
               props.onChange(e);
             }}
-            sx={{}}
-            size='medium'
+            sx={{ paddingBottom: "20px" }}
+            size='small'
           />
         }
         label={props.label}
@@ -58,6 +58,7 @@ export const SwitchChangerLongType: React.FC<ISwitchChangerLongTypeProps> = (
           color: (theme) => theme.palette.text.secondary,
           fontSize: { lg: 16, xs: 12 },
           mt: { lg: 1, xs: 0 },
+          marginLeft: "45px"
         }}
       >
         {props.subTitle}

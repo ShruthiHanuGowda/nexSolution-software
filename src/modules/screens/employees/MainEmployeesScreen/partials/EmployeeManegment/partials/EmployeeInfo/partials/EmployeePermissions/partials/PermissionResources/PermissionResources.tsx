@@ -1,29 +1,30 @@
 
 import { useTranslation } from 'react-i18next';
 
-import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
-
-import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
-import { useAtom } from 'jotai';
-import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { Body1, Box, Subtitle2 } from '@flyksoft/design';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
+import { useAtom } from 'jotai';
+import { useState } from 'react';
+import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
 
 
 export const PermissionResources = ({
   props,
   employee
-}:{
-  props:{ manageResources: boolean; viewResourcesOnCalendar: boolean },
-  employee:string
+}: {
+  props: { manageResources: boolean; viewResourcesOnCalendar: boolean },
+  employee: string
 }) => {
 
-  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+  const [employeePermissions, setEmployeePermission] = useAtom(employeePermissionsAtom);
 
   const {
     updateEmployeePermissions,
   } = useGetUpdateEmployeePermissions(employee);
 
-
+  const [dropDown, setDropDown] = useState(false)
   const { t } = useTranslation();
   return (
     <Box
@@ -38,57 +39,66 @@ export const PermissionResources = ({
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Resources')}</Subtitle2>
-      <Divider />
-      <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Resources')}</Subtitle2>
         <SwitchChangerLongType
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              manageResources: e.target.checked,
-            }));
-            updateEmployeePermissions({
-              ...employeePermissions,
-              manageResources: e.target.checked
-            });
-          }}
-          checked={props.manageResources}
-          label={
-            <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                {t('Can manage resources')}
-              </Body1>
-            </>
-          }
-          subTitle={t(
-            'Create and modify resources and resource group via the settings screen.'
-          )}
+          checked={false}
+          onChange={() => { }}
+          label={""}
+          subTitle={""}
         />
-        <SwitchChangerLongType
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              viewResourcesOnCalendar: e.target.checked,
-            }));
+        <KeyboardArrowDownIcon style={{ cursor: 'pointer' }} onClick={() => setDropDown(!dropDown)} />
+      </div>
+      {
+        dropDown && <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                manageResources: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                manageResources: e.target.checked
+              });
+            }}
+            checked={props.manageResources}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can manage resources')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'Create and modify resources and resource group via the settings screen.'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                viewResourcesOnCalendar: e.target.checked,
+              }));
 
-            updateEmployeePermissions({
-              ...employeePermissions,
-              viewResourcesOnCalendar: e.target.checked
-            });
-          }}
-          checked={props.viewResourcesOnCalendar}
-          label={
-            <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                {t('Can view resources on calendar')}
-              </Body1>
-            </>
-          }
-          subTitle={t(
-            'View resources such as rooms or chairs as separate columns on the calendar.'
-          )}
-        />
-      </Box>
+              updateEmployeePermissions({
+                ...employeePermissions,
+                viewResourcesOnCalendar: e.target.checked
+              });
+            }}
+            checked={props.viewResourcesOnCalendar}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can view resources on calendar')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'View resources such as rooms or chairs as separate columns on the calendar.'
+            )}
+          />
+        </Box>}
     </Box>
   );
 };

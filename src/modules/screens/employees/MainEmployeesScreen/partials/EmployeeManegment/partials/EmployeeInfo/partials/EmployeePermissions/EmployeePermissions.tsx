@@ -1,14 +1,13 @@
-import { useEffect } from 'react';
-import { useParams } from 'react-router';
 import {
   useGetEmployeePermissions,
 } from 'apis/Employee/EmployeeApis';
 import { atom, useAtom } from 'jotai';
+import { useEffect } from 'react';
+import { useParams } from 'react-router';
 
 import { Box } from '@flyksoft/design';
 
-import { PermissionMembership } from './partials/PermissionMembership';
-import { PermissionUserProfile } from './partials/PermissionUserProfile';
+import { Skeleton } from '@mui/material';
 import {
   PermissionCashDrawer,
   PermissionClient,
@@ -24,7 +23,8 @@ import {
   PermissionSetting,
   PermissionTimeClock,
 } from './partials';
-import { Skeleton } from '@mui/material';
+import { PermissionMembership } from './partials/PermissionMembership';
+import { PermissionUserProfile } from './partials/PermissionUserProfile';
 
 export const employeePermissionsAtom = atom({
   editCampaigns: false,
@@ -72,6 +72,21 @@ export const employeePermissionsAtom = atom({
   managePaymentsAccounts: false,
   managePackagesSetups: false,
   managePackages: false,
+  businessDetails: false,
+  calendarAppointment: false,
+  timeClock: false,
+  paymentCheckout: false,
+  marketing: false,
+  onlineBooking: false,
+  messageSetting: false,
+  cashDrawer: false,
+  payroll: false,
+  formTemplate: false,
+  membership: false,
+  giftCard: false,
+  packageSetup: false,
+  discount: false,
+  resources: false,
 });
 
 type permType = {
@@ -139,6 +154,21 @@ type permType = {
     manageEmployees: boolean;
     manageServiceSettings: boolean;
     managePaymentsAccounts: boolean;
+    businessDetails: boolean;
+    calendarAppointment: boolean;
+    timeClock: boolean;
+    paymentCheckout: boolean;
+    marketing: boolean;
+    onlineBooking: boolean;
+    messageSetting: boolean;
+    cashDrawer: boolean;
+    payroll: boolean;
+    formTemplate: boolean;
+    membership: boolean;
+    giftCard: boolean;
+    packageSetup: boolean;
+    discount: boolean;
+    resources: boolean;
   };
   userProfile: {
     changeOwnWorkSchedule: boolean;
@@ -161,6 +191,7 @@ export const EmployeePermissions = () => {
   const [employeePermission, setEmployeePermission] = useAtom(
     employeePermissionsAtom
   );
+  console.log("id", id)
   const {
     data: permissions,
     isError,
@@ -170,6 +201,8 @@ export const EmployeePermissions = () => {
     isError: boolean;
     isLoading: boolean;
   };
+
+  console.log("get the setting", permissions)
 
   useEffect(() => {
     {
@@ -228,23 +261,38 @@ export const EmployeePermissions = () => {
           viewPayrollScreen: permissions.payrolls.viewPayrollScreen,
           managePayrollAdjustments: permissions.payrolls.managePayrollAdjustments,
           processPayrollRuns: permissions.payrolls.processPayrollRuns,
+          managePackagesSetups: permissions.packages.managePackagesSetups,
+          managePackages: permissions.packages.managePackagesSetups,
           managePaymentsAccounts: permissions.settings.managePaymentsAccounts,
           manageServiceSettings: permissions.settings.manageServiceSettings,
           manageEmployees: permissions.settings.manageEmployees,
-          managePackagesSetups: permissions.packages.managePackagesSetups,
-          managePackages: permissions.packages.managePackagesSetups,
+          businessDetails: permissions.settings.businessDetails,
+          calendarAppointment: permissions.settings.calendarAppointment,
+          timeClock: permissions.settings.timeClock,
+          paymentCheckout: permissions.settings.paymentCheckout,
+          marketing: permissions.settings.marketing,
+          onlineBooking: permissions.settings.onlineBooking,
+          messageSetting: permissions.settings.messageSetting,
+          cashDrawer: permissions.settings.cashDrawer,
+          payroll: permissions.settings.payroll,
+          formTemplate: permissions.settings.formTemplate,
+          membership: permissions.settings.membership,
+          giftCard: permissions.settings.giftCard,
+          packageSetup: permissions.settings.packageSetup,
+          discount: permissions.settings.discount,
+          resources: permissions.settings.resources,
         });
       }
     }
   }, [permissions]);
 
-  
+
   return (
     <>
       {isLoading ? (
         <Box>
-          <Skeleton variant="rounded" sx={{mt:2}} width={'90%'} height={600} />
-          <Skeleton variant="rounded" sx={{mt:2}} width={'90%'} height={600} />
+          <Skeleton variant="rounded" sx={{ mt: 2 }} width={'90%'} height={600} />
+          <Skeleton variant="rounded" sx={{ mt: 2 }} width={'90%'} height={600} />
         </Box>
       ) : (
         <Box>
@@ -267,15 +315,15 @@ export const EmployeePermissions = () => {
             }}
           />
           <PermissionClient
-           employee={id!}
+            employee={id!}
             props={{
               accessContactDetails: employeePermission.accessContactDetails,
               viewClientLastNames: employeePermission.viewClientLastNames,
             }}
-          
+
           />
           <PermissionSales
-           employee={id!}
+            employee={id!}
             props={{
               viewIndividualSales: employeePermission.viewIndividualSales,
               viewListOfOwnSales: employeePermission.viewListOfOwnSales,
@@ -297,65 +345,65 @@ export const EmployeePermissions = () => {
            
           /> */}
           <PermissionReports
-           employee={id!}
+            employee={id!}
             props={{
               accessCompanyReports: employeePermission.accessCompanyReports,
             }}
           />
           <PermissionProducts
-          employee={id!}
+            employee={id!}
             props={{
               manageProducts: employeePermission.manageProducts,
               managePurchaseOrders: employeePermission.managePurchaseOrders,
             }}
-          
+
           />
           <PermissionGiftCards
-          employee={id!}
+            employee={id!}
             props={{ manageGiftCards: employeePermission.manageGiftCards }}
-          
+
           />
           <PermissionMembership
-          employee={id!}
+            employee={id!}
             props={{
               manageMemberships: employeePermission.manageMemberships,
               manageMembershipSetups: employeePermission.manageMembershipSetups,
             }}
-            
+
           />
           <PermissionCashDrawer
-          employee={id!}
+            employee={id!}
             props={{
               manageCashDrawer: employeePermission.manageCashDrawer,
             }}
-           
+
           />
           <PermissionTimeClock
-          employee={id!}
+            employee={id!}
             props={{
               viewTimeClockScrean: employeePermission.viewTimeClockScrean,
               manageTimeCards: employeePermission.manageTimeCards,
             }}
-            
+
           />
           <PermissionForm
-          employee={id!}
+            employee={id!}
             props={{
               viewIndividualFormSubmissions:
                 employeePermission.viewIndividualFormSubmissions,
               viewAllFormSubmissions: employeePermission.viewAllFormSubmissions,
               manageFormTemplates: employeePermission.manageFormTemplates,
             }}
-          
+
           />
           <PermissionResources
-          employee={id!}
+            employee={id!}
             props={{
               manageResources: employeePermission.manageResources,
               viewResourcesOnCalendar:
                 employeePermission.viewResourcesOnCalendar,
             }}
-         
+
           />
           <PermissionEmailMarketing
             employee={id!}
@@ -366,13 +414,28 @@ export const EmployeePermissions = () => {
 
           />
           <PermissionSetting
-          employee={id!}
+            employee={id!}
             props={{
               manageEmployees: employeePermission.manageEmployees,
               manageServiceSettings: employeePermission.manageServiceSettings,
               managePaymentsAccounts: employeePermission.managePaymentsAccounts,
+              businessDetails: employeePermission.businessDetails,
+              calendarAppointment: employeePermission.calendarAppointment,
+              timeClock: employeePermission.timeClock,
+              paymentCheckout: employeePermission.paymentCheckout,
+              marketing: employeePermission.marketing,
+              onlineBooking: employeePermission.onlineBooking,
+              messageSetting: employeePermission.messageSetting,
+              cashDrawer: employeePermission.cashDrawer,
+              payroll: employeePermission.payroll,
+              formTemplate: employeePermission.formTemplate,
+              membership: employeePermission.membership,
+              giftCard: employeePermission.giftCard,
+              packageSetup: employeePermission.packageSetup,
+              discount: employeePermission.discount,
+              resources: employeePermission.resources,
             }}
-            
+
           />
           <PermissionUserProfile
             employee={id!}
@@ -380,10 +443,10 @@ export const EmployeePermissions = () => {
               changeOwnWorkSchedule: employeePermission.changeOwnWorkSchedule,
               changeOwnServiceAssignments:
                 employeePermission.changeOwnServiceAssignments,
-              viewOwnDailyOrWeeklyTotals: 
-              employeePermission.viewOwnDailyOrWeeklyTotals,
+              viewOwnDailyOrWeeklyTotals:
+                employeePermission.viewOwnDailyOrWeeklyTotals,
             }}
-      
+
           />
         </Box>
       )}

@@ -1,18 +1,18 @@
 
-import { useTranslation } from 'react-i18next';
-
-import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
-
-import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
-import { useAtom } from 'jotai';
-import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { Body1, Box, Subtitle2 } from '@flyksoft/design';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
+import { useAtom } from 'jotai';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
 
 export const PermissionForm = ({
   props,
   employee
-}:{
-  props:{
+}: {
+  props: {
     manageFormTemplates: boolean;
     viewAllFormSubmissions: boolean;
     viewIndividualFormSubmissions: boolean;
@@ -21,12 +21,12 @@ export const PermissionForm = ({
 }
 ) => {
 
-  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
-
+  const [employeePermissions, setEmployeePermission] = useAtom(employeePermissionsAtom);
   const {
     updateEmployeePermissions,
   } = useGetUpdateEmployeePermissions(employee);
   const { t } = useTranslation();
+  const [dropDown, setDropDown] = useState(false)
   return (
     <Box
       sx={{
@@ -40,84 +40,94 @@ export const PermissionForm = ({
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Form')}</Subtitle2>
-      <Divider />
-      <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Form')}</Subtitle2>
         <SwitchChangerLongType
-          checked={props.viewIndividualFormSubmissions}
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              viewIndividualFormSubmissions:
-               e.target.checked,
-            }));
-
-            updateEmployeePermissions({
-              ...employeePermissions,
-              viewIndividualFormSubmissions:
-               e.target.checked,
-            });
-          }}
-          label={
-            <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                {t('Can view individual form submissions')}
-              </Body1>
-            </>
-          }
-          subTitle={t(
-            'View form submissions attached to appointments that are visible to this person. Does not grant access to the Form Submission screen.'
-          )}
+          checked={false}
+          onChange={() => { }}
+          label={""}
+          subTitle={""}
         />
-        <SwitchChangerLongType
-          checked={props.viewAllFormSubmissions}
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              viewAllFormSubmissions: e.target.checked,
-            }));
+        <KeyboardArrowDownIcon style={{ cursor: 'pointer' }} onClick={() => setDropDown(!dropDown)} />
+      </div>
+      {dropDown &&
+        <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+          <SwitchChangerLongType
+            checked={props.viewIndividualFormSubmissions}
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                viewIndividualFormSubmissions:
+                  e.target.checked,
+              }));
 
-            updateEmployeePermissions({
-              ...employeePermissions,
-              viewAllFormSubmissions:
-               e.target.checked,
-            });
-          }}
-          label={
-            <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                {t('Can view all form submissions')}
-              </Body1>
-            </>
-          }
-          subTitle={t('Grants access to the Form Submission screen.')}
-        />
-        <SwitchChangerLongType
-          checked={props.manageFormTemplates}
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              manageFormTemplates: e.target.checked,
-            }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                viewIndividualFormSubmissions:
+                  e.target.checked,
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can view individual form submissions')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'View form submissions attached to appointments that are visible to this person. Does not grant access to the Form Submission screen.'
+            )}
+          />
+          <SwitchChangerLongType
+            checked={props.viewAllFormSubmissions}
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                viewAllFormSubmissions: e.target.checked,
+              }));
 
-            updateEmployeePermissions({
-              ...employeePermissions,
-              manageFormTemplates:
-               e.target.checked,
-            });
-          }}
-          label={
-            <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                {t('Can manage form templates')}
-              </Body1>
-            </>
-          }
-          subTitle={t(
-            'Create and modify form templates via the Setting screen.'
-          )}
-        />
-      </Box>
+              updateEmployeePermissions({
+                ...employeePermissions,
+                viewAllFormSubmissions:
+                  e.target.checked,
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can view all form submissions')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to the Form Submission screen.')}
+          />
+          <SwitchChangerLongType
+            checked={props.manageFormTemplates}
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                manageFormTemplates: e.target.checked,
+              }));
+
+              updateEmployeePermissions({
+                ...employeePermissions,
+                manageFormTemplates:
+                  e.target.checked,
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can manage form templates')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'Create and modify form templates via the Setting screen.'
+            )}
+          />
+        </Box>
+      }
     </Box>
   );
 };

@@ -16,11 +16,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Body2, Button, InputText } from '@flyksoft/design/components';
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import { Balance } from '@flyksoft/modules/screens/customer/types';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
-import { AddBalancePrint } from './AddBalancePrint'; // Adjust the import path as necessary
+import { AddBalancePrintCopy } from './AddBalancePrintCopy';
 
 interface AddBalanceModalProps {
   open: boolean;
@@ -51,8 +52,12 @@ const AddBalanceModal = ({
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
   const printRef = useRef<HTMLDivElement>(null); // Ref for the print component
+  const printWindowRef = useRef<Window | null>(null); // Ref for the print window
 
-  const [printData, setPrintData]: any = useState({ amount: 0, method: 'creditCard', type: 'payable' });
+  const [printData, setPrintData]: any = useState({ amount: 0, method: '', type: '' });
+  const [printUpdatedData, setPrintUpdatedData]: any = useState();
+
+  console.log("setPrintData", printUpdatedData)
 
   const onSubmit = () => {
     setLoading(true);
@@ -69,6 +74,7 @@ const AddBalanceModal = ({
         setSuccess("Successfully updated");
         // Prepare print data
         setPrintData(customerBalance);
+        fetchBalanceData(customerBalance);
       },
       onError: (e: any) => {
         setLoading(false);
@@ -77,12 +83,35 @@ const AddBalanceModal = ({
     });
   };
 
+  const fetchBalanceData = async (customerBalance) => {
+    try {
+      const response = await fetch(`${BASE_URL}/customer/${customerId}/balance`, {
+        method: 'PATCH', // Use PATCH method
+        headers: {
+          token: loginResponse?.accessToken as string,
+          branchId: branchId as string,
+          'Content-Type': 'application/json', // Set the content type
+        },
+        body: JSON.stringify(customerBalance), // Convert the data to JSON
+      });
+
+      // Check if the response is successful
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const updatedData = await response.json(); // Parse the JSON response
+      console.log('Resource updated successfully:', updatedData);
+      setPrintUpdatedData(updatedData);
+    } catch (error) {
+      console.error('Error updating resource:', error);
+    }
+  };
   const handlePrint = () => {
     if (printRef.current) {
-      const printWindowWidth = 800;  // Desired print window width
-      const printWindowHeight = 600;  // Desired print window height
+      const printWindowWidth = 1000;
+      const printWindowHeight = 650;
 
-      // Calculate the left and top position for centering
       const left = (window.innerWidth / 2) - (printWindowWidth / 2);
       const top = (window.innerHeight / 2) - (printWindowHeight / 2);
 
@@ -93,28 +122,60 @@ const AddBalanceModal = ({
       );
 
       if (printWindow) {
+        printWindowRef.current = printWindow;
         printWindow.document.write('<html><head><title>Print</title>');
         printWindow.document.write('<style>body{font-family: Arial, sans-serif;}</style>');
         printWindow.document.write('</head><body>');
-        printWindow.document.write(printRef.current.innerHTML); // Get content from the ref
+        printWindow.document.write(printRef.current.innerHTML);
         printWindow.document.write('</body></html>');
         printWindow.document.close();
+
+        // Set an interval to check if the print window is still open
+        const checkPrintWindow = setInterval(() => {
+          if (printWindow.closed) {
+            clearInterval(checkPrintWindow);
+          }
+        }, 1000); // Check every second
+
+        // Using onafterprint to close the window if print is completed
+        printWindow.onafterprint = () => {
+          clearInterval(checkPrintWindow);
+          printWindow.close();
+        };
+
+        // Print the content
         printWindow.print();
       }
     }
   };
 
   useEffect(() => {
-    if (printData.amount > 0) { // Ensure there's data to print
-      handlePrint();
-    }
+    // Ensure there's data to print
+    handlePrint();
   }, [printData]); // Run handlePrint when printData changes
+
+  const handleCancel = () => {
+    // Close the main dialog
+    onClose();
+    setAmount(0);
+    setCustomerBalance({
+      amount: 0,
+      method: 'creditCard',
+      type: 'payable',
+    });
+
+    // Close the print window if it's open
+    if (printWindowRef.current) {
+      printWindowRef.current.close();
+      printWindowRef.current = null; // Clear the reference
+    }
+  }
 
   return (
     <Dialog
       fullScreen={fullScreen}
       open={open}
-      onClose={onClose}
+      onClose={handleCancel} // Use handleCancel on close
       aria-labelledby='responsive-dialog-title'
       sx={{
         '& .MuiTypography-h6': { fontSize: '28px', fontWeight: 'bold' },
@@ -202,25 +263,21 @@ const AddBalanceModal = ({
 
         {/* Print component */}
         <div ref={printRef} style={{ display: 'none' }}>
-          <AddBalancePrint
-            amount={printData.amount}
-            method={printData.method}
-            type={printData.type}
+          <AddBalancePrintCopy
+            amount={printUpdatedData?.historyInfo?.amount}
+            method={printUpdatedData?.historyInfo?.method}
+            type={printUpdatedData?.historyInfo?.type}
+            userInfo={printUpdatedData?.historyInfo?.userInfo}
+            date={printUpdatedData?.historyInfo?.date}
+            time={printUpdatedData?.historyInfo?.time}
+            currencyType={printUpdatedData?.historyInfo?.currencyType}
           />
         </div>
       </DialogContent>
       <DialogActions>
         <Button
           autoFocus
-          onClick={() => {
-            onClose();
-            setAmount(0);
-            setCustomerBalance({
-              amount: 0,
-              method: 'creditCard',
-              type: 'payable',
-            });
-          }}
+          onClick={handleCancel} // Use handleCancel for the cancel button
           variant='outlined'
           color='secondary'
         >
