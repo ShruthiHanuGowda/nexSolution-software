@@ -377,7 +377,6 @@ const fetchEmployeePermissions = async (
   employeeId: string | undefined,
   token: string
 ) => {
-  console.log("URL", `${BASE_URL}/employee/${employeeId}/permissions`)
   const response = await fetch(
     `${BASE_URL}/employee/${employeeId}/permissions`,
     {
@@ -582,8 +581,8 @@ export const useEmployeeNotificationOptions = (employeeId: string) => {
   );
 };
 
-
 export const useGetUpdateEmployeePermissions = (employeeId: string) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -592,52 +591,36 @@ export const useGetUpdateEmployeePermissions = (employeeId: string) => {
     mutateAsync: updateEmployeePermissions,
     isLoading,
     isSuccess,
+  }: {
+    mutateAsync: any,
+    isLoading: boolean,
+    isSuccess: boolean,
   } = useMutation({
     mutationKey: ['employee-permissions', branchId],
-    mutationFn: async (permissions: any) => {
-      // Prepare the modified permissions object
-      const modifiedPermissions = {
-        ...permissions, // Spread existing permissions
-        // settings_businessDetails: permissions.businessDetails, // Rename key
-      };
-
-      // Optionally, you can remove the original key if needed
-      delete modifiedPermissions.businessDetails; // This removes the old key if you don't want to send it
-
-      // Make the API request
-      return axios.put(`${BASE_URL}/employee/${employeeId}/permissions`, modifiedPermissions, {
+    mutationFn: (permissions) =>
+      axios.put(`${BASE_URL}/employee/${employeeId}/permissions`, permissions, {
         headers: {
           branchId: branchId,
         },
-      });
-    },
+      }),
     onSuccess: () => {
       setAlert({
         open: true,
-        message: 'Employee permissions successfully updated!',
+        message: 'employees permissions successfully updated!',
         severity: 'success',
       });
       queryClient.invalidateQueries(['employeePermissions']);
     },
-    onError: (error: unknown) => {
-      if (isAxiosError(error)) {
-        // Handle Axios error
+    onError: (e: unknown) => {
+      if (isAxiosError(e)) {
         setAlert({
           open: true,
-          message: error.response?.data?.error || 'An error occurred while updating permissions.',
-          severity: 'error',
-        });
-      } else {
-        // Handle any other errors
-        setAlert({
-          open: true,
-          message: 'An unexpected error occurred.',
+          message: e.response?.data?.error,
           severity: 'error',
         });
       }
     },
   });
-
   return { updateEmployeePermissions, isLoading, isSuccess };
 };
 

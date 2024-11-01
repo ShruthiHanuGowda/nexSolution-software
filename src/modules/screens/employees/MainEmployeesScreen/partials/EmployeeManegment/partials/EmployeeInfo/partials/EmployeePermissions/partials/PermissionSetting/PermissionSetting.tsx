@@ -51,12 +51,56 @@ export const PermissionSetting = ({
 
   const [dropDown, setDropDown] = useState(false)
   const { t } = useTranslation();
-  const [selectedValue, setSelectedValue] = useState("");
+  const [toggleSelect, setToggleSelect] = useState(false);
   const [selected, setSelected] = useState(false);
 
   const handleChange = () => {
     setSelected(!selected)
   };
+
+  const handleAllPermission = () => {
+    const newToggleSelect = !toggleSelect
+    console.log("newToggleSelect", newToggleSelect)
+    setToggleSelect(newToggleSelect)
+
+    setEmployeePermission((prevState) => ({
+      ...prevState,
+      businessDetails: newToggleSelect,
+      calendarAppointment: newToggleSelect,
+      timeClock: newToggleSelect,
+      paymentCheckout: newToggleSelect,
+      marketing: newToggleSelect,
+      onlineBooking: newToggleSelect,
+      messageSetting: newToggleSelect,
+      cashDrawer: newToggleSelect,
+      payroll: newToggleSelect,
+      formTemplate: newToggleSelect,
+      membership: newToggleSelect,
+      giftCard: newToggleSelect,
+      packageSetup: newToggleSelect,
+      discount: newToggleSelect,
+      resources: newToggleSelect
+    }));
+
+    updateEmployeePermissions({
+      ...employeePermissions,
+      businessDetails: newToggleSelect,
+      calendarAppointment: newToggleSelect,
+      timeClock: newToggleSelect,
+      paymentCheckout: newToggleSelect,
+      marketing: newToggleSelect,
+      onlineBooking: newToggleSelect,
+      messageSetting: newToggleSelect,
+      cashDrawer: newToggleSelect,
+      payroll: newToggleSelect,
+      formTemplate: newToggleSelect,
+      membership: newToggleSelect,
+      giftCard: newToggleSelect,
+      packageSetup: newToggleSelect,
+      discount: newToggleSelect,
+      resources: newToggleSelect
+    });
+  }
   const CustomRadio = (props) => {
     return (
       <Radio
@@ -87,8 +131,8 @@ export const PermissionSetting = ({
       <div style={{ display: "flex", alignItems: "center" }}>
         <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Setting')}</Subtitle2>
         <SwitchChangerLongType
-          checked={false}
-          onChange={() => { }}
+          checked={toggleSelect}
+          onChange={handleAllPermission}
           label={""}
           subTitle={""}
         />
