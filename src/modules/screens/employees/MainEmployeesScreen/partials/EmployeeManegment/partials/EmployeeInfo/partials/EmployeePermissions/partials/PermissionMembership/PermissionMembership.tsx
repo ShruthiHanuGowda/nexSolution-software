@@ -1,29 +1,30 @@
 
 import { useTranslation } from 'react-i18next';
 
-import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
-
-import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
-import { useAtom } from 'jotai';
-import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { Body1, Box, Subtitle2 } from '@flyksoft/design';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
+import { useAtom } from 'jotai';
+import { useState } from 'react';
+import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
 
 
 export const PermissionMembership = ({
   props,
   employee
-}:{
+}: {
   props: { manageMembershipSetups: boolean; manageMemberships: boolean },
-  employee:string
+  employee: string
 
 }) => {
 
-  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+  const [employeePermissions, setEmployeePermission] = useAtom(employeePermissionsAtom);
 
   const {
     updateEmployeePermissions,
   } = useGetUpdateEmployeePermissions(employee);
-
+  const [dropDown, setDropDown] = useState(false)
   const { t } = useTranslation();
   return (
     <Box
@@ -38,56 +39,66 @@ export const PermissionMembership = ({
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Membership')}</Subtitle2>
-      <Divider />
-      <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Membership')}</Subtitle2>
         <SwitchChangerLongType
-          checked={props.manageMembershipSetups}
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              manageMembershipSetups: e.target.checked,
-            }));
-
-            updateEmployeePermissions({
-              ...employeePermissions,
-              manageMembershipSetups: e.target.checked
-            });
-          }}
-          label={
-            <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                {t('Can manage memberships')}
-              </Body1>
-            </>
-          }
-          subTitle={t('Start, change, and cancel client memberships.')}
+          checked={false}
+          onChange={() => { }}
+          label={""}
+          subTitle={""}
         />
-        <SwitchChangerLongType
-          checked={props.manageMemberships}
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              manageMemberships: e.target.checked,
-            }));
+        <KeyboardArrowDownIcon style={{ cursor: 'pointer' }} onClick={() => setDropDown(!dropDown)} />
+      </div>
+      {
+        dropDown && <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+          <SwitchChangerLongType
+            checked={props.manageMembershipSetups}
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                manageMembershipSetups: e.target.checked,
+              }));
 
-            updateEmployeePermissions({
-              ...employeePermissions,
-              manageMemberships: e.target.checked
-            });
-          }}
-          label={
-            <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                {t('Can manage membership setups')}
-              </Body1>
-            </>
-          }
-          subTitle={t(
-            'Create and modify memberships setup via the settings screen.'
-          )}
-        />
-      </Box>
+              updateEmployeePermissions({
+                ...employeePermissions,
+                manageMembershipSetups: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can manage memberships')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Start, change, and cancel client memberships.')}
+          />
+          <SwitchChangerLongType
+            checked={props.manageMemberships}
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                manageMemberships: e.target.checked,
+              }));
+
+              updateEmployeePermissions({
+                ...employeePermissions,
+                manageMemberships: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can manage membership setups')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'Create and modify memberships setup via the settings screen.'
+            )}
+          />
+        </Box>}
+
     </Box>
   );
 };

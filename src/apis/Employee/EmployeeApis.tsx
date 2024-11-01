@@ -644,7 +644,7 @@ export const useAddEmployee = () => {
           branchId: branchId,
         },
       });
-       console.log("response", response)
+      console.log("response", response)
       return response.data; // Return the response data
     },
     onSuccess: () => {

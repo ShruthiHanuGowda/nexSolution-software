@@ -1,28 +1,29 @@
-import { useTranslation } from 'react-i18next';
-
-import { Body1, Box, Divider, Subtitle2 } from '@flyksoft/design';
-
-import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
-import { useAtom } from 'jotai';
-import { employeePermissionsAtom } from '../../EmployeePermissions';
+import { Body1, Box, Subtitle2 } from '@flyksoft/design';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
+import { useAtom } from 'jotai';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
+import { employeePermissionsAtom } from '../../EmployeePermissions';
 
 
 export const PermissionCashDrawer = ({
   props,
   employee
-}:{
-  props:{ manageCashDrawer: boolean },
-  employee:string
+}: {
+  props: { manageCashDrawer: boolean },
+  employee: string
 }) => {
 
-  const [employeePermissions,setEmployeePermission] = useAtom(employeePermissionsAtom);
+  const [employeePermissions, setEmployeePermission] = useAtom(employeePermissionsAtom);
 
   const {
     updateEmployeePermissions,
   } = useGetUpdateEmployeePermissions(employee);
 
   const { t } = useTranslation();
+  const [dropDown, setDropDown] = useState(false)
   return (
     <Box
       sx={{
@@ -36,33 +37,44 @@ export const PermissionCashDrawer = ({
         pb: 0,
       }}
     >
-      <Subtitle2 sx={{ pb: { lg: 4, xs: 2 } }}>{t('Cash Drawer')}</Subtitle2>
-      <Divider />
-      <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Cash Drawer')}</Subtitle2>
         <SwitchChangerLongType
-          checked={props.manageCashDrawer}
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              manageCashDrawer: e.target.checked,
-            }));
-            updateEmployeePermissions({
-              ...employeePermissions,
-              manageCashDrawer: e.target.checked
-            });
-          }}
-          label={
-            <>
-              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                {t('Can manage cash drawer')}
-              </Body1>
-            </>
-          }
-          subTitle={t(
-            'Grants access to the cash drawer screen. Perform counts and add manual pay-ins and pay-outs.'
-          )}
+          checked={false}
+          onChange={() => { }}
+          label={""}
+          subTitle={""}
         />
-      </Box>
+        <KeyboardArrowDownIcon style={{ cursor: 'pointer' }} onClick={() => setDropDown(!dropDown)} />
+      </div>
+      {
+        dropDown && <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+          <SwitchChangerLongType
+            checked={props.manageCashDrawer}
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                manageCashDrawer: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                manageCashDrawer: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can manage cash drawer')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'Grants access to the cash drawer screen. Perform counts and add manual pay-ins and pay-outs.'
+            )}
+          />
+        </Box>
+      }
+
     </Box>
   );
 };

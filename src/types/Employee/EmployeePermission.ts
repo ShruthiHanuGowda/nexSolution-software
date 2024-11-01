@@ -68,6 +68,21 @@ export type PermissionTypes = {
     manageEmployees: boolean;
     managePaymentsAccounts: boolean;
     manageServiceSettings: boolean;
+    businessDetails: boolean;
+    calendarAppointment: boolean;
+    timeClock: boolean;
+    paymentCheckout: boolean;
+    marketing: boolean;
+    onlineBooking: boolean;
+    messageSetting: boolean;
+    cashDrawer: boolean;
+    payroll: boolean;
+    formTemplate: boolean;
+    membership: boolean;
+    giftCard: boolean;
+    packageSetup: boolean;
+    discount: boolean;
+    resources: boolean;
   };
   timeClock: {
     manageTimeCards: boolean;
