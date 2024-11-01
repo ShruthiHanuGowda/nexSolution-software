@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-
 import { Body1, Box, Subtitle2 } from '@flyksoft/design';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { FormControlLabel, Radio } from '@mui/material';
@@ -52,11 +51,11 @@ export const PermissionSetting = ({
   const [dropDown, setDropDown] = useState(false)
   const { t } = useTranslation();
   const [toggleSelect, setToggleSelect] = useState(false);
-  const [selected, setSelected] = useState(false);
+  // const [selected, setSelected] = useState(false);
 
-  const handleChange = () => {
-    setSelected(!selected)
-  };
+  // const handleChange = () => {
+  //   setSelected(!selected)
+  // };
 
   const handleAllPermission = () => {
     const newToggleSelect = !toggleSelect

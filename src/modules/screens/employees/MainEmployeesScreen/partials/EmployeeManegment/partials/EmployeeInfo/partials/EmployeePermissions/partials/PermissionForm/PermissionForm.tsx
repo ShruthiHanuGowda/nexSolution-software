@@ -27,6 +27,28 @@ export const PermissionForm = ({
   } = useGetUpdateEmployeePermissions(employee);
   const { t } = useTranslation();
   const [dropDown, setDropDown] = useState(false)
+  const [toggleSelect, setToggleSelect] = useState(false);
+
+  const handleAllPermission = () => {
+    const newToggleSelect = !toggleSelect
+    console.log("newToggleSelect", newToggleSelect)
+    setToggleSelect(newToggleSelect)
+
+    setEmployeePermission((prevState) => ({
+      ...prevState,
+      viewIndividualFormSubmissions: newToggleSelect,
+      viewAllFormSubmissions: newToggleSelect,
+      manageFormTemplates: newToggleSelect,
+    }));
+
+    updateEmployeePermissions({
+      ...employeePermissions,
+      viewIndividualFormSubmissions: newToggleSelect,
+      viewAllFormSubmissions: newToggleSelect,
+      manageFormTemplates: newToggleSelect,
+    });
+  }
+
   return (
     <Box
       sx={{
@@ -43,8 +65,8 @@ export const PermissionForm = ({
       <div style={{ display: "flex", alignItems: "center" }}>
         <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Form')}</Subtitle2>
         <SwitchChangerLongType
-          checked={false}
-          onChange={() => { }}
+          checked={toggleSelect}
+          onChange={handleAllPermission}
           label={""}
           subTitle={""}
         />
