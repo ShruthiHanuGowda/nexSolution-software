@@ -37,7 +37,7 @@ export const PermissionTimeClock = ({
       }}
     >
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Time Clock')}</Subtitle2>
+        <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Time Clock')}</Subtitle2>
         <SwitchChangerLongType
           checked={false}
           onChange={() => { }}
