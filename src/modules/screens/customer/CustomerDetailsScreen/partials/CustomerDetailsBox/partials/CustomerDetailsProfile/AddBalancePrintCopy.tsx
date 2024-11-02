@@ -1,8 +1,6 @@
-import {
-    Typography
-} from '@flyksoft/design/components';
+import { Typography } from '@flyksoft/design/components';
 import { useGetReceiptOptions } from 'apis/settings/receipt/receiptApi';
-import React, { forwardRef } from "react";
+import { forwardRef } from 'react';
 
 interface UserInfo {
     firstName: string;
@@ -20,9 +18,9 @@ interface AddBalancePrintProps {
     method: "creditCard" | "cash" | "cheque";
     type: "payable" | "receiveable";
     userInfo: UserInfo; // Only keep the necessary props
-    date: "";
-    time: "";
-    currencyType: ""
+    date: string;
+    time: string;
+    currencyType: string;
 }
 
 // Use forwardRef to pass the ref to the div element
@@ -30,36 +28,31 @@ export const AddBalancePrintCopy = forwardRef<HTMLDivElement, AddBalancePrintPro
     ({ amount, method, type, date, time, userInfo, currencyType }, ref) => {
         const formattedAmountFinal = amount !== null ? `${currencyType} ${amount?.toFixed(2)}` : "N/A";
         const { data: receiptOptions } = useGetReceiptOptions();
+        console.log("receiptOptions", receiptOptions, amount, method, type, date, time, userInfo, currencyType, ref)
         return (
-            <>
-                <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <div>  {receiptOptions?.image ? (
-                        <img src={receiptOptions?.image} alt='logo' height={60} />
-                    ) : (
-                        <Typography fontSize={14} fontWeight={600}>
-                            Logo
+            <div ref={ref} style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", padding: "15px", margin: "25px 0" }}>
+                    <div>
+                        {receiptOptions?.image ? (
+                            <img src={receiptOptions.image} alt='logo' height={60} />
+                        ) : (
+                            <Typography fontSize={14} fontWeight={600}>
+                                Logo
+                            </Typography>
+                        )}
+                    </div>
+                    <div>
+                        <Typography fontSize={14} fontWeight={600} sx={{ whiteSpace: 'pre-line' }}>
+                            {receiptOptions?.header}
                         </Typography>
-                    )}</div>
-                    <div> <Typography
-                        fontSize={14}
-                        fontWeight={600}
-                        sx={{ whiteSpace: 'pre-line' }}
-                    >
-                        {receiptOptions?.header}
-                    </Typography></div>
+                    </div>
                 </div>
 
-
-                <div style={{ display: "flex", justifyContent: "space-between", border: "2px solid #D3D3D3", borderRadius: "15px", padding: "5px", margin: "10px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", border: "1px solid #D3D3D3", borderRadius: "15px", padding: "15px", margin: "30px 0" }}>
                     <div>
                         <Typography fontSize={13} fontWeight={600}>
                             INVOICE TO:
-                            <Typography
-                                fontWeight="bold"
-                            >
-                                فاتورة إلى
-                            </Typography>
-
+                            <Typography fontWeight="bold">فاتورة إلى</Typography>
                             <Typography fontSize={16} fontWeight={600}>
                                 {userInfo?.firstName} {userInfo?.lastName}
                             </Typography>
@@ -78,7 +71,7 @@ export const AddBalancePrintCopy = forwardRef<HTMLDivElement, AddBalancePrintPro
                         <Typography fontSize={"13px"} fontWeight={600}>
                             Amount Due
                         </Typography>
-                        <Typography fontSize={"50px"} fontWeight={600}>
+                        <Typography fontSize={"25px"} fontWeight={600}>
                             {formattedAmountFinal}
                         </Typography>
                         <Typography fontSize={"16px"} fontWeight={600}>
@@ -87,10 +80,39 @@ export const AddBalancePrintCopy = forwardRef<HTMLDivElement, AddBalancePrintPro
                     </div>
                 </div>
 
-                <div style={{ display: "flex", justifyContent: "space-between", border: "1px solid #F5F5F5", borderRadius: "15px", padding: "5px", margin: "10px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", padding: "5px", margin: "10px 0" }}>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Invoice Number:
+                        </Typography>
+                        <Typography
+                            component="span"
+                            fontSize={14}
+                            fontWeight="bold !important"
+                            sx={{
+                                display: 'block',
+
+                            }}
+                        >
+                            رقم الفاتورة
+                        </Typography>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            #
+                        </Typography>
+                    </div>
                     <div>
                         <Typography fontSize={"13px"} fontWeight={600}>
                             Payment Method
+                        </Typography>
+                        <Typography
+                            component="span"
+                            fontSize={14}
+                            fontWeight="bold"
+                            sx={{
+                                display: 'block',
+                            }}
+                        >
+                            طريقة الدفع
                         </Typography>
                         <Typography fontSize={"13px"} fontWeight={600}>
                             {method}
@@ -100,34 +122,134 @@ export const AddBalancePrintCopy = forwardRef<HTMLDivElement, AddBalancePrintPro
                         <Typography fontSize={"13px"} fontWeight={600}>
                             Time:
                         </Typography>
+                        <Typography
+                            component="span"
+                            fontSize={14}
+                            fontWeight="bold"
+                            sx={{
+                                display: 'block',
+                            }}
+                        >
+                            الوقت
+                        </Typography>
                         <Typography fontSize={"13px"} fontWeight={600}>
                             {time}
                         </Typography>
                     </div>
                 </div>
 
-                <div style={{ display: "flex", justifyContent: "space-between", border: "1px solid #F5F5F5", borderRadius: "15px", padding: "5px", margin: "10px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", padding: "5px", margin: "10px 0" }}>
                     <div>
                         <Typography fontSize={"13px"} fontWeight={600}>
                             Description
                         </Typography>
+                        <Typography
+                            component="span"
+                            fontSize={14}
+                            fontWeight="bold"
+                            sx={{
+                                display: 'block',
+                            }}
+                        >
+                            الوصف
+                        </Typography>
+                    </div>
+                    <div>
                         <Typography fontSize={"13px"} fontWeight={600}>
-                            {type}
+                            QTY
+                        </Typography>
+                        <Typography
+                            component="span"
+                            fontSize={14}
+                            fontWeight="bold"
+                            sx={{
+                                display: 'block',
+                            }}
+                        >
+                            الوصف
+                        </Typography>
+                    </div>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Price
+                        </Typography>
+                        <Typography
+                            component="span"
+                            fontSize={14}
+                            fontWeight="bold"
+                            sx={{
+                                display: 'block',
+                            }}
+                        >
+                            السعر
+                        </Typography>
+                    </div>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Discount
+                        </Typography>
+                        <Typography
+                            component="span"
+                            fontSize={10}
+                            fontWeight="bold"
+                            sx={{
+                                display: 'block',
+                            }}
+                        >
+                            الخصم
+                        </Typography>
+                    </div>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Vat
+                        </Typography>
+                        <Typography
+                            component="span"
+                            fontSize={10}
+                            fontWeight="bold"
+                            sx={{
+                                display: 'block',
+                            }}
+                        >
+                            ضريبة القيمة المضافة
+                        </Typography>
+                    </div>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Tip
+                        </Typography>
+                        <Typography
+                            component="span"
+                            fontSize={10}
+                            fontWeight="bold"
+                            sx={{
+                                display: 'block',
+                            }}
+                        >
+                            البقشيش
                         </Typography>
                     </div>
                     <div>
                         <Typography fontSize={"13px"} fontWeight={600}>
                             Total
                         </Typography>
-                        <Typography fontSize={"13px"} fontWeight={600}>
-                            {formattedAmountFinal}
+                        <Typography
+                            component="span"
+                            fontSize={14}
+                            fontWeight="bold"
+                            sx={{
+                                display: 'block',
+                            }}
+                        >
+                            الإجمالي
                         </Typography>
                     </div>
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between", border: "1px solid #F5F5F5", borderRadius: "15px", padding: "5px", margin: "10px" }}>
+
+                <div style={{ display: "flex", justifyContent: "space-between", backgroundColor: "#F5F5F5", padding: "20px", margin: "10px 0" }}>
                     <div>
                         <Typography fontSize={"13px"} fontWeight={600}>
-                            Total Amount:
+                            {type}
                         </Typography>
                     </div>
                     <div>
@@ -137,72 +259,112 @@ export const AddBalancePrintCopy = forwardRef<HTMLDivElement, AddBalancePrintPro
                     </div>
                 </div>
 
-                <div style={{ border: "1px solid #FFFFFF", borderRadius: "15px", padding: "5px", marginLeft: "10px", marginTop: "40px" }} >
+                <div style={{ display: "flex", justifyContent: "space-between", padding: "5px", margin: "10px 0" }}>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Sub Total:
+                        </Typography>
+                        <Typography
+                            component="span"
+                            fontSize={14}
+                            fontWeight="bold"
+                            sx={{
+                                display: 'block',
+                            }}
+                        >
+                            المجموع الفرعي                       </Typography>
+                    </div>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            {formattedAmountFinal}
+                        </Typography>
+                    </div>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", padding: "5px", margin: "10px 0" }}>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Vat Total:
+                        </Typography>
+                        <Typography
+                            component="span"
+                            fontSize={14}
+                            fontWeight="bold"
+                            sx={{
+                                display: 'block',
+                            }}
+                        >
+                            إجمالي ضريبة القيمة المضافة
+                        </Typography>
+                    </div>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            {currencyType} 0.00
+                        </Typography>
+                    </div>
+                </div>
+
+                <div style={{ display: "flex", justifyContent: "space-between", padding: "5px", margin: "10px 0" }}>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Tip Total:
+                        </Typography>
+                        <Typography
+                            component="span"
+                            fontSize={14}
+                            fontWeight="bold"
+                            sx={{
+                                display: 'block',
+                            }}
+                        >
+                            إجمالي البقشيش
+                        </Typography>
+                        <div>
+                            <Typography fontSize={"13px"} fontWeight={600}>
+                                {currencyType} 0.00
+                            </Typography>
+                        </div>
+                    </div>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            {currencyType} 0.00
+                        </Typography>
+                    </div>
+                </div>
+
+                <div style={{ display: "flex", justifyContent: "space-between", padding: "5px", margin: "10px 0" }}>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            Grand Total:
+                        </Typography>
+                        <Typography
+                            component="span"
+                            fontSize={14}
+                            fontWeight="bold"
+                            sx={{
+                                display: 'block',
+                            }}
+                        >
+                            المجموع الكلي
+                        </Typography>
+                    </div>
+                    <div>
+                        <Typography fontSize={"13px"} fontWeight={600}>
+                            {formattedAmountFinal}
+                        </Typography>
+                    </div>
+                </div>
+
+                <div style={{ padding: "5px", marginLeft: "10px", marginTop: "40px" }}>
                     <Typography fontSize={"13px"} fontWeight={600}>
-                        flyksoft
+                        Flyksoft
                     </Typography>
                     <Typography fontSize={"13px"} fontWeight={600}>
                         www.flyksoft.com
                     </Typography>
-
                 </div>
-            </>
+            </div>
         );
     }
 );
 
-// CSS styles for the pop-up paper effect
-const styles: { [key: string]: React.CSSProperties } = {
-    container: {
-        padding: "30px",
-        fontFamily: "Arial, sans-serif",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "rgba(255, 255, 255, 0.8)",
-        borderRadius: "10px",
-    },
-    table: {
-        width: "100%",
-        maxWidth: "800px",
-        borderCollapse: "collapse",
-        borderRadius: "8px",
-        boxShadow: "0 4px 20px rgba(0, 0, 0, 0.3)",
-        backgroundColor: "white",
-    },
-    header: {
-        paddingLeft: "15px",
-        // paddingTop: "10px",
-        textAlign: "left",
-        backgroundColor: "#f1f1f1",
-        borderTopLeftRadius: "8px",
-        borderTopRightRadius: "8px",
-        border: "none",
-    },
-    amountDue: {
-        textAlign: "right", // Align text to the right
-        padding: "15px", // Ensure padding for the cell
-        fontWeight: "bold", // Make the text bold
-        backgroundColor: "#f1f1f1", // Optional: same background as header for consistency
-    },
-    row: {
-        backgroundColor: "#fff",
-    },
-    rowAlt: {
-        backgroundColor: "#f2f2f2",
-    },
-    advancePaymentRow: {
-        backgroundColor: "#d9d9d9", // Light grey color for Advance Payment row
-    },
-    cell: {
-        padding: "15px",
-        border: "none",
-    },
-    cells: {
-        paddingLeft: "15px",
-        border: "none",
-    },
-};
-
-
+export default AddBalancePrintCopy;

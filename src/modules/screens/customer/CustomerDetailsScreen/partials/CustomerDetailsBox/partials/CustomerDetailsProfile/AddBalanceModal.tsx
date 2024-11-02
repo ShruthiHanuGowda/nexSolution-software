@@ -19,6 +19,7 @@ import { Body2, Button, InputText } from '@flyksoft/design/components';
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { Balance } from '@flyksoft/modules/screens/customer/types';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
+import { useReactToPrint } from 'react-to-print';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import { AddBalancePrintCopy } from './AddBalancePrintCopy';
@@ -52,12 +53,15 @@ const AddBalanceModal = ({
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
   const printRef = useRef<HTMLDivElement>(null); // Ref for the print component
-  const printWindowRef = useRef<Window | null>(null); // Ref for the print window
+  const [printUpdatedData, setPrintUpdatedData] = useState<any>();
 
-  const [printData, setPrintData]: any = useState({ amount: 0, method: '', type: '' });
-  const [printUpdatedData, setPrintUpdatedData]: any = useState();
-
-  console.log("setPrintData", printUpdatedData)
+  // Create a print handler using the useReactToPrint hook
+  const handlePrint = useReactToPrint({
+    content: () => printRef.current,
+    onAfterPrint: () => {
+      console.log('Print complete');
+    },
+  });
 
   const onSubmit = () => {
     setLoading(true);
@@ -70,16 +74,15 @@ const AddBalanceModal = ({
           type: 'payable',
         });
         setAmount(0);
-        onClose();
         setSuccess("Successfully updated");
-        // Prepare print data
-        setPrintData(customerBalance);
+
+        // Fetch and set data for printing
         fetchBalanceData(customerBalance);
       },
       onError: (e: any) => {
         setLoading(false);
         setError(e.message);
-      }
+      },
     });
   };
 
@@ -102,60 +105,21 @@ const AddBalanceModal = ({
 
       const updatedData = await response.json(); // Parse the JSON response
       console.log('Resource updated successfully:', updatedData);
-      setPrintUpdatedData(updatedData);
+      setPrintUpdatedData(updatedData); // Set the print data
     } catch (error) {
       console.error('Error updating resource:', error);
     }
   };
-  const handlePrint = () => {
-    if (printRef.current) {
-      const printWindowWidth = 1000;
-      const printWindowHeight = 650;
 
-      const left = (window.innerWidth / 2) - (printWindowWidth / 2);
-      const top = (window.innerHeight / 2) - (printWindowHeight / 2);
-
-      const printWindow = window.open(
-        '',
-        '',
-        `height=${printWindowHeight},width=${printWindowWidth},top=${top},left=${left}`
-      );
-
-      if (printWindow) {
-        printWindowRef.current = printWindow;
-        printWindow.document.write('<html><head><title>Print</title>');
-        printWindow.document.write('<style>body{font-family: Arial, sans-serif;}</style>');
-        printWindow.document.write('</head><body>');
-        printWindow.document.write(printRef.current.innerHTML);
-        printWindow.document.write('</body></html>');
-        printWindow.document.close();
-
-        // Set an interval to check if the print window is still open
-        const checkPrintWindow = setInterval(() => {
-          if (printWindow.closed) {
-            clearInterval(checkPrintWindow);
-          }
-        }, 1000); // Check every second
-
-        // Using onafterprint to close the window if print is completed
-        printWindow.onafterprint = () => {
-          clearInterval(checkPrintWindow);
-          printWindow.close();
-        };
-
-        // Print the content
-        printWindow.print();
-      }
-    }
-  };
-
+  // Effect to trigger print when printUpdatedData changes
   useEffect(() => {
-    // Ensure there's data to print
-    handlePrint();
-  }, [printData]); // Run handlePrint when printData changes
+    if (printUpdatedData) {
+      console.log('Data ready for printing:', printUpdatedData);
+      handlePrint();
+    }
+  }, [printUpdatedData]); // Trigger print on printUpdatedData change
 
   const handleCancel = () => {
-    // Close the main dialog
     onClose();
     setAmount(0);
     setCustomerBalance({
@@ -163,12 +127,6 @@ const AddBalanceModal = ({
       method: 'creditCard',
       type: 'payable',
     });
-
-    // Close the print window if it's open
-    if (printWindowRef.current) {
-      printWindowRef.current.close();
-      printWindowRef.current = null; // Clear the reference
-    }
   }
 
   return (
@@ -262,8 +220,9 @@ const AddBalanceModal = ({
         </DialogContentText>
 
         {/* Print component */}
-        <div ref={printRef} style={{ display: 'none' }}>
+        <div style={{ display: 'none' }}>
           <AddBalancePrintCopy
+            ref={printRef}
             amount={printUpdatedData?.historyInfo?.amount}
             method={printUpdatedData?.historyInfo?.method}
             type={printUpdatedData?.historyInfo?.type}
