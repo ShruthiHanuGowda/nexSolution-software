@@ -1,13 +1,3 @@
-import { Button } from '@mui/material';
-import Backdrop from '@mui/material/Backdrop';
-import Fade from '@mui/material/Fade';
-import { styled } from '@mui/system';
-import { useGetReceiptOptions } from 'apis/settings/receipt/receiptApi';
-import { formatDate, get24HourTimeFromISOString } from 'helpers/date';
-import { useLayoutEffect, useRef } from 'react';
-import { useTranslation } from 'react-i18next'; // Add this import
-import { useReactToPrint } from 'react-to-print';
-
 import {
   Box,
   Grid,
@@ -22,7 +12,16 @@ import {
 } from '@flyksoft/design/components';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import { CloseSvg } from '@flyksoft/icons/svg';
+import { Button } from '@mui/material';
+import Backdrop from '@mui/material/Backdrop';
+import Fade from '@mui/material/Fade';
+import { styled } from '@mui/system';
 import { GetInvoiceDetailsResponse } from 'apis/Invoice/invoiceApi';
+import { useGetReceiptOptions } from 'apis/settings/receipt/receiptApi';
+import { formatDate, get24HourTimeFromISOString } from 'helpers/date';
+import { useLayoutEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next'; // Add this import
+import { useReactToPrint } from 'react-to-print';
 
 interface SendPrintModalProps {
   open: boolean;

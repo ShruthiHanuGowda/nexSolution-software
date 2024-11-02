@@ -26,6 +26,25 @@ export const PermissionMembership = ({
   } = useGetUpdateEmployeePermissions(employee);
   const [dropDown, setDropDown] = useState(false)
   const { t } = useTranslation();
+  const [toggleSelect, setToggleSelect] = useState(false);
+
+  const handleAllPermission = () => {
+    const newToggleSelect = !toggleSelect
+    console.log("newToggleSelect", newToggleSelect)
+    setToggleSelect(newToggleSelect)
+
+    setEmployeePermission((prevState) => ({
+      ...prevState,
+      manageMembershipSetups: newToggleSelect,
+      manageMemberships: newToggleSelect,
+    }));
+
+    updateEmployeePermissions({
+      ...employeePermissions,
+      manageMembershipSetups: newToggleSelect,
+      manageMemberships: newToggleSelect,
+    });
+  }
   return (
     <Box
       sx={{
@@ -42,8 +61,8 @@ export const PermissionMembership = ({
       <div style={{ display: "flex", alignItems: "center" }}>
         <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Membership')}</Subtitle2>
         <SwitchChangerLongType
-          checked={false}
-          onChange={() => { }}
+          checked={toggleSelect}
+          onChange={handleAllPermission}
           label={""}
           subTitle={""}
         />

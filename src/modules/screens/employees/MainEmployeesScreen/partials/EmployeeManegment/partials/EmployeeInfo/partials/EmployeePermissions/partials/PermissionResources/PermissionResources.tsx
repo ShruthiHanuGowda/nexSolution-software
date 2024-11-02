@@ -23,9 +23,28 @@ export const PermissionResources = ({
   const {
     updateEmployeePermissions,
   } = useGetUpdateEmployeePermissions(employee);
-
+  const [toggleSelect, setToggleSelect] = useState(false);
   const [dropDown, setDropDown] = useState(false)
   const { t } = useTranslation();
+
+  const handleAllPermission = () => {
+    const newToggleSelect = !toggleSelect
+    console.log("newToggleSelect", newToggleSelect)
+    setToggleSelect(newToggleSelect)
+
+    setEmployeePermission((prevState) => ({
+      ...prevState,
+      manageResources: newToggleSelect,
+      viewResourcesOnCalendar: newToggleSelect,
+    }));
+
+    updateEmployeePermissions({
+      ...employeePermissions,
+      manageResources: newToggleSelect,
+      viewResourcesOnCalendar: newToggleSelect,
+    });
+  }
+
   return (
     <Box
       sx={{
@@ -42,8 +61,8 @@ export const PermissionResources = ({
       <div style={{ display: "flex", alignItems: "center" }}>
         <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Resources')}</Subtitle2>
         <SwitchChangerLongType
-          checked={false}
-          onChange={() => { }}
+          checked={toggleSelect}
+          onChange={handleAllPermission}
           label={""}
           subTitle={""}
         />
