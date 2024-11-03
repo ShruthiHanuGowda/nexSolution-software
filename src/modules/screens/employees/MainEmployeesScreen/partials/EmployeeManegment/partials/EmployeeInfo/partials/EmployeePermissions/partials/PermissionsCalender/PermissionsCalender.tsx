@@ -28,6 +28,37 @@ export const PermissionsCalender = (
   } = useGetUpdateEmployeePermissions(employee);
   const { t } = useTranslation();
   const [dropDown, setDropDown] = useState(false)
+  const [toggleSelect, setToggleSelect] = useState(false);
+
+  const handleAllPermission = () => {
+    const newToggleSelect = !toggleSelect
+    console.log("newToggleSelect", newToggleSelect)
+    setToggleSelect(newToggleSelect)
+
+    setEmployeePermission((prevState) => ({
+      ...prevState,
+      changeStatusOfAppointments: newToggleSelect,
+      bookAndChangeOwnAppointments: newToggleSelect,
+      viewOtherPeoplesCalendar: newToggleSelect,
+      bookAndOtherPeoplesAppointments: newToggleSelect,
+      createAndChangeOwnTimeBlocks: newToggleSelect,
+      createAndChangePeoplesTimeBlocks: newToggleSelect,
+      manageWaitlist: newToggleSelect,
+      cashDrawer: newToggleSelect,
+    }));
+
+    updateEmployeePermissions({
+      ...employeePermissions,
+      changeStatusOfAppointments: newToggleSelect,
+      bookAndChangeOwnAppointments: newToggleSelect,
+      viewOtherPeoplesCalendar: newToggleSelect,
+      bookAndOtherPeoplesAppointments: newToggleSelect,
+      createAndChangeOwnTimeBlocks: newToggleSelect,
+      createAndChangePeoplesTimeBlocks: newToggleSelect,
+      manageWaitlist: newToggleSelect,
+    });
+  }
+
   return (
     <Box
       sx={{
@@ -43,8 +74,8 @@ export const PermissionsCalender = (
       <div style={{ display: "flex", alignItems: "center" }}>
         <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Calendar')}</Subtitle2>
         <SwitchChangerLongType
-          checked={false}
-          onChange={() => { }}
+          checked={toggleSelect}
+          onChange={handleAllPermission}
           label={""}
           subTitle={""}
         />
