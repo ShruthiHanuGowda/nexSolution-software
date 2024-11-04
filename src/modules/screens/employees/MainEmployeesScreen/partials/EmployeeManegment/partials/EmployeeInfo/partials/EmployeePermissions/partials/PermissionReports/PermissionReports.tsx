@@ -1,13 +1,11 @@
-import { useTranslation } from 'react-i18next';
-
 import { Body1, Box, Subtitle2 } from '@flyksoft/design';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 import { useAtom } from 'jotai';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 import { employeePermissionsAtom } from '../../EmployeePermissions';
-
 
 export const PermissionReports = ({
   props,
@@ -17,22 +15,22 @@ export const PermissionReports = ({
   employee: string
 }) => {
 
-
   const [employeePermissions, setEmployeePermission] = useAtom(employeePermissionsAtom);
-
-  const {
-    updateEmployeePermissions,
-  } = useGetUpdateEmployeePermissions(employee);
-
+  const { updateEmployeePermissions } = useGetUpdateEmployeePermissions(employee);
   const { t } = useTranslation();
-  const [dropDown, setDropDown] = useState(false)
-  const [toggleSelect, setToggleSelect] = useState(false);
+  const [dropDown, setDropDown] = useState(false);
+  const [toggleSelect, setToggleSelect] = useState(props.accessCompanyReports); // Initialize with the prop value
+
+  // Update the main toggle based on the props received
+  useEffect(() => {
+    setToggleSelect(props.accessCompanyReports);
+  }, [props.accessCompanyReports]);
 
   const handleAllPermission = () => {
-    const newToggleSelect = !toggleSelect
-    console.log("newToggleSelect", newToggleSelect)
-    setToggleSelect(newToggleSelect)
+    const newToggleSelect = !toggleSelect;
+    setToggleSelect(newToggleSelect);
 
+    // Update permissions in state and API
     setEmployeePermission((prevState) => ({
       ...prevState,
       accessCompanyReports: newToggleSelect,
@@ -42,7 +40,8 @@ export const PermissionReports = ({
       ...employeePermissions,
       accessCompanyReports: newToggleSelect,
     });
-  }
+  };
+
   return (
     <Box
       sx={{
@@ -58,38 +57,39 @@ export const PermissionReports = ({
       <div style={{ display: "flex", alignItems: "center" }}>
         <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Reports')}</Subtitle2>
         <SwitchChangerLongType
-         checked={toggleSelect}
-         onChange={handleAllPermission}
+          checked={toggleSelect}
+          onChange={handleAllPermission}
           label={""}
           subTitle={""}
         />
         <KeyboardArrowDownIcon style={{ cursor: 'pointer' }} onClick={() => setDropDown(!dropDown)} />
       </div>
 
-      {dropDown && <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
-        <SwitchChangerLongType
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              accessCompanyReports: e.target.checked,
-            }));
-            updateEmployeePermissions({
-              ...employeePermissions,
-              accessCompanyReports: e.target.checked
-            });
-          }}
-          label={
-            <>
+      {dropDown && (
+        <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+          <SwitchChangerLongType
+            onChange={(e) => {
+              const newChecked = e.target.checked;
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: newChecked,
+              }));
+
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: newChecked
+              });
+            }}
+            label={
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
                 {t('Can access company reports')}
               </Body1>
-            </>
-          }
-          subTitle={t('Grants access to all available reports')}
-          checked={props.accessCompanyReports}
-        />
-      </Box>
-      }
+            }
+            subTitle={t('Grants access to all available reports')}
+            checked={props.accessCompanyReports}
+          />
+        </Box>
+      )}
     </Box>
   );
 };

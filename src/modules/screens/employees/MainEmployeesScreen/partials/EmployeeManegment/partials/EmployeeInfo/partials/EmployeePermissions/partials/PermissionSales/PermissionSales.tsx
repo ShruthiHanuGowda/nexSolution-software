@@ -1,14 +1,11 @@
-
-import { useTranslation } from 'react-i18next';
-
 import { Body1, Box, Subtitle2 } from '@flyksoft/design';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 import { useAtom } from 'jotai';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 import { employeePermissionsAtom } from '../../EmployeePermissions';
-
 
 export const PermissionSales = ({
   props,
@@ -24,40 +21,46 @@ export const PermissionSales = ({
   },
   employee: string,
 }) => {
-
   const [employeePermissions, setEmployeePermission] = useAtom(employeePermissionsAtom);
-
-  const {
-    updateEmployeePermissions,
-  } = useGetUpdateEmployeePermissions(employee);
-  const [dropDown, setDropDown] = useState(false)
+  const { updateEmployeePermissions } = useGetUpdateEmployeePermissions(employee);
+  const [dropDown, setDropDown] = useState(false);
   const { t } = useTranslation();
   const [toggleSelect, setToggleSelect] = useState(false);
 
-  const handleAllPermission = () => {
-    const newToggleSelect = !toggleSelect
-    setToggleSelect(newToggleSelect)
+  // Effect to update the main toggle based on individual permissions
+  useEffect(() => {
+    const anyPermissionOn = props.viewIndividualSales || props.viewAllSales ||
+      props.startCheckoutAndModifySales ||
+      props.sellNonRetailProducts ||
+      props.viewListOfOwnSales ||
+      props.refundPayments;
+    setToggleSelect(anyPermissionOn);
+  }, [props]);
 
-    setEmployeePermission((prevState) => ({
-      ...prevState,
+  const handleAllPermission = () => {
+    const newToggleSelect = !toggleSelect;
+    setToggleSelect(newToggleSelect);
+
+    const updatedPermissions = {
       viewIndividualSales: newToggleSelect,
       viewAllSales: newToggleSelect,
       startCheckoutAndModifySales: newToggleSelect,
       sellNonRetailProducts: newToggleSelect,
       viewListOfOwnSales: newToggleSelect,
       refundPayments: newToggleSelect,
+    };
+
+    // Update state and API with new permissions
+    setEmployeePermission((prevState) => ({
+      ...prevState,
+      ...updatedPermissions,
     }));
 
     updateEmployeePermissions({
       ...employeePermissions,
-      viewIndividualSales: newToggleSelect,
-      viewAllSales: newToggleSelect,
-      startCheckoutAndModifySales: newToggleSelect,
-      sellNonRetailProducts: newToggleSelect,
-      viewListOfOwnSales: newToggleSelect,
-      refundPayments: newToggleSelect,
+      ...updatedPermissions,
     });
-  }
+  };
 
   return (
     <Box
@@ -82,154 +85,148 @@ export const PermissionSales = ({
         />
         <KeyboardArrowDownIcon style={{ cursor: 'pointer' }} onClick={() => setDropDown(!dropDown)} />
       </div>
-      {dropDown && <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
-        <SwitchChangerLongType
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              viewIndividualSales: e.target.checked,
-            }));
+      {dropDown && (
+        <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
+          <SwitchChangerLongType
+            onChange={(e) => {
+              const newChecked = e.target.checked;
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                viewIndividualSales: newChecked,
+              }));
 
-            updateEmployeePermissions({
-              ...employeePermissions,
-              viewIndividualSales: e.target.checked,
-            });
-          }}
-          checked={props.viewIndividualSales}
-          label={
-            <>
+              updateEmployeePermissions({
+                ...employeePermissions,
+                viewIndividualSales: newChecked,
+              });
+            }}
+            checked={props.viewIndividualSales}
+            label={
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
                 {t('Can view individual sales on calendar')}
               </Body1>
-            </>
-          }
-          subTitle={t(
-            'Turn off this setting if you don’t want to collect credit cards for services booked with this employee online.'
-          )}
-        />
-        <SwitchChangerLongType
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              viewAllSales: e.target.checked,
-            }));
+            }
+            subTitle={t(
+              'Turn off this setting if you don’t want to collect credit cards for services booked with this employee online.'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              const newChecked = e.target.checked;
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                viewAllSales: newChecked,
+              }));
 
-            updateEmployeePermissions({
-              ...employeePermissions,
-              viewAllSales: e.target.checked,
-            });
-          }}
-          checked={props.viewAllSales}
-          label={
-            <>
+              updateEmployeePermissions({
+                ...employeePermissions,
+                viewAllSales: newChecked,
+              });
+            }}
+            checked={props.viewAllSales}
+            label={
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                {t('Can view all sales')}{' '}
+                {t('Can view all sales')}
               </Body1>
-            </>
-          }
-          subTitle={t(
-            'Viewing only. Grants access to the sales screen, does not allow modifying of sales'
-          )}
-        />
-        <SwitchChangerLongType
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              startCheckoutAndModifySales:
-                e.target.checked,
-            }));
+            }
+            subTitle={t(
+              'Viewing only. Grants access to the sales screen, does not allow modifying of sales'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              const newChecked = e.target.checked;
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                startCheckoutAndModifySales: newChecked,
+              }));
 
-            updateEmployeePermissions({
-              ...employeePermissions,
-              startCheckoutAndModifySales: e.target.checked,
-            });
-          }}
-          checked={props.startCheckoutAndModifySales}
-          label={
-            <>
+              updateEmployeePermissions({
+                ...employeePermissions,
+                startCheckoutAndModifySales: newChecked,
+              });
+            }}
+            checked={props.startCheckoutAndModifySales}
+            label={
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
                 {t('Can start a checkout and modify sales')}
               </Body1>
-            </>
-          }
-          subTitle={t(
-            'Take payments, reopen closed sales, make change to services and products in a sale, etc.'
-          )}
-        />
-        <SwitchChangerLongType
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              sellNonRetailProducts: e.target.value,
-            }));
+            }
+            subTitle={t(
+              'Take payments, reopen closed sales, make changes to services and products in a sale, etc.'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              const newChecked = e.target.checked;
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                sellNonRetailProducts: newChecked,
+              }));
 
-            updateEmployeePermissions({
-              ...employeePermissions,
-              sellNonRetailProducts: e.target.checked,
-            });
-          }}
-          checked={props.sellNonRetailProducts}
-          label={
-            <>
+              updateEmployeePermissions({
+                ...employeePermissions,
+                sellNonRetailProducts: newChecked,
+              });
+            }}
+            checked={props.sellNonRetailProducts}
+            label={
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
                 {t('Can sell non-retail products')}
               </Body1>
-            </>
-          }
-          subTitle={t(
-            'Add products from “non-retail” categories during checkout. Can be helpful for tracking internal product usage (professional-use items).'
-          )}
-        />
-        <SwitchChangerLongType
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              viewListOfOwnSales: e.target.checked,
-            }));
+            }
+            subTitle={t(
+              'Add products from “non-retail” categories during checkout. Can be helpful for tracking internal product usage (professional-use items).'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              const newChecked = e.target.checked;
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                viewListOfOwnSales: newChecked,
+              }));
 
-            updateEmployeePermissions({
-              ...employeePermissions,
-              viewListOfOwnSales: e.target.checked,
-            });
-          }}
-          checked={props.viewListOfOwnSales}
-          label={
-            <>
+              updateEmployeePermissions({
+                ...employeePermissions,
+                viewListOfOwnSales: newChecked,
+              });
+            }}
+            checked={props.viewListOfOwnSales}
+            label={
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
                 {t('Can create and change own time blocks')}
               </Body1>
-            </>
-          }
-          subTitle={t(
-            'Add, change, and remove time blocks on other people’s calendar.'
-          )}
-        />
-        <SwitchChangerLongType
-          onChange={(e) => {
-            setEmployeePermission((prevState) => ({
-              ...prevState,
-              refundPayments: e.target.checked,
-            }));
+            }
+            subTitle={t(
+              'Add, change, and remove time blocks on other people’s calendar.'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              const newChecked = e.target.checked;
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                refundPayments: newChecked,
+              }));
 
-            updateEmployeePermissions({
-              ...employeePermissions,
-              refundPayments: e.target.checked,
-            });
-          }}
-          checked={props.refundPayments}
-          label={
-            <>
+              updateEmployeePermissions({
+                ...employeePermissions,
+                refundPayments: newChecked,
+              });
+            }}
+            checked={props.refundPayments}
+            label={
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
                 {t('Can refund payments')}
               </Body1>
-            </>
-          }
-          subTitle={t(
-            'Applies only to credit cards collected via Flyksoft Pay.'
-          )}
-        />
-      </Box>
-      }
+            }
+            subTitle={t(
+              'Applies only to credit cards collected via Flyksoft Pay.'
+            )}
+          />
+        </Box>
+      )}
     </Box>
   );
 };

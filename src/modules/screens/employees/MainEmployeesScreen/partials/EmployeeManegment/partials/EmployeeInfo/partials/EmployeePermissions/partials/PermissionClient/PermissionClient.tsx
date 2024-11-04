@@ -1,9 +1,8 @@
-
 import { Body1, Box, Subtitle2 } from '@flyksoft/design';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 import { useAtom } from 'jotai';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 import { employeePermissionsAtom } from '../../EmployeePermissions';
@@ -18,32 +17,41 @@ export const PermissionClient = ({
   },
   employee: string
 }) => {
-
   const [employeePermissions, setEmployeePermission] = useAtom(employeePermissionsAtom);
-
-
-  const {
-    updateEmployeePermissions,
-  } = useGetUpdateEmployeePermissions(employee);
+  const { updateEmployeePermissions } = useGetUpdateEmployeePermissions(employee);
   const [toggleSelect, setToggleSelect] = useState(false);
   const { t } = useTranslation();
-  const [dropDown, setDropDown] = useState(false)
+  const [dropDown, setDropDown] = useState(false);
+
+  // Effect to update the main toggle based on individual permissions
+  useEffect(() => {
+    const anyPermissionOn = props.accessContactDetails || props.viewClientLastNames;
+    setToggleSelect(anyPermissionOn);
+  }, [props.accessContactDetails, props.viewClientLastNames]);
 
   const handleAllPermission = () => {
-    const newToggleSelect = !toggleSelect
-    console.log("newToggleSelect", newToggleSelect)
-    setToggleSelect(newToggleSelect)
+    const newToggleSelect = !toggleSelect;
 
+    // Update all permissions based on the main toggle
+    const updatedPermissions = {
+      accessContactDetails: newToggleSelect,
+      viewClientLastNames: newToggleSelect, // Assuming this permission also exists
+    };
+
+    // Update the state and API with the new permissions
     setEmployeePermission((prevState) => ({
       ...prevState,
-      accessContactDetails: newToggleSelect,
+      ...updatedPermissions,
     }));
 
     updateEmployeePermissions({
       ...employeePermissions,
-      accessContactDetails: newToggleSelect,
+      ...updatedPermissions,
     });
-  }
+
+    // Update the main toggle state
+    setToggleSelect(newToggleSelect);
+  };
 
   return (
     <Box
@@ -72,27 +80,46 @@ export const PermissionClient = ({
           <SwitchChangerLongType
             checked={props.accessContactDetails}
             onChange={(e) => {
+              const newChecked = e.target.checked;
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessContactDetails: e.target.checked,
+                accessContactDetails: newChecked,
               }));
 
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessContactDetails: e.target.checked,
-              })
-
+                accessContactDetails: newChecked,
+              });
             }}
             label={
-              <>
-                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access client’s contact details')}{' '}
-                </Body1>
-              </>
+              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                {t('Can access client’s contact details')}
+              </Body1>
             }
             subTitle={t(
               'Disable this permission to hide any client contact details (i.e. phone number, email address) from this employee.'
             )}
+          />
+          <SwitchChangerLongType
+            checked={props.viewClientLastNames}
+            onChange={(e) => {
+              const newChecked = e.target.checked;
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                viewClientLastNames: newChecked,
+              }));
+
+              updateEmployeePermissions({
+                ...employeePermissions,
+                viewClientLastNames: newChecked,
+              });
+            }}
+            label={
+              <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                {t('Can view client last names')}
+              </Body1>
+            }
+            subTitle={t('This permission allows the employee to view the last names of clients.')}
           />
         </Box>
       }
