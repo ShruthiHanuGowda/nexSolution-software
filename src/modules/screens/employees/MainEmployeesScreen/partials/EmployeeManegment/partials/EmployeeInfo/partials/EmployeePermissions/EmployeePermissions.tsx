@@ -9,21 +9,14 @@ import { Box } from '@flyksoft/design';
 
 import { Skeleton } from '@mui/material';
 import {
-  PermissionCashDrawer,
   PermissionClient,
-  PermissionEmailMarketing,
-  PermissionForm,
-  PermissionGiftCards,
   // PermissionMessage,
   PermissionProducts,
   PermissionReports,
-  PermissionResources,
   PermissionSales,
   PermissionsCalender,
-  PermissionSetting,
-  PermissionTimeClock,
+  PermissionSetting
 } from './partials';
-import { PermissionMembership } from './partials/PermissionMembership';
 import { PermissionUserProfile } from './partials/PermissionUserProfile';
 
 export const employeePermissionsAtom = atom({
@@ -358,20 +351,20 @@ export const EmployeePermissions = () => {
             }}
 
           />
-          <PermissionGiftCards
+          {/* <PermissionGiftCards
             employee={id!}
             props={{ manageGiftCards: employeePermission.manageGiftCards }}
 
-          />
-          <PermissionMembership
+          /> */}
+          {/* <PermissionMembership
             employee={id!}
             props={{
               manageMemberships: employeePermission.manageMemberships,
               manageMembershipSetups: employeePermission.manageMembershipSetups,
             }}
 
-          />
-          <PermissionCashDrawer
+          /> */}
+          {/* <PermissionCashDrawer
             employee={id!}
             props={{
               manageCashDrawer: employeePermission.manageCashDrawer,
@@ -395,8 +388,8 @@ export const EmployeePermissions = () => {
               manageFormTemplates: employeePermission.manageFormTemplates,
             }}
 
-          />
-          <PermissionResources
+          /> */}
+          {/* <PermissionResources
             employee={id!}
             props={{
               manageResources: employeePermission.manageResources,
@@ -404,15 +397,15 @@ export const EmployeePermissions = () => {
                 employeePermission.viewResourcesOnCalendar,
             }}
 
-          />
-          <PermissionEmailMarketing
+          /> */}
+          {/* <PermissionEmailMarketing
             employee={id!}
             props={{
               editCampaigns: employeePermission.editCampaigns,
               sendCampaigns: employeePermission.sendCampaigns,
             }}
 
-          />
+          /> */}
           <PermissionSetting
             employee={id!}
             props={{
