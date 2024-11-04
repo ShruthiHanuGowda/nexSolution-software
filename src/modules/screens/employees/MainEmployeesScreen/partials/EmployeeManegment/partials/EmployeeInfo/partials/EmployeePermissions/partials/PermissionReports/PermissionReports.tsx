@@ -26,6 +26,23 @@ export const PermissionReports = ({
 
   const { t } = useTranslation();
   const [dropDown, setDropDown] = useState(false)
+  const [toggleSelect, setToggleSelect] = useState(false);
+
+  const handleAllPermission = () => {
+    const newToggleSelect = !toggleSelect
+    console.log("newToggleSelect", newToggleSelect)
+    setToggleSelect(newToggleSelect)
+
+    setEmployeePermission((prevState) => ({
+      ...prevState,
+      accessCompanyReports: newToggleSelect,
+    }));
+
+    updateEmployeePermissions({
+      ...employeePermissions,
+      accessCompanyReports: newToggleSelect,
+    });
+  }
   return (
     <Box
       sx={{
@@ -39,10 +56,10 @@ export const PermissionReports = ({
       }}
     >
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Reports')}</Subtitle2>
+        <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Reports')}</Subtitle2>
         <SwitchChangerLongType
-          checked={false}
-          onChange={() => { }}
+         checked={toggleSelect}
+         onChange={handleAllPermission}
           label={""}
           subTitle={""}
         />

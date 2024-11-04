@@ -162,7 +162,7 @@ export const FinalCheckoutDrawer = () => {
                     }
                   }}
                 >
-                  {invoiceDetails?.isPaid ? t('Reopen') : t('Edit')}
+                  {invoiceDetails?.isPaid ? t('Edit') : t('Edit')}
                 </MenuItem>
                 <MenuItem
                   onClick={() => {

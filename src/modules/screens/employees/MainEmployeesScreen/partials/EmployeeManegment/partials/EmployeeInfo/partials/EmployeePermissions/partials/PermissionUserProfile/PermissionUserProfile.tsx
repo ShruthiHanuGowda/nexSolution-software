@@ -27,8 +27,29 @@ export const PermissionUserProfile = ({
   const {
     updateEmployeePermissions,
   } = useGetUpdateEmployeePermissions(employee);
-
+  const [toggleSelect, setToggleSelect] = useState(false);
   const { t } = useTranslation();
+
+  const handleAllPermission = () => {
+    const newToggleSelect = !toggleSelect
+    console.log("newToggleSelect", newToggleSelect)
+    setToggleSelect(newToggleSelect)
+
+    setEmployeePermission((prevState) => ({
+      ...prevState,
+      changeOwnWorkSchedule: newToggleSelect,
+      changeOwnServiceAssignments: newToggleSelect,
+      viewOwnDailyOrWeeklyTotals: newToggleSelect,
+    }));
+
+    updateEmployeePermissions({
+      ...employeePermissions,
+      changeOwnWorkSchedule: newToggleSelect,
+      changeOwnServiceAssignments: newToggleSelect,
+      viewOwnDailyOrWeeklyTotals: newToggleSelect,
+    });
+  }
+
   return (
     <Box
       sx={{
@@ -43,10 +64,10 @@ export const PermissionUserProfile = ({
       }}
     >
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('User Profile')}</Subtitle2>
+        <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('User Profile')}</Subtitle2>
         <SwitchChangerLongType
-          checked={false}
-          onChange={() => { }}
+           checked={toggleSelect}
+           onChange={handleAllPermission}
           label={""}
           subTitle={""}
         />

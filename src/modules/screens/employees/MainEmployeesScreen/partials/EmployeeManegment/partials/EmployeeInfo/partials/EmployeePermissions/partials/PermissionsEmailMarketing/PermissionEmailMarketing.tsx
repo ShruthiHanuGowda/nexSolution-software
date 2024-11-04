@@ -1,11 +1,10 @@
 
-import { useTranslation } from 'react-i18next';
-
 import { Body1, Box, Subtitle2 } from '@flyksoft/design';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 import { useAtom } from 'jotai';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
 import { employeePermissionsAtom } from '../../EmployeePermissions';
 
@@ -28,6 +27,26 @@ export const PermissionEmailMarketing = ({
   } = useGetUpdateEmployeePermissions(employee);
   const [dropDown, setDropDown] = useState(false)
   const { t } = useTranslation();
+  const [toggleSelect, setToggleSelect] = useState(false);
+
+  const handleAllPermission = () => {
+    const newToggleSelect = !toggleSelect
+    console.log("newToggleSelect", newToggleSelect)
+    setToggleSelect(newToggleSelect)
+
+    setEmployeePermission((prevState) => ({
+      ...prevState,
+      editCampaigns: newToggleSelect,
+      sendCampaigns: newToggleSelect,
+    }));
+
+    updateEmployeePermissions({
+      ...employeePermissions,
+      editCampaigns: newToggleSelect,
+      sendCampaigns: newToggleSelect,
+    });
+  }
+
   return (
     <Box
       sx={{
@@ -42,10 +61,10 @@ export const PermissionEmailMarketing = ({
       }}
     >
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Email marketing')}</Subtitle2>
+        <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Email marketing')}</Subtitle2>
         <SwitchChangerLongType
-          checked={false}
-          onChange={() => { }}
+          checked={toggleSelect}
+          onChange={handleAllPermission}
           label={""}
           subTitle={""}
         />

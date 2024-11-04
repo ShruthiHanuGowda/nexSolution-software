@@ -99,7 +99,6 @@ interface ReceiptOptions {
 export const useGetReceiptOptions = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
-
   return useQuery<ReceiptOptions>({
     queryKey: ['receiptOptions', branchId],
     queryFn: () => axios.get(`${BASE_URL}/business/receiptOptions`, {

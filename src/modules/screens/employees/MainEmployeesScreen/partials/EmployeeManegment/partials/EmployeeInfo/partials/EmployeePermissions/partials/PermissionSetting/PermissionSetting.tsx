@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-
 import { Body1, Box, Subtitle2 } from '@flyksoft/design';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { FormControlLabel, Radio } from '@mui/material';
@@ -52,11 +51,11 @@ export const PermissionSetting = ({
   const [dropDown, setDropDown] = useState(false)
   const { t } = useTranslation();
   const [toggleSelect, setToggleSelect] = useState(false);
-  const [selected, setSelected] = useState(false);
+  // const [selected, setSelected] = useState(false);
 
-  const handleChange = () => {
-    setSelected(!selected)
-  };
+  // const handleChange = () => {
+  //   setSelected(!selected)
+  // };
 
   const handleAllPermission = () => {
     const newToggleSelect = !toggleSelect
@@ -129,7 +128,7 @@ export const PermissionSetting = ({
       }}
     >
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Setting')}</Subtitle2>
+        <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Setting')}</Subtitle2>
         <SwitchChangerLongType
           checked={toggleSelect}
           onChange={handleAllPermission}

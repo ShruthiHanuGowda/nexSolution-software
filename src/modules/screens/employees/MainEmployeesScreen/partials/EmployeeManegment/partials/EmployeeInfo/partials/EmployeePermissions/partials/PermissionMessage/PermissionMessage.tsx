@@ -27,9 +27,29 @@ export const PermissionMessage = ({
   const {
     updateEmployeePermissions,
   } = useGetUpdateEmployeePermissions(employee);
-
+  const [toggleSelect, setToggleSelect] = useState(false);
   const { t } = useTranslation();
   const [dropDown, setDropDown] = useState(false)
+
+  const handleAllPermission = () => {
+    const newToggleSelect = !toggleSelect
+    console.log("newToggleSelect", newToggleSelect)
+    setToggleSelect(newToggleSelect)
+
+    setEmployeePermission((prevState) => ({
+      ...prevState,
+      viewIndividualConversations: newToggleSelect,
+      viewAllConversations: newToggleSelect,
+      sendMessages: newToggleSelect,
+    }));
+
+    updateEmployeePermissions({
+      ...employeePermissions,
+      viewIndividualConversations: newToggleSelect,
+      viewAllConversations: newToggleSelect,
+      sendMessages: newToggleSelect,
+    });
+  }
   return (
     <Box
       sx={{
@@ -43,10 +63,10 @@ export const PermissionMessage = ({
       }}
     >
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Message')}</Subtitle2>
+        <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Message')}</Subtitle2>
         <SwitchChangerLongType
-          checked={false}
-          onChange={() => { }}
+           checked={toggleSelect}
+           onChange={handleAllPermission}
           label={""}
           subTitle={""}
         />

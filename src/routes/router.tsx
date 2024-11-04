@@ -196,6 +196,7 @@ import MainDashboardScreen from '@flyksoft/modules/screens/dashboard/MainDashboa
 import MainEmployeesScreen from '@flyksoft/modules/screens/employees/MainEmployeesScreen/MainEmployeesScreen';
 import MainProductScreen from '@flyksoft/modules/screens/product/MainProductScreen/MainProductScreen';
 import MainReportsScreen from '@flyksoft/modules/screens/reports/MainReportsScreen/MainReportsScreen';
+import { GoogleAnalytics } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Integeration/GoogleAnalytics';
 import { IntegrationsHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Integeration/IntegrationsHome';
 import { Providers } from '@flyksoft/system';
 
@@ -1482,6 +1483,14 @@ export const ROUTES = {
       path: '/setting/marketing/integrations/home',
       href: accessRoutes('/setting/marketing/integrations/home'),
       title: 'Setting',
+    },
+  },
+  SETTING_MARKETING_GOOGLE_ANALYTICS: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/setting/marketing/integrations/google-analytics',
+      href: accessRoutes('/setting/marketing/integrations/google-analytics'),
+      title: 'Google Analytic',
     },
   },
 
@@ -2863,6 +2872,12 @@ export const router = createBrowserRouter(
                 ROUTES.SETTING_MARKETING_INTEGRATIONS_HOME.main.path
               ),
               element: <IntegrationsHome />,
+            },
+            {
+              path: defineRoutes(
+                ROUTES.SETTING_MARKETING_GOOGLE_ANALYTICS.main.path
+              ),
+              element: <GoogleAnalytics />,
             },
             {
               path: defineRoutes(

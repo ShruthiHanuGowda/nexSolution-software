@@ -17,12 +17,32 @@ export const PermissionTimeClock = ({
   employee: string
 }) => {
   const [employeePermissions, setEmployeePermission] = useAtom(employeePermissionsAtom);
-
+  const [toggleSelect, setToggleSelect] = useState(false);
   const {
     updateEmployeePermissions,
   } = useGetUpdateEmployeePermissions(employee);
   const [dropDown, setDropDown] = useState(false)
   const { t } = useTranslation();
+
+  
+  const handleAllPermission = () => {
+    const newToggleSelect = !toggleSelect
+    console.log("newToggleSelect", newToggleSelect)
+    setToggleSelect(newToggleSelect)
+
+    setEmployeePermission((prevState) => ({
+      ...prevState,
+      manageTimeCards: newToggleSelect,
+      viewTimeClockScrean: newToggleSelect,
+    }));
+
+    updateEmployeePermissions({
+      ...employeePermissions,
+      manageTimeCards: newToggleSelect,
+      viewTimeClockScrean: newToggleSelect,
+    });
+  }
+
   return (
     <Box
       sx={{
@@ -37,10 +57,10 @@ export const PermissionTimeClock = ({
       }}
     >
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Subtitle2 sx={{ pb: { lg: 4, xs: 2 }, flexGrow: 1 }}>{t('Time Clock')}</Subtitle2>
+        <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Time Clock')}</Subtitle2>
         <SwitchChangerLongType
-          checked={false}
-          onChange={() => { }}
+          checked={toggleSelect}
+          onChange={handleAllPermission}
           label={""}
           subTitle={""}
         />

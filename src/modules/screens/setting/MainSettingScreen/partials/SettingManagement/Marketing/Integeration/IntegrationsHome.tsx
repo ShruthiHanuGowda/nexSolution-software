@@ -7,7 +7,7 @@ import { AnalyticsSvg } from '@flyksoft/icons/svg/common/AnalyticsSvg';
 import { GoogleSvg } from '@flyksoft/icons/svg/common/GoogleSvg';
 import { InstaSvg } from '@flyksoft/icons/svg/common/InstaSvg';
 import { MetaIcon } from '@flyksoft/icons/svg/common/MetaIcon';
-import { Box, Grid, Typography } from '@mui/material';
+import { Box, Grid, Link, Typography } from '@mui/material';
 
 const integrationBoxes = [
     {
@@ -28,6 +28,7 @@ const integrationBoxes = [
     {
         icon: AnalyticsSvg,
         title: 'Google Analytics',
+        link: '/en/setting/marketing/integrations/google-analytics',
         description: 'Send events about certain actions to Google Analytics, and create goals based on events to track conversions.'
     }
 ];
@@ -71,52 +72,55 @@ export const IntegrationsHome = () => {
                     }}
                 >
                     {integrationBoxes.map((box, index) => (
-                        <Box
-                            key={index}
-                            sx={{
-                                width: '276.32px',
-                                height: '234.55px',
-                                borderRadius: '25px',
-                                boxShadow: '0px 0px 20px 0px #80808014',
-                                backgroundColor: '#FCFCFC',
-                                padding: '24px',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                cursor: 'pointer', // Add pointer cursor on hover
-                                transition: 'box-shadow 0.3s ease', // Optional: smooth transition for hover effect
-                                '&:hover': {
-                                    boxShadow: '0px 0px 25px 0px #80808030', // Optional: enhance hover effect
-                                },
-                            }}
-                        >
-                            <box.icon sx={{ width: 64, height: 64, color: '#101010' }} />
-                            <Typography
-                                variant="h6"
+                        <Link sx={{ textDecoration: 'none' }} onClick={() => navigate(box.link)}>
+                            <Box
+                                key={index}
                                 sx={{
-                                    fontSize: '20px',
-                                    fontWeight: 500,
-                                    color: '#101010',
-                                    mt: 2,
-                                    textAlign: 'center',
+                                    width: '276.32px',
+                                    height: '234.55px',
+                                    borderRadius: '25px',
+                                    boxShadow: '0px 0px 20px 0px #80808014',
+                                    backgroundColor: '#FCFCFC',
+                                    padding: '24px',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
+                                    cursor: 'pointer', // Add pointer cursor on hover
+                                    transition: 'box-shadow 0.3s ease', // Optional: smooth transition for hover effect
+                                    '&:hover': {
+                                        boxShadow: '0px 0px 25px 0px #80808030', // Optional: enhance hover effect
+                                    },
                                 }}
                             >
-                                {box.title}
-                            </Typography>
-                            <Typography
-                                variant="body2"
-                                sx={{
-                                    fontSize: '14px',
-                                    fontWeight: 500,
-                                    color: '#808080',
-                                    height: '19px',
-                                    mt: 1,
-                                    textAlign: 'center',
-                                }}
-                            >
-                                {box.description}
-                            </Typography>
-                        </Box>
+                                <box.icon sx={{ width: 64, height: 64, color: '#101010' }} />
+                                <Typography
+                                    variant="h6"
+                                    sx={{
+                                        fontSize: '20px',
+                                        fontWeight: 500,
+                                        color: '#101010',
+                                        mt: 2,
+                                        textAlign: 'center',
+                                    }}
+                                >
+                                    {box.title}
+                                </Typography>
+                                <Typography
+                                    variant="body2"
+                                    sx={{
+                                        fontSize: '14px',
+                                        fontWeight: 500,
+                                        color: '#808080',
+                                        height: '19px',
+                                        mt: 1,
+                                        textAlign: 'center',
+                                    }}
+                                >
+                                    {box.description}
+                                </Typography>
+                            </Box>
+                        </Link>
+
                     ))}
                 </Box>
             </Grid>
