@@ -18,8 +18,6 @@ export const GoogleAnalytics = () => {
     const [code, setCode] = useState<string>('');
     const matches = useMediaQuery('(min-width:900px)');
     const navigate = useNavigate();
-    const branchInfo = JSON.parse(localStorage.getItem('@selectedBranch'));
-    const accessToken = JSON.parse(localStorage.getItem('accessToken'));
 
     useEffect(() => {
         getGoogleAnalytics();
@@ -27,6 +25,8 @@ export const GoogleAnalytics = () => {
 
 
     const getGoogleAnalytics = async () => {
+        const branchInfo = JSON.parse(localStorage.getItem('@selectedBranch'));
+        const accessToken = JSON.parse(localStorage.getItem('accessToken'));
         const response = await axios.get(`${BASE_URL}/branch/${branchInfo.id}/googleAnalytics`, {
             headers: {
                 token: accessToken,
@@ -42,6 +42,8 @@ export const GoogleAnalytics = () => {
     }
 
     const setGoogleAnalytics = async () => {
+        const branchInfo = JSON.parse(localStorage.getItem('@selectedBranch'));
+        const accessToken = JSON.parse(localStorage.getItem('accessToken'));
         const response = await axios.put(`${BASE_URL}/branch/${branchInfo.id}/googleAnalytics`, {
             code: code
         }, {
