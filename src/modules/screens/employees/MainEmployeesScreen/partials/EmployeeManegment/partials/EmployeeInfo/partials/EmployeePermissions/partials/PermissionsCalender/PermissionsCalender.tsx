@@ -32,8 +32,13 @@ export const PermissionsCalender = (
 
   const handleAllPermission = () => {
     const newToggleSelect = !toggleSelect
-    console.log("newToggleSelect", newToggleSelect)
+
+    // Check if any permission is false
+    const anyPermissionFalse = Object.values(employeePermissions).some(value => value === false);
+    console.log("anyPermissionFalse", Object.values(employeePermissions))
+
     setToggleSelect(newToggleSelect)
+
 
     setEmployeePermission((prevState) => ({
       ...prevState,
