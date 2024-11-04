@@ -29,6 +29,14 @@ export const AddBalancePrintCopy = forwardRef<HTMLDivElement, AddBalancePrintPro
         const formattedAmountFinal = amount !== null ? `${currencyType} ${amount?.toFixed(2)}` : "N/A";
         const { data: receiptOptions } = useGetReceiptOptions();
         console.log("receiptOptions", receiptOptions, amount, method, type, date, time, userInfo, currencyType, ref)
+        let typeUpdate;
+        if (type === "payable") {
+            typeUpdate = "Pay Advance";
+        } else if (type === "receiveable") {
+            typeUpdate = "Receivable";
+        } else {
+            typeUpdate = undefined; // or null
+        }
         return (
             <div ref={ref} style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", padding: "15px", margin: "25px 0" }}>
@@ -249,7 +257,7 @@ export const AddBalancePrintCopy = forwardRef<HTMLDivElement, AddBalancePrintPro
                 <div style={{ display: "flex", justifyContent: "space-between", backgroundColor: "#F5F5F5", padding: "20px", margin: "10px 0" }}>
                     <div>
                         <Typography fontSize={"13px"} fontWeight={600}>
-                            {type}
+                            {typeUpdate}
                         </Typography>
                     </div>
                     <div>
