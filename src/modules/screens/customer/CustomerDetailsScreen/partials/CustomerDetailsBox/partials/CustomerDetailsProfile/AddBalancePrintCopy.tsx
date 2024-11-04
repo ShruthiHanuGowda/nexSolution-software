@@ -31,7 +31,7 @@ export const AddBalancePrintCopy = forwardRef<HTMLDivElement, AddBalancePrintPro
         console.log("receiptOptions", receiptOptions, amount, method, type, date, time, userInfo, currencyType, ref)
         let typeUpdate;
         if (type === "payable") {
-            typeUpdate = "Pay Advance";
+            typeUpdate = "Advance Payment";
         } else if (type === "receiveable") {
             typeUpdate = "Receivable";
         } else {
