@@ -7,17 +7,19 @@ import CardContent from '@mui/material/CardContent';
 import Grid from '@mui/material/Grid';
 
 import Typography from '@mui/material/Typography';
-import useMediaQuery from '@mui/material/useMediaQuery';
 import axios from 'axios';
+import { useAtomValue } from 'jotai';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
+import { loginResponseAtom } from '../../../../../../../../apis/Login/AuthApi';
 
 export const GoogleAnalytics = () => {
-
+    const branchId = useAtomValue(selectedBranchIdAtom);
+    const loginResponse = useAtomValue(loginResponseAtom);
 
     const [code, setCode] = useState<string>('');
-    const matches = useMediaQuery('(min-width:900px)');
-    const navigate = useNavigate();
+    // const matches = useMediaQuery('(min-width:900px)');
+    // const navigate = useNavigate();
 
     useEffect(() => {
         getGoogleAnalytics();
@@ -25,11 +27,9 @@ export const GoogleAnalytics = () => {
 
 
     const getGoogleAnalytics = async () => {
-        const branchInfo = JSON.parse(localStorage.getItem('@selectedBranch'));
-        const accessToken = JSON.parse(localStorage.getItem('accessToken'));
-        const response = await axios.get(`${BASE_URL}/branch/${branchInfo.id}/googleAnalytics`, {
+        const response = await axios.get(`${BASE_URL}/branch/${branchId}/googleAnalytics`, {
             headers: {
-                token: accessToken,
+                token: loginResponse?.accessToken,
             },
         });
         if (response.status !== 200) {
@@ -42,13 +42,11 @@ export const GoogleAnalytics = () => {
     }
 
     const setGoogleAnalytics = async () => {
-        const branchInfo = JSON.parse(localStorage.getItem('@selectedBranch'));
-        const accessToken = JSON.parse(localStorage.getItem('accessToken'));
-        const response = await axios.put(`${BASE_URL}/branch/${branchInfo.id}/googleAnalytics`, {
+        const response = await axios.put(`${BASE_URL}/branch/${branchId}/googleAnalytics`, {
             code: code
         }, {
             headers: {
-                token: accessToken,
+                token: loginResponse?.accessToken,
             },
         });
         if (response.status !== 200) {
