@@ -47,7 +47,20 @@ export const SwitchChangerLongType: React.FC<ISwitchChangerLongTypeProps> = (
             onChange={(e) => {
               props.onChange(e);
             }}
-            sx={{ paddingBottom: "20px" }}
+            sx={{
+              width: 48,// Set the width of the switch component (overall width)
+              paddingBottom: "20px",
+              '& .MuiSwitch-thumb': {
+                width: 14, // Set your desired width for the thumb
+                height: 14,
+                transform: 'translateY(1px)', // Set your desired height for the thumb
+              },
+              '& .MuiSwitch-track': {
+                // Optional: Adjust track styles if needed
+                borderRadius: 20,
+                // height: 18,
+              },
+            }}
             size='small'
           />
         }
