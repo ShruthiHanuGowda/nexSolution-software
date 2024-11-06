@@ -18,7 +18,7 @@ export const MessageSettingSidebar = () => {
       url: ROUTES.SETTING_MESSAGE_SETTING_SCHEDULE_RESCHEDULE.main.href,
     },
     {
-      title: 'Appointment Canceled',
+      title: 'Appointment Cancelled',
       url: ROUTES.SETTING_MESSAGE_SETTING_APPOINTMENT_CANCELLED.main.href,
     },
     {

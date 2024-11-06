@@ -1,4 +1,5 @@
 import {
+  Body1,
   Body2,
   Box,
   FormControlLabel,
@@ -6,19 +7,23 @@ import {
   Modal,
   Switch
 } from '@flyksoft/design/components';
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import { CloseSvg, MessageCloudIconSvg, MessageIconSvg } from '@flyksoft/icons/svg';
 import { SendInfoToClientBox } from '@flyksoft/modules/Components/SendInfoToClientBox/SendInfoToClientBox';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { TextInfoDrawer as TextInfodrawerGeneral } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
 import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { SwitchChangerLongType } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeInfo/partials/SwitchChangerLongType/SwitchChangerLongType';
 import { Backdrop, Button, Fade, Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { MSABAddReminderToGroupApi, MSABDeleteReminderToGroupApi, MSABMoveReminderToGroupApi, MSABTextReminderOptionsApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
 import { useMessageSettingsAppointmentBooked } from 'apis/settings/messageSetting/Appointment Booked/UseAppointmentBooked';
+import axios from 'axios';
 import { atom, useAtom, useSetAtom } from 'jotai';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ISendOption } from 'types/ISendOption';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { EmailConfirmationDrawer } from './partials/EmailConfirmationDrawer/EmailConfirmationDrawer';
@@ -60,9 +65,10 @@ export const ScheduleReschedule = () => {
   const [sendTextDrawer, setSendTextDrawer] = useAtom(sendText);
   const [categorySelect, setcategorySelect] = useState('0')
   const [moveCategory, setmoveCategory] = useState({ category: '0', show: false, value: '' })
-  const [chosenReminderOptions, setChosenReminderOptions] = useState<ISendOption[]>([
-
-  ]);
+  const [chosenReminderOptions, setChosenReminderOptions] = useState<ISendOption[]>([]);
+  const [toggleSelect, setToggleSelect] = useState(false);
+  const [toggleEmailSelect, setEmailToggleSelect] = useState(false);
+  const { t } = useTranslation();
   const [sendOptionReminder, setSendOptionReminder] = useState<ISendOption[]>([
     {
       value: 'First Email reminder to customer',
@@ -243,6 +249,40 @@ export const ScheduleReschedule = () => {
   if (isLoading)
     return <Loading />
 
+  const handleAllPermission = async (event) => {
+    const isChecked = event.target.checked;
+    setToggleSelect(isChecked);
+
+    console.log("isChecked", isChecked, toggleSelect)
+    try {
+      const response = await axios.put(`${BASE_URL}/messageSettings/appointmentBooked/status/sms`, {
+        // You can include any payload you want to send
+        status: isChecked,
+      });
+
+      console.log('API response:', response.data); // Handle the response as needed
+    } catch (error) {
+      console.error('Error calling API:', error);
+      // Optionally, handle the error (e.g., show a notification)
+    }
+  };
+
+  const handleAllEmailPermission = async (event) => {
+    const isChecked = event.target.checked;
+    setEmailToggleSelect(isChecked);
+    try {
+      const response = await axios.put(`${BASE_URL}/messageSettings/appointmentBooked/status/email`, {
+        // You can include any payload you want to send
+        status: isChecked,
+      });
+
+      console.log('API response:', response.data); // Handle the response as needed
+    } catch (error) {
+      console.error('Error calling API:', error);
+      // Optionally, handle the error (e.g., show a notification)
+    }
+  };
+
 
   return (
     <>
@@ -271,9 +311,35 @@ export const ScheduleReschedule = () => {
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
           <Grid container direction={"column"} mt={4} ml={4} sx={{ justifyContent: "space-between" }}>
             <Grid item>
-              <Body2 fontSize={20} fontWeight={600}>
+
+              <Box display="flex" justifyContent="space-between" alignItems="center">
+                <Typography variant="h6" fontWeight={600} mr={2}>Schedule & Reschedule</Typography>
+                <Box display="flex" alignItems="center" ml="auto" sx={{ marginRight: "250px" }}>
+                  <SwitchChangerLongType
+                    checked={toggleSelect}
+                    onChange={handleAllPermission}
+                    label={
+                      <Body1 sx={{ fontWeight: 600, paddingRight: '-15px', paddingLeft: '-15px', ml: 2, paddingTop: "5px" }}>
+                        {t('SMS')}
+                      </Body1>
+                    }
+                    subTitle={""}
+                  />
+                  <SwitchChangerLongType
+                    checked={toggleEmailSelect}
+                    onChange={handleAllEmailPermission}
+                    label={
+                      <Body1 sx={{ fontWeight: 600, paddingRight: '-15px', paddingLeft: '-15px', paddingTop: "5px" }}>
+                        {t('Email')}
+                      </Body1>
+                    }
+                    subTitle={""}
+                  />
+                </Box>
+              </Box>
+              {/* <Body2 fontSize={20} fontWeight={600}>
                 Schedule & Reschedule
-              </Body2>
+              </Body2> */}
             </Grid>
             <Grid item mt={2}>
               <Body2 fontWeight={600} fontSize={16} sx={{
