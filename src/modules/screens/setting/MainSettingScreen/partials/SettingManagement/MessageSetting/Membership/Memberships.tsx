@@ -1,20 +1,61 @@
-import React, { useState, useRef } from 'react';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 import {
+  Body1,
+  Body2,
   Box,
   Grid,
-  Body2,
 } from '@flyksoft/design/components';
+import { BASE_URL } from '@flyksoft/helpers/constants';
+import { SwitchChangerLongType } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeInfo/partials/SwitchChangerLongType/SwitchChangerLongType';
+import { Typography } from '@mui/material';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/system';
+import axios from 'axios';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
-import { StartedSend } from './partials/StartedSend/StartedSend';
-import { RenewalSend } from './partials/RenewalSend/RenewalSend';
-import { SuccessfulSend } from './partials/SuccessfulSend/SuccessfulSend';
 import { CancleledSend } from './partials/CanceldSend/CanceldSend';
+import { RenewalSend } from './partials/RenewalSend/RenewalSend';
+import { StartedSend } from './partials/StartedSend/StartedSend';
+import { SuccessfulSend } from './partials/SuccessfulSend/SuccessfulSend';
 export const Memberships = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
+  const [toggleSelect, setToggleSelect] = useState(false);
+  const [toggleEmailSelect, setEmailToggleSelect] = useState(false);
+  const { t } = useTranslation();
+  const handleAllPermission = async (event) => {
+    const isChecked = event.target.checked;
+    setToggleSelect(isChecked);
 
+    console.log("isChecked", isChecked, toggleSelect)
+    try {
+      const response = await axios.put(`${BASE_URL}/messageSettings/memberships/status/sms`, {
+        // You can include any payload you want to send
+        status: isChecked,
+      });
+
+      console.log('API response:', response.data); // Handle the response as needed
+    } catch (error) {
+      console.error('Error calling API:', error);
+      // Optionally, handle the error (e.g., show a notification)
+    }
+  };
+
+  const handleAllEmailPermission = async (event) => {
+    const isChecked = event.target.checked;
+    setEmailToggleSelect(isChecked);
+    try {
+      const response = await axios.put(`${BASE_URL}/messageSettings/memberships/status/email`, {
+        // You can include any payload you want to send
+        status: isChecked,
+      });
+
+      console.log('API response:', response.data); // Handle the response as needed
+    } catch (error) {
+      console.error('Error calling API:', error);
+      // Optionally, handle the error (e.g., show a notification)
+    }
+  };
   return (
     <>
       <Grid
@@ -42,9 +83,34 @@ export const Memberships = () => {
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
           <Grid container direction={"column"} mt={4} ml={4} sx={{ justifyContent: "space-between" }}>
             <Grid item>
-              <Body2 fontSize={20} fontWeight={600}>
+              <Box display="flex" justifyContent="space-between" alignItems="center">
+                <Typography variant="h6" fontWeight={600} mr={2}>Memberships</Typography>
+                <Box display="flex" alignItems="center" ml="auto" sx={{ marginRight: "250px" }}>
+                  <SwitchChangerLongType
+                    checked={toggleSelect}
+                    onChange={handleAllPermission}
+                    label={
+                      <Body1 sx={{ fontWeight: 600, paddingRight: '-15px', paddingLeft: '-15px', ml: 2, paddingTop: "5px" }}>
+                        {t('SMS')}
+                      </Body1>
+                    }
+                    subTitle={""}
+                  />
+                  <SwitchChangerLongType
+                    checked={toggleEmailSelect}
+                    onChange={handleAllEmailPermission}
+                    label={
+                      <Body1 sx={{ fontWeight: 600, paddingRight: '-15px', paddingLeft: '-15px', paddingTop: "5px" }}>
+                        {t('Email')}
+                      </Body1>
+                    }
+                    subTitle={""}
+                  />
+                </Box>
+              </Box>
+              {/* <Body2 fontSize={20} fontWeight={600}>
                 Memberships
-              </Body2>
+              </Body2> */}
             </Grid>
             <Grid item mt={2}>
               <Body2 fontWeight={600} fontSize={16} sx={{

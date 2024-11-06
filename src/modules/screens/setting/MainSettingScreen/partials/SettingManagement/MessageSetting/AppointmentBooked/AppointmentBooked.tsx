@@ -1,4 +1,5 @@
 import {
+  Body1,
   Body2,
   Box,
   FormControlLabel,
@@ -6,19 +7,23 @@ import {
   Modal,
   Switch
 } from '@flyksoft/design/components';
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import { CloseSvg, MessageCloudIconSvg, MessageIconSvg } from '@flyksoft/icons/svg';
 import { SendInfoToClientBox } from '@flyksoft/modules/Components/SendInfoToClientBox/SendInfoToClientBox';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { TextInfoDrawer as TextInfodrawerGeneral } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
 import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { SwitchChangerLongType } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeInfo/partials/SwitchChangerLongType/SwitchChangerLongType';
 import { Backdrop, Button, Fade, Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { MSABAddReminderToGroupApi, MSABDeleteReminderToGroupApi, MSABMoveReminderToGroupApi, MSABTextReminderOptionsApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
 import { useMessageSettingsAppointmentBooked } from 'apis/settings/messageSetting/Appointment Booked/UseAppointmentBooked';
+import axios from 'axios';
 import { atom, useAtom, useSetAtom } from 'jotai';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ISendOption } from 'types/ISendOption';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { EmailConfirmationDrawer } from './partials/EmailConfirmationDrawer/EmailConfirmationDrawer';
@@ -30,12 +35,10 @@ import { SendExampleEmailModal } from './partials/SendExampleEmailModal/SendExam
 import { TextInfoDrawer } from './partials/TextInfoDrawer/TextInfoDrawer';
 import { When } from './partials/When/When';
 
-
 export const sendText = atom<{
   open: boolean;
   type: string;
   field: any
-
 }>({
   open: false,
   type: '',
@@ -60,9 +63,7 @@ export const AppointmentBookedPage = () => {
   const [sendTextDrawer, setSendTextDrawer] = useAtom(sendText);
   const [categorySelect, setcategorySelect] = useState('0')
   const [moveCategory, setmoveCategory] = useState({ category: '0', show: false, value: '' })
-  const [chosenReminderOptions, setChosenReminderOptions] = useState<ISendOption[]>([
-
-  ]);
+  const [chosenReminderOptions, setChosenReminderOptions] = useState<ISendOption[]>([]);
   const [sendOptionReminder, setSendOptionReminder] = useState<ISendOption[]>([
     {
       value: 'First Email reminder to customer',
@@ -118,7 +119,9 @@ export const AppointmentBookedPage = () => {
 
     },
   ]);
-
+  const [toggleSelect, setToggleSelect] = useState(false);
+  const [toggleEmailSelect, setEmailToggleSelect] = useState(false);
+  const { t } = useTranslation();
   const { data: AppointmentBookedData, isLoading, isFetching, isFetched, refetch: AppointmentBookedDataRefetch } = useMessageSettingsAppointmentBooked()
 
   console.log("dataavailable", AppointmentBookedData)
@@ -127,22 +130,14 @@ export const AppointmentBookedPage = () => {
     setOpen(false);
   };
 
-
-
   const sendOptionReminderClickHandler = async (value: string, category: any, isNew: boolean = false) => {
-    // if (chosenReminderOptions.length >= 2) {
-    //   setOpen(true);
-    //   return;
-    // }
     const sendOptionItem = sendOptionReminder.find((item) => item.value === value);
-
     try {
       if (isNew) {
         sendOptionItem && await MSABAddReminderToGroupApi({ field: sendOptionItem.field, category: category })
         setSendOptionReminder((prevState) => prevState.filter((val) => val.value !== value));
         if (!chosenReminderOptions.find(item => item.field === sendOptionItem?.field))
           sendOptionItem && setChosenReminderOptions((prevState: any) => ([...prevState, { ...sendOptionItem, category: category }]));
-
         setAlert({
           open: true,
           message: `${String(sendOptionItem?.field)} add successfully!'}`,
@@ -153,23 +148,17 @@ export const AppointmentBookedPage = () => {
         if (!chosenReminderOptions.find(item => item.field === sendOptionItem?.field))
           sendOptionItem && setChosenReminderOptions((prevState: any) => ([...prevState, { ...sendOptionItem, category: category }]));
       }
-
     } catch (error) {
-
     }
-
   };
 
   const sendOptionReminderDeleteHandler = async (value: string) => {
-
     const sendOptionItem = chosenReminderOptions.find((item) => item.value === value)
-
     try {
       sendOptionItem && await MSABDeleteReminderToGroupApi(sendOptionItem?.field)
       setChosenReminderOptions((prevState) => prevState.filter((val) => val.value !== sendOptionItem?.value));
       setSendOptionReminder((prevState: any) => [...prevState, sendOptionItem]);
       // await setChosenReminderOptions([])
-
       setAlert({
         open: true,
         message: `${String(sendOptionItem?.field)} remove successfully!'}`,
@@ -177,38 +166,68 @@ export const AppointmentBookedPage = () => {
       });
       // AppointmentBookedDataRefetch();
     } catch (error) {
-
     }
+  };
 
+  // useEffect(() => {
+  //   const fetchStatuses = async () => {
+  //     try {
+  //       // Fetch both SMS and Email status
+  //       const smsResponse = await axios.get(`${BASE_URL}/messageSettings/appointmentBooked/status/sms`);
+  //       const emailResponse = await axios.get(`${BASE_URL}/emailSettings/appointmentBooked/status/email`);
+
+  //       // Assuming the API response returns an object with a 'status' property
+  //       setToggleSelect(smsResponse.data.status);
+  //       setEmailToggleSelect(emailResponse.data.status);
+  //     } catch (err) {
+  //       console.error('Error fetching statuses:', err);
+  //     }
+  //   };
+
+  //   fetchStatuses();
+  // }, []);
+
+  const handleAllPermission = async (event) => {
+    const isChecked = event.target.checked;
+    setToggleSelect(isChecked);
+
+    console.log("isChecked", isChecked, toggleSelect)
+    try {
+      const response = await axios.put(`${BASE_URL}/messageSettings/appointmentBooked/status/sms`, {
+        // You can include any payload you want to send
+        status: isChecked,
+      });
+
+      console.log('API response:', response.data); // Handle the response as needed
+    } catch (error) {
+      console.error('Error calling API:', error);
+      // Optionally, handle the error (e.g., show a notification)
+    }
+  };
+
+  const handleAllEmailPermission = async (event) => {
+    const isChecked = event.target.checked;
+    setEmailToggleSelect(isChecked);
+    try {
+      const response = await axios.put(`${BASE_URL}/messageSettings/appointmentBooked/status/email`, {
+        // You can include any payload you want to send
+        status: isChecked,
+      });
+
+      console.log('API response:', response.data); // Handle the response as needed
+    } catch (error) {
+      console.error('Error calling API:', error);
+      // Optionally, handle the error (e.g., show a notification)
+    }
   };
 
   const sendOptionReminderMoveHandler = async (value: string) => {
     console.log(value)
-
     setmoveCategory({ ...moveCategory, show: true, value: value })// const sendOptionItem = chosenReminderOptions.find((item) => item.value === value)
-
-    // try {
-    //   sendOptionItem && await MSABDeleteReminderToGroupApi(sendOptionItem?.field)
-    //   setChosenReminderOptions((prevState) => prevState.filter((val) => val.value !== sendOptionItem?.value));
-    //   setSendOptionReminder((prevState: any) => [...prevState, sendOptionItem]);
-    //   // await setChosenReminderOptions([])
-
-    //   setAlert({
-    //     open: true,
-    //     message: `${String(sendOptionItem?.field)} remove successfully!'}`,
-    //     severity: 'success',
-    //   });
-    //   // AppointmentBookedDataRefetch();
-    // } catch (error) {
-
-    // }
-
   };
 
   useEffect(() => {
-
     if (AppointmentBookedData && !isFetching) {
-
       if ((AppointmentBookedData?.firstReminderEmail.category) !== null && (AppointmentBookedData?.firstReminderEmail.category) >= 0) {
         sendOptionReminderClickHandler('First Email reminder to customer', AppointmentBookedData.firstReminderEmail.category, false)
       }
@@ -226,10 +245,8 @@ export const AppointmentBookedPage = () => {
       }
       if ((AppointmentBookedData?.confirmationText.category) !== null && (AppointmentBookedData?.confirmationText.category) >= 0) {
         sendOptionReminderClickHandler('Text message to customer to request confirmation', AppointmentBookedData?.confirmationText.category)
-
       }
     }
-
   }, [
     AppointmentBookedData, isFetching])
   useEffect(() => {
@@ -243,7 +260,6 @@ export const AppointmentBookedPage = () => {
 
   if (isLoading)
     return <Loading />
-
 
   return (
     <>
@@ -272,9 +288,31 @@ export const AppointmentBookedPage = () => {
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
           <Grid container direction={"column"} mt={4} ml={4} sx={{ justifyContent: "space-between" }}>
             <Grid item>
-              <Body2 fontSize={20} fontWeight={600}>
-                Appointment Booked
-              </Body2>
+              <Box display="flex" justifyContent="space-between" alignItems="center">
+                <Typography variant="h6" fontWeight={600} mr={2}>Appointment Booked</Typography>
+                <Box display="flex" alignItems="center" ml="auto" sx={{ marginRight: "250px" }}>
+                  <SwitchChangerLongType
+                    checked={toggleSelect}
+                    onChange={handleAllPermission}
+                    label={
+                      <Body1 sx={{ fontWeight: 600, paddingRight: '-15px', paddingLeft: '-15px', ml: 2, paddingTop: "5px" }}>
+                        {t('SMS')}
+                      </Body1>
+                    }
+                    subTitle={""}
+                  />
+                  <SwitchChangerLongType
+                    checked={toggleEmailSelect}
+                    onChange={handleAllEmailPermission}
+                    label={
+                      <Body1 sx={{ fontWeight: 600, paddingRight: '-15px', paddingLeft: '-15px', paddingTop: "5px" }}>
+                        {t('Email')}
+                      </Body1>
+                    }
+                    subTitle={""}
+                  />
+                </Box>
+              </Box>
             </Grid>
             <Grid item mt={2}>
               <Body2 fontWeight={600} fontSize={16} sx={{
@@ -398,9 +436,6 @@ export const AppointmentBookedPage = () => {
                   open={emailReminder.show}
                   onClose={() => { setEmailReminder({ ...emailReminder, show: false }); AppointmentBookedDataRefetch() }}
                 />}
-
-
-
               {
                 textReminder.number === 1 &&
                 <TextInfodrawerGeneral
@@ -485,12 +520,7 @@ export const AppointmentBookedPage = () => {
                 />
               }
             </>
-
           }
-
-
-
-
         </Grid>
         <Modal open={open} onClose={handleClose}>
           <WarningModal
@@ -510,8 +540,6 @@ export const AppointmentBookedPage = () => {
 
         />
       </Grid>
-
-
       {
         <Modal
           aria-labelledby='transition-modal-title'
@@ -571,19 +599,15 @@ export const AppointmentBookedPage = () => {
                 fontSize={16}
                 fontWeight={600}
               >
-
               </Typography>
               <Grid sx={{ width: '80%' }}>
-
                 <When rest={{ width: '100%' }} categorySelect={categorySelect} setcategorySelect={setcategorySelect} />
-
               </Grid>
               <Grid
                 mt={4}
                 sx={{ width: '80%', display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}
               >
                 <Button
-
                   sx={{ px: 6, mt: 1 }}
                   variant='outlined'
                   onClick={() => setmoveCategory({ ...moveCategory, show: false })}
@@ -599,10 +623,8 @@ export const AppointmentBookedPage = () => {
                       setmoveCategory({ ...moveCategory, show: false });
                       window.location.reload();
                     } catch (error) {
-
                     }
                   }}
-
                 >
                   Move
                 </Button>
@@ -611,10 +633,6 @@ export const AppointmentBookedPage = () => {
           </Fade>
         </Modal>
       }
-
-
-
-
     </>
   );
 };
