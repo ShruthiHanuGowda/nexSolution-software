@@ -25,6 +25,7 @@ import { checkoutDrawerAtom, checkoutDrawerInvoiceAtom } from './WaitListDrawer/
 export const initialPaymentInfo = {
   amountToCharge: '',
   creditCard: '',
+  giftcard: "",
   giftCard: {
     id: '',
     balance: '',
@@ -37,6 +38,7 @@ export const initialPaymentInfo = {
   },
   paymentMethods: [] as { method: string; amount: number }[],
   total: '',
+  discount: "",
 };
 export const paymentDrawerAtom = atom('');
 export const paymentAtom = atom(initialPaymentInfo);
@@ -645,7 +647,27 @@ export const PaymentDrawer = () => {
                     <Button
                       sx={{ width: '160px' }}
                       variant='contained'
-                      onClick={() => setGiftCart(true)}
+                      onClick={() => {
+                        if (Number(amountValue!) != 0) {
+                          setPaymentInfo({
+                            ...paymentInfo,
+                            giftcard: amountValue!,
+                            paymentMethods: [
+                              ...paymentInfo.paymentMethods,
+                              {
+                                method: 'giftcard',
+                                amount: Number(amountValue!),
+                              },
+                            ],
+                          });
+                        } else {
+                          setPaymentInfo({
+                            ...paymentInfo,
+                          });
+                        }
+                        setGiftCart(true)
+                      }
+                      }
                     >
                       {t('Gift Card')}
                     </Button>

@@ -1,4 +1,4 @@
-import { IconButton, Menu, MenuItem, styled, Typography } from '@mui/material';
+import { IconButton, Menu, MenuItem, styled, TextField, Typography } from '@mui/material';
 import { useGetAppointmentDetails } from 'apis/Appointment/AppointmentApi';
 import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
@@ -15,7 +15,7 @@ import CustomerCheckout from '../CheckoutDrawer/CustomerCheckout';
 import MoreCheckout from '../CheckoutDrawer/MoreCheckout';
 import ProductsCheckout from '../CheckoutDrawer/ProductsCheckout';
 import ServicesCheckout from '../CheckoutDrawer/ServicesCheckout';
-import { paymentDrawerAtom } from '../PaymentDrawer';
+import { paymentAtom, paymentDrawerAtom } from '../PaymentDrawer';
 import { SendPrintModal } from '../SendPrintModal';
 import { SendReceiptModal } from '../SendReceiptModal';
 
@@ -33,6 +33,7 @@ export const CheckoutDrawer = () => {
   const setAppointmentInfoDrawer = useSetAtom(
     appointmentInfoDrawerAtom
   );
+  const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
   const { t } = useTranslation();
   const { data: invoiceDetails } = useGetInvoiceDetail(
     appointmentDetails?.invoice!
@@ -44,6 +45,24 @@ export const CheckoutDrawer = () => {
   const handleClose = () => {
     setAnchorEl(null);
   };
+  const [discount, setDiscount] = useState('');
+
+  const handleDiscountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+
+    console.log("discount", value, discount)
+
+    // Only update the state if the value is a valid number or empty string
+    if (/^\d*\.?\d*$/.test(value)) {
+      setDiscount(value);
+      setPaymentInfo({
+        ...paymentInfo,
+        discount: value
+      });
+      // Update state with the entered value
+    }
+  };
+
   return (
     <>
       <AddSaleNotesModal
@@ -195,6 +214,32 @@ export const CheckoutDrawer = () => {
             backgroundColor: 'white',
           }}
         >
+          <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+            <Typography fontSize={14} fontWeight={600}>
+              {t('Discount')}
+            </Typography>
+            <TextField
+              variant="outlined"
+              value={discount}
+              onChange={handleDiscountChange}
+              fullWidth
+              type="number" // Ensure the input is numeric
+              // InputProps={{
+              //   startAdornment: <span>{currencyType}</span>, // Optional: Add currency symbol
+              // }}
+              sx={{
+                width: '35%',
+                height: '30px', // Set a specific height for the TextField
+                '& .MuiInputBase-root': {
+                  height: '30px', // Set height of the root element to match the TextField height
+                },
+                '& .MuiInputBase-input': {
+                  height: '30px', // Set height of the input field
+                  // padding: '4px 4px', // Adjust padding for the input field
+                },
+              }}
+            />
+          </Box>
           <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
             <Typography fontSize={14} fontWeight={600}>
               {t('Subtotal')}
