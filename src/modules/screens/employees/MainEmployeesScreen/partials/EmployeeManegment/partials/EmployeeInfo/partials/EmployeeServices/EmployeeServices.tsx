@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
 import { Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
   useEnableAllEmployeesService,
   useGetEmployeeServices,
 } from 'apis/Employee/EmployeeApis';
-import { ServiceEmployeesDetailsResponse, useUpdateEmployeesService } from 'apis/Service/serviceApis';
+import { useUpdateEmployeesService } from 'apis/Service/serviceApis';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
 import {
   Body1,
@@ -16,12 +16,14 @@ import {
   FormControlLabel,
   Grid,
   Input,
+  InputText,
   Switch,
 } from '@flyksoft/design';
+import { SearchSvg } from '@flyksoft/icons/svg';
 import { Skeleton } from '@mui/material';
+import { useSetAtom } from 'jotai';
 import { useDebounce } from 'react-use';
 import { globalSuccessAtom } from 'store/jotai/globalAtom';
-import { useSetAtom } from 'jotai';
 
 export const EmployeeServices = () => {
   const matches = useMediaQuery('(max-width:450px)');
@@ -31,7 +33,6 @@ export const EmployeeServices = () => {
   const { t } = useTranslation();
   const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
   const [durations, setDurations] = useState({});
-  const [prices, setPrices] = useState({});
   const enableAllService = useEnableAllEmployeesService(id!);
   const toggleAdditionalOptionsVisibility = (serviceId: string) => {
     setVisibleAdditionalOptions((prevState: any) => {
@@ -48,6 +49,7 @@ export const EmployeeServices = () => {
   const [state, setState] = useState<any[]>([]);
   const [updateList, setUpdateList] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
+  const [query, setQuery] = useState('');
   const setSuccess = useSetAtom(globalSuccessAtom);
   useEffect(() => {
     setState(employeeServices?.results as any[])
@@ -58,7 +60,7 @@ export const EmployeeServices = () => {
     setUpdateList([...updateList, serviceId]);
     let newState = state.map(s => {
       for (const service of s.services) {
-    
+
         if (service?.service?.id == serviceId) {
           service.isActive = isActive;
         }
@@ -73,7 +75,7 @@ export const EmployeeServices = () => {
     setUpdateList([...updateList, serviceId]);
     let newState = state.map(s => {
       for (const service of s.services) {
-    
+
         if (service?.service?.id == serviceId) {
           service.enableOnlineBooking = enableOnlineBooking;
         }
@@ -86,14 +88,14 @@ export const EmployeeServices = () => {
 
   const handleDurationChange = (e, item) => {
     const newDuration = Number(e.target.value);
-  
+
     setUpdateList([...updateList, item?.service?.id]);
 
 
     let newState = state.map(s => {
-     
+
       for (const service of s.services) {
-        
+
         if (service?.service?.id == item?.service?.id) {
           service.duration = newDuration;
         }
@@ -117,7 +119,7 @@ export const EmployeeServices = () => {
 
     let newState = state.map(s => {
       for (const service of s.services) {
-    
+
         if (service?.service?.id == item.service.id) {
           service.price = newPrice;
         }
@@ -137,9 +139,9 @@ export const EmployeeServices = () => {
       setLoading(true);
       for await (const item of (state ?? [])) {
         for (const service of item.services) {
-          
+
           if (updateList.includes(service.service.id)) {
-  
+
             await updateEmployeeServiceMutation.mutateAsync({
               employeeId: id!,
               updatedService: {
@@ -188,7 +190,40 @@ export const EmployeeServices = () => {
         </Box>
       }
 
-      <Box>
+      <Box
+        sx={{
+          display: 'flex',           // Use flexbox to align items
+          alignItems: 'center',     // Center items vertically
+          justifyContent: 'space-between', // Space between items
+          mb: 2                      // Margin at the bottom
+        }}
+      >
+        <InputText
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          size='tiny'
+          sx={{
+            flexGrow: 1, // Allow input to grow and fill available space
+            xs: '100%', // Full width on extra small screens
+            sm: '300px', // Fixed width on small screens
+            md: '400px',
+            '& .MuiInputBase-root': {
+              borderRadius: (theme) => theme.spacing(1.9),
+              backgroundColor: (theme) => theme.palette.background.paper,
+              boxShadow: (theme) => theme.shadows[11],
+              '& input ': {
+                padding: '8px 16px',
+              },
+            },
+          }}
+          placeholder={t('Search service')}
+          InputProps={{
+            endAdornment: <SearchSvg />,
+          }}
+          inputProps={{
+            'aria-label': t('Search service'), // Accessibility improvement
+          }}
+        />
         <Typography
           fontWeight={600}
           sx={{
@@ -204,7 +239,7 @@ export const EmployeeServices = () => {
           {t('Select All')}
         </Typography>
       </Box>
-      {state?.map((cat,i) => (
+      {state?.map((cat, i) => (
         <Box key={i}>
           <Box
             sx={{

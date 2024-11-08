@@ -179,7 +179,7 @@ export const PaymentDrawer = () => {
   }, [remainingBalance]);
 
   if (isLoading) return <Loading />;
-
+  console.log("paymentInfo", paymentInfo?.paymentMethods)
   return (
     <>
       <WarningRemainingModal
@@ -278,6 +278,7 @@ export const PaymentDrawer = () => {
               </Box>
             </Box>
             <Divider />
+
             {(paymentInfo?.paymentMethods?.length > 0 ||
               (invoiceDetails?.paymentHistory ?? [])?.length > 0 ||
               paymentInfo.giftCard.balance ||
@@ -648,23 +649,6 @@ export const PaymentDrawer = () => {
                       sx={{ width: '160px' }}
                       variant='contained'
                       onClick={() => {
-                        if (Number(amountValue!) != 0) {
-                          setPaymentInfo({
-                            ...paymentInfo,
-                            giftcard: amountValue!,
-                            paymentMethods: [
-                              ...paymentInfo.paymentMethods,
-                              {
-                                method: 'giftcard',
-                                amount: Number(amountValue!),
-                              },
-                            ],
-                          });
-                        } else {
-                          setPaymentInfo({
-                            ...paymentInfo,
-                          });
-                        }
                         setGiftCart(true)
                       }
                       }
