@@ -11,8 +11,10 @@ import { SwitchChangerLongType } from '@flyksoft/modules/screens/employees/MainE
 import { Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
-import { useState } from 'react';
+import { useAtomValue } from 'jotai';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { EmailToCustomerDrawer } from './partials/EmailToCustomerDrawer/EmailToCustomerDrawer';
@@ -30,10 +32,39 @@ export const WaitlistEntries = () => {
   const [internalNotification, setInternalNotification] = useState(false);
   const [toggleSelect, setToggleSelect] = useState(false);
   const [toggleEmailSelect, setEmailToggleSelect] = useState(false);
+  const loginResponse = useAtomValue(loginResponseAtom);
   const { t } = useTranslation();
   const handleClose = () => {
     setOpen(false);
   };
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        const response = await axios.get(`${BASE_URL}/messageSettings/waitlistEntries`, {
+          headers: {
+            token: loginResponse?.accessToken,
+            'Content-Type': 'application/json',
+          },
+        });
+        // const emailResponse = await axios.get(`${BASE_URL}/messageSettings/appointmentBooked`, {
+        //   headers: {
+        //     token: loginResponse?.accessToken,
+        //     'Content-Type': 'application/json',
+        //   },
+        // });
+        console.log("responsesss", response, response.data.isActiveSms)
+
+        setToggleSelect(response.data.isActiveSms); // Set SMS status
+        setEmailToggleSelect(response.data.isActiveEmail); // Set Email status
+      } catch (error) {
+        console.error('Error fetching settings:', error);
+        // Optionally handle the error (e.g., show a notification)
+      }
+    };
+
+    fetchSettings();
+  }, [loginResponse]); // Run only once on component mount
 
 
   const handleAllPermission = async (event) => {

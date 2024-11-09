@@ -9,10 +9,11 @@ import { SwitchChangerLongType } from '@flyksoft/modules/screens/employees/MainE
 import { Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useMessageSettingsAppointmentBooked } from 'apis/settings/messageSetting/Appointment Booked/UseAppointmentBooked';
 import axios from 'axios';
-import { useAtom } from 'jotai';
-import { useState } from 'react';
+import { useAtom, useAtomValue } from 'jotai';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { sendText } from '../AppointmentBooked/AppointmentBooked';
 import { SendExampleEmailModal } from '../AppointmentBooked/partials/SendExampleEmailModal/SendExampleEmailModal';
@@ -31,10 +32,39 @@ export const AppointmentCancelled = () => {
   const { data: AppointmentBookedData, isLoading, isFetching, isFetched, refetch: AppointmentBookedDataRefetch } = useMessageSettingsAppointmentBooked()
 
   console.log("dataaaaaa", AppointmentBookedData)
-
+  const loginResponse = useAtomValue(loginResponseAtom);
   const [toggleSelect, setToggleSelect] = useState(false);
   const [toggleEmailSelect, setEmailToggleSelect] = useState(false);
   const { t } = useTranslation();
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        const response = await axios.get(`${BASE_URL}/messageSettings/appointmentCancellation`, {
+          headers: {
+            token: loginResponse?.accessToken,
+            'Content-Type': 'application/json',
+          },
+        });
+        // const emailResponse = await axios.get(`${BASE_URL}/messageSettings/appointmentBooked`, {
+        //   headers: {
+        //     token: loginResponse?.accessToken,
+        //     'Content-Type': 'application/json',
+        //   },
+        // });
+        console.log("responsesss", response, response.data.isActiveSms)
+
+        setToggleSelect(response.data.isActiveSms); // Set SMS status
+        setEmailToggleSelect(response.data.isActiveEmail); // Set Email status
+      } catch (error) {
+        console.error('Error fetching settings:', error);
+        // Optionally handle the error (e.g., show a notification)
+      }
+    };
+
+    fetchSettings();
+  }, [loginResponse]); // Run only once on component mount
+
 
   const handleAllPermission = async (event) => {
     const isChecked = event.target.checked;

@@ -11,8 +11,10 @@ import { SwitchChangerLongType } from '@flyksoft/modules/screens/employees/MainE
 import { Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
-import { useState } from 'react';
+import { useAtomValue } from 'jotai';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ISendOption } from 'types/ISendOption';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
@@ -25,6 +27,7 @@ export const SaleClosed = () => {
   const [toggleSelect, setToggleSelect] = useState(false);
   const [toggleEmailSelect, setEmailToggleSelect] = useState(false);
   const { t } = useTranslation();
+  const loginResponse = useAtomValue(loginResponseAtom);
   const [sendOption, setSendOption] = useState<ISendOption[]>([
     {
       value: 'Thank you email to customer',
@@ -46,6 +49,34 @@ export const SaleClosed = () => {
     setChosenOptions((prevState) => prevState.filter((val) => val !== sendOptionItem.value));
     setSendOption((prevState) => [...prevState, sendOptionItem]);
   };
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        const response = await axios.get(`${BASE_URL}/messageSettings/saleClosed`, {
+          headers: {
+            token: loginResponse?.accessToken,
+            'Content-Type': 'application/json',
+          },
+        });
+        // const emailResponse = await axios.get(`${BASE_URL}/messageSettings/appointmentBooked`, {
+        //   headers: {
+        //     token: loginResponse?.accessToken,
+        //     'Content-Type': 'application/json',
+        //   },
+        // });
+        console.log("responsesss", response, response.data.isActiveSms)
+
+        setToggleSelect(response.data.isActiveSms); // Set SMS status
+        setEmailToggleSelect(response.data.isActiveEmail); // Set Email status
+      } catch (error) {
+        console.error('Error fetching settings:', error);
+        // Optionally handle the error (e.g., show a notification)
+      }
+    };
+
+    fetchSettings();
+  }, [loginResponse]); // Run only once on component mount
 
 
   const handleAllPermission = async (event) => {
