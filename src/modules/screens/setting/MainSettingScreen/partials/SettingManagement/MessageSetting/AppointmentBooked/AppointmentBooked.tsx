@@ -194,21 +194,22 @@ export const AppointmentBookedPage = () => {
   useEffect(() => {
     const fetchSettings = async () => {
       try {
-        const smsResponse = await axios.get(`${BASE_URL}/messageSettings/appointmentBooked/status/sms`, {
+        const response = await axios.get(`${BASE_URL}/messageSettings/appointmentBooked`, {
           headers: {
             token: loginResponse?.accessToken,
             'Content-Type': 'application/json',
           },
         });
-        const emailResponse = await axios.get(`${BASE_URL}/messageSettings/appointmentBooked/status/email`, {
-          headers: {
-            token: loginResponse?.accessToken,
-            'Content-Type': 'application/json',
-          },
-        });
+        // const emailResponse = await axios.get(`${BASE_URL}/messageSettings/appointmentBooked`, {
+        //   headers: {
+        //     token: loginResponse?.accessToken,
+        //     'Content-Type': 'application/json',
+        //   },
+        // });
+        console.log("responsesss", response, response.data.isActiveSms)
 
-        setToggleSelect(smsResponse.data.status); // Set SMS status
-        setEmailToggleSelect(emailResponse.data.status); // Set Email status
+        setToggleSelect(response.data.isActiveSms); // Set SMS status
+        setEmailToggleSelect(response.data.isActiveEmail); // Set Email status
       } catch (error) {
         console.error('Error fetching settings:', error);
         // Optionally handle the error (e.g., show a notification)
