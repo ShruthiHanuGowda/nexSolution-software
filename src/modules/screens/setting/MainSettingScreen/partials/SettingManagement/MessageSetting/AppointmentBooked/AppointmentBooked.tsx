@@ -18,12 +18,14 @@ import { SwitchChangerLongType } from '@flyksoft/modules/screens/employees/MainE
 import { Backdrop, Button, Fade, Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { MSABAddReminderToGroupApi, MSABDeleteReminderToGroupApi, MSABMoveReminderToGroupApi, MSABTextReminderOptionsApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
 import { useMessageSettingsAppointmentBooked } from 'apis/settings/messageSetting/Appointment Booked/UseAppointmentBooked';
 import axios from 'axios';
-import { atom, useAtom, useSetAtom } from 'jotai';
+import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { ISendOption } from 'types/ISendOption';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { EmailConfirmationDrawer } from './partials/EmailConfirmationDrawer/EmailConfirmationDrawer';
@@ -64,6 +66,8 @@ export const AppointmentBookedPage = () => {
   const [categorySelect, setcategorySelect] = useState('0')
   const [moveCategory, setmoveCategory] = useState({ category: '0', show: false, value: '' })
   const [chosenReminderOptions, setChosenReminderOptions] = useState<ISendOption[]>([]);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const loginResponse = useAtomValue(loginResponseAtom);
   const [sendOptionReminder, setSendOptionReminder] = useState<ISendOption[]>([
     {
       value: 'First Email reminder to customer',
@@ -186,6 +190,33 @@ export const AppointmentBookedPage = () => {
 
   //   fetchStatuses();
   // }, []);
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        const smsResponse = await axios.get(`${BASE_URL}/messageSettings/appointmentBooked/status/sms`, {
+          headers: {
+            token: loginResponse?.accessToken,
+            'Content-Type': 'application/json',
+          },
+        });
+        const emailResponse = await axios.get(`${BASE_URL}/messageSettings/appointmentBooked/status/email`, {
+          headers: {
+            token: loginResponse?.accessToken,
+            'Content-Type': 'application/json',
+          },
+        });
+
+        setToggleSelect(smsResponse.data.status); // Set SMS status
+        setEmailToggleSelect(emailResponse.data.status); // Set Email status
+      } catch (error) {
+        console.error('Error fetching settings:', error);
+        // Optionally handle the error (e.g., show a notification)
+      }
+    };
+
+    fetchSettings();
+  }, [loginResponse]); // Run only once on component mount
 
   const handleAllPermission = async (event) => {
     const isChecked = event.target.checked;
