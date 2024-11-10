@@ -127,15 +127,22 @@ export const WaitlistEntries = () => {
         )}
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
           <Grid container direction={"column"} mt={2} ml={2} sx={{ justifyContent: "space-between" }}>
-            <Grid item>
-              <Box display="flex" justifyContent="space-between" alignItems="center">
+            <Grid item sx={{
+              width: '700px', // or adjust as needed
+              [theme.breakpoints.down('sm')]: {
+                width: 'auto',
+              },
+              display: 'flex',
+              alignItems: 'center',
+            }}>
+              <Box display="flex" justifyContent="space-between" alignItems="center" width="100%">
                 <Typography variant="h6" fontWeight={600} mr={2}> Waitlist Entries</Typography>
-                <Box display="flex" alignItems="center" ml="auto" sx={{ marginRight: "250px" }}>
+                <Box display="flex" alignItems="center" ml="auto">
                   <SwitchChangerLongType
                     checked={toggleSelect}
                     onChange={handleAllPermission}
                     label={
-                      <Body1 sx={{ fontWeight: 600, paddingRight: '-15px', paddingLeft: '-15px', ml: 2, paddingTop: "5px" }}>
+                      <Body1 sx={{ fontWeight: 500, paddingX: '2px', paddingTop: "5px", marginRight: '2px' }}>
                         {t('SMS')}
                       </Body1>
                     }
@@ -145,7 +152,7 @@ export const WaitlistEntries = () => {
                     checked={toggleEmailSelect}
                     onChange={handleAllEmailPermission}
                     label={
-                      <Body1 sx={{ fontWeight: 600, paddingRight: '-15px', paddingLeft: '-15px', paddingTop: "5px" }}>
+                      <Body1 sx={{ fontWeight: 600, paddingX: '-15px', paddingTop: "5px" }}>
                         {t('Email')}
                       </Body1>
                     }

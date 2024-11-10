@@ -319,7 +319,7 @@ export const AppointmentBookedPage = () => {
         )}
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
           <Grid container direction={"column"} mt={4} ml={4} sx={{ justifyContent: "space-between" }}>
-            <Grid item>
+            {/* <Grid item>
               <Box display="flex" justifyContent="space-between" alignItems="center">
                 <Typography variant="h6" fontWeight={600} mr={2}>Appointment Booked</Typography>
                 <Box display="flex" alignItems="center" ml="auto" sx={{ marginRight: "250px" }}>
@@ -345,7 +345,50 @@ export const AppointmentBookedPage = () => {
                   />
                 </Box>
               </Box>
+            </Grid> */}
+            <Grid
+              // mt={4}
+              item
+              sx={{
+                width: '700px', // or adjust as needed
+                [theme.breakpoints.down('sm')]: {
+                  width: 'auto',
+                },
+                display: 'flex',
+                alignItems: 'center',
+              }}
+            >
+              <Box display="flex" justifyContent="space-between" alignItems="center" width="100%">
+                <Typography variant="h6" fontWeight={600}>
+                  Appointment Booked
+                </Typography>
+                <Box display="flex" alignItems="center" ml="auto">
+                  <SwitchChangerLongType
+                    checked={toggleSelect}
+                    onChange={handleAllPermission}
+                    label={
+                      <Body1 sx={{ fontWeight: 500, paddingX: '2px', paddingTop: "5px", marginRight: '2px' }}>
+                        {t('SMS')}
+                      </Body1>
+                    }
+                    subTitle=""
+                  />
+                  <Box sx={{ mx: 1 }} /> {/* Spacer */}
+                  <SwitchChangerLongType
+                    checked={toggleEmailSelect}
+                    onChange={handleAllEmailPermission}
+                    label={
+                      <Body1 sx={{ fontWeight: 600, paddingX: '-15px', paddingTop: "5px" }}>
+                        {t('Email')}
+                      </Body1>
+                    }
+                    subTitle=""
+                  />
+                </Box>
+              </Box>
             </Grid>
+
+
             <Grid item mt={2}>
               <Body2 fontWeight={600} fontSize={16} sx={{
                 color: '#808080'
