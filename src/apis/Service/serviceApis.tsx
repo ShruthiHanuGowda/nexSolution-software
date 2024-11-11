@@ -9,7 +9,7 @@ import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import { TService } from 'types/TService';
@@ -443,27 +443,26 @@ export const useGetAllEmployeeQuery = (query: string) => {
   return { dataResult, isLoading };
 };
 
-export const useGetAllEmployeeQueryUpdated = (query: string) => {
-  const location = useLocation();
-  const segments = location.pathname.split('/');
-  const extractedId = segments[segments.length - 2];
-  console.log("location ", extractedId, query)
+export const useGetAllEmployeeQueryUpdated = (query: string, extractedId: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
-  console.log("branchId", branchId, query)
-  const { dataResult, isLoading }: any = useQuery<{
+  const { data: dataResult, isLoading } = useQuery<{
     enableProcessingAndFinishingTime: boolean;
     enableBufferTime: boolean;
     results: TService[];
-  }>(['servicesQuery', query, branchId], () =>
-    axios
-      .get(`${BASE_URL}/service/${extractedId}/employees?search=${query}`, {
-        headers: {
-          'Content-Type': 'application/json',
-          branchId: branchId,
-        },
-      })
-      .then((x) => x.data)
-  );
+  }>(['servicesQuery', query, branchId], async () => {
+    if (!query) return; // Prevent fetching when query is empty
+    const response = await axios.get(`${BASE_URL}/service/${extractedId}/employees?search=${query}`, {
+      headers: {
+        'Content-Type': 'application/json',
+        branchId: branchId,
+      },
+    });
+    return response.data;
+  }, {
+    enabled: !!query // Only run if query is truthy
+  });
+
+  console.log("dataResult:", dataResult, "isLoading:", isLoading); // Debugging state
   return { dataResult, isLoading };
 };
 

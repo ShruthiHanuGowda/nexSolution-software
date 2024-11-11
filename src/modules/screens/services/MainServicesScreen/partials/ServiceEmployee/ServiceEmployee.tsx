@@ -8,7 +8,7 @@ import {
 } from 'apis/Service/serviceApis';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { InputText } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -26,8 +26,11 @@ import { useDebounce } from 'react-use';
 import { globalSuccessAtom } from 'store/jotai/globalAtom';
 
 export const ServiceEmployee = () => {
+  const location = useLocation();
+  const segments = location.pathname.split('/');
+  const extractedId = segments[segments.length - 2];
   const [query, setQuery] = useState('');
-  const { dataResult: searchedEmployees, isLoading: isLoadingSearchedEmployees } = useGetAllEmployeeQueryUpdated(query);   //to search the employee
+  const { dataResult: searchedEmployees, isLoading: isLoadingSearchedEmployees }: any = useGetAllEmployeeQueryUpdated(query, extractedId);   //to search the employee
   const { id } = useParams();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -38,10 +41,7 @@ export const ServiceEmployee = () => {
   const [state, setState] = useState<ServiceEmployeesDetailsResponse['results']>([]);
   const [updateList, setUpdateList] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
-
   const enableAllService = useEnableAllServiceEmployees(id!);
-
-  console.log("searchedEmployees", searchedEmployees)
 
   useEffect(() => {
     setState(servicesEmployee?.results as any[])
@@ -229,169 +229,172 @@ export const ServiceEmployee = () => {
         )
       }
       {
-        !isLoading && (searchedEmployees?.results.length > 0 ? searchedEmployees.results : state)?.map((employee) => (
-          <Grid
-            container
-            direction='column'
-            p={2}
-            sx={{
-              backgroundColor: (theme: any) => theme.palette.background.paper,
-              border: (theme) => `2px solid ${theme.palette.grey[300]}`,
-              borderRadius: (theme: any) => theme.spacing(2.5),
-            }}
-            mb={2}
-            key={employee?.employee?.id}
-          >
-            <Grid item mb={4}>
-              <FormControlLabel
-                disabled={loading}
-                sx={{
-                  '& .MuiTypography-root': {
-                    fontSize: '16px',
-                    fontWeight: 600,
-                  },
-                }}
-                control={
-                  <Switch
-                    disabled={loading}
-                    checked={employee.isActive}
-                    onChange={(e) =>
-                      toggleActiveService(employee.employee.id, e?.target?.checked ?? false)
-                    }
-                    name='employeeStatus'
-                  />
-                }
-                label={employee?.employee?.name}
-              />
-            </Grid>
-            <Grid container justifyContent='space-between' direction='row' mb={4}>
-              <Grid item ml={6}>
-                <Body2 fontSize={16} fontWeight={500}>
-                  {t('Duration')}
-                </Body2>
-              </Grid>
-              <Grid item>
-
-                <Input
+        !isLoading && (searchedEmployees?.results?.some(employee => 'employee' in employee) ? searchedEmployees?.results : (state?.length > 0 ? state : []))?.map((employee) => {
+          return ( // Return the JSX directly
+            <Grid
+              container
+              direction='column'
+              p={2}
+              sx={{
+                backgroundColor: (theme: any) => theme.palette.background.paper,
+                border: (theme) => `2px solid ${theme.palette.grey[300]}`,
+                borderRadius: (theme: any) => theme.spacing(2.5),
+              }}
+              mb={2}
+              key={employee?.employee?.id}
+            >
+              <Grid item mb={4}>
+                <FormControlLabel
                   disabled={loading}
-                  type='number'
-                  inputProps={{
-                    min: 0,
-                  }}
-                  value={employee.duration}
-                  onChange={(e) => handleDurationChange(e, employee)}
                   sx={{
-                    '& .MuiInputBase-root': { border: 'none' },
-                    paddingLeft: '16px',
-                    fontSize: '16px',
-                    width: '80px',
-                    fontWeight: 500,
+                    '& .MuiTypography-root': {
+                      fontSize: '16px',
+                      fontWeight: 600,
+                    },
                   }}
+                  control={
+                    <Switch
+                      disabled={loading}
+                      checked={employee?.isActive}
+                      onChange={(e) =>
+                        toggleActiveService(employee?.employee?.id, e?.target?.checked ?? false)
+                      }
+                      name='employeeStatus'
+                    />
+                  }
+                  label={employee?.employee?.name}
                 />
               </Grid>
-            </Grid>
-            <Grid container justifyContent='space-between' mb={4}>
-              <Grid item ml={6}>
-                <Body2 fontSize={16} fontWeight={500}>
-                  {t('Price')}
-                </Body2>
-              </Grid>
-              <Grid item>
-                <Input
-                  disabled={loading}
-                  type='number'
-                  value={employee.price}
-                  onChange={(e) => handlePriceChange(e, employee)}
-                  sx={{
-                    '& .MuiInputBase-root': { border: 'none' },
-                    paddingLeft: '16px',
-                    fontSize: '16px',
-                    width: '80px',
-                    fontWeight: 500,
-                  }}
-                />
-              </Grid>
-            </Grid>
-            {!visibleAdditionalOptions?.includes(employee.employee.id) ? (
-              <Grid item ml={6}>
-                <Body2
-                  fontWeight={500}
-                  sx={{
-                    color: (theme) => theme.palette.primary.main,
-                    cursor: 'pointer',
-                  }}
-                  fontSize={16}
-                  onClick={() => {
-                    toggleAdditionalOptionsVisibility(employee.employee.id);
-                  }}
-                >
-                  {t('Additional Option')}
-                </Body2>
-              </Grid>
-            ) : null}
-            {visibleAdditionalOptions?.includes(employee.employee.id) ? (
-              <Grid id='additional' container direction='row'>
-                <Grid
-                  item
-                  lg={12}
-                  sx={{
-                    display: 'flex',
-                    flexDirection: 'row',
-                    justifyContent: 'space-between',
-                  }}
-                  mt={2}
-                  ml={6}
-                >
-                  <Body2 fontSize={15} fontWeight={500}>
-                    {t('Enable in online booking')}
+              <Grid container justifyContent='space-between' direction='row' mb={4}>
+                <Grid item ml={6}>
+                  <Body2 fontSize={16} fontWeight={500}>
+                    {t('Duration')}
                   </Body2>
-                  <FormControlLabel
-                    label=" "
+                </Grid>
+                <Grid item>
+                  <Input
                     disabled={loading}
-                    sx={{
-                      '& .MuiTypography-root': {
-                        fontSize: '16px',
-                        fontWeight: 600,
-                      },
+                    type='number'
+                    inputProps={{
+                      min: 0,
                     }}
-                    control={
-                      <Switch
-                        disabled={loading}
-                        checked={employee.enableOnlineBooking}
-                        onChange={(e) =>
-                          toggleEnableOnlineBooking(employee.employee.id, e.target.checked ?? false)
-                        }
-                        name='enableOnlineBooking'
-                      />
-                    }
+                    value={employee?.duration}
+                    onChange={(e) => handleDurationChange(e, employee)}
+                    sx={{
+                      '& .MuiInputBase-root': { border: 'none' },
+                      paddingLeft: '16px',
+                      fontSize: '16px',
+                      width: '80px',
+                      fontWeight: 500,
+                    }}
                   />
                 </Grid>
-                <Grid
-                  item
-                  lg={12}
-                  sx={{
-                    display: 'flex',
-                    flexDirection: 'row',
-                    justifyContent: 'space-between',
-                  }}
-                  mt={3}
-                  ml={6}
-                >
-                  <Body2 fontSize={15} fontWeight={500}>
-                    {t('Online booking')}
-                  </Body2>
-                  <Body2
-                    fontWeight={600}
-                    fontSize={14}
-                    sx={{ color: '#5546A0', cursor: 'pointer' }}
-                  >
-                    {t('Direct link')}
+              </Grid>
+              <Grid container justifyContent='space-between' mb={4}>
+                <Grid item ml={6}>
+                  <Body2 fontSize={16} fontWeight={500}>
+                    {t('Price')}
                   </Body2>
                 </Grid>
+                <Grid item>
+                  <Input
+                    disabled={loading}
+                    type='number'
+                    value={employee.price}
+                    onChange={(e) => handlePriceChange(e, employee)}
+                    sx={{
+                      '& .MuiInputBase-root': { border: 'none' },
+                      paddingLeft: '16px',
+                      fontSize: '16px',
+                      width: '80px',
+                      fontWeight: 500,
+                    }}
+                  />
+                </Grid>
               </Grid>
-            ) : null}
-          </Grid>
-        ))}
+              {!visibleAdditionalOptions?.includes(employee?.employee?.id) ? (
+                <Grid item ml={6}>
+                  <Body2
+                    fontWeight={500}
+                    sx={{
+                      color: (theme) => theme.palette.primary.main,
+                      cursor: 'pointer',
+                    }}
+                    fontSize={16}
+                    onClick={() => {
+                      toggleAdditionalOptionsVisibility(employee?.employee?.id);
+                    }}
+                  >
+                    {t('Additional Option')}
+                  </Body2>
+                </Grid>
+              ) : null}
+              {visibleAdditionalOptions?.includes(employee?.employee?.id) ? (
+                <Grid id='additional' container direction='row'>
+                  <Grid
+                    item
+                    lg={12}
+                    sx={{
+                      display: 'flex',
+                      flexDirection: 'row',
+                      justifyContent: 'space-between',
+                    }}
+                    mt={2}
+                    ml={6}
+                  >
+                    <Body2 fontSize={15} fontWeight={500}>
+                      {t('Enable in online booking')}
+                    </Body2>
+                    <FormControlLabel
+                      label=" "
+                      disabled={loading}
+                      sx={{
+                        '& .MuiTypography-root': {
+                          fontSize: '16px',
+                          fontWeight: 600,
+                        },
+                      }}
+                      control={
+                        <Switch
+                          disabled={loading}
+                          checked={employee?.enableOnlineBooking}
+                          onChange={(e) =>
+                            toggleEnableOnlineBooking(employee?.employee?.id, e.target.checked ?? false)
+                          }
+                          name='enableOnlineBooking'
+                        />
+                      }
+                    />
+                  </Grid>
+                  <Grid
+                    item
+                    lg={12}
+                    sx={{
+                      display: 'flex',
+                      flexDirection: 'row',
+                      justifyContent: 'space-between',
+                    }}
+                    mt={3}
+                    ml={6}
+                  >
+                    <Body2 fontSize={15} fontWeight={500}>
+                      {t('Online booking')}
+                    </Body2>
+                    <Body2
+                      fontWeight={600}
+                      fontSize={14}
+                      sx={{ color: '#5546A0', cursor: 'pointer' }}
+                    >
+                      {t('Direct link')}
+                    </Body2>
+                  </Grid>
+                </Grid>
+              ) : null}
+            </Grid>
+          );
+        })
+      }
+
       <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
         <AddSquare
           style={{ cursor: 'pointer' }}
