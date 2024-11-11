@@ -1,19 +1,18 @@
-import { ErrorResponse } from 'apis/Invoice/invoiceApi';
-import { loginResponseAtom } from 'apis/Login/AuthApi';
-import axios from 'axios';
-import { useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { useNavigate } from 'react-router-dom';
-import { selectedBranchIdAtom } from 'store/jotai/branch';
-import { TService } from 'types/TService';
-
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import {
   Service,
   Time,
 } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService';
+import { ErrorResponse } from 'apis/Invoice/invoiceApi';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
+import axios from 'axios';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
+import { TService } from 'types/TService';
 
 export interface ServiceResponse {
   code: string;
@@ -427,8 +426,8 @@ export const useGetAllServicesQuery = (query: string) => {
 
 export const useGetAllEmployeeQuery = (query: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
- console.log("branchId", branchId, query)
-  const { dataResult, isLoading }:any = useQuery<{
+  console.log("branchIdssss", branchId, query)
+  const { dataResult, isLoading }: any = useQuery<{
     enableProcessingAndFinishingTime: boolean;
     enableBufferTime: boolean;
     results: TService[];
@@ -436,6 +435,30 @@ export const useGetAllEmployeeQuery = (query: string) => {
     axios
       .get(`${BASE_URL}/search/employee?query=${query}`, {
         headers: {
+          branchId: branchId,
+        },
+      })
+      .then((x) => x.data)
+  );
+  return { dataResult, isLoading };
+};
+
+export const useGetAllEmployeeQueryUpdated = (query: string) => {
+  const location = useLocation();
+  const segments = location.pathname.split('/');
+  const extractedId = segments[segments.length - 2];
+  console.log("location ", extractedId, query)
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  console.log("branchId", branchId, query)
+  const { dataResult, isLoading }: any = useQuery<{
+    enableProcessingAndFinishingTime: boolean;
+    enableBufferTime: boolean;
+    results: TService[];
+  }>(['servicesQuery', query, branchId], () =>
+    axios
+      .get(`${BASE_URL}/service/${extractedId}/employees?search=${query}`, {
+        headers: {
+          'Content-Type': 'application/json',
           branchId: branchId,
         },
       })

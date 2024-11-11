@@ -351,10 +351,10 @@ export const ScheduleReschedule = () => {
               <Body2 fontWeight={600} fontSize={16} sx={{
                 color: '#808080'
               }}>
-                Configure which automated messages are sent after an appointment is booked.
+                Configure automated message to reschedule an appointment.
               </Body2>
             </Grid>
-            <Grid mt={4} item
+            {/* <Grid mt={4} item
               sx={{
                 borderRadius: (theme: any) => theme.spacing(2.5),
                 border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
@@ -378,7 +378,7 @@ export const ScheduleReschedule = () => {
               <Body2 fontWeight={600} fontSize={16}>
                 Immediately when booked
               </Body2>
-            </Grid>
+            </Grid> */}
             {AppointmentBookedData &&
               <Send
                 AppointmentBookedData={AppointmentBookedData}
@@ -387,10 +387,10 @@ export const ScheduleReschedule = () => {
                 internalDrawerOnlineBooking={() => setinternalDrawerOnlineBooking(true)}
                 internalDraweremployeeBooking={() => setinternalDraweremployeeBooking(true)}
               />}
-            <Body2 mt={3} ml={2} fontSize={13} fontWeight={500}>
+            {/* <Body2 mt={3} ml={2} fontSize={13} fontWeight={500}>
               When
-            </Body2>
-            <When categorySelect={categorySelect} setcategorySelect={setcategorySelect} />
+            </Body2> */}
+            {/* <When categorySelect={categorySelect} setcategorySelect={setcategorySelect} /> */}
             {categorySelect && <>
               <SendInfoToClientBox
                 sendOption={sendOptionReminder}

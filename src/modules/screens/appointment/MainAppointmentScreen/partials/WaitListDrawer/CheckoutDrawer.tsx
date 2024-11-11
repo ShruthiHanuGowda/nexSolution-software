@@ -223,7 +223,7 @@ export const CheckoutDrawer = () => {
               value={discount}
               onChange={handleDiscountChange}
               fullWidth
-              type="number" // Ensure the input is numeric
+              type="text" // Ensure the input is numeric
               // InputProps={{
               //   startAdornment: <span>{currencyType}</span>, // Optional: Add currency symbol
               // }}

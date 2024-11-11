@@ -1,3 +1,8 @@
+import { Box, Hidden, IconButton } from '@flyksoft/design';
+import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
+import { GetPermissionModal } from '@flyksoft/modules/Components';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { ROUTES } from '@flyksoft/routes/router';
 import { CircularProgress, Pagination, useMediaQuery, useTheme } from '@mui/material';
 import {
   exportCustomerApi,
@@ -9,15 +14,6 @@ import { useAtom, useSetAtom } from 'jotai';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-
-import { Box, Hidden, IconButton } from '@flyksoft/design';
-import { AddSvg, DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
-import { GetPermissionModal } from '@flyksoft/modules/Components';
-import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import { ROUTES } from '@flyksoft/routes/router';
-
-
-
 import { TableSearchAndFilter } from '../TableSearchAndFilter';
 import { customerQuerySearch } from '../TableSearchAndFilter/partials';
 import {

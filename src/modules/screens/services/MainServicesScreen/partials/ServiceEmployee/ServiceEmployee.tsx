@@ -2,7 +2,7 @@ import { Input, Typography, useTheme } from '@mui/material';
 import { useEnableAllServiceEmployees } from 'apis/Employee/EmployeeApis';
 import {
   ServiceEmployeesDetailsResponse,
-  useGetAllEmployeeQuery,
+  useGetAllEmployeeQueryUpdated,
   useGetServiceEmployees,
   useUpdateEmployeesService
 } from 'apis/Service/serviceApis';
@@ -27,7 +27,7 @@ import { globalSuccessAtom } from 'store/jotai/globalAtom';
 
 export const ServiceEmployee = () => {
   const [query, setQuery] = useState('');
-  const { dataResult } = useGetAllEmployeeQuery(query);   //to search the employee
+  const { dataResult: searchedEmployees, isLoading: isLoadingSearchedEmployees } = useGetAllEmployeeQueryUpdated(query);   //to search the employee
   const { id } = useParams();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -40,6 +40,8 @@ export const ServiceEmployee = () => {
   const [loading, setLoading] = useState<boolean>(false);
 
   const enableAllService = useEnableAllServiceEmployees(id!);
+
+  console.log("searchedEmployees", searchedEmployees)
 
   useEffect(() => {
     setState(servicesEmployee?.results as any[])
@@ -227,10 +229,8 @@ export const ServiceEmployee = () => {
         )
       }
       {
-        !isLoading &&
-        state?.map((employee) => (
+        !isLoading && (searchedEmployees?.results.length > 0 ? searchedEmployees.results : state)?.map((employee) => (
           <Grid
-
             container
             direction='column'
             p={2}
