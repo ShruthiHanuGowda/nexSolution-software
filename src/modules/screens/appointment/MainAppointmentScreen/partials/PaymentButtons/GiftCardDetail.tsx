@@ -19,6 +19,9 @@ const GiftCardDetail = ({ onCancel, customerId, handlePostInfo }) => {
   const [giftCart, setGiftCart] = useState<{ label: string; id: string }>();
   const [amount, setAmount] = useState<string>('');
   const { data: customerGifts } = useGetCustomerGifts(customerId, query);
+  const [giftCardId, setGiftCardId] = useState("")
+
+  console.log("giftCardId giftCardValue", giftCardId, amount)
 
   const giftsList =
     customerGifts?.results?.map((gift) => ({
@@ -45,12 +48,16 @@ const GiftCardDetail = ({ onCancel, customerId, handlePostInfo }) => {
       if (numericValue > 0) {
         return {
           ...prevPaymentInfo,
-          giftcard: value, // Update giftcard with the input value
+          // giftcard: value, // Update giftcard with the input value
+          giftCard: {
+            id: giftCardId,
+            balance: amount,
+          },
           paymentMethods: [
             // Maintain only the latest gift card entry
             {
               method: 'giftcard',
-              amount: numericValue,
+              amount: amount,
             },
           ],
         };
@@ -58,7 +65,10 @@ const GiftCardDetail = ({ onCancel, customerId, handlePostInfo }) => {
         // If amount is 0 or negative, remove giftcard from paymentMethods
         return {
           ...prevPaymentInfo,
-          giftcard: '', // Optionally clear the giftcard state
+          giftCard: {
+            id: "",
+            balance: "",
+          }, // Optionally clear the giftcard state
           paymentMethods: prevPaymentInfo.paymentMethods.filter(
             (method) => method.method !== 'giftcard'
           ), // Remove giftcard entry
@@ -69,6 +79,8 @@ const GiftCardDetail = ({ onCancel, customerId, handlePostInfo }) => {
 
   // Update paymentInfo when gift card is selected
   const handleGiftCardChange = (event, newValue) => {
+    console.log("newValue", newValue?.id)
+    setGiftCardId(newValue.id)
     setGiftCart(newValue);
     const newAmount = newValue ? newValue.label : ''; // Get the selected gift card amount
 
@@ -78,7 +90,11 @@ const GiftCardDetail = ({ onCancel, customerId, handlePostInfo }) => {
     // Update paymentInfo with the selected gift card and the existing amount
     setPaymentInfo((prevPaymentInfo) => ({
       ...prevPaymentInfo,
-      giftcard: newAmount, // Update giftcard with the selected balance
+      // giftcard: newAmount, // Update giftcard with the selected balance
+      giftCard: {
+        id: giftCardId,
+        balance: amount,
+      },
       paymentMethods: [
         {
           method: 'giftcard',

@@ -25,7 +25,7 @@ import { checkoutDrawerAtom, checkoutDrawerInvoiceAtom } from './WaitListDrawer/
 export const initialPaymentInfo = {
   amountToCharge: '',
   creditCard: '',
-  giftcard: "",
+  // giftcard: "",
   giftCard: {
     id: '',
     balance: '',
@@ -179,7 +179,7 @@ export const PaymentDrawer = () => {
   }, [remainingBalance]);
 
   if (isLoading) return <Loading />;
-  console.log("paymentInfo", paymentInfo?.paymentMethods)
+  console.log("paymentInfo", paymentInfo, paymentInfo?.paymentMethods)
   return (
     <>
       <WarningRemainingModal
