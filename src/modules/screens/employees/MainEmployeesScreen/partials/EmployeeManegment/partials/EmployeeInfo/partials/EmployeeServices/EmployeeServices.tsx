@@ -210,6 +210,8 @@ export const EmployeeServices = () => {
           onChange={(e) => setQuery(e.target.value)}
           size='tiny'
           sx={{
+            maxWidth: '450px',
+            paddingLeft: "15px",
             flexGrow: 1, // Allow input to grow and fill available space
             '& .MuiInputBase-root': {
               borderRadius: (theme) => theme.spacing(1.9),
