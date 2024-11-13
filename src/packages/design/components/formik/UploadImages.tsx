@@ -1,13 +1,14 @@
-import { ChangeEvent, FunctionComponent, useMemo, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Grid, Stack } from '@mui/material';
 import { useUploadImages } from 'apis/File/fileApi';
 import { useFormikContext } from 'formik';
+import { ChangeEvent, FunctionComponent, useContext, useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { TFile } from 'types/common';
 
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
 import { ImageFile } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials';
 
+import { AppContext } from '@flyksoft/app/App';
 import { Body2 } from '../dataDisplay';
 
 /***
@@ -26,8 +27,9 @@ const UploadImages: FunctionComponent<Props> = ({
   title = 'Upload image(s)',
 }) => {
   const { t } = useTranslation();
-  const { mutateAsync: uploadFile, isLoading: uploadingFiles } =
-    useUploadImages();
+  const { mutateAsync: uploadFile, data, error, isLoading: uploadingFiles } = useUploadImages();
+  const { extractFileName, setExtractFileName, }: any = useContext(AppContext);
+  // console.log("uploadFile", extractFileName)
   const formik = useFormikContext();
   const hiddenFileInput = useRef<HTMLInputElement>(null);
   const handleSelectImage = () => {
@@ -37,9 +39,9 @@ const UploadImages: FunctionComponent<Props> = ({
     () =>
       multiple
         ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          ((formik.values as any)?.[name] as TFile[])
+        ((formik.values as any)?.[name] as TFile[])
         : // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          ((formik.values as any)?.[name] as TFile),
+        ((formik.values as any)?.[name] as TFile),
     [formik.values]
   );
 
@@ -49,6 +51,10 @@ const UploadImages: FunctionComponent<Props> = ({
         results: TFile[];
       };
       if (res) {
+        const newFileNames = Array.isArray(res.results)
+          ? res.results.map(file => file.file).filter(Boolean).join(', ')
+          : '';
+        setExtractFileName(newFileNames); // Save extracted file names to state
         if (multiple) {
           formik.setFieldValue(name, [
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -103,19 +109,19 @@ const UploadImages: FunctionComponent<Props> = ({
       </Grid>
       <Grid container mt={2}>
         {Array.isArray(fieldValue)
-          ? fieldValue?.map((item,i) => (
-              <ImageFile
-                key={i}
-                item={item}
-                handleDelete={handlePictureDelete}
-              />
-            ))
+          ? fieldValue?.map((item, i) => (
+            <ImageFile
+              key={i}
+              item={item}
+              handleDelete={handlePictureDelete}
+            />
+          ))
           : !!fieldValue && (
-              <ImageFile
-                item={fieldValue as TFile}
-                handleDelete={handlePictureDelete}
-              />
-            )}
+            <ImageFile
+              item={fieldValue as TFile}
+              handleDelete={handlePictureDelete}
+            />
+          )}
       </Grid>
     </Stack>
   );

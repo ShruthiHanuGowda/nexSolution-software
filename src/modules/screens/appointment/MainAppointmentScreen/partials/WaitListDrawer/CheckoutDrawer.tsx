@@ -38,6 +38,9 @@ export const CheckoutDrawer = () => {
   const { data: invoiceDetails } = useGetInvoiceDetail(
     appointmentDetails?.invoice!
   );
+
+  console.log("invoiceDetails", invoiceDetails)
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };

@@ -6,7 +6,12 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 
-const createFile = async (branchId: string, images: File[], token: string) => {
+interface UploadedFile {
+  file: string;
+  url: string;
+}
+
+const createFile = async (branchId: string, images: File[], token: string): Promise<{ results: UploadedFile[] }> => {
   const formData = new FormData();
   images.forEach((image) => {
     formData.append('files', image);
@@ -25,16 +30,31 @@ const createFile = async (branchId: string, images: File[], token: string) => {
     const json = await response.json() as ErrorResponse;
     throw new Error(json?.error ?? 'Network response was not ok');
   }
-  return response.json() as Promise<{ results: { file: string, url: string }[] }>;
+
+  const jsonResponse = await response.json() as { results: UploadedFile[] };
+  return jsonResponse; // Keep the structure intact
 };
+
 export const useUploadImages = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
 
-  return useMutation((images: File[]) => {
-    if (!loginResponse?.accessToken) {
-      throw new Error('Access token is not available');
-    }
-    return createFile(branchId!, images, loginResponse.accessToken);
+  return useMutation<{ results: UploadedFile[] }, Error, File[]>({
+    mutationFn: (images) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      if (!branchId) {
+        throw new Error('Branch ID is not available');
+      }
+      return createFile(branchId, images, loginResponse.accessToken);
+    },
+    onError: (error) => {
+      // Optionally log the error or handle it in the UI
+      console.error('Error uploading images:', error);
+    },
+    onSuccess: (data) => {
+      console.log('Uploaded files:', data);
+    },
   });
 };

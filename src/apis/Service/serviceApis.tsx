@@ -15,6 +15,7 @@ import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import { TService } from 'types/TService';
 
 export interface ServiceResponse {
+  images: any;
   code: string;
   name: string;
   description: string;
@@ -51,26 +52,6 @@ const createService = async (
   if (!response.ok) {
     const errorResponse: ErrorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
-  }
-  return response.json();
-};
-
-const updateService = async (
-  branchId: string,
-  updatedService: Service,
-  token: string
-) => {
-  const response = await fetch(`${BASE_URL}/service`, {
-    method: 'PUT',
-    headers: {
-      token: token,
-      branchId: branchId,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(updatedService),
-  });
-  if (!response.ok) {
-    throw new Error('Network response was not ok');
   }
   return response.json();
 };
@@ -503,7 +484,9 @@ export const useCreateServiceMutation = () => {
   );
 };
 
-export const useUpdateServiceMutation = () => {
+export const useUpdateServiceMutation = (extractFileName) => {
+  console.log("am i called")
+  console.log("extractFileNamessss", extractFileName)
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
@@ -517,7 +500,8 @@ export const useUpdateServiceMutation = () => {
       return updateService(
         branchId!,
         updatedService,
-        loginResponse?.accessToken
+        loginResponse?.accessToken,
+        extractFileName
       );
     },
     {
@@ -532,6 +516,33 @@ export const useUpdateServiceMutation = () => {
 
   return mutation.mutate;
 };
+
+const updateService = async (
+  branchId: string,
+  updatedService: Service,
+  token: string,
+  extractFileName: string
+) => {
+  console.log("extractFileNameextractFileName", extractFileName)
+  const serviceToUpdate = {
+    ...updatedService, // Spread the existing properties of updatedService
+    images: [extractFileName], // Add extractFileName to the object
+  };
+  const response = await fetch(`${BASE_URL}/service`, {
+    method: 'PUT',
+    headers: {
+      token: token,
+      branchId: branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(serviceToUpdate),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
 
 export const useDeleteServiceMutation = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
