@@ -2,13 +2,14 @@ import { IconButton, Menu, MenuItem, styled, TextField, Typography } from '@mui/
 import { useGetAppointmentDetails } from 'apis/Appointment/AppointmentApi';
 import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
-import { useContext, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
 import { ArrowLeft, EditSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 
-import { AppContext } from '@flyksoft/app/App';
+import { BASE_URL } from '@flyksoft/helpers/constants';
+import axios from 'axios';
 import { AddSaleNotesModal } from '../AddSaleNotesModal';
 import { appointmentInfoDrawerAtom } from '../AppointmentInfoDrawer';
 import CheckoutDetails from '../CheckoutDrawer/CheckoutDetails';
@@ -16,7 +17,7 @@ import CustomerCheckout from '../CheckoutDrawer/CustomerCheckout';
 import MoreCheckout from '../CheckoutDrawer/MoreCheckout';
 import ProductsCheckout from '../CheckoutDrawer/ProductsCheckout';
 import ServicesCheckout from '../CheckoutDrawer/ServicesCheckout';
-import { paymentAtom, paymentDrawerAtom } from '../PaymentDrawer';
+import { paymentDrawerAtom } from '../PaymentDrawer';
 import { SendPrintModal } from '../SendPrintModal';
 import { SendReceiptModal } from '../SendReceiptModal';
 
@@ -31,27 +32,14 @@ export const CheckoutDrawer = () => {
   const [openSendReceiptModal, setSendReceiptModal] = useState(false);
   const [openPrintModal, setOpenPrintModal] = useState(false);
   const { data: appointmentDetails } = useGetAppointmentDetails(checkoutDrawer);
-  const setAppointmentInfoDrawer = useSetAtom(appointmentInfoDrawerAtom);
-  const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
+  const [discount, setDiscount] = useState(0);
+  const setAppointmentInfoDrawer = useSetAtom(
+    appointmentInfoDrawerAtom
+  );
   const { t } = useTranslation();
-  const { data: invoiceDetails } = useGetInvoiceDetail(appointmentDetails?.invoice!);
-
-  // Track the original subtotal and the calculated subtotal
-
-  const { originalSubtotal, setOriginalSubtotal, calculatedSubtotal, setCalculatedSubtotal }: any = useContext(AppContext);
-
-  useEffect(() => {
-    console.log('calculatedSubtotal updated:', calculatedSubtotal);
-  }, [calculatedSubtotal]);
-
-  useEffect(() => {
-    if (invoiceDetails?.subTotal) {
-      // Initialize original subtotal when invoice details are loaded
-      setOriginalSubtotal(invoiceDetails.subTotal);
-      setCalculatedSubtotal(invoiceDetails.subTotal);
-    }
-  }, [invoiceDetails]);
-
+  const { data: invoiceDetails } = useGetInvoiceDetail(
+    appointmentDetails?.invoice!
+  );
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -60,45 +48,31 @@ export const CheckoutDrawer = () => {
     setAnchorEl(null);
   };
 
-  const [discount, setDiscount] = useState('');
+  const handleDiscountChange = async (e) => {
+    const value = e.target.value;
 
-  const handleDiscountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value.trim(); // Remove extra spaces
-
-    // Check if the value ends with '%' symbol and remove it
-    const isPercentage = value.endsWith('%');
-    if (isPercentage) {
-      value = value.slice(0, -1); // Remove '%' symbol
+    // Only allow valid numbers (you can add more validations here)
+    if (!/^\d*\.?\d*$/.test(value)) {
+      return; // Ignore invalid input (non-numeric characters)
     }
 
-    const numericValue = parseFloat(value); // Try to parse the numeric part
+    setDiscount(value);
 
-    if (value && !isNaN(numericValue)) {
-      if (isPercentage) {
-        // If it's a valid percentage value (between 0 and 100)
-        const percentageValue = numericValue;
-        if (percentageValue >= 0 && percentageValue <= 100) {
-          // Calculate the discount as a percentage of the original subtotal
-          const discountAmount = (originalSubtotal * percentageValue) / 100;
-          setCalculatedSubtotal(originalSubtotal - discountAmount); // Apply percentage discount
-        }
-      } else {
-        // Otherwise, treat it as a fixed discount amount
-        if (numericValue >= 0) {
-          setCalculatedSubtotal(originalSubtotal - numericValue); // Apply fixed discount
-        }
-      }
-    } else {
-      // If the input is invalid, reset the subtotal to the original amount
-      setCalculatedSubtotal(originalSubtotal);
+    // Only send to API if the value is a valid number
+    if (value === '') {
+      return; // Don't call the API if there's no value
     }
+    try {
+      // Send the discount value to your API
+      const response = await axios.post(`${BASE_URL}/invoice/${invoiceDetails?.id}/addDiscount`, {
+        discount: parseFloat(value), // Send the discount value as a number
+      });
 
-    // Update the discount value in the state
-    setDiscount(e.target.value);
-    setPaymentInfo({
-      ...paymentInfo,
-      discount: e.target.value,
-    });
+      console.log('API Response:', response.data);
+      // Optionally handle the response or show a success message
+    } catch (err) {
+      console.error('Error submitting discount:', err);
+    }
   };
 
 
@@ -262,16 +236,7 @@ export const CheckoutDrawer = () => {
               value={discount}
               onChange={handleDiscountChange}
               fullWidth
-              onKeyDown={(e) => {
-                // Allow numbers, backspace, decimal point, and percentage symbol only
-                const allowedKeys = ['Backspace', 'Tab', '.', '%', 'ArrowLeft', 'ArrowRight'];
-                if (
-                  !/[0-9]/.test(e.key) &&
-                  !allowedKeys.includes(e.key)
-                ) {
-                  e.preventDefault(); // Prevent the input of invalid keys
-                }
-              }}
+              type="number"
               sx={{
                 width: '35%',
                 height: '30px', // Set a specific height for the TextField
@@ -284,12 +249,13 @@ export const CheckoutDrawer = () => {
               }}
             />
           </Box>
+
           <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
             <Typography fontSize={14} fontWeight={600}>
               {t('Subtotal')}
             </Typography>
             <Typography fontSize={14} fontWeight={600}>
-              {invoiceDetails?.currencyType} {Number(calculatedSubtotal).toFixed(2)}
+              {invoiceDetails?.currencyType} {invoiceDetails?.subTotal}
             </Typography>
           </Box>
 
