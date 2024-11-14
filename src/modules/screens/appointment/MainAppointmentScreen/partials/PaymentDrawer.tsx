@@ -5,7 +5,7 @@ import {
   usePostInvoicePay,
 } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Box, Divider, H5, InputText } from '@flyksoft/design/components';
@@ -13,6 +13,7 @@ import { ArrowLeft, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
+import { AppContext } from '@flyksoft/app/App';
 import { Menu } from '@mui/material';
 import CustomerBalance from './PaymentButtons/CustomerBalance';
 import GiftCardDetail from './PaymentButtons/GiftCardDetail';
@@ -42,6 +43,7 @@ export const initialPaymentInfo = {
 };
 export const paymentDrawerAtom = atom('');
 export const paymentAtom = atom(initialPaymentInfo);
+
 export const PaymentDrawer = () => {
   const { t } = useTranslation();
   const [paymentMethods, setPaymentMethods] = useState<
@@ -70,6 +72,15 @@ export const PaymentDrawer = () => {
   const [amountValue, setAmountValue] = useState(invoiceDetails?.grandTotal);
 
   const updatePayInfo = usePostInvoicePay(paymentDrawer);
+  const { calculatedSubtotal }: any = useContext(AppContext);
+  const netAmount = (Number(calculatedSubtotal) || 0) + (Number(invoiceDetails?.vatTotal) || 0);
+
+  useEffect(() => {
+    if (invoiceDetails && calculatedSubtotal) {
+      setAmountValue(netAmount.toFixed(2)); // Set the amountValue to netAmount by default
+    }
+  }, [invoiceDetails, calculatedSubtotal]);
+
   const filterNonEmptyValues = (obj) => {
     const newObj = { ...obj };
     if (!newObj.giftCard.id) {
@@ -130,6 +141,12 @@ export const PaymentDrawer = () => {
     }
   }, [payInformation]);
 
+  // useEffect(() => {
+  //   if (remainingBalance) {
+  //     setAmountValue(parseFloat(remainingBalance).toFixed(2));
+  //   }
+  // }, [remainingBalance]);
+
   useEffect(() => {
     if (paymentInfo.total) {
       // Calculate the sum of the amounts in paymentInfo.paymentMethods
@@ -171,12 +188,6 @@ export const PaymentDrawer = () => {
       setOpenWarning(true);
     }
   }, [paymentInfo, remainingBalance]);
-
-  useEffect(() => {
-    if (remainingBalance) {
-      setAmountValue(parseFloat(remainingBalance).toFixed(2));
-    }
-  }, [remainingBalance]);
 
   if (isLoading) return <Loading />;
   console.log("paymentInfo", paymentInfo, paymentInfo?.paymentMethods)
@@ -240,7 +251,8 @@ export const PaymentDrawer = () => {
                   {t('Subtotal')}
                 </Typography>
                 <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                  {t(invoiceDetails?.currencyType!)} {invoiceDetails?.subTotal}
+                  {/* {t(invoiceDetails?.currencyType!)} {invoiceDetails?.subTotal} */}
+                  {t(invoiceDetails?.currencyType!)} {calculatedSubtotal}
                 </Typography>
               </Box>
               <Box
@@ -273,7 +285,7 @@ export const PaymentDrawer = () => {
                 </Typography>
                 <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
                   {t(invoiceDetails?.currencyType!)}{' '}
-                  {invoiceDetails?.grandTotal}
+                  {netAmount}
                 </Typography>
               </Box>
             </Box>

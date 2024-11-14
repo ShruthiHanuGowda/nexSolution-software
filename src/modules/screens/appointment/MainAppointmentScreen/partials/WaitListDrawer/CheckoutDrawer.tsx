@@ -2,12 +2,13 @@ import { IconButton, Menu, MenuItem, styled, TextField, Typography } from '@mui/
 import { useGetAppointmentDetails } from 'apis/Appointment/AppointmentApi';
 import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
-import { useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
 import { ArrowLeft, EditSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 
+import { AppContext } from '@flyksoft/app/App';
 import { AddSaleNotesModal } from '../AddSaleNotesModal';
 import { appointmentInfoDrawerAtom } from '../AppointmentInfoDrawer';
 import CheckoutDetails from '../CheckoutDrawer/CheckoutDetails';
@@ -30,16 +31,26 @@ export const CheckoutDrawer = () => {
   const [openSendReceiptModal, setSendReceiptModal] = useState(false);
   const [openPrintModal, setOpenPrintModal] = useState(false);
   const { data: appointmentDetails } = useGetAppointmentDetails(checkoutDrawer);
-  const setAppointmentInfoDrawer = useSetAtom(
-    appointmentInfoDrawerAtom
-  );
+  const setAppointmentInfoDrawer = useSetAtom(appointmentInfoDrawerAtom);
   const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
   const { t } = useTranslation();
-  const { data: invoiceDetails } = useGetInvoiceDetail(
-    appointmentDetails?.invoice!
-  );
+  const { data: invoiceDetails } = useGetInvoiceDetail(appointmentDetails?.invoice!);
 
-  console.log("invoiceDetails", invoiceDetails)
+  // Track the original subtotal and the calculated subtotal
+
+  const { originalSubtotal, setOriginalSubtotal, calculatedSubtotal, setCalculatedSubtotal }: any = useContext(AppContext);
+
+  useEffect(() => {
+    console.log('calculatedSubtotal updated:', calculatedSubtotal);
+  }, [calculatedSubtotal]);
+
+  useEffect(() => {
+    if (invoiceDetails?.subTotal) {
+      // Initialize original subtotal when invoice details are loaded
+      setOriginalSubtotal(invoiceDetails.subTotal);
+      setCalculatedSubtotal(invoiceDetails.subTotal);
+    }
+  }, [invoiceDetails]);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -48,23 +59,48 @@ export const CheckoutDrawer = () => {
   const handleClose = () => {
     setAnchorEl(null);
   };
+
   const [discount, setDiscount] = useState('');
 
   const handleDiscountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
+    let value = e.target.value.trim(); // Remove extra spaces
 
-    console.log("discount", value, discount)
-
-    // Only update the state if the value is a valid number or empty string
-    if (/^\d*\.?\d*$/.test(value)) {
-      setDiscount(value);
-      setPaymentInfo({
-        ...paymentInfo,
-        discount: value
-      });
-      // Update state with the entered value
+    // Check if the value ends with '%' symbol and remove it
+    const isPercentage = value.endsWith('%');
+    if (isPercentage) {
+      value = value.slice(0, -1); // Remove '%' symbol
     }
+
+    const numericValue = parseFloat(value); // Try to parse the numeric part
+
+    if (value && !isNaN(numericValue)) {
+      if (isPercentage) {
+        // If it's a valid percentage value (between 0 and 100)
+        const percentageValue = numericValue;
+        if (percentageValue >= 0 && percentageValue <= 100) {
+          // Calculate the discount as a percentage of the original subtotal
+          const discountAmount = (originalSubtotal * percentageValue) / 100;
+          setCalculatedSubtotal(originalSubtotal - discountAmount); // Apply percentage discount
+        }
+      } else {
+        // Otherwise, treat it as a fixed discount amount
+        if (numericValue >= 0) {
+          setCalculatedSubtotal(originalSubtotal - numericValue); // Apply fixed discount
+        }
+      }
+    } else {
+      // If the input is invalid, reset the subtotal to the original amount
+      setCalculatedSubtotal(originalSubtotal);
+    }
+
+    // Update the discount value in the state
+    setDiscount(e.target.value);
+    setPaymentInfo({
+      ...paymentInfo,
+      discount: e.target.value,
+    });
   };
+
 
   return (
     <>
@@ -226,10 +262,16 @@ export const CheckoutDrawer = () => {
               value={discount}
               onChange={handleDiscountChange}
               fullWidth
-              type="text" // Ensure the input is numeric
-              // InputProps={{
-              //   startAdornment: <span>{currencyType}</span>, // Optional: Add currency symbol
-              // }}
+              onKeyDown={(e) => {
+                // Allow numbers, backspace, decimal point, and percentage symbol only
+                const allowedKeys = ['Backspace', 'Tab', '.', '%', 'ArrowLeft', 'ArrowRight'];
+                if (
+                  !/[0-9]/.test(e.key) &&
+                  !allowedKeys.includes(e.key)
+                ) {
+                  e.preventDefault(); // Prevent the input of invalid keys
+                }
+              }}
               sx={{
                 width: '35%',
                 height: '30px', // Set a specific height for the TextField
@@ -238,7 +280,6 @@ export const CheckoutDrawer = () => {
                 },
                 '& .MuiInputBase-input': {
                   height: '30px', // Set height of the input field
-                  // padding: '4px 4px', // Adjust padding for the input field
                 },
               }}
             />
@@ -248,7 +289,7 @@ export const CheckoutDrawer = () => {
               {t('Subtotal')}
             </Typography>
             <Typography fontSize={14} fontWeight={600}>
-              {invoiceDetails?.currencyType} {invoiceDetails?.subTotal}
+              {invoiceDetails?.currencyType} {Number(calculatedSubtotal).toFixed(2)}
             </Typography>
           </Box>
 
