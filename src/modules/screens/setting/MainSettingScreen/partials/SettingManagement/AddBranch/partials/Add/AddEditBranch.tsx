@@ -145,6 +145,7 @@ export const AddEditBranch = () => {
       }) as GridProps<'form'>,
     [isInEditMode]
   );
+  console.log("branches service", branch)
   return (
     <Formik<TBranch>
       initialValues={branch || DEFAULT_BRANCH}

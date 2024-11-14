@@ -24,16 +24,17 @@ import {
   useGetServiceDetailsQuery,
   useUpdateServiceMutation,
 } from 'apis/Service/serviceApis';
-import { useGetBranches } from 'apis/settings/Business/branch';
+import { useGetBranches, useGetServiceID } from 'apis/settings/Business/branch';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { Formik, useFormik } from 'formik';
 import { atom, useAtom, useAtomValue } from 'jotai';
 import { useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ServiceSchema } from 'schemas';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { globalErrorAtom, localLoadingAtom } from 'store/jotai/globalAtom';
+
 
 export interface Time {
   isActive: boolean;
@@ -86,6 +87,14 @@ export const AddService = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [imageURLs, setImageURLs] = useState<string[]>([]);
+  const [searchParams] = useSearchParams();
+  // Assuming this script runs in the context of a webpage
+  const url = window.location.href; // Get the current URL
+  // Extract the ID
+  const parts = url.split('/');
+  const itemId = parts[parts.length - 3]; // Get the second last segment
+  console.log(`The extracted ID is: ${itemId}`);
+  const { branch } = useGetServiceID(itemId as string);
   const [proccesingTime, setProccesingTime] = useState<boolean>(false);
   const [showServicePriceHome, setShowServicePriceHome] = useState(false);
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -110,6 +119,8 @@ export const AddService = () => {
   const [alert, setAlert] = useAtom(alertAtom);
 
   const [selectedVat, setSelectedVat] = useState('');
+
+  console.log("branch service", branch)
 
   useEffect(() => {
     if (serviceDetail) {
@@ -260,14 +271,14 @@ export const AddService = () => {
   }, [vats, values.vat]);
 
   const initialValues = {
-    images: [] // Make sure you initialize the form field for images
+    images: branch?.images?.map(image => image.url) || [],  // Map to only URLs // Make sure you initialize the form field for images
   };
 
   return (
     <Formik
       initialValues={initialValues}
       onSubmit={(values) => {
-        console.log(values);
+        console.log("values", values);
       }}
     >
       <Grid {...containerStyles} direction='column'>
@@ -752,7 +763,9 @@ export const AddService = () => {
                 {t('Photos')}
               </Body2>
             </Grid>
-            <UploadImages name='images' multiple />
+            <UploadImages name='images' multiple
+              branchImages={isInEditMode ? branch?.images : []}
+            />
             {/* <Grid item>
               <Body2 fontSize={16} fontWeight={600}>
                 {t('Profile')}

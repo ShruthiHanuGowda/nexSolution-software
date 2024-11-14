@@ -1,6 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import axios, { isAxiosError } from 'axios';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { TBranch, TBranchUpload } from 'types/business';
 
@@ -54,6 +54,33 @@ export const useEditBranch = () => {
 
   return {
     editBranch,
+    isLoading,
+  };
+};
+
+export const useGetServiceID = (branchId?: string) => {
+  console.log("branchId", branchId)
+  const setAlert = useSetAtom(alertAtom);
+  const { data: branch, isLoading } = useQuery({
+    queryKey: ['branch', branchId],
+    queryFn: () =>
+      axios.get(`${BASE_URL}/service/${branchId}/details`).then((x) => x.data),
+    enabled: !!branchId,
+    onError: (e) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error,
+          severity: 'error',
+        });
+      }
+    },
+  });
+
+  console.log("branchbranch", branch)
+
+  return {
+    branch,
     isLoading,
   };
 };

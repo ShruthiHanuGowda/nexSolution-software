@@ -1,7 +1,7 @@
 import { Grid, Stack } from '@mui/material';
 import { useUploadImages } from 'apis/File/fileApi';
 import { useFormikContext } from 'formik';
-import { ChangeEvent, FunctionComponent, useContext, useMemo, useRef } from 'react';
+import { ChangeEvent, FunctionComponent, useContext, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TFile } from 'types/common';
 
@@ -19,12 +19,14 @@ interface Props {
   name: string;
   multiple?: boolean;
   title?: string;
+  branchImages?: TFile[];
 }
 
 const UploadImages: FunctionComponent<Props> = ({
   name,
   multiple,
   title = 'Upload image(s)',
+  branchImages = [], // Default to an empty array if not provided
 }) => {
   const { t } = useTranslation();
   const { mutateAsync: uploadFile, data, error, isLoading: uploadingFiles } = useUploadImages();
@@ -44,6 +46,15 @@ const UploadImages: FunctionComponent<Props> = ({
         ((formik.values as any)?.[name] as TFile),
     [formik.values]
   );
+
+  console.log("branchImages", branchImages)
+
+  // Effect to sync branchImages with Formik if the field value is empty (edit mode)
+  useEffect(() => {
+    if (branchImages.length > 0 && !Array.isArray(fieldValue) && !fieldValue) {
+      formik.setFieldValue(name, branchImages); // Only set if fieldValue is not an array and is empty
+    }
+  }, [branchImages, fieldValue, formik, name]);
 
   async function onImageChange(e: ChangeEvent<HTMLInputElement>) {
     if (e.target.files) {
