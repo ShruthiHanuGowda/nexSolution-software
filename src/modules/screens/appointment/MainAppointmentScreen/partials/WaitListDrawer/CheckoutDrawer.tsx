@@ -63,11 +63,8 @@ export const CheckoutDrawer = () => {
     }
 
     // If input is empty, set discount to 0
-    if (value === '') {
-      setDiscount(0);
-    } else {
-      setDiscount(parseFloat(value));
-    }
+    const discountValue = value === '' ? 0 : parseFloat(value);
+    setDiscount(discountValue);
 
     // Clear the previous timeout (if any)
     if (timeoutRef.current) {
@@ -79,15 +76,23 @@ export const CheckoutDrawer = () => {
       try {
         setIsSaving(true);
 
-        if (value === '') return; // Don't make an API call if the discount is cleared
+        // Make the API call even when the discount is cleared (i.e., when discountValue is 0)
+        if (discountValue === 0) {
+          const response = await axios.post(`${BASE_URL}/invoice/${invoiceDetails?.id}/addDiscount`, {
+            discount: 0, // Send 0 as the discount value
+          });
 
-        const response = await axios.post(`${BASE_URL}/invoice/${invoiceDetails?.id}/addDiscount`, {
-          discount: parseFloat(value), // Send the discount value as a number
-        });
+          console.log('API Response:', response.data);
+          await refetch(); // Optionally refetch invoice details
+        } else if (value !== '') {
+          // Only make an API call if the discount is a non-zero value
+          const response = await axios.post(`${BASE_URL}/invoice/${invoiceDetails?.id}/addDiscount`, {
+            discount: discountValue,
+          });
 
-        console.log('API Response:', response.data);
-        await refetch();
-        // Optionally handle the response or show a success message
+          console.log('API Response:', response.data);
+          await refetch(); // Optionally refetch invoice details
+        }
       } catch (err) {
         console.error('Error submitting discount:', err);
       } finally {
