@@ -388,7 +388,7 @@ export const PaymentDrawer = () => {
                         </Typography>
                       </Box>
                     )}
-                    {/* {paymentInfo.giftCard.balance && (
+                    {paymentInfo.giftCard.balance && (
                       <Box
                         sx={{ display: 'flex', justifyContent: 'space-between' }}
                       >
@@ -399,7 +399,7 @@ export const PaymentDrawer = () => {
                           {paymentInfo.giftCard.balance}
                         </Typography>
                       </Box>
-                    )} */}
+                    )}
                     {parseFloat(remainingBalance).toFixed(2) && (
                       <Box
                         sx={{ display: 'flex', justifyContent: 'space-between' }}

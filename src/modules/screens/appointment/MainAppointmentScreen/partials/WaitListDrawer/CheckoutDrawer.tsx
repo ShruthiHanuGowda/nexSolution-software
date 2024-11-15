@@ -2,7 +2,7 @@ import { CircularProgress, IconButton, Menu, MenuItem, styled, TextField, Typogr
 import { useGetAppointmentDetails } from 'apis/Appointment/AppointmentApi';
 import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
@@ -23,9 +23,11 @@ import { SendReceiptModal } from '../SendReceiptModal';
 
 export const checkoutDrawerAtom = atom('');
 export const checkoutDrawerInvoiceAtom = atom('');
+export const discountDrawerInvoiceAtom = atom(0);
 export const CheckoutDrawer = () => {
   const [checkoutDrawer, setCheckoutDrawer] = useAtom(checkoutDrawerAtom);
   const [checkoutDrawerInvoice, setCheckoutDrawerInvoice] = useAtom(checkoutDrawerInvoiceAtom);
+  const [discountDrawerInvoice, setDiscountDrawerInvoice] = useAtom(discountDrawerInvoiceAtom);
   const [anchorEl, setAnchorEl] = useState(null);
   const setPaymentDrawer = useSetAtom(paymentDrawerAtom);
   const [openSaleNoteModal, setOpenSaleNoteModal] = useState(false);
@@ -41,6 +43,8 @@ export const CheckoutDrawer = () => {
     appointmentDetails?.invoice!
   );
 
+  console.log("invoiceDetails", invoiceDetails)
+
   const [isSaving, setIsSaving] = useState(false);
   const [subtotal, setSubtotal] = useState<number | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -52,6 +56,11 @@ export const CheckoutDrawer = () => {
   const handleClose = () => {
     setAnchorEl(null);
   };
+
+
+  useEffect(() => {
+    setDiscount(invoiceDetails?.discountPercent)
+  }, [])
 
   // Debounced API call for discount
   const handleDiscountChange = (e) => {
@@ -65,7 +74,7 @@ export const CheckoutDrawer = () => {
     // If input is empty, set discount to 0
     const discountValue = value === '' ? 0 : parseFloat(value);
     setDiscount(discountValue);
-
+    // setDiscountDrawerInvoice(discountValue);
     // Clear the previous timeout (if any)
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
