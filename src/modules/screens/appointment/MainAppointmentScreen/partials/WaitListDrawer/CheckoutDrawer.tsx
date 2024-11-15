@@ -42,7 +42,7 @@ export const CheckoutDrawer = () => {
   );
 
   const [isSaving, setIsSaving] = useState(false);
-
+  const [subtotal, setSubtotal] = useState<number | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const handleClick = (event) => {

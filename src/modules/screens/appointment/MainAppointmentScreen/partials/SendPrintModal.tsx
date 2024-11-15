@@ -854,6 +854,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                             }}
                           >
                             {[
+                              { label: 'Discount', value: invoiceDetails?.discountAmount, translation: 'الخصم' },
                               { label: receiptOptions?.subtotalText, value: invoiceDetails?.subTotal, translation: 'المجموع الفرعي' },
                               { label: 'Vat Total', value: invoiceDetails?.vatTotal, translation: 'إجمالي ضريبة القيمة المضافة' },
                               { label: 'Tip Total', value: invoiceDetails?.tipTotal, translation: 'إجمالي البقشيش' },
