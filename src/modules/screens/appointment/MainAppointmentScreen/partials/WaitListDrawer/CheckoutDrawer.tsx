@@ -1,8 +1,8 @@
-import { IconButton, Menu, MenuItem, styled, TextField, Typography } from '@mui/material';
+import { CircularProgress, IconButton, Menu, MenuItem, styled, TextField, Typography } from '@mui/material';
 import { useGetAppointmentDetails } from 'apis/Appointment/AppointmentApi';
 import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
 import { atom, useAtom, useSetAtom } from 'jotai';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
@@ -37,9 +37,14 @@ export const CheckoutDrawer = () => {
     appointmentInfoDrawerAtom
   );
   const { t } = useTranslation();
-  const { data: invoiceDetails } = useGetInvoiceDetail(
+  const { data: invoiceDetails, refetch, isLoading } = useGetInvoiceDetail(
     appointmentDetails?.invoice!
   );
+
+  const [isSaving, setIsSaving] = useState(false);
+
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -48,7 +53,8 @@ export const CheckoutDrawer = () => {
     setAnchorEl(null);
   };
 
-  const handleDiscountChange = async (e) => {
+  // Debounced API call for discount
+  const handleDiscountChange = (e) => {
     const value = e.target.value;
 
     // Only allow valid numbers (you can add more validations here)
@@ -56,25 +62,39 @@ export const CheckoutDrawer = () => {
       return; // Ignore invalid input (non-numeric characters)
     }
 
-    setDiscount(value);
-
-    // Only send to API if the value is a valid number
+    // If input is empty, set discount to 0
     if (value === '') {
-      return; // Don't call the API if there's no value
+      setDiscount(0);
+    } else {
+      setDiscount(parseFloat(value));
     }
-    try {
-      // Send the discount value to your API
-      const response = await axios.post(`${BASE_URL}/invoice/${invoiceDetails?.id}/addDiscount`, {
-        discount: parseFloat(value), // Send the discount value as a number
-      });
 
-      console.log('API Response:', response.data);
-      // Optionally handle the response or show a success message
-    } catch (err) {
-      console.error('Error submitting discount:', err);
+    // Clear the previous timeout (if any)
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
     }
+
+    // Set a new timeout to trigger the API call after 500ms
+    timeoutRef.current = setTimeout(async () => {
+      try {
+        setIsSaving(true);
+
+        if (value === '') return; // Don't make an API call if the discount is cleared
+
+        const response = await axios.post(`${BASE_URL}/invoice/${invoiceDetails?.id}/addDiscount`, {
+          discount: parseFloat(value), // Send the discount value as a number
+        });
+
+        console.log('API Response:', response.data);
+        await refetch();
+        // Optionally handle the response or show a success message
+      } catch (err) {
+        console.error('Error submitting discount:', err);
+      } finally {
+        setIsSaving(false); // Reset the saving/loading state
+      }
+    }, 500); // Debounce delay of 500ms
   };
-
 
   return (
     <>
@@ -236,7 +256,7 @@ export const CheckoutDrawer = () => {
               value={discount}
               onChange={handleDiscountChange}
               fullWidth
-              type="number"
+              type="text"
               sx={{
                 width: '35%',
                 height: '30px', // Set a specific height for the TextField
@@ -255,7 +275,12 @@ export const CheckoutDrawer = () => {
               {t('Subtotal')}
             </Typography>
             <Typography fontSize={14} fontWeight={600}>
-              {invoiceDetails?.currencyType} {invoiceDetails?.subTotal}
+              {/* {invoiceDetails?.currencyType} {invoiceDetails?.subTotal} */}
+              {isLoading ? (
+                <CircularProgress size={20} />
+              ) : (
+                `${invoiceDetails?.currencyType} ${invoiceDetails?.subTotal}`
+              )}
             </Typography>
           </Box>
 
