@@ -62,53 +62,47 @@ export const CheckoutDrawer = () => {
     setDiscount(invoiceDetails?.discountPercent)
   }, [])
 
-  // Debounced API call for discount
   const handleDiscountChange = (e) => {
     const value = e.target.value;
 
-    // Only allow valid numbers (you can add more validations here)
-    if (!/^\d*\.?\d*$/.test(value)) {
-      return; // Ignore invalid input (non-numeric characters)
+    // Allow only numbers, optional decimal, and optionally '%' symbol at the end
+    if (!/^\d*\.?\d*%?$/.test(value)) {
+      return; // Prevent any invalid characters
     }
 
-    // If input is empty, set discount to 0
-    const discountValue = value === '' ? 0 : parseFloat(value);
-    setDiscount(discountValue);
-    // setDiscountDrawerInvoice(discountValue);
-    // Clear the previous timeout (if any)
+    // Update state to show the user input (with or without '%')
+    setDiscount(value);
+
+    // If input is empty, set discountValue to 0
+    if (value === '') {
+      return; // Don't send anything to the API if it's empty
+    }
+
+    // Debounce the API call to avoid unnecessary requests
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
     }
 
-    // Set a new timeout to trigger the API call after 500ms
+    // Debounced API call
     timeoutRef.current = setTimeout(async () => {
       try {
         setIsSaving(true);
 
-        // Make the API call even when the discount is cleared (i.e., when discountValue is 0)
-        if (discountValue === 0) {
-          const response = await axios.post(`${BASE_URL}/invoice/${invoiceDetails?.id}/addDiscount`, {
-            discount: 0, // Send 0 as the discount value
-          });
+        // Send the discount value to the API (send exactly what the user entered)
+        await axios.post(`${BASE_URL}/invoice/${invoiceDetails?.id}/addDiscount`, {
+          discount: value, // Send the value exactly as entered (with or without '%')
+        });
 
-          console.log('API Response:', response.data);
-          await refetch(); // Optionally refetch invoice details
-        } else if (value !== '') {
-          // Only make an API call if the discount is a non-zero value
-          const response = await axios.post(`${BASE_URL}/invoice/${invoiceDetails?.id}/addDiscount`, {
-            discount: discountValue,
-          });
-
-          console.log('API Response:', response.data);
-          await refetch(); // Optionally refetch invoice details
-        }
+        // Optionally refetch invoice details
+        await refetch();
       } catch (err) {
         console.error('Error submitting discount:', err);
       } finally {
-        setIsSaving(false); // Reset the saving/loading state
+        setIsSaving(false);
       }
-    }, 500); // Debounce delay of 500ms
+    }, 500); // Debounced API call delay
   };
+
 
   return (
     <>
