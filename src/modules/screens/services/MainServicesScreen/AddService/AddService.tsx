@@ -6,7 +6,6 @@ import {
   InputText,
   MenuItem,
 } from '@flyksoft/design/components';
-import UploadImages from '@flyksoft/design/components/formik/UploadImages';
 import {
   FormControlLabel,
   Grid,
@@ -34,6 +33,7 @@ import { useLocation, useNavigate, useParams, useSearchParams } from 'react-rout
 import { ServiceSchema } from 'schemas';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { globalErrorAtom, localLoadingAtom } from 'store/jotai/globalAtom';
+import UploadImages from './UploadImages';
 
 
 export interface Time {
@@ -105,7 +105,7 @@ export const AddService = () => {
   const { id } = useParams();
   const { extractFileName }: any = useContext(AppContext);
   console.log("extractFileNamettt", extractFileName)
-  const { data: serviceDetail } = useGetServiceDetailsQuery(id!);
+  const { data: serviceDetail, isLoading, refetch } = useGetServiceDetailsQuery(id!);
 
   const { data: categories } = useFetchCategoriesQuery('service');
 
@@ -270,13 +270,24 @@ export const AddService = () => {
     setSelectedVat(vat?.amount != null ? String(vat?.amount) : 'Select an option');
   }, [vats, values.vat]);
 
+  useEffect(() => {
+    refetch(); // Manually trigger refetch on page load or when the component mounts
+  }, [refetch]);
+
   const initialValues = {
     images: branch?.images?.map(image => image.url) || [],  // Map to only URLs // Make sure you initialize the form field for images
   };
 
+  console.log("initialValues images", initialValues)
+
+  if (isLoading) {
+    return <div>Loading...</div>; // Loading state while the data is being fetched
+  }
+
   return (
     <Formik
       initialValues={initialValues}
+      enableReinitialize={true}
       onSubmit={(values) => {
         console.log("values", values);
       }}

@@ -80,7 +80,7 @@ export const App: React.FC = () => {
   const [detail, setDetail] = useState("");
   const [createdVal, setCreatedVal] = useState("");
   const [addEmployeeList, setAddEmployeeList] = useState("");
-  const [extractFileName, setExtractFileName] = useState<string>('');
+  const [extractFileName, setExtractFileName] = useState<string[]>([]);
   const [originalSubtotal, setOriginalSubtotal] = useState<number>();
   const [calculatedSubtotal, setCalculatedSubtotal] = useState<number>();
 

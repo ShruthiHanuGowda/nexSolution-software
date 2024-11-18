@@ -104,7 +104,7 @@ export const PermissionUserProfile = ({
       </div>
       {dropDown && (
         <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
-          <SwitchChangerLongType
+          {/* <SwitchChangerLongType
             onChange={(e) => handleIndividualPermissionChange('changeOwnWorkSchedule', e.target.checked)}
             checked={props.changeOwnWorkSchedule}
             label={
@@ -133,6 +133,78 @@ export const PermissionUserProfile = ({
               </Body1>
             }
             subTitle={t('Grants access to Daily Totals and Weekly Totals (i.e. number of services, service tips, etc) from the mobile app menu.')}
+          /> */}
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                changeOwnWorkSchedule: e.target.checked,
+              }));
+
+              updateEmployeePermissions({
+                ...employeePermissions,
+                changeOwnWorkSchedule: e.target.checked
+              });
+            }}
+            checked={props.changeOwnWorkSchedule}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can change own work schedule')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'Set modify and override work schedule via their User Profile menu.'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                changeOwnServiceAssignments:
+                  e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                changeOwnServiceAssignments: e.target.checked
+              });
+            }}
+            checked={props.changeOwnServiceAssignments}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can change own service assignments')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'Assign/unassign themselves to services via their User Profile menu. Grants of their own default service prices and durations.'
+            )}
+          />
+
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                viewOwnDailyOrWeeklyTotals: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                viewOwnDailyOrWeeklyTotals: e.target.checked
+              });
+            }}
+            checked={props.viewOwnDailyOrWeeklyTotals}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can view own daily/weekly totals')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'Grants access to Daily Totals and Weekly Totals (i.e. number of services, service tips, etc) from the mobile app menu.'
+            )}
           />
         </Box>
       )}

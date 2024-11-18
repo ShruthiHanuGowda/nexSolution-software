@@ -87,7 +87,7 @@ export const PermissionProducts = ({
 
       {dropDown && (
         <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
-          <SwitchChangerLongType
+          {/* <SwitchChangerLongType
             checked={props.manageProducts}
             onChange={(e) => handleIndividualPermissionChange('manageProducts', e.target.checked)}
             label={
@@ -106,6 +106,51 @@ export const PermissionProducts = ({
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
                 {t('Can manage purchase orders')}
               </Body1>
+            }
+            subTitle={t('Create, edit, and receive purchase orders.')}
+          /> */}
+          <SwitchChangerLongType
+            checked={props.manageProducts}
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                manageProducts: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                manageProducts: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can manage products')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'Create, change, delete products. Allows manual inventory changes. Not required to add products during checkout.'
+            )}
+          />
+          <SwitchChangerLongType
+            checked={props.managePurchaseOrders}
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                managePurchaseOrders: e.target.checked,
+              }));
+
+              updateEmployeePermissions({
+                ...employeePermissions,
+                managePurchaseOrders: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can manage purchase orders')}
+                </Body1>
+              </>
             }
             subTitle={t('Create, edit, and receive purchase orders.')}
           />

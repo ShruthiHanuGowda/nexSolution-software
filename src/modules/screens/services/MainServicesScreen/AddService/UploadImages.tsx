@@ -26,60 +26,72 @@ const UploadImages: FunctionComponent<Props> = ({
   name,
   multiple,
   title = 'Upload image(s)',
-  branchImages = [], // Default to an empty array if not provided
+  branchImages = [],
 }) => {
   const { t } = useTranslation();
   const { mutateAsync: uploadFile, data, error, isLoading: uploadingFiles } = useUploadImages();
-  const { extractFileName, setExtractFileName, }: any = useContext(AppContext);
-  // console.log("uploadFile", extractFileName)
+  const { extractFileName, setExtractFileName }: any = useContext(AppContext);
   const formik = useFormikContext();
   const hiddenFileInput = useRef<HTMLInputElement>(null);
   const handleSelectImage = () => {
     hiddenFileInput.current?.click();
   };
+
   const fieldValue = useMemo(
     () =>
       multiple
-        ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        ((formik.values as any)?.[name] as TFile[])
-        : // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        ((formik.values as any)?.[name] as TFile),
+        ? (formik.values as any)?.[name] as TFile[]
+        : (formik.values as any)?.[name] as TFile,
     [formik.values]
   );
 
   async function onImageChange(e: ChangeEvent<HTMLInputElement>) {
     if (e.target.files) {
-      const res = (await uploadFile([...e.target.files])) as {
-        results: TFile[];
-      };
-      if (res) {
-        const newFileNames = Array.isArray(res.results)
-          ? res.results.map(file => file.file).filter(Boolean).join(', ')
-          : '';
-        setExtractFileName(newFileNames); // Save extracted file names to state
-        if (multiple) {
-          formik.setFieldValue(name, [
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            ...((fieldValue as any[]) ?? []),
-            ...res.results,
+      try {
+        // Upload the files
+        const res = await uploadFile([...e.target.files]) as { results: TFile[] };
+
+        if (res?.results && Array.isArray(res.results)) {
+          // Extract file names into an array
+          const newFileNames = res.results
+            .map(file => file.file)
+            .filter(Boolean);
+
+          setExtractFileName(prevFilePaths => [
+            ...prevFilePaths,
+            ...newFileNames,
           ]);
-        } else {
-          formik.setFieldValue(name, res.results[0]);
+
+          if (multiple) {
+            const currentValue = Array.isArray(fieldValue) ? fieldValue : [];
+            formik.setFieldValue(name, [...currentValue, ...res.results]);
+          } else {
+            formik.setFieldValue(name, res.results[0]);
+          }
         }
+      } catch (error) {
+        console.error('File upload failed', error);
       }
     }
   }
 
   const handlePictureDelete = (link: TFile) => {
+    console.log('Deleting image:', link);
+
+    // Remove the file from Formik field value
     if (Array.isArray(fieldValue)) {
-      formik.setFieldValue(
-        name,
-        fieldValue?.filter((i) => i.url !== link.url) || []
-      );
+      const updatedImages = fieldValue.filter((image) => image.url !== link.url);
+      formik.setFieldValue(name, updatedImages); // Update Formik's value with the filtered array
     } else {
-      formik.setFieldValue(name, undefined);
+      formik.setFieldValue(name, undefined); // If single file, reset the value
     }
+
+    // Remove the file from extractFileName state (AppContext)
+    setExtractFileName((prevFilePaths: string[]) =>
+      prevFilePaths.filter((filePath) => filePath !== link.file) // Assuming `link.file` holds the path
+    );
   };
+
   return (
     <Stack direction='column'>
       <Grid item mt={4} sx={{ display: 'flex', justifyContent: 'row' }}>
@@ -111,19 +123,10 @@ const UploadImages: FunctionComponent<Props> = ({
       </Grid>
       <Grid container mt={2}>
         {Array.isArray(fieldValue)
-          ? fieldValue?.map((item, i) => (
-            <ImageFile
-              key={i}
-              item={item}
-              handleDelete={handlePictureDelete}
-            />
+          ? fieldValue.map((item, i) => (
+            <ImageFile key={i} item={item} handleDelete={handlePictureDelete} />
           ))
-          : !!fieldValue && (
-            <ImageFile
-              item={fieldValue as TFile}
-              handleDelete={handlePictureDelete}
-            />
-          )}
+          : !!fieldValue && <ImageFile item={fieldValue} handleDelete={handlePictureDelete} />}
       </Grid>
     </Stack>
   );

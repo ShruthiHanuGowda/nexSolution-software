@@ -67,7 +67,7 @@ export const PermissionReports = ({
 
       {dropDown && (
         <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
-          <SwitchChangerLongType
+          {/* <SwitchChangerLongType
             onChange={(e) => {
               const newChecked = e.target.checked;
               setEmployeePermission((prevState) => ({
@@ -84,6 +84,27 @@ export const PermissionReports = ({
               <Body1 sx={{ mb: 1, fontWeight: 600 }}>
                 {t('Can access company reports')}
               </Body1>
+            }
+            subTitle={t('Grants access to all available reports')}
+            checked={props.accessCompanyReports}
+          /> */}
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access company reports')}
+                </Body1>
+              </>
             }
             subTitle={t('Grants access to all available reports')}
             checked={props.accessCompanyReports}

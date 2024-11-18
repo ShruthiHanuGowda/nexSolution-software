@@ -526,7 +526,7 @@ const updateService = async (
   console.log("extractFileNameextractFileName", extractFileName)
   const serviceToUpdate = {
     ...updatedService, // Spread the existing properties of updatedService
-    images: [extractFileName], // Add extractFileName to the object
+    images: extractFileName, // Add extractFileName to the object
   };
   const response = await fetch(`${BASE_URL}/service`, {
     method: 'PUT',
