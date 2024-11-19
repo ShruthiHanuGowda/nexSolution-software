@@ -30,7 +30,7 @@ const UploadImages: FunctionComponent<Props> = ({
 }) => {
   const { t } = useTranslation();
   const { mutateAsync: uploadFile, data, error, isLoading: uploadingFiles } = useUploadImages();
-  const { extractFileName, setExtractFileName }: any = useContext(AppContext);
+  const { extractFileName, setExtractFileName, extractFileURL, setExtractFileURL }: any = useContext(AppContext);
   const formik = useFormikContext();
   const hiddenFileInput = useRef<HTMLInputElement>(null);
   const handleSelectImage = () => {
@@ -54,14 +54,22 @@ const UploadImages: FunctionComponent<Props> = ({
         if (res?.results && Array.isArray(res.results)) {
           // Extract file names into an array
           const newFileNames = res.results
+            .map(file => file.url)
+            .filter(Boolean);
+
+          const newURLNames = res.results
             .map(file => file.file)
             .filter(Boolean);
 
-          setExtractFileName(prevFilePaths => [
-            ...prevFilePaths,
-            ...newFileNames,
-          ]);
+          setExtractFileName(prevFiles => {
+            const updatedFiles = [...prevFiles, ...newFileNames];
+            return updatedFiles; // Return the new state
+          });
 
+          setExtractFileURL(prevFiles => {
+            const updatedFiles = [...prevFiles, ...newURLNames];
+            return updatedFiles; // Return the new state
+          })
           if (multiple) {
             const currentValue = Array.isArray(fieldValue) ? fieldValue : [];
             formik.setFieldValue(name, [...currentValue, ...res.results]);
@@ -76,17 +84,13 @@ const UploadImages: FunctionComponent<Props> = ({
   }
 
   const handlePictureDelete = (link: TFile) => {
-    console.log('Deleting image:', link);
-
     // Remove the file from Formik field value
     if (Array.isArray(fieldValue)) {
       const updatedImages = fieldValue.filter((image) => image !== link);
-      console.log("updatedImagesssssss", updatedImages)
-      formik.setFieldValue(name, updatedImages); // Update Formik's value with the filtered array
-      // Remove the file from extractFileName state (AppContext)
+      formik.setFieldValue(name, updatedImages);
       setExtractFileName(updatedImages);
     } else {
-      formik.setFieldValue(name, undefined); // If single file, reset the value
+      formik.setFieldValue(name, undefined);
     }
   };
 

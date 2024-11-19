@@ -18,6 +18,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { Checkbox, ListItemText, Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
 import { Category, useFetchCategoriesQuery } from 'apis/Category/categoryApi';
+import { useUploadImages } from 'apis/File/fileApi';
 import {
   useCreateServiceMutation,
   useGetServiceDetailsQuery,
@@ -87,7 +88,7 @@ export const AddService = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
-  const [imageURLs, setImageURLs] = useState<string[]>([]);
+  // const [imageURLs, setImageURLs] = useState<string[]>([]);
   const [searchParams] = useSearchParams();
   // Assuming this script runs in the context of a webpage
   const url = window.location.href; // Get the current URL
@@ -104,26 +105,19 @@ export const AddService = () => {
   const [, setError] = useAtom(globalErrorAtom);
   const [loading, setLoading] = useAtom(localLoadingAtom);
   const { id } = useParams();
-  const { extractFileName, setExtractFileName }: any = useContext(AppContext);
-  console.log("extractFileNamettt", extractFileName)
+  const { extractFileName, setExtractFileName, extractFileURL, setExtractFileURL }: any = useContext(AppContext);
   const { data: serviceDetail, isLoading, refetch } = useGetServiceDetailsQuery(id!);
+  const { data: uploadedURL } = useUploadImages();
+  const uploadedData = uploadedURL?.results?.map((item) => item.url)
   // const AlreadyUploadedimages = serviceDetail?.images?.map((item) => item.file);
   // console.log("AlreadyUploadedimagesbefore", AlreadyUploadedimages)
-
   const { data: categories } = useFetchCategoriesQuery('service');
-
   const { data: vats, isLoading: isVatLoading } = useGetVatsQuery();
-
   const { branches } = useGetBranches();
-
   const createServiceMutation = useCreateServiceMutation();
-
-  const updateServiceMutation = useUpdateServiceMutation(extractFileName);
+  const updateServiceMutation = useUpdateServiceMutation(extractFileURL);
   const [alert, setAlert] = useAtom(alertAtom);
-
   const [selectedVat, setSelectedVat] = useState('');
-
-  console.log("branch service", branch)
 
   useEffect(() => {
     if (serviceDetail) {
@@ -144,8 +138,10 @@ export const AddService = () => {
         serviceAtHomePrice: serviceDetail?.serviceAtHomePrice ?? 0,
         images: serviceDetail?.images?.map((item) => item),
       });
-      const imageUrls = serviceDetail.images.map((image) => image.file);
+      const imageUrls = serviceDetail.images.map((image) => image.url);
       setExtractFileName(imageUrls)
+      const imageFileUrls = serviceDetail.images.map((image) => image.file);
+      setExtractFileURL(imageFileUrls)
       setProccesingTime(serviceDetail?.processingTime?.isActive);
       setShowServicePriceHome(serviceDetail?.serviceAtHome);
     }
@@ -187,6 +183,7 @@ export const AddService = () => {
   const onSubmit = async (values, actions) => {
     if (isInEditMode) {
       setLoading(true);
+      setExtractFileName(prevItems => [...prevItems, uploadedData])
       // setExtractFileName([...values])
       updateServiceMutation({ ...values, id: id }, {
         onSuccess: () => {
@@ -225,10 +222,19 @@ export const AddService = () => {
 
   const handlePictureDelete = (link: string) => {
     let newImagesUrls: any[] = [];
-    newImagesUrls = imageURLs.filter((image) => {
+    let newImagesFile: any[] = [];
+    const findValue = serviceDetail?.images;
+    const foundItem = findValue.find(item => item.url === link);
+    const foundFile = foundItem.file
+    newImagesUrls = extractFileName.filter((image) => {
       return image !== link;
     });
-    setImageURLs(newImagesUrls);
+
+    newImagesFile = extractFileURL.filter((file) => {
+      return file !== foundFile;
+    });
+    setExtractFileURL(newImagesFile)
+    setExtractFileName(newImagesUrls);
   };
 
   const {
@@ -280,19 +286,13 @@ export const AddService = () => {
     refetch(); // Manually trigger refetch on page load or when the component mounts
   }, [refetch]);
 
-  const initialValues = {
-    images: branch?.images?.map(image => image.url) || [],  // Map to only URLs // Make sure you initialize the form field for images
-  };
-
-  console.log("initialValues images", initialValues)
-
   if (isLoading) {
     return <div>Loading...</div>; // Loading state while the data is being fetched
   }
 
   return (
     <Formik
-      initialValues={initialValues}
+      initialValues={extractFileName}
       enableReinitialize={true}
       onSubmit={(values) => {
         console.log("values", values);
@@ -781,7 +781,7 @@ export const AddService = () => {
               </Body2>
             </Grid>
             <UploadImages name='images' multiple
-              branchImages={isInEditMode ? branch?.images : []}
+              branchImages={isInEditMode ? extractFileName : []}
             />
             {/* <Grid item>
               <Body2 fontSize={16} fontWeight={600}>
@@ -791,11 +791,9 @@ export const AddService = () => {
             <Grid mt={3}>
               <TextImageUploader setImage={(url: string) => setImageURLs([url])} />
             </Grid> */}
-            {isInEditMode && console.log("In edit mode")}
-            {!isInEditMode && console.log("Not in edit mode")}
             <Grid container mt={2}>
 
-              {imageURLs.map((item) => (
+              {extractFileName.map((item) => (
                 <ImageFile item={item} handleDelete={handlePictureDelete} />
               ))}
             </Grid>

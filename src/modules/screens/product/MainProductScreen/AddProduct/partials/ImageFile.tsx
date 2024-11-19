@@ -19,7 +19,6 @@ type PropsWithoutDelete = {
 type Props = PropsWithDelete | PropsWithoutDelete;
 
 export const ImageFile: FunctionComponent<Props> = (props) => {
-  console.log("props.item.url", props.item)
   const imageUrl = typeof props.item === 'string' ? props.item : props.item?.url;
 
   return (
