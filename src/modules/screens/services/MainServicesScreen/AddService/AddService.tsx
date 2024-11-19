@@ -82,6 +82,7 @@ const initialState = {
 };
 export const serviceStateAtom = atom<Service>(initialState);
 
+
 export const AddService = () => {
   const theme = useTheme();
   const navigate = useNavigate();
@@ -103,9 +104,11 @@ export const AddService = () => {
   const [, setError] = useAtom(globalErrorAtom);
   const [loading, setLoading] = useAtom(localLoadingAtom);
   const { id } = useParams();
-  const { extractFileName }: any = useContext(AppContext);
+  const { extractFileName, setExtractFileName }: any = useContext(AppContext);
   console.log("extractFileNamettt", extractFileName)
   const { data: serviceDetail, isLoading, refetch } = useGetServiceDetailsQuery(id!);
+  // const AlreadyUploadedimages = serviceDetail?.images?.map((item) => item.file);
+  // console.log("AlreadyUploadedimagesbefore", AlreadyUploadedimages)
 
   const { data: categories } = useFetchCategoriesQuery('service');
 
@@ -141,6 +144,8 @@ export const AddService = () => {
         serviceAtHomePrice: serviceDetail?.serviceAtHomePrice ?? 0,
         images: serviceDetail?.images?.map((item) => item),
       });
+      const imageUrls = serviceDetail.images.map((image) => image.file);
+      setExtractFileName(imageUrls)
       setProccesingTime(serviceDetail?.processingTime?.isActive);
       setShowServicePriceHome(serviceDetail?.serviceAtHome);
     }
@@ -182,6 +187,7 @@ export const AddService = () => {
   const onSubmit = async (values, actions) => {
     if (isInEditMode) {
       setLoading(true);
+      // setExtractFileName([...values])
       updateServiceMutation({ ...values, id: id }, {
         onSuccess: () => {
           setLoading(false);

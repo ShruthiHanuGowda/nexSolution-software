@@ -80,16 +80,14 @@ const UploadImages: FunctionComponent<Props> = ({
 
     // Remove the file from Formik field value
     if (Array.isArray(fieldValue)) {
-      const updatedImages = fieldValue.filter((image) => image.url !== link.url);
+      const updatedImages = fieldValue.filter((image) => image !== link);
+      console.log("updatedImagesssssss", updatedImages)
       formik.setFieldValue(name, updatedImages); // Update Formik's value with the filtered array
+      // Remove the file from extractFileName state (AppContext)
+      setExtractFileName(updatedImages);
     } else {
       formik.setFieldValue(name, undefined); // If single file, reset the value
     }
-
-    // Remove the file from extractFileName state (AppContext)
-    setExtractFileName((prevFilePaths: string[]) =>
-      prevFilePaths.filter((filePath) => filePath !== link.file) // Assuming `link.file` holds the path
-    );
   };
 
   return (
