@@ -2,19 +2,20 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 
 export const ImageFile = ({ item, handleDelete }) => {
+  console.log("am i here too", item)
   return (
     <Grid
       sx={{
         borderRadius: (theme: any) => theme.spacing(2.5),
         border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
         p: 1,
-        pr: 2,
-        pl: 2,
+        pr: 1,
+        pl: 1,
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
         flexDirection: 'row',
-        minWidth: '250px',
+        minWidth: '200px',
       }}
       item
       lg={2}

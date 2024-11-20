@@ -119,6 +119,8 @@ export const AddService = () => {
   const [alert, setAlert] = useAtom(alertAtom);
   const [selectedVat, setSelectedVat] = useState('');
 
+  console.log("extractFileName", extractFileName)
+
   useEffect(() => {
     if (serviceDetail) {
       // Set Formik values based on serviceDetail
@@ -138,9 +140,9 @@ export const AddService = () => {
         serviceAtHomePrice: serviceDetail?.serviceAtHomePrice ?? 0,
         images: serviceDetail?.images?.map((item) => item),
       });
-      const imageUrls = serviceDetail.images.map((image) => image.url);
+      const imageUrls = serviceDetail?.images?.map((image) => image?.url);
       setExtractFileName(imageUrls)
-      const imageFileUrls = serviceDetail.images.map((image) => image.file);
+      const imageFileUrls = serviceDetail?.images?.map((image) => image?.file);
       setExtractFileURL(imageFileUrls)
       setProccesingTime(serviceDetail?.processingTime?.isActive);
       setShowServicePriceHome(serviceDetail?.serviceAtHome);
@@ -224,13 +226,13 @@ export const AddService = () => {
     let newImagesUrls: any[] = [];
     let newImagesFile: any[] = [];
     const findValue = serviceDetail?.images;
-    const foundItem = findValue.find(item => item.url === link);
-    const foundFile = foundItem.file
+    const foundItem = findValue?.find(item => item?.url === link);
+    const foundFile = foundItem?.file
     newImagesUrls = extractFileName.filter((image) => {
       return image !== link;
     });
 
-    newImagesFile = extractFileURL.filter((file) => {
+    newImagesFile = extractFileURL?.filter((file) => {
       return file !== foundFile;
     });
     setExtractFileURL(newImagesFile)
@@ -792,9 +794,8 @@ export const AddService = () => {
               <TextImageUploader setImage={(url: string) => setImageURLs([url])} />
             </Grid> */}
             <Grid container mt={2}>
-
-              {extractFileName.map((item) => (
-                <ImageFile item={item} handleDelete={handlePictureDelete} />
+              {extractFileName?.filter(item => item !== undefined).map((item, index) => (
+                <ImageFile key={index} item={item} handleDelete={handlePictureDelete} />
               ))}
             </Grid>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>

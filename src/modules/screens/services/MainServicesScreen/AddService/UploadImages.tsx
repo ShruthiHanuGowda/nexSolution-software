@@ -28,6 +28,7 @@ const UploadImages: FunctionComponent<Props> = ({
   title = 'Upload image(s)',
   branchImages = [],
 }) => {
+  console.log("am i here")
   const { t } = useTranslation();
   const { mutateAsync: uploadFile, data, error, isLoading: uploadingFiles } = useUploadImages();
   const { extractFileName, setExtractFileName, extractFileURL, setExtractFileURL }: any = useContext(AppContext);
@@ -53,12 +54,12 @@ const UploadImages: FunctionComponent<Props> = ({
 
         if (res?.results && Array.isArray(res.results)) {
           // Extract file names into an array
-          const newFileNames = res.results
-            .map(file => file.url)
+          const newFileNames = res?.results
+            .map(file => file?.url)
             .filter(Boolean);
 
-          const newURLNames = res.results
-            .map(file => file.file)
+          const newURLNames = res?.results
+            .map(file => file?.file)
             .filter(Boolean);
 
           setExtractFileName(prevFiles => {
@@ -125,7 +126,7 @@ const UploadImages: FunctionComponent<Props> = ({
       </Grid>
       <Grid container mt={2}>
         {Array.isArray(fieldValue)
-          ? fieldValue.map((item, i) => (
+          ? fieldValue?.map((item, i) => (
             <ImageFile key={i} item={item} handleDelete={handlePictureDelete} />
           ))
           : !!fieldValue && <ImageFile item={fieldValue} handleDelete={handlePictureDelete} />}
