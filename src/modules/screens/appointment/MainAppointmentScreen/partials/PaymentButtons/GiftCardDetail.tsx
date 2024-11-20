@@ -142,7 +142,11 @@ const GiftCardDetail = ({ onCancel, customerId, handlePostInfo, setAmountValue, 
               if (Number(amountValue!) != 0) {
                 setPaymentInfo({
                   ...paymentInfo,
-                  cash: amountValue!,
+                  // giftCard: amountValue!,
+                  // giftCard: {
+                  //   id: giftCart.id,
+                  //   balance: amount,
+                  // },
                   paymentMethods: [
                     ...paymentInfo.paymentMethods,
                     { method: 'giftCard', amount: Number(amountValue!) },
