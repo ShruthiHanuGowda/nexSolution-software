@@ -22,6 +22,7 @@ import {
 } from '@flyksoft/design';
 import { CloseSvg } from '@flyksoft/icons/svg';
 
+import dayjs from 'dayjs';
 import { TableFilterDrawerProps } from './TableFilterDrawer.types';
 
 interface Appointment {
@@ -141,7 +142,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
                   padding: '11px 14px',
                 },
               }}
-              value={firstAppointmentDate?.start ?? ' '}
+              value={firstAppointmentDate?.start ? dayjs(firstAppointmentDate?.start) : null}
               onChange={(date: any) => {
                 setFirstAppointmentDate({
                   end: null,
@@ -158,7 +159,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
           <Box>
             <SubTitle>{t('end')}</SubTitle>
             <StyledDatePicker
-              value={firstAppointmentDate?.end ?? ' '}
+              value={firstAppointmentDate?.end ? dayjs(firstAppointmentDate?.end) : null}
               onChange={(date: any) => {
                 // if (date && dayjs(date).isValid()) {
                 //   const formattedDate = dayjs(date).format('YYYY-MM-DD');
@@ -188,7 +189,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
                   padding: '11px 14px',
                 },
               }}
-              value={appointmentDate?.start ?? ' '}
+              value={appointmentDate?.start ? dayjs(appointmentDate?.start) : null}
               onChange={(date: any) => {
                 setAppointmentDate({
                   end: null,
@@ -202,7 +203,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
           <Box>
             <SubTitle>{t('end')}</SubTitle>
             <StyledDatePicker
-              value={appointmentDate?.end ?? ' '}
+              value={appointmentDate?.end ? dayjs(appointmentDate?.end) : null}
               onChange={(date: any) => {
                 setAppointmentDate({
                   start: null,
@@ -226,7 +227,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
                   padding: '11px 14px',
                 },
               }}
-              value={futureAppointmentDate?.start ?? ' '}
+              value={futureAppointmentDate?.start ? dayjs(futureAppointmentDate?.start) : null}
               onChange={(date: any) => {
                 setFutureAppointmentDate({
                   end: null,
@@ -241,7 +242,7 @@ export const TableFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
             <SubTitle>{t('end')}</SubTitle>
             <StyledDatePicker
 
-              value={futureAppointmentDate?.end ?? ' '}
+              value={futureAppointmentDate?.end ? dayjs(futureAppointmentDate?.end) : null}
               onChange={(date: any) => {
                 setFutureAppointmentDate({
                   start: null,

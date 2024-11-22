@@ -1,8 +1,8 @@
-import { FunctionComponent } from 'react';
-import { useNavigate } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { FunctionComponent } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import {
   Accordion,
@@ -98,10 +98,12 @@ export const CustomerOverviewAccordion: FunctionComponent<
                       <MenuItem
                         sx={{ gap: 1, py: 1 }}
                         onClick={() => {
-                          props?.setSelectDeleteCustomer({
-                            id: props?.id,
-                            name: props?.accordionSummary,
-                          });
+                          if (props.id && props.accordionSummary) {
+                            props?.setSelectDeleteCustomer?.({
+                              id: props?.id,
+                              name: props?.accordionSummary,
+                            });
+                          }
                         }}
                       >
                         <DeleteSvg />

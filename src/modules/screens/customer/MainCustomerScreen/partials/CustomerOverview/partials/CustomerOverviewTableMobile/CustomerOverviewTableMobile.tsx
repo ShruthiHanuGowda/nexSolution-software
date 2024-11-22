@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import { useDeleteCustomerMutation } from 'apis/Customer/customerApi';
+import { useState } from 'react';
 
 import { Box } from '@flyksoft/design';
 import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
@@ -10,12 +10,15 @@ export const CustomerOverviewTableMobile = ({ customers }) => {
   const [selectDeleteCustomer, setSelectDeleteCustomer] = useState<{
     id: string;
     name: string;
-  }>();
+  } | null>();
 
   const deleteCustomer = useDeleteCustomerMutation();
 
   const handleDelete = () => {
-    deleteCustomer.mutate(selectDeleteCustomer.id!);
+    if (!selectDeleteCustomer) {
+      return;
+    }
+    deleteCustomer.mutate(selectDeleteCustomer?.id!);
     setSelectDeleteCustomer(null);
   };
   return (
@@ -23,7 +26,7 @@ export const CustomerOverviewTableMobile = ({ customers }) => {
       <AlertModal
         body='This action cannot be undone. Are you sure you want to proceed?'
         title={`Delete Customer ${selectDeleteCustomer?.name}`}
-        isOpen={selectDeleteCustomer?.id}
+        isOpen={Boolean(selectDeleteCustomer?.id)}
         onClose={() => setSelectDeleteCustomer(null)}
         onCancel={() => setSelectDeleteCustomer(null)}
         onSubmit={() => handleDelete()}
@@ -31,7 +34,7 @@ export const CustomerOverviewTableMobile = ({ customers }) => {
         submitText='Delete'
       />
       <Box sx={{ flex: 1 }}>
-        {customers.map((customer) => (
+        {customers?.map((customer) => (
           <CustomerOverviewAccordion
             key={customer.id}
             accordionSummary={customer.name}
@@ -39,7 +42,7 @@ export const CustomerOverviewTableMobile = ({ customers }) => {
             phoneNumber={customer.phone}
             id={customer.id}
             setSelectDeleteCustomer={setSelectDeleteCustomer}
-            // membership='-'
+          // membership='-'
           />
         ))}
       </Box>
