@@ -7,11 +7,15 @@ const LoginScreen = () => {
     <Box
       sx={{
         display: 'flex',
-        height: '100%',
+        flexDirection: {
+          xs: 'column', // Mobile view: stack components vertically
+          sm: 'row',    // Small screens and above: side by side
+        },
+        height: '100vh', // Full height of the viewport
       }}
     >
-      <LoginForm />
       <AdminManagmentRequest />
+      <LoginForm />
     </Box>
   );
 };

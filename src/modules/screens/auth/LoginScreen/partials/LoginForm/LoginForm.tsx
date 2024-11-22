@@ -63,6 +63,7 @@ export const LoginForm = () => {
         alignItems: 'center',
         justifyContent: 'center',
         flexDirection: 'column',
+        pt: { xs: 4, sm: 0 },
       }}
     >
       <H2
@@ -78,6 +79,9 @@ export const LoginForm = () => {
         value={username}
         onChange={(e) => setUsername(e.target.value)}
         label='username'
+        sx={{
+          width: { xs: '100%', sm: '100%' }, // 90% width on small screens
+        }}
       />
       <InputText
         type={showPassword ? 'text' : 'password'}
@@ -94,7 +98,9 @@ export const LoginForm = () => {
             </ButtonBase>
           ),
         }}
-        sx={{ mt: 6 }}
+        sx={{
+          mt: { xs: 3, sm: 4, lg: 6 } // Correct responsive object syntax
+        }}
         label='password'
       />
       <Box
