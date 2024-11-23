@@ -1,15 +1,9 @@
-import { FunctionComponent, useState } from 'react';
-import { Body2 } from '@flyksoft/design';
-import {
-  Drawer,
-} from '@flyksoft/design';
+import { Body2, Drawer, Subtitle2 } from '@flyksoft/design';
 import { Box, Grid } from '@flyksoft/design/components/importer';
-import { Subtitle2 } from '@flyksoft/design';
-import { DropMenue } from '@flyksoft/modules/Components';
-import { EditSvg, DeleteSvg } from '@flyksoft/icons/svg';
-import { TableSimple } from '../CurrentCashDrawer/partials/Table/Table';
 import { ProfileSvg } from '@flyksoft/icons/svg/common/ProfileSvg';
-import { GetPermissionModal } from '@flyksoft/modules/Components';
+import { DropMenue, GetPermissionModal } from '@flyksoft/modules/Components';
+import { FunctionComponent, useState } from 'react';
+import { TableSimple } from '../CurrentCashDrawer/partials/Table/Table';
 
 const TABLE_HEADERS = [
   'Date',
@@ -39,7 +33,7 @@ export const CountDetailDrawer: FunctionComponent<any> = (
     {
       lable: 'Print',
       icon: <></>,
-      onClick: () => console.log('deletion'),
+      onClick: () => { },
     },
   ];
   return (
@@ -164,7 +158,7 @@ export const CountDetailDrawer: FunctionComponent<any> = (
         </Drawer>
         <GetPermissionModal
           open={permModal}
-          onPermission={() => console.log('perm')}
+          onPermission={() => { }}
           onCancelation={() => setPermModal(false)}
           onClose={() => setPermModal(false)}
           title={"Delete Count"}

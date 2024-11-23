@@ -163,11 +163,6 @@ const GiftCardDetail = ({ onCancel, customerId, handlePostInfo, setAmountValue, 
                 0
               );
 
-              console.log("sumOfAmounts", sumOfAmounts)
-              console.log("amountValue", Number(amountValue))
-              console.log("discount", Number(paymentInfo?.usedPoints?.discount))
-              console.log("giftCard", paymentInfo.giftCard.balance)
-
               let totalRemaining =
                 Number(paymentInfo.total) -
                 (sumOfAmounts +
@@ -175,7 +170,6 @@ const GiftCardDetail = ({ onCancel, customerId, handlePostInfo, setAmountValue, 
                     Number(paymentInfo?.usedPoints?.discount) +
                     Number(paymentInfo.giftCard.balance)));
               setAmountValue(totalRemaining.toString());
-              console.log("totalRemaining", totalRemaining)
               firstUpdate.current = false;
               // setPaymentInfo({
               //   ...paymentInfo,

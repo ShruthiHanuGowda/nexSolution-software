@@ -38,8 +38,6 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
   const { data: receiptOptions } = useGetReceiptOptions();
   const { t } = useTranslation(); // Add this hook
 
-  console.log("receiptOptions", receiptOptions, invoiceDetails)
-
   useLayoutEffect(() => {
     if (open && receiptOptions?.enableAutoPrint) {
       const timer = setTimeout(() => {

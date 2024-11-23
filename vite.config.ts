@@ -15,6 +15,9 @@ const serverOptions: ServerOptions = {
 export default defineConfig({
   plugins: [react(), tsconfigPaths()],
   // base: '/',
+  esbuild: {
+    drop: ['console', 'debugger'],
+  },
   base: '/v1/',
   preview: {
     port: 8080,

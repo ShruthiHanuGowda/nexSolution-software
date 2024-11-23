@@ -1,7 +1,3 @@
-import { useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router';
-import { Link, useParams } from 'react-router-dom';
 import Menu from '@mui/material/Menu';
 import {
   useDeleteCategoryMutation,
@@ -11,6 +7,10 @@ import { exportServicetApi, importServiceApi } from 'apis/Service/serviceApis';
 import { downloadCSV } from 'helpers/downloadCSV';
 import { useSetAtom } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
+import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
+import { Link, useParams } from 'react-router-dom';
 
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
 import {
@@ -206,7 +206,9 @@ export const CategoryManagement = (props: any) => {
                           if (item.subtitle === t('Delete')) {
                             // handleDelete();
                             setOpenModal(true);
-                          } else console.log('item clicked');
+                          } else {
+
+                          }
                         }}
                       >
                         {item.svg}

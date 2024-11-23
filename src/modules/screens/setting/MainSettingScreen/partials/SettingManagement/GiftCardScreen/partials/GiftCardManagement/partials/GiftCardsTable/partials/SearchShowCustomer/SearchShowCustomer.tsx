@@ -1,6 +1,6 @@
+import { useGetSearchCustomers } from 'apis/Customer/customerApi';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useGetSearchCustomers } from 'apis/Customer/customerApi';
 
 import {
   Autocomplete,
@@ -44,7 +44,7 @@ const SearchShowCustomer = ({
       })
     ) || [];
   useEffect(() => {
-    // console.log(newValue, customer, customers);
+
 
     if (newValue) {
       setInputValue(

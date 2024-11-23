@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Select, Typography } from '@mui/material';
 import { LineChart } from '@mui/x-charts';
 import { useGetSaleInfo } from 'apis/Dashboard/DashboardApi';
 import dayjs from 'dayjs';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body2, Box, H5, MenuItem, Subtitle3 } from '@flyksoft/design';
 import { ArrowLeft, ArrowRight } from '@flyksoft/icons/svg';
@@ -89,7 +89,7 @@ export const DashboardSalesGraph = () => {
             value={`${date.startDate}${date.endDate && date.endDate}`}
             fullWidth
             sx={{ minWidth: '300px' }}
-            // ref={boxRef}
+          // ref={boxRef}
           >
             <MenuItem
               sx={{ display: 'none' }}
@@ -135,11 +135,10 @@ export const DashboardSalesGraph = () => {
               menueId='my secondary id'
               startDate={date.startDate}
               handleStartDate={(val) => {
-                console.log(val), setDate({ ...date, startDate: val });
+                setDate({ ...date, startDate: val });
               }}
               endData={date.endDate ? date.endDate : ''}
               handleEndData={(val) => {
-                console.log(val);
                 setDate({ ...date, endDate: val });
               }}
             />

@@ -1,6 +1,6 @@
-import React from 'react';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useAtom } from 'jotai';
+import React from 'react';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { FormControlLabel, Grid } from '@flyksoft/design/components/importer';
@@ -21,19 +21,19 @@ export const ServicePrice = (props: any) => {
       options: prevOption.options.map((option, index) =>
         index === 0
           ? {
-              ...option,
-              changePrice: {
-                ...option.changePrice,
-                isActive: true,
-                type:
-                  event.target.value === 'increase' ? 'increase' : 'decrease',
-              },
-            }
+            ...option,
+            changePrice: {
+              ...option.changePrice,
+              isActive: true,
+              type:
+                event.target.value === 'increase' ? 'increase' : 'decrease',
+            },
+          }
           : option
       ),
     }));
   }
-  console.log('newOption', newOption);
+
   return (
     <>
       {servicePrice ? (
@@ -88,12 +88,12 @@ export const ServicePrice = (props: any) => {
                   options: newOption.options.map((option, index) =>
                     index === 0
                       ? {
-                          ...option,
-                          changePrice: {
-                            ...option.changePrice,
-                            amount: e.target.value,
-                          },
-                        }
+                        ...option,
+                        changePrice: {
+                          ...option.changePrice,
+                          amount: e.target.value,
+                        },
+                      }
                       : option
                   ),
                 })

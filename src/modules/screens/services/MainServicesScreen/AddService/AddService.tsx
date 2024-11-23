@@ -95,7 +95,7 @@ export const AddService = () => {
   // Extract the ID
   const parts = url.split('/');
   const itemId = parts[parts.length - 3]; // Get the second last segment
-  console.log(`The extracted ID is: ${itemId}`);
+
   const { branch } = useGetServiceID(itemId as string);
   const [proccesingTime, setProccesingTime] = useState<boolean>(false);
   const [showServicePriceHome, setShowServicePriceHome] = useState(false);
@@ -109,8 +109,7 @@ export const AddService = () => {
   const { data: serviceDetail, isLoading, refetch } = useGetServiceDetailsQuery(id!);
   const { data: uploadedURL } = useUploadImages();
   const uploadedData = uploadedURL?.results?.map((item) => item.url)
-  // const AlreadyUploadedimages = serviceDetail?.images?.map((item) => item.file);
-  // console.log("AlreadyUploadedimagesbefore", AlreadyUploadedimages)
+
   const { data: categories } = useFetchCategoriesQuery('service');
   const { data: vats, isLoading: isVatLoading } = useGetVatsQuery();
   const { branches } = useGetBranches();
@@ -118,8 +117,6 @@ export const AddService = () => {
   const updateServiceMutation = useUpdateServiceMutation(extractFileURL);
   const [alert, setAlert] = useAtom(alertAtom);
   const [selectedVat, setSelectedVat] = useState('');
-
-  console.log("extractFileName", extractFileName)
 
   useEffect(() => {
     if (serviceDetail) {
@@ -297,7 +294,6 @@ export const AddService = () => {
       initialValues={extractFileName}
       enableReinitialize={true}
       onSubmit={(values) => {
-        console.log("values", values);
       }}
     >
       <Grid {...containerStyles} direction='column'>

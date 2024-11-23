@@ -33,7 +33,6 @@ export const PermissionMessage = ({
 
   const handleAllPermission = () => {
     const newToggleSelect = !toggleSelect
-    console.log("newToggleSelect", newToggleSelect)
     setToggleSelect(newToggleSelect)
 
     setEmployeePermission((prevState) => ({
@@ -65,8 +64,8 @@ export const PermissionMessage = ({
       <div style={{ display: "flex", alignItems: "center" }}>
         <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Message')}</Subtitle2>
         <SwitchChangerLongType
-           checked={toggleSelect}
-           onChange={handleAllPermission}
+          checked={toggleSelect}
+          onChange={handleAllPermission}
           label={""}
           subTitle={""}
         />

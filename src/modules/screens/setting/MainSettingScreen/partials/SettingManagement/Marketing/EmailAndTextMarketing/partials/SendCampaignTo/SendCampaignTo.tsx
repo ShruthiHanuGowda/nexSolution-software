@@ -47,7 +47,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
   const { data: customers } = useGetFilteredCustomer(filter);
   const theme = useTheme();
   const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
-  console.log('campaignFilter&&&&&: ', campaignFilter);
+
   const { data: employees, isLoading: employeeIsLoading } = useGetEmployees(
     '',
     false
@@ -133,10 +133,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
 
   //code block to make all filters component work in edit mode
   useEffect(() => {
-    console.log(
-      'campaignFilter.filter.withServiceProvider: ',
-      campaignFilter.filter.withServiceProvider
-    );
+
     if (campaignFilter.edit) {
       setWithServiceProviderSelected(campaignFilter.filter.withServiceProvider);
       setWithServiceSelected(campaignFilter.filter.withService);
@@ -215,7 +212,7 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
   };
 
   const handleServiceChange = (value: IOption) => {
-    console.log('valuuuuuu: ', value);
+
     setWithServiceSelected((prevState) => {
       if (prevState.some((withSrv) => withSrv.name === value.name)) {
         return prevState.filter((item) => item.name !== value.name);
@@ -412,7 +409,6 @@ export const SendCampaignTo: React.FC<NewCampaignProps> = ({ formik }) => {
     });
   };
 
-  console.log('filterValue: ', filterValue);
 
   const handleLastAppointment = (day: number, enable: boolean) => {
     setFilterValue('');

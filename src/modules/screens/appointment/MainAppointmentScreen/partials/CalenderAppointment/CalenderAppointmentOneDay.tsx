@@ -116,7 +116,6 @@ export const CalenderAppointmentOneDay = (
               {employees.map((i) => (
                 <Box
                   onClick={(_event) => {
-                    console.log(_event);
                     props.setTimeBox({
                       x: (_event.target as HTMLElement).offsetLeft,
                       y: (_event.target as HTMLElement).offsetTop,

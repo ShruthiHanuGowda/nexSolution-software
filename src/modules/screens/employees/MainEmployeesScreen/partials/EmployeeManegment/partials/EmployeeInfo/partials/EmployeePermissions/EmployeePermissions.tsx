@@ -184,7 +184,7 @@ export const EmployeePermissions = () => {
   const [employeePermission, setEmployeePermission] = useAtom(
     employeePermissionsAtom
   );
-  console.log("id", id)
+
   const {
     data: permissions,
     isError,
@@ -195,7 +195,6 @@ export const EmployeePermissions = () => {
     isLoading: boolean;
   };
 
-  console.log("get the setting", permissions)
 
   useEffect(() => {
     {

@@ -135,6 +135,9 @@ export const AddProduct = () => {
 
   const updateProduct = useGetUpdateProduct();
 
+
+
+
   const isEditMode = location?.pathname.includes('edit-product');
   const handleDeleteBrand = () => {
     deleteBrand.mutate(selectedBrand?.id);
@@ -281,6 +284,12 @@ export const AddProduct = () => {
   });
 
   useEffect(() => {
+    if ((vats?.results?.length ?? 0) > 0 && values.vat.length == 0) {
+      setFieldValue('vat', vats?.results?.[0]?.id);
+      setSelectedVat(String(vats?.results?.[0]?.amount) || 'Select an option');
+      return;
+    }
+
     // Update selectedVat when vats data changes
     const vat = vats?.results?.find((vat) => vat.id === values.vat);
     setSelectedVat(String(vat?.amount) || 'Select an option');

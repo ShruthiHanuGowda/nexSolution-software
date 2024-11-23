@@ -1,14 +1,11 @@
-import { FunctionComponent, useState } from 'react';
-import { Body2 } from '@flyksoft/design';
-import { InputText } from '@flyksoft/design';
 import {
-  Button,
+  Body2, Button,
   ButtonBase,
-  Drawer,
+  Drawer, InputText, Subtitle2
 } from '@flyksoft/design';
-import { CloseSvg } from '@flyksoft/icons/svg';
 import { Box, Grid } from '@flyksoft/design/components/importer';
-import { Subtitle2 } from '@flyksoft/design';
+import { CloseSvg } from '@flyksoft/icons/svg';
+import { FunctionComponent } from 'react';
 
 export const NewPayIn: FunctionComponent<any> = (
   props
@@ -52,7 +49,7 @@ export const NewPayIn: FunctionComponent<any> = (
                   Amount to pay in
                 </Body2>
                 <InputText
-                  onChange={(e) => console.log('hi')}
+                  onChange={(e) => { }}
                   size='small'
                   placeholder='Enter the amount to pay in'
                 />
@@ -62,7 +59,7 @@ export const NewPayIn: FunctionComponent<any> = (
                   Description(Optional)
                 </Body2>
                 <InputText
-                  onChange={(e) => console.log('by')}
+                  onChange={(e) => { }}
                   size='small'
                   placeholder='Enter description'
                 />

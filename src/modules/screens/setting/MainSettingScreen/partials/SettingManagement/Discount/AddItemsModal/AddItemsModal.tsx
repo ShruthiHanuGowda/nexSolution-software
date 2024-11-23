@@ -32,7 +32,6 @@ export const AddItemModal: React.FC<IAddItemModalProps> = (props) => {
   const [productItems, setProductItems] = useAtom(productItemOptionSelected);
   const [query, setQuery] = useAtom(searchDiscountAtom);
   // const { isLoading, data } = useGetAllServicesQuery(query);
-  console.log('itemOptions', itemOptions)
   useEffect(() => {
     if (props.type === 'products') {
       if (props?.options?.length) {

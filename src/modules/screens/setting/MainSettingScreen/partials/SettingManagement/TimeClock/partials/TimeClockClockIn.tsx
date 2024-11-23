@@ -1,6 +1,6 @@
-import { FunctionComponent } from 'react';
 import { useSubmitClock } from 'apis/settings/timeClockApis';
 import { useAtomValue } from 'jotai';
+import { FunctionComponent } from 'react';
 import { timeClockCheckInDetailsAtom } from 'store/jotai/timeClock';
 
 import { Body2, Button } from '@flyksoft/design/components';
@@ -23,7 +23,7 @@ export const TimeClockClockIn: FunctionComponent<Props> = ({ handleNext }) => {
       });
       handleNext(time);
     } catch (e) {
-      console.log(e);
+
     }
   };
 

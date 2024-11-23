@@ -1,16 +1,12 @@
-import { FunctionComponent, useState } from 'react';
-import { Body2 } from '@flyksoft/design';
-import { InputText } from '@flyksoft/design';
 import {
-  Button,
+  Body2, Button,
   ButtonBase,
-  Drawer,
+  Drawer, InputText, Subtitle2
 } from '@flyksoft/design';
-import { CloseSvg } from '@flyksoft/icons/svg';
 import { Box, Grid } from '@flyksoft/design/components/importer';
-import { Subtitle2 } from '@flyksoft/design';
+import { AddSquare, CloseSvg } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
-import { AddSquare } from '@flyksoft/icons/svg';
+import { FunctionComponent, useState } from 'react';
 
 interface ITier {
   id: number;
@@ -158,7 +154,7 @@ export const NewCountDrawer: FunctionComponent<any> = (
                 <InputText
                   multiline
                   rows={2}
-                  onChange={(e) => console.log('hi')}
+                  onChange={(e) => { }}
                   size='small'
                   placeholder='Enter additional notes(optional)'
                 />

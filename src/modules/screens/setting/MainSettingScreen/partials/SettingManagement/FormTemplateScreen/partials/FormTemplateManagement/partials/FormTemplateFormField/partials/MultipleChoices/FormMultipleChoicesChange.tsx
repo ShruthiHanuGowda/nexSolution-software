@@ -89,7 +89,7 @@ export const FormMultipleChoices = (props) => {
                   <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
                     <InputText
                       value={birthday}
-                      onChange={(e) => console.log('dsd')}
+                      onChange={(e) => { }}
                       size='small'
                       placeholder='Enter option'
                     />

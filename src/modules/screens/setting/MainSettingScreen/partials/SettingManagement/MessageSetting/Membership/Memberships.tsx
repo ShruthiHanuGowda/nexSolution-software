@@ -43,12 +43,12 @@ export const Memberships = () => {
         //     'Content-Type': 'application/json',
         //   },
         // });
-        console.log("responsesss", response, response.data.isActiveSms)
+
 
         setToggleSelect(response.data.isActiveSms); // Set SMS status
         setEmailToggleSelect(response.data.isActiveEmail); // Set Email status
       } catch (error) {
-        console.error('Error fetching settings:', error);
+
         // Optionally handle the error (e.g., show a notification)
       }
     };
@@ -60,17 +60,15 @@ export const Memberships = () => {
     const isChecked = event.target.checked;
     setToggleSelect(isChecked);
 
-    console.log("isChecked", isChecked, toggleSelect)
     try {
       const response = await axios.put(`${BASE_URL}/messageSettings/memberships/status/sms`, {
         // You can include any payload you want to send
         status: isChecked,
       });
 
-      console.log('API response:', response.data); // Handle the response as needed
+
     } catch (error) {
-      console.error('Error calling API:', error);
-      // Optionally, handle the error (e.g., show a notification)
+
     }
   };
 
@@ -83,10 +81,9 @@ export const Memberships = () => {
         status: isChecked,
       });
 
-      console.log('API response:', response.data); // Handle the response as needed
+
     } catch (error) {
-      console.error('Error calling API:', error);
-      // Optionally, handle the error (e.g., show a notification)
+
     }
   };
   return (

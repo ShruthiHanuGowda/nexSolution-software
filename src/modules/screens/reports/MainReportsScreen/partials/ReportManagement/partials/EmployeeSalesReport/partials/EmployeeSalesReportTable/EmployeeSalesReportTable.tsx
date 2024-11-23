@@ -18,7 +18,6 @@ interface EmployeeSalesReportTableProps {
 }
 
 export const EmployeeSalesReportTable: FC<EmployeeSalesReportTableProps> = ({ data }) => {
-  console.log("employee data", data?.employees)
 
   const [rows, setRows] = useState([
     {

@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { employeeSchema } from 'schemas';
 
+import { AppContext } from '@flyksoft/app/App';
 import {
   Body1,
   Body2,
@@ -41,7 +42,6 @@ import ManageCategoryModal, {
   selectedCategoryAtom,
 } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/ManageCategoryModal';
 import { ROUTES } from '@flyksoft/routes/router';
-import { AppContext } from '@flyksoft/app/App';
 interface IAddEmployeeProps {
   employeeDetails: any;
   edit: boolean;
@@ -50,7 +50,7 @@ interface IAddEmployeeProps {
 export const AddEmployee = (props) => {
   const theme = useTheme();
   const navigate = useNavigate();
-  const {setAddEmployeeList }: any = useContext(AppContext);
+  const { setAddEmployeeList }: any = useContext(AppContext);
   const { editEmployee } = useEditEmployee();
   const [loading, setLoading] = useState<boolean>(false);
   const [manageCategoryModal, setManageCategoryModal] = useAtom(
@@ -73,7 +73,6 @@ export const AddEmployee = (props) => {
   const { t } = useTranslation();
   const { data: categories } = useFetchCategoriesQuery('employee');
   const { addEmployee, isSuccess, data } = useAddEmployee();
-  console.log("dataaa", data)
   const onSubmit = async (valuestemp, actions) => {
     setLoading(true)
     const values = {
@@ -93,7 +92,6 @@ export const AddEmployee = (props) => {
         ...values,
         userType: values.userType.toLowerCase(),
       });
-      console.log("responseDataresponseData", responseData)
       setAddEmployeeList(responseData)
       setLoading(false);
       props.onCancel();
@@ -503,7 +501,7 @@ export const AddEmployee = (props) => {
               variant='contained'
               type='submit'
               disabled={isSubmitting}
-              // onClick={handleCreate}
+            // onClick={handleCreate}
             >
               {props?.edit ? t('Save') : t('Create')}
             </Button>

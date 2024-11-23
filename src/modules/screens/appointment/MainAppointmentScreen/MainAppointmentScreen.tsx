@@ -879,7 +879,7 @@ const MainAppointmentScreen = () => {
 
       // If isNotWorking is true or times is empty, return a full-day non-working event
       if (wh.isNotWorking || wh.times?.length === 0) {
-        console.log(`Creating non-working day background for: ${workingDate}`);
+
         return [{
           groupId: 'businessHours',
           start: `${workingDate}T00:00:00`,

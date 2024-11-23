@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import {
   useGetEmployeesSearch,
   useGetServicesCustomization,
 } from 'apis/Service/serviceApis';
 import { useAtom } from 'jotai';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Autocomplete, Box, Grid } from '@flyksoft/design/components/importer';
@@ -56,7 +56,7 @@ export const EmployeeExclude = (props: any) => {
           >
             <AddSquare
               style={{ cursor: 'pointer', width: '14px', height: '14px' }}
-              onClick={() => console.log('ads')}
+              onClick={() => { }}
             />{' '}
             <Body2
               alignItems='center'
@@ -69,7 +69,7 @@ export const EmployeeExclude = (props: any) => {
                 color: (theme: any) => theme.palette.primary.main,
                 cursor: 'pointer',
               }}
-              onClick={() => console.log('sdf')}
+              onClick={() => { }}
             >
               Select employee to exclude
             </Body2>
@@ -87,12 +87,12 @@ export const EmployeeExclude = (props: any) => {
                     options: prevOption.options.map((option, index) =>
                       index === 0
                         ? {
-                            ...option,
-                            excludeEmployees: {
-                              isActive: true,
-                              employees: excludedEmployees?.map((em) => em.id),
-                            },
-                          }
+                          ...option,
+                          excludeEmployees: {
+                            isActive: true,
+                            employees: excludedEmployees?.map((em) => em.id),
+                          },
+                        }
                         : option
                     ),
                   }));

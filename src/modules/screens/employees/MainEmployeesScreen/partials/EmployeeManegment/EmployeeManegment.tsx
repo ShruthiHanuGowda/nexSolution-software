@@ -1,16 +1,15 @@
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
-import useMediaQuery from '@mui/material/useMediaQuery';
 
 import { Box, Grid } from '@flyksoft/design';
 
-import { EmployeeList } from './partials';
 import { useAddEmployee } from 'apis/Employee/EmployeeApis';
+import { EmployeeList } from './partials';
 
 
 export const EmployeeManegment = (props: { outlet: ReactNode }) => {
   const { addEmployee, isSuccess, data } = useAddEmployee();
-  console.log("dataaa", data)
   const matches = useMediaQuery('(max-width:450px)');
   const location = useLocation();
   const { pathname } = location;
@@ -25,7 +24,7 @@ export const EmployeeManegment = (props: { outlet: ReactNode }) => {
         border: (theme) => `1.5px solid ${theme.palette.grey[300]}`,
         display: 'flex',
         flexDirection: 'column',
-        height:'calc(100vh - 135px)'
+        height: 'calc(100vh - 135px)'
       }}
     >
       <Grid
@@ -43,7 +42,7 @@ export const EmployeeManegment = (props: { outlet: ReactNode }) => {
         >
           <EmployeeList />
         </Grid>
-        <Grid item lg={8.5} sm={12} xs={12} sx={{   overflow: 'scroll',   height:'calc(100vh - 135px)'}}>
+        <Grid item lg={8.5} sm={12} xs={12} sx={{ overflow: 'scroll', height: 'calc(100vh - 135px)' }}>
           {props.outlet}
         </Grid>
       </Grid>

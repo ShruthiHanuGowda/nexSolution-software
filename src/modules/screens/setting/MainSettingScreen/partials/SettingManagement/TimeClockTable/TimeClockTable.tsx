@@ -100,7 +100,7 @@ export const TimeClockTable = () => {
                 }}
               >
                 {timeClocks?.results?.map((row) => {
-                  console.log(row);
+
                   return (
                     <TimeClockRow
                       key={row.id}

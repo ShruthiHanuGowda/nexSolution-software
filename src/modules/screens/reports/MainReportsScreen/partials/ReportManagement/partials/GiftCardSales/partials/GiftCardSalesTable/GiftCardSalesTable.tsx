@@ -27,7 +27,7 @@ interface giftCardSalesTableProps {
 }
 
 export const GiftCardSalesTable: FC<giftCardSalesTableProps> = ({ data }) => {
-  console.log("gift card data", data.results)
+
   const { t } = useTranslation();
   return (
     <TableContainer component={Paper}>
@@ -74,7 +74,7 @@ export const GiftCardSalesTable: FC<giftCardSalesTableProps> = ({ data }) => {
             <>
               {data.results.map((row) => {
                 const formattedDate = new Date(row.purchaseDate).toISOString().split('T')[0];
-                console.log("formattedDate", formattedDate)
+
                 return (
                   <TableRow sx={{ cursor: 'pointer' }} key={row.customer.firstName}>
                     <TableCell scope='row'>{formattedDate}</TableCell>

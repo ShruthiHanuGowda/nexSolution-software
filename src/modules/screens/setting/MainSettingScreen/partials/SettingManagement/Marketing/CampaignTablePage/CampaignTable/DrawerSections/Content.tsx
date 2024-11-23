@@ -14,7 +14,7 @@ export const ContentDrawer: React.FC<IContentDrawerProps> = (props) => {
       sx={{
         width: '100%',
       }}
-      onClick={() => console.log('sdfs')}
+      onClick={() => { }}
     >
       {props?.type === 'email' ? (
         <img

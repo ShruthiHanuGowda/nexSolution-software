@@ -42,7 +42,7 @@ interface SalesReportTableProps {
   data: salesReportApiResponse;
 }
 export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
-  console.log("sales data", data)
+
   const { t } = useTranslation();
   return (
     <TableContainer

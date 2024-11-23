@@ -63,7 +63,7 @@ const UploadImages: FunctionComponent<Props> = ({
   }
 
   const handlePictureDelete = (link: TFile) => {
-    console.log("old delete", fieldValue)
+
     if (Array.isArray(fieldValue)) {
       formik.setFieldValue(
         name,

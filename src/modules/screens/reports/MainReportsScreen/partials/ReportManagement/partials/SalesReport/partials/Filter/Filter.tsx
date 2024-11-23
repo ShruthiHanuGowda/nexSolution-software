@@ -9,9 +9,8 @@ import {
   Dispatch,
   FunctionComponent,
   SetStateAction,
-  useEffect,
   useRef,
-  useState,
+  useState
 } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -53,19 +52,16 @@ export const Filter: FunctionComponent<Props> = (props) => {
   const { t } = useTranslation();
   const datePicker = useRef<HTMLDivElement | null>(null);
   const handleChangeEmployee = (event: string[]) => {
-    console.log({ event });
+
     setInfo(event);
     let name: any[] = [];
     event.map((id) => {
-      // console.log("dddddd:", id, employees?.results, employees?.results.find(item => item.name === id));
       name = [...name, employees?.results.find((item) => item.name === id)?.id];
     });
     setInfoName(name);
   };
 
-  useEffect(() => {
-    console.log({ info });
-  }, [info]);
+
 
   return (
     <Grid
@@ -148,11 +144,10 @@ export const Filter: FunctionComponent<Props> = (props) => {
               menueId='my secondary id'
               startDate={date.startDate}
               handleStartDate={(val) => {
-                console.log(val), setDate({ ...date, startDate: val });
+                setDate({ ...date, startDate: val });
               }}
               endData={date.endDate ? date.endDate : ''}
               handleEndData={(val) => {
-                console.log(val);
                 setDate({ ...date, endDate: val });
                 setShowFilter(false);
               }}
@@ -176,7 +171,6 @@ export const Filter: FunctionComponent<Props> = (props) => {
           // defaultValue='Select markup tools'
           sx={{ width: '80%' }}
           onChange={(e: any) => {
-            console.log(e[e.length - 1]);
             if (e[e.length - 1] !== 'selectAll') handleChangeEmployee(e);
           }}
           name='branch'

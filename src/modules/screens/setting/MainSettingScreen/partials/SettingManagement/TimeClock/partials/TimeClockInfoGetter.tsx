@@ -1,6 +1,6 @@
+import { useGetTimeClockCheckPin } from 'apis/settings/timeClockApis';
 import { FunctionComponent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useGetTimeClockCheckPin } from 'apis/settings/timeClockApis';
 
 import { Body2, Button, InputText } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
@@ -42,7 +42,7 @@ export const TimeClockInfoGetter: FunctionComponent<Props> = ({
       }}
       p={2}
       mt={2}
-      onClick={() => console.log()}
+      onClick={() => { }}
     >
       <Body2 p={2} fontSize={20} fontWeight={600}>
         {t('Clock In/ Clock Out')}

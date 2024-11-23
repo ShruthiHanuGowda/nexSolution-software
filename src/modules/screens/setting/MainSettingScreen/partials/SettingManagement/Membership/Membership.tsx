@@ -144,7 +144,7 @@ export const Membership = () => {
                       >
                         <MenuItem
                           sx={{ gap: 1, py: 1 }}
-                          onClick={() => console.log('sdf')}
+                          onClick={() => { }}
                         >
                           <EditSvg />
                           <Subtitle3>Edit</Subtitle3>

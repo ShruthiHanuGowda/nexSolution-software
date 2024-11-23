@@ -260,7 +260,7 @@ export const SendCampaignTime = () => {
         <Grid item mt={2} ml={4}>
           {!advancedOpt ? (
             <Body2
-              onClick={() => console.log('sdf')}
+              onClick={() => { }}
               fontSize={13}
               fontWeight={500}
               sx={{
@@ -283,7 +283,7 @@ export const SendCampaignTime = () => {
               </Body2>
               <InputText
                 value={''}
-                onChange={(e) => console.log('ho')}
+                onChange={(e) => { }}
                 size='small'
                 placeholder='Enter a subject line'
               />

@@ -17,7 +17,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
 
     useEffect(() => {
         if (selectOption) setEmploye(selectOption.id);
-        console.log({ selectOption })
+
 
     }, [selectOption]);
 
@@ -34,7 +34,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
             // alert("selectedEmploy")
 
             setSelectOption(products?.results[0]);
-            console.log(products?.results[0])
+
         }
     }, [ProductList]);
     useEffect(() => {
@@ -43,9 +43,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
             setInputSearch(selectedEmploy.name);
         }
     }, [selectedEmploy])
-    useEffect(() => {
-        console.log("inputSearch", selectedEmploy)
-    }, [selectedEmploy])
+
     return (
         <Box>
             <Autocomplete
@@ -69,7 +67,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
                     },
                 }}
                 onChange={(event, newdata: any) => {
-                    console.log({ newdata })
+
                     setSelectOption(newdata);
                 }}
                 renderInput={(params) => (
@@ -90,7 +88,7 @@ const SearchProductEmployee = ({ setEmploye, selectedEmploy }: any) => {
                         }}
                     />
                 )}
-                getOptionLabel={(option) => { console.log("=====<", !!option.name, !!Object.keys(selectedEmploy), selectOption); return (option.name ? option.name : selectedEmploy ? selectOption?.name ? selectOption?.name : 'select emploee' : '') }}
+                getOptionLabel={(option) => { return (option.name ? option.name : selectedEmploy ? selectOption?.name ? selectOption?.name : 'select emploee' : '') }}
                 renderOption={(props, option) => {
                     return (
                         <li {...props}>

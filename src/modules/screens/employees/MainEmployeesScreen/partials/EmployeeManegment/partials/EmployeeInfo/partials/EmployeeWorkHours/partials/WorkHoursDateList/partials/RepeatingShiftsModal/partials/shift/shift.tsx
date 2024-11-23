@@ -60,7 +60,6 @@ export const Shift: React.FC<ShiftProps> = ({
 }) => {
   const { t } = useTranslation();
   const matches = useMediaQuery('(max-width:450px)');
-  console.log("startAt", startAt, endAt, handleStartTimeChange, handleEndTimeChange)
   return (
     <Grid
       container

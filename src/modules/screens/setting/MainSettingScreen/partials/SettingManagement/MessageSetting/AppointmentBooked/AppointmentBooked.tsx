@@ -128,7 +128,6 @@ export const AppointmentBookedPage = () => {
   const { t } = useTranslation();
   const { data: AppointmentBookedData, isLoading, isFetching, isFetched, refetch: AppointmentBookedDataRefetch } = useMessageSettingsAppointmentBooked()
 
-  console.log("dataavailable", AppointmentBookedData)
 
   const handleClose = () => {
     setOpen(false);
@@ -206,7 +205,6 @@ export const AppointmentBookedPage = () => {
         //     'Content-Type': 'application/json',
         //   },
         // });
-        console.log("responsesss", response, response.data.isActiveSms)
 
         setToggleSelect(response.data.isActiveSms); // Set SMS status
         setEmailToggleSelect(response.data.isActiveEmail); // Set Email status
@@ -223,14 +221,12 @@ export const AppointmentBookedPage = () => {
     const isChecked = event.target.checked;
     setToggleSelect(isChecked);
 
-    console.log("isChecked", isChecked, toggleSelect)
     try {
       const response = await axios.put(`${BASE_URL}/messageSettings/appointmentBooked/status/sms`, {
         // You can include any payload you want to send
         status: isChecked,
       });
 
-      console.log('API response:', response.data); // Handle the response as needed
     } catch (error) {
       console.error('Error calling API:', error);
       // Optionally, handle the error (e.g., show a notification)
@@ -246,7 +242,6 @@ export const AppointmentBookedPage = () => {
         status: isChecked,
       });
 
-      console.log('API response:', response.data); // Handle the response as needed
     } catch (error) {
       console.error('Error calling API:', error);
       // Optionally, handle the error (e.g., show a notification)
@@ -254,7 +249,7 @@ export const AppointmentBookedPage = () => {
   };
 
   const sendOptionReminderMoveHandler = async (value: string) => {
-    console.log(value)
+
     setmoveCategory({ ...moveCategory, show: true, value: value })// const sendOptionItem = chosenReminderOptions.find((item) => item.value === value)
   };
 
@@ -281,14 +276,8 @@ export const AppointmentBookedPage = () => {
     }
   }, [
     AppointmentBookedData, isFetching])
-  useEffect(() => {
-    console.log(chosenReminderOptions && chosenReminderOptions.filter(item => { String(item.category) === String(categorySelect) }), sendOptionReminder)
-  }, [categorySelect])
 
-  useEffect(() => {
-    console.log(chosenReminderOptions, chosenReminderOptions.filter(item => String(item.category) === String(categorySelect)))
 
-  }, [chosenReminderOptions, categorySelect])
 
   if (isLoading)
     return <Loading />

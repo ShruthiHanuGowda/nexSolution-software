@@ -1,3 +1,9 @@
+import { useTheme } from '@mui/system';
+import {
+  deleteGiftCardsPromote,
+  getAllGiftCardsPromoteResponse,
+} from 'apis/settings/promotions/getGiftCardsPromotion';
+import dayjs from 'dayjs';
 import { FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -5,12 +11,6 @@ import {
   RefetchOptions,
   RefetchQueryFilters,
 } from 'react-query';
-import { useTheme } from '@mui/system';
-import {
-  deleteGiftCardsPromote,
-  getAllGiftCardsPromoteResponse,
-} from 'apis/settings/promotions/getGiftCardsPromotion';
-import dayjs from 'dayjs';
 
 import { Body2 } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
@@ -92,7 +92,7 @@ export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
         <Grid item display={'flex'} gap={4} flexWrap={'wrap'}>
           {data &&
             data.map((item) => {
-              // console.log({ item });
+
               return (
                 <>
                   <Grid

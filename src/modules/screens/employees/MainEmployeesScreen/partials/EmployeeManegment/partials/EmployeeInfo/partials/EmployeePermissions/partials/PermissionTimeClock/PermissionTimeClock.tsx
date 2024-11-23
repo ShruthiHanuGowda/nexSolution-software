@@ -24,10 +24,9 @@ export const PermissionTimeClock = ({
   const [dropDown, setDropDown] = useState(false)
   const { t } = useTranslation();
 
-  
+
   const handleAllPermission = () => {
     const newToggleSelect = !toggleSelect
-    console.log("newToggleSelect", newToggleSelect)
     setToggleSelect(newToggleSelect)
 
     setEmployeePermission((prevState) => ({

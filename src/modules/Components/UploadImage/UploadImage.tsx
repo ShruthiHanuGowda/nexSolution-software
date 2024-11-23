@@ -35,7 +35,7 @@ export const TextImageUploader: React.FC<ITextImageUploader> = (props) => {
     <Formik
       initialValues={initialValues}
       onSubmit={(values) => {
-        console.log(values);
+
       }}
     >
       <Typography

@@ -118,7 +118,7 @@ const PaymentCheckoutNewBackbar = ({
     });
   };
   useEffect(() => {
-    // console.log(backbarData);
+
     let totalTemp = 0;
     backbarData.map((item) => {
       if (item.QTY) totalTemp = totalTemp + item.businessCost * item.QTY;
@@ -496,7 +496,7 @@ const PaymentCheckoutNewBackbar = ({
                   });
                   editItemDialog();
                 } catch (error: any) {
-                  console.log(error && error.message.data.error);
+
                 }
               }}
             >
@@ -527,7 +527,7 @@ const PaymentCheckoutNewBackbar = ({
                   });
                   setNewBackBar(false);
                 } catch (error: any) {
-                  console.log(error && error.message.data.error);
+
                 }
               }}
             >

@@ -1,7 +1,3 @@
-import { useEffect, useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
-import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
 import { yupResolver } from '@hookform/resolvers/yup';
 import RadioGroup from '@mui/material/RadioGroup';
 import { useTheme } from '@mui/system';
@@ -10,6 +6,10 @@ import {
   useUpdateCustomizationOption,
 } from 'apis/Service/serviceApis';
 import { atom, useAtom } from 'jotai';
+import { useEffect, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
+import { useNavigate, useParams } from 'react-router-dom';
 import * as yup from 'yup';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -332,7 +332,7 @@ export const AddOptionGroup = () => {
           <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
             <AddSquare
               style={{ cursor: 'pointer' }}
-              onClick={() => console.log('ads')}
+              onClick={() => { }}
             />{' '}
             <Body2
               alignItems='center'
@@ -375,7 +375,7 @@ export const AddOptionGroup = () => {
               value={'required'}
               control={<Radio />}
               label={t('Required')}
-              // onChange={handleRadioChange}
+            // onChange={handleRadioChange}
             />
             <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
               {t(
@@ -450,7 +450,7 @@ export const AddOptionGroup = () => {
               value={'optional'}
               control={<Radio />}
               label={t('Optional')}
-              // onChange={handleRadioChange}
+            // onChange={handleRadioChange}
             />
             <Body2 sx={{ color: (theme) => theme.palette.text.secondary }}>
               {t(
@@ -691,7 +691,7 @@ export const AddOptionGroup = () => {
             sx={{ px: 4 }}
             variant='contained'
             type='submit'
-            // onClick={handleSubmit}
+          // onClick={handleSubmit}
           >
             {t('Create')}
           </Button>

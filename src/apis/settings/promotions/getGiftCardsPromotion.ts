@@ -79,14 +79,13 @@ export const UpdateGiftCardPromote = async (
   data: UpdateGiftCardPromoteRequest
 ): Promise<any> => {
   let dataTemp: UpdateGiftCardPromoteRequesttemp = { ...data };
-  // console.log('============>',data.endDate,data.startDate,data,dataTemp)
   if (data.endDate === '') {
     dataTemp = { ...dataTemp, endDate: null };
   }
   if (data.startDate === '') {
     dataTemp = { ...dataTemp, startDate: null };
   }
-  // console.log('========', dataTemp);
+
   const response = await axios.put(`${BASE_URL}/giftcardPromotion`, {
     ...dataTemp,
   });
@@ -122,8 +121,6 @@ export const postNewGiftCardPromote = async (
   data: postNewGiftCardPromoteRequest
 ): Promise<any> => {
   let dataTemp: postNewGiftCardPromoteRequesttemp = { ...data };
-
-  // console.log('=======÷=====>',data.endDate,data.startDate,data)
   if (data.endDate === '') {
     dataTemp = { ...dataTemp, endDate: null };
   }
