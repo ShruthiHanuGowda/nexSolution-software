@@ -1,7 +1,8 @@
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
-import { useAtomValue } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import React, { ReactNode, useEffect } from 'react';
+import { globalErrorAtom } from 'store/jotai/globalAtom';
 
 
 interface WrapperProps {
@@ -10,7 +11,7 @@ interface WrapperProps {
 
 const Authentication: React.FC<WrapperProps> = ({ children }) => {
   const loginResponse = useAtomValue(loginResponseAtom);
-
+  const setError = useSetAtom(globalErrorAtom);
 
   useEffect(() => {
     const storedLoginData = localStorage.getItem('loginData');
@@ -29,6 +30,12 @@ const Authentication: React.FC<WrapperProps> = ({ children }) => {
         if (error.response.status === 401) {
           localStorage.removeItem('loginData');
           window.location.href = 'en/auth/login';
+        }
+
+        if (error.response.status === 410) {
+          localStorage.removeItem('loginData');
+          window.location.href = 'en/auth/login';
+          setError("Your subscription has expired.")
         }
         return Promise.reject(error);
       }
