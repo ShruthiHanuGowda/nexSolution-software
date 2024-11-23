@@ -13,11 +13,16 @@ import {
 } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { ImageFile } from '@flyksoft/modules/Components/ImageFile';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { addCategoryModalAtom, deleteCategoryModalAtom, editCategoryModalAtom, manageCategoryModalAtom } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct';
+import AddCategoryModal from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddCategoryModal';
+import EditCatModal from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/EditCatModal';
+import ManageCategoryModal, { selectedCategoryAtom } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/ManageCategoryModal';
 import { ROUTES } from '@flyksoft/routes/router';
 import { Checkbox, ListItemText, Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { Category, useFetchCategoriesQuery } from 'apis/Category/categoryApi';
+import { Category, useDeleteCategoryMutation, useFetchCategoriesQuery } from 'apis/Category/categoryApi';
 import { useUploadImages } from 'apis/File/fileApi';
 import {
   useCreateServiceMutation,
@@ -89,6 +94,28 @@ export const AddService = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
+
+  const [manageCategoryModal, setManageCategoryModal] = useAtom(
+    manageCategoryModalAtom
+  );
+  const [editCategoryModal, setEditCategoryModal] = useAtom(
+    editCategoryModalAtom
+  );
+  const [addCategoryModal, setAddCategoryModal] = useAtom(addCategoryModalAtom);
+  const [deleteCategoryModal, setDeleteCategoryModal] = useAtom(
+    deleteCategoryModalAtom
+  );
+
+  const selectedCat = useAtomValue(selectedCategoryAtom);
+  const deleteCategoryMutation = useDeleteCategoryMutation();
+
+  const handleDeleteCat = () => {
+    if (selectedCat?.id) {
+      deleteCategoryMutation.mutate(selectedCat?.id);
+    }
+
+    setDeleteCategoryModal(false);
+  };
   // Assuming this script runs in the context of a webpage
   const url = window.location.href; // Get the current URL
   // Extract the ID
@@ -301,6 +328,32 @@ export const AddService = () => {
       onSubmit={(values) => {
       }}
     >
+
+      <ManageCategoryModal
+        open={manageCategoryModal}
+        onClose={() => setManageCategoryModal(false)}
+        type='service'
+      />
+      <AddCategoryModal
+        open={addCategoryModal}
+        onClose={() => setAddCategoryModal(false)}
+        type='service'
+      />
+      <EditCatModal
+        open={editCategoryModal}
+        onClose={() => setEditCategoryModal(false)}
+        type='service'
+      />
+      <AlertModal
+        body='This action cannot be undone. Are you sure you want to proceed?'
+        title={`Delete category ${selectedCat?.name}`}
+        isOpen={deleteCategoryModal}
+        onClose={() => setDeleteCategoryModal(false)}
+        onCancel={() => setDeleteCategoryModal(false)}
+        onSubmit={handleDeleteCat}
+        cancelText='Cancel'
+        submitText='Delete'
+      />
       <Grid {...containerStyles} direction='column'>
         <form onSubmit={handleSubmit} autoComplete='off'>
           <Grid item mb={3}>
@@ -433,9 +486,9 @@ export const AddService = () => {
                     color: (theme: any) => theme.palette.primary.main,
                     cursor: 'pointer',
                   }}
-                  onClick={() => navigate(ROUTES.CATEGORY_ADD.main.href)}
+                  onClick={() => setManageCategoryModal(true)}
                 >
-                  {t('Add Category')}
+                  {t('Manage Category')}
                 </Body2>
               </Box>
               {errors.category && touched.category && (

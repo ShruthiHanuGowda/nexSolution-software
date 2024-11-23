@@ -107,7 +107,6 @@ export const AddProduct = () => {
   const [deleteVendorModal, setDeleteVendorModal] = useAtom(
     deleteVendorModalAtom
   );
-  const selectedCat = useAtomValue(selectedCategoryAtom);
 
   const selectedVendor = useAtomValue(selectedVendorAtom);
   const [selectedVat, setSelectedVat] = useState('');
@@ -129,26 +128,26 @@ export const AddProduct = () => {
   const { data: categories } = useFetchCategoriesQuery('product');
 
   const deleteBrand = useDeleteBrand();
-  const deleteCategoryMutation = useDeleteCategoryMutation();
   const deleteVendor = useDeleteVendor();
   const branchId = useAtomValue(selectedBranchIdAtom);
 
   const updateProduct = useGetUpdateProduct();
 
+  const selectedCat = useAtomValue(selectedCategoryAtom);
+  const deleteCategoryMutation = useDeleteCategoryMutation();
 
-
-
-  const isEditMode = location?.pathname.includes('edit-product');
-  const handleDeleteBrand = () => {
-    deleteBrand.mutate(selectedBrand?.id);
-    setDeleteBrandModal(false);
-  };
   const handleDeleteCat = () => {
     if (selectedCat?.id) {
       deleteCategoryMutation.mutate(selectedCat?.id);
     }
 
     setDeleteCategoryModal(false);
+  };
+
+  const isEditMode = location?.pathname.includes('edit-product');
+  const handleDeleteBrand = () => {
+    deleteBrand.mutate(selectedBrand?.id);
+    setDeleteBrandModal(false);
   };
   const handleDeleteVendor = () => {
     deleteVendor.mutate(selectedVendor?.id);
