@@ -284,7 +284,7 @@ export const AddProduct = () => {
   });
 
   useEffect(() => {
-    if ((vats?.results?.length ?? 0) > 0 && values.vat.length == 0) {
+    if ((vats?.results?.length ?? 0) > 0 && (values?.vat?.length ?? 0) == 0) {
       setFieldValue('vat', vats?.results?.[0]?.id);
       setSelectedVat(String(vats?.results?.[0]?.amount) || 'Select an option');
       return;

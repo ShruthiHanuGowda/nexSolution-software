@@ -88,7 +88,6 @@ export const AddService = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
-  // const [imageURLs, setImageURLs] = useState<string[]>([]);
   const [searchParams] = useSearchParams();
   // Assuming this script runs in the context of a webpage
   const url = window.location.href; // Get the current URL
@@ -135,7 +134,7 @@ export const AddService = () => {
         bufferTime: serviceDetail?.bufferTime,
         serviceAtHome: serviceDetail?.serviceAtHome,
         serviceAtHomePrice: serviceDetail?.serviceAtHomePrice ?? 0,
-        images: serviceDetail?.images?.map((item) => item),
+        images: serviceDetail?.images ?? [],
       });
       const imageUrls = serviceDetail?.images?.map((image) => image?.url);
       setExtractFileName(imageUrls)
@@ -276,6 +275,12 @@ export const AddService = () => {
   });
 
   useEffect(() => {
+    if ((vats?.results?.length ?? 0) > 0 && (values?.vat?.length ?? 0) == 0) {
+      setFieldValue('vat', vats?.results?.[0]?.id);
+      setSelectedVat(String(vats?.results?.[0]?.amount) || 'Select an option');
+      return;
+    }
+
     // Update selectedVat when vats data changes
     const vat = vats?.results?.find((vat) => vat.id === values.vat);
     setSelectedVat(vat?.amount != null ? String(vat?.amount) : 'Select an option');

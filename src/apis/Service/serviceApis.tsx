@@ -575,6 +575,9 @@ export const useGetServiceDetailsQuery = (serviceId: string) => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
       }
+      if (!serviceId) {
+        throw new Error("");
+      }
       return fetchServiceDetails(
         branchId!,
         serviceId,
