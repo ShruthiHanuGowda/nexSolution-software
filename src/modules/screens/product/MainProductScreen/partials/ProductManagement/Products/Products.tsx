@@ -128,7 +128,7 @@ export const Products = () => {
         </Grid>
         <Grid item mt={4}>
           <ProductOverview />
-          {/* if im sure about anything is that we gotta get to a similar undrestanding and mutual workign environment */}
+
         </Grid>
         <Divider />
         <Grid item>
