@@ -1,20 +1,11 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import useMediaQuery from '@mui/material/useMediaQuery';
 
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
-
 import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
-
-import { Details } from './partials/Details/Details';
-import { EditBusinessDetails } from './partials/EditBusinessDetails/EditBusinessDetails';
+import useIsSmallScreen from './../../../../useIsSmallScreen';
+import { BusinessDetailsContent } from './BusinessDetailsContent';
 
 export const BusinessDetails = () => {
-  const [editMode, setEditMode] = useState(false);
-  const matches = useMediaQuery('(min-width:900px)');
-  const { t } = useTranslation();
-
+  const isSmallScreen = useIsSmallScreen();
   return (
     <>
       <Grid
@@ -34,28 +25,13 @@ export const BusinessDetails = () => {
           },
         }}
       >
-        {matches && (
-          <Grid item xl={2.5} lg={3} md={3} >
-            <BusinessSetupSideBar />
-          </Grid>
-        )}
-        <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2} sx={{   overflow: 'scroll',   height:'calc(100vh - 135px)'}}>
-          <Grid item mt={4}>
-            <Body2 fontWeight={600} fontSize={20}>
-              {t('Business Details')}
-            </Body2>
-          </Grid>
-          <Grid item mt={2}>
-            <Body2 fontSize={16} fontWeight={600} sx={{ color: '#808080' }}>
-              {t('Edit business name, website, country, and currency.')}
-            </Body2>
-          </Grid>
-          {!editMode ? (
-            <Details setEditMode={setEditMode} />
-          ) : (
-            <EditBusinessDetails setEditMode={setEditMode} />
-          )}
+        {/* {matches && ( */}
+        <Grid item xl={2.5} lg={3} md={3} >
+          <BusinessSetupSideBar isSmallScreen={isSmallScreen} />
         </Grid>
+        {!isSmallScreen && (
+          <BusinessDetailsContent isSmallScreen={isSmallScreen} />
+        )}
       </Grid>
     </>
   );

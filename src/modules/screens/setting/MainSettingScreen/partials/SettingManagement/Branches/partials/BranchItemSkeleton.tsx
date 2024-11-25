@@ -1,5 +1,5 @@
-import { Fragment, FunctionComponent } from 'react';
 import { Skeleton, useTheme } from '@mui/material';
+import { Fragment, FunctionComponent } from 'react';
 
 import { Grid } from '@flyksoft/design/components/importer';
 
@@ -28,8 +28,6 @@ const BranchItemSkeleton: FunctionComponent = () => {
         mb={2}
       >
         <Grid item lg={8}>
-
-
           <Grid container justifyContent='space-between' alignItems='center'>
             <Skeleton variant='rounded' width='40px' />
             <Skeleton variant='rounded' height='41px' width='87px' />
