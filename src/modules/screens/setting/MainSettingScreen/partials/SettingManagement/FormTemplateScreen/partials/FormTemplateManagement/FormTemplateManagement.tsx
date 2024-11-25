@@ -81,10 +81,8 @@ export const FormTemplateManagement = (props: any) => {
   const handleMenuItemClick = async () => {
     try {
       const res = await axios.delete(`${BASE_URL}/form/${formListId}`);
-      console.log("details delete", res.data)
       // setDisplayformDetails(res.data)
       const updatedFormList = displayFormList.filter((form) => form._id !== formListId);
-      console.log("updatedFormList", updatedFormList)
       setDisplayFormList(updatedFormList);
     } catch (error) {
       console.error('Error posting data:', error);
@@ -150,7 +148,7 @@ export const FormTemplateManagement = (props: any) => {
                     <MenuItem
                       sx={{ gap: 1, py: 1 }}
                       onClick={() => handleMenuItemClick()}
-                    // onClick={console.log('menue')}
+
                     >
                       {menuitem.svg}
                       <Subtitle3 fontSize={14}>{menuitem.subtitle}</Subtitle3>

@@ -1,4 +1,5 @@
-import { Body1, Box, Subtitle2 } from '@flyksoft/design';
+import { Box, Subtitle2 } from '@flyksoft/design';
+import { Body1 } from '@flyksoft/modules/screens/services/MainServicesScreen/dataDisplay';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 import { useAtom } from 'jotai';
@@ -77,7 +78,7 @@ export const PermissionClient = ({
       </div>
       {dropDown &&
         <Box sx={{ pt: 3, display: 'grid', gap: 3, mb: 5 }}>
-          <SwitchChangerLongType
+          {/* <SwitchChangerLongType
             checked={props.accessContactDetails}
             onChange={(e) => {
               const newChecked = e.target.checked;
@@ -120,6 +121,31 @@ export const PermissionClient = ({
               </Body1>
             }
             subTitle={t('This permission allows the employee to view the last names of clients.')}
+          /> */}
+          <SwitchChangerLongType
+            checked={props.accessContactDetails}
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessContactDetails: e.target.checked,
+              }));
+
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessContactDetails: e.target.checked,
+              })
+
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access client’s contact details')}{' '}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'Disable this permission to hide any client contact details (i.e. phone number, email address) from this employee.'
+            )}
           />
         </Box>
       }

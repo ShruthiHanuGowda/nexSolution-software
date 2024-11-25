@@ -14,6 +14,7 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { CreateWorkingHour } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeInfo/partials/EmployeeWorkHours/partials/WorkHoursDateList/partials';
 import { ROUTES } from '@flyksoft/routes/router';
 import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
+import { TService } from 'types/TService';
 
 interface GetEmployeeServicesResponse {
   results: {
@@ -303,6 +304,29 @@ const fetchEmployeeServices = async (
   }
   return response.json() as Promise<GetEmployeeServicesResponse>;
 };
+
+export const useGetAllServiceQueryUpdated = (query: string, extractedId: string) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const { data: dataResult, isLoading } = useQuery<{
+    enableProcessingAndFinishingTime: boolean;
+    enableBufferTime: boolean;
+    results: TService[];
+  }>(['servicesQuery', query, branchId], async () => {
+    if (!query) return; // Prevent fetching when query is empty
+    const response = await axios.get(`${BASE_URL}/employee/${extractedId}/servicesInformation?search=${query}`, {
+      headers: {
+        'Content-Type': 'application/json',
+        branchId: branchId,
+      },
+    });
+    return response.data;
+  }, {
+    enabled: !!query // Only run if query is truthy
+  });
+
+  return { dataResult, isLoading };
+};
+
 export const useGetEmployeeServices = (employeeId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -644,7 +668,7 @@ export const useAddEmployee = () => {
           branchId: branchId,
         },
       });
-      console.log("response", response)
+
       return response.data; // Return the response data
     },
     onSuccess: () => {
@@ -893,7 +917,6 @@ export const useGetWorkingHours = (
 export const useGetWorkingHoursForDate = (employeeId: string, date: string) => {
   const setAlert = useSetAtom(alertAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
-  console.log("url", `${BASE_URL}/employee/${employeeId}/workingHour/${date}`)
   const {
     data: allShiftsForDate,
     isLoading,

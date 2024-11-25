@@ -1,3 +1,9 @@
+import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import {
+  Service,
+  Time,
+} from '@flyksoft/modules/screens/services/MainServicesScreen/AddService';
 import { ErrorResponse } from 'apis/Invoice/invoiceApi';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
@@ -5,17 +11,11 @@ import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
+import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import { TService } from 'types/TService';
 
-import { BASE_URL } from '@flyksoft/helpers/constants';
-import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import {
-  Service,
-  Time,
-} from '@flyksoft/modules/screens/services/MainServicesScreen/AddService';
-import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
-
 export interface ServiceResponse {
+  images: any;
   code: string;
   name: string;
   description: string;
@@ -52,26 +52,6 @@ const createService = async (
   if (!response.ok) {
     const errorResponse: ErrorResponse = await response.json() as ErrorResponse; // Parse the JSON body of the response
     throw new Error(errorResponse.error); // Throw the error message from the server
-  }
-  return response.json();
-};
-
-const updateService = async (
-  branchId: string,
-  updatedService: Service,
-  token: string
-) => {
-  const response = await fetch(`${BASE_URL}/service`, {
-    method: 'PUT',
-    headers: {
-      token: token,
-      branchId: branchId,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(updatedService),
-  });
-  if (!response.ok) {
-    throw new Error('Network response was not ok');
   }
   return response.json();
 };
@@ -427,8 +407,7 @@ export const useGetAllServicesQuery = (query: string) => {
 
 export const useGetAllEmployeeQuery = (query: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
- console.log("branchId", branchId, query)
-  const { dataResult, isLoading }:any = useQuery<{
+  const { dataResult, isLoading }: any = useQuery<{
     enableProcessingAndFinishingTime: boolean;
     enableBufferTime: boolean;
     results: TService[];
@@ -441,6 +420,28 @@ export const useGetAllEmployeeQuery = (query: string) => {
       })
       .then((x) => x.data)
   );
+  return { dataResult, isLoading };
+};
+
+export const useGetAllEmployeeQueryUpdated = (query: string, extractedId: string) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const { data: dataResult, isLoading } = useQuery<{
+    enableProcessingAndFinishingTime: boolean;
+    enableBufferTime: boolean;
+    results: TService[];
+  }>(['servicesQuery', query, branchId], async () => {
+    if (!query) return; // Prevent fetching when query is empty
+    const response = await axios.get(`${BASE_URL}/service/${extractedId}/employees?search=${query}`, {
+      headers: {
+        'Content-Type': 'application/json',
+        branchId: branchId,
+      },
+    });
+    return response.data;
+  }, {
+    enabled: !!query // Only run if query is truthy
+  });
+
   return { dataResult, isLoading };
 };
 
@@ -481,7 +482,8 @@ export const useCreateServiceMutation = () => {
   );
 };
 
-export const useUpdateServiceMutation = () => {
+export const useUpdateServiceMutation = (extractFileName) => {
+
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
@@ -495,7 +497,8 @@ export const useUpdateServiceMutation = () => {
       return updateService(
         branchId!,
         updatedService,
-        loginResponse?.accessToken
+        loginResponse?.accessToken,
+        extractFileName
       );
     },
     {
@@ -510,6 +513,33 @@ export const useUpdateServiceMutation = () => {
 
   return mutation.mutate;
 };
+
+const updateService = async (
+  branchId: string,
+  updatedService: Service,
+  token: string,
+  extractFileName: string
+) => {
+
+  const serviceToUpdate = {
+    ...updatedService, // Spread the existing properties of updatedService
+    images: extractFileName, // Add extractFileName to the object
+  };
+  const response = await fetch(`${BASE_URL}/service`, {
+    method: 'PUT',
+    headers: {
+      token: token,
+      branchId: branchId,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(serviceToUpdate),
+  });
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
 
 export const useDeleteServiceMutation = () => {
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -544,6 +574,9 @@ export const useGetServiceDetailsQuery = (serviceId: string) => {
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
+      }
+      if (!serviceId) {
+        throw new Error("");
       }
       return fetchServiceDetails(
         branchId!,

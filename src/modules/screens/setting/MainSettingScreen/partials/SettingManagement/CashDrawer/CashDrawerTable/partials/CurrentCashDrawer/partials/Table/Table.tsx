@@ -1,4 +1,3 @@
-import React from 'react'
 import {
   Paper,
   Table,
@@ -8,8 +7,9 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { ButtonBase } from '@mui/material';
 import { DeleteSvg } from '@flyksoft/icons/svg';
+import { ButtonBase } from '@mui/material';
+import React from 'react';
 
 type RowsObj = {
   Date: string,
@@ -62,7 +62,7 @@ export const TableSimple: React.FC<ITableSimpleProps> = (props) => {
         >
           {props.rows.map((row, index) => (
             <TableRow
-              onClick={() => console.log("hi cousin")}
+              onClick={() => { }}
               sx={{
                 cursor: 'pointer',
                 '& td': {

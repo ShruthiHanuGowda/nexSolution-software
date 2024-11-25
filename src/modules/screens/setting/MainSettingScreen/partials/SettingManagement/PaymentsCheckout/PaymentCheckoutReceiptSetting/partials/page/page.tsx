@@ -107,7 +107,7 @@ export const Page = () => {
     }
   }, [uploadImages.data]);
   const handlePictureDelete = async (link: string) => {
-    console.log('delete');
+
     await deleteImageReceiptDetials.mutateAsync();
     setImagesurl(undefined);
   };
@@ -119,7 +119,7 @@ export const Page = () => {
   useEffect(() => {
     if (data) {
       data.image && setImagesurl(data.image);
-      // console.log("==========>", data, data.image?.split('/'))
+
       formik.setValues({
         ...data,
         image: data.image?.split('/')[data.image?.split('/').length - 1],
@@ -127,9 +127,7 @@ export const Page = () => {
     }
   }, [data]);
 
-  // useEffect(() => {
-  //   console.log(formik.values);
-  // }, [formik.values]);
+
 
   return (
     <>
@@ -299,7 +297,7 @@ export const Page = () => {
               name='dateType'
               value={formik.values.dateType}
               onChange={(e) => {
-                console.log(e), formik.setFieldValue('dateType', e);
+                formik.setFieldValue('dateType', e);
               }}
               fullWidth
               sx={{
@@ -615,7 +613,7 @@ export const Page = () => {
         </Grid>
         <Grid item mt={2}>
           <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-            <Button variant='outlined' onClick={() => console.log('')}>
+            <Button variant='outlined' onClick={() => { }}>
               {t('Cancel')}
             </Button>
             <Button

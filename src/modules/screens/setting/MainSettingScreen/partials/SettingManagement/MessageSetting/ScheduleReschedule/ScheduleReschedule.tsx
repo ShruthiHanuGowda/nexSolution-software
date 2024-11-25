@@ -1,4 +1,5 @@
 import {
+  Body1,
   Body2,
   Box,
   FormControlLabel,
@@ -6,19 +7,23 @@ import {
   Modal,
   Switch
 } from '@flyksoft/design/components';
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import { CloseSvg, MessageCloudIconSvg, MessageIconSvg } from '@flyksoft/icons/svg';
 import { SendInfoToClientBox } from '@flyksoft/modules/Components/SendInfoToClientBox/SendInfoToClientBox';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { TextInfoDrawer as TextInfodrawerGeneral } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
 import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { SwitchChangerLongType } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeInfo/partials/SwitchChangerLongType/SwitchChangerLongType';
 import { Backdrop, Button, Fade, Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { MSABAddReminderToGroupApi, MSABDeleteReminderToGroupApi, MSABMoveReminderToGroupApi, MSABTextReminderOptionsApi } from 'apis/settings/messageSetting/Appointment Booked/AppointmentBookedApi';
 import { useMessageSettingsAppointmentBooked } from 'apis/settings/messageSetting/Appointment Booked/UseAppointmentBooked';
+import axios from 'axios';
 import { atom, useAtom, useSetAtom } from 'jotai';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ISendOption } from 'types/ISendOption';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { EmailConfirmationDrawer } from './partials/EmailConfirmationDrawer/EmailConfirmationDrawer';
@@ -60,9 +65,10 @@ export const ScheduleReschedule = () => {
   const [sendTextDrawer, setSendTextDrawer] = useAtom(sendText);
   const [categorySelect, setcategorySelect] = useState('0')
   const [moveCategory, setmoveCategory] = useState({ category: '0', show: false, value: '' })
-  const [chosenReminderOptions, setChosenReminderOptions] = useState<ISendOption[]>([
-
-  ]);
+  const [chosenReminderOptions, setChosenReminderOptions] = useState<ISendOption[]>([]);
+  const [toggleSelect, setToggleSelect] = useState(false);
+  const [toggleEmailSelect, setEmailToggleSelect] = useState(false);
+  const { t } = useTranslation();
   const [sendOptionReminder, setSendOptionReminder] = useState<ISendOption[]>([
     {
       value: 'First Email reminder to customer',
@@ -182,7 +188,6 @@ export const ScheduleReschedule = () => {
   };
 
   const sendOptionReminderMoveHandler = async (value: string) => {
-    console.log(value)
 
     setmoveCategory({ ...moveCategory, show: true, value: value })// const sendOptionItem = chosenReminderOptions.find((item) => item.value === value)
 
@@ -231,17 +236,39 @@ export const ScheduleReschedule = () => {
 
   }, [
     AppointmentBookedData, isFetching])
-  useEffect(() => {
-    console.log(chosenReminderOptions && chosenReminderOptions.filter(item => { String(item.category) === String(categorySelect) }), sendOptionReminder)
-  }, [categorySelect])
 
-  useEffect(() => {
-    console.log(chosenReminderOptions, chosenReminderOptions.filter(item => String(item.category) === String(categorySelect)))
-
-  }, [chosenReminderOptions, categorySelect])
 
   if (isLoading)
     return <Loading />
+
+  const handleAllPermission = async (event) => {
+    const isChecked = event.target.checked;
+    setToggleSelect(isChecked);
+
+    try {
+      const response = await axios.put(`${BASE_URL}/messageSettings/appointmentBooked/status/sms`, {
+        // You can include any payload you want to send
+        status: isChecked,
+      });
+
+    } catch (error) {
+
+    }
+  };
+
+  const handleAllEmailPermission = async (event) => {
+    const isChecked = event.target.checked;
+    setEmailToggleSelect(isChecked);
+    try {
+      const response = await axios.put(`${BASE_URL}/messageSettings/appointmentBooked/status/email`, {
+        // You can include any payload you want to send
+        status: isChecked,
+      });
+
+    } catch (error) {
+
+    }
+  };
 
 
   return (
@@ -270,19 +297,51 @@ export const ScheduleReschedule = () => {
         )}
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
           <Grid container direction={"column"} mt={4} ml={4} sx={{ justifyContent: "space-between" }}>
-            <Grid item>
-              <Body2 fontSize={20} fontWeight={600}>
+            <Grid item sx={{
+              width: '700px', // or adjust as needed
+              [theme.breakpoints.down('sm')]: {
+                width: 'auto',
+              },
+              display: 'flex',
+              alignItems: 'center',
+            }}>
+              <Box display="flex" justifyContent="space-between" alignItems="center" width="100%">
+                <Typography variant="h6" fontWeight={600} mr={2}>Schedule & Reschedule</Typography>
+                <Box display="flex" alignItems="center" ml="auto">
+                  <SwitchChangerLongType
+                    checked={toggleSelect}
+                    onChange={handleAllPermission}
+                    label={
+                      <Body1 sx={{ fontWeight: 500, paddingX: '2px', paddingTop: "5px", marginRight: '2px' }}>
+                        {t('SMS')}
+                      </Body1>
+                    }
+                    subTitle={""}
+                  />
+                  <SwitchChangerLongType
+                    checked={toggleEmailSelect}
+                    onChange={handleAllEmailPermission}
+                    label={
+                      <Body1 sx={{ fontWeight: 600, paddingX: '-15px', paddingTop: "5px" }}>
+                        {t('Email')}
+                      </Body1>
+                    }
+                    subTitle={""}
+                  />
+                </Box>
+              </Box>
+              {/* <Body2 fontSize={20} fontWeight={600}>
                 Schedule & Reschedule
-              </Body2>
+              </Body2> */}
             </Grid>
             <Grid item mt={2}>
               <Body2 fontWeight={600} fontSize={16} sx={{
                 color: '#808080'
               }}>
-                Configure which automated messages are sent after an appointment is booked.
+                Configure automated message to reschedule an appointment.
               </Body2>
             </Grid>
-            <Grid mt={4} item
+            {/* <Grid mt={4} item
               sx={{
                 borderRadius: (theme: any) => theme.spacing(2.5),
                 border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
@@ -306,7 +365,7 @@ export const ScheduleReschedule = () => {
               <Body2 fontWeight={600} fontSize={16}>
                 Immediately when booked
               </Body2>
-            </Grid>
+            </Grid> */}
             {AppointmentBookedData &&
               <Send
                 AppointmentBookedData={AppointmentBookedData}
@@ -315,10 +374,10 @@ export const ScheduleReschedule = () => {
                 internalDrawerOnlineBooking={() => setinternalDrawerOnlineBooking(true)}
                 internalDraweremployeeBooking={() => setinternalDraweremployeeBooking(true)}
               />}
-            <Body2 mt={3} ml={2} fontSize={13} fontWeight={500}>
+            {/* <Body2 mt={3} ml={2} fontSize={13} fontWeight={500}>
               When
-            </Body2>
-            <When categorySelect={categorySelect} setcategorySelect={setcategorySelect} />
+            </Body2> */}
+            {/* <When categorySelect={categorySelect} setcategorySelect={setcategorySelect} /> */}
             {categorySelect && <>
               <SendInfoToClientBox
                 sendOption={sendOptionReminder}

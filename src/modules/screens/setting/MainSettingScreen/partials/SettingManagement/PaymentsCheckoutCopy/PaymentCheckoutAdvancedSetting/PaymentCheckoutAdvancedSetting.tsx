@@ -1,8 +1,7 @@
-import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { useGetAdvancedSetting } from 'apis/settings/advanceSetting/useAdvanceSettingApi.ts';
+import { useTranslation } from 'react-i18next';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
@@ -28,9 +27,7 @@ export const PaymentCheckoutAdvancedSetting = () => {
     refetch: advanceSettingRefetch,
   } = useGetAdvancedSetting();
 
-  useEffect(() => {
-    console.log(advanceSetting);
-  }, [advanceSetting]);
+
   if (isLoading) {
     <Loading />;
   }

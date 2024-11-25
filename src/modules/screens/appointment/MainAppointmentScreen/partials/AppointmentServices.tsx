@@ -47,6 +47,7 @@ const AppointmentServices = ({ startTime, onChange }: { startTime: Dayjs, onChan
         label: service.name,
         service: service.id,
         price: service.price,
+        currencyType: service.currencyType ?? 'AED',
         duration: service.duration,
         employee: selectedAppintmentTime?.employee,
         startAt: get24HourTimeFromISOString(startTime),
@@ -148,7 +149,7 @@ const AppointmentServices = ({ startTime, onChange }: { startTime: Dayjs, onChan
                   {option.label}
                 </Typography>
                 <Typography sx={{ fontSize: '12px', fontWeight: '600' }}>
-                  AED {option.price}
+                  {option.currencyType}{option.price}
                 </Typography>
               </Box>
             </li>

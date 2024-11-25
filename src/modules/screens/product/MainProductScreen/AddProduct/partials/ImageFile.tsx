@@ -1,6 +1,6 @@
-import { FunctionComponent } from 'react';
 import { Stack, styled } from '@mui/material';
 import Box from '@mui/material/Box';
+import { FunctionComponent } from 'react';
 import { TFile } from 'types/common';
 
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
@@ -19,6 +19,8 @@ type PropsWithoutDelete = {
 type Props = PropsWithDelete | PropsWithoutDelete;
 
 export const ImageFile: FunctionComponent<Props> = (props) => {
+  const imageUrl = typeof props.item === 'string' ? props.item : props.item?.url;
+
   return (
     <Stack
       alignItems='center'
@@ -41,7 +43,7 @@ export const ImageFile: FunctionComponent<Props> = (props) => {
           objectFit: 'cover',
         }}
         srcSet={`${props.item}?w=164&h=164&fit=crop&auto=format&dpr=2 2x`}
-        src={`${props.item.url}`}
+        src={imageUrl}
         alt={'item.title'}
         loading='lazy'
       />

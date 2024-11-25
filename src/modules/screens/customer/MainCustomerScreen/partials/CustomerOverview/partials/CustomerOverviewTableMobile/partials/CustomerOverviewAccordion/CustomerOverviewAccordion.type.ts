@@ -5,5 +5,5 @@ export type CustomerOverviewAccordionProps = {
   phoneNumber: string;
   membership?: string;
   id?: string;
-  setSelectDeleteCustomer?: () => void;
+  setSelectDeleteCustomer?: ({ id, name }: { id: string, name: string }) => void;
 };

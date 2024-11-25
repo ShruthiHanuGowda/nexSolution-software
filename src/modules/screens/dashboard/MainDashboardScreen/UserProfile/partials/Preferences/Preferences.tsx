@@ -1,14 +1,12 @@
-import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
-import { Button } from '@flyksoft/design/components';
-import { useTheme } from '@mui/material';
-import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
 import {
   Body2,
-  Box,
-  MenuItem,
-  Select,
+  Box, Button, MenuItem,
+  Select
 } from '@flyksoft/design/components';
+import { Grid } from '@flyksoft/design/components/importer';
+import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
+import { useTheme } from '@mui/material';
+import { useState } from 'react';
 
 export const Preferences = () => {
   const theme = useTheme();
@@ -49,9 +47,7 @@ export const Preferences = () => {
               Sort customer list by
             </Body2>
             <Select
-              onChange={(value) => {
-                console.log('value: ', value)
-              }}
+              onChange={(value) => { }}
               defaultValue='Recently Updated'
               fullWidth
             >

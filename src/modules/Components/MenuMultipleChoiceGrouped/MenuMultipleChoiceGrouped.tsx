@@ -1,9 +1,9 @@
-import React from 'react';
 import { TextField } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import React from 'react';
 
 import { Body2 } from '@flyksoft/design/components';
 import { Box, Grid } from '@flyksoft/design/components/importer';
@@ -80,7 +80,7 @@ export const MenuMultipleChoiceGrouped: React.FC<
             <div style={{ backgroundColor: '#F7F7F9' }}>
               <MenuItem
                 disabled={true}
-                onClick={() => console.log('meanng')}
+                onClick={() => { }}
                 key={option.id}
                 sx={{ py: 0 }}
               >

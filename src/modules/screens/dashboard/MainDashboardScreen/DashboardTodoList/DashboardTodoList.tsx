@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import ArrowDownIcon from '@mui/icons-material/ArrowDropDown';
 import { Select } from '@mui/material';
 import { useGetTodos } from 'apis/Dashboard/DashboardApi';
 import dayjs from 'dayjs';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Box, Divider, MenuItem, Subtitle2 } from '@flyksoft/design';
 
@@ -115,7 +115,6 @@ export const DashboardTodoList = () => {
         }}
       >
         {data?.results.map((item) => {
-          console.log(item.date, dayjs(item.date).get('D'), dayjs(item.date));
           return (
             <TodoListCard
               day={dayjs(item.date).get('D')}

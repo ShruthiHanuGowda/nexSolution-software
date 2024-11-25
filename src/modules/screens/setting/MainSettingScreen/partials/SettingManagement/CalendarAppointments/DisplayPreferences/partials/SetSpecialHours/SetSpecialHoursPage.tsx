@@ -17,7 +17,7 @@ export const SetSpecialHoursPage = () => {
     isLoading: displayPerferencesLoading,
     isError,
   } = useGetBranchDisplayPreferencesQuery();
-  console.log('displayPreferences: ', displayPreferences);
+
   return (
     <>
       <Grid

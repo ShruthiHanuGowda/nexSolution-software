@@ -72,7 +72,6 @@ export const AddDailyDeal = ({ edit }) => {
     useGetDailyDealDetails(id);
   const uploadImages = useUploadImages();
   const onSubmit = (values, actions) => {
-    console.log('Submitting form with values:', values);
     setDailyDealInfo({ ...values, edit: !!edit });
     navigate(ROUTES.SETTING_DAILY_DEALS_ADD_TABLE.main.href);
   };
@@ -320,7 +319,7 @@ export const AddDailyDeal = ({ edit }) => {
                   onChange={(date) => {
                     if (date && dayjs(date).isValid()) {
                       const formattedDate = dayjs(date).format('YYYY-MM-DD');
-                      console.log('Setting startDate:', formattedDate);
+
                       setFieldValue('startDate', formattedDate);
                       setFieldValue('startTime', formattedDate); // This should probably be a time, not a date
                     }
@@ -726,8 +725,6 @@ export const AddDailyDeal = ({ edit }) => {
             type='submit'
             disabled={uploadImages?.isLoading}
             onClick={() => {
-              console.log("Form values:", values);
-              console.log("Form errors:", errors);
             }}
           >
             Next

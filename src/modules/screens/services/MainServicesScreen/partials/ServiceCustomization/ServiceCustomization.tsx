@@ -1,6 +1,6 @@
+import { useTheme } from '@mui/system';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { useTheme } from '@mui/system';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid } from '@flyksoft/design/components/importer';
@@ -33,7 +33,7 @@ export const ServiceCustomization = () => {
       <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
         <AddSquare
           style={{ cursor: 'pointer' }}
-          onClick={() => console.log('ads')}
+          onClick={() => { }}
         />{' '}
         <Body2
           alignItems='center'

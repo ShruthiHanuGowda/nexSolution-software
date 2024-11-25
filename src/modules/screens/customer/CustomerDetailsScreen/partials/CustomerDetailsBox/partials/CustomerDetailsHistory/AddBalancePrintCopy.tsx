@@ -25,7 +25,7 @@ export const AddBalancePrintCopy = forwardRef<HTMLDivElement, AddBalancePrintPro
     // const formattedAmountFinal = amount !== null ? `${balanceData?.currencyType} ${balanceData?.amount?.toFixed(2)}` : "N/A";
     const formattedAmountFinal = amount !== null ? `${balanceData?.currencyType} ${balanceData?.amount?.toFixed(2)}` : "N/A";
     const { data: receiptOptions } = useGetReceiptOptions();
-    console.log("balanceData", balanceData, amount, method, type)
+
     let typeUpdate;
     if (balanceData?.type === "payable") {
         typeUpdate = "Advance Payment";

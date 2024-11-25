@@ -141,7 +141,9 @@ export const ServiceResources = () => {
                                 onClick={() => {
                                   if (it.subtitle === t('Delete')) {
                                     handleDelete(item?.id);
-                                  } else console.log('item clicked');
+                                  } else {
+
+                                  }
                                 }}
                               >
                                 {it.svg}
@@ -208,7 +210,7 @@ export const ServiceResources = () => {
               )}
             </Body2>
             <Box display="flex" sx={{ mt: 1 }} flexDirection="row">
-              <AddSquare style={{ cursor: 'pointer' }} onClick={() => console.log('ads')} />
+              <AddSquare style={{ cursor: 'pointer' }} onClick={() => { }} />
               <Body2
                 alignItems="center"
                 justifyContent="center"
@@ -231,7 +233,7 @@ export const ServiceResources = () => {
       {serviceResources?.results?.length > 0 && <Box display='flex' sx={{ mt: 2 }} flexDirection='row'>
         <AddSquare
           style={{ cursor: 'pointer' }}
-          onClick={() => console.log('ads')}
+          onClick={() => { }}
         />{' '}
         <Body2
           alignItems='center'

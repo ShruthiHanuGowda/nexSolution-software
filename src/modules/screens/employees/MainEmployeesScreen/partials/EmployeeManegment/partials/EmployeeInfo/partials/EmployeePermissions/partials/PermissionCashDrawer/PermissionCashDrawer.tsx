@@ -28,7 +28,6 @@ export const PermissionCashDrawer = ({
 
   const handleAllPermission = () => {
     const newToggleSelect = !toggleSelect
-    console.log("newToggleSelect", newToggleSelect)
     setToggleSelect(newToggleSelect)
 
     setEmployeePermission((prevState) => ({

@@ -1,4 +1,4 @@
-import { Select, styled, TextField, Typography } from '@mui/material';
+import { Select, styled, Typography } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { useGetVendors } from 'apis/Vendor/VendorApi';
 import dayjs from 'dayjs';
@@ -48,9 +48,12 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
   });
   const [selectedStatus, setSelectedStatus] = useState('');
 
-  const [productDate, setProductDate] = useState({
-    start: '',
-    end: '',
+  const [productDate, setProductDate] = useState<{
+    start: string | null,
+    end: string | null,
+  }>({
+    start: null,
+    end: null,
   });
 
   const [purchaseOrders, setPurchaseOrders] = useAtom(purchaseOrdersFilterAtom);
@@ -163,27 +166,27 @@ export const ProductFilterDrawer: FunctionComponent<TableFilterDrawerProps> = (
                   padding: '11px 14px',
                 },
               }}
-              value={productDate?.start}
+              value={productDate?.start ? dayjs(productDate?.start) : null}
               onChange={(date) => {
                 setProductDate({
                   ...productDate,
-                  start: date as string,
+                  start: date?.toISOString() ?? null,
                 });
               }}
-              renderInput={(params) => <TextField {...params} />}
+            // renderInput={(params) => <TextField {...params} />}
             />
           </Box>
           <Box>
             <SubTitle>{t('end')}</SubTitle>
             <StyledDatePicker
-              value={productDate?.end}
+              value={productDate?.end ? dayjs(productDate?.end) : null}
               onChange={(date) => {
                 setProductDate({
                   ...productDate,
-                  end: date as string,
+                  end: date?.toISOString() ?? null,
                 });
               }}
-              renderInput={(params) => <TextField {...params} />}
+            // renderInput={(params) => <TextField {...params} />}
             />
           </Box>
         </Box>

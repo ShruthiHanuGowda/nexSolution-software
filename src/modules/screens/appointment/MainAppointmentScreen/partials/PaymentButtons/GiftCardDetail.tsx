@@ -14,7 +14,7 @@ import { Body2, InputText } from '@flyksoft/design/components';
 
 import { paymentAtom } from '../PaymentDrawer';
 
-const GiftCardDetail = ({ onCancel, customerId, handlePostInfo }) => {
+const GiftCardDetail = ({ onCancel, customerId, handlePostInfo, setAmountValue, amountValue, firstUpdate }) => {
   const [query, setQuery] = useState('');
   const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
   const [giftCart, setGiftCart] = useState<{ label: string, id: string }>();
@@ -139,14 +139,46 @@ const GiftCardDetail = ({ onCancel, customerId, handlePostInfo }) => {
             sx={{ width: 126 }}
             variant='contained'
             onClick={() => {
-              setPaymentInfo({
-                ...paymentInfo,
-                giftCard: {
-                  id: giftCart.id,
-                  balance: amount,
-                },
-              });
-              handlePostInfo();
+              if (Number(amountValue!) != 0) {
+                setPaymentInfo({
+                  ...paymentInfo,
+                  // giftCard: amountValue!,
+                  // giftCard: {
+                  //   id: giftCart.id,
+                  //   balance: amount,
+                  // },
+                  paymentMethods: [
+                    ...paymentInfo.paymentMethods,
+                    { method: 'giftCard', amount: Number(amountValue!) },
+                  ],
+                });
+              } else {
+                setPaymentInfo({
+                  ...paymentInfo,
+                });
+              }
+              // Calculate the sum of the amounts in paymentInfo.paymentMethods
+              const sumOfAmounts = paymentInfo.paymentMethods.reduce(
+                (sum, method) => sum + Number(method.amount),
+                0
+              );
+
+              let totalRemaining =
+                Number(paymentInfo.total) -
+                (sumOfAmounts +
+                  (Number(amountValue) +
+                    Number(paymentInfo?.usedPoints?.discount) +
+                    Number(paymentInfo.giftCard.balance)));
+              setAmountValue(totalRemaining.toString());
+              firstUpdate.current = false;
+              // setPaymentInfo({
+              //   ...paymentInfo,
+              //   giftCard: {
+              //     id: giftCart.id,
+              //     balance: amount,
+              //   },
+              // });
+              // handlePostInfo();
               onCancel();
             }}
           >

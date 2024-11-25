@@ -1,6 +1,7 @@
 export type TFile = {
   file: string;
   url: string;
+  title?: string;
 };
 
 export type TPhone = {

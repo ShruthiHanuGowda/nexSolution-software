@@ -18,7 +18,6 @@ export const FormTemplateAdvance = (props: any) => {
 
   const handleSave = () => {
     // Handle saving the value (e.g., to a backend or local state)
-    console.log('Saved Value:', value); // Example of saving action
     setIsEditing(false); // Exit editing mode
   };
 

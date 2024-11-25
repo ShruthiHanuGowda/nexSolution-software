@@ -17,15 +17,14 @@ export const useAddDailyDeals = () => {
     isLoading,
     isSuccess,
   } = useMutation({
-    mutationFn: (dailyDeals: IDailyDeals) =>
-      {
-      // console.log({dailyDeals});
+    mutationFn: (dailyDeals: IDailyDeals) => {
+
       // const dailyDealTemp={...dailyDeals,startDate:dayjs(dailyDeals.startDate).format("YYYY-MM-DD"),expires:{...dailyDeals.expires,date:dayjs(dailyDeals.expires.date).format("YYYY-MM-DD")} }
 
       // const dailyDealstemp={...dailyDeals,dailyDeals.}
-    return axios.post(`${BASE_URL}/dailyDeals`, dailyDeals);
-        
-      },
+      return axios.post(`${BASE_URL}/dailyDeals`, dailyDeals);
+
+    },
     onSuccess: () => {
       queryClient.invalidateQueries(['daily-deals']);
       setAlert({
@@ -191,9 +190,8 @@ export const useEditDailyDeals = () => {
     isSuccess,
   } = useMutation({
     mutationKey: ['update-daily-deals'],
-    mutationFn: (dailyDeal: any) =>{
-      const dailyDealTemp={...dailyDeal,startDate:dayjs(dailyDeal.startDate).format("YYYY-MM-DD"),expires:{...dailyDeal.expires,date:dayjs(dailyDeal.expires.date).format("YYYY-MM-DD")} }
-      // console.log("dailyDealTemp",{dailyDealTemp})
+    mutationFn: (dailyDeal: any) => {
+      const dailyDealTemp = { ...dailyDeal, startDate: dayjs(dailyDeal.startDate).format("YYYY-MM-DD"), expires: { ...dailyDeal.expires, date: dayjs(dailyDeal.expires.date).format("YYYY-MM-DD") } }
       return axios.put(`${BASE_URL}/dailyDeals`, dailyDealTemp)
 
     },

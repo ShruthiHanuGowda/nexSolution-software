@@ -1,6 +1,6 @@
 import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/system';
-import { Dispatch, FunctionComponent, SetStateAction, useEffect, useRef, useState } from 'react';
+import { Dispatch, FunctionComponent, SetStateAction, useRef, useState } from 'react';
 
 import { Body2, Box, Button, Grid } from '@flyksoft/design';
 import { Select } from '@flyksoft/design/components';
@@ -52,9 +52,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
   //   }
   // }, [date]);
 
-  useEffect(() => {
-    console.log({ info });
-  }, [info]);
+
 
   return (
     <Grid
@@ -138,11 +136,11 @@ export const Filter: FunctionComponent<Props> = (props) => {
               menueId='my secondary id'
               startDate={date.startDate}
               handleStartDate={(val) => {
-                console.log(val), setDate({ ...date, startDate: val });
+                setDate({ ...date, startDate: val });
               }}
               endData={date.endDate ? date.endDate : ''}
               handleEndData={(val) => {
-                console.log(val);
+
                 setDate({ ...date, endDate: val });
                 setShowFilter(false);
               }}

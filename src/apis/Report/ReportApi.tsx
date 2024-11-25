@@ -144,9 +144,7 @@ export const employeeSalesReportApi = async (query: employeeSalesReportApiReques
   return response.data;
 }
 // export const membershipSalesReportAPI = async (query: membershipSalesReportRequest): Promise<membershipSalesReportResponse> => {
-//   console.log("membership card", `${BASE_URL}/membershipSalesReport`)
 //   const response = await axios.get(`${BASE_URL}/membershipSalesReport`, { params: query })
-//   console.log("response", response)
 //   if (response.status !== 200) {
 //     throw new Error(response.statusText)
 //   }
@@ -241,9 +239,7 @@ export const serviceSalesReportApi = async (query: serviceSalesReportRequest): P
 }
 
 export const giftCardSalesReportAPI = async (query: giftCardSalesReportRequest): Promise<giftCardSalesReportResponse> => {
-  console.log("gift card", `${BASE_URL}/giftcards`)
   const response = await axios.get(`${BASE_URL}/giftcards`, { params: query })
-  console.log("response", response)
   if (response.status !== 200) {
     throw new Error(response.statusText)
   }

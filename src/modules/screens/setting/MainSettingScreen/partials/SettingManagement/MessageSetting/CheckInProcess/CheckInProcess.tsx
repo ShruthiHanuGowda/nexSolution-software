@@ -1,19 +1,27 @@
 import { InputText } from '@flyksoft/design';
 import {
+  Body1,
   Body2,
   Box,
   Button,
   Grid,
   Modal
 } from '@flyksoft/design/components';
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import { MessageCloudIconSvg, MessageIconSvg } from '@flyksoft/icons/svg';
 import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
 import { NoneCustomizableTextInfoDrawer } from '@flyksoft/modules/Components/NoneCustomizableTextInfoDrawer/NoneCustomizableTextInfoDrawer';
 import { TextInfoDrawer } from '@flyksoft/modules/Components/TextInfoDrawer/TextInfoDrawer';
 import { WarningModal } from '@flyksoft/modules/Components/WarningModal/WarningModal';
+import { SwitchChangerLongType } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeInfo/partials/SwitchChangerLongType/SwitchChangerLongType';
+import { Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
-import React, { useState } from 'react';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
+import axios from 'axios';
+import { useAtomValue } from 'jotai';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { EmailToCustomerDrawer } from './partials/EmailToCustomerDrawer/EmailToCustomerDrawer';
 import { EmailToCustomerNotifyDrawer } from './partials/EmailToCustomerNotifyDrawer/EmailToCustomerNotifyDrawer';
@@ -41,9 +49,42 @@ export const CheckInProcess = () => {
   const [chosenOptions, setChosenOptions] = useState<ISendOption>([]);
   const [showFilter, setShowFilter] = useState(false);
   const [editEmail, setEditEmail] = useState(false);
+  const [toggleSelect, setToggleSelect] = useState(false);
+  const [toggleEmailSelect, setEmailToggleSelect] = useState(false);
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const { t } = useTranslation();
   const handleClose = () => {
     setOpen(false);
   };
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        const response = await axios.get(`${BASE_URL}/messageSettings/checkInProcess`, {
+          headers: {
+            token: loginResponse?.accessToken,
+            'Content-Type': 'application/json',
+          },
+        });
+        // const emailResponse = await axios.get(`${BASE_URL}/messageSettings/appointmentBooked`, {
+        //   headers: {
+        //     token: loginResponse?.accessToken,
+        //     'Content-Type': 'application/json',
+        //   },
+        // });
+
+
+        setToggleSelect(response.data.isActiveSms); // Set SMS status
+        setEmailToggleSelect(response.data.isActiveEmail); // Set Email status
+      } catch (error) {
+        console.error('Error fetching settings:', error);
+        // Optionally handle the error (e.g., show a notification)
+      }
+    };
+
+    fetchSettings();
+  }, [loginResponse]); // Run only once on component mount
+
 
   const [sendOption, setSendOption] = useState<ISendOption[]>([
     {
@@ -161,6 +202,36 @@ export const CheckInProcess = () => {
     setSendOptionCheckedIn((prevState) => [...prevState, sendOptionItem]);
   };
 
+  const handleAllPermission = async (event) => {
+    const isChecked = event.target.checked;
+    setToggleSelect(isChecked);
+
+    try {
+      const response = await axios.put(`${BASE_URL}/messageSettings/checkInProcess/status/sms`, {
+        // You can include any payload you want to send
+        status: isChecked,
+      });
+
+    } catch (error) {
+      console.error('Error calling API:', error);
+      // Optionally, handle the error (e.g., show a notification)
+    }
+  };
+
+  const handleAllEmailPermission = async (event) => {
+    const isChecked = event.target.checked;
+    setEmailToggleSelect(isChecked);
+    try {
+      const response = await axios.put(`${BASE_URL}/messageSettings/checkInProcess/status/email`, {
+        // You can include any payload you want to send
+        status: isChecked,
+      });
+
+    } catch (error) {
+      console.error('Error calling API:', error);
+      // Optionally, handle the error (e.g., show a notification)
+    }
+  };
 
   return (
     <>
@@ -188,10 +259,42 @@ export const CheckInProcess = () => {
         )}
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12}>
           <Grid container direction={"column"} mt={2} ml={2} sx={{ justifyContent: "space-between" }}>
-            <Grid item>
-              <Body2 fontSize={20} fontWeight={600}>
+            <Grid item sx={{
+              width: '700px', // or adjust as needed
+              [theme.breakpoints.down('sm')]: {
+                width: 'auto',
+              },
+              display: 'flex',
+              alignItems: 'center',
+            }}>
+              <Box display="flex" justifyContent="space-between" alignItems="center" width="100%">
+                <Typography variant="h6" fontWeight={600} mr={2}> Check-In Process</Typography>
+                <Box display="flex" alignItems="center" ml="auto">
+                  <SwitchChangerLongType
+                    checked={toggleSelect}
+                    onChange={handleAllPermission}
+                    label={
+                      <Body1 sx={{ fontWeight: 500, paddingX: '2px', paddingTop: "5px", marginRight: '2px' }}>
+                        {t('SMS')}
+                      </Body1>
+                    }
+                    subTitle={""}
+                  />
+                  <SwitchChangerLongType
+                    checked={toggleEmailSelect}
+                    onChange={handleAllEmailPermission}
+                    label={
+                      <Body1 sx={{ fontWeight: 600, paddingX: '-15px', paddingTop: "5px" }}>
+                        {t('Email')}
+                      </Body1>
+                    }
+                    subTitle={""}
+                  />
+                </Box>
+              </Box>
+              {/* <Body2 fontSize={20} fontWeight={600}>
                 Check-In Process
-              </Body2>
+              </Body2> */}
             </Grid>
             <Grid item mt={2}>
               <Body2 fontWeight={600} fontSize={16} sx={{

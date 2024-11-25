@@ -35,7 +35,7 @@ export const InternalNotificationDrawer: FunctionComponent<{
     const formik = useFormik({
       initialValues: { data: props.data },
       onSubmit: async (values) => {
-        console.log(values)
+
         const datareq = values.data.map(item => {
           return {
             branch: item.branch.id,

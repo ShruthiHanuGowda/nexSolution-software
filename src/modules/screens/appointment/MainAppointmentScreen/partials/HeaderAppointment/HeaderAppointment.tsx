@@ -67,6 +67,10 @@ export const HeaderAppointment = ({
         top: 0,
         zIndex: 100,
         display: 'flex',
+        flexDirection: {
+          xs: 'column', // Column on extra small screens
+          sm: 'row',    // Row on small screens and above
+        },
         alignItems: 'center',
         justifyContent: 'space-between',
         p: 3,

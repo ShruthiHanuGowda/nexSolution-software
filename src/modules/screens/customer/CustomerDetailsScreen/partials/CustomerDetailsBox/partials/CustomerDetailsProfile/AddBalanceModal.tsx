@@ -59,7 +59,6 @@ const AddBalanceModal = ({
   const handlePrint = useReactToPrint({
     content: () => printRef.current,
     onAfterPrint: () => {
-      console.log('Print complete');
     },
   });
 
@@ -104,17 +103,15 @@ const AddBalanceModal = ({
       }
 
       const updatedData = await response.json(); // Parse the JSON response
-      console.log('Resource updated successfully:', updatedData);
       setPrintUpdatedData(updatedData); // Set the print data
     } catch (error) {
-      console.error('Error updating resource:', error);
+      // console.error('Error updating resource:', error);
     }
   };
 
   // Effect to trigger print when printUpdatedData changes
   useEffect(() => {
     if (printUpdatedData) {
-      console.log('Data ready for printing:', printUpdatedData);
       handlePrint();
     }
   }, [printUpdatedData]); // Trigger print on printUpdatedData change

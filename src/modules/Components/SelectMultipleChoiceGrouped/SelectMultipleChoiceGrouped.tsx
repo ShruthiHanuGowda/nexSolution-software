@@ -29,14 +29,12 @@ interface SelectMultipleChoiceProps {
 export const SelectMultipleChoiceGrouped: React.FC<
   SelectMultipleChoiceProps
 > = (props) => {
-  console.log('props.options: ', props.options);
   return (
     <div style={{ maxHeight: '400px', overflowY: 'scroll' }}>
       {props.options?.map((option) => {
         return (
           <div
             onClick={() => {
-              console.log('biology');
               props.showGroupHandler(option.id);
             }}
             style={{ color: 'black !important', cursor: 'pointer' }}

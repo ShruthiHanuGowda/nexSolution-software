@@ -1,8 +1,8 @@
-import { ChangeEvent, FunctionComponent, useMemo, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Grid, Stack } from '@mui/material';
 import { useUploadImages } from 'apis/File/fileApi';
 import { useFormikContext } from 'formik';
+import { ChangeEvent, FunctionComponent, useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { TFile } from 'types/common';
 
 import { UploadFile } from '@flyksoft/icons/svg/common/UploadFile';
@@ -37,9 +37,9 @@ const UploadImages: FunctionComponent<Props> = ({
     () =>
       multiple
         ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          ((formik.values as any)?.[name] as TFile[])
+        ((formik.values as any)?.[name] as TFile[])
         : // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          ((formik.values as any)?.[name] as TFile),
+        ((formik.values as any)?.[name] as TFile),
     [formik.values]
   );
 
@@ -63,6 +63,7 @@ const UploadImages: FunctionComponent<Props> = ({
   }
 
   const handlePictureDelete = (link: TFile) => {
+
     if (Array.isArray(fieldValue)) {
       formik.setFieldValue(
         name,
@@ -103,19 +104,19 @@ const UploadImages: FunctionComponent<Props> = ({
       </Grid>
       <Grid container mt={2}>
         {Array.isArray(fieldValue)
-          ? fieldValue?.map((item,i) => (
-              <ImageFile
-                key={i}
-                item={item}
-                handleDelete={handlePictureDelete}
-              />
-            ))
+          ? fieldValue?.map((item, i) => (
+            <ImageFile
+              key={i}
+              item={item}
+              handleDelete={handlePictureDelete}
+            />
+          ))
           : !!fieldValue && (
-              <ImageFile
-                item={fieldValue as TFile}
-                handleDelete={handlePictureDelete}
-              />
-            )}
+            <ImageFile
+              item={fieldValue as TFile}
+              handleDelete={handlePictureDelete}
+            />
+          )}
       </Grid>
     </Stack>
   );

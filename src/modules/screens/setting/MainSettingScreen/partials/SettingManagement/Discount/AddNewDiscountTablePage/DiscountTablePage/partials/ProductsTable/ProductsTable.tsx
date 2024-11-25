@@ -22,7 +22,6 @@ export const ProductsTable = (props) => {
     productItemOptionSelected
   );
 
-  console.log('productItems: ', productItems);
 
   const handleDiscountChange = (id: string | number, discount: number) => {
     setProductItems((prevState) => {
