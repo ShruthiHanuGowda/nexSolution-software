@@ -138,6 +138,7 @@ export const AppointmentEditDrawer = () => {
         label: service.name,
         service: service.id,
         price: service.price,
+        currencyType: service.currencyType ?? 'AED',
         duration: service?.duration,
         employee: timeInfo?.employee,
         startAt: get24HourTimeFromISOString(timeInfo?.time?.startStr),
@@ -601,7 +602,7 @@ export const AppointmentEditDrawer = () => {
                         <Typography
                           sx={{ fontSize: '12px', fontWeight: '600' }}
                         >
-                          AED {option.price}
+                          {option.currencyType}{option.price}
                         </Typography>
                       </Box>
                     </li>
