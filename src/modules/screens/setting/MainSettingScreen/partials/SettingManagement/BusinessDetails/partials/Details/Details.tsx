@@ -13,9 +13,10 @@ import DetailsRow from './partials/DetailsRow';
 
 interface Props {
   setEditMode: (value: boolean) => void;
+  isSmallScreen: boolean;
 }
 
-export const Details: FunctionComponent<Props> = (props) => {
+export const Details: FunctionComponent<Props> = ({ isSmallScreen, setEditMode }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const { businessDetails, businessDetailsLoading: isLoading } =
@@ -35,7 +36,7 @@ export const Details: FunctionComponent<Props> = (props) => {
         borderRadius: (theme) => theme.spacing(2.5),
         border: (theme) => `2px solid ${theme.palette.grey[200]}`,
         backgroundColor: (theme) => theme.palette.background.paper,
-        width: '700px',
+        width: isSmallScreen ? '100%' : '700px',
         [theme.breakpoints.down('sm')]: {
           width: 'auto',
         },
@@ -56,16 +57,17 @@ export const Details: FunctionComponent<Props> = (props) => {
               border: (theme) =>
                 `1px solid ${theme.palette.grey[400]} !important`,
               color: 'black !important',
+              padding: isSmallScreen ? '6px 12px' : '8px 16px',
+              fontSize: isSmallScreen ? '14px !important' : '16px !important',
               p: 1,
               py: 1,
               pl: 2,
               pr: 2,
-              fontSize: '16px !important',
             }}
             variant='outlined'
             size='small'
             startIcon={<EditSvg />}
-            onClick={() => props.setEditMode(true)}
+            onClick={() => setEditMode(true)}
           >
             {t('Edit')}
           </Button>

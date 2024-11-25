@@ -28,7 +28,14 @@ const DetailsRow: FunctionComponent<Props> = ({ title, value, isLoading, isTag }
       {isLoading ? (
         <Skeleton variant='text' width={180} />
       ) : isTag ? (
-        <a href={value} target="_blank" rel="noopener noreferrer" style={{ fontSize: '15px', fontWeight: 500 }}>
+        <a href={value} target="_blank" rel="noopener noreferrer" style={{
+          fontSize: '15px',
+          fontWeight: 500,
+          wordBreak: 'break-word',
+          overflowWrap: 'break-word',
+          display: 'inline-block',
+          maxWidth: '100%'
+        }}>
           {value || '--'}
         </a>
       ) : (
