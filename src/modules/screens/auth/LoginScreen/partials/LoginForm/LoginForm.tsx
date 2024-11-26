@@ -128,8 +128,9 @@ export const LoginForm = () => {
         loading={loading}
         onClick={() => loginHandlerSubmit()}
         sx={{
-          mt: 6,
-          height: "61px",
+          mt: { xs: 4, sm: 6 },
+          height: { xs: '50px', sm: '61px' },
+          width: '100%',
           '.MuiLoadingButton-loadingIndicator': {
             color: '#fff',
 
