@@ -313,7 +313,7 @@ export const AddService = () => {
             >
               {t('New Service')}
             </Body2>
-            <Grid item mb={2}>
+            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -324,6 +324,7 @@ export const AddService = () => {
                 {t('Service Code')}
               </Body2>
               <InputText
+                fullWidth
                 size='small'
                 placeholder={t('Enter your service id')}
                 id='code'
@@ -335,7 +336,7 @@ export const AddService = () => {
                 <ErrorTitle>{errors.code}</ErrorTitle>
               )}
             </Grid>
-            <Grid item mb={2}>
+            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -358,7 +359,7 @@ export const AddService = () => {
                 <ErrorTitle>{errors.name}</ErrorTitle>
               )}
             </Grid>
-            <Grid item mb={2}>
+            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -381,7 +382,7 @@ export const AddService = () => {
                 <ErrorTitle>{errors.description}</ErrorTitle>
               )}
             </Grid>
-            <Grid item mb={2}>
+            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -441,7 +442,7 @@ export const AddService = () => {
                 <ErrorTitle>{errors.category}</ErrorTitle>
               )}
             </Grid>
-            <Grid item mb={2}>
+            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -468,7 +469,7 @@ export const AddService = () => {
                 <ErrorTitle>{errors.duration}</ErrorTitle>
               )}
             </Grid>
-            <Grid item mb={2}>
+            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -515,7 +516,7 @@ export const AddService = () => {
             </Grid>
             {proccesingTime ? (
               <>
-                <Grid item mb={2}>
+                <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
                   <Body2
                     sx={{
                       color: (theme: any) => theme.palette.text.primary,
@@ -537,7 +538,7 @@ export const AddService = () => {
                     onBlur={handleBlur}
                   />
                 </Grid>
-                <Grid item mb={2}>
+                <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
                   {' '}
                   <Body2
                     sx={{
@@ -582,7 +583,7 @@ export const AddService = () => {
             </Grid>
             {bufferTime ? (
               <>
-                <Grid item mb={2}>
+                <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
                   <Body2
                     sx={{
                       color: (theme: any) => theme.palette.text.primary,
@@ -604,7 +605,7 @@ export const AddService = () => {
                     onBlur={handleBlur}
                   />
                 </Grid>
-                <Grid item mb={2}>
+                <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
                   {' '}
                   <Body2
                     sx={{
@@ -629,7 +630,7 @@ export const AddService = () => {
                 </Grid>
               </>
             ) : null}
-            <Grid item mb={2}>
+            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -662,7 +663,7 @@ export const AddService = () => {
               </Select>
               {errors.vat && touched.vat && <ErrorTitle>{errors.vat}</ErrorTitle>}
             </Grid>
-            <Grid item mb={2}>
+            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -687,7 +688,7 @@ export const AddService = () => {
               />
             </Grid>
 
-            <Grid item mb={2}>
+            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -736,7 +737,7 @@ export const AddService = () => {
                 <ErrorTitle>{errors.branches}</ErrorTitle>
               )}
             </Grid>
-            <Grid item mb={2}>
+            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
               <FormControlLabel
                 control={
                   <Switch
@@ -752,7 +753,7 @@ export const AddService = () => {
               />
             </Grid>
             {showServicePriceHome && (
-              <Grid item mb={2} lg={4}>
+              <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
                 <Body2
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
@@ -793,12 +794,12 @@ export const AddService = () => {
             <Grid mt={3}>
               <TextImageUploader setImage={(url: string) => setImageURLs([url])} />
             </Grid> */}
-            <Grid container mt={2}>
+            <Grid container xs={7} sm={7} md={12} lg={12} mb={2} mt={2}>
               {extractFileName?.filter(item => item !== undefined).map((item, index) => (
                 <ImageFile key={index} item={item} handleDelete={handlePictureDelete} />
               ))}
             </Grid>
-            <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
+            <Box sx={{ display: 'flex', justifyContent: { xs: 'flex-start', sm: 'flex-end' }, gap: 2, py: 4 }}>
               <Button
                 variant='outlined'
                 onClick={() => {
