@@ -197,6 +197,7 @@ import MainDashboardScreen from '@flyksoft/modules/screens/dashboard/MainDashboa
 import MainEmployeesScreen from '@flyksoft/modules/screens/employees/MainEmployeesScreen/MainEmployeesScreen';
 import MainProductScreen from '@flyksoft/modules/screens/product/MainProductScreen/MainProductScreen';
 import MainReportsScreen from '@flyksoft/modules/screens/reports/MainReportsScreen/MainReportsScreen';
+import { ItemPurchase } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ItemPurchase/ItemPurchase';
 import { StockValue } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/StockValue/StockValue';
 import { GoogleAnalytics } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Integeration/GoogleAnalytics';
 import { IntegrationsHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Integeration/IntegrationsHome';
@@ -2265,12 +2266,12 @@ export const router = createBrowserRouter(
                   ),
                   element: <StockValue />,
                 },
-                // {
-                //   path: defineRoutes(
-                //     ROUTES.ITEM_PURCHASE_REPORT.main.path
-                //   ),
-                //   element: <ItemPurchase />,
-                // },
+                {
+                  path: defineRoutes(
+                    ROUTES.ITEM_PURCHASE_REPORT.main.path
+                  ),
+                  element: <ItemPurchase />,
+                },
                 {
                   path: defineRoutes(ROUTES.REPORTS_BACKBAR_REPORT.main.path),
                   element: <BackbarReport />,
