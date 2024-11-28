@@ -326,6 +326,25 @@ export interface productInventoryReportResponse {
   }[]
 }
 
+export interface purchaseDetailsReportResponse {
+  results: {
+    number: string,
+    date: string,
+    vendorName: string,
+    totalPurchase: number,
+    totalVat: number,
+    total: number,
+  }
+}
+
+export const purchaseDetailsReportApi = async (query: productInventoryReportRequest): Promise<purchaseDetailsReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/purchaseDetailDateRange`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
 export const productInventoryReportApi = async (query: productInventoryReportRequest): Promise<productInventoryReportResponse> => {
   const response = await axios.post(`${BASE_URL}/productInventoryReport`, query);
   if (response.status !== 200) {
