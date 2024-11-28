@@ -372,44 +372,6 @@ export const AddService = () => {
               >
                 {t('New Service')}
               </Body2>
-              {branches?.length === 1 ? (
-                <InputText
-                  size='small'
-                  name='branches'
-                  id='branches'
-                  value={branches[0]?.name}
-                  onBlur={handleBlur}
-                />
-              ) : (
-                <Select
-                  id='branches'
-                  multiple
-                  onBlur={handleBlur}
-                  value={values.branches || []}
-                  onChange={(e) => {
-                    setFieldValue('branches', e.target.value);
-                  }}
-                  renderValue={(selected) =>
-                    branches
-                      ? branches
-                        .filter((branch) => selected.includes(branch?.id))
-                        .map((branch) => branch.name)
-                        .join(', ')
-                      : ''
-                  }
-                  fullWidth
-                >
-                  {branches?.map((cat: { name: string; id: string }) => (
-                    <MenuItem id={cat.id} value={cat.id}>
-                      <Checkbox checked={values.branches.indexOf(cat.id) > -1} />
-                      <ListItemText primary={cat.name} />
-                    </MenuItem>
-                  ))}
-                </Select>
-              )}
-              {errors.branches && touched.branches && (
-                <ErrorTitle>{errors.branches}</ErrorTitle>
-              )}
             </Grid>
 
             <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
