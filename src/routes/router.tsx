@@ -58,6 +58,7 @@ import { PaymentDetails } from '@flyksoft/modules/screens/reports/MainReportsScr
 import { PaymentSummary } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PaymentSummary/PaymentSummary';
 import { ProductInventory } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductInventory/ProductInventroy';
 import { ProductSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductSales/ProductSales';
+import { PurchaseDetails } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PurchaseDetails/PurchaseDetails';
 import { Refund } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/Refund/Refund';
 import { SalesForcastReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesForcastReport/SalesForcastReport';
 import { SalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesReport/SalesReport';
@@ -196,6 +197,7 @@ import MainDashboardScreen from '@flyksoft/modules/screens/dashboard/MainDashboa
 import MainEmployeesScreen from '@flyksoft/modules/screens/employees/MainEmployeesScreen/MainEmployeesScreen';
 import MainProductScreen from '@flyksoft/modules/screens/product/MainProductScreen/MainProductScreen';
 import MainReportsScreen from '@flyksoft/modules/screens/reports/MainReportsScreen/MainReportsScreen';
+import { StockValue } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/StockValue/StockValue';
 import { GoogleAnalytics } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Integeration/GoogleAnalytics';
 import { IntegrationsHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Integeration/IntegrationsHome';
 import { Providers } from '@flyksoft/system';
@@ -1862,6 +1864,30 @@ export const ROUTES = {
       title: 'Report',
     },
   },
+  PURCHASE_DETAILS_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/purchase_details',
+      href: accessRoutes('/reports/purchase_details'),
+      title: 'Report',
+    },
+  },
+  STOCK_VALUE_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/stock_value',
+      href: accessRoutes('/reports/stock_value'),
+      title: 'Report',
+    },
+  },
+  ITEM_PURCHASE_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/item_purchase',
+      href: accessRoutes('/reports/item_purchase'),
+      title: 'Report',
+    },
+  },
 
   REPORTS_BACKBAR_REPORT: {
     main: {
@@ -2226,6 +2252,24 @@ export const router = createBrowserRouter(
                   ),
                   element: <ProductInventory />,
                 },
+                {
+                  path: defineRoutes(
+                    ROUTES.PURCHASE_DETAILS_REPORT.main.path
+                  ),
+                  element: <PurchaseDetails />,
+                },
+                {
+                  path: defineRoutes(
+                    ROUTES.STOCK_VALUE_REPORT.main.path
+                  ),
+                  element: <StockValue />,
+                },
+                // {
+                //   path: defineRoutes(
+                //     ROUTES.ITEM_PURCHASE_REPORT.main.path
+                //   ),
+                //   element: <ItemPurchase />,
+                // },
                 {
                   path: defineRoutes(ROUTES.REPORTS_BACKBAR_REPORT.main.path),
                   element: <BackbarReport />,

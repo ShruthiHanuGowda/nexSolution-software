@@ -132,6 +132,21 @@ export const ReportSideBar = () => {
       disabled: false,
     },
     {
+      title: t('Purchase Details Date Range'),
+      url: ROUTES.PURCHASE_DETAILS_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Stock Value Report On Current Date'),
+      url: ROUTES.STOCK_VALUE_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Item Purchase Details In Date Range'),
+      url: ROUTES.ITEM_PURCHASE_REPORT.main.href,
+      disabled: false,
+    },
+    {
       title: t('Backbar Report'),
       url: ROUTES.REPORTS_BACKBAR_REPORT.main.href,
       disabled: false,
