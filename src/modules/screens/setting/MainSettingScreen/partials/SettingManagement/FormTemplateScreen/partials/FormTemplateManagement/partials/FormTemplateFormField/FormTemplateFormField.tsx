@@ -46,12 +46,12 @@ export const FormTemplateFormField = () => {
     {
       lable: 'Edit',
       icon: <EditSvg />,
-      onClick: () => console.log('edit clicked'),
+      onClick: () => { },
     },
     {
       lable: 'Delete',
       icon: <DeleteSvg />,
-      onClick: () => console.log('deletion'),
+      onClick: () => { },
     },
   ];
   const navigate = useNavigate();
@@ -61,7 +61,6 @@ export const FormTemplateFormField = () => {
       try {
         const response = await axios.get(`${BASE_URL}/form/${formListId}/items`);
         setFormLists(response.data.items); // Set the form list from API response
-        console.log("responseresponseresponseresponse", response.data.items)
       } catch (error) {
         console.error('Error updating data:', error);
         // Handle error appropriately (e.g., show an error message to the user)

@@ -56,7 +56,7 @@ export const TimeLineTable = (props) => {
           }}
         >
           <TableRow
-            onClick={() => console.log('hello')}
+            onClick={() => { }}
             sx={{
               cursor: 'pointer',
               '& tr:last-child(1)': {

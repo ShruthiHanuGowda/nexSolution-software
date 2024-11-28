@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import {
@@ -13,6 +12,7 @@ import {
 import { DatePicker } from '@mui/x-date-pickers';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
 import { atom, useAtom } from 'jotai';
+import { useState } from 'react';
 
 import { Body2, Box, H5, InputText } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
@@ -43,7 +43,7 @@ export const FilterInvoicesDrawer = () => {
   );
   const icon = <CheckBoxOutlineBlankIcon fontSize='small' />;
   const checkedIcon = <CheckBoxIcon fontSize='small' />;
-  console.log('amount', amount);
+
 
   const { data: searchEmployee } = useGetEmployeesSearch(query);
 

@@ -399,7 +399,7 @@ export const ServiceEmployee = () => {
       <Box display='flex' sx={{ mt: 1 }} flexDirection='row'>
         <AddSquare
           style={{ cursor: 'pointer' }}
-          onClick={() => console.log('ads')}
+          onClick={() => { }}
         />{' '}
         <Body2
           alignItems='center'

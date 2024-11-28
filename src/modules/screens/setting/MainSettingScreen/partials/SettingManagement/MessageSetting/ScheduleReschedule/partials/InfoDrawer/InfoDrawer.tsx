@@ -29,7 +29,6 @@ export const InfoDrawer: FunctionComponent<{ open: boolean, onClose: () => void,
   const setAlert = useSetAtom(alertAtom);
   const sendTexthandler = useSetAtom(sendText);
 
-  // useEffect(() => { console.log(props.data) }, [props.data])
   const list = () => (
     <Box
       sx={{

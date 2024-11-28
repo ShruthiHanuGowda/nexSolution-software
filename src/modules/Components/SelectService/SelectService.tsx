@@ -89,7 +89,7 @@ const SelectServices = ({ services, onSelect, inputValue }) => {
           <InputText
             {...params}
             defaultValue={inputValue}
-            onChange={(e) => console.log('')}
+            onChange={(e) => { }}
             value={inputValue}
             placeholder={inputValue}
             sx={{

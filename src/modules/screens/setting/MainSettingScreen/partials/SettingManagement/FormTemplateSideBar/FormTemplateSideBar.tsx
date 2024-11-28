@@ -15,7 +15,6 @@ export const FormTemplateSideBar = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  console.log("createdVal", createdVal)
   const isActive = (path: string) => {
     return location.pathname.includes(path);
   };
@@ -24,17 +23,17 @@ export const FormTemplateSideBar = () => {
     const fetchData = async () => {
       try {
         const res = await axios.get(`${BASE_URL}/forms`);
-        console.log('Latest form list:', res.data.results);
+
         setDisplayFormList(res.data.results);
         const arrayList = res.data.results;
         const lastObject = arrayList[arrayList.length - 1]
         const lastId = lastObject._id;
         const lastName = lastObject.name;
-        console.log("lastName", lastName)
+
         setCreatedVal(lastId)
         //setCreatedVal(res.data.results)
       } catch (error) {
-        console.error('Error fetching data:', error);
+
       }
     };
     fetchData();
@@ -45,7 +44,7 @@ export const FormTemplateSideBar = () => {
     try {
       // Fetch form details first
       const res = await axios.get(`${BASE_URL}/form/${id}/details`);
-      console.log('Details:', res.data);
+
       setDisplayformDetails(res.data); // Update state with the fetched details
 
       // After fetching details, set the form list ID

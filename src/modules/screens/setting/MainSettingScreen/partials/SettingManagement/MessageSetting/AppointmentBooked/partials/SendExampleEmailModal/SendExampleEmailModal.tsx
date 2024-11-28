@@ -130,7 +130,6 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
                     } else {
                       result = [value, ''];
                     }
-                    console.log(result)
                     setphoneNumber({ prefix: result[0], number: result[1] })
                   }
 

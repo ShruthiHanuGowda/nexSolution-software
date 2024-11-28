@@ -1,7 +1,7 @@
+import { useTheme } from '@mui/system';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { useTheme } from '@mui/system';
 
 import { Body2, InputText } from '@flyksoft/design/components';
 import {
@@ -68,7 +68,7 @@ export const GiftCArdsOnlineSales = () => {
                   marginTop: '20px',
                 }}
                 control={
-                  <Switch checked={true} onChange={() => console.log('hi')} />
+                  <Switch checked={true} onChange={() => { }} />
                 }
                 label={t('Enabled')}
               />

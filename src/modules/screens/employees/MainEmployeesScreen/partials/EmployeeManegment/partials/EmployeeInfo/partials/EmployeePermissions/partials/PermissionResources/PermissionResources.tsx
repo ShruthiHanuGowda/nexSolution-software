@@ -29,7 +29,6 @@ export const PermissionResources = ({
 
   const handleAllPermission = () => {
     const newToggleSelect = !toggleSelect
-    console.log("newToggleSelect", newToggleSelect)
     setToggleSelect(newToggleSelect)
 
     setEmployeePermission((prevState) => ({

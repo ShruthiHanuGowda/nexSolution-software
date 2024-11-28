@@ -1,11 +1,11 @@
-import React from 'react';
-import Backdrop from '@mui/material/Backdrop';
-import Fade from '@mui/material/Fade';
-import { Box, Modal, Grid } from '@flyksoft/design/components/importer';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Box, Grid, Modal } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { CloseSvg } from '@flyksoft/icons/svg';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import Backdrop from '@mui/material/Backdrop';
+import Fade from '@mui/material/Fade';
+import React from 'react';
 
 interface MyComponentProps {
   open: boolean;
@@ -60,7 +60,7 @@ export const CreditCardModal: React.FC<MyComponentProps> = ({
           >
             <Grid
               sx={{ position: 'absolute', top: '1rem', right: '1rem' }}
-              onClick={() => console.log()}
+              onClick={() => { }}
             >
               <CloseSvg
                 style={{ width: '30px', height: '30px', cursor: 'pointer' }}
@@ -135,7 +135,7 @@ export const CreditCardModal: React.FC<MyComponentProps> = ({
               <Button
                 sx={{ borderRadius: '10px !important', px: 6 }}
                 variant='contained'
-                onClick={() => console.log('')}
+                onClick={() => { }}
               >
                 Add
               </Button>

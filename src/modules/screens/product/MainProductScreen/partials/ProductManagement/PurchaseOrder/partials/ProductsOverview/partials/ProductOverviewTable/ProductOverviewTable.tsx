@@ -78,11 +78,9 @@ export const ProductOverviewTable = () => {
     content: () => componentRefPrint.current,
     documentTitle: 'Print This Document',
     onBeforePrint: () => {
-      console.log('before printing...', componentRefPrintid),
-        setPageLoading(true);
+      setPageLoading(true);
     },
     onAfterPrint: () => {
-      console.log('after printing...');
       setcomponentRefPrintid(undefined), setPageLoading(false);
     },
     removeAfterPrint: true,

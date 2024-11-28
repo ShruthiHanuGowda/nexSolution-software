@@ -157,7 +157,7 @@ export const PayrollHome = () => {
           variant='contained'
           size='small'
           fullWidth
-          onClick={() => console.log('hi there')}
+          onClick={() => { }}
         >
           {t('Generate report')}
         </Button>

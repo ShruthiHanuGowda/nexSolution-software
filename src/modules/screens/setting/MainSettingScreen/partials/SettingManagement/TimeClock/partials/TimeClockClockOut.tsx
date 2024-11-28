@@ -31,7 +31,7 @@ export const TimeClockClockOut: FunctionComponent<Props> = ({
       handleNext(time);
       navigate('/en/setting/');
     } catch (e) {
-      console.log(e);
+
     }
   };
   return (
@@ -48,7 +48,7 @@ export const TimeClockClockOut: FunctionComponent<Props> = ({
       }}
       p={2}
       mt={2}
-      onClick={() => console.log('')}
+      onClick={() => { }}
     >
       <Body2 p={2} fontSize={20} fontWeight={600}>
         Hello, {checkInDetails!.name}!

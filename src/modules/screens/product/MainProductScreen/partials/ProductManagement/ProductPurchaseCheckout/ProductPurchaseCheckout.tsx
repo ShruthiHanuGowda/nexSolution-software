@@ -119,7 +119,6 @@ export const ProductPurchaseCheckout = () => {
             });
 
           } catch (error: any) {
-            console.log(error.message);
             setLoading(false);
 
           }

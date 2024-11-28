@@ -13,7 +13,7 @@ export const ResourceGroupAdvanced = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   let { id } = useParams();
-  console.log('888888: '  , id)
+
   const { data: resourceDetail, isLoading, isSuccess } = useGetResourceGroupDetails(id);
 
   return (
@@ -63,12 +63,12 @@ export const ResourceGroupAdvanced = () => {
               Edit
             </Button>
           </Grid>
-         {isLoading ? <Skeleton width={100}/> :  <Grid item mb={2} mt={4}>
+          {isLoading ? <Skeleton width={100} /> : <Grid item mb={2} mt={4}>
             <Body1 mb={1} sx={{ color: '#808080' }} fontWeight={600} fontSize={16}>
               Show in calendar view
             </Body1>
             <Body2 fontSize={15} fontWeight={500}>
-              {resourceDetail?.showInCalendar ?  "Yes" : "No"}
+              {resourceDetail?.showInCalendar ? "Yes" : "No"}
             </Body2>
           </Grid>}
         </Grid>

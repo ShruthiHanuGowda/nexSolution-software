@@ -114,7 +114,6 @@ export const GetDiscoverTier = () => {
                 value={disc.discount}
                 type='number'
                 onChange={(e) => {
-                  console.log('e.target.value: ', e.target.value);
                   handleDiscountChange(parseInt(e.target.value), disc.id);
                 }}
               />

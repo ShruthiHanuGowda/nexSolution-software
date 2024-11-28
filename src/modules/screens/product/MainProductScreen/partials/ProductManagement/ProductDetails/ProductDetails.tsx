@@ -36,6 +36,7 @@ import { MoreDotsSvg } from '@flyksoft/icons/svg/common/MoreDotsSvg';
 import { GetPermissionModal } from '@flyksoft/modules/Components/GetPermissionModal/GetPermissionModal';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { ROUTES } from '@flyksoft/routes/router';
+import { formatEnglishDate } from 'helpers/date';
 import { useSetAtom } from 'jotai';
 import { globalErrorAtom } from 'store/jotai/globalAtom';
 
@@ -282,7 +283,7 @@ export const ProductDetails = () => {
             Sell price
           </Body1>
           <Body1 fontSize={15} fontWeight={500}>
-            `{
+            {
               isLoading ?
                 <Skeleton variant='text' width={"50%"} />
                 :
@@ -344,7 +345,7 @@ export const ProductDetails = () => {
               isLoading ?
                 <Skeleton variant='text' width={"50%"} />
                 :
-                productDetail?.purchaseDate
+                productDetail?.purchaseDate ? formatEnglishDate(productDetail?.purchaseDate) : '-'
             }
           </Body1>
         </Grid>
@@ -679,7 +680,7 @@ export const ProductDetails = () => {
                     <TableCell
                       sx={{ fontSize: 14, color: '#808080', border: 'none' }}
                     >
-                      {dayjs(info?.date).format('YYYY-MM-DD')}
+                      {dayjs(info?.date).format('DD-MM-YYYY')}
                     </TableCell>
                     <TableCell
                       sx={{ fontSize: 14, color: '#808080', border: 'none' }}

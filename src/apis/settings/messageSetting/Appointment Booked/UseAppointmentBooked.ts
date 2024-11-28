@@ -42,7 +42,6 @@ export const useMSABSendForAllBookingsEmailOptions = () => {
       });
     },
     onError: (e: any) => {
-      console.log(e);
       setAlert({
         open: true,
 
@@ -77,7 +76,6 @@ export const useMSABSendForAllBookingsTextOptions = () => {
       });
     },
     onError: (e: any) => {
-      console.log(e);
       setAlert({
         open: true,
 

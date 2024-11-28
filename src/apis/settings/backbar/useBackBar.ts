@@ -41,7 +41,6 @@ export const useCreateBackBar = () => {
       });
     },
     onError: (e: any) => {
-      console.log(e.response.data.error);
       setAlert({
         open: true,
         message: `${e.response.data.error ? e.response.data.error : 'BackBar created unsuccessfully!'}`,
@@ -71,7 +70,6 @@ export const useBackBarDetails = () => {
     //     });
     //   },
     //   onError: (e) => {
-    //     console.log(e)
     //     setAlert({
     //       open: true,
     //       message: `BackBar delete unsuccessfully!`,
@@ -130,7 +128,7 @@ export const useDeleteBackBar = () => {
       });
     },
     onError: (e: any) => {
-      console.log(e);
+
       setAlert({
         open: true,
         message: `${e.response.data.error ? e.response.data.error : 'BackBar delete unsuccessfully!'}`,

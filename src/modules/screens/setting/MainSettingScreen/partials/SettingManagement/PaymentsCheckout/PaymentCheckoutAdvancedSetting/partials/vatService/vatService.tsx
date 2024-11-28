@@ -1,5 +1,3 @@
-import { FC, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useTheme } from '@mui/system';
 import { VAtResult } from 'apis/settings/advanceSetting/advanceSettingApi';
 import {
@@ -8,6 +6,8 @@ import {
   useGetVATList,
   useUpdateVAT,
 } from 'apis/settings/advanceSetting/useAdvanceSettingApi';
+import { FC, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Box,
@@ -21,7 +21,7 @@ import { AddSquare, TrashSvg } from '@flyksoft/icons/svg';
 import { EditButton } from '@flyksoft/modules/Components/EditButton/EditButton';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
-interface VatServiceProps {}
+interface VatServiceProps { }
 export const VatService: FC<VatServiceProps> = () => {
   const theme = useTheme();
   const [editMode, setEditMode] = useState<boolean>(false);
@@ -49,9 +49,7 @@ export const VatService: FC<VatServiceProps> = () => {
     }
   }, [getVATList]);
 
-  // useEffect(() => {
-  //   console.log({ VatList });
-  // }, [VatList]);
+
   return (
     <Grid
       item

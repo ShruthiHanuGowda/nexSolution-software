@@ -13,11 +13,16 @@ import {
 } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { ImageFile } from '@flyksoft/modules/Components/ImageFile';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { addCategoryModalAtom, deleteCategoryModalAtom, editCategoryModalAtom, manageCategoryModalAtom } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct';
+import AddCategoryModal from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddCategoryModal';
+import EditCatModal from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/EditCatModal';
+import ManageCategoryModal, { selectedCategoryAtom } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/ManageCategoryModal';
 import { ROUTES } from '@flyksoft/routes/router';
 import { Checkbox, ListItemText, Select, styled } from '@mui/material';
 import { useTheme } from '@mui/system';
-import { Category, useFetchCategoriesQuery } from 'apis/Category/categoryApi';
+import { Category, useDeleteCategoryMutation, useFetchCategoriesQuery } from 'apis/Category/categoryApi';
 import { useUploadImages } from 'apis/File/fileApi';
 import {
   useCreateServiceMutation,
@@ -88,14 +93,35 @@ export const AddService = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
-  // const [imageURLs, setImageURLs] = useState<string[]>([]);
   const [searchParams] = useSearchParams();
+
+  const [manageCategoryModal, setManageCategoryModal] = useAtom(
+    manageCategoryModalAtom
+  );
+  const [editCategoryModal, setEditCategoryModal] = useAtom(
+    editCategoryModalAtom
+  );
+  const [addCategoryModal, setAddCategoryModal] = useAtom(addCategoryModalAtom);
+  const [deleteCategoryModal, setDeleteCategoryModal] = useAtom(
+    deleteCategoryModalAtom
+  );
+
+  const selectedCat = useAtomValue(selectedCategoryAtom);
+  const deleteCategoryMutation = useDeleteCategoryMutation();
+
+  const handleDeleteCat = () => {
+    if (selectedCat?.id) {
+      deleteCategoryMutation.mutate(selectedCat?.id);
+    }
+
+    setDeleteCategoryModal(false);
+  };
   // Assuming this script runs in the context of a webpage
   const url = window.location.href; // Get the current URL
   // Extract the ID
   const parts = url.split('/');
   const itemId = parts[parts.length - 3]; // Get the second last segment
-  console.log(`The extracted ID is: ${itemId}`);
+
   const { branch } = useGetServiceID(itemId as string);
   const [proccesingTime, setProccesingTime] = useState<boolean>(false);
   const [showServicePriceHome, setShowServicePriceHome] = useState(false);
@@ -109,8 +135,7 @@ export const AddService = () => {
   const { data: serviceDetail, isLoading, refetch } = useGetServiceDetailsQuery(id!);
   const { data: uploadedURL } = useUploadImages();
   const uploadedData = uploadedURL?.results?.map((item) => item.url)
-  // const AlreadyUploadedimages = serviceDetail?.images?.map((item) => item.file);
-  // console.log("AlreadyUploadedimagesbefore", AlreadyUploadedimages)
+
   const { data: categories } = useFetchCategoriesQuery('service');
   const { data: vats, isLoading: isVatLoading } = useGetVatsQuery();
   const { branches } = useGetBranches();
@@ -118,8 +143,6 @@ export const AddService = () => {
   const updateServiceMutation = useUpdateServiceMutation(extractFileURL);
   const [alert, setAlert] = useAtom(alertAtom);
   const [selectedVat, setSelectedVat] = useState('');
-
-  console.log("extractFileName", extractFileName)
 
   useEffect(() => {
     if (serviceDetail) {
@@ -138,7 +161,7 @@ export const AddService = () => {
         bufferTime: serviceDetail?.bufferTime,
         serviceAtHome: serviceDetail?.serviceAtHome,
         serviceAtHomePrice: serviceDetail?.serviceAtHomePrice ?? 0,
-        images: serviceDetail?.images?.map((item) => item),
+        images: serviceDetail?.images ?? [],
       });
       const imageUrls = serviceDetail?.images?.map((image) => image?.url);
       setExtractFileName(imageUrls)
@@ -279,6 +302,12 @@ export const AddService = () => {
   });
 
   useEffect(() => {
+    if ((vats?.results?.length ?? 0) > 0 && (values?.vat?.length ?? 0) == 0) {
+      setFieldValue('vat', vats?.results?.[0]?.id);
+      setSelectedVat(String(vats?.results?.[0]?.amount) || 'Select an option');
+      return;
+    }
+
     // Update selectedVat when vats data changes
     const vat = vats?.results?.find((vat) => vat.id === values.vat);
     setSelectedVat(vat?.amount != null ? String(vat?.amount) : 'Select an option');
@@ -293,26 +322,58 @@ export const AddService = () => {
   }
 
   return (
-    <Formik
-      initialValues={extractFileName}
-      enableReinitialize={true}
-      onSubmit={(values) => {
-        console.log("values", values);
-      }}
-    >
-      <Grid {...containerStyles} direction='column'>
-        <form onSubmit={handleSubmit} autoComplete='off'>
-          <Grid item mb={3}>
-            <Body2
-              sx={{
-                color: (theme: any) => theme.palette.text.primary,
-                fontWeight: 600,
-                fontSize: '20px',
-              }}
-              mb={2}
-            >
-              {t('New Service')}
-            </Body2>
+
+    <>
+      <ManageCategoryModal
+        open={manageCategoryModal}
+        onClose={() => setManageCategoryModal(false)}
+        type='service'
+      />
+      <AddCategoryModal
+        open={addCategoryModal}
+        onClose={() => setAddCategoryModal(false)}
+        type='service'
+      />
+      <EditCatModal
+        open={editCategoryModal}
+        onClose={() => setEditCategoryModal(false)}
+        type='service'
+      />
+      <AlertModal
+        body='This action cannot be undone. Are you sure you want to proceed?'
+        title={`Delete category ${selectedCat?.name}`}
+        isOpen={deleteCategoryModal}
+        onClose={() => setDeleteCategoryModal(false)}
+        onCancel={() => setDeleteCategoryModal(false)}
+        onSubmit={handleDeleteCat}
+        cancelText='Cancel'
+        submitText='Delete'
+      />
+
+      <Formik
+        initialValues={extractFileName}
+        enableReinitialize={true}
+        onSubmit={(values) => {
+          console.log("values", values);
+        }}
+      >
+        <Grid {...containerStyles} direction='column'>
+          <form onSubmit={handleSubmit} autoComplete='off'>
+
+
+            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+              <Body2
+                sx={{
+                  color: (theme: any) => theme.palette.text.primary,
+                  fontWeight: 600,
+                  fontSize: '20px',
+                }}
+                mb={2}
+              >
+                {t('New Service')}
+              </Body2>
+            </Grid>
+
             <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
               <Body2
                 sx={{
@@ -324,7 +385,6 @@ export const AddService = () => {
                 {t('Service Code')}
               </Body2>
               <InputText
-                fullWidth
                 size='small'
                 placeholder={t('Enter your service id')}
                 id='code'
@@ -336,7 +396,7 @@ export const AddService = () => {
                 <ErrorTitle>{errors.code}</ErrorTitle>
               )}
             </Grid>
-            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+            <Grid item mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -359,7 +419,7 @@ export const AddService = () => {
                 <ErrorTitle>{errors.name}</ErrorTitle>
               )}
             </Grid>
-            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+            <Grid item mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -382,7 +442,7 @@ export const AddService = () => {
                 <ErrorTitle>{errors.description}</ErrorTitle>
               )}
             </Grid>
-            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+            <Grid item mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -433,16 +493,16 @@ export const AddService = () => {
                     color: (theme: any) => theme.palette.primary.main,
                     cursor: 'pointer',
                   }}
-                  onClick={() => navigate(ROUTES.CATEGORY_ADD.main.href)}
+                  onClick={() => setManageCategoryModal(true)}
                 >
-                  {t('Add Category')}
+                  {t('Manage Category')}
                 </Body2>
               </Box>
               {errors.category && touched.category && (
                 <ErrorTitle>{errors.category}</ErrorTitle>
               )}
             </Grid>
-            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+            <Grid item mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -469,7 +529,7 @@ export const AddService = () => {
                 <ErrorTitle>{errors.duration}</ErrorTitle>
               )}
             </Grid>
-            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+            <Grid item mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -516,7 +576,7 @@ export const AddService = () => {
             </Grid>
             {proccesingTime ? (
               <>
-                <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+                <Grid item mb={2}>
                   <Body2
                     sx={{
                       color: (theme: any) => theme.palette.text.primary,
@@ -538,7 +598,7 @@ export const AddService = () => {
                     onBlur={handleBlur}
                   />
                 </Grid>
-                <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+                <Grid item mb={2}>
                   {' '}
                   <Body2
                     sx={{
@@ -583,7 +643,7 @@ export const AddService = () => {
             </Grid>
             {bufferTime ? (
               <>
-                <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+                <Grid item mb={2}>
                   <Body2
                     sx={{
                       color: (theme: any) => theme.palette.text.primary,
@@ -605,7 +665,7 @@ export const AddService = () => {
                     onBlur={handleBlur}
                   />
                 </Grid>
-                <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+                <Grid item mb={2}>
                   {' '}
                   <Body2
                     sx={{
@@ -630,7 +690,7 @@ export const AddService = () => {
                 </Grid>
               </>
             ) : null}
-            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+            <Grid item mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -663,7 +723,7 @@ export const AddService = () => {
               </Select>
               {errors.vat && touched.vat && <ErrorTitle>{errors.vat}</ErrorTitle>}
             </Grid>
-            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+            <Grid item mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -688,7 +748,7 @@ export const AddService = () => {
               />
             </Grid>
 
-            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+            <Grid item mb={2}>
               <Body2
                 sx={{
                   color: (theme: any) => theme.palette.text.primary,
@@ -737,7 +797,7 @@ export const AddService = () => {
                 <ErrorTitle>{errors.branches}</ErrorTitle>
               )}
             </Grid>
-            <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+            <Grid item mb={2}>
               <FormControlLabel
                 control={
                   <Switch
@@ -753,7 +813,7 @@ export const AddService = () => {
               />
             </Grid>
             {showServicePriceHome && (
-              <Grid item xs={7} sm={7} md={12} lg={12} mb={2}>
+              <Grid item mb={2} lg={4}>
                 <Body2
                   sx={{
                     color: (theme: any) => theme.palette.text.primary,
@@ -822,10 +882,11 @@ export const AddService = () => {
                 {isInEditMode ? t('Save') : t('Create')}
               </Button>
             </Box>
-          </Grid>
-        </form>
-      </Grid>
-    </Formik>
+
+          </form>
+        </Grid>
+      </Formik>
+    </>
   );
 };
 

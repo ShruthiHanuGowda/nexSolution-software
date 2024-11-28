@@ -57,10 +57,9 @@ export const FormTemplateDetail = (props: any) => {
   const fetchFormList = async () => {
     try {
       const res = await axios.get(`${BASE_URL}/forms`);
-      console.log('Updated form list:', res.data.results);
       setDisplayFormList(res.data.results); // Update the context state with the new list
     } catch (error) {
-      console.error('Error fetching form list:', error);
+
     }
   };
 
@@ -87,7 +86,6 @@ export const FormTemplateDetail = (props: any) => {
         name: localFormDetails.name,
         description: localFormDetails.description,
       });
-      console.log('Saved successfully:', response.data);
       await fetchFormList(); // Update the form list after saving
       setFormDetails(localFormDetails);
       setIsEditing(false); // Exit edit mode after saving

@@ -1,7 +1,7 @@
-import { Dispatch, SetStateAction, useState } from 'react';
 import { useGetFilteredCustomer } from 'apis/Customer/customerApi';
 import { useGetSearchServiceQuery } from 'apis/Service/serviceApis';
 import { useAtom } from 'jotai';
+import { Dispatch, SetStateAction, useState } from 'react';
 
 import {
   Autocomplete,
@@ -26,7 +26,6 @@ export const TimeBlockDrawer = (props: TimeBlockDrawerProps) => {
   const [customer, setCustomer] = useState();
   const [note, setNote] = useState('');
 
-  console.log('customer', customer);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
 
   const { data: customers } = useGetFilteredCustomer();

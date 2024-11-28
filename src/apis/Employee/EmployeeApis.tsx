@@ -306,7 +306,6 @@ const fetchEmployeeServices = async (
 };
 
 export const useGetAllServiceQueryUpdated = (query: string, extractedId: string) => {
-  console.log("qqqqqqqqq", query, extractedId)
   const branchId = useAtomValue(selectedBranchIdAtom);
   const { data: dataResult, isLoading } = useQuery<{
     enableProcessingAndFinishingTime: boolean;
@@ -325,7 +324,6 @@ export const useGetAllServiceQueryUpdated = (query: string, extractedId: string)
     enabled: !!query // Only run if query is truthy
   });
 
-  console.log("dataResult:", dataResult, "isLoading:", isLoading); // Debugging state
   return { dataResult, isLoading };
 };
 
@@ -670,7 +668,7 @@ export const useAddEmployee = () => {
           branchId: branchId,
         },
       });
-      console.log("response", response)
+
       return response.data; // Return the response data
     },
     onSuccess: () => {
@@ -919,7 +917,6 @@ export const useGetWorkingHours = (
 export const useGetWorkingHoursForDate = (employeeId: string, date: string) => {
   const setAlert = useSetAtom(alertAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
-  console.log("url", `${BASE_URL}/employee/${employeeId}/workingHour/${date}`)
   const {
     data: allShiftsForDate,
     isLoading,

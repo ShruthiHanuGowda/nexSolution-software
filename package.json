@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --force",
     "build": "vite build",
     "docker:build": "docker build -t flyksoft-docker .",
     "docker:start": "docker run -p 8080:8080 flyksoft-docker",

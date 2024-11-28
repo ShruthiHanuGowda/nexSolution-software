@@ -28,7 +28,6 @@ export const useupdateReceiptDetials = () => {
       });
     },
     onError: (e: any) => {
-      console.log(e);
       setAlert({
         open: true,
 
@@ -68,7 +67,6 @@ export const useupdateImageReceiptDetials = () => {
       });
     },
     onError: (e: any) => {
-      console.log(e);
       setAlert({
         open: true,
 
@@ -99,7 +97,6 @@ export const usedeleteImageReceiptDetials = () => {
       });
     },
     onError: (e: any) => {
-      console.log(e);
       setAlert({
         open: true,
 

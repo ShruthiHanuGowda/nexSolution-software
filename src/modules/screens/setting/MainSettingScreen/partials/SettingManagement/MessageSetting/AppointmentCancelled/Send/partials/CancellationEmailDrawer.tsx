@@ -22,7 +22,7 @@ export const CancellationEmailDrawer: FunctionComponent<{ open: boolean, onClose
   const [customize, setCustomize] = useState(false);
   const sendTexthandler = useSetAtom(sendText);
   const [textMessage, setTextMessage]: any = useState("hi")
-  // console.log("props.data.messagesssssssss", props.data.message)
+
   const list = () => (
     <Box
       sx={{

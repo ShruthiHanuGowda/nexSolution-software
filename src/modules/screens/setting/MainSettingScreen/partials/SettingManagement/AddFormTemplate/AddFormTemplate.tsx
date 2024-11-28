@@ -31,7 +31,6 @@ export const AddFormTemplate = (props) => {
   const handleClick = async () => {
     const { name, description } = displayformDetails;
 
-    console.log("displayFormList of first", displayFormList)
     // Check if name and description are not empty and proceed with the request
     if (!name || !description) {
       // Display an error message or handle it in any way you want
@@ -49,7 +48,7 @@ export const AddFormTemplate = (props) => {
       const res = await axios.post(`${BASE_URL}/form`, JSON.stringify(extractedObject), {
         headers: headers,
       });
-      console.log('response', res);
+
       setResultFormData(res.data); // Store the response
     } catch (error) {
       console.error('Error posting data:', error);

@@ -13,7 +13,6 @@ interface UploadedFile {
 
 const createFile = async (branchId: string, images: File[], token: string): Promise<{ results: UploadedFile[] }> => {
   const formData = new FormData();
-  console.log("images", images)
   images.forEach((image) => {
     formData.append('files', image);
   });
@@ -52,10 +51,10 @@ export const useUploadImages = () => {
     },
     onError: (error) => {
       // Optionally log the error or handle it in the UI
-      console.error('Error uploading images:', error);
+      // console.error('Error uploading images:', error);
     },
     onSuccess: (data) => {
-      console.log('Uploaded files:', data);
+
     },
   });
 };

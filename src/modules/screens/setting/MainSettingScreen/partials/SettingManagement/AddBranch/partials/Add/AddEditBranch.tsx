@@ -60,7 +60,7 @@ export const AddEditBranch = () => {
       setMobileVerificationSent(true);
       setActiveTimer(true);
     } catch (e) {
-      console.log(e);
+
     }
   };
   const handleSendEmailCode = async (formik: FormikProps<TBranch>) => {
@@ -69,7 +69,7 @@ export const AddEditBranch = () => {
       setEmailVerificationSent(true);
       setActiveTimer(true);
     } catch (e) {
-      console.log(e);
+
     }
   };
 
@@ -145,7 +145,7 @@ export const AddEditBranch = () => {
       }) as GridProps<'form'>,
     [isInEditMode]
   );
-  console.log("branches service", branch)
+
   return (
     <Formik<TBranch>
       initialValues={branch || DEFAULT_BRANCH}

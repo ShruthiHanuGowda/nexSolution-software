@@ -512,7 +512,7 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
                 {t('Cancel')}
               </Button>
               <Button variant='contained' loading={loading} sx={{ px: 4 }}
-                onClick={() => console.log(values)}
+                onClick={() => { }}
                 disabled={isSubmitting} type='submit'>
                 {props.edit ? t('Save') : t('Create')}
               </Button>

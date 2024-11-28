@@ -27,7 +27,8 @@ const ComboServices = ({ startTime }) => {
       services: item.services,
       discountPercent: item.discountPercent.toFixed(2),
       id: item.id,
-      total: item.total
+      total: item.total,
+      currencyType: item.currencyType ?? 'AED'
     })) || [];
 
   const handleComboSelect = (combo) => {

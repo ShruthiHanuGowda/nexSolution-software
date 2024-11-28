@@ -101,7 +101,6 @@ export const AddDiscount = ({ edit }) => {
   }, [expDateHour, expDateMinute, expDateSesh]);
 
   const onSubmit = (values, actions) => {
-    console.log('hello', values)
     setDiscountInfo({ ...values, edit: !!edit });
     navigate(ROUTES.SETTING_DISCOUNT_ADD_TABLE.main.href);
   };
@@ -119,7 +118,6 @@ export const AddDiscount = ({ edit }) => {
       );
       const startTimeSplited = startTime.split(' ');
       const timeSplited = startTimeSplited[0].split(':');
-      // console.log('startTimeSplited[1].trim(): ', startTimeSplited[1].trim())
       setStartDateSesh(startTimeSplited[1].trim());
 
       setStartDateHour(parseInt(timeSplited[0]));
@@ -139,7 +137,6 @@ export const AddDiscount = ({ edit }) => {
     }
   }, [edit, discountDetail]);
 
-  // console.log('startDateSesh: ', startDateSesh)
 
   const {
     values,
@@ -182,9 +179,6 @@ export const AddDiscount = ({ edit }) => {
   });
 
 
-  useEffect(() => {
-    console.log({ values })
-  }, [values])
   return (
     <form onSubmit={handleSubmit} autoComplete='off'>
       <Grid

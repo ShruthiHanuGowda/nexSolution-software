@@ -112,7 +112,7 @@ export const TableSimple = () => {
           >
             {TABLE_ROWS.map((row, index) => (
               <TableRow
-                onClick={() => console.log()}
+                onClick={() => { }}
                 sx={{
                   '& td': {
                     fontWeight: '600',

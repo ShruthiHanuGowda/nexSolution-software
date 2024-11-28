@@ -75,7 +75,7 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
         handleCreateNewGiftCardPromotion(values);
         onClose();
       }
-      // console.log({ values });
+
     },
 
     // validationSchema: customerSchema,

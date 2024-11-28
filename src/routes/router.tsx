@@ -2131,7 +2131,6 @@ export const router = createBrowserRouter(
                 },
                 {
                   path: defineRoutes(ROUTES.PRODUCT_EDIT.main.path),
-                  // element: <EditProduct />,
                   element: <AddProduct />,
                 },
                 {

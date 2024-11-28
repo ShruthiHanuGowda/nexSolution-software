@@ -18,7 +18,7 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { DeleteSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
+import { DeleteSvg, EditSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { GetPermissionModal } from '@flyksoft/modules/Components';
 import { ROUTES } from '@flyksoft/routes/router';
 
@@ -157,6 +157,15 @@ export const ProductListOverviewTable = () => {
                           }}
                           {...bindMenu(popupState)}
                         >
+                          <MenuItem
+                            sx={{ gap: 1, py: 1 }}
+                            onClick={() =>
+                              navigate(`${ROUTES.PRODUCT_DETAILS.main.href}/${row?.id}`)
+                            }
+                          >
+                            <EditSvg style={{ width: 15, height: 15 }} />
+                            <Body2>{t('Details/Edit')}</Body2>
+                          </MenuItem>
                           <MenuItem
                             sx={{ gap: 1, py: 1 }}
                             onClick={() => {

@@ -1,16 +1,9 @@
-import { FunctionComponent, useState } from 'react';
-import { Body2 } from '@flyksoft/design';
-import { InputText } from '@flyksoft/design';
-import {
-  Button,
-  ButtonBase,
-  Drawer,
-} from '@flyksoft/design';
+import { Body2, Drawer, Subtitle2 } from '@flyksoft/design';
 import { Box, Grid } from '@flyksoft/design/components/importer';
-import { Subtitle2 } from '@flyksoft/design';
+import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
 import { DropMenue } from '@flyksoft/modules/Components';
-import { EditSvg, DeleteSvg } from '@flyksoft/icons/svg';
-import { TableSimple } from './partials/Table/Table'; 
+import { FunctionComponent } from 'react';
+import { TableSimple } from './partials/Table/Table';
 
 const TABLE_HEADERS = [
   'Date',
@@ -38,12 +31,12 @@ export const CurrentCashDrawer: FunctionComponent<any> = (
     {
       lable: 'Edit',
       icon: <EditSvg />,
-      onClick: () => console.log('peaceful like wind'),
+      onClick: () => { },
     },
     {
       lable: 'Delete',
       icon: <DeleteSvg />,
-      onClick: () => console.log('deletion'),
+      onClick: () => { },
     },
   ];
   return (

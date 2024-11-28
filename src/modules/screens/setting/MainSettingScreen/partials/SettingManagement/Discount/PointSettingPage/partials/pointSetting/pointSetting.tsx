@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@mui/material';
 import { useTheme } from '@mui/system';
 import {
@@ -8,6 +6,8 @@ import {
 } from 'apis/settings/Discount/pointSetting';
 import { useFormik } from 'formik';
 import { atom, useAtom } from 'jotai';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { pointSettingSchema } from 'schemas';
 import { IPointSetting } from 'types/Setting/Discount/PointSetting';
 
@@ -253,7 +253,7 @@ export const PointSetting = () => {
           </>
         )}
         <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-          <Button variant='outlined' onClick={() => console.log(false)}>
+          <Button variant='outlined' onClick={() => { }}>
             {t('Cancel')}
           </Button>
           <Button

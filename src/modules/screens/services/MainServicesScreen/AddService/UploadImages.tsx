@@ -28,7 +28,6 @@ const UploadImages: FunctionComponent<Props> = ({
   title = 'Upload image(s)',
   branchImages = [],
 }) => {
-  console.log("am i here")
   const { t } = useTranslation();
   const { mutateAsync: uploadFile, data, error, isLoading: uploadingFiles } = useUploadImages();
   const { extractFileName, setExtractFileName, extractFileURL, setExtractFileURL }: any = useContext(AppContext);

@@ -136,14 +136,14 @@ export const inventorySchema = yup.object().shape({
 
 export const purchaseVendorSchema = yup.object().shape({
   vendorName: yup.string().required(),
-  vendorEmail: yup.string().email().required(),
-  vendorPhone: yup.string().required(),
+  vendorEmail: yup.string().email().nullable(),
+  vendorPhone: yup.string().nullable(),
   vendorAddress: yup.string().required(),
 });
 export const purchaseRecipientSchema = yup.object().shape({
   recipientName: yup.string().required(),
-  recipientEmail: yup.string().email().required(),
-  recipientPhone: yup.string().required(),
+  recipientEmail: yup.string().email().nullable(),
+  recipientPhone: yup.string().nullable(),
   recipientAddress: yup.string().required(),
 });
 

@@ -183,7 +183,6 @@ export const EmployeeServices = () => {
     setUpdateList([]);
   }, 1000, [state]);
 
-  console.log("searchedEmployees", searchedEmployees)
 
   return (
     <>

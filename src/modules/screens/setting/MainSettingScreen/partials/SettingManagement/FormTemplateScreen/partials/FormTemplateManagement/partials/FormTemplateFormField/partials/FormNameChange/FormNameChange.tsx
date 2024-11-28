@@ -13,13 +13,12 @@ import axios from 'axios';
 import { useContext, useState } from 'react';
 
 export const FormNameChange = (props) => {
-  console.log("props of form name", props)
+
   const [isRequiredAsk, setIsRequiredAsk] = useState(false);
   const [isRequired, setIsRequired] = useState(false);
   const { formListId }: any = useContext(AppContext)
   const theme = useTheme();
 
-  console.log("isRequiredAsk", isRequiredAsk, isRequired)
 
   const handleClick = async () => {
     // Dispatch the action to add item
@@ -45,13 +44,13 @@ export const FormNameChange = (props) => {
 
     try {
       const url = `${BASE_URL}/form/${formListId}/items`
-      console.log("url", url)
+
       const response = await axios.patch(`${BASE_URL}/form/${formListId}/items`, data); // Replace with your API endpoint
-      console.log('Response:', response.data);
+
       // // Optionally, you could also call props.onChange() here to update the parent
       // props.onChange('First/Last Name');
     } catch (error) {
-      console.error('Error updating data:', error);
+
       // Handle error appropriately (e.g., show an error message to the user)
     }
 
@@ -61,7 +60,6 @@ export const FormNameChange = (props) => {
     //     name: formDetails.name,
     //     description: formDetails.description,
     //   });
-    //   console.log('Saved successfully:', response.data);
 
     //   // Update form list after saving
     //   await fetchFormList(); // Re-fetch or update form list state
@@ -72,7 +70,7 @@ export const FormNameChange = (props) => {
 
   const handleChange = (event) => {
     setIsRequired(event.target.checked); // Update state based on switch position
-    console.log("isRequired", isRequired)
+
   };
 
 

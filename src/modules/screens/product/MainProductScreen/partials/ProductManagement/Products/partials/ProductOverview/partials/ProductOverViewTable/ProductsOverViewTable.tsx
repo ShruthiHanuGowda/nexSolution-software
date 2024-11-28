@@ -203,12 +203,12 @@ export const ProductOverviewTable = () => {
                           (product) =>
                             product.id === row.id
                               ? {
-                                  ...product,
-                                  vatAmount,
-                                  subtotal,
-                                  total: vatAmount + subtotal,
-                                  quantity: quantity,
-                                }
+                                ...product,
+                                vatAmount,
+                                subtotal,
+                                total: vatAmount + subtotal,
+                                quantity: quantity,
+                              }
                               : product
                         );
                         setPurchaseOrder({
@@ -245,13 +245,13 @@ export const ProductOverviewTable = () => {
                           (product) =>
                             product.id === row.id
                               ? {
-                                  ...product,
-                                  vatAmount,
-                                  subtotal,
-                                  total: vatAmount + subtotal,
-                                  unitPrice: price,
-                                  price: price,
-                                }
+                                ...product,
+                                vatAmount,
+                                subtotal,
+                                total: vatAmount + subtotal,
+                                unitPrice: price,
+                                price: price,
+                              }
                               : product
                         );
                         setPurchaseOrder({
@@ -265,7 +265,7 @@ export const ProductOverviewTable = () => {
                     {row.vat}
                   </TableCell>
                   <TableCell sx={{ padding: '5px 2px' }} align='center'>
-                    {typeof row.total === 'number' ? row.total.toFixed(2) : ''}
+                    {typeof row.total === 'number' ? row.total.toFixed(2) : Number(row.total).toFixed(2)}
                   </TableCell>
                   <TableCell sx={{ padding: '5px 2px' }} align='center'>
                     {' '}

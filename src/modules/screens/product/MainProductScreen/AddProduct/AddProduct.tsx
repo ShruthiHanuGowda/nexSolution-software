@@ -107,7 +107,6 @@ export const AddProduct = () => {
   const [deleteVendorModal, setDeleteVendorModal] = useAtom(
     deleteVendorModalAtom
   );
-  const selectedCat = useAtomValue(selectedCategoryAtom);
 
   const selectedVendor = useAtomValue(selectedVendorAtom);
   const [selectedVat, setSelectedVat] = useState('');
@@ -129,23 +128,26 @@ export const AddProduct = () => {
   const { data: categories } = useFetchCategoriesQuery('product');
 
   const deleteBrand = useDeleteBrand();
-  const deleteCategoryMutation = useDeleteCategoryMutation();
   const deleteVendor = useDeleteVendor();
   const branchId = useAtomValue(selectedBranchIdAtom);
 
   const updateProduct = useGetUpdateProduct();
 
-  const isEditMode = location?.pathname.includes('edit-product');
-  const handleDeleteBrand = () => {
-    deleteBrand.mutate(selectedBrand?.id);
-    setDeleteBrandModal(false);
-  };
+  const selectedCat = useAtomValue(selectedCategoryAtom);
+  const deleteCategoryMutation = useDeleteCategoryMutation();
+
   const handleDeleteCat = () => {
     if (selectedCat?.id) {
       deleteCategoryMutation.mutate(selectedCat?.id);
     }
 
     setDeleteCategoryModal(false);
+  };
+
+  const isEditMode = location?.pathname.includes('edit-product');
+  const handleDeleteBrand = () => {
+    deleteBrand.mutate(selectedBrand?.id);
+    setDeleteBrandModal(false);
   };
   const handleDeleteVendor = () => {
     deleteVendor.mutate(selectedVendor?.id);
@@ -266,13 +268,13 @@ export const AddProduct = () => {
       vat: '',
       vendor: '',
       purchaseDate: '',
-      enableTrackInventory: false,
+      enableTrackInventory: true,
       enableBackbar: false,
-      enableRetail: false,
-      enableSaleOnline: false,
-      enableCalculateCommission: false,
-      enableEmployeeToSale: false,
-      enableRevenueInReports: false,
+      enableRetail: true,
+      enableSaleOnline: true,
+      enableCalculateCommission: true,
+      enableEmployeeToSale: true,
+      enableRevenueInReports: true,
       enableAutomaticallyAdd: false,
       images: [],
     },
@@ -281,6 +283,12 @@ export const AddProduct = () => {
   });
 
   useEffect(() => {
+    if ((vats?.results?.length ?? 0) > 0 && (values?.vat?.length ?? 0) == 0) {
+      setFieldValue('vat', vats?.results?.[0]?.id);
+      setSelectedVat(String(vats?.results?.[0]?.amount) || 'Select an option');
+      return;
+    }
+
     // Update selectedVat when vats data changes
     const vat = vats?.results?.find((vat) => vat.id === values.vat);
     setSelectedVat(String(vat?.amount) || 'Select an option');

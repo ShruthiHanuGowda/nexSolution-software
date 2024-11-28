@@ -160,7 +160,7 @@ export const FormImageMarkup = (props) => {
                   <Box ml={5} mb={4} display='flex' mt={2} flexDirection='row'>
                     <UploadSvg
                       style={{ cursor: 'pointer' }}
-                      onClick={() => console.log('ads')}
+                      onClick={() => { }}
                     />{' '}
                     <Body2
                       alignItems='center'
@@ -173,7 +173,7 @@ export const FormImageMarkup = (props) => {
                         color: (theme: any) => theme.palette.primary.main,
                         cursor: 'pointer',
                       }}
-                      onClick={() => console.log('add op')}
+                      onClick={() => { }}
                     >
                       Upload an image
                     </Body2>

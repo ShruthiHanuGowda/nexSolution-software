@@ -38,7 +38,6 @@ export const BalanceTab = () => {
   const handlePrint = useReactToPrint({
     content: () => printRef.current,
     onAfterPrint: () => {
-      console.log('Print complete');
       setBalanceData(null); // Clear balanceData after printing
     },
   });

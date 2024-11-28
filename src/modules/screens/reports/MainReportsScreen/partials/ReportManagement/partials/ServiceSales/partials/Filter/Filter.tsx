@@ -144,11 +144,10 @@ export const Filter: FunctionComponent<FilterProps> = (props) => {
                   menueId='my secondary id'
                   startDate={date.startDate}
                   handleStartDate={(val) => {
-                    console.log(val), setDate({ ...date, startDate: val });
+                    setDate({ ...date, startDate: val });
                   }}
                   endData={date.endDate ? date.endDate : ''}
                   handleEndData={(val) => {
-                    console.log(val);
                     setDate({ ...date, endDate: val });
                     setShowFilter(false);
                   }}

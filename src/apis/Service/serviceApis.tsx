@@ -407,7 +407,6 @@ export const useGetAllServicesQuery = (query: string) => {
 
 export const useGetAllEmployeeQuery = (query: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
-  console.log("branchIdssss", branchId, query)
   const { dataResult, isLoading }: any = useQuery<{
     enableProcessingAndFinishingTime: boolean;
     enableBufferTime: boolean;
@@ -443,7 +442,6 @@ export const useGetAllEmployeeQueryUpdated = (query: string, extractedId: string
     enabled: !!query // Only run if query is truthy
   });
 
-  console.log("dataResult:", dataResult, "isLoading:", isLoading); // Debugging state
   return { dataResult, isLoading };
 };
 
@@ -485,8 +483,7 @@ export const useCreateServiceMutation = () => {
 };
 
 export const useUpdateServiceMutation = (extractFileName) => {
-  console.log("am i called")
-  console.log("extractFileNamessss", extractFileName)
+
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
@@ -523,7 +520,7 @@ const updateService = async (
   token: string,
   extractFileName: string
 ) => {
-  console.log("extractFileNameextractFileName", extractFileName)
+
   const serviceToUpdate = {
     ...updatedService, // Spread the existing properties of updatedService
     images: extractFileName, // Add extractFileName to the object
@@ -577,6 +574,9 @@ export const useGetServiceDetailsQuery = (serviceId: string) => {
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
+      }
+      if (!serviceId) {
+        throw new Error("");
       }
       return fetchServiceDetails(
         branchId!,
