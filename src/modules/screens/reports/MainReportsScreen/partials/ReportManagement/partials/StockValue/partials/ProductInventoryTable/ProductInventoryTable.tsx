@@ -40,7 +40,7 @@ export const ProductInvetoryTable: FC<ProductInvetoryTableProps> = ({
   // };
 
   const [resultData, setResultData] = useState([
-    ...data.results.map((item) => ({ ...item, show: false })),
+    ...data?.results?.map((item) => ({ ...item, show: false })),
   ]);
 
   return (
