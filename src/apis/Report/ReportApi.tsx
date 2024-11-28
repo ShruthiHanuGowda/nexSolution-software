@@ -339,8 +339,6 @@ export interface purchaseDetailsReportResponse {
 }
 
 export interface stockValueReportResponse {
-  total: number,
-  currencyType: string,
   results: {
     [x: string]: any;
     number: string,
