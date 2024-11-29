@@ -1,11 +1,8 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
 import {
-  productInventoryReportDownloadApi,
-  productInventoryReportRequest,
+  purchaseReportRequest
 } from 'apis/Report/ReportApi';
 import { useStockValueReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
-import { downloadPDF } from 'helpers/downloadCSV';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -19,17 +16,16 @@ import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductInventoryTable';
 
 export const StockValue = () => {
-  const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
-  const [filterValue, setFilerVAlue] = useState<productInventoryReportRequest>({
-    date: dayjs(new Date()).format('YYYY-MM-DD'),
+  const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
+    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });
   const { data, isLoading } = useStockValueReport(filterValue);
 
-  const DownloadProductInventory = async () => {
-    const url = await productInventoryReportDownloadApi(filterValue);
-    url.file && downloadPDF(url.file, 'ProductInventoryReport');
-  };
+  // const DownloadProductInventory = async () => {
+  //   const url = await productInventoryReportDownloadApi(filterValue);
+  //   url.file && downloadPDF(url.file, 'ProductInventoryReport');
+  // };
   return (
     <>
       <Grid
@@ -68,7 +64,10 @@ export const StockValue = () => {
               {/* <IconButton>
                 <FlashDiskSvg />
               </IconButton> */}
-              <IconButton onClick={DownloadProductInventory}>
+              {/* <IconButton onClick={DownloadProductInventory}>
+                <DownloadSvg />
+              </IconButton> */}
+              <IconButton >
                 <DownloadSvg />
               </IconButton>
             </Box>

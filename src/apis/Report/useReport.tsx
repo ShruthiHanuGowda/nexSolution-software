@@ -22,6 +22,7 @@ import {
   productSalesReportResponse,
   purchaseDetailsReportApi,
   purchaseDetailsReportResponse,
+  purchaseReportRequest,
   salesReporstServiceRequest,
   salesReportApi,
   salesReportApiRequest,
@@ -59,7 +60,7 @@ export const useBackbarReport = (data: backbarReportRequest, options?: any) => {
 
 
 export const itemPurchaseReport = (
-  data: productInventoryReportRequest,
+  data: purchaseReportRequest,
   options?: any
 ) => {
   const result = useQuery<itemPurchaseReportResponse>(
@@ -71,7 +72,7 @@ export const itemPurchaseReport = (
 };
 
 export const useStockValueReport = (
-  data: productInventoryReportRequest,
+  data: purchaseReportRequest,
   options?: any
 ) => {
   const result = useQuery<stockValueReportResponse>(
@@ -83,7 +84,7 @@ export const useStockValueReport = (
 };
 
 export const usePurchaseInventoryReport = (
-  data: productInventoryReportRequest,
+  data: purchaseReportRequest,
   options?: any
 ) => {
   const result = useQuery<purchaseDetailsReportResponse>(

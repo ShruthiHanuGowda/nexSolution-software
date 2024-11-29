@@ -32,6 +32,10 @@ export const useAddBranch = () => {
   };
 };
 
+export interface purchaseReportRequest {
+  startDate: string,
+  endDate?: string | null,
+}
 
 export interface employeeSalesReportApiRequest {
   startDate: string,
@@ -336,6 +340,7 @@ export interface purchaseDetailsReportResponse {
 
 export interface stockValueReportResponse {
   results: {
+    [x: string]: any;
     barcode: string,
     name: string,
     closingStock: number,
@@ -357,7 +362,7 @@ export interface itemPurchaseReportResponse {
   }
 }
 
-export const itemPurchaseReportApi = async (query: productInventoryReportRequest): Promise<itemPurchaseReportResponse> => {
+export const itemPurchaseReportApi = async (query: purchaseReportRequest): Promise<itemPurchaseReportResponse> => {
   const response = await axios.post(`${BASE_URL}/itemPurchaseDetailDateRange`, query);
   if (response.status !== 200) {
     throw new Error(response.statusText);
@@ -366,7 +371,7 @@ export const itemPurchaseReportApi = async (query: productInventoryReportRequest
 }
 
 
-export const stockValueReportApi = async (query: productInventoryReportRequest): Promise<stockValueReportResponse> => {
+export const stockValueReportApi = async (query: purchaseReportRequest): Promise<stockValueReportResponse> => {
   const response = await axios.post(`${BASE_URL}/stockValueReport`, query);
   if (response.status !== 200) {
     throw new Error(response.statusText);
@@ -375,7 +380,8 @@ export const stockValueReportApi = async (query: productInventoryReportRequest):
 }
 
 
-export const purchaseDetailsReportApi = async (query: productInventoryReportRequest): Promise<purchaseDetailsReportResponse> => {
+export const purchaseDetailsReportApi = async (query: purchaseReportRequest): Promise<purchaseDetailsReportResponse> => {
+  console.log("queryyyyy", query)
   const response = await axios.post(`${BASE_URL}/purchaseDetailDateRange`, query);
   if (response.status !== 200) {
     throw new Error(response.statusText);
@@ -433,11 +439,6 @@ export const backbarReportDownloadApi = async (query: backbarReportRequest): Pro
   }
   return response.data;
 }
-
-
-
-
-
 
 export interface salesReporstServiceRequest {
   startDate: string,
