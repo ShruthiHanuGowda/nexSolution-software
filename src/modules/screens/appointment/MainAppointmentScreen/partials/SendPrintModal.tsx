@@ -597,7 +597,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                                     align='center'
                                     sx={{ color: '#000' }}
                                   >
-                                    {row.quantity}asd
+                                    {row.quantity}
                                   </TableCell>
                                 )}
                                 <TableCell align='center'>
