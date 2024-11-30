@@ -12,12 +12,17 @@ import {
   giftCardSalesReportAPI,
   giftCardSalesReportRequest,
   giftCardSalesReportResponse,
+  itemPurchaseReportApi,
+  itemPurchaseReportResponse,
   productInventoryReportApi,
   productInventoryReportRequest,
   productInventoryReportResponse,
   productSalesReportApi,
   productSalesReportRequest,
   productSalesReportResponse,
+  purchaseDetailsReportApi,
+  purchaseDetailsReportResponse,
+  purchaseReportRequest,
   salesReporstServiceRequest,
   salesReportApi,
   salesReportApiRequest,
@@ -29,7 +34,9 @@ import {
   salesReportServiceApi,
   serviceSalesReportApi,
   serviceSalesReportRequest,
-  serviceSalesReportResponse
+  serviceSalesReportResponse,
+  stockValueReportApi,
+  stockValueReportResponse
 } from './ReportApi';
 
 export const useEmployeeSalesReport = (data: employeeSalesReportApiRequest, options?: any) => {
@@ -46,6 +53,43 @@ export const useBackbarReport = (data: backbarReportRequest, options?: any) => {
   const result = useQuery<backbarReportResponse>(
     ['reports', 'BackbarRepor', data],
     async () => await backbarReportApi(data),
+    options
+  );
+  return result;
+};
+
+
+export const itemPurchaseReport = (
+  data: purchaseReportRequest,
+  options?: any
+) => {
+  const result = useQuery<itemPurchaseReportResponse>(
+    ['reports', 'productInventoryReport', data],
+    async () => await itemPurchaseReportApi(data),
+    options
+  );
+  return result;
+};
+
+export const useStockValueReport = (
+  data: purchaseReportRequest,
+  options?: any
+) => {
+  const result = useQuery<stockValueReportResponse>(
+    ['reports', 'productInventoryReport', data],
+    async () => await stockValueReportApi(data),
+    options
+  );
+  return result;
+};
+
+export const usePurchaseInventoryReport = (
+  data: purchaseReportRequest,
+  options?: any
+) => {
+  const result = useQuery<purchaseDetailsReportResponse>(
+    ['reports', 'productInventoryReport', data],
+    async () => await purchaseDetailsReportApi(data),
     options
   );
   return result;

@@ -1,6 +1,10 @@
 import { Box, ButtonBase, H2, Subtitle1 } from '@flyksoft/design';
+import { useMediaQuery } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
 
 export const AdminManagmentRequest = () => {
+  const theme = useTheme();
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
   return (
     <Box
       sx={{
@@ -18,13 +22,13 @@ export const AdminManagmentRequest = () => {
         sx={{
           display: 'flex',
           flexDirection: 'column',
-          gap: 3,
+          gap: { xs: 1, md: 3 },
           alignItems: 'center',
           maxWidth: '80%',
           color: (theme) => theme.palette.common.white,
         }}
       >
-        <H2>Admin Management</H2>
+        {!isSmallScreen && <H2>Admin Management</H2>}
         <Subtitle1>
           If you want to become a member, apply to our portal.
         </Subtitle1>

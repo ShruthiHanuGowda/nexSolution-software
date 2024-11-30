@@ -32,6 +32,10 @@ export const useAddBranch = () => {
   };
 };
 
+export interface purchaseReportRequest {
+  startDate: string,
+  endDate?: string | null,
+}
 
 export interface employeeSalesReportApiRequest {
   startDate: string,
@@ -322,6 +326,69 @@ export interface productInventoryReportResponse {
   }[]
 }
 
+export interface purchaseDetailsReportResponse {
+  results: {
+    [x: string]: any;
+    number: string,
+    date: string,
+    vendorName: string,
+    totalPurchase: number,
+    totalVat: number,
+    total: number,
+  }
+}
+
+export interface stockValueReportResponse {
+  results: {
+    [x: string]: any;
+    barcode: string,
+    name: string,
+    closingStock: number,
+    purchasedUnitPrice: number,
+    totalPurchasePrice: number,
+  }
+}
+
+export interface itemPurchaseReportResponse {
+  results: {
+    barcode: string,
+    name: string,
+    vendorName: string,
+    category: string,
+    brand: string,
+    price: number,
+    quantity: number,
+    total: number
+  }
+}
+
+export const itemPurchaseReportApi = async (query: purchaseReportRequest): Promise<itemPurchaseReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/itemPurchaseDetailDateRange`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+
+export const stockValueReportApi = async (query: purchaseReportRequest): Promise<stockValueReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/stockValueReport`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+
+export const purchaseDetailsReportApi = async (query: purchaseReportRequest): Promise<purchaseDetailsReportResponse> => {
+  console.log("queryyyyy", query)
+  const response = await axios.post(`${BASE_URL}/purchaseDetailDateRange`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
 export const productInventoryReportApi = async (query: productInventoryReportRequest): Promise<productInventoryReportResponse> => {
   const response = await axios.post(`${BASE_URL}/productInventoryReport`, query);
   if (response.status !== 200) {
@@ -372,11 +439,6 @@ export const backbarReportDownloadApi = async (query: backbarReportRequest): Pro
   }
   return response.data;
 }
-
-
-
-
-
 
 export interface salesReporstServiceRequest {
   startDate: string,
