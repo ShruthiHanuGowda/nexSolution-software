@@ -1,4 +1,3 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
 import {
   purchaseReportRequest
 } from 'apis/Report/ReportApi';
@@ -17,7 +16,6 @@ import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductInventoryTable';
 
 export const PurchaseDetails = () => {
-  const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),

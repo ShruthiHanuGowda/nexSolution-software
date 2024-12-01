@@ -14,6 +14,8 @@ import {
   giftCardSalesReportResponse,
   itemPurchaseReportApi,
   itemPurchaseReportResponse,
+  packageReportApi,
+  PackageReportResponse,
   productInventoryReportApi,
   productInventoryReportRequest,
   productInventoryReportResponse,
@@ -78,6 +80,18 @@ export const useStockValueReport = (
   const result = useQuery<stockValueReportResponse>(
     ['reports', 'productInventoryReport', data],
     async () => await stockValueReportApi(data),
+    options
+  );
+  return result;
+};
+
+export const usePackageReport = (
+  data: purchaseReportRequest,
+  options?: any
+) => {
+  const result = useQuery<PackageReportResponse>(
+    ['reports', 'productInventoryReport', data],
+    async () => await packageReportApi(data),
     options
   );
   return result;
