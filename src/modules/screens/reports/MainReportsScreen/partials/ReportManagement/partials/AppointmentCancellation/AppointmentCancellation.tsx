@@ -1,17 +1,22 @@
-import { useTranslation } from 'react-i18next';
-import useMediaQuery from '@mui/material/useMediaQuery';
-
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
-
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { purchaseReportRequest } from 'apis/Report/ReportApi';
+import { useAppointmentReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
-
 import { AppointmentCancellationTable } from './partials/AppointmentCancellationTable/AppointmentCancellationTable';
 
 export const AppointmentCancellation = () => {
-  const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
+  const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
+    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+  });
+  const { data, isLoading } = useAppointmentReport(filterValue);
+
 
   return (
     <>
@@ -70,10 +75,15 @@ export const AppointmentCancellation = () => {
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter />
+          <Filter filterValue={setFilerVAlue} />
         </Grid>
         <Grid lg={12} item>
-          <AppointmentCancellationTable />
+          {/* <AppointmentCancellationTable /> */}
+          {!isLoading && data ? (
+            <AppointmentCancellationTable data={data} />
+          ) : (
+            <Loading></Loading>
+          )}
         </Grid>
       </Grid>
     </>

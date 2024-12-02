@@ -1,5 +1,3 @@
-import { useTranslation } from 'react-i18next';
-
 import {
   Paper,
   Table,
@@ -10,20 +8,9 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { useState } from 'react';
-
-const ROWS = [
-  {
-    Purchase_Date: '4/12/2024',
-    Package_Name: 'Lip Flips',
-    Customer: 'Penny Gomez',
-    Visits: '1',
-    Status: 'Active',
-    Expires_On: '8/12/2024',
-  },
-];
+import { useTranslation } from 'react-i18next';
 
 export const PackageSalesTable = ({ data }) => {
-  console.log("dataaaaaaa", data?.results)
   const { t } = useTranslation();
   const [resultData, setResultData] = useState([
     ...data.results.map((item) => ({ ...item, show: false })),

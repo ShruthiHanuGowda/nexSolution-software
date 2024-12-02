@@ -9,22 +9,26 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { useState } from 'react';
 
-const ROWS = [
-  {
-    Date: '4/5/2024',
-    Customer: 'Marchella Miller',
-    Phone_Number: '09716584201',
-    employee: 'Saniya-V',
-    Type: 'Normal',
-    Canceled_On: '4/5/2024',
-    Next_appointment: '4/5/2024',
-  },
-];
+// const ROWS = [
+//   {
+//     Date: '4/5/2024',
+//     Customer: 'Marchella Miller',
+//     Phone_Number: '09716584201',
+//     employee: 'Saniya-V',
+//     Type: 'Normal',
+//     Canceled_On: '4/5/2024',
+//     Next_appointment: '4/5/2024',
+//   },
+// ];
 
-export const AppointmentCancellationTable = () => {
+export const AppointmentCancellationTable = ({ data }) => {
+  console.log("dataaaaaaa", data?.results)
   const { t } = useTranslation();
-
+  const [resultData, setResultData] = useState([
+    ...data.results.map((item) => ({ ...item, show: false })),
+  ]);
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -67,7 +71,7 @@ export const AppointmentCancellationTable = () => {
             },
           }}
         >
-          {ROWS.map((row) => (
+          {/* {ROWS.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.Date}>
               <TableCell scope='row'>{row.Date}</TableCell>
               <TableCell scope='row'>{row.Customer}</TableCell>
@@ -77,7 +81,46 @@ export const AppointmentCancellationTable = () => {
               <TableCell>{row.Canceled_On}</TableCell>
               <TableCell scope='row'>{row.Next_appointment}</TableCell>
             </TableRow>
-          ))}
+          ))} */}
+
+          {
+            resultData && resultData?.length > 0 ? (
+              resultData?.map((row) => (
+                <TableRow sx={{ cursor: 'pointer' }} key={row?.purchaseDate}>
+                  <TableCell scope='row'>{row?.date.split('T')[0]}</TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row?.customer}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row?.customerPhone}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.employees.map((employee, index) => (
+                      <div key={index}>{employee}</div>
+                    ))}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.type}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.canceledOn}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.nextAppontment}
+                  </TableCell>
+                </TableRow>
+              ))
+            ) : (
+              <TableRow
+                sx={{ cursor: 'pointer', bgcolor: 'transparent' }}
+                key={'No products'}
+              >
+                <TableCell sx={{ border: 'none' }}>
+                  No products in stock in the selected period.
+                </TableCell>
+              </TableRow>
+            )
+          }
         </TableBody>
       </Table>
     </TableContainer>
