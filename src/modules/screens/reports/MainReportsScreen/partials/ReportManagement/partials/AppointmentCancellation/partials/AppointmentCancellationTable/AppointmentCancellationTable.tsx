@@ -27,7 +27,7 @@ export const AppointmentCancellationTable = ({ data }) => {
   console.log("dataaaaaaa", data?.results)
   const { t } = useTranslation();
   const [resultData, setResultData] = useState([
-    ...data.results.map((item) => ({ ...item, show: false })),
+    ...data?.results?.map((item) => ({ ...item, show: false })),
   ]);
   return (
     <TableContainer component={Paper}>
@@ -95,7 +95,7 @@ export const AppointmentCancellationTable = ({ data }) => {
                     {row?.customerPhone}
                   </TableCell>
                   <TableCell align='center' scope='row'>
-                    {row.employees.map((employee, index) => (
+                    {row?.employees?.map((employee, index) => (
                       <div key={index}>{employee}</div>
                     ))}
                   </TableCell>

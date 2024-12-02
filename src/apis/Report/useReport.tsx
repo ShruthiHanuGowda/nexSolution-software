@@ -8,6 +8,8 @@ import {
   backbarReportApi,
   backbarReportRequest,
   backbarReportResponse,
+  cashflowReportApi,
+  cashflowReportResponse,
   employeeSalesReportApi,
   employeeSalesReportApiRequest,
   employeeSalesReportApiResponse,
@@ -94,6 +96,18 @@ export const useAppointmentReport = (
   const result = useQuery<appointmentReportResponse>(
     ['reports', 'productInventoryReport', data],
     async () => await appointmentReportApi(data),
+    options
+  );
+  return result;
+};
+
+export const useCashflowReport = (
+  data: purchaseReportRequest,
+  options?: any
+) => {
+  const result = useQuery<cashflowReportResponse>(
+    ['reports', 'productInventoryReport', data],
+    async () => await cashflowReportApi(data),
     options
   );
   return result;
