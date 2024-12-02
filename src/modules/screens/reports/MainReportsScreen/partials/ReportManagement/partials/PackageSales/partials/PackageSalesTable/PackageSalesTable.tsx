@@ -1,5 +1,3 @@
-import { useTranslation } from 'react-i18next';
-
 import {
   Paper,
   Table,
@@ -9,20 +7,14 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
-const ROWS = [
-  {
-    Purchase_Date: '4/12/2024',
-    Package_Name: 'Lip Flips',
-    Customer: 'Penny Gomez',
-    Visits: '1',
-    Status: 'Active',
-    Expires_On: '8/12/2024',
-  },
-];
-
-export const PackageSalesTable = () => {
+export const PackageSalesTable = ({ data }) => {
   const { t } = useTranslation();
+  const [resultData, setResultData] = useState([
+    ...data.results.map((item) => ({ ...item, show: false })),
+  ]);
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -64,26 +56,39 @@ export const PackageSalesTable = () => {
             },
           }}
         >
-          {ROWS.map((row) => (
-            <TableRow sx={{ cursor: 'pointer' }} key={row.Purchase_Date}>
-              <TableCell scope='row'>{row.Purchase_Date}</TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Package_Name}
-              </TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Customer}
-              </TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Visits}
-              </TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Status}
-              </TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Expires_On}
-              </TableCell>
-            </TableRow>
-          ))}
+          {
+            resultData && resultData?.length > 0 ? (
+              resultData?.map((row) => (
+                <TableRow sx={{ cursor: 'pointer' }} key={row?.purchaseDate}>
+                  <TableCell scope='row'>{row?.purchaseDate.split('T')[0]}</TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.package}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.customer}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.visits}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.status}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.expiresOn}
+                  </TableCell>
+                </TableRow>
+              ))
+            ) : (
+              <TableRow
+                sx={{ cursor: 'pointer', bgcolor: 'transparent' }}
+                key={'No products'}
+              >
+                <TableCell sx={{ border: 'none' }}>
+                  No products in stock in the selected period.
+                </TableCell>
+              </TableRow>
+            )
+          }
         </TableBody>
       </Table>
     </TableContainer>

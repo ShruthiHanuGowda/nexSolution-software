@@ -338,6 +338,33 @@ export interface purchaseDetailsReportResponse {
   }
 }
 
+export interface PackageReportResponse {
+  results: {
+    [x: string]: any;
+    purchaseDate: string,
+    package: string,
+    customer: string,
+    expiresOn: number,
+    price: number,
+    visits: number,
+    status: string,
+    currencyType: string
+  }
+}
+
+export interface appointmentReportResponse {
+  results: {
+    [x: string]: any;
+    date: string,
+    customer: string,
+    customerPhone: string,
+    employees: string[],
+    type: string,
+    canceledOn: string,
+    nextAppontment: string
+  }
+}
+
 export interface stockValueReportResponse {
   results: {
     [x: string]: any;
@@ -379,9 +406,24 @@ export const stockValueReportApi = async (query: purchaseReportRequest): Promise
   return response.data;
 }
 
+export const packageReportApi = async (query: purchaseReportRequest): Promise<PackageReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/packageSalesReport`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+export const appointmentReportApi = async (query: purchaseReportRequest): Promise<appointmentReportResponse> => {
+  console.log("queryyyyy", query)
+  const response = await axios.post(`${BASE_URL}/appointmentCancellationReport`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
 
 export const purchaseDetailsReportApi = async (query: purchaseReportRequest): Promise<purchaseDetailsReportResponse> => {
-  console.log("queryyyyy", query)
   const response = await axios.post(`${BASE_URL}/purchaseDetailDateRange`, query);
   if (response.status !== 200) {
     throw new Error(response.statusText);

@@ -1,17 +1,21 @@
-import { useTranslation } from 'react-i18next';
-import useMediaQuery from '@mui/material/useMediaQuery';
-
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
-
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { purchaseReportRequest } from 'apis/Report/ReportApi';
+import { usePackageReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
-
 import { PackageSalesTable } from './partials/PackageSalesTable/PackageSalesTable';
 
 export const PackageSales = () => {
-  const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
+  const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
+    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+  });
+  const { data, isLoading } = usePackageReport(filterValue);
 
   return (
     <>
@@ -68,10 +72,15 @@ export const PackageSales = () => {
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter />
+          <Filter filterValue={setFilerVAlue} />
         </Grid>
         <Grid lg={12} item>
-          <PackageSalesTable />
+          {/* <PackageSalesTable /> */}
+          {!isLoading && data ? (
+            <PackageSalesTable data={data} />
+          ) : (
+            <Loading></Loading>
+          )}
         </Grid>
       </Grid>
     </>
