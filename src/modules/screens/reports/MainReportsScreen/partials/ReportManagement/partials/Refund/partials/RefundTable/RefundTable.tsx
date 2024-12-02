@@ -9,22 +9,15 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { useState } from 'react';
 
-const ROWS = [
-  {
-    Date: '4/5/2024',
-    Service_Product: 'Hair Coloring',
-    Qty: '-',
-    Customer: 'Maria Danil',
-    Employee: 'Saniya-V',
-    Amount_Paid: '208.00',
-    Refund: '205.00',
-  },
-];
-
-export const RefundTable = () => {
+export const RefundTable = ({ data }) => {
   const { t } = useTranslation();
+  const [resultData, setResultData] = useState([
+    ...data.results.map((item) => ({ ...item, show: false })),
+  ]);
 
+  console.log("resultData", resultData)
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -67,7 +60,7 @@ export const RefundTable = () => {
             },
           }}
         >
-          {ROWS.map((row) => (
+          {/* {ROWS.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.Date}>
               <TableCell scope='row'>{row.Date}</TableCell>
               <TableCell align='left' scope='row'>
@@ -89,7 +82,44 @@ export const RefundTable = () => {
                 {row.Refund}
               </TableCell>
             </TableRow>
-          ))}
+          ))} */}
+
+          {
+            resultData && resultData?.length > 0 ? (
+              resultData?.map((row) => (
+                <TableRow sx={{ cursor: 'pointer' }} key={row?.date}>
+                  <TableCell scope='row'>{row?.date.split('T')[0]}</TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.name}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.quantity}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.customer}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.employee}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.amountPaid}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.refund}
+                  </TableCell>
+                </TableRow>
+              ))
+            ) : (
+              <TableRow
+                sx={{ cursor: 'pointer', bgcolor: 'transparent' }}
+                key={'No products'}
+              >
+                <TableCell sx={{ border: 'none' }}>
+                  No products in stock in the selected period.
+                </TableCell>
+              </TableRow>
+            )
+          }
         </TableBody>
       </Table>
     </TableContainer>

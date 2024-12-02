@@ -20,6 +20,8 @@ import {
   itemPurchaseReportResponse,
   packageReportApi,
   PackageReportResponse,
+  paymentReportApi,
+  paymentReportResponse,
   productInventoryReportApi,
   productInventoryReportRequest,
   productInventoryReportResponse,
@@ -29,6 +31,8 @@ import {
   purchaseDetailsReportApi,
   purchaseDetailsReportResponse,
   purchaseReportRequest,
+  refundReportApi,
+  refundReportResponse,
   salesReporstServiceRequest,
   salesReportApi,
   salesReportApiRequest,
@@ -112,6 +116,31 @@ export const useCashflowReport = (
   );
   return result;
 };
+
+export const useRefundReport = (
+  data: purchaseReportRequest,
+  options?: any
+) => {
+  const result = useQuery<refundReportResponse>(
+    ['reports', 'productInventoryReport', data],
+    async () => await refundReportApi(data),
+    options
+  );
+  return result;
+};
+
+export const usePaymentReport = (
+  data: purchaseReportRequest,
+  options?: any
+) => {
+  const result = useQuery<paymentReportResponse>(
+    ['reports', 'productInventoryReport', data],
+    async () => await paymentReportApi(data),
+    options
+  );
+  return result;
+};
+
 
 export const usePackageReport = (
   data: purchaseReportRequest,

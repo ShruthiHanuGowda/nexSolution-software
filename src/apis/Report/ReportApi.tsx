@@ -352,6 +352,28 @@ export interface PackageReportResponse {
   }
 }
 
+export interface paymentReportResponse {
+  results: {
+    [x: string]: any;
+    name: string,
+    count: number,
+    amount: number,
+  }
+}
+
+export interface refundReportResponse {
+  results: {
+    [x: string]: any;
+    date: string,
+    name: string,
+    quantity: number,
+    customer: string,
+    employee: string,
+    amountPaid: number,
+    refund: number
+  }
+}
+
 export interface cashflowReportResponse {
   results: {
     [x: string]: any;
@@ -434,7 +456,6 @@ export const appointmentReportApi = async (query: purchaseReportRequest): Promis
 }
 
 export const cashflowReportApi = async (query: purchaseReportRequest): Promise<cashflowReportResponse> => {
-  console.log("queryyyyy", query)
   const response = await axios.post(`${BASE_URL}/cashFlowReport`, query);
   if (response.status !== 200) {
     throw new Error(response.statusText);
@@ -442,6 +463,22 @@ export const cashflowReportApi = async (query: purchaseReportRequest): Promise<c
   return response.data;
 }
 
+export const refundReportApi = async (query: purchaseReportRequest): Promise<refundReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/refundReport`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+export const paymentReportApi = async (query: purchaseReportRequest): Promise<paymentReportResponse> => {
+  console.log("queryyyyy", query)
+  const response = await axios.post(`${BASE_URL}/paymentSummaryReport`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
 
 
 export const purchaseDetailsReportApi = async (query: purchaseReportRequest): Promise<purchaseDetailsReportResponse> => {
