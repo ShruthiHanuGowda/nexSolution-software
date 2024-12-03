@@ -1,5 +1,7 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
+import { Box, Grid, IconButton } from '@flyksoft/design';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { DownloadSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import {
   salesReportApiRequest,
   salesReportDownloadApi,
@@ -9,20 +11,12 @@ import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { Box, Grid, IconButton } from '@flyksoft/design';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { DownloadSvg } from '@flyksoft/icons/svg';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-
 import { Filter } from './partials/Filter/Filter';
 import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
 import { SummeryTableReports } from './partials/summeryTable/summeryTable';
 
 export const SalesReport = () => {
-  const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
   const [showDrawer, setShowDrawer] = useState(false);
   const [filterValue, setFilerVAlue] = useState<salesReportApiRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),

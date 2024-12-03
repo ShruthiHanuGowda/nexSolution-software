@@ -1,6 +1,6 @@
+import { productSalesReportResponse } from 'apis/Report/ReportApi';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import { productSalesReportResponse } from 'apis/Report/ReportApi';
 
 import {
   Paper,
@@ -12,24 +12,13 @@ import {
   TableRow,
 } from '@flyksoft/design';
 
-const ROWS = [
-  {
-    Barcode: '136218',
-    Date: '4/5/2024',
-    Customer: 'Nastaran Dehghan',
-    Product_Name: 'shampoo',
-    Brand: 'Ogx',
-    Qty: '3',
-    Amount: '20.00',
-  },
-];
-
 interface ProductSalesTableProps {
   data: productSalesReportResponse;
 }
 
 export const ProductSalesTable: FC<ProductSalesTableProps> = ({ data }) => {
   const { t } = useTranslation();
+  console.log("dataaaaaaaaaa", data)
   return (
     <TableContainer
       component={Paper}

@@ -1,4 +1,6 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
+import { Box, Grid, IconButton } from '@flyksoft/design';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { DownloadSvg } from '@flyksoft/icons/svg';
 import {
   serviceSalesReportDownloadApi,
   serviceSalesReportRequest,
@@ -8,18 +10,12 @@ import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { Box, Grid, IconButton } from '@flyksoft/design';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { DownloadSvg } from '@flyksoft/icons/svg';
 // import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-
 import { Filter } from './partials/Filter/Filter';
 import { ServiceSalesTable } from './partials/ServiceSalesTable/ServiceSalesTable';
 
 export const ServiceSales = () => {
-  const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<serviceSalesReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),

@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import useMediaQuery from '@mui/material/useMediaQuery';
 
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -10,7 +9,6 @@ import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { SalesForcastReportTable } from './partials/SalesForcastReportTable/SalesForcastReportTable';
 
 export const SalesForcastReport = () => {
-  const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
 
   return (

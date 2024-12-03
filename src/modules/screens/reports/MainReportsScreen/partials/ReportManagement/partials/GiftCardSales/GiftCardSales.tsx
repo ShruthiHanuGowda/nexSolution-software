@@ -2,25 +2,29 @@ import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import useMediaQuery from '@mui/material/useMediaQuery';
 import {
+  giftcardReportDownloadApi,
   // serviceSalesReportDownloadApi,
   giftCardSalesReportRequest,
 } from 'apis/Report/ReportApi';
 import { useserviceGiftCard } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { GiftCardSalesTable } from './partials/GiftCardSalesTable/GiftCardSalesTable';
 
 export const GiftCardSales = () => {
-  const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<giftCardSalesReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });
   const { data, isLoading } = useserviceGiftCard(filterValue);
+  const DownloadGiftCardReport = async () => {
+    const url = await giftcardReportDownloadApi(filterValue);
+    url.file && downloadPDF(url.file, 'GiftCardReport');
+  };
   return (
     <>
       <Grid
@@ -58,7 +62,10 @@ export const GiftCardSales = () => {
               <IconButton>
                 <FlashDiskSvg />
               </IconButton>
-              <IconButton>
+              <IconButton
+                sx={{ width: '40px', height: '40px' }}
+                onClick={DownloadGiftCardReport}
+              >
                 <DownloadSvg />
               </IconButton>
             </Box>

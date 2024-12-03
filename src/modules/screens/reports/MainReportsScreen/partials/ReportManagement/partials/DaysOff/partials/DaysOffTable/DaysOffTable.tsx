@@ -7,6 +7,8 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const ROWS = [
   {
@@ -21,7 +23,12 @@ const ROWS = [
   },
 ];
 
-export const DayOffTable = () => {
+export const DayOffTable = ({ data }) => {
+  const { t } = useTranslation();
+  const [resultData, setResultData] = useState([
+    ...data.results.map((item) => ({ ...item, show: false })),
+  ]);
+  console.log("resultDataresultData", resultData)
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -36,9 +43,9 @@ export const DayOffTable = () => {
           }}
         >
           <TableRow>
-            <TableCell>Employee</TableCell>
-            <TableCell align='center'>Day</TableCell>
-            <TableCell align='center'>Reason</TableCell>
+            <TableCell>{t('Employee')}</TableCell>
+            <TableCell align='center'>{t('Day')}</TableCell>
+            <TableCell align='center'>{t('Reason')}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody
@@ -60,7 +67,7 @@ export const DayOffTable = () => {
             },
           }}
         >
-          {ROWS.map((row) => (
+          {/* {ROWS.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.Employee}>
               <TableCell scope='row'>{row.Employee}</TableCell>
               <TableCell align='center' scope='row'>
@@ -70,7 +77,31 @@ export const DayOffTable = () => {
                 {row.Reason}
               </TableCell>
             </TableRow>
-          ))}
+          ))} */}
+          {
+            resultData && resultData?.length > 0 ? (
+              resultData?.map((row) => (
+                <TableRow sx={{ cursor: 'pointer' }} key={row?.employee}>
+                  <TableCell scope='row'>{row?.employee}</TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.day}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.reason}
+                  </TableCell>
+                </TableRow>
+              ))
+            ) : (
+              <TableRow
+                sx={{ cursor: 'pointer', bgcolor: 'transparent' }}
+                key={'No products'}
+              >
+                <TableCell sx={{ border: 'none' }}>
+                  No products in stock in the selected period.
+                </TableCell>
+              </TableRow>
+            )
+          }
         </TableBody>
       </Table>
     </TableContainer>

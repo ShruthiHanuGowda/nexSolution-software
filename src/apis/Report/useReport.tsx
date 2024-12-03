@@ -10,6 +10,8 @@ import {
   backbarReportResponse,
   cashflowReportApi,
   cashflowReportResponse,
+  dayOffReportApi,
+  dayOffReportResponse,
   employeeSalesReportApi,
   employeeSalesReportApiRequest,
   employeeSalesReportApiResponse,
@@ -136,6 +138,19 @@ export const usePaymentReport = (
   const result = useQuery<paymentReportResponse>(
     ['reports', 'productInventoryReport', data],
     async () => await paymentReportApi(data),
+    options
+  );
+  return result;
+};
+
+
+export const useDayOffReport = (
+  data: purchaseReportRequest,
+  options?: any
+) => {
+  const result = useQuery<dayOffReportResponse>(
+    ['reports', 'productInventoryReport', data],
+    async () => await dayOffReportApi(data),
     options
   );
   return result;

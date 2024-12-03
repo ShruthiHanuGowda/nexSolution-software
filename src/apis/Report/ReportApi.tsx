@@ -186,6 +186,39 @@ export const salesReportDownloadApi = async (query: salesReportApiRequest): Prom
   return response.data;
 }
 
+export const giftcardReportDownloadApi = async (query: giftCardSalesReportRequest): Promise<
+  {
+    file: string
+  }> => {
+  const response = await axios.get(`${BASE_URL}/export/giftcards`, {
+    params: {
+      ...query,
+      startDate: query.startDate,
+      endDate: query.endDate || null,
+      export: true
+    }
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+export const DayOffReportDownloadApi = async (query: purchaseReportRequest): Promise<
+  {
+    file: string
+  }> => {
+  const response = await axios.post(`${BASE_URL}/dayoffReport/export`, {
+    ...query, startDate: (query.startDate),
+    endDate: query.endDate ? (query.endDate) : null,
+    export: true
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
 export interface serviceSalesReportRequest {
   startDate: string,
   endDate?: string,
@@ -352,6 +385,16 @@ export interface PackageReportResponse {
   }
 }
 
+export interface dayOffReportResponse {
+  results: {
+    [x: string]: any;
+    day: string,
+    employee: string,
+    customer: string,
+    reason: number,
+  }
+}
+
 export interface paymentReportResponse {
   results: {
     [x: string]: any;
@@ -433,6 +476,14 @@ export const itemPurchaseReportApi = async (query: purchaseReportRequest): Promi
 
 export const stockValueReportApi = async (query: purchaseReportRequest): Promise<stockValueReportResponse> => {
   const response = await axios.post(`${BASE_URL}/stockValueReport`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+export const dayOffReportApi = async (query: purchaseReportRequest): Promise<dayOffReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/dayoffReport`, query);
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
