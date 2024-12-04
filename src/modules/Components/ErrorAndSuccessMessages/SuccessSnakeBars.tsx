@@ -1,10 +1,9 @@
 import { Alert, Snackbar } from "@mui/material";
 import { useAtom } from "jotai";
-import { globalDurationSuccessAtom, globalSuccessAtom } from "store/jotai/globalAtom";
+import { globalSuccessAtom } from "store/jotai/globalAtom";
 
 function SuccessSnakeBars() {
     const [successMessage, setMessage] = useAtom(globalSuccessAtom);
-    const [duration, _] = useAtom(globalDurationSuccessAtom);
 
     const handleClose = (event?: React.SyntheticEvent | Event, reason?: string) => {
         if (reason === 'clickaway') {
@@ -14,7 +13,7 @@ function SuccessSnakeBars() {
     };
 
     return (
-        <Snackbar open={successMessage ? true : false} autoHideDuration={duration || 3000} onClose={handleClose}>
+        <Snackbar open={successMessage ? true : false} autoHideDuration={3000} onClose={handleClose}>
             <Alert
                 onClose={handleClose}
                 severity="success"
