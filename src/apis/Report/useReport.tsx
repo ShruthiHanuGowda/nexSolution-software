@@ -20,6 +20,8 @@ import {
   giftCardSalesReportResponse,
   itemPurchaseReportApi,
   itemPurchaseReportResponse,
+  membershipReportApi,
+  membershipReportResponse,
   packageReportApi,
   PackageReportResponse,
   paymentReportApi,
@@ -118,7 +120,6 @@ export const useCashflowReport = (
   );
   return result;
 };
-
 export const useRefundReport = (
   data: purchaseReportRequest,
   options?: any
@@ -126,6 +127,17 @@ export const useRefundReport = (
   const result = useQuery<refundReportResponse>(
     ['reports', 'productInventoryReport', data],
     async () => await refundReportApi(data),
+    options
+  );
+  return result;
+};
+export const useMembershipReport = (
+  data: purchaseReportRequest,
+  options?: any
+) => {
+  const result = useQuery<membershipReportResponse>(
+    ['reports', 'productInventoryReport', data],
+    async () => await membershipReportApi(data),
     options
   );
   return result;
