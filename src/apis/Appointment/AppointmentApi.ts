@@ -712,7 +712,7 @@ export const useAddRepeatingAppointment = (appointmentId: string) => {
   );
 };
 
-const fetchNotifications = async (branchId: string, token: string) => {
+export const fetchNotifications = async (branchId: string, token: string) => {
   const response = await fetch(`${BASE_URL}/notification`, {
     headers: {
       token: token,
@@ -739,11 +739,12 @@ export const useGetNotifications = () => {
     },
     {
       enabled: !!loginResponse?.accessToken,
-      refetchInterval: 1 * 60 * 1000, // Refetch every 1 minutes (60,000 milliseconds)
+      // refetchInterval: 1 * 60 * 1000, // Refetch every 1 minutes (60,000 milliseconds)
       refetchIntervalInBackground: true, // Optional: Refetch even when the tab is in the background
     }
   );
 };
+
 
 const acceptAppointment = async (
   branchId: string,
