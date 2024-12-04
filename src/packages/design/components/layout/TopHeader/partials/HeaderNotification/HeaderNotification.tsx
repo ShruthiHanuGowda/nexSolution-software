@@ -5,19 +5,18 @@ import { Badge, IconButton } from '@flyksoft/design';
 import { NotificationSvg } from '@flyksoft/icons/svg';
 
 import { BASE_URL } from '@flyksoft/helpers/constants';
+import { NewNotificationModal } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/NewNotificationModal';
 import { fetchNotifications, useGetNotifications } from 'apis/Appointment/AppointmentApi';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
-import { useAtom, useAtomValue } from 'jotai';
+import {  useAtomValue } from 'jotai';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
-import { globalDurationSuccessAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import { HeaderNotificationDrawer } from './partials';
 
 export const HeaderNotification = () => {
   const { data: notificationsData } = useGetNotifications();
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
-  const [, setSuccess] = useAtom(globalSuccessAtom);
-  const [, setDurationSuccess] = useAtom(globalDurationSuccessAtom);
+  const [notifyModal, setNotifyModal] = useState<boolean>(false)
 
   const [openHeaderNotificationDrawer, setOpenHeaderNotificationDrawer] =
     useState<boolean>(false);
@@ -26,6 +25,7 @@ export const HeaderNotification = () => {
   useEffect(() => {
     if (notificationsData && notificationsData?.appointments?.length > 0) {
       setHasNotifications(true);
+
     }
     else {
       setHasNotifications(false);
@@ -42,10 +42,11 @@ export const HeaderNotification = () => {
     const res = await fetchNotifications(id!, token);
     if ((res && res?.appointments?.length > 0)) {
       setHasNotifications(true);
-      setSuccess('You have new Appointment');
-      setDurationSuccess(15000);
+      setNotifyModal(true)
+
     } else {
       setHasNotifications(false);
+      setNotifyModal(false)
     }
   };
 
@@ -59,14 +60,18 @@ export const HeaderNotification = () => {
       console.log('ccc', data);
       if (data && data?.appointments?.length > 0) {
         setHasNotifications(true);
-        setSuccess('You have new Appointment');
-        setDurationSuccess(15000);
+        setNotifyModal(true);
       }
     };
 
     // terminating the connection on component unmount
     return () => eventSource.close();
   }, []);
+
+  const handleConfirmNotifyModal = () => {
+    setOpenHeaderNotificationDrawer(true)
+    setNotifyModal(false)
+  }
 
   const pulseAnimation = keyframes`
     0% {
@@ -85,6 +90,11 @@ export const HeaderNotification = () => {
 
   return (
     <>
+      <NewNotificationModal
+        open={notifyModal}
+        onClose={() => setNotifyModal(false)}
+        onConfirm={handleConfirmNotifyModal}
+      />
       <IconButton
         onClick={() => setOpenHeaderNotificationDrawer(true)}
         sx={{
