@@ -186,6 +186,22 @@ export const salesReportDownloadApi = async (query: salesReportApiRequest): Prom
   return response.data;
 }
 
+export const refundReportDownloadApi = async (query: purchaseReportRequest): Promise<
+  {
+    file: string
+  }> => {
+  const response = await axios.post(`${BASE_URL}/refundReport/export`, {
+    ...query, startDate: (query.startDate),
+    endDate: query.endDate ? (query.endDate) : null,
+    export: true
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+
 export const membershipReportDownloadApi = async (query: purchaseReportRequest): Promise<
   {
     file: string
@@ -225,6 +241,51 @@ export const DayOffReportDownloadApi = async (query: purchaseReportRequest): Pro
     file: string
   }> => {
   const response = await axios.post(`${BASE_URL}/dayoffReport/export`, {
+    ...query, startDate: (query.startDate),
+    endDate: query.endDate ? (query.endDate) : null,
+    export: true
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+export const paymentSummaryReportDownloadApi = async (query: purchaseReportRequest): Promise<
+  {
+    file: string
+  }> => {
+  const response = await axios.post(`${BASE_URL}/paymentSummaryReport/export`, {
+    ...query, startDate: (query.startDate),
+    endDate: query.endDate ? (query.endDate) : null,
+    export: true
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+export const packagesaleReportDownloadApi = async (query: purchaseReportRequest): Promise<
+  {
+    file: string
+  }> => {
+  const response = await axios.post(`${BASE_URL}/packageSalesReport/export`, {
+    ...query, startDate: (query.startDate),
+    endDate: query.endDate ? (query.endDate) : null,
+    export: true
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+export const membershipCancelDownloadApi = async (query: purchaseReportRequest): Promise<
+  {
+    file: string
+  }> => {
+  const response = await axios.post(`${BASE_URL}/membershipCancellationReport/export`, {
     ...query, startDate: (query.startDate),
     endDate: query.endDate ? (query.endDate) : null,
     export: true
@@ -357,7 +418,6 @@ export const productSalesReportDownloadApi = async (query: productSalesReportReq
 export interface productInventoryReportRequest {
   date: string
   export?: boolean
-
 }
 
 export interface productInventoryReportResponse {
@@ -408,6 +468,17 @@ export interface dayOffReportResponse {
     employee: string,
     customer: string,
     reason: number,
+  }
+}
+
+export interface membershipCancelReportResponse {
+  results: {
+    purchaseDate: string,
+    memberhsip: string,
+    customer: string,
+    canceledAt: string,
+    phone: string,
+    email: string
   }
 }
 
@@ -517,6 +588,15 @@ export const dayOffReportApi = async (query: purchaseReportRequest): Promise<day
   }
   return response.data;
 }
+
+export const membershipCancelReportApi = async (query: purchaseReportRequest): Promise<membershipCancelReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/membershipCancellationReport`, query);
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
 
 export const packageReportApi = async (query: purchaseReportRequest): Promise<PackageReportResponse> => {
   const response = await axios.post(`${BASE_URL}/packageSalesReport`, query);

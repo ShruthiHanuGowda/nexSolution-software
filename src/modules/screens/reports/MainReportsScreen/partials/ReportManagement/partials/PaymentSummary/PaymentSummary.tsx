@@ -2,9 +2,10 @@ import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { purchaseReportRequest } from 'apis/Report/ReportApi';
+import { paymentSummaryReportDownloadApi, purchaseReportRequest } from 'apis/Report/ReportApi';
 import { usePaymentReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
@@ -16,6 +17,10 @@ export const PaymentSummary = () => {
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });
   const { data, isLoading } = usePaymentReport(filterValue);
+  const DownloadSaledReport = async () => {
+    const url = await paymentSummaryReportDownloadApi(filterValue);
+    url.file && downloadPDF(url.file, 'paymentSummaryReport');
+  };
   return (
     <>
       <Grid
@@ -53,7 +58,8 @@ export const PaymentSummary = () => {
               <IconButton>
                 <FlashDiskSvg />
               </IconButton>
-              <IconButton>
+              <IconButton
+                onClick={DownloadSaledReport}>
                 <DownloadSvg />
               </IconButton>
             </Box>

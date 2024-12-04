@@ -20,6 +20,8 @@ import {
   giftCardSalesReportResponse,
   itemPurchaseReportApi,
   itemPurchaseReportResponse,
+  membershipCancelReportApi,
+  membershipCancelReportResponse,
   membershipReportApi,
   membershipReportResponse,
   packageReportApi,
@@ -163,6 +165,18 @@ export const useDayOffReport = (
   const result = useQuery<dayOffReportResponse>(
     ['reports', 'productInventoryReport', data],
     async () => await dayOffReportApi(data),
+    options
+  );
+  return result;
+};
+
+export const membershipCancelReport = (
+  data: purchaseReportRequest,
+  options?: any
+) => {
+  const result = useQuery<membershipCancelReportResponse>(
+    ['reports', 'productInventoryReport', data],
+    async () => await membershipCancelReportApi(data),
     options
   );
   return result;
