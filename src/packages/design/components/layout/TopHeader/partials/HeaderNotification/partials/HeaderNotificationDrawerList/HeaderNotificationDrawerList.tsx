@@ -21,6 +21,8 @@ export const HeaderNotificationDrawerList: FunctionComponent<
 > = (props) => {
   const accept = useAcceptAppointment(props.id);
   const reject = useRejectAppointment(props.id);
+
+  
   return (
     <>
       <ListItem
