@@ -1,4 +1,3 @@
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import {
   Box,
   ButtonBase,
@@ -12,15 +11,15 @@ import {
   TableRow,
 } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { Dispatch, SetStateAction, useCallback, useEffect, useState } from 'react';
 
 import { Body2, InputText } from '@flyksoft/design/components';
 import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
-import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { useAtom, useSetAtom } from 'jotai';
 import { globalErrorAtom } from 'store/jotai/globalAtom';
 import { employeeServiceComission } from '../../ServiceCommission';
 
-export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
+export const CommissionTable = ({ tiers, currencyType, setUpdate }: {
   tiers: {
     id?: string,
     commission: number,
@@ -33,11 +32,10 @@ export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
   const [data, setData] = useAtom(employeeServiceComission);
   const matches = useMediaQuery('(max-width:450px)');
   const [tier, setTier] = useState<{
-    id?: string;
     commission: number;
     from: number;
     to: number;
-}[]>([]);
+  }[]>([]);
   const setErrorMessage = useSetAtom(globalErrorAtom);
   const [fromPrice, setFromPrice] = useState<number | null>(null);
   const [toPrice, setToPrice] = useState<number | null>(null);
@@ -46,79 +44,69 @@ export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
   useEffect(() => {
     setTier(tiers);
   }, []);
-  
-  const handleDeleteTier = (id: string) => {
-    let newTier= tier.filter((prev) => prev.id !== id);
+
+  const handleDeleteTier = (id: number) => {
+
+
+    let newTier = tier.filter((prev, index) => index !== id);
+
     setTier(newTier);
 
-    
     setData({
       ...data,
       sliding: {
         type: data.sliding?.type ?? 'zeroBased',
-        tiers: newTier.map(t=>{ 
-          delete t.id
-          return t;
-        })
+        tiers: newTier
       }
     });
     setUpdate(true);
   };
-  const handleNewTier = () => {
-    if (!fromPrice || !toPrice || !percentage) {
-      return setErrorMessage('Fill in the blank fields');
-    }
 
-    let newTier =[
+  const handleSaveTier = useCallback(() => {
+    if (!fromPrice || !toPrice) {
+      setErrorMessage('You must fill range price')
+      return
+    }
+    let newTier = [
       ...tier,
-      { id: (tier?.[tier.length - 1]?.id ?? '1') + '1', from: fromPrice ?? 0, to: toPrice ?? 0, commission: percentage ?? 0 }
+      { from: fromPrice || 0, to: toPrice || 0, commission: percentage || 0 }
     ];
     setTier(newTier);
     setFromPrice(null);
     setToPrice(null);
     setPercentage(null);
-
-
-    
-  
     setData({
       ...data,
       sliding: {
-        type: data.sliding?.type ?? 'zeroBased',
-        tiers: newTier.map(t=>{ 
-          delete t.id
-          return t;
-        })
+        type: data.sliding?.type || 'zeroBased',
+        tiers: newTier
       }
     });
     setUpdate(true);
-  }
+  }, [fromPrice, percentage, toPrice])
 
-  const handleUpdateCommission = (id: string, commission: number) => {
 
-    let newTier=tier.map((prev) => {
-      if (prev.id == id) {
+
+  const handleUpdateCommission = (id: number, commission: number) => {
+    let newTier = tier.map((prev, index) => {
+      if (index == id) {
         prev.commission = commission;
       }
       return prev;
     })
     setTier(newTier);
 
-    
     setData({
       ...data,
       sliding: {
         type: data.sliding?.type ?? 'zeroBased',
-        tiers: newTier.map(t=>{ 
-          delete t.id
-          return t;
-        })
+        tiers: newTier
       }
     });
     setUpdate(true);
   }
-  
-  
+
+
 
   return (
     <Grid>
@@ -159,29 +147,46 @@ export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
               >
                 Commission%
               </TableCell>
+              <TableCell
+                sx={{
+                  fontWeight: 600,
+                  fontSize: { lg: 15, xs: 12 },
+                  border: 'none',
+                  color: '#808080',
+                }}
+              >
+                Action
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
-            {tier?.map((info,i) => (
-              <TableRow key={info.id??`${i}`} sx={{ border: 'none' }}>
+            {tier?.map((info, i) => (
+              <TableRow key={i} sx={{ border: 'none', }}>
                 <TableCell
                   sx={{
                     fontSize: { lg: 14, xs: 10 },
                     color: '#808080',
                     border: 'none',
-                    padding: 0,
+                    padding: '0 16px',
+
+                    position: 'relative'
+                    // display: 'flex'
                   }}
                 >
-                  <Body2 fontSize={{ lg: 15, xs: 12 }}>{currencyType} {info.from} </Body2>
+                  <Body2 fontSize={{ lg: 15, xs: 12, position: 'absolute' }}>{currencyType} {info.from} </Body2>
                 </TableCell>
                 <TableCell
                   sx={{
                     fontSize: { lg: 14, xs: 10 },
                     color: '#808080',
                     border: 'none',
+                    padding: '0 16px',
+                    position: 'relative'
+                    // display: 'flex'
                   }}
                 >
-                  {currencyType} {info.to}
+                  <Body2 fontSize={{ lg: 15, xs: 12, position: 'absolute' }}>{currencyType} {info.to}</Body2>
+
                 </TableCell>
                 <TableCell
                   sx={{
@@ -189,15 +194,21 @@ export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
                     color: '#808080',
                     border: 'none',
                     padding: 0,
-                    display: 'flex',
                     paddingTop: 3,
-                    marginLeft: '2rem',
+                    // marginLeft: '2rem',
+                    display: 'flex',
+                    // justifyContent: 'space-around',
+                    alignItems: 'end'
                   }}
                 >
                   <Body2
-                  component={'div'}
+                    component={'div'}
                     sx={{
                       width: 'fit-content',
+                      display: 'flex',
+                      justifyContent: 'space-around',
+                      alignItems: 'end',
+
                     }}
                   >
                     <InputText
@@ -221,16 +232,30 @@ export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
                         },
                       }}
                       value={info.commission ?? 0}
-                      onChange={(e) => handleUpdateCommission(info.id!, Number(e.target.value))}
+                      onChange={(e) => handleUpdateCommission(i, Number(e.target.value))}
                     />
 
                   </Body2>
-                  <ButtonBase onClick={() => handleDeleteTier(info.id!)}>
+
+                </TableCell>
+                <TableCell
+                  sx={{
+                    fontSize: { lg: 14, xs: 10 },
+                    color: '#808080',
+                    border: 'none',
+                    position: 'relative'
+                  }}
+                >
+                  <ButtonBase style={{
+
+                    position: 'absolute',
+                    right: '50%'
+                  }} onClick={() => handleDeleteTier(i)}>
                     <DeleteSvg
                       style={{
                         width: !matches ? '25px' : '15px',
                         height: !matches ? '25px' : '15px',
-                        marginLeft: '10px',
+
                       }}
                     />
                   </ButtonBase>
@@ -244,6 +269,7 @@ export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
                   color: '#808080',
                   border: 'none',
                   padding: 0,
+
                 }}
               >
                 <InputText
@@ -256,7 +282,7 @@ export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
                     },
                   }}
                   sx={{
-                    ml: 2,
+
                     width: matches ? '40px' : '100px',
                     ackgroundColor: '#F0F0F0',
                     '& .MuiInputBase-root': { border: 'none' },
@@ -273,7 +299,7 @@ export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
                   onChange={(e) => setFromPrice(Number(e.target.value))}
                 />
                 <Box
-                  ml={2}
+                  // ml={2}
                   mt={-2}
                   sx={{
                     backgroundColor: ' #808080',
@@ -332,6 +358,9 @@ export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
                   color: '#808080',
                   border: 'none',
                   padding: 0,
+                  display: 'flex',
+                  // justifyContent: 'space-around',
+                  alignItems: 'end'
                 }}
               >
                 <Box>
@@ -370,12 +399,38 @@ export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
                     }}
                   ></Box>
                 </Box>
+
+
               </TableCell>
+              <TableCell
+                sx={{
+                  fontSize: { lg: 14, xs: 10 },
+                  color: '#808080',
+                  border: 'none',
+                  padding: 0,
+                  position: 'relative'
+                }}
+              > <ButtonBase style={{
+
+                position: 'absolute',
+                right: '48%'
+              }} onClick={handleSaveTier}>
+                  <AddSquare
+                    style={{
+                      width: !matches ? '25px' : '15px',
+                      height: !matches ? '25px' : '15px',
+
+                    }}
+                  />
+                </ButtonBase></TableCell>
+
+
+
             </TableRow>
           </TableBody>
         </Table>
       </TableContainer>
-      <ClickText
+      {/* <ClickText
         ClickIcon={
           <AddSquare
             style={{
@@ -386,7 +441,7 @@ export const CommissionTable = ({ tiers, currencyType,  setUpdate }: {
         }
         onClick={handleNewTier}
         text={'Add tier'}
-      />
-    </Grid>
+      /> */}
+    </Grid >
   );
 };
