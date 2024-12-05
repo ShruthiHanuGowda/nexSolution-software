@@ -1,9 +1,8 @@
+import { BASE_URL } from '@flyksoft/helpers/constants';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import axios, { isAxiosError } from 'axios';
 import { useSetAtom } from 'jotai';
 import { useMutation, useQueryClient } from 'react-query';
-
-import { BASE_URL } from '@flyksoft/helpers/constants';
-import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { TBranchUpload } from 'types/business';
 
 export const useAddBranch = () => {
@@ -250,6 +249,52 @@ export const DayOffReportDownloadApi = async (query: purchaseReportRequest): Pro
   }
   return response.data;
 }
+
+export const stockValueReportDownloadApi = async (query: purchaseReportRequest): Promise<
+  {
+    file: string
+  }> => {
+  const response = await axios.post(`${BASE_URL}/stockValueReport/export`, {
+    ...query, startDate: (query.startDate),
+    endDate: query.endDate ? (query.endDate) : null,
+    export: true
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+export const purchaseDetailReportDownloadApi = async (query: purchaseReportRequest): Promise<
+  {
+    file: string
+  }> => {
+  const response = await axios.post(`${BASE_URL}/purchaseDetailDateRange/export`, {
+    ...query, startDate: (query.startDate),
+    endDate: query.endDate ? (query.endDate) : null,
+    export: true
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+export const EmployeeReportDownloadApi = async (query: employeeSalesReportApiRequest): Promise<
+  {
+    file: string
+  }> => {
+  const response = await axios.post(`${BASE_URL}/employeeSalesReport/export`, {
+    ...query, startDate: (query.startDate),
+    endDate: query.endDate ? (query.endDate) : null,
+    export: true
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
 
 export const paymentSummaryReportDownloadApi = async (query: purchaseReportRequest): Promise<
   {

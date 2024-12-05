@@ -1,18 +1,17 @@
-import {
-  purchaseReportRequest
-} from 'apis/Report/ReportApi';
-import { useStockValueReport } from 'apis/Report/useReport';
-import dayjs from 'dayjs';
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg } from '@flyksoft/icons/svg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-
+import {
+  purchaseReportRequest,
+  stockValueReportDownloadApi
+} from 'apis/Report/ReportApi';
+import { useStockValueReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
-
 import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductInventoryTable';
 
 export const StockValue = () => {
@@ -21,11 +20,10 @@ export const StockValue = () => {
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });
   const { data, isLoading } = useStockValueReport(filterValue);
-
-  // const DownloadProductInventory = async () => {
-  //   const url = await productInventoryReportDownloadApi(filterValue);
-  //   url.file && downloadPDF(url.file, 'ProductInventoryReport');
-  // };
+  const DownloadSaledReport = async () => {
+    const url = await stockValueReportDownloadApi(filterValue);
+    url.file && downloadPDF(url.file, 'stockValueReport');
+  };
   return (
     <>
       <Grid
@@ -67,7 +65,7 @@ export const StockValue = () => {
               {/* <IconButton onClick={DownloadProductInventory}>
                 <DownloadSvg />
               </IconButton> */}
-              <IconButton >
+              <IconButton onClick={DownloadSaledReport}>
                 <DownloadSvg />
               </IconButton>
             </Box>

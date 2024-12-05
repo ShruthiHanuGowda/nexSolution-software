@@ -1,4 +1,5 @@
 import {
+  purchaseDetailReportDownloadApi,
   purchaseReportRequest
 } from 'apis/Report/ReportApi';
 import { usePurchaseInventoryReport } from 'apis/Report/useReport';
@@ -13,6 +14,7 @@ import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
+import { downloadPDF } from 'helpers/downloadCSV';
 import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductInventoryTable';
 
 export const PurchaseDetails = () => {
@@ -25,10 +27,10 @@ export const PurchaseDetails = () => {
   // });
   const { data, isLoading } = usePurchaseInventoryReport(filterValue);
 
-  // const DownloadProductInventory = async () => {
-  //   const url = await productInventoryReportDownloadApi(filterValue);
-  //   url.file && downloadPDF(url.file, 'ProductInventoryReport');
-  // };
+  const DownloadSaledReport = async () => {
+    const url = await purchaseDetailReportDownloadApi(filterValue);
+    url.file && downloadPDF(url.file, 'PurchaseDetailReport');
+  };
   return (
     <>
       <Grid
@@ -70,7 +72,7 @@ export const PurchaseDetails = () => {
               {/* <IconButton onClick={DownloadProductInventory}>
                 <DownloadSvg />
               </IconButton> */}
-              <IconButton>
+              <IconButton onClick={DownloadSaledReport}>
                 <DownloadSvg />
               </IconButton>
             </Box>
