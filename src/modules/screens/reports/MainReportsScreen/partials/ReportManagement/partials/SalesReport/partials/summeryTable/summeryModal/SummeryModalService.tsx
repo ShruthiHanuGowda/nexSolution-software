@@ -6,7 +6,9 @@ import { salesReportApiRequest, salesReportServiceExportApi } from 'apis/Report/
 import { usesalesReportService } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
+import { useAtomValue } from 'jotai';
 import { FC } from 'react';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 
 interface summerModalProps {
@@ -16,9 +18,10 @@ interface summerModalProps {
 }
 const SummeryModalService: FC<summerModalProps> = ({ open, onClose, filterValue }) => {
     const { data, isLoading } = usesalesReportService({ ...filterValue })
-
+    console.log("datadatadata", data)
+    const branchId: any = useAtomValue(selectedBranchIdAtom);
     const DownloadSaledReport = async () => {
-        const url = await salesReportServiceExportApi(filterValue);
+        const url = await salesReportServiceExportApi(filterValue, branchId);
         downloadPDF(url.file, "SummeryModalService")
     }
     if (isLoading) {

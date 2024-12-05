@@ -6,19 +6,22 @@ import { membershipReportDownloadApi, purchaseReportRequest } from 'apis/Report/
 import { useMembershipReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
+import { useAtomValue } from 'jotai';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { MembershipSalesTable } from './partials/MembershipSalesTable/MembershipSalesTable';
 
 export const MembershipSales = () => {
+  const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });
   const { data, isLoading } = useMembershipReport(filterValue);
   const DownloadSaledReport = async () => {
-    const url = await membershipReportDownloadApi(filterValue);
+    const url = await membershipReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'membershipReport');
   };
   return (

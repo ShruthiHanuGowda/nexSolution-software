@@ -9,14 +9,17 @@ import {
 import { usesalesReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
+import { useAtomValue } from 'jotai';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from './partials/Filter/Filter';
 import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
 import { SummeryTableReports } from './partials/summeryTable/summeryTable';
 
 export const SalesReport = () => {
+  const branchId: any = useAtomValue(selectedBranchIdAtom);
   const [showDrawer, setShowDrawer] = useState(false);
   const [filterValue, setFilerVAlue] = useState<salesReportApiRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
@@ -26,7 +29,7 @@ export const SalesReport = () => {
   const { data, isLoading, refetch } = usesalesReport(filterValue);
   const { t } = useTranslation();
   const DownloadSaledReport = async () => {
-    const url = await salesReportDownloadApi(filterValue);
+    const url = await salesReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'SalesReport');
   };
   return (

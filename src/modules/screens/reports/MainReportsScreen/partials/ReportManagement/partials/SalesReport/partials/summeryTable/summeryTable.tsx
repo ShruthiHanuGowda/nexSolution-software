@@ -40,6 +40,7 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
     }[]
   >([]);
   const { t } = useTranslation();
+
   const updateOrAddModal = (
     type: string,
     newConfig: {
@@ -52,6 +53,7 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
         (modalItem: { type: string }) => modalItem.type === type
       );
       if (modalIndex !== -1) {
+        console.log("here")
         // If the modal exists, update it
         return prevModals.map((modalItem: any, index: any) =>
           index === modalIndex
@@ -60,6 +62,7 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
         );
       } else {
         // If the modal does not exist, add a new one
+        console.log("too")
         return [
           ...prevModals,
           {
