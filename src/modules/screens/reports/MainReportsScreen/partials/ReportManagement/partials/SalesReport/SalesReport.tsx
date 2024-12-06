@@ -10,7 +10,7 @@ import { usesalesReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useAtomValue } from 'jotai';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from './partials/Filter/Filter';
@@ -29,12 +29,19 @@ export const SalesReport = () => {
     staleTime: 0
   });
   const { data, isLoading, refetch } = usesalesReport(filterValue);
-  console.log("sales Report", data)
   const { t } = useTranslation();
   const DownloadSaledReport = async () => {
     const url = await salesReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'SalesReport');
   };
+
+  useEffect(() => {
+    setFilerVAlue((prevFilterValue) => ({
+      ...prevFilterValue,
+      branchId,  // Update branchId in filter value
+    }));
+    refetch(); // Trigger refetch when branchId changes
+  }, [branchId, refetch]); // Ensure that refetch is called when branchId changes
   return (
     <>
       <Grid

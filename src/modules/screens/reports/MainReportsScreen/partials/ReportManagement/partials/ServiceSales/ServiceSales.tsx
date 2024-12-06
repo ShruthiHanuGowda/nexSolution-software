@@ -8,23 +8,33 @@ import {
 import { useserviceSalesReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 // import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from './partials/Filter/Filter';
 import { ServiceSalesTable } from './partials/ServiceSalesTable/ServiceSalesTable';
 
 export const ServiceSales = () => {
+  const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<serviceSalesReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });
-  const { data, isLoading } = useserviceSalesReport(filterValue);
+  const { data, isLoading, refetch } = useserviceSalesReport(filterValue);
   const DownloadServicesSales = async () => {
-    const url = await serviceSalesReportDownloadApi(filterValue);
+    const url = await serviceSalesReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'ServiceSales');
   };
+  useEffect(() => {
+    setFilerVAlue((prevFilterValue) => ({
+      ...prevFilterValue,
+      branchId,  // Update branchId in filter value
+    }));
+    refetch(); // Trigger refetch when branchId changes
+  }, [branchId, refetch]); // Ensure that refetch is called when branchId changes
   return (
     <>
       <Grid
@@ -86,13 +96,22 @@ export const ServiceSales = () => {
         {/* <Grid lg={12} item>
           {!isLoading && data ? <DataDisplay datashow={data} /> : <Loading></Loading>}
         </Grid> */}
-        <Grid lg={12} item>
-          {!isLoading && data ? (
-            <ServiceSalesTable data={data} />
-          ) : (
+
+        {isLoading ? (
+          <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
             <Loading></Loading>
-          )}
-        </Grid>
+          </Grid>
+        ) : (
+          <>
+            <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+              {/* <Hidden lgDown> */}
+              <Box sx={{ flex: 1 }}>
+                {data && <ServiceSalesTable data={data} />}
+              </Box>
+              {/* </Hidden> */}
+            </Grid>
+          </>
+        )}
       </Grid>
     </>
   );

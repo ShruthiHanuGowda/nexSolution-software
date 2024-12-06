@@ -6,21 +6,31 @@ import { DayOffReportDownloadApi, purchaseReportRequest } from 'apis/Report/Repo
 import { useDayOffReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
-import { useState } from 'react';
+import { useAtomValue } from 'jotai';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { DayOffTable } from './partials/DaysOffTable/DaysOffTable';
 
 export const DaysOff = () => {
+  const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });
-  const { data, isLoading } = useDayOffReport(filterValue);
+  const { data, isLoading, refetch } = useDayOffReport(filterValue);
   const DownloadSaledReport = async () => {
-    const url = await DayOffReportDownloadApi(filterValue);
+    const url = await DayOffReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'DaysOffReport');
   };
+  useEffect(() => {
+    setFilerVAlue((prevFilterValue) => ({
+      ...prevFilterValue,
+      branchId,  // Update branchId in filter value
+    }));
+    refetch(); // Trigger refetch when branchId changes
+  }, [branchId, refetch]); // Ensure that refetch is called when branchId changes
   return (
     <>
       <Grid
@@ -82,14 +92,21 @@ export const DaysOff = () => {
         {/* <Grid lg={12} item>
           <DataDisplay datashow={undefined} />
         </Grid> */}
-        <Grid lg={12} item>
-          {/* <DayOffTable /> */}
-          {!isLoading && data ? (
-            <DayOffTable data={data} />
-          ) : (
+        {isLoading ? (
+          <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
             <Loading></Loading>
-          )}
-        </Grid>
+          </Grid>
+        ) : (
+          <>
+            <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+              {/* <Hidden lgDown> */}
+              <Box sx={{ flex: 1 }}>
+                {data && <DayOffTable data={data} />}
+              </Box>
+              {/* </Hidden> */}
+            </Grid>
+          </>
+        )}
       </Grid>
     </>
   );
