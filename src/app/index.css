@@ -1,5 +1,6 @@
 .fc .fc-bg-event {
-    background-color: rgb(234 119 119) !important;
+    background-color: #ff8686 !important;
+    opacity: 1 !important;
 }
 
 input::-webkit-outer-spin-button,

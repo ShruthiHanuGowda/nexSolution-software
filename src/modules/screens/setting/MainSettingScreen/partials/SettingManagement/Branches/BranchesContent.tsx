@@ -14,7 +14,7 @@ export const BranchesContent = ({ isSmallScreen }) => {
     const { t } = useTranslation();
     return (
         <>
-            <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2} sx={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', height: 'calc(100vh - 135px)', position: 'relative' }}>
+            <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2} sx={{ overflow: 'auto', display: 'flex', flexDirection: 'column', height: 'calc(100vh - 135px)', position: 'relative' }}>
                 {!isSmallScreen && (<Grid item mt={4} sx={{ display: 'flex', flexDirection: 'column' }}>
                     <Body2 fontWeight={600} fontSize={20}>
                         {t('Branches')}

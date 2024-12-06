@@ -3,18 +3,16 @@ import { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { Box, Grid } from '@flyksoft/design';
-
-import { useAddEmployee } from 'apis/Employee/EmployeeApis';
 import { EmployeeList } from './partials';
 
 
 export const EmployeeManegment = (props: { outlet: ReactNode }) => {
-  const { addEmployee, isSuccess, data } = useAddEmployee();
   const matches = useMediaQuery('(max-width:450px)');
   const location = useLocation();
   const { pathname } = location;
   const isEmployeeInfo =
     pathname.includes('/info') || pathname.includes('/employees/add');
+    
   return (
     <Box
       sx={{
