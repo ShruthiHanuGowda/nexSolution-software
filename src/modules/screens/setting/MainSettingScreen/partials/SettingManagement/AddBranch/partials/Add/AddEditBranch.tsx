@@ -177,9 +177,7 @@ export const AddEditBranch = () => {
       enableReinitialize
     >
       {(props) => {
-        if (props) {
-          console.log(props);
-        }
+        console.log(props);
 
         return (
           <Grid
@@ -187,7 +185,7 @@ export const AddEditBranch = () => {
             container
             {...containerStyles}
             direction='column'
-            onSubmit={props.handleSubmit}
+          // onSubmit={props.handleSubmit}
           >
             <Grid item mb={3} lg={isInEditMode ? 8 : 0}>
               <Body2
@@ -587,6 +585,7 @@ export const AddEditBranch = () => {
                   sx={{ px: 4 }}
                   variant='contained'
                   type='submit'
+                  onClick={props.handleSubmit}
                 >
                   {isInEditMode ? t('Save') : t('Create')}
                 </Button>

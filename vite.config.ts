@@ -16,7 +16,7 @@ export default defineConfig({
   plugins: [react(), tsconfigPaths()],
   // base: '/',
   esbuild: {
-    drop: ['console', 'debugger'],
+    // drop: ['console', 'debugger'],
   },
   base: '/v1/',
   preview: {
