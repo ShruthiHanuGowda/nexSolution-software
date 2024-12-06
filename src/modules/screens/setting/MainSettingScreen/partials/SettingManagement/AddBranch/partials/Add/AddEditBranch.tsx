@@ -155,7 +155,7 @@ export const AddEditBranch = () => {
         const { profile, images, id, ...newValues } = values;
         const newImages = images?.map((x) => x.file);
         const newProfile = profile?.file;
-        // console.log('ccc', isInEditMode, id);
+        console.log('ccc', isInEditMode, id);
         if (isInEditMode) {
           await editBranch({
             id,
