@@ -188,8 +188,7 @@ export const branchUploadSchema = yup.object().shape({
     number: yup.string().trim().required('Phone number is required'),
     prefix: yup
       .string()
-      .trim()
-      .matches(/^\+971$/, 'Phone prefix must be +971'),
+      .trim(),
   }),
   profile: yup.object().optional(),
   images: yup.array().optional(),
