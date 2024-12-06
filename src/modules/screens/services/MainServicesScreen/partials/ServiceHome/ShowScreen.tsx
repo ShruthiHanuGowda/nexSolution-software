@@ -99,6 +99,7 @@ export const ServiceHome = () => {
                       message: 'upload excell successfuly!',
                       severity: 'success',
                     });
+                    setUploadLoading(false);
                     return;
                   }
 
