@@ -67,7 +67,7 @@ export const PermissionClient = ({
       }}
     >
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Client')}</Subtitle2>
+        <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Customers')}</Subtitle2>
         <SwitchChangerLongType
           checked={toggleSelect}
           onChange={handleAllPermission}
@@ -139,7 +139,7 @@ export const PermissionClient = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access client’s contact details')}{' '}
+                  {t('Can access customers details')}{' '}
                 </Body1>
               </>
             }

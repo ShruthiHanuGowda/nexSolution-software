@@ -10,5 +10,7 @@ export * from './PermissionResources';
 export * from './PermissionSales';
 export * from './PermissionsCalender';
 export * from './PermissionsEmailMarketing';
+export * from './PermissionsEmployee';
 export * from './PermissionSetting';
 export * from './PermissionTimeClock';
+

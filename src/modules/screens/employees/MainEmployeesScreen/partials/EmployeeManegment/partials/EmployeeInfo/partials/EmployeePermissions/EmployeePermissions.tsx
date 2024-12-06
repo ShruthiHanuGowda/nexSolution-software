@@ -13,11 +13,11 @@ import {
   // PermissionMessage,
   PermissionProducts,
   PermissionReports,
-  PermissionSales,
   PermissionsCalender,
+  PermissionsEmployee,
   PermissionSetting
 } from './partials';
-import { PermissionUserProfile } from './partials/PermissionUserProfile';
+import { PermissionsService } from './partials/PermissionsService';
 
 export const employeePermissionsAtom = atom({
   editCampaigns: false,
@@ -314,7 +314,34 @@ export const EmployeePermissions = () => {
             }}
 
           />
-          <PermissionSales
+          <PermissionsEmployee
+            employee={id!} props={{
+              bookAndChangeOwnAppointments: false,
+              bookAndOtherPeoplesAppointments: false,
+              changeStatusOfAppointments: false,
+              createAndChangeOwnTimeBlocks: false,
+              createAndChangePeoplesTimeBlocks: false,
+              manageWaitlist: false,
+              viewOtherPeoplesCalendar: false
+            }}          // props={{
+          //   accessContactDetails: employeePermission.accessContactDetails,
+          //   viewClientLastNames: employeePermission.viewClientLastNames,
+          // }}
+
+          />
+
+          <PermissionsService
+            employee={id!} props={{
+              bookAndChangeOwnAppointments: false,
+              bookAndOtherPeoplesAppointments: false,
+              changeStatusOfAppointments: false,
+              createAndChangeOwnTimeBlocks: false,
+              createAndChangePeoplesTimeBlocks: false,
+              manageWaitlist: false,
+              viewOtherPeoplesCalendar: false
+            }} />
+
+          {/* <PermissionSales
             employee={id!}
             props={{
               viewIndividualSales: employeePermission.viewIndividualSales,
@@ -325,7 +352,7 @@ export const EmployeePermissions = () => {
               sellNonRetailProducts: employeePermission.sellNonRetailProducts,
               refundPayments: employeePermission.refundPayments,
             }}
-          />
+          /> */}
           {/* <PermissionMessage
           employee={id!}
             props={{
@@ -336,6 +363,7 @@ export const EmployeePermissions = () => {
             }}
            
           /> */}
+
           <PermissionReports
             employee={id!}
             props={{
@@ -429,7 +457,7 @@ export const EmployeePermissions = () => {
             }}
 
           />
-          <PermissionUserProfile
+          {/* <PermissionUserProfile
             employee={id!}
             props={{
               changeOwnWorkSchedule: employeePermission.changeOwnWorkSchedule,
@@ -439,7 +467,7 @@ export const EmployeePermissions = () => {
                 employeePermission.viewOwnDailyOrWeeklyTotals,
             }}
 
-          />
+          /> */}
         </Box>
       )}
     </>
