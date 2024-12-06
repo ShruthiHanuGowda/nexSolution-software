@@ -9,6 +9,7 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { useState } from 'react';
 
 const ROWS = [
   {
@@ -21,8 +22,11 @@ const ROWS = [
   },
 ];
 
-export const MembershipCancellationTable = () => {
+export const MembershipCancellationTable = ({ data }) => {
   const { t } = useTranslation();
+  const [resultData, setResultData] = useState([
+    ...data.results.map((item) => ({ ...item, show: false })),
+  ]);
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -64,7 +68,7 @@ export const MembershipCancellationTable = () => {
             },
           }}
         >
-          {ROWS.map((row) => (
+          {/* {ROWS.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.Started}>
               <TableCell scope='row'>{row.Started}</TableCell>
               <TableCell scope='row'>{row.Customer}</TableCell>
@@ -81,7 +85,43 @@ export const MembershipCancellationTable = () => {
                 {row.Canceled_On}
               </TableCell>
             </TableRow>
-          ))}
+          ))} */}
+          {resultData && resultData.length > 0 ? (
+            resultData.map((row, index) => (
+              <>
+                <TableRow
+                  // onClick={() => handleShowDetails(row.category)}
+                  sx={{ cursor: 'pointer' }}
+                  key={row.purchaseDate}
+                >
+                  <TableCell scope='row'>{row.purchaseDate}</TableCell>
+                  <TableCell scope='row'>{row.customer}</TableCell>
+                  <TableCell scope='row'>{row.phone}</TableCell>
+                  <TableCell scope='row'>{row.email}</TableCell>
+                  <TableCell scope='row'>{row.memberhsip}</TableCell>
+                  <TableCell scope='row'>{row.canceledAt}</TableCell>
+                  {/* <TableCell scope='row'>
+                    {row.show ? (
+                      <HideSvg style={{ width: '20px', height: '20px' }} />
+                    ) : (
+                      <ShowContainedSvg
+                        style={{ width: '20px', height: '20px' }}
+                      />
+                    )}
+                  </TableCell> */}
+                </TableRow>
+              </>
+            ))
+          ) : (
+            <TableRow
+              sx={{ cursor: 'pointer', bgcolor: 'transparent' }}
+              key={'No products'}
+            >
+              <TableCell sx={{ border: 'none' }}>
+                No products in stock in the selected period.
+              </TableCell>
+            </TableRow>
+          )}
         </TableBody>
       </Table>
     </TableContainer>

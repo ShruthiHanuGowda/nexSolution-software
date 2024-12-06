@@ -1,12 +1,14 @@
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { DownloadSvg } from '@flyksoft/icons/svg';
+import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import {
+  itemPurchaseReportDownloadApi,
   purchaseReportRequest
 } from 'apis/Report/ReportApi';
 import { itemPurchaseReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
@@ -18,11 +20,10 @@ export const ItemPurchase = () => {
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });
   const { data, isLoading } = itemPurchaseReport(filterValue);
-
-  // const DownloadProductInventory = async () => {
-  //   const url = await productInventoryReportDownloadApi(filterValue);
-  //   url.file && downloadPDF(url.file, 'ProductInventoryReport');
-  // };
+  const DownloadSaledReport = async () => {
+    const url = await itemPurchaseReportDownloadApi(filterValue);
+    url.file && downloadPDF(url.file, 'itemPurchaseReport');
+  };
   return (
     <>
       <Grid
@@ -58,13 +59,10 @@ export const ItemPurchase = () => {
                 gap: 2,
               }}
             >
-              {/* <IconButton>
-                <FlashDiskSvg />
-              </IconButton> */}
-              {/* <IconButton onClick={DownloadProductInventory}>
-                <DownloadSvg />
-              </IconButton> */}
               <IconButton>
+                <FlashDiskSvg />
+              </IconButton>
+              <IconButton onClick={DownloadSaledReport}>
                 <DownloadSvg />
               </IconButton>
             </Box>

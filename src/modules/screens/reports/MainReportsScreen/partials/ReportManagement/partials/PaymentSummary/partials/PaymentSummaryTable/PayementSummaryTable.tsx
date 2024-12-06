@@ -9,21 +9,14 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
+import { useState } from 'react';
 
-export const PaymentSummaryTable = () => {
+export const PaymentSummaryTable = ({ data }) => {
   const { t } = useTranslation();
-  const ROWS = [
-    {
-      Payment_Method: t('Cash'),
-      Payments: '5',
-      Amount: '285.00',
-    },
-    {
-      Payment_Method: t('Credit card'),
-      Payments: '15',
-      Amount: '1230.00',
-    },
-  ];
+  const [resultData, setResultData] = useState([
+    ...data.results.map((item) => ({ ...item, show: false })),
+  ]);
+
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -62,7 +55,7 @@ export const PaymentSummaryTable = () => {
             },
           }}
         >
-          {ROWS.map((row) => (
+          {/* {ROWS.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.Payment_Method}>
               <TableCell scope='row'>{row.Payment_Method}</TableCell>
               <TableCell align='left' scope='row'>
@@ -72,7 +65,32 @@ export const PaymentSummaryTable = () => {
                 {row.Amount}
               </TableCell>
             </TableRow>
-          ))}
+          ))} */}
+          {
+            resultData && resultData?.length > 0 ? (
+              resultData?.map((row) => (
+                <TableRow sx={{ cursor: 'pointer' }} key={row?.name}>
+                  <TableCell scope='row'>{row?.name}</TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.count}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.amount}
+                  </TableCell>
+                </TableRow>
+              ))
+            ) : (
+              <TableRow
+                sx={{ cursor: 'pointer', bgcolor: 'transparent' }}
+                key={'No products'}
+              >
+                <TableCell sx={{ border: 'none' }}>
+                  No products in stock in the selected period.
+                </TableCell>
+              </TableRow>
+            )
+          }
+
         </TableBody>
       </Table>
     </TableContainer>

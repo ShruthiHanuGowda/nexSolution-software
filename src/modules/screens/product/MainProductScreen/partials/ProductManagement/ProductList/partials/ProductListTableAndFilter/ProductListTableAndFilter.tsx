@@ -1,5 +1,5 @@
 import { Button } from '@mui/material';
-import { useAtom, useSetAtom } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -11,6 +11,7 @@ import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { CircularProgress } from '@mui/material';
 import { exportProductApi, importProductApi } from 'apis/Product/ProductApi';
 import { downloadCSV } from 'helpers/downloadCSV';
+import { selectedBranchAtom } from 'store/jotai/branch';
 import {
   ProductListFilterDrawer,
   productQuerySearch,
@@ -19,6 +20,7 @@ export const ProductListTableAndFilter = () => {
   const [openTableFilterDrawer, setOpenTableFilterDrawer] =
     useState<boolean>(false);
   const [productFilter, setProductFilter] = useAtom(productQuerySearch);
+  const globalBranch = useAtomValue(selectedBranchAtom);
   const hasFilterProduct =
     productFilter.vendor || productFilter.category || productFilter.query;
   const { t } = useTranslation();
@@ -159,13 +161,23 @@ export const ProductListTableAndFilter = () => {
                       formData.append('file', file);
 
                       try {
-                        await importProductApi(formData);
+                        if (globalBranch?.id) {
+                          await importProductApi(globalBranch?.id, formData);
+
+                          setAlert({
+                            open: true,
+                            message: 'upload excell successfuly!',
+                            severity: 'success',
+                          });
+                          return;
+                        }
 
                         setAlert({
                           open: true,
-                          message: 'upload excell successfuly!',
-                          severity: 'success',
+                          message: `Please select a branch at top!`,
+                          severity: 'error',
                         });
+
                       } catch (e: any) {
                         setAlert({
                           open: true,

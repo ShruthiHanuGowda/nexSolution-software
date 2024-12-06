@@ -6,12 +6,14 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { CustomerResponse } from 'types/Customer/customer';
 
+import { AppContext } from '@flyksoft/app/App';
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { appointmentAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
 import { CustomerQuery } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 import { Balance, customerProductHistoryFilter } from '@flyksoft/modules/screens/customer/types';
 import { ErrorResponse } from 'apis/Invoice/invoiceApi';
+import { useContext } from 'react';
 const createCustomer = async (
   branchId: string,
   newCustomer: any,
@@ -695,6 +697,7 @@ const updateCustomerBalance = async (
 };
 
 export const useGetCustomerBalance = (customerId: string) => {
+  const { printUpdatedData, setPrintUpdatedData }: any = useContext(AppContext);
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
@@ -712,10 +715,15 @@ export const useGetCustomerBalance = (customerId: string) => {
       );
     },
     {
-      onSuccess: () => {
+      onSuccess: (data) => {
         queryClient.refetchQueries('customerSummary');
         queryClient.refetchQueries('balanceHistory');
         queryClient.invalidateQueries('invoiceDetail');
+        setPrintUpdatedData(data);
+      },
+      onError: (error: any) => {
+        console.error('Error updating balance:', error.message);
+        // Handle additional error logic, such as displaying an error message to the user.
       },
     }
   );

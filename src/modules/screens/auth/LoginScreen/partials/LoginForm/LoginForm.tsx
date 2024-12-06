@@ -1,9 +1,3 @@
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
-import { useLoginMutation } from 'apis/Login/AuthApi';
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-
 import {
   Body2,
   Box,
@@ -14,9 +8,13 @@ import {
   InputText
 } from '@flyksoft/design';
 import { ROUTES } from '@flyksoft/routes/router';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
+import { useLoginMutation } from 'apis/Login/AuthApi';
 import { useAtom } from 'jotai';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { globalErrorAtom, globalSuccessAtom, localLoadingAtom } from 'store/jotai/globalAtom';
-
 
 export const LoginForm = () => {
   const [showPassword, setShowPassword] = useState<boolean>(false);

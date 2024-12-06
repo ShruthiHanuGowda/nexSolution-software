@@ -1,18 +1,26 @@
-import { useTranslation } from 'react-i18next';
-import useMediaQuery from '@mui/material/useMediaQuery';
-
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
-
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { membershipCancelDownloadApi, purchaseReportRequest } from 'apis/Report/ReportApi';
+import { membershipCancelReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
-
 import { MembershipCancellationTable } from './partials/MembershipCancellationTable';
 
 export const MembershipCancellation = () => {
-  const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
-
+  const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
+    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+  });
+  const { data, isLoading } = membershipCancelReport(filterValue);
+  const DownloadSaledReport = async () => {
+    const url = await membershipCancelDownloadApi(filterValue);
+    url.file && downloadPDF(url.file, 'membershipCancelReport');
+  };
   return (
     <>
       <Grid
@@ -50,7 +58,8 @@ export const MembershipCancellation = () => {
               <IconButton>
                 <FlashDiskSvg />
               </IconButton>
-              <IconButton>
+              <IconButton sx={{ width: '40px', height: '40px' }}
+                onClick={DownloadSaledReport}>
                 <DownloadSvg />
               </IconButton>
             </Box>
@@ -68,10 +77,15 @@ export const MembershipCancellation = () => {
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter />
+          <Filter filterValue={setFilerVAlue} />
         </Grid>
         <Grid lg={12} item>
-          <MembershipCancellationTable />
+          {/* <MembershipCancellationTable /> */}
+          {!isLoading && data ? (
+            <MembershipCancellationTable data={data} />
+          ) : (
+            <Loading></Loading>
+          )}
         </Grid>
       </Grid>
     </>

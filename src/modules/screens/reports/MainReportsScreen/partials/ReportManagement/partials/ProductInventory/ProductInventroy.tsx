@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import useMediaQuery from '@mui/material/useMediaQuery';
+import { Box, Grid, IconButton } from '@flyksoft/design';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { DownloadSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import {
   productInventoryReportDownloadApi,
   productInventoryReportRequest,
@@ -8,18 +9,12 @@ import {
 import { useProductInventoryReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
-
-import { Box, Grid, IconButton } from '@flyksoft/design';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { DownloadSvg } from '@flyksoft/icons/svg';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
-
 import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductInventoryTable';
 
 export const ProductInventory = () => {
-  const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<productInventoryReportRequest>({
     date: dayjs(new Date()).format('YYYY-MM-DD'),

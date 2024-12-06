@@ -5,7 +5,7 @@ import {
 } from 'apis/Category/categoryApi';
 import { exportServicetApi, importServiceApi } from 'apis/Service/serviceApis';
 import { downloadCSV } from 'helpers/downloadCSV';
-import { useSetAtom } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -28,6 +28,7 @@ import { DeleteSvg, ExportSvg, ImportSvg } from '@flyksoft/icons/svg/common';
 import { MoreDotsSvg } from '@flyksoft/icons/svg/common copy/MoreDotsSvg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
+import { selectedBranchAtom } from 'store/jotai/branch';
 import AlertModal from '../../../../../../../Components/Share/AlertModal';
 
 export const CategoryManagement = (props: any) => {
@@ -35,6 +36,7 @@ export const CategoryManagement = (props: any) => {
   const SideTabs = [t('Details'), t('Advanced')];
   const { id } = useParams();
   const location = useLocation();
+  const globalBranch = useAtomValue(selectedBranchAtom);
   const deleteCategoryMutation = useDeleteCategoryMutation();
   const { data: categoryDetail } = useGetCategoryDetailsQuery(id!);
   const [openModal, setOpenModal] = useState(false);
@@ -65,13 +67,23 @@ export const CategoryManagement = (props: any) => {
                 formData.append('file', file);
 
                 try {
-                  await importServiceApi(formData);
+                  if (globalBranch?.id) {
+                    await importServiceApi(globalBranch.id, formData);
+
+                    setAlert({
+                      open: true,
+                      message: 'upload excell successfuly!',
+                      severity: 'success',
+                    });
+                    return;
+                  }
 
                   setAlert({
                     open: true,
-                    message: 'upload excell successfuly!',
-                    severity: 'success',
+                    message: 'Please select a branch at top!',
+                    severity: 'error',
                   });
+
                 } catch (e: any) {
                   setAlert({
                     open: true,

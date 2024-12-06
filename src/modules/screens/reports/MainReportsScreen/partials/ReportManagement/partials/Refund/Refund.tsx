@@ -1,18 +1,26 @@
-import { useTranslation } from 'react-i18next';
-import useMediaQuery from '@mui/material/useMediaQuery';
-
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
-
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { purchaseReportRequest, refundReportDownloadApi } from 'apis/Report/ReportApi';
+import { useRefundReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
-
 import { RefundTable } from './partials/RefundTable/RefundTable';
 
 export const Refund = () => {
-  const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
-
+  const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
+    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+  });
+  const { data, isLoading } = useRefundReport(filterValue);
+  const DownloadSaledReport = async () => {
+    const url = await refundReportDownloadApi(filterValue);
+    url.file && downloadPDF(url.file, 'refundReport');
+  };
   return (
     <>
       <Grid
@@ -50,7 +58,8 @@ export const Refund = () => {
               <IconButton>
                 <FlashDiskSvg />
               </IconButton>
-              <IconButton>
+              <IconButton sx={{ width: '40px', height: '40px' }}
+                onClick={DownloadSaledReport}>
                 <DownloadSvg />
               </IconButton>
             </Box>
@@ -70,10 +79,14 @@ export const Refund = () => {
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter />
+          <Filter filterValue={setFilerVAlue} />
         </Grid>
         <Grid lg={12} item>
-          <RefundTable />
+          {!isLoading && data ? (
+            <RefundTable data={data} />
+          ) : (
+            <Loading></Loading>
+          )}
         </Grid>
       </Grid>
     </>

@@ -6,7 +6,9 @@ import { salesReportApiRequest, salesReportPackageExportApi } from 'apis/Report/
 import { usesalesReportPackage } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
-import { FC } from 'react';
+import { useAtomValue } from 'jotai';
+import { FC, useEffect } from 'react';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 
 interface summerModalProps {
@@ -15,10 +17,16 @@ interface summerModalProps {
     filterValue: salesReportApiRequest;
 }
 const SummeryModalPackage: FC<summerModalProps> = ({ open, onClose, filterValue }) => {
-    const { data, isLoading } = usesalesReportPackage({ ...filterValue })
-
+    const { data, isLoading, refetch } = usesalesReportPackage({ ...filterValue })
+    const branchId: any = useAtomValue(selectedBranchIdAtom);
+    useEffect(() => {
+        // Refetch data whenever the modal is opened (open changes to true)
+        if (open) {
+            refetch();
+        }
+    }, [open, filterValue, refetch]);
     const DownloadSaledReport = async () => {
-        const url = await salesReportPackageExportApi(filterValue);
+        const url = await salesReportPackageExportApi(filterValue, branchId);
         downloadPDF(url.file, "SummeryModalPackage")
     }
     if (isLoading) {

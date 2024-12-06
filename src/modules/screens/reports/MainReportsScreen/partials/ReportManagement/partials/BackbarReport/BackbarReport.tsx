@@ -1,4 +1,7 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
+import { Box, Grid, IconButton } from '@flyksoft/design';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { DownloadSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import {
   backbarReportDownloadApi,
   backbarReportRequest,
@@ -8,20 +11,11 @@ import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { Box, Grid, IconButton } from '@flyksoft/design';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { DownloadSvg } from '@flyksoft/icons/svg';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
-
 import { BackbarReportTable } from './partials/BackbarReportTable/BackbarReportTable';
 
 export const BackbarReport = () => {
-  const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
-
   const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });

@@ -12,11 +12,11 @@ import {
 import { useTheme } from '@mui/material/styles';
 import { useGetCustomerBalance } from 'apis/Customer/customerApi';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AppContext } from '@flyksoft/app/App';
 import { Body2, Button, InputText } from '@flyksoft/design/components';
-import { BASE_URL } from '@flyksoft/helpers/constants';
 import { Balance } from '@flyksoft/modules/screens/customer/types';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useReactToPrint } from 'react-to-print';
@@ -53,7 +53,7 @@ const AddBalanceModal = ({
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
   const printRef = useRef<HTMLDivElement>(null); // Ref for the print component
-  const [printUpdatedData, setPrintUpdatedData] = useState<any>();
+  const { printUpdatedData, setPrintUpdatedData }: any = useContext(AppContext);
 
   // Create a print handler using the useReactToPrint hook
   const handlePrint = useReactToPrint({
@@ -65,7 +65,7 @@ const AddBalanceModal = ({
   const onSubmit = () => {
     setLoading(true);
     updateBalance(customerBalance, {
-      onSuccess: () => {
+      onSuccess: (data) => {
         setLoading(false);
         setCustomerBalance({
           amount: 0,
@@ -74,9 +74,9 @@ const AddBalanceModal = ({
         });
         setAmount(0);
         setSuccess("Successfully updated");
-
+        setPrintUpdatedData(data);
         // Fetch and set data for printing
-        fetchBalanceData(customerBalance);
+        // fetchBalanceData(customerBalance);
       },
       onError: (e: any) => {
         setLoading(false);
@@ -85,29 +85,29 @@ const AddBalanceModal = ({
     });
   };
 
-  const fetchBalanceData = async (customerBalance) => {
-    try {
-      const response = await fetch(`${BASE_URL}/customer/${customerId}/balance`, {
-        method: 'PATCH', // Use PATCH method
-        headers: {
-          token: loginResponse?.accessToken as string,
-          branchId: branchId as string,
-          'Content-Type': 'application/json', // Set the content type
-        },
-        body: JSON.stringify(customerBalance), // Convert the data to JSON
-      });
+  // const fetchBalanceData = async (customerBalance) => {
+  //   try {
+  //     const response = await fetch(`${BASE_URL}/customer/${customerId}/balance`, {
+  //       method: 'PATCH', // Use PATCH method
+  //       headers: {
+  //         token: loginResponse?.accessToken as string,
+  //         branchId: branchId as string,
+  //         'Content-Type': 'application/json', // Set the content type
+  //       },
+  //       body: JSON.stringify(customerBalance), // Convert the data to JSON
+  //     });
 
-      // Check if the response is successful
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
+  //     // Check if the response is successful
+  //     if (!response.ok) {
+  //       throw new Error(`HTTP error! status: ${response.status}`);
+  //     }
 
-      const updatedData = await response.json(); // Parse the JSON response
-      setPrintUpdatedData(updatedData); // Set the print data
-    } catch (error) {
-      // console.error('Error updating resource:', error);
-    }
-  };
+  //     const updatedData = await response.json(); // Parse the JSON response
+  //     setPrintUpdatedData(updatedData); // Set the print data
+  //   } catch (error) {
+  //     // console.error('Error updating resource:', error);
+  //   }
+  // };
 
   // Effect to trigger print when printUpdatedData changes
   useEffect(() => {

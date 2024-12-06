@@ -11,23 +11,27 @@ import {
   TableRow,
 } from '@flyksoft/design';
 
-export const CashflowTable = () => {
+export const CashflowTable = ({ data }) => {
   const { t } = useTranslation();
-
-  const [rows, setRows] = useState([
-    {
-      Date: 'Apr 13, 2024',
-      Incoming_Cashflow: '1800.00',
-      Employee_Tips: '0.00',
-      Net_Cashflow: '1800.00',
-    },
-    {
-      Date: 'Apr 12, 2024',
-      Incoming_Cashflow: '1800.00',
-      Employee_Tips: '0.00',
-      Net_Cashflow: '1800.00',
-    },
+  const [resultData, setResultData] = useState([
+    ...data.results.map((item) => ({ ...item })),
   ]);
+  console.log("dataaaaaaaaas", data.results)
+  console.log("responsesssssssss", resultData)
+  // const [rows, setRows] = useState([
+  //   {
+  //     Date: 'Apr 13, 2024',
+  //     Incoming_Cashflow: '1800.00',
+  //     Employee_Tips: '0.00',
+  //     Net_Cashflow: '1800.00',
+  //   },
+  //   {
+  //     Date: 'Apr 12, 2024',
+  //     Incoming_Cashflow: '1800.00',
+  //     Employee_Tips: '0.00',
+  //     Net_Cashflow: '1800.00',
+  //   },
+  // ]);
 
   return (
     <TableContainer component={Paper}>
@@ -68,7 +72,7 @@ export const CashflowTable = () => {
             },
           }}
         >
-          {rows.map((row) => (
+          {/* {rows.map((row) => (
             <>
               <TableRow sx={{ cursor: 'pointer' }} key={row.Date}>
                 <TableCell scope='row'>{row.Date}</TableCell>
@@ -77,7 +81,35 @@ export const CashflowTable = () => {
                 <TableCell scope='row'>{row.Net_Cashflow}</TableCell>
               </TableRow>
             </>
-          ))}
+          ))} */}
+
+          {
+            resultData && resultData?.length > 0 ? (
+              resultData?.map((row) => (
+                <TableRow sx={{ cursor: 'pointer' }} key={row?.date}>
+                  <TableCell scope='row'>{row?.date}</TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.income}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.tip}
+                  </TableCell>
+                  <TableCell align='center' scope='row'>
+                    {row.net}
+                  </TableCell>
+                </TableRow>
+              ))
+            ) : (
+              <TableRow
+                sx={{ cursor: 'pointer', bgcolor: 'transparent' }}
+                key={'No products'}
+              >
+                <TableCell sx={{ border: 'none' }}>
+                  No products in stock in the selected period.
+                </TableCell>
+              </TableRow>
+            )
+          }
         </TableBody>
       </Table>
     </TableContainer>

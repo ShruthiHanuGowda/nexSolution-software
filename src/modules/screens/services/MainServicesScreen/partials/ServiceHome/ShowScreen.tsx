@@ -1,6 +1,6 @@
 import { exportServicetApi, importServiceApi } from 'apis/Service/serviceApis';
 import { downloadCSV } from 'helpers/downloadCSV';
-import { useSetAtom } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -9,12 +9,14 @@ import { Box, Grid, IconButton } from '@flyksoft/design/components/importer';
 import { DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { CircularProgress } from '@mui/material';
+import { selectedBranchAtom } from 'store/jotai/branch';
 export const ServiceHome = () => {
   const [uploadLoading, setUploadLoading] = useState<boolean>(false);
   const [downloadLoading, setDownloadLoading] = useState<boolean>(false);
   const { t } = useTranslation();
   const hiddenFileInput = useRef<HTMLInputElement>(null);
   const setAlert = useSetAtom(alertAtom);
+  const globalBranch = useAtomValue(selectedBranchAtom);
   const DownloadHandler = async () => {
     try {
       setDownloadLoading(true);
@@ -89,13 +91,23 @@ export const ServiceHome = () => {
                 formData.append('file', file);
 
                 try {
-                  await importServiceApi(formData);
+                  if (globalBranch?.id) {
+                    await importServiceApi(globalBranch.id, formData);
+
+                    setAlert({
+                      open: true,
+                      message: 'upload excell successfuly!',
+                      severity: 'success',
+                    });
+                    return;
+                  }
 
                   setAlert({
                     open: true,
-                    message: 'upload excell successfuly!',
+                    message: 'Please select a branch at top!',
                     severity: 'success',
                   });
+
                 } catch (e: any) {
                   setAlert({
                     open: true,

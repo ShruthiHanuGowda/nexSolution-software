@@ -1,18 +1,26 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
-
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
-
-import { DataDisplay } from '../SalesReport/partials/DataDisplay/DataDisplay';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { DayOffReportDownloadApi, purchaseReportRequest } from 'apis/Report/ReportApi';
+import { useDayOffReport } from 'apis/Report/useReport';
+import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
-
 import { DayOffTable } from './partials/DaysOffTable/DaysOffTable';
-export const DaysOff = () => {
-  const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
 
+export const DaysOff = () => {
+  const { t } = useTranslation();
+  const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
+    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+  });
+  const { data, isLoading } = useDayOffReport(filterValue);
+  const DownloadSaledReport = async () => {
+    const url = await DayOffReportDownloadApi(filterValue);
+    url.file && downloadPDF(url.file, 'DaysOffReport');
+  };
   return (
     <>
       <Grid
@@ -39,7 +47,7 @@ export const DaysOff = () => {
             }}
           >
             <Body2 fontWeight={600} fontSize={20}>
-              Days Off
+              {t('Days Off')}
             </Body2>
             <Box
               sx={{
@@ -50,7 +58,8 @@ export const DaysOff = () => {
               <IconButton>
                 <FlashDiskSvg />
               </IconButton>
-              <IconButton>
+              <IconButton sx={{ width: '40px', height: '40px' }}
+                onClick={DownloadSaledReport}>
                 <DownloadSvg />
               </IconButton>
             </Box>
@@ -64,19 +73,22 @@ export const DaysOff = () => {
               color: '#808080',
             }}
           >
-            Shows days off for employee during the given date range.
+            {t(' Shows days off for employee during the given date range.')}
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter filterValue={function (value: any): void {
-            throw new Error('Function not implemented.');
-          }} />
+          <Filter filterValue={setFilerVAlue} />
         </Grid>
-        <Grid lg={12} item>
+        {/* <Grid lg={12} item>
           <DataDisplay datashow={undefined} />
-        </Grid>
+        </Grid> */}
         <Grid lg={12} item>
-          <DayOffTable />
+          {/* <DayOffTable /> */}
+          {!isLoading && data ? (
+            <DayOffTable data={data} />
+          ) : (
+            <Loading></Loading>
+          )}
         </Grid>
       </Grid>
     </>

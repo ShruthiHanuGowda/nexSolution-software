@@ -1,22 +1,77 @@
+import { keyframes } from '@emotion/react';
 import { useEffect, useState } from 'react';
 
 import { Badge, IconButton } from '@flyksoft/design';
 import { NotificationSvg } from '@flyksoft/icons/svg';
 
-import { keyframes } from '@emotion/react';
-import { useGetNotifications } from 'apis/Appointment/AppointmentApi';
+import { BASE_URL } from '@flyksoft/helpers/constants';
+import { NewNotificationModal } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/NewNotificationModal';
+import { fetchNotifications, useGetNotifications } from 'apis/Appointment/AppointmentApi';
+import { loginResponseAtom } from 'apis/Login/AuthApi';
+import {  useAtomValue } from 'jotai';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { HeaderNotificationDrawer } from './partials';
 
 export const HeaderNotification = () => {
-  const { data: notifications } = useGetNotifications();
+  const { data: notificationsData } = useGetNotifications();
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const [notifyModal, setNotifyModal] = useState<boolean>(false)
 
   const [openHeaderNotificationDrawer, setOpenHeaderNotificationDrawer] =
     useState<boolean>(false);
   const [hasNotifications, setHasNotifications] = useState<boolean>(false);
 
   useEffect(() => {
-    setHasNotifications(notifications && notifications?.appointments?.length > 0);
-  }, [notifications]);
+    if (notificationsData && notificationsData?.appointments?.length > 0) {
+      setHasNotifications(true);
+
+    }
+    else {
+      setHasNotifications(false);
+    }
+  }, [notificationsData]);
+
+  useEffect(() => {
+    if (loginResponse?.accessToken && branchId) {
+      getNotifications(branchId, loginResponse?.accessToken)
+    }
+  }, [loginResponse?.accessToken, branchId]);
+
+  const getNotifications = async (id: string, token: string) => {
+    const res = await fetchNotifications(id!, token);
+    if ((res && res?.appointments?.length > 0)) {
+      setHasNotifications(true);
+      setNotifyModal(true)
+
+    } else {
+      setHasNotifications(false);
+      setNotifyModal(false)
+    }
+  };
+
+  useEffect(() => {
+    // opening a connection to the server to begin receiving events from it
+    const eventSource = new EventSource(`${BASE_URL}/notificationEvents?token=${loginResponse?.accessToken}&location=${branchId}`);
+
+    // attaching a handler to receive message events
+    eventSource.onmessage = (event) => {
+      const data: any = JSON.parse(event.data);
+      console.log('ccc', data);
+      if (data && data?.appointments?.length > 0) {
+        setHasNotifications(true);
+        setNotifyModal(true);
+      }
+    };
+
+    // terminating the connection on component unmount
+    return () => eventSource.close();
+  }, []);
+
+  const handleConfirmNotifyModal = () => {
+    setOpenHeaderNotificationDrawer(true)
+    setNotifyModal(false)
+  }
 
   const pulseAnimation = keyframes`
     0% {
@@ -35,6 +90,11 @@ export const HeaderNotification = () => {
 
   return (
     <>
+      <NewNotificationModal
+        open={notifyModal}
+        onClose={() => setNotifyModal(false)}
+        onConfirm={handleConfirmNotifyModal}
+      />
       <IconButton
         onClick={() => setOpenHeaderNotificationDrawer(true)}
         sx={{
