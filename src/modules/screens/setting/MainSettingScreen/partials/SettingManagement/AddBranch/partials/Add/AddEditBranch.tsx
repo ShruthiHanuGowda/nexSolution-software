@@ -177,8 +177,8 @@ export const AddEditBranch = () => {
       enableReinitialize
     >
       {(props) => {
-        if (props.errors) {
-          console.log(props.errors);
+        if (props) {
+          console.log(props);
         }
 
         return (
