@@ -169,6 +169,7 @@ export const ProductListTableAndFilter = () => {
                             message: 'upload excell successfuly!',
                             severity: 'success',
                           });
+                          setUploadLoading(false);
                           return;
                         }
 
@@ -185,8 +186,8 @@ export const ProductListTableAndFilter = () => {
                           severity: 'error',
                         });
                       }
-
                       setUploadLoading(false);
+
                     }
                   }}
                 />
