@@ -6,8 +6,9 @@ import { salesReportApiRequest, salesReportProductExportApi } from 'apis/Report/
 import { usesalesReportProduct } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
-import { FC } from 'react';
-
+import { useAtomValue } from 'jotai';
+import { FC, useEffect } from 'react';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 interface summerModalProps {
     open: boolean,
@@ -15,10 +16,16 @@ interface summerModalProps {
     filterValue: salesReportApiRequest;
 }
 const SummeryModalProduct: FC<summerModalProps> = ({ open, onClose, filterValue }) => {
-    const { data, isLoading } = usesalesReportProduct({ ...filterValue })
-
+    const { data, isLoading, refetch } = usesalesReportProduct({ ...filterValue })
+    const branchId: any = useAtomValue(selectedBranchIdAtom);
+    useEffect(() => {
+        // Refetch data whenever the modal is opened (open changes to true)
+        if (open) {
+            refetch();
+        }
+    }, [open, filterValue, refetch]);
     const DownloadSaledReport = async () => {
-        const url = await salesReportProductExportApi(filterValue);
+        const url = await salesReportProductExportApi(filterValue, branchId);
         downloadPDF(url.file, "SummeryModalProduct")
     }
     if (isLoading) {
@@ -69,7 +76,7 @@ const SummeryModalProduct: FC<summerModalProps> = ({ open, onClose, filterValue 
                     <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'start' }} mt={2}>
                         <Body2 mt={4} display={'flex'} justifyContent={'space-between'} width={'100%'} alignItems={'center'}>
                             <Body2 fontWeight={600} fontSize={20} textAlign={'left'}>
-                                Product Details for {dayjs(filterValue.startDate).format("DD-MM-YYYY")} {filterValue.endDate&&<>to {dayjs(filterValue.endDate).format("DD-MM-YYYY")}</> }
+                                Product Details for {dayjs(filterValue.startDate).format("DD-MM-YYYY")} {filterValue.endDate && <>to {dayjs(filterValue.endDate).format("DD-MM-YYYY")}</>}
 
                             </Body2>
                             <Box

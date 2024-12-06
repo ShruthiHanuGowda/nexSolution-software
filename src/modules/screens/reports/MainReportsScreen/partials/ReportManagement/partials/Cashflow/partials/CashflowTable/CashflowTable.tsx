@@ -14,8 +14,10 @@ import {
 export const CashflowTable = ({ data }) => {
   const { t } = useTranslation();
   const [resultData, setResultData] = useState([
-    ...data.results.map((item) => ({ ...item, show: false })),
+    ...data.results.map((item) => ({ ...item })),
   ]);
+  console.log("dataaaaaaaaas", data.results)
+  console.log("responsesssssssss", resultData)
   // const [rows, setRows] = useState([
   //   {
   //     Date: 'Apr 13, 2024',

@@ -1,21 +1,19 @@
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 import {
+  EmployeeReportDownloadApi,
   employeeSalesReportApiRequest,
 } from 'apis/Report/ReportApi';
 import { useEmployeeSalesReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EmployeeSalesReportTable } from './partials/EmployeeSalesReportTable/EmployeeSalesReportTable';
 import { Filter } from './partials/Filter/Filter';
 
 export const EmployeeSalesReport = () => {
-  const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
   const [showDrawer, setShowDrawer] = useState(false);
   const [filterValue, setFilerVAlue] = useState<employeeSalesReportApiRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
@@ -24,6 +22,10 @@ export const EmployeeSalesReport = () => {
   });
   const { data, isLoading, refetch } = useEmployeeSalesReport(filterValue);
   const { t } = useTranslation();
+  const DownloadSaledReport = async () => {
+    const url = await EmployeeReportDownloadApi(filterValue);
+    url.file && downloadPDF(url.file, 'DaysOffReport');
+  };
   return (
     <>
       <Grid
@@ -50,7 +52,7 @@ export const EmployeeSalesReport = () => {
             }}
           >
             <Body2 fontWeight={600} fontSize={20}>
-              Employee Sales Report
+              {t('Employee Sales Report')}
             </Body2>
             <Box
               sx={{
@@ -61,7 +63,7 @@ export const EmployeeSalesReport = () => {
               <IconButton>
                 <FlashDiskSvg />
               </IconButton>
-              <IconButton>
+              <IconButton onClick={DownloadSaledReport}>
                 <DownloadSvg />
               </IconButton>
             </Box>

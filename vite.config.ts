@@ -16,11 +16,11 @@ export default defineConfig({
   plugins: [react(), tsconfigPaths()],
   // base: '/',
   esbuild: {
-    drop: ['console', 'debugger'],
+    // drop: ['console', 'debugger'],
   },
   base: '/v1/',
   preview: {
-    port: 8080,
+    port: 6006,
     strictPort: true,
   },
   server: serverOptions,

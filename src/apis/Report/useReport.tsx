@@ -103,9 +103,11 @@ export const useAppointmentReport = (
   data: purchaseReportRequest,
   options?: any
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  console.log("i am clicked", branchId)
   const result = useQuery<appointmentReportResponse>(
-    ['reports', 'productInventoryReport', data],
-    async () => await appointmentReportApi(data),
+    ['reports', 'productInventoryReport', data, branchId],
+    async () => await appointmentReportApi(data, branchId ?? ''),
     options
   );
   return result;
@@ -137,9 +139,10 @@ export const useMembershipReport = (
   data: purchaseReportRequest,
   options?: any
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<membershipReportResponse>(
-    ['reports', 'productInventoryReport', data],
-    async () => await membershipReportApi(data),
+    ['reports', 'productInventoryReport', data, branchId],
+    async () => await membershipReportApi(data, branchId ?? ''),
     options
   );
   return result;
@@ -271,6 +274,7 @@ export const usesalesReportService = (
   data: salesReporstServiceRequest,
   options?: any
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<{
     currencyType: string;
     total: string;
@@ -283,8 +287,8 @@ export const usesalesReportService = (
       price: string;
     }[];
   }>(
-    ['reports', 'salesReport', 'Service', data],
-    async () => await salesReportServiceApi({ ...data }),
+    ['reports', 'salesReport', 'Service', data, branchId],
+    async () => await salesReportServiceApi({ ...data }, branchId ?? ''),
     options
   );
   return result;
@@ -294,6 +298,7 @@ export const usesalesReportProduct = (
   data: salesReporstServiceRequest,
   options?: any
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<{
     currencyType: string;
     total: string;
@@ -306,8 +311,8 @@ export const usesalesReportProduct = (
       price: string;
     }[];
   }>(
-    ['reports', 'salesReport', 'Product', data],
-    async () => await salesReportProductApi({ ...data }),
+    ['reports', 'salesReport', 'Product', data, branchId],
+    async () => await salesReportProductApi({ ...data }, branchId ?? ''),
     options
   );
   return result;
@@ -317,6 +322,7 @@ export const usesalesReportMembership = (
   data: salesReporstServiceRequest,
   options?: any
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<{
     currencyType: string;
     total: string;
@@ -327,8 +333,8 @@ export const usesalesReportMembership = (
       price: string;
     }[];
   }>(
-    ['reports', 'salesReport', 'membership', data],
-    async () => await salesReportMembershipApi({ ...data }),
+    ['reports', 'salesReport', 'membership', data, branchId],
+    async () => await salesReportMembershipApi({ ...data }, branchId ?? ''),
     options
   );
   return result;
@@ -338,6 +344,7 @@ export const usesalesReportPackage = (
   data: salesReporstServiceRequest,
   options?: any
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<{
     currencyType: string;
     total: string;
@@ -348,8 +355,8 @@ export const usesalesReportPackage = (
       price: string;
     }[];
   }>(
-    ['reports', 'salesReport', 'Package', data],
-    async () => await salesReportPackageApi({ ...data }),
+    ['reports', 'salesReport', 'Package', data, branchId],
+    async () => await salesReportPackageApi({ ...data }, branchId ?? ''),
     options
   );
   return result;
@@ -359,6 +366,7 @@ export const usesalesReportGiftcertificate = (
   data: salesReporstServiceRequest,
   options?: any
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<{
     currencyType: string;
     total: string;
@@ -370,8 +378,8 @@ export const usesalesReportGiftcertificate = (
       price: string;
     }[];
   }>(
-    ['reports', 'salesReport', 'Giftcertificate', data],
-    async () => await salesReportGiftcertificateApi({ ...data }),
+    ['reports', 'salesReport', 'Giftcertificate', data, branchId],
+    async () => await salesReportGiftcertificateApi({ ...data }, branchId ?? ''),
     options
   );
   return result;

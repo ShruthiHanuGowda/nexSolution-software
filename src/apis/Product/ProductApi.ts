@@ -433,9 +433,12 @@ export const exportProductApi = async (): Promise<any> => {
   return response.data;
 };
 
-export const importProductApi = async (file: FormData): Promise<any> => {
+export const importProductApi = async (branchId: string, file: FormData): Promise<any> => {
   const response = await axios.post(`${BASE_URL}/import/product`, file, {
-    headers: { 'Content-Type': 'multipart/form-data' },
+    headers: {
+      'Content-Type': 'multipart/form-data',
+      'branchid': branchId
+    },
   });
   if (response.status !== 200) {
     throw new Error(response.statusText);

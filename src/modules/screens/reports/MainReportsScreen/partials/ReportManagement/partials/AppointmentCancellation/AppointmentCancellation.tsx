@@ -2,21 +2,28 @@ import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { purchaseReportRequest } from 'apis/Report/ReportApi';
+import { appointmentReportDownloadApi, purchaseReportRequest } from 'apis/Report/ReportApi';
 import { useAppointmentReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
+import { useAtomValue } from 'jotai';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { AppointmentCancellationTable } from './partials/AppointmentCancellationTable/AppointmentCancellationTable';
 
 export const AppointmentCancellation = () => {
   const { t } = useTranslation();
+  const branchId: any = useAtomValue(selectedBranchIdAtom);
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });
   const { data, isLoading } = useAppointmentReport(filterValue);
-
+  const DownloadSaledReport = async () => {
+    const url = await appointmentReportDownloadApi(filterValue, branchId);
+    url.file && downloadPDF(url.file, 'appointmentCancellationReport');
+  };
 
   return (
     <>
@@ -55,7 +62,7 @@ export const AppointmentCancellation = () => {
               <IconButton>
                 <FlashDiskSvg />
               </IconButton>
-              <IconButton>
+              <IconButton onClick={DownloadSaledReport}>
                 <DownloadSvg />
               </IconButton>
             </Box>
@@ -77,15 +84,31 @@ export const AppointmentCancellation = () => {
         <Grid lg={12} item>
           <Filter filterValue={setFilerVAlue} />
         </Grid>
-        <Grid lg={12} item>
-          {/* <AppointmentCancellationTable /> */}
-          {!isLoading && data ? (
+        {/* <Grid lg={12} item> */}
+        {/* <AppointmentCancellationTable /> */}
+        {/* {!isLoading && data ? (
             <AppointmentCancellationTable data={data} />
           ) : (
             <Loading></Loading>
-          )}
-        </Grid>
+          )} */}
+
+        {isLoading ? (
+          <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+            <Loading></Loading>
+          </Grid>
+        ) : (
+          <>
+            <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+              {/* <Hidden lgDown> */}
+              <Box sx={{ flex: 1 }}>
+                {data && <AppointmentCancellationTable data={data} />}
+              </Box>
+              {/* </Hidden> */}
+            </Grid>
+          </>
+        )}
       </Grid>
+      {/* </Grid> */}
     </>
   );
 };

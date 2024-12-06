@@ -16,7 +16,6 @@ import { BackbarReportTable } from './partials/BackbarReportTable/BackbarReportT
 
 export const BackbarReport = () => {
   const { t } = useTranslation();
-
   const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });
