@@ -1,11 +1,4 @@
 import {
-  salesReportApiRequest,
-  salesReportApiResponse,
-} from 'apis/Report/ReportApi';
-import { FC, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-
-import {
   Paper,
   Table,
   TableBody,
@@ -15,6 +8,12 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { OutlineWarningSvg } from '@flyksoft/icons/svg';
+import {
+  salesReportApiRequest,
+  salesReportApiResponse,
+} from 'apis/Report/ReportApi';
+import { FC, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import SummeryModalGiftcertificate from './summeryModal/SummeryModalGiftcertificate';
 import SummeryModalMembership from './summeryModal/SummeryModalMembership';
@@ -73,6 +72,8 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
       }
     });
   };
+
+  console.log("modal", modal)
 
   return (
     <>

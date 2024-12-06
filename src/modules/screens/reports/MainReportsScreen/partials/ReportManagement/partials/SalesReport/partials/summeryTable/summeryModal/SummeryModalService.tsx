@@ -7,7 +7,8 @@ import { usesalesReportService } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useAtomValue } from 'jotai';
-import { FC } from 'react';
+import { FC, useEffect } from 'react';
+import { useQueryClient } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 
@@ -17,9 +18,17 @@ interface summerModalProps {
     filterValue: salesReportApiRequest;
 }
 const SummeryModalService: FC<summerModalProps> = ({ open, onClose, filterValue }) => {
-    const { data, isLoading } = usesalesReportService({ ...filterValue })
+    const queryClient = useQueryClient();
+    const { data, isLoading, refetch } = usesalesReportService({ ...filterValue, refetchOnWindowFocus: false, staleTime: 0, })
     console.log("datadatadata", data)
     const branchId: any = useAtomValue(selectedBranchIdAtom);
+    useEffect(() => {
+        if (open) {
+            // Invalidate the query to ensure fresh data
+            queryClient.invalidateQueries('salesReport'); // Make sure the query name matches the one used
+            refetch();
+        }
+    }, [open, filterValue, queryClient, refetch]);
     const DownloadSaledReport = async () => {
         const url = await salesReportServiceExportApi(filterValue, branchId);
         downloadPDF(url.file, "SummeryModalService")
@@ -72,7 +81,7 @@ const SummeryModalService: FC<summerModalProps> = ({ open, onClose, filterValue 
                     <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'start' }} mt={2}>
                         <Body2 mt={4} display={'flex'} justifyContent={'space-between'} width={'100%'} alignItems={'center'}>
                             <Body2 fontWeight={600} fontSize={20} textAlign={'left'}>
-                                Service Details for {dayjs(filterValue.startDate).format("DD-MM-YYYY")}{filterValue.endDate && <>to {dayjs(filterValue.endDate).format("DD-MM-YYYY")}</>}
+                                Service Details for {dayjs(filterValue.startDate).format("DD-MM-YYYY")}{filterValue.endDate && <> to {dayjs(filterValue.endDate).format("DD-MM-YYYY")}</>}
 
                             </Body2>
                             <Box
@@ -163,11 +172,6 @@ const SummeryModalService: FC<summerModalProps> = ({ open, onClose, filterValue 
                                             },
                                         }}
                                     >
-
-
-
-
-
                                         {data && data?.results.length > 0 ?
                                             data?.results.map(table =>
                                                 <TableRow sx={{ cursor: 'pointer' }} key={table.code}>

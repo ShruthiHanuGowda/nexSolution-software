@@ -7,7 +7,7 @@ import { usesalesReportGiftcertificate } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useAtomValue } from 'jotai';
-import { FC } from 'react';
+import { FC, useEffect } from 'react';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 
@@ -17,8 +17,14 @@ interface summerModalProps {
     filterValue: salesReportApiRequest;
 }
 const SummeryModalGiftcertificate: FC<summerModalProps> = ({ open, onClose, filterValue }) => {
-    const { data, isLoading } = usesalesReportGiftcertificate({ ...filterValue })
+    const { data, isLoading, refetch } = usesalesReportGiftcertificate({ ...filterValue })
     const branchId: any = useAtomValue(selectedBranchIdAtom);
+    useEffect(() => {
+        // Refetch data whenever the modal is opened (open changes to true)
+        if (open) {
+            refetch();
+        }
+    }, [open, filterValue, refetch]);
     const DownloadSaledReport = async () => {
         const url = await salesReportGiftcertificateExportApi(filterValue, branchId);
         downloadPDF(url.file, "SummeryModalGiftcertificate")

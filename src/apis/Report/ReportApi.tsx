@@ -96,6 +96,8 @@ export interface salesReportApiRequest {
   employees: string[],
   includeInactiveEmployees: boolean
   export?: boolean
+  refetchOnWindowFocus: boolean,
+  staleTime: number
 }
 
 export interface salesReportApiResponse {
@@ -263,7 +265,7 @@ export const DayOffReportDownloadApi = async (query: purchaseReportRequest): Pro
   return response.data;
 }
 
-export const appointmentReportDownloadApi = async (query: purchaseReportRequest): Promise<
+export const appointmentReportDownloadApi = async (query: purchaseReportRequest, branchId: string): Promise<
   {
     file: string
   }> => {
@@ -271,6 +273,10 @@ export const appointmentReportDownloadApi = async (query: purchaseReportRequest)
     ...query, startDate: (query.startDate),
     endDate: query.endDate ? (query.endDate) : null,
     export: true
+  }, {
+    headers: {
+      branchId
+    }
   });
   if (response.status !== 200) {
     throw new Error(response.statusText);
@@ -710,8 +716,14 @@ export const packageReportApi = async (query: purchaseReportRequest): Promise<Pa
   return response.data;
 }
 
-export const appointmentReportApi = async (query: purchaseReportRequest): Promise<appointmentReportResponse> => {
-  const response = await axios.post(`${BASE_URL}/appointmentCancellationReport`, query);
+export const appointmentReportApi = async (query: purchaseReportRequest, branchId: string): Promise<appointmentReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/appointmentCancellationReport`, query,
+    {
+      headers: {
+        branchId
+      }
+    }
+  );
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
@@ -819,7 +831,8 @@ export interface salesReporstServiceRequest {
   endDate?: string | null,
   employees: string[],
   includeInactiveEmployees: boolean
-
+  refetchOnWindowFocus: any
+  staleTime: number
 }
 export const salesReportServiceApi = async (
   data: salesReporstServiceRequest,
@@ -836,7 +849,6 @@ export const salesReportServiceApi = async (
     price: string
   }[]
 }> => {
-  console.log("branchIdss", branchId)
   const response = await axios.post(`${BASE_URL}/salesReport/service`, { ...data },
     {
       headers: {
@@ -848,6 +860,7 @@ export const salesReportServiceApi = async (
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
+  console.log("response.data", response.data)
   return response.data;
 }
 
@@ -1012,7 +1025,8 @@ export const salesReportPackageExportApi = async (
 
 
 export const salesReportGiftcertificateApi = async (
-  data: salesReporstServiceRequest
+  data: salesReporstServiceRequest,
+  branchId: string
 ): Promise<
   {
     currencyType: string,
@@ -1025,7 +1039,13 @@ export const salesReportGiftcertificateApi = async (
       price: string
     }[]
   }> => {
-  const response = await axios.post(`${BASE_URL}/salesReport/giftcertificate`, { ...data });
+  const response = await axios.post(`${BASE_URL}/salesReport/giftcertificate`, { ...data },
+    {
+      headers: {
+        branchId
+      }
+    }
+  );
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }

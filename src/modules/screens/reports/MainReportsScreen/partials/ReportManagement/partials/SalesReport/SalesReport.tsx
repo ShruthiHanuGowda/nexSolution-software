@@ -25,8 +25,11 @@ export const SalesReport = () => {
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
     employees: [],
     includeInactiveEmployees: false,
+    refetchOnWindowFocus: false,
+    staleTime: 0
   });
   const { data, isLoading, refetch } = usesalesReport(filterValue);
+  console.log("sales Report", data)
   const { t } = useTranslation();
   const DownloadSaledReport = async () => {
     const url = await salesReportDownloadApi(filterValue, branchId);

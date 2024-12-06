@@ -7,7 +7,7 @@ import { usesalesReportMembership } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useAtomValue } from 'jotai';
-import { FC } from 'react';
+import { FC, useEffect } from 'react';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 
 
@@ -17,8 +17,14 @@ interface summerModalProps {
     filterValue: salesReportApiRequest;
 }
 const SummeryModalMembership: FC<summerModalProps> = ({ open, onClose, filterValue }) => {
-    const { data, isLoading } = usesalesReportMembership({ ...filterValue })
+    const { data, isLoading, refetch } = usesalesReportMembership({ ...filterValue })
     const branchId: any = useAtomValue(selectedBranchIdAtom);
+    useEffect(() => {
+        // Refetch data whenever the modal is opened (open changes to true)
+        if (open) {
+            refetch();
+        }
+    }, [open, filterValue, refetch]);
     const DownloadSaledReport = async () => {
         const url = await salesReportMembershipExportApi(filterValue, branchId);
         downloadPDF(url.file, "SummeryModalMembership")
