@@ -144,7 +144,7 @@ export const PermissionClient = ({
               </>
             }
             subTitle={t(
-              'Disable this permission to hide any client contact details (i.e. phone number, email address) from this employee.'
+              'Disable this permission to hide any customer contact details (i.e. phone number, email address) from this employee.'
             )}
           />
         </Box>

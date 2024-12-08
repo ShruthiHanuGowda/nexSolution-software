@@ -2,7 +2,7 @@ import { Body1, Box, Subtitle2 } from '@flyksoft/design';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 import { useAtom } from 'jotai';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { employeePermissionsAtom } from '../..';
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
@@ -28,51 +28,51 @@ export const PermissionsEmployee = (
   const [toggleSelect, setToggleSelect] = useState(false);
 
   // Effect to set the main toggle state based on individual permissions
-  useEffect(() => {
-    const calendarPermissions = [
-      'changeStatusOfAppointments',
-      'bookAndChangeOwnAppointments',
-      'viewOtherPeoplesCalendar',
-      'bookAndOtherPeoplesAppointments',
-      'createAndChangeOwnTimeBlocks',
-      'createAndChangePeoplesTimeBlocks',
-      'manageWaitlist',
-    ];
+  // useEffect(() => {
+  //   const calendarPermissions = [
+  //     'changeStatusOfAppointments',
+  //     'bookAndChangeOwnAppointments',
+  //     'viewOtherPeoplesCalendar',
+  //     'bookAndOtherPeoplesAppointments',
+  //     'createAndChangeOwnTimeBlocks',
+  //     'createAndChangePeoplesTimeBlocks',
+  //     'manageWaitlist',
+  //   ];
 
-    const anyPermissionOn = calendarPermissions.some(permission => employeePermissions[permission]);
-    setToggleSelect(anyPermissionOn); // Set the main toggle to true if any individual permission is true
-  }, [employeePermissions]);
+  //   const anyPermissionOn = calendarPermissions.some(permission => employeePermissions[permission]);
+  //   setToggleSelect(anyPermissionOn); // Set the main toggle to true if any individual permission is true
+  // }, [employeePermissions]);
 
   const handleAllPermission = () => {
     const newToggleSelect = !toggleSelect; // Toggle the main switch
 
     // Define an array of the keys for the relevant calendar permissions
-    const calendarPermissions = [
-      'changeStatusOfAppointments',
-      'bookAndChangeOwnAppointments',
-      'viewOtherPeoplesCalendar',
-      'bookAndOtherPeoplesAppointments',
-      'createAndChangeOwnTimeBlocks',
-      'createAndChangePeoplesTimeBlocks',
-      'manageWaitlist',
-    ];
+    // const calendarPermissions = [
+    //   'changeStatusOfAppointments',
+    //   'bookAndChangeOwnAppointments',
+    //   'viewOtherPeoplesCalendar',
+    //   'bookAndOtherPeoplesAppointments',
+    //   'createAndChangeOwnTimeBlocks',
+    //   'createAndChangePeoplesTimeBlocks',
+    //   'manageWaitlist',
+    // ];
 
-    // Create updated permissions object based on the new toggle state
-    const updatedPermissions = calendarPermissions.reduce((acc, permission) => {
-      acc[permission] = newToggleSelect; // Set all calendar permissions to the new toggle state
-      return acc;
-    }, {});
+    // // Create updated permissions object based on the new toggle state
+    // const updatedPermissions = calendarPermissions.reduce((acc, permission) => {
+    //   acc[permission] = newToggleSelect; // Set all calendar permissions to the new toggle state
+    //   return acc;
+    // }, {});
 
-    // Update employee permissions in local state and the backend
-    setEmployeePermission((prevState) => ({
-      ...prevState,
-      ...updatedPermissions,
-    }));
+    // // Update employee permissions in local state and the backend
+    // setEmployeePermission((prevState) => ({
+    //   ...prevState,
+    //   ...updatedPermissions,
+    // }));
 
-    updateEmployeePermissions({
-      ...employeePermissions,
-      ...updatedPermissions,
-    });
+    // updateEmployeePermissions({
+    //   ...employeePermissions,
+    //   ...updatedPermissions,
+    // });
 
     // Update the toggle state
     setToggleSelect(newToggleSelect);
@@ -186,18 +186,19 @@ export const PermissionsEmployee = (
           /> */}
           <SwitchChangerLongType
             onChange={(e) => {
-              setEmployeePermission((prevState) => {
-                return {
-                  ...prevState,
-                  changeStatusOfAppointments:
-                    e.target.checked,
-                };
-              });
-              updateEmployeePermissions({
-                ...employeePermissions,
-                changeStatusOfAppointments:
-                  e.target.checked,
-              });
+              console.log("e", e)
+              // setEmployeePermission((prevState) => {
+              //   return {
+              //     ...prevState,
+              //     changeStatusOfAppointments:
+              //       e.target.checked,
+              //   };
+              // });
+              // updateEmployeePermissions({
+              //   ...employeePermissions,
+              //   changeStatusOfAppointments:
+              //     e.target.checked,
+              // });
 
             }}
             // checked={props.changeStatusOfAppointments}
@@ -210,24 +211,50 @@ export const PermissionsEmployee = (
               </>
             }
             subTitle={t(
-              'Confirm/unconfirm appointments. check in customers, etc. Does not allow cancelling of appointment.'
+              'Can add Employee details'
             )}
           />
           <SwitchChangerLongType
             onChange={(e) => {
-              setEmployeePermission((prevState) => ({
-                ...prevState,
-                bookAndChangeOwnAppointments:
-                  e.target.checked,
-              }));
+              console.log("e", e)
+              // setEmployeePermission((prevState) => ({
+              //   ...prevState,
+              //   bookAndChangeOwnAppointments:
+              //     e.target.checked,
+              // }));
 
-              updateEmployeePermissions({
-                ...employeePermissions,
-                bookAndChangeOwnAppointments:
-                  e.target.checked,
-              });
+              // updateEmployeePermissions({
+              //   ...employeePermissions,
+              //   bookAndChangeOwnAppointments:
+              //     e.target.checked,
+              // });
             }}
             // checked={props.bookAndChangeOwnAppointments}
+            checked={false}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can edit Employee details')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'Can edit Employee details'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              console.log("e", e)
+              // setEmployeePermission((prevState) => ({
+              //   ...prevState,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // }));
+              // updateEmployeePermissions({
+              //   ...employeePermissions,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // });
+            }}
+            // checked={props.viewOtherPeoplesCalendar}
             checked={false}
             label={
               <>
@@ -237,36 +264,12 @@ export const PermissionsEmployee = (
               </>
             }
             subTitle={t(
-              'Book, change, and cancel appointments on their own calendar.'
-            )}
-          />
-          <SwitchChangerLongType
-            onChange={(e) => {
-              setEmployeePermission((prevState) => ({
-                ...prevState,
-                viewOtherPeoplesCalendar: e.target.checked,
-              }));
-              updateEmployeePermissions({
-                ...employeePermissions,
-                viewOtherPeoplesCalendar: e.target.checked,
-              });
-            }}
-            // checked={props.viewOtherPeoplesCalendar}
-            checked={false}
-            label={
-              <>
-                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can view other people’s Calendar')}
-                </Body1>
-              </>
-            }
-            subTitle={t(
-              'Viewing only. Does not allow Changing appointments or time blocks on other people’s calendar.'
+              'Can delete Employee details'
             )}
           />
 
 
-          <SwitchChangerLongType
+          {/* <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
@@ -365,7 +368,7 @@ export const PermissionsEmployee = (
               </>
             }
             subTitle={t('Add, change, and remove waitlist entries.')}
-          />
+          /> */}
         </Box>
       )}
     </Box>
