@@ -700,6 +700,104 @@ export const useAddEmployee = () => {
   return { addEmployee, isLoading, isError, isSuccess, data }; // Return response data
 };
 
+export const useGetEmployeePayRoll = () => {
+  const setAlert = useSetAtom(alertAtom);
+  const queryClient = useQueryClient();
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  const {
+    mutateAsync: getPayRoll,
+    isLoading,
+    isError,
+    isSuccess,
+    data, // Capture response data
+  } = useMutation({
+    mutationKey: ['get-payroll', branchId],
+    mutationFn: async (filter: any) => {
+      const response = await axios.post(`${BASE_URL}/payroll`, filter, {
+        headers: {
+          branchId: branchId,
+        },
+      });
+
+      return response.data; // Return the response data
+    },
+    onSuccess: () => {
+      setAlert({
+        open: true,
+        message: 'Payroll successfully generated!',
+        severity: 'success',
+      });
+      queryClient.invalidateQueries(['employees', 'appointments', branchId]);
+    },
+    onError: (e: unknown) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error || 'An error occurred',
+          severity: 'error',
+        });
+      } else {
+        setAlert({
+          open: true,
+          message: 'An unexpected error occurred',
+          severity: 'error',
+        });
+      }
+    },
+  });
+
+  return { getPayRoll, isLoading, isError, isSuccess, data }; // Return response data
+};
+
+export const usePayAdjustment = () => {
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  const {
+    mutateAsync: setAdjustment,
+    isLoading,
+    isError,
+    isSuccess,
+    data, // Capture response data
+  } = useMutation({
+    mutationKey: ['set-adjustment', branchId],
+    mutationFn: async (body: any) => {
+      const response = await axios.post(`${BASE_URL}/payroll/payAdjustment`, body, {
+        headers: {
+          branchId: branchId,
+        },
+      });
+
+      return response.data; // Return the response data
+    },
+    onSuccess: () => {
+      setAlert({
+        open: true,
+        message: 'Adjustment successfully added!',
+        severity: 'success',
+      });
+    },
+    onError: (e: unknown) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error || 'An error occurred',
+          severity: 'error',
+        });
+      } else {
+        setAlert({
+          open: true,
+          message: 'An unexpected error occurred',
+          severity: 'error',
+        });
+      }
+    },
+  });
+
+  return { setAdjustment, isLoading, isError, isSuccess, data }; // Return response data
+};
+
 export const useEditEmployee = () => {
   const queryClient = useQueryClient();
   const setAlert = useSetAtom(alertAtom);

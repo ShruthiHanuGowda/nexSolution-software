@@ -8,7 +8,7 @@
     "build": "vite build",
     "docker:build": "docker build -t flyksoft-docker .",
     "docker:start": "docker run -p 8080:8080 flyksoft-docker",
-    "preview": "vite preview",
+    "preview": "vite preview --port 6006",
     "release": "standard-version",
     "release:minor": "standard-version --release-as minor",
     "release:patch": "standard-version --release-as patch",

@@ -1,6 +1,5 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 import {
   Modal,
@@ -19,7 +18,7 @@ import { AddPayAdjustmentModal } from '../AddPayAdjustmentModal/AddPayAdjustment
 const TABLE_HEADERS = [
   'Name',
   'Hours',
-  'Blocked',
+  'Salary',
   'Hourly Comp',
   'Services',
   'Service Sales',
@@ -29,46 +28,23 @@ const TABLE_HEADERS = [
   'Products Comp',
   'Tips',
   'Pay Adjustments',
+  'Deduction',
   'Total',
 ];
 
-const TABLE_ROWS = [
-  {
-    Name: 'Total',
-    Hours: '0',
-    Blocked: '0',
-    HourlyComp: '0.00',
-    Services: '0',
-    ServiceSales: '0.00',
-    ServiceComp: '0.00',
-    Products: '0',
-    ProductSales: '0.00',
-    ProductsComp: '0.00',
-    Tips: '0.00',
-    PayAdjustments: '0.00',
-    Total: '0.00',
-  },
-  {
-    Name: 'Saniya-V',
-    Hours: '5',
-    Blocked: '5',
-    HourlyComp: '100.00',
-    Services: '8',
-    ServiceSales: '250.00',
-    ServiceComp: '20',
-    Products: '1',
-    ProductSales: '250.00',
-    ProductsComp: '250.00',
-    Tips: '17.00',
-    PayAdjustments: '00.00',
-    Total: '268.00',
-  },
-];
 
-export const TableSimple = () => {
+
+const TableSimple = ({ data }: any) => {
   const [addPayAdjustmentOpen, setAddPayAdjustmentOpen] = useState(false);
-  const navigate = useNavigate();
+  const [employeeId, setEmployeeId] = useState<string>('')
   const { t } = useTranslation();
+
+  const handleAdjustment = (id: string) => {
+    setEmployeeId(id)
+    setAddPayAdjustmentOpen(true)
+  }
+
+
   return (
     <>
       <TableContainer component={Paper}>
@@ -110,7 +86,7 @@ export const TableSimple = () => {
               },
             }}
           >
-            {TABLE_ROWS.map((row, index) => (
+            {data?.map((row, index) => (
               <TableRow
                 onClick={() => { }}
                 sx={{
@@ -122,25 +98,26 @@ export const TableSimple = () => {
                 }}
                 key={index}
               >
-                <TableCell scope='row'>{row.Name}</TableCell>
-                <TableCell>{row.Hours}</TableCell>
-                <TableCell>{row.Blocked}</TableCell>
-                <TableCell>{row.HourlyComp}</TableCell>
-                <TableCell>{row.Services}</TableCell>
-                <TableCell>{row.ServiceSales}</TableCell>
-                <TableCell>{row.ServiceComp}</TableCell>
-                <TableCell>{row.Products}</TableCell>
-                <TableCell>{row.ProductSales}</TableCell>
-                <TableCell>{row.ProductsComp}</TableCell>
-                <TableCell>{row.Tips}</TableCell>
+                <TableCell scope='row'>{row.name}</TableCell>
+                <TableCell>{row.hours}</TableCell>
+                <TableCell>{row.salary}</TableCell>
+                <TableCell>{row.hourlyComp}</TableCell>
+                <TableCell>{row.serviceCount}</TableCell>
+                <TableCell>{row.serviceSales}</TableCell>
+                <TableCell>{row.serviceComp}</TableCell>
+                <TableCell>{row.productCount}</TableCell>
+                <TableCell>{row.productSales}</TableCell>
+                <TableCell>{row.productComp}</TableCell>
+                <TableCell>{row.tips}</TableCell>
                 <TableCell
                   sx={{ cursor: 'pointer' }}
-                  onClick={() => setAddPayAdjustmentOpen(true)}
+                  onClick={() => handleAdjustment(row.id)}
                 >
                   <AddSquare style={{ width: 15, height: 15 }} />{' '}
-                  {row.PayAdjustments}
+                  {row.payAdjustment}
                 </TableCell>
-                <TableCell>{row.Total}</TableCell>
+                <TableCell>{row.deduction}</TableCell>
+                <TableCell>{row.total}</TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -150,8 +127,10 @@ export const TableSimple = () => {
         open={addPayAdjustmentOpen}
         onClose={() => setAddPayAdjustmentOpen(false)}
       >
-        <AddPayAdjustmentModal onClose={() => setAddPayAdjustmentOpen(false)} />
+        <AddPayAdjustmentModal employee={employeeId} onClose={() => setAddPayAdjustmentOpen(false)} />
       </Modal>
     </>
   );
 };
+
+export default memo(TableSimple)

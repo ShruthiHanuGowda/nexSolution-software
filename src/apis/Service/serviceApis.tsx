@@ -773,9 +773,13 @@ export const exportServicetApi = async (): Promise<any> => {
   return response.data;
 };
 
-export const importServiceApi = async (file: FormData): Promise<any> => {
+export const importServiceApi = async (branchId: string, file: FormData): Promise<any> => {
   const response = await axios.post(`${BASE_URL}/import/service`, file, {
-    headers: { 'Content-Type': 'multipart/form-data' },
+    headers: {
+      'Content-Type': 'multipart/form-data',
+      'branchid': branchId
+
+    },
   });
   if (response.status !== 200) {
     throw new Error(response.statusText);
