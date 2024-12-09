@@ -8,7 +8,7 @@ import { BASE_URL } from '@flyksoft/helpers/constants';
 import { NewNotificationModal } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/NewNotificationModal';
 import { fetchNotifications, useGetNotifications } from 'apis/Appointment/AppointmentApi';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
-import {  useAtomValue } from 'jotai';
+import { useAtomValue } from 'jotai';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { HeaderNotificationDrawer } from './partials';
 
@@ -16,7 +16,8 @@ export const HeaderNotification = () => {
   const { data: notificationsData } = useGetNotifications();
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
-  const [notifyModal, setNotifyModal] = useState<boolean>(false)
+  const [notifyModal, setNotifyModal] = useState<boolean>(false);
+  const [message, setMessage] = useState<string>('');
 
   const [openHeaderNotificationDrawer, setOpenHeaderNotificationDrawer] =
     useState<boolean>(false);
@@ -25,7 +26,6 @@ export const HeaderNotification = () => {
   useEffect(() => {
     if (notificationsData && notificationsData?.appointments?.length > 0) {
       setHasNotifications(true);
-
     }
     else {
       setHasNotifications(false);
@@ -43,7 +43,7 @@ export const HeaderNotification = () => {
     if ((res && res?.appointments?.length > 0)) {
       setHasNotifications(true);
       setNotifyModal(true)
-
+      setMessage(`You have ${res?.appointments?.length} online booking`)
     } else {
       setHasNotifications(false);
       setNotifyModal(false)
@@ -57,10 +57,10 @@ export const HeaderNotification = () => {
     // attaching a handler to receive message events
     eventSource.onmessage = (event) => {
       const data: any = JSON.parse(event.data);
-      console.log('ccc', data);
       if (data && data?.appointments?.length > 0) {
         setHasNotifications(true);
         setNotifyModal(true);
+        setMessage(`You have ${data?.appointments?.length} online booking`)
       }
     };
 
@@ -94,6 +94,7 @@ export const HeaderNotification = () => {
         open={notifyModal}
         onClose={() => setNotifyModal(false)}
         onConfirm={handleConfirmNotifyModal}
+        message={message}
       />
       <IconButton
         onClick={() => setOpenHeaderNotificationDrawer(true)}

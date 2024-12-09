@@ -83,7 +83,8 @@ export const PayrollHome = () => {
       gap={4}
     >
       <Grid
-        p={3}
+        pt={3}
+        px={3}
         container
         lg={12}
         sx={{
@@ -214,7 +215,7 @@ export const PayrollHome = () => {
           loading={isLoading}
           disabled={isLoading}
         >
-          {t('generate report')}
+         Generate Report
         </Button>
       </Grid>
       <Grid

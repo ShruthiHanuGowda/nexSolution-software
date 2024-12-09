@@ -1,5 +1,8 @@
+import { Body2, InputText } from '@flyksoft/design/components';
+import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
 import {
   Box,
+  Button,
   ButtonBase,
   Grid,
   Paper,
@@ -8,16 +11,14 @@ import {
   TableCell,
   TableContainer,
   TableHead,
-  TableRow,
+  TableRow
 } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { Dispatch, SetStateAction, useCallback, useEffect, useState } from 'react';
-
-import { Body2, InputText } from '@flyksoft/design/components';
-import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
 import { useAtom, useSetAtom } from 'jotai';
+import { Dispatch, SetStateAction, useCallback, useEffect, useState } from 'react';
 import { globalErrorAtom } from 'store/jotai/globalAtom';
 import { employeeServiceComission } from '../../ServiceCommission';
+
 
 export const CommissionTable = ({ tiers, currencyType, setUpdate }: {
   tiers: {
@@ -40,16 +41,14 @@ export const CommissionTable = ({ tiers, currencyType, setUpdate }: {
   const [fromPrice, setFromPrice] = useState<number | null>(null);
   const [toPrice, setToPrice] = useState<number | null>(null);
   const [percentage, setPercentage] = useState<number | null>(null);
+  const [showNewTier, setShowNewTier] = useState<boolean>(false);
 
   useEffect(() => {
     setTier(tiers);
   }, []);
 
   const handleDeleteTier = (id: number) => {
-
-
     let newTier = tier.filter((prev, index) => index !== id);
-
     setTier(newTier);
 
     setData({
@@ -83,8 +82,8 @@ export const CommissionTable = ({ tiers, currencyType, setUpdate }: {
       }
     });
     setUpdate(true);
+    setShowNewTier(false)
   }, [fromPrice, percentage, toPrice])
-
 
 
   const handleUpdateCommission = (id: number, commission: number) => {
@@ -168,9 +167,8 @@ export const CommissionTable = ({ tiers, currencyType, setUpdate }: {
                     color: '#808080',
                     border: 'none',
                     padding: '0 16px',
-
-                    position: 'relative'
-                    // display: 'flex'
+                    position: 'relative',
+                    minWidth: '120px'
                   }}
                 >
                   <Body2 fontSize={{ lg: 15, xs: 12, position: 'absolute' }}>{currencyType} {info.from} </Body2>
@@ -181,7 +179,8 @@ export const CommissionTable = ({ tiers, currencyType, setUpdate }: {
                     color: '#808080',
                     border: 'none',
                     padding: '0 16px',
-                    position: 'relative'
+                    position: 'relative',
+                    minWidth: '120px'
                     // display: 'flex'
                   }}
                 >
@@ -262,7 +261,8 @@ export const CommissionTable = ({ tiers, currencyType, setUpdate }: {
                 </TableCell>
               </TableRow>
             ))}
-            <TableRow sx={{ border: 'none' }}>
+            {showNewTier && <TableRow sx={{ border: 'none' }}>
+
               <TableCell
                 sx={{
                   fontSize: { lg: 14, xs: 10 },
@@ -299,7 +299,6 @@ export const CommissionTable = ({ tiers, currencyType, setUpdate }: {
                   onChange={(e) => setFromPrice(Number(e.target.value))}
                 />
                 <Box
-                  // ml={2}
                   mt={-2}
                   sx={{
                     backgroundColor: ' #808080',
@@ -359,7 +358,6 @@ export const CommissionTable = ({ tiers, currencyType, setUpdate }: {
                   border: 'none',
                   padding: 0,
                   display: 'flex',
-                  // justifyContent: 'space-around',
                   alignItems: 'end'
                 }}
               >
@@ -410,11 +408,13 @@ export const CommissionTable = ({ tiers, currencyType, setUpdate }: {
                   padding: 0,
                   position: 'relative'
                 }}
-              > <ButtonBase style={{
-
-                position: 'absolute',
-                right: '48%'
-              }} onClick={handleSaveTier}>
+              >
+                <ButtonBase
+                  style={{
+                    position: 'absolute',
+                    right: '48%'
+                  }}
+                  onClick={handleSaveTier}>
                   <AddSquare
                     style={{
                       width: !matches ? '25px' : '15px',
@@ -422,15 +422,24 @@ export const CommissionTable = ({ tiers, currencyType, setUpdate }: {
 
                     }}
                   />
-                </ButtonBase></TableCell>
+                </ButtonBase>
+              </TableCell>
 
-
-
-            </TableRow>
+            </TableRow>}
           </TableBody>
         </Table>
       </TableContainer>
-      {/* <ClickText
+      <Button
+        sx={{ width: '155px' }}
+        variant='contained'
+        style={{
+          marginTop: '20px'
+        }}
+        onClick={() => setShowNewTier(true)}
+      >
+        New Tier
+      </Button>
+      {/* <ButtonBase
         ClickIcon={
           <AddSquare
             style={{

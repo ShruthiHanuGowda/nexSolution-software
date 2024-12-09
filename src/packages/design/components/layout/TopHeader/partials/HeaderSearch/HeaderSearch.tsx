@@ -17,7 +17,8 @@ export const HeaderSearch = () => {
       setSelectedBranch(branches![0]);
     }
 
-  }, [branches]);
+  }, [branches, selectedBranch]);
+
   return (
     <>
       <Select

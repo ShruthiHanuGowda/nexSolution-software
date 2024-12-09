@@ -12,7 +12,7 @@ import {
   TableRow,
 } from '@flyksoft/design';
 import { AddSquare } from '@flyksoft/icons/svg';
-
+import { showNumber } from 'helpers/methods';
 import { AddPayAdjustmentModal } from '../AddPayAdjustmentModal/AddPayAdjustmentModal';
 
 const TABLE_HEADERS = [
@@ -99,25 +99,25 @@ const TableSimple = ({ data }: any) => {
                 key={index}
               >
                 <TableCell scope='row'>{row.name}</TableCell>
-                <TableCell>{row.hours}</TableCell>
-                <TableCell>{row.salary}</TableCell>
-                <TableCell>{row.hourlyComp}</TableCell>
-                <TableCell>{row.serviceCount}</TableCell>
-                <TableCell>{row.serviceSales}</TableCell>
-                <TableCell>{row.serviceComp}</TableCell>
-                <TableCell>{row.productCount}</TableCell>
-                <TableCell>{row.productSales}</TableCell>
-                <TableCell>{row.productComp}</TableCell>
-                <TableCell>{row.tips}</TableCell>
+                <TableCell>{showNumber(row.hours)}</TableCell>
+                <TableCell>{showNumber(row.salary)}</TableCell>
+                <TableCell>{showNumber(row.hourlyComp)}</TableCell>
+                <TableCell>{showNumber(row.serviceCount)}</TableCell>
+                <TableCell>{showNumber(row.serviceSales)}</TableCell>
+                <TableCell>{showNumber(row.serviceComp)}</TableCell>
+                <TableCell>{showNumber(row.productCount)}</TableCell>
+                <TableCell>{showNumber(row.productSales)}</TableCell>
+                <TableCell>{showNumber(row.productComp)}</TableCell>
+                <TableCell>{showNumber(row.tips)}</TableCell>
                 <TableCell
                   sx={{ cursor: 'pointer' }}
                   onClick={() => handleAdjustment(row.id)}
                 >
                   <AddSquare style={{ width: 15, height: 15 }} />{' '}
-                  {row.payAdjustment}
+                  {showNumber(row.payAdjustment)}
                 </TableCell>
-                <TableCell>{row.deduction}</TableCell>
-                <TableCell>{row.total}</TableCell>
+                <TableCell>{showNumber(row.deduction)}</TableCell>
+                <TableCell>{showNumber(row.total)}</TableCell>
               </TableRow>
             ))}
           </TableBody>

@@ -5,7 +5,7 @@ import { Button } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
 import Fade from '@mui/material/Fade';
 
-export const NewNotificationModal = ({ open, onClose, onConfirm }) => {
+export const NewNotificationModal = ({ open, onClose, onConfirm, message }) => {
   return (
     <Modal
       aria-labelledby='transition-modal-title'
@@ -61,7 +61,7 @@ export const NewNotificationModal = ({ open, onClose, onConfirm }) => {
             fontSize={24}
             fontWeight={600}
           >
-            New Appointment
+            New Online Booking
           </Typography>
           <Body1
             sx={{
@@ -71,7 +71,7 @@ export const NewNotificationModal = ({ open, onClose, onConfirm }) => {
               textAlign: 'center',
             }}
           >
-            You have new Appointment
+            {message}
           </Body1>
           <Box
             sx={{
