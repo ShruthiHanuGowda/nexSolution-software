@@ -231,7 +231,7 @@ export const membershipReportDownloadApi = async (query: purchaseReportRequest, 
 }
 
 
-export const giftcardReportDownloadApi = async (query: giftCardSalesReportRequest): Promise<
+export const giftcardReportDownloadApi = async (query: giftCardSalesReportRequest, branchId: string): Promise<
   {
     file: string
   }> => {
@@ -241,8 +241,12 @@ export const giftcardReportDownloadApi = async (query: giftCardSalesReportReques
       startDate: query.startDate,
       endDate: query.endDate || null,
       export: true
+    },
+    headers: {
+      branchId
     }
-  });
+  },
+  );
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
@@ -379,7 +383,7 @@ export const paymentSummaryReportDownloadApi = async (query: purchaseReportReque
   return response.data;
 }
 
-export const packagesaleReportDownloadApi = async (query: purchaseReportRequest): Promise<
+export const packagesaleReportDownloadApi = async (query: purchaseReportRequest, branchId: string): Promise<
   {
     file: string
   }> => {
@@ -387,6 +391,10 @@ export const packagesaleReportDownloadApi = async (query: purchaseReportRequest)
     ...query, startDate: (query.startDate),
     endDate: query.endDate ? (query.endDate) : null,
     export: true
+  }, {
+    headers: {
+      branchId
+    }
   });
   if (response.status !== 200) {
     throw new Error(response.statusText);
@@ -394,7 +402,7 @@ export const packagesaleReportDownloadApi = async (query: purchaseReportRequest)
   return response.data;
 }
 
-export const membershipCancelDownloadApi = async (query: purchaseReportRequest): Promise<
+export const membershipCancelDownloadApi = async (query: purchaseReportRequest, branchId: string): Promise<
   {
     file: string
   }> => {
@@ -402,6 +410,10 @@ export const membershipCancelDownloadApi = async (query: purchaseReportRequest):
     ...query, startDate: (query.startDate),
     endDate: query.endDate ? (query.endDate) : null,
     export: true
+  }, {
+    headers: {
+      branchId
+    }
   });
   if (response.status !== 200) {
     throw new Error(response.statusText);
@@ -469,8 +481,13 @@ export const serviceSalesReportApi = async (query: serviceSalesReportRequest, br
   return response.data;
 }
 
-export const giftCardSalesReportAPI = async (query: giftCardSalesReportRequest): Promise<giftCardSalesReportResponse> => {
-  const response = await axios.get(`${BASE_URL}/giftcards`, { params: query })
+export const giftCardSalesReportAPI = async (query: giftCardSalesReportRequest, branchId: string): Promise<giftCardSalesReportResponse> => {
+  const response = await axios.get(`${BASE_URL}/giftcards`, {
+    params: query,
+    headers: {
+      branchId
+    }
+  })
   if (response.status !== 200) {
     throw new Error(response.statusText)
   }
@@ -724,8 +741,12 @@ export const dayOffReportApi = async (query: purchaseReportRequest, branchId: st
   return response.data;
 }
 
-export const membershipCancelReportApi = async (query: purchaseReportRequest): Promise<membershipCancelReportResponse> => {
-  const response = await axios.post(`${BASE_URL}/membershipCancellationReport`, query);
+export const membershipCancelReportApi = async (query: purchaseReportRequest, branchId: string): Promise<membershipCancelReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/membershipCancellationReport`, query, {
+    headers: {
+      branchId
+    }
+  });
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
@@ -733,8 +754,12 @@ export const membershipCancelReportApi = async (query: purchaseReportRequest): P
 }
 
 
-export const packageReportApi = async (query: purchaseReportRequest): Promise<PackageReportResponse> => {
-  const response = await axios.post(`${BASE_URL}/packageSalesReport`, query);
+export const packageReportApi = async (query: purchaseReportRequest, branchId: string): Promise<PackageReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/packageSalesReport`, query, {
+    headers: {
+      branchId
+    }
+  });
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
