@@ -2,7 +2,7 @@ import { Body1, Box, Subtitle2 } from '@flyksoft/design';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 import { useAtom } from 'jotai';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { employeePermissionsAtom } from '../..';
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
@@ -30,26 +30,28 @@ export const PermissionsEmployee = (
   const [toggleSelect, setToggleSelect] = useState(false);
 
   // Effect to set the main toggle state based on individual permissions
-  // useEffect(() => {
-  //   const calendarPermissions = [
-  //     'changeStatusOfAppointments',
-  //     'bookAndChangeOwnAppointments',
-  //     'viewOtherPeoplesCalendar',
-  //     'bookAndOtherPeoplesAppointments',
-  //     'createAndChangeOwnTimeBlocks',
-  //     'createAndChangePeoplesTimeBlocks',
-  //     'manageWaitlist',
-  //   ];
+  useEffect(() => {
+    const employeePermission = [
+      'compensationAccess',
+      'createEmployee',
+      'deleteEmployee',
+      'editEmployee',
+      'locationAccess',
+      'notificationAccess',
+      'permissionAccess',
+      'serviceAccess',
+      'workhourAccess'
+    ];
 
-  //   const anyPermissionOn = calendarPermissions.some(permission => employeePermissions[permission]);
-  //   setToggleSelect(anyPermissionOn); // Set the main toggle to true if any individual permission is true
-  // }, [employeePermissions]);
+    const anyPermissionOn = employeePermission.some(permission => employeePermissions[permission]);
+    setToggleSelect(anyPermissionOn); // Set the main toggle to true if any individual permission is true
+  }, [employeePermissions]);
 
   const handleAllPermission = () => {
     const newToggleSelect = !toggleSelect; // Toggle the main switch
 
     // Define an array of the keys for the relevant calendar permissions
-    const employeePermissions = [
+    const employeePermission = [
       'compensationAccess',
       'createEmployee',
       'deleteEmployee',
@@ -62,7 +64,7 @@ export const PermissionsEmployee = (
     ];
 
     // // Create updated permissions object based on the new toggle state
-    const updatedPermissions = employeePermissions.reduce((acc, permission) => {
+    const updatedPermissions = employeePermission.reduce((acc, permission) => {
       acc[permission] = newToggleSelect; // Set all calendar permissions to the new toggle state
       return acc;
     }, {});

@@ -235,6 +235,8 @@ export const EmployeePermissions = () => {
     isLoading: boolean;
   };
 
+  console.log("permissions", permissions)
+
 
   useEffect(() => {
     {
