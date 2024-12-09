@@ -184,7 +184,8 @@ export const PermissionsService = (
             }
             subTitle={t('Add, change, and remove waitlist entries.')}
           /> */}
-          <SwitchChangerLongType
+
+          {/* <SwitchChangerLongType
             onChange={(e) => {
               console.log("e", e)
               // setEmployeePermission((prevState) => {
@@ -263,9 +264,211 @@ export const PermissionsService = (
             subTitle={t(
               'Can delete service'
             )}
+          /> */}
+
+          <SwitchChangerLongType
+            onChange={(e) => {
+              console.log("e", e)
+              // setEmployeePermission((prevState) => ({
+              //   ...prevState,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // }));
+              // updateEmployeePermissions({
+              //   ...employeePermissions,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // });
+            }}
+            // checked={props.viewOtherPeoplesCalendar}
+            checked={false}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can Add Services')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'allows you to add services'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              console.log("e", e)
+              // setEmployeePermission((prevState) => ({
+              //   ...prevState,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // }));
+              // updateEmployeePermissions({
+              //   ...employeePermissions,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // });
+            }}
+            // checked={props.viewOtherPeoplesCalendar}
+            checked={false}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can Edit Services Details')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'allows you to edit services'
+            )}
           />
 
+          <SwitchChangerLongType
+            onChange={(e) => {
+              console.log("e", e)
+              // setEmployeePermission((prevState) => ({
+              //   ...prevState,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // }));
+              // updateEmployeePermissions({
+              //   ...employeePermissions,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // });
+            }}
+            // checked={props.viewOtherPeoplesCalendar}
+            checked={false}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can delete Services')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'allows you to delete services'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              console.log("e", e)
+              // setEmployeePermission((prevState) => ({
+              //   ...prevState,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // }));
+              // updateEmployeePermissions({
+              //   ...employeePermissions,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // });
+            }}
+            // checked={props.viewOtherPeoplesCalendar}
+            checked={false}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can manage location')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'allows you to manage location (branches) Service'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              console.log("e", e)
+              // setEmployeePermission((prevState) => ({
+              //   ...prevState,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // }));
+              // updateEmployeePermissions({
+              //   ...employeePermissions,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // });
+            }}
+            // checked={props.viewOtherPeoplesCalendar}
+            checked={false}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can manage Employee')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'allows you to manage employee for each Services'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              console.log("e", e)
+              // setEmployeePermission((prevState) => ({
+              //   ...prevState,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // }));
+              // updateEmployeePermissions({
+              //   ...employeePermissions,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // });
+            }}
+            // checked={props.viewOtherPeoplesCalendar}
+            checked={false}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can manage Resources')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'allows you to manage resources'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              console.log("e", e)
+              // setEmployeePermission((prevState) => ({
+              //   ...prevState,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // }));
+              // updateEmployeePermissions({
+              //   ...employeePermissions,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // });
+            }}
+            // checked={props.viewOtherPeoplesCalendar}
+            checked={false}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can manage Customization')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'allows you to manage Customization'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              console.log("e", e)
+              // setEmployeePermission((prevState) => ({
+              //   ...prevState,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // }));
+              // updateEmployeePermissions({
+              //   ...employeePermissions,
+              //   viewOtherPeoplesCalendar: e.target.checked,
+              // });
+            }}
+            // checked={props.viewOtherPeoplesCalendar}
+            checked={false}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can manage OnlineBooking')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'allows you to manage OnlineBooking'
+            )}
+          />
 
+          {/* old code */}
           {/* <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
