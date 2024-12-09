@@ -12,5 +12,6 @@ export * from './PermissionsCalender';
 export * from './PermissionsEmailMarketing';
 export * from './PermissionsEmployee';
 export * from './PermissionSetting';
+export * from './PermissionsService';
 export * from './PermissionTimeClock';
 

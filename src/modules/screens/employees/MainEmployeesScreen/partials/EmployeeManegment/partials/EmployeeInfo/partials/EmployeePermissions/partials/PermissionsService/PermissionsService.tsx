@@ -2,7 +2,7 @@ import { Body1, Box, Subtitle2 } from '@flyksoft/design';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { useGetUpdateEmployeePermissions } from 'apis/Employee/EmployeeApis';
 import { useAtom } from 'jotai';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { employeePermissionsAtom } from '../..';
 import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChangerLongType';
@@ -10,13 +10,16 @@ import { SwitchChangerLongType } from '../../../SwitchChangerLongType/SwitchChan
 export const PermissionsService = (
   { props, employee }: {
     props: {
-      bookAndChangeOwnAppointments: boolean;
-      bookAndOtherPeoplesAppointments: boolean;
-      changeStatusOfAppointments: boolean;
-      createAndChangeOwnTimeBlocks: boolean;
-      createAndChangePeoplesTimeBlocks: boolean;
-      manageWaitlist: boolean;
-      viewOtherPeoplesCalendar: boolean;
+      createService: boolean;
+      customAccessService: boolean;
+      customizationAccess: boolean;
+      deleteService: boolean;
+      editService: boolean;
+      employeeAccess: boolean;
+      locationAccessService: boolean;
+      onlineAccessService: boolean;
+      onlineSettingsAccess: boolean;
+      resourceAccess: boolean;
     },
     employee: string
   }
@@ -28,51 +31,57 @@ export const PermissionsService = (
   const [toggleSelect, setToggleSelect] = useState(false);
 
   // Effect to set the main toggle state based on individual permissions
-  // useEffect(() => {
-  //   const calendarPermissions = [
-  //     'changeStatusOfAppointments',
-  //     'bookAndChangeOwnAppointments',
-  //     'viewOtherPeoplesCalendar',
-  //     'bookAndOtherPeoplesAppointments',
-  //     'createAndChangeOwnTimeBlocks',
-  //     'createAndChangePeoplesTimeBlocks',
-  //     'manageWaitlist',
-  //   ];
+  useEffect(() => {
+    const servicePermissions = [
+      'createService',
+      'customAccessService',
+      'customizationAccess',
+      'deleteService',
+      'editService',
+      'employeeAccess',
+      'locationAccessService',
+      'onlineAccessService',
+      'onlineSettingsAccess',
+      'resourceAccess'
+    ];
 
-  //   const anyPermissionOn = calendarPermissions.some(permission => employeePermissions[permission]);
-  //   setToggleSelect(anyPermissionOn); // Set the main toggle to true if any individual permission is true
-  // }, [employeePermissions]);
+    const anyPermissionOn = servicePermissions.some(permission => employeePermissions[permission]);
+    setToggleSelect(anyPermissionOn); // Set the main toggle to true if any individual permission is true
+  }, [employeePermissions]);
 
   const handleAllPermission = () => {
     const newToggleSelect = !toggleSelect; // Toggle the main switch
 
     // Define an array of the keys for the relevant calendar permissions
-    // const calendarPermissions = [
-    //   'changeStatusOfAppointments',
-    //   'bookAndChangeOwnAppointments',
-    //   'viewOtherPeoplesCalendar',
-    //   'bookAndOtherPeoplesAppointments',
-    //   'createAndChangeOwnTimeBlocks',
-    //   'createAndChangePeoplesTimeBlocks',
-    //   'manageWaitlist',
-    // ];
+    const servicePermissions = [
+      'createService',
+      'customAccessService',
+      'customizationAccess',
+      'deleteService',
+      'editService',
+      'employeeAccess',
+      'locationAccessService',
+      'onlineAccessService',
+      'onlineSettingsAccess',
+      'resourceAccess'
+    ];
 
     // // Create updated permissions object based on the new toggle state
-    // const updatedPermissions = calendarPermissions.reduce((acc, permission) => {
-    //   acc[permission] = newToggleSelect; // Set all calendar permissions to the new toggle state
-    //   return acc;
-    // }, {});
+    const updatedPermissions = servicePermissions.reduce((acc, permission) => {
+      acc[permission] = newToggleSelect; // Set all calendar permissions to the new toggle state
+      return acc;
+    }, {});
 
     // // Update employee permissions in local state and the backend
-    // setEmployeePermission((prevState) => ({
-    //   ...prevState,
-    //   ...updatedPermissions,
-    // }));
+    setEmployeePermission((prevState) => ({
+      ...prevState,
+      ...updatedPermissions,
+    }));
 
-    // updateEmployeePermissions({
-    //   ...employeePermissions,
-    //   ...updatedPermissions,
-    // });
+    updateEmployeePermissions({
+      ...employeePermissions,
+      ...updatedPermissions,
+    });
 
     // Update the toggle state
     setToggleSelect(newToggleSelect);
@@ -269,17 +278,17 @@ export const PermissionsService = (
           <SwitchChangerLongType
             onChange={(e) => {
               console.log("e", e)
-              // setEmployeePermission((prevState) => ({
-              //   ...prevState,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // }));
-              // updateEmployeePermissions({
-              //   ...employeePermissions,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // });
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                createService: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                createService: e.target.checked,
+              });
             }}
-            // checked={props.viewOtherPeoplesCalendar}
-            checked={false}
+            checked={props.createService}
+            // checked={false}
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -294,17 +303,17 @@ export const PermissionsService = (
           <SwitchChangerLongType
             onChange={(e) => {
               console.log("e", e)
-              // setEmployeePermission((prevState) => ({
-              //   ...prevState,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // }));
-              // updateEmployeePermissions({
-              //   ...employeePermissions,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // });
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                editService: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                editService: e.target.checked,
+              });
             }}
-            // checked={props.viewOtherPeoplesCalendar}
-            checked={false}
+            checked={props.editService}
+            // checked={false}
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -320,17 +329,17 @@ export const PermissionsService = (
           <SwitchChangerLongType
             onChange={(e) => {
               console.log("e", e)
-              // setEmployeePermission((prevState) => ({
-              //   ...prevState,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // }));
-              // updateEmployeePermissions({
-              //   ...employeePermissions,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // });
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                deleteService: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                deleteService: e.target.checked,
+              });
             }}
-            // checked={props.viewOtherPeoplesCalendar}
-            checked={false}
+            checked={props.deleteService}
+            // checked={false}
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -345,17 +354,17 @@ export const PermissionsService = (
           <SwitchChangerLongType
             onChange={(e) => {
               console.log("e", e)
-              // setEmployeePermission((prevState) => ({
-              //   ...prevState,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // }));
-              // updateEmployeePermissions({
-              //   ...employeePermissions,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // });
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                locationAccessService: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                locationAccessService: e.target.checked,
+              });
             }}
-            // checked={props.viewOtherPeoplesCalendar}
-            checked={false}
+            checked={props.locationAccessService}
+            // checked={false}
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -370,17 +379,17 @@ export const PermissionsService = (
           <SwitchChangerLongType
             onChange={(e) => {
               console.log("e", e)
-              // setEmployeePermission((prevState) => ({
-              //   ...prevState,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // }));
-              // updateEmployeePermissions({
-              //   ...employeePermissions,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // });
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                employeeAccess: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                employeeAccess: e.target.checked,
+              });
             }}
-            // checked={props.viewOtherPeoplesCalendar}
-            checked={false}
+            checked={props.employeeAccess}
+            // checked={false}
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -395,17 +404,17 @@ export const PermissionsService = (
           <SwitchChangerLongType
             onChange={(e) => {
               console.log("e", e)
-              // setEmployeePermission((prevState) => ({
-              //   ...prevState,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // }));
-              // updateEmployeePermissions({
-              //   ...employeePermissions,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // });
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                resourceAccess: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                resourceAccess: e.target.checked,
+              });
             }}
-            // checked={props.viewOtherPeoplesCalendar}
-            checked={false}
+            checked={props.resourceAccess}
+            // checked={false}
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -420,17 +429,17 @@ export const PermissionsService = (
           <SwitchChangerLongType
             onChange={(e) => {
               console.log("e", e)
-              // setEmployeePermission((prevState) => ({
-              //   ...prevState,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // }));
-              // updateEmployeePermissions({
-              //   ...employeePermissions,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // });
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                customizationAccess: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                customizationAccess: e.target.checked,
+              });
             }}
-            // checked={props.viewOtherPeoplesCalendar}
-            checked={false}
+            checked={props.customizationAccess}
+            // checked={false}
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
@@ -445,17 +454,17 @@ export const PermissionsService = (
           <SwitchChangerLongType
             onChange={(e) => {
               console.log("e", e)
-              // setEmployeePermission((prevState) => ({
-              //   ...prevState,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // }));
-              // updateEmployeePermissions({
-              //   ...employeePermissions,
-              //   viewOtherPeoplesCalendar: e.target.checked,
-              // });
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                onlineSettingsAccess: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                onlineSettingsAccess: e.target.checked,
+              });
             }}
-            // checked={props.viewOtherPeoplesCalendar}
-            checked={false}
+            checked={props.onlineSettingsAccess}
+            // checked={false}
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
