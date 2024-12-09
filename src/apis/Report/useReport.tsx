@@ -165,9 +165,10 @@ export const useDayOffReport = (
   data: purchaseReportRequest,
   options?: any
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<dayOffReportResponse>(
-    ['reports', 'productInventoryReport', data],
-    async () => await dayOffReportApi(data),
+    ['reports', 'productInventoryReport', data, branchId],
+    async () => await dayOffReportApi(data, branchId ?? ''),
     options
   );
   return result;
@@ -177,9 +178,10 @@ export const membershipCancelReport = (
   data: purchaseReportRequest,
   options?: any
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<membershipCancelReportResponse>(
-    ['reports', 'productInventoryReport', data],
-    async () => await membershipCancelReportApi(data),
+    ['reports', 'productInventoryReport', data, branchId],
+    async () => await membershipCancelReportApi(data, branchId ?? ''),
     options
   );
   return result;
@@ -190,9 +192,10 @@ export const usePackageReport = (
   data: purchaseReportRequest,
   options?: any
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<PackageReportResponse>(
-    ['reports', 'productInventoryReport', data],
-    async () => await packageReportApi(data),
+    ['reports', 'productInventoryReport', data, branchId],
+    async () => await packageReportApi(data, branchId ?? ''),
     options
   );
   return result;
@@ -229,7 +232,7 @@ export const useproductSalesReport = (
   const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<productSalesReportResponse>(
     ['reports', 'productSalesReportApi', data, branchId],
-    async () => await productSalesReportApi(data),
+    async () => await productSalesReportApi(data, branchId ?? ''),
     options
   );
   return result;
@@ -239,9 +242,10 @@ export const useserviceSalesReport = (
   data: serviceSalesReportRequest,
   options?: any
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<serviceSalesReportResponse>(
-    ['reports', 'serviceSalesReport', data],
-    async () => await serviceSalesReportApi(data),
+    ['reports', 'serviceSalesReport', data, branchId],
+    async () => await serviceSalesReportApi(data, branchId ?? ''),
     options
   );
   return result;
@@ -251,9 +255,10 @@ export const useserviceGiftCard = (
   data: giftCardSalesReportRequest,
   options?: any
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<giftCardSalesReportResponse>(
-    ['reports', 'giftcards', data],
-    async () => await giftCardSalesReportAPI(data),
+    ['reports', 'giftcards', data, branchId],
+    async () => await giftCardSalesReportAPI(data, branchId ?? ''),
     options
   );
   return result;

@@ -103,7 +103,7 @@ export const PermissionsCalender = (
       }}
     >
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Calendar')}</Subtitle2>
+        <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Appointment')}</Subtitle2>
         <SwitchChangerLongType
           checked={toggleSelect}
           onChange={handleAllPermission}

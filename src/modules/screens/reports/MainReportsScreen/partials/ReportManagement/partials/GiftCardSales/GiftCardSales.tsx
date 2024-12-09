@@ -10,19 +10,22 @@ import {
 import { useserviceGiftCard } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
+import { useAtomValue } from 'jotai';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { GiftCardSalesTable } from './partials/GiftCardSalesTable/GiftCardSalesTable';
 
 export const GiftCardSales = () => {
+  const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<giftCardSalesReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });
   const { data, isLoading } = useserviceGiftCard(filterValue);
   const DownloadGiftCardReport = async () => {
-    const url = await giftcardReportDownloadApi(filterValue);
+    const url = await giftcardReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'GiftCardReport');
   };
   return (

@@ -6,19 +6,22 @@ import { membershipCancelDownloadApi, purchaseReportRequest } from 'apis/Report/
 import { membershipCancelReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
+import { useAtomValue } from 'jotai';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { MembershipCancellationTable } from './partials/MembershipCancellationTable';
 
 export const MembershipCancellation = () => {
+  const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });
   const { data, isLoading } = membershipCancelReport(filterValue);
   const DownloadSaledReport = async () => {
-    const url = await membershipCancelDownloadApi(filterValue);
+    const url = await membershipCancelDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'membershipCancelReport');
   };
   return (
@@ -79,14 +82,22 @@ export const MembershipCancellation = () => {
         <Grid lg={12} item>
           <Filter filterValue={setFilerVAlue} />
         </Grid>
-        <Grid lg={12} item>
-          {/* <MembershipCancellationTable /> */}
-          {!isLoading && data ? (
-            <MembershipCancellationTable data={data} />
-          ) : (
+
+        {isLoading ? (
+          <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
             <Loading></Loading>
-          )}
-        </Grid>
+          </Grid>
+        ) : (
+          <>
+            <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+              {/* <Hidden lgDown> */}
+              <Box sx={{ flex: 1 }}>
+                {data && <MembershipCancellationTable data={data} />}
+              </Box>
+              {/* </Hidden> */}
+            </Grid>
+          </>
+        )}
       </Grid>
     </>
   );

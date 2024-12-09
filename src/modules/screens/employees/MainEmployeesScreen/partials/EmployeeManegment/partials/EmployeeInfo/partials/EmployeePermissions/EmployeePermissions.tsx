@@ -1,23 +1,21 @@
+import { Box } from '@flyksoft/design';
+import { Skeleton } from '@mui/material';
 import {
   useGetEmployeePermissions,
 } from 'apis/Employee/EmployeeApis';
 import { atom, useAtom } from 'jotai';
 import { useEffect } from 'react';
 import { useParams } from 'react-router';
-
-import { Box } from '@flyksoft/design';
-
-import { Skeleton } from '@mui/material';
 import {
   PermissionClient,
   // PermissionMessage,
   PermissionProducts,
   PermissionReports,
-  PermissionSales,
   PermissionsCalender,
-  PermissionSetting
+  PermissionsEmployee,
+  PermissionSetting,
+  PermissionsService
 } from './partials';
-import { PermissionUserProfile } from './partials/PermissionUserProfile';
 
 export const employeePermissionsAtom = atom({
   editCampaigns: false,
@@ -80,6 +78,25 @@ export const employeePermissionsAtom = atom({
   packageSetup: false,
   discount: false,
   resources: false,
+  compensationAccess: false,
+  createEmployee: false,
+  deleteEmployee: false,
+  editEmployee: false,
+  locationAccess: false,
+  notificationAccess: false,
+  permissionAccess: false,
+  serviceAccess: false,
+  workhourAccess: false,
+  createService: false,
+  customAccessService: false,
+  customizationAccess: false,
+  deleteService: false,
+  editService: false,
+  employeeAccess: false,
+  locationAccessService: false,
+  onlineAccessService: false,
+  onlineSettingsAccess: false,
+  resourceAccess: false,
 });
 
 type permType = {
@@ -163,6 +180,29 @@ type permType = {
     discount: boolean;
     resources: boolean;
   };
+  employees: {
+    compensationAccess: boolean;
+    createEmployee: boolean;
+    deleteEmployee: boolean;
+    editEmployee: boolean;
+    locationAccess: boolean;
+    notificationAccess: boolean;
+    permissionAccess: boolean;
+    serviceAccess: boolean;
+    workhourAccess: boolean;
+  };
+  services: {
+    createService: boolean;
+    customAccessService: boolean;
+    customizationAccess: boolean;
+    deleteService: boolean;
+    editService: boolean;
+    employeeAccess: boolean;
+    locationAccessService: boolean;
+    onlineAccessService: boolean;
+    onlineSettingsAccess: boolean;
+    resourceAccess: boolean;
+  };
   userProfile: {
     changeOwnWorkSchedule: boolean;
     changeOwnServiceAssignments: boolean;
@@ -194,6 +234,8 @@ export const EmployeePermissions = () => {
     isError: boolean;
     isLoading: boolean;
   };
+
+  console.log("permissions", permissions)
 
 
   useEffect(() => {
@@ -273,6 +315,25 @@ export const EmployeePermissions = () => {
           packageSetup: permissions.settings.packageSetup,
           discount: permissions.settings.discount,
           resources: permissions.settings.resources,
+          compensationAccess: permissions.employees.compensationAccess,
+          createEmployee: permissions.employees.createEmployee,
+          deleteEmployee: permissions.employees.deleteEmployee,
+          editEmployee: permissions.employees.editEmployee,
+          notificationAccess: permissions.employees.notificationAccess,
+          permissionAccess: permissions.employees.permissionAccess,
+          serviceAccess: permissions.employees.serviceAccess,
+          workhourAccess: permissions.employees.workhourAccess,
+          createService: permissions.services.createService,
+          customAccessService: permissions.services.customAccessService,
+          customizationAccess: permissions.services.customizationAccess,
+          deleteService: permissions.services.deleteService,
+          editService: permissions.services.editService,
+          employeeAccess: permissions.services.employeeAccess,
+          locationAccessService: permissions.services.locationAccessService,
+          locationAccess: permissions.employees.locationAccess,
+          onlineAccessService: permissions.services.onlineAccessService,
+          onlineSettingsAccess: permissions.services.onlineSettingsAccess,
+          resourceAccess: permissions.services.resourceAccess,
         });
       }
     }
@@ -314,7 +375,41 @@ export const EmployeePermissions = () => {
             }}
 
           />
-          <PermissionSales
+          <PermissionsEmployee
+            employee={id!}
+            props={{
+              compensationAccess: employeePermission.compensationAccess,
+              createEmployee: employeePermission.createEmployee,
+              deleteEmployee: employeePermission.deleteEmployee,
+              editEmployee: employeePermission.editEmployee,
+              locationAccess: employeePermission.locationAccess,
+              notificationAccess: employeePermission.notificationAccess,
+              permissionAccess: employeePermission.permissionAccess,
+              serviceAccess: employeePermission.serviceAccess,
+              workhourAccess: employeePermission.workhourAccess,
+            }}          // props={{
+          //   accessContactDetails: employeePermission.accessContactDetails,
+          //   viewClientLastNames: employeePermission.viewClientLastNames,
+          // }}
+
+          />
+
+          <PermissionsService
+            employee={id!}
+            props={{
+              createService: employeePermission.createService,
+              customAccessService: employeePermission.customAccessService,
+              customizationAccess: employeePermission.customizationAccess,
+              deleteService: employeePermission.deleteService,
+              editService: employeePermission.editService,
+              employeeAccess: employeePermission.employeeAccess,
+              locationAccessService: employeePermission.locationAccessService,
+              onlineAccessService: employeePermission.onlineAccessService,
+              onlineSettingsAccess: employeePermission.onlineSettingsAccess,
+              resourceAccess: employeePermission.resourceAccess
+            }} />
+
+          {/* <PermissionSales
             employee={id!}
             props={{
               viewIndividualSales: employeePermission.viewIndividualSales,
@@ -325,7 +420,7 @@ export const EmployeePermissions = () => {
               sellNonRetailProducts: employeePermission.sellNonRetailProducts,
               refundPayments: employeePermission.refundPayments,
             }}
-          />
+          /> */}
           {/* <PermissionMessage
           employee={id!}
             props={{
@@ -336,6 +431,7 @@ export const EmployeePermissions = () => {
             }}
            
           /> */}
+
           <PermissionReports
             employee={id!}
             props={{
@@ -429,7 +525,7 @@ export const EmployeePermissions = () => {
             }}
 
           />
-          <PermissionUserProfile
+          {/* <PermissionUserProfile
             employee={id!}
             props={{
               changeOwnWorkSchedule: employeePermission.changeOwnWorkSchedule,
@@ -439,7 +535,7 @@ export const EmployeePermissions = () => {
                 employeePermission.viewOwnDailyOrWeeklyTotals,
             }}
 
-          />
+          /> */}
         </Box>
       )}
     </>

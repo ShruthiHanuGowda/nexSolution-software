@@ -92,7 +92,7 @@ export const ReportSideBar = () => {
       disabled: true,
     },
     {
-      title: t('Packages Summery'),
+      title: t('Packages Summary'),
       url: ROUTES.REPORTS_PACKAGE_SUMMARY.main.href,
       disabled: false,
     },
@@ -107,7 +107,7 @@ export const ReportSideBar = () => {
       disabled: true,
     },
     {
-      title: t('Payment Summery'),
+      title: t('Payment Summary'),
       url: ROUTES.REPORTS_PAYMENT_SUMMARY.main.href,
       disabled: false,
     },
