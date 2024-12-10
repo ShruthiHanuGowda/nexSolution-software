@@ -11,7 +11,6 @@ import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
 import axios from 'axios';
 import { useContext, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { FormAnswerChange } from './partials/FormAnswerChange/FormAnswerChange';
 import { FormAppointmentDetails } from './partials/FormAppointmentDetails/FormAppointmentDetails';
 import { FormBirthdayChange } from './partials/FormBirthdayChange/FormBirthDayChange';
@@ -42,6 +41,7 @@ const Item = styled(Paper)(({ theme }) => ({
 export const FormTemplateFormField = () => {
   const { formListId }: any = useContext(AppContext)
   const [formList, setFormLists]: any = useState([]);
+
   const DropMenueItems = [
     {
       lable: 'Edit',
@@ -54,7 +54,6 @@ export const FormTemplateFormField = () => {
       onClick: () => { },
     },
   ];
-  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchFormFields = async () => {
@@ -63,12 +62,13 @@ export const FormTemplateFormField = () => {
         setFormLists(response.data.items); // Set the form list from API response
       } catch (error) {
         console.error('Error updating data:', error);
-        // Handle error appropriately (e.g., show an error message to the user)
       }
     };
 
     fetchFormFields();
   }, []);
+
+  console.log('ccc', formList)
 
   const [formType, setFormType] = useState('')
   const [FormList, setFormList] = useState([
@@ -200,26 +200,27 @@ export const FormTemplateFormField = () => {
         </Grid>)}
       </Grid> */}
       <Grid mt={3} container gap={2}>
-        {printFields() ? FormList.map((item) => {
-          return (
-            <Grid
-              sx={{
-                borderRadius: '15px',
-                border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
-                backgroundColor: (theme: any) => theme.palette.background.paper,
-                cursor: 'pointer',
-                color: (theme: any) => item.visited ? theme.palette.grey[400] : 'black'
-              }}
-              py={2}
-              px={2}
-              lg={5}
-              xl={5}
-              onClick={() => { if (!item.visited) { setFormType(item.title); setAddState(true) } }}
-            >
-              {item.title}
-            </Grid>
-          );
-        }) : null}
+        {printFields() ?
+          FormList.map((item) => {
+            return (
+              <Grid
+                sx={{
+                  borderRadius: '15px',
+                  border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+                  backgroundColor: (theme: any) => theme.palette.background.paper,
+                  cursor: 'pointer',
+                  color: (theme: any) => item.visited ? theme.palette.grey[400] : 'black'
+                }}
+                py={2}
+                px={2}
+                lg={5}
+                xl={5}
+                onClick={() => { if (!item.visited) { setFormType(item.title); setAddState(true) } }}
+              >
+                <Body2>{item.title}</Body2>
+              </Grid>
+            );
+          }) : null}
         {FormHandler()}
         {
           (!formType.length && addState) && <ClickText
