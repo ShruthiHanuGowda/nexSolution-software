@@ -12,13 +12,11 @@ export const PermissionsService = (
     props: {
       createService: boolean;
       customAccessService: boolean;
-      customizationAccess: boolean;
       deleteService: boolean;
       editService: boolean;
       employeeAccess: boolean;
       locationAccessService: boolean;
       onlineAccessService: boolean;
-      onlineSettingsAccess: boolean;
       resourceAccessService: boolean;
     },
     employee: string
@@ -35,13 +33,11 @@ export const PermissionsService = (
     const servicePermissions = [
       'createService',
       'customAccessService',
-      'customizationAccess',
       'deleteService',
       'editService',
       'employeeAccess',
       'locationAccessService',
       'onlineAccessService',
-      'onlineSettingsAccess',
       'resourceAccess'
     ];
 
@@ -56,13 +52,11 @@ export const PermissionsService = (
     const servicePermissions = [
       'createService',
       'customAccessService',
-      'customizationAccess',
       'deleteService',
       'editService',
       'employeeAccess',
       'locationAccessService',
       'onlineAccessService',
-      'onlineSettingsAccess',
       'resourceAccess'
     ];
 
@@ -431,14 +425,14 @@ export const PermissionsService = (
               console.log("e", e)
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                customizationAccess: e.target.checked,
+                customAccessService: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                customizationAccess: e.target.checked,
+                customAccessService: e.target.checked,
               });
             }}
-            checked={props.customizationAccess}
+            checked={props.customAccessService}
             // checked={false}
             label={
               <>
@@ -456,14 +450,14 @@ export const PermissionsService = (
               console.log("e", e)
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                onlineSettingsAccess: e.target.checked,
+                onlineAccessService: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                onlineSettingsAccess: e.target.checked,
+                onlineAccessService: e.target.checked,
               });
             }}
-            checked={props.onlineSettingsAccess}
+            checked={props.onlineAccessService}
             // checked={false}
             label={
               <>

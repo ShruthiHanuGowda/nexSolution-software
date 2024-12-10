@@ -191,12 +191,12 @@ type permType = {
   };
   services: {
     createService: boolean;
-    customizationAccess: boolean;
+    customAccessService: boolean;
     deleteService: boolean;
     editService: boolean;
     employeeAccess: boolean;
     locationAccess: boolean;
-    onlineSettingsAccess: boolean;
+    onlineAccessService: boolean;
     resourceAccess: boolean;
   };
   userProfile: {
@@ -326,8 +326,8 @@ export const EmployeePermissions = () => {
           locationAccessService: permissions.services.locationAccess,
           employeeAccessService: permissions.services.employeeAccess,
           resourceAccessService: permissions.services.resourceAccess,
-          customAccessService: permissions.services.customizationAccess,
-          onlineAccessService: permissions.services.onlineSettingsAccess
+          customAccessService: permissions.services.customAccessService,
+          onlineAccessService: permissions.services.onlineAccessService
         });
       }
     }
@@ -393,13 +393,12 @@ export const EmployeePermissions = () => {
             props={{
               createService: employeePermission.createService,
               customAccessService: employeePermission.customAccessService,
-              customizationAccess: employeePermission.customAccessService,
               deleteService: employeePermission.deleteService,
               editService: employeePermission.editService,
               employeeAccess: employeePermission.employeeAccessService,
               locationAccessService: employeePermission.locationAccessService,
               onlineAccessService: employeePermission.onlineAccessService,
-              onlineSettingsAccess: employeePermission.onlineAccessService,
+              // onlineSettingsAccess: employeePermission.onlineAccessService,
               resourceAccessService: employeePermission.resourceAccessService
             }} />
 
