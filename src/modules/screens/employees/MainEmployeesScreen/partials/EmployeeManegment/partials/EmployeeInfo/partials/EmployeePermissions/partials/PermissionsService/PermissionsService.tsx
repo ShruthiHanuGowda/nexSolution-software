@@ -19,7 +19,7 @@ export const PermissionsService = (
       locationAccessService: boolean;
       onlineAccessService: boolean;
       onlineSettingsAccess: boolean;
-      resourceAccess: boolean;
+      resourceAccessService: boolean;
     },
     employee: string
   }
@@ -406,14 +406,14 @@ export const PermissionsService = (
               console.log("e", e)
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                resourceAccess: e.target.checked,
+                resourceAccessService: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                resourceAccess: e.target.checked,
+                resourceAccessService: e.target.checked,
               });
             }}
-            checked={props.resourceAccess}
+            checked={props.resourceAccessService}
             // checked={false}
             label={
               <>

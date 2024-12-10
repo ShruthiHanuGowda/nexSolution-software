@@ -400,7 +400,7 @@ export const EmployeePermissions = () => {
               locationAccessService: employeePermission.locationAccessService,
               onlineAccessService: employeePermission.onlineAccessService,
               onlineSettingsAccess: employeePermission.onlineAccessService,
-              resourceAccess: employeePermission.resourceAccessService
+              resourceAccessService: employeePermission.resourceAccessService
             }} />
 
           {/* <PermissionSales
