@@ -272,7 +272,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                                                     display: 'flex',
                                                     flexDirection: 'column',
                                                     backgroundColor: '#FFFFFF',
-                                                    color: '#101010',
+                                                    color: '#000000',
                                                     borderRadius: '10px',
                                                     p: 1,
                                                 }}
@@ -306,7 +306,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                                                 <Box sx={{ display: 'flex', flexDirection: 'column' }}>
                                                     <Typography
                                                         fontSize={16}
-                                                        color='#808080'
+                                                        color='#000000'
                                                         fontWeight="bold"
                                                         sx={{
                                                             '@media print': {
@@ -336,7 +336,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                                                         <Typography
                                                             fontSize={14}
                                                             fontWeight="bold"
-                                                            color='#808080'
+                                                            color='#00000'
                                                             sx={{
                                                                 '@media print': {
                                                                     color: '#000000',
