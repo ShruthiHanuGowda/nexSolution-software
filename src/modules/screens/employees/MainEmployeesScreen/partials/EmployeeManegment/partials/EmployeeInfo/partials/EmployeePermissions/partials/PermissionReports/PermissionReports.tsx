@@ -123,11 +123,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Employee reports')}
+                  {t('Can access Service Sales reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Employee reports')}
+            subTitle={t('Grants access to Service Sales reports')}
             checked={props.accessCompanyReports}
           />
           <SwitchChangerLongType
@@ -144,11 +144,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Gift card reports')}
+                  {t('Can access Product Sales reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Gift card reports')}
+            subTitle={t('Grants access to Product Sales reports')}
             checked={props.accessCompanyReports}
           />
           <SwitchChangerLongType
@@ -165,11 +165,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Membership reports')}
+                  {t('Can access Sales Forecast reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Membership reports')}
+            subTitle={t('Grants access to Sales Forecast reports')}
             checked={props.accessCompanyReports}
           />
           <SwitchChangerLongType
@@ -186,11 +186,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Package reports')}
+                  {t('Can access Employee Sales reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Package reports')}
+            subTitle={t('Grants access to Employee Sales reports')}
             checked={props.accessCompanyReports}
           />
           <SwitchChangerLongType
@@ -207,11 +207,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Payment reports')}
+                  {t('Can access Booking & Rebooking reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Payment reports')}
+            subTitle={t('Grants access to Booking & Rebooking reports')}
             checked={props.accessCompanyReports}
           />
           <SwitchChangerLongType
@@ -228,11 +228,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Inventory reports')}
+                  {t('Can access Days Off reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Inventory reports')}
+            subTitle={t('Grants access to Days Off reports')}
             checked={props.accessCompanyReports}
           />
           <SwitchChangerLongType
@@ -249,14 +249,412 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Business reports')}
+                  {t('Can access Gift Card Sales reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Business reports')}
+            subTitle={t('Grants access to Gift Cards Sales reports')}
             checked={props.accessCompanyReports}
           />
-
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Gift Cards Usage reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Gift Cards Usage reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Memberships Sales reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Memberships Sales reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Memberships Cancellation reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Memberships Cancellation reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Packages Summary reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Packages Summary reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Packages Sales reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Packages Sales reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Payment Summary reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Payment Summary reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Payment Details reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Payment Details reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Refund reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Refund reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Product Inventory reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Product Inventory reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Purchase Details Date Range reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Purchase Details Date Range reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Stock Value Report On Current Date reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Stock Value Report On Current Date reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Item Purchase Details In Date Range reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Item Purchase Details In Date Range reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Backbar Report reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Backbar Report reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Cashflow reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Cashflow reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Business Intelligence: Appointments reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Business Intelligence: Appointments reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Business Intelligence Sales reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Business Intelligence Sales reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Business Intelligence Forecast reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Business Intelligence Forecast reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Customer Retention reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Customer Retention reports')}
+            checked={props.accessCompanyReports}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                accessCompanyReports: e.target.checked,
+              }));
+              updateEmployeePermissions({
+                ...employeePermissions,
+                accessCompanyReports: e.target.checked
+              });
+            }}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can access Appointment Cancellation reports')}
+                </Body1>
+              </>
+            }
+            subTitle={t('Grants access to Appointment Cancellation reports')}
+            checked={props.accessCompanyReports}
+          />
         </Box>
       )}
     </Box>
