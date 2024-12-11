@@ -31,6 +31,7 @@ interface SendPrintModalProps {
 }
 
 export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPrintModalProps) => {
+  console.log("invoiceDetails", invoiceDetails)
   const printAreaRef = useRef<HTMLDivElement>(null);
   const handlePrint = useReactToPrint({
     content: () => printAreaRef.current,
@@ -271,7 +272,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                           display: 'flex',
                           flexDirection: 'column',
                           backgroundColor: '#FFFFFF',
-                          color: '#101010',
+                          color: '#000000',
                           borderRadius: '10px',
                           p: 1,
                         }}
@@ -305,7 +306,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                         <Box sx={{ display: 'flex', flexDirection: 'column' }}>
                           <Typography
                             fontSize={16}
-                            color='#808080'
+                            color='#000000'
                             fontWeight="bold"
                             sx={{
                               '@media print': {
@@ -335,7 +336,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                             <Typography
                               fontSize={14}
                               fontWeight="bold"
-                              color='#808080'
+                              color='#000000'
                               sx={{
                                 '@media print': {
                                   color: '#000000',
@@ -411,12 +412,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                           <Typography
                             fontSize={16}
                             fontWeight="bold"
-                            color='#808080'
-                            sx={{
-                              '@media print': {
-                                color: '#000000',
-                              },
-                            }}
+                            color='#000000'
                           >
                             Time:
                             <Typography
@@ -430,7 +426,12 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                               الوقت
                             </Typography>
                           </Typography>
-                          <Typography fontSize={14} fontWeight={600}>
+                          <Typography sx={{
+                            '@media print': {
+                              color: '#000000',
+                            },
+                          }}
+                            fontSize={14} fontWeight={600}>
                             {get24HourTimeFromISOString(
                               invoiceDetails?.addedBy?.createdAt
                             )}
