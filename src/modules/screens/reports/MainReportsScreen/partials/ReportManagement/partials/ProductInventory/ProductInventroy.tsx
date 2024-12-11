@@ -9,12 +9,15 @@ import {
 import { useProductInventoryReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
+import { useAtomValue } from 'jotai';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductInventoryTable';
 
 export const ProductInventory = () => {
+  const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<productInventoryReportRequest>({
     date: dayjs(new Date()).format('YYYY-MM-DD'),
@@ -22,7 +25,7 @@ export const ProductInventory = () => {
   const { data, isLoading } = useProductInventoryReport(filterValue);
 
   const DownloadProductInventory = async () => {
-    const url = await productInventoryReportDownloadApi(filterValue);
+    const url = await productInventoryReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'ProductInventoryReport');
   };
   return (

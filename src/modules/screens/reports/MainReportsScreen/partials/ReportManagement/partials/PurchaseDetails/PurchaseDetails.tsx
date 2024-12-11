@@ -1,23 +1,23 @@
+import { Box, Grid, IconButton } from '@flyksoft/design';
+import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { DownloadSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import {
   purchaseDetailReportDownloadApi,
   purchaseReportRequest
 } from 'apis/Report/ReportApi';
 import { usePurchaseInventoryReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
+import { downloadPDF } from 'helpers/downloadCSV';
+import { useAtomValue } from 'jotai';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { Box, Grid, IconButton } from '@flyksoft/design';
-import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
-import { DownloadSvg } from '@flyksoft/icons/svg';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
-
-import { downloadPDF } from 'helpers/downloadCSV';
 import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductInventoryTable';
 
 export const PurchaseDetails = () => {
+  const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
@@ -28,7 +28,7 @@ export const PurchaseDetails = () => {
   const { data, isLoading } = usePurchaseInventoryReport(filterValue);
 
   const DownloadSaledReport = async () => {
-    const url = await purchaseDetailReportDownloadApi(filterValue);
+    const url = await purchaseDetailReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'PurchaseDetailReport');
   };
   return (

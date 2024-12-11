@@ -9,12 +9,15 @@ import {
 import { useBackbarReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
+import { useAtomValue } from 'jotai';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { BackbarReportTable } from './partials/BackbarReportTable/BackbarReportTable';
 
 export const BackbarReport = () => {
+  const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
@@ -22,7 +25,7 @@ export const BackbarReport = () => {
   const { data, isLoading } = useBackbarReport(filterValue);
 
   const DownloadBackbarReport = async () => {
-    const url = await backbarReportDownloadApi(filterValue);
+    const url = await backbarReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'BackbarReport');
   };
 
