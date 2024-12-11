@@ -1,11 +1,12 @@
-import { Typography } from '@mui/material';
-import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
-import { atom, useAtom, useSetAtom } from 'jotai';
-import { useTranslation } from 'react-i18next';
-
 import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import { CloseSvg } from '@flyksoft/icons/svg';
-
+import { TextField, Typography } from '@mui/material';
+import { useGetInvoiceDetail } from 'apis/Invoice/invoiceApi';
+import axios from 'axios';
+import { atom, useAtom, useSetAtom } from 'jotai';
+import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import CheckoutDetails from './CheckoutDrawer/CheckoutDetails';
 import MoreCheckout from './CheckoutDrawer/MoreCheckout';
 import ProductsCheckout from './CheckoutDrawer/ProductsCheckout';
@@ -17,13 +18,55 @@ export const singleCheckoutDrawerAtom = atom('');
 
 export const SingleCheckoutDrawer = () => {
   const { t } = useTranslation();
+  const [discount, setDiscount] = useState(0);
   const [singleCheckoutDrawer, setSingleCheckoutDrawer] = useAtom(
     singleCheckoutDrawerAtom
   );
   const setPaymentDrawer = useSetAtom(paymentDrawerAtom);
   // const { data: appointmentDetails } = useGetAppointmentDetails(checkoutDrawer);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const { data: invoiceDetails, refetch } = useGetInvoiceDetail(singleCheckoutDrawer);
+  const [isSaving, setIsSaving] = useState(false);
+  const handleDiscountChange = (e) => {
+    const value = e.target.value;
 
-  const { data: invoiceDetails } = useGetInvoiceDetail(singleCheckoutDrawer);
+    // Allow only numbers, optional decimal, and optionally '%' symbol at the end
+    if (!/^\d*\.?\d*%?$/.test(value)) {
+      return; // Prevent any invalid characters
+    }
+
+    // Update state to show the user input (with or without '%')
+    setDiscount(value);
+
+    // If input is empty, set discountValue to 0
+    if (value === '') {
+      return; // Don't send anything to the API if it's empty
+    }
+
+    // Debounce the API call to avoid unnecessary requests
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+
+    // Debounced API call
+    timeoutRef.current = setTimeout(async () => {
+      try {
+        setIsSaving(true);
+
+        // Send the discount value to the API (send exactly what the user entered)
+        await axios.post(`${BASE_URL}/invoice/${invoiceDetails?.id}/addDiscount`, {
+          discount: value, // Send the value exactly as entered (with or without '%')
+        });
+
+        // Optionally refetch invoice details
+        await refetch();
+      } catch (err) {
+        console.error('Error submitting discount:', err);
+      } finally {
+        setIsSaving(false);
+      }
+    }, 500); // Debounced API call delay
+  };
 
   return (
     <Box
@@ -61,6 +104,30 @@ export const SingleCheckoutDrawer = () => {
         <SingleServicesCheckout invoiceId={singleCheckoutDrawer} />
         <ProductsCheckout invoiceId={singleCheckoutDrawer} />
         <MoreCheckout invoiceId={singleCheckoutDrawer} />
+      </Box>
+
+      <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+        <Typography sx={{ paddingLeft: "25px" }} fontSize={14} fontWeight={600}>
+          {t('Discount')}
+        </Typography>
+        <TextField
+          variant="outlined"
+          value={discount}
+          onChange={handleDiscountChange}
+          fullWidth
+          type="text"
+          sx={{
+            width: '35%',
+            height: '30px', // Set a specific height for the TextField
+            '& .MuiInputBase-root': {
+              height: '30px', // Set height of the root element to match the TextField height
+            },
+            '& .MuiInputBase-input': {
+              height: '30px', // Set height of the input field
+            },
+            paddingRight: "20px"
+          }}
+        />
       </Box>
 
       <Divider sx={{ mt: 3 }} />
