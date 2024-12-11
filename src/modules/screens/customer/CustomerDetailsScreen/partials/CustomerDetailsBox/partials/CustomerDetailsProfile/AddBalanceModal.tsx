@@ -11,16 +11,12 @@ import {
 } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { useGetCustomerBalance } from 'apis/Customer/customerApi';
-import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { atom, useAtom, useSetAtom } from 'jotai';
 import { useContext, useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-
 import { AppContext } from '@flyksoft/app/App';
 import { Body2, Button, InputText } from '@flyksoft/design/components';
 import { Balance } from '@flyksoft/modules/screens/customer/types';
-import { loginResponseAtom } from 'apis/Login/AuthApi';
 import { useReactToPrint } from 'react-to-print';
-import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import { AddBalancePrintCopy } from './AddBalancePrintCopy';
 
@@ -45,13 +41,10 @@ const AddBalanceModal = ({
   const [amount, setAmount] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(false);
   const theme = useTheme();
-  const { t } = useTranslation();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const updateBalance = useGetCustomerBalance(customerId);
   const setError = useSetAtom(globalErrorAtom);
   const setSuccess = useSetAtom(globalSuccessAtom);
-  const loginResponse = useAtomValue(loginResponseAtom);
-  const branchId = useAtomValue(selectedBranchIdAtom);
   const printRef = useRef<HTMLDivElement>(null); // Ref for the print component
   const { printUpdatedData, setPrintUpdatedData }: any = useContext(AppContext);
 

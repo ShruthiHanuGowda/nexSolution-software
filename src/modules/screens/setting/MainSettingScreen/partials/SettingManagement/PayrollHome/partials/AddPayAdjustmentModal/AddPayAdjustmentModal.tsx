@@ -7,16 +7,6 @@ import { DatePicker } from '@mui/x-date-pickers';
 import { usePayAdjustment } from 'apis/Employee/EmployeeApis';
 import { useForm } from 'react-hook-form';
 
-const valueAdjustment: any = {
-  'adjustment': 'Adjustment',
-  'deduction': 'Deduction',
-  'bonus': 'Bonus',
-  'serviceCommission': 'service commission',
-  'productCommissionn': 'Product commission',
-  'tips': 'Tips',
-  'reimbursement': 'Reimbursement',
-}
-
 export const AddPayAdjustmentModal = (props: {
   onClose: () => void;
   employee: string

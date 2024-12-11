@@ -1,45 +1,44 @@
-import { Typography } from '@mui/material';
-import useMediaQuery from '@mui/material/useMediaQuery';
 import {
-  useEnableAllEmployeesService,
-  useGetAllServiceQueryUpdated,
-  useGetEmployeeServices
-} from 'apis/Employee/EmployeeApis';
-import { useUpdateEmployeesService } from 'apis/Service/serviceApis';
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useLocation, useParams } from 'react-router-dom';
-
-import {
-  Body1,
   Body2,
   Box,
   FormControlLabel,
   Grid,
   Input,
   InputText,
-  Switch,
+  Switch
 } from '@flyksoft/design';
 import { SearchSvg } from '@flyksoft/icons/svg';
-import { Skeleton } from '@mui/material';
+import { Skeleton, Typography } from '@mui/material';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import {
+  // useEnableAllEmployeesService,
+  useGetAllServiceQueryUpdated,
+  useGetEmployeeServices
+} from 'apis/Employee/EmployeeApis';
+import { useUpdateEmployeesService } from 'apis/Service/serviceApis';
 import { useSetAtom } from 'jotai';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLocation, useParams } from 'react-router-dom';
 import { useDebounce } from 'react-use';
 import { globalSuccessAtom } from 'store/jotai/globalAtom';
+const SelectAllModal = lazy(() => import('./SelectAllModal'));
 
 export const EmployeeServices = () => {
   const location = useLocation();
   const segments = location.pathname.split('/');
-  const extractedId = segments[segments.length - 1];
+  // const extractedId = segments[segments.length - 1];
   const matches = useMediaQuery('(max-width:450px)');
   const { id } = useParams();
   const { data: employeeServices, isLoading } = useGetEmployeeServices(id!);
   const [query, setQuery] = useState('');
-  const { dataResult: searchedEmployees, isLoading: isLoadingSearchedEmployees }: any = useGetAllServiceQueryUpdated(query, extractedId);
+  const { dataResult: searchedEmployees, isLoading: isLoadingSearchedEmployees }: any = useGetAllServiceQueryUpdated(query);
   const updateEmployeeServiceMutation = useUpdateEmployeesService();
   const { t } = useTranslation();
   const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
-  const [durations, setDurations] = useState({});
-  const enableAllService = useEnableAllEmployeesService(id!);
+  const [openSelectAll, setOpenSelectAll] = useState<boolean>(false);
+  // const enableAllService = useEnableAllEmployeesService(id!);
+
   const toggleAdditionalOptionsVisibility = (serviceId: string) => {
     setVisibleAdditionalOptions((prevState: any) => {
       if (prevState.includes(serviceId as never)) {
@@ -93,24 +92,16 @@ export const EmployeeServices = () => {
 
   const handleDurationChange = (e, item) => {
     const newDuration = Number(e.target.value);
-
     setUpdateList([...updateList, item?.service?.id]);
-
-
     let newState = state.map(s => {
-
       for (const service of s.services) {
 
         if (service?.service?.id == item?.service?.id) {
           service.duration = newDuration;
         }
       }
-
       return s;
     });
-
-
-
     setState(newState);
 
   };
@@ -119,9 +110,6 @@ export const EmployeeServices = () => {
   const handlePriceChange = (e, item) => {
     const newPrice = Number(e.target.value);
     setUpdateList([...updateList, item?.service?.id]);
-
-
-
     let newState = state.map(s => {
       for (const service of s.services) {
 
@@ -131,9 +119,7 @@ export const EmployeeServices = () => {
       }
       return s
     });
-
     setState(newState);
-
   };
 
   useDebounce(async () => {
@@ -146,7 +132,6 @@ export const EmployeeServices = () => {
         for (const service of item.services) {
 
           if (updateList.includes(service.service.id)) {
-
             await updateEmployeeServiceMutation.mutateAsync({
               employeeId: id!,
               updatedService: {
@@ -183,9 +168,17 @@ export const EmployeeServices = () => {
     setUpdateList([]);
   }, 1000, [state]);
 
-
   return (
     <>
+      <Suspense fallback={null}>
+        <SelectAllModal
+          EmployeeId={id!}
+          open={openSelectAll}
+          onClose={() => setOpenSelectAll(false)}
+          items={searchedEmployees?.results?.map(item => { return { id: item.id, label: item.name } })} />
+      </Suspense>
+
+
       {isLoading &&
         <Box>
           <Skeleton variant="rounded" sx={{ mt: 2 }} width={'96%'} height={220} />
@@ -195,7 +188,6 @@ export const EmployeeServices = () => {
 
         </Box>
       }
-
       <Box
         sx={{
           display: 'flex',           // Use flexbox to align items
@@ -239,7 +231,7 @@ export const EmployeeServices = () => {
             cursor: 'pointer',
           }}
           fontSize={{ lg: 16, xs: 14 }}
-          onClick={() => enableAllService.mutate()}
+          onClick={() => setOpenSelectAll(true)}
         >
           {t('Select All')}
         </Typography>
@@ -257,7 +249,7 @@ export const EmployeeServices = () => {
                 mt: 2,
               }}
             >
-              <Body1 sx={{ fontWeight: 600 }}>{cat?.categoryName}</Body1>
+              {/* <Body1 sx={{ fontWeight: 600 }}>{cat?.categoryName}</Body1> */}
               {/* <ButtonBase>
               <Body1
                 sx={{

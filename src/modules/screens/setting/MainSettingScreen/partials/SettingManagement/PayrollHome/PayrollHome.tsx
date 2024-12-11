@@ -151,6 +151,7 @@ export const PayrollHome = () => {
               }}
               mb={1}
             >
+
               {t('Employee')}
             </Body2>
             <Select
@@ -250,10 +251,8 @@ export const PayrollHome = () => {
 };
 
 const StyledDatePicker = styled(DatePicker)({
-
   '& .MuiButtonBase-root': {
     border: 0,
     boxShadow: 'unset',
   },
-
 });

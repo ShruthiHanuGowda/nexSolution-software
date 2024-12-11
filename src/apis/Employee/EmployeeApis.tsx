@@ -200,7 +200,6 @@ export interface SetEmployeeSalaryCommissionRequest {
 }
 
 interface ActiveCommissionTypes {
-
   enableServiceCommission: boolean,
   enableProductCommission: boolean,
   enableHourlyCommission: boolean,
@@ -230,7 +229,6 @@ async function employeeApis(
 };
 export const useGetEmployees = (query?: string, archived?: boolean) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
-
   return useQuery<TPaginatedAPIResult<TEmployee>>({
     queryKey: ['employees', archived, query, branchId],
     queryFn: () =>
@@ -305,35 +303,25 @@ const fetchEmployeeServices = async (
   return response.json() as Promise<GetEmployeeServicesResponse>;
 };
 
-export const useGetAllServiceQueryUpdated = (query: string, extractedId: string) => {
+export const useGetAllServiceQueryUpdated = (query: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
-  const { data: dataResult, isLoading } = useQuery<{
-    enableProcessingAndFinishingTime: boolean;
-    enableBufferTime: boolean;
-    results: TService[];
-  }>(['servicesQuery', query, branchId], async () => {
-    if (!query) return; // Prevent fetching when query is empty
-    const response = await axios.get(`${BASE_URL}/employee/${extractedId}/servicesInformation?search=${query}`, {
+  const { data: dataResult, isLoading } = useQuery<{ results: TService[] }>(['servicesQuery', query, branchId], async () => {
+    const response = await axios.get(`${BASE_URL}/search/service/${query}`, {
       headers: {
         'Content-Type': 'application/json',
         branchId: branchId,
       },
     });
     return response.data;
-  }, {
-    enabled: !!query // Only run if query is truthy
   });
-
   return { dataResult, isLoading };
 };
 
 export const useGetEmployeeServices = (employeeId: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
-
   return useQuery(
     ['employeeServices', employeeId, branchId],
-
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
@@ -1536,4 +1524,51 @@ export const useHandleSalaryCommission = () => {
     },
   });
   return mutation;
+};
+
+export const useBatchEmployee = () => {
+  const setAlert = useSetAtom(alertAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  const {
+    mutateAsync: patchBatchEmployee,
+    isLoading,
+    isError,
+    isSuccess,
+    data, // Capture response data
+  } = useMutation({
+    mutationKey: ['update-batch', branchId],
+    mutationFn: async (data: any) => {
+      const response = await axios.patch(`${BASE_URL}/batchEdit/employeeServices`, data, {
+        headers: {
+          branchId: branchId,
+        },
+      });
+      return response.data; // Return the response data
+    },
+    onSuccess: () => {
+      setAlert({
+        open: true,
+        message: 'updated successfully!',
+        severity: 'success',
+      });
+    },
+    onError: (e: unknown) => {
+      if (isAxiosError(e)) {
+        setAlert({
+          open: true,
+          message: e.response?.data?.error || 'An error occurred',
+          severity: 'error',
+        });
+      } else {
+        setAlert({
+          open: true,
+          message: 'An unexpected error occurred',
+          severity: 'error',
+        });
+      }
+    },
+  });
+
+  return { patchBatchEmployee, isLoading, isError, isSuccess, data }; // Return response data
 };

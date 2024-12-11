@@ -5,6 +5,7 @@ import { TextField as MuiTextField } from '@mui/material';
 import { Box, WidgetRenderer } from '@flyksoft/design';
 
 import type { InputTextProps } from './types';
+
 const TextFieldComponent: ForwardRefRenderFunction<
   HTMLDivElement,
   InputTextProps
