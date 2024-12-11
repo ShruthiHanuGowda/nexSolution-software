@@ -19,58 +19,26 @@ export const FormNameChange = (props) => {
   const { formListId }: any = useContext(AppContext)
   const theme = useTheme();
 
-
   const handleClick = async () => {
-    // Dispatch the action to add item
-    // dispatch(addItem('name'));
-
-    // Prepare the data for the PUT request
     const data =
     {
-      "type": "Name",
+      "type": "text",
       "askForPronouns": isRequiredAsk,
       "required": isRequired,
       "label": "First/Last Name",
       "placeholder": "Enter your name",
-      "connectToCustomer": true,
-      "options": [
-        "string"
-      ],
-      "text": "string",
-      "showAppointmentDetail": true
     }
-    // Add any other necessary fields here
-
 
     try {
       const url = `${BASE_URL}/form/${formListId}/items`
+      const response = await axios.patch(url, data); // Replace with your API endpoint
+      console.log('ccc', response)
+    } catch (error) {}
 
-      const response = await axios.patch(`${BASE_URL}/form/${formListId}/items`, data); // Replace with your API endpoint
-
-      // // Optionally, you could also call props.onChange() here to update the parent
-      // props.onChange('First/Last Name');
-    } catch (error) {
-
-      // Handle error appropriately (e.g., show an error message to the user)
-    }
-
-    // try {
-    //   const response = await axios.put(`${ApiURL}/form`, {
-    //     id: formListId,
-    //     name: formDetails.name,
-    //     description: formDetails.description,
-    //   });
-
-    //   // Update form list after saving
-    //   await fetchFormList(); // Re-fetch or update form list state
-    // } catch (error) {
-    //   console.error('Error saving details:', error);
-    // }
   };
 
   const handleChange = (event) => {
     setIsRequired(event.target.checked); // Update state based on switch position
-
   };
 
 
@@ -132,7 +100,8 @@ export const FormNameChange = (props) => {
           </Grid>
           <Grid item>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-              <Button variant='outlined' onClick={() => props.onChange()}>Cancel</Button>
+              <Button variant='outlined' sx={{ borderRadius: '10px !important' }}
+                onClick={() => props.onChange()}>Cancel</Button>
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
