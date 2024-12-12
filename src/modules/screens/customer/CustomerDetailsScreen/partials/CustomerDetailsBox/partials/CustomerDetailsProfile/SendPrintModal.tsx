@@ -667,7 +667,8 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                                                                     {row.actualPrice}
                                                                 </TableCell>
                                                                 <TableCell align='center'>
-                                                                    {row.actualPrice - row.discountedPrice}
+                                                                    {/* {(Number(row?.actualPrice) - Number(row?.discountedPrice)).toFixed(2)} */}
+                                                                    {(Math.floor((Number(row?.actualPrice) - Number(row?.discountedPrice)) * 100) / 100).toFixed(2)}
                                                                 </TableCell>
                                                                 {!receiptOptions?.enableHideVat && (
                                                                     <TableCell align='center'>
