@@ -44,7 +44,6 @@ export const employeePermissionsAtom = atom({
   viewIndividualConversations: false,
   manageProducts: false,
   managePurchaseOrders: false,
-  accessCompanyReports: false,
   manageResources: false,
   viewResourcesOnCalendar: false,
   refundPayments: false,
@@ -94,7 +93,33 @@ export const employeePermissionsAtom = atom({
   employeeAccessService: false,
   resourceAccessService: false,
   customAccessService: false,
-  onlineAccessService: false
+  onlineAccessService: false,
+  salesReport: false,
+  serviceSales: false,
+  productSales: false,
+  salesForecast: false,
+  employeeSales: false,
+  bookingRebooking: false,
+  daysOff: false,
+  giftCardSale: false,
+  giftCardUsage: false,
+  membershipSale: false,
+  membershipCancellation: false,
+  packageSummary: false,
+  packagesSale: false,
+  paymentSummary: false,
+  paymentDetail: false,
+  refund: false,
+  productInventory: false,
+  purchaseDetailDate: false,
+  stockValue: false,
+  itemPurchaseDetail: false,
+  backbar: false,
+  cashflow: false,
+  businessIntelligenceAppointment: false,
+  businessIntelligenceForecast: false,
+  customerRetention: false,
+  appointmentCancellation: false,
 });
 
 type permType = {
@@ -125,7 +150,32 @@ type permType = {
   //   sendMessages: boolean;
   // };
   reports: {
-    accessCompanyReports: boolean;
+    salesReport: boolean;
+    serviceSales: boolean;
+    productSales: boolean;
+    salesForecast: boolean;
+    employeeSales: boolean;
+    bookingRebooking: boolean;
+    daysOff: boolean;
+    giftCardSale: boolean;
+    giftCardUsage: boolean;
+    membershipSale: boolean;
+    membershipCancellation: boolean;
+    packageSummary: boolean;
+    packagesSale: boolean;
+    paymentSummary: boolean;
+    paymentDetail: boolean;
+    refund: boolean;
+    productInventory: boolean;
+    purchaseDetailDate: boolean;
+    stockValue: boolean;
+    itemPurchaseDetail: boolean;
+    backbar: boolean;
+    cashflow: boolean;
+    businessIntelligenceAppointment: boolean;
+    businessIntelligenceForecast: boolean;
+    customerRetention: boolean;
+    appointmentCancellation: boolean;
   };
   products: {
     manageProducts: boolean;
@@ -268,7 +318,6 @@ export const EmployeePermissions = () => {
             false,
           manageProducts: permissions.products.manageProducts,
           managePurchaseOrders: permissions.products.managePurchaseOrders,
-          accessCompanyReports: permissions.reports.accessCompanyReports,
           manageResources: permissions.resources.manageResources,
           viewResourcesOnCalendar:
             permissions.resources.viewResourcesOnCalendar,
@@ -327,7 +376,33 @@ export const EmployeePermissions = () => {
           employeeAccessService: permissions.services.employeeAccess,
           resourceAccessService: permissions.services.resourceAccess,
           customAccessService: permissions.services.customAccessService,
-          onlineAccessService: permissions.services.onlineAccessService
+          onlineAccessService: permissions.services.onlineAccessService,
+          salesReport: permissions.reports.salesReport,
+          serviceSales: permissions.reports.serviceSales,
+          productSales: permissions.reports.productSales,
+          salesForecast: permissions.reports.salesForecast,
+          employeeSales: permissions.reports.employeeSales,
+          bookingRebooking: permissions.reports.bookingRebooking,
+          daysOff: permissions.reports.daysOff,
+          giftCardSale: permissions.reports.giftCardSale,
+          giftCardUsage: permissions.reports.giftCardUsage,
+          membershipSale: permissions.reports.membershipSale,
+          membershipCancellation: permissions.reports.membershipCancellation,
+          packageSummary: permissions.reports.packageSummary,
+          packagesSale: permissions.reports.packagesSale,
+          paymentSummary: permissions.reports.paymentSummary,
+          paymentDetail: permissions.reports.paymentDetail,
+          refund: permissions.reports.refund,
+          productInventory: permissions.reports.productInventory,
+          purchaseDetailDate: permissions.reports.purchaseDetailDate,
+          stockValue: permissions.reports.stockValue,
+          itemPurchaseDetail: permissions.reports.itemPurchaseDetail,
+          backbar: permissions.reports.backbar,
+          cashflow: permissions.reports.cashflow,
+          businessIntelligenceAppointment: permissions.reports.businessIntelligenceAppointment,
+          businessIntelligenceForecast: permissions.reports.businessIntelligenceForecast,
+          customerRetention: permissions.reports.customerRetention,
+          appointmentCancellation: permissions.reports.appointmentCancellation,
         });
       }
     }
@@ -428,7 +503,32 @@ export const EmployeePermissions = () => {
           <PermissionReports
             employee={id!}
             props={{
-              accessCompanyReports: employeePermission.accessCompanyReports,
+              salesReport: employeePermission.salesReport,
+              serviceSales: employeePermission.serviceSales,
+              productSales: employeePermission.productSales,
+              salesForecast: employeePermission.salesForecast,
+              employeeSales: employeePermission.employeeSales,
+              bookingRebooking: employeePermission.bookingRebooking,
+              daysOff: employeePermission.daysOff,
+              giftCardSale: employeePermission.giftCardSale,
+              giftCardUsage: employeePermission.giftCardUsage,
+              membershipSale: employeePermission.membershipSale,
+              membershipCancellation: employeePermission.membershipCancellation,
+              packageSummary: employeePermission.packageSummary,
+              packagesSale: employeePermission.packagesSale,
+              paymentSummary: employeePermission.paymentSummary,
+              paymentDetail: employeePermission.paymentDetail,
+              refund: employeePermission.refund,
+              productInventory: employeePermission.productInventory,
+              purchaseDetailDate: employeePermission.purchaseDetailDate,
+              stockValue: employeePermission.stockValue,
+              itemPurchaseDetail: employeePermission.itemPurchaseDetail,
+              backbar: employeePermission.backbar,
+              cashflow: employeePermission.cashflow,
+              businessIntelligenceAppointment: employeePermission.businessIntelligenceAppointment,
+              businessIntelligenceForecast: employeePermission.businessIntelligenceForecast,
+              customerRetention: employeePermission.customerRetention,
+              appointmentCancellation: employeePermission.appointmentCancellation,
             }}
           />
           <PermissionProducts

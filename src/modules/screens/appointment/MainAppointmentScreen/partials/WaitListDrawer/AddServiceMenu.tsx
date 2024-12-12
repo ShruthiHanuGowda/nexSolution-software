@@ -1,8 +1,3 @@
-import { useGetSearchServiceQuery } from 'apis/Service/serviceApis';
-import { useAtom } from 'jotai';
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-
 import {
   Autocomplete,
   Body2,
@@ -10,20 +5,19 @@ import {
   InputText,
 } from '@flyksoft/design/components';
 import { AddSquare } from '@flyksoft/icons/svg';
-
+import { useGetSearchServiceQuery } from 'apis/Service/serviceApis';
+import { useAtom } from 'jotai';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { waitlistFilterAtom } from '../WaitListDrawer';
-
 import ServiceComponent from './AddServiceMenu/ServiceComponent';
 
 const AddServiceMenu = () => {
   const [serviceQuery, setServiceQuery] = useState(' ');
   const [services, setServices] = useState([]);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
-
   const [waitlistFilter, setWaitlistFilter] = useAtom(waitlistFilterAtom);
-
   const { data: searchService } = useGetSearchServiceQuery(serviceQuery);
-
   const { t } = useTranslation();
 
   const serviceList =

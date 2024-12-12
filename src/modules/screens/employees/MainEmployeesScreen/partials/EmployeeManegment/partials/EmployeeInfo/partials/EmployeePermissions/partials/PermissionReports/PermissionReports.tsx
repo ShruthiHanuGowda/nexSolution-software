@@ -11,36 +11,150 @@ export const PermissionReports = ({
   props,
   employee
 }: {
-  props: { accessCompanyReports: boolean },
+  props: {
+    salesReport: boolean;
+    serviceSales: boolean;
+    productSales: boolean;
+    salesForecast: boolean;
+    employeeSales: boolean;
+    bookingRebooking: boolean;
+    daysOff: boolean;
+    giftCardSale: boolean;
+    giftCardUsage: boolean;
+    membershipSale: boolean;
+    membershipCancellation: boolean;
+    packageSummary: boolean;
+    packagesSale: boolean;
+    paymentSummary: boolean;
+    paymentDetail: boolean;
+    refund: boolean;
+    productInventory: boolean;
+    purchaseDetailDate: boolean;
+    stockValue: boolean;
+    itemPurchaseDetail: boolean;
+    backbar: boolean;
+    cashflow: boolean;
+    businessIntelligenceAppointment: boolean;
+    businessIntelligenceForecast: boolean;
+    customerRetention: boolean;
+    appointmentCancellation: boolean;
+  },
   employee: string
 }) => {
-
   const [employeePermissions, setEmployeePermission] = useAtom(employeePermissionsAtom);
   const { updateEmployeePermissions } = useGetUpdateEmployeePermissions(employee);
   const { t } = useTranslation();
   const [dropDown, setDropDown] = useState(false);
-  const [toggleSelect, setToggleSelect] = useState(props.accessCompanyReports); // Initialize with the prop value
+  const [toggleSelect, setToggleSelect] = useState(false); // Initialize with the prop value
 
-  // Update the main toggle based on the props received
   useEffect(() => {
-    setToggleSelect(props.accessCompanyReports);
-  }, [props.accessCompanyReports]);
+    const servicePermissions = [
+      "salesReport",
+      "serviceSales",
+      "productSales",
+      "salesForecast",
+      "employeeSales",
+      'bookingRebooking',
+      "daysOff",
+      'giftCardSale',
+      'giftCardUsage',
+      'membershipSale',
+      'membershipCancellation',
+      'packageSummary',
+      'packagesSale',
+      'paymentSummary',
+      'paymentDetail',
+      'refund',
+      'productInventory',
+      'purchaseDetailDate',
+      'stockValue',
+      'itemPurchaseDetail',
+      'backbar',
+      'cashflow',
+      'businessIntelligenceAppointment',
+      'businessIntelligenceForecast',
+      'customerRetention',
+      'appointmentCancellation',
+    ];
+
+    const anyPermissionOn = servicePermissions.some(permission => employeePermissions[permission]);
+    setToggleSelect(anyPermissionOn); // Set the main toggle to true if any individual permission is true
+  }, [employeePermissions]);
 
   const handleAllPermission = () => {
-    const newToggleSelect = !toggleSelect;
-    setToggleSelect(newToggleSelect);
+    const newToggleSelect = !toggleSelect; // Toggle the main switch
 
-    // Update permissions in state and API
+    // Define an array of the keys for the relevant calendar permissions
+    const servicePermissions = [
+      "salesReport",
+      "serviceSales",
+      "productSales",
+      "salesForecast",
+      "employeeSales",
+      'bookingRebooking',
+      "daysOff",
+      'giftCardSale',
+      'giftCardUsage',
+      'membershipSale',
+      'membershipCancellation',
+      'packageSummary',
+      'packagesSale',
+      'paymentSummary',
+      'paymentDetail',
+      'refund',
+      'productInventory',
+      'purchaseDetailDate',
+      'stockValue',
+      'itemPurchaseDetail',
+      'backbar',
+      'cashflow',
+      'businessIntelligenceAppointment',
+      'businessIntelligenceForecast',
+      'customerRetention',
+      'appointmentCancellation',
+    ];
+
+    // // Create updated permissions object based on the new toggle state
+    const updatedPermissions = servicePermissions.reduce((acc, permission) => {
+      acc[permission] = newToggleSelect; // Set all calendar permissions to the new toggle state
+      return acc;
+    }, {});
+
+    // // Update employee permissions in local state and the backend
     setEmployeePermission((prevState) => ({
       ...prevState,
-      accessCompanyReports: newToggleSelect,
+      ...updatedPermissions,
     }));
 
     updateEmployeePermissions({
       ...employeePermissions,
-      accessCompanyReports: newToggleSelect,
+      ...updatedPermissions,
     });
+
+    // Update the toggle state
+    setToggleSelect(newToggleSelect);
   };
+
+  // Update the main toggle based on the props received
+  // useEffect(() => {
+  //   setToggleSelect(props.accessCompanyReports);
+  // }, [props.accessCompanyReports]);
+
+  // const handleAllPermission = () => {
+  //   const newToggleSelect = !toggleSelect;
+  //   setToggleSelect(newToggleSelect);
+
+  //   // Update permissions in state and API
+  //   setEmployeePermission((prevState) => ({
+  //     ...prevState,
+  //     accessCompanyReports: newToggleSelect,
+  //   }));
+
+  //   updateEmployeePermissions({
+  //     ...employeePermissions,
+  //     accessCompanyReports: newToggleSelect,
+  //   });
+  // };
 
   return (
     <Box
@@ -92,11 +206,11 @@ export const PermissionReports = ({
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                salesReport: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                salesReport: e.target.checked
               });
             }}
             label={
@@ -107,17 +221,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Sales reports')}
-            checked={props.accessCompanyReports}
+            checked={props.salesReport}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                serviceSales: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                serviceSales: e.target.checked
               });
             }}
             label={
@@ -128,17 +242,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Service Sales reports')}
-            checked={props.accessCompanyReports}
+            checked={props.serviceSales}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                productSales: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                productSales: e.target.checked
               });
             }}
             label={
@@ -149,17 +263,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Product Sales reports')}
-            checked={props.accessCompanyReports}
+            checked={props.productSales}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                salesForecast: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                salesForecast: e.target.checked
               });
             }}
             label={
@@ -170,17 +284,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Sales Forecast reports')}
-            checked={props.accessCompanyReports}
+            checked={props.salesForecast}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                employeeSales: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                employeeSales: e.target.checked
               });
             }}
             label={
@@ -191,17 +305,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Employee Sales reports')}
-            checked={props.accessCompanyReports}
+            checked={props.employeeSales}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                bookingRebooking: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                bookingRebooking: e.target.checked
               });
             }}
             label={
@@ -212,17 +326,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Booking & Rebooking reports')}
-            checked={props.accessCompanyReports}
+            checked={props.bookingRebooking}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                daysOff: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                daysOff: e.target.checked
               });
             }}
             label={
@@ -233,17 +347,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Days Off reports')}
-            checked={props.accessCompanyReports}
+            checked={props.daysOff}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                giftCardSale: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                giftCardSale: e.target.checked
               });
             }}
             label={
@@ -254,17 +368,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Gift Cards Sales reports')}
-            checked={props.accessCompanyReports}
+            checked={props.giftCardSale}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                giftCardUsage: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                giftCardUsage: e.target.checked
               });
             }}
             label={
@@ -275,17 +389,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Gift Cards Usage reports')}
-            checked={props.accessCompanyReports}
+            checked={props.giftCardUsage}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                membershipSale: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                membershipSale: e.target.checked
               });
             }}
             label={
@@ -296,17 +410,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Memberships Sales reports')}
-            checked={props.accessCompanyReports}
+            checked={props.membershipSale}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                membershipCancellation: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                membershipCancellation: e.target.checked
               });
             }}
             label={
@@ -317,17 +431,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Memberships Cancellation reports')}
-            checked={props.accessCompanyReports}
+            checked={props.membershipCancellation}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                packageSummary: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                packageSummary: e.target.checked
               });
             }}
             label={
@@ -338,17 +452,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Packages Summary reports')}
-            checked={props.accessCompanyReports}
+            checked={props.packageSummary}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                packagesSale: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                packagesSale: e.target.checked
               });
             }}
             label={
@@ -359,17 +473,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Packages Sales reports')}
-            checked={props.accessCompanyReports}
+            checked={props.packagesSale}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                paymentSummary: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                paymentSummary: e.target.checked
               });
             }}
             label={
@@ -380,17 +494,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Payment Summary reports')}
-            checked={props.accessCompanyReports}
+            checked={props.paymentSummary}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                paymentDetail: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                paymentDetail: e.target.checked
               });
             }}
             label={
@@ -401,17 +515,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Payment Details reports')}
-            checked={props.accessCompanyReports}
+            checked={props.paymentDetail}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                refund: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                refund: e.target.checked
               });
             }}
             label={
@@ -422,17 +536,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Refund reports')}
-            checked={props.accessCompanyReports}
+            checked={props.refund}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                productInventory: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                productInventory: e.target.checked
               });
             }}
             label={
@@ -443,17 +557,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Product Inventory reports')}
-            checked={props.accessCompanyReports}
+            checked={props.productInventory}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                purchaseDetailDate: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                purchaseDetailDate: e.target.checked
               });
             }}
             label={
@@ -464,17 +578,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Purchase Details Date Range reports')}
-            checked={props.accessCompanyReports}
+            checked={props.purchaseDetailDate}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                stockValue: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                stockValue: e.target.checked
               });
             }}
             label={
@@ -485,17 +599,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Stock Value Report On Current Date reports')}
-            checked={props.accessCompanyReports}
+            checked={props.stockValue}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                itemPurchaseDetail: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                itemPurchaseDetail: e.target.checked
               });
             }}
             label={
@@ -506,17 +620,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Item Purchase Details In Date Range reports')}
-            checked={props.accessCompanyReports}
+            checked={props.itemPurchaseDetail}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                backbar: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                backbar: e.target.checked
               });
             }}
             label={
@@ -527,17 +641,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Backbar Report reports')}
-            checked={props.accessCompanyReports}
+            checked={props.backbar}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                cashflow: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                cashflow: e.target.checked
               });
             }}
             label={
@@ -548,17 +662,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Cashflow reports')}
-            checked={props.accessCompanyReports}
+            checked={props.cashflow}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                businessIntelligenceAppointment: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                businessIntelligenceAppointment: e.target.checked
               });
             }}
             label={
@@ -569,17 +683,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Business Intelligence: Appointments reports')}
-            checked={props.accessCompanyReports}
+            checked={props.businessIntelligenceAppointment}
           />
-          <SwitchChangerLongType
+          {/* <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                businessIntelligenceAppointment: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                businessIntelligenceAppointment: e.target.checked
               });
             }}
             label={
@@ -590,17 +704,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Business Intelligence Sales reports')}
-            checked={props.accessCompanyReports}
-          />
+            checked={props.businessIntelligenceAppointment}
+          /> */}
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                businessIntelligenceForecast: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                businessIntelligenceForecast: e.target.checked
               });
             }}
             label={
@@ -611,17 +725,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Business Intelligence Forecast reports')}
-            checked={props.accessCompanyReports}
+            checked={props.businessIntelligenceForecast}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                customerRetention: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                customerRetention: e.target.checked
               });
             }}
             label={
@@ -632,17 +746,17 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Customer Retention reports')}
-            checked={props.accessCompanyReports}
+            checked={props.customerRetention}
           />
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
-                accessCompanyReports: e.target.checked,
+                appointmentCancellation: e.target.checked,
               }));
               updateEmployeePermissions({
                 ...employeePermissions,
-                accessCompanyReports: e.target.checked
+                appointmentCancellation: e.target.checked
               });
             }}
             label={
@@ -653,7 +767,7 @@ export const PermissionReports = ({
               </>
             }
             subTitle={t('Grants access to Appointment Cancellation reports')}
-            checked={props.accessCompanyReports}
+            checked={props.appointmentCancellation}
           />
         </Box>
       )}

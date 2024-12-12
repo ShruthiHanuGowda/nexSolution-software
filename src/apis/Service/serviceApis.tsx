@@ -746,6 +746,7 @@ export const useGetEmployeesSearch = (query: string) => {
 };
 
 export const useGetSearchServiceQuery = (query: string) => {
+  console.log("search query", query)
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
