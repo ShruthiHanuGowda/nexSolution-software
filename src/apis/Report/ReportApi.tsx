@@ -296,7 +296,7 @@ export const appointmentReportDownloadApi = async (query: purchaseReportRequest,
 }
 
 
-export const cashflowReportDownloadApi = async (query: purchaseReportRequest): Promise<
+export const cashflowReportDownloadApi = async (query: purchaseReportRequest, branchId: string): Promise<
   {
     file: string
   }> => {
@@ -304,6 +304,10 @@ export const cashflowReportDownloadApi = async (query: purchaseReportRequest): P
     ...query, startDate: (query.startDate),
     endDate: query.endDate ? (query.endDate) : null,
     export: true
+  }, {
+    headers: {
+      branchId
+    }
   });
   if (response.status !== 200) {
     throw new Error(response.statusText);
@@ -804,8 +808,12 @@ export const appointmentReportApi = async (query: purchaseReportRequest, branchI
   return response.data;
 }
 
-export const cashflowReportApi = async (query: purchaseReportRequest): Promise<cashflowReportResponse> => {
-  const response = await axios.post(`${BASE_URL}/cashFlowReport`, query);
+export const cashflowReportApi = async (query: purchaseReportRequest, branchId: string): Promise<cashflowReportResponse> => {
+  const response = await axios.post(`${BASE_URL}/cashFlowReport`, query, {
+    headers: {
+      branchId
+    }
+  });
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }

@@ -6,19 +6,22 @@ import { cashflowReportDownloadApi, purchaseReportRequest } from 'apis/Report/Re
 import { useCashflowReport } from 'apis/Report/useReport';
 import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
+import { useAtomValue } from 'jotai';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { CashflowTable } from './partials/CashflowTable/CashflowTable';
 
 export const Cashflow = () => {
+  const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
   });
   const { data, isLoading } = useCashflowReport(filterValue);
   const DownloadSaledReport = async () => {
-    const url = await cashflowReportDownloadApi(filterValue);
+    const url = await cashflowReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'cashFlowReport');
   };
   return (

@@ -120,9 +120,10 @@ export const useCashflowReport = (
   data: purchaseReportRequest,
   options?: any
 ) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<cashflowReportResponse>(
-    ['reports', 'productInventoryReport', data],
-    async () => await cashflowReportApi(data),
+    ['reports', 'productInventoryReport', data, branchId],
+    async () => await cashflowReportApi(data, branchId ?? ''),
     options
   );
   return result;
