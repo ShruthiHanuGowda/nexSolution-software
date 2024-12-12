@@ -24,8 +24,6 @@ const SideBarSectionsArray = () => {
       }}
     >
       <Grid item alignItems='start' justifyContent='start'>
-
-
         <Button
           sx={{
             borderRadius: (theme) => theme.spacing(1.5),

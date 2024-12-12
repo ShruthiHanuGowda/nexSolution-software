@@ -29,7 +29,7 @@ import {
   useGetServiceDetailsQuery,
   useUpdateServiceMutation,
 } from 'apis/Service/serviceApis';
-import { useGetBranches, useGetServiceID } from 'apis/settings/Business/branch';
+import { useGetBranches } from 'apis/settings/Business/branch';
 import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { Formik, useFormik } from 'formik';
 import { atom, useAtom, useAtomValue } from 'jotai';
@@ -122,7 +122,7 @@ export const AddService = () => {
   const parts = url.split('/');
   const itemId = parts[parts.length - 3]; // Get the second last segment
 
-  const { branch } = useGetServiceID(itemId as string);
+  // const { branch } = useGetServiceID(itemId as string);
   const [proccesingTime, setProccesingTime] = useState<boolean>(false);
   const [showServicePriceHome, setShowServicePriceHome] = useState(false);
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -132,7 +132,9 @@ export const AddService = () => {
   const [loading, setLoading] = useAtom(localLoadingAtom);
   const { id } = useParams();
   const { extractFileName, setExtractFileName, extractFileURL, setExtractFileURL }: any = useContext(AppContext);
-  const { data: serviceDetail, isLoading, refetch } = useGetServiceDetailsQuery(id!);
+  const { data: serviceDetail, isLoading, refetch } = id
+    ? useGetServiceDetailsQuery(id) // Only call the hook if id is defined
+    : { data: null, isLoading: false, refetch: () => { } };
   const { data: uploadedURL } = useUploadImages();
   const uploadedData = uploadedURL?.results?.map((item) => item.url)
 

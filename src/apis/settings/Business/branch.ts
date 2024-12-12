@@ -59,7 +59,7 @@ export const useEditBranch = () => {
 };
 
 export const useGetServiceID = (branchId?: string) => {
-
+  console.log("is it me")
   const setAlert = useSetAtom(alertAtom);
   const { data: branch, isLoading } = useQuery({
     queryKey: ['branch', branchId],

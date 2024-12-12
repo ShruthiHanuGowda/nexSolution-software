@@ -565,6 +565,7 @@ export const useDeleteServiceMutation = () => {
 };
 
 export const useGetServiceDetailsQuery = (serviceId: string) => {
+  console.log("am i called now", serviceId)
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
 
