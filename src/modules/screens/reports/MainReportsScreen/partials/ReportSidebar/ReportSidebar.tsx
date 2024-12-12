@@ -1,10 +1,9 @@
-import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router-dom';
-
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
 import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { ROUTES } from '@flyksoft/routes/router';
+import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 export const ReportSideBar = () => {
   const location = useLocation();
@@ -194,7 +193,15 @@ export const ReportSideBar = () => {
 
   return (
     <SideBar noBorder={true}>
-      <Grid container p={2} direction='column'>
+      <Grid container
+        p={2}
+        direction='row'
+        sx={{
+          maxHeight: 'calc(100vh - 64px)', // Adjust this as needed for the height of your page
+          overflowY: 'auto', // Enables vertical scrolling
+          overflowX: 'hidden',
+          padding: 0,
+        }}>
         {SideBarItem.map((item) => {
           return (
             <Body2
@@ -204,6 +211,8 @@ export const ReportSideBar = () => {
                 color:
                   isActive(item.url) || !item.disabled ? '#101010' : '#808080',
                 cursor: 'pointer',
+                display: 'block',
+                width: '100%',
               }}
               mt={3}
               onClick={() => {

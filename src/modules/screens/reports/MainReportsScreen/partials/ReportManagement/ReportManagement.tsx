@@ -1,9 +1,7 @@
+import { Box, Grid } from '@flyksoft/design';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
-import useMediaQuery from '@mui/material/useMediaQuery';
-
-import { Box, Grid } from '@flyksoft/design';
-
 import { ReportSideBar } from '../ReportSidebar/ReportSidebar';
 
 export const ReportManegement = (props: { outlet: ReactNode }) => {
@@ -33,7 +31,8 @@ export const ReportManegement = (props: { outlet: ReactNode }) => {
           sx={{
             background: (theme) => theme.palette.background.paper,
             display: isEmployeeInfo && matches ? 'none' : '',
-            maxHeight: 'auto',
+            maxHeight: '100vh',
+            overflowY: 'auto',
             overflow: 'scroll',
             border: '0',
           }}

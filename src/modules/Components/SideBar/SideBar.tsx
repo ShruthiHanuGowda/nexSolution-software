@@ -1,13 +1,6 @@
-import { useLocation, useNavigate } from 'react-router-dom';
-
 import { Grid } from '@flyksoft/design/components/importer';
 
 export const SideBar = ({ children, lean = false, noBorder = false }) => {
-  const location = useLocation();
-  const isActive = (path) => {
-    return location.pathname.includes(path);
-  };
-  const navigate = useNavigate();
   return (
     <Grid
       container
@@ -17,12 +10,15 @@ export const SideBar = ({ children, lean = false, noBorder = false }) => {
           ? '0'
           : (theme) => `2px solid ${theme.palette.grey[300]}`,
         height: '100%',
+        width: '100%',
         borderTop: 'none',
-        overFlow: 'hidden',
+        flexDirection: 'column',
+        overflowX: 'hidden',
+        paddingRight: "0px !important"
       }}
       mt={0}
       p={lean ? 0 : 1}
-      direction='column'
+    // direction='column'
     >
       {children}
     </Grid>
