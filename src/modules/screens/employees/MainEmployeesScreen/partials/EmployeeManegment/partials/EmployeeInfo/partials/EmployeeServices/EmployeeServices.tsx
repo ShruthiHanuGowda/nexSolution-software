@@ -11,7 +11,6 @@ import { SearchSvg } from '@flyksoft/icons/svg';
 import { Skeleton, Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
-  // useEnableAllEmployeesService,
   useGetAllServiceQueryUpdated,
   useGetEmployeeServices
 } from 'apis/Employee/EmployeeApis';
@@ -19,25 +18,22 @@ import { useUpdateEmployeesService } from 'apis/Service/serviceApis';
 import { useSetAtom } from 'jotai';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useDebounce } from 'react-use';
 import { globalSuccessAtom } from 'store/jotai/globalAtom';
 const SelectAllModal = lazy(() => import('./SelectAllModal'));
 
 export const EmployeeServices = () => {
-  const location = useLocation();
-  const segments = location.pathname.split('/');
-  // const extractedId = segments[segments.length - 1];
   const matches = useMediaQuery('(max-width:450px)');
   const { id } = useParams();
   const { data: employeeServices, isLoading } = useGetEmployeeServices(id!);
   const [query, setQuery] = useState('');
-  const { dataResult: searchedEmployees, isLoading: isLoadingSearchedEmployees }: any = useGetAllServiceQueryUpdated(query);
+  const [debouncedQuery, setDebouncedQuery] = useState(query);
+  const { dataResult: searchedEmployees, isLoading: isLoadingSearchedEmployees }: any = useGetAllServiceQueryUpdated(id!, debouncedQuery);
   const updateEmployeeServiceMutation = useUpdateEmployeesService();
   const { t } = useTranslation();
   const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
   const [openSelectAll, setOpenSelectAll] = useState<boolean>(false);
-  // const enableAllService = useEnableAllEmployeesService(id!);
 
   const toggleAdditionalOptionsVisibility = (serviceId: string) => {
     setVisibleAdditionalOptions((prevState: any) => {
@@ -50,15 +46,22 @@ export const EmployeeServices = () => {
       }
     });
   };
-
   const [state, setState] = useState<any[]>([]);
   const [updateList, setUpdateList] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const setSuccess = useSetAtom(globalSuccessAtom);
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setDebouncedQuery(query);
+    }, 300); // 500ms debounce delay
+
+    return () => clearTimeout(timeoutId);
+  }, [query]);
+
   useEffect(() => {
     setState(employeeServices?.results as any[])
   }, [employeeServices]);
-
 
   const toggleActive = (serviceId: string, isActive: boolean) => {
     setUpdateList([...updateList, serviceId]);
@@ -106,7 +109,6 @@ export const EmployeeServices = () => {
 
   };
 
-
   const handlePriceChange = (e, item) => {
     const newPrice = Number(e.target.value);
     setUpdateList([...updateList, item?.service?.id]);
@@ -123,14 +125,11 @@ export const EmployeeServices = () => {
   };
 
   useDebounce(async () => {
-    if (!updateList.length) {
-      return;
-    }
+    if (!updateList.length) return;
     try {
       setLoading(true);
-      for await (const item of (state ?? [])) {
+      for (const item of state) {
         for (const service of item.services) {
-
           if (updateList.includes(service.service.id)) {
             await updateEmployeeServiceMutation.mutateAsync({
               employeeId: id!,
@@ -147,24 +146,15 @@ export const EmployeeServices = () => {
                   }
                 ]
               }
-              ,
             });
           }
         }
       }
-
-      setTimeout(() => {
-        setLoading(false);
-      }, 500)
-
-      setSuccess("Successfully updated");
-
+      setLoading(false);
+      setSuccess('Successfully updated');
     } catch (error) {
-      setTimeout(() => {
-        setLoading(false);
-      }, 500)
+      setLoading(false);
     }
-
     setUpdateList([]);
   }, 1000, [state]);
 
@@ -177,15 +167,12 @@ export const EmployeeServices = () => {
           onClose={() => setOpenSelectAll(false)}
           items={searchedEmployees?.results?.map(item => { return { id: item.id, label: item.name } })} />
       </Suspense>
-
-
       {isLoading &&
         <Box>
           <Skeleton variant="rounded" sx={{ mt: 2 }} width={'96%'} height={220} />
           <Skeleton variant="rounded" sx={{ mt: 2 }} width={'96%'} height={220} />
           <Skeleton variant="rounded" sx={{ mt: 2 }} width={'96%'} height={220} />
           <Skeleton variant="rounded" sx={{ mt: 2 }} width={'96%'} height={220} />
-
         </Box>
       }
       <Box
@@ -249,17 +236,6 @@ export const EmployeeServices = () => {
                 mt: 2,
               }}
             >
-              {/* <Body1 sx={{ fontWeight: 600 }}>{cat?.categoryName}</Body1> */}
-              {/* <ButtonBase>
-              <Body1
-                sx={{
-                  color: (theme) => theme.palette.primary.main,
-                  fontWeight: 600,
-                }}
-              >
-                Enable All
-              </Body1>
-            </ButtonBase> */}
             </Box>
             {cat?.services?.map((item) => (
               <Grid

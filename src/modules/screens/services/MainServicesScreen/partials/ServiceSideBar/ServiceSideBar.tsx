@@ -1,5 +1,4 @@
 import { Grid } from '@flyksoft/design/components/importer';
-
 import SideBarSectionsArray from './SideBarSectionsArray';
 const ServiceSideBar = () => {
   return (
@@ -20,7 +19,6 @@ const ServiceSideBar = () => {
       }}
       mt={0}
       direction='column'
-
     >
       <SideBarSectionsArray />
     </Grid>
