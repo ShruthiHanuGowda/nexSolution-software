@@ -1,5 +1,4 @@
 import { Outlet } from 'react-router-dom';
-
 import { ServiceManagement } from './partials/ServiceManagement/ServiceManagement';
 
 const MainServicesScreen = () => {
