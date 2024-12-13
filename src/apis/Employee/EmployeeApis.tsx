@@ -207,7 +207,6 @@ interface ActiveCommissionTypes {
 
 }
 
-
 async function employeeApis(
   //   query: string,
   //   page: string,
@@ -303,10 +302,10 @@ const fetchEmployeeServices = async (
   return response.json() as Promise<GetEmployeeServicesResponse>;
 };
 
-export const useGetAllServiceQueryUpdated = (query: string) => {
+export const useGetAllServiceQueryUpdated = (employeeId: string, query: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
   const { data: dataResult, isLoading } = useQuery<{ results: TService[] }>(['servicesQuery', query, branchId], async () => {
-    const response = await axios.get(`${BASE_URL}/search/service/${query}`, {
+    const response = await axios.get(`${BASE_URL}/employee/${employeeId}/servicesInformation?search=${query}`, {
       headers: {
         'Content-Type': 'application/json',
         branchId: branchId,
