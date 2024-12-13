@@ -57,8 +57,8 @@ const AddBalanceModal = ({
       services: items?.map(item => item.id) || [],
       price: "",
       duration: "",
-      finishingTime: "",
-      processingTime: "",
+      // finishingTime: "",
+      // processingTime: "",
       status: false,
       enableOnlineBooking: false
     },
@@ -170,7 +170,7 @@ const AddBalanceModal = ({
               fullWidth
             />
           </Grid>
-          <Grid item mb={2}>
+          {/* <Grid item mb={2}>
             <Body2
               sx={{ color: theme => theme.palette.text.primary, fontWeight: 600 }}
               mb={1}
@@ -197,7 +197,7 @@ const AddBalanceModal = ({
               {...register('processingTime', { valueAsNumber: true, })}
               fullWidth
             />
-          </Grid>
+          </Grid> */}
           <Grid item mb={2}>
             <Body2
               sx={{
@@ -220,7 +220,7 @@ const AddBalanceModal = ({
               }}
               mb={1}
             >
-              Status
+              Active Service
             </Body2>
             <Switch
               {...register('status')}

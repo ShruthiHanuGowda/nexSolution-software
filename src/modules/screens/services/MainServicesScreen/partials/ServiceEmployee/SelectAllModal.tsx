@@ -63,8 +63,8 @@ const AddBalanceModal = ({
       services: [ServiceId],
       price: "",
       duration: "",
-      finishingTime: "",
-      processingTime: "",
+      // finishingTime: "",
+      // processingTime: "",
       enableOnlineBooking: false,
       status: false
     },
@@ -188,7 +188,7 @@ const AddBalanceModal = ({
               size='small'
             />
           </Grid>
-          <Grid item mb={2}>
+          {/* <Grid item mb={2}>
             <Body2
               sx={{ color: theme => theme.palette.text.primary, fontWeight: 600 }}
               mb={1}
@@ -221,7 +221,7 @@ const AddBalanceModal = ({
               size='small'
             />
 
-          </Grid>
+          </Grid> */}
           <Grid item mb={2}>
             <Body2
               sx={{
@@ -244,7 +244,7 @@ const AddBalanceModal = ({
               }}
               mb={1}
             >
-              Status
+              Active Employee
             </Body2>
             <Switch
               {...register('status')}

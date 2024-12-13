@@ -1,4 +1,3 @@
-import { AppContext } from '@flyksoft/app/App';
 import {
   Body2,
   Box,
@@ -7,34 +6,24 @@ import {
   Switch,
 } from '@flyksoft/design';
 import { Grid } from '@flyksoft/design/components/importer';
-import { BASE_URL } from '@flyksoft/helpers/constants';
 import { useTheme } from '@mui/system';
-import axios from 'axios';
-import { useContext, useState } from 'react';
+import { useState } from 'react';
 
-export const FormNameChange = (props) => {
-
+export const FormNameChange = ({ onCancel, onChange, loading }) => {
   const [isRequiredAsk, setIsRequiredAsk] = useState(false);
   const [isRequired, setIsRequired] = useState(false);
-  const { formListId }: any = useContext(AppContext)
   const theme = useTheme();
 
   const handleClick = async () => {
-    const data =
+    const body =
     {
-      "type": "text",
+      "type": "name",
       "askForPronouns": isRequiredAsk,
       "required": isRequired,
       "label": "First/Last Name",
       "placeholder": "Enter your name",
     }
-
-    try {
-      const url = `${BASE_URL}/form/${formListId}/items`
-      const response = await axios.patch(url, data); // Replace with your API endpoint
-      console.log('ccc', response)
-    } catch (error) {}
-
+    onChange(body)
   };
 
   const handleChange = (event) => {
@@ -54,7 +43,7 @@ export const FormNameChange = (props) => {
           p={3}
           sx={{
             borderRadius: (theme: any) => theme.spacing(2.5),
-            border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+            border: (theme: any) => `2px solid ${theme.palette.grey[200]} `,
             backgroundColor: (theme: any) => theme.palette.background.paper,
             width: '550px',
             [theme.breakpoints.down('sm')]: {
@@ -101,11 +90,13 @@ export const FormNameChange = (props) => {
           <Grid item>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
               <Button variant='outlined' sx={{ borderRadius: '10px !important' }}
-                onClick={() => props.onChange()}>Cancel</Button>
+                onClick={onCancel}>Cancel</Button>
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
                 onClick={handleClick}
+                loading={loading}
+                disabled={loading}
               >
                 Save
               </Button>

@@ -5,12 +5,23 @@ import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { TrashSvg } from '@flyksoft/icons/svg/common/TrashSvg';
 import { useTheme } from '@mui/system';
 import { useState } from 'react';
-import { addItem } from 'reducers/index';
 
-export const FormDropdownChange = (props) => {
-  const [birthday, setBirthday] = useState('');
+export const FormDropdownChange = ({ loading, onCancel, onChange }) => {
+  const [label, setLabel] = useState('');
   const [availableOption, setAvailableOption] = useState([{ id: 1 }])
+  const [isRequired, setIsRequired] = useState(false);
   const theme = useTheme();
+
+  const handleClick = async () => {
+    const body =
+    {
+
+      "type": "dropdown",
+      "label": label || "Dropdown",
+      required: isRequired
+    }
+    onChange(body)
+  };
 
   const addOption = () => {
     setAvailableOption((prevState) => [...prevState, { id: availableOption.length + 1 }])
@@ -21,9 +32,14 @@ export const FormDropdownChange = (props) => {
 
   }
 
+
+  const handleChangeRequired = (event) => {
+    setIsRequired(event.target.checked); // Update state based on switch position
+  };
+
   return (
     <>
-      <Grid container direction=' column' lg={10}>
+      <Grid container direction='column' lg={10}>
         <Grid
           container
           p={3}
@@ -63,13 +79,13 @@ export const FormDropdownChange = (props) => {
               }}
               mb={1}
             >
-              Field Lable
+              Field Label
             </Body2>
             <InputText
-              value={birthday}
-              onChange={(e) => setBirthday(e.target.value)}
+              value={label}
+              onChange={(e) => setLabel(e.target.value)}
               size='small'
-              placeholder='Birthday'
+              placeholder='Enter Label'
             />
           </Grid>
           <Grid item>
@@ -89,7 +105,7 @@ export const FormDropdownChange = (props) => {
                   </Body2>
                   <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
                     <InputText
-                      value={birthday}
+                      value={''}
                       onChange={(e) => { }}
                       size='small'
                       placeholder='Enter option'
@@ -129,17 +145,19 @@ export const FormDropdownChange = (props) => {
                   fontWeight: 600,
                 },
               }}
-              control={<Switch size='medium' />}
+              control={<Switch size='medium' onChange={handleChangeRequired} />}
               label='Require this field'
             />
           </Grid>
           <Grid item>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-              <Button variant='outlined' onClick={() => props.onChange()}>Cancel</Button>
+              <Button variant='outlined' onClick={onCancel}>Cancel</Button>
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem('multiple choices')); props.onChange('Dropdown') } }}
+                onClick={handleClick}
+                loading={loading}
+                disabled={loading}
               >
                 Save
               </Button>
