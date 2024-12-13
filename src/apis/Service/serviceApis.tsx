@@ -349,6 +349,7 @@ export interface SearchServiceResponse {
 }
 
 export const useGetServicesQuery = (query: string) => {
+  console.log("i am here search")
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
 
@@ -746,7 +747,7 @@ export const useGetEmployeesSearch = (query: string) => {
 };
 
 export const useGetSearchServiceQuery = (query: string) => {
-  console.log("search query", query)
+  console.log("i am here too search", query)
   const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
