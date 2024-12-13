@@ -54,7 +54,7 @@ export const EmployeeServices = () => {
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       setDebouncedQuery(query);
-    }, 500); // 500ms debounce delay
+    }, 300); // 500ms debounce delay
 
     return () => clearTimeout(timeoutId);
   }, [query]);
