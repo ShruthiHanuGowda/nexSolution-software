@@ -7,10 +7,9 @@ import {
   productInventoryReportRequest,
 } from 'apis/Report/ReportApi';
 import { useProductInventoryReport } from 'apis/Report/useReport';
-import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useAtomValue } from 'jotai';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
@@ -20,14 +19,27 @@ export const ProductInventory = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<productInventoryReportRequest>({
-    date: dayjs(new Date()).format('YYYY-MM-DD'),
+    date: "",
   });
-  const { data, isLoading } = useProductInventoryReport(filterValue);
+  const { data, isLoading, refetch } = useProductInventoryReport(filterValue);
 
   const DownloadProductInventory = async () => {
     const url = await productInventoryReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'ProductInventoryReport');
   };
+
+  const shouldShowLoader = filterValue.date && isLoading;
+
+  useEffect(() => {
+    if (filterValue.date) {
+      setFilerVAlue((prevFilterValue) => ({
+        ...prevFilterValue,
+        branchId, // Update branchId in filter value
+      }));
+      refetch(); // Trigger refetch when branchId changes
+    }
+  }, [branchId, filterValue.date, refetch]);
+
   return (
     <>
       <Grid
@@ -86,13 +98,28 @@ export const ProductInventory = () => {
         <Grid lg={12} item>
           <Filter filterValue={setFilerVAlue} singleDate={true} />
         </Grid>
-        <Grid lg={12} item>
+        {/* <Grid lg={12} item>
           {!isLoading && data ? (
             <ProductInvetoryTable data={data} />
           ) : (
             <Loading></Loading>
           )}
-        </Grid>
+        </Grid> */}
+        {shouldShowLoader ? (
+          <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+            <Loading />
+          </Grid>
+        ) : (
+          <>
+            <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+              {/* <Hidden lgDown> */}
+              <Box sx={{ flex: 1 }}>
+                {data && <ProductInvetoryTable data={data} />}
+              </Box>
+              {/* </Hidden> */}
+            </Grid>
+          </>
+        )}
       </Grid>
     </>
   );

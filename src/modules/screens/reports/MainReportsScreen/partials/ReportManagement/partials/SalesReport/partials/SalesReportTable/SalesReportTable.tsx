@@ -1,7 +1,3 @@
-import { salesReportApiResponse } from 'apis/Report/ReportApi';
-import { FC } from 'react';
-import { useTranslation } from 'react-i18next';
-
 import {
   Paper,
   Table,
@@ -11,38 +7,14 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-const ROWS = [
-  {
-    Employee: 'Saniya-V',
-    Services: '1',
-    Service_Sales: '50.00',
-    Products: '1',
-    Product_Sales: '10.00',
-    Total: '60.00',
-  },
-  {
-    Employee: 'Tina-Mose',
-    Services: '1',
-    Service_Sales: '100.00',
-    Products: '1',
-    Product_Sales: '20.00',
-    Total: '120.00',
-  },
-  {
-    Employee: 'Maria-Ela',
-    Services: '1',
-    Service_Sales: '80.00',
-    Products: '1',
-    Product_Sales: '15.00',
-    Total: '95.00',
-  },
-];
+import { salesReportApiResponse } from 'apis/Report/ReportApi';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface SalesReportTableProps {
   data: salesReportApiResponse;
 }
 export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
-
   const { t } = useTranslation();
   return (
     <TableContainer
@@ -118,30 +90,6 @@ export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
                   <TableCell>{row.total}</TableCell>
                 </TableRow>
               ))}
-              {/* <TableRow sx={{ cursor: 'pointer' }} key={'row.Employee'}>
-                <TableCell
-                  sx={{ fontSize: '14px !important', fontWeight: 600 }}
-                  colSpan={2}
-                  scope='row'
-                >
-                  Sub Total : {data.currencyType}  {data.subTotal}
-                </TableCell>
-                <TableCell
-                  sx={{ fontSize: '14px !important', fontWeight: 600 }}
-                  colSpan={2}
-                >
-                  Vat Total :  {data.currencyType}  {data.vatTotal}
-                </TableCell>
-                <TableCell
-                  sx={{ fontSize: '14px !important', fontWeight: 600 }}
-                  colSpan={1}
-                >
-                  Grand Total :  {data.currencyType}  {data.grandTotal}
-                </TableCell>
-                <TableCell>
-                  <ShowContainedSvg style={{ width: '20px', height: '20px' }} />
-                </TableCell>
-              </TableRow> */}
             </>
           ) : (
             <TableRow>

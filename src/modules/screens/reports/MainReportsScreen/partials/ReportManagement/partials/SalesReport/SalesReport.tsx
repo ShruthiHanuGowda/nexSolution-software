@@ -7,7 +7,6 @@ import {
   salesReportDownloadApi,
 } from 'apis/Report/ReportApi';
 import { usesalesReport } from 'apis/Report/useReport';
-import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useAtomValue } from 'jotai';
 import { useEffect, useState } from 'react';
@@ -22,7 +21,7 @@ export const SalesReport = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const [showDrawer, setShowDrawer] = useState(false);
   const [filterValue, setFilerVAlue] = useState<salesReportApiRequest>({
-    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+    startDate: "",
     employees: [],
     includeInactiveEmployees: false,
     refetchOnWindowFocus: false,
@@ -35,13 +34,19 @@ export const SalesReport = () => {
     url.file && downloadPDF(url.file, 'SalesReport');
   };
 
+  // Conditionally show loader only if startDate is valid and loading
+  const shouldShowLoader = filterValue.startDate && isLoading;
+
   useEffect(() => {
-    setFilerVAlue((prevFilterValue) => ({
-      ...prevFilterValue,
-      branchId,  // Update branchId in filter value
-    }));
-    refetch(); // Trigger refetch when branchId changes
-  }, [branchId, refetch]); // Ensure that refetch is called when branchId changes
+    if (filterValue.startDate) {
+      setFilerVAlue((prevFilterValue) => ({
+        ...prevFilterValue,
+        branchId, // Update branchId in filter value
+      }));
+      refetch(); // Trigger refetch when branchId changes
+    }
+  }, [branchId, filterValue.startDate, refetch]); // Ensure that refetch is called when branchId changes
+
   return (
     <>
       <Grid
@@ -108,14 +113,10 @@ export const SalesReport = () => {
             filterValue={filterValue}
           />
         </Grid>
-        {/* <Grid lg={12} xs={12} item>
-          {!isLoading ? (data && <DataDisplay datashow={data} />) : <Loading></Loading>}
 
-
-        </Grid> */}
-        {isLoading ? (
+        {shouldShowLoader ? (
           <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
-            <Loading></Loading>
+            <Loading />
           </Grid>
         ) : (
           <>

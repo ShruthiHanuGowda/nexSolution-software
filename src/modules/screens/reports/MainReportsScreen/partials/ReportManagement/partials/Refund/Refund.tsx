@@ -4,10 +4,9 @@ import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { purchaseReportRequest, refundReportDownloadApi } from 'apis/Report/ReportApi';
 import { useRefundReport } from 'apis/Report/useReport';
-import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useAtomValue } from 'jotai';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
@@ -17,13 +16,24 @@ export const Refund = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
-    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+    startDate: "",
   });
-  const { data, isLoading } = useRefundReport(filterValue);
+  const { data, isLoading, refetch } = useRefundReport(filterValue);
   const DownloadSaledReport = async () => {
     const url = await refundReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'refundReport');
   };
+  const shouldShowLoader = filterValue.startDate && isLoading;
+
+  useEffect(() => {
+    if (filterValue.startDate) {
+      setFilerVAlue((prevFilterValue) => ({
+        ...prevFilterValue,
+        branchId, // Update branchId in filter value
+      }));
+      refetch(); // Trigger refetch when branchId changes
+    }
+  }, [branchId, filterValue.startDate, refetch]);
   return (
     <>
       <Grid
@@ -91,7 +101,7 @@ export const Refund = () => {
             <Loading></Loading>
           )}
         </Grid> */}
-        {isLoading ? (
+        {shouldShowLoader ? (
           <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
             <Loading></Loading>
           </Grid>

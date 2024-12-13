@@ -4,10 +4,9 @@ import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { membershipCancelDownloadApi, purchaseReportRequest } from 'apis/Report/ReportApi';
 import { membershipCancelReport } from 'apis/Report/useReport';
-import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useAtomValue } from 'jotai';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
@@ -17,13 +16,25 @@ export const MembershipCancellation = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
-    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+    startDate: "",
   });
-  const { data, isLoading } = membershipCancelReport(filterValue);
+  const { data, isLoading, refetch } = membershipCancelReport(filterValue);
   const DownloadSaledReport = async () => {
     const url = await membershipCancelDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'membershipCancelReport');
   };
+  const shouldShowLoader = filterValue.startDate && isLoading;
+
+  useEffect(() => {
+    if (filterValue.startDate) {
+      setFilerVAlue((prevFilterValue) => ({
+        ...prevFilterValue,
+        branchId, // Update branchId in filter value
+      }));
+      refetch(); // Trigger refetch when branchId changes
+    }
+  }, [branchId, filterValue.startDate, refetch]);
+
   return (
     <>
       <Grid
@@ -83,9 +94,9 @@ export const MembershipCancellation = () => {
           <Filter filterValue={setFilerVAlue} />
         </Grid>
 
-        {isLoading ? (
+        {shouldShowLoader ? (
           <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
-            <Loading></Loading>
+            <Loading />
           </Grid>
         ) : (
           <>

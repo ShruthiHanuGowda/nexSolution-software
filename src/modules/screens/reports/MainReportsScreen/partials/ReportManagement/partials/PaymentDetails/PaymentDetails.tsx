@@ -1,18 +1,12 @@
-import { useTranslation } from 'react-i18next';
-import useMediaQuery from '@mui/material/useMediaQuery';
-
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
-
+import { useTranslation } from 'react-i18next';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
-
 import { PaymentDetailsTable } from './partials/PaymentDetailsTable/PaymentDetailsTable';
 
 export const PaymentDetails = () => {
-  const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
-
   return (
     <>
       <Grid

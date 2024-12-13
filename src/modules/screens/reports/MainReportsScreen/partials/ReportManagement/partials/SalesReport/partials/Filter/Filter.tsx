@@ -1,7 +1,6 @@
 import { Select as Select2 } from '@mui/material';
 import Checkbox from '@mui/material/Checkbox';
 import ListItemText from '@mui/material/ListItemText';
-import { useTheme } from '@mui/system';
 import { useGetEmployees } from 'apis/Employee/EmployeeApis';
 import { salesReportApiRequest } from 'apis/Report/ReportApi';
 import dayjs from 'dayjs';
@@ -24,7 +23,6 @@ import {
   Select,
 } from '@flyksoft/design';
 import { FilterSvg } from '@flyksoft/icons/svg';
-
 import { DateMenu } from './DateMenu';
 interface Props {
   showDrawer: () => void;
@@ -33,20 +31,18 @@ interface Props {
 }
 
 export const Filter: FunctionComponent<Props> = (props) => {
-  const theme = useTheme();
   const [info, setInfo] = useState<string[]>([]);
   const [infoName, setInfoName] = useState<string[]>([]);
   const [date, setDate] = useState<{
-    startDate: string;
+    startDate: any;
     endDate: string | null;
   }>({
-    startDate: String(dayjs(new Date()).format('YYYY-MM-DD')),
+    startDate: "",
     endDate: null,
   });
   // const [startDate, setStartDate] = useState(String(dayjs(new Date()).format('YYYY-MM-DD')));
   // const [endDate, setEndDate] = useState('');
   const [showFilter, setShowFilter] = useState(false);
-  const [showDrawer, setShowDrawer] = useState(false);
   const { data: employees, isLoading, isError } = useGetEmployees('', false);
   const boxRef = useRef();
   const { t } = useTranslation();
@@ -60,8 +56,6 @@ export const Filter: FunctionComponent<Props> = (props) => {
     });
     setInfoName(name);
   };
-
-
 
   return (
     <Grid
@@ -97,11 +91,15 @@ export const Filter: FunctionComponent<Props> = (props) => {
               // alert(value)
               setDate({ startDate: value.target.value, endDate: null });
             }}
+            // placeholder='select Date'
             ref={datePicker}
-            value={`${date.startDate}${date.endDate && date.endDate}`}
+            value={date.startDate ? `${date.startDate}${date.endDate && date.endDate}` : 'Select Date'}
             fullWidth
             sx={{ minWidth: '100px' }}
           >
+            <MenuItem value="Select Date" disabled>
+              {t('Select Date')}  {/* Placeholder text */}
+            </MenuItem>
             <MenuItem
               sx={{ display: 'none' }}
               value={date.startDate + date.endDate}
@@ -175,7 +173,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
           }}
           name='branch'
           multiple
-          placeholder='select Employee'
+          placeholder='Select Employee'
           // label='select Employee'
           showLabel
           totalselect={employees?.results.length}

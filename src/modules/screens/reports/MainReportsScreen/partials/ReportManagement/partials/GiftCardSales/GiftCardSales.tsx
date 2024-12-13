@@ -8,10 +8,9 @@ import {
   giftCardSalesReportRequest,
 } from 'apis/Report/ReportApi';
 import { useserviceGiftCard } from 'apis/Report/useReport';
-import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useAtomValue } from 'jotai';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
@@ -21,13 +20,26 @@ export const GiftCardSales = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<giftCardSalesReportRequest>({
-    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+    startDate: "",
   });
-  const { data, isLoading } = useserviceGiftCard(filterValue);
+  const { data, isLoading, refetch } = useserviceGiftCard(filterValue);
   const DownloadGiftCardReport = async () => {
     const url = await giftcardReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'GiftCardReport');
   };
+
+  const shouldShowLoader = filterValue.startDate && isLoading;
+
+  useEffect(() => {
+    if (filterValue.startDate) {
+      setFilerVAlue((prevFilterValue) => ({
+        ...prevFilterValue,
+        branchId, // Update branchId in filter value
+      }));
+      refetch(); // Trigger refetch when branchId changes
+    }
+  }, [branchId, filterValue.startDate, refetch]);
+
   return (
     <>
       <Grid
@@ -95,13 +107,28 @@ export const GiftCardSales = () => {
         {/* <Grid lg={12} item>
           {!isLoading && data ? <DataDisplay datashow={data} /> : <Loading></Loading>}
         </Grid> */}
-        <Grid lg={12} item>
+        {/* <Grid lg={12} item>
           {!isLoading && data ? (
             <GiftCardSalesTable data={data} />
           ) : (
             <Loading></Loading>
           )}
-        </Grid>
+        </Grid> */}
+        {shouldShowLoader ? (
+          <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+            <Loading />
+          </Grid>
+        ) : (
+          <>
+            <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+              {/* <Hidden lgDown> */}
+              <Box sx={{ flex: 1 }}>
+                {data && <GiftCardSalesTable data={data} />}
+              </Box>
+              {/* </Hidden> */}
+            </Grid>
+          </>
+        )}
       </Grid>
     </>
   );

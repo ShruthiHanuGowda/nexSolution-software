@@ -6,7 +6,6 @@ import {
   serviceSalesReportRequest,
 } from 'apis/Report/ReportApi';
 import { useserviceSalesReport } from 'apis/Report/useReport';
-import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,20 +20,25 @@ export const ServiceSales = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<serviceSalesReportRequest>({
-    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+    startDate: "",
   });
   const { data, isLoading, refetch } = useserviceSalesReport(filterValue);
   const DownloadServicesSales = async () => {
     const url = await serviceSalesReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'ServiceSales');
   };
+
+  const shouldShowLoader = filterValue.startDate && isLoading;
+
   useEffect(() => {
-    setFilerVAlue((prevFilterValue) => ({
-      ...prevFilterValue,
-      branchId,  // Update branchId in filter value
-    }));
-    refetch(); // Trigger refetch when branchId changes
-  }, [branchId, refetch]); // Ensure that refetch is called when branchId changes
+    if (filterValue.startDate) {
+      setFilerVAlue((prevFilterValue) => ({
+        ...prevFilterValue,
+        branchId,  // Update branchId in filter value
+      }));
+      refetch(); // Trigger refetch when branchId changes
+    }
+  }, [branchId, filterValue.startDate, refetch]); // Ensure that refetch is called when branchId changes
   return (
     <>
       <Grid
@@ -97,9 +101,9 @@ export const ServiceSales = () => {
           {!isLoading && data ? <DataDisplay datashow={data} /> : <Loading></Loading>}
         </Grid> */}
 
-        {isLoading ? (
+        {shouldShowLoader ? (
           <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
-            <Loading></Loading>
+            <Loading />
           </Grid>
         ) : (
           <>

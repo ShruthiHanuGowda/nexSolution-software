@@ -7,10 +7,9 @@ import {
   stockValueReportDownloadApi
 } from 'apis/Report/ReportApi';
 import { useStockValueReport } from 'apis/Report/useReport';
-import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useAtomValue } from 'jotai';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
@@ -20,13 +19,25 @@ export const StockValue = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
-    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+    startDate: "",
   });
-  const { data, isLoading } = useStockValueReport(filterValue);
+  const { data, isLoading, refetch } = useStockValueReport(filterValue);
   const DownloadSaledReport = async () => {
     const url = await stockValueReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'stockValueReport');
   };
+  const shouldShowLoader = filterValue.startDate && isLoading;
+
+  useEffect(() => {
+    if (filterValue.startDate) {
+      setFilerVAlue((prevFilterValue) => ({
+        ...prevFilterValue,
+        branchId, // Update branchId in filter value
+      }));
+      refetch(); // Trigger refetch when branchId changes
+    }
+  }, [branchId, filterValue.startDate, refetch]);
+
   return (
     <>
       <Grid
@@ -88,13 +99,21 @@ export const StockValue = () => {
         <Grid lg={12} item>
           <Filter filterValue={setFilerVAlue} singleDate={false} />
         </Grid>
-        <Grid lg={12} item>
-          {!isLoading && data ? (
-            <ProductInvetoryTable data={data} />
-          ) : (
-            <Loading></Loading>
-          )}
-        </Grid>
+        {shouldShowLoader ? (
+          <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+            <Loading />
+          </Grid>
+        ) : (
+          <>
+            <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+              {/* <Hidden lgDown> */}
+              <Box sx={{ flex: 1 }}>
+                {data && <ProductInvetoryTable data={data} />}
+              </Box>
+              {/* </Hidden> */}
+            </Grid>
+          </>
+        )}
       </Grid>
     </>
   );
