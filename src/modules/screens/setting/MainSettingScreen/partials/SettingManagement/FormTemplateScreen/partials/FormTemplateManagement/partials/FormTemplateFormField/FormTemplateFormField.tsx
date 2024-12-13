@@ -10,7 +10,6 @@ import { useParams } from 'react-router-dom';
 import { FormAnswerChange } from './partials/FormAnswerChange/FormAnswerChange';
 import { FormAppointmentDetails } from './partials/FormAppointmentDetails/FormAppointmentDetails';
 import { FormBirthdayChange } from './partials/FormBirthdayChange/FormBirthDayChange';
-import { FormChooseOne } from './partials/FormChooseOne/FormChooseOne';
 import { FormDropdownChange } from './partials/FormDropDownChange/FormDropDownChange';
 import { FormEmailChange } from './partials/FormEmailChange/FormEmailChange';
 import { FormImageMarkup } from './partials/FormImageMarkup/FormImageMarkup';
@@ -34,30 +33,31 @@ const Item = styled(Paper)(({ theme }) => ({
   }),
 }));
 
+const formFields = [
+  { type: "name", title: 'First/Last Name', visited: false },
+  { type: "email", title: 'Email', visited: false },
+  { type: "phone", title: 'Phone Number', visited: false },
+  { type: "birthday", title: 'Birthday', visited: false },
+  { type: "shortAnswer", title: 'Short Answer', visited: false },
+  { type: "longAnswer", title: 'Long Answer', visited: false },
+  { type: "dropdown", title: 'Dropdown', visited: false },
+  { type: "multipleChoice", title: 'Multiple Choice', visited: false },
+  { type: "oneChoice", title: 'Choose One', visited: false },
+  { type: "toggle", title: 'Toggle', visited: false },
+  { type: "uploadFile", title: 'Image/PDF Upload', visited: false },
+  // { type: "imageMarkup", title: 'Image Markup', visited: false },
+  { type: "signature", title: 'Signature', visited: false },
+  { type: "layout", title: 'Loyout/Section Title', visited: false },
+  { type: "layoutTextBlock", title: 'Layout-Text Block', visited: false },
+  // { type: "appointmentDetails", title: 'Appointment Details', visited: false },
+]
+
 export const FormTemplateFormField = () => {
   const { name } = useParams()
   const { sendRequest: fetchApi } = useHttp()
   const { sendRequest, loading } = useHttp()
   const [addedList, setAddedLists]: any = useState([]);
   const [formType, setFormType] = useState('')
-  const [FormList, setFormList] = useState([
-    { type: "name", title: 'First/Last Name', visited: false },
-    { type: "email", title: 'Email', visited: false },
-    { type: "phone", title: 'Phone Number', visited: false },
-    { type: "birthday", title: 'Birthday', visited: false },
-    { type: "shortAnswer", title: 'Short Answer', visited: false },
-    { type: "longAnswer", title: 'Long Answer', visited: false },
-    { type: "dropdown", title: 'Dropdown', visited: false },
-    { type: "multipleChoice", title: 'Multiple Choice', visited: false },
-    { type: "oneChoice", title: 'Choose One', visited: false },
-    { type: "toggle", title: 'Toggle', visited: false },
-    { type: "uploadFile", title: 'Image/PDF Upload', visited: false },
-    { type: "imageMarkup", title: 'Image Markup', visited: false },
-    { type: "signature", title: 'Signature', visited: false },
-    { type: "layout", title: 'Loyout/Section Title', visited: false },
-    { type: "layoutTextBlock", title: 'Layout-Text Block', visited: false },
-    { type: "appointmentDetails", title: 'Appointment Details', visited: false },
-  ]);
 
   const DropMenueItems = [
     {
@@ -133,21 +133,46 @@ export const FormTemplateFormField = () => {
           onCancel={() => setFormType('')}
           onChange={(body) => addItemAPI(body)} />
       case 'Multiple Choice':
-        return <FormMultipleChoices onChange={(title) => addItemAPI(title)} />
+        return <FormMultipleChoices
+          title={"Multiple Choice"}
+          type={"multipleChoice"}
+          loading={loading}
+          onCancel={() => setFormType('')}
+          onChange={(body) => addItemAPI(body)} />
       case 'Choose One':
-        return <FormChooseOne onChange={(title) => addItemAPI(title)} />
+        return <FormMultipleChoices
+          title={"One Choice"}
+          type={"oneChoice"}
+          loading={loading}
+          onCancel={() => setFormType('')}
+          onChange={(body) => addItemAPI(body)} />
       case 'Toggle':
-        return <FormToggleChange onChange={(title) => addItemAPI(title)} />
+        return <FormToggleChange
+          loading={loading}
+          onCancel={() => setFormType('')}
+          onChange={(body) => addItemAPI(body)} />
       case 'Image/PDF Upload':
-        return <FormImageUpload onChange={(title) => addItemAPI(title)} />
+        return <FormImageUpload
+          loading={loading}
+          onCancel={() => setFormType('')}
+          onChange={(body) => addItemAPI(body)} />
       case 'Image Markup':
         return <FormImageMarkup onChange={(title) => addItemAPI(title)} />
       case 'Signature':
-        return <FormSignatureChange onChange={(title) => addItemAPI(title)} />
+        return <FormSignatureChange
+          loading={loading}
+          onCancel={() => setFormType('')}
+          onChange={(body) => addItemAPI(body)} />
       case 'Loyout/Section Title':
-        return <FormLayoutChange onChange={(title) => addItemAPI(title)} />
-      case 'Layout- Text Block':
-        return <FormTextBlock onChange={(title) => addItemAPI(title)} />
+        return <FormLayoutChange
+          loading={loading}
+          onCancel={() => setFormType('')}
+          onChange={(body) => addItemAPI(body)} />
+      case 'Layout-Text Block':
+        return <FormTextBlock
+          loading={loading}
+          onCancel={() => setFormType('')}
+          onChange={(body) => addItemAPI(body)} />
       case 'Appointment Details':
         return <FormAppointmentDetails onChange={(title) => addItemAPI(title)} />
         break;
@@ -219,7 +244,7 @@ export const FormTemplateFormField = () => {
           <Body2>Add new Field</Body2>
           <Grid mt={1} container gap={2}>
             {
-              FormList.map((item) => {
+              formFields.map((item) => {
                 return (
                   <Grid
                     sx={{

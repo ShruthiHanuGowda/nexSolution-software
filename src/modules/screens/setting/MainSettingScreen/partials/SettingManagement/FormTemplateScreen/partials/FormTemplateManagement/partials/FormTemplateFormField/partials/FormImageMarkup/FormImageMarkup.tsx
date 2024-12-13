@@ -39,7 +39,7 @@ export const FormImageMarkup = (props) => {
   }
   return (
     <>
-      <Grid container direction=' column' lg={10}>
+      <Grid container direction='column' lg={10}>
         <Grid
           container
           p={3}
