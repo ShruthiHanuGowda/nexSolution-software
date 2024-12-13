@@ -2,65 +2,50 @@ import { AppContext } from '@flyksoft/app/App';
 import { Body2 } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { BASE_URL } from '@flyksoft/helpers/constants';
 import { AddSvg } from '@flyksoft/icons/svg/common/AddSvg';
 import { SideBar } from '@flyksoft/modules/Components/SideBar/SideBar';
 import { ROUTES } from '@flyksoft/routes/router';
-import axios from 'axios';
+import useHttp from 'hooks/useHttp';
 import { useContext, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 export const FormTemplateSideBar = () => {
   const { createdVal, setCreatedVal, resultFormData, formListId, setFormListId, displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails, isFormVisible, setFormVisible }: any = useContext(AppContext);
   const navigate = useNavigate();
+  const { sendRequest } = useHttp()
   const location = useLocation();
+
+  useEffect(() => {
+    sendRequest({ url: '/forms' }, onSuccessForms)
+  }, []);
 
   const isActive = (path: string) => {
     return location.pathname.includes(path);
   };
-  // Fetch the form list once when the component mounts
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const res = await axios.get(`${BASE_URL}/forms`);
 
-        setDisplayFormList(res.data.results);
-        const arrayList = res.data.results;
-        const lastObject = arrayList[arrayList.length - 1]
-        const lastId = lastObject._id;
-        const lastName = lastObject.name;
 
-        setCreatedVal(lastId)
-        //setCreatedVal(res.data.results)
-      } catch (error) {
-
-      }
-    };
-    fetchData();
-  }, [resultFormData, setDisplayFormList, displayformDetails, formListId]); // Empty dependency array means this will run once when the component mounts
-
+  const onSuccessForms = (res) => {
+    setDisplayFormList(res.results);
+    const arrayList = res.results;
+    const lastObject = arrayList[arrayList.length - 1]
+    const lastId = lastObject._id;
+    setCreatedVal(lastId)
+  }
 
   const handleClick = async (id: string) => {
-    try {
-      // Fetch form details first
-      const res = await axios.get(`${BASE_URL}/form/${id}/details`);
-
-      setDisplayformDetails(res.data); // Update state with the fetched details
-
-      // After fetching details, set the form list ID
-      setFormListId(id);
-
-      // Navigate with the name and description
-      navigate('/en/setting/form-templates/survey/detail', {
-        state: {
-          name: res.data.name || '', // Use the fetched name
-          description: res.data.description || '' // Use the fetched description
-        }
-      });
-    } catch (error) {
-      console.error('Error fetching form details:', error);
-    }
+    sendRequest({ url: `/form/${id}/details` }, (res) => onSuccessDetail(res, id))
   };
+
+  const onSuccessDetail = (res, id) => {
+    setDisplayformDetails(res);
+    setFormListId(id);
+    navigate(`/en/setting/form-templates/${id}/detail`, {
+      state: {
+        name: res.name || '',
+        description: res.description || ''
+      }
+    });
+  }
 
 
   const handleClickAdd = () => {
@@ -93,7 +78,7 @@ export const FormTemplateSideBar = () => {
       </Grid>
       <Grid item>
         {displayFormList &&
-          displayFormList.slice().reverse().map((item) => (
+          displayFormList.map((item) => (
             <Body2
               key={item._id} // Add a unique key for each item
               fontWeight={600}

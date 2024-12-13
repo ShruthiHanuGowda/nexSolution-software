@@ -3,15 +3,36 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { useTheme } from '@mui/system';
 import { useState } from 'react';
-import { addItem } from 'reducers/index';
 
-export const FormBirthdayChange = (props) => {
-  const [birthday, setBirthday] = useState('');
+export const FormBirthdayChange = ({ loading, onCancel, onChange }) => {
   const theme = useTheme();
+  const [label, setLabel] = useState('');
+  const [isRequiredAsk, setIsRequiredAsk] = useState(false);
+  const [isRequired, setIsRequired] = useState(false);
+
+  const handleClick = async () => {
+    const body =
+    {
+
+      "type": "birthday",
+      "askForPronouns": isRequiredAsk,
+      "required": isRequired,
+      "label": label || "Birthday",
+    }
+    onChange(body)
+  };
+  const handleChangeRequired = (event) => {
+    setIsRequired(event.target.checked); // Update state based on switch position
+  };
+
+
+  const handleChangeAsk = (event) => {
+    setIsRequiredAsk(event.target.checked); // Update state based on switch position
+  };
 
   return (
     <>
-      <Grid container direction=' column' lg={10}>
+      <Grid container direction='column' lg={10}>
         <Grid
           container
           p={3}
@@ -41,11 +62,11 @@ export const FormBirthdayChange = (props) => {
               }}
               mb={1}
             >
-              Field Lable
+              Field Label
             </Body2>
             <InputText
-              value={birthday}
-              onChange={(e) => setBirthday(e.target.value)}
+              value={label}
+              onChange={(e) => setLabel(e.target.value)}
               size='small'
               placeholder='Birthday'
             />
@@ -58,7 +79,7 @@ export const FormBirthdayChange = (props) => {
                   fontWeight: 600,
                 },
               }}
-              control={<Switch size='medium' />}
+              control={<Switch size='medium' onChange={handleChangeRequired} />}
               label='Require this field'
             />
             <FormControlLabel
@@ -69,7 +90,7 @@ export const FormBirthdayChange = (props) => {
                 },
                 mt: 2,
               }}
-              control={<Switch size='medium' />}
+              control={<Switch size='medium' onChange={handleChangeAsk} />}
               label='Connect to customers email'
             />
             <Body2 ml={6} mt={2} fontSize={14} fontWeight={500} sx={{ color: '#808080' }}>
@@ -78,11 +99,15 @@ export const FormBirthdayChange = (props) => {
           </Grid>
           <Grid item>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-              <Button variant='outlined' onClick={() => props.onChange()}>Cancel</Button>
+              <Button
+                variant='outlined' onClick={onCancel}
+                sx={{ borderRadius: '10px !important', px: 4 }}>Cancel</Button>
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem('birthday')); props.onChange('Birthday') } }}
+                onClick={handleClick}
+                loading={loading}
+                disabled={loading}
               >
                 Save
               </Button>

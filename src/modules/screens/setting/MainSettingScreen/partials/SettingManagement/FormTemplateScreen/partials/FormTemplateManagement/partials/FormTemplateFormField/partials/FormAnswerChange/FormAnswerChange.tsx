@@ -3,16 +3,33 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 import { useTheme } from '@mui/system';
 import { useState } from 'react';
-import { addItem } from 'reducers/index';
 
-export const FormAnswerChange = (props) => {
-  const [email, setEmail] = useState('');
-  const [emailAdd, setEmailAdd] = useState('');
+export const FormAnswerChange = ({ loading, onCancel, onChange, type, title }) => {
+
   const theme = useTheme();
+  const [label, setLabel] = useState('');
+  const [placeholder, setPlaceholder] = useState('');
+  const [isRequired, setIsRequired] = useState(false);
+
+  const handleClick = async () => {
+    const body =
+    {
+
+      "type": type,
+      "required": isRequired,
+      "label": label || title,
+      placeholder: `Entre ${title} placeholder`
+    }
+    onChange(body)
+  };
+
+  const handleChangeRequired = (event) => {
+    setIsRequired(event.target.checked); // Update state based on switch position
+  };
 
   return (
     <>
-      <Grid container direction=' column' lg={10}>
+      <Grid container direction='column' lg={10}>
         <Grid
           container
           p={3}
@@ -30,7 +47,7 @@ export const FormAnswerChange = (props) => {
         >
           <Grid item my={2}>
             <Body2 fontSize={16} fontWeight={600}>
-              {props.type} Answer
+              {type} Answer
             </Body2>
           </Grid>
           <Grid item my={2}>
@@ -47,13 +64,13 @@ export const FormAnswerChange = (props) => {
               }}
               mb={1}
             >
-              Field Lable
+              Field Label
             </Body2>
             <InputText
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={label}
+              onChange={(e) => setLabel(e.target.value)}
               size='small'
-              placeholder='Enter field lable'
+              placeholder='Enter field label'
             />
           </Grid>
           <Grid item my={2}>
@@ -68,8 +85,8 @@ export const FormAnswerChange = (props) => {
               Placeholder Text
             </Body2>
             <InputText
-              value={emailAdd}
-              onChange={(e) => setEmailAdd(e.target.value)}
+              value={placeholder}
+              onChange={(e) => setPlaceholder(e.target.value)}
               size='small'
               placeholder='Enter placeholder text'
             />
@@ -82,17 +99,20 @@ export const FormAnswerChange = (props) => {
                   fontWeight: 600,
                 },
               }}
-              control={<Switch size='medium' />}
+              control={<Switch size='medium' onChange={handleChangeRequired} />}
               label='Require this field'
             />
           </Grid>
           <Grid item>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-              <Button variant='outlined' onClick={() => { props.onChange() }}>Cancel</Button>
+              <Button
+                variant='outlined' onClick={onCancel}
+                sx={{ borderRadius: '10px !important', px: 4 }}>Cancel</Button>
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { { dispatch(addItem(props.type)); props.onChange(`${props.type} Answer`) } }}
+                onClick={handleClick}
+                loading={loading}
               >
                 Save
               </Button>

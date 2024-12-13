@@ -4,16 +4,38 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 import { useTheme } from '@mui/system';
 import { useState } from 'react';
 
-import { addItem } from 'reducers/index';
-export const FormPhoneNumberChange = (props) => {
+export const FormPhoneNumberChange = ({ loading, onCancel, onChange }) => {
   const [email, setEmail] = useState('');
   const [emailAdd, setEmailAdd] = useState('');
+  const [isRequiredAsk, setIsRequiredAsk] = useState(false);
+  const [isRequired, setIsRequired] = useState(false);
   const theme = useTheme();
 
+  const handleClick = async () => {
+    const body =
+    {
+
+      "type": "phone",
+      "askForPronouns": isRequiredAsk,
+      "required": isRequired,
+      "label": email || "Phone Number",
+      "placeholder": emailAdd || "Enter your Phone Number",
+
+    }
+    onChange(body)
+  };
+  const handleChange = (event) => {
+    setIsRequired(event.target.checked); // Update state based on switch position
+  };
+
+
+  const handleChangeAsk = (event) => {
+    setIsRequiredAsk(event.target.checked); // Update state based on switch position
+  };
 
   return (
     <>
-      <Grid container direction=' column' lg={10}>
+      <Grid container direction='column' lg={10}>
         <Grid
           container
           p={3}
@@ -80,6 +102,8 @@ export const FormPhoneNumberChange = (props) => {
               }}
               control={<Switch size='medium' />}
               label='Require this field'
+              onChange={handleChange}
+
             />
             <FormControlLabel
               sx={{
@@ -89,7 +113,7 @@ export const FormPhoneNumberChange = (props) => {
                 },
                 mt: 2,
               }}
-              control={<Switch size='medium' />}
+              control={<Switch size='medium' onChange={handleChangeAsk} />}
               label='Connect to customers phone number'
             />
             <Body2
@@ -104,11 +128,16 @@ export const FormPhoneNumberChange = (props) => {
           </Grid>
           <Grid item>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-              <Button variant='outlined' onClick={() => props.onChange()}>Cancel</Button>
+              <Button
+                variant='outlined'
+                sx={{ borderRadius: '10px !important', px: 4 }}
+                onClick={onCancel}>Cancel</Button>
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
-                onClick={() => { dispatch(addItem('phoneNumber')), props.onChange('Phone Number') }}
+                onClick={handleClick}
+                loading={loading}
+                disabled={loading}
               >
                 Save
               </Button>

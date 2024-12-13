@@ -8,6 +8,19 @@ export const FormEmailChange = (props) => {
   const [email, setEmail] = useState('');
   const [emailAdd, setEmailAdd] = useState('');
   const theme = useTheme();
+
+  const handleClick = async () => {
+    const body =
+    {
+
+      "type": "email",
+      "label": email || "Email",
+      "placeholder": emailAdd || "Enter your email",
+
+    }
+    props.onChange(body)
+  };
+
   return (
     <>
       <Grid container lg={10}>
@@ -95,10 +108,13 @@ export const FormEmailChange = (props) => {
           </Grid>
           <Grid item>
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
-              <Button variant='outlined' onClick={() => props.onChange()}>Cancel</Button>
+              <Button variant='outlined' sx={{ borderRadius: '10px !important', px: 4 }} onClick={() => props.onCancel()}>Cancel</Button>
               <Button
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
+                loading={props.loading}
+                disabled={props.loading}
+                onClick={handleClick}
               // onClick={() => { { dispatch(addItem('email')); props.onChange('Email') } }}
               >
                 Save
