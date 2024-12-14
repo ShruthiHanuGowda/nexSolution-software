@@ -140,7 +140,10 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
           >
             <TableRow sx={{ cursor: 'pointer' }} key={'Services'}>
               <TableCell scope='row'>{t('Services')}</TableCell>
-              <TableCell scope='row'>{data.serviceSales}</TableCell>
+              <TableCell scope='row'>
+                {/* {data.serviceSales} */}
+                {(Math.floor((Number(data.serviceSales)) * 100) / 100).toFixed(2)}
+              </TableCell>
               <TableCell
                 onClick={() =>
                   updateOrAddModal('Services', {
@@ -154,7 +157,10 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Products'}>
               <TableCell scope='row'>{t('Products')}</TableCell>
-              <TableCell scope='row'>{data.productSales}</TableCell>
+              <TableCell scope='row'>
+                {/* {data.productSales} */}
+                {(Math.floor((Number(data.productSales)) * 100) / 100).toFixed(2)}
+              </TableCell>
               <TableCell
                 onClick={() =>
                   updateOrAddModal('Products', {
@@ -168,7 +174,10 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Gift Card Sales'}>
               <TableCell scope='row'>{t('Gift Card Sales')}</TableCell>
-              <TableCell scope='row'>{data.giftCardSales}</TableCell>
+              <TableCell scope='row'>
+                {/* {data.giftCardSales} */}
+                {(Math.floor((Number(data.giftCardSales)) * 100) / 100).toFixed(2)}
+              </TableCell>
               <TableCell
                 onClick={() =>
                   updateOrAddModal('Gift Card Sales', {
@@ -182,7 +191,10 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Membership Sales'}>
               <TableCell scope='row'>{t('Membership Sales')}</TableCell>
-              <TableCell scope='row'>{data.membershipSales}</TableCell>
+              <TableCell scope='row'>
+                {/* {data.membershipSales} */}
+                {(Math.floor((Number(data.membershipSales)) * 100) / 100).toFixed(2)}
+              </TableCell>
               <TableCell
                 onClick={() =>
                   updateOrAddModal('Membership Sales', {
@@ -196,7 +208,10 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Packages Sales'}>
               <TableCell scope='row'>{t('Packages Sales')}</TableCell>
-              <TableCell scope='row'>{data.packageSales}</TableCell>
+              <TableCell scope='row'>
+                {/* {data.packageSales} */}
+                {(Math.floor((Number(data.packageSales)) * 100) / 100).toFixed(2)}
+              </TableCell>
               <TableCell
                 onClick={() =>
                   updateOrAddModal('Packages Sales', {
@@ -210,32 +225,50 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Membership Discounts'}>
               <TableCell scope='row'>{t('Membership Discounts')}</TableCell>
-              <TableCell scope='row'>{data.membershipDiscount}</TableCell>
+              <TableCell scope='row'>
+                {/* {data.membershipDiscount} */}
+                {(Math.floor((Number(data.membershipDiscount)) * 100) / 100).toFixed(2)}
+              </TableCell>
               <TableCell></TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Package Discounts'}>
               <TableCell scope='row'>{t('Package Discounts')}</TableCell>
-              <TableCell scope='row'>{data.packageDiscount}</TableCell>
+              <TableCell scope='row'>
+                {/* {data.packageDiscount} */}
+                {(Math.floor((Number(data.packageDiscount)) * 100) / 100).toFixed(2)}
+              </TableCell>
               <TableCell></TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Gift Card Redemption'}>
               <TableCell scope='row'>{t('Gift Card Redemption')}</TableCell>
-              <TableCell scope='row'>{data.giftRedemption}</TableCell>
+              <TableCell scope='row'>
+                {/* {data.giftRedemption} */}
+                {(Math.floor((Number(data.packageDiscount)) * 100) / 100).toFixed(2)}
+              </TableCell>
               <TableCell></TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Discount'}>
               <TableCell scope='row'>{t('Discount')}</TableCell>
-              <TableCell scope='row'>{data.totalDiscount}</TableCell>
+              <TableCell scope='row'>
+                {/* {data.totalDiscount} */}
+                {(Math.floor((Number(data.totalDiscount)) * 100) / 100).toFixed(2)}
+              </TableCell>
               <TableCell></TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Daily Deal Discount'}>
               <TableCell scope='row'>{t('Daily Deal Discount')}</TableCell>
-              <TableCell scope='row'>{data.dailydealDiscount}</TableCell>
+              <TableCell scope='row'>
+                {/* {data.dailydealDiscount} */}
+                {(Math.floor((Number(data.dailydealDiscount)) * 100) / 100).toFixed(2)}
+              </TableCell>
               <TableCell></TableCell>
             </TableRow>
             <TableRow sx={{ cursor: 'pointer' }} key={'Points Discount'}>
               <TableCell scope='row'>{t('Points Discount')}</TableCell>
-              <TableCell scope='row'>{data.pointsDiscount}</TableCell>
+              <TableCell scope='row'>
+                {/* {data.pointsDiscount} */}
+                {(Math.floor((Number(data.pointsDiscount)) * 100) / 100).toFixed(2)}
+              </TableCell>
               <TableCell></TableCell>
             </TableRow>
 
@@ -246,7 +279,8 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
                 sx={{ fontSize: '16px', fontWeight: 'bold' }}
               >
                 {' '}
-                {t('Sub Total')} : {data.currencyType} {data.subTotal}{' '}
+                {/* {t('Sub Total')} : {data.currencyType} {data.subTotal}{' '} */}
+                {t('Sub Total')} : {data.currencyType} {(Math.floor((Number(data.subTotal)) * 100) / 100).toFixed(2)}{' '}
               </TableCell>
               <TableCell></TableCell>
               {/* </TableRow>
@@ -258,7 +292,8 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
                 sx={{ fontSize: '16px', fontWeight: 'bold' }}
               >
                 {' '}
-                {t('Vat Total')} : {data.currencyType} {data.vatTotal}{' '}
+                {/* {t('Vat Total')} : {data.currencyType} {data.vatTotal}{' '} */}
+                {t('Vat Total')} : {data.currencyType} {(Math.floor((Number(data.vatTotal)) * 100) / 100).toFixed(2)}{' '}
               </TableCell>
             </TableRow>
 
@@ -269,7 +304,8 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
                 sx={{ fontSize: '16px', fontWeight: 'bold' }}
               >
                 {' '}
-                {t('Total Tips')} : {data.currencyType} {data.tipTotal}
+                {/* {t('Total Tips')} : {data.currencyType} {data.tipTotal} */}
+                {t('Total Tips')} : {data.currencyType} {(Math.floor((Number(data.tipTotal)) * 100) / 100).toFixed(2)}
               </TableCell>
               <TableCell></TableCell>
               {/* </TableRow>
@@ -281,7 +317,8 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
                 sx={{ fontSize: '16px', fontWeight: 'bold' }}
               >
                 {' '}
-                {t('Grand Total')} : {data.currencyType} {data.grandTotal}
+                {/* {t('Grand Total')} : {data.currencyType} {data.grandTotal} */}
+                {t('Grand Total')} : {data.currencyType} {(Math.floor((Number(data.grandTotal)) * 100) / 100).toFixed(2)}
               </TableCell>
             </TableRow>
           </TableBody>
@@ -359,7 +396,8 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
                   scope='row'
                   sx={{ fontSize: '16px', fontWeight: 'bold' }}
                 >
-                  {item.amount}
+                  {/* {item.amount} */}
+                  {(Math.floor((Number(item.amount)) * 100) / 100).toFixed(2)}
                 </TableCell>
               </TableRow>
             ))}

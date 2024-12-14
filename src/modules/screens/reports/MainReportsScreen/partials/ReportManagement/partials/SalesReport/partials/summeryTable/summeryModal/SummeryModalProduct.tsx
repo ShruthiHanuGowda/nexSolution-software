@@ -77,7 +77,6 @@ const SummeryModalProduct: FC<summerModalProps> = ({ open, onClose, filterValue 
                         <Body2 mt={4} display={'flex'} justifyContent={'space-between'} width={'100%'} alignItems={'center'}>
                             <Body2 fontWeight={600} fontSize={20} textAlign={'left'}>
                                 Product Details for {dayjs(filterValue.startDate).format("DD-MM-YYYY")} {filterValue.endDate && <>to {dayjs(filterValue.endDate).format("DD-MM-YYYY")}</>}
-
                             </Body2>
                             <Box
                                 sx={{
@@ -180,7 +179,10 @@ const SummeryModalProduct: FC<summerModalProps> = ({ open, onClose, filterValue 
                                                     <TableCell scope='row'>{table.name}</TableCell>
                                                     <TableCell scope='row'>{table.brand}</TableCell>
                                                     <TableCell scope='row'>{table.quantity}</TableCell>
-                                                    <TableCell scope='row'>{table.price}</TableCell>
+                                                    <TableCell scope='row'>
+                                                        {/* {table.price} */}
+                                                        {(Math.floor((Number(table.price)) * 100) / 100).toFixed(2)}
+                                                    </TableCell>
                                                 </TableRow>
                                             )
                                             :
@@ -223,7 +225,7 @@ const SummeryModalProduct: FC<summerModalProps> = ({ open, onClose, filterValue 
                             >
 
                                 <Body2 >Total</Body2>
-                                <Body2 >{data?.currencyType} {data?.total}</Body2>
+                                <Body2 >{data?.currencyType} {(Math.floor((Number(data?.total)) * 100) / 100).toFixed(2)}</Body2>
 
 
 

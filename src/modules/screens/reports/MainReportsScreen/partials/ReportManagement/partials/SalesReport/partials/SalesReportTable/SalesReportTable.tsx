@@ -84,10 +84,19 @@ export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
                 <TableRow sx={{ cursor: 'pointer' }} key={row.name}>
                   <TableCell scope='row'>{row.name}</TableCell>
                   <TableCell scope='row'>{row.serviceCount}</TableCell>
-                  <TableCell>{row.serviceSales}</TableCell>
+                  <TableCell>
+                    {/* {row.serviceSales} */}
+                    {(Math.floor((Number(row?.serviceSales)) * 100) / 100).toFixed(2)}
+                  </TableCell>
                   <TableCell>{row.productCount}</TableCell>
-                  <TableCell>{row.productSales}</TableCell>
-                  <TableCell>{row.total}</TableCell>
+                  <TableCell>
+                    {/* {row.productSales} */}
+                    {(Math.floor((Number(row?.productSales)) * 100) / 100).toFixed(2)}
+                  </TableCell>
+                  <TableCell>
+                    {/* {row.total} */}
+                    {(Math.floor((Number(row?.total)) * 100) / 100).toFixed(2)}
+                  </TableCell>
                 </TableRow>
               ))}
             </>

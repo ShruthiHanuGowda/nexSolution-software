@@ -177,27 +177,18 @@ const SummeryModalMembership: FC<summerModalProps> = ({ open, onClose, filterVal
                                                     <TableCell scope='row'>{table.name}</TableCell>
                                                     <TableCell scope='row'>{table.customer}</TableCell>
                                                     <TableCell scope='row'>{table.period}</TableCell>
-                                                    <TableCell scope='row'>{table.price}</TableCell>
+                                                    <TableCell scope='row'>
+                                                        {/* {table.price} */}
+                                                        {(Math.floor((Number(table.price)) * 100) / 100).toFixed(2)}
+                                                    </TableCell>
                                                 </TableRow>
                                             )
                                             :
                                             <TableRow sx={{ cursor: 'pointer' }} key={"Cash"}>
                                                 <TableCell scope='row' colSpan={4} sx={{ textAlign: 'center' }}> {'no data to show'}</TableCell>
-
-
                                             </TableRow>}
-
-
-
-
-
-
-
-
                                     </TableBody>
-
                                 </Table>
-
                             </TableContainer>
                             <Box
                                 sx={{
@@ -218,15 +209,10 @@ const SummeryModalMembership: FC<summerModalProps> = ({ open, onClose, filterVal
                                     px: 1
                                 }}
                             >
-
                                 <Body2 >Total</Body2>
-                                <Body2 >{data?.currencyType} {data?.total}</Body2>
-
-
-
+                                <Body2 >{data?.currencyType} {(Math.floor((Number(data?.total)) * 100) / 100).toFixed(2)}</Body2>
                             </Box>
                         </Body2>
-
                     </Box>
                 </Box>
             </>

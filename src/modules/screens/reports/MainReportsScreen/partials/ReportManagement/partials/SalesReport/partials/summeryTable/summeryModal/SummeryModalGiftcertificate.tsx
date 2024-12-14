@@ -97,8 +97,6 @@ const SummeryModalGiftcertificate: FC<summerModalProps> = ({ open, onClose, filt
                                 </IconButton>
                             </Box>
                         </Body2>
-
-
                         <Body2 mt={4} fontSize={16} fontWeight={600} sx={{
                             bgcolor: '#f7f7f9',
                             width: '100%',
@@ -108,15 +106,12 @@ const SummeryModalGiftcertificate: FC<summerModalProps> = ({ open, onClose, filt
                             <TableContainer component={Paper}
                                 sx={{
                                     // padding: '2%',
-
                                     maxHeight: '250px',
                                     overflow: 'auto',
-
                                     bgcolor: 'transparent',
                                     width: '100%',
                                     // border: '1px solid',
                                     // borderColor: theme => theme.palette.grey['300']
-
                                 }}>
                                 <Table aria-label='simple table'
                                     sx={{
@@ -167,11 +162,6 @@ const SummeryModalGiftcertificate: FC<summerModalProps> = ({ open, onClose, filt
                                             },
                                         }}
                                     >
-
-
-
-
-
                                         {data && data?.results.length > 0 ?
                                             data?.results.map(table =>
                                                 <TableRow sx={{ cursor: 'pointer' }} key={table.code}>
@@ -179,27 +169,18 @@ const SummeryModalGiftcertificate: FC<summerModalProps> = ({ open, onClose, filt
                                                     <TableCell scope='row'>{table.ownerCustomer}</TableCell>
                                                     <TableCell scope='row'>{table.purchaseCustomer}</TableCell>
                                                     <TableCell scope='row'>{table.value}</TableCell>
-                                                    <TableCell scope='row'>{table.price}</TableCell>
+                                                    <TableCell scope='row'>
+                                                        {/* {table.price} */}
+                                                        {(Math.floor((Number(table.price)) * 100) / 100).toFixed(2)}
+                                                    </TableCell>
                                                 </TableRow>
                                             )
                                             :
                                             <TableRow sx={{ cursor: 'pointer' }} key={"Cash"}>
                                                 <TableCell scope='row' colSpan={5} sx={{ textAlign: 'center' }}> {'no data to show'}</TableCell>
-
-
                                             </TableRow>}
-
-
-
-
-
-
-
-
                                     </TableBody>
-
                                 </Table>
-
                             </TableContainer>
                             <Box
                                 sx={{
@@ -220,21 +201,16 @@ const SummeryModalGiftcertificate: FC<summerModalProps> = ({ open, onClose, filt
                                     px: 1
                                 }}
                             >
-
                                 <Body2 >Total</Body2>
-                                <Body2 >{data?.currencyType} {data?.total}</Body2>
-
-
-
+                                <Body2 >{data?.currencyType} {(Math.floor((Number(data?.total)) * 100) / 100).toFixed(2)}
+                                </Body2>
                             </Box>
                         </Body2>
-
                     </Box>
                 </Box>
             </>
         </Modal>
         // <Modal
-
         //  open={open}
         //     onClose={onClose}
         // // aria-labelledby='responsive-dialog-title'
