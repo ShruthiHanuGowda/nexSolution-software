@@ -88,7 +88,7 @@ export const RefundTable = ({ data }) => {
             resultData && resultData?.length > 0 ? (
               resultData?.map((row) => (
                 <TableRow sx={{ cursor: 'pointer' }} key={row?.date}>
-                  <TableCell scope='row'>{row?.date.split('T')[0]}</TableCell>
+                  <TableCell scope='row'>{row?.date?.split('T')[0]}</TableCell>
                   <TableCell align='center' scope='row'>
                     {row.name}
                   </TableCell>
