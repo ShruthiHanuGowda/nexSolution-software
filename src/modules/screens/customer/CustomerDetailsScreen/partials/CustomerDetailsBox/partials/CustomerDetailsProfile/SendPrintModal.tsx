@@ -306,7 +306,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                                                 <Box sx={{ display: 'flex', flexDirection: 'column' }}>
                                                     <Typography
                                                         fontSize={16}
-                                                        color='#000000'
+                                                        color='#808080'
                                                         fontWeight="bold"
                                                         sx={{
                                                             '@media print': {
@@ -336,7 +336,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                                                         <Typography
                                                             fontSize={14}
                                                             fontWeight="bold"
-                                                            color='#00000'
+                                                            color='#808080'
                                                             sx={{
                                                                 '@media print': {
                                                                     color: '#000000',
