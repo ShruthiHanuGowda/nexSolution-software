@@ -28,6 +28,7 @@ export const StockValue = () => {
   };
   const shouldShowLoader = filterValue.startDate && isLoading;
 
+  console.log("shouldShowLoader", shouldShowLoader)
   useEffect(() => {
     if (filterValue.startDate) {
       setFilerVAlue((prevFilterValue) => ({
@@ -99,19 +100,20 @@ export const StockValue = () => {
         <Grid lg={12} item>
           <Filter filterValue={setFilerVAlue} singleDate={false} />
         </Grid>
-        {shouldShowLoader ? (
-          <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
-            <Loading />
-          </Grid>
-        ) : (
+        {filterValue.startDate && (
           <>
-            <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
-              {/* <Hidden lgDown> */}
-              <Box sx={{ flex: 1 }}>
-                {data && <ProductInvetoryTable data={data} />}
-              </Box>
-              {/* </Hidden> */}
-            </Grid>
+            {/* Loader */}
+            {shouldShowLoader ? (
+              <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+                <Loading />
+              </Grid>
+            ) : (
+              <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+                <Box sx={{ flex: 1 }}>
+                  {data && <ProductInvetoryTable data={data} />}
+                </Box>
+              </Grid>
+            )}
           </>
         )}
       </Grid>

@@ -21,9 +21,6 @@ export const ProductInvetoryTable: FC<ProductInvetoryTableProps> = ({
   data,
 }) => {
   const { t } = useTranslation();
-
-  console.log("inventoryssssssss", data?.results)
-
   // const handleShowDetails = (category: string) => {
   //   setResultData((prevState) => {
   //     return prevState.map((row) => {
@@ -120,9 +117,9 @@ export const ProductInvetoryTable: FC<ProductInvetoryTableProps> = ({
                   <TableCell scope='row'>{row.name}</TableCell>
                   <TableCell scope='row'>{row.category}</TableCell>
                   <TableCell scope='row'>{row.brand}</TableCell>
-                  <TableCell scope='row'>{row.quantity}</TableCell>
-                  <TableCell scope='row'>{row.price}</TableCell>
-                  <TableCell scope='row'>{row.total}</TableCell>
+                  <TableCell scope='row'>{row.closingStock}</TableCell>
+                  <TableCell scope='row'>{row.purchasedUnitPrice}</TableCell>
+                  <TableCell scope='row'>{row.totalPurchasePrice}</TableCell>
                   {/* <TableCell scope='row'>
                     {row.show ? (
                       <HideSvg style={{ width: '20px', height: '20px' }} />

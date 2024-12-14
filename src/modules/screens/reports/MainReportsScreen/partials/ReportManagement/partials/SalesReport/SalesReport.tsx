@@ -36,7 +36,7 @@ export const SalesReport = () => {
 
   // Conditionally show loader only if startDate is valid and loading
   const shouldShowLoader = filterValue.startDate && isLoading;
-
+  console.log("shouldShowLoader sales", shouldShowLoader)
   useEffect(() => {
     if (filterValue.startDate) {
       setFilerVAlue((prevFilterValue) => ({

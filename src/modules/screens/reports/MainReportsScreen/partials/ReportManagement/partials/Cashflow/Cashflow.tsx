@@ -4,7 +4,6 @@ import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { cashflowReportDownloadApi, purchaseReportRequest } from 'apis/Report/ReportApi';
 import { useCashflowReport } from 'apis/Report/useReport';
-import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useAtomValue } from 'jotai';
 import { useEffect, useState } from 'react';
@@ -17,7 +16,7 @@ export const Cashflow = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
-    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+    startDate: "",
   });
   const { data, isLoading, refetch } = useCashflowReport(filterValue);
   const DownloadSaledReport = async () => {

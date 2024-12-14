@@ -721,6 +721,7 @@ export interface stockValueReportResponse {
 
 export interface itemPurchaseReportResponse {
   results: {
+    [x: string]: any;
     barcode: string,
     name: string,
     vendorName: string,

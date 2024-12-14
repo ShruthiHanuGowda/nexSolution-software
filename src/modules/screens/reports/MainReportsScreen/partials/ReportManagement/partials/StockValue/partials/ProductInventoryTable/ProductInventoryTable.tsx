@@ -21,7 +21,6 @@ export const ProductInvetoryTable: FC<ProductInvetoryTableProps> = ({
   data,
 }) => {
   const { t } = useTranslation();
-
   console.log("inventory", data?.results)
 
   // const handleShowDetails = (category: string) => {
