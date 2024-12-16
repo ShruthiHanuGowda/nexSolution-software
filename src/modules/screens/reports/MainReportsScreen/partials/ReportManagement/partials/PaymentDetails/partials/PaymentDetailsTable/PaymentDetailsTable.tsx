@@ -10,18 +10,6 @@ import {
   TableRow,
 } from '@flyksoft/design';
 
-const ROWS = [
-  {
-    Sale: '#1',
-    Date: 'Apr 7, 2024',
-    Customer: 'Maria Danil',
-    Payment_Method: 'Cash',
-    Processor: 'Gift Card',
-    Status: 'Refunded',
-    Amount: '285.00',
-  },
-];
-
 export const PaymentDetailsTable = ({ data }) => {
   const { t } = useTranslation();
 
@@ -73,8 +61,8 @@ export const PaymentDetailsTable = ({ data }) => {
                 <TableCell scope='row'>{row.invoiceNumber}</TableCell>
                 <TableCell scope='row'>{row.date}</TableCell>
                 <TableCell scope='row'>{row.customer}</TableCell>
-                <TableCell scope='row'>{row.paymentMethod}</TableCell>
-                <TableCell>{row.amount}</TableCell>
+                <TableCell scope='row'>{row.paymentMethods.join(', ')}</TableCell>
+                <TableCell>{(Math.floor((Number(row?.amount)) * 100) / 100).toFixed(2)}</TableCell>
               </TableRow>
             ))
           ) : (

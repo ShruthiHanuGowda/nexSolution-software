@@ -100,7 +100,9 @@ export const PackageSummaryTable = ({ data }) => {
                 <TableCell scope='row'>{row.packageName}</TableCell>
                 <TableCell scope='row'>{row.usedQuantity}</TableCell>
                 <TableCell scope='row'>{row.value}</TableCell>
-                <TableCell>{row.salePrice}</TableCell>
+                <TableCell>
+                  {(Math.floor((Number(row?.salePrice)) * 100) / 100).toFixed(2)}
+                </TableCell>
                 {/* <TableCell>{row.businessCost}</TableCell>
                 <TableCell>{row.total}</TableCell> */}
               </TableRow>
