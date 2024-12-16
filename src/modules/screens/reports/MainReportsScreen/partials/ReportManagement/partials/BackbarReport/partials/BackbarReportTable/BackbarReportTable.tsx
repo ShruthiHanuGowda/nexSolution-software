@@ -1,6 +1,6 @@
+import { backbarReportResponse } from 'apis/Report/ReportApi';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import { backbarReportResponse } from 'apis/Report/ReportApi';
 
 import {
   Paper,
@@ -29,7 +29,6 @@ interface BackbarReportTableProps {
 }
 export const BackbarReportTable: FC<BackbarReportTableProps> = ({ data }) => {
   const { t } = useTranslation();
-
   return (
     <TableContainer
       component={Paper}
