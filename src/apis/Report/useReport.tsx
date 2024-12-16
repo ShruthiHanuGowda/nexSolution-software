@@ -18,6 +18,8 @@ import {
   giftCardSalesReportAPI,
   giftCardSalesReportRequest,
   giftCardSalesReportResponse,
+  GiftcardUsageReportApi,
+  GiftcardUsageResponse,
   itemPurchaseReportApi,
   itemPurchaseReportResponse,
   membershipCancelReportApi,
@@ -74,6 +76,17 @@ export const useBackbarReport = (data: backbarReportRequest, options?: any) => {
   );
   return result;
 };
+
+export const useGiftcardUsageReport = (data: backbarReportRequest, options?: any) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const result = useQuery<GiftcardUsageResponse>(
+    ['reports', 'GiftcardUsageReport', data, branchId],
+    async () => await GiftcardUsageReportApi(data, branchId ?? ''),
+    options
+  );
+  return result;
+};
+
 
 
 export const itemPurchaseReport = (

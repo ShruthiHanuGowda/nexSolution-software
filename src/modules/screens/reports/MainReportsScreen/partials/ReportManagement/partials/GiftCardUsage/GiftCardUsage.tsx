@@ -1,12 +1,40 @@
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { backbarReportRequest, GiftcardUsageDownloadApi } from 'apis/Report/ReportApi';
+import { useGiftcardUsageReport } from 'apis/Report/useReport';
+import { downloadPDF } from 'helpers/downloadCSV';
+import { useAtomValue } from 'jotai';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { GiftCardUsageTable } from './partials/GiftCardUsageTable/GiftCardUsageTable';
-export const GiftCardUsage = () => {
 
+export const GiftCardUsage = () => {
+  const branchId: any = useAtomValue(selectedBranchIdAtom);
+  const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({
+    startDate: "",
+  });
+  const { data, isLoading, refetch } = useGiftcardUsageReport(filterValue);
+  const DownloadGiftcardUsageReport = async () => {
+    const url = await GiftcardUsageDownloadApi(filterValue, branchId);
+    url.file && downloadPDF(url.file, 'giftCardUsageReport');
+  };
   const { t } = useTranslation();
+  // Conditionally show loader only if startDate is valid and loading
+  const shouldShowLoader = filterValue.startDate && isLoading;
+
+  useEffect(() => {
+    if (filterValue.startDate) {
+      setFilerVAlue((prevFilterValue) => ({
+        ...prevFilterValue,
+        branchId, // Update branchId in filter value
+      }));
+      refetch(); // Trigger refetch when branchId changes
+    }
+  }, [branchId, filterValue.startDate, refetch]);
 
   return (
     <>
@@ -45,7 +73,7 @@ export const GiftCardUsage = () => {
               <IconButton>
                 <FlashDiskSvg />
               </IconButton>
-              <IconButton>
+              <IconButton onClick={DownloadGiftcardUsageReport}>
                 <DownloadSvg />
               </IconButton>
             </Box>
@@ -63,12 +91,27 @@ export const GiftCardUsage = () => {
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter />
+          <Filter filterValue={setFilerVAlue} />
         </Grid>
-        <Grid lg={12} item>
+        {/* <Grid lg={12} item>
           <GiftCardUsageTable />
-        </Grid>
-      </Grid>
+        </Grid> */}
+        {shouldShowLoader ? (
+          <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+            <Loading />
+          </Grid>
+        ) : (
+          <>
+            <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+              {/* <Hidden lgDown> */}
+              <Box sx={{ flex: 1 }}>
+                {data && <GiftCardUsageTable data={data} />}
+              </Box>
+              {/* </Hidden> */}
+            </Grid>
+          </>
+        )}
+      </Grid >
     </>
   );
 };

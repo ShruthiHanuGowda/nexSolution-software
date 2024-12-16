@@ -913,6 +913,17 @@ export interface backbarReportResponse {
   }[]
 }
 
+export interface GiftcardUsageResponse {
+  results: {
+    date: string,
+    invoiceNumber: string,
+    giftCard: number,
+    customer: string,
+    employee: number,
+    amount: number,
+  }[]
+}
+
 export const backbarReportApi = async (query: backbarReportRequest, branchId: string): Promise<backbarReportResponse> => {
   const response = await axios.post(`${BASE_URL}/backbarReport`, query, {
     headers: {
@@ -925,8 +936,33 @@ export const backbarReportApi = async (query: backbarReportRequest, branchId: st
   return response.data;
 }
 
+export const GiftcardUsageReportApi = async (query: backbarReportRequest, branchId: string): Promise<GiftcardUsageResponse> => {
+  const response = await axios.post(`${BASE_URL}/giftcertificateUsage`, query, {
+    headers: {
+      branchId
+    }
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
 export const backbarReportDownloadApi = async (query: backbarReportRequest, branchId: string): Promise<{ file: string }> => {
   const response = await axios.post(`${BASE_URL}/backbarReport/export`, { ...query, export: true }, {
+    headers: {
+      branchId
+    }
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+
+export const GiftcardUsageDownloadApi = async (query: backbarReportRequest, branchId: string): Promise<{ file: string }> => {
+  const response = await axios.post(`${BASE_URL}/giftcertificateUsage/export`, { ...query, export: true }, {
     headers: {
       branchId
     }

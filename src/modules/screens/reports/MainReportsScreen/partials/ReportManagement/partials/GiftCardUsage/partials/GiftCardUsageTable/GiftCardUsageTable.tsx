@@ -29,8 +29,9 @@ const ROWS = [
   },
 ];
 
-export const GiftCardUsageTable = () => {
+export const GiftCardUsageTable = ({ data }) => {
   const { t } = useTranslation();
+  console.log("gift card data", data)
   return (
     <TableContainer component={Paper}>
       <Table aria-label='simple table'>
@@ -72,7 +73,7 @@ export const GiftCardUsageTable = () => {
             },
           }}
         >
-          {ROWS.map((row) => (
+          {/* {ROWS.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.Date}>
               <TableCell scope='row'>{row.Date}</TableCell>
               <TableCell align='center' scope='row'>
@@ -91,7 +92,26 @@ export const GiftCardUsageTable = () => {
                 {row.Amount}
               </TableCell>
             </TableRow>
-          ))}
+          ))} */}
+          {data && data.results.length > 0 ? (
+            data.results.map((row) => (
+              <TableRow sx={{ cursor: 'pointer' }} key={row.date}>
+                <TableCell scope='row'>{row.date}</TableCell>
+                <TableCell scope='row'>{row.invoiceNumber}</TableCell>
+                <TableCell scope='row'>{row.giftCard}</TableCell>
+                <TableCell scope='row'>{row.customer}</TableCell>
+                <TableCell>{row.employee}</TableCell>
+                <TableCell>{row.amount}</TableCell>
+              </TableRow>
+            ))
+          ) : (
+            <TableRow
+              sx={{ cursor: 'pointer', bgcolor: 'transparent' }}
+              key={'No products'}
+            >
+              <TableCell sx={{ border: 'none' }}>{t('No products')}</TableCell>
+            </TableRow>
+          )}
         </TableBody>
       </Table>
     </TableContainer>
