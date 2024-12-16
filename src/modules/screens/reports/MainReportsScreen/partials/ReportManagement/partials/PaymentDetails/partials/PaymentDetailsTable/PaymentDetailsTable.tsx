@@ -22,7 +22,7 @@ const ROWS = [
   },
 ];
 
-export const PaymentDetailsTable = () => {
+export const PaymentDetailsTable = ({ data }) => {
   const { t } = useTranslation();
 
   return (
@@ -43,8 +43,8 @@ export const PaymentDetailsTable = () => {
             <TableCell align='left'>{t('Date')}</TableCell>
             <TableCell align='center'>{t('Customer')}</TableCell>
             <TableCell align='center'>{t('Payment Method')}</TableCell>
-            <TableCell align='center'>{t('Processor')}</TableCell>
-            <TableCell align='center'>{t('Status')}</TableCell>
+            {/* <TableCell align='center'>{t('Processor')}</TableCell>
+            <TableCell align='center'>{t('Status')}</TableCell> */}
             <TableCell align='center'>{t('Amount')}</TableCell>
           </TableRow>
         </TableHead>
@@ -67,29 +67,25 @@ export const PaymentDetailsTable = () => {
             },
           }}
         >
-          {ROWS.map((row) => (
-            <TableRow sx={{ cursor: 'pointer' }} key={row.Sale}>
-              <TableCell scope='row'>{row.Sale}</TableCell>
-              <TableCell align='left' scope='row'>
-                {row.Date}
-              </TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Customer}
-              </TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Payment_Method}
-              </TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Processor}
-              </TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Status}
-              </TableCell>
-              <TableCell align='center' scope='row'>
-                {row.Amount}
-              </TableCell>
+          {data && data.results.length > 0 ? (
+            data.results.map((row) => (
+              <TableRow sx={{ cursor: 'pointer' }} key={row.invoiceNumber}>
+                <TableCell scope='row'>{row.invoiceNumber}</TableCell>
+                <TableCell scope='row'>{row.date}</TableCell>
+                <TableCell scope='row'>{row.customer}</TableCell>
+                <TableCell scope='row'>{row.paymentMethod}</TableCell>
+                <TableCell>{row.amount}</TableCell>
+              </TableRow>
+            ))
+          ) : (
+            <TableRow
+              sx={{ cursor: 'pointer', bgcolor: 'transparent' }}
+              key={'No products'}
+            >
+              <TableCell sx={{ border: 'none' }}>{t('No products')}</TableCell>
             </TableRow>
-          ))}
+          )}
+
         </TableBody>
       </Table>
     </TableContainer>

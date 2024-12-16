@@ -29,7 +29,7 @@ const ROWS = [
   },
 ];
 
-export const PackageSummaryTable = () => {
+export const PackageSummaryTable = ({ data }) => {
   const { t } = useTranslation();
   return (
     <TableContainer component={Paper}>
@@ -47,7 +47,7 @@ export const PackageSummaryTable = () => {
           <TableRow>
             <TableCell>{t('Date')}</TableCell>
             <TableCell align='center'>{t('Package Name')}</TableCell>
-            <TableCell align='center'>{t('Status')}</TableCell>
+            {/* <TableCell align='center'>{t('Status')}</TableCell> */}
             <TableCell align='center'>{t('Used')}</TableCell>
             <TableCell align='center'>{t('Value')}</TableCell>
             <TableCell align='center'>{t('Sale Price')}</TableCell>
@@ -72,7 +72,7 @@ export const PackageSummaryTable = () => {
             },
           }}
         >
-          {ROWS.map((row) => (
+          {/* {ROWS.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.Date}>
               <TableCell scope='row'>{row.Date}</TableCell>
               <TableCell align='center' scope='row'>
@@ -91,7 +91,28 @@ export const PackageSummaryTable = () => {
                 {row.Sale_Price}
               </TableCell>
             </TableRow>
-          ))}
+          ))} */}
+
+          {data && data.results.length > 0 ? (
+            data.results.map((row) => (
+              <TableRow sx={{ cursor: 'pointer' }} key={row.date}>
+                <TableCell scope='row'>{row.date}</TableCell>
+                <TableCell scope='row'>{row.packageName}</TableCell>
+                <TableCell scope='row'>{row.usedQuantity}</TableCell>
+                <TableCell scope='row'>{row.value}</TableCell>
+                <TableCell>{row.salePrice}</TableCell>
+                {/* <TableCell>{row.businessCost}</TableCell>
+                <TableCell>{row.total}</TableCell> */}
+              </TableRow>
+            ))
+          ) : (
+            <TableRow
+              sx={{ cursor: 'pointer', bgcolor: 'transparent' }}
+              key={'No products'}
+            >
+              <TableCell sx={{ border: 'none' }}>{t('No products')}</TableCell>
+            </TableRow>
+          )}
         </TableBody>
       </Table>
     </TableContainer>

@@ -12,18 +12,6 @@ import {
   TableRow,
 } from '@flyksoft/design';
 
-const ROWS = [
-  {
-    Barcode: '185462',
-    Product_Name: 'shampoo',
-    Category: 'Haircare',
-    Brand: 'Ogx',
-    Qty: '10',
-    Business_Cost: '180.00',
-    Total: '1800.00',
-  },
-];
-
 interface BackbarReportTableProps {
   data: backbarReportResponse;
 }

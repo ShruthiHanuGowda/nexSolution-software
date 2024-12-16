@@ -1,12 +1,42 @@
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { backbarReportRequest, packageSummaryReportDownloadApi } from 'apis/Report/ReportApi';
+import { usepackageSummaryReport } from 'apis/Report/useReport';
+import { downloadPDF } from 'helpers/downloadCSV';
+import { useAtomValue } from 'jotai';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { PackageSummaryTable } from './partials/PackageSummaryTable/PacakgeSummaryTable';
 
 export const PackageSummary = () => {
+  const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
+  const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({
+    startDate: "",
+  });
+  const { data, isLoading, refetch } = usepackageSummaryReport(filterValue);
+
+  const DownloadBackbarReport = async () => {
+    const url = await packageSummaryReportDownloadApi(filterValue, branchId);
+    url.file && downloadPDF(url.file, ' packageSummaryReport');
+  };
+
+  // Conditionally show loader only if startDate is valid and loading
+  const shouldShowLoader = filterValue.startDate && isLoading;
+
+  useEffect(() => {
+    if (filterValue.startDate) {
+      setFilerVAlue((prevFilterValue) => ({
+        ...prevFilterValue,
+        branchId, // Update branchId in filter value
+      }));
+      refetch(); // Trigger refetch when branchId changes
+    }
+  }, [branchId, filterValue.startDate, refetch]);
   return (
     <>
       <Grid
@@ -44,7 +74,7 @@ export const PackageSummary = () => {
               <IconButton>
                 <FlashDiskSvg />
               </IconButton>
-              <IconButton>
+              <IconButton onClick={DownloadBackbarReport}>
                 <DownloadSvg />
               </IconButton>
             </Box>
@@ -62,11 +92,26 @@ export const PackageSummary = () => {
           </Body2>
         </Grid>
         <Grid lg={12} item>
-          <Filter />
+          <Filter filterValue={setFilerVAlue} />
         </Grid>
-        <Grid lg={12} item>
+        {/* <Grid lg={12} item>
           <PackageSummaryTable />
-        </Grid>
+        </Grid> */}
+        {shouldShowLoader ? (
+          <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+            <Loading />
+          </Grid>
+        ) : (
+          <>
+            <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+              {/* <Hidden lgDown> */}
+              <Box sx={{ flex: 1 }}>
+                {data && <PackageSummaryTable data={data} />}
+              </Box>
+              {/* </Hidden> */}
+            </Grid>
+          </>
+        )}
       </Grid>
     </>
   );

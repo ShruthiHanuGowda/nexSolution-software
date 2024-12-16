@@ -28,6 +28,10 @@ import {
   membershipReportResponse,
   packageReportApi,
   PackageReportResponse,
+  packageSummaryReportApi,
+  packageSummaryReportResponse,
+  paymentDetailReportApi,
+  paymentDetailResponse,
   paymentReportApi,
   paymentReportResponse,
   productInventoryReportApi,
@@ -41,6 +45,8 @@ import {
   purchaseReportRequest,
   refundReportApi,
   refundReportResponse,
+  saleForecastReportApi,
+  saleForecastReportResponse,
   salesReporstServiceRequest,
   salesReportApi,
   salesReportApiRequest,
@@ -72,6 +78,36 @@ export const useBackbarReport = (data: backbarReportRequest, options?: any) => {
   const result = useQuery<backbarReportResponse>(
     ['reports', 'BackbarRepor', data, branchId],
     async () => await backbarReportApi(data, branchId ?? ''),
+    options
+  );
+  return result;
+};
+
+export const usepackageSummaryReport = (data: backbarReportRequest, options?: any) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const result = useQuery<packageSummaryReportResponse>(
+    ['reports', 'packageSummaryReport', data, branchId],
+    async () => await packageSummaryReportApi(data, branchId ?? ''),
+    options
+  );
+  return result;
+};
+
+export const usePaymentDetailReport = (data: backbarReportRequest, options?: any) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const result = useQuery<paymentDetailResponse>(
+    ['reports', 'paymentDetail', data, branchId],
+    async () => await paymentDetailReportApi(data, branchId ?? ''),
+    options
+  );
+  return result;
+};
+
+export const useSaleForecastReport = (data: backbarReportRequest, options?: any) => {
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const result = useQuery<saleForecastReportResponse>(
+    ['reports', 'saleForecastReport', data, branchId],
+    async () => await saleForecastReportApi(data, branchId ?? ''),
     options
   );
   return result;

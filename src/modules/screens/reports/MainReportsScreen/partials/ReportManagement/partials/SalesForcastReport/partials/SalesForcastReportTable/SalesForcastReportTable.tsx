@@ -21,7 +21,7 @@ const ROWS = [
   },
 ];
 
-export const SalesForcastReportTable = () => {
+export const SalesForcastReportTable = ({ data }) => {
   const { t } = useTranslation();
   return (
     <TableContainer component={Paper}>
@@ -64,7 +64,7 @@ export const SalesForcastReportTable = () => {
             },
           }}
         >
-          {ROWS.map((row) => (
+          {/* {ROWS.map((row) => (
             <TableRow sx={{ cursor: 'pointer' }} key={row.Day_of_Week}>
               <TableCell scope='row'>{row.Day_of_Week}</TableCell>
               <TableCell scope='row'>{row.Number_of_Items}</TableCell>
@@ -73,7 +73,27 @@ export const SalesForcastReportTable = () => {
               <TableCell>{row.Maximum_tax}</TableCell>
               <TableCell>{row.Minimum_tax}</TableCell>
             </TableRow>
-          ))}
+          ))} */}
+
+          {data && data.results.length > 0 ? (
+            data.results.map((row) => (
+              <TableRow sx={{ cursor: 'pointer' }} key={row.weekDay}>
+                <TableCell scope='row'>{row.weekDay}</TableCell>
+                <TableCell scope='row'>{row.itemCount}</TableCell>
+                <TableCell scope='row'>{row.withTax}</TableCell>
+                <TableCell scope='row'>{row.noTax}</TableCell>
+                <TableCell>{row.maximumTax}</TableCell>
+                <TableCell>{row.minimumTax}</TableCell>
+              </TableRow>
+            ))
+          ) : (
+            <TableRow
+              sx={{ cursor: 'pointer', bgcolor: 'transparent' }}
+              key={'No products'}
+            >
+              <TableCell sx={{ border: 'none' }}>{t('No products')}</TableCell>
+            </TableRow>
+          )}
         </TableBody>
       </Table>
     </TableContainer>
