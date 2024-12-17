@@ -12,7 +12,7 @@ import { useAtomValue } from 'jotai';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
-import { Filter } from '../ServiceSales/partials/Filter/Filter';
+import { Filter } from './partials/Filter';
 import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductInventoryTable';
 
 export const StockValue = () => {
