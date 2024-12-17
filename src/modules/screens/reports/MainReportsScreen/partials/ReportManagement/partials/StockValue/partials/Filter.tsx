@@ -2,7 +2,7 @@ import { AppContext } from '@flyksoft/app/App';
 import { Box, Grid, InputText } from '@flyksoft/design';
 import { styled } from '@mui/system';
 import { DatePicker } from '@mui/x-date-pickers';
-import { useGetStockQuery } from 'apis/Service/serviceApis';
+// import { useGetStockQuery } from 'apis/Service/serviceApis';
 import {
   Dispatch,
   FunctionComponent,
@@ -31,9 +31,9 @@ export const Filter: FunctionComponent<FilterProps> = (props) => {
   const { serviceQuery, setServiceQuery }: any = useContext(AppContext);
   const boxRef = useRef();
   const { t } = useTranslation();
-  const { data: searchStock } = useGetStockQuery(serviceQuery);
+  // const { data: searchStock } = useGetStockQuery(serviceQuery);
 
-  console.log("searchStock", searchStock?.results)
+  // console.log("searchStock", searchStock?.results)
 
   return (
     <Grid
