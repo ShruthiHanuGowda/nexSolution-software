@@ -26,8 +26,11 @@ export function formatDateToMonth(dateString: string) {
   return new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long' }).format(date);
 }
 export function convertTimeToTimePicker(timeString: string) {
-  const [hours, minutes] = timeString.split(':');
-
+  if (!timeString || !timeString.includes(':')) {
+    console.error('Invalid time format:', timeString);
+    return null; // or handle it gracefully depending on your needs
+  }
+  const [hours, minutes] = timeString?.split(':');
   return dayjs().hour(Number(hours)).minute(Number(minutes));
 }
 
@@ -47,7 +50,7 @@ export function getCurrentDate() {
 }
 
 export function getSimpleDate(date: string) {
-  return date.split('T')[0];
+  return date?.split('T')[0];
 }
 export function convertToDateString(isoString: any) {
   const date = new Date(isoString);
@@ -97,7 +100,7 @@ export function calculateDuration(startAt, endAt) {
 }
 
 export function addMinutes(time, minutes) {
-  const [hours, mins] = time.split(':').map(Number);
+  const [hours, mins] = time?.split(':').map(Number);
 
   const date = new Date();
   date.setHours(hours, mins);
@@ -126,7 +129,7 @@ export function calcDifferentHoursHeight(slotMinTime, slotMaxTime) {
 export function convertTo12HourFormat(time) {
   // Create a new Date object and set the time
   const date = new Date();
-  const [hours, minutes] = time.split(':');
+  const [hours, minutes] = time?.split(':');
   date.setHours(hours);
   date.setMinutes(minutes);
 

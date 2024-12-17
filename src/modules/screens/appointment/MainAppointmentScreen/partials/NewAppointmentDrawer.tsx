@@ -1,3 +1,7 @@
+import { AppContext } from '@flyksoft/app/App';
+import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
+import { useEmployeeWorkingHoursSelection } from '@flyksoft/hooks/useIsInWorkingHours';
+import { CloseSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
 import { styled, TextField, Typography } from '@mui/material';
 import { DatePicker, TimePicker } from '@mui/x-date-pickers';
 import { useCreateAppointment } from 'apis/Appointment/AppointmentApi';
@@ -8,20 +12,14 @@ import {
   get24HourTimeFromISOString,
 } from 'helpers/date';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { useEffect, useState } from 'react';
-
-import { Box, Button, Divider, H5 } from '@flyksoft/design/components';
-import { useEmployeeWorkingHoursSelection } from '@flyksoft/hooks/useIsInWorkingHours';
-import { CloseSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
-
+import { DateTime } from 'luxon';
+import { useContext, useEffect, useState } from 'react';
+import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import {
   appintmentTimeAtom,
   appointmentAtom,
   appointmentPreviewsAtom
 } from '../MainAppointmentScreen';
-
-import { DateTime } from 'luxon';
-import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import AppointmentServices from './AppointmentServices';
 import ComboServices from './ComboServices';
 import { ExistAppointmentNotifyModal } from './ExistAppointmentNotifyModal';
@@ -37,7 +35,6 @@ type TimeBlockDrawerProps = {
 export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const createAppointment = useCreateAppointment();
   const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
-  const [showAddCustomer, setShowAddCustomer] = useState(false);
   const setTimeBlockDrawer = useSetAtom(timeBlockDrawerAtom);
   const setError = useSetAtom(globalErrorAtom);
   const setSuccess = useSetAtom(globalSuccessAtom);
@@ -56,6 +53,7 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const [startTime, setStartTime] = useState(initialTime);
   const [loading, setLoading] = useState<boolean>(false);
   const [allEmployeesSelected, setAllEmployeesSelected] = useState(false);
+  const { showAddCustomer, setShowAddCustomer }: any = useContext(AppContext);
 
   useEffect(() => {
     const allSelected = appointmentInfo.services?.every(service => service.employee);

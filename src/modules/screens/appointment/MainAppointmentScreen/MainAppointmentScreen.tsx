@@ -20,9 +20,10 @@ import {
 } from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { DateTime } from 'luxon';
-import { createRef, RefObject, useEffect, useState } from 'react';
+import { createRef, RefObject, useContext, useEffect, useState } from 'react';
 import './appointment.css';
 
+import { AppContext } from '@flyksoft/app/App';
 import { EventClickArg } from '@fullcalendar/core/index.js';
 import { useGetSchedilingOptionsQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
 import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
@@ -190,7 +191,7 @@ const MainAppointmentScreen = () => {
   const setTimeInfo = useSetAtom(appintmentTimeAtom);
   const [employees, setEmployees] = useState<GetAppointmentsResponse['results'][0]['employee'][]>([]);
   const { data: searchEmployee } = useGetEmployeesSearch(' ');
-
+  const { showAddCustomer, setShowAddCustomer }: any = useContext(AppContext);
   const {
     data: schedulingOptions,
   } = useGetSchedilingOptionsQuery();
@@ -373,8 +374,8 @@ const MainAppointmentScreen = () => {
       const workingDate = new Date(wh.date);
 
       if (
-        workingDate.toISOString().split('T')[0] ===
-        selectedStart.toISOString().split('T')[0]
+        workingDate.toISOString()?.split('T')[0] ===
+        selectedStart.toISOString()?.split('T')[0]
       ) {
         if (wh.isNotWorking) {
           isInWorkingHours = false;
@@ -382,10 +383,10 @@ const MainAppointmentScreen = () => {
         }
         for (const time of wh.times) {
           const workingStart = new Date(
-            `${workingDate.toISOString().split('T')[0]}T${time.startAt}`
+            `${workingDate.toISOString()?.split('T')[0]}T${time.startAt}`
           );
           const workingEnd = new Date(
-            `${workingDate.toISOString().split('T')[0]}T${time.endAt}`
+            `${workingDate.toISOString()?.split('T')[0]}T${time.endAt}`
           );
           if (selectedStart >= workingStart && selectedEnd <= workingEnd) {
             isInWorkingHours = true;
@@ -875,7 +876,7 @@ const MainAppointmentScreen = () => {
   };
   const createBusinessHoursEvents = (employee) => {
     return (employee?.workingHours || []).flatMap((wh) => {
-      const workingDate = new Date(wh.date).toISOString().split('T')[0]; // YYYY-MM-DD
+      const workingDate = new Date(wh.date).toISOString()?.split('T')[0]; // YYYY-MM-DD
 
       // If isNotWorking is true or times is empty, return a full-day non-working event
       if (wh.isNotWorking || wh.times?.length === 0) {
@@ -1282,7 +1283,7 @@ const MainAppointmentScreen = () => {
                           lang,
                           options
                         ).format(date);
-                        const [weekday, day] = dateString.split(' ');
+                        const [weekday, day] = dateString?.split(' ');
                         return (
                           <div>
                             <div

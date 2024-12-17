@@ -1,3 +1,23 @@
+import { AppContext } from '@flyksoft/app/App';
+import {
+  Body2,
+  Box,
+  Button,
+  Divider,
+  H5,
+  InputText,
+} from '@flyksoft/design/components';
+import {
+  AddSquare,
+  ClockSvg,
+  CloseSvg,
+  MessageSvg,
+  TrashSvg,
+} from '@flyksoft/icons/svg';
+import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
+import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
+import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 import {
   Autocomplete,
   Avatar,
@@ -23,34 +43,13 @@ import {
   get24HourTimeFromISOString,
 } from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import {
-  Body2,
-  Box,
-  Button,
-  Divider,
-  H5,
-  InputText,
-} from '@flyksoft/design/components';
-import {
-  AddSquare,
-  ClockSvg,
-  CloseSvg,
-  MessageSvg,
-  TrashSvg,
-} from '@flyksoft/icons/svg';
-import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
-import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
-import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
-import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
-
 import { appintmentTimeAtom } from '../MainAppointmentScreen';
-
 import ServiceEditComponent from './AppointmentEditDrawer/ServiceEditComponent';
 import { appointmentInfoDrawerAtom } from './AppointmentInfoDrawer';
 import { ExistAppointmentNotifyOnEditModal } from './WaitListDrawer/ExistAppointmentNotifyOnEditModal';
+import AddNewCustomer from './WaitListDrawer/NewEntryWaitlist/AddNewCustomer';
 
 export interface UpdateAppointmentRequest {
   bookAnyWay?: boolean | undefined;
@@ -83,9 +82,9 @@ export interface UpdateAppointmentRequest {
   }[];
   [property: string]: any;
 }
-
 export const appointmentEditDrawerAtom = atom('');
 export const appointmentEditInfoAtom = atom<UpdateAppointmentRequest | null>(null);
+
 export const AppointmentEditDrawer = () => {
   const { t } = useTranslation();
   const [loading, setLoading] = useState<boolean>(false);
@@ -111,7 +110,7 @@ export const AppointmentEditDrawer = () => {
   );
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
   const { data: customers } = useGetFilteredCustomer(customerFilter);
-
+  const { showAddCustomer, setShowAddCustomer }: any = useContext(AppContext);
   const [showAutocomplete, setShowAutocomplete] = useState(false);
   const [serviceQuery, setServiceQuery] = useState(' ');
   const setAlert = useSetAtom(alertAtom);
@@ -444,6 +443,28 @@ export const AppointmentEditDrawer = () => {
                       }}
                     />
                   )}
+                  noOptionsText={
+                    <Box
+                      display='flex'
+                      // sx={{ mt: 1, pl: 3, pt: 1 }}
+                      flexDirection='row'
+                      onClick={() => setShowAddCustomer(true)}
+                    >
+                      <AddSquare style={{ cursor: 'pointer', width: '14px' }} />{' '}
+                      <Body2
+                        alignItems='center'
+                        justifyContent='center'
+                        display='flex'
+                        sx={{
+                          ml: 1,
+                          color: (theme: any) => theme.palette.primary.main,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Add Customer
+                      </Body2>
+                    </Box>
+                  }
                 />
               ) : (
                 <>
@@ -554,6 +575,20 @@ export const AppointmentEditDrawer = () => {
                 </>
               )}
             </Box>
+
+            {/* Conditionally render AddCustomerForm if showAddCustomer is true */}
+            {showAddCustomer && (
+              <AddNewCustomer
+                onClose={() => {
+                  // setAppointmentEditInfo({
+                  //   ...appointmentEditInfo,
+                  //   customer: newCustomer,
+                  // });
+                  setShowAddCustomer(false);  // Close the add customer form
+                }}
+              />
+            )}
+
             <Box>
               {services.map((service, index) => {
                 return (
@@ -694,6 +729,7 @@ export const AppointmentEditDrawer = () => {
               )}
             </Box>
           </Box>
+
           <Box sx={{ display: 'flex', gap: 2, flexDirection: 'column', p: 3 }}>
             <Typography
               sx={{ fontSize: '14px', fontWeight: '500', color: '#808080' }}

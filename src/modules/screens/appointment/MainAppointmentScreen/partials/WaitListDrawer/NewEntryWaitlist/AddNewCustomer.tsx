@@ -2,17 +2,14 @@ import { Box, Button, Grid } from '@mui/material';
 import { useCreateCustomerShortCut } from 'apis/Customer/customerApi';
 import { useFormik } from 'formik';
 import { parsePhoneNumber } from 'helpers/phone';
-import { useAtom } from 'jotai';
 import { MuiTelInput } from 'mui-tel-input';
 import { useTranslation } from 'react-i18next';
 import { customerShortcutSchema } from 'schemas';
 
 import { Body2, InputText } from '@flyksoft/design/components';
 
-import { appointmentAtom } from '../../../MainAppointmentScreen';
 const AddNewCustomer = ({ onClose }) => {
   const createCustomer = useCreateCustomerShortCut();
-  const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const { t } = useTranslation();
 
   const formik = useFormik({

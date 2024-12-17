@@ -45,11 +45,11 @@ export const ReportSideBar = () => {
       url: ROUTES.REPORTS_EMPLOYEE_SALES_REPORT.main.href,
       disabled: false,
     },
-    {
-      title: t('Booking & Rebooking Report'),
-      url: ROUTES.REPORTS_BOOKING_REBOOKING_REPORT.main.href,
-      disabled: false,
-    },
+    // {
+    //   title: t('Booking & Rebooking Report'),
+    //   url: ROUTES.REPORTS_BOOKING_REBOOKING_REPORT.main.href,
+    //   disabled: false,
+    // },
     {
       title: t('Days Off'),
       url: ROUTES.REPORTS_DAYS_OFF.main.href,

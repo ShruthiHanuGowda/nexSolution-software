@@ -46,7 +46,9 @@ interface AppContextType {
   extractFileURL: any,
   setExtractFileURL: any,
   printUpdatedData: any,
-  setPrintUpdatedData: any
+  setPrintUpdatedData: any,
+  showAddCustomer: any,
+  setShowAddCustomer: any
 }
 
 // Create the context
@@ -90,8 +92,9 @@ export const App: React.FC = () => {
   const [calculatedSubtotal, setCalculatedSubtotal] = useState<number>();
   const [extractFileURL, setExtractFileURL] = useState<string[]>([]);
   const [printUpdatedData, setPrintUpdatedData] = useState<any>();
+  const [showAddCustomer, setShowAddCustomer] = useState(false);
   return (
-    <AppContext.Provider value={{ printUpdatedData, setPrintUpdatedData, extractFileURL, setExtractFileURL, originalSubtotal, setOriginalSubtotal, calculatedSubtotal, setCalculatedSubtotal, extractFileName, setExtractFileName, addEmployeeList, setAddEmployeeList, createdVal, setCreatedVal, detail, setDetail, formDetails, setFormDetails, formData, setFormData, resultFormData, setResultFormData, displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails, formListId, setFormListId, isEditing, setIsEditing, isFormVisible, setFormVisible }}>
+    <AppContext.Provider value={{ showAddCustomer, setShowAddCustomer, printUpdatedData, setPrintUpdatedData, extractFileURL, setExtractFileURL, originalSubtotal, setOriginalSubtotal, calculatedSubtotal, setCalculatedSubtotal, extractFileName, setExtractFileName, addEmployeeList, setAddEmployeeList, createdVal, setCreatedVal, detail, setDetail, formDetails, setFormDetails, formData, setFormData, resultFormData, setResultFormData, displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails, formListId, setFormListId, isEditing, setIsEditing, isFormVisible, setFormVisible }}>
       <QueryClientProvider client={queryClient}>
         <JotaiProvider>
           <Authentication>

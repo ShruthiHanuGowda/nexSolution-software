@@ -1,8 +1,3 @@
-import { Avatar, createFilterOptions, Typography } from '@mui/material';
-import { SearchCustomerSummaryDetailsResponse, useGetSearchCustomers } from 'apis/Customer/customerApi';
-import { useAtom } from 'jotai';
-import { useState } from 'react';
-
 import {
   Autocomplete,
   Body2,
@@ -13,7 +8,10 @@ import {
 import { AddSquare, AwardSvg, MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { customerQuerySearch } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
-
+import { Avatar, createFilterOptions, Typography } from '@mui/material';
+import { SearchCustomerSummaryDetailsResponse, useGetSearchCustomers } from 'apis/Customer/customerApi';
+import { useAtom } from 'jotai';
+import { useState } from 'react';
 import { appointmentAtom } from '../../MainAppointmentScreen';
 
 export interface IAppointmentCustomer {
