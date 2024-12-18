@@ -705,7 +705,7 @@ export const AddProduct = () => {
               id='price'
               onChange={handleChange}
               onBlur={handleBlur}
-              type='number'
+              type='text'
               inputProps={{
                 min: 0,
               }}
