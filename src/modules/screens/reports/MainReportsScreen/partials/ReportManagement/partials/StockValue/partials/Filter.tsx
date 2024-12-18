@@ -1,8 +1,6 @@
 import { AppContext } from '@flyksoft/app/App';
-import { Box, Grid, InputText } from '@flyksoft/design';
-import { styled } from '@mui/system';
-import { DatePicker } from '@mui/x-date-pickers';
-// import { useGetStockQuery } from 'apis/Service/serviceApis';
+import { Body2, Box, Grid, InputText } from '@flyksoft/design';
+import { SearchSvg } from '@flyksoft/icons/svg';
 import {
   Dispatch,
   FunctionComponent,
@@ -11,30 +9,17 @@ import {
   useRef
 } from 'react';
 import { useTranslation } from 'react-i18next';
+// import { DateMenu } from '../../../SalesReport/partials/Filter/DateMenu';
 
 interface FilterProps {
   filterValue: Dispatch<SetStateAction<any>>;
   singleDate?: boolean;
 }
-const StyledDatePicker = styled(DatePicker)({
-  '& .MuiInputBase-root input': {
-    padding: '8px',
-  },
-  '& .MuiButtonBase-root': {
-    padding: '4px',
-    border: 'none',
-    boxShadow: 'none',
-  },
-});
 
 export const Filter: FunctionComponent<FilterProps> = (props) => {
-  const { serviceQuery, setServiceQuery }: any = useContext(AppContext);
+  const { query, setQuery }: any = useContext(AppContext);
   const boxRef = useRef();
   const { t } = useTranslation();
-  // const { data: searchStock } = useGetStockQuery(serviceQuery);
-
-  // console.log("searchStock", searchStock?.results)
-
   return (
     <Grid
       container
@@ -52,34 +37,35 @@ export const Filter: FunctionComponent<FilterProps> = (props) => {
       gap={2}
     >
       <Grid lg={4}>
-        <Box ref={boxRef} sx={{ paddingTop: "28px" }}>
-          {/* <Body2
-            sx={{
-              color: (theme: any) => theme.palette.text.primary,
-              fontWeight: 600,
-              fontSize: 13,
-            }}
-            mb={1}
-          >
-            {t('Date')}
-          </Body2> */}
+        <Box ref={boxRef}>
           <InputText
-            // {...params}
-            value={serviceQuery}
-            onChange={(e) => setServiceQuery(e.target.value)}
-            placeholder={t('Search stock')}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            size='tiny'
             sx={{
-              '& .MuiAutocomplete-endAdornment': {
-                display: 'none',
-              },
+              maxWidth: '450px',
+              paddingLeft: "15px",
+              flexGrow: 1, // Allow input to grow and fill available space
               '& .MuiInputBase-root': {
-                height: '40px', // Set the height of the input field itself
+                borderRadius: (theme) => theme.spacing(1.9),
+                backgroundColor: (theme) => theme.palette.background.paper,
+                boxShadow: (theme) => theme.shadows[11],
+                '& input ': {
+                  padding: '8px 16px',
+                },
               },
+            }}
+            placeholder={t('Search stock')}
+            InputProps={{
+              endAdornment: <SearchSvg />,
+            }}
+            inputProps={{
+              'aria-label': t('Search service'), // Accessibility improvement
             }}
           />
         </Box>
       </Grid>
-      {/* 
+
       <Grid lg={2.5}>
         <Body2
           sx={{
@@ -88,25 +74,7 @@ export const Filter: FunctionComponent<FilterProps> = (props) => {
         >
           &nbsp;
         </Body2>
-        <Button
-          variant='contained'
-          size='small'
-          onClick={() => {
-            // if (props.singleDate) {
-            //   props.filterValue({
-            //     date: date.startDate,
-            //   });
-            // } else {
-            //   props.filterValue({
-            //     startDate: date.startDate,
-            //     endDate: date.endDate,
-            //   });
-            // }
-          }}
-        >
-          {t('Generate')}
-        </Button>
-      </Grid> */}
+      </Grid>
     </Grid>
   );
 };

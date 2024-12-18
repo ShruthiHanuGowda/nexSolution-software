@@ -1,7 +1,7 @@
+import { AppContext } from '@flyksoft/app/App';
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg } from '@flyksoft/icons/svg';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import {
   purchaseReportRequest,
   stockValueReportDownloadApi
@@ -9,7 +9,7 @@ import {
 import { useStockValueReport } from 'apis/Report/useReport';
 import { downloadPDF } from 'helpers/downloadCSV';
 import { useAtomValue } from 'jotai';
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from './partials/Filter';
@@ -17,18 +17,20 @@ import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductIn
 
 export const StockValue = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
+  const { query, setQuery }: any = useContext(AppContext);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
     startDate: "",
   });
-  const { data, isLoading, refetch } = useStockValueReport(filterValue);
+  const { data, isLoading, refetch } = useStockValueReport(query);
   const DownloadSaledReport = async () => {
     const url = await stockValueReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'stockValueReport');
   };
   const shouldShowLoader = filterValue.startDate && isLoading;
 
-  console.log("shouldShowLoader", shouldShowLoader)
+  console.log("stock query", data?.results)
+
   useEffect(() => {
     if (filterValue.startDate) {
       setFilerVAlue((prevFilterValue) => ({
@@ -100,22 +102,15 @@ export const StockValue = () => {
         <Grid lg={12} item>
           <Filter filterValue={setFilerVAlue} singleDate={false} />
         </Grid>
-        {filterValue.startDate && (
+        {
           <>
-            {/* Loader */}
-            {shouldShowLoader ? (
-              <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
-                <Loading />
-              </Grid>
-            ) : (
-              <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
-                <Box sx={{ flex: 1 }}>
-                  {data && <ProductInvetoryTable data={data} />}
-                </Box>
-              </Grid>
-            )}
+            <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+              <Box sx={{ flex: 1 }}>
+                {data && <ProductInvetoryTable data={data} />}
+              </Box>
+            </Grid>
           </>
-        )}
+        }
       </Grid>
     </>
   );

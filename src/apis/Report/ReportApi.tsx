@@ -747,11 +747,14 @@ export const itemPurchaseReportApi = async (query: purchaseReportRequest, branch
 
 
 export const stockValueReportApi = async (query: purchaseReportRequest, branchId: string): Promise<stockValueReportResponse> => {
-  const response = await axios.post(`${BASE_URL}/stockValueReport`, query, {
+  console.log("stock api query", query)
+  console.log("Request Body:", { query });
+  const response = await axios.post(`${BASE_URL}/stockValueReport`, { query }, {
     headers: {
       branchId
     }
   });
+  console.log("stock response data", response.data)
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }
