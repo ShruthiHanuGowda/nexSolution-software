@@ -193,7 +193,7 @@ import AuthLayout from '@flyksoft/modules/layouts/AuthLayout/AuthLayout';
 import ForgotScreen from '@flyksoft/modules/screens/auth/ForgotScreen/ForgotScreen';
 import LoginScreen from '@flyksoft/modules/screens/auth/LoginScreen/LoginScreen';
 import MainCustomerScreen from '@flyksoft/modules/screens/customer/MainCustomerScreen/MainCustomerScreen';
-import MainDashboardScreen from '@flyksoft/modules/screens/dashboard coppys/MainDashboardScreen/MainDashboardScreen';
+import MainDashboardScreen from '@flyksoft/modules/screens/dashboard/MainDashboardScreen/MainDashboardScreen';
 import MainEmployeesScreen from '@flyksoft/modules/screens/employees/MainEmployeesScreen/MainEmployeesScreen';
 import MainProductScreen from '@flyksoft/modules/screens/product/MainProductScreen/MainProductScreen';
 import MainReportsScreen from '@flyksoft/modules/screens/reports/MainReportsScreen/MainReportsScreen';
