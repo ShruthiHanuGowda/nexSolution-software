@@ -5,15 +5,18 @@ import {
   Body2,
   Box,
   Button,
+  ButtonBase,
   Drawer,
   H4,
   List,
-  Rating
+  Rating,
+  Subtitle2
 } from '@flyksoft/design';
 import {
   BagSvg,
   CalenderSvg,
   ClockSvg,
+  CloseSvg,
   EditSvg,
   EmptyStarSvg,
   FillStarSvg,
@@ -22,11 +25,11 @@ import {
   PhoneSvg
 } from '@flyksoft/icons/svg';
 
+import { ROUTES } from '@flyksoft/routes/router';
 import dayjs from 'dayjs';
+import { useNavigate } from 'react-router-dom';
 import { BestEmployeMoreDetailsDraweList } from './BestEmployeMoreDetailsDraweList';
 import { BestEmployeeMoreDetailsDrawerProps } from './BestEmployeeMoreDetailsDrawer.type';
-import { useNavigate } from 'react-router-dom';
-import { ROUTES } from '@flyksoft/routes/router';
 
 export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
   BestEmployeeMoreDetailsDrawerProps
@@ -45,7 +48,7 @@ export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
           },
         }}
       >
-        {/* <Box
+        <Box
           sx={{
             display: 'flex',
             gap: 3,
@@ -55,7 +58,7 @@ export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
             <CloseSvg />
           </ButtonBase>
           <Subtitle2>View</Subtitle2>
-        </Box> */}
+        </Box>
         <Box
           sx={{
             display: 'flex',

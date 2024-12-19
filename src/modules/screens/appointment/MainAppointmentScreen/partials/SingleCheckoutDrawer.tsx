@@ -27,6 +27,7 @@ export const SingleCheckoutDrawer = () => {
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { data: invoiceDetails, refetch } = useGetInvoiceDetail(singleCheckoutDrawer);
   const [isSaving, setIsSaving] = useState(false);
+
   const handleDiscountChange = (e) => {
     const value = e.target.value;
 

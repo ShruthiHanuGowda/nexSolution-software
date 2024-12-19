@@ -22,11 +22,11 @@ import {
   PhoneSvg
 } from '@flyksoft/icons/svg';
 
+import { ROUTES } from '@flyksoft/routes/router';
 import dayjs from 'dayjs';
+import { useNavigate } from 'react-router-dom';
 import { BestEmployeMoreDetailsDraweList } from './BestEmployeMoreDetailsDraweList';
 import { BestEmployeeMoreDetailsDrawerProps } from './BestEmployeeMoreDetailsDrawer.type';
-import { useNavigate } from 'react-router-dom';
-import { ROUTES } from '@flyksoft/routes/router';
 
 export const BestEmployeeMoreDetailsDrawer: FunctionComponent<
   BestEmployeeMoreDetailsDrawerProps

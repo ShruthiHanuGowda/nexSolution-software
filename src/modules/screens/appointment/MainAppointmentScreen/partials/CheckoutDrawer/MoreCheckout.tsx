@@ -1,6 +1,6 @@
+import { Box, Menu, MenuItem, Typography } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Menu, MenuItem, Typography } from '@mui/material';
 
 import { AddSquare } from '@flyksoft/icons/svg';
 
@@ -54,7 +54,7 @@ const MoreCheckout = ({ invoiceId }) => {
         <Box
           sx={{ display: 'flex', alignItems: 'center', mt: 1, pl: 3, pt: 1 }}
         >
-          <Box display='flex' flexDirection='row' onClick={handleClick}>
+          <Box display='flex' style={{ marginBottom: "25px" }} flexDirection='row' onClick={handleClick}>
             <AddSquare style={{ cursor: 'pointer', width: '14px' }} />{' '}
             <Typography
               alignItems='center'
@@ -77,7 +77,7 @@ const MoreCheckout = ({ invoiceId }) => {
             open={Boolean(anchorEl)}
             onClose={handleClose}
           >
-            <MenuItem onClick={() => {}}>
+            <MenuItem onClick={() => { }}>
               <Box
                 display='flex'
                 flexDirection='row'
@@ -100,7 +100,7 @@ const MoreCheckout = ({ invoiceId }) => {
                 </Typography>
               </Box>
             </MenuItem>
-            <MenuItem onClick={() => {}}>
+            <MenuItem onClick={() => { }}>
               <Box
                 display='flex'
                 flexDirection='row'
@@ -123,7 +123,7 @@ const MoreCheckout = ({ invoiceId }) => {
                 </Typography>
               </Box>
             </MenuItem>
-            <MenuItem onClick={() => {}}>
+            <MenuItem onClick={() => { }}>
               <Box
                 display='flex'
                 flexDirection='row'
