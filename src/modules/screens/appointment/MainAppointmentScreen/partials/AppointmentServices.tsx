@@ -40,6 +40,8 @@ const AppointmentServices = ({ startTime, onChange }: { startTime: Dayjs, onChan
     selectedAppintmentTime?.employee
   );
 
+  console.log("appointmentInfo", appointmentInfo)
+
   const serviceList =
     searchService?.results?.flatMap((item) =>
       item.services.map((service) => ({
@@ -53,6 +55,7 @@ const AppointmentServices = ({ startTime, onChange }: { startTime: Dayjs, onChan
         startAt: get24HourTimeFromISOString(startTime),
       }))
     ) || [];
+
   useEffect(() => {
     // Calculate the new startAt for each service
     let newServices: ServiceType[] = [];

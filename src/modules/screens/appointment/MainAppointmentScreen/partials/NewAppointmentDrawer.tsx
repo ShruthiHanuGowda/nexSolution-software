@@ -55,6 +55,8 @@ export const NewAppointmentDrawer = (props: TimeBlockDrawerProps) => {
   const [allEmployeesSelected, setAllEmployeesSelected] = useState(false);
   const { showAddCustomer, setShowAddCustomer }: any = useContext(AppContext);
 
+  console.log("new appointment appointmentInfo", appointmentInfo)
+
   useEffect(() => {
     const allSelected = appointmentInfo.services?.every(service => service.employee);
     setAllEmployeesSelected(allSelected);

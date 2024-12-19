@@ -46,6 +46,7 @@ const SearchShowCustomerAppointment = ({
     matchFrom: 'any',
     stringify: (option: IAppointmentCustomer) => `${option.label} ${option.phone}`,
   });
+  console.log("new appointment search appointmentInfo", appointmentInfo)
   return (
     <Box sx={{ pt: 1 }}>
       {!appointmentInfo?.customer?.label ? (

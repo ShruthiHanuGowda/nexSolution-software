@@ -45,7 +45,7 @@ import {
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { appintmentTimeAtom } from '../MainAppointmentScreen';
+import { appintmentTimeAtom, appointmentAtom } from '../MainAppointmentScreen';
 import ServiceEditComponent from './AppointmentEditDrawer/ServiceEditComponent';
 import { appointmentInfoDrawerAtom } from './AppointmentInfoDrawer';
 import { ExistAppointmentNotifyOnEditModal } from './WaitListDrawer/ExistAppointmentNotifyOnEditModal';
@@ -108,6 +108,7 @@ export const AppointmentEditDrawer = () => {
   const [appointmentEditInfo, setAppointmentEditInfo] = useAtom(
     appointmentEditInfoAtom
   );
+  const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const [customerFilter, setCustomerFilter] = useAtom(customerQuerySearch);
   const { data: customers } = useGetFilteredCustomer(customerFilter);
   const { showAddCustomer, setShowAddCustomer }: any = useContext(AppContext);
@@ -248,6 +249,7 @@ export const AppointmentEditDrawer = () => {
         }
       }
     );
+    setAppointmentInfo({})
   };
 
   return (
