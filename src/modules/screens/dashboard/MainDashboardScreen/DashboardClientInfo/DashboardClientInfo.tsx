@@ -1,5 +1,5 @@
-import { useGetDailyInformation } from 'apis/Dashboard/DashboardApi';
 import { useTranslation } from 'react-i18next';
+import { useGetDailyInformation } from 'apis/Dashboard/DashboardApi';
 
 import { Grid, useTheme } from '@flyksoft/design';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
@@ -19,55 +19,6 @@ export const DashboardClientInfo = () => {
       {data && (
         <>
           <Grid item lg={4} xs={12}>
-            {/* <DashboardSalesGraph /> */}
-            <DashboardClientInfoCard
-              title={t('Sales')}
-              subText={t("AED 1000.00")}
-              subTextFontSize="h6"
-              subTextColor="primary"
-              statistics={[
-                data?.appointmentsCompleted.completed,
-                data?.appointmentsCompleted.total,
-              ]}
-              chartData={[
-                {
-                  value: data?.appointmentsCompleted.completed,
-                  label: 'A',
-                  color: theme.palette.secondary.main,
-                },
-                {
-                  value: data?.appointmentsCompleted.total,
-                  label: 'B',
-                  color: theme.palette.primary.main,
-                },
-              ]}
-            />
-          </Grid>
-          <Grid item lg={8} xs={12}>
-            <DashboardClientInfoCard
-              title={t('Visits')}
-              subText={t("100 Appointment")}
-              subTextFontSize="h6"
-              subTextColor="primary"
-              statistics={[
-                data.onlineCustomers.online,
-                data.onlineCustomers.total,
-              ]}
-              chartData={[
-                {
-                  value: data.onlineCustomers.online,
-                  label: 'A',
-                  color: theme.palette.primary.main,
-                },
-                {
-                  value: data.onlineCustomers.total,
-                  label: 'B',
-                  color: theme.palette.secondary.main,
-                },
-              ]}
-            />
-          </Grid>
-          {/* <Grid item lg={4} xs={12}>
             <DashboardClientInfoCard
               title={t('Appointment Booked')}
               statistics={[
@@ -126,7 +77,7 @@ export const DashboardClientInfo = () => {
                 },
               ]}
             />
-          </Grid> */}
+          </Grid>
         </>
       )}
     </Grid>

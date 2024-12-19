@@ -1,12 +1,14 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useGetTopEmployees } from 'apis/Dashboard/DashboardApi';
+import dayjs from 'dayjs';
+
 import { Body2, Box, H5, Hidden, Overline, Subtitle3 } from '@flyksoft/design';
 import { ArrowLeft, ArrowRight } from '@flyksoft/icons/index';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { useGetTopEmployees } from 'apis/Dashboard/DashboardApi';
-import dayjs from 'dayjs';
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { DshboardBestEmployeesTabelMobile } from './partials';
+
 import { DashboardBestEmployeesTable } from './partials/DashboardBestEmployeesTable';
+import { DshboardBestEmployeesTabelMobile } from './partials';
 
 export const DashboardBestEmployees = () => {
   const [query, setQuery] = useState<{

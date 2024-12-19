@@ -8,9 +8,7 @@ import { useEffect } from 'react';
 import { useParams } from 'react-router';
 import {
   PermissionClient,
-  // PermissionMessage,
-  PermissionProducts,
-  PermissionReports,
+  PermissionSales,
   PermissionsCalender,
   PermissionsEmployee,
   PermissionSetting,
@@ -477,7 +475,7 @@ export const EmployeePermissions = () => {
               resourceAccessService: employeePermission.resourceAccessService
             }} />
 
-          {/* <PermissionSales
+          <PermissionSales
             employee={id!}
             props={{
               viewIndividualSales: employeePermission.viewIndividualSales,
@@ -488,7 +486,7 @@ export const EmployeePermissions = () => {
               sellNonRetailProducts: employeePermission.sellNonRetailProducts,
               refundPayments: employeePermission.refundPayments,
             }}
-          /> */}
+          />
           {/* <PermissionMessage
           employee={id!}
             props={{
@@ -498,7 +496,7 @@ export const EmployeePermissions = () => {
               sendMessages: false,
             }}
            
-          /> */}
+          />
 
           <PermissionReports
             employee={id!}

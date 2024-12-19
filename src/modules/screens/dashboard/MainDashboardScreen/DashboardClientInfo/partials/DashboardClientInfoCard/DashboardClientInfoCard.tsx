@@ -1,7 +1,8 @@
-import { Body2, Box, H3, Subtitle2 } from '@flyksoft/design';
-import { Grid, Typography } from '@mui/material';
-import { PieChart } from '@mui/x-charts';
 import { FunctionComponent } from 'react';
+import { PieChart } from '@mui/x-charts';
+
+import { Body2, Box, H3, Subtitle2 } from '@flyksoft/design';
+
 import { DashboardClientInfoCardProps } from './DashboardClientInfoCard.types';
 
 export const DashboardClientInfoCard: FunctionComponent<
@@ -19,13 +20,6 @@ export const DashboardClientInfoCard: FunctionComponent<
       }}
     >
       <Body2 sx={{ fontWeight: '600' }}>{props?.title}</Body2>
-      {
-        props?.subText && (<Grid item sx={{ marginTop: '1rem' }}>
-          <Typography variant="body2" color="textSecondary" sx={{ fontsize: props?.subTextFontSize, color: props?.subTextColor }}>
-            {props?.subText}
-          </Typography>
-        </Grid>)
-      }
       <Box
         sx={{
           display: 'flex',

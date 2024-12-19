@@ -18,6 +18,7 @@ export const PermissionSales = ({
     viewAllSales: boolean;
     viewIndividualSales: boolean;
     viewListOfOwnSales: boolean;
+    editInvoice: boolean;
   },
   employee: string,
 }) => {
@@ -33,7 +34,7 @@ export const PermissionSales = ({
       props.startCheckoutAndModifySales ||
       props.sellNonRetailProducts ||
       props.viewListOfOwnSales ||
-      props.refundPayments;
+      props.refundPayments || props.editInvoice;
     setToggleSelect(anyPermissionOn);
   }, [props]);
 
@@ -48,6 +49,7 @@ export const PermissionSales = ({
       sellNonRetailProducts: newToggleSelect,
       viewListOfOwnSales: newToggleSelect,
       refundPayments: newToggleSelect,
+      editInvoice: newToggleSelect,
     };
 
     // Update state and API with new permissions
@@ -368,6 +370,30 @@ export const PermissionSales = ({
             }
             subTitle={t(
               'Applies only to credit cards collected via Flyksoft Pay.'
+            )}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                editInvoice: e.target.checked,
+              }));
+
+              updateEmployeePermissions({
+                ...employeePermissions,
+                editInvoice: e.target.checked,
+              });
+            }}
+            checked={props.editInvoice}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can Edit Invoice')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'can edit existing invoice in invoice page.'
             )}
           />
         </Box>
