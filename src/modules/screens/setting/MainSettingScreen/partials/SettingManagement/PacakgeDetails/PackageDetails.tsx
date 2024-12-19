@@ -1,6 +1,3 @@
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
@@ -8,6 +5,9 @@ import {
   useGetManualPackageDetails,
 } from 'apis/settings/PackageSetup/PackageSetup';
 import moment from 'moment';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { Hidden, Tab, Tabs } from '@flyksoft/design';
 import { Avatar } from '@flyksoft/design/components/dataDisplay/Avatar/Avatar';

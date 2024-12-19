@@ -19,7 +19,7 @@ export const ForgotScreen = lazy(
 export const MainDashboardScreen = lazy(
   () =>
     import(
-      '@flyksoft/modules/screens/dashboard coppys/MainDashboardScreen/MainDashboardScreen'
+      '@flyksoft/modules/screens/dashboardNew/MainDashboardScreen/MainDashboardScreen'
     )
 );
 
