@@ -63,6 +63,7 @@ export type PermissionTypes = {
     viewAllSales: boolean;
     viewIndividualSales: boolean;
     viewListOfOwnSales: boolean;
+    editInvoice: boolean;
   };
   settings: {
     manageEmployees: boolean;

@@ -27,6 +27,7 @@ export type PermissionAction =
       viewAllSales: boolean;
       viewIndividualSales: boolean;
       viewListOfOwnSales: boolean;
+      editInvoice: boolean;
     };
   }
   | {

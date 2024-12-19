@@ -45,6 +45,7 @@ export const employeePermissionsAtom = atom({
   manageResources: false,
   viewResourcesOnCalendar: false,
   refundPayments: false,
+  editInvoice: false,
   sellNonRetailProducts: false,
   startCheckoutAndModifySales: false,
   viewAllSales: false,
@@ -141,6 +142,7 @@ type permType = {
     startCheckoutAndModifySales: boolean;
     sellNonRetailProducts: boolean;
     refundPayments: boolean;
+    editInvoice: boolean;
   };
   // messages: {
   //   viewIndividualConversations: boolean;
@@ -320,6 +322,7 @@ export const EmployeePermissions = () => {
           viewResourcesOnCalendar:
             permissions.resources.viewResourcesOnCalendar,
           refundPayments: permissions.sales.refundPayments,
+          editInvoice: permissions.sales.editInvoice,
           sellNonRetailProducts: permissions.sales.sellNonRetailProducts,
           startCheckoutAndModifySales:
             permissions.sales.startCheckoutAndModifySales,
@@ -485,6 +488,7 @@ export const EmployeePermissions = () => {
                 employeePermission.startCheckoutAndModifySales,
               sellNonRetailProducts: employeePermission.sellNonRetailProducts,
               refundPayments: employeePermission.refundPayments,
+              editInvoice: employeePermission.editInvoice,
             }}
           />
           {/* <PermissionMessage
