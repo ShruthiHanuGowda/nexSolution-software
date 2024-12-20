@@ -16,7 +16,7 @@ export const DashboardClientInfo = () => {
     <Grid container spacing={2.5}>
       {data && (
         <>
-          <Grid item lg={4} xs={12}>
+          <Grid item lg={5} xs={12}>
             {/* <DashboardSalesGraph /> */}
             <DashboardClientInfoCard
               title={t('Sales')}
@@ -41,7 +41,7 @@ export const DashboardClientInfo = () => {
               ]}
             />
           </Grid>
-          <Grid item lg={8} xs={12}>
+          <Grid item lg={7} xs={12}>
             <DashboardClientInfoCard
               title={t('Visits')}
               subText={t("100 Appointment")}

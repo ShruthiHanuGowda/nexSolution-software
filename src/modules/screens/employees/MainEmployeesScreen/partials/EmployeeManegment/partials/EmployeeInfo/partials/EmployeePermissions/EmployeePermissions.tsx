@@ -16,11 +16,11 @@ import {
 } from './partials';
 
 export const employeePermissionsAtom = atom({
-  editCampaigns: false,
-  sendCampaigns: false,
-  viewPayrollScreen: false,
-  managePayrollAdjustments: false,
-  processPayrollRuns: false,
+  // editCampaigns: false,
+  // sendCampaigns: false,
+  // viewPayrollScreen: false,
+  // managePayrollAdjustments: false,
+  // processPayrollRuns: false,
   bookAndChangeOwnAppointments: false,
   bookAndOtherPeoplesAppointments: false,
   changeStatusOfAppointments: false,
@@ -28,22 +28,22 @@ export const employeePermissionsAtom = atom({
   createAndChangePeoplesTimeBlocks: false,
   manageWaitlist: false,
   viewOtherPeoplesCalendar: false,
-  manageCashDrawer: false,
+  // manageCashDrawer: false,
   accessContactDetails: false,
   viewClientLastNames: false,
-  manageFormTemplates: false,
-  viewAllFormSubmissions: false,
-  viewIndividualFormSubmissions: false,
-  manageGiftCards: false,
-  manageMembershipSetups: false,
-  manageMemberships: false,
+  // manageFormTemplates: false,
+  // viewAllFormSubmissions: false,
+  // viewIndividualFormSubmissions: false,
+  // manageGiftCards: false,
+  // manageMembershipSetups: false,
+  // manageMemberships: false,
   sendMessages: false,
   viewAllConversations: false,
   viewIndividualConversations: false,
   manageProducts: false,
   managePurchaseOrders: false,
-  manageResources: false,
-  viewResourcesOnCalendar: false,
+  // manageResources: false,
+  // viewResourcesOnCalendar: false,
   refundPayments: false,
   editInvoice: false,
   sellNonRetailProducts: false,
@@ -51,16 +51,16 @@ export const employeePermissionsAtom = atom({
   viewAllSales: false,
   viewIndividualSales: false,
   viewListOfOwnSales: false,
-  manageTimeCards: false,
-  viewTimeClockScrean: false,
+  // manageTimeCards: false,
+  // viewTimeClockScrean: false,
   changeOwnServiceAssignments: false,
   changeOwnWorkSchedule: false,
   viewOwnDailyOrWeeklyTotals: false,
   manageEmployees: false,
   manageServiceSettings: false,
   managePaymentsAccounts: false,
-  managePackagesSetups: false,
-  managePackages: false,
+  // managePackagesSetups: false,
+  // managePackages: false,
   businessDetails: false,
   calendarAppointment: false,
   timeClock: false,
@@ -181,33 +181,33 @@ type permType = {
     manageProducts: boolean;
     managePurchaseOrders: boolean;
   };
-  giftCards: {
-    manageGiftCards: boolean;
-  };
-  packages: {
-    managePackages: boolean;
-    managePackagesSetups: boolean;
-  };
-  memberships: {
-    manageMemberships: boolean;
-    manageMembershipSetups: boolean;
-  };
-  cashDrawer: {
-    manageCashDrawer: boolean;
-  };
-  timeClock: {
-    viewTimeClockScrean: boolean;
-    manageTimeCards: boolean;
-  };
-  forms: {
-    viewIndividualFormSubmissions: boolean;
-    viewAllFormSubmissions: boolean;
-    manageFormTemplates: boolean;
-  };
-  resources: {
-    manageResources: boolean;
-    viewResourcesOnCalendar: boolean;
-  };
+  // giftCards: {
+  //   manageGiftCards: boolean;
+  // };
+  // packages: {
+  //   managePackages: boolean;
+  //   // managePackagesSetups: boolean;
+  // };
+  // memberships: {
+  //   manageMemberships: boolean;
+  //   manageMembershipSetups: boolean;
+  // };
+  // cashDrawer: {
+  //   manageCashDrawer: boolean;
+  // };
+  // timeClock: {
+  //   viewTimeClockScrean: boolean;
+  //   // manageTimeCards: boolean;
+  // };
+  // forms: {
+  //   viewIndividualFormSubmissions: boolean;
+  //   viewAllFormSubmissions: boolean;
+  //   manageFormTemplates: boolean;
+  // };
+  // resources: {
+  //   manageResources: boolean;
+  //   viewResourcesOnCalendar: boolean;
+  // };
   settings: {
     manageEmployees: boolean;
     manageServiceSettings: boolean;
@@ -241,7 +241,9 @@ type permType = {
   };
   services: {
     createService: boolean;
+    onlineSettingsAccess: boolean,
     customAccessService: boolean;
+    customizationAccess: boolean,
     deleteService: boolean;
     editService: boolean;
     employeeAccess: boolean;
@@ -254,15 +256,15 @@ type permType = {
     changeOwnServiceAssignments: boolean;
     viewOwnDailyOrWeeklyTotals: boolean;
   };
-  payrolls: {
-    viewPayrollScreen: boolean;
-    managePayrollAdjustments: boolean;
-    processPayrollRuns: boolean;
-  };
-  emailMarketing: {
-    editCampaigns: boolean;
-    sendCampaigns: boolean;
-  };
+  // payrolls: {
+  //   // viewPayrollScreen: boolean;
+  //   // managePayrollAdjustments: boolean;
+  //   processPayrollRuns: boolean;
+  // };
+  // emailMarketing: {
+  //   // editCampaigns: boolean;
+  //   // sendCampaigns: boolean;
+  // };
 };
 
 export const EmployeePermissions = () => {
@@ -301,26 +303,25 @@ export const EmployeePermissions = () => {
           manageWaitlist: permissions.calendar.manageWaitlist,
           viewOtherPeoplesCalendar:
             permissions.calendar.viewOtherPeoplesCalendar,
-          manageCashDrawer: permissions.cashDrawer.manageCashDrawer,
+          // manageCashDrawer: permissions.cashDrawer.manageCashDrawer,
           accessContactDetails: permissions.clients.accessContactDetails,
           viewClientLastNames: permissions.clients.viewClientLastNames,
-          manageFormTemplates: permissions.forms.manageFormTemplates,
-          viewAllFormSubmissions: permissions.forms.viewAllFormSubmissions,
-          viewIndividualFormSubmissions:
-            permissions.forms.viewIndividualFormSubmissions,
-          manageGiftCards: permissions.giftCards.manageGiftCards,
-          manageMembershipSetups:
-            permissions.memberships.manageMembershipSetups,
-          manageMemberships: permissions.memberships.manageMemberships,
+          // manageFormTemplates: permissions.forms.manageFormTemplates,
+          // viewAllFormSubmissions: permissions.forms.viewAllFormSubmissions,
+          // viewIndividualFormSubmissions:permissions.forms.viewIndividualFormSubmissions,
+          // manageGiftCards: permissions.giftCards.manageGiftCards,
+          // manageMembershipSetups:
+          //   permissions.memberships.manageMembershipSetups,
+          // manageMemberships: permissions.memberships.manageMemberships,
           sendMessages: false,
           viewAllConversations: false,
           viewIndividualConversations:
             false,
           manageProducts: permissions.products.manageProducts,
           managePurchaseOrders: permissions.products.managePurchaseOrders,
-          manageResources: permissions.resources.manageResources,
-          viewResourcesOnCalendar:
-            permissions.resources.viewResourcesOnCalendar,
+          // manageResources: permissions.resources.manageResources,
+          // viewResourcesOnCalendar:
+          //   permissions.resources.viewResourcesOnCalendar,
           refundPayments: permissions.sales.refundPayments,
           editInvoice: permissions.sales.editInvoice,
           sellNonRetailProducts: permissions.sales.sellNonRetailProducts,
@@ -329,20 +330,20 @@ export const EmployeePermissions = () => {
           viewAllSales: permissions.sales.viewAllSales,
           viewIndividualSales: permissions.sales.viewIndividualSales,
           viewListOfOwnSales: permissions.sales.viewListOfOwnSales,
-          manageTimeCards: permissions.timeClock.manageTimeCards,
-          viewTimeClockScrean: permissions.timeClock.viewTimeClockScrean,
+          // manageTimeCards: permissions.timeClock.manageTimeCards,
+          // viewTimeClockScrean: permissions.timeClock.viewTimeClockScrean,
           changeOwnServiceAssignments:
             permissions.userProfile.changeOwnServiceAssignments,
           changeOwnWorkSchedule: permissions.userProfile.changeOwnWorkSchedule,
           viewOwnDailyOrWeeklyTotals:
             permissions.userProfile.viewOwnDailyOrWeeklyTotals,
-          editCampaigns: permissions.emailMarketing.editCampaigns,
-          sendCampaigns: permissions.emailMarketing.sendCampaigns,
-          viewPayrollScreen: permissions.payrolls.viewPayrollScreen,
-          managePayrollAdjustments: permissions.payrolls.managePayrollAdjustments,
-          processPayrollRuns: permissions.payrolls.processPayrollRuns,
-          managePackagesSetups: permissions.packages.managePackagesSetups,
-          managePackages: permissions.packages.managePackagesSetups,
+          // editCampaigns: permissions.emailMarketing.editCampaigns,
+          // sendCampaigns: permissions.emailMarketing.sendCampaigns,
+          // viewPayrollScreen: permissions.payrolls.viewPayrollScreen,
+          // managePayrollAdjustments: permissions.payrolls.managePayrollAdjustments,
+          // processPayrollRuns: permissions.payrolls.processPayrollRuns,
+          // managePackagesSetups: permissions.packages.managePackagesSetups,
+          // managePackages: permissions.packages.managePackagesSetups,
           managePaymentsAccounts: permissions.settings.managePaymentsAccounts,
           manageServiceSettings: permissions.settings.manageServiceSettings,
           manageEmployees: permissions.settings.manageEmployees,

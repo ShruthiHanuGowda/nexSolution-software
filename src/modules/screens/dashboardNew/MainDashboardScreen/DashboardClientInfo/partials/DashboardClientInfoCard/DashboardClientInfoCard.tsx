@@ -1,6 +1,7 @@
 import { Body2, Box } from '@flyksoft/design';
 import { Grid, Typography } from '@mui/material';
 import { FunctionComponent } from 'react';
+import DoughnutChartComponent from '../../../DashboardSalesGraph/DoughnutChartComponent';
 import PieChartComponent from '../../../DashboardSalesGraph/PieChartComponent';
 import { DashboardClientInfoCardProps } from './DashboardClientInfoCard.types';
 
@@ -35,8 +36,11 @@ export const DashboardClientInfoCard: FunctionComponent<
           overflow: 'hidden',
         }}
       >
-        {props?.title === 'Visits' && (
+        {props?.title === 'Sales' && (
           <PieChartComponent />
+        )}
+        {props?.title === 'Visits' && (
+          <DoughnutChartComponent />
         )}
         {/* <Box sx={{ display: 'flex', alignItems: 'baseline' }}>
           <H3
