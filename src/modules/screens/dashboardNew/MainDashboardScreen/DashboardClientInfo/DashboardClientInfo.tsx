@@ -13,7 +13,7 @@ export const DashboardClientInfo = () => {
     return <Loading></Loading>;
   }
   return (
-    <Grid container spacing={2.5}>
+    <Grid container spacing={2}>
       {data && (
         <>
           <Grid item lg={5} xs={12}>

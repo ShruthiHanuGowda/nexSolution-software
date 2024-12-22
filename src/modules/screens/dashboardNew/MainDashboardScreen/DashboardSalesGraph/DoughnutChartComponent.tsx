@@ -1,17 +1,30 @@
-import { PieChart as MuiPieChart } from '@mui/x-charts';
 import { Cell, Pie, PieChart, Tooltip } from 'recharts';
 
 const DoughnutChartComponent = () => {
   // Data for the Pie Chart
   const data = [
-    { name: 'Upcoming', value: 50 },
-    { name: 'Completed', value: 300 },
-    { name: 'Waiting', value: 100 },
-    { name: 'Canceled', value: 100 },
+    { name: 'Upcoming', value: 50, color: '#5546A0' },
+    { name: 'Completed', value: 300, color: '#EB5F8C' },
+    { name: 'Waiting', value: 100, color: '#FFC05B' },
+    { name: 'Canceled', value: 100, color: '#E0E0E0' },
   ];
 
-  // Colors for the slices
-  const COLORS = ['#400080', '#ff6699', '#FFCE56', "#A0A0A0"];
+  // Function to lighten the color
+  const lightenColor = (color, factor = 0.3) => {
+    let hex = color.replace('#', '');
+    let r = parseInt(hex.substring(0, 2), 16);
+    let g = parseInt(hex.substring(2, 4), 16);
+    let b = parseInt(hex.substring(4, 6), 16);
+
+    r = Math.min(255, Math.floor(r + (255 - r) * factor));
+    g = Math.min(255, Math.floor(g + (255 - g) * factor));
+    b = Math.min(255, Math.floor(b + (255 - b) * factor));
+
+    // Convert back to hex and ensure each value is two digits
+    let newColor = `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+    return newColor;
+  };
+
 
   return (
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexDirection: 'row' }}>
@@ -22,13 +35,13 @@ const DoughnutChartComponent = () => {
             data={data}
             cx={70}
             cy={70}
-            innerRadius={40}
+            innerRadius={50}
             outerRadius={70}
             paddingAngle={5}
             dataKey="value"
           >
             {data.map((entry, index) => (
-              <Cell key={`cell-${index}`} fill={COLORS[index]} />
+              <Cell key={`cell-${index}`} fill={entry.color} />
             ))}
           </Pie>
           <Tooltip />
@@ -36,7 +49,7 @@ const DoughnutChartComponent = () => {
       </div>
 
       {/* Data Values Next to the Pie Chart */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '25px' }}>
         {data.map((entry, index) => (
           <div
             key={index}
@@ -44,32 +57,20 @@ const DoughnutChartComponent = () => {
               display: 'flex',
               alignItems: 'center',
               marginBottom: '10px',
-              justifyContent: 'flex-start', // Ensure the mini pie charts and labels are aligned
+              flexDirection: 'row',
+              borderRadius: '10%',
+              backgroundColor: lightenColor(entry.color, 0.8)
             }}
           >
-            {/* Mini Pie Chart for each entry */}
-            <MuiPieChart
-              series={[
-                {
-                  data: [{ value: entry.value }],
-                  innerRadius: 8,
-                  outerRadius: 12,
-                },
-              ]}
-              height={30}
-              width={40}
-              color={COLORS[index]} // Color of the pie slice
-              style={{ marginRight: '10px' }} // Add margin to separate from the text
-            />
-
+            <div style={{ border: `5px solid ${entry.color}`, borderRadius: "100px", height: "20px", width: "20px", marginLeft: "10px" }}></div>
             {/* Displaying Labels */}
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: '16px', fontWeight: 'bold', color: COLORS[index] }}>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', padding: "10px" }}>
+              <span style={{ fontFamily: "'Inter', 'Quicksand'", fontSize: '13px', fontWeight: "600" }}>
                 {entry.name}
               </span>
 
               {/* Displaying value */}
-              <span style={{ fontSize: '16px', fontWeight: 'bold' }}>
+              <span style={{ fontFamily: "'Inter', 'Quicksand'", fontSize: '14px', fontWeight: "600" }}>
                 {entry.value}
               </span>
             </div>

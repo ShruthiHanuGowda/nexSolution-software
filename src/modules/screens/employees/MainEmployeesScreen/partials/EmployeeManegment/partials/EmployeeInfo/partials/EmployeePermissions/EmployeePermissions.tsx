@@ -8,6 +8,8 @@ import { useEffect } from 'react';
 import { useParams } from 'react-router';
 import {
   PermissionClient,
+  PermissionProducts,
+  PermissionReports,
   PermissionSales,
   PermissionsCalender,
   PermissionsEmployee,
@@ -464,7 +466,14 @@ export const EmployeePermissions = () => {
           // }}
 
           />
+          <PermissionProducts
+            employee={id!}
+            props={{
+              manageProducts: employeePermission.manageProducts,
+              managePurchaseOrders: employeePermission.managePurchaseOrders,
+            }}
 
+          />
           <PermissionsService
             employee={id!}
             props={{
@@ -490,6 +499,37 @@ export const EmployeePermissions = () => {
               sellNonRetailProducts: employeePermission.sellNonRetailProducts,
               refundPayments: employeePermission.refundPayments,
               editInvoice: employeePermission.editInvoice,
+            }}
+          />
+          <PermissionReports
+            employee={id!}
+            props={{
+              salesReport: employeePermission.salesReport,
+              serviceSales: employeePermission.serviceSales,
+              productSales: employeePermission.productSales,
+              salesForecast: employeePermission.salesForecast,
+              employeeSales: employeePermission.employeeSales,
+              bookingRebooking: employeePermission.bookingRebooking,
+              daysOff: employeePermission.daysOff,
+              giftCardSale: employeePermission.giftCardSale,
+              giftCardUsage: employeePermission.giftCardUsage,
+              membershipSale: employeePermission.membershipSale,
+              membershipCancellation: employeePermission.membershipCancellation,
+              packageSummary: employeePermission.packageSummary,
+              packagesSale: employeePermission.packagesSale,
+              paymentSummary: employeePermission.paymentSummary,
+              paymentDetail: employeePermission.paymentDetail,
+              refund: employeePermission.refund,
+              productInventory: employeePermission.productInventory,
+              purchaseDetailDate: employeePermission.purchaseDetailDate,
+              stockValue: employeePermission.stockValue,
+              itemPurchaseDetail: employeePermission.itemPurchaseDetail,
+              backbar: employeePermission.backbar,
+              cashflow: employeePermission.cashflow,
+              businessIntelligenceAppointment: employeePermission.businessIntelligenceAppointment,
+              businessIntelligenceForecast: employeePermission.businessIntelligenceForecast,
+              customerRetention: employeePermission.customerRetention,
+              appointmentCancellation: employeePermission.appointmentCancellation,
             }}
           />
           {/* <PermissionMessage

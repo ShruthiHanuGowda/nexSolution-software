@@ -7,7 +7,7 @@ const MainDashboardScreen = () => {
     <>
       <Grid
         container
-        spacing={5}
+        spacing={2}
         sx={{
           p: { lg: 3, xs: 2 },
           pl: { lg: 5, xs: 2 },
