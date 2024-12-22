@@ -21,7 +21,7 @@ import {
   CustomerDetailsAllMembeship,
   CustomerDetailsHistory,
 } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials';
-import { UserProfile } from '@flyksoft/modules/screens/dashboardNew/MainDashboardScreen/UserProfile/UserProfile';
+import { UserProfile } from '@flyksoft/modules/screens/dashboard/MainDashboardScreen/UserProfile/UserProfile';
 import { EmployeeInfo } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials';
 import { AddEmployee } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/AddEmployee';
 import { EmployeeHome } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeHome/EmployeeHome';
@@ -193,7 +193,7 @@ import AuthLayout from '@flyksoft/modules/layouts/AuthLayout/AuthLayout';
 import ForgotScreen from '@flyksoft/modules/screens/auth/ForgotScreen/ForgotScreen';
 import LoginScreen from '@flyksoft/modules/screens/auth/LoginScreen/LoginScreen';
 import MainCustomerScreen from '@flyksoft/modules/screens/customer/MainCustomerScreen/MainCustomerScreen';
-import MainDashboardScreen from '@flyksoft/modules/screens/dashboardNew/MainDashboardScreen/MainDashboardScreen';
+import MainDashboardScreen from '@flyksoft/modules/screens/dashboard/MainDashboardScreen/MainDashboardScreen';
 import MainEmployeesScreen from '@flyksoft/modules/screens/employees/MainEmployeesScreen/MainEmployeesScreen';
 import MainProductScreen from '@flyksoft/modules/screens/product/MainProductScreen/MainProductScreen';
 import MainReportsScreen from '@flyksoft/modules/screens/reports/MainReportsScreen/MainReportsScreen';
@@ -202,8 +202,6 @@ import { StockValue } from '@flyksoft/modules/screens/reports/MainReportsScreen/
 import { GoogleAnalytics } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Integeration/GoogleAnalytics';
 import { IntegrationsHome } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Marketing/Integeration/IntegrationsHome';
 import { Providers } from '@flyksoft/system';
-
-
 
 export const ROUTES = {
   DASHBOARD: {
