@@ -1,10 +1,9 @@
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue } from 'jotai';
 import { useQuery } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
-
-import { BASE_URL } from '@flyksoft/helpers/constants';
 
 export interface dailyInformationApiResult {
   appointmentsCompleted: {

@@ -50,7 +50,9 @@ interface AppContextType {
   showAddCustomer: any,
   setShowAddCustomer: any,
   query: any,
-  setQuery: any
+  setQuery: any,
+  showDashboardSale: any,
+  setshowDashboardSale: any
 }
 
 // Create the context
@@ -95,9 +97,10 @@ export const App: React.FC = () => {
   const [extractFileURL, setExtractFileURL] = useState<string[]>([]);
   const [printUpdatedData, setPrintUpdatedData] = useState<any>();
   const [showAddCustomer, setShowAddCustomer] = useState(false);
+  const [showDashboardSale, setshowDashboardSale] = useState({ currencyType: "", salesAmount: "" });
   const [query, setQuery] = useState('');
   return (
-    <AppContext.Provider value={{ query, setQuery, showAddCustomer, setShowAddCustomer, printUpdatedData, setPrintUpdatedData, extractFileURL, setExtractFileURL, originalSubtotal, setOriginalSubtotal, calculatedSubtotal, setCalculatedSubtotal, extractFileName, setExtractFileName, addEmployeeList, setAddEmployeeList, createdVal, setCreatedVal, detail, setDetail, formDetails, setFormDetails, formData, setFormData, resultFormData, setResultFormData, displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails, formListId, setFormListId, isEditing, setIsEditing, isFormVisible, setFormVisible }}>
+    <AppContext.Provider value={{ showDashboardSale, setshowDashboardSale, query, setQuery, showAddCustomer, setShowAddCustomer, printUpdatedData, setPrintUpdatedData, extractFileURL, setExtractFileURL, originalSubtotal, setOriginalSubtotal, calculatedSubtotal, setCalculatedSubtotal, extractFileName, setExtractFileName, addEmployeeList, setAddEmployeeList, createdVal, setCreatedVal, detail, setDetail, formDetails, setFormDetails, formData, setFormData, resultFormData, setResultFormData, displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails, formListId, setFormListId, isEditing, setIsEditing, isFormVisible, setFormVisible }}>
       <QueryClientProvider client={queryClient}>
         <JotaiProvider>
           <Authentication>

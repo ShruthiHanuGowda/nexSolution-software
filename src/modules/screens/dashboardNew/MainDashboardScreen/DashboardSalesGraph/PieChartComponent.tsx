@@ -1,15 +1,19 @@
+import { AppContext } from '@flyksoft/app/App';
 import { useGetNewSaleInfo } from 'apis/Dashboard/DashboardApi';
+import { useContext } from 'react';
 import { Cell, Pie, PieChart, Tooltip } from 'recharts';
 
 interface SaleInfoData {
     servicesTotal: number;
     productsTotal: number;
+    salesTotal: number;
 }
 
 const PieChartComponent = () => {
+    const { showDashboardSale, setshowDashboardSale }: any = useContext(AppContext);
     const { data, isLoading, refetch } = useGetNewSaleInfo();
     console.log("dataSale", data)
-
+    setshowDashboardSale({ currencyType: "AED", salesAmount: (data as SaleInfoData)?.salesTotal })
     // Data for the Pie Chart
     const newSaleData = [
         { name: 'Services', value: (data as SaleInfoData)?.servicesTotal, color: "#5546A0" },
