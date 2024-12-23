@@ -10,7 +10,6 @@ import {
   PermissionClient,
   PermissionProducts,
   PermissionReports,
-  PermissionSales,
   PermissionsCalender,
   PermissionsEmployee,
   PermissionSetting,
@@ -132,6 +131,7 @@ type permType = {
     createAndChangeOwnTimeBlocks: boolean;
     createAndChangePeoplesTimeBlocks: boolean;
     manageWaitlist: boolean;
+    editInvoice: boolean;
   };
   clients: {
     accessContactDetails: boolean;
@@ -144,7 +144,6 @@ type permType = {
     startCheckoutAndModifySales: boolean;
     sellNonRetailProducts: boolean;
     refundPayments: boolean;
-    editInvoice: boolean;
   };
   // messages: {
   //   viewIndividualConversations: boolean;
@@ -325,7 +324,7 @@ export const EmployeePermissions = () => {
           // viewResourcesOnCalendar:
           //   permissions.resources.viewResourcesOnCalendar,
           refundPayments: permissions.sales.refundPayments,
-          editInvoice: permissions.sales.editInvoice,
+          editInvoice: permissions.calendar.editInvoice,
           sellNonRetailProducts: permissions.sales.sellNonRetailProducts,
           startCheckoutAndModifySales:
             permissions.sales.startCheckoutAndModifySales,
@@ -460,6 +459,7 @@ export const EmployeePermissions = () => {
               permissionAccess: employeePermission.permissionAccess,
               serviceAccess: employeePermission.serviceAccess,
               workhourAccess: employeePermission.workhourAccess,
+              editInvoice: employeePermission.editInvoice,
             }}          // props={{
           //   accessContactDetails: employeePermission.accessContactDetails,
           //   viewClientLastNames: employeePermission.viewClientLastNames,
@@ -488,7 +488,7 @@ export const EmployeePermissions = () => {
               resourceAccessService: employeePermission.resourceAccessService
             }} />
 
-          <PermissionSales
+          {/* <PermissionSales
             employee={id!}
             props={{
               viewIndividualSales: employeePermission.viewIndividualSales,
@@ -500,7 +500,7 @@ export const EmployeePermissions = () => {
               refundPayments: employeePermission.refundPayments,
               editInvoice: employeePermission.editInvoice,
             }}
-          />
+          /> */}
           <PermissionReports
             employee={id!}
             props={{

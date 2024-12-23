@@ -124,7 +124,7 @@ export const PermissionProducts = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can manage products')}
+                  {t('Manage products')}
                 </Body1>
               </>
             }
@@ -148,7 +148,7 @@ export const PermissionProducts = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can manage purchase orders')}
+                  {t('Manage purchase orders')}
                 </Body1>
               </>
             }

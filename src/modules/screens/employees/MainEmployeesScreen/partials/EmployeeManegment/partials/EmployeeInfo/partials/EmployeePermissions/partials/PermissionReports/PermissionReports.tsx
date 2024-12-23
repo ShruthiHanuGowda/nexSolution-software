@@ -216,11 +216,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Sales reports')}
+                  {t('Sales reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Sales reports')}
+            subTitle={t('Access to Sales reports')}
             checked={props.salesReport}
           />
           <SwitchChangerLongType
@@ -237,11 +237,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Service Sales reports')}
+                  {t('Service Sales reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Service Sales reports')}
+            subTitle={t('Access to Service Sales reports')}
             checked={props.serviceSales}
           />
           <SwitchChangerLongType
@@ -258,11 +258,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Product Sales reports')}
+                  {t('Product Sales reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Product Sales reports')}
+            subTitle={t('Access to Product Sales reports')}
             checked={props.productSales}
           />
           <SwitchChangerLongType
@@ -279,11 +279,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Sales Forecast reports')}
+                  {t('Sales Forecast reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Sales Forecast reports')}
+            subTitle={t('Access to Sales Forecast reports')}
             checked={props.salesForecast}
           />
           <SwitchChangerLongType
@@ -300,14 +300,14 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Employee Sales reports')}
+                  {t('Employee Sales reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Employee Sales reports')}
+            subTitle={t('Access to Employee Sales reports')}
             checked={props.employeeSales}
           />
-          <SwitchChangerLongType
+          {/* <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
@@ -321,13 +321,13 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Booking & Rebooking reports')}
+                  {t('Booking & Rebooking reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Booking & Rebooking reports')}
+            subTitle={t('Access to Booking & Rebooking reports')}
             checked={props.bookingRebooking}
-          />
+          /> */}
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
@@ -342,11 +342,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Days Off reports')}
+                  {t('Days Off reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Days Off reports')}
+            subTitle={t('Access to Days Off reports')}
             checked={props.daysOff}
           />
           <SwitchChangerLongType
@@ -363,11 +363,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Gift Card Sales reports')}
+                  {t('Gift Card Sales reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Gift Cards Sales reports')}
+            subTitle={t('Access to Gift Cards Sales reports')}
             checked={props.giftCardSale}
           />
           <SwitchChangerLongType
@@ -384,11 +384,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Gift Cards Usage reports')}
+                  {t('Gift Cards Usage reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Gift Cards Usage reports')}
+            subTitle={t('Access to Gift Cards Usage reports')}
             checked={props.giftCardUsage}
           />
           <SwitchChangerLongType
@@ -405,11 +405,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Memberships Sales reports')}
+                  {t('Memberships Sales reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Memberships Sales reports')}
+            subTitle={t('Access to Memberships Sales reports')}
             checked={props.membershipSale}
           />
           <SwitchChangerLongType
@@ -426,11 +426,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Memberships Cancellation reports')}
+                  {t('Memberships Cancellation reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Memberships Cancellation reports')}
+            subTitle={t('Access to Memberships Cancellation reports')}
             checked={props.membershipCancellation}
           />
           <SwitchChangerLongType
@@ -447,11 +447,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Packages Summary reports')}
+                  {t('Packages Summary reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Packages Summary reports')}
+            subTitle={t('Access to Packages Summary reports')}
             checked={props.packageSummary}
           />
           <SwitchChangerLongType
@@ -468,11 +468,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Packages Sales reports')}
+                  {t('Packages Sales reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Packages Sales reports')}
+            subTitle={t('Access to Packages Sales reports')}
             checked={props.packagesSale}
           />
           <SwitchChangerLongType
@@ -489,11 +489,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Payment Summary reports')}
+                  {t('Payment Summary reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Payment Summary reports')}
+            subTitle={t('Access to Payment Summary reports')}
             checked={props.paymentSummary}
           />
           <SwitchChangerLongType
@@ -510,11 +510,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Payment Details reports')}
+                  {t('Payment Details reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Payment Details reports')}
+            subTitle={t('Access to Payment Details reports')}
             checked={props.paymentDetail}
           />
           <SwitchChangerLongType
@@ -531,11 +531,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Refund reports')}
+                  {t('Refund reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Refund reports')}
+            subTitle={t('Access to Refund reports')}
             checked={props.refund}
           />
           <SwitchChangerLongType
@@ -552,11 +552,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Product Inventory reports')}
+                  {t('Product Inventory reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Product Inventory reports')}
+            subTitle={t('Access to Product Inventory reports')}
             checked={props.productInventory}
           />
           <SwitchChangerLongType
@@ -573,11 +573,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Purchase Details Date Range reports')}
+                  {t('Purchase Details Date Range reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Purchase Details Date Range reports')}
+            subTitle={t('Access to Purchase Details Date Range reports')}
             checked={props.purchaseDetailDate}
           />
           <SwitchChangerLongType
@@ -594,11 +594,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Stock Value Report On Current Date reports')}
+                  {t('Stock Value Report On Current Date reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Stock Value Report On Current Date reports')}
+            subTitle={t('Access to Stock Value Report On Current Date reports')}
             checked={props.stockValue}
           />
           <SwitchChangerLongType
@@ -615,11 +615,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Item Purchase Details In Date Range reports')}
+                  {t('Item Purchase Details In Date Range reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Item Purchase Details In Date Range reports')}
+            subTitle={t('Access to Item Purchase Details In Date Range reports')}
             checked={props.itemPurchaseDetail}
           />
           <SwitchChangerLongType
@@ -636,11 +636,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Backbar Report reports')}
+                  {t('Backbar Report reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Backbar Report reports')}
+            subTitle={t('Access to Backbar Report reports')}
             checked={props.backbar}
           />
           <SwitchChangerLongType
@@ -657,11 +657,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Cashflow reports')}
+                  {t('Cashflow reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Cashflow reports')}
+            subTitle={t('Access to Cashflow reports')}
             checked={props.cashflow}
           />
           <SwitchChangerLongType
@@ -678,11 +678,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Business Intelligence: Appointments reports')}
+                  {t('Business Intelligence: Appointments reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Business Intelligence: Appointments reports')}
+            subTitle={t('Access to Business Intelligence: Appointments reports')}
             checked={props.businessIntelligenceAppointment}
           />
           {/* <SwitchChangerLongType
@@ -720,14 +720,14 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Business Intelligence Forecast reports')}
+                  {t('Business Intelligence Forecast reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Business Intelligence Forecast reports')}
+            subTitle={t('Access to Business Intelligence Forecast reports')}
             checked={props.businessIntelligenceForecast}
           />
-          <SwitchChangerLongType
+          {/* <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
@@ -741,13 +741,13 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Customer Retention reports')}
+                  {t('Customer Retention reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Customer Retention reports')}
+            subTitle={t('Access to Customer Retention reports')}
             checked={props.customerRetention}
-          />
+          /> */}
           <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
@@ -762,11 +762,11 @@ export const PermissionReports = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access Appointment Cancellation reports')}
+                  {t('Appointment Cancellation reports')}
                 </Body1>
               </>
             }
-            subTitle={t('Grants access to Appointment Cancellation reports')}
+            subTitle={t('Access to Appointment Cancellation reports')}
             checked={props.appointmentCancellation}
           />
         </Box>

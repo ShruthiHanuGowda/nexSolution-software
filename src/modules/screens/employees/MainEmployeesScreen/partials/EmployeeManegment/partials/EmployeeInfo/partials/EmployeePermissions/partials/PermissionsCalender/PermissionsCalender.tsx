@@ -17,6 +17,7 @@ export const PermissionsCalender = (
       createAndChangePeoplesTimeBlocks: boolean;
       manageWaitlist: boolean;
       viewOtherPeoplesCalendar: boolean;
+      editInvoice: boolean
     },
     employee: string
   }
@@ -37,6 +38,7 @@ export const PermissionsCalender = (
       'createAndChangeOwnTimeBlocks',
       'createAndChangePeoplesTimeBlocks',
       'manageWaitlist',
+      'editInvoice',
     ];
 
     const anyPermissionOn = calendarPermissions.some(permission => employeePermissions[permission]);
@@ -55,6 +57,7 @@ export const PermissionsCalender = (
       'createAndChangeOwnTimeBlocks',
       'createAndChangePeoplesTimeBlocks',
       'manageWaitlist',
+      'editInvoice'
     ];
 
     // Create updated permissions object based on the new toggle state
@@ -204,12 +207,12 @@ export const PermissionsCalender = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can change status of appointments')}
+                  {t('Change status of appointments')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'Confirm/unconfirm appointments. check in customers, etc. Does not allow cancelling of appointment.'
+              'Confirm/unconfirm appointments.'
             )}
           />
           <SwitchChangerLongType
@@ -230,12 +233,12 @@ export const PermissionsCalender = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can book and change own appointments')}
+                  {t('Book and change own appointments')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'Book, change, and cancel appointments on their own calendar.'
+              'Book and change appointments on their own calendar.'
             )}
           />
           <SwitchChangerLongType
@@ -253,12 +256,12 @@ export const PermissionsCalender = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can view other people’s Calendar')}
+                  {t('View other employee’s calendar')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'Viewing only. Does not allow Changing appointments or time blocks on other people’s calendar.'
+              'Viewing only. Does not allow changing appointments or time blocks on other people’s calendar.'
             )}
           />
 
@@ -280,12 +283,12 @@ export const PermissionsCalender = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can book and other people’s appointments')}
+                  {t('Book other Employee’s appointments')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'Book, change, and cancel appointments where another employee is assigned.'
+              'Book appointments where another employee is assigned.'
             )}
           />
 
@@ -306,7 +309,7 @@ export const PermissionsCalender = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can create and change own time blocks')}
+                  {t('Create and change own time blocks')}
                 </Body1>
               </>
             }
@@ -332,7 +335,7 @@ export const PermissionsCalender = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can create and change People’s time blocks')}
+                  {t('Create and change employee’s time blocks')}
                 </Body1>
               </>
             }
@@ -353,11 +356,35 @@ export const PermissionsCalender = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can manage waitlist')}
+                  {t('Manage waitlist')}
                 </Body1>
               </>
             }
             subTitle={t('Add, change, and remove waitlist entries.')}
+          />
+          <SwitchChangerLongType
+            onChange={(e) => {
+              setEmployeePermission((prevState) => ({
+                ...prevState,
+                editInvoice: e.target.checked,
+              }));
+
+              updateEmployeePermissions({
+                ...employeePermissions,
+                editInvoice: e.target.checked,
+              });
+            }}
+            checked={props.editInvoice}
+            label={
+              <>
+                <Body1 sx={{ mb: 1, fontWeight: 600 }}>
+                  {t('Can edit invoice')}
+                </Body1>
+              </>
+            }
+            subTitle={t(
+              'Can edit existing invoice in invoice page.'
+            )}
           />
         </Box>
       )}

@@ -1,10 +1,19 @@
+import { useGetNewSaleInfo } from 'apis/Dashboard/DashboardApi';
 import { Cell, Pie, PieChart, Tooltip } from 'recharts';
 
+interface SaleInfoData {
+    servicesTotal: number;
+    productsTotal: number;
+}
+
 const PieChartComponent = () => {
+    const { data, isLoading, refetch } = useGetNewSaleInfo();
+    console.log("dataSale", data)
+
     // Data for the Pie Chart
-    const data = [
-        { name: 'Services', value: 50, color: "#5546A0" },
-        { name: 'Products', value: 300, color: "#FFC05B" },
+    const newSaleData = [
+        { name: 'Services', value: (data as SaleInfoData)?.servicesTotal, color: "#5546A0" },
+        { name: 'Products', value: (data as SaleInfoData)?.productsTotal, color: "#FFC05B" },
     ];
 
     // Function to lighten the color
@@ -30,13 +39,13 @@ const PieChartComponent = () => {
             <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                 <PieChart width={180} height={180}>
                     <Pie
-                        data={data}
+                        data={newSaleData}
                         cx={70}
                         cy={70}
                         paddingAngle={5}
                         dataKey="value"
                     >
-                        {data.map((entry, index) => (
+                        {newSaleData.map((entry, index) => (
                             <Cell key={`cell-${index}`} fill={entry.color} />
                         ))}
                     </Pie>
@@ -46,7 +55,7 @@ const PieChartComponent = () => {
 
             {/* Data Values and Small Pie Charts Next to the Main Chart */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                {data.map((entry, index) => (
+                {newSaleData.map((entry, index) => (
                     <div key={index} style={{ display: 'flex', borderRadius: '10%', alignItems: 'center', marginBottom: '10px', backgroundColor: lightenColor(entry.color, 0.8) }}>
                         {/* Small Pie Chart next to the entry name */}
                         <div style={{ border: `5px solid ${entry.color}`, borderRadius: "100px", height: "20px", width: "20px", marginLeft: "10px" }}></div>

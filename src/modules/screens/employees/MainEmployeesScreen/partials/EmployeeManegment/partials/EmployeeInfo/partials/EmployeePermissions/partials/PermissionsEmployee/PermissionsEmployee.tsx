@@ -212,12 +212,12 @@ export const PermissionsEmployee = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can add employee')}
+                  {t('Add employee')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to add employee'
+              'Allows you to add employee'
             )}
           />
           <SwitchChangerLongType
@@ -240,12 +240,12 @@ export const PermissionsEmployee = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can edit Employee Details')}
+                  {t('Edit employee details')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to edit employee'
+              'Allows you to edit employee'
             )}
           />
           <SwitchChangerLongType
@@ -265,12 +265,12 @@ export const PermissionsEmployee = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can delete Employee')}
+                  {t('Delete employee')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to delete employee'
+              'Allows you to delete employee'
             )}
           />
           <SwitchChangerLongType
@@ -290,12 +290,12 @@ export const PermissionsEmployee = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can manage Location')}
+                  {t('Manage location')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to manage Location (branches) employee'
+              'Allows you to manage location (branches) employee'
             )}
           />
           <SwitchChangerLongType
@@ -315,12 +315,12 @@ export const PermissionsEmployee = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can manage Services')}
+                  {t('Manage Services')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to manage Services for each employee'
+              'Allows you to manage services for each employee'
             )}
           />
           <SwitchChangerLongType
@@ -340,12 +340,12 @@ export const PermissionsEmployee = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can manage Permissions')}
+                  {t('Manage permissions')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to manage permissions'
+              'Allows you to manage permissions'
             )}
           />
           <SwitchChangerLongType
@@ -365,12 +365,12 @@ export const PermissionsEmployee = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can manage Notifications')}
+                  {t('Manage notifications')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to manage notification'
+              'Allows you to manage notification'
             )}
           />
           <SwitchChangerLongType
@@ -390,12 +390,12 @@ export const PermissionsEmployee = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can manage Employee Working Hours')}
+                  {t('Manage employee working hours')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to manage working hours'
+              'Allows you to manage working hours'
             )}
           />
           <SwitchChangerLongType
@@ -415,12 +415,12 @@ export const PermissionsEmployee = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can manage Compensation')}
+                  {t('Manage compensation')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to manage working hours'
+              'Allows you to manage working hours'
             )}
           />
           {/* <SwitchChangerLongType

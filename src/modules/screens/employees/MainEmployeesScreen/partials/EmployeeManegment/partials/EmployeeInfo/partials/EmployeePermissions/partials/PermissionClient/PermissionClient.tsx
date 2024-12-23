@@ -139,7 +139,7 @@ export const PermissionClient = ({
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can access customers details')}{' '}
+                  {t('Access customers details')}{' '}
                 </Body1>
               </>
             }

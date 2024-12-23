@@ -2,7 +2,8 @@ import {
   Body2,
   Box,
 } from '@flyksoft/design';
-import { Button } from '@mui/material';
+import { ROUTES } from '@flyksoft/routes/index';
+import { Link } from 'react-router-dom';
 
 export const Info = () => {
   return (
@@ -41,7 +42,7 @@ export const Info = () => {
           Thank you for visiting test!
         </Body2>
         <Body2 mt={2}>
-          You can view your receipt here
+          You can view your receipts <Link to={ROUTES.SETTING_TIME_CLOCK_TABLE.main.href}>here</Link>
         </Body2>
         <Body2 mt={2} fontWeight={600} fontSize={16}>
           Thanks, Test.
