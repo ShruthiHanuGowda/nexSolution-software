@@ -437,6 +437,7 @@ export const EmployeePermissions = () => {
               createAndChangePeoplesTimeBlocks:
                 employeePermission.createAndChangePeoplesTimeBlocks,
               manageWaitlist: employeePermission.manageWaitlist,
+              editInvoice: employeePermission.editInvoice
             }}
           />
           <PermissionClient
@@ -459,7 +460,6 @@ export const EmployeePermissions = () => {
               permissionAccess: employeePermission.permissionAccess,
               serviceAccess: employeePermission.serviceAccess,
               workhourAccess: employeePermission.workhourAccess,
-              editInvoice: employeePermission.editInvoice,
             }}          // props={{
           //   accessContactDetails: employeePermission.accessContactDetails,
           //   viewClientLastNames: employeePermission.viewClientLastNames,
