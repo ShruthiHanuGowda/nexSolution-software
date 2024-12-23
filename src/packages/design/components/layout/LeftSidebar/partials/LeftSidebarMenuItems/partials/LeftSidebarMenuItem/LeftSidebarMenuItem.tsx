@@ -1,7 +1,6 @@
+import { LeftSidebarMenuItemProps, SidebarMenuItem } from '@flyksoft/design';
 import { FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { LeftSidebarMenuItemProps, SidebarMenuItem } from '@flyksoft/design';
 
 export const LeftSidebarMenuItem: FunctionComponent<
   LeftSidebarMenuItemProps

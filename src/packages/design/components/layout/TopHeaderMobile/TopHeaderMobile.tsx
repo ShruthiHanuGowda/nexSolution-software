@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useAtom } from 'jotai';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import {
   Body1,
@@ -17,8 +17,8 @@ import { LeftTailedArrow, MenuMobileIcon } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 import { headerTitleAtom } from '@flyksoft/system/store/atoms/global/headerTitle.atom';
 
-import { HeaderAvatar } from './partials/HeaderAvatar';
 import { HeaderLanguage, HeaderNotification, HeaderSearch } from './partials';
+import { HeaderAvatar } from './partials/HeaderAvatar';
 
 export const TopHeaderMobile = () => {
   const matches = useMediaQuery('(max-width:450px)');
@@ -141,7 +141,6 @@ export const TopHeaderMobile = () => {
             <Caption sx={{ fontWeight: '300' }}>7 November 2023</Caption>
           </Box>
         </Box>
-
         <HeaderSearch />
       </Box>
     </>

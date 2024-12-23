@@ -1,6 +1,3 @@
-import { AppContext } from '@flyksoft/app/App';
-import { useGetNewSaleInfo } from 'apis/Dashboard/DashboardApi';
-import { useContext } from 'react';
 import { Cell, Pie, PieChart, Tooltip } from 'recharts';
 
 interface SaleInfoData {
@@ -10,15 +7,21 @@ interface SaleInfoData {
 }
 
 const PieChartComponent = () => {
-    const { showDashboardSale, setshowDashboardSale }: any = useContext(AppContext);
-    const { data, isLoading, refetch } = useGetNewSaleInfo();
-    console.log("dataSale", data)
-    setshowDashboardSale({ currencyType: "AED", salesAmount: (data as SaleInfoData)?.salesTotal })
+    // const { showDashboardSale, setshowDashboardSale }: any = useContext(AppContext);
+    // const { data, isLoading, refetch } = useGetNewSaleInfo();
+    // console.log("dataSale", data)
+    // setshowDashboardSale({ currencyType: "AED", salesAmount: (data as SaleInfoData)?.salesTotal })
     // Data for the Pie Chart
+    // const newSaleData = [
+    //     { name: 'Services', value: (data as SaleInfoData)?.servicesTotal, color: "#5546A0" },
+    //     { name: 'Products', value: (data as SaleInfoData)?.productsTotal, color: "#FFC05B" },
+    // ];
+
     const newSaleData = [
-        { name: 'Services', value: (data as SaleInfoData)?.servicesTotal, color: "#5546A0" },
-        { name: 'Products', value: (data as SaleInfoData)?.productsTotal, color: "#FFC05B" },
+        { name: 'Services', value: 50, color: "#5546A0" },
+        { name: 'Products', value: 100, color: "#FFC05B" },
     ];
+
 
     // Function to lighten the color
     const lightenColor = (color, factor = 0.3) => {
