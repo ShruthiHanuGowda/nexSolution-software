@@ -8,7 +8,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { ClickToComponent } from 'click-to-react-component';
 import { Provider as JotaiProvider } from 'jotai';
-import React, { createContext, useState } from "react";
+import React, { createContext, Suspense, useState } from "react";
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { RouterProvider } from 'react-router-dom';
 import Authentication from './Authentication';
@@ -107,7 +107,9 @@ export const App: React.FC = () => {
                 <ErrorSnakeBars />
                 <AutoPrint />
                 <SuccessSnakeBars />
-                <RouterProvider router={router} />
+                <Suspense fallback={<div>Loading...</div>}>
+                  <RouterProvider router={router} />
+                </Suspense>
               </LocalizationProvider>
             </ThemeProvider>
           </Authentication>

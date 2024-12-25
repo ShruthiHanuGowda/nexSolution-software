@@ -1,7 +1,3 @@
-import { createBrowserRouter, Outlet } from 'react-router-dom';
-import { QueryParamProvider } from 'use-query-params';
-import { ReactRouter6Adapter } from 'use-query-params/adapters/react-router-6';
-
 import { accessRoutes, defineRoutes } from '@flyksoft/helpers';
 import {
   AppointmentSvg,
@@ -13,9 +9,7 @@ import {
   ServicesSvg,
   SettingHomeSvg,
 } from '@flyksoft/icons/svg';
-import MainLayout from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import MainAppointmentScreen from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
-import AddCustomerScreen from '@flyksoft/modules/screens/customer/AddCustomerScreen/AddCustomerScreen';
 import CustomerDetailsScreen from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/CustomerDetailsScreen';
 import {
   CustomerDetailsAllMembeship,
@@ -179,6 +173,17 @@ import { SettingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen
 import { TimeClock } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo/AddToDo';
+import { lazy } from 'react';
+import { createBrowserRouter, Outlet } from 'react-router-dom';
+import { QueryParamProvider } from 'use-query-params';
+import { ReactRouter6Adapter } from 'use-query-params/adapters/react-router-6';
+
+
+// Lazy loading
+const AddCustomerScreen = lazy(() => import('@flyksoft/modules/screens/customer/AddCustomerScreen/AddCustomerScreen'));
+const MainLayout = lazy(() => import('@flyksoft/modules/layouts/MainLayout/MainLayout'));
+
+
 // import {
 //   AuthLayout,
 //   ForgotScreen,

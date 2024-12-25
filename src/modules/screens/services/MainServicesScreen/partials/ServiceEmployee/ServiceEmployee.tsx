@@ -169,12 +169,13 @@ export const ServiceEmployee = () => {
   return (
     <>
       <Suspense fallback={null}>
-        <SelectAllModal
+        {openSelectAll && <SelectAllModal
           ServiceId={id!}
           open={openSelectAll}
           onClose={() => setOpenSelectAll(false)}
-          items={servicesEmployee?.results?.map(item => { return { id: item?.employee?.id, label: item?.employee?.name } })!} />
-      </Suspense>
+          items={servicesEmployee?.results} />
+
+        }</Suspense>
 
       <Grid
         container

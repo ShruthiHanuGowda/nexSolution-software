@@ -1,18 +1,16 @@
 import {
   ButtonBase,
-  MenuItem,
-  Modal,
-  Switch
+  Modal
 } from '@flyksoft/design';
-import { Body2, Button, InputText } from '@flyksoft/design/components';
+import { Body2, Button } from '@flyksoft/design/components';
 import { CloseSvg } from '@flyksoft/icons/svg';
 import { Balance } from '@flyksoft/modules/screens/customer/types';
 import {
   Box,
-  Grid
+  Checkbox,
+  ListItemText,
+  MenuItem
 } from '@mui/material';
-import Checkbox from '@mui/material/Checkbox';
-import ListItemText from '@mui/material/ListItemText';
 import Select from '@mui/material/Select';
 import { styled } from '@mui/material/styles';
 import { DatePicker } from '@mui/x-date-pickers';
@@ -23,22 +21,23 @@ import useHttp from 'hooks/useHttp';
 import { atom, useSetAtom } from 'jotai';
 import { useEffect } from 'react';
 import { useForm } from "react-hook-form";
+import { useQueryClient } from 'react-query';
 
 interface Props {
   open: boolean;
   onClose: () => void;
   ServiceId: string;
-  items: { id: string, label: string }[]
+  items: any
 }
 type FormValue = {
   employees: string[],
-  services: string[],
-  status: boolean,
-  price: string,
-  duration: string,
-  finishingTime: string,
-  processingTime: string,
-  enableOnlineBooking: boolean
+  service: string,
+  // status: boolean,
+  // price: string,
+  // duration: string,
+  // finishingTime: string,
+  // processingTime: string,
+  // enableOnlineBooking: boolean
 
 }
 export const customerBalanceAtom = atom<Balance>({
@@ -55,30 +54,34 @@ const AddBalanceModal = ({
 }: Props) => {
   const { sendRequest, loading } = useHttp()
   const setAlert = useSetAtom(alertAtom);
+  const queryClient = useQueryClient();
 
 
   const form = useForm<FormValue>({
     defaultValues: {
-      employees: items?.map(item => item.id),
-      services: [ServiceId],
-      price: "",
-      duration: "",
+      employees: [],
+      service: ServiceId,
+      // price: "",
+      // duration: "",
       // finishingTime: "",
       // processingTime: "",
-      enableOnlineBooking: false,
-      status: false
+      // enableOnlineBooking: false,
+      // status: false
     },
   });
-
   const { register, handleSubmit, watch, setValue } = form
 
   useEffect(() => {
-    setValue('employees', items?.map(item => item.id))
-  }, [items])
+    if (items) {
+      let activeItems = items.filter(item => item?.isActive)
+        .map(item => item.employee.id)
+      setValue('employees', activeItems)
+    }
+  }, [items]);
 
 
   const onSubmit = (data: FormValue) => {
-    sendRequest({ url: '/batchEdit/employeeServices', method: 'PATCH', body: data }, onSuccess)
+    sendRequest({ url: '/batchToggle/serviceEmployees', method: 'PATCH', body: data }, onSuccess)
     // patchBatchEmployee(data).then(res => {
     //   console.log('ccc', res)
     // })
@@ -86,6 +89,7 @@ const AddBalanceModal = ({
 
   const onSuccess = () => {
     onClose()
+    queryClient.refetchQueries('serviceEmployees');
     setAlert({
       open: true,
       message: 'updated successfully!',
@@ -135,25 +139,26 @@ const AddBalanceModal = ({
             }}
             mb={1}
           >
-            Employees
+            Active Employees
           </Body2>
           <Select
             id="demo-multiple-checkbox"
             multiple
             value={watch('employees')}
             {...register('employees')}
-            renderValue={(selected) => items?.filter(item => selected.includes(item.id)).map(item => item.label).join(", ")}
+            renderValue={(selected) => items?.map(x => x.employee).filter(item => selected.includes(item.id)).map(item => item.name).join(", ")}
             placeholder='Hair, massage'
             fullWidth
           >
             {items?.map((item) => (
-              <MenuItem key={item.id} value={item.id}>
-                <Checkbox checked={watch('employees')?.includes(item.id)} />
-                <ListItemText primary={item.label} />
+              <MenuItem key={item.employee.id} value={item.employee.id}>
+                <Checkbox checked={watch('employees')?.includes(item.employee.id)} />
+                <ListItemText primary={item.employee.name} />
               </MenuItem>
             ))}
           </Select>
-          <Grid item mb={2} mt={2}>
+
+          {/*<Grid item mb={2} mt={2}>
             <Body2
               sx={{
                 color: theme => theme.palette.text.primary,
@@ -188,7 +193,7 @@ const AddBalanceModal = ({
               size='small'
             />
           </Grid>
-          {/* <Grid item mb={2}>
+          <Grid item mb={2}>
             <Body2
               sx={{ color: theme => theme.palette.text.primary, fontWeight: 600 }}
               mb={1}
@@ -221,7 +226,7 @@ const AddBalanceModal = ({
               size='small'
             />
 
-          </Grid> */}
+          </Grid> 
           <Grid item mb={2}>
             <Body2
               sx={{
@@ -249,7 +254,8 @@ const AddBalanceModal = ({
             <Switch
               {...register('status')}
             />
-          </Grid>
+          </Grid>*/}
+
           <Box sx={{ display: 'flex', justifyContent: 'center', mt: 5, gap: 2 }}>
             <Button
               onClick={handleCancel} // Use handleCancel for the cancel button

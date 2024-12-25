@@ -1536,9 +1536,9 @@ export const useBatchEmployee = () => {
     isSuccess,
     data, // Capture response data
   } = useMutation({
-    mutationKey: ['update-batch', branchId],
+    mutationKey: ['update-batch-employ', branchId],
     mutationFn: async (data: any) => {
-      const response = await axios.patch(`${BASE_URL}/batchEdit/employeeServices`, data, {
+      const response = await axios.patch(`${BASE_URL}/batchToggle/employeeServices`, data, {
         headers: {
           branchId: branchId,
         },
@@ -1568,6 +1568,5 @@ export const useBatchEmployee = () => {
       }
     },
   });
-
   return { patchBatchEmployee, isLoading, isError, isSuccess, data }; // Return response data
 };

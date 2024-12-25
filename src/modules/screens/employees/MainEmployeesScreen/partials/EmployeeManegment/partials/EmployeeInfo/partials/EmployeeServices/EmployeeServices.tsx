@@ -35,6 +35,7 @@ export const EmployeeServices = () => {
   const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
   const [openSelectAll, setOpenSelectAll] = useState<boolean>(false);
 
+
   const toggleAdditionalOptionsVisibility = (serviceId: string) => {
     setVisibleAdditionalOptions((prevState: any) => {
       if (prevState.includes(serviceId as never)) {
@@ -161,11 +162,11 @@ export const EmployeeServices = () => {
   return (
     <>
       <Suspense fallback={null}>
-        <SelectAllModal
+        {openSelectAll && <SelectAllModal
           EmployeeId={id!}
           open={openSelectAll}
           onClose={() => setOpenSelectAll(false)}
-          items={searchedEmployees?.results?.map(item => { return { id: item.id, label: item.name } })} />
+          items={searchedEmployees?.results} />}
       </Suspense>
       {isLoading &&
         <Box>
