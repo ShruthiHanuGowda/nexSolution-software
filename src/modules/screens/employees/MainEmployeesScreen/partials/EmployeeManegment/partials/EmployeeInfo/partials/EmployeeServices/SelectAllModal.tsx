@@ -73,14 +73,14 @@ const AddBalanceModal = ({
 
   useEffect(() => {
     if (items) {
-      let activeItems = items.map(item => item.services)?.flat()
+      let activeItems = items?.map(item => item?.services)?.flat()
         .filter(item => item?.isActive)
         .map(item => item?.service?.id)
       setValue('services', activeItems)
 
-      let enableOnlineBookingItems = items.map(item => item.services)?.flat()
-        .filter(item => item.enableOnlineBooking)
-      setValue('enableOnlineBooking', Boolean(enableOnlineBookingItems.length))
+      let enableOnlineBookingItems = items?.map(item => item?.services)?.flat()
+        .filter(item => item?.enableOnlineBooking)
+      setValue('enableOnlineBooking', Boolean(enableOnlineBookingItems?.length))
     }
   }, [items]);
 
