@@ -163,7 +163,7 @@ export const CheckoutDrawer = () => {
                   setAppointmentInfoDrawer(appointmentDetails?.id);
                 }}
               />
-              <H5>{t('Checkoutp')}</H5>
+              <H5>{t('Checkout')}</H5>
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
               <IconButton
