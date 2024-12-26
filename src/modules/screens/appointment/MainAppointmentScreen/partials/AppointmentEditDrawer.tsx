@@ -373,6 +373,145 @@ export const AppointmentEditDrawer = () => {
 
             <Box sx={{ pt: 1 }}>
               {!appointmentEditInfo?.customer?.id ? (
+                !showAddCustomer ? (
+                  <Autocomplete
+                    disablePortal
+                    value={customersList.find((item) => item.id === appointmentEditInfo?.customer?.id)}
+                    id='combo-box-demo'
+                    options={customersList}
+                    sx={{
+                      mt: 2,
+                      px: { lg: 3, xs: 4 },
+                      alignContent: 'center',
+                      '& .MuiInputBase-input': {
+                        fontWeight: '500 !important',
+                        fontSize: '14px',
+                      },
+                      '& .MuiOutlinedInput-root': {
+                        padding: 0,
+                        paddingLeft: '8px',
+                      },
+                    }}
+                    onChange={(event, newValue) => {
+                      if (newValue) {
+                        setAppointmentEditInfo({
+                          ...appointmentEditInfo!,
+                          customer: newValue,
+                        });
+                      }
+                    }}
+                    renderOption={(props, option) => (
+                      <Box
+                        component='li'
+                        {...props}
+                        sx={{
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'flex-start !important',
+                          backgroundColor: '##F7F7F9',
+                        }}
+                      >
+                        <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                          {option.label}
+                        </Typography>
+                        <Typography sx={{ fontSize: '12px', fontWeight: '500', color: '#808080' }}>
+                          {option.phone}
+                        </Typography>
+                      </Box>
+                    )}
+                    renderInput={(params) => (
+                      <InputText
+                        {...params}
+                        onChange={(e) => {
+                          setCustomerFilter({
+                            ...customerFilter,
+                            query: e.target.value,
+                          });
+                        }}
+                        placeholder='Search customer...'
+                        sx={{
+                          '& .MuiAutocomplete-endAdornment': {
+                            display: 'none',
+                          },
+                        }}
+                      />
+                    )}
+                    noOptionsText={
+                      <Box
+                        display='flex'
+                        flexDirection='row'
+                        onClick={() => setShowAddCustomer(true)}
+                      >
+                        <AddSquare style={{ cursor: 'pointer', width: '14px' }} />
+                        <Typography
+                          alignItems='center'
+                          justifyContent='center'
+                          display='flex'
+                          sx={{
+                            ml: 1,
+                            color: (theme) => theme.palette.primary.main,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          Add Customer
+                        </Typography>
+                      </Box>
+                    }
+                  />
+                ) : (
+                  <AddNewCustomer
+                    onClose={() => {
+                      setShowAddCustomer(false); // Close the Add Customer form
+                    }}
+                  />
+                )
+              ) : (
+                <>
+                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, px: 3, py: 2 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', width: '100%' }}>
+                      <Avatar sx={{ width: 66, height: 66, mr: 2 }} alt='customer' />
+                      <Box sx={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
+                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+                          <Typography sx={{ fontSize: '16px', fontWeight: '600' }}>
+                            {appointmentEditInfo?.customer?.label}
+                          </Typography>
+                        </Box>
+                        <TrashSvg
+                          sx={{ width: '20px', height: '20px' }}
+                          fill='#808080'
+                          onClick={() =>
+                            setAppointmentEditInfo({
+                              ...appointmentEditInfo,
+                              customer: { label: '', id: '', phone: '', email: '' },
+                            })
+                          }
+                        />
+                      </Box>
+                    </Box>
+                    {appointmentEditInfo?.customer?.email && (
+                      <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                        <MessageSvg sx={{ width: '16px', height: '16px' }} />
+                        <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                          {appointmentEditInfo?.customer?.email}
+                        </Typography>
+                      </Box>
+                    )}
+                    {appointmentEditInfo?.customer?.phone && (
+                      <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+                        <CallSvg sx={{ width: '16px', height: '16px' }} />
+                        <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
+                          {appointmentEditInfo?.customer?.phone}
+                        </Typography>
+                      </Box>
+                    )}
+                  </Box>
+                  <Divider />
+                </>
+              )}
+            </Box>
+
+            {/* <Box sx={{ pt: 1 }}>
+              {!appointmentEditInfo?.customer?.id ? (
                 <Autocomplete
                   disablePortal
                   value={
@@ -576,7 +715,7 @@ export const AppointmentEditDrawer = () => {
                   <Divider />
                 </>
               )}
-            </Box>
+            </Box> */}
 
             {/* Conditionally render AddCustomerForm if showAddCustomer is true */}
             {showAddCustomer && (
