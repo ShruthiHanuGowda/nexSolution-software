@@ -73,7 +73,7 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
     });
   };
 
-  console.log("modal", modal)
+  console.log("modal", data)
 
   return (
     <>
@@ -243,7 +243,7 @@ export const SummeryTableReports: FC<SummeryTableReportsProps> = ({
               <TableCell scope='row'>{t('Gift Card Redemption')}</TableCell>
               <TableCell scope='row'>
                 {/* {data.giftRedemption} */}
-                {(Math.floor((Number(data.packageDiscount)) * 100) / 100).toFixed(2)}
+                {(Math.floor((Number(data.giftRedemption)) * 100) / 100).toFixed(2)}
               </TableCell>
               <TableCell></TableCell>
             </TableRow>
