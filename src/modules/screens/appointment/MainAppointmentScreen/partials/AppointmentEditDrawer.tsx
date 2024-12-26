@@ -46,10 +46,10 @@ import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { appintmentTimeAtom, appointmentAtom } from '../MainAppointmentScreen';
+import AddNewCustomer from './AppointmentEditDrawer/AddNewCustomer';
 import ServiceEditComponent from './AppointmentEditDrawer/ServiceEditComponent';
 import { appointmentInfoDrawerAtom } from './AppointmentInfoDrawer';
 import { ExistAppointmentNotifyOnEditModal } from './WaitListDrawer/ExistAppointmentNotifyOnEditModal';
-import AddNewCustomer from './WaitListDrawer/NewEntryWaitlist/AddNewCustomer';
 
 export interface UpdateAppointmentRequest {
   bookAnyWay?: boolean | undefined;
@@ -252,6 +252,25 @@ export const AppointmentEditDrawer = () => {
     setAppointmentInfo({})
   };
 
+  const handleAddCustomerClose = (newCustomer) => {
+    console.log("new Customer", newCustomer)
+    // Update the state with the newly created customer
+
+    setAppointmentEditInfo(prevState => {
+      // If 'services' exists, retain it, otherwise set to an empty object or undefined
+      const updatedServices = prevState?.services || []; // You can change {} to undefined if you don't want to set services when they don't exist
+
+      return {
+        ...prevState, // Retain other state properties
+        customer: { label: newCustomer.name, id: newCustomer.id, phone: newCustomer.phone, email: newCustomer.email },
+        services: updatedServices, // Retain existing services or set as empty object
+      };
+    });
+    setShowAddCustomer(false); // Close the Add Customer form
+  };
+
+  console.log("appointmentInfoappointmentInfo", appointmentInfo?.customer?.id, appointmentEditInfo?.customer?.id, appointmentEditInfo?.customer?.label)
+
   return (
     <>
       <ExistAppointmentNotifyOnEditModal
@@ -371,6 +390,7 @@ export const AppointmentEditDrawer = () => {
             </Box>
             <Divider />
 
+
             <Box sx={{ pt: 1 }}>
               {!appointmentEditInfo?.customer?.id ? (
                 !showAddCustomer ? (
@@ -460,9 +480,7 @@ export const AppointmentEditDrawer = () => {
                   />
                 ) : (
                   <AddNewCustomer
-                    onClose={() => {
-                      setShowAddCustomer(false); // Close the Add Customer form
-                    }}
+                    onClose={handleAddCustomerClose}
                   />
                 )
               ) : (
@@ -510,225 +528,12 @@ export const AppointmentEditDrawer = () => {
               )}
             </Box>
 
-            {/* <Box sx={{ pt: 1 }}>
-              {!appointmentEditInfo?.customer?.id ? (
-                <Autocomplete
-                  disablePortal
-                  value={
-                    customersList.find(
-                      (item) => item.id === appointmentEditInfo?.customer?.id
-                    )
-                  }
-                  id='combo-box-demo'
-                  options={customersList}
-                  sx={{
-                    mt: 2,
-                    px: { lg: 3, xs: 4 },
-                    alignContent: 'center',
-                    '& .MuiInputBase-input': {
-                      fontWeight: '500 !important',
-                      fontSize: '14px',
-                    },
-                    '& .MuiOutlinedInput-root': {
-                      padding: 0,
-                      paddingLeft: '8px',
-                    },
-                  }}
-                  onChange={(event, newValue) => {
-                    if (newValue) {
-                      setAppointmentEditInfo({
-                        ...appointmentEditInfo!,
-                        customer: newValue,
-                      });
-                    }
-                  }}
-                  renderOption={(props, option) => (
-                    <Box
-                      component='li'
-                      {...props}
-                      sx={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'flex-start !important',
-                        backgroundColor: '##F7F7F9',
-                      }}
-                    >
-                      <Body2 sx={{ fontSize: '14px', fontWeight: '500' }}>
-                        {option.label}
-                      </Body2>
-                      <Body2
-                        sx={{
-                          fontSize: '12px',
-                          fontWeight: '500',
-                          color: '#808080',
-                        }}
-                      >
-                        {option.phone}
-                      </Body2>
-                    </Box>
-                  )}
-                  renderInput={(params) => (
-                    <InputText
-                      {...params}
-                      onChange={(e) => {
-                        setCustomerFilter({
-                          ...customerFilter,
-                          query: e.target.value,
-                        });
-                      }}
-                      placeholder='Search customer...'
-                      sx={{
-                        '& .MuiAutocomplete-endAdornment': {
-                          display: 'none',
-                        },
-                      }}
-                    />
-                  )}
-                  noOptionsText={
-                    <Box
-                      display='flex'
-                      // sx={{ mt: 1, pl: 3, pt: 1 }}
-                      flexDirection='row'
-                      onClick={() => setShowAddCustomer(true)}
-                    >
-                      <AddSquare style={{ cursor: 'pointer', width: '14px' }} />{' '}
-                      <Body2
-                        alignItems='center'
-                        justifyContent='center'
-                        display='flex'
-                        sx={{
-                          ml: 1,
-                          color: (theme: any) => theme.palette.primary.main,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        Add Customer
-                      </Body2>
-                    </Box>
-                  }
-                />
-              ) : (
-                <>
-                  <Box
-                    sx={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 3,
-                      px: 3,
-                      py: 2,
-                    }}
-                  >
-                    <Box
-                      sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        width: '100%',
-                      }}
-                    >
-                      <Avatar
-                        sx={{
-                          width: 66,
-                          height: 66,
-                          mr: 2,
-                        }}
-                        alt='customer'
-                      />
-                      <Box
-                        sx={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          width: '100%',
-                        }}
-                      >
-                        <Box
-                          sx={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: 1,
-                          }}
-                        >
-                          <Body2 sx={{ fontSize: '16px', fontWeight: '600' }}>
-                            {appointmentEditInfo?.customer?.label}
-                          </Body2>
-                        </Box>
-                        <TrashSvg
-                          sx={{
-                            width: '20px',
-                            height: '20px',
-                          }}
-                          fill='#808080'
-                          onClick={() =>
-                            setAppointmentEditInfo({
-                              ...appointmentEditInfo,
-                              customer: {
-                                label: '',
-                                id: '',
-                                phone: '',
-                                email: ''
-                              },
-                            })
-                          }
-                        />
-                      </Box>
-                    </Box>
-                    {appointmentEditInfo?.customer?.email && (
-                      <Box
-                        sx={{ display: 'flex', gap: 2, alignItems: 'center' }}
-                      >
-                        <MessageSvg
-                          sx={{
-                            width: '16px',
-                            height: '16px',
-                          }}
-                        />
-                        <Body2
-                          sx={{
-                            fontSize: '14px',
-                            fontWeight: '500',
-                          }}
-                        >
-                          {appointmentEditInfo?.customer?.email}
-                        </Body2>
-                      </Box>
-                    )}
-                    {appointmentEditInfo?.customer?.phone && (
-                      <Box
-                        sx={{ display: 'flex', gap: 2, alignItems: 'center' }}
-                      >
-                        <CallSvg
-                          sx={{
-                            width: '16px',
-                            height: '16px',
-                          }}
-                        />
-                        <Body2
-                          sx={{
-                            fontSize: '14px',
-                            fontWeight: '500',
-                          }}
-                        >
-                          {appointmentEditInfo?.customer?.phone}
-                        </Body2>
-                      </Box>
-                    )}
-                  </Box>
-                  <Divider />
-                </>
-              )}
-            </Box> */}
-
             {/* Conditionally render AddCustomerForm if showAddCustomer is true */}
-            {showAddCustomer && (
+            {/* {showAddCustomer && (
               <AddNewCustomer
-                onClose={() => {
-                  // setAppointmentEditInfo({
-                  //   ...appointmentEditInfo,
-                  //   customer: newCustomer,
-                  // });
-                  setShowAddCustomer(false);  // Close the add customer form
-                }}
+                onClose={handleAddCustomerClose}
               />
-            )}
+            )} */}
 
             <Box>
               {services.map((service, index) => {

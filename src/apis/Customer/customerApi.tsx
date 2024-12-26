@@ -10,6 +10,7 @@ import { AppContext } from '@flyksoft/app/App';
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { appointmentAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
+import { appointmentEditInfoAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/AppointmentEditDrawer';
 import { CustomerQuery } from '@flyksoft/modules/screens/customer/MainCustomerScreen/partials/TableSearchAndFilter/partials';
 import { Balance, customerProductHistoryFilter } from '@flyksoft/modules/screens/customer/types';
 import { ErrorResponse } from 'apis/Invoice/invoiceApi';
@@ -149,7 +150,7 @@ export const useCreateCustomer = () => {
   );
 };
 
-export const useCreateCustomerShortCut = () => {
+export const useCreateCustomerShortCuts = () => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const queryClient = useQueryClient();
   const setAppointmentInfo = useSetAtom(appointmentAtom);
@@ -169,16 +170,76 @@ export const useCreateCustomerShortCut = () => {
     {
       onSuccess: (data: any) => {
         // data is the response from your createNewCustomerShortCut
-        setAppointmentInfo((prev) => ({
-          ...prev,
-          customer: {
-            label: data.name,
-            id: data.id,
-            phone: data.phone,
-            email: data.email,
-          }, // set the customer info in the appointment
-        }));
-        queryClient.refetchQueries('filteredCustomers');
+        console.log('API Response:', data);
+
+        if (data && data.id && data.name) {
+          setAppointmentInfo((prev) => ({
+            ...prev,
+            customer: {
+              label: data.name,
+              id: data.id,
+              phone: data.phone,
+              email: data.email,
+            }, // set the customer info in the appointment
+          }));
+          queryClient.refetchQueries('filteredCustomers');
+
+        } else {
+          // Handle error if the response data is invalid or incomplete
+          console.error('Invalid customer data received:', data);
+        }
+      },
+      onError: (error) => {
+        // Handle error gracefully
+        console.error('Error creating customer:', error);
+      },
+    }
+  );
+};
+
+export const useCreateCustomerShortCut = (onClose: (customer: any) => void) => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const queryClient = useQueryClient();
+  const setAppointmentInfo = useSetAtom(appointmentAtom);
+  const setAppointmentEditInfo = useSetAtom(appointmentEditInfoAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useMutation(
+    (customer: any) => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return createNewCustomerShortCut(
+        branchId!,
+        customer,
+        loginResponse.accessToken
+      );
+    },
+    {
+      onSuccess: (data: any) => {
+        // data is the response from your createNewCustomerShortCut
+        console.log('API Response:', data);
+
+        if (data && data.id && data.name) {
+          setAppointmentInfo((prev) => ({
+            ...prev,
+            customer: {
+              label: data.name,
+              id: data.id,
+              phone: data.phone,
+              email: data.email,
+            }, // set the customer info in the appointment
+          }));
+          queryClient.refetchQueries('filteredCustomers');
+          onClose(data);
+        } else {
+          // Handle error if the response data is invalid or incomplete
+          console.error('Invalid customer data received:', data);
+        }
+      },
+      onError: (error) => {
+        // Handle error gracefully
+        console.error('Error creating customer:', error);
       },
     }
   );
