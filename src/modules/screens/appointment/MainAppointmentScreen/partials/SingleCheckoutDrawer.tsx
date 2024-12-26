@@ -7,6 +7,7 @@ import axios from 'axios';
 import { atom, useAtom, useSetAtom } from 'jotai';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { appointmentAtom } from '../MainAppointmentScreen';
 import CheckoutDetails from './CheckoutDrawer/CheckoutDetails';
 import MoreCheckout from './CheckoutDrawer/MoreCheckout';
 import ProductsCheckout from './CheckoutDrawer/ProductsCheckout';
@@ -27,7 +28,7 @@ export const SingleCheckoutDrawer = () => {
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { data: invoiceDetails, refetch } = useGetInvoiceDetail(singleCheckoutDrawer);
   const [isSaving, setIsSaving] = useState(false);
-
+  const [appointmentInfo, setAppointmentInfo] = useAtom(appointmentAtom);
   const handleDiscountChange = (e) => {
     const value = e.target.value;
 
@@ -162,6 +163,7 @@ export const SingleCheckoutDrawer = () => {
             variant='contained'
             onClick={() => {
               setPaymentDrawer(singleCheckoutDrawer);
+              setAppointmentInfo({})
               // setSingleCheckoutDrawer('');
             }}
             disabled={
