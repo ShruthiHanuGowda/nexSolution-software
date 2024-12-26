@@ -31,10 +31,12 @@ const AddNewCustomer = ({ onClose }) => {
     },
     onSubmit: async (values) => {
       try {
-        await createCustomer.mutate({
+        const response = await createCustomer.mutateAsync({
           ...values,
-          phone: parsePhoneNumber(values.phone),
+          phone: parsePhoneNumber(values.phone), // Ensure phone number is formatted properly
         });
+
+        console.log('Customer created successfully:', response);
         // setAppointmentInfo({
         //   ...appointmentInfo,
         //   customer: newValue,
@@ -46,6 +48,8 @@ const AddNewCustomer = ({ onClose }) => {
     },
     validationSchema: customerShortcutSchema,
   });
+
+  console.log("createCustomer", createCustomer)
   return (
     <form
       onSubmit={(e) => {
