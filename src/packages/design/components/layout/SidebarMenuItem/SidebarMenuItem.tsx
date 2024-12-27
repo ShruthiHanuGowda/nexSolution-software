@@ -22,7 +22,6 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
   const setSingleCheckoutDrawer = useSetAtom(singleCheckoutDrawerAtom);
   const { t } = useTranslation();
   const [openLeftSidebar] = useAtom(openLeftSidebarAtom);
-  console.log("tool tip", openLeftSidebar)
 
   const renderToolTip = openLeftSidebar ? (<Box component='span' zIndex={100}>
     {props.icon}
