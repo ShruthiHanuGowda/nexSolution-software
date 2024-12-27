@@ -68,14 +68,15 @@ export const Shift: React.FC<ShiftProps> = ({
       sx={{
         alignItems: 'end',
         // gap: { lg: 3, xs: 1 },
-        pb: { lg: 4, xs: 1 },
+        pb: { lg: 3, xs: 1 },
       }}
       direction={'row'}
       alignItems={'center'}
-      justifyContent={matches ? 'space-between' : 'center'}
+      // justifyContent={matches ? 'space-between' : 'center'}
+      justifyContent='space-between'
     >
-      <Grid item xs={5} lg={4}>
-        <Body2 mb={1} fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010', marginLeft: "45px" }}>
+      <Grid item xs={5} lg={5}>
+        <Body2 mb={1} fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010' }}>
           Start Time
         </Body2>
         {/* <Select
@@ -98,7 +99,7 @@ export const Shift: React.FC<ShiftProps> = ({
             </MenuItem>
           ))}
         </Select> */}
-        <Grid lg={10}>
+        <Grid lg={12}>
           <FormLabel
             sx={{
               marginBottom: '1rem',
@@ -121,19 +122,19 @@ export const Shift: React.FC<ShiftProps> = ({
         </Grid>
 
       </Grid>
-      <Grid lg={0.5} style={{ paddingTop: '-10px' }}>
+      {/* <Grid lg={0.5} style={{ paddingTop: '-10px' }}>
         <Body2 sx={{
           marginBottom: '10px !important', // Move up slightly
           // Additional styles can be added here
         }}>{t('to')}</Body2>
-      </Grid>
+      </Grid> */}
       <Grid
         item
-        lg={4}
+        lg={5}
         xs={5}
         sx={{ alignItems: 'center', justifyContent: 'center' }}
       >
-        <Body2 mb={1} fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010', marginLeft: "45px" }}>
+        <Body2 mb={1} fontSize={{ lg: 14, xs: 10 }} sx={{ color: '#101010' }}>
           End Time
         </Body2>
         {/* <Select
@@ -159,7 +160,7 @@ export const Shift: React.FC<ShiftProps> = ({
         {/* <Grid lg={0.5}>
           <Body2>{t('to')}</Body2>
         </Grid> */}
-        <Grid lg={10}>
+        <Grid lg={12}>
           <FormLabel
             sx={{
               marginBottom: '1rem',
