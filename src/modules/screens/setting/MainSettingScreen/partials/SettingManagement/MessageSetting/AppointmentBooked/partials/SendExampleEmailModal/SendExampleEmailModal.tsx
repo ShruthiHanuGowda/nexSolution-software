@@ -125,7 +125,8 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
                     let result;
                     if (parts.length > 1) {
                       let firstPart = parts[0];
-                      let secondPart = value.substring(value.indexOf(' ') + 1);
+                      let secondPart = value.substring(value.indexOf(' ') + 1).trim();
+
                       result = [firstPart, secondPart];
                     } else {
                       result = [value, ''];
@@ -162,7 +163,7 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
                     }
                   } else {
                     try {
-                      await textPreviewApi({ field: sendTextDrawer.field, phone: { prefix: phoneNumber.prefix, number: phoneNumber.prefix } })
+                      await textPreviewApi({ field: sendTextDrawer.field, phone: { prefix: phoneNumber.prefix, number: phoneNumber.number } })
                     } catch (error) {
 
                     }
