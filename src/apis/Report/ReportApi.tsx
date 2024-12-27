@@ -46,6 +46,8 @@ export interface employeeSalesReportApiRequest {
 
 export interface employeeSalesReportApiResponse {
   employees: {
+    total: number;
+    date: string;
     id: string,
     name: string,
     serviceCount: number,
