@@ -96,13 +96,13 @@ export const EmployeeSalesReportTable: FC<EmployeeSalesReportTableProps> = ({ da
                 sx={{ cursor: 'pointer' }}
                 key={row.id}
               >
-                <TableCell scope='row'>{"row.Date"}</TableCell>
+                <TableCell scope='row'>{row.date}</TableCell>
                 <TableCell scope='row'>{row.name}</TableCell>
                 <TableCell scope='row'>{row.serviceCount}</TableCell>
                 <TableCell scope='row'>{row.serviceSales}</TableCell>
                 <TableCell scope='row'>{row.productCount}</TableCell>
                 <TableCell>{row.productSales}</TableCell>
-                <TableCell>{"row.Total"}</TableCell>
+                <TableCell>{row.total}</TableCell>
                 <TableCell scope='row'>
                   {' '}
                   <ShowContainedSvg style={{ width: '20px', height: '20px' }} />
