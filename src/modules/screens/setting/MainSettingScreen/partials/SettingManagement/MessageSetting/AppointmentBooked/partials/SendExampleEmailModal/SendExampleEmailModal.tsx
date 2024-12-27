@@ -64,7 +64,8 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
               alignItems: 'center',
               flexDirection: 'column',
               borderRadius: (theme: any) => theme.spacing(2.5),
-              border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+              // border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,
+              border: "none",
             }}
           >
             <Grid
@@ -83,7 +84,7 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
               fontSize={20}
               fontWeight={600}
             >
-              Send example  {type === 'email' ? ' Email' : 'text'}
+              Send Test  {type === 'email' ? ' Mail' : 'Message'}
             </Typography>
             <Typography
               mt={1}
@@ -125,8 +126,7 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
                     let result;
                     if (parts.length > 1) {
                       let firstPart = parts[0];
-                      let secondPart = value.substring(value.indexOf(' ') + 1).trim();
-
+                      let secondPart = value.substring(value.indexOf(' ') + 1).replace(/\s+/g, '').trim();
                       result = [firstPart, secondPart];
                     } else {
                       result = [value, ''];
@@ -155,6 +155,7 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
                 sx={{ borderRadius: '10px !important', px: 4 }}
                 variant='contained'
                 onClick={async () => {
+                  onClose();
                   if (type === 'email') {
                     try {
                       await emailPreviewApi({ field: sendTextDrawer.field, emails: data })
