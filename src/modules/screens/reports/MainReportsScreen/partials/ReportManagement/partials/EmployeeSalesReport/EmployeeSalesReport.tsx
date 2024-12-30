@@ -1,31 +1,52 @@
 import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import {
   EmployeeReportDownloadApi,
   employeeSalesReportApiRequest,
 } from 'apis/Report/ReportApi';
 import { useEmployeeSalesReport } from 'apis/Report/useReport';
-import dayjs from 'dayjs';
 import { downloadPDF } from 'helpers/downloadCSV';
-import { useState } from 'react';
+import { useAtomValue } from 'jotai';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { EmployeeSalesReportTable } from './partials/EmployeeSalesReportTable/EmployeeSalesReportTable';
 import { Filter } from './partials/Filter/Filter';
 
 export const EmployeeSalesReport = () => {
+  const branchId: any = useAtomValue(selectedBranchIdAtom);
   const [showDrawer, setShowDrawer] = useState(false);
   const [filterValue, setFilerVAlue] = useState<employeeSalesReportApiRequest>({
-    startDate: dayjs(new Date()).format('YYYY-MM-DD'),
+    startDate: "",
     employees: [],
     includeInactiveEmployees: false,
+    refetchOnWindowFocus: false,
+    staleTime: 0
   });
+  console.log("employee initial filterValue", filterValue)
   const { data, isLoading, refetch } = useEmployeeSalesReport(filterValue);
   const { t } = useTranslation();
   const DownloadSaledReport = async () => {
-    const url = await EmployeeReportDownloadApi(filterValue);
+    const url = await EmployeeReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'DaysOffReport');
   };
+  console.log("employee sales data", data)
+
+  // Conditionally show loader only if startDate is valid and loading
+  const shouldShowLoader = filterValue.startDate && isLoading;
+
+  useEffect(() => {
+    if (filterValue.startDate) {
+      setFilerVAlue((prevFilterValue) => ({
+        ...prevFilterValue,
+        branchId, // Update branchId in filter value
+      }));
+      refetch(); // Trigger refetch when branchId changes
+    }
+  }, [branchId, filterValue.startDate, refetch]); // Ensure that refetch is called when branchId changes
+
   return (
     <>
       <Grid
@@ -91,9 +112,25 @@ export const EmployeeSalesReport = () => {
         {/* <Grid lg={12} item> */}
         {/* <DataDisplay datashow={undefined} /> */}
         {/* </Grid> */}
-        <Grid lg={12} item>
+        {/* <Grid lg={12} item>
           <EmployeeSalesReportTable data={data} />
-        </Grid>
+        </Grid> */}
+        {shouldShowLoader ? (
+          <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+            <Loading />
+          </Grid>
+        ) : (
+          <>
+            <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+              {/* <Hidden lgDown> */}
+              <Box sx={{ flex: 1 }}>
+                {data && <EmployeeSalesReportTable data={data} />}
+              </Box>
+              {/* </Hidden> */}
+            </Grid>
+
+          </>
+        )}
       </Grid>
     </>
   );

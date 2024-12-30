@@ -1,12 +1,10 @@
+import { Body2, Box, Button, Grid, Select } from '@flyksoft/design';
+import { Checkbox, ListItemText, Select as Select2 } from '@mui/material';
 import MenuItem from '@mui/material/MenuItem';
-import { useTheme } from '@mui/system';
-import { Dispatch, FunctionComponent, SetStateAction, useRef, useState } from 'react';
-
-import { Body2, Box, Button, Grid } from '@flyksoft/design';
-import { Select } from '@flyksoft/design/components';
-
+import { useGetEmployees } from 'apis/Employee/EmployeeApis';
 import { employeeSalesReportApiRequest } from 'apis/Report/ReportApi';
 import dayjs from 'dayjs';
+import { Dispatch, FunctionComponent, SetStateAction, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DateMenu } from '../../../SalesReport/partials/Filter/DateMenu';
 
@@ -25,34 +23,29 @@ interface Props {
 // ];
 
 export const Filter: FunctionComponent<Props> = (props) => {
-  const theme = useTheme();
-  // const [date, setDate] = useState('');
-  const [info, setInfo] = useState([]);
+  const [info, setInfo] = useState<string[]>([]);
+  const [infoName, setInfoName] = useState<string[]>([]);
   const [date, setDate] = useState<{
-    startDate: string;
+    startDate: any;
     endDate: string | null;
   }>({
-    startDate: String(dayjs(new Date()).format('YYYY-MM-DD')),
-    endDate: "",
+    startDate: "",
+    endDate: null,
   });
   const [showFilter, setShowFilter] = useState(false);
+  const { data: employees, isLoading, isError } = useGetEmployees('', false);
   const boxRef = useRef();
   const { t } = useTranslation();
   const datePicker = useRef<HTMLDivElement | null>(null);
 
-  // const handleChangeEmployee = (event: SelectChangeEvent<string>) => {
-  //   const value = event;
-  //   setInfo((prevState) =>
-  //     typeof value === 'string' ? value.split(',') : value
-  //   );
-  // };
-  // useEffect(() => {
-  //   if (date === 'Custom Time Period') {
-  //     setShowFilter(true);
-  //   }
-  // }, [date]);
-
-
+  const handleChangeEmployee = (event: string[]) => {
+    setInfo(event);
+    let name: any[] = [];
+    event.map((id) => {
+      name = [...name, employees?.results.find((item) => item.name === id)?.id];
+    });
+    setInfoName(name);
+  };
 
   return (
     <Grid
@@ -83,17 +76,20 @@ export const Filter: FunctionComponent<Props> = (props) => {
           >
             {t('Date')}
           </Body2>
-          <Select
-            // onChange={(value: any) => {
-            //   alert(value)
-            //   setDate({ startDate: value.target.value, endDate: null });
-            // }}
+          <Select2
+            onChange={(value: any) => {
+              // alert(value)
+              setDate({ startDate: value?.target?.value, endDate: null });
+            }}
             ref={datePicker}
-            value={`${date.startDate}${date.endDate && date.endDate}`}
+            value={date?.startDate ? `${date?.startDate}${date?.endDate && date?.endDate}` : 'Select Date'}
             // defaultValue='Today(Apr 3, 2024)'
             sx={{ minWidth: '100px' }}
             fullWidth
           >
+            <MenuItem value="Select Date" disabled>
+              {t('Select Date')}  {/* Placeholder text */}
+            </MenuItem>
             <MenuItem
               sx={{ display: 'none' }}
               value={date.startDate + date.endDate}
@@ -125,7 +121,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
                 {i.lable}
               </MenuItem>
             ))}
-          </Select>
+          </Select2>
 
           {showFilter && (
             <DateMenu
@@ -161,18 +157,44 @@ export const Filter: FunctionComponent<Props> = (props) => {
         </Body2>
         <Select
           value={info}
-          defaultValue='Select markup tools'
-          fullWidth
-          // onChange={handleChangeEmployee}
+          // defaultValue='Select markup tools'
+          sx={{ width: '80%' }}
+          onChange={(e: any) => {
+            if (e[e.length - 1] !== 'selectAll') handleChangeEmployee(e);
+          }}
           name='branch'
           multiple
+          placeholder='Select Employee'
+          // label='select Employee'
+          showLabel
+          totalselect={employees?.results.length}
         >
-          {/* {EMPLOYEES.map((employee) => (
-            <MenuItem key={employee} value={employee} sx={{ py: 0 }}>
-              <Checkbox checked={info.indexOf(employee) > -1} />
-              <ListItemText primary={employee} />
-            </MenuItem>
-          ))} */}
+          <MenuItem key={'select all'} value={'selectAll'} sx={{ py: 0 }}>
+            <Button
+              variant='text'
+              size='small'
+              onClick={(e) => {
+                // e.stopPropagation();
+                // e.preventDefault();
+                employees &&
+                  handleChangeEmployee(
+                    employees?.results.map((item) => item.name)
+                  );
+              }}
+            >
+              <ListItemText
+                primary={`${employees && info.length >= employees?.results.length ? 'Clear Select All' : 'Select All'}`}
+              />
+            </Button>
+          </MenuItem>
+          {employees &&
+            employees?.results.length > 0 &&
+            employees?.results?.map((employee) => (
+              <MenuItem key={employee?.id} value={employee?.name} sx={{ py: 0 }}>
+                <Checkbox checked={info && info.indexOf(employee?.name) > -1} />
+                <ListItemText primary={employee?.name} />
+              </MenuItem>
+            ))}
         </Select>
       </Grid>
       <Grid lg={3}>
@@ -204,7 +226,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
               lable: 'Customer2',
             },
           ].map((i) => (
-            <MenuItem value={i.value}>{i.lable}</MenuItem>
+            <MenuItem value={i?.value}>{i.lable}</MenuItem>
           ))}
         </Select>
       </Grid>
@@ -219,7 +241,7 @@ export const Filter: FunctionComponent<Props> = (props) => {
         <Button variant='contained' size='small' onClick={() => {
           props.setFilerVAlue({
             ...props.filterValue,
-            // employees: infoName,
+            employees: infoName,
             startDate: date.startDate,
             endDate: date.endDate,
           });
