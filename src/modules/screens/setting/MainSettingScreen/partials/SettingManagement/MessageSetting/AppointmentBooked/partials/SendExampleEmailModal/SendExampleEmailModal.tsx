@@ -171,7 +171,7 @@ export const SendExampleEmailModal: React.FunctionComponent<MyComponentProps> = 
                   }
                 }}
               >
-                Send example
+                Test Message
               </Button>
             </Grid>
           </Box>
