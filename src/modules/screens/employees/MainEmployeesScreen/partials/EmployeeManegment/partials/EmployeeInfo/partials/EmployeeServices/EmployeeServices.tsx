@@ -35,7 +35,6 @@ export const EmployeeServices = () => {
   const [visibleAdditionalOptions, setVisibleAdditionalOptions] = useState([]);
   const [openSelectAll, setOpenSelectAll] = useState<boolean>(false);
 
-
   const toggleAdditionalOptionsVisibility = (serviceId: string) => {
     setVisibleAdditionalOptions((prevState: any) => {
       if (prevState.includes(serviceId as never)) {

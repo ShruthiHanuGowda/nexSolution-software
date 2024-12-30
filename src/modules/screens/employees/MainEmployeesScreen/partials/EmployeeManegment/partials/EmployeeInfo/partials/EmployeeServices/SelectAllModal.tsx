@@ -70,7 +70,6 @@ const AddBalanceModal = ({
   const { register, handleSubmit, watch, setValue } = form
 
 
-
   useEffect(() => {
     if (items) {
       let activeItems = items?.map(item => item?.services)?.flat()
@@ -150,7 +149,7 @@ const AddBalanceModal = ({
               height: '400px',
               overflowY: 'auto',
             }}>
-              {items.map(item => (
+              {items?.map(item => (
                 <Accordion sx={{
                   border: 'none',
                 }}
@@ -171,16 +170,16 @@ const AddBalanceModal = ({
                     padding: '0px 10px'
                   }}>
                     {item?.services?.map((service) =>
-                      <Box onClick={() => handleClick(service.service.id)} key={service.service.id} sx={{
+                      <Box onClick={() => handleClick(service?.service?.id)} key={service?.service?.id} sx={{
                         display: 'flex',
                         alignItems: 'center',
                         gap: '2px',
                         cursor: "pointer"
                       }}>
                         <Checkbox
-                          checked={watch('services')?.includes(service.service.id)}
-                          aria-label={service.service.name} />
-                        <ListItemText primary={service.service.name} />
+                          checked={watch('services')?.includes(service?.service?.id)}
+                          aria-label={service?.service?.name} />
+                        <ListItemText primary={service?.service?.name} />
                       </Box>
                     )}
                   </AccordionDetails>
