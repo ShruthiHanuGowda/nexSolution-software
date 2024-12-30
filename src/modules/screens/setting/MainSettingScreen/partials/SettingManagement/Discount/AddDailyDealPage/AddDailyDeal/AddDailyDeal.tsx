@@ -194,7 +194,7 @@ export const AddDailyDeal = ({ edit }) => {
 
   function onImageChange(e: any) {
     let targetFile = e.target.files[0];
-    if (images.url) {
+    if (images?.url) {
       return;
     }
     const newImages = {
@@ -699,11 +699,11 @@ export const AddDailyDeal = ({ edit }) => {
                     <Loading />
                   </Box>
                 ) : (
-                  images.url && (
+                  images?.url && (
                     <ImageFile
-                      item={images.url}
+                      item={images?.url}
                       handleDelete={() => {
-                        handlePictureDelete(images.url);
+                        handlePictureDelete(images?.url);
                       }}
                     />
                   )
