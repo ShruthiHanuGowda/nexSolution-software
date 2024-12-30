@@ -223,7 +223,8 @@ export const CustomerDetailsProfile = () => {
               <Body1
                 sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
               >
-                {customerSummary?.balance}
+                {/* {customerSummary?.balance} */}
+                {(Math.floor((Number(customerSummary?.balance)) * 100) / 100).toFixed(2)}
               </Body1>
             </Box>
             <ButtonBase onClick={() => setShowBalance(true)}>

@@ -549,7 +549,7 @@ export const AddService = () => {
                 id='price'
                 onChange={handleChange}
                 onBlur={handleBlur}
-                type='number'
+                type='text'
                 inputProps={{
                   min: 0,
                 }}

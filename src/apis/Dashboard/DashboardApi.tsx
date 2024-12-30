@@ -1,10 +1,9 @@
+import { BASE_URL } from '@flyksoft/helpers/constants';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
 import axios from 'axios';
 import { useAtomValue } from 'jotai';
 import { useQuery } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
-
-import { BASE_URL } from '@flyksoft/helpers/constants';
 
 export interface dailyInformationApiResult {
   appointmentsCompleted: {
@@ -164,6 +163,7 @@ const fetchSaleInfo = async (
   }
   return response.json();
 };
+
 export const useGetSaleInfo = (startDate: string, endDate: string) => {
   const loginResponse = useAtomValue(loginResponseAtom);
   const branchId = useAtomValue(selectedBranchIdAtom);
@@ -186,6 +186,47 @@ export const useGetSaleInfo = (startDate: string, endDate: string) => {
       enabled: !!loginResponse?.accessToken,
     }
   );
+};
+
+export const useGetNewSaleInfo = () => {
+  const loginResponse = useAtomValue(loginResponseAtom);
+  const branchId = useAtomValue(selectedBranchIdAtom);
+
+  return useQuery(
+    ['newSaleInformation', branchId],
+
+    () => {
+      if (!loginResponse?.accessToken) {
+        throw new Error('Access token is not available');
+      }
+      return fetchNewSaleInfo(
+        branchId!,
+        loginResponse?.accessToken
+      );
+    },
+    {
+      enabled: !!loginResponse?.accessToken,
+    }
+  );
+};
+
+const fetchNewSaleInfo = async (
+  branchId: string,
+  token: string
+) => {
+  const response = await fetch(
+    `${BASE_URL}/salesChart`,
+    {
+      headers: {
+        token: token,
+        branchId,
+      },
+    }
+  );
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
 };
 
 const fetchTopEmployees = async (

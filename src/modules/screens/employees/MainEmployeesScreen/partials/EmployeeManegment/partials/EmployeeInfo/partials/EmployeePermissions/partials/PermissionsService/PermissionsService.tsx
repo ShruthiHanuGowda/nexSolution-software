@@ -286,12 +286,12 @@ export const PermissionsService = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can Add Services')}
+                  {t('Add Services')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to add services'
+              'Allows you to add services'
             )}
           />
           <SwitchChangerLongType
@@ -311,12 +311,12 @@ export const PermissionsService = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can Edit Services Details')}
+                  {t('Edit Services Details')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to edit services'
+              'Allows you to edit services'
             )}
           />
 
@@ -337,12 +337,12 @@ export const PermissionsService = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can delete Services')}
+                  {t('Delete Services')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to delete services'
+              'Allows you to delete services'
             )}
           />
           <SwitchChangerLongType
@@ -362,12 +362,12 @@ export const PermissionsService = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can manage location')}
+                  {t('Manage location')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to manage location (branches) Service'
+              'Allows you to manage location (branches) Service'
             )}
           />
           <SwitchChangerLongType
@@ -387,12 +387,12 @@ export const PermissionsService = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can manage Employee')}
+                  {t('Manage Employee')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to manage employee for each Services'
+              'Allows you to manage employee for each Services'
             )}
           />
           <SwitchChangerLongType
@@ -412,12 +412,12 @@ export const PermissionsService = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can manage Resources')}
+                  {t('Manage Resources')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to manage resources'
+              'Allows you to manage resources'
             )}
           />
           <SwitchChangerLongType
@@ -437,12 +437,12 @@ export const PermissionsService = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can manage Customization')}
+                  {t('Manage Customization')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to manage Customization'
+              'Allows you to manage Customization'
             )}
           />
           <SwitchChangerLongType
@@ -462,12 +462,12 @@ export const PermissionsService = (
             label={
               <>
                 <Body1 sx={{ mb: 1, fontWeight: 600 }}>
-                  {t('Can manage OnlineBooking')}
+                  {t('Manage OnlineBooking')}
                 </Body1>
               </>
             }
             subTitle={t(
-              'allows you to manage OnlineBooking'
+              'Allows you to manage OnlineBooking'
             )}
           />
 

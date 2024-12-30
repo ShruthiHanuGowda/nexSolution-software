@@ -342,7 +342,7 @@ export const useGetAppointmentDetails = (appointmentId: string) => {
     ['appointmentDetails', appointmentId, branchId],
 
     () => {
-      if (!loginResponse?.accessToken) {
+      if (!loginResponse?.accessToken || !branchId) {
         throw new Error('Access token is not available');
       }
       return fetchAppointmentDetails(
@@ -352,7 +352,7 @@ export const useGetAppointmentDetails = (appointmentId: string) => {
       );
     },
     {
-      enabled: !!appointmentId && !!loginResponse?.accessToken,
+      enabled: !!appointmentId && !!loginResponse?.accessToken && !!branchId,
     }
   );
 };

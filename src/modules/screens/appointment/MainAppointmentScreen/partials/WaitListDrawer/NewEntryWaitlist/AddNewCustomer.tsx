@@ -1,5 +1,4 @@
 import { Box, Button, Grid } from '@mui/material';
-import { useCreateCustomerShortCut } from 'apis/Customer/customerApi';
 import { useFormik } from 'formik';
 import { parsePhoneNumber } from 'helpers/phone';
 import { MuiTelInput } from 'mui-tel-input';
@@ -7,9 +6,10 @@ import { useTranslation } from 'react-i18next';
 import { customerShortcutSchema } from 'schemas';
 
 import { Body2, InputText } from '@flyksoft/design/components';
+import { useCreateCustomerShortCuts } from 'apis/Customer/customerApi';
 
 const AddNewCustomer = ({ onClose }) => {
-  const createCustomer = useCreateCustomerShortCut();
+  const createCustomer = useCreateCustomerShortCuts();
   const { t } = useTranslation();
 
   const formik = useFormik({
@@ -30,6 +30,7 @@ const AddNewCustomer = ({ onClose }) => {
       // allowOnlineBooking: false,
     },
     onSubmit: async (values) => {
+      console.log("values", values)
       try {
         await createCustomer.mutate({
           ...values,

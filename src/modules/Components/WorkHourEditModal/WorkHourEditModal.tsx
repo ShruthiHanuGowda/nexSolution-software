@@ -1,7 +1,7 @@
-import { Dispatch, SetStateAction } from 'react';
-
 import { Body1, Box, ButtonBase, Subtitle1 } from '@flyksoft/design';
 import { CloseSvg } from '@flyksoft/icons/svg';
+import { Dispatch, SetStateAction } from 'react';
+
 export const WorkHourEditModal = (props: {
   onRepeating: Dispatch<SetStateAction<any>>;
   onClose: () => void;

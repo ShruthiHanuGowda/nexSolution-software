@@ -4,6 +4,7 @@ import { languageAtom } from '@flyksoft/design/components/layout/TopHeader/parti
 import { AwardSvg, EditSvg } from '@flyksoft/icons/svg';
 import { RepeateSvg } from '@flyksoft/icons/svg/common/RepeateSvg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { EventClickArg } from '@fullcalendar/core/index.js';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin, { EventResizeDoneArg } from '@fullcalendar/interaction';
 import listPlugin from '@fullcalendar/list';
@@ -12,6 +13,7 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import { Avatar, Badge, styled } from '@mui/material';
 import { GetAppointmentsResponse, useGetAppointments, useUpdateAppointmentDuration } from 'apis/Appointment/AppointmentApi';
 import { useGetEmployeesSearch } from 'apis/Service/serviceApis';
+import { useGetSchedilingOptionsQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
 import dayjs from 'dayjs';
 import {
   calcDifferentHoursHeight,
@@ -20,12 +22,8 @@ import {
 } from 'helpers/date';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { DateTime } from 'luxon';
-import { createRef, RefObject, useContext, useEffect, useState } from 'react';
+import { createRef, RefObject, useEffect, useState } from 'react';
 import './appointment.css';
-
-import { AppContext } from '@flyksoft/app/App';
-import { EventClickArg } from '@fullcalendar/core/index.js';
-import { useGetSchedilingOptionsQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
 import { NewWaitListEntryDrawer } from './NewWaitListEntryDrawer';
 import { HeaderAppointment, ShowTimeBlockDrawer } from './partials';
 import {
@@ -191,7 +189,6 @@ const MainAppointmentScreen = () => {
   const setTimeInfo = useSetAtom(appintmentTimeAtom);
   const [employees, setEmployees] = useState<GetAppointmentsResponse['results'][0]['employee'][]>([]);
   const { data: searchEmployee } = useGetEmployeesSearch(' ');
-  const { showAddCustomer, setShowAddCustomer }: any = useContext(AppContext);
   const {
     data: schedulingOptions,
   } = useGetSchedilingOptionsQuery();

@@ -147,7 +147,7 @@ export const PermissionSetting = ({
       }}
     >
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Setting')}</Subtitle2>
+        <Subtitle2 sx={{ pb: { lg: 1, xs: 2 }, flexGrow: 1 }}>{t('Settings')}</Subtitle2>
         <SwitchChangerLongType
           checked={toggleSelect}
           onChange={handleAllPermission}
@@ -161,80 +161,80 @@ export const PermissionSetting = ({
           <SwitchChangerLongType
             onChange={(e) => handleIndividualPermissionChange('businessDetails', e.target.checked)}
             checked={props.businessDetails}
-            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Can access Business Setup')}</Body1>}
-            subTitle={t('Grants access to all Business Setup')}
+            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Business Setup')}</Body1>}
+            subTitle={t('Access to all Business Setup')}
           />
           <SwitchChangerLongType
             onChange={(e) => handleIndividualPermissionChange('packageSetup', e.target.checked)}
             checked={props.packageSetup}
-            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Can access Package')}</Body1>}
-            subTitle={t('Grants access to all Package')}
+            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Package')}</Body1>}
+            subTitle={t('Access to all Package')}
           />
           <SwitchChangerLongType
             onChange={(e) => handleIndividualPermissionChange('giftCard', e.target.checked)}
             checked={props.giftCard}
-            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Can access Gift Cards')}</Body1>}
-            subTitle={t('Grants access to all Gift Cards')}
+            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Gift Cards')}</Body1>}
+            subTitle={t('Access to all Gift Cards')}
           />
           <SwitchChangerLongType
             onChange={(e) => handleIndividualPermissionChange('membership', e.target.checked)}
             checked={props.membership}
-            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Can access Membership')}</Body1>}
-            subTitle={t('Grants access to all Membership')}
+            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Membership')}</Body1>}
+            subTitle={t('Access to all Membership')}
           />
           <SwitchChangerLongType
             onChange={(e) => handleIndividualPermissionChange('timeClock', e.target.checked)}
             checked={props.timeClock}
-            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Can access Time Clock')}</Body1>}
-            subTitle={t('Grants access to all Time Clock')}
+            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Time Clock')}</Body1>}
+            subTitle={t('Access to all Time Clock')}
           />
           <SwitchChangerLongType
             onChange={(e) => handleIndividualPermissionChange('marketing', e.target.checked)}
             checked={props.marketing}
-            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Can access Marketing')}</Body1>}
-            subTitle={t('Grants access to all Marketing')}
+            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Marketing')}</Body1>}
+            subTitle={t('Access to all Marketing')}
           />
           <SwitchChangerLongType
             onChange={(e) => handleIndividualPermissionChange('onlineBooking', e.target.checked)}
             checked={props.onlineBooking}
-            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Can access Online Booking')}</Body1>}
-            subTitle={t('Grants access to all Online Booking')}
+            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Online Booking')}</Body1>}
+            subTitle={t('Access to all Online Booking')}
           />
           <SwitchChangerLongType
             onChange={(e) => handleIndividualPermissionChange('messageSetting', e.target.checked)}
             checked={props.messageSetting}
-            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Can access Message Setting')}</Body1>}
-            subTitle={t('Grants access to all Message Setting')}
+            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Message Setting')}</Body1>}
+            subTitle={t('Access to all Message Setting')}
           />
           <SwitchChangerLongType
             onChange={(e) => handleIndividualPermissionChange('cashDrawer', e.target.checked)}
             checked={props.cashDrawer}
-            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Can access Cash Drawer')}</Body1>}
-            subTitle={t('Grants access to all Cash Drawer')}
+            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Cash Drawer')}</Body1>}
+            subTitle={t('Access to all Cash Drawer')}
           />
           <SwitchChangerLongType
             onChange={(e) => handleIndividualPermissionChange('payroll', e.target.checked)}
             checked={props.payroll}
-            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Can access Payroll')}</Body1>}
-            subTitle={t('Grants access to all Payroll')}
+            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Payroll')}</Body1>}
+            subTitle={t('Access to all Payroll')}
           />
           <SwitchChangerLongType
             onChange={(e) => handleIndividualPermissionChange('formTemplate', e.target.checked)}
             checked={props.formTemplate}
-            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Can access Form Templates')}</Body1>}
-            subTitle={t('Grants access to all Form Templates')}
+            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Form Templates')}</Body1>}
+            subTitle={t('Access to all Form Templates')}
           />
           <SwitchChangerLongType
             onChange={(e) => handleIndividualPermissionChange('discount', e.target.checked)}
             checked={props.discount}
-            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Can access Discounts')}</Body1>}
-            subTitle={t('Grants access to all Discounts')}
+            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Discounts')}</Body1>}
+            subTitle={t('Access to all Discounts')}
           />
           <SwitchChangerLongType
             onChange={(e) => handleIndividualPermissionChange('resources', e.target.checked)}
             checked={props.resources}
-            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Can access Resources')}</Body1>}
-            subTitle={t('Grants access to all Resources')}
+            label={<Body1 sx={{ mb: 1, fontWeight: 600 }}>{t('Resources')}</Body1>}
+            subTitle={t('Access to all Resources')}
           />
         </Box>
       )}

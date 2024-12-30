@@ -132,6 +132,7 @@ type permType = {
     createAndChangeOwnTimeBlocks: boolean;
     createAndChangePeoplesTimeBlocks: boolean;
     manageWaitlist: boolean;
+    // editInvoice: boolean;
   };
   clients: {
     accessContactDetails: boolean;
@@ -438,6 +439,7 @@ export const EmployeePermissions = () => {
               createAndChangePeoplesTimeBlocks:
                 employeePermission.createAndChangePeoplesTimeBlocks,
               manageWaitlist: employeePermission.manageWaitlist,
+              // editInvoice: employeePermission.editInvoice
             }}
           />
           <PermissionClient

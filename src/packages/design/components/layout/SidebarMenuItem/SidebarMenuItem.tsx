@@ -1,4 +1,4 @@
-import { useSetAtom } from 'jotai';
+import { useAtom, useSetAtom } from 'jotai';
 import { FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, useLocation } from 'react-router-dom';
@@ -8,17 +8,31 @@ import {
   ButtonBase,
   MenuItemProps,
   MenuItemStyles,
+  openLeftSidebarAtom,
   Typography,
 } from '@flyksoft/design';
 import { finalCheckoutAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/FinalCheckoutDrawer';
 import { singleCheckoutDrawerAtom } from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/partials/SingleCheckoutDrawer';
-
+import { Tooltip } from '@mui/material';
+// export const openLeftSidebarAtom = atom(false);
 export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
   const location = useLocation();
   const Tag = props.href ? NavLink : ButtonBase;
   const setFinalCheckout = useSetAtom(finalCheckoutAtom);
   const setSingleCheckoutDrawer = useSetAtom(singleCheckoutDrawerAtom);
   const { t } = useTranslation();
+  const [openLeftSidebar] = useAtom(openLeftSidebarAtom);
+
+  const renderToolTip = openLeftSidebar ? (<Box component='span' zIndex={100}>
+    {props.icon}
+  </Box>) : (
+    <Tooltip title={props.title} arrow>
+      <Box component='span' zIndex={100}>
+        {props.icon}
+      </Box>
+    </Tooltip>
+  )
+
   return (
     <Box
       sx={{
@@ -57,9 +71,7 @@ export const SidebarMenuItem: FunctionComponent<MenuItemProps> = (props) => {
           }
         }}
       >
-        <Box component='span' zIndex={100}>
-          {props.icon}
-        </Box>
+        {renderToolTip}
         {props.hideTitle && (
           <Typography
             sx={{

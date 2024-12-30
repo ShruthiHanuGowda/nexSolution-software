@@ -1,6 +1,8 @@
+import { AppContext } from '@flyksoft/app/App';
 import { Grid, useTheme } from '@flyksoft/design';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { useGetDailyInformation } from 'apis/Dashboard/DashboardApi';
+import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DashboardClientInfoCard } from './partials';
 
@@ -8,6 +10,7 @@ export const DashboardClientInfo = () => {
   const theme = useTheme();
   const { data, isLoading } = useGetDailyInformation();
   const { t } = useTranslation();
+  const { showDashboardSale, setshowDashboardSale }: any = useContext(AppContext);
 
   if (isLoading) {
     return <Loading></Loading>;
@@ -20,7 +23,7 @@ export const DashboardClientInfo = () => {
             {/* <DashboardSalesGraph /> */}
             <DashboardClientInfoCard
               title={t('Sales')}
-              subText={t("AED 1000.00")}
+              subText={showDashboardSale?.salesAmount}
               subTextFontSize="h6"
               subTextColor="primary"
               statistics={[

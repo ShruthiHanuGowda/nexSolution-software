@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Autocomplete, Avatar, createFilterOptions } from '@mui/material';
 import { useGetSearchCustomers } from 'apis/Customer/customerApi';
 import {
@@ -7,13 +5,15 @@ import {
   useUpdateInvoiceCustomer,
 } from 'apis/Invoice/invoiceApi';
 import { useSetAtom } from 'jotai';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Body2, Box, Divider, InputText } from '@flyksoft/design/components';
 import { AddSquare, MessageSvg, TrashSvg } from '@flyksoft/icons/svg';
 import { CallSvg } from '@flyksoft/icons/svg/common/CallSvg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
-import AddNewCustomer from '../WaitListDrawer/NewEntryWaitlist/AddNewCustomer';
+import AddNewCustomer from '../WaitListDrawer/NewEntryWaitlist/AddNewCustomerDirectCheckout';
 
 const SingleCustomerCheckout = ({ invoiceId }) => {
   const [showCustomerAutocomplete, setShowCustomerAutocomplete] =

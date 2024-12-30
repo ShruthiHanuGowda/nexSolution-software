@@ -21,6 +21,7 @@ import { CloseSvg, EditSvg, MoreDotsSvg } from '@flyksoft/icons/svg';
 import { PersonSvg } from '@flyksoft/icons/svg/common/PersonSvg';
 
 import { AddSaleNotesModal } from './AddSaleNotesModal';
+import { CancelAppointmentModal } from './CancelAppointmentModal';
 import { RefundModal } from './RefundModal';
 import { SendPrintModal } from './SendPrintModal';
 import { SendReceiptModal } from './SendReceiptModal';
@@ -39,6 +40,7 @@ export const FinalCheckoutDrawer = () => {
   const { data: invoiceDetails } = useGetInvoiceDetail(finalCheckout);
   const reopenInvoice = useUpdateInvoiceOpen(finalCheckout);
   const { t } = useTranslation();
+  const [openDeleteModal, setOpenDeleteModal] = useState(false);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -82,6 +84,10 @@ export const FinalCheckoutDrawer = () => {
         }}
         invoiceId={finalCheckout}
         invoiceDetails={invoiceDetails}
+      />
+      <CancelAppointmentModal
+        open={openDeleteModal}
+        onClose={() => setOpenDeleteModal(false)}
       />
       <Box
         sx={{
@@ -144,6 +150,9 @@ export const FinalCheckoutDrawer = () => {
                   },
                 }}
               >
+                <MenuItem onClick={() => setOpenDeleteModal(true)}>
+                  {t('Cancel / Void')}
+                </MenuItem>
                 <MenuItem
                   onClick={() => {
                     if (invoiceDetails?.isPaid) {
