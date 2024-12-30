@@ -678,7 +678,7 @@ export const AddProduct = () => {
               id='businessCost'
               onChange={handleChange}
               onBlur={handleBlur}
-              type='number'
+              type='text'
               inputProps={{
                 min: 0,
                 step: '0.01'

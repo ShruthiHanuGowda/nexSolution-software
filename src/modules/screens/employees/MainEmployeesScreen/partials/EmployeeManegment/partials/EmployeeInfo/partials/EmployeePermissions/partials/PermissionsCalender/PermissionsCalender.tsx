@@ -17,7 +17,7 @@ export const PermissionsCalender = (
       createAndChangePeoplesTimeBlocks: boolean;
       manageWaitlist: boolean;
       viewOtherPeoplesCalendar: boolean;
-      editInvoice: boolean
+      // editInvoice: boolean
     },
     employee: string
   }
@@ -38,7 +38,7 @@ export const PermissionsCalender = (
       'createAndChangeOwnTimeBlocks',
       'createAndChangePeoplesTimeBlocks',
       'manageWaitlist',
-      'editInvoice',
+      // 'editInvoice',
     ];
 
     const anyPermissionOn = calendarPermissions.some(permission => employeePermissions[permission]);
@@ -57,7 +57,7 @@ export const PermissionsCalender = (
       'createAndChangeOwnTimeBlocks',
       'createAndChangePeoplesTimeBlocks',
       'manageWaitlist',
-      'editInvoice'
+      // 'editInvoice'
     ];
 
     // Create updated permissions object based on the new toggle state
@@ -362,7 +362,7 @@ export const PermissionsCalender = (
             }
             subTitle={t('Add, change, and remove waitlist entries.')}
           />
-          <SwitchChangerLongType
+          {/* <SwitchChangerLongType
             onChange={(e) => {
               setEmployeePermission((prevState) => ({
                 ...prevState,
@@ -385,7 +385,7 @@ export const PermissionsCalender = (
             subTitle={t(
               'Can edit existing invoice in invoice page.'
             )}
-          />
+          /> */}
         </Box>
       )}
     </Box>
