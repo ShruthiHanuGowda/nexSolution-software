@@ -155,8 +155,8 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
           position: 'absolute' as const,
           top: '50%',
           left: '50%',
-          width: { lg: 600, xs: 260 },   // Adjusted width for smaller screen
-          height: { lg: 400, xs: 250 },
+          width: { lg: 610, xs: 260 },   // Adjusted width for smaller screen
+          height: { lg: 500, xs: 250 },
           transform: 'translate(-50%, -50%)',
           backgroundColor: '#101010CC',
           bgcolor: 'background.paper',
@@ -188,7 +188,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
           <ButtonBase
             sx={{
               position: 'absolute',
-              top: '2rem',
+              top: '2.5rem',
               right: '1.5rem',
             }}
             onClick={props.onClose}  // Close modal when clicked
@@ -197,7 +197,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
           </ButtonBase>
           <Subtitle1
             fontSize={{ lg: 20, xs: 16 }}
-            sx={{ pb: { lg: 2, xs: 2 }, textAlign: 'center' }}
+            sx={{ pb: { lg: 4, xs: 2 }, pt: { lg: 1, xs: 2 }, textAlign: 'center' }}
             fontWeight={600}
           >
             {!props.thisDayOnly
@@ -314,7 +314,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
                   : null}
                 {!shifts?.length && (
                   <Body1
-                    my={{ lg: 3, xs: 1 }}
+                    my={{ lg: 1, xs: 1 }}
                     fontWeight={600}
                     fontSize={{ lg: 16, xs: 10 }}
                     sx={{ textAlign: 'center' }}
@@ -375,32 +375,42 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
         <Box
           sx={{
             display: 'flex',
-            gap: 2,
+            gap: 1,
             pt: 0,
             alignItems: 'center',
             justifyContent: 'center',
+            width: '100%',  // Ensure they stretch across the available width
           }}
-          mt={{ lg: 0, xs: 4 }}
+          mt={{ lg: 10, xs: 4 }}
         >
           <Button
-            sx={{ px: 5 }}
-            variant='outlined'
+            sx={{
+              px: 5,
+              width: 'auto',  // Ensure the button has auto width
+              maxWidth: '200px',  // Limit width if needed
+            }}
+            variant="outlined"
             onClick={() => props.onClose()}
             size={matches ? 'small' : 'medium'}
           >
             Cancel
           </Button>
           <Button
-            sx={{ px: 6 }}
-            variant='contained'
-            loading={isCreateLoading}
+            sx={{
+              px: 6,
+              width: 'auto',  // Ensure the button has auto width
+              maxWidth: '200px',  // Limit width if needed
+            }}
+            variant="contained"
+            loading={isCreateLoading || isLoading}
             disabled={isLoading}
-            onClick={() => submit()}
+            onClick={submit}
             size={matches ? 'small' : 'medium'}
           >
             Save
           </Button>
         </Box>
+
         {/* </Box> */}
       </Box>
     </>

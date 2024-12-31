@@ -1,12 +1,12 @@
-import React, { FunctionComponent } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import moment from 'moment';
+import React, { FunctionComponent } from 'react';
 
 import { Body2, Box, ButtonBase, H6, Modal, Subtitle3 } from '@flyksoft/design';
 import { EditSvg } from '@flyksoft/icons/svg';
 
-import { RepeatingShiftsModal, WorkHourEditModal } from './partials';
 import { WorkHoursDateListProps } from '.';
+import { RepeatingShiftsModal, WorkHourEditModal } from './partials';
 
 export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
   props
@@ -50,7 +50,7 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
           }}
         >
           {!props?.workingHrs?.isNotWorking ? (
-            props?.times?.map((time,i) => (
+            props?.times?.map((time, i) => (
               <Body2 key={i} sx={{ fontWeight: 600 }} fontSize={{ lg: 16, xs: 9 }}>
                 {' '}
                 {moment(time.startAt, 'HH:mm:ss').format('h:mm A')} -
@@ -78,15 +78,16 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
       <Modal open={open} onClose={handleClose}>
         <Box>
 
-        <WorkHourEditModal
-          onRepeating={(thisDayOnly) => {
-            setThisDayOnly(thisDayOnly);
-            handleClose();
-            setOpenRepeatingShiftsModal(true);
-          }}
+          <WorkHourEditModal
+            onRepeating={(thisDayOnly) => {
+              setThisDayOnly(thisDayOnly);
+              handleClose();
+              setOpenRepeatingShiftsModal(true);
+            }}
+            onClose={handleClose}
           // isNotWorking={props?.workingHrs?.isNotWorking}
           // reason={props?.workingHrs?.reason}
-        />
+          />
         </Box>
       </Modal>
 
@@ -96,13 +97,13 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
       >
         <Box>
 
-        <RepeatingShiftsModal
-          onClose={() => setOpenRepeatingShiftsModal(false)}
-          date={props.date}
-          thisDayOnly={thisDayOnly}
-          isNotWorking={props?.workingHrs?.isNotWorking}
-          reason={props?.workingHrs?.reason}
-        />
+          <RepeatingShiftsModal
+            onClose={() => setOpenRepeatingShiftsModal(false)}
+            date={props.date}
+            thisDayOnly={thisDayOnly}
+            isNotWorking={props?.workingHrs?.isNotWorking}
+            reason={props?.workingHrs?.reason}
+          />
         </Box>
       </Modal>
     </>
