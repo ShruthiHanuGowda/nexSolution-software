@@ -233,7 +233,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
         {props.thisDayOnly ? (
           <Box
             my={{ lg: 6, xs: 3 }}
-            ml={{ lg: 8 }}
+            ml={{ lg: 0 }}
             sx={{
               width: '100%',
               display: 'flex',
@@ -266,7 +266,8 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             alignItems={'center'}
             justifyContent={'flex-start'}
             sx={{ width: '100%' }}
-            ml={{ lg: 10, xs: 0 }}
+            ml={{ lg: 0, xs: 0 }}
+            mt={{ lg: -3 }}
           >
             <NotScheduleSelect
               reason={reason ?? 'other'}
@@ -381,7 +382,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             justifyContent: 'center',
             width: '100%',  // Ensure they stretch across the available width
           }}
-          mt={{ lg: 10, xs: 4 }}
+          mt={{ lg: 4, xs: 4 }}
         >
           <Button
             sx={{
