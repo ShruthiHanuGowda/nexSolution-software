@@ -156,7 +156,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
           top: '50%',
           left: '50%',
           width: { lg: 610, xs: 260 },   // Adjusted width for smaller screen
-          height: { lg: 500, xs: 250 },
+          // height: { lg: 500, xs: 250 },
           transform: 'translate(-50%, -50%)',
           backgroundColor: '#101010CC',
           bgcolor: 'background.paper',
@@ -233,7 +233,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
         {props.thisDayOnly ? (
           <Box
             my={{ lg: 6, xs: 3 }}
-            ml={{ lg: 8 }}
+            ml={{ lg: 0 }}
             sx={{
               width: '100%',
               display: 'flex',
@@ -266,7 +266,8 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             alignItems={'center'}
             justifyContent={'flex-start'}
             sx={{ width: '100%' }}
-            ml={{ lg: 10, xs: 0 }}
+            ml={{ lg: 0, xs: 0 }}
+            mt={{ lg: -3 }}
           >
             <NotScheduleSelect
               reason={reason ?? 'other'}
@@ -278,12 +279,12 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
             container
             alignItems={'center'}
             justifyContent={'flex-start'}
-            sx={{
-              width: '100%',
-              overflowY: 'auto', // Enable vertical scrolling
-              maxHeight: '200px', // You can adjust this height based on your design
-              paddingRight: '8px', // To make sure scrollbar is visible if needed
-            }}
+            // sx={{
+            //   width: '100%',
+            //   overflowY: 'auto', // Enable vertical scrolling
+            //   maxHeight: '200px', // You can adjust this height based on your design
+            //   paddingRight: '8px', // To make sure scrollbar is visible if needed
+            // }}
             mt={{
               lg: !props.thisDayOnly ? 4 : 0,
               xs: !props.thisDayOnly ? 2 : 0,
@@ -375,13 +376,13 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
         <Box
           sx={{
             display: 'flex',
-            gap: 1,
+            gap: 2,
             pt: 0,
             alignItems: 'center',
             justifyContent: 'center',
             width: '100%',  // Ensure they stretch across the available width
           }}
-          mt={{ lg: 10, xs: 4 }}
+          mt={{ lg: 4, xs: 4 }}
         >
           <Button
             sx={{

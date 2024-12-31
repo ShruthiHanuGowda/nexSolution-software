@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
 import {
   useAddResourceWorkingHours,
   useGetResourceWorkingHoursOfDate,
 } from 'apis/settings/Resources/Resources';
 import moment from 'moment';
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router';
 
 import { Body1, Box, Button, ButtonBase, Subtitle1 } from '@flyksoft/design';
 import { FormControlLabel, Switch } from '@flyksoft/design/components';
@@ -14,8 +14,8 @@ import { NotScheduleSelect } from './partials/NotScheduleSelect/NotScheduleSelec
 import { ShiftsList } from './partials/ShiftsList/ShiftsList';
 export interface ShiftItem {
   id: string;
-  startAt: string| null;
-  endAt: string|null;
+  startAt: string | null;
+  endAt: string | null;
 };
 
 type RepeatingShiftsModalProps = {
@@ -33,7 +33,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
 ) => {
   const [shifts, setShifts] = useState<Array<ShiftItem>>([]);
   const [notWorking, setNotWorking] = useState<boolean>(false);
-  const [reason, setReason] = useState<'other'|'closed'|string>('closed');
+  const [reason, setReason] = useState<'other' | 'closed' | string>('closed');
   const { id } = useParams();
   const { resourceWorkingHoursOfDate, isLoading, isError } =
     useGetResourceWorkingHoursOfDate(id!, props?.date);
@@ -47,7 +47,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   const addShift = () => {
     setShifts([
       ...shifts,
-      { id: shifts[shifts?.length - 1]?.id + '1' || '1' , startAt:null,endAt:null },
+      { id: shifts[shifts?.length - 1]?.id + '1' || '1', startAt: null, endAt: null },
     ]);
   };
 

@@ -108,11 +108,19 @@ export const Shift: React.FC<ShiftProps> = ({
               fontSize: '14px',
             }}
           ></FormLabel>
-          <TimePicker sx={{
-            "& input": {
-              padding: "10px !important"
-            }
-          }}
+          <TimePicker
+            sx={{
+              // Remove the border around the input's adornment (the icon container)
+              border: "none",
+              "& .MuiButtonBase-root": {
+                border: "none",
+                margin: 0,  // Optionally remove any margin around the icon
+              },
+              // Additional styles for the input field itself
+              "& input": {
+                padding: "10px !important",
+              },
+            }}
             value={dayjs(startAt, 'HH:mm:ss')}
             // value={dayjs(item?.startAt, 'HH:mm:ss')}
             // onChange={(e) => e && handleStartAtChange(e.format('HH:mm:ss'), vHour.weekDay)}
@@ -173,7 +181,11 @@ export const Shift: React.FC<ShiftProps> = ({
           <TimePicker sx={{
             "& input": {
               padding: "10px !important"
-            }
+            },
+            "& .MuiButtonBase-root": {
+              border: "none",
+              margin: 0,  // Optionally remove any margin around the icon
+            },
           }}
             value={dayjs(endAt, 'HH:mm:ss')}
             // onChange={(e) => e && handleEndAtChange(e.format('HH:mm:ss'), vHour.weekDay)}
