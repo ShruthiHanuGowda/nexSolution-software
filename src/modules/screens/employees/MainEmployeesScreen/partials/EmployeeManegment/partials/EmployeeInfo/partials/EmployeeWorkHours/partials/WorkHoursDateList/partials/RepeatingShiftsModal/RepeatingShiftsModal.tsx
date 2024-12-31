@@ -7,7 +7,7 @@ import {
   Subtitle1,
 } from '@flyksoft/design';
 import { FormControlLabel, Switch } from '@flyksoft/design/components';
-import { CloseSvg, OutlineAddSvg } from '@flyksoft/icons/svg';
+import { CloseSvg, OutlineAddSvg, OutlineWarningSvg } from '@flyksoft/icons/svg';
 import { NotScheduleSelect } from '@flyksoft/modules/Components/RepeatingShiftsModal/partials/NotScheduleSelect/NotScheduleSelect';
 import StyledDatePicker from '@flyksoft/modules/Components/StyledDatePicker/StyledDatePickerWorkHour';
 import { CircularProgress } from '@mui/material';
@@ -357,18 +357,18 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
                   width: '100%',
                 }}
               >
-                {/* <OutlineWarningSvg
-                    style={{
-                      width: matches ? '15px' : 'auto',
-                      height: matches ? '15px' : 'auto',
-                    }}
-                  />
-                  <Body1
-                    fontSize={{ lg: 14, xs: 10 }}
-                    sx={{ color: (theme) => theme.palette.error.main }}
-                  >
-                    Overlapping shifts are not allowed.
-                  </Body1> */}
+                <OutlineWarningSvg
+                  style={{
+                    width: matches ? '15px' : 'auto',
+                    height: matches ? '15px' : 'auto',
+                  }}
+                />
+                <Body1
+                  fontSize={{ lg: 14, xs: 10 }}
+                  sx={{ color: (theme) => theme.palette.error.main }}
+                >
+                  Overlapping shifts are not allowed.
+                </Body1>
               </Box>
             )}
           </Grid>
