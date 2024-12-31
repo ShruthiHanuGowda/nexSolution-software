@@ -47,8 +47,8 @@ export const Filter: FunctionComponent<Props> = (props) => {
   const boxRef = useRef();
   const { t } = useTranslation();
   const datePicker = useRef<HTMLDivElement | null>(null);
-  const handleChangeEmployee = (event: string[]) => {
 
+  const handleChangeEmployee = (event: string[]) => {
     setInfo(event);
     let name: any[] = [];
     event.map((id) => {

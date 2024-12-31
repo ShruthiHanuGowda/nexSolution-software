@@ -1,6 +1,3 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
@@ -8,6 +5,9 @@ import {
   useDuplicateDailyDeals,
   useGetDailyDeals,
 } from 'apis/settings/Discount/dailydeals';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 
 import { Body2, Box, Grid } from '@flyksoft/design/components';
 import { FlashDiskSvg, UploadSvg } from '@flyksoft/icons/svg';
@@ -35,6 +35,12 @@ export const DailyDealsTablePage = () => {
   } = useDuplicateDailyDeals();
 
   const DropMenueItems = [
+    {
+      lable: 'View',
+      onClick: (id: string) => {
+        navigate(ROUTES.SETTING_DAILY_DEAL_EDIT_BASE.main.href + id);
+      },
+    },
     {
       lable: t('Edit'),
       onClick: (id: string) => {

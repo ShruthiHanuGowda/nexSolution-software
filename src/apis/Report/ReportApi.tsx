@@ -41,7 +41,9 @@ export interface employeeSalesReportApiRequest {
   endDate?: string | null,
   employees: string[],
   includeInactiveEmployees: boolean
-  // export?: boolean
+  export?: boolean
+  refetchOnWindowFocus: boolean,
+  staleTime: number
 }
 
 export interface employeeSalesReportApiResponse {
@@ -136,6 +138,8 @@ export interface salesReportApiResponse {
 }
 
 export const employeeSalesReportApi = async (query: employeeSalesReportApiRequest, branchId: string): Promise<employeeSalesReportApiResponse> => {
+  console.log("filtered date", query)
+
   const response = await axios.post(`${BASE_URL}/employeeSalesReport`, {
     ...query, startDate: (query.startDate),
     endDate: query.endDate ? (query.endDate) : null,
@@ -374,7 +378,7 @@ export const purchaseDetailReportDownloadApi = async (query: purchaseReportReque
   return response.data;
 }
 
-export const EmployeeReportDownloadApi = async (query: employeeSalesReportApiRequest): Promise<
+export const EmployeeReportDownloadApi = async (query: employeeSalesReportApiRequest, branchId: string): Promise<
   {
     file: string
   }> => {
@@ -382,7 +386,13 @@ export const EmployeeReportDownloadApi = async (query: employeeSalesReportApiReq
     ...query, startDate: (query.startDate),
     endDate: query.endDate ? (query.endDate) : null,
     export: true
-  });
+  },
+    {
+      headers: {
+        branchId
+      }
+    }
+  );
   if (response.status !== 200) {
     throw new Error(response.statusText);
   }

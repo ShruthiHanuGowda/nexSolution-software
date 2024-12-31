@@ -87,7 +87,6 @@ export const PaymentDrawer = () => {
   const handlePostInfo = () => {
     // Filter out non-empty values from paymentInfo
     const filteredPaymentInfo = filterNonEmptyValues(paymentInfo);
-
     updatePayInfo.mutate(filteredPaymentInfo, {
       onSuccess: () => {
         setAlert({
@@ -476,9 +475,7 @@ export const PaymentDrawer = () => {
                   onCancel={() => setGiftCart(false)}
                   customerId={invoiceDetails?.customer?.id}
                   handlePostInfo={handlePostInfo}
-                  setAmountValue={setAmountValue}
-                  amountValue={amountValue}
-                  firstUpdate={firstUpdate}
+
                 />
               ) : openSelf ? (
                 <SelfDetail
@@ -590,7 +587,6 @@ export const PaymentDrawer = () => {
                         0
                       );
 
-
                       let totalRemaining =
                         Number(paymentInfo.total) -
                         (sumOfAmounts +
@@ -598,6 +594,7 @@ export const PaymentDrawer = () => {
                             Number(paymentInfo?.usedPoints?.discount) +
                             Number(paymentInfo.giftCard.balance)));
                       setAmountValue(totalRemaining.toString());
+
                       firstUpdate.current = false;
                     }}
                   >
@@ -629,7 +626,6 @@ export const PaymentDrawer = () => {
                         0
                       );
 
-
                       let totalRemaining =
                         Number(paymentInfo.total) -
                         (sumOfAmounts +
@@ -637,6 +633,7 @@ export const PaymentDrawer = () => {
                             Number(paymentInfo?.usedPoints?.discount) +
                             Number(paymentInfo.giftCard.balance)));
                       setAmountValue(totalRemaining.toString());
+
                       firstUpdate.current = false;
                     }}
                   >

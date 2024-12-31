@@ -1,6 +1,3 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {
@@ -8,6 +5,9 @@ import {
   useDuplicateDiscount,
   useGetDiscounts,
 } from 'apis/settings/Discount/discount';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 
 import { Body2, Box, Grid } from '@flyksoft/design/components';
 import { FlashDiskSvg, UploadSvg } from '@flyksoft/icons/svg';
@@ -37,6 +37,12 @@ export const DiscountTablePage = () => {
     setPage(page);
   };
   const DropMenueItems = [
+    {
+      lable: 'View',
+      onClick: (id: string) => {
+        navigate(ROUTES.SETTING_DISCOUNT_EDIT_BASE.main.href + id);
+      },
+    },
     {
       lable: 'Edit',
       onClick: (id: string) => {

@@ -64,6 +64,7 @@ import {
 } from './ReportApi';
 
 export const useEmployeeSalesReport = (data: employeeSalesReportApiRequest, options?: any) => {
+  console.log("employee payload data", data)
   const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<employeeSalesReportApiResponse>(
     ['reports', 'salesReport', data, branchId],
@@ -322,6 +323,7 @@ export const useserviceGiftCard = (
 
 
 export const usesalesReport = (data: salesReportApiRequest, options?: any) => {
+  console.log("sales payload data", data)
   const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<salesReportApiResponse>(
     ['reports', 'salesReport', data, branchId],

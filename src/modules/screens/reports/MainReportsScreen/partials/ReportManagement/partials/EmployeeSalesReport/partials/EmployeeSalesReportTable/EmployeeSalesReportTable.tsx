@@ -10,7 +10,6 @@ import {
   TableRow,
 } from '@flyksoft/design';
 
-import { ShowContainedSvg } from '@flyksoft/icons/svg/common/ShowContained';
 import { employeeSalesReportApiResponse } from 'apis/Report/ReportApi';
 
 interface EmployeeSalesReportTableProps {
@@ -103,10 +102,10 @@ export const EmployeeSalesReportTable: FC<EmployeeSalesReportTableProps> = ({ da
                 <TableCell scope='row'>{row.productCount}</TableCell>
                 <TableCell>{row.productSales}</TableCell>
                 <TableCell>{row.total}</TableCell>
-                <TableCell scope='row'>
+                {/* <TableCell scope='row'>
                   {' '}
                   <ShowContainedSvg style={{ width: '20px', height: '20px' }} />
-                </TableCell>
+                </TableCell> */}
               </TableRow>
               {/* {row.show && (
                 <>

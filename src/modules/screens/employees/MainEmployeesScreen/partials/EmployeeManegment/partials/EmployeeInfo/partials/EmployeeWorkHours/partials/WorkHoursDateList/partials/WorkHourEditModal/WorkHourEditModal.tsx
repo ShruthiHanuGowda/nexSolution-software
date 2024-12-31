@@ -9,7 +9,7 @@ export const WorkHourEditModal = (props: {
 }) => {
   const today = new Date();
   const formattedDate = format(today, 'MMM dd, yyyy');  // Format today's date
-
+  // const [isModalOpen, setIsModalOpen] = useState(false);
   return (
     <>
       <Box
@@ -19,13 +19,13 @@ export const WorkHourEditModal = (props: {
           left: '50%',
           transform: 'translate(-50%, -50%)',
           width: { lg: 600, xs: 260 },   // Adjusted width for smaller screen
-          height: { lg: 400, xs: 250 },  // Adjusted height for smaller screen
+          height: { lg: 450, xs: 250 },  // Adjusted height for smaller screen
           backgroundColor: '#101010CC',
           bgcolor: 'background.paper',
           borderRadius: (theme) => theme.spacing(2),  // Reduced border-radius for a more compact look
           boxShadow: 24,
-          p: { lg: 3, xs: 2 },  // Adjusted padding to fit new size
-          pb: { lg: 6, xs: 3 },  // Adjusted bottom padding
+          p: { lg: 5, xs: 2 },  // Adjusted padding to fit new size
+          pb: { lg: 7, xs: 3 },  // Adjusted bottom padding
         }}
       >
         <Box
@@ -45,7 +45,7 @@ export const WorkHourEditModal = (props: {
               top: '0rem',
               right: '0rem',
             }}
-            onClick={props.onClose}  // Close modal when clicked
+            onClick={() => props.onClose()}  // Close modal when clicked
           >
             <CloseSvg />
           </ButtonBase>

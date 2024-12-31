@@ -1,11 +1,9 @@
-import { FunctionComponent, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { useDeleteWorkingHour } from 'apis/settings/Resources/Resources';
-import moment from 'moment';
-
 import { Body2, Box, ButtonBase, H6, Modal, Subtitle3 } from '@flyksoft/design';
 import { EditSvg } from '@flyksoft/icons/svg';
-
+import { useDeleteWorkingHour } from 'apis/settings/Resources/Resources';
+import moment from 'moment';
+import { FunctionComponent, useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { OverrideEditModal } from '../OverrideEditModal/OverrideEditModal';
 import { RepeatingShiftsModal } from '../RepeatingShiftsModal/RepeatingShiftsModal';
 import { WorkHourEditModal } from '../WorkHourEditModal/WorkHourEditModal';

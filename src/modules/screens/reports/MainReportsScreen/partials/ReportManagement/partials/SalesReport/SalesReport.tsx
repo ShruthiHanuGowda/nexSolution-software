@@ -27,6 +27,7 @@ export const SalesReport = () => {
     refetchOnWindowFocus: false,
     staleTime: 0
   });
+  console.log("sale initial filterValue", filterValue)
   const { data, isLoading, refetch } = usesalesReport(filterValue);
   const { t } = useTranslation();
   const DownloadSaledReport = async () => {
