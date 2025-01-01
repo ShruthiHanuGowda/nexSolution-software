@@ -40,7 +40,7 @@ import { formatEnglishDate } from 'helpers/date';
 import { useSetAtom } from 'jotai';
 import { globalErrorAtom } from 'store/jotai/globalAtom';
 
-export const ProductDetails = () => {
+const ProductDetails = () => {
   const { id } = useParams();
   const [addChange, setAddChange] = useState<boolean>(false);
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
@@ -717,6 +717,7 @@ export const ProductDetails = () => {
   );
 };
 
+export default ProductDetails;
 const ErrorTitle = styled('p')({
   color: 'red',
   marginTop: '6px',

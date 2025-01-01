@@ -21,7 +21,7 @@ import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { Radio } from '@flyksoft/design/components/inputs/Radio/Radio';
 import { Select } from '@flyksoft/design/components/inputs/Select/Select';
 
-export const AddResourceRequirement = () => {
+const AddResourceRequirement = () => {
   const [group, setGroup] = useState<string | null>(
     'Select group to get started'
   );
@@ -234,3 +234,4 @@ export const AddResourceRequirement = () => {
     </Grid>
   );
 };
+export default AddResourceRequirement

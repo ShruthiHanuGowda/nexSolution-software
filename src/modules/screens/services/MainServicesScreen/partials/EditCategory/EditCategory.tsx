@@ -14,7 +14,7 @@ import { Box, Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 
-export const EditCategory = () => {
+const EditCategory = () => {
   const [catName, setCatName] = useState('');
   const [loading, setLoading] = useState<boolean>(false);
   const { t } = useTranslation();
@@ -114,4 +114,5 @@ export const EditCategory = () => {
       </Box>
     </Grid>
   );
-};
+}
+export default EditCategory;

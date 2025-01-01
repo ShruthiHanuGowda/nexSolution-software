@@ -12,7 +12,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { SalesForcastReportTable } from './partials/SalesForcastReportTable/SalesForcastReportTable';
 
-export const SalesForcastReport = () => {
+const SalesForcastReport = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({
@@ -117,3 +117,5 @@ export const SalesForcastReport = () => {
     </>
   );
 };
+
+export default SalesForcastReport;

@@ -58,7 +58,7 @@ export const initialPurchaseOrder = {
 };
 
 export const purchaseOrderAtom = atom<PurchaseOrder>(initialPurchaseOrder);
-export const NewPurchaseOrder = () => {
+const NewPurchaseOrder = () => {
   const navigate = useNavigate();
   const theme = useTheme();
   const { t } = useTranslation();
@@ -169,6 +169,7 @@ export const NewPurchaseOrder = () => {
     </Grid>
   );
 };
+export default NewPurchaseOrder;
 const ErrorTitle = styled('p')({
   color: 'red',
   marginTop: '5px',

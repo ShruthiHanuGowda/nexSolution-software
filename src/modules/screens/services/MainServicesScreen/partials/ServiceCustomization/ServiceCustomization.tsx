@@ -6,7 +6,7 @@ import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 
-export const ServiceCustomization = () => {
+const ServiceCustomization = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -54,3 +54,5 @@ export const ServiceCustomization = () => {
     </Grid>
   );
 };
+
+export default ServiceCustomization;

@@ -9,7 +9,7 @@ import { DownloadSvg, FlashDiskSvg } from '@flyksoft/icons/svg';
 import { BusinessInteligenceForcastTable } from './partilas/BusinessInteligenceForcastTable/BusinessInteligenceForcastTable';
 import { Filter } from './partilas/Filter/Filter';
 
-export const BusinessInteligenceForcast = () => {
+const BusinessInteligenceForcast = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const { t } = useTranslation();
@@ -80,3 +80,5 @@ export const BusinessInteligenceForcast = () => {
     </>
   );
 };
+
+export default BusinessInteligenceForcast;

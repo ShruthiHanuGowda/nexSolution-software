@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import { accessRoutes, defineRoutes } from '@flyksoft/helpers';
 import {
   AppointmentSvg,
@@ -9,73 +10,86 @@ import {
   ServicesSvg,
   SettingHomeSvg,
 } from '@flyksoft/icons/svg';
-import MainAppointmentScreen from '@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen';
-import CustomerDetailsScreen from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/CustomerDetailsScreen';
+
+// Lazy loading
+const AddCustomerScreen = lazy(() => import('@flyksoft/modules/screens/customer/AddCustomerScreen/AddCustomerScreen'));
+const MainLayout = lazy(() => import('@flyksoft/modules/layouts/MainLayout/MainLayout'));
+const MainAppointmentScreen = lazy(() => import('@flyksoft/modules/screens/appointment/MainAppointmentScreen/MainAppointmentScreen'));
+const CustomerDetailsScreen = lazy(() => import('@flyksoft/modules/screens/customer/CustomerDetailsScreen/CustomerDetailsScreen'));
+
 import {
   CustomerDetailsAllMembeship,
   CustomerDetailsHistory,
 } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials';
-import { UserProfile } from '@flyksoft/modules/screens/dashboard/MainDashboardScreen/UserProfile/UserProfile';
+
+
+const UserProfile = lazy(() => import('@flyksoft/modules/screens/dashboard/MainDashboardScreen/UserProfile/UserProfile'));
+
 import { EmployeeInfo } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials';
 import { AddEmployee } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/AddEmployee';
-import { EmployeeHome } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeHome/EmployeeHome';
-import { AddProduct } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/AddProduct';
-import { AddProductBrand } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddProductBrand/AddProductBrand';
-import { AddProductCategory } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddProductCategory/AddProductCategory';
-import { AddProductVendor } from '@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddProductVendor/AddProductVendor';
-import { NewPurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder/NewPurchaseOrder';
-import { ProductDetails } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductDetails/ProductDetails';
-import { ProductHome } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductHome/ProductHome';
-import { ProductList } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductList/ProductList';
-import { ProductPurchaseCheckout } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductPurchaseCheckout/ProductPurchaseCheckout';
+const EmployeeHome = lazy(() => import('@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/EmployeeHome/EmployeeHome'));
+const AddProduct = lazy(() => import('@flyksoft/modules/screens/product/MainProductScreen/AddProduct/AddProduct'));
+const AddProductBrand = lazy(() => import('@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddProductBrand/AddProductBrand'));
+const AddProductCategory = lazy(() => import('@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddProductCategory/AddProductCategory'));
+const AddProductVendor = lazy(() => import('@flyksoft/modules/screens/product/MainProductScreen/AddProduct/partials/AddProductVendor/AddProductVendor'));
+const NewPurchaseOrder = lazy(() => import('@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/NewPurchaseOrder/NewPurchaseOrder'));
+const ProductDetails = lazy(() => import('@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductDetails/ProductDetails'));
+const ProductHome = lazy(() => import('@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductHome/ProductHome'));
+const ProductList = lazy(() => import('@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductList/ProductList'));
+const ProductPurchaseCheckout = lazy(() => import('@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/ProductPurchaseCheckout/ProductPurchaseCheckout'));
+
+
 import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products';
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder';
-import { PurchaseSendReady } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseSendReady/PurchaseSendReady';
-import { AppointmentCancellation } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/AppointmentCancellation/AppointmentCancellation';
-import { BackbarReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BackbarReport/BackbarReport';
-import { BookingRebookingReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BookingRebookingReport/BookingRebookingReport';
-import { BusinessInteligence } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BusinessInteligence/BusinessInteligence';
-import { BusinessInteligenceForcast } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BusinessInteligenceForcast/BusinessInteligenceForcast';
-import { BusinessInteligenceSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BusinessInteligenceSales/BusinessInteligenceSales';
-import { Cashflow } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/Cashflow/Cashflow';
-import { CustomerRetention } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/CustomerRetention/CustomerRetention';
-import { DaysOff } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/DaysOff/DaysOff';
-import { EmployeeSalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/EmployeeSalesReport/EmployeeSalesReport';
-import { GiftCardSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/GiftCardSales/GiftCardSales';
-import { GiftCardUsage } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/GiftCardUsage/GiftCardUsage';
-import { ManualPackageSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ManualPackageSales/ManualPackageSales';
-import { MembershipCancellation } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/MembershipCancellation/MembershipCancellation';
-import { MembershipSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/MembershipSales/MembershipSales';
-import { PackageSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PackageSales/PackageSales';
-import { PackageSummary } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PackageSummary/PackageSummary';
-import { PaymentDetails } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PaymentDetails/PaymentDetails';
-import { PaymentSummary } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PaymentSummary/PaymentSummary';
-import { ProductInventory } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductInventory/ProductInventroy';
-import { ProductSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductSales/ProductSales';
-import { PurchaseDetails } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PurchaseDetails/PurchaseDetails';
-import { Refund } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/Refund/Refund';
-import { SalesForcastReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesForcastReport/SalesForcastReport';
-import { SalesReport } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesReport/SalesReport';
-import { ServiceSales } from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ServiceSales/ServiceSales';
-import { AddCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/AddCategory/AddCategory';
-import { AddService } from '@flyksoft/modules/screens/services/MainServicesScreen/AddService/AddService';
-import MainServicesScreen from '@flyksoft/modules/screens/services/MainServicesScreen/MainServicesScreen';
-import { AddOptionGroup } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddOptionGroup/AddOptionGroup';
-import { AddResourceRequirement } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/AddResourceRequirement/AddResourceRequirement';
-import { CategoryScreen } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/CategoryScreen';
-import { AdvanceCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/partials/CategoryManagement/partials/AdvanceCategory/AdvanceCategory';
-import { AdvanceCategoryEdit } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/partials/CategoryManagement/partials/AdvanceCategoryEdit/AdvanceCategoryEdit';
-import { Category } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/partials/CategoryManagement/partials/Category/Category';
-import { EditCategory } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/EditCategory/EditCategory';
-import { ServiceCategoryScreen } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCategoryScreen/ServiceCategoryScreen';
-import { ServiceCustomization } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCustomization/ServiceCustomization';
-import { ServiceDetails } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceDetails/ServiceDetails';
-import { ServiceEditOnlineBooking } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceEditOnlineBooking/ServiceEditOnlineBooking';
-import { ServiceEmployee } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceEmployee/ServiceEmployee';
-import { ServiceHome } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceHome/ShowScreen';
-import { ServiceLocation } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceLocation/ServiceLocation';
-import { ServiceOnlineBooking } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceOnlineBooking/ServiceOnlineBooking';
-import { ServiceResources } from '@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceResources/ServiceResources';
+
+
+const PurchaseSendReady = lazy(() => import('@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseSendReady/PurchaseSendReady'));
+const AppointmentCancellation = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/AppointmentCancellation/AppointmentCancellation'));
+const BackbarReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BackbarReport/BackbarReport'));
+const BookingRebookingReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BookingRebookingReport/BookingRebookingReport'));
+const BusinessInteligence = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BusinessInteligence/BusinessInteligence'));
+const BusinessInteligenceForcast = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BusinessInteligenceForcast/BusinessInteligenceForcast'));
+const BusinessInteligenceSales = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BusinessInteligenceSales/BusinessInteligenceSales'));
+const Cashflow = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/Cashflow/Cashflow'));
+const CustomerRetention = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/CustomerRetention/CustomerRetention'));
+const DaysOff = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/DaysOff/DaysOff'));
+const EmployeeSalesReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/EmployeeSalesReport/EmployeeSalesReport'));
+const GiftCardSales = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/GiftCardSales/GiftCardSales'));
+const GiftCardUsage = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/GiftCardUsage/GiftCardUsage'));
+const ManualPackageSales = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ManualPackageSales/ManualPackageSales'));
+const MembershipCancellation = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/MembershipCancellation/MembershipCancellation'));
+const MembershipSales = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/MembershipSales/MembershipSales'));
+const PackageSales = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PackageSales/PackageSales'));
+const PackageSummary = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PackageSummary/PackageSummary'));
+const PaymentDetails = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PaymentDetails/PaymentDetails'));
+const PaymentSummary = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PaymentSummary/PaymentSummary'));
+const ProductInventory = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductInventory/ProductInventroy'));
+const ProductSales = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ProductSales/ProductSales'));
+const PurchaseDetails = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PurchaseDetails/PurchaseDetails'));
+const Refund = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/Refund/Refund'));
+const SalesForcastReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesForcastReport/SalesForcastReport'));
+const SalesReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesReport/SalesReport'));
+const ServiceSales = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ServiceSales/ServiceSales'));
+const AddCategory = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/AddCategory/AddCategory'));
+const AddService = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/AddService/AddService'));
+const MainServicesScreen = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/MainServicesScreen'));
+const AddOptionGroup = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/AddOptionGroup/AddOptionGroup'));
+const AddResourceRequirement = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/AddResourceRequirement/AddResourceRequirement'));
+const CategoryScreen = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/CategoryScreen'));
+const AdvanceCategory = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/partials/CategoryManagement/partials/AdvanceCategory/AdvanceCategory'));
+const AdvanceCategoryEdit = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/partials/CategoryManagement/partials/AdvanceCategoryEdit/AdvanceCategoryEdit'));
+const Category = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/CategoryScreen/partials/CategoryManagement/partials/Category/Category'));
+const EditCategory = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/EditCategory/EditCategory'));
+const ServiceCategoryScreen = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCategoryScreen/ServiceCategoryScreen'));
+const ServiceCustomization = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceCustomization/ServiceCustomization'));
+const ServiceDetails = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceDetails/ServiceDetails'));
+const ServiceEditOnlineBooking = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceEditOnlineBooking/ServiceEditOnlineBooking'));
+const ServiceEmployee = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceEmployee/ServiceEmployee'));
+const ServiceHome = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceHome/ShowScreen'));
+const ServiceLocation = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceLocation/ServiceLocation'));
+const ServiceOnlineBooking = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceOnlineBooking/ServiceOnlineBooking'));
+const ServiceResources = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceResources/ServiceResources'));
+
 import MainSettingScreen from '@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen';
 import { ToDoList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials';
 import { AddBranch } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddBranch/AddBranch';
@@ -173,15 +187,12 @@ import { SettingHome } from '@flyksoft/modules/screens/setting/MainSettingScreen
 import { TimeClock } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClock';
 import { TimeClockTable } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable';
 import { AddToDo } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo/AddToDo';
-import { lazy } from 'react';
 import { createBrowserRouter, Outlet } from 'react-router-dom';
 import { QueryParamProvider } from 'use-query-params';
 import { ReactRouter6Adapter } from 'use-query-params/adapters/react-router-6';
 
 
-// Lazy loading
-const AddCustomerScreen = lazy(() => import('@flyksoft/modules/screens/customer/AddCustomerScreen/AddCustomerScreen'));
-const MainLayout = lazy(() => import('@flyksoft/modules/layouts/MainLayout/MainLayout'));
+
 
 
 // import {

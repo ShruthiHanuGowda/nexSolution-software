@@ -13,7 +13,7 @@ import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
 import { ButtonBase, Menu, MenuItem, Skeleton } from '@mui/material';
 import { useDeleteServiceResource, useGetServiceResources } from 'apis/Service/serviceApis';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
-export const ServiceResources = () => {
+const ServiceResources = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -254,3 +254,4 @@ export const ServiceResources = () => {
     </Grid>
   );
 };
+export default ServiceResources;

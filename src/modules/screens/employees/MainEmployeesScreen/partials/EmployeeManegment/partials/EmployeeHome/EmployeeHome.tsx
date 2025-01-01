@@ -6,7 +6,7 @@ import {
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
 
-export const EmployeeHome = () => {
+const EmployeeHome = () => {
   const { t } = useTranslation();
   return (
     <Grid container p={4} ml={3} sx={{width:'500px'}}>
@@ -29,3 +29,4 @@ export const EmployeeHome = () => {
     </Grid>
   );
 };
+export default EmployeeHome;

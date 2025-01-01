@@ -12,7 +12,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { GiftCardUsageTable } from './partials/GiftCardUsageTable/GiftCardUsageTable';
 
-export const GiftCardUsage = () => {
+const GiftCardUsage = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({
     startDate: "",
@@ -115,3 +115,4 @@ export const GiftCardUsage = () => {
     </>
   );
 };
+export default GiftCardUsage;

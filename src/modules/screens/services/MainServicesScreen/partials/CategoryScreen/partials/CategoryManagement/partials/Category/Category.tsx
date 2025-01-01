@@ -12,7 +12,7 @@ import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { Skeleton } from '@mui/material';
 
-export const Category = () => {
+const Category = () => {
   const theme = useTheme();
   const { t } = useTranslation();
   const { id } = useParams();
@@ -112,3 +112,5 @@ export const Category = () => {
     </Grid>
   );
 };
+
+export default Category;

@@ -10,7 +10,7 @@ import { DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { CircularProgress } from '@mui/material';
 import { selectedBranchAtom } from 'store/jotai/branch';
-export const ServiceHome = () => {
+const ServiceHome = () => {
   const [uploadLoading, setUploadLoading] = useState<boolean>(false);
   const [downloadLoading, setDownloadLoading] = useState<boolean>(false);
   const { t } = useTranslation();
@@ -152,3 +152,5 @@ export const ServiceHome = () => {
     </Grid>
   );
 };
+
+export default ServiceHome;

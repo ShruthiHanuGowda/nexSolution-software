@@ -13,7 +13,7 @@ import {
 } from '@flyksoft/design/components';
 import { Divider, Grid } from '@flyksoft/design/components/importer';
 
-export const AddProductCategory = () => {
+const AddProductCategory = () => {
   const navigate = useNavigate();
   const theme = useTheme();
   const [catName, setCatName] = useState('');
@@ -87,6 +87,8 @@ export const AddProductCategory = () => {
     </Grid>
   );
 };
+
+export default AddProductCategory;
 const ErrorTitle = styled('p')({
   color: 'red',
   marginTop: '6px',

@@ -17,7 +17,7 @@ import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
 import { SummeryTableReports } from './partials/summeryTable/summeryTable';
 
-export const SalesReport = () => {
+const SalesReport = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const [showDrawer, setShowDrawer] = useState(false);
   const [filterValue, setFilerVAlue] = useState<salesReportApiRequest>({
@@ -155,3 +155,4 @@ export const SalesReport = () => {
     </>
   );
 };
+export default SalesReport;

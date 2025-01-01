@@ -10,7 +10,7 @@ import { Filter } from '../BusinessInteligenceForcast/partilas/Filter/Filter';
 
 import { BusinessInteligenceSalesTable } from './partials/BusinessInteligenceSalesTable/BusinessInteligenceSalesTable';
 
-export const BusinessInteligenceSales = () => {
+const BusinessInteligenceSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const { t } = useTranslation();
@@ -81,3 +81,5 @@ export const BusinessInteligenceSales = () => {
     </>
   );
 };
+
+export default BusinessInteligenceSales;

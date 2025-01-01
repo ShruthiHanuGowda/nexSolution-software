@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { PaymentSummaryTable } from './partials/PaymentSummaryTable/PayementSummaryTable';
 
-export const PaymentSummary = () => {
+const PaymentSummary = () => {
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
     startDate: dayjs(new Date()).format('YYYY-MM-DD'),
@@ -91,3 +91,5 @@ export const PaymentSummary = () => {
     </>
   );
 };
+
+export default PaymentSummary;

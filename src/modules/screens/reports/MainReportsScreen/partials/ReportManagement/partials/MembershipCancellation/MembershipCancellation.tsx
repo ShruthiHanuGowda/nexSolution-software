@@ -12,7 +12,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { MembershipCancellationTable } from './partials/MembershipCancellationTable';
 
-export const MembershipCancellation = () => {
+const MembershipCancellation = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
@@ -113,3 +113,5 @@ export const MembershipCancellation = () => {
     </>
   );
 };
+
+export default MembershipCancellation;

@@ -13,7 +13,7 @@ import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { Skeleton } from '@mui/material';
 
-export const ServiceDetails = () => {
+const ServiceDetails = () => {
   const theme = useTheme();
 
   const navigate = useNavigate();
@@ -107,3 +107,5 @@ export const ServiceDetails = () => {
     </Grid>
   );
 };
+
+export default ServiceDetails;

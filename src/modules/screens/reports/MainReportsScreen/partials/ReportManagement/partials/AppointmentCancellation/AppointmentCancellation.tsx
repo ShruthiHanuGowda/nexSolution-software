@@ -13,7 +13,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { AppointmentCancellationTable } from './partials/AppointmentCancellationTable/AppointmentCancellationTable';
 
-export const AppointmentCancellation = () => {
+const AppointmentCancellation = () => {
   const { t } = useTranslation();
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
@@ -112,3 +112,5 @@ export const AppointmentCancellation = () => {
     </>
   );
 };
+
+export default AppointmentCancellation;

@@ -89,7 +89,7 @@ const initialState = {
 export const serviceStateAtom = atom<Service>(initialState);
 
 
-export const AddService = () => {
+const AddService = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
@@ -891,6 +891,8 @@ export const AddService = () => {
     </>
   );
 };
+
+export default AddService;
 
 const ErrorTitle = styled('p')({
   color: 'red',

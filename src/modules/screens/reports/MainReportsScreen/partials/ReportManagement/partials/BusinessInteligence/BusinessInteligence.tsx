@@ -11,7 +11,7 @@ import { Filter } from '../SalesReport/partials/Filter/Filter';
 
 import { BusinessInteligenceTable } from './partials/BusinessInteligenceTable/BusinessInteligenceTable';
 import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
-export const BusinessInteligence = () => {
+const BusinessInteligence = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [showDrawer, setShowDrawer] = useState(false);
@@ -84,3 +84,5 @@ export const BusinessInteligence = () => {
     </>
   );
 };
+
+export default BusinessInteligence;

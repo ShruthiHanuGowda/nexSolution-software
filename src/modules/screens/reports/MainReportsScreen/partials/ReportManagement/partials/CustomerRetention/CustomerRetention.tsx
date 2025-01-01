@@ -14,7 +14,7 @@ import { Filter } from '../BusinessInteligenceForcast/partilas/Filter/Filter';
 
 import { CustomerRetentionTable } from './partials/CustomerRetentionTable/CustomerRetentionTable';
 
-export const CustomerRetention = () => {
+const CustomerRetention = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const { t } = useTranslation();
@@ -101,3 +101,5 @@ export const CustomerRetention = () => {
     </>
   );
 };
+
+export default CustomerRetention;

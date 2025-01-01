@@ -12,7 +12,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { DayOffTable } from './partials/DaysOffTable/DaysOffTable';
 
-export const DaysOff = () => {
+const DaysOff = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
@@ -115,3 +115,5 @@ export const DaysOff = () => {
     </>
   );
 };
+
+export default DaysOff;

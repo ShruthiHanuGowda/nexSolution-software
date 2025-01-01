@@ -16,7 +16,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { GiftCardSalesTable } from './partials/GiftCardSalesTable/GiftCardSalesTable';
 
-export const GiftCardSales = () => {
+const GiftCardSales = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<giftCardSalesReportRequest>({
@@ -133,3 +133,5 @@ export const GiftCardSales = () => {
     </>
   );
 };
+
+export default GiftCardSales;

@@ -15,7 +15,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { EmployeeSalesReportTable } from './partials/EmployeeSalesReportTable/EmployeeSalesReportTable';
 import { Filter } from './partials/Filter/Filter';
 
-export const EmployeeSalesReport = () => {
+const EmployeeSalesReport = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const [showDrawer, setShowDrawer] = useState(false);
   const [filterValue, setFilerVAlue] = useState<employeeSalesReportApiRequest>({
@@ -135,3 +135,5 @@ export const EmployeeSalesReport = () => {
     </>
   );
 };
+
+export default EmployeeSalesReport;

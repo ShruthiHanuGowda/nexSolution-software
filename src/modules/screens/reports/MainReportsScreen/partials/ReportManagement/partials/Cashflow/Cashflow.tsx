@@ -12,7 +12,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { CashflowTable } from './partials/CashflowTable/CashflowTable';
 
-export const Cashflow = () => {
+const Cashflow = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
@@ -112,3 +112,5 @@ export const Cashflow = () => {
     </>
   );
 };
+
+export default Cashflow;
