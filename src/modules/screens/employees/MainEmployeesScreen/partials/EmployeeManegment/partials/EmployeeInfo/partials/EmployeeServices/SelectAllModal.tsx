@@ -87,10 +87,11 @@ const AddBalanceModal = ({
     patchBatchEmployee(data).then(res => {
       if (res.status) {
         onClose()
-        queryClient.refetchQueries('servicesQuery');
+        queryClient.refetchQueries('employeeServicesQuery');
       }
     })
   };
+
 
   const handleCancel = () => {
     onClose();
