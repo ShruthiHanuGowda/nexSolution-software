@@ -104,6 +104,7 @@ export const PaymentDrawer = () => {
     });
   };
 
+
   useEffect(() => {
     if (invoiceDetails) {
       setPaymentInfo({
@@ -474,8 +475,7 @@ export const PaymentDrawer = () => {
                 <GiftCardDetail
                   onCancel={() => setGiftCart(false)}
                   customerId={invoiceDetails?.customer?.id}
-                  handlePostInfo={handlePostInfo}
-
+                // handlePostInfo={handlePostInfo}
                 />
               ) : openSelf ? (
                 <SelfDetail
