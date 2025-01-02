@@ -14,7 +14,7 @@ import { Body2, InputText } from '@flyksoft/design/components';
 
 import { paymentAtom } from '../PaymentDrawer';
 
-const GiftCardDetail = ({ onCancel, customerId }) => {
+const GiftCardDetail = ({ onCancel, customerId, remainingBalance, handlePostInfo }) => {
   const [query, setQuery] = useState('');
   const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
   const [giftCart, setGiftCart] = useState<{ label: string, id: string }>();
@@ -33,6 +33,20 @@ const GiftCardDetail = ({ onCancel, customerId }) => {
     matchFrom: 'any',
     stringify: (option: any) => `${option.label} ${option.code}`,
   });
+
+  const handleSubmit = (giftCart) => {
+    setPaymentInfo({
+      ...paymentInfo,
+      giftCard: {
+        id: giftCart.id,
+        balance: amount,
+      },
+    });
+    // if (amount > remainingBalance) {
+    //   handlePostInfo()
+    // }
+    onCancel();
+  }
 
 
   return (
@@ -139,16 +153,7 @@ const GiftCardDetail = ({ onCancel, customerId }) => {
           <Button
             sx={{ width: 126 }}
             variant='contained'
-            onClick={() => {
-              setPaymentInfo({
-                ...paymentInfo,
-                giftCard: {
-                  id: giftCart.id,
-                  balance: amount,
-                },
-              });
-              onCancel();
-            }}
+            onClick={() => handleSubmit(giftCart)}
           >
             Submit
           </Button>

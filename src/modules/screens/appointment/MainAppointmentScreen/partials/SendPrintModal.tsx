@@ -31,7 +31,6 @@ interface SendPrintModalProps {
 }
 
 export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPrintModalProps) => {
-  console.log("invoiceDetails", invoiceDetails)
   const printAreaRef = useRef<HTMLDivElement>(null);
   const handlePrint = useReactToPrint({
     content: () => printAreaRef.current,
@@ -405,6 +404,7 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                                   )}
                                 </span>
                               ))}
+
                             </Typography>
                           </Box>
                         )}

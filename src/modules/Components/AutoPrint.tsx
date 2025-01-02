@@ -14,6 +14,8 @@ const AutoPrint = () => {
     if (!invoiceId || !invoiceDetails || !receiptOptions?.enableAutoPrint) {
         return null;
     }
+
+    console.log('ccc', invoiceDetails)
     return <SendPrintModal open={!!invoiceId} onClose={() => setInvoiceId(undefined)} invoiceDetails={invoiceDetails} />
 }
 

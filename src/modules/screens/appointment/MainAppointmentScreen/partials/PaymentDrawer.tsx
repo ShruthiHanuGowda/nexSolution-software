@@ -474,9 +474,11 @@ export const PaymentDrawer = () => {
               ) : giftCart ? (
                 <GiftCardDetail
                   onCancel={() => setGiftCart(false)}
+                  remainingBalance={remainingBalance}
                   customerId={invoiceDetails?.customer?.id}
-                // handlePostInfo={handlePostInfo}
+                handlePostInfo={handlePostInfo}
                 />
+
               ) : openSelf ? (
                 <SelfDetail
                   onCancel={() => setOpenSelf(false)}
