@@ -4,7 +4,7 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 import { useTheme } from '@mui/system';
 import { useState } from 'react';
 
-export const FormAnswerChange = ({ loading, onCancel, onChange, type, title }) => {
+const FormAnswerChange = ({ loading, onCancel, onChange, type, title }) => {
 
   const theme = useTheme();
   const [label, setLabel] = useState('');
@@ -123,3 +123,4 @@ export const FormAnswerChange = ({ loading, onCancel, onChange, type, title }) =
     </>
   );
 };
+export default FormAnswerChange;

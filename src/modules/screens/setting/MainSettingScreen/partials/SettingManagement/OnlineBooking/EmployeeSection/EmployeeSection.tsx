@@ -3,7 +3,6 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { OnlineBookingSidebar } from '../OnlineBookingSidebar/OnlineBookingSidebar';
-import { useTheme } from '@mui/system';
 import { SwitchInfoChanger } from '@flyksoft/modules/Components/SwitchInfoChanger/SwitchInfoChanger';
 import { EmployeeAssignment } from './partials/EmployeeAssignment/EmployeeAssignment';
 
@@ -13,9 +12,8 @@ interface IEmployeeInfo {
   showAnyoneOption: boolean;
 }
 
-export const EmployeeSection = () => {
+const EmployeeSection = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
   const [employeeInfo, setEmployeeInfo] = useState<IEmployeeInfo>({
     randomizeOrder: false,
     showGenderOption: false,
@@ -87,3 +85,4 @@ screen of online booking.'
     </>
   );
 };
+export default EmployeeSection;

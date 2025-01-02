@@ -2,36 +2,23 @@ import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varien
 import { Grid } from '@flyksoft/design/components/importer';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
-import Paper from '@mui/material/Paper';
-import { styled } from '@mui/material/styles';
 import useHttp from 'hooks/useHttp';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { FormAnswerChange } from './partials/FormAnswerChange/FormAnswerChange';
+import  FormAnswerChange  from './partials/FormAnswerChange/FormAnswerChange';
 import { FormAppointmentDetails } from './partials/FormAppointmentDetails/FormAppointmentDetails';
 import { FormBirthdayChange } from './partials/FormBirthdayChange/FormBirthDayChange';
 import { FormDropdownChange } from './partials/FormDropDownChange/FormDropDownChange';
-import { FormEmailChange } from './partials/FormEmailChange/FormEmailChange';
+import  FormEmailChange  from './partials/FormEmailChange/FormEmailChange';
 import { FormImageMarkup } from './partials/FormImageMarkup/FormImageMarkup';
 import { FormImageUpload } from './partials/FormImageUpload/FormImageUpload';
 import { FormLayoutChange } from './partials/FormLayoutChange/FormLayoutChange';
-import { FormNameChange } from './partials/FormNameChange/FormNameChange';
-import { FormPhoneNumberChange } from './partials/FormPhoneNumberChange/FormPhoneNumberChange';
+import  FormNameChange  from './partials/FormNameChange/FormNameChange';
+import  FormPhoneNumberChange  from './partials/FormPhoneNumberChange/FormPhoneNumberChange';
 import { FormSignatureChange } from './partials/FormSignatureChange/FormSignatureChange';
 import { FormTextBlock } from './partials/FormTextBlockChange/FormTextBlockChange';
 import { FormToggleChange } from './partials/FormToggleChange/FormToggleChange';
 import { FormMultipleChoices } from './partials/MultipleChoices/FormMultipleChoicesChange';
-
-const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: '#fff',
-  ...theme.typography.body2,
-  padding: theme.spacing(1),
-  textAlign: 'center',
-  color: theme.palette.text.secondary,
-  ...theme.applyStyles('dark', {
-    backgroundColor: '#1A2027',
-  }),
-}));
 
 const formFields = [
   { type: "name", title: 'First/Last Name', visited: false },
@@ -52,7 +39,7 @@ const formFields = [
   // { type: "appointmentDetails", title: 'Appointment Details', visited: false },
 ]
 
-export const FormTemplateFormField = () => {
+const FormTemplateFormField = () => {
   const { name } = useParams()
   const { sendRequest: fetchApi } = useHttp()
   const { sendRequest, loading } = useHttp()
@@ -277,3 +264,4 @@ export const FormTemplateFormField = () => {
   );
 };
 
+export default FormTemplateFormField;

@@ -1,6 +1,4 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useNavigate } from 'react-router-dom';
-
 import {
   Body1,
   Body2,
@@ -8,9 +6,9 @@ import {
 import { Grid } from '@flyksoft/design/components/importer';
 
 import SettingSideBar from '../AddMembership/partials/SettingSideBar/SettingSideBar';
-export const MembershipHome = () => {
+
+const MembershipHome = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const navigate = useNavigate();
   return (
     <>
       <Grid
@@ -60,3 +58,4 @@ export const MembershipHome = () => {
     </>
   );
 };
+export default MembershipHome;

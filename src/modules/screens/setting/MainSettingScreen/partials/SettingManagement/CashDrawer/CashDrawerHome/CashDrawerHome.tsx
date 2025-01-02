@@ -5,7 +5,7 @@ import { AddSvg } from '@flyksoft/icons/svg';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@flyksoft/routes/router';
 
-export const CashDrawerHome = () => {
+const CashDrawerHome = () => {
   const navigate = useNavigate();
 
   return (
@@ -41,3 +41,5 @@ export const CashDrawerHome = () => {
     </Grid>
   )
 }
+
+export default CashDrawerHome;

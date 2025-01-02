@@ -33,7 +33,7 @@ const integrationBoxes = [
     }
 ];
 
-export const IntegrationsHome = () => {
+const IntegrationsHome = () => {
     const matches = useMediaQuery('(min-width:900px)');
     const navigate = useNavigate();
 
@@ -127,3 +127,4 @@ export const IntegrationsHome = () => {
         </Grid>
     );
 };
+export default IntegrationsHome;

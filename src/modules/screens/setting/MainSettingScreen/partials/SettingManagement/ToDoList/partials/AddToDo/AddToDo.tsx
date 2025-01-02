@@ -18,7 +18,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 
 import { BusinessSetupSideBar } from '../../../BusinessSetupSideBar/BusinessSetupSideBar';
 
-export const AddToDo = () => {
+const AddToDo = () => {
   const [searchParams] = useSearchParams();
   const id = searchParams.get('id');
   const isEditMode = useMemo(() => !!id, [searchParams]);
@@ -184,3 +184,5 @@ export const AddToDo = () => {
     </Formik>
   );
 };
+
+export default AddToDo;

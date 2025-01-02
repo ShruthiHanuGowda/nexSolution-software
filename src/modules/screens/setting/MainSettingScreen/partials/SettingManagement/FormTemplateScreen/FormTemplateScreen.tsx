@@ -4,7 +4,7 @@ import { Outlet } from 'react-router-dom';
 import { FormTemplateSideBar } from '../FormTemplateSideBar/FormTemplateSideBar';
 import { FormTemplateManagement } from './partials/FormTemplateManagement/FormTemplateManagement';
 
-export const FormTemplateScreen = () => {
+const FormTemplateScreen = () => {
   const matches = useMediaQuery('(min-width:900px)');
   return (
     <>
@@ -39,3 +39,5 @@ export const FormTemplateScreen = () => {
     </>
   );
 };
+
+export default FormTemplateScreen;

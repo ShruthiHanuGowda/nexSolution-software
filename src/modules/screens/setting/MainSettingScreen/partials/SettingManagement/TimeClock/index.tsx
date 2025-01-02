@@ -19,11 +19,11 @@ type TClockedIn = {
 
 type TimeClockProps =
   | {
-      type: 'pin' | 'clockIn' | 'clockOut';
-    }
+    type: 'pin' | 'clockIn' | 'clockOut';
+  }
   | TClockedIn;
 
-export const TimeClock = () => {
+const TimeClock = () => {
   const [step, setStep] = useState<TimeClockProps>({ type: 'pin' });
   const { t } = useTranslation();
   return (
@@ -108,3 +108,4 @@ export const TimeClock = () => {
     </Grid>
   );
 };
+export default TimeClock

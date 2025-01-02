@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
 import RadioGroup from '@mui/material/RadioGroup';
 import {
   useEditResourceAvailableType,
@@ -7,6 +5,8 @@ import {
   useGetResourceWorkingHours,
 } from 'apis/settings/Resources/Resources';
 import moment from 'moment';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 import { Body1, Body2, Box, ButtonBase, Grid } from '@flyksoft/design';
 import { FormControlLabel } from '@flyksoft/design/components';
@@ -15,12 +15,11 @@ import { useTheme } from '@flyksoft/design/hooks/importer';
 import { ArrowLeft, ArrowRight } from '@flyksoft/icons/svg';
 import { WorkHoursDateList } from '@flyksoft/modules/Components/WorkHoursDateList/WorkHoursDateList';
 
-export const ResourceSchedule = () => {
+const ResourceSchedule = () => {
   const [resourceType, setResourceType] = useState<string>('');
   const [open, setOpen] = useState<boolean>(false);
   const [filterDays, setFilterDays] = useState(new Date());
   const theme = useTheme();
-  const navigate = useNavigate();
 
   const { id } = useParams();
   const {
@@ -187,3 +186,4 @@ export const ResourceSchedule = () => {
     </Grid>
   );
 };
+export default ResourceSchedule

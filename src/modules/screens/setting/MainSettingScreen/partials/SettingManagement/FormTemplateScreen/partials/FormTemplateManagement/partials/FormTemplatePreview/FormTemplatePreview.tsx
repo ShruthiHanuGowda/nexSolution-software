@@ -9,7 +9,8 @@ import {
 import { Grid } from '@flyksoft/design/components/importer';
 import { useTheme } from '@mui/system';
 import { useState } from 'react';
-export const FormTemplatePreview = (props: any) => {
+
+const FormTemplatePreview = (props: any) => {
   const theme = useTheme();
   const [form, setForm] = useState({
     name: "",
@@ -249,3 +250,4 @@ export const FormTemplatePreview = (props: any) => {
     </Grid>
   );
 };
+export default FormTemplatePreview;

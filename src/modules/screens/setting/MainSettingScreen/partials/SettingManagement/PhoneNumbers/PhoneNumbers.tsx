@@ -1,25 +1,14 @@
-import { useState } from 'react';
-import { Grid } from '@flyksoft/design/components/importer';
 import {
   Body2,
-  Body1,
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
+import { Grid } from '@flyksoft/design/components/importer';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
-import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { useTheme } from '@mui/system';
-import { FormControlLabel } from '@flyksoft/design/components/importer';
-import { Switch } from '@flyksoft/design/components/importer';
-import { Box } from '@flyksoft/design/components/importer';
-import { AddSquare } from '@flyksoft/icons/svg/common/AddSquare';
-import { useNavigate } from 'react-router-dom';
-import { ROUTES } from '@flyksoft/routes/router';
+import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
 
-export const PhoneNumbers = () => {
+const PhoneNumbers = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-  const navigate = useNavigate();
 
   return (
     <>
@@ -78,7 +67,7 @@ export const PhoneNumbers = () => {
                 <Body2 mb={4} fontSize={20} fontWeight={600}>
                   (+971) 44801013
                 </Body2>
-                <Body2 fontWeight={500} fontSize={14} sx={{color : '#808080'}}>
+                <Body2 fontWeight={500} fontSize={14} sx={{ color: '#808080' }}>
                   This is a unique phone number assigned to your business and
                   will be used for all automated messages as well as Two-Way
                   Texting.
@@ -91,3 +80,4 @@ export const PhoneNumbers = () => {
     </>
   );
 };
+export default PhoneNumbers;

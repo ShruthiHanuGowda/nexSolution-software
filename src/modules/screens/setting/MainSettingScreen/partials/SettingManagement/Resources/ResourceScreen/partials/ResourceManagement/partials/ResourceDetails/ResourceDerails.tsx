@@ -19,7 +19,7 @@ import { useTheme } from '@flyksoft/design/hooks/importer';
 import { EditSvg } from '@flyksoft/icons/svg';
 import { ROUTES } from '@flyksoft/routes/router';
 
-export const ResourceDetails = () => {
+const ResourceDetails = () => {
   const [resourceType, setResourceType] = useState<string>('');
   const [numberOfAppointments, setNumberOfAppointments] = useState<number>(1);
   const theme = useTheme();
@@ -265,3 +265,4 @@ export const ResourceDetails = () => {
     </Grid>
   );
 };
+export default ResourceDetails;

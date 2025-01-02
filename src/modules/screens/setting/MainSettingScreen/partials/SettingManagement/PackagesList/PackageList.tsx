@@ -20,7 +20,7 @@ import { ManualPackageTable } from './ManualPackageTable/ManualPackageTable';
 
 const TABLE_HEADERS = ['Date', 'Package Name', 'Customer', 'Status', 'Price'];
 
-export const PackageList = () => {
+const PackageList = () => {
   const { t } = useTranslation();
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
@@ -143,3 +143,4 @@ export const PackageList = () => {
     </>
   );
 };
+export default PackageList;

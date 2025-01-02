@@ -4,7 +4,7 @@ import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideB
 import useIsSmallScreen from './../../../../useIsSmallScreen';
 import { BusinessDetailsContent } from './BusinessDetailsContent';
 
-export const BusinessDetails = () => {
+const BusinessDetails = () => {
   const isSmallScreen = useIsSmallScreen();
   return (
     <>
@@ -36,3 +36,5 @@ export const BusinessDetails = () => {
     </>
   );
 };
+
+export default BusinessDetails;

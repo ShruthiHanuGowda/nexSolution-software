@@ -31,7 +31,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 
 import { PackageSetupSideBar } from '../../PackageSetupSideBar';
 
-export const EachComboDetails = () => {
+const EachComboDetails = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const navigate = useNavigate();
@@ -266,3 +266,5 @@ export const EachComboDetails = () => {
     </Grid>
   );
 };
+
+export default EachComboDetails;

@@ -1,37 +1,10 @@
 import { Grid } from '@flyksoft/design/components/importer';
-import { useMediaQuery, useTheme } from '@mui/material';
-import { useGetPaginatedExpenses } from 'apis/settings/expenseApis';
-import { useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useReactToPrint } from 'react-to-print';
-import { TExpensesInList } from 'types/expens';
 import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
 import useIsSmallScreen from './../../../../useIsSmallScreen';
-
 import { ExpensesContent } from './ExpensesContent';
 
-export const Expenses = () => {
-  const printAreaRef = useRef<HTMLDivElement>(null);
-  const handlePrint = useReactToPrint({ content: () => printAreaRef.current });
-  const matches = useMediaQuery('(min-width:900px)');
-  const [startDate, setStartDate] = useState<string | null>(null);
-  const [endDate, setEndDate] = useState<string | null>(null);
-  const {
-    data: expenses,
-    page,
-    setPage,
-    isLoading,
-  } = useGetPaginatedExpenses({
-    startDate,
-    endDate
-  });
-  const navigate = useNavigate();
-  const theme = useTheme();
+const Expenses = () => {
   const isSmallScreen = useIsSmallScreen();
-  const isMatch = useMediaQuery(theme.breakpoints.down('lg'));
-  const [selectedExpense, setSelectedExpense] = useState<
-    TExpensesInList | undefined
-  >();
 
   return (
     <>
@@ -62,3 +35,5 @@ export const Expenses = () => {
     </>
   );
 };
+
+export default Expenses;

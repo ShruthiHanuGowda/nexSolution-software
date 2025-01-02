@@ -1,22 +1,11 @@
 import {
   Grid
 } from '@flyksoft/design/components/importer';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
 import useIsSmallScreen from './../../../../useIsSmallScreen';
 import { AdvancedSettingContent } from './AdvancedSettingContent';
 
-export const AdvancedSetting = () => {
-  const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
-  const navigate = useNavigate();
-  const [enableOwnerShip, setEnableOwnerShip] = useState(false);
-  const [en, setEn] = useState(false);
-  const { t } = useTranslation();
+const AdvancedSetting = () => {
   const isSmallScreen = useIsSmallScreen();
   return (
     <>
@@ -49,3 +38,4 @@ export const AdvancedSetting = () => {
     </>
   );
 };
+export default AdvancedSetting;

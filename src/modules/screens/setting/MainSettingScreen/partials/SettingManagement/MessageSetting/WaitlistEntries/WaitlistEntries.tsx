@@ -23,7 +23,7 @@ import { Send } from './partials/Send/Send';
 import { SendWithOptions } from './partials/SendWithOptions/SendWithOptions';
 import { TextMessageDrawer } from './partials/TextMessageDrawer/TextMessageDrawer';
 
-export const WaitlistEntries = () => {
+const WaitlistEntries = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [open, setOpen] = useState(false);
@@ -277,3 +277,4 @@ export const WaitlistEntries = () => {
     </>
   );
 };
+export default WaitlistEntries

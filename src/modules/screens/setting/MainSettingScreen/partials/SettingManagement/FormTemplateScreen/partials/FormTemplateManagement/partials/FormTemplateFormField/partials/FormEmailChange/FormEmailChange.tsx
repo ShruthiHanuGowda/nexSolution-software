@@ -4,7 +4,7 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 import { useTheme } from '@mui/system';
 import { useState } from 'react';
 
-export const FormEmailChange = (props) => {
+const FormEmailChange = (props) => {
   const [email, setEmail] = useState('');
   const [emailAdd, setEmailAdd] = useState('');
   const theme = useTheme();
@@ -126,3 +126,4 @@ export const FormEmailChange = (props) => {
     </>
   );
 };
+export default FormEmailChange;

@@ -9,7 +9,7 @@ import { Grid } from '@flyksoft/design/components/importer';
 import { useTheme } from '@mui/system';
 import { useState } from 'react';
 
-export const FormNameChange = ({ onCancel, onChange, loading }) => {
+const FormNameChange = ({ onCancel, onChange, loading }) => {
   const [isRequiredAsk, setIsRequiredAsk] = useState(false);
   const [isRequired, setIsRequired] = useState(false);
   const theme = useTheme();
@@ -107,3 +107,4 @@ export const FormNameChange = ({ onCancel, onChange, loading }) => {
     </>
   );
 };
+export default FormNameChange;

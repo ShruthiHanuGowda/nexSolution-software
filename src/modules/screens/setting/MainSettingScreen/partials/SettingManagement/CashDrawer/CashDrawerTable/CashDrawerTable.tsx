@@ -1,7 +1,5 @@
 import { useState } from 'react'
 import { Grid, Box } from '@flyksoft/design/components/importer';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useNavigate } from 'react-router-dom';
 import { TableSimple } from './partials/TableSimple/TableSimple';
 import { Button } from '@flyksoft/design/components';
 import { AddSvg } from '@flyksoft/icons/svg';
@@ -35,9 +33,7 @@ interface IDrawers {
   newPayOut: boolean;
 }
 
-export const CashDrawerTable = () => {
-  const matches = useMediaQuery('(min-width:900px)');
-  const navigate = useNavigate();
+const CashDrawerTable = () => {
   const [drawers, setDrawers] = useState<IDrawers>({
     newCount: false,
     newPayIn: false,
@@ -143,3 +139,5 @@ export const CashDrawerTable = () => {
     </>
   );
 };
+
+export default CashDrawerTable;

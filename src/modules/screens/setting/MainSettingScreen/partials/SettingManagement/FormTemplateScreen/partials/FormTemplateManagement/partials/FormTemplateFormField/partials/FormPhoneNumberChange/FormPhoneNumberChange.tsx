@@ -4,7 +4,7 @@ import { InputText } from '@flyksoft/design/components/inputs/InputText/InputTex
 import { useTheme } from '@mui/system';
 import { useState } from 'react';
 
-export const FormPhoneNumberChange = ({ loading, onCancel, onChange }) => {
+const FormPhoneNumberChange = ({ loading, onCancel, onChange }) => {
   const [email, setEmail] = useState('');
   const [emailAdd, setEmailAdd] = useState('');
   const [isRequiredAsk, setIsRequiredAsk] = useState(false);
@@ -148,3 +148,4 @@ export const FormPhoneNumberChange = ({ loading, onCancel, onChange }) => {
     </>
   );
 };
+export default FormPhoneNumberChange;

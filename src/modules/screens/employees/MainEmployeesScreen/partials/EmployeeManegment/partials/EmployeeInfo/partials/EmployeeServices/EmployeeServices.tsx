@@ -67,7 +67,6 @@ export const EmployeeServices = () => {
     setUpdateList([...updateList, serviceId]);
     let newState = state.map(s => {
       for (const service of s.services) {
-
         if (service?.service?.id == serviceId) {
           service.isActive = isActive;
         }
@@ -89,7 +88,6 @@ export const EmployeeServices = () => {
       }
       return s
     });
-
     setState(newState);
   };
 

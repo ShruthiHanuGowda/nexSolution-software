@@ -25,7 +25,6 @@ import axios from 'axios';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { ISendOption } from 'types/ISendOption';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { EmailConfirmationDrawer } from './partials/EmailConfirmationDrawer/EmailConfirmationDrawer';
@@ -48,7 +47,7 @@ export const sendText = atom<{
 
 });
 
-export const AppointmentBookedPage = () => {
+const AppointmentBookedPage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [openDrawer, setOpenDrawer] = useState(false);
@@ -56,7 +55,6 @@ export const AppointmentBookedPage = () => {
   const [internalDrawerOnlineBooking, setinternalDrawerOnlineBooking] = useState(false);
   const [internalDraweremployeeBooking, setinternalDraweremployeeBooking] = useState(false);
   const [open, setOpen] = useState(false);
-  const [openSendExample, setOpenSendExample] = useState(false);
   const [emailConfirmDrawer, setEmailConfirmDrawer] = useState(false);
   const [textConfirmDrawer, setTextConfirmDrawer] = useState(false);
   const [emailReminder, setEmailReminder] = useState({ show: false, nubmer: 1 });
@@ -66,7 +64,6 @@ export const AppointmentBookedPage = () => {
   const [categorySelect, setcategorySelect] = useState('0')
   const [moveCategory, setmoveCategory] = useState({ category: '0', show: false, value: '' })
   const [chosenReminderOptions, setChosenReminderOptions] = useState<ISendOption[]>([]);
-  const branchId = useAtomValue(selectedBranchIdAtom);
   const loginResponse = useAtomValue(loginResponseAtom);
   const [sendOptionReminder, setSendOptionReminder] = useState<ISendOption[]>([
     {
@@ -700,3 +697,4 @@ export const AppointmentBookedPage = () => {
     </>
   );
 };
+export default AppointmentBooked;

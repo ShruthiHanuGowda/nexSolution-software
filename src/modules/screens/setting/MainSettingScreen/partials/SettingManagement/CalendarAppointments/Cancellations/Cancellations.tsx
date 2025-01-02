@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 import { useGetCancellationOptionsQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
 
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
@@ -12,9 +11,8 @@ import { Late } from './partials/Late/Late';
 import { Policy } from './partials/Policy/Policy';
 import { Self } from './partials/Selft/Selft';
 
-export const Cancellations = () => {
+const Cancellations = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
 
   const {
     data: cancelationPolicies,
@@ -68,3 +66,5 @@ export const Cancellations = () => {
     </>
   );
 };
+
+export default Cancellations;

@@ -24,7 +24,7 @@ const MenuProps = {
   },
 };
 
-export const PayrollHome = () => {
+const PayrollHome = () => {
   const { t } = useTranslation();
   const { data: employees, refetch } = useGetEmployees('', false);
   const { getPayRoll, isSuccess, data, isLoading } = useGetEmployeePayRoll();
@@ -249,7 +249,7 @@ export const PayrollHome = () => {
     </Grid>
   );
 };
-
+export default PayrollHome;
 const StyledDatePicker = styled(DatePicker)({
   '& .MuiButtonBase-root': {
     border: 0,

@@ -17,7 +17,7 @@ import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
-export const GiftCardsArtwork = () => {
+const GiftCardsArtwork = () => {
   const theme = useTheme();
   const { data } = useAllGiftCardsArtwork();
   const setAlert = useSetAtom(alertAtom);
@@ -212,3 +212,4 @@ export const GiftCardsArtwork = () => {
     </>
   );
 };
+export default GiftCardsArtwork;  

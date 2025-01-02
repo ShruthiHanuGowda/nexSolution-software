@@ -660,7 +660,8 @@ export const useUpdateEmployeesService = () => {
     },
     {
       onSuccess: () => {
-        queryClient.refetchQueries('serviceEmployees');
+        
+        queryClient.refetchQueries('employeeServicesQuery');
         queryClient.refetchQueries('employeeServices');
         setSuccessMessage('Success updated');
       },

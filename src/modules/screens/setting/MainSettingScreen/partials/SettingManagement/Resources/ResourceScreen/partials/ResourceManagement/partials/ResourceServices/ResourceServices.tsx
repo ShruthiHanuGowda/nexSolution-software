@@ -1,6 +1,6 @@
-import { useNavigate, useParams } from 'react-router-dom';
 import { Skeleton, Typography } from '@mui/material';
 import { useGetResourceService } from 'apis/settings/Resources/Resources';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import {
   Body1,
@@ -9,7 +9,8 @@ import {
 import { Box, Grid } from '@flyksoft/design/components/importer';
 import { useTheme } from '@flyksoft/design/hooks/importer';
 import { ROUTES } from '@flyksoft/routes/router';
-export const ResourceServices = () => {
+
+const ResourceServices = () => {
   const theme = useTheme();
   const { id } = useParams();
   const navigate = useNavigate();
@@ -104,3 +105,4 @@ export const ResourceServices = () => {
     </Grid>
   );
 };
+export default ResourceServices;

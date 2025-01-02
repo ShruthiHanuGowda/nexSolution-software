@@ -1,20 +1,18 @@
 import { Grid } from '@flyksoft/design/components/importer';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 import { useEffect, useState } from 'react';
 import { PaymentCheckoutSidebar } from '../PaymentCheckoutSidebar/PaymentCheckoutSidebar.tsx';
 import PaymentCheckoutNewBackbar from './partials/PaymentCheckoutBackBarNew/index.tsx';
 import PaymentCheckoutBackBarTable from './partials/PaymentCheckoutBackBarTable/index.tsx';
 
-export const PaymentCheckoutBackBar = () => {
+const PaymentCheckoutBackBar = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
   const [newBackBar, setNewBackBar] = useState(false);
-
 
   useEffect(() => {
     setNewBackBar(false)
   }, [])
+
   return (
     <>
       <Grid
@@ -68,3 +66,5 @@ export const PaymentCheckoutBackBar = () => {
     </>
   );
 };
+
+export default PaymentCheckoutBackBar;

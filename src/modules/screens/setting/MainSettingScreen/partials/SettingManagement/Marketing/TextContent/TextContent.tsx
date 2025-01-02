@@ -1,20 +1,16 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 import { useAtom } from 'jotai';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-
 import { Body2, Box, Button, Grid } from '@flyksoft/design/components';
 import { WYSEditor } from '@flyksoft/modules/Components';
 import ErrorTitle from '@flyksoft/modules/Components/ErrorTitle/ErrorTitle';
 import { ROUTES } from '@flyksoft/routes/router';
-
 import { campaignFilterAtom } from '../EmailAndTextMarketing/EmailAndTextMarketing';
 import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
 
-export const TextContent = ({ edit }) => {
+const TextContent = ({ edit }) => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
   const navigate = useNavigate();
   const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
   const [hasError, setHasError] = useState(false);
@@ -122,3 +118,4 @@ export const TextContent = ({ edit }) => {
     </>
   );
 };
+export default TextContent;

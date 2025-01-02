@@ -1,20 +1,15 @@
 import { useState } from 'react';
 import { Skeleton } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 import { useGetCampaigns } from 'apis/settings/Marketing/Marketing';
-
 import { Grid } from '@flyksoft/design/components';
-
 import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
-
 import { CampaignTable } from './CampaignTable/CampaignTable';
 
-export const MarketingCampaignTablePage = () => {
+const MarketingCampaignTablePage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
-  const theme = useTheme();
   const { data, isLoading } = useGetCampaigns(page, query);
   return (
     <>
@@ -58,3 +53,5 @@ export const MarketingCampaignTablePage = () => {
     </>
   );
 };
+
+export default MarketingCampaignTablePage;

@@ -1,16 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
-
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
-
 import { CalendarAppointmentSidebar } from '../CalendarAppointmentSidebar/CalendarAppointmentSidebar';
-
 import { SetEmployee } from './partials/SetEmployee/SetEmployee';
-export const QuickTools = () => {
+
+const QuickTools = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
   const { t } = useTranslation();
   return (
     <>
@@ -48,3 +44,5 @@ export const QuickTools = () => {
     </>
   );
 };
+
+export default QuickTools;

@@ -303,7 +303,7 @@ const fetchEmployeeServices = async (
 
 export const useGetAllServiceQueryUpdated = (employeeId: string, query: string) => {
   const branchId = useAtomValue(selectedBranchIdAtom);
-  const { data: dataResult, isLoading } = useQuery<{ results: TService[] }>(['employeeServicesQuery', query, branchId], async () => {
+  const { data: dataResult, isLoading } = useQuery<{ results: TService[] }>(['employeeServicesQuery', query, branchId, employeeId], async () => {
     const response = await axios.get(`${BASE_URL}/employee/${employeeId}/servicesInformation?search=${query}`, {
       headers: {
         'Content-Type': 'application/json',

@@ -34,7 +34,7 @@ interface IAddComboSetup {
 import React, { useCallback, useMemo } from 'react';
 
 
-export const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
+const AddComboSetup: React.FC<IAddComboSetup> = (props) => {
   const [serviceQuery, setServiceQuery] = useState(' ');
   const [services, setServices] = useState([]);
   const [showAutocomplete, setShowAutocomplete] = useState(false);

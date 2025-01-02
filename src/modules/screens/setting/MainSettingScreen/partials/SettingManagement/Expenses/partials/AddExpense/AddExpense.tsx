@@ -14,7 +14,6 @@ import { useGetVatsQuery } from 'apis/Vat/vatApis';
 import { Formik } from 'formik';
 import { expenseSchema } from 'schemas';
 import { DEFAULT_EXPENSE_UPLOAD, TExpenseUpload } from 'types/expens';
-
 import { MenuItem } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import FormikInputText from '@flyksoft/design/components/formik/FormikInputText';
@@ -25,7 +24,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 
 import { BusinessSetupSideBar } from '../../../BusinessSetupSideBar/BusinessSetupSideBar';
 
-export const AddExpense = () => {
+const AddExpense = () => {
   const { t } = useTranslation();
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
@@ -263,3 +262,5 @@ export const AddExpense = () => {
     </Formik>
   );
 };
+
+export default AddExpense;

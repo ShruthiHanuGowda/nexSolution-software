@@ -1,5 +1,4 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 import { useGetAdvancedSetting } from 'apis/settings/advanceSetting/useAdvanceSettingApi.ts';
 import { useTranslation } from 'react-i18next';
 
@@ -17,9 +16,8 @@ import { SignatureOption } from './partials/SignatureOption/SignatureOption.tsx'
 import { TipOptions } from './partials/TipOptions/TipOptions.tsx';
 import { VatService } from './partials/vatService/vatService.tsx';
 
-export const PaymentCheckoutAdvancedSetting = () => {
+const PaymentCheckoutAdvancedSetting = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
   const { t } = useTranslation();
   const {
     data: advanceSetting,
@@ -109,3 +107,4 @@ export const PaymentCheckoutAdvancedSetting = () => {
     </>
   );
 };
+export default PaymentCheckoutAdvancedSetting

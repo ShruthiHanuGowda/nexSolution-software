@@ -15,7 +15,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from './partials/Filter';
 import { ProductInvetoryTable } from './partials/ProductInventoryTable/ProductInventoryTable';
 
-export const StockValue = () => {
+const StockValue = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { query, setQuery }: any = useContext(AppContext);
   const { t } = useTranslation();
@@ -27,9 +27,6 @@ export const StockValue = () => {
     const url = await stockValueReportDownloadApi(filterValue, branchId);
     url.file && downloadPDF(url.file, 'stockValueReport');
   };
-  const shouldShowLoader = filterValue.startDate && isLoading;
-
-  console.log("stock query", data?.results)
 
   useEffect(() => {
     if (filterValue.startDate) {
@@ -115,3 +112,4 @@ export const StockValue = () => {
     </>
   );
 };
+export default StockValue;

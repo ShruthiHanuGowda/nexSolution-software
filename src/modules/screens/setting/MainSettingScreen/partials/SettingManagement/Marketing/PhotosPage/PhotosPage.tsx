@@ -1,19 +1,12 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
-import { useTheme } from '@mui/system';
 import {
-  Button,
-  Box,
   Grid
 } from '@flyksoft/design/components';
-import { useNavigate } from 'react-router';
-import { ROUTES } from '@flyksoft/routes/router';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
 import { Photos } from './partials/Photos/Photos';
 
-export const PhotoPage = () => {
+const PhotoPage = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
-  const navigate = useNavigate();
 
   return (
     <>
@@ -40,9 +33,10 @@ export const PhotoPage = () => {
           </Grid>
         )}
         <Grid item xl={9.3} lg={8.5} md={9} sm={12} xs={12} ml={2}>
-            <Photos />
+          <Photos />
         </Grid>
       </Grid>
     </>
   );
 };
+export default PhotoPage;

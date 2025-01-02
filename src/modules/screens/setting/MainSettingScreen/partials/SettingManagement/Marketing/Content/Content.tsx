@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
-import { useTheme } from '@mui/system';
 import {
   Button,
   Box,
@@ -14,13 +13,11 @@ import { Modal } from '@flyksoft/design';
 import { TemplateModal } from './partials/TemplateModal/TemplateModal';
 import { useNavigate } from 'react-router';
 import { ROUTES } from '@flyksoft/routes/router';
-
 const CONTENTS = [1, 2, 3, 4, 5, 6, 7]
 
-export const ContentMarketing = () => {
+const ContentMarketing = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const [templateModalOpen, setTemplateModalOpen] = useState(false)
-  const theme = useTheme();
   const navigate = useNavigate()
   return (
     <>
@@ -137,3 +134,5 @@ export const ContentMarketing = () => {
     </>
   );
 };
+
+export default ContentMarketing;

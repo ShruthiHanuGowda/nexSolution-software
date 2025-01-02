@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { loginResponseAtom } from '../../../../../../../../apis/Login/AuthApi';
 
-export const GoogleAnalytics = () => {
+const GoogleAnalytics = () => {
     const branchId = useAtomValue(selectedBranchIdAtom);
     const loginResponse = useAtomValue(loginResponseAtom);
 
@@ -141,3 +141,4 @@ export const GoogleAnalytics = () => {
         </>
     );
 };
+export default GoogleAnalytics;

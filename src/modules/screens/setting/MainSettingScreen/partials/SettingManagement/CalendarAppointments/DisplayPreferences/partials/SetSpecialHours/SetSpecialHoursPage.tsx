@@ -1,22 +1,11 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
-import { useGetBranchDisplayPreferencesQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
-
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
-
 import { CalendarAppointmentSidebar } from '../../../CalendarAppointmentSidebar/CalendarAppointmentSidebar';
-
 import { SetSpecialHours } from './SetSpecialHours';
 
-export const SetSpecialHoursPage = () => {
+const SetSpecialHoursPage = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
-  const {
-    data: displayPreferences,
-    isLoading: displayPerferencesLoading,
-    isError,
-  } = useGetBranchDisplayPreferencesQuery();
 
   return (
     <>
@@ -54,3 +43,5 @@ export const SetSpecialHoursPage = () => {
     </>
   );
 };
+
+export default SetSpecialHoursPage;

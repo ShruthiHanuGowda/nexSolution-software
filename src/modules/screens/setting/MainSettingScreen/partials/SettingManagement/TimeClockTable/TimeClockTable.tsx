@@ -29,7 +29,7 @@ import TimeClockRow from './partials/TableOverview/partials/TimeClockRow';
 import TimeClockSkeletonRow from './partials/TableOverview/partials/TimeClockSkeletonRow';
 import { TimeDrawerAndFilter } from './partials/TimeDrawerAndFilter/TimeDrawerAndFilter';
 
-export const TimeClockTable = () => {
+const TimeClockTable = () => {
   const theme = useTheme();
   const [searchParams, setSearchParams] = useSearchParams();
   const [newTimeDrawerOpen, setNewTimeDrawerOpen] = useState(false);
@@ -193,3 +193,4 @@ export const TimeClockTable = () => {
     </>
   );
 };
+export default TimeClockTable;

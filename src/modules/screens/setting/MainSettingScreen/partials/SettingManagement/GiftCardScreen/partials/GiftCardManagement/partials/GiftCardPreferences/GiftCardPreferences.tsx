@@ -13,7 +13,7 @@ import {
   Switch,
 } from '@flyksoft/design/components/importer';
 
-export const GiftCardsPreferences = () => {
+const GiftCardsPreferences = () => {
   const theme = useTheme();
   const [toggleControl, setToggleControl] = useState(true);
   const { t } = useTranslation();
@@ -98,3 +98,5 @@ export const GiftCardsPreferences = () => {
     </>
   );
 };
+
+export default GiftCardsPreferences;

@@ -1,5 +1,4 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 import { useAtom } from 'jotai';
 import { useNavigate } from 'react-router';
 
@@ -9,9 +8,9 @@ import { ROUTES } from '@flyksoft/routes/router';
 
 import { campaignFilterAtom } from '../EmailAndTextMarketing/EmailAndTextMarketing';
 import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
-export const TextPreviewContent = () => {
+
+const TextPreviewContent = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
   const navigate = useNavigate();
   const [campaignFilter, setCampaignFilter] = useAtom(campaignFilterAtom);
 
@@ -99,3 +98,5 @@ export const TextPreviewContent = () => {
     </>
   );
 };
+
+export default TextPreviewContent;
